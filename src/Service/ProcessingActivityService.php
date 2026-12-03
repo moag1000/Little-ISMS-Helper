@@ -349,8 +349,8 @@ final class ProcessingActivityService
             'tenant' => [
                 'name' => $tenant->getName(),
                 'code' => $tenant->getCode(),
-                'header' => $this->art30Register->header($tenant),
             ],
+            'controller_header' => $this->art30Register->header($tenant),
             'generated_at' => new DateTime(),
             'generated_by' => $this->security->getUser()?->getUserIdentifier(),
             'total_activities' => count($processingActivities),

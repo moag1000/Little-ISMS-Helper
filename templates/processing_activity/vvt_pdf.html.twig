@@ -152,7 +152,7 @@
 
     <div class="metadata">
         <h3>{{ 'processing_activity.pdf.art_30_1a'|trans({}, 'privacy') }}</h3>
-        {% for key, value in export.tenant.header %}
+        {% for key, value in export.controller_header %}
             <strong>{{ ('art30.header.' ~ key)|trans({}, 'privacy') }}:</strong> {{ value ?? '—' }}<br>
         {% endfor %}
         <strong>{{ 'common.generated'|trans({}, 'messages') }}:</strong> {{ export.generated_at|fa_datetime(true) }}<br>
