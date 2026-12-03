@@ -80,6 +80,37 @@ class ManagementDecisionRepository extends ServiceEntityRepository
     }
 
     /**
+     * Approved decisions of several types in one query, newest first per type (W12: the standing
+     * approvals of My Day were one query per type).
+     *
+     * @param list<ManagementDecisionType> $types
+     * @return array<string, list<ManagementDecision>> keyed by type value
+     */
+    public function findApprovedOfTypes(Tenant $tenant, array $types): array
+    {
+        if ($types === []) {
+            return [];
+        }
+        $byType = [];
+        $rows = $this->createQueryBuilder('d')
+            ->andWhere('d.tenant = :tenant')
+            ->andWhere('d.type IN (:types)')
+            ->andWhere('d.status = :approved')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('types', array_map(static fn (ManagementDecisionType $t): string => $t->value, $types))
+            ->setParameter('approved', ManagementDecisionStatus::Approved->value)
+            ->orderBy('d.decidedAt', \SortDirection::Descending)
+            ->addOrderBy('d.id', \SortDirection::Descending)
+            ->getQuery()
+            ->getResult();
+        foreach ($rows as $decision) {
+            $byType[$decision->getType()->value][] = $decision;
+        }
+
+        return $byType;
+    }
+
+    /**
      * The approvals of a type (and subject, when given) that are still in force,
      * newest decision first.
      *

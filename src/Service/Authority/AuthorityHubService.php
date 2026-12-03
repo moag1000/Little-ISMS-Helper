@@ -9,6 +9,7 @@ use App\Repository\Authority\DoraRegisterOfInformationRepository;
 use App\Repository\Authority\Nis2RegistrationProfileRepository;
 use App\Repository\ProcessingActivityRepository;
 use DateTimeImmutable;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * EU-Behörden-Reporting-Hub: aggregates reporting obligations across all authority modules.
@@ -23,8 +24,11 @@ use DateTimeImmutable;
  *
  * Module gate: eu_authority_reporting (enforced in controller, not here)
  */
-class AuthorityHubService
+class AuthorityHubService implements ResetInterface
 {
+    /** @var array<int, array<int, array<string, mixed>>> Obligations per organisation, for this request only (W12). */
+    private array $obligations = [];
+
     public function __construct(
         private readonly Nis2RegistrationProfileRepository $nis2Repository,
         private readonly DoraRegisterOfInformationRepository $doraRoiRepository,
@@ -52,6 +56,26 @@ class AuthorityHubService
      * @return array<int, array<string, mixed>>
      */
     public function getReportingObligationsForTenant(Tenant $tenant): array
+    {
+        $tenantId = $tenant->getId();
+        if ($tenantId !== null && isset($this->obligations[$tenantId])) {
+            return $this->obligations[$tenantId];
+        }
+        $obligations = $this->buildObligations($tenant);
+        if ($tenantId !== null) {
+            $this->obligations[$tenantId] = $obligations;
+        }
+
+        return $obligations;
+    }
+
+    public function reset(): void
+    {
+        $this->obligations = [];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function buildObligations(Tenant $tenant): array
     {
         $obligations = [];
 

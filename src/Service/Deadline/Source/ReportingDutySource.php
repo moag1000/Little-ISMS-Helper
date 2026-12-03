@@ -48,6 +48,11 @@ final class ReportingDutySource extends EntityDeadlineSource
         parent::__construct($entityManager);
     }
 
+    protected function findOpenReadsOnlyEntityClass(): bool
+    {
+        return true;
+    }
+
     protected function entityClass(): string
     {
         return SlaDeadlineMonitor::class;

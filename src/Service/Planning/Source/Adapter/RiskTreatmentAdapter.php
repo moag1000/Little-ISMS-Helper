@@ -9,6 +9,8 @@ use App\Entity\Tenant;
 use App\Enum\RiskStatus;
 use App\Repository\RiskRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -24,7 +26,7 @@ use DateTimeInterface;
  * Terminal      : status in [Closed, Monitored] — risks that are no longer in
  *                 an active accept cycle do not need a planning action.
  */
-final class RiskTreatmentAdapter implements SourceAdapter
+final class RiskTreatmentAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly RiskRepository $repository,
@@ -92,6 +94,11 @@ final class RiskTreatmentAdapter implements SourceAdapter
                 yield $item; // no date, no duty to remind of
             }
         }
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(Risk::class);
     }
 
     public function supports(object $item): bool

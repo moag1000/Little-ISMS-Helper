@@ -26,14 +26,17 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  * The page is requested twice: with a small data set and with 2,000 assets plus a few
  * hundred due risks and controls (owners, deputies). The large one adds at most a
  * handful of queries over the small one — that is the guarantee. The ceiling itself is
- * the measured constant (about 120 on 2026-11-09: one query per deadline type, ~55 types,
- * plus layout and security); it may only go down.
+ * the measured constant; it may only go down. 2026-11-09: about 120 (one query per deadline
+ * type, ~55 types, plus the Alva rules of every tier). W12 (2026-12-03): 45 on PostgreSQL without controls (the fixture also has controls on MariaDB, a few more) — a probe query
+ * leaves out the types without a record, My Day evaluates only the tier-1 Alva rules, deputies
+ * and decisions load in bundles. A fully filled organisation (every type has records) costs
+ * about 105–115 on the test instance: one query per type that has records is the floor of this design.
  *
  * QUERY_DUMP=/path/file php bin/phpunit … writes the SQL of both requests for a look.
  */
 final class ObligationInboxQueryBudgetTest extends WebTestCase
 {
-    private const int BUDGET = 130;
+    private const int BUDGET = 60;
     /** Extra queries the large organisation may cost (one-off loads, not per record). */
     private const int GROWTH = 5;
 

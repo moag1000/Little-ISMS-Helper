@@ -8,6 +8,8 @@ use App\Entity\Tenant;
 use App\Entity\TrainingParticipation;
 use App\Repository\TrainingParticipationRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -25,7 +27,7 @@ use DateTimeInterface;
  * training level and re-assigned periodically by the auto-reaction listener —
  * the source owns the recurrence pattern.
  */
-final class TrainingParticipationAdapter implements SourceAdapter
+final class TrainingParticipationAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly TrainingParticipationRepository $repository,
@@ -90,6 +92,11 @@ final class TrainingParticipationAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(TrainingParticipation::class);
     }
 
     public function supports(object $item): bool

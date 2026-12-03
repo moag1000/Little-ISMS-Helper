@@ -18,6 +18,11 @@ use DateTimeInterface;
  */
 final class DoraExitPlanTestSource extends EntityDeadlineSource
 {
+    protected function findOpenReadsOnlyEntityClass(): bool
+    {
+        return true;
+    }
+
     protected function entityClass(): string
     {
         return DoraExitPlan::class;

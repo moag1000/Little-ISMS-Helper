@@ -8,6 +8,8 @@ use App\Entity\PolicyAcknowledgement;
 use App\Entity\Tenant;
 use App\Repository\PolicyAcknowledgementRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -24,7 +26,7 @@ use DateTimeInterface;
  * The route links to the inbox (`app_policy_ack_inbox`) because there is no
  * per-item detail page — users acknowledge policies via the shared inbox UI.
  */
-final class PolicyAckAdapter implements SourceAdapter
+final class PolicyAckAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly PolicyAcknowledgementRepository $repository,
@@ -48,6 +50,7 @@ final class PolicyAckAdapter implements SourceAdapter
     /** @return iterable<PolicyAcknowledgement> */
     public function findConvertible(Tenant $tenant): iterable
     {
+        // @bounded-load: pending rows only — requests and acknowledgements that are still open, not the history
         return $this->repository->findBy([
             'tenant' => $tenant,
             'status' => PolicyAcknowledgement::STATUS_PENDING,
@@ -87,6 +90,11 @@ final class PolicyAckAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(PolicyAcknowledgement::class);
     }
 
     public function supports(object $item): bool

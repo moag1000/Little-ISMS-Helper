@@ -31,6 +31,7 @@ framework:
         buses:
             messenger.bus.default:
                 middleware:
+                    - App\Messenger\ScheduledRunLockMiddleware
                     - validation
                     - doctrine_transaction
 
