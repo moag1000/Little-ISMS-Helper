@@ -97,7 +97,7 @@ final class SsoProviderController extends AbstractController
         }
 
         $providers = $this->isGranted('ROLE_SUPER_ADMIN')
-            ? $this->repo->findBy([], ['tenant' => 'ASC', 'name' => 'ASC'])
+            ? $this->repo->findBy([], ['tenant' => 'ASC', 'name' => 'ASC']) // @bounded-load: identity providers of the instance, a handful
             : $this->repo->findEnabledForTenant($this->tenantContext->getCurrentTenant());
 
         $pendingCount = count($this->approvalRepo->findPendingForTenant($this->tenantContext->getCurrentTenant()));
@@ -105,7 +105,7 @@ final class SsoProviderController extends AbstractController
         $enabledCount = count(array_filter($providers, static fn(IdentityProvider $p): bool => $p->isEnabled()));
 
         return $this->render('admin/sso/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: identity providers of the instance, a handful
                 $providers,
                 $request,
                 static fn(IdentityProvider $p): array => [$p->getName(), $p->getSlug(), $p->getType()],

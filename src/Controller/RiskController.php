@@ -524,7 +524,7 @@ class RiskController extends AbstractController
 
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
-        $risks = $this->riskRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+        $risks = $this->riskRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
 
         return $this->checkBulkDependencies($risks, 'getTitle', [
             fn (Risk $risk): ?array => count($this->riskTreatmentPlanRepository->findByRisk($risk)) > 0

@@ -373,7 +373,7 @@ class ComplianceMappingAdminController extends AbstractController
             }
 
             // Get all frameworks
-            $frameworks = $this->complianceFrameworkRepository->findAll();
+            $frameworks = $this->complianceFrameworkRepository->findAll(); // @bounded-load: global framework catalogue
             if (count($frameworks) < 2) {
                 return new JsonResponse([
                     'success' => false,

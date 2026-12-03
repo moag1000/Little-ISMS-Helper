@@ -234,7 +234,7 @@ class BusinessContinuityPlanController extends AbstractController
         }
 
         $tenant = $this->security->getUser()?->getTenant();
-        $plans = $this->businessContinuityPlanRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+        $plans = $this->businessContinuityPlanRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
 
         $em = $this->entityManager;
         return $this->checkBulkDependencies($plans, 'getName', [

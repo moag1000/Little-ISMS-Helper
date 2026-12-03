@@ -72,13 +72,13 @@ class NotificationChannelController extends AbstractController
 
         $tenant = $user->getTenant();
 
-        $channels = $this->channelRepository->findBy(
+        $channels = $this->channelRepository->findBy( // @bounded-load: per-organisation configuration list, a handful of rows
             ['tenant' => $tenant],
             ['name' => 'ASC']
         );
 
         return $this->render('admin/notification/channel/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $channels,
                 $request,
                 static fn(NotificationChannel $c): array => [$c->getName(), $c->getType()],

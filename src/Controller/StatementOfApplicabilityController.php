@@ -173,7 +173,7 @@ class StatementOfApplicabilityController extends AbstractController
 
         return $this->render('soa/index.html.twig', [
             'controls' => $controls,
-            'page' => ListPage::fromRequest($controls, $request),
+            'page' => ListPage::fromRequest($controls, $request), // @bounded-load: the controls of the SoA: Annex A (93) plus own controls
             'stats' => $stats,
             'categoryStats' => $categoryStats,
             'inheritanceInfo' => $inheritanceInfo,

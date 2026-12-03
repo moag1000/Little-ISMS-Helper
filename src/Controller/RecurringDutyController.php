@@ -57,7 +57,7 @@ final class RecurringDutyController extends AbstractController
         }
 
         return $this->render('recurring_duty/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: duties come from the code-defined RecurringDutyCatalog
                 $duties,
                 $request,
                 fn (RecurringDuty $d): array => [

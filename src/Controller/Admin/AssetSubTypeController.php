@@ -65,7 +65,7 @@ final class AssetSubTypeController extends AbstractController
         $counts = $this->repository->countByTopType($tenant);
 
         return $this->render('admin/asset_sub_type/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $subTypes,
                 $request,
                 static fn(AssetSubType $st): array => [$st->getName(), $st->getDescription(), $st->getTopType()],

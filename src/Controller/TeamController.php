@@ -44,7 +44,7 @@ class TeamController extends AbstractController
         $teams = $tenant ? $this->teamRepository->findByTenant($tenant) : [];
 
         return $this->render('planning/team/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $teams,
                 $request,
                 static fn(Team $e): array => [$e->getName(), $e->getType()],

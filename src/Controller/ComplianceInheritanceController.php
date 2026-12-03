@@ -148,7 +148,7 @@ final class ComplianceInheritanceController extends AbstractController
             return $this->redirectToRoute('app_compliance_inheritance_queue', ['frameworkCode' => $frameworkCode]);
         }
 
-        $logs = $this->logRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+        $logs = $this->logRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
         /** @var User $user */
         $user = $this->getUser();
 
