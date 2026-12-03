@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <div class="row g-3">
+    <div class="row g-3" data-tour="mris-score-card">
         {% for kpi in kpis %}
             <div class="col-md-6 col-lg-3">
                 {% embed '_components/_card.html.twig' with { 'class': 'h-100' } %}
@@ -55,7 +55,7 @@
         {% endfor %}
     </div>
 
-    <section class="mt-4" aria-labelledby="mris-wizards-title">
+    <section class="mt-4" aria-labelledby="mris-wizards-title" data-tour="mris-wizards">
         <h2 id="mris-wizards-title" class="h6 text-muted mb-2">{{ 'mris.page.wizards_title'|trans({}, 'mris') }}</h2>
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ path('app_mris_wizard_pure_friction') }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
@@ -70,11 +70,13 @@
         </div>
     </section>
 
+    <div data-tour="mris-disclaimer">
     {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'info', class: 'mt-4 small' } } %}
         {% block alert_body %}
         <strong>{{ 'mris.page.note_label'|trans({}, 'mris') }}</strong>
         {{ 'mris.kpi_help.manual_note_pending'|trans({}, 'mris') }}
         {% endblock %}
     {% endembed %}
+    </div>
 </div>
 {% endblock %}

@@ -166,7 +166,7 @@
 
 {# ── L1 Category Links ── #}
 {# WAI-ARIA: role=menubar on nav + role=menuitem on each trigger per Authoring Practices §3.15 #}
-<nav class="sb-list" id="main-navigation" role="menubar" aria-label="{{ 'nav.main_navigation'|trans({}, 'nav') }}" aria-orientation="vertical">
+<nav class="sb-list" id="main-navigation" data-tour="mega-menu" role="menubar" aria-label="{{ 'nav.main_navigation'|trans({}, 'nav') }}" aria-orientation="vertical">
 
     {# Mein Cockpit — Persona-Dashboard-Eingang #}
     {% if is_granted('PERSONA_CISO') or is_granted('PERSONA_RISK') or is_granted('PERSONA_DPO') or is_granted('PERSONA_COMPLIANCE') or is_granted('PERSONA_ISB') or is_granted('PERSONA_BCM') or is_granted('PERSONA_BOARD') or is_granted('ROLE_AUDITOR') %}
