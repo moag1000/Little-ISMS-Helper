@@ -337,6 +337,7 @@ html[data-theme="dark"] .fa-card--premium {
 html[data-theme="dark"] .fa-cyber-btn--danger:not(:hover) {
     color: color-mix(in oklab, var(--danger-strong) 55%, var(--fg));
 }
+
 @media (prefers-color-scheme: dark) {
     html[data-theme="system"] .fa-cyber-btn--danger:not(:hover) {
         color: color-mix(in oklab, var(--danger-strong) 55%, var(--fg));
