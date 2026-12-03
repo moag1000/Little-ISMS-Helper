@@ -149,7 +149,7 @@
                canonical per-plan team lives in responseTeamMembers (JsonStructured),
                cross-plan reusable teams live in crisisTeams (M2M). Legacy value
                rendered read-only inside an info-alert only when populated. #}
-            {% if bc_plan.bcTeam %}
+            {% if bc_plan.bcTeam and is_granted('PERSONAL_FIELDS_VIEW', bc_plan) %}
             <div class="detail-section">
                 {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'info', icon: 'status-info' } } %}
                     {% block alert_body %}

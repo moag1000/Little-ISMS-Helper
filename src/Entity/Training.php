@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
 use App\Entity\Person;
@@ -41,6 +42,8 @@ use App\Attribute\ApiReadOnlyEvidence;
 #[ORM\Index(name: 'idx_training_status', columns: ['status'])]
 #[ORM\Index(name: 'idx_training_scheduled_date', columns: ['scheduled_date'])]
 #[RequiresModule('training')]
+// S39: participant lists and free-text feedback name people (GDPR Art. 5 (1) c, 25).
+#[PersonalDataResource(fields: ['participants', 'feedback'])]
 #[ApiResource(
     operations: [
         new Get(

@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Entity\Document;
 use App\Entity\Risk;
 use App\Entity\User;
+use App\Security\Voter\WorkflowInstanceVoter;
 use App\Entity\WorkflowInstance;
 use App\Enum\WorkflowInstanceStatus;
 use App\Lifecycle\EntityTypeRegistry;
@@ -139,11 +140,21 @@ final class ActivityFeed
         $activeWorkflows = $tenant
             ? $this->workflowRepo->findActiveForTenant($tenant)
             : [];
-        foreach (array_slice($activeWorkflows, 0, 25) as $instance) {
+        $listed = 0;
+        foreach ($activeWorkflows as $instance) {
             /** @var WorkflowInstance $instance */
+            if ($listed >= 25) {
+                break;
+            }
             if (!$this->moduleActiveFor((string) $instance->getEntityType())) {
                 continue;
             }
+            // S39: a run is listed only for who may open it (the link goes to that page) — approvals of a data
+            // breach or data subject request name people; same voter as the page, fail closed without a checker.
+            if ($this->authorization?->isGranted(WorkflowInstanceVoter::VIEW, $instance) !== true) {
+                continue;
+            }
+            ++$listed;
             if ($scope === 'compliance') {
                 $wfEntityType = $instance->getEntityType() ?? '';
                 if (!$this->isComplianceWorkflow($wfEntityType)) {
