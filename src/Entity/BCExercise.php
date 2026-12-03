@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
-use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
 use ApiPlatform\Metadata\ApiResource;
@@ -39,9 +38,7 @@ use App\Attribute\ManagerOrResponsibleField;
  * Documents BC plan testing, exercises, and drills
  */
 #[RequiresModule('bcm')]
-// S39: legacy free-text lists of participants and observers name people (GDPR Art. 5 (1) c, 25).
-#[PersonalDataResource(fields: ['participants', 'observers'])]
-#[ApiResource(
+#[\App\Attribute\PersonalDataResource(fields: ['participants', 'observers']), ApiResource(
     operations: [
         new Get(security: "is_granted('API_VIEW', object)"),
         new GetCollection(security: "is_granted('ROLE_USER')"),

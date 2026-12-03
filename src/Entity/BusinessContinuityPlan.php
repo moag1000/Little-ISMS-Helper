@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
-use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
 use DateTime;
@@ -34,10 +33,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * responseTeamMembers canonical, crisisTeams reusable, bcTeam deprecated.
  */
 #[RequiresModule('bcm')]
-// S39: names with phone/e-mail in the response team, the notification list and the legacy roster are contact data
-// (GDPR Art. 5 (1) c, 25; ISO 22301 8.5.3): manager, responsible and the DPO read them, a plain account sees the plan only.
-#[PersonalDataResource(fields: ['stakeholderContacts', 'responseTeamMembers', 'bcTeam'])]
-#[ApiResource(
+#[\App\Attribute\PersonalDataResource(fields: ['stakeholderContacts', 'responseTeamMembers', 'bcTeam']), ApiResource(
     operations: [
         new Get(security: "is_granted('API_VIEW', object)"),
         new GetCollection(security: "is_granted('ROLE_USER')"),
