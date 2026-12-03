@@ -73,6 +73,15 @@ final class PublicUrlGenerator implements UrlGeneratorInterface
     }
 
     /**
+     * True when DEFAULT_URI is a real public address over https — what an OIDC/SAML provider
+     * accepts as a redirect target in production (#1210).
+     */
+    public function isPublicHttps(): bool
+    {
+        return ($this->parsedDefaultUri()['scheme'] ?? null) === 'https';
+    }
+
+    /**
      * Problems an operator has to fix in `.env.local`, as translation keys of the
      * `monitoring` domain. Empty when links and Host checks are safe.
      *
