@@ -48,7 +48,6 @@ frameworks:
 risk_categories:
   - name: 'OT/ICS-Cyberangriff'
     description: 'SCADA-Manipulation, Schaltbefehl-Spoofing, Stuxnet-artige Angriffe'
-    typical_assets: ['scada-system', 'rtu', 'plc', 'engineering-workstation']
   - name: 'Anlagen-Ausfall (Hardware)'
     description: 'Trafo-Ausfall, Kabelschaden, Generator-Defekt'
   - name: 'Versorgungs-Engpass'
@@ -87,5 +86,3 @@ initial_documents:
     type: procedure
   - title: 'BCM-Plan: Versorgungswiederherstellung'
     type: bc_plan
-
-target_alva_journey: getting_started

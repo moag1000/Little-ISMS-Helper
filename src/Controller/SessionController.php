@@ -55,7 +55,7 @@ class SessionController extends AbstractController
         $statistics['max_concurrent'] = $sessionManager->getMaxConcurrentSessions();
 
         return $this->render('session/index.html.twig', [
-            'page' => ListPage::fromRequest($activeSessions, $request),
+            'page' => ListPage::fromRequest($activeSessions, $request), // @bounded-load: the signed-in person's own sessions
             'statistics' => $statistics,
             'search_email' => $userEmail,
         ]);

@@ -196,8 +196,8 @@ Pflichtprogramm je PR (CLAUDE.md): 0 Doku/Texte, 1 Oberfläche ohne Schreibpfad,
 Rechte, Mandant, Migration. Ein reiner Doku-PR (`docs/**`, `*.md`) läuft in CI nur mit Stufe 0 und ohne PHPUnit/vitest.
 Ein neues Gate ist ein Eintrag in `gates.yaml`, kein Schritt in `ci.yml`; `scripts/quality/tests/test_gate_manifest.py`
 (GateManifestTest) schlägt fehl bei einem Skript ohne Eintrag, einer Baseline ohne Besitzer, einer Baseline, die wächst
-(`baseline_max`), und bei einem Gate-Skript direkt in `ci.yml`. Baselines ohne Pflege tragen `deadline:` (Ende Welle 13:
-bereinigen oder Gate streichen).
+(`baseline_max`), und bei einem Gate-Skript direkt in `ci.yml`. Baselines ohne Pflege tragen `deadline:` (bereinigen oder Gate streichen);
+zurzeit hat keine eine, die Gates 36, 40, 46, 47 und 60 stehen auf Baseline 0.
 Die sicherheitsrelevanten Kernregeln (11, 65, 72, 91, 92-PHP, 93-Code, 94, 97, 104–107) sind PHPStan-Regeln und laufen im
 Schritt „Run PHPStan“ (siehe „PHPStan-Gate-Regeln“ unten); die PHPUnit-Vertragstests und Router-Sweeps im Schritt PHPUnit.
 **Gestrichen in G1b** (Fehlerklasse strukturell erledigt, je ein Satz): 12 Flash-Domain (`|fa_flash` löst die Domain beim
@@ -208,7 +208,7 @@ Flush für jeden Pfad, Baseline 398), 64 JSON-Actions fangen `\Throwable`
 (`EventSubscriber\JsonErrorSubscriber` antwortet einem JSON-Aufrufer auch bei `\Error` mit JSON). **Zusammengelegt**:
 5, 16, 35 laufen mit 62 als ein Eintrag `aurora_legacy` (Altmarkup durch Komponente ersetzen; die Skripte bleiben, die Nummern
 5/16/35 entfallen). Gate 19 bleibt (Symfony 7.4 kennt `Routing\Annotation\Route` noch als veralteten Alias, 8.0 nicht mehr).
-Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 bleibt mit Frist: die 88 ungelesenen Schlüssel sind teils beschreibende Doku-Felder, ein blindes Löschen wäre Datenverlust. Ohne Nummer laufen zusätzlich `check_twig_macro_scope.py`,
+Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 steht auf Baseline 0: beschreibende Blöcke (Herkunft, Lebenszyklus, Zähler) und vier Referenzschlüssel sind im Skript mit Grund benannt, tote Nutzlast (`typical_assets`, `target_alva_journey`, `maturityLevels`) ist gelöscht. Ohne Nummer laufen zusätzlich `check_twig_macro_scope.py`,
 `check-dql-mismatches.php` und `check_twig_entity_properties.py`. Nicht in CI (Handwerkzeuge):
 `check_translations.py`, `verify_translations_v2.py`, `check_missing_translations.sh`, `check_aurora_icons_only.py`,
 `check_aurora_v4.sh`, `audit_eu_mappings.py` (im Test als `HELPERS` mit Grund geführt).
@@ -250,16 +250,16 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 | 32 | `check_version_column_explicit.py` | #[ORM\Version] columns require explicit type + name | 2 | 0 |
 | 33 | `check_no_prepare_execute_migrations.py` | No PREPARE/EXECUTE dynamic SQL in migrations | 2 | 0 |
 | 34 | `check_raw_json_textarea.py` | No raw TextareaType for JSON+array entity columns | 1 | 0 |
-| 36 | `check_route_trailing_slash.py` | #[Route] paths must not have trailing slash | 2 | 38 (Frist: end of wave 13) |
+| 36 | `check_route_trailing_slash.py` | #[Route] paths must not have trailing slash | 2 | 0 |
 | 37 | `check_dql_non_portable.py` | No non-portable DQL date functions | 2 | 0 |
-| 40 | `check_auto_form_field_whitelist.py` | _auto_form include requires explicit field whitelist | 1 | 64 (Frist: end of wave 13) |
+| 40 | `check_auto_form_field_whitelist.py` | _auto_form include requires explicit field whitelist | 1 | 0 |
 | 41 | `check_admin_role_scope.py` | Admin controllers declare consistent role-scope guard | 3 | 0 |
 | 42 | `check_status_enum_yaml_parity.py` | Status-Enum cases match Symfony Workflow YAML places | 2 | 0 |
 | 43 | `check_backup_entity_coverage.py` | Backup entity coverage (every src/Entity/*.php is backed up or has documented exclusion) | 2 | — |
 | 44 | `check_translation_issues_baseline.sh` | Translation issues (hardcoded text / missing domains in Twig) — baseline-gated | 0 | 1 |
 | 45 | `check_form_template_fields.py` | FormType <-> Template field-reference drift | 1 | 1 |
-| 46 | `check_setter_nullability.py` | Entity setter param nullability matches property | 2 | 24 (Frist: end of wave 13) |
-| 47 | `check_notblank_on_not_null.py` | NotBlank/NotNull Assert on NOT NULL scalar columns | 2 | 47 (Frist: end of wave 13) |
+| 46 | `check_setter_nullability.py` | Entity setter param nullability matches property | 2 | 0 |
+| 47 | `check_notblank_on_not_null.py` | NotBlank/NotNull Assert on NOT NULL scalar columns | 2 | 0 |
 | 48 | `check_entity_reserved_words.py` | No SQL reserved-keyword column names in entities | 2 | 0 |
 | 50 | `check_disabled_mapped_pair.py` | disabled FormField without mapped=>false | 1 | 6 |
 | 52 | `check_twig_unsupported_tags.py` | unsupported Twig 3.x tags (continue / break) | 1 | 0 |
@@ -270,7 +270,7 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 | 57 | `check_no_direct_job_messenger.py` | controllers must not dispatch ExecuteJobMessage directly | 2 | — |
 | 58 | `check_compliance_catalog.py` | compliance-catalog wiring consistency | 2 | 0 |
 | 59 | `check_form_sections.py` | FormType SectionPolicy | 1 | 0 |
-| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads | 2 | 85 (Frist: end of wave 13) |
+| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads | 2 | 0 |
 | 61 | `check_design_tokens_sync.py` | CSS tokens in sync with design-system artifact | 1 | 0 |
 | 62 | `check_aurora_anti_patterns.py` | Aurora legacy markup: ratchet (62), bi-* icons (16), size utilities (35), anti-patterns on cards (5) | 1 | 2 |
 | 63 | `check_yaml_duplicates.py` | no duplicate keys in translation YAML | 0 | — |
@@ -298,7 +298,7 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 | 90 | `check_job_id_access.py` | every route that reads an async job by id checks its owner | 3 | — |
 | 92 | `check_raw_output.py` | Twig output escaped unless reviewed (\|raw allowlist, \|fa_json, component slots) | 3 | — |
 | 93 | `check_sso_claim_policy.py` | SSO e-mail linking stays off by default (services.yaml, .env) | 3 | — |
-| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 112 |
+| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 80 |
 | 102 | `check_pdf_i18n.py` | evidence PDFs in one language (\|trans, <html lang> from app.locale, no raw enums) | 3 | 0 |
 | 103 | `check_a11y_static.py` | accessibility — markup rules and WCAG AA contrast of the design tokens | 1 | — |
 | — | `a11y_contrast_audit.py` | FairyAurora A11y contrast audit (critical token pairs) | 1 | — |
@@ -878,6 +878,9 @@ Tabelle laden und in PHP filtern oder blättern, halten je Aufruf einen PHP-Work
 neue Datei oder höhere Zahl rot, `--strict-shrink` verlangt das Senken eines Eintrags, `--ratchet-ref` lässt
 die Baseline gegenüber dem PR-Ziel nicht wachsen. Ein von Natur aus kleiner Katalog trägt
 `// @bounded-load: <Grund>`. Senken: `--write-baseline scripts/quality/baselines/unbounded_loads.txt`.
+Stand 2026-12: 80 Dateien. Als von Natur aus begrenzt markiert sind Konfigurationslisten, globale Kataloge, eigene Sitzungen/Tokens
+und Sammelaktionen mit höchstens 500 Ids; was bleibt, sind echte Mandanten-Listen und Berichte (Risiken, Vorfälle, Dora, ManagementReportService),
+die je Liste auf `ListQuery` umgestellt werden müssen.
 Selbsttest `scripts/quality/tests/test_check_unbounded_loads.py`; das Verhalten pinnt
 `tests/Performance/ObligationInboxQueryBudgetTest` (Mein Tag gleich viele Abfragen bei 5 und 2 000 Assets).
 

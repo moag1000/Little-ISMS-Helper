@@ -46,6 +46,15 @@ Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation be
 bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
 behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
 
+**Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
+logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
+Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen
+Snapshot); bereits vorhandene alte Abzüge werden beim ersten Lauf abgesichert beziehungsweise entfernt. Wer einen
+Abzug länger aufheben will, kopiert ihn vorher weg. Ohne Scheduler räumt der nächste Update-Lauf auf.
+
+**Feststellungsnummer wird Pflicht.** Eine Audit-Feststellung braucht eine Nummer (bisher als „optional“ beschriftet, ein leeres Feld
+endete beim Speichern in einem Fehler). Beim Klonen bleibt das Feld leer, die Nummer wird neu eingetragen. Kein Klick nötig.
+
 **claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
 `Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
 Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).
@@ -334,6 +343,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   bekommen 403 bzw. eine leere Liste. Freigabeketten (`/workflow`, `/workflow/active`, Kettendetail) sehen
   Initiator, Entscheider, wer den aktuellen Schritt freigeben darf, Verantwortliche des Datensatzes und Manager;
   „Abbrechen“ erscheint nur für Admins. Keine Migration.
+- **Kontaktdaten in Notfallplänen, Schulungen und Übungen (S39):** Ein einfaches Benutzerkonto sieht am Notfallplan
+  (Reaktionsteam mit Kontakt, Benachrichtigungsliste, Alt-Teamliste), an der Schulung (Teilnehmerliste, Rückmeldungen)
+  und an der Notfallübung (Alt-Listen Teilnehmer/Beobachter) diese Felder nicht mehr — in Seite, Formular, REST und
+  Assistent (MCP) gleich. Sehen dürfen Manager (DSB inklusive) und die für den Datensatz Verantwortlichen; der Plan
+  selbst bleibt lesbar. Wer Kontaktlisten bisher als einfaches Konto pflegte, braucht dafür `ROLE_MANAGER` oder die
+  Verantwortung am Plan. Kommentare an Betroffenenanfragen und Datenpannen setzen jetzt dasselbe Leserecht voraus wie die
+  Seite, und der Aktivitätsfeed listet Freigabeläufe nur noch für Konten, die den Lauf öffnen dürfen (Initiator,
+  Freigebende, Verantwortliche, Manager) — Datenpannen-Freigaben erscheinen einfachen Konten nicht mehr. Keine Migration.
 - **Personendaten: ROLE_USER sieht weniger (S37a):** Bei Personen, Lieferanten und Interessierten Parteien sieht ein
   einfaches Benutzerkonto nur noch den Namen, nicht E-Mail, Telefon, Badge, Zutrittsgültigkeit, Notizen und
   verknüpftes Konto — in Seite, Liste, Suche, Formular, REST und Assistent (MCP) gleich. Sehen dürfen Manager (die

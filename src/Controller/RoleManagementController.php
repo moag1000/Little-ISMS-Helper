@@ -38,7 +38,7 @@ class RoleManagementController extends AbstractController
         }
 
         return $this->render('role_management/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: global role catalogue
                 $roles,
                 $request,
                 static fn(Role $r): array => [$r->getName(), $r->getDescription()],
@@ -101,7 +101,7 @@ class RoleManagementController extends AbstractController
 
         // Get all permissions grouped by category for the comparison matrix
         $allPermissions = $permissionRepository->findAllGroupedByCategory();
-        $allRoles = $roleRepository->findAll();
+        $allRoles = $roleRepository->findAll(); // @bounded-load: global role catalogue
 
         // Build comparison matrix
         $comparisonMatrix = [];

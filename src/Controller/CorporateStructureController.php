@@ -433,7 +433,7 @@ class CorporateStructureController extends AbstractController
 
         $rules = $this->withoutTenantFilter(
             fn(): array => $this->corporateGovernanceRepository
-                ->findBy(['tenant' => $tenant], ['scope' => 'ASC', 'scopeId' => 'ASC']),
+                ->findBy(['tenant' => $tenant], ['scope' => 'ASC', 'scopeId' => 'ASC']), // @bounded-load: governance rules of one organisation, a handful
         );
 
         $result = array_map(fn(CorporateGovernance $rule): array => [

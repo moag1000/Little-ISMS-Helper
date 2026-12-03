@@ -337,7 +337,7 @@ class IncidentController extends AbstractController
 
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
-        $incidents = $this->incidentRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+        $incidents = $this->incidentRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
 
         $em = $this->entityManager;
         return $this->checkBulkDependencies($incidents, 'getTitle', [

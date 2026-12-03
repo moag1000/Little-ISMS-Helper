@@ -34,7 +34,7 @@ class PermissionController extends AbstractController
         $permissions = array_merge(...array_values($groupedPermissions) ?: [[]]);
 
         return $this->render('permission/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: global permission catalogue
                 $permissions,
                 $request,
                 static fn(Permission $p): array => [$p->getName(), $p->getDescription(), $p->getCategory()],

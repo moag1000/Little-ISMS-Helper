@@ -68,7 +68,7 @@ final class TagController extends AbstractController
         $globalCount = count(array_filter($tags, static fn(Tag $t): bool => $t->getTenant() === null));
 
         return $this->render('admin/tag/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: tag vocabulary of the organisation
                 $tags,
                 $request,
                 static fn(Tag $t): array => [$t->getName(), $t->getFrameworkCode(), $t->getDescription()],

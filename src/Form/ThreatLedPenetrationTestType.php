@@ -44,12 +44,10 @@ final class ThreatLedPenetrationTestType extends AbstractType implements Section
             ->add('engagementNumber', TextType::class, [
                 'label' => 'dora.tlpt.field.engagement_number',
                 'attr' => ['maxlength' => 50],
-                'constraints' => [new Assert\NotBlank(), new Assert\Length(max: 50)],
             ])
             ->add('title', TextType::class, [
                 'label' => 'dora.tlpt.field.title',
                 'attr' => ['maxlength' => 255],
-                'constraints' => [new Assert\NotBlank(), new Assert\Length(max: 255)],
             ])
             ->add('scope', TextareaType::class, [
                 'label' => 'dora.tlpt.field.scope',

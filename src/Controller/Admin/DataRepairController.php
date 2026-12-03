@@ -193,7 +193,7 @@ class DataRepairController extends AbstractController
     #[Route('/admin/data-repair/orphans', name: 'admin_data_repair_orphans', methods: ['GET'])]
     public function orphans(): Response
     {
-        $tenants = $this->tenantRepository->findAll();
+        $tenants = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
 
         // Live data for the repair-action dropdowns — without this the
         // reassign forms can't render. Scoped to this sub-page only;

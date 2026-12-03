@@ -41,15 +41,6 @@ metadata:
     additional derivative-distribution grant. This file ships control numbers
     and structure only; requirement text arrives via the BYO-Import wizard.
 
-# Maturity levels per ISO/IEC 33020 (generic -- not ENX-specific content)
-maturityLevels:
-  0: { code: incomplete,   name: Incomplete   }
-  1: { code: performed,    name: Performed    }
-  2: { code: managed,      name: Managed      }
-  3: { code: established,  name: Established  }
-  4: { code: predictable,  name: Predictable  }
-  5: { code: optimising,   name: Optimising   }
-
 # Category structure (publicly documented TISAX scope areas)
 categories:
   - code: information_security

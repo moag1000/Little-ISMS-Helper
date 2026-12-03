@@ -663,7 +663,7 @@ class DeploymentWizardController extends AbstractController
                     'risks' => count($orphanedRisks),
                     'incidents' => count($orphanedIncidents),
                 ];
-                $restoreResult['tenants'] = $this->tenantRepository->findAll();
+                $restoreResult['tenants'] = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
                 $hasIssues = true;
             }
             if (count($risksWithoutAssets) > 0) {
@@ -1569,7 +1569,7 @@ class DeploymentWizardController extends AbstractController
         if ($backupRestoreResult !== null) {
             // Add tenant list for orphan repair UI
             if (isset($backupRestoreResult['orphaned_entities']) && $backupRestoreResult['orphaned_entities']['total'] > 0) {
-                $backupRestoreResult['tenants'] = $this->tenantRepository->findAll();
+                $backupRestoreResult['tenants'] = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
             }
             // Remove from session after reading (one-time display)
             $session->remove('backup_restore_result');

@@ -206,8 +206,7 @@ gates:
     name: "#[Route] paths must not have trailing slash"
     tier: 2
     baselines: [scripts/quality/baselines/route_trailing_slash.txt]
-    baseline_max: 38
-    deadline: end of wave 13
+    baseline_max: 0
     run: "python3 scripts/quality/check_route_trailing_slash.py --baseline scripts/quality/baselines/route_trailing_slash.txt --quiet"
   - id: dql_non_portable
     gate: "37"
@@ -221,8 +220,7 @@ gates:
     name: "_auto_form include requires explicit field whitelist"
     tier: 1
     baselines: [scripts/quality/baselines/auto_form_field_whitelist.txt]
-    baseline_max: 64
-    deadline: end of wave 13
+    baseline_max: 0
     run: "python3 scripts/quality/check_auto_form_field_whitelist.py --baseline scripts/quality/baselines/auto_form_field_whitelist.txt --quiet"
   - id: admin_role_scope
     gate: "41"
@@ -262,16 +260,14 @@ gates:
     name: "Entity setter param nullability matches property"
     tier: 2
     baselines: [scripts/quality/baselines/setter_nullability.txt]
-    baseline_max: 24
-    deadline: end of wave 13
+    baseline_max: 0
     run: "python3 scripts/quality/check_setter_nullability.py --baseline scripts/quality/baselines/setter_nullability.txt --quiet"
   - id: notblank_on_not_null
     gate: "47"
     name: "NotBlank/NotNull Assert on NOT NULL scalar columns"
     tier: 2
     baselines: [scripts/quality/baselines/notblank_on_not_null.txt]
-    baseline_max: 47
-    deadline: end of wave 13
+    baseline_max: 0
     run: "python3 scripts/quality/check_notblank_on_not_null.py --baseline scripts/quality/baselines/notblank_on_not_null.txt --quiet"
   - id: entity_reserved_words
     gate: "48"
@@ -338,8 +334,7 @@ gates:
     name: "fixture keys no loader reads"
     tier: 2
     baselines: [scripts/quality/baselines/fixture_unread_keys.txt]
-    baseline_max: 85
-    deadline: end of wave 13
+    baseline_max: 0
     run: "python3 scripts/quality/check_fixture_unread_keys.py --baseline scripts/quality/baselines/fixture_unread_keys.txt"
   - id: design_tokens_sync
     gate: "61"
@@ -510,7 +505,7 @@ gates:
     name: "no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP)"
     tier: 2
     baselines: [scripts/quality/baselines/unbounded_loads.txt]
-    baseline_max: 112
+    baseline_max: 80
     run: |
       set -euo pipefail
       git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"

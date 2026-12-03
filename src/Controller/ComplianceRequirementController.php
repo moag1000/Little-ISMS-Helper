@@ -156,7 +156,7 @@ class ComplianceRequirementController extends AbstractController
         return $this->render('compliance/requirement/index.html.twig', [
             'page' => $page,
             'fulfillments' => $fulfillments,
-            'frameworks' => $this->complianceFrameworkRepository->findAll(),
+            'frameworks' => $this->complianceFrameworkRepository->findAll(), // @bounded-load: global framework catalogue
             'selected_framework' => $frameworkId,
         ]);
     }

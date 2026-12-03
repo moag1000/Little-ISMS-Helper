@@ -52,8 +52,12 @@ final class CommentTargetAccessTest extends TestCase
             $short = (new \ReflectionClass($class))->getShortName();
             $voter = $root . '/src/Security/Voter/' . $short . 'Voter.php';
             $hasView = is_file($voter) && str_contains((string) file_get_contents($voter), "VIEW = 'view'");
+            // S39: a record about a person as a whole (data subject request, breach) is opened — and commented on — only
+            // through the personal-data voter, like its page (S33).
+            $marker = (new \ReflectionClass($class))->getAttributes(\App\Attribute\PersonalDataResource::class)[0] ?? null;
+            $wholeRecord = $marker !== null && !$marker->newInstance()->isFieldLevel();
             self::assertSame(
-                $hasView ? 'view' : null,
+                $wholeRecord ? \App\Security\Voter\PersonalDataRecordVoter::VIEW : ($hasView ? 'view' : null),
                 CommentController::TARGET_ACCESS[$type]['attribute'],
                 sprintf('Comment rule for %s must ask %sVoter.', $type, $short),
             );

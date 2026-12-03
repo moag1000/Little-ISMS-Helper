@@ -33,7 +33,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * responseTeamMembers canonical, crisisTeams reusable, bcTeam deprecated.
  */
 #[RequiresModule('bcm')]
-#[ApiResource(
+#[\App\Attribute\PersonalDataResource(fields: ['stakeholderContacts', 'responseTeamMembers', 'bcTeam']), ApiResource(
     operations: [
         new Get(security: "is_granted('API_VIEW', object)"),
         new GetCollection(security: "is_granted('ROLE_USER')"),
