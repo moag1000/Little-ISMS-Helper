@@ -1,5 +1,7 @@
 # DORA RTS - Incident Reporting
 
+> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: Inhalt/Fristen der Meldungen: CDR (EU) 2025/301, Formulare: CIR (EU) 2025/302; Klassifizierung: CDR (EU) 2024/1772; 2024/1773 ist die Vertragspolitik für IKT-Drittdienste (Art. 28(10)). Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
+
 **Commission Delegated Regulation (EU) 2024/1773**
 
 ## Official Information
