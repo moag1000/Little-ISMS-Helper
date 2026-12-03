@@ -19,12 +19,10 @@ Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung er
   Nachweiszyklus für kritische Anlagen drei statt zwei Jahre (§ 39 BSIG); KRITIS-Meldepflicht geht in der Einrichtungs-Meldepflicht auf, MIP für
   KRITIS-Meldungen übergangsweise mindestens bis 31.07.2026, „voraussichtlich bis 31.12.2026“ (Stand heute unklar).
 - BSI-KritisV zuletzt geändert durch Art. 8 des Gesetzes vom 02.12.2025.
-- Meldefristen (24h/72h/1 Monat) und Nachweispflichten bwE/wE: BSI-Unterseite „NIS-2-Meldepflicht“ nicht gelesen → vor Aussagen dort nachsehen; im Tool
-  siehe `NIS2_REFERENCE.md` und `docs/`.
+- Meldefristen (BSI-Seite „NIS-2-Meldepflicht“, Stand 06/2026, gelesen): Frühwarnung innerhalb 24 Stunden nach Kenntnis, Folgemeldung 72 Stunden, Abschlussmeldung spätestens nach einem Monat; Einrichtungen, die ab 06.12.2025 betroffen sind, melden vor der Registrierung über ein MIP-Formular. Konkretes Registrierungsdatum und Nachweispflichten bwE/wE: nicht gelesen. Im Tool siehe `NIS2_REFERENCE.md`.
 
 ## 3. KRITIS-Dachgesetz / CER-Richtlinie
-- Auf BSI-Seiten und bundesregierung.de **nichts** gefunden; BMI-Seite war nicht abrufbar. Stand von Inkrafttreten, Registrierung und Resilienzpflichten
-  ist **nicht ermittelt**. Vor Aussagen prüfen: BMI, BBK, Bundesgesetzblatt, BSI „KRITIS aktuell“.
+- BSI „KRITIS aktuell“ (gelesen 2026-12-03, Seite Stand 11/2026): Eintrag vom 17.03.2026, das KRITIS-Dachgesetz (setzt die CER-Richtlinie um) „ist in Kraft getreten“. Registrierungs- und Resilienzpflichten sowie die genaue Verkündungsstelle: **nicht ermittelt**, BMI-Seite war nicht abrufbar. Vor Aussagen prüfen: BMI, BBK, Bundesgesetzblatt.
 - Grundstruktur (aus CER-Richtlinie 2022/2557, nicht aus deutschen Quellen belegt): CER regelt **physische** und organisatorische Resilienz
   kritischer Einrichtungen, NIS-2 die Cybersicherheit; Pflichten laufen parallel (Risikoanalyse, Resilienzmaßnahmen, Meldung von Störungen).
   Für Finanzunternehmen nach DORA entfallen laut CER Art. 8 die CER-Resilienzpflichten für Banken/Finanzmarktinfrastruktur im Wesentlichen — **zu prüfen**.

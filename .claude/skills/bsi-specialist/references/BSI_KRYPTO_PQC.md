@@ -4,6 +4,8 @@
 am 12.10.2026 erschien und mit der EU-Roadmap (Juni 2025) im Einklang steht. Den PDF-Inhalt habe ich nicht gelesen. Alle Fristen unten stammen aus
 einem Hosting-Blog (09/2026) und gelten als **unsicher**, bis TR-02102, Leitlinie und BSI-Pressemitteilung (02/2026) geprüft sind. Nichts erfinden.
 
+**Primärprüfung 2026-12-03:** Die BSI-Seite zur Leitlinie nennt nur Datum und Zweck; das PDF (646 KB) war über den Abruf nicht lesbar, TR-02102-1 (Version, Datum) nicht abrufbar. Die Fristen bleiben deshalb unbelegt.
+
 ## Fristen laut Sekundärquelle (prüfen)
 - EU-Fahrplan (NIS-Kooperationsgruppe, 06/2025): Start bis Ende 2026, hohes Risiko bis Ende 2030, Rest soweit möglich bis 2035.
 - BSI/TR-02102 (jährliche Aktualisierung, 02/2026): klassische Verfahren (RSA/ECC) ab Ende 2031 nicht mehr allein, bei höchstem Schutzbedarf ab Ende 2030;

@@ -404,5 +404,5 @@ Must include:
 
 **Level-2 acts carried in the application catalogue** (13 acts, 150 requirements — see
 `src/Service/Compliance/DoraRtsItsCatalogueLoader.php`): 2024/1502, 2024/1505, 2024/1772, 2024/1773,
-2024/1774, 2024/2955, 2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190.
+2024/1774, 2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190.
 - **December 14, 2022**: DORA adopted

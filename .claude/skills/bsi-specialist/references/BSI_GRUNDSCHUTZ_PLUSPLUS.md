@@ -4,6 +4,8 @@
 Vor jeder verbindlichen Aussage den Meilensteinplan auf der Grundschutz++-Seite des BSI, die BSI-Meldung zu 300-1 und das Repository
 `BSI-Bund/Stand-der-Technik-Bibliothek` öffnen. Das Repo (`docs/BSI.md` § 14) hat Katalog und Generator aus einem festen Commit der Bibliothek.
 
+**Primärprüfung 2026-12-03:** Die BSI-Grundschutz++-Seite und der Meilensteinplan waren nicht abrufbar (Seitenpfad nicht auffindbar); die Termine unten sind unbestätigt.
+
 ## Termine (mehrere Quellen übereinstimmend, sonst „unsicher“)
 - 29./30.09.2025 Anwenderkatalog als OSCAL in der Stand-der-Technik-Bibliothek (GitHub, CC BY-SA 4.0).
 - 01.04.–31.08.2026 Pilotierung der Methodik.

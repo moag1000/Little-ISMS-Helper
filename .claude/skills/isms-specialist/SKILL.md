@@ -502,16 +502,16 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 
 | Thema | Rechtsakt |
 |---|---|
-| ICT-Risikomanagement-RTS (Art. 15/16, inkl. Kryptografie Art. 7) | CDR (EU) 2024/1774 |
-| Klassifizierung schwerer IKT-Vorfälle (Art. 18(3)) | CDR (EU) 2024/1772 |
+| ICT-Risikomanagement-RTS (Art. 15, 16(3); Verschlüsselung Art. 6, Schlüsselmanagement Art. 7, Daten-/Systemsicherheit Art. 11) | CDR (EU) 2024/1774 |
+| Klassifizierung schwerer IKT-Vorfälle und Schwellen (Art. 18(4)) | CDR (EU) 2024/1772 |
 | Vertragspolitik IKT-Drittdienste kritischer Funktionen (Art. 28(2)/(10)) | CDR (EU) 2024/1773 |
-| Meldeinhalt und Fristen (Art. 20) / Formulare | CDR (EU) 2025/301 / CIR (EU) 2025/302 |
+| Meldeinhalt, Fristen und freiwillige Meldung bedeutender Cyberbedrohungen (Art. 20, 19(2); 2025/301 Art. 1–6) / Formulare | CDR (EU) 2025/301 / CIR (EU) 2025/302 |
 | Unterauftragsvergabe (Art. 30(5)) | CDR (EU) 2025/532 |
 | TLPT (Art. 26(11)) | CDR (EU) 2025/1190 |
 | Aufsicht: Kriterien/Gebühren, Bedingungen, JET | 2024/1502, 2024/1505, 2025/295, 2025/420 |
 | Informationsregister (Art. 28(3)) | CIR (EU) 2024/2956 |
 
-Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
+Gegen EUR-Lex (Titel, Rechtsgrundlage, Daten) gelesen am 2026-12-03: alle Zeilen der Tabelle außer Artikelangaben zu 2025/532, 2025/1190 und 2024/1502 (nur Kopf gelesen). „2024/2955“ als Meldeformular-ITS ist unbelegt (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
 tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
 
 **Im Tool schon abgedeckt (vor einer „Lücke“ prüfen):** DORA-Katalog Level 1 + Level 2, Mappings DORA↔ISO 27001/NIS-2/BAIT, RoI-Export
