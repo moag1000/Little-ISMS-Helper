@@ -9,6 +9,9 @@ use App\Entity\Tenant;
 use App\Enum\DataBreachStatus;
 use App\Repository\DataBreachRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -22,7 +25,7 @@ use DateTimeInterface;
  * Terminal statuses: AuthorityNotified, SubjectsNotified, Closed
  *   (Draft, UnderAssessment still require immediate action)
  */
-final class DataBreachAdapter implements SourceAdapter
+final class DataBreachAdapter implements SourceAdapter, PreloadsPeople, ProbesExistence
 {
     public function __construct(
         private readonly DataBreachRepository $repository,
@@ -90,9 +93,20 @@ final class DataBreachAdapter implements SourceAdapter
         return $this->findConvertible($tenant);
     }
 
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(DataBreach::class);
+    }
+
     public function supports(object $item): bool
     {
         return $item instanceof DataBreach;
+    }
+
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['assessorDeputyPersons', 'dataProtectionOfficerDeputyPersons'];
     }
 
     public function responsibleOf(object $item): Responsibility

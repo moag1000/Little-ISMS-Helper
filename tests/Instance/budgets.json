@@ -1,10 +1,10 @@
 {
-    "_comment": "Ratchet like gate 25: values may only go down, known axe pairs only be removed. Measured 2026-12-03 on a small instance (scale 0.05, admin); the load package (W12) lowers 'my-day' to 60, the nightly run on the full-size instance shows the real numbers.",
+    "_comment": "Ratchet like gate 25: values may only go down, known axe pairs only be removed. Measured 2026-12-03 on a small instance (scale 0.05, every organisation fully seeded). W12 (My Day, Alva tier 1 only, bundled people/decision/framework queries, probe): my-day 166-326 -> 104-113 (admin the highest), ceiling 120; compliance 519, dashboard 1114 measured (the dashboard needs its own rebuild, see UPGRADE/PR W12); the nightly run on the full-size instance shows the real numbers.",
     "statementsPerPage": {
         "default": 250,
-        "my-day": 400,
-        "dashboard": 1300,
-        "compliance": 600
+        "my-day": 120,
+        "dashboard": 1150,
+        "compliance": 540
     },
     "axeKnown": [
         "my-day:color-contrast",

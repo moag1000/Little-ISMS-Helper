@@ -91,6 +91,7 @@ final class StandingApprovalSource implements DeadlineSource
     public function missing(Tenant $tenant): array
     {
         $this->approvals = [];
+        $this->primeApprovals($tenant);
 
         return $this->missingOf($tenant, $this->pendingTypes($tenant));
     }
@@ -111,6 +112,7 @@ final class StandingApprovalSource implements DeadlineSource
     public function findOpen(Tenant $tenant): iterable
     {
         $this->approvals = []; // one look-up per type and call, never across calls
+        $this->primeApprovals($tenant);
         $pending = $this->pendingTypes($tenant);
         $items = array_map(static fn (ManagementDecisionType $t): StandingApproval => new StandingApproval($t), $this->missingOf($tenant, $pending));
         $standing = $this->standingTypes($tenant);
@@ -177,6 +179,18 @@ final class StandingApprovalSource implements DeadlineSource
     private function pendingTypes(Tenant $tenant): array
     {
         return array_map(static fn (ManagementDecision $d): ManagementDecisionType => $d->getType(), $this->repository->findPending($tenant));
+    }
+
+    /** The approvals of all standing types except the criteria one (own rule) in one query. */
+    private function primeApprovals(Tenant $tenant): void
+    {
+        $types = array_values(array_filter(
+            $this->standingTypes($tenant),
+            static fn (ManagementDecisionType $t): bool => $t !== ManagementDecisionType::RiskCriteria,
+        ));
+        foreach ($this->decisions->currentApprovals($tenant, $types) as $value => $approval) {
+            $this->approvals[$tenant->getId() . '|' . $value] = $approval;
+        }
     }
 
     private function approvalOf(Tenant $tenant, ManagementDecisionType $type): ?ManagementDecision

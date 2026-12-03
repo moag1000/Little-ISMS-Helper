@@ -33,6 +33,17 @@ Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventa
 für ISO, NIS-2 und DORA. Die Erfüllung von A.8.24 usw. kann dadurch neu abgeleitet werden (Nachtlauf). Der
 Kryptografie-Richtlinien-Text (Abschnitt 11) nennt Kryptoagilität; bereits veröffentlichte Richtlinien ändern sich nicht.
 
+**Last von „Mein Tag“ und Scheduler (W12).** Keine Migration, kein Klick. „Mein Tag“ braucht auf der Testinstanz
+statt 166–326 nun 104–113 Abfragen (kleine Organisation ≈ 45 statt ≈ 118), die Kennzahl
+„Frameworks im Vergleich“ (Dashboards, Berichte) eine statt rund 150 Abfragen. Geänderte Nachtzeiten (nur wenn eine eigene Cron-Zeile oder ein
+Monitoring daran hängt): `app:risk:schedule-reviews` 05:20 (vorher 05:30), `app:evidence:expire` 05:10 (vorher 05:00),
+`app:tisax:purge-old-ip-addresses` sonntags 02:15 (vorher 02:00). Der Scheduler startet eine Aufgabe nicht mehr, solange ihr
+voriger Lauf läuft (Sperrdateien in `var/lock/`, muss für den Web-/Worker-Benutzer beschreibbar sein wie der Rest von `var/`;
+ohne Sperrverzeichnis läuft alles wie bisher). Im Log erscheint dann „Scheduled task skipped: the previous run is still running“.
+Die Alva-Hinweise in „Mein Tag“ werden nur noch für Pflichthinweise (Stufe 1) ausgewertet; die Hinweisliste
+(`/alva-inbox`) zeigt weiter alle Stufen. `/asset/qr-labels` druckt höchstens 500 Etiketten je Blatt-Lauf und nur
+für die aktive Organisation.
+
 **Update-Schritte laufen jetzt von selbst.** Erkennt die Anwendung neuen Code (Version, neueste Migration
 oder Freigabeketten-YAML weichen vom letzten Lauf ab), führt sie aus: ausstehende Migrationen (vorher ein
 Snapshot, danach der nicht-destruktive Schema-Abgleich), „Workflow-Definitionen abgleichen“ und den

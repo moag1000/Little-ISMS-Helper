@@ -218,9 +218,13 @@ class AlvaHintService
      * Return ALL active global hints for the inbox page (no page filter,
      * no MAX_GLOBAL_HINTS cap). Used by AlvaHintInboxController.
      *
+     * $onlyTier limits the evaluation itself to the rules of that tier (a rule's tier is the
+     * one of its hints, `GlobalRuleTierContractTest`): My Day shows tier 1 only and must not run
+     * the ~35 queries of the other rules to throw their hints away (W12).
+     *
      * @return list<AlvaHint>
      */
-    public function getAllTenantGlobalHints(): array
+    public function getAllTenantGlobalHints(?int $onlyTier = null): array
     {
         $user = $this->security->getUser();
         if (!$user instanceof User) {
@@ -239,6 +243,9 @@ class AlvaHintService
         foreach ($this->globalRules as $rule) {
             $required = $rule->requiredModules();
             if ($required !== [] && array_diff($required, $activeModules) !== []) {
+                continue;
+            }
+            if ($onlyTier !== null && $rule->priorityTier() !== $onlyTier) {
                 continue;
             }
             $candidates[] = [$rule->priorityTier(), $rule];

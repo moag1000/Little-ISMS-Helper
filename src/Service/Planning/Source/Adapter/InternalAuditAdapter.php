@@ -9,6 +9,9 @@ use App\Entity\Tenant;
 use App\Enum\InternalAuditStatus;
 use App\Repository\InternalAuditRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -25,8 +28,12 @@ use DateTimeInterface;
  *    they still transition to 'reported'; 'rejected' transitions back to
  *    'reported' for rework.)
  */
-final class InternalAuditAdapter implements SourceAdapter
+final class InternalAuditAdapter implements SourceAdapter, PreloadsPeople, ProbesExistence
 {
+    use FindsOpenByStatus;
+
+    /** @var list<string> end states */
+    private const array COMPLETED = [InternalAuditStatus::Closed->value, InternalAuditStatus::Cancelled->value];
     public function __construct(
         private readonly InternalAuditRepository $repository,
     ) {}
@@ -50,7 +57,7 @@ final class InternalAuditAdapter implements SourceAdapter
     /** @return iterable<InternalAudit> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        return $this->findNotInStatus($this->repository, $tenant, self::COMPLETED);
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface
@@ -68,10 +75,7 @@ final class InternalAuditAdapter implements SourceAdapter
     public function isCompleted(object $item): bool
     {
         assert($item instanceof InternalAudit);
-        return in_array($item->getStatus(), [
-            InternalAuditStatus::Closed->value,
-            InternalAuditStatus::Cancelled->value,
-        ], true);
+        return in_array($item->getStatus(), self::COMPLETED, true);
     }
 
     public function ownsRecurrence(): bool
@@ -91,9 +95,20 @@ final class InternalAuditAdapter implements SourceAdapter
         return $this->findConvertible($tenant);
     }
 
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(InternalAudit::class);
+    }
+
     public function supports(object $item): bool
     {
         return $item instanceof InternalAudit;
+    }
+
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['auditTeamMembers'];
     }
 
     public function responsibleOf(object $item): Responsibility

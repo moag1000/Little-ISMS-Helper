@@ -8,6 +8,8 @@ use App\Entity\CorrectiveAction;
 use App\Entity\Tenant;
 use App\Repository\CorrectiveActionRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -21,8 +23,16 @@ use DateTimeInterface;
  *   (status=completed is intentionally NOT terminal — it still awaits
  *    the ISO 27001 Cl. 10.1 d effectiveness review step)
  */
-final class CorrectiveActionAdapter implements SourceAdapter
+final class CorrectiveActionAdapter implements SourceAdapter, ProbesExistence
 {
+    use FindsOpenByStatus;
+
+    /** @var list<string> end states */
+    private const array COMPLETED = [
+        CorrectiveAction::STATUS_VERIFIED,
+        CorrectiveAction::STATUS_VERIFIED_EFFECTIVE,
+        CorrectiveAction::STATUS_VERIFIED_INEFFECTIVE,
+    ];
     public function __construct(
         private readonly CorrectiveActionRepository $repository,
     ) {}
@@ -45,7 +55,7 @@ final class CorrectiveActionAdapter implements SourceAdapter
     /** @return iterable<CorrectiveAction> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        return $this->findNotInStatus($this->repository, $tenant, self::COMPLETED);
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface
@@ -63,11 +73,7 @@ final class CorrectiveActionAdapter implements SourceAdapter
     public function isCompleted(object $item): bool
     {
         assert($item instanceof CorrectiveAction);
-        return in_array($item->getStatus(), [
-            CorrectiveAction::STATUS_VERIFIED,
-            CorrectiveAction::STATUS_VERIFIED_EFFECTIVE,
-            CorrectiveAction::STATUS_VERIFIED_INEFFECTIVE,
-        ], true);
+        return in_array($item->getStatus(), self::COMPLETED, true);
     }
 
     public function ownsRecurrence(): bool
@@ -85,6 +91,11 @@ final class CorrectiveActionAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(CorrectiveAction::class);
     }
 
     public function supports(object $item): bool

@@ -9,6 +9,8 @@ use App\Entity\Tenant;
 use App\Enum\ChangeRequestStatus;
 use App\Repository\ChangeRequestRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Deadline\Source\ChangeApprovalSource;
 use App\Service\Responsibility\Responsibility;
@@ -25,8 +27,12 @@ use DateTimeInterface;
  *    sign-off but the formal closure step still follows; Closed signals that
  *    all change-management obligations have been recorded and archived)
  */
-final class ChangeRequestAdapter implements SourceAdapter
+final class ChangeRequestAdapter implements SourceAdapter, ProbesExistence
 {
+    use FindsOpenByStatus;
+
+    /** @var list<ChangeRequestStatus> end states */
+    private const array COMPLETED = [ChangeRequestStatus::Closed, ChangeRequestStatus::Cancelled, ChangeRequestStatus::Rejected];
     public function __construct(
         private readonly ChangeRequestRepository $repository,
     ) {}
@@ -49,7 +55,7 @@ final class ChangeRequestAdapter implements SourceAdapter
     /** @return iterable<ChangeRequest> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        return $this->findNotInStatus($this->repository, $tenant, array_map(static fn (ChangeRequestStatus $s): string => $s->value, self::COMPLETED));
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface
@@ -67,11 +73,7 @@ final class ChangeRequestAdapter implements SourceAdapter
     public function isCompleted(object $item): bool
     {
         assert($item instanceof ChangeRequest);
-        return in_array($item->getStatusEnum(), [
-            ChangeRequestStatus::Closed,
-            ChangeRequestStatus::Cancelled,
-            ChangeRequestStatus::Rejected,
-        ], true);
+        return in_array($item->getStatusEnum(), self::COMPLETED, true);
     }
 
     public function ownsRecurrence(): bool
@@ -95,6 +97,11 @@ final class ChangeRequestAdapter implements SourceAdapter
                 yield $item;
             }
         }
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(ChangeRequest::class);
     }
 
     /** Changes still waiting for approval belong to ChangeApprovalSource. */

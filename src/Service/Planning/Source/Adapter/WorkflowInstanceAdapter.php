@@ -12,6 +12,8 @@ use App\Enum\WorkflowInstanceStatus;
 use App\Repository\UserRepository;
 use App\Repository\WorkflowInstanceRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Planning\Source\SourceAdapter;
 use App\Service\Responsibility\Responsibility;
@@ -26,7 +28,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * Terminal statuses: approved, rejected, cancelled
  *   (pending, in_progress still require action from an approver)
  */
-final class WorkflowInstanceAdapter implements SourceAdapter
+final class WorkflowInstanceAdapter implements SourceAdapter, ProbesExistence
 {
     /** Step approver keyword: whoever is responsible for the workflow's record. */
     public const string APPROVER_OWNER = 'owner';
@@ -100,6 +102,11 @@ final class WorkflowInstanceAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(WorkflowInstance::class);
     }
 
     public function supports(object $item): bool

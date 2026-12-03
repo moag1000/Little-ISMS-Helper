@@ -51,6 +51,8 @@ class AssetController extends AbstractController
     use InPageFormTrait;
     use TenantOriginStatsTrait;
 
+    private const int MAX_LABELS_PER_SHEET = 500; // one print run of QR labels, never the whole organisation
+
     public function __construct(
         private readonly AssetRepository $assetRepository,
         private readonly AssetService $assetService,
@@ -565,24 +567,22 @@ class AssetController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function printQrLabelsBulk(Request $request): Response
     {
-        $ids = $request->query->all('ids');
+        $ids = (array) $request->query->all('ids');
         $locale = $request->getLocale();
 
-        // If no IDs provided, get all active assets
-        if (empty($ids)) {
-            $user = $this->security->getUser();
-            $tenant = $user?->getTenant();
-
-            if ($tenant) {
-                $assets = $this->assetRepository->findBy([
-                    'tenant' => $tenant,
-                    'status' => AssetStatus::Active->value
-                ]);
-            } else {
-                $assets = $this->assetRepository->findBy(['status' => AssetStatus::Active->value]);
-            }
+        // W12: the organisation is named in the query (not left to the tenant filter alone); none = nothing to print.
+        $tenant = $this->tenantContext->getCurrentTenant();
+        if ($tenant === null) {
+            $assets = [];
+        } elseif ($ids === []) {
+            $assets = $this->assetRepository->findBy(
+                ['tenant' => $tenant, 'status' => AssetStatus::Active->value],
+                ['name' => 'ASC'],
+                self::MAX_LABELS_PER_SHEET,
+            );
         } else {
-            $assets = $this->assetRepository->findBy(['id' => $ids]);
+            $ids = array_slice(array_values(array_filter(array_map('intval', $ids))), 0, self::MAX_LABELS_PER_SHEET);
+            $assets = $this->assetRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
         }
 
         $labels = $this->assetQrCodeService->generateBulkLabelData($assets, $locale);

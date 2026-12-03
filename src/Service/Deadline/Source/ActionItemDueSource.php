@@ -38,6 +38,11 @@ final class ActionItemDueSource extends EntityDeadlineSource
         parent::__construct($entityManager);
     }
 
+    protected function findOpenReadsOnlyEntityClass(): bool
+    {
+        return true;
+    }
+
     protected function entityClass(): string
     {
         return ActionItem::class;
