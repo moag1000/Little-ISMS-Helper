@@ -28,8 +28,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Security\PersonalDataVisibility;
 use App\Security\Voter\PersonalDataRecordVoter;
-use App\Security\Voter\RecordResponsibleVoter;
-use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -212,7 +210,7 @@ class ConsentController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_consent_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'consent')]
+    #[IsGranted('ROLE_MANAGER')]
     public function edit(Request $request, Consent $consent): Response
     {
         if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
