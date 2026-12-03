@@ -59,7 +59,7 @@ final class MfaEnrollmentEnforcerSubscriber
         '/_profiler',
         '/_error',
         '/login',
-        '/oauth',
+        '/oauth/azure',
         '/saml',
         '/preferences/dismiss', // onboarding banner dismiss — never a trap
     ];

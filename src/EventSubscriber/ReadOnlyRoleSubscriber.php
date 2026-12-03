@@ -51,6 +51,7 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         'app_audit_resubmit_report',
         'app_comment_',
         'app_profile_',
+        'app_oauth_',            // consent to an own assistant connection (the write scope stays refused for reviewers in OAuthController)
         'app_preferences_',
         'app_dashboard_',
         'app_guided_tour_',

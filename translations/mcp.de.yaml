@@ -55,9 +55,12 @@ mcp:
             Gelesene Daten gehen an den Assistenten der Person und dessen Anbieter. Jeder Zugriff steht im Audit-Log
             (Werkzeug, Datensatzart, ID), Tokens sind jederzeit widerrufbar. Ausgeschaltet antwortet /mcp jedem Token mit 403.
         write: 'Assistent darf Datensätze anlegen und ändern'
+        oauth: 'Verbindung über claude.ai und andere Apps erlauben (OAuth)'
+        oauth_help: 'Eine App registriert sich selbst; jede Person stimmt auf einer Seite dieser Instanz einzeln zu und kann die Verbindung unter Profil > API-Tokens trennen. Die Rechte entsprechen denen eines eigenen Tokens.'
         write_help: 'Zusätzlich muss die Person beim Token „Assistent darf schreiben“ wählen. Prüfer-Rollen bleiben lesend, Löschen gibt es über den Assistenten nicht.'
         to_tokens: 'Zu den API-Tokens'
     tokens:
+        oauth_hint: 'claude.ai: Einstellungen > Connectors > Eigenen Connector hinzufügen, dort diese Adresse eintragen. Die Anmeldung läuft über diese Instanz; verbundene Apps erscheinen unten in der Liste und lassen sich mit „Widerrufen“ trennen.'
         title: 'KI-Assistent verbinden (MCP)'
         status_on: 'Freigeschaltet'
         status_off: 'Nicht freigeschaltet'

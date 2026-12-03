@@ -27,6 +27,15 @@ Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation be
 bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
 behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
 
+**claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
+`Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
+Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).
+Voraussetzung: `DEFAULT_URI` ist die öffentliche https-Adresse, `/.well-known/oauth-*`, `/oauth/register` und
+`/oauth/token` sind aus dem Netz erreichbar (Web Application Firewall, Plesk-Regeln). Apps dürfen sich nur mit
+Rücksprung-Adressen `https://claude.ai/api/mcp/auth_callback` (ebenso `claude.com`) oder Loopback registrieren; weitere Hosts über die Umgebungsvariable
+`OAUTH_ALLOWED_REDIRECT_HOSTS` (kommagetrennt). Die Zustimmungsseite verlangt wie alle Seiten den zweiten Faktor (der Pfad-Präfix `/oauth` ist nicht mehr von der MFA-Pflicht ausgenommen, nur `/oauth/azure`); während einer Benutzer-Übernahme (Impersonation) gibt es keine Zustimmung. OAuth-Zugriffs-Token gelten nur auf `/mcp`. Bestehende Tokens und Clients
+(Claude Code, Desktop) ändern sich nicht.
+
 **Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
 NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den
 Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventar prüfen“ und je eine Wizard-Prüfung

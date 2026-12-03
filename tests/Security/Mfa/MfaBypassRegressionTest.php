@@ -169,6 +169,21 @@ final class MfaBypassRegressionTest extends WebTestCase
         self::assertStringContainsString('/mfa-challenge', $this->location());
     }
 
+    #[Test]
+    public function theOAuthConsentPageNeedsTheSecondFactor(): void
+    {
+        // O1: /oauth/azure is exempt from the enforcers, /oauth/authorize (assistant connection) is not:
+        // a password alone must not be able to approve a 90-day token.
+        [$user] = $this->userWithTotp();
+        $this->client->loginUser($this->em->find(User::class, $user->getId()));
+
+        foreach (['GET', 'POST'] as $method) {
+            $this->client->request($method, '/oauth/authorize?client_id=x');
+            self::assertResponseRedirects(null, null, $method);
+            self::assertStringContainsString('/mfa-challenge', $this->location(), $method);
+        }
+    }
+
     // ── helpers ─────────────────────────────────────────────────────────
 
     /** @param list<string> $roles */

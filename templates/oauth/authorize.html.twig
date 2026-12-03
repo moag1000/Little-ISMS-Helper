@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'oauth.authorize.title'|trans({}, 'oauth') }}{% endblock %}
+
+{% block body %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+<div class="container py-4" style="max-width: 640px;">
+    {{ _fa_page_header.render({ title: 'oauth.authorize.title'|trans({}, 'oauth') }) }}
+
+    <p>{{ 'oauth.authorize.intro'|trans({'%client%': client.name, '%organisation%': tenant.name}, 'oauth') }}</p>
+
+    <p class="mb-1">{{ 'oauth.authorize.target'|trans({}, 'oauth') }}</p>
+    <p class="fs-5 fw-bold user-select-all">{{ redirect_host }}</p>
+    <p class="small text-muted-color">{{ 'oauth.authorize.target_warning'|trans({}, 'oauth') }}</p>
+
+    <form method="post" action="{{ path('app_oauth_decide') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('oauth_consent') }}">
+        {% for name, value in params %}
+            <input type="hidden" name="{{ name }}" value="{{ value }}">
+        {% endfor %}
+
+        <h2 class="h6">{{ 'oauth.authorize.access'|trans({}, 'oauth') }}</h2>
+        <ul>
+            <li>{{ 'oauth.authorize.read'|trans({}, 'oauth') }}</li>
+        </ul>
+        {% if may_write %}
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="can_write" name="can_write" value="1">
+                <label class="form-check-label" for="can_write">{{ 'oauth.authorize.write'|trans({}, 'oauth') }}</label>
+            </div>
+            <p class="small text-muted-color">{{ 'oauth.authorize.write_help'|trans({}, 'oauth') }}</p>
+        {% else %}
+            <p class="small text-muted-color">{{ 'oauth.authorize.write_off'|trans({}, 'oauth') }}</p>
+        {% endif %}
+        <p class="small text-muted-color">{{ 'oauth.authorize.revoke'|trans({}, 'oauth') }}</p>
+
+        <div class="d-flex gap-2">
+            <button type="submit" name="decision" value="approve" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'oauth.authorize.approve'|trans({}, 'oauth') }}</button>
+            <button type="submit" name="decision" value="deny" class="fa-cyber-btn fa-cyber-btn--ghost">{{ 'oauth.authorize.deny'|trans({}, 'oauth') }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

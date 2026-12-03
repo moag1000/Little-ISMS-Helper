@@ -65,6 +65,11 @@ final class ApiTokenManager
     public function revoke(ApiToken $token): void
     {
         $token->setRevoked(true);
+        if ($token->getGrantId() !== null) {
+            // Disconnecting an app revokes its whole chain (access and rotated refresh tokens).
+            $this->entityManager->createQuery('UPDATE ' . ApiToken::class . ' t SET t.revoked = true WHERE t.grantId = :g')
+                ->setParameter('g', $token->getGrantId())->execute();
+        }
         $this->entityManager->flush();
 
         $this->auditLogger->logCustom(

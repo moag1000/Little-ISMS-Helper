@@ -1,0 +1,20 @@
+oauth:
+    authorize:
+        title: 'Verbindung erlauben'
+        intro: '„%client%“ möchte mit deinem Konto auf %organisation% zugreifen.'
+        target: 'Nach deiner Zustimmung geht der Zugang an diese Adresse:'
+        target_warning: 'Prüfe, ob du diese Adresse kennst. Der Name der App ist selbst gewählt und beweist nichts.'
+        access: 'Was die App darf'
+        read: 'Lesen: alles, was du selbst sehen darfst'
+        write: 'Auch schreiben: Datensätze anlegen und ändern, soweit du es darfst'
+        write_help: 'Status, Freigaben, Entscheidungen der Leitung und Risikoakzeptanz bleiben Vorschläge, die eine Person bestätigt.'
+        write_off: 'Schreiben ist für dich nicht freigegeben (Organisation oder Rolle).'
+        revoke: 'Du trennst die Verbindung jederzeit unter Profil > API-Tokens.'
+        approve: 'Zustimmen'
+        deny: 'Ablehnen'
+    error:
+        title: 'Verbindung nicht möglich'
+        unknown_client: 'Die App ist unbekannt oder ihre Registrierung ist abgelaufen. Verbinde sie neu.'
+        bad_redirect: 'Die Rücksprung-Adresse der App stimmt nicht mit ihrer Registrierung überein.'
+        oauth_off: 'Ein Admin muss unter Admin > Einstellungen > KI „Verbindung über claude.ai und andere Apps erlauben“ einschalten.'
+        no_organisation: 'Dein Konto gehört zu keiner Organisation.'

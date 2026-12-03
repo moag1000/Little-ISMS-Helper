@@ -55,6 +55,7 @@ final class PublicPathRateLimitSubscriberTest extends TestCase
             $this->factory('p', 2),
             $this->factory('s', 5),
             $this->factory('q', 5),
+            $this->factory('o', 5),
         );
 
         self::assertNull($this->hit($subscriber, '/readyz'));

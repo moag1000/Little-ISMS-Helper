@@ -489,6 +489,7 @@ services:
     Symfony\Component\RateLimiter\RateLimiterFactory $publicProbeLimiter: '@limiter.public_probe'
     Symfony\Component\RateLimiter\RateLimiterFactory $publicSsoLimiter: '@limiter.public_sso'
     Symfony\Component\RateLimiter\RateLimiterFactory $publicQuickFixLimiter: '@limiter.public_quick_fix'
+    Symfony\Component\RateLimiter\RateLimiterFactory $publicOauthRegisterLimiter: '@limiter.public_oauth_register'
     Symfony\Component\RateLimiter\RateLimiterFactory $documentUploadLimiter: '@limiter.document_upload'
     Symfony\Component\RateLimiter\RateLimiterFactory $mfaVerifyLimiter: '@limiter.mfa_verify'
 

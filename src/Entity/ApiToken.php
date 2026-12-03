@@ -20,6 +20,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 #[ORM\Entity(repositoryClass: ApiTokenRepository::class)]
 #[ORM\Table(name: 'api_tokens')]
+#[ORM\Index(name: 'idx_api_tokens_grant', columns: ['grant_id'])]
 class ApiToken
 {
     #[ORM\Id]
@@ -57,6 +58,25 @@ class ApiToken
     /** The assistant connection (MCP) may write with this token; never the REST API. */
     #[ORM\Column(name: 'can_write', type: 'boolean', options: ['default' => false])]
     private bool $canWrite = false;
+
+    /** Set for a token made by the OAuth flow (assistant connection of an app such as claude.ai). */
+    #[ORM\ManyToOne(targetEntity: OAuthClient::class)]
+    #[ORM\JoinColumn(name: 'oauth_client_id', nullable: true, onDelete: 'CASCADE')]
+    private ?OAuthClient $oauthClient = null;
+
+    /** All tokens that descend from one consent share it; revoking the grant revokes them all. */
+    #[ORM\Column(name: 'grant_id', length: 32, nullable: true)]
+    private ?string $grantId = null;
+
+    /** SHA-256 of the refresh token (OAuth tokens only). Kept after use to recognise a replay. */
+    #[ORM\Column(name: 'refresh_hash', length: 64, unique: true, nullable: true)]
+    private ?string $refreshHash = null;
+
+    #[ORM\Column(name: 'refresh_expires_at', type: 'datetime_immutable', nullable: true)]
+    private ?DateTimeImmutable $refreshExpiresAt = null;
+
+    #[ORM\Column(name: 'refresh_consumed', type: 'boolean', options: ['default' => false])]
+    private bool $refreshConsumed = false;
 
     public function __construct()
     {
@@ -184,6 +204,42 @@ class ApiToken
     public function setCanWrite(bool $canWrite): static
     {
         $this->canWrite = $canWrite;
+
+        return $this;
+    }
+
+    public function getOauthClient(): ?OAuthClient
+    {
+        return $this->oauthClient;
+    }
+
+    public function getGrantId(): ?string
+    {
+        return $this->grantId;
+    }
+
+    public function getRefreshHash(): ?string
+    {
+        return $this->refreshHash;
+    }
+
+    public function getRefreshExpiresAt(): ?DateTimeImmutable
+    {
+        return $this->refreshExpiresAt;
+    }
+
+    public function isRefreshConsumed(): bool
+    {
+        return $this->refreshConsumed;
+    }
+
+    /** Marks this token as made by the OAuth flow; access lifetime and refresh token are set by OAuthServer. */
+    public function bindToOAuthGrant(OAuthClient $client, string $grantId, string $refreshHash, DateTimeImmutable $refreshExpiresAt): static
+    {
+        $this->oauthClient = $client;
+        $this->grantId = $grantId;
+        $this->refreshHash = $refreshHash;
+        $this->refreshExpiresAt = $refreshExpiresAt;
 
         return $this;
     }

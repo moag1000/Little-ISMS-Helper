@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Mcp\McpAuthChallenge;
 use App\Repository\ApiTokenRepository;
 use App\Security\Token\ApiTokenRequest;
 use DateTimeImmutable;
@@ -50,6 +51,7 @@ final class ApiTokenAuthenticator extends AbstractAuthenticator implements Authe
         private readonly ApiTokenRepository $tokenRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly ?RateLimiterFactoryInterface $apiAuthFailureLimiter = null,
+        private readonly ?McpAuthChallenge $challenge = null,
     ) {
     }
 
@@ -80,6 +82,11 @@ final class ApiTokenAuthenticator extends AbstractAuthenticator implements Authe
         $token = $this->tokenRepository->findOneByHash(hash('sha256', $plain));
         if ($token === null || !$token->isValid(new DateTimeImmutable())) {
             throw new CustomUserMessageAuthenticationException('Invalid or expired API token.');
+        }
+
+        if ($token->getOauthClient() !== null && $request->getPathInfo() !== '/mcp') {
+            // A token of an OAuth connection (claude.ai) is made for the assistant endpoint only.
+            throw new CustomUserMessageAuthenticationException('This token is valid on /mcp only.');
         }
 
         $user = $token->getUser();
@@ -120,7 +127,7 @@ final class ApiTokenAuthenticator extends AbstractAuthenticator implements Authe
         return new JsonResponse(
             ['error' => 'Authentication failed', 'detail' => $exception->getMessageKey()],
             Response::HTTP_UNAUTHORIZED,
-            ['WWW-Authenticate' => 'Bearer realm="little-isms-helper"'],
+            ['WWW-Authenticate' => $this->challengeHeader($request)],
         );
     }
 
@@ -129,8 +136,16 @@ final class ApiTokenAuthenticator extends AbstractAuthenticator implements Authe
         return new JsonResponse(
             ['error' => 'Authentication required', 'detail' => 'Send an API token as "Authorization: Bearer <token>".'],
             Response::HTTP_UNAUTHORIZED,
-            ['WWW-Authenticate' => 'Bearer realm="little-isms-helper"'],
+            ['WWW-Authenticate' => $this->challengeHeader($request)],
         );
+    }
+
+    /** On /mcp the challenge names the OAuth metadata (an expired token makes the client refresh or reconnect). */
+    private function challengeHeader(Request $request): string
+    {
+        return $request->getPathInfo() === '/mcp' && $this->challenge !== null
+            ? $this->challenge->header()
+            : 'Bearer realm="little-isms-helper"';
     }
 
     private function failureBucket(Request $request): ?\Symfony\Component\RateLimiter\LimiterInterface
