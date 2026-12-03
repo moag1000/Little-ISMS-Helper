@@ -1423,12 +1423,6 @@ parameters:
 			path: src/Service/AuditFreezeSnapshotBuilder.php
 
 		-
-			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
-			count: 1
-			path: src/Service/Authority/VvtBfdiExporter.php
-
-		-
 			message: '#^Call to function is_array\(\) with float\|int will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 2
