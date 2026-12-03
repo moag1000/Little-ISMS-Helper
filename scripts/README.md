@@ -298,7 +298,7 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 | 90 | `check_job_id_access.py` | every route that reads an async job by id checks its owner | 3 | — |
 | 92 | `check_raw_output.py` | Twig output escaped unless reviewed (\|raw allowlist, \|fa_json, component slots) | 3 | — |
 | 93 | `check_sso_claim_policy.py` | SSO e-mail linking stays off by default (services.yaml, .env) | 3 | — |
-| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 80 |
+| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 25 |
 | 102 | `check_pdf_i18n.py` | evidence PDFs in one language (\|trans, <html lang> from app.locale, no raw enums) | 3 | 0 |
 | 103 | `check_a11y_static.py` | accessibility — markup rules and WCAG AA contrast of the design tokens | 1 | — |
 | — | `a11y_contrast_audit.py` | FairyAurora A11y contrast audit (critical token pairs) | 1 | — |
@@ -880,7 +880,7 @@ Tabelle laden und in PHP filtern oder blättern, halten je Aufruf einen PHP-Work
 neue Datei oder höhere Zahl rot, `--strict-shrink` verlangt das Senken eines Eintrags, `--ratchet-ref` lässt
 die Baseline gegenüber dem PR-Ziel nicht wachsen. Ein von Natur aus kleiner Katalog trägt
 `// @bounded-load: <Grund>`. Senken: `--write-baseline scripts/quality/baselines/unbounded_loads.txt`.
-Stand 2026-12: 80 Dateien. Als von Natur aus begrenzt markiert sind Konfigurationslisten, globale Kataloge, eigene Sitzungen/Tokens
+Stand 2026-12: 25 Dateien. Als von Natur aus begrenzt markiert sind Konfigurationslisten, globale Kataloge, eigene Sitzungen/Tokens
 und Sammelaktionen mit höchstens 500 Ids; was bleibt, sind echte Mandanten-Listen und Berichte (Risiken, Vorfälle, Dora, ManagementReportService),
 die je Liste auf `ListQuery` umgestellt werden müssen.
 Selbsttest `scripts/quality/tests/test_check_unbounded_loads.py`; das Verhalten pinnt
