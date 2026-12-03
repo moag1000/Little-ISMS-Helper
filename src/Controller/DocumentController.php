@@ -1122,7 +1122,7 @@ class DocumentController extends AbstractController
         }
 
         $candidates = $this->userRepository !== null
-            ? $this->userRepository->findBy(['tenant' => $tenant, 'isActive' => true], ['email' => 'ASC'])
+            ? $this->userRepository->findBy(['tenant' => $tenant, 'isActive' => true], ['email' => 'ASC']) // @bounded-load: audience picker lists the active users of one organisation
             : [];
 
         return $this->render('document/acknowledgement_audience_picker.html.twig', [

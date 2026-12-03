@@ -16,7 +16,7 @@ use App\Service\AccessReviewCampaignService;
 use App\Service\Audit\AuditWorkbookGenerator;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -65,26 +65,24 @@ class AccessReviewController extends AbstractController
             return $redirect;
         }
 
-        $tenant    = $this->tenantContext->getCurrentTenant();
-        $campaigns = $tenant
-            ? $this->campaignRepository->findByTenant($tenant)
-            : [];
+        $tenant  = $this->tenantContext->getCurrentTenant();
+        $tenants = $tenant ? [$tenant] : [];
+        $base    = fn (): ListQuery => ListQuery::of(
+            $this->campaignRepository->createQueryBuilder('arc')->orderBy('arc.createdAt', \SortDirection::Descending),
+        )->tenants($tenants);
 
-        $page = ListPage::fromRequest(
-            $campaigns,
-            $request,
-            static fn(AccessReviewCampaign $c): array => [$c->getName()],
-        );
-        $now = new \DateTimeImmutable();
+        $page   = $base()->search($request, ['arc.name'])->page($request);
+        $counts = $base();
+        $now    = new \DateTimeImmutable();
 
         return $this->render('access_review/index.html.twig', [
             'page' => $page,
-            'open_count' => count(array_filter($campaigns, static fn(AccessReviewCampaign $c): bool => $c->getStatus() === 'open')),
-            'closed_count' => count(array_filter($campaigns, static fn(AccessReviewCampaign $c): bool => $c->getStatus() === 'closed')),
-            'overdue_count' => count(array_filter(
-                $campaigns,
-                static fn(AccessReviewCampaign $c): bool => $c->getStatus() === 'open' && $c->getDueDate() !== null && $c->getDueDate() < $now,
-            )),
+            'open_count' => $counts->countWhere('arc.status = :st', ['st' => 'open']),
+            'closed_count' => $counts->countWhere('arc.status = :st', ['st' => 'closed']),
+            'overdue_count' => $counts->countWhere(
+                'arc.status = :st AND arc.dueDate IS NOT NULL AND arc.dueDate < :now',
+                ['st' => 'open', 'now' => $now],
+            ),
         ]);
     }
 

@@ -20,7 +20,7 @@ use App\Service\Certificate\CertificateUploadService;
 use App\Service\Certificate\OcrCapabilityInterface;
 use App\Service\Job\AsyncJobDispatcher;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -79,11 +79,10 @@ class ComplianceCertificateController extends AbstractController
         $tenant = $this->requireTenant();
 
         return $this->render('compliance/certificate/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $this->certificateRepository->findByTenant($tenant),
-                $request,
-                static fn(ComplianceCertificate $c): array => [$c->getCertNumber(), $c->getFrameworkCode(), $c->getCertBody(), $c->getStatus()],
-            ),
+            'page' => ListQuery::of($this->certificateRepository->createQueryBuilder('c')->orderBy('c.createdAt', \SortDirection::Descending))
+                ->tenants([$tenant])
+                ->search($request, ['c.certNumber', 'c.frameworkCode', 'c.certBody', 'c.status'])
+                ->page($request),
         ]);
     }
 

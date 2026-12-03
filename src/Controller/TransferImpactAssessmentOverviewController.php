@@ -8,7 +8,7 @@ use App\Attribute\RequiresModule;
 use App\Entity\TransferImpactAssessment;
 use App\Repository\TransferImpactAssessmentRepository;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,26 +34,25 @@ final class TransferImpactAssessmentOverviewController extends AbstractControlle
     public function index(Request $request): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $tias = $tenant === null ? [] : $this->tiaRepository->findByTenant($tenant);
+        $list = ListQuery::of(
+            $this->tiaRepository->createQueryBuilder('tia')->orderBy('tia.createdAt', \SortDirection::Descending),
+        )
+            ->tenants($tenant === null ? [] : [$tenant])
+            ->leftJoin('tia.processingActivity', 'pa')
+            ->search($request, ['tia.recipientName', 'tia.destinationCountry', 'pa.name']);
         $status = (string) $request->query->get('status', '');
-        if (in_array($status, ['draft', 'assessed', 'review_due'], true)) {
-            $today = new \DateTimeImmutable('today');
-            $tias = array_values(array_filter($tias, static fn(TransferImpactAssessment $t): bool => $status === 'review_due'
-                ? $t->getStatus() === 'assessed' && $t->getNextReviewDate() !== null && $t->getNextReviewDate() <= $today
-                : $t->getStatus() === $status));
+        if ($status === 'review_due') {
+            $list->where(
+                'tia.status = :assessed AND tia.nextReviewDate IS NOT NULL AND tia.nextReviewDate <= :today',
+                ['assessed' => 'assessed', 'today' => new \DateTimeImmutable('today')],
+            );
+        } elseif (in_array($status, ['draft', 'assessed'], true)) {
+            $list->equals('tia.status', $status);
         }
 
         return $this->render('tia/overview.html.twig', [
             'status' => $status,
-            'page' => ListPage::fromRequest(
-                $tias,
-                $request,
-                static fn(TransferImpactAssessment $t): array => [
-                    $t->getRecipientName(),
-                    $t->getDestinationCountry(),
-                    $t->getProcessingActivity()?->getName(),
-                ],
-            ),
+            'page' => $list->page($request),
         ]);
     }
 

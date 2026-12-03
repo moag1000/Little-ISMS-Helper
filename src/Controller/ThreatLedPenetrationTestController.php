@@ -11,7 +11,7 @@ use App\Form\ThreatLedPenetrationTestType;
 use App\Repository\ThreatLedPenetrationTestRepository;
 use App\Service\AuditLogger;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -68,23 +68,21 @@ class ThreatLedPenetrationTestController extends AbstractController
     public function index(Request $request): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $tests = $tenant === null ? [] : $this->repository->findBy(['tenant' => $tenant], ['plannedStartDate' => 'DESC', 'id' => 'DESC']);
+        $list = ListQuery::of($this->repository->createQueryBuilder('t')
+            ->orderBy('t.plannedStartDate', \SortDirection::Descending)->addOrderBy('t.id', \SortDirection::Descending))
+            ->tenants($tenant === null ? [] : [$tenant]);
 
-        $counts = ['running' => 0, 'closed' => 0];
-        foreach ($tests as $test) {
-            if ($test->getStatus() === ThreatLedPenetrationTest::STATUS_CLOSED) {
-                ++$counts['closed'];
-            } elseif ($test->getStatus() !== ThreatLedPenetrationTest::STATUS_CANCELLED) {
-                ++$counts['running'];
-            }
-        }
+        // The chips count the organisation's whole register, not the searched page.
+        $counts = [
+            'running' => $list->countWhere('t.status NOT IN (:closed_or_cancelled)', [
+                'closed_or_cancelled' => [ThreatLedPenetrationTest::STATUS_CLOSED, ThreatLedPenetrationTest::STATUS_CANCELLED],
+            ]),
+            'closed' => $list->countWhere('t.status = :closed', ['closed' => ThreatLedPenetrationTest::STATUS_CLOSED]),
+        ];
+        $list->search($request, ['t.engagementNumber', 't.title', 't.testProvider']);
 
         return $this->render('tlpt/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $tests,
-                $request,
-                static fn (ThreatLedPenetrationTest $t): array => [$t->getEngagementNumber(), $t->getTitle(), $t->getTestProvider()],
-            ),
+            'page' => $list->page($request),
             'counts' => $counts,
         ]);
     }
@@ -191,8 +189,15 @@ class ThreatLedPenetrationTestController extends AbstractController
         $prefix = 'TLPT-' . date('Y') . '-';
         $taken = [];
         $tenant = $this->tenantContext->getCurrentTenant();
-        foreach ($tenant === null ? [] : $this->repository->findBy(['tenant' => $tenant]) as $test) {
-            $taken[(string) $test->getEngagementNumber()] = true;
+        if ($tenant !== null) {
+            $numbers = $this->repository->createQueryBuilder('t')
+                ->select('t.engagementNumber')
+                ->where('t.tenant = :tenant')->andWhere('t.engagementNumber LIKE :prefix')
+                ->setParameter('tenant', $tenant)->setParameter('prefix', $prefix . '%')
+                ->getQuery()->getSingleColumnResult();
+            foreach ($numbers as $number) {
+                $taken[(string) $number] = true;
+            }
         }
         $n = 1;
         while (isset($taken[sprintf('%s%02d', $prefix, $n)])) {

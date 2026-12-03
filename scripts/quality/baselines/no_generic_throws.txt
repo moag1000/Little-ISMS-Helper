@@ -1,7 +1,7 @@
 # check_no_generic_throws.py baseline
 # Format: <relative-path>:<line>
-src/Controller/AuditFreezeController.php:184
-src/Controller/AuditFreezeController.php:190
+src/Controller/AuditFreezeController.php:193
+src/Controller/AuditFreezeController.php:199
 src/Controller/ManagementReportController.php:906
 src/Entity/AccessReviewCampaign.php:152
 src/Entity/AccessReviewCampaign.php:182

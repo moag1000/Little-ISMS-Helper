@@ -9,7 +9,7 @@ use App\Entity\RoadmapGroup;
 use App\Form\RoadmapGroupType;
 use App\Repository\RoadmapGroupRepository;
 use App\Service\ModuleConfigurationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -38,14 +38,16 @@ class RoadmapGroupController extends AbstractController
         if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
 
         $tenant = $this->security->getUser()?->getTenant();
-        $groups = $tenant ? $this->roadmapGroupRepository->findActiveByTenant($tenant) : [];
+        $list = ListQuery::of(
+            $this->roadmapGroupRepository->createQueryBuilder('g')
+                ->andWhere('g.isActive = :active')
+                ->setParameter('active', true)
+                ->orderBy('g.sortOrder', \SortDirection::Ascending)
+                ->addOrderBy('g.name', \SortDirection::Ascending),
+        )->tenants($tenant ? [$tenant] : [])->search($request, ['g.name']);
 
         return $this->render('planning/group/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $groups,
-                $request,
-                static fn(RoadmapGroup $e): array => [$e->getName()],
-            ),
+            'page' => $list->page($request),
         ]);
     }
 

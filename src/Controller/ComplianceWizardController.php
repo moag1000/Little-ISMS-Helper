@@ -674,7 +674,7 @@ class ComplianceWizardController extends AbstractController
             $sessionType = $this->mapWizardCodeToSessionType($wizard);
             $sessions = $this->wizardSessionRepository->findBy(
                 ['tenant' => $tenant, 'wizardType' => $sessionType, 'status' => WizardSession::STATUS_COMPLETED],
-                ['completedAt' => 'DESC']
+                ['completedAt' => 'DESC'], 200, // newest 200 snapshots
             );
         }
 

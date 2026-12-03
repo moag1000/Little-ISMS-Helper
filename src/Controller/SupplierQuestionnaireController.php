@@ -12,7 +12,7 @@ use App\Repository\SupplierQuestionnaireRepository;
 use App\Repository\SupplierRepository;
 use App\Service\SupplierQuestionnaireService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;
@@ -57,12 +57,14 @@ final class SupplierQuestionnaireController extends AbstractController
             throw $this->createNotFoundException('No tenant context.');
         }
 
+        $list = ListQuery::of($this->repository->createQueryBuilder('q')->orderBy('q.createdAt', \SortDirection::Descending))
+            ->with('q.supplier', 'qs')
+            ->tenants([$tenant])
+            ->search($request, ['q.title', 'qs.name']);
+
         return $this->render('supplier_questionnaire/index.html.twig', [
-            'page'           => ListPage::fromRequest(
-                $this->repository->findByTenant($tenant),
-                $request,
-                static fn(SupplierQuestionnaire $q): array => [$q->getTitle(), $q->getSupplier()?->getName()],
-            ),
+            'page'           => $list->page($request),
+            // @bounded-load: dropdown of the organisation's own suppliers (a supplier register is dozens to low hundreds of rows)
             'suppliers'      => $this->supplierRepository->findBy(['tenant' => $tenant], ['name' => 'ASC']),
         ]);
     }

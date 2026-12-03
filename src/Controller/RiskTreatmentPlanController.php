@@ -8,7 +8,7 @@ use App\Attribute\RequiresModule;
 use DateTimeImmutable;
 use App\Controller\Trait\InPageFormTrait;
 use App\Entity\RiskTreatmentPlan;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use App\Form\RiskTreatmentPlanType;
 use App\Repository\AuditLogRepository;
 use App\Repository\RiskTreatmentPlanRepository;
@@ -45,59 +45,40 @@ class RiskTreatmentPlanController extends AbstractController
         $responsiblePerson = $request->query->get('responsible_person');
         $overdueOnly = $request->query->get('overdue_only');
 
-        // Get treatment plans scoped to current tenant
+        // S31: filter, count and page in SQL
         $currentTenant = $this->tenantContext->getCurrentTenant();
-        $plans = $currentTenant !== null
-            ? $this->riskTreatmentPlanRepository->findBy(['tenant' => $currentTenant])
-            : $this->riskTreatmentPlanRepository->findAll();
-
-        // Apply filters
-        if ($status) {
-            $plans = array_filter($plans, fn(RiskTreatmentPlan $plan): bool => $plan->getStatus() === $status);
+        $list = ListQuery::of($this->riskTreatmentPlanRepository->createQueryBuilder('p')->orderBy('p.id', \SortDirection::Ascending))
+            ->with('p.risk', 'pr')
+            ->with('p.responsiblePersonUser', 'pu')
+            ->with('p.responsiblePerson', 'pp');
+        if ($currentTenant !== null) {
+            $list->tenants([$currentTenant]);
         }
+        $list->equals('p.status', $status)->equals('p.priority', $priority);
+        $list->contains(["CONCAT(pu.firstName, ' ', pu.lastName)", 'pp.fullName'], $responsiblePerson);
+        $list->search($request, ['p.title', 'pr.title', "CONCAT(pu.firstName, ' ', pu.lastName)", 'pp.fullName']);
 
-        if ($priority) {
-            $plans = array_filter($plans, fn(RiskTreatmentPlan $plan): bool => $plan->getPriority() === $priority);
-        }
-
-        if ($responsiblePerson) {
-            $plans = array_filter($plans, fn(RiskTreatmentPlan $plan): bool =>
-                $plan->getEffectiveResponsiblePerson() !== null &&
-                stripos($plan->getEffectiveResponsiblePerson(), $responsiblePerson) !== false
-            );
-        }
-
+        $now = new \DateTime();
+        $overdueDql = "p.status NOT IN ('completed', 'cancelled') AND p.targetCompletionDate < :overdue_now";
         if ($overdueOnly === '1') {
-            $plans = array_filter($plans, fn(RiskTreatmentPlan $plan): bool => $plan->isOverdue());
+            $list->where($overdueDql, ['overdue_now' => $now]);
         }
 
         // Filter to approaching deadlines (due within N days, not overdue)
         $approachingDays = $request->query->get('approaching');
         if ($approachingDays !== null && is_numeric($approachingDays)) {
-            $now = new \DateTime();
             $futureDate = (new \DateTime())->modify('+' . \App\Util\BoundedQuery::clamp($approachingDays, 0, 3650) . ' days');
-            $plans = array_filter($plans, function (RiskTreatmentPlan $plan) use ($now, $futureDate): bool {
-                $target = $plan->getTargetCompletionDate();
-                return $target !== null && $target >= $now && $target <= $futureDate;
-            });
+            $list->where('p.targetCompletionDate >= :approach_from AND p.targetCompletionDate <= :approach_to', [
+                'approach_from' => $now,
+                'approach_to' => $futureDate,
+            ]);
         }
 
-        // Re-index array after filtering to avoid gaps in keys
-        $plans = array_values($plans);
-
-        $overdueCount = count(array_filter($plans, static fn(RiskTreatmentPlan $plan): bool => $plan->isOverdue()));
-        $inProgressCount = count(array_filter($plans, static fn(RiskTreatmentPlan $plan): bool => $plan->getStatus() === 'in_progress'));
-        $completedCount = count(array_filter($plans, static fn(RiskTreatmentPlan $plan): bool => $plan->getStatus() === 'completed'));
-
         return $this->render('risk_treatment_plan/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $plans,
-                $request,
-                static fn(RiskTreatmentPlan $plan): array => [$plan->getTitle(), $plan->getRisk()?->getTitle(), $plan->getEffectiveResponsiblePerson()],
-            ),
-            'overdue_count' => $overdueCount,
-            'in_progress_count' => $inProgressCount,
-            'completed_count' => $completedCount,
+            'page' => $list->page($request),
+            'overdue_count' => $list->countWhere($overdueDql, ['overdue_now' => $now]),
+            'in_progress_count' => $list->countWhere('p.status = :st_progress', ['st_progress' => 'in_progress']),
+            'completed_count' => $list->countWhere('p.status = :st_completed', ['st_completed' => 'completed']),
         ]);
     }
     #[Route('/risk-treatment-plan/new', name: 'app_risk_treatment_plan_new', methods: ['GET', 'POST'])]

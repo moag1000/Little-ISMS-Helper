@@ -12,7 +12,7 @@ use App\Repository\ScheduledReportRepository;
 use App\Service\Report\ScheduledReportRunner;
 use App\Service\Report\ScheduledReportSkippedException;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,16 +45,18 @@ class ScheduledReportController extends AbstractController
     public function index(Request $request): Response
     {
         $tenantId = $this->tenantContext->getCurrentTenantId();
-        $reports = $this->repository->findByTenant($tenantId);
         $statistics = $this->repository->getStatistics($tenantId);
         $dueReports = $tenantId !== null ? $this->repository->findDueReports($tenantId) : [];
+        $list = ListQuery::of($this->repository->createQueryBuilder('sr')->orderBy('sr.name', \SortDirection::Ascending))
+            ->search($request, ['sr.name', 'sr.reportType']);
+        if ($tenantId === null) {
+            $list->where('1 = 0');
+        } else {
+            $list->where('sr.tenantId = :tenantId', ['tenantId' => $tenantId]);
+        }
 
         return $this->render('scheduled_report/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $reports,
-                $request,
-                static fn(ScheduledReport $r): array => [$r->getName(), $r->getReportType()],
-            ),
+            'page' => $list->page($request),
             'statistics' => $statistics,
             'due_reports' => $dueReports,
         ]);

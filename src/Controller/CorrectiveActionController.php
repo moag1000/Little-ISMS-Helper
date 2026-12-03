@@ -18,7 +18,7 @@ use App\Repository\CommentRepository;
 use App\Repository\CorrectiveActionRepository;
 use App\Service\CorrectiveActionService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -67,35 +67,38 @@ class CorrectiveActionController extends AbstractController
             $sourceTypeFilter = '';
         }
 
-        $criteria = $tenant instanceof Tenant ? ['tenant' => $tenant] : [];
-        $allActions = $this->repository->findBy($criteria, ['createdAt' => 'DESC']);
-
-        // Count per source_type for chip labels (uses unfiltered set so chip counts stay stable).
-        $countsBySourceType = [
-            CorrectiveAction::SOURCE_TYPE_AUDIT_FINDING => 0,
-            CorrectiveAction::SOURCE_TYPE_INCIDENT => 0,
-            CorrectiveAction::SOURCE_TYPE_CHANGE_REQUEST => 0,
-            CorrectiveAction::SOURCE_TYPE_MANUAL => 0,
-        ];
-        foreach ($allActions as $ca) {
-            $st = $ca->getSourceType();
-            $countsBySourceType[$st] = ($countsBySourceType[$st] ?? 0) + 1;
+        $list = ListQuery::of($this->repository->createQueryBuilder('c')->orderBy('c.createdAt', \SortDirection::Descending));
+        if ($tenant instanceof Tenant) {
+            $list->tenants([$tenant]);
         }
 
-        $actions = $sourceTypeFilter === ''
-            ? $allActions
-            : array_values(array_filter(
-                $allActions,
-                static fn (CorrectiveAction $ca): bool => $ca->getSourceType() === $sourceTypeFilter
-            ));
+        // Count per source_type for chip labels (uses unfiltered set so chip counts stay stable).
+        $countsBySourceType = [];
+        foreach ($validSourceTypes as $st) {
+            $countsBySourceType[$st] = $list->countWhere('c.sourceType = :st', ['st' => $st]);
+        }
+
+        $list->equals('c.sourceType', $sourceTypeFilter);
+
+        // CorrectiveAction::isOverdue() in SQL: planned date passed and not completed / verified.
+        $overdueCount = $list->countWhere(
+            'c.plannedCompletionDate IS NOT NULL AND c.plannedCompletionDate < :now AND c.status NOT IN (:done)',
+            [
+                'now' => new \DateTimeImmutable(),
+                'done' => [
+                    CorrectiveAction::STATUS_COMPLETED,
+                    CorrectiveAction::STATUS_VERIFIED,
+                    CorrectiveAction::STATUS_VERIFIED_EFFECTIVE,
+                    CorrectiveAction::STATUS_VERIFIED_INEFFECTIVE,
+                ],
+            ],
+        );
+
+        $list->leftJoin('c.finding', 'f')->search($request, ['c.title', 'f.findingNumber']);
 
         return $this->render('corrective_action/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $actions,
-                $request,
-                static fn (CorrectiveAction $ca): array => [$ca->getTitle(), $ca->getFinding()?->getFindingNumber()],
-            ),
-            'overdue_count' => count(array_filter($actions, static fn (CorrectiveAction $ca): bool => $ca->isOverdue())),
+            'page' => $list->page($request),
+            'overdue_count' => $overdueCount,
             'source_type_filter' => $sourceTypeFilter,
             'counts_by_source_type' => $countsBySourceType,
         ]);

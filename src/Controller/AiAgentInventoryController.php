@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Controller\Trait\ModuleGatedControllerTrait;
+use App\Repository\AssetRepository;
 use App\Service\AiAgentInventoryService;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use App\Util\ListPage;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,6 +30,7 @@ final class AiAgentInventoryController extends AbstractController
 
     public function __construct(
         private readonly AiAgentInventoryService $inventoryService,
+        private readonly AssetRepository $assetRepository,
         private readonly TenantContext $tenantContext,
         private readonly ModuleConfigurationService $moduleService,
         private readonly TranslatorInterface $translator,
@@ -48,15 +50,14 @@ final class AiAgentInventoryController extends AbstractController
             return $this->redirectToRoute('app_dashboard');
         }
 
-        $agents = $this->inventoryService->findAllForTenant($tenant);
         $stats = $this->inventoryService->inventoryStats($tenant);
         $highRiskIncomplete = $this->inventoryService->findHighRiskWithIncompleteDocumentation($tenant);
 
-        $page = ListPage::fromRequest(
-            $agents,
-            $request,
-            static fn($a): array => [$a->getName(), $a->getAiAgentProvider(), $a->getAiAgentModelVersion()],
-        );
+        $page = ListQuery::of($this->assetRepository->createQueryBuilder('a')->orderBy('a.id', \SortDirection::Ascending))
+            ->tenants([$tenant])
+            ->equals('a.assetType', 'ai_agent')
+            ->search($request, ['a.name', 'a.aiAgentProvider', 'a.aiAgentModelVersion'])
+            ->page($request);
 
         // Compliance-Vollständigkeit pro Agent der aktuellen Seite
         $completeness = [];

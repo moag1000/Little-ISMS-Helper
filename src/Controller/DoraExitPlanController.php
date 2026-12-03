@@ -10,7 +10,7 @@ use App\Entity\DoraExitPlan;
 use App\Form\DoraExitPlanType;
 use App\Repository\DoraExitPlanRepository;
 use App\Service\ModuleConfigurationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -53,17 +53,19 @@ class DoraExitPlanController extends AbstractController
         $user = $this->security->getUser();
         $tenant = $user instanceof UserInterface ? $user->getTenant() : null;
 
-        $plans = $tenant !== null
-            ? $this->exitPlanRepository->findByTenant($tenant)
-            : [];
+        $list = ListQuery::of($this->exitPlanRepository->createQueryBuilder('p')
+            ->leftJoin('p.supplier', 's')
+            ->addSelect('s')
+            ->orderBy('s.name', \SortDirection::Ascending))
+            ->tenants($tenant !== null ? [$tenant] : [])
+            ->search($request, ['s.name', 'p.exitTrigger']);
 
         return $this->render('dora_exit_plan/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $plans,
-                $request,
-                static fn(DoraExitPlan $p): array => [$p->getSupplier()?->getName(), $p->getExitTrigger()],
-            ),
-            'overdue_count' => count(array_filter($plans, static fn(DoraExitPlan $p): bool => $p->isRehearsalOverdue())),
+            'page' => $list->page($request),
+            // DoraExitPlan::isRehearsalOverdue(): never tested, or tested more than 12 months ago.
+            'overdue_count' => $list->countWhere('(p.testedAt IS NULL OR p.testedAt < :rehearsalLimit)', [
+                'rehearsalLimit' => new \DateTimeImmutable('-12 months'),
+            ]),
         ]);
     }
 

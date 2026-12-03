@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Service\BulkDeleteService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use App\Controller\Trait\BulkActionTrait;
 use App\Controller\Trait\InPageFormTrait;
 use App\Controller\Trait\ModuleGatedControllerTrait;
@@ -54,54 +54,35 @@ class ThreatIntelligenceController extends AbstractController
             return $redirect;
         }
 
-        $q          = trim((string) $request->query->get('q', ''));
-        $severity   = $request->query->get('severity');
-        $threatType = $request->query->get('threatType');
-        $status     = $request->query->get('status');
-
         $user   = $this->security->getUser();
         $tenant = $user?->getTenant();
 
-        $criteria = $tenant ? ['tenant' => $tenant] : [];
-        $threats  = $this->repository->findBy($criteria, ['detectionDate' => 'DESC']);
-
-        if ($severity !== null && $severity !== '') {
-            $threats = array_filter($threats, fn(ThreatIntelligence $t): bool => $t->getSeverity() === $severity);
+        $list = ListQuery::of(
+            $this->repository->createQueryBuilder('t')->orderBy('t.detectionDate', \SortDirection::Descending),
+        )
+            ->equals('t.severity', $request->query->get('severity'))
+            ->equals('t.threatType', $request->query->get('threatType'))
+            ->equals('t.status', $request->query->get('status'))
+            ->contains(
+                ['t.title', 't.description', 't.threatType', 't.cveId', 't.source'],
+                trim((string) $request->query->get('q', '')),
+            );
+        if ($tenant) {
+            $list->tenants([$tenant]);
         }
 
-        if ($threatType !== null && $threatType !== '') {
-            $threats = array_filter($threats, fn(ThreatIntelligence $t): bool => $t->getThreatType() === $threatType);
-        }
-
-        if ($status !== null && $status !== '') {
-            $threats = array_filter($threats, fn(ThreatIntelligence $t): bool => $t->getStatus() === $status);
-        }
-
-        if ($q !== '') {
-            $needle  = mb_strtolower($q);
-            $threats = array_filter($threats, function (ThreatIntelligence $t) use ($needle): bool {
-                $haystack = mb_strtolower(
-                    ($t->getTitle() ?? '')
-                    . ' ' . ($t->getDescription() ?? '')
-                    . ' ' . ($t->getThreatType() ?? '')
-                    . ' ' . ($t->getCveId() ?? '')
-                    . ' ' . ($t->getSource() ?? '')
-                );
-                return str_contains($haystack, $needle);
-            });
-        }
-
-        $threats = array_values($threats);
-
+        // The chips count the same filtered set as the list.
         $stats = [
-            'total'    => count($threats),
-            'critical' => count(array_filter($threats, fn(ThreatIntelligence $t): bool => $t->getSeverity() === 'critical')),
-            'high'     => count(array_filter($threats, fn(ThreatIntelligence $t): bool => $t->getSeverity() === 'high')),
-            'open'     => count(array_filter($threats, fn(ThreatIntelligence $t): bool => !in_array($t->getStatus(), [ThreatIntelligenceStatus::Closed->value, ThreatIntelligenceStatus::Mitigated->value], true))),
+            'total'    => $list->countWhere(),
+            'critical' => $list->countWhere('t.severity = :critical', ['critical' => 'critical']),
+            'high'     => $list->countWhere('t.severity = :high', ['high' => 'high']),
+            'open'     => $list->countWhere('t.status NOT IN (:closed)', [
+                'closed' => [ThreatIntelligenceStatus::Closed->value, ThreatIntelligenceStatus::Mitigated->value],
+            ]),
         ];
 
         return $this->render('threat_intelligence/index.html.twig', [
-            'page'  => ListPage::fromRequest($threats, $request), // `q` is applied above, the chips count the same set
+            'page'  => $list->page($request),
             'stats' => $stats,
         ]);
     }

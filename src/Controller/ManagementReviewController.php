@@ -6,7 +6,7 @@ namespace App\Controller;
 
 use App\Controller\Trait\BulkActionTrait;
 use App\Service\BulkDeleteService;
-use DateTimeInterface;
+use DateTime;
 use DateTimeImmutable;
 use App\Controller\Trait\InPageFormTrait;
 use App\Entity\ManagementReview;
@@ -18,7 +18,7 @@ use App\Service\ManagementReview\ReviewOutcomeService;
 use App\Service\ManagementReviewAutoCollector;
 use App\Service\PdfExportService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -50,32 +50,20 @@ class ManagementReviewController extends AbstractController
     public function index(Request $request): Response
     {
         $status = (string) $request->query->get('status', '');
-        $reviews = $this->managementReviewRepository->findAll();
-        if ($status !== '') {
-            $reviews = array_values(array_filter(
-                $reviews,
-                static fn (ManagementReview $r): bool => $r->getStatus() === $status,
-            ));
-        }
+        $list = ListQuery::of($this->managementReviewRepository->createQueryBuilder('r')->orderBy('r.id', \SortDirection::Ascending))
+            ->equals('r.status', $status)
+            ->search($request, ['r.title']);
 
-        $thisYear = date('Y');
+        $thisYear = (int) date('Y');
 
         return $this->render('management_review/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $reviews,
-                $request,
-                static fn (ManagementReview $r): array => [$r->getTitle()],
-            ),
             'status' => $status,
-            'planned_count' => count(array_filter(
-                $reviews,
-                static fn (ManagementReview $r): bool => $r->getStatus() === ManagementReviewStatus::Planned->value,
-            )),
-            'year_count' => count(array_filter(
-                $reviews,
-                static fn (ManagementReview $r): bool => $r->getReviewDate() instanceof DateTimeInterface
-                    && $r->getReviewDate()->format('Y') === $thisYear,
-            )),
+            'planned_count' => $list->countWhere('r.status = :planned', ['planned' => ManagementReviewStatus::Planned->value]),
+            'year_count' => $list->countWhere(
+                'r.reviewDate >= :yearStart AND r.reviewDate < :yearEnd',
+                ['yearStart' => new DateTime($thisYear . '-01-01'), 'yearEnd' => new DateTime(($thisYear + 1) . '-01-01')],
+            ),
+            'page' => $list->page($request),
         ]);
     }
     #[Route('/management-review/new', name: 'app_management_review_new', methods: ['GET', 'POST'])]

@@ -80,7 +80,7 @@ class InAppNotificationCenterController extends AbstractController
         }
 
         return $this->render('notification_center/index.html.twig', [
-            'page'           => ListPage::fromRequest(
+            'page'           => ListPage::fromRequest( // @bounded-load: getInAppDeliveries() caps the query at 100 rows; module and JSON-payload severity cannot be filtered in SQL
                 $deliveries,
                 $request,
                 static fn (NotificationDelivery $d): array => [
