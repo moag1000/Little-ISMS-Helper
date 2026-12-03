@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeImmutable;
 use App\Entity\Tenant;
 use App\Enum\PatchStatus;
@@ -396,6 +397,7 @@ public function __construct()
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(PatchStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

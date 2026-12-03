@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -631,6 +632,7 @@ class Tenant
      * 30+ legacy readers (including Doctrine `findBy(['isActive' => true])`)
      * stay correct.
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

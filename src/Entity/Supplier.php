@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\{ApiReadOnlyEvidence, ModuleField, PersonalDataResource, RequiresModule, ManagerOrResponsibleField};
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use DateTime;
@@ -388,6 +389,7 @@ class Supplier
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(SupplierStatus|string $status): static
     {
         // Accept both enum and string; string-passing callers keep working unchanged.

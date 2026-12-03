@@ -8,9 +8,8 @@ use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\IdentifierRuleError;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -31,9 +30,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * ends the action (an `if` that returns or throws, a return) — a bare call or one only logged gates nothing, nor
  * does `false && ...`. Exception: `// @no-module-gate-required: <reason>` in the lead of the action or class.
  *
- * @implements Rule<InClassNode>
  */
-final class ModuleGateRule implements Rule
+final class ModuleGateRule extends ClassLikeGateRule
 {
     private const MARKER = '@no-module-gate-required';
     private const ROUTE = ['Symfony\Component\Routing\Attribute\Route', 'Symfony\Component\Routing\Annotation\Route'];
@@ -106,19 +104,14 @@ final class ModuleGateRule implements Rule
         '/(?<![a-z])(internal[-_]?)?audits?(?![a-z]|[-_]?(log|freeze|trail|package|workbook))/i' => 'audits',
     ];
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $name = $node->getClassReflection()->getName();
+        $name = $reflection->getName();
         if (str_starts_with($name, 'App\Form\\')) {
-            return $this->formPass($node->getOriginalNode(), $scope);
+            return $this->formPass($classNode, $scope);
         }
-        if (str_starts_with($name, 'App\Controller\\') && !$node->getClassReflection()->isAbstract()) {
-            return $this->controllerPass($node->getOriginalNode(), $scope);
+        if (str_starts_with($name, 'App\Controller\\') && !$reflection->isAbstract()) {
+            return $this->controllerPass($classNode, $scope);
         }
 
         return [];

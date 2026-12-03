@@ -11,6 +11,7 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
+use App\Attribute\OnlyCalledFrom;
 use Symfony\Component\Serializer\Attribute\Groups;
 use DateTimeInterface;
 use DateTimeImmutable;
@@ -507,6 +508,7 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     public function isArchived(): bool { return $this->isArchived; }
     public function setIsArchived(bool $isArchived): static { $this->isArchived = $isArchived; return $this; }
     public function getStatus(): string { return $this->status; }
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(DocumentStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

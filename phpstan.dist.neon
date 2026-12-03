@@ -26,8 +26,8 @@ parameters:
 
     # src/Entity/ and src/Lifecycle/ are analysed like the rest of src/. They
     # used to be excluded wholesale because they may call setStatus()
-    # directly — NoDirectSetStatusRule allows those directories itself
-    # (ALLOWED_FILE_PATTERNS), so no path exclusion is needed.
+    # directly — #[OnlyCalledFrom] allows the declaring entity and
+    # App\Lifecycle itself (OnlyCalledFromRule), so no path exclusion is needed.
 
     ignoreErrors:
         # Doctrine assigns generated ids (#[ORM\GeneratedValue]) via
@@ -90,9 +90,11 @@ services:
         class: App\Tests\PHPStan\Rule\Gate\TenantPinRestoreRule
         tags:
             - phpstan.rules.rule
-    # Gate 85 — fulfilment values have one writer (receiver by type)
+    # G1a (Welle 13) — #[OnlyCalledFrom] on the method: status of lifecycle records only via LifecycleService,
+    # fulfilment values only via FulfillmentDerivationService (former Gate 85 type part + NoDirectSetStatusRule),
+    # in every call spelling and as bulk DQL/SQL UPDATE
     -
-        class: App\Tests\PHPStan\Rule\Gate\FulfillmentSingleWriterRule
+        class: App\Tests\PHPStan\Rule\Gate\OnlyCalledFromRule
         tags:
             - phpstan.rules.rule
     # Gate 104 (S33) — pages of records about a person carry a read rule (PersonalDataRecordVoter)
@@ -104,13 +106,6 @@ services:
     # Gate 105 (S34) — evidence-named entity fields say who writes them
     -
         class: App\Tests\PHPStan\Rule\Gate\EvidenceFieldNameRule
-        tags:
-            - phpstan.rules.rule
-
-    # X.5b — Prevents `setStatus()` outside src/Entity/ and src/Lifecycle/
-    # (the rule skips those directories, migrations and tests on its own)
-    -
-        class: App\Tests\PHPStan\Rule\NoDirectSetStatusRule
         tags:
             - phpstan.rules.rule
 

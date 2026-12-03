@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Person;
 use App\Enum\PrototypeProtectionAssessmentStatus;
 use App\Repository\PrototypeProtectionAssessmentRepository;
@@ -221,6 +222,7 @@ class PrototypeProtectionAssessment
     public function setScope(?string $scope): self { $this->scope = $scope; return $this; }
 
     public function getStatus(): string { return $this->status; }
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(PrototypeProtectionAssessmentStatus|string $status): self
     {
         // Accept both enum and string so new code can pass the typed enum while

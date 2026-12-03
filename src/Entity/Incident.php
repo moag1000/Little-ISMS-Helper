@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\{ApiReadOnlyEvidence, ModuleField, CreateOnly, ManagerOrResponsibleField};
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
@@ -478,6 +479,7 @@ class Incident
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(?IncidentStatus $status): static
     {
         $this->status = $status;

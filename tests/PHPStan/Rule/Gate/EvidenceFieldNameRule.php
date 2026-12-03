@@ -7,8 +7,7 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Property;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
-use PHPStan\Rules\Rule;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -26,9 +25,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * `RiskAppetite.approvedBy`, `actualCompletionDate` and `actualRpoAchieved` do not fall through again. Old cases
  * sit in phpstan-gates-baseline.neon with their reason (`reportUnmatched`: the list only shrinks).
  *
- * @implements Rule<InClassNode>
  */
-final class EvidenceFieldNameRule implements Rule
+final class EvidenceFieldNameRule extends ClassLikeGateRule
 {
     private const NAME = '/^(?:approved|verified|verificationDate|signed|accepted|certified|closed|resolved|submitted|confirmed|actual(?!Time|Minutes|Hours)|lastReview|lastAudit|lastTest)'
         . '|(?:ApprovedBy|ApprovedAt|VerifiedBy|VerifiedAt|ReportedAt|SubmittedAt|ClosedAt|AcceptedAt|SignedAt|ConfirmedAt|NotifiedAt|ReviewedAt|ReviewedBy)$/';
@@ -40,18 +38,13 @@ final class EvidenceFieldNameRule implements Rule
         'App\Attribute\FrozenInEndState',
     ];
 
-    public function getNodeType(): string
-    {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
         $rel = GateAst::relative($scope->getFile());
         if (!str_starts_with($rel, 'src/Entity/')) {
             return [];
         }
-        $class = $node->getOriginalNode();
+        $class = $classNode;
         if (!$class instanceof Node\Stmt\Class_
             || GateAst::attributes($class, 'Doctrine\ORM\Mapping\Entity') === []
             || GateAst::attributes($class, 'App\Attribute\EvidenceRecord') !== []) {

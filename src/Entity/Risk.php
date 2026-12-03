@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Trait\RiskOwnerPersonTrait;
 use App\Risk\RiskMatrixThresholds;
 use DateTimeInterface;
@@ -691,6 +692,7 @@ class Risk
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(?RiskStatus $status): static
     {
         $this->status = $status;

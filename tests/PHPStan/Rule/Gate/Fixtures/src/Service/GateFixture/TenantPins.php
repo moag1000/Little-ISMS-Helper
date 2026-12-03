@@ -20,13 +20,66 @@ final class TenantPins
         $this->tenantContext->setCurrentTenant($t); // expect: gate97.pinNotRestored
     }
 
-    public function restored(Tenant $t, ?Tenant $previous): void
+    public function restored(Tenant $t): void
     {
+        $restore = $this->tenantContext->capture();
+        try {
+            $this->tenantContext->setCurrentTenant($t);
+        } finally {
+            $restore();
+        }
+    }
+
+    /** G8 (Welle 11): a second pin in the finally is no restore. */
+    public function pinnedAgainInFinally(Tenant $t, ?Tenant $previous): void
+    {
+        try {
+            $this->tenantContext->setCurrentTenant($t); // expect: gate97.pinNotRestored
+        } finally {
+            $this->tenantContext->setCurrentTenant($previous); // expect: gate97.pinNotRestored
+        }
+    }
+
+    /** G4: a finally that resets some other object whose name holds "tenant". */
+    public function finallyResetsLookAlike(Tenant $t, \ArrayIterator $tenantList): void
+    {
+        try {
+            $this->tenantContext->setNoOrganisation(); // expect: gate97.pinNotRestored
+        } finally {
+            $tenantList->rewind();
+            $this->tenantLookAlike()->reset();
+        }
+    }
+
+    /** HoldingScope::asTenant(): the previous organisation, read before the try, goes back in the finally. */
+    public function previousPutBack(Tenant $t): void
+    {
+        $previous = $this->tenantContext->getCurrentTenant();
         try {
             $this->tenantContext->setCurrentTenant($t);
         } finally {
             $this->tenantContext->setCurrentTenant($previous);
         }
+    }
+
+    public function resetInFinally(Tenant $t): void
+    {
+        try {
+            $this->tenantContext->setNoOrganisation();
+        } finally {
+            $this->tenantContext->reset();
+        }
+    }
+
+    /** A method of the same name on another class is no pin. */
+    public function otherClass(\App\Service\GateFixture\TenantPinLookAlike $other, Tenant $t): void
+    {
+        $other->setCurrentTenant($t);
+    }
+
+    private function tenantLookAlike(): TenantPinLookAlike
+    {
+        return new TenantPinLookAlike();
     }
 
     public function runAs(Tenant $t): void
@@ -56,8 +109,12 @@ final class TenantPins
     {
         call_user_func([$this->tenantContext, 'setCurrentTenant'], $t); // expect: gate97.pinNotRestored
         $this->tenantContext->{'setCurrent' . 'Tenant'}($t); // expect: gate97.pinNotRestored
-        $m = 'setNoOrganisation'; // expect: gate97.pinNotRestored
-        $this->tenantContext->$m();
+        $m = 'setNoOrganisation';
+        $this->tenantContext->$m(); // expect: gate97.pinNotRestored
+        $n = 'set' . 'NoOrganisation'; // G2: the name folded from a local variable
+        $this->tenantContext->{$n}(); // expect: gate97.pinNotRestored
+        $f = $this->tenantContext->setCurrentTenant(...); // expect: gate97.pinNotRestored
+        (new \ReflectionMethod($this->tenantContext, 'setCurrent' . 'Tenant'))->invoke($this->tenantContext, $t); // expect: gate97.pinNotRestored
         [$this->tenantContext, 'setNoOrganisation'](); // expect: gate97.pinNotRestored
     }
 
@@ -67,7 +124,7 @@ final class TenantPins
         try {
             $later = fn () => $this->tenantContext->setCurrentTenant($t); // expect: gate97.pinNotRestored
         } finally {
-            $this->tenantContext->setCurrentTenant($previous);
+            $this->tenantContext->setCurrentTenant($previous); // expect: gate97.pinNotRestored
         }
 
         return $later;
@@ -88,4 +145,29 @@ final class TenantPins
         // @tenant-pin-ok: fixture of a reviewed pin
         $this->tenantContext->setCurrentTenant($t);
     }
+}
+
+final class TenantPinLookAlike
+{
+    public function setCurrentTenant(Tenant $t): void
+    {
+    }
+
+    public function reset(): void
+    {
+    }
+}
+
+/** G3: the pin in a trait, read in the context of the class that uses it. */
+trait PinsInTrait
+{
+    public function pinFromTrait(TenantContext $tc, Tenant $t): void
+    {
+        $tc->setCurrentTenant($t); // expect: gate97.pinNotRestored
+    }
+}
+
+final class UsesPinTrait
+{
+    use PinsInTrait;
 }

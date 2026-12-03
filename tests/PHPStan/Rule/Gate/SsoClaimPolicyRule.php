@@ -7,9 +7,7 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -35,9 +33,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * (Host also via `$_SERVER`, `headers->get('host')`, `getBaseUrl()`, absolute router URLs), any `*link*` flag
  * with a truthy default is a linking switch, and a request id that is only ever null is no request id.
  *
- * @implements Rule<InClassNode>
  */
-final class SsoClaimPolicyRule implements Rule
+final class SsoClaimPolicyRule extends ClassLikeGateRule
 {
     private const POLICY = 'App\Service\Sso\SsoClaimPolicy';
     private const AUTHENTICATOR = 'Symfony\Component\Security\Http\Authenticator\AuthenticatorInterface';
@@ -75,19 +72,13 @@ final class SsoClaimPolicyRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
+        $class = $reflection;
         $name = $class->getName();
         if (!str_starts_with($name, 'App\\')) {
             return [];
         }
-        $classNode = $node->getOriginalNode();
         $rel = GateAst::relative($scope->getFile());
         $errors = [];
         $error = static function (string $id, Node $at, string $message) use (&$errors, $rel): void {

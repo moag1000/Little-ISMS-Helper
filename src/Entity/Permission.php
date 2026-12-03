@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use Stringable;
 use DateTimeImmutable;
 use App\Repository\PermissionRepository;
@@ -218,6 +219,7 @@ class Permission implements Stringable
      * Do NOT call directly outside the initial-marking bootstrap; route
      * transitions through LifecycleService::transition().
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

@@ -7,8 +7,7 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
-use PHPStan\Rules\Rule;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -24,9 +23,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *       `new Markup` no longer covers a second one two lines below), `'Twig\Markup'` as a string is refused like
  *       `Markup::class`, and escaper safe classes (`setSafeClasses()`, `addSafeClass()`) need the marker.
  *
- * @implements Rule<InClassNode>
  */
-final class MarkupOutputRule implements Rule
+final class MarkupOutputRule extends ClassLikeGateRule
 {
     private const MARKUP = 'Twig\Markup';
     private const PHPWORD = 'PhpOffice\PhpWord\PhpWord';
@@ -35,14 +33,9 @@ final class MarkupOutputRule implements Rule
     /** The filters that turn reviewed HTML / encoded JSON into Markup (`|fa_html`, `|fa_json`). */
     private const MARKUP_FILTERS = 'App\Twig\OutputEscapingExtension';
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection()->getName();
+        $class = $reflection->getName();
         if (!str_starts_with($class, 'App\\')) {
             return [];
         }
@@ -54,7 +47,7 @@ final class MarkupOutputRule implements Rule
                 ->identifier('gate92.' . $id)->line($at->getStartLine())->build();
         };
 
-        foreach (GateAst::find($node->getOriginalNode(), static fn (Node $n): bool => true) as $n) {
+        foreach (GateAst::find($classNode, static fn (Node $n): bool => true) as $n) {
             $name = match (true) {
                 $n instanceof Expr\New_ && $n->class instanceof Node\Name => ltrim($n->class->toString(), '\\'),
                 $n instanceof Expr\StaticCall && $n->class instanceof Node\Name => ltrim($n->class->toString(), '\\'),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Enum\PolicyTemplateStatus;
 use App\Repository\PolicyTemplateRepository;
 use DateTimeImmutable;
@@ -609,6 +610,7 @@ class PolicyTemplate
      * existing code that reads isActive; callers should prefer setStatus()
      * over setIsActive() when the lifecycle is involved.
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(PolicyTemplateStatus|string $status): self
     {
         // Accept both enum and string so new code can pass the typed enum

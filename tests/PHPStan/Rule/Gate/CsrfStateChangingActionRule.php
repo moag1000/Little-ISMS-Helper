@@ -8,10 +8,8 @@ use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\IdentifierRuleError;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -33,9 +31,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * object manager (property, parameter, `->getManager()`), itself or in a helper; a deliberate write carries
  * `// @get-write-ok: <reason>`. A static token id with a route placeholder (`'delete_{id}'`) is never interpolated.
  *
- * @implements Rule<InClassNode>
  */
-final class CsrfStateChangingActionRule implements Rule
+final class CsrfStateChangingActionRule extends ClassLikeGateRule
 {
     private const ROUTE = ['Symfony\Component\Routing\Attribute\Route', 'Symfony\Component\Routing\Annotation\Route'];
     private const CSRF_ATTRIBUTE = ['Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid'];
@@ -51,15 +48,9 @@ final class CsrfStateChangingActionRule implements Rule
         'approve', 'reject', 'archive', 'import', 'execute', 'transition', 'send', 'dispatch', 'record', 'store',
         'assign', 'revoke', 'restore', 'handle'];
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
-        $classNode = $node->getOriginalNode();
+        $class = $reflection;
         $file = $scope->getFile();
         if (str_starts_with($class->getName(), 'App\Form\\')) {
             return $this->formCsrfOff($classNode, $class, $file);

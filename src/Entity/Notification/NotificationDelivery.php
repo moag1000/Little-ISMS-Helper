@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\Notification;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Tenant;
 use App\Enum\NotificationDeliveryStatus;
 use App\Repository\Notification\NotificationDeliveryRepository;
@@ -131,6 +132,7 @@ class NotificationDelivery
      * Accepts both enum and string so new code can pass the typed enum while
      * existing string-passing callers keep working unchanged.
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(NotificationDeliveryStatus|string $status): static
     {
         $this->status = is_string($status) ? $status : $status->value;

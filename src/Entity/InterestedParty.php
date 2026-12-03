@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
@@ -486,6 +487,7 @@ class InterestedParty
      * production code — call-sites that need a transition must go through
      * LifecycleService::transition().
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

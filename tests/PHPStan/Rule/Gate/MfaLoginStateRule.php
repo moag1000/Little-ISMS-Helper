@@ -8,9 +8,7 @@ use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -28,9 +26,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *      carries `// @mfa-ok: <reason>` in the lead of that method.
  *   3. `'/setup'` is not an always-allowed path of the MFA enforcers.
  *
- * @implements Rule<InClassNode>
  */
-final class MfaLoginStateRule implements Rule
+final class MfaLoginStateRule extends ClassLikeGateRule
 {
     private const STATE = 'App\Security\Mfa\MfaSessionState';
     private const ENFORCERS = [
@@ -42,18 +39,12 @@ final class MfaLoginStateRule implements Rule
         ['App\EventSubscriber\SecurityEventSubscriber', '_security_token'], // request attribute, read only
     ];
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
+        $class = $reflection;
         if (!str_starts_with($class->getName(), 'App\\') || $class->getName() === self::STATE) {
             return [];
         }
-        $classNode = $node->getOriginalNode();
         $file = $scope->getFile();
         $rel = GateAst::relative($file);
         $errors = [];

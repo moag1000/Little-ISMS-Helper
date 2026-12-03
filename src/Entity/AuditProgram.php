@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Repository\AuditProgramRepository;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
@@ -219,6 +220,7 @@ class AuditProgram
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

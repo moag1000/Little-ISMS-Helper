@@ -7,10 +7,9 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ReflectionProvider;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\IdentifierRuleError;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -28,9 +27,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * intended use; `basename()` makes it one file name. `'/public/' . $var` stays refused except the fixed upload
  * folder property. A reviewed exception carries `// @stored-path-ok: <reason>` on the line or directly above it.
  *
- * @implements Rule<InClassNode>
  */
-final class StoredFilePathRule implements Rule
+final class StoredFilePathRule extends ClassLikeGateRule
 {
     private const REGISTRY = 'App\Service\Upload\StoredFilePath';
     private const EXEMPT = [self::REGISTRY, 'App\Service\Upload\ProtectedUploads'];
@@ -54,20 +52,15 @@ final class StoredFilePathRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection()->getName();
+        $class = $reflection->getName();
         if (!str_starts_with($class, 'App\\') || str_starts_with($class, 'App\Tests\\') || in_array($class, self::EXEMPT, true)) {
             return [];
         }
         $file = $scope->getFile();
         $errors = [];
-        foreach ($node->getOriginalNode()->getMethods() as $method) {
+        foreach ($classNode->getMethods() as $method) {
             $aliases = $this->aliases($method, $scope);
             $reported = [];
             foreach (GateAst::find($method, static fn (Node $n): bool => true) as $n) {

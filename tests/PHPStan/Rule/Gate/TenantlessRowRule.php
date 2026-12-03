@@ -7,10 +7,8 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -31,9 +29,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *                  `COALESCE(IDENTITY(x.tenant), :t) = :t`. The entity is the repository's (constructor
  *                  `parent::__construct($registry, X::class)` or the class name).
  *
- * @implements Rule<InClassNode>
  */
-final class TenantlessRowRule implements Rule
+final class TenantlessRowRule extends ClassLikeGateRule
 {
     private const SKIP_NEW = ['src/Entity/', 'src/DataFixtures/', 'src/Service/Restore/', 'src/Migrations/'];
     private const SHARED = 'App\Doctrine\SharedTenantRowsInterface';
@@ -46,15 +43,9 @@ final class TenantlessRowRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
-        $classNode = $node->getOriginalNode();
+        $class = $reflection;
         $file = $scope->getFile();
         $rel = GateAst::relative($file);
         if (!str_starts_with($rel, 'src/')) {

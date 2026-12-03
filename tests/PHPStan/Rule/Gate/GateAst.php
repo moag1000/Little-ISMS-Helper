@@ -28,6 +28,9 @@ final class GateAst
     /** @var array<string, list<array{int, int, string}>> file => [startLine, endLine, text] */
     private static array $comments = [];
 
+    /** @var list<\SplObjectStorage<Node, Node\FunctionLike>> enclosing function of each node, see withLocals() */
+    private static array $functions = [];
+
     public static function finder(): NodeFinder
     {
         return new NodeFinder();
@@ -169,8 +172,10 @@ final class GateAst
     }
 
     /**
-     * The constant strings an expression can be, evaluated by PHPStan (literals, class constants, `self::X`,
-     * concatenation of constants, sprintf of constants). Empty when not constant.
+     * The constant strings an expression can be: what PHPStan evaluates (literals, class constants, `self::X`,
+     * concatenation and sprintf of constants, the strings of a constant array) and, since G1a, what GateAst::fold()
+     * resolves beyond the class scope (a local variable assigned constant strings, implode/strrev/strtolower… of
+     * constants). Empty when not constant.
      *
      * @return list<string>
      */
@@ -191,8 +196,289 @@ final class GateAst
                 }
             }
         }
+        if ($values === []) {
+            $values = self::foldArray($expr, $scope) ?? self::fold($expr, $scope) ?? [];
+        }
 
         return $values;
+    }
+
+    /**
+     * Runs $work while GateAst knows the enclosing function of every node below $root, so fold() can read the
+     * assignments of a local variable. ClassLikeGateRule wraps every class rule in it.
+     *
+     * @template T
+     * @param callable(): T $work
+     * @return T
+     */
+    public static function withLocals(Node $root, callable $work): mixed
+    {
+        $map = new \SplObjectStorage();
+        $visitor = new class ($map) extends NodeVisitorAbstract {
+            /** @var list<Node\FunctionLike> */
+            private array $stack = [];
+
+            /** @param \SplObjectStorage<Node, Node\FunctionLike> $map */
+            public function __construct(private readonly \SplObjectStorage $map)
+            {
+            }
+
+            public function enterNode(Node $node): null
+            {
+                if ($this->stack !== []) {
+                    $this->map[$node] = $this->stack[count($this->stack) - 1];
+                }
+                if ($node instanceof Node\FunctionLike) {
+                    $this->stack[] = $node;
+                }
+
+                return null;
+            }
+
+            public function leaveNode(Node $node): null
+            {
+                if ($node instanceof Node\FunctionLike) {
+                    array_pop($this->stack);
+                }
+
+                return null;
+            }
+        };
+        $traverser = new NodeTraverser();
+        $traverser->addVisitor($visitor);
+        $traverser->traverse([$root]);
+        self::$functions[] = $map;
+        try {
+            return $work();
+        } finally {
+            array_pop(self::$functions);
+        }
+    }
+
+    /** The function, method, closure or arrow function $node sits in (known inside withLocals()). */
+    public static function functionOf(Node $node): ?Node\FunctionLike
+    {
+        $map = self::$functions[count(self::$functions) - 1] ?? null;
+
+        return $map !== null && $map->contains($node) ? $map[$node] : null;
+    }
+
+    /**
+     * The strings an expression can be, folded beyond PHPStan's class scope (G1a): literals, constants (through the
+     * scope), concatenation, interpolation, ternary/coalesce (both sides), the pure string functions below with
+     * constant arguments (`implode('_', ['', 'security', 'main'])`, `strrev('niam_ytiruces_')`) and a local variable
+     * whose every assignment in the enclosing function folds (`$m = 'set' . 'NoOrganisation'; …$m`). Null when one
+     * part is not decidable (a parameter, a call result, a variable assigned from one).
+     *
+     * @return list<string>|null
+     */
+    public static function fold(?Expr $expr, Scope $scope, int $depth = 0): ?array
+    {
+        if ($expr === null || $depth > 6) {
+            return null;
+        }
+        $constants = [];
+        foreach ($scope->getType($expr)->getConstantStrings() as $string) {
+            $constants[] = $string->getValue();
+        }
+        if ($constants !== []) {
+            return $constants;
+        }
+        if ($expr instanceof Node\Scalar\String_) {
+            return [$expr->value];
+        }
+        if ($expr instanceof Node\Scalar\Int_) {
+            return [(string) $expr->value];
+        }
+        if ($expr instanceof Expr\BinaryOp\Concat) {
+            return self::product([self::fold($expr->left, $scope, $depth + 1), self::fold($expr->right, $scope, $depth + 1)]);
+        }
+        if ($expr instanceof Node\Scalar\InterpolatedString) {
+            $parts = [];
+            foreach ($expr->parts as $part) {
+                $parts[] = $part instanceof Node\InterpolatedStringPart ? [$part->value] : self::fold($part, $scope, $depth + 1);
+            }
+
+            return self::product($parts);
+        }
+        if ($expr instanceof Expr\Ternary) {
+            $if = $expr->if === null ? self::fold($expr->cond, $scope, $depth + 1) : self::fold($expr->if, $scope, $depth + 1);
+            $else = self::fold($expr->else, $scope, $depth + 1);
+
+            return $if === null || $else === null ? null : array_values(array_unique([...$if, ...$else]));
+        }
+        if ($expr instanceof Expr\BinaryOp\Coalesce) {
+            $left = self::fold($expr->left, $scope, $depth + 1);
+            $right = self::fold($expr->right, $scope, $depth + 1);
+
+            return $left === null || $right === null ? null : array_values(array_unique([...$left, ...$right]));
+        }
+        if ($expr instanceof Expr\Assign) {
+            return self::fold($expr->expr, $scope, $depth + 1);
+        }
+        if ($expr instanceof Expr\FuncCall && $expr->name instanceof Node\Name && !$expr->isFirstClassCallable()) {
+            return self::foldCall($expr, $scope, $depth);
+        }
+        if ($expr instanceof Expr\Variable && is_string($expr->name)) {
+            $values = [];
+            foreach (self::assignedValues($expr) as $value) {
+                $folded = self::fold($value, $scope, $depth + 1);
+                if ($folded === null) {
+                    return null;
+                }
+                $values = [...$values, ...$folded];
+            }
+
+            return $values === [] ? null : array_values(array_unique($values));
+        }
+
+        return null;
+    }
+
+    /**
+     * Strings of an array literal (or a local variable holding one), one per item; null when an item is not
+     * decidable or spread.
+     *
+     * @return list<string>|null
+     */
+    public static function foldArray(?Expr $expr, Scope $scope, int $depth = 0): ?array
+    {
+        if ($expr instanceof Expr\Variable && is_string($expr->name) && $depth < 6) {
+            $values = [];
+            foreach (self::assignedValues($expr) as $value) {
+                $folded = self::foldArray($value, $scope, $depth + 1);
+                if ($folded === null) {
+                    return null;
+                }
+                $values = [...$values, ...$folded];
+            }
+
+            return $values === [] ? null : $values;
+        }
+        if (!$expr instanceof Expr\Array_) {
+            return null;
+        }
+        $values = [];
+        foreach ($expr->items as $item) {
+            if ($item === null || $item->unpack) {
+                return null;
+            }
+            $folded = self::fold($item->value, $scope, $depth + 1);
+            if ($folded === null || count($folded) !== 1) {
+                return null;
+            }
+            $values[] = $folded[0];
+        }
+
+        return $values;
+    }
+
+    /**
+     * Expressions assigned to the local variable $var in its function: `$v = …`, `$v ??= …`/`.=` make it
+     * undecidable. A closure's `use ($v)` and an arrow function read the variable of the function around them.
+     *
+     * @return list<Expr> empty when the variable has an assignment fold cannot follow (or none)
+     */
+    private static function assignedValues(Expr\Variable $var): array
+    {
+        $name = $var->name;
+        $fn = self::functionOf($var);
+        while ($fn instanceof Expr\ArrowFunction || ($fn instanceof Expr\Closure && array_filter(
+            $fn->uses,
+            static fn (Node\ClosureUse $use): bool => $use->var->name === $name && !$use->byRef,
+        ) !== [])) {
+            $fn = self::functionOf($fn);
+        }
+        if ($fn === null) {
+            return [];
+        }
+        foreach ($fn->getParams() as $param) {
+            if ($param->var instanceof Expr\Variable && $param->var->name === $name) {
+                return [];
+            }
+        }
+        $values = [];
+        $undecidable = false;
+        foreach (self::find($fn->getStmts() ?? [], static function (Node $n) use ($name, &$undecidable): bool {
+            if (($n instanceof Expr\AssignOp || $n instanceof Expr\AssignRef) && $n->var instanceof Expr\Variable
+                && $n->var->name === $name) {
+                $undecidable = true;
+            }
+            $target = static fn (?Node $x): bool => $x !== null && self::find($x, static fn (Node $v): bool => $v instanceof Expr\Variable
+                && $v->name === $name) !== [];
+            if (($n instanceof Node\Stmt\Foreach_ && ($target($n->valueVar) || $target($n->keyVar)))
+                || ($n instanceof Expr\Assign && ($n->var instanceof Expr\List_ || $n->var instanceof Expr\Array_) && $target($n->var))) {
+                $undecidable = true; // foreach and destructuring: the value comes from elsewhere
+            }
+
+            return $n instanceof Expr\Assign && $n->var instanceof Expr\Variable && $n->var->name === $name;
+        }, true) as $assign) {
+            \assert($assign instanceof Expr\Assign);
+            $values[] = $assign->expr;
+        }
+
+        return $undecidable ? [] : $values;
+    }
+
+    /** Pure string functions fold() evaluates when every argument folds. */
+    private const PURE = ['sprintf', 'vsprintf', 'implode', 'join', 'strrev', 'strtolower', 'strtoupper', 'ucfirst',
+        'lcfirst', 'ucwords', 'trim', 'ltrim', 'rtrim', 'str_replace', 'substr', 'str_repeat', 'basename', 'dirname',
+        'mb_strtolower', 'mb_strtoupper', 'strval', 'base64_decode', 'hex2bin', 'chr', 'str_pad', 'strtr'];
+
+    /** @return list<string>|null */
+    private static function foldCall(Expr\FuncCall $call, Scope $scope, int $depth): ?array
+    {
+        $name = strtolower(ltrim((string) $call->name, '\\'));
+        if (!in_array($name, self::PURE, true)) {
+            return null;
+        }
+        $args = [];
+        foreach ($call->getArgs() as $arg) {
+            if ($arg->unpack) {
+                return null;
+            }
+            $array = $arg->value instanceof Expr\Array_ || $arg->value instanceof Expr\Variable
+                ? self::foldArray($arg->value, $scope, $depth + 1) : null;
+            if ($array !== null) {
+                $args[] = [$array];
+                continue;
+            }
+            $folded = self::fold($arg->value, $scope, $depth + 1);
+            if ($folded === null || count($folded) !== 1) {
+                return null;
+            }
+            $args[] = [$folded[0]];
+        }
+        try {
+            $result = ($name === 'join' ? 'implode' : $name)(...array_map(static fn (array $a): mixed => $a[0], $args));
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return is_string($result) ? [$result] : null;
+    }
+
+    /**
+     * @param list<list<string>|null> $parts
+     * @return list<string>|null
+     */
+    private static function product(array $parts): ?array
+    {
+        $result = [''];
+        foreach ($parts as $part) {
+            if ($part === null) {
+                return null;
+            }
+            $next = [];
+            foreach ($result as $prefix) {
+                foreach ($part as $value) {
+                    $next[] = $prefix . $value;
+                }
+            }
+            $result = array_slice(array_values(array_unique($next)), 0, 32);
+        }
+
+        return $result;
     }
 
     /**
@@ -246,6 +532,148 @@ final class GateAst
         $strings = self::strings($expr, $scope);
 
         return count($strings) === 1 ? $strings[0] : null;
+    }
+
+    /**
+     * Every call below $nodes in every spelling the gates must see as the same call (G1a): `->m()`, `?->m()`,
+     * `X::m()`, `m()`, the first-class callable `->m(...)`, a name built from constants (`->{'set' . 'Status'}()`,
+     * `$m = 'setStatus'; ->{$m}()`), an array callable `[$o, 'm']` / `[X::class, 'm']` wherever it stands
+     * (`call_user_func`, `array_map`, `Closure::fromCallable`, `[$o, 'm']()`), a string callable `'X::m'` / `'m'`
+     * handed to call_user_func(_array), and `$f = 'unlink'; $f($path)`. A name that does not fold is reported
+     * with name null (Gate 107 refuses such calls in src/).
+     *
+     * @param Node|list<Node>|array<Node> $nodes
+     * @return list<array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string}>
+     *         kind: method (receiver set), static (class set), function, callable (array/string callable)
+     */
+    public static function calls(Node|array $nodes, Scope $scope, bool $ownScopeOnly = false): array
+    {
+        $calls = [];
+        $names = static fn (?Expr $expr): array => $expr === null ? [] : array_map('strtolower', self::fold($expr, $scope) ?? []);
+        foreach (self::find($nodes, static fn (Node $n): bool => $n instanceof Expr\CallLike || $n instanceof Expr\Array_, $ownScopeOnly) as $n) {
+            $args = $n instanceof Expr\CallLike && !$n->isFirstClassCallable() ? $n->getArgs() : [];
+            if ($n instanceof Expr\MethodCall || $n instanceof Expr\NullsafeMethodCall) {
+                $list = $n->name instanceof Node\Identifier ? [$n->name->toLowerString()] : $names($n->name);
+                foreach ($list === [] ? [null] : $list as $name) {
+                    $calls[] = ['node' => $n, 'receiver' => $n->var, 'class' => null, 'name' => $name, 'args' => $args, 'kind' => 'method'];
+                }
+            } elseif ($n instanceof Expr\StaticCall) {
+                $class = $n->class instanceof Node\Name ? ltrim($n->class->toString(), '\\') : null;
+                $list = $n->name instanceof Node\Identifier ? [$n->name->toLowerString()] : $names($n->name);
+                foreach ($list === [] ? [null] : $list as $name) {
+                    $calls[] = ['node' => $n, 'receiver' => $n->class instanceof Expr ? $n->class : null, 'class' => $class,
+                        'name' => $name, 'args' => $args, 'kind' => 'static'];
+                }
+            } elseif ($n instanceof Expr\FuncCall) {
+                $list = $n->name instanceof Node\Name ? [strtolower($n->name->getLast())] : (
+                    $n->name instanceof Expr\Array_ ? [] : $names($n->name));
+                if (!$n->name instanceof Expr\Array_) {
+                    foreach ($list === [] ? [null] : $list as $name) {
+                        $calls[] = ['node' => $n, 'receiver' => null, 'class' => null, 'name' => $name, 'args' => $args, 'kind' => 'function'];
+                    }
+                }
+                if (in_array($list[0] ?? null, ['call_user_func', 'call_user_func_array', 'forward_static_call',
+                    'forward_static_call_array'], true)) {
+                    $first = self::arg($n, 0);
+                    foreach ($first instanceof Expr\Array_ ? [] : $names($first) as $string) {
+                        // 'X::m' or 'unlink' as a string callable
+                        [$class, $method] = str_contains($string, '::') ? explode('::', $string, 2) : [null, $string];
+                        $calls[] = ['node' => $n, 'receiver' => null, 'class' => $class, 'name' => $method,
+                            'args' => array_slice($args, 1), 'kind' => 'callable'];
+                    }
+                }
+            } elseif ($n instanceof Expr\Array_ && count($n->items) === 2 && $n->items[0] !== null && $n->items[1] !== null
+                && $n->items[0]->key === null && $n->items[1]->key === null && !$n->items[0]->unpack) {
+                $target = $n->items[0]->value;
+                $class = null;
+                if ($target instanceof Expr\ClassConstFetch && $target->class instanceof Node\Name
+                    && $target->name instanceof Node\Identifier && $target->name->toLowerString() === 'class') {
+                    $class = ltrim($target->class->toString(), '\\');
+                } elseif (!$scope->getType($target)->isObject()->yes() && !$target instanceof Expr\Variable
+                    && !$target instanceof Expr\PropertyFetch && !$target instanceof Expr\MethodCall
+                    && !$target instanceof Expr\New_) {
+                    continue; // ['a', 'b'] is a list, not a callable
+                }
+                foreach ($names($n->items[1]->value) as $name) {
+                    if (preg_match('/^[a-z_][a-z0-9_]*$/', $name) === 1) {
+                        $calls[] = ['node' => $n, 'receiver' => $class === null ? $target : null, 'class' => $class,
+                            'name' => $name, 'args' => [], 'kind' => 'callable'];
+                    }
+                }
+            }
+        }
+
+        return $calls;
+    }
+
+    /**
+     * True when $node never runs: inside `if (false)` / `while (false)` / an `elseif (false)`, on the right of
+     * `false &&` or `true ||`, or after a return/throw/exit/continue/break in the same statement list (G1a: a guard
+     * call in dead code protected nothing, G89/G99/G113).
+     *
+     * @param \SplObjectStorage<Node, Node> $parents
+     */
+    public static function dead(Node $node, \SplObjectStorage $parents, Scope $scope): bool
+    {
+        $child = $node;
+        while (isset($parents[$child])) {
+            $parent = $parents[$child];
+            if ($parent instanceof Node\FunctionLike) {
+                return false;
+            }
+            if (($parent instanceof Node\Stmt\If_ || $parent instanceof Node\Stmt\ElseIf_ || $parent instanceof Node\Stmt\While_)
+                && in_array($child, $parent->stmts, true) && $scope->getType($parent->cond)->toBoolean()->isFalse()->yes()) {
+                return true;
+            }
+            if (($parent instanceof Expr\BinaryOp\BooleanAnd || $parent instanceof Expr\BinaryOp\LogicalAnd)
+                && $child === $parent->right && $scope->getType($parent->left)->toBoolean()->isFalse()->yes()) {
+                return true;
+            }
+            if (($parent instanceof Expr\BinaryOp\BooleanOr || $parent instanceof Expr\BinaryOp\LogicalOr)
+                && $child === $parent->right && $scope->getType($parent->left)->toBoolean()->isTrue()->yes()) {
+                return true;
+            }
+            if ($parent instanceof Expr\Ternary && $parent->if !== null) {
+                $cond = $scope->getType($parent->cond)->toBoolean();
+                if (($child === $parent->if && $cond->isFalse()->yes()) || ($child === $parent->else && $cond->isTrue()->yes())) {
+                    return true;
+                }
+            }
+            if ($child instanceof Node\Stmt) {
+                foreach ($parent->getSubNodeNames() as $sub) {
+                    $list = $parent->{$sub};
+                    if (!is_array($list) || !in_array($child, $list, true)) {
+                        continue;
+                    }
+                    foreach ($list as $sibling) {
+                        if ($sibling === $child) {
+                            break;
+                        }
+                        if ($sibling instanceof Node\Stmt\Return_ || $sibling instanceof Node\Stmt\Continue_
+                            || $sibling instanceof Node\Stmt\Break_
+                            || ($sibling instanceof Node\Stmt\Expression && ($sibling->expr instanceof Expr\Throw_
+                                || $sibling->expr instanceof Expr\Exit_))) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            $child = $parent;
+        }
+
+        return false;
+    }
+
+    /** True for an App class (an anonymous class by its file: under src/, not vendor/). */
+    public static function isAppCode(ClassReflection $class, string $file): bool
+    {
+        if ($class->isAnonymous()) {
+            $path = str_replace('\\', '/', $class->getFileName() ?? $file);
+
+            return str_contains($path, '/src/') && !str_contains($path, '/vendor/');
+        }
+
+        return str_starts_with($class->getName(), 'App\\') && !str_starts_with($class->getName(), 'App\\Tests\\');
     }
 
     /**

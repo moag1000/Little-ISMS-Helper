@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use App\Repository\SupplierQuestionnaireRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -162,6 +163,7 @@ class SupplierQuestionnaire
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;
