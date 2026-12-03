@@ -62,6 +62,7 @@ final class MissingDpoForGdprRule extends AbstractGlobalAlvaHintRule
         }
 
         // Check if any user in this tenant has ROLE_DPO
+        // @role-lookup-ok: existence check, no recipient (the duty is DpoUnassignedSource)
         $dpoUsers = $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant);
         if ($dpoUsers !== []) {
             return null;

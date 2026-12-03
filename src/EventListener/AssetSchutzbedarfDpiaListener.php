@@ -124,6 +124,7 @@ final class AssetSchutzbedarfDpiaListener
         }
         try {
             $tenant = $asset->getTenant();
+            // @role-lookup-ok: one-off mail to every DPO; none appointed = DpoUnassignedSource shows the gap
             $dpos = $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant);
             if (empty($dpos)) {
                 return;

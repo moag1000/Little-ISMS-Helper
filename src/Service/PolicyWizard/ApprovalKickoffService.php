@@ -268,6 +268,7 @@ final class ApprovalKickoffService
             return null;
         }
         try {
+            // @role-lookup-ok: picks the approver of a policy's executive step by role, not a reminder or mail
             $candidates = $this->userRepository->findByRoleInTenant(self::ROLE_TOP_MGMT, $tenant);
         } catch (Throwable $error) {
             $this->logger->warning(
