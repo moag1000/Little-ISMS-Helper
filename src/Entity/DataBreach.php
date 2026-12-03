@@ -158,21 +158,21 @@ class DataBreach
      * Nature of the personal data breach (Art. 33(3)(a))
      * Description of what happened
      */
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
     private ?string $breachNature = null;
 
     /**
      * Likely consequences of the breach (Art. 33(3)(b))
      */
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
     private ?string $likelyConsequences = null;
 
     /**
      * Measures taken or proposed to address the breach (Art. 33(3)(c))
      */
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Assert\NotBlank]
     private ?string $measuresTaken = null;
 
