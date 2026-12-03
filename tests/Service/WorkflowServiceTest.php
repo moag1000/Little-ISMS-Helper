@@ -69,6 +69,7 @@ class WorkflowServiceTest extends TestCase
         $user = $this->createMock(User::class);
         $this->security->method('getUser')->willReturn($user);
 
+        $this->givenRiskOfAnOrganisation();
         $step = $this->createWorkflowStep(1, 'Review', 5);
         $workflow = $this->createWorkflow('Risk Review', 'Risk', [$step]);
 
@@ -138,24 +139,49 @@ class WorkflowServiceTest extends TestCase
     }
 
     #[Test]
-    public function testStartWorkflowFallsBackToTheInitiatorsTenant(): void
+    public function testStartWorkflowNeverFallsBackToTheInitiatorsTenant(): void
     {
-        $tenant = new Tenant();
+        // S38: a record the caller cannot see (another organisation's, or gone) starts
+        // nothing; the initiator's organisation is never taken instead.
         $user = $this->createStub(User::class);
-        $user->method('getTenant')->willReturn($tenant);
+        $user->method('getTenant')->willReturn(new Tenant());
         $this->security->method('getUser')->willReturn($user);
         $this->entityManager->method('find')->willReturn(null);
         $this->workflowRepository->method('findBy')
             ->willReturn([$this->createWorkflow('Risk Review', 'Risk', [$this->createWorkflowStep(1, 'Review', 5)])]);
+        $this->entityManager->expects($this->never())->method('persist');
 
-        $instance = $this->service->startWorkflow('Risk', 123);
+        $this->assertNull($this->service->startWorkflow('Risk', 123));
+    }
 
-        $this->assertSame($tenant, $instance?->getTenant());
+    #[Test]
+    public function testStartWorkflowRefusesTypesThatAreNoTenantRecord(): void
+    {
+        $this->givenRiskOfAnOrganisation();
+        $this->workflowRepository->method('findBy')
+            ->willReturn([$this->createWorkflow('Any', 'Risk', [$this->createWorkflowStep(1, 'Review', 5)])]);
+        $this->entityManager->expects($this->never())->method('persist');
+
+        foreach (['App\\Entity\\Risk', 'NoSuchRecord', 'DataProtectionImpactAssessment', 'ComplianceRequirement', 'Tenant'] as $type) {
+            $this->assertNull($this->service->startWorkflow($type, 123), $type);
+        }
+    }
+
+    #[Test]
+    public function testStartWorkflowRefusesAChainOfAnotherRecordType(): void
+    {
+        $this->givenRiskOfAnOrganisation();
+        $this->workflowRepository->method('findBy')
+            ->willReturn([$this->createWorkflow('Document Review', 'Document', [$this->createWorkflowStep(1, 'Review', 5)])]);
+        $this->entityManager->expects($this->never())->method('persist');
+
+        $this->assertNull($this->service->startWorkflow('Risk', 123, 'Document Review'));
     }
 
     #[Test]
     public function testStartWorkflowReturnsExistingInstance(): void
     {
+        $this->givenRiskOfAnOrganisation();
         $existingInstance = $this->createMock(WorkflowInstance::class);
 
         $this->workflowRepository->method('findBy')
@@ -202,6 +228,7 @@ class WorkflowServiceTest extends TestCase
         $user = $this->createMock(User::class);
         $this->security->method('getUser')->willReturn($user);
 
+        $this->givenRiskOfAnOrganisation();
         $step = $this->createWorkflowStep(1, 'Step', 3);
         $workflow = $this->createWorkflow('Critical Risk Review', 'Risk', [$step]);
 
@@ -429,6 +456,7 @@ class WorkflowServiceTest extends TestCase
         $user = $this->createMock(User::class);
         $this->security->method('getUser')->willReturn($user);
 
+        $this->givenRiskOfAnOrganisation();
         // Workflow with no steps
         $workflow = $this->createWorkflow('Empty Workflow', 'Risk', []);
 
@@ -561,6 +589,17 @@ class WorkflowServiceTest extends TestCase
         $step->method('getName')->willReturn($name);
         $step->method('getDaysToComplete')->willReturn($daysToComplete);
         return $step;
+    }
+
+    /** S38: a chain starts only on a record that exists and has an organisation. */
+    private function givenRiskOfAnOrganisation(): Tenant
+    {
+        $tenant = new Tenant();
+        $risk = $this->createStub(Risk::class);
+        $risk->method('getTenant')->willReturn($tenant);
+        $this->entityManager->method('find')->willReturn($risk);
+
+        return $tenant;
     }
 
     private function createWorkflow(string $name, string $entityType, array $steps = []): MockObject

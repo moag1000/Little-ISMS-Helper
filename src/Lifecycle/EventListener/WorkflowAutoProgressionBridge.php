@@ -8,6 +8,7 @@ use App\Entity\WorkflowInstance;
 use App\Enum\WorkflowInstanceStatus;
 use App\Lifecycle\Exception\FourEyesRequiredException;
 use App\Lifecycle\LifecycleTransitionInterface;
+use App\Security\TenantOwnership;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
@@ -66,7 +67,9 @@ final class WorkflowAutoProgressionBridge
         $em = $event->getObjectManager();
         $parent = $em->find($entityClass, $entity->getEntityId());
 
-        if ($parent === null) {
+        // S38: only the chain's own organisation's record, never one a chain points at elsewhere.
+        if ($parent === null || !method_exists($parent, 'getTenant')
+            || !TenantOwnership::isSameTenant($parent->getTenant(), $entity->getTenant())) {
             return;
         }
 
