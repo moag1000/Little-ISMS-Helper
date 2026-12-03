@@ -91,8 +91,10 @@ final class ResponsibilityResolverTest extends TestCase
     {
         $resolver = $this->resolver();
 
-        self::assertSame([$this->admin], $resolver->resolve(Responsibility::roles('ROLE_DPO'), $this->tenant));
+        self::assertSame([$this->admin], $resolver->resolve(Responsibility::roles('ROLE_BCM_OFFICER'), $this->tenant));
         self::assertSame([$this->admin], $resolver->resolve(Responsibility::nobody(), $this->tenant));
+        // ROLE_DPO is reserved (S36): admins do not inherit it, so they are not asked in its place.
+        self::assertSame([], $resolver->resolve(Responsibility::roles('ROLE_DPO'), $this->tenant));
     }
 
     #[Test]
@@ -176,7 +178,10 @@ final class ResponsibilityResolverTest extends TestCase
 
         self::assertSame([], $this->resolver()->resolve($board, $this->tenant));
         self::assertSame([], $this->resolver($this->sourceFor($risk, $board))->responsibleFor($risk));
-        self::assertSame([$this->admin], $this->resolver()->resolve(Responsibility::roles('ROLE_TOP_MGMT'), $this->tenant));
+        // Naming a reserved role is enough, withoutAdminFallback() is implied (S36).
+        self::assertSame([], $this->resolver()->resolve(Responsibility::roles('ROLE_TOP_MGMT'), $this->tenant));
+        self::assertSame([], $this->resolver()->resolve(Responsibility::holders()->orRoles('ROLE_DPO'), $this->tenant));
+        self::assertSame([$this->admin], $this->resolver()->resolve(Responsibility::roles('ROLE_BCM_OFFICER')->thenRoles('ROLE_RISK_MANAGER'), $this->tenant));
     }
 
     private function resolver(?DeadlineSource ...$sources): ResponsibilityResolver

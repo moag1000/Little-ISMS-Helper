@@ -83,6 +83,7 @@ final readonly class PersonaExtension
         }
         $tenant = $user->getTenant();
 
+        // @role-lookup-ok: existence check for the "no top management" hint — no recipient
         return $tenant !== null && $this->userRepository->findByRoleInTenant('ROLE_TOP_MGMT', $tenant) === [];
     }
 
