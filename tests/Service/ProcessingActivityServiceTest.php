@@ -10,7 +10,9 @@ use App\Entity\User;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\ProcessingActivityRepository;
 use App\Service\AuditLogger;
+use App\Service\Privacy\Art30Register;
 use App\Service\ProcessingActivityService;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Service\TenantContext;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
@@ -63,6 +65,7 @@ class ProcessingActivityServiceTest extends TestCase
             $this->tenantContext,
             $this->security,
             $this->auditLogger,
+            new Art30Register($this->processingActivityRepository, $this->createStub(TranslatorInterface::class)),
             $this->lifecycleService,
         );
     }
@@ -167,8 +170,8 @@ class ProcessingActivityServiceTest extends TestCase
         $errors = $this->service->validate($processingActivity);
 
         $this->assertNotEmpty($errors);
-        $this->assertContains('Name of processing activity is required (Art. 30(1)(a))', $errors);
-        $this->assertContains('Purpose(s) of processing are required (Art. 30(1)(a))', $errors);
+        $this->assertContains('Name of processing activity is required', $errors);
+        $this->assertContains('Purpose(s) of processing are required (Art. 30(1)(b))', $errors);
         $this->assertContains('Legal basis for processing is required (Art. 6 GDPR)', $errors);
     }
 
@@ -467,6 +470,7 @@ class ProcessingActivityServiceTest extends TestCase
             $tenantContext,
             $this->createStub(Security::class),
             $this->createStub(AuditLogger::class),
+            new Art30Register($repository, $this->createStub(TranslatorInterface::class)),
             $this->createStub(LifecycleTransitionInterface::class),
         );
 
