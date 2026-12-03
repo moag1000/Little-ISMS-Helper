@@ -1,6 +1,6 @@
 # 06 — Quality Gates
 
-Every push runs the numbered gates in the `code-quality` job of `.github/workflows/ci.yml`. Understanding these gates prevents
+Every push runs the repo gates listed in `scripts/quality/gates.yaml` (one step "Repo quality gates" of the `code-quality` job in `.github/workflows/ci.yml`; locally `python3 scripts/quality/run_gates.py --tier N`). Understanding these gates prevents
 wasted CI cycles. This document explains the gate system, lists all active
 gates, and shows how to add a new one.
 
@@ -46,8 +46,8 @@ done
 ## Gate Inventory
 
 The numbered list of gates (number → script → what it checks) lives in
-[`scripts/README.md`](../../scripts/README.md#gate-übersicht), derived from the `Gate N:` step names in
-`.github/workflows/ci.yml`. The step name and its `run:` line are the authority; that table and the
+[`scripts/README.md`](../../scripts/README.md#gate-übersicht), derived from `scripts/quality/gates.yaml`
+(the manifest is the authority: name, script, tier, baseline); that table and the
 per-script sections below it are the explanation. Scripts in `scripts/quality/` without a CI step
 (`check_translations.py`, `verify_translations_v2.py`, `check_missing_translations.sh`,
 `check_aurora_icons_only.py`, `check_aurora_v4.sh`, `audit_eu_mappings.py`) are manual tools, not gates.
@@ -60,9 +60,6 @@ Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`.
 
 | Baseline file | Lines | Meaning |
 |---|---|---|
-| `em_writes_in_controller.txt` | many | Known controller flush calls (brownfield; do not add more) |
-| `translation_nesting.txt` | many | Deeply nested YAML keys to flatten over time |
-| `flash_domain.txt` | many | Flash calls without explicit domain (migrate as you touch files) |
 | `notblank_on_not_null.txt` | many | NOT NULL columns without Assert\NotBlank (add when you edit the entity) |
 | `auto_form_field_whitelist.txt` | many | Whitelisted `_auto_form` fields (add new fields after review) |
 
@@ -106,11 +103,15 @@ Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`.
      > scripts/quality/baselines/my_new_rule.txt
    ```
 
-3. **Wire into CI** in `.github/workflows/ci.yml`:
+3. **List it in `scripts/quality/gates.yaml`** (never as a step in `ci.yml`; `GateManifestTest` fails otherwise):
    ```yaml
-   - name: "Gate <next free number>: my new rule"
-     run: python3 scripts/quality/check_my_new_rule.py
+   - id: my_new_rule
+     gate: "<next free number>"
+     name: "my new rule"
+     tier: 2            # 0 docs, 1 UI, 2 code without writes, 3 write paths/rights
+     run: "python3 scripts/quality/check_my_new_rule.py"
    ```
+   Only after the same mistake happened twice and no structural fix exists — see "Keine neue Gate-Nummer ohne Beleg" in `CLAUDE.md`.
 
 4. **Add a `lint:twig` equivalent** if the rule applies to Twig — run it in
    the same job as other Twig checks.
@@ -122,5 +123,5 @@ Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`.
 
 ## CI Workflow Location
 
-All gates are wired in `.github/workflows/ci.yml`, as sequential steps of the `code-quality` job
+All repo gates are run by one step of the `code-quality` job in `.github/workflows/ci.yml` (`run_gates.py`, manifest `scripts/quality/gates.yaml`)
 (the other jobs run migrations, PHPUnit, JS tests, security and Docker builds).

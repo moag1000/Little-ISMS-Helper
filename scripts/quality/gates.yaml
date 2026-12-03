@@ -1,0 +1,531 @@
+# Quality-gate manifest (G1b). The one list of every repo gate: CI and local runs read only this file.
+#   python3 scripts/quality/run_gates.py --tier N     # N = the tier of your change (CLAUDE.md "Pflichtprogramm")
+#   python3 scripts/quality/run_gates.py --list        # what is in it
+# tier = lowest tier that must run the gate; `--tier N` runs every gate with tier <= N.
+#   0 docs, texts, translations  1 UI without write path  2 code without rights/writes  3 write paths, rights, tenants, migrations
+# baseline / baseline_max: ratchet file and its line count (non-comment). The count may only fall (GateManifestTest).
+# deadline: a baseline that nobody maintains; cleaned or the gate dropped by then.
+# PHPStan rules (Gates 11, 65, 72, 85, 91-94, 97, 104-107), PHPUnit contract tests and the router sweeps are not listed here:
+# they run in the Run PHPStan / Run PHPUnit steps.
+
+gates:
+  - id: a11y_contrast_audit
+    name: "FairyAurora A11y contrast audit (critical token pairs)"
+    tier: 1
+    run: "python3 .claude/fairy-aurora/a11y_contrast_audit.py"
+  - id: twig_macro_scope
+    name: "Twig Macro-Scope Check"
+    tier: 1
+    run: "python3 scripts/quality/check_twig_macro_scope.py"
+  - id: dql_field_mismatch
+    name: "DQL field mismatch"
+    tier: 2
+    run: "php scripts/quality/check-dql-mismatches.php"
+  - id: twig_entity_properties
+    name: "Twig Entity-Property Check"
+    tier: 1
+    run: "python3 scripts/quality/check_twig_entity_properties.py"
+  - id: twig_macro_imports
+    gate: "1"
+    name: "Twig macro import-order"
+    tier: 1
+    run: "python3 scripts/quality/check_twig_macro_imports.py"
+  - id: twig_embed_domain
+    gate: "2"
+    name: "Embed-block trans_default_domain"
+    tier: 1
+    run: "python3 scripts/quality/check_twig_embed_domain.py"
+  - id: migration_reserved_words
+    gate: "3"
+    name: "MariaDB-11 reserved-words in migrations"
+    tier: 2
+    run: "bash scripts/quality/check_migration_reserved_words.sh"
+  - id: missing_translations
+    gate: "6"
+    name: "Missing translation keys"
+    tier: 0
+    run: "python3 scripts/quality/check_missing_translations.py"
+  - id: no_competitor_names
+    gate: "7"
+    name: "No competitor names"
+    tier: 0
+    run: "bash scripts/quality/check_no_competitor_names.sh"
+  - id: double_locale_prefix
+    gate: "8"
+    name: "No double /{_locale}/ prefix in controllers"
+    tier: 2
+    run: "python3 scripts/quality/check_double_locale_prefix.py"
+  - id: alva_hint_placeholders
+    gate: "9"
+    name: "Alva-Hint placeholder consistency"
+    tier: 1
+    run: "python3 scripts/quality/check_alva_hint_placeholders.py"
+  - id: route_wildcard_collisions
+    gate: "10"
+    name: "No wildcard-vs-literal route collisions"
+    tier: 2
+    run: "python3 scripts/quality/check_route_wildcard_collisions.py"
+  - id: workflow_configs
+    gate: "14"
+    name: "Workflow configs valid"
+    tier: 2
+    run: "./scripts/quality/check_workflow_configs.sh"
+  - id: aurora_icon_names
+    gate: "15"
+    name: "Aurora icon-name validity"
+    tier: 1
+    baselines: [scripts/quality/baselines/aurora_icon_names.txt]
+    baseline_max: 1
+    run: "python3 scripts/quality/check_aurora_icon_names.py --baseline scripts/quality/baselines/aurora_icon_names.txt --quiet"
+  - id: nested_forms
+    gate: "17"
+    name: "No nested <form> tags"
+    tier: 1
+    baselines: [scripts/quality/baselines/nested_forms.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_nested_forms.py --baseline scripts/quality/baselines/nested_forms.txt --quiet"
+  - id: route_methods
+    gate: "18"
+    name: "#[Route] requires methods: arg"
+    tier: 2
+    baselines: [scripts/quality/baselines/route_methods.txt]
+    baseline_max: 8
+    run: "python3 scripts/quality/check_route_methods.py --baseline scripts/quality/baselines/route_methods.txt --quiet"
+  - id: legacy_route_import
+    gate: "19"
+    name: "Forbid legacy Routing\\Annotation\\Route import"
+    tier: 2
+    baselines: [scripts/quality/baselines/legacy_route_import.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_legacy_route_import.py --baseline scripts/quality/baselines/legacy_route_import.txt --quiet"
+  - id: ddl_transactional
+    gate: "20"
+    name: "DDL migrations need isTransactional()=false"
+    tier: 2
+    baselines: [scripts/quality/baselines/ddl_transactional.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_ddl_transactional.py --baseline scripts/quality/baselines/ddl_transactional.txt --quiet"
+  - id: bool_accessor_usage
+    gate: "21"
+    name: "Bool-property accessor mismatch"
+    tier: 2
+    baselines: [scripts/quality/baselines/bool_accessor_usage.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_bool_accessor_usage.py --baseline scripts/quality/baselines/bool_accessor_usage.txt --quiet"
+  - id: no_generic_throws
+    gate: "22"
+    name: "Forbid generic exception throws"
+    tier: 2
+    baselines: [scripts/quality/baselines/no_generic_throws.txt]
+    baseline_max: 12
+    run: "python3 scripts/quality/check_no_generic_throws.py --baseline scripts/quality/baselines/no_generic_throws.txt --quiet"
+  - id: translation_dynamic_keys
+    gate: "23"
+    name: "Translation dynamic-key prefix registry"
+    tier: 0
+    run: "python3 scripts/quality/check_translation_dynamic_keys.py --quiet"
+  - id: audit_log_tenant
+    gate: "24"
+    name: "AuditLog must set tenant"
+    tier: 3
+    baselines: [scripts/quality/baselines/audit_log_tenant.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_audit_log_tenant.py --baseline scripts/quality/baselines/audit_log_tenant.txt --quiet"
+  - id: god_class_size
+    gate: "25"
+    name: "God-class size ratchet (baseline may only shrink)"
+    tier: 2
+    baselines: [scripts/quality/baselines/god_class_size.txt]
+    baseline_max: 40
+    run: |
+      set -euo pipefail
+      if [ "${EVENT_NAME:-}" = "push" ] && [ "${FORCED:-}" != "true" ] \
+         && [[ -n "${BEFORE_SHA:-}" && ! "${BEFORE_SHA:-}" =~ ^0+$ ]] \
+         && git fetch --no-tags --depth=1 origin "${BEFORE_SHA:-}"; then
+        echo "Gate 25 ratchet base: previous tip ${BEFORE_SHA:-} (push)"
+      else
+        git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
+        echo "Gate 25 ratchet base: origin/${BASE_REF:-main}"
+      fi
+      python3 scripts/quality/check_god_class_size.py --baseline scripts/quality/baselines/god_class_size.txt --ratchet-ref FETCH_HEAD --strict-shrink --quiet
+  - id: gate_self_tests
+    name: "Gate self-tests and mutation counter-checks (scripts/quality/tests)"
+    tier: 2
+    run: "python3 -m unittest discover -s scripts/quality/tests"
+  - id: currentuser_test_args
+    gate: "28"
+    name: "#[CurrentUser] action test-arg count"
+    tier: 2
+    baselines: [scripts/quality/baselines/currentuser_test_args.txt]
+    baseline_max: 34
+    run: "python3 scripts/quality/check_currentuser_test_args.py --baseline scripts/quality/baselines/currentuser_test_args.txt --quiet"
+  - id: form_render_completeness
+    gate: "29"
+    name: "Form-render-completeness (fields flowing past submit)"
+    tier: 1
+    baselines: [scripts/quality/baselines/form_render_completeness.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_form_render_completeness.py --baseline scripts/quality/baselines/form_render_completeness.txt --quiet"
+  - id: macro_arg_arity
+    gate: "30"
+    name: "Twig macro positional-arg arity"
+    tier: 1
+    baselines: [scripts/quality/baselines/macro_arg_arity.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_macro_arg_arity.py --baseline scripts/quality/baselines/macro_arg_arity.txt --quiet"
+  - id: nested_twig_in_string
+    gate: "31"
+    name: "Nested Twig print-expr inside string-literal macro args"
+    tier: 1
+    baselines: [scripts/quality/baselines/nested_twig_in_string.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_nested_twig_in_string.py --baseline scripts/quality/baselines/nested_twig_in_string.txt --quiet"
+  - id: version_column_explicit
+    gate: "32"
+    name: "#[ORM\\Version] columns require explicit type + name"
+    tier: 2
+    baselines: [scripts/quality/baselines/version_column_explicit.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_version_column_explicit.py --baseline scripts/quality/baselines/version_column_explicit.txt --quiet"
+  - id: no_prepare_execute_migrations
+    gate: "33"
+    name: "No PREPARE/EXECUTE dynamic SQL in migrations"
+    tier: 2
+    baselines: [scripts/quality/baselines/no_prepare_execute_migrations.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_no_prepare_execute_migrations.py --baseline scripts/quality/baselines/no_prepare_execute_migrations.txt --quiet"
+  - id: raw_json_textarea
+    gate: "34"
+    name: "No raw TextareaType for JSON+array entity columns"
+    tier: 1
+    baselines: [scripts/quality/baselines/raw_json_textarea.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_raw_json_textarea.py --baseline scripts/quality/baselines/raw_json_textarea.txt --quiet"
+  - id: route_trailing_slash
+    gate: "36"
+    name: "#[Route] paths must not have trailing slash"
+    tier: 2
+    baselines: [scripts/quality/baselines/route_trailing_slash.txt]
+    baseline_max: 38
+    deadline: end of wave 13
+    run: "python3 scripts/quality/check_route_trailing_slash.py --baseline scripts/quality/baselines/route_trailing_slash.txt --quiet"
+  - id: dql_non_portable
+    gate: "37"
+    name: "No non-portable DQL date functions"
+    tier: 2
+    baselines: [scripts/quality/baselines/dql_non_portable.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_dql_non_portable.py --baseline scripts/quality/baselines/dql_non_portable.txt --quiet"
+  - id: auto_form_field_whitelist
+    gate: "40"
+    name: "_auto_form include requires explicit field whitelist"
+    tier: 1
+    baselines: [scripts/quality/baselines/auto_form_field_whitelist.txt]
+    baseline_max: 64
+    deadline: end of wave 13
+    run: "python3 scripts/quality/check_auto_form_field_whitelist.py --baseline scripts/quality/baselines/auto_form_field_whitelist.txt --quiet"
+  - id: admin_role_scope
+    gate: "41"
+    name: "Admin controllers declare consistent role-scope guard"
+    tier: 3
+    baselines: [scripts/quality/baselines/admin_role_scope.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_admin_role_scope.py --baseline scripts/quality/baselines/admin_role_scope.txt --quiet"
+  - id: status_enum_yaml_parity
+    gate: "42"
+    name: "Status-Enum cases match Symfony Workflow YAML places"
+    tier: 2
+    baselines: [scripts/quality/baselines/status_enum_yaml_parity.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_status_enum_yaml_parity.py --baseline scripts/quality/baselines/status_enum_yaml_parity.txt --quiet"
+  - id: backup_entity_coverage
+    gate: "43"
+    name: "Backup entity coverage (every src/Entity/*.php is backed up or has documented exclusion)"
+    tier: 2
+    run: "python3 scripts/quality/check_backup_entity_coverage.py --quiet"
+  - id: translation_issues
+    gate: "44"
+    name: "Translation issues (hardcoded text / missing domains in Twig) — baseline-gated"
+    tier: 0
+    baselines: [scripts/quality/baselines/translation_issues.txt]
+    baseline_max: 1
+    run: "bash scripts/quality/check_translation_issues_baseline.sh"
+  - id: form_template_fields
+    gate: "45"
+    name: "FormType <-> Template field-reference drift"
+    tier: 1
+    baselines: [scripts/quality/baselines/form_template_fields.txt]
+    baseline_max: 1
+    run: "python3 scripts/quality/check_form_template_fields.py --baseline scripts/quality/baselines/form_template_fields.txt --quiet"
+  - id: setter_nullability
+    gate: "46"
+    name: "Entity setter param nullability matches property"
+    tier: 2
+    baselines: [scripts/quality/baselines/setter_nullability.txt]
+    baseline_max: 24
+    deadline: end of wave 13
+    run: "python3 scripts/quality/check_setter_nullability.py --baseline scripts/quality/baselines/setter_nullability.txt --quiet"
+  - id: notblank_on_not_null
+    gate: "47"
+    name: "NotBlank/NotNull Assert on NOT NULL scalar columns"
+    tier: 2
+    baselines: [scripts/quality/baselines/notblank_on_not_null.txt]
+    baseline_max: 47
+    deadline: end of wave 13
+    run: "python3 scripts/quality/check_notblank_on_not_null.py --baseline scripts/quality/baselines/notblank_on_not_null.txt --quiet"
+  - id: entity_reserved_words
+    gate: "48"
+    name: "No SQL reserved-keyword column names in entities"
+    tier: 2
+    baselines: [scripts/quality/baselines/entity_reserved_words.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_entity_reserved_words.py --baseline scripts/quality/baselines/entity_reserved_words.txt --quiet"
+  - id: disabled_mapped_pair
+    gate: "50"
+    name: "disabled FormField without mapped=>false"
+    tier: 1
+    baselines: [scripts/quality/baselines/disabled_mapped_pair.txt]
+    baseline_max: 6
+    run: "python3 scripts/quality/check_disabled_mapped_pair.py --baseline scripts/quality/baselines/disabled_mapped_pair.txt --quiet"
+  - id: twig_unsupported_tags
+    gate: "52"
+    name: "unsupported Twig 3.x tags (continue / break)"
+    tier: 1
+    baselines: [scripts/quality/baselines/twig_unsupported_tags.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_twig_unsupported_tags.py --baseline scripts/quality/baselines/twig_unsupported_tags.txt --quiet"
+  - id: template_entity_getters
+    gate: "53"
+    name: "renamed entity getters used in templates"
+    tier: 1
+    run: "python3 scripts/quality/check_template_entity_getters.py --quiet"
+  - id: nav_area_parity
+    gate: "54"
+    name: "sidebar main-area highlight parity"
+    tier: 1
+    run: "python3 scripts/quality/check_nav_area_parity.py --quiet"
+  - id: breadcrumb_url_key
+    gate: "55"
+    name: "breadcrumb crumbs must link via url:"
+    tier: 1
+    run: "python3 scripts/quality/check_breadcrumb_url_key.py --quiet"
+  - id: template_route_refs
+    gate: "56"
+    name: "template path()/url() routes must exist"
+    tier: 1
+    run: "python3 scripts/quality/check_template_route_refs.py --quiet"
+  - id: no_direct_job_messenger
+    gate: "57"
+    name: "controllers must not dispatch ExecuteJobMessage directly"
+    tier: 2
+    run: "python3 scripts/quality/check_no_direct_job_messenger.py --quiet"
+  - id: compliance_catalog
+    gate: "58"
+    name: "compliance-catalog wiring consistency"
+    tier: 2
+    baselines: [scripts/quality/baselines/compliance_catalog.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_compliance_catalog.py --baseline scripts/quality/baselines/compliance_catalog.txt --quiet"
+  - id: form_sections
+    gate: "59"
+    name: "FormType SectionPolicy"
+    tier: 1
+    baselines: [scripts/quality/baselines/form_sections.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_form_sections.py --baseline scripts/quality/baselines/form_sections.txt"
+  - id: fixture_unread_keys
+    gate: "60"
+    name: "fixture keys no loader reads"
+    tier: 2
+    baselines: [scripts/quality/baselines/fixture_unread_keys.txt]
+    baseline_max: 85
+    deadline: end of wave 13
+    run: "python3 scripts/quality/check_fixture_unread_keys.py --baseline scripts/quality/baselines/fixture_unread_keys.txt"
+  - id: design_tokens_sync
+    gate: "61"
+    name: "CSS tokens in sync with design-system artifact"
+    tier: 1
+    baselines: [scripts/quality/baselines/design_tokens_sync.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_design_tokens_sync.py --baseline scripts/quality/baselines/design_tokens_sync.txt"
+  - id: aurora_legacy
+    gate: "62"
+    name: "Aurora legacy markup: ratchet (62), bi-* icons (16), size utilities (35), anti-patterns on cards (5)"
+    tier: 1
+    baselines: [scripts/quality/baselines/aurora_legacy_markup.txt, scripts/quality/baselines/no_bi_classes.txt, scripts/quality/baselines/aurora_utility_misuse.txt]
+    baseline_max: 2
+    run: |
+      python3 scripts/quality/check_aurora_anti_patterns.py
+      python3 scripts/quality/check_no_bi_classes.py --baseline scripts/quality/baselines/no_bi_classes.txt --quiet
+      python3 scripts/quality/check_aurora_utility_misuse.py --baseline scripts/quality/baselines/aurora_utility_misuse.txt --quiet
+      python3 scripts/quality/check_aurora_legacy_markup.py --baseline scripts/quality/baselines/aurora_legacy_markup.txt
+  - id: yaml_duplicates
+    gate: "63"
+    name: "no duplicate keys in translation YAML"
+    tier: 0
+    run: "python3 scripts/quality/check_yaml_duplicates.py"
+  - id: native_dialogs
+    gate: "67"
+    name: "no native browser dialogs, no inline JavaScript"
+    tier: 1
+    run: "python3 scripts/quality/check_native_dialogs.py --quiet"
+  - id: entity_manager_reset
+    gate: "68"
+    name: "closed EntityManager recovered only via EntityManagerRecovery"
+    tier: 2
+    run: "python3 scripts/quality/check_entity_manager_reset.py --quiet"
+  - id: unreferenced_ui
+    gate: "69"
+    name: "no unreferenced templates"
+    tier: 1
+    baselines: [scripts/quality/baselines/unreferenced_ui.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_unreferenced_ui.py --baseline scripts/quality/baselines/unreferenced_ui.txt --quiet"
+  - id: settings_readers
+    gate: "70"
+    name: "every admin setting has a reader"
+    tier: 3
+    run: "python3 scripts/quality/check_settings_readers.py"
+  - id: copy_slop
+    gate: "71"
+    name: "UI copy rules (no 'erfolgreich'/'successfully', no '!', title suffix only in base)"
+    tier: 0
+    baselines: [scripts/quality/baselines/copy_slop.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_copy_slop.py --baseline scripts/quality/baselines/copy_slop.txt --quiet"
+  - id: list_skeleton
+    gate: "73"
+    name: "list pages use the list skeleton (_fa_list_page)"
+    tier: 1
+    baselines: [scripts/quality/baselines/list_skeleton.txt]
+    baseline_max: 0
+    allowlists: [scripts/quality/baselines/list_skeleton_not_lists.txt]
+    run: "python3 scripts/quality/check_list_skeleton.py --baseline scripts/quality/baselines/list_skeleton.txt --quiet"
+  - id: kpi_catalog
+    gate: "74"
+    name: "management KPIs only via the KPI catalog"
+    tier: 1
+    run: "python3 scripts/quality/check_kpi_catalog.py --quiet"
+  - id: show_skeleton
+    gate: "75"
+    name: "detail pages use the detail skeleton"
+    tier: 1
+    baselines: [scripts/quality/baselines/show_skeleton.txt]
+    baseline_max: 0
+    allowlists: [scripts/quality/baselines/show_skeleton_not_details.txt]
+    run: "python3 scripts/quality/check_show_skeleton.py --baseline scripts/quality/baselines/show_skeleton.txt --quiet"
+  - id: trans_default_masking
+    gate: "76"
+    name: "no |trans|default over a missing key"
+    tier: 0
+    run: "python3 scripts/quality/check_trans_default_masking.py --quiet"
+  - id: orm_sort_direction
+    gate: "81"
+    name: "ORM sort directions use SortDirection"
+    tier: 2
+    run: "python3 scripts/quality/check_orm_sort_direction.py --quiet"
+  - id: date_display
+    gate: "77"
+    name: "shown dates use |fa_date / |fa_datetime"
+    tier: 1
+    baselines: [scripts/quality/baselines/date_display.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_date_display.py --baseline scripts/quality/baselines/date_display.txt --quiet"
+  - id: page_semantics
+    gate: "78"
+    name: "page semantics and one status vocabulary"
+    tier: 1
+    baselines: [scripts/quality/baselines/page_semantics.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_page_semantics.py --baseline scripts/quality/baselines/page_semantics.txt --quiet"
+  - id: stimulus_wiring
+    gate: "79"
+    name: "every Stimulus reference resolves, no dead controllers"
+    tier: 1
+    baselines: [scripts/quality/baselines/stimulus_wiring.txt]
+    baseline_max: 6
+    run: "python3 scripts/quality/check_stimulus_wiring.py --baseline scripts/quality/baselines/stimulus_wiring.txt --quiet"
+  - id: gdpr_transfer_zones
+    gate: "80"
+    name: "GDPR transfer zones current and in one place"
+    tier: 2
+    run: "python3 scripts/quality/check_gdpr_transfer_zones.py --quiet"
+  - id: workflow_roles
+    gate: "82"
+    name: "workflow approvers and recipients are real roles"
+    tier: 3
+    run: "python3 scripts/quality/check_workflow_roles.py --quiet"
+  - id: entity_method_exists
+    gate: "83"
+    name: "no method_exists() on typed entities"
+    tier: 2
+    run: "python3 scripts/quality/check_entity_method_exists.py --quiet"
+  - id: csv_formula_injection
+    gate: "84"
+    name: "spreadsheet cells go through CsvSanitizer"
+    tier: 2
+    run: "python3 scripts/quality/check_csv_formula_injection.py"
+  - id: risk_band_literals
+    gate: "87"
+    name: "risk bands come from the organisation's risk scale"
+    tier: 2
+    baselines: [scripts/quality/baselines/risk_band_literals.txt, scripts/quality/baselines/risk_scale_without_tenant.txt]
+    baseline_max: 4
+    run: "python3 scripts/quality/check_risk_band_literals.py"
+  - id: requirement_controls_scope
+    gate: "86"
+    name: "controls behind a requirement come from the tenant-scoped engine"
+    tier: 2
+    baselines: [scripts/quality/baselines/requirement_controls_scope.txt]
+    baseline_max: 4
+    run: "python3 scripts/quality/check_requirement_controls_scope.py"
+  - id: api_module_fields
+    gate: "89"
+    name: "API fields of an optional module carry #[ModuleField]"
+    tier: 3
+    run: "python3 scripts/quality/check_api_module_fields.py --quiet"
+  - id: fulfillment_single_writer
+    gate: "85"
+    name: "fulfilment values have one writer"
+    tier: 3
+    run: "python3 scripts/quality/check_fulfillment_single_writer.py --quiet"
+  - id: job_id_access
+    gate: "90"
+    name: "every route that reads an async job by id checks its owner"
+    tier: 3
+    run: "python3 scripts/quality/check_job_id_access.py --quiet"
+  - id: raw_output
+    gate: "92"
+    name: "Twig output escaped unless reviewed (|raw allowlist, |fa_json, component slots)"
+    tier: 3
+    allowlists: [scripts/quality/baselines/raw_output_allowlist.txt]
+    run: "python3 scripts/quality/check_raw_output.py --quiet"
+  - id: sso_claim_policy
+    gate: "93"
+    name: "SSO e-mail linking stays off by default (services.yaml, .env)"
+    tier: 3
+    run: "python3 scripts/quality/check_sso_claim_policy.py --quiet"
+  - id: unbounded_loads
+    gate: "101"
+    name: "no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP)"
+    tier: 2
+    baselines: [scripts/quality/baselines/unbounded_loads.txt]
+    baseline_max: 112
+    run: |
+      set -euo pipefail
+      git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
+      python3 scripts/quality/check_unbounded_loads.py --strict-shrink --ratchet-ref FETCH_HEAD --quiet
+  - id: pdf_i18n
+    gate: "102"
+    name: "evidence PDFs in one language (|trans, <html lang> from app.locale, no raw enums)"
+    tier: 3
+    baselines: [scripts/quality/baselines/pdf_i18n.txt]
+    baseline_max: 0
+    run: "python3 scripts/quality/check_pdf_i18n.py --baseline scripts/quality/baselines/pdf_i18n.txt --quiet"
+  - id: a11y_static
+    gate: "103"
+    name: "accessibility — markup rules and WCAG AA contrast of the design tokens"
+    tier: 1
+    run: |
+      python3 scripts/quality/check_a11y_static.py --quiet
+      python3 scripts/quality/check_token_contrast.py --quiet

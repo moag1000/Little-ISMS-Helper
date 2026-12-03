@@ -40,7 +40,24 @@ METHOD = re.compile(r"\bfunction\s+&?(\w+)\s*\(")
 TRAIT_USE = re.compile(r"^\s{4}use\s+([\w\\,\s]+);", re.M)
 NAMESPACE = re.compile(r"^namespace\s+([\w\\]+);", re.M)
 IMPORT = re.compile(r"^use\s+([\w\\]+)(?:\s+as\s+(\w+))?;", re.M)
-CALL = re.compile(r"""method_exists\(\s*(?:\$(?P<var>\w+)|\$this->(?P<prop>\w+)|(?P<cls>\\?[\w\\]+)::class)\s*,\s*['"](?P<m>\w+)['"]\s*\)""")
+TARGET = r"(?:\$(?P<var>\w+)|\$this->(?P<prop>\w+)|(?P<cls>\\?[\w\\]+)::class)"
+# A literal name (also 'get'.'X' split over literals) or a dynamic one ($m, $this->name).
+NAME = r"(?P<m>(?:(?P<q1>['\"])\w*(?P=q1)(?:\s*\.\s*(?P<q2>['\"])\w*(?P=q2))*)|\$\w+(?:->\w+)?)"
+# method_exists(X, 'm'), is_callable([X, 'm']) and (new ReflectionClass(X))->hasMethod('m') ask the same question.
+CALLS = [
+    re.compile(r"method_exists\(\s*" + TARGET + r"\s*,\s*" + NAME + r"\s*\)"),
+    re.compile(r"is_callable\(\s*\[\s*" + TARGET + r"\s*,\s*" + NAME + r"\s*\]"),
+    re.compile(r"ReflectionClass\(\s*" + TARGET + r"\s*\)\)?\s*->\s*hasMethod\(\s*" + NAME + r"\s*\)"),
+]
+
+
+def literal_name(raw: str) -> str | None:
+    """The method name of a literal / concatenated-literal argument, None for a dynamic one."""
+    if raw.startswith("$"):
+        return None
+    return "".join(re.findall(r"['\"](\w*)['\"]", raw))
+
+
 FUNC = re.compile(r"\bfunction\s+&?\w*\s*\(([^)]*)\)", re.S)
 # Any callable signature: named functions, closures and arrow functions (`fn(Risk $r) => …`).
 SIGNATURE = re.compile(r"\b(?:function\s*&?(?P<name>\w*)|(?P<fn>fn))\s*\((?P<params>[^)]*)\)", re.S)
@@ -175,11 +192,12 @@ def main() -> int:
         if ENTITY_DIR in path.parents:
             continue
         text = path.read_text(encoding="utf-8")
-        if "method_exists(" not in text:
+        if not any(t in text for t in ("method_exists(", "is_callable(", "ReflectionClass(")):
             continue
         namespace, table = imports(text)
-        for m in CALL.finditer(text):
-            var, method = m.group("var") or m.group("prop") or m.group("cls"), m.group("m")
+        for m in (hit for call in CALLS for hit in call.finditer(text)):
+            var, raw_method = m.group("var") or m.group("prop") or m.group("cls"), m.group("m")
+            method = literal_name(raw_method)
             if var == "this":
                 continue
             if m.group("cls"):  # method_exists(Risk::class, 'x')
@@ -204,7 +222,10 @@ def main() -> int:
             line = text.count("\n", 0, m.start()) + 1
             short = fqcn.rsplit("\\", 1)[-1]
             where = f"{path.relative_to(ROOT)}:{line}"
-            if method.lower() in known:
+            if method is None:
+                errors.append(f"{where}: method name {raw_method} on a {short} is not a literal — name the method "
+                              f"and call it, the gate cannot show it exists")
+            elif method.lower() in known:
                 errors.append(f"{where}: method_exists(${var}, '{method}') is always true — call {short}::{method}()")
             else:
                 errors.append(f"{where}: method_exists(${var}, '{method}') is always false — {short} has no "

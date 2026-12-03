@@ -322,7 +322,7 @@ Alles andere ist **inert** — es landet nie in der Datenbank. Zwei Sorten:
   jeder cross_ref muss aufloesen oder in der dort gepflegten, fachlich
   gepruften Liste stehen. Ein NEUER unaufloesbarer Eintrag failt.
 
-**Gate 60** (`scripts/quality/check_fixture_unread_keys.py`) vergleicht laufend
+**Gate 60** (`scripts/quality/check_fixture_unread_keys.py`, Baseline mit Frist) vergleicht laufend
 „Schluessel, die wir ausliefern" gegen „Schluessel, die Code liest". Bekannte
 deskriptive Keys sind in `scripts/quality/baselines/fixture_unread_keys.txt`
 baselined; ein NEUER ungelesener Schluessel bricht die CI. Grund: genau so ist

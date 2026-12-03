@@ -107,9 +107,7 @@ class AiAgentInventoryService
 
         foreach (self::COMPLIANCE_FIELDS as $field => $meta) {
             $getter = 'get' . ucfirst($field);
-            if (!method_exists($agent, $getter)) {
-                continue;
-            }
+            // No method_exists(): a field without a getter must fail loudly, not drop out of the score.
             $value = $agent->$getter();
             $isFilled = $value !== null && $value !== '' && $value !== [];
             if ($isFilled) {

@@ -13,8 +13,9 @@ return `false`. `doctrine:migrations:diff` does NOT add this automatically.
 This gate scans `migrations/Version*.php` and FAILS when DDL is detected but
 `isTransactional` returns true (or is missing the override).
 
-Detected DDL: ALTER TABLE, CREATE TABLE, DROP TABLE, CREATE INDEX, DROP INDEX
-              (case-insensitive, in `addSql(...)` string literals only).
+Detected DDL: ALTER / CREATE / DROP / RENAME / TRUNCATE TABLE, CREATE (UNIQUE|FULLTEXT|SPATIAL) INDEX,
+              DROP INDEX (case-insensitive). Comments are blanked first: an override or DDL that only
+              appears in a comment counts for nothing.
 """
 from __future__ import annotations
 
@@ -27,7 +28,9 @@ ROOT = Path(__file__).resolve().parents[2]
 MIG_DIR = ROOT / "migrations"
 
 DDL_KEYWORDS = re.compile(
-    r"\b(ALTER\s+TABLE|CREATE\s+TABLE|DROP\s+TABLE|CREATE\s+(?:UNIQUE\s+)?INDEX|DROP\s+INDEX)\b",
+    # Every statement MySQL/MariaDB commits implicitly.
+    r"\b(ALTER\s+TABLE|CREATE\s+TABLE|DROP\s+TABLE|RENAME\s+TABLE|TRUNCATE(?:\s+TABLE)?"
+    r"|CREATE\s+(?:UNIQUE\s+|FULLTEXT\s+|SPATIAL\s+)?INDEX|DROP\s+INDEX)\b",
     re.IGNORECASE,
 )
 RE_IS_TRANSACTIONAL_FALSE = re.compile(
@@ -45,12 +48,20 @@ RE_IS_TRANSACTIONAL_FALSE = re.compile(
 )
 
 
+def _strip_php_comments(text: str) -> str:
+    """Blank comments, keep line numbers."""
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))  # noqa: E731
+    text = re.sub(r"/\*.*?\*/", blank, text, flags=re.DOTALL)
+    return re.sub(r"(?m)(?<![:'\"])//[^\n]*", blank, text)
+
+
 def scan(path: Path) -> tuple[bool, bool, list[int]]:
     """Return (has_ddl, has_override, ddl_line_numbers)."""
     try:
         text = path.read_text(encoding="utf-8", errors="ignore")
     except OSError:
         return False, False, []
+    text = _strip_php_comments(text)
     if not DDL_KEYWORDS.search(text):
         return False, True, []
     ddl_lines: list[int] = []
