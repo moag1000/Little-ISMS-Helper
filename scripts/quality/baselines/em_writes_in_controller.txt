@@ -77,9 +77,6 @@ src/Controller/Admin/TagController.php:142
 src/Controller/Admin/TagController.php:143
 src/Controller/Admin/TenantComplianceSettingsController.php:83
 src/Controller/Admin/TenantEmailBrandingController.php:54
-src/Controller/Admin/TrustCenterAdminController.php:79
-src/Controller/Admin/TrustCenterAdminController.php:104
-src/Controller/Admin/TrustCenterAdminController.php:130
 src/Controller/AdminComplianceController.php:150
 src/Controller/AdminComplianceController.php:151
 src/Controller/AdminTourCompletionController.php:167

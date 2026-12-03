@@ -1007,6 +1007,10 @@ class RestoreEntityWriter
         array &$warnings,
     ): void {
         $scopeIds = RestoreTenantGuard::scopeFromOptions($options);
+        if ($scopeIds !== [] && $entityName === 'Tenant' && is_array($data['settings'] ?? null)) {
+            $live = $existingEntity instanceof \App\Entity\Tenant ? $existingEntity->getSettings() : null;
+            $data['settings'] = RestoreTenantGuard::settingsKeepingLiveAi($data['settings'], $live);
+        }
         foreach ($meta->getFieldNames() as $fieldName) {
             if ($fieldName === 'id' && $existingEntity !== null) {
                 continue;

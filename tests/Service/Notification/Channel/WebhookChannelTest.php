@@ -208,4 +208,42 @@ final class WebhookChannelTest extends TestCase
         self::assertSame(NotificationDelivery::STATUS_FAILED, $delivery->getStatus());
         self::assertStringContainsString('500', (string) $delivery->getErrorMessage());
     }
+
+    #[Test]
+    public function timeoutIsCappedAtFiveSecondsAndEveryDeliveryCarriesAnEventId(): void
+    {
+        $violations = $this->createMock(ConstraintViolationListInterface::class);
+        $violations->method('count')->willReturn(0);
+        $this->validator->method('validate')->willReturn($violations);
+        $response = $this->createMock(ResponseInterface::class);
+        $response->method('getStatusCode')->willReturn(200);
+
+        $captured = [];
+        $this->httpClient->method('request')->willReturnCallback(
+            function (string $m, string $u, array $options) use ($response, &$captured) {
+                $captured = $options;
+
+                return $response;
+            },
+        );
+        $channel = $this->makeChannel('https://hooks.example.com/r');
+        $channel->setConfig(['url' => 'https://hooks.example.com/r', 'timeout' => 120]);
+        $this->channel->deliver($this->makeRule(), $channel, $this->makeDelivery(), []);
+
+        self::assertSame(5, $captured['timeout']);
+        $eventId = $captured['headers']['X-Event-Id'] ?? '';
+        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $eventId);
+        $body = json_decode($captured['body'], true);
+        self::assertSame($eventId, $body['event_id'], 'the id is inside the signed body too');
+    }
+
+    #[Test]
+    public function clampTimeoutStaysBetweenOneAndFive(): void
+    {
+        self::assertSame(5, WebhookChannel::clampTimeout(null));
+        self::assertSame(5, WebhookChannel::clampTimeout('abc'));
+        self::assertSame(1, WebhookChannel::clampTimeout(0));
+        self::assertSame(3, WebhookChannel::clampTimeout('3'));
+        self::assertSame(5, WebhookChannel::clampTimeout(30));
+    }
 }

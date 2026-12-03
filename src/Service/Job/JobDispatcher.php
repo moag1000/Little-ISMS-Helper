@@ -38,6 +38,7 @@ final class JobDispatcher
         string $strategy = 'in_request',
         private readonly ?JobLocale $jobLocale = null,
         private readonly ?JobActor $jobActor = null,
+        private readonly ?JobSecret $jobSecret = null,
     ) {
         if (!in_array($strategy, ['in_request', 'messenger'], true)) {
             // @intentional-assertion: programmer / config error — invalid strategy
@@ -61,6 +62,8 @@ final class JobDispatcher
      *
      * @param class-string<AsyncJobInterface> $jobClass
      * @param array<string, mixed>            $args
+     * @param array<string, string>           $secrets name => clear text; travels sealed as `<name>Sealed` (S37b, T7,
+     *                                                 see {@see JobSecret}) — never put a secret into $args itself
      */
     public function dispatch(
         string $jobClass,
@@ -68,7 +71,15 @@ final class JobDispatcher
         string $jobId,
         Response $response,
         ?SessionInterface $session = null,
+        array $secrets = [],
     ): Response {
+        foreach ($secrets as $name => $secret) {
+            if ($this->jobSecret === null) {
+                // @intentional-assertion: programmer error — a dispatcher built without its sealer
+                throw new \LogicException('JobDispatcher needs a JobSecret to carry secrets.');
+            }
+            $args[$name . JobSecret::ARG_SUFFIX] = $secret === '' ? '' : $this->jobSecret->seal($secret);
+        }
         // W10: the job writes in the language of the person who started it.
         $args = $this->jobLocale?->stamp($args) ?? $args;
         // S28: and with the rights of that person (the flush guards check them in a worker too).

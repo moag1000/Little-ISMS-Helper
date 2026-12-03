@@ -122,6 +122,13 @@ by ISB/CISO. Accepted notes become comments through `SuggestionNote`.
   not take part in the `condition_gone` sweep.
 - External AI endpoints: https, public address (`NoInternalIp`), no credentials in the
   URL; only the instance endpoint (SUPER_ADMIN) may be local.
+- Personal data (S37b): an AI kind that reads a record about a person as a whole (data subject request, breach —
+  `#[PersonalDataResource]` without a field list) returns `personalFreeText() === true` and runs on the local endpoint
+  only (`AiAssistant::isAvailable(…, true)`, `proposeJson(…, true)`; refused external calls are audit-logged as
+  `refusal`). Switching an organisation to an external endpoint, changing it, or allowing personal data needs the
+  assigned ROLE_DPO or the super admin (`AiSettingsController`). `PromptRedactor` (external, redaction on) replaces
+  e-mail, IBAN, IPv4/IPv6, MAC, phone, addresses, birth dates, staff numbers, addressed names and given names;
+  `PromptRedactionCorpusTest` is its case table — add a case first when a gap turns up.
 - Personal data is redacted before external calls unless the organisation switched
   `allow_personal_data` on.
 

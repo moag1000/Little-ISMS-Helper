@@ -18,9 +18,8 @@ use Symfony\Component\Routing\Attribute\Route;
  *
  * Security model:
  *  1. TenantRepository::findByPostureToken() queries the DB for a matching token.
- *  2. hash_equals() provides constant-time comparison against the stored token
- *     to eliminate timing-side-channel attacks (even though the DB already did
- *     the lookup, this prevents any future refactor from opening a channel).
+ *  2. The DB stores only the SHA-256 of the token; hash_equals() compares in
+ *     constant time. A link past `publicPostureTokenExpiresAt` answers 404.
  *  3. publicPostureEnabled must be true — disabled tenants return 404, giving
  *     no information about whether a tenant exists.
  *  4. PostureSnapshotService returns ONLY §4-safe data (framework compliance %).
@@ -37,14 +36,10 @@ class PublicPostureController extends AbstractController
     #[Route('/trust/{token}', name: 'app_public_posture', methods: ['GET'])]
     public function show(string $token): Response
     {
-        // Lookup — constant-time guard follows immediately
+        // The table holds only the token's hash (S37b, T18): the lookup hashes the URL token,
+        // the compare stays constant-time. No match, or an expired link → the same 404.
         $tenant = $this->tenantRepository->findByPostureToken($token);
-
-        // Constant-time comparison: hash_equals on the stored token vs supplied
-        // token. If no tenant found, compare against a dummy to maintain constant
-        // time (prevents enumeration timing).
-        $storedToken = $tenant?->getPublicPostureToken() ?? '';
-        if (!hash_equals($storedToken, $token)) {
+        if ($tenant === null || !$tenant->matchesPublicPostureToken($token) || $tenant->isPublicPostureTokenExpired()) {
             throw $this->createNotFoundException();
         }
 

@@ -54,6 +54,24 @@ final class NotificationChannelTypeTest extends TypeTestCase
         self::assertCount(0, $form->get('secretPlain')->getErrors());
     }
 
+    /** S37b (N5): the target is checked when the channel is saved. */
+    #[Test]
+    public function webhookUrlIsCheckedWhenSaved(): void
+    {
+        $submit = function (array $config): array {
+            $form = $this->factory->create(NotificationChannelType::class, (new NotificationChannel())->setType(NotificationChannel::TYPE_WEBHOOK));
+            $form->submit(['name' => 'Hook', 'type' => NotificationChannel::TYPE_WEBHOOK, 'secretPlain' => 's3cret', 'configJson' => json_encode($config, JSON_THROW_ON_ERROR)]);
+
+            return array_map(static fn ($e): string => $e->getMessageTemplate(), iterator_to_array($form->get('configJson')->getErrors()));
+        };
+
+        self::assertSame(['validators.notification.webhook_url_internal'], $submit(['url' => 'http://127.0.0.1/hook']));
+        self::assertSame(['validators.notification.webhook_url_internal'], $submit(['url' => 'https://169.254.169.254/latest']));
+        self::assertSame(['validators.notification.webhook_url_required'], $submit(['url' => 'ftp://example.org/x']));
+        self::assertSame(['validators.notification.webhook_url_required'], $submit([]));
+        self::assertSame([], $submit(['url' => 'https://93.184.216.34/hook']));
+    }
+
     #[Test]
     public function formSubmitsValidData(): void
     {

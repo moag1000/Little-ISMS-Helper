@@ -60,6 +60,11 @@ final class AiDataSubjectResponseKind extends AbstractAiKind
         return 'privacy';
     }
 
+    public function personalFreeText(): bool
+    {
+        return true;
+    }
+
     public function subjectClasses(): array
     {
         return [DataSubjectRequest::class];

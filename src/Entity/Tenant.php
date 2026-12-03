@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Entity\Trait\PublicPostureTrait;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -20,6 +21,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 #[ORM\HasLifecycleCallbacks]
 class Tenant
 {
+    use PublicPostureTrait; // Trust-Center link: enabled flag, token hash, expiry
     // Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
     // 5-stage lifecycle: draft → active ⇄ suspended → terminated → archived.
     // SUPER_ADMIN-gated, 4-eyes on suspend/reactivate/terminate.
@@ -333,24 +335,6 @@ class Tenant
 
     public function isSsoEnforced(): bool { return $this->ssoEnforced; }
     public function setSsoEnforced(bool $v): static { $this->ssoEnforced = $v; return $this; }
-
-    // ── Trust-Center / Public-Posture-Page ────────────────────────────────
-    // publicPostureEnabled: tenant opt-in gate (default off — no disclosure).
-    // publicPostureToken: random 32+ char bearer used in /trust/{token} URL.
-    // TENANT-DISCLOSURE-SAFE: exposes ONLY §4 compliance-posture data;
-    // risk/asset/user/incident/DPO/findings NEVER leave the authenticated perimeter.
-
-    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
-    private bool $publicPostureEnabled = false;
-
-    #[ORM\Column(length: 64, nullable: true, unique: true)]
-    private ?string $publicPostureToken = null;
-
-    public function isPublicPostureEnabled(): bool { return $this->publicPostureEnabled; }
-    public function setPublicPostureEnabled(bool $v): static { $this->publicPostureEnabled = $v; return $this; }
-
-    public function getPublicPostureToken(): ?string { return $this->publicPostureToken; }
-    public function setPublicPostureToken(?string $v): static { $this->publicPostureToken = $v; return $this; }
 
     public function getBsiPhase(): ?string
     {
