@@ -142,15 +142,10 @@ class DpaGeneratorService
 
         // Third-country transfer: OR-combine PA + supplier flags.
         $paThirdCountry = $pa->getHasThirdCountryTransfer();
-        // Read supplier third-country flag via method call; PHPStan can't resolve
-        // this inline-getter because src/Entity/ is excluded from analysis paths.
-        // The method is confirmed present at Supplier::hasThirdCountryTransfer() line 961.
-        /** @phpstan-ignore-next-line method.notFound */
         $supplierThirdCountry = $supplier->hasThirdCountryTransfer();
         $thirdCountryTransfer = $paThirdCountry || $supplierThirdCountry;
 
         $paTransferSafeguards = $pa->getTransferSafeguards();
-        /** @phpstan-ignore-next-line method.notFound */
         $supplierTransferSafeguards = $supplier->getTransferSafeguards();
         $transferSafeguards = $paTransferSafeguards ?? $supplierTransferSafeguards ?? '';
 
@@ -162,16 +157,10 @@ class DpaGeneratorService
         // Controller identity (the tenant / data controller).
         $controllerName = $tenant?->getName() ?? '[Auftraggeber]';
         // Build address from individual Tenant address fields.
-        // PHPStan excludes src/Entity/ from analysis so these methods are invisible
-        // to static analysis; they ARE present in Tenant entity lines 875-882.
         $controllerAddressParts = [];
-        /** @phpstan-ignore-next-line method.notFound */
         $street = $tenant?->getAddressStreet();
-        /** @phpstan-ignore-next-line method.notFound */
         $postal = $tenant?->getAddressPostalCode();
-        /** @phpstan-ignore-next-line method.notFound */
         $city = $tenant?->getAddressCity();
-        /** @phpstan-ignore-next-line method.notFound */
         $country = $tenant?->getAddressCountry();
         if (is_string($street) && $street !== '') {
             $controllerAddressParts[] = $street;

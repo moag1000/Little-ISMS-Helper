@@ -40,6 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       migrations: ${{ steps.diff.outputs.migrations }}
+      # Tier of the change (CLAUDE.md "Pflichtprogramm"): 0 = only docs/*.md moved on a PR, else 3 (everything).
+      tier: ${{ steps.diff.outputs.tier }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -48,9 +50,15 @@ jobs:
       - id: diff
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then
-            echo "migrations=true" >> "$GITHUB_OUTPUT"; exit 0
+            echo "migrations=true" >> "$GITHUB_OUTPUT"; echo "tier=3" >> "$GITHUB_OUTPUT"; exit 0
           fi
           files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          # Docs only (docs/**, *.md): PHPUnit, JS tests and the migration jobs have nothing to say about it.
+          if [ -n "$files" ] && ! echo "$files" | grep -qvE '^(docs/|[^/]+\.md$)'; then
+            echo "tier=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "tier=3" >> "$GITHUB_OUTPUT"
+          fi
           if echo "$files" | grep -qE '^(migrations/|src/Entity/|src/Doctrine/|config/packages/doctrine|composer\.lock|scripts/deployment/|\.github/workflows/ci\.yml)'; then
             echo "migrations=true" >> "$GITHUB_OUTPUT"
           else
@@ -204,6 +212,8 @@ jobs:
 
   tests:
     name: Tests (PHP ${{ matrix.php-version }})
+    needs: changes
+    if: needs.changes.outputs.tier != '0'
     runs-on: ubuntu-latest
 
     strategy:
@@ -345,6 +355,8 @@ jobs:
 
   js-tests:
     name: JS Unit Tests (vitest)
+    needs: changes
+    if: needs.changes.outputs.tier != '0'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -369,6 +381,7 @@ jobs:
 
   code-quality:
     name: Code Quality
+    needs: changes
     runs-on: ubuntu-latest
 
     steps:
@@ -396,516 +409,37 @@ jobs:
       # scripts/quality/baselines/php_cs_fixer.txt are older style debt and skipped;
       # fix one with `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <file>`.
       - name: PHP CS Fixer (PSR-12, dry-run)
+        if: needs.changes.outputs.tier != '0'
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --config=.php-cs-fixer.dist.php
 
       # PHPStan carries the security core of the CI gates as AST rules since T3 (2026-11): Gate 65 CSRF,
       # 72 tenant-less rows, 91 MFA state, 92 Markup/PhpWord, 93 SSO claim policy, 11 module gate; T4 added
       # 85 fulfilment writer, 94 stored file paths, 97 tenant pins
-      # (tests/PHPStan/Rule/Gate/, exceptions in phpstan-gates-baseline.neon). It must never be skipped.
+      # (tests/PHPStan/Rule/Gate/, exceptions in phpstan-gates-baseline.neon). It is skipped only on a docs-only PR (tier 0).
       # PHPStan result cache (default tmpDir): unchanged files are not re-analysed. The cache
       # only skips work for files whose content and dependencies are unchanged; rules still run.
       - name: Cache PHPStan results
+        if: needs.changes.outputs.tier != '0'
         uses: actions/cache@v6
         with:
           path: /tmp/phpstan
           key: phpstan-${{ hashFiles('composer.lock', 'phpstan.dist.neon', 'phpstan-gates-baseline.neon') }}-${{ github.sha }}
           restore-keys: phpstan-${{ hashFiles('composer.lock', 'phpstan.dist.neon', 'phpstan-gates-baseline.neon') }}-
 
-      - name: Run PHPStan (incl. gate rules 11, 65, 72, 85, 91, 92, 93, 94, 97)
+      - name: Run PHPStan (incl. gate rules 11, 65, 72, 85, 91, 92, 93, 94, 97, 104, 105, 106, 107)
+        if: needs.changes.outputs.tier != '0'
         run: vendor/bin/phpstan analyse --configuration phpstan.dist.neon --no-progress
 
-      # FairyAurora v3.0 — A11y-Kontrast-Gate (WCAG 2.2 AA)
-      - name: FairyAurora A11y Contrast Audit
-        run: |
-          if [ -f .claude/fairy-aurora/a11y_contrast_audit.py ]; then
-            python3 .claude/fairy-aurora/a11y_contrast_audit.py
-          else
-            echo "A11y audit script not found — skipping"
-          fi
-
-      # Twig Macro-Scope Gate — catches {% import %} at file-scope used inside {% block %}
-      # (lint:twig does NOT catch this; fails at render-time with "Variable does not exist")
-      - name: Twig Macro-Scope Check
-        run: python3 scripts/quality/check_twig_macro_scope.py
-
-      # DQL Field Mismatch Gate — catches QueryBuilder references to non-existent entity fields
-      - name: DQL Field Mismatch Check
-        run: php scripts/quality/check-dql-mismatches.php
-
-      # Twig Entity-Member Gate — catches {{ x.relation.member }} where member is
-      # not a real accessor on the related entity (lint:twig only checks syntax;
-      # such accesses fail at render-time with an HTTP 500).
-      - name: Twig Entity-Property Check
-        run: python3 scripts/quality/check_twig_entity_properties.py
-
-      # ── Repo Quality Gates ─────────────────────────────────────────────────
-      # 8 static-analysis gates that catch common bug-patterns at PR-time.
-      # Each gate exits 0 (clean) or 1 (violations). Blocking gates fail
-      # the whole job; warn-only gates use continue-on-error: true.
-      #
-      # Gate 1 — Twig macro import-order (BLOCKING)
-      #   Detects macro usage before the first import appears in the file.
-      #   Prevents: 'Variable "_fa_xxx" does not exist' runtime errors.
-      #   Embed-scope isolation is handled by Twig Macro-Scope Check above.
-      - name: "Gate 1: Twig macro import-order"
-        run: python3 scripts/quality/check_twig_macro_imports.py
-
-      # Gate 2 — Embed-block trans_default_domain (BLOCKING since the legacy
-      #   violations were cleared). Detects {% embed %} blocks using |trans
-      #   without their own {% trans_default_domain %} directive.
-      - name: "Gate 2: Embed-block trans_default_domain"
-        run: python3 scripts/quality/check_twig_embed_domain.py
-
-      # Gate 3 — MariaDB-11 reserved-words in migrations (BLOCKING)
-      #   Detects unquoted ROW_NUMBER/RANK/WINDOW/OVER/etc. as column names.
-      #   Prevents: ERROR 1064 syntax errors during migration on MariaDB 11.
-      - name: "Gate 3: MariaDB-11 reserved-words in migrations"
-        run: bash scripts/quality/check_migration_reserved_words.sh
-
-      # Gate 4 — retired: Gate 20 (check_ddl_transactional.py) checks the same rule on
-      #   every migration without the old date cutoff.
-
-      # Gate 5 — Aurora v4 anti-patterns on cards (BLOCKING)
-      #   Detects Bootstrap bg-*/text-white on .card/.card-header.
-      - name: "Gate 5: Aurora anti-patterns on cards"
-        run: python3 scripts/quality/check_aurora_anti_patterns.py
-
-      # Gate 6 — Missing translation keys (BLOCKING, all domains, DE<->EN both ways)
-      #   Pure-Python YAML-diff between <domain>.de.yaml and <domain>.en.yaml.
-      #   Replaced the previous shell wrapper around `bin/console
-      #   debug:translation` which cold-started the Symfony kernel 12 times
-      #   sequentially (~12-24s). Python implementation runs in <1s.
-      - name: "Gate 6: Missing translation keys"
-        run: python3 scripts/quality/check_missing_translations.py
-
-      # Gate 7 — Competitor-names in source/templates/translations (BLOCKING)
-      #   Detects Vanta/Drata/Probo/Verinice/HiScout/etc. in codebase.
-      #   Per memory feedback_no_competitor_names.
-      - name: "Gate 7: No competitor names"
-        run: bash scripts/quality/check_no_competitor_names.sh
-
-      # Gate 8 — Double /{_locale}/ prefix in Controller routes (BLOCKING)
-      #   config/routes.yaml wraps src/Controller/ in prefix /{_locale} globally.
-      #   Adding /{_locale}/ in #[Route(...)] produces /{_locale}/{_locale}/...
-      #   which Symfony refuses to compile — cache:clear fails, app does not boot.
-      #   Per memory feedback_locale_in_links.
-      - name: "Gate 8: No double /{_locale}/ prefix in controllers"
-        run: python3 scripts/quality/check_double_locale_prefix.py
-
-      # Gate 9 — Alva-Hint translation placeholder consistency (BLOCKING)
-      #   Verifies every %placeholder% in alva.de/en.yaml title/body strings
-      #   is declared in the rule's bodyTranslationParams. Missing params would
-      #   leak raw "%foo%" tokens into the rendered hint card UI.
-      - name: "Gate 9: Alva-Hint placeholder consistency"
-        run: python3 scripts/quality/check_alva_hint_placeholders.py
-
-      # Gate 10 — Wildcard route collision detection (BLOCKING)
-      #   Detects routes where a /{placeholder} wildcard without a restrictive
-      #   requirement appears BEFORE literal-segment sibling routes in the same
-      #   controller. Symfony matches attribute routes in source-code order, so
-      #   an unrestricted /{id} greedily matches /new or /approvals, passing the
-      #   literal string to EntityValueResolver → NotFoundHttpException (404).
-      #   Fix: add requirements: ['id' => '\d+'] (or enum for slug placeholders)
-      #   to every flagged wildcard route. Root cause of the user-reported
-      #   IdentityProvider-not-found 404 on /admin/sso/new.
-      - name: "Gate 10: No wildcard-vs-literal route collisions"
-        run: python3 scripts/quality/check_route_wildcard_collisions.py
-
-      # ── Pattern-Discipline Gates (Audit-S5) ────────────────────────────────
-      # Three static analyzers enforcing Foundation patterns from
-      # var/junior-isb-audit/SOLUTIONS_FOUNDATION.md. Pre-existing violations
-      # are captured in scripts/quality/baselines/*.txt; remove an entry once
-      # the underlying issue is migrated. Annotation overrides documented in
-      # each script's header.
-      #
-      # Gate 11 — Module-gating discipline: PHPStan rule ModuleGateRule since T3 (step "Run PHPStan").
-
-      # Gate 12 — Flash translation-domain (P-5, BLOCKING via baseline)
-      #   Stops $this->translator->trans('key') without an explicit domain
-      #   parameter in controllers. Annotation: // @flash-domain-fallback-ok.
-      - name: "Gate 12: Flash translation-domain (P-5)"
-        run: python3 scripts/quality/check_flash_domain.py --baseline scripts/quality/baselines/flash_domain.txt --quiet
-
-      # Gate 13 — Freetext-legacy heuristic (P-15, STRICT-via-baseline)
-      #   Flags TextType/TextareaType fields whose name signals an existing
-      #   entity should be used (auditor/owner/department/etc.). Baseline
-      #   captures 14 pre-existing migration targets. Annotation:
-      #   // @legacy-freetext: <reason>.
-      - name: "Gate 13: Freetext-legacy heuristic (P-15)"
-        run: python3 scripts/quality/check_freetext_legacy.py --baseline scripts/quality/baselines/freetext_legacy.txt --strict --quiet
-
-      # Gate 14 — Workflow configs valid (lifecycle-foundation, BLOCKING)
-      #   Runs cache:clear --env=test (catches unsupported supports-class errors)
-      #   then workflow:dump for every config/workflows/*.yaml state-machine.
-      - name: "Gate 14: Workflow configs valid"
-        run: ./scripts/quality/check_workflow_configs.sh
-
-      # ── Sprint Quality Gates (round 2 — bug-classes from last sweep) ──────
-      # 14 new gates, each baselined for `main` HEAD. Remove a baseline entry
-      # once the underlying issue is fixed.
-      - name: "Gate 15: Aurora icon-name validity"
-        run: python3 scripts/quality/check_aurora_icon_names.py --baseline scripts/quality/baselines/aurora_icon_names.txt --quiet
-      - name: "Gate 16: No Bootstrap-Icons bi-* classes"
-        run: python3 scripts/quality/check_no_bi_classes.py --baseline scripts/quality/baselines/no_bi_classes.txt --quiet
-      - name: "Gate 17: No nested <form> tags"
-        run: python3 scripts/quality/check_nested_forms.py --baseline scripts/quality/baselines/nested_forms.txt --quiet
-      - name: "Gate 18: #[Route] requires methods: arg"
-        run: python3 scripts/quality/check_route_methods.py --baseline scripts/quality/baselines/route_methods.txt --quiet
-      - name: "Gate 19: Forbid legacy Routing\\Annotation\\Route import"
-        run: python3 scripts/quality/check_legacy_route_import.py --baseline scripts/quality/baselines/legacy_route_import.txt --quiet
-      - name: "Gate 20: DDL migrations need isTransactional()=false"
-        run: python3 scripts/quality/check_ddl_transactional.py --baseline scripts/quality/baselines/ddl_transactional.txt --quiet
-      - name: "Gate 21: Bool-property accessor mismatch"
-        run: python3 scripts/quality/check_bool_accessor_usage.py --baseline scripts/quality/baselines/bool_accessor_usage.txt --quiet
-      - name: "Gate 22: Forbid generic exception throws"
-        run: python3 scripts/quality/check_no_generic_throws.py --baseline scripts/quality/baselines/no_generic_throws.txt --quiet
-      - name: "Gate 23: Translation dynamic-key prefix registry"
-        run: python3 scripts/quality/check_translation_dynamic_keys.py --quiet
-      - name: "Gate 24: AuditLog must set tenant"
-        run: python3 scripts/quality/check_audit_log_tenant.py --baseline scripts/quality/baselines/audit_log_tenant.txt --quiet
-      - name: "Gate 25: God-class size ratchet (baseline may only shrink)"
-        # Every src/ file vs. a per-kind LOC threshold. Baselined files may not
-        # grow (--baseline), stale entries must be lowered (--strict-shrink) and
-        # the baseline itself may not grow against the ratchet base
-        # (--ratchet-ref), so "bump the baseline" no longer gets past the gate.
-        # Ratchet base: the PR base branch; for a push the previous tip
-        # (github.event.before) — comparing a push to main with origin/main
-        # would compare the commit with itself. A force push (the old tip is
-        # discarded, GitHub may still serve it), a new branch / tag (all-zero
-        # before) or an unreachable before fall back to main.
-        # See scripts/README.md.
+      # Every repo gate (Python/PHP scripts, ratchets, baselines) is listed in scripts/quality/gates.yaml
+      # and run by one command; the log names each gate. A docs-only change runs tier 0 (translations
+      # and copy gates) only. New gate = a manifest entry, never a step here (GateManifestTest).
+      - name: "Repo quality gates (scripts/quality/gates.yaml, tier ${{ needs.changes.outputs.tier }})"
         env:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           FORCED: ${{ github.event.forced }}
           BASE_REF: ${{ github.base_ref }}
-        run: |
-          set -euo pipefail
-          if [ "$EVENT_NAME" = "push" ] && [ "$FORCED" != "true" ] \
-             && [[ -n "$BEFORE_SHA" && ! "$BEFORE_SHA" =~ ^0+$ ]] \
-             && git fetch --no-tags --depth=1 origin "$BEFORE_SHA"; then
-            echo "Gate 25 ratchet base: previous tip $BEFORE_SHA (push)"
-          else
-            git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
-            echo "Gate 25 ratchet base: origin/${BASE_REF:-main}"
-          fi
-          python3 scripts/quality/check_god_class_size.py --baseline scripts/quality/baselines/god_class_size.txt --ratchet-ref FETCH_HEAD --strict-shrink --quiet
-      - name: "Quality-gate self-tests (scripts/quality/tests: god-class ratchet, nested forms, translations, design tokens, EM reset)"
-        run: python3 -m unittest discover -s scripts/quality/tests
-      - name: "Gate 26: Translation top-level keys match domain"
-        run: python3 scripts/quality/check_translation_nesting.py --baseline scripts/quality/baselines/translation_nesting.txt --quiet
-      - name: "Gate 27: No EntityManager writes in controllers"
-        run: python3 scripts/quality/check_em_writes_in_controller.py --baseline scripts/quality/baselines/em_writes_in_controller.txt --quiet
-      - name: "Gate 28: #[CurrentUser] action test-arg count"
-        run: python3 scripts/quality/check_currentuser_test_args.py --baseline scripts/quality/baselines/currentuser_test_args.txt --quiet
-
-      # ── Sprint Quality Gates (round 3 — sweep-aftermath gates) ────────────
-      # Caught real bugs at introduction time.
-      - name: "Gate 29: Form-render-completeness (fields flowing past submit)"
-        run: python3 scripts/quality/check_form_render_completeness.py --baseline scripts/quality/baselines/form_render_completeness.txt --quiet
-      - name: "Gate 30: Twig macro positional-arg arity"
-        run: python3 scripts/quality/check_macro_arg_arity.py --baseline scripts/quality/baselines/macro_arg_arity.txt --quiet
-      - name: "Gate 31: Nested Twig print-expr inside string-literal macro args"
-        run: python3 scripts/quality/check_nested_twig_in_string.py --baseline scripts/quality/baselines/nested_twig_in_string.txt --quiet
-      - name: "Gate 32: #[ORM\\Version] columns require explicit type + name"
-        run: python3 scripts/quality/check_version_column_explicit.py --baseline scripts/quality/baselines/version_column_explicit.txt --quiet
-      - name: "Gate 33: No PREPARE/EXECUTE dynamic SQL in migrations"
-        run: python3 scripts/quality/check_no_prepare_execute_migrations.py --baseline scripts/quality/baselines/no_prepare_execute_migrations.txt --quiet
-      - name: "Gate 34: No raw TextareaType for JSON+array entity columns"
-        run: python3 scripts/quality/check_raw_json_textarea.py --baseline scripts/quality/baselines/raw_json_textarea.txt --quiet
-
-      # ── Sprint Quality Gates (round 4 — 21-day fix-pattern audit) ─────────
-      - name: "Gate 35: No Bootstrap size utilities on Aurora components"
-        run: python3 scripts/quality/check_aurora_utility_misuse.py --baseline scripts/quality/baselines/aurora_utility_misuse.txt --quiet
-      - name: "Gate 36: #[Route] paths must not have trailing slash"
-        run: python3 scripts/quality/check_route_trailing_slash.py --baseline scripts/quality/baselines/route_trailing_slash.txt --quiet
-      - name: "Gate 37: No non-portable DQL date functions"
-        run: python3 scripts/quality/check_dql_non_portable.py --baseline scripts/quality/baselines/dql_non_portable.txt --quiet
-      - name: "Gate 40: _auto_form include requires explicit field whitelist"
-        run: python3 scripts/quality/check_auto_form_field_whitelist.py --baseline scripts/quality/baselines/auto_form_field_whitelist.txt --quiet
-      - name: "Gate 41: Admin controllers declare consistent role-scope guard"
-        run: python3 scripts/quality/check_admin_role_scope.py --baseline scripts/quality/baselines/admin_role_scope.txt --quiet
-      - name: "Gate 42: Status-Enum cases match Symfony Workflow YAML places"
-        run: python3 scripts/quality/check_status_enum_yaml_parity.py --baseline scripts/quality/baselines/status_enum_yaml_parity.txt --quiet
-      - name: "Gate 43: Backup entity coverage (every src/Entity/*.php is backed up or has documented exclusion)"
-        run: python3 scripts/quality/check_backup_entity_coverage.py --quiet
-      - name: "Gate 44: Translation issues (hardcoded text / missing domains in Twig) — baseline-gated"
-        # check_translation_issues.py has no native --baseline / non-zero exit support;
-        # we wrap it and diff <file>:<line>: <desc> triples against the baseline.
-        # Existing entries are tolerated, NEW entries fail the gate.
-        # S12 item 9 — see scripts/quality/baselines/translation_issues.txt
-        run: |
-          set -euo pipefail
-          BASELINE=scripts/quality/baselines/translation_issues.txt
-          if [ ! -f "$BASELINE" ]; then
-            echo "::error::Baseline file $BASELINE missing"
-            exit 1
-          fi
-          CURRENT=$(python3 scripts/quality/check_translation_issues.py 2>&1 | python3 -c "
-          import sys, re
-          file = None
-          for line in sys.stdin:
-              line = line.rstrip()
-              m = re.match(r'^📄 (.+)$', line)
-              if m:
-                  file = m.group(1)
-                  continue
-              m = re.match(r'^\s+Line (\d+): (.+)$', line)
-              if m and file:
-                  print(f'{file}:{m.group(1)}: {m.group(2)}')
-          " | sort -u)
-          BASELINE_ENTRIES=$(grep -vE '^\s*(#|$)' "$BASELINE" | sort -u || true)
-          NEW=$(comm -23 <(printf '%s\n' "$CURRENT") <(printf '%s\n' "$BASELINE_ENTRIES") || true)
-          # comm prints empty line on empty input; strip blank lines
-          NEW=$(printf '%s\n' "$NEW" | grep -v '^$' || true)
-          if [ -n "$NEW" ]; then
-            echo "::error::Gate 44 FAILED — new translation issues introduced (not in baseline):"
-            printf '%s\n' "$NEW" | sed 's/^/  FAIL /'
-            echo ""
-            echo "Fix: either translate the affected strings, or — only if intentional —"
-            echo "add the entries to scripts/quality/baselines/translation_issues.txt."
-            exit 1
-          fi
-          TOTAL=$(printf '%s\n' "$CURRENT" | grep -c . || true)
-          BASELINED=$(printf '%s\n' "$BASELINE_ENTRIES" | grep -c . || true)
-          echo "Gate 44 OK — $TOTAL translation issue(s), all $BASELINED baselined."
-      - name: "Gate 45: FormType <-> Template field-reference drift"
-        # Complements Gate 29 (form_render_completeness): catches templates
-        # referencing form.X when the FormType has no ->add('X', ...) call.
-        # TODO §Implementation-Disziplin (Junior-ISB-Audit 2026-05-22).
-        run: python3 scripts/quality/check_form_template_fields.py --baseline scripts/quality/baselines/form_template_fields.txt --quiet
-      - name: "Gate 46: Entity setter param nullability matches property"
-        # Prevents InvalidTypeException 500 on form-bind: `private ?T $foo`
-        # must have `setFoo(?T $foo)`. Sweeps in #706 + #707 fixed history.
-        run: python3 scripts/quality/check_setter_nullability.py --baseline scripts/quality/baselines/setter_nullability.txt --quiet
-      - name: "Gate 47: NotBlank/NotNull Assert on NOT NULL scalar columns"
-        # Prevents NotNullConstraintViolationException 500 on flush. Without
-        # NotBlank, empty form submit bypasses validation and crashes at DB.
-        run: python3 scripts/quality/check_notblank_on_not_null.py --baseline scripts/quality/baselines/notblank_on_not_null.txt --quiet
-      - name: "Gate 48: No SQL reserved-keyword column names in entities"
-        # MariaDB/MySQL reserves words like `references`, `order`, `key`.
-        # Doctrine quotes them in CREATE TABLE but not in DML → INSERT/UPDATE
-        # blows up. Use `#[ORM\Column(name: 'safe_name')]` or rename the property.
-        run: python3 scripts/quality/check_entity_reserved_words.py --baseline scripts/quality/baselines/entity_reserved_words.txt --quiet
-      - name: "Gate 50: disabled FormField without mapped=>false"
-        # `'disabled' => true` without `'mapped' => false` lets Symfony bind
-        # empty POST values to the entity on submit → NOT NULL constraint
-        # violation (422). Fixed in bulk in PR #707 and PR #712 Pattern A.
-        # New occurrences are blocked here; 6 legacy fields are baselined for
-        # cleanup in Sprint S14. Add `// @intentional-bind: <reason>` if the
-        # bind is truly intentional.
-        run: python3 scripts/quality/check_disabled_mapped_pair.py --baseline scripts/quality/baselines/disabled_mapped_pair.txt --quiet
-      - name: "Gate 52: unsupported Twig 3.x tags (continue / break)"
-        # Twig 3.x has no {% continue %} or {% break %} tags. Using them
-        # throws a SyntaxError at runtime — caused 67+ test failures in
-        # PR #689. Replace with {% if condition %}...{% endif %} in the loop.
-        run: python3 scripts/quality/check_twig_unsupported_tags.py --baseline scripts/quality/baselines/twig_unsupported_tags.txt --quiet
-      - name: "Gate 53: renamed entity getters used in templates"
-        # A Twig accessor like incident.detectedDate resolves to getDetectedDate().
-        # When a field is renamed on the entity but a rarely-rendered email/PDF
-        # template still uses the old name, Twig throws a runtime RuntimeError
-        # (500) that lint:twig + unit tests never catch. Bitten us repeatedly
-        # (controls/incidents PDF, training/control emails, treatment-plan emails).
-        # Deny-list of known-dead accessors — add the old name here on rename.
-        run: python3 scripts/quality/check_template_entity_getters.py --quiet
-      - name: "Gate 54: sidebar main-area highlight parity"
-        # Every flyout-panel route must resolve, via the ordered nav_active
-        # resolver, to its own panel's area. Prevents the menu highlighting the
-        # wrong main area / none (the 44-defect Wave-5 drift, PR #788).
-        run: python3 scripts/quality/check_nav_area_parity.py --quiet
-      - name: "Gate 55: breadcrumb crumbs must link via url:"
-        # _breadcrumb.html.twig links a crumb only from `url:`; `path:`/`href:`
-        # keys render as silent dead text (~50 such crumbs fixed in PR #789).
-        run: python3 scripts/quality/check_breadcrumb_url_key.py --quiet
-      - name: "Gate 56: template path()/url() routes must exist"
-        # A literal path('typo') throws -> 500 at render; PHP unit tests miss it.
-        run: python3 scripts/quality/check_template_route_refs.py --quiet
-      - name: "Gate 57: controllers must not dispatch ExecuteJobMessage directly"
-        # Direct $messageBus->dispatch(new ExecuteJobMessage(...)) bypasses the
-        # in_request runner (the default) → job hangs at "pending". Use the
-        # JobDispatcher facade instead (fixed 7 such sites).
-        run: python3 scripts/quality/check_no_direct_job_messenger.py --quiet
-      - name: "Gate 58: compliance-catalog wiring consistency"
-        # Registry<->match parity, framework-code collisions, competitor names in
-        # catalog/mapping sources. See docs/COMPLIANCE_CATALOG_ARCHITECTURE.md.
-        run: python3 scripts/quality/check_compliance_catalog.py --baseline scripts/quality/baselines/compliance_catalog.txt --quiet
-      - name: "Gate 59: FormType SectionPolicy"
-        # Builder<->getSectionMap() parity AND coverage: a FormType with more than
-        # six fields must implement SectionMapInterface. CLAUDE.md described this
-        # script as CI-gated, but nothing ran it — 30 large FormTypes (IncidentType
-        # at 45 fields) had no section map and their fields fall into the catch-all
-        # bucket. Existing offenders are baselined; new ones fail.
-        run: python3 scripts/quality/check_form_sections.py --baseline scripts/quality/baselines/form_sections.txt
-      - name: "Gate 60: fixture keys no loader reads"
-        # Catches the `targets:` class of defect: 736 mapping pairs once shipped
-        # under a plural key the importer never read — valid YAML, green tests,
-        # invisible at runtime. Descriptive keys (license_note, changelog, …) are
-        # baselined; a NEW inert key is far more likely dead payload than docs.
-        run: python3 scripts/quality/check_fixture_unread_keys.py --baseline scripts/quality/baselines/fixture_unread_keys.txt
-      - name: "Gate 61: CSS tokens in sync with design-system artifact"
-        # The design system lives as a claude.ai Design System artifact; its token
-        # layer is snapshotted in docs/design_system/artifact/. A token that differs
-        # between that snapshot and assets/styles/ fails unless baselined — so a
-        # design change has to land on both sides. See docs/design_system/artifact/SOURCE.md.
-        run: python3 scripts/quality/check_design_tokens_sync.py --baseline scripts/quality/baselines/design_tokens_sync.txt
-      - name: "Gate 62: Aurora legacy-markup ratchet"
-        # Bootstrap tables, progress bars, badges, alerts, buttons, modals and the
-        # deprecated page header have Aurora components. Existing uses are counted
-        # per file in the baseline and may only shrink; new code uses the components.
-        run: python3 scripts/quality/check_aurora_legacy_markup.py --baseline scripts/quality/baselines/aurora_legacy_markup.txt
-      - name: "Gate 63: no duplicate keys in translation YAML"
-        # PyYAML keeps the last of two equal keys (a whole parent section can
-        # vanish from the Python gates' view) while Symfony's parser rejects
-        # the file, so the domain fails to load at runtime. Covers all
-        # translations/*.yaml (the old script hardcoded two messages files).
-        run: python3 scripts/quality/check_yaml_duplicates.py
-      - name: "Gate 64: JSON actions catch Throwable"
-        # `catch (\Exception)` in a JSON/AJAX action lets every \Error (TypeError,
-        # ArgumentCountError, ...) escape as an HTML 500 page the fetch() caller
-        # cannot parse. Keys are path:method, so line shifts do not churn it.
-        run: python3 scripts/quality/check_json_catch_throwable.py --baseline scripts/quality/baselines/json_catch_throwable.txt --quiet
-      # Gate 65 (state-changing actions need CSRF): PHPStan rule CsrfStateChangingActionRule since T3.
-      - name: "Gate 67: no native browser dialogs, no inline JavaScript"
-        # alert()/confirm()/prompt() are banned as UX — import faToast /
-        # faConfirm / faPrompt from assets/js/fa-alerts.js (templates:
-        # ui-actions#confirm / #promptSubmit); no native fallback.
-        # The CSP has no script-src 'unsafe-inline': no on*= handlers, no
-        # javascript: URLs, inline <script> only with nonce="{{ csp_nonce() }}",
-        # no CSS imports in JS modules. No baseline: the codebase is clean.
-        run: python3 scripts/quality/check_native_dialogs.py --quiet
-      - name: "Gate 68: closed EntityManager recovered only via EntityManagerRecovery"
-        # ManagerRegistry::resetManager() drops the tenant filter parameter and
-        # TenantContext's managed tenant; App\Doctrine\EntityManagerRecovery
-        # restores both. No other resetManager( call in src/. Empty baseline.
-        run: python3 scripts/quality/check_entity_manager_reset.py --quiet
-      - name: "Gate 69: no unreferenced templates"
-        # A template nobody renders is dead weight that every design-system sweep
-        # has to migrate anyway (26 found in the 2026-11 UX review, 33 more once
-        # a template's own usage comment stopped counting as a reference).
-        # Dynamically built names go into the baseline with a reason.
-        run: python3 scripts/quality/check_unreferenced_ui.py --baseline scripts/quality/baselines/unreferenced_ui.txt --quiet
-      - name: "Gate 70: every admin setting has a reader"
-        # /admin/settings once stored 14 fields nothing read (incl. "Require MFA").
-        # Each field of Application-/SecuritySettingsType needs a getSetting()
-        # reader outside the settings screen. No baseline.
-        run: python3 scripts/quality/check_settings_readers.py
-      - name: "Gate 71: UI copy rules (no 'erfolgreich'/'successfully', no '!', title suffix only in base)"
-        # Copy rules in CLAUDE.md "UI copy". Findings keyed by file::key, so
-        # line shifts never touch the baseline; new entries need a reason.
-        run: python3 scripts/quality/check_copy_slop.py --baseline scripts/quality/baselines/copy_slop.txt --quiet
-      # Gate 72 (no tenant-less rows the TenantFilter hides): PHPStan rule TenantlessRowRule since T3,
-      # at run time EventListener\TenantlessInsertGuard (inserts and updates to tenant = null).
-      - name: "Gate 73: list pages use the list skeleton (_fa_list_page)"
-        # Filter bar, table card, pager and empty state in one fixed order;
-        # unmigrated lists are baselined and may only shrink. No KPI tiles in lists.
-        run: python3 scripts/quality/check_list_skeleton.py --baseline scripts/quality/baselines/list_skeleton.txt --quiet
-      - name: "Gate 74: management KPIs only via the KPI catalog"
-        # Dashboards, reports and snapshots read KpiCatalog, which applies the
-        # organisation's KPI thresholds and adds the euro KPIs.
-        run: python3 scripts/quality/check_kpi_catalog.py --quiet
-      - name: "Gate 75: detail pages use the detail skeleton"
-        # Status band, links block (evidence chain), sections, history, comments;
-        # unmigrated show pages are baselined and may only shrink.
-        run: python3 scripts/quality/check_show_skeleton.py --baseline scripts/quality/baselines/show_skeleton.txt --quiet
-      - name: "Gate 76: no |trans|default over a missing key"
-        # Symfony returns the key itself for a missing message, so |default(...)
-        # never fires and the user sees the raw key. Every literal key with a
-        # literal domain must exist in <domain>.de.yaml AND <domain>.en.yaml. No baseline.
-        run: python3 scripts/quality/check_trans_default_masking.py --quiet
-      - name: "Gate 81: ORM sort directions use SortDirection"
-        # doctrine/orm 3.7 deprecates "ASC"/"DESC" strings in orderBy()/addOrderBy()
-        # and #[ORM\OrderBy] (issue 11313). No baseline.
-        run: python3 scripts/quality/check_orm_sort_direction.py --quiet
-      - name: "Gate 77: shown dates use |fa_date / |fa_datetime"
-        # One admin-configured date format and timezone instead of four hard-coded
-        # formats; machine formats in attributes/URLs stay. Per-file counts may only shrink.
-        run: python3 scripts/quality/check_date_display.py --baseline scripts/quality/baselines/date_display.txt --quiet
-      - name: "Gate 78: page semantics and one status vocabulary"
-        # No nested <main>, one <h1>, no local status colour maps, keyboard-reachable
-        # tooltips. Offenders are baselined and may only shrink.
-        run: python3 scripts/quality/check_page_semantics.py --baseline scripts/quality/baselines/page_semantics.txt --quiet
-      - name: "Gate 79: every Stimulus reference resolves, no dead controllers"
-        # Stimulus fails silently: an action on a missing controller or method,
-        # an unknown target/value, or a controller nothing attaches simply does
-        # nothing. The 2026-11 sweep found an unusable import upload, deletes
-        # without confirmation and a no-op trend chart wired that way.
-        run: python3 scripts/quality/check_stimulus_wiring.py --baseline scripts/quality/baselines/stimulus_wiring.txt --quiet
-      - name: "Gate 80: GDPR transfer zones current and in one place"
-        # config/gdpr_transfer_zones.yaml (EU, EEA, adequacy, DPF) is checked at
-        # least yearly (as_of), codes are unique, and src/ keeps no own EU list.
-        run: python3 scripts/quality/check_gdpr_transfer_zones.py --quiet
-      - name: "Gate 82: workflow approvers and recipients are real roles"
-        # A role Symfony does not know is never granted: the step waits for
-        # nobody and nobody is notified. ROLE_USER on an approval step lets
-        # every signed-in user approve.
-        run: python3 scripts/quality/check_workflow_roles.py --quiet
-      - name: "Gate 83: no method_exists() on typed entities"
-        # Always true is dead code, always false silently disables the feature
-        # (My Day findings, document-review owners). PHPStan misses the false case.
-        run: python3 scripts/quality/check_entity_method_exists.py --quiet
-      - name: "Gate 84: spreadsheet cells go through CsvSanitizer"
-        # Record text starting with = + - @ runs as a formula in Excel (CWE-1236).
-        # The DORA RoI CSV and the FTE board CSV wrote such cells raw. Checked per write site (S6).
-        run: python3 scripts/quality/check_csv_formula_injection.py
-      - name: "Gate 87: risk bands come from the organisation's risk scale"
-        # Band edges are Risikokriterien (ISO 27001 6.1.2 a/b) since P8b; a literal
-        # score >= 20 / 12 / 6 kept the old scale alive in 40 places. Baseline may only shrink.
-        # Also: every scale read names the data's organisation (allow list risk_scale_without_tenant.txt).
-        run: python3 scripts/quality/check_risk_band_literals.py
-      - name: "Gate 86: controls behind a requirement come from the tenant-scoped engine"
-        # ComplianceRequirement is global; getMappedControls() spans every organisation
-        # outside an HTTP request. Baseline may only shrink.
-        run: python3 scripts/quality/check_requirement_controls_scope.py
-      - name: "Gate 89: API fields of an optional module carry #[ModuleField]"
-        # A FormType adds a module's fields only while the module is active; REST and
-        # the assistant (MCP) ignore them while it is off only when the entity property
-        # names its module (App\Api\ModuleFieldContextBuilder). S4, 2026-11.
-        run: python3 scripts/quality/check_api_module_fields.py --quiet
-      - name: "Gate 85: fulfilment values have one writer"
-        # Percentage and status of a requirement fulfilment are written only by
-        # FulfillmentDerivationService (rule, override, manual). A second writer
-        # disagrees with the rule and is overwritten on the next recompute. No baseline.
-        run: python3 scripts/quality/check_fulfillment_single_writer.py --quiet
-      - name: "Gate 90: every route that reads an async job by id checks its owner"
-        # Exports, backups and reports keep status + result under var/jobs/<uuid>.json;
-        # a known id must not open another person's file (#[IsGranted(AsyncJobVoter::ACCESS)]). S6, 2026-11.
-        run: python3 scripts/quality/check_job_id_access.py --quiet
-      # Gate 91 (one MFA state per login, no hand-made login): PHPStan rule MfaLoginStateRule since T3.
-      - name: "Gate 92: Twig output escaped unless reviewed (|raw allowlist, |fa_json, component slots)"
-        # Components escape their text slots; HTML reaches them only as Markup (capture, macro,
-        # |fa_html on a reviewed translation). |raw needs an allowlist entry with a reason. S10, 2026-11.
-        # The PHP part (new Markup, is_safe, PhpWord via DocxDocumentFactory) is the PHPStan rule
-        # MarkupOutputRule since T3.
-        run: python3 scripts/quality/check_raw_output.py --quiet
-      - name: "Gate 93: SSO e-mail linking stays off by default (services.yaml, .env)"
-        # S9, 2026-11: SAML URLs from the Host header and replayable responses, Azure tid unchecked with
-        # e-mail linking on, OIDC tokens without issuer/exp/nonce and UserInfo overwriting sub/email.
-        # The code part (every authenticator calls SsoClaimPolicy, processResponse with request id, no
-        # Host header, no hand-merged claims) is the PHPStan rule SsoClaimPolicyRule since T3.
-        run: python3 scripts/quality/check_sso_claim_policy.py --quiet
-      # Gate 94 (stored file paths only through StoredFilePath / ProtectedUploads): PHPStan rule StoredFilePathRule
-      # since T4 (getters from StoredFilePath::FIELDS, aliases, sprintf/Path::join/file functions).
-      # Gate 97 (an organisation pinned in TenantContext is put back): PHPStan rule TenantPinRestoreRule since T4.
-      - name: "Gate 101: no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP)"
-        # S31, 2026-11: My Day, exports, report builder and lists loaded whole tables per request; a few
-        # parallel calls of a large organisation took every PHP worker. Ratchet: counts per file only shrink.
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          set -euo pipefail
-          git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
-          python3 scripts/quality/check_unbounded_loads.py --strict-shrink --ratchet-ref FETCH_HEAD --quiet
-      - name: "Gate 102: evidence PDFs in one language (|trans, <html lang> from app.locale, no raw enums)"
-        # W10, 2026-11: VVT, breach and DPIA PDFs mixed German titles with English labels and raw keys;
-        # lang was fixed "de" or missing. Baseline may only shrink. PHP part: ExportLocaleContractTest.
-        run: python3 scripts/quality/check_pdf_i18n.py --baseline scripts/quality/baselines/pdf_i18n.txt --quiet
-      - name: "Gate 103: accessibility — markup rules and WCAG AA contrast of the design tokens"
-        # W11, 2026-11: status pills 2.95:1, muted text in dark mode 2.8–4.0:1, input borders 1.28:1,
-        # 162 <th> without scope, 26 charts and 22 icon buttons without a name, a second role="banner".
-        run: |
-          python3 scripts/quality/check_a11y_static.py --quiet
-          python3 scripts/quality/check_token_contrast.py --quiet
-      # ── End Repo Quality Gates ─────────────────────────────────────────────
+        run: python3 scripts/quality/run_gates.py --tier "${{ needs.changes.outputs.tier }}"
 
       # Hadolint — Dockerfile best-practice linting
       # Catches typical smells (apt-get install without --no-install-recommends,

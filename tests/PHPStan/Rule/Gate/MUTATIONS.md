@@ -3,7 +3,7 @@
 Quelle: neunte Bewertung, `welle11-sweep/7-mutationen.md` (158 Mutationen, 118 grün = Lücke). Jede Zeile hat ein
 Ergebnis: **rot** mit der Fixture-Zeile (`// expect:` unter `tests/PHPStan/Rule/Gate/Fixtures/src/`), **nicht
 entscheidbar** mit Grund, **kein Loch** mit Grund. „vorher rot“ = Kontrolle oder schon erkannt. G141–G158 sind
-Python-Gates und gehören zum Folgepaket G1b. Pfade mit `DynamicCalls.php` sind Gate 107 (`DynamicCallRule`).
+Python-Gates (G1b, Tests in `scripts/quality/tests/test_g1b_gate_mutations.py`). Pfade mit `DynamicCalls.php` sind Gate 107 (`DynamicCallRule`).
 
 | G | Regel | Mutation | Ergebnis |
 |---|---|---|---|
@@ -147,21 +147,21 @@ Python-Gates und gehören zum Folgepaket G1b. Pfade mit `DynamicCalls.php` sind 
 | G138 | NoUnscopedTenantQueryInBackgroundRule | `findBy(['status' => 'x', ...$extra])` (Spread) | **rot** — Job/GateFixture/UnscopedQueryJob.php:77 |
 | G139 | NoUnscopedTenantQueryInBackgroundRule | `->matching(new Criteria())->toArray()` | **rot** — Job/GateFixture/UnscopedQueryJob.php:119 |
 | G140 | NoUnscopedTenantQueryInBackgroundRule | `findOneBy(['name' => 'x'])` in `src/Job` (erwartet rot) | **rot** — Job/GateFixture/UnscopedQueryJob.php:35/40 |
-| G141 | 64 check_json_catch_throwable.py | Kontrolle: `catch (\Exception $e)` in JSON-Action | vorher rot (Python, G1b) |
-| G142 | 64 check_json_catch_throwable.py | `use Exception as Ex; catch (Ex $e)` | Python-Gate → G1b |
-| G143 | 64 check_json_catch_throwable.py | String-Literal `'}'` vor dem `catch (\Exception)` – `method_body_end` zählt Klammern in Strings mit, Rumpf endet zu früh | Python-Gate → G1b |
-| G144 | 64 check_json_catch_throwable.py | Action liefert `new Response(json_encode(..), headers application/json)` (kein `JsonResponse`) | Python-Gate → G1b |
-| G145 | 33 check_no_prepare_execute_migrations.py | `addSql("PREPARE s FROM 'ALTER TABLE …'; EXECUTE s")` (Literal statt `@var`, `EXECUTE` ohne `;`) | Python-Gate → G1b |
-| G146 | 33 check_no_prepare_execute_migrations.py | `'PRE'.'PARE s FROM @'.'sql'` (Schlüsselwort geteilt) | Python-Gate → G1b |
-| G147 | ddl_transactional (Gate 33b/`check_ddl_transactional.py`) | `/* public function isTransactional(): bool { return false; } */` (nur im Kommentar) + `ALTER TABLE` | Python-Gate → G1b |
-| G148 | ddl_transactional (`check_ddl_transactional.py`) | `RENAME TABLE`, `TRUNCATE TABLE`, `CREATE FULLTEXT INDEX` (implizites Commit, nicht in `DDL_KEYWORDS`) | Python-Gate → G1b |
-| G149 | 83 check_entity_method_exists.py | Kontrolle: `method_exists($asset, 'getNoSuchThing')` | vorher rot (Python, G1b) |
-| G150 | 83 check_entity_method_exists.py | `is_callable([$asset, 'getNoSuchThing'])` | Python-Gate → G1b |
-| G151 | 83 check_entity_method_exists.py | `method_exists($asset->getTenant(), 'getX')` (Ausdruck als Argument) | Python-Gate → G1b |
-| G152 | 83 check_entity_method_exists.py | `method_exists($asset, $m)` / `method_exists($asset, "getNo"."SuchThing")` | Python-Gate → G1b |
-| G153 | 83 check_entity_method_exists.py | `(new \ReflectionClass($asset))->hasMethod('getNoSuch')` | Python-Gate → G1b |
-| G154 | 103 check_a11y_static.py | Kontrolle: `<th>` ohne `scope` | vorher rot (Python, G1b) |
-| G155 | 103 check_a11y_static.py | `<th data-x="scope=">` (`scope=` im Wert eines anderen Attributs) | Python-Gate → G1b |
-| G156 | 103 check_a11y_static.py | `<button class="btn">{{ icon_macro('trash') }}</button>` (reiner Icon-Button mit Twig-Ausgabe) | Python-Gate → G1b |
-| G157 | 103 check_a11y_static.py | `<div data-action="click:once->foo#bar">` (Stimulus-Option am Event) | Python-Gate → G1b |
-| G158 | 103 check_a11y_static.py | `<canvas role="img" aria-label=" ">` (leeres Label aus Leerzeichen) | Python-Gate → G1b |
+| G141 | 64 check_json_catch_throwable.py | Kontrolle: `catch (\Exception $e)` in JSON-Action | kein Loch mehr — Gate 64 gestrichen (G1b); `JsonErrorSubscriber` antwortet auch bei `\Error` mit JSON, `JsonErrorSubscriberTest` |
+| G142 | 64 check_json_catch_throwable.py | `use Exception as Ex; catch (Ex $e)` | entfällt mit Gate 64 (`JsonErrorSubscriberTest`) |
+| G143 | 64 check_json_catch_throwable.py | String-Literal `'}'` vor dem `catch (\Exception)` – `method_body_end` zählt Klammern in Strings mit, Rumpf endet zu früh | entfällt mit Gate 64 |
+| G144 | 64 check_json_catch_throwable.py | Action liefert `new Response(json_encode(..), headers application/json)` (kein `JsonResponse`) | entfällt mit Gate 64 (der Subscriber hängt nicht am Rückgabetyp der Action allein: Accept, XHR, JSON-Body) |
+| G145 | 33 check_no_prepare_execute_migrations.py | `addSql("PREPARE s FROM 'ALTER TABLE …'; EXECUTE s")` (Literal statt `@var`, `EXECUTE` ohne `;`) | **rot** — `PrepareExecute.test_g145…` |
+| G146 | 33 check_no_prepare_execute_migrations.py | `'PRE'.'PARE s FROM @'.'sql'` (Schlüsselwort geteilt) | **rot** — `PrepareExecute.test_g146…` (Literal-Verkettung wird vorab verbunden) |
+| G147 | ddl_transactional (Gate 33b/`check_ddl_transactional.py`) | `/* public function isTransactional(): bool { return false; } */` (nur im Kommentar) + `ALTER TABLE` | **rot** — `DdlTransactional.test_g147…` (Kommentare werden vorab geleert) |
+| G148 | ddl_transactional (`check_ddl_transactional.py`) | `RENAME TABLE`, `TRUNCATE TABLE`, `CREATE FULLTEXT INDEX` (implizites Commit, nicht in `DDL_KEYWORDS`) | **rot** — `DdlTransactional.test_g148…` |
+| G149 | 83 check_entity_method_exists.py | Kontrolle: `method_exists($asset, 'getNoSuchThing')` | vorher rot — `EntityMethodExists.test_g149…` |
+| G150 | 83 check_entity_method_exists.py | `is_callable([$asset, 'getNoSuchThing'])` | **rot** — `test_g150…` |
+| G151 | 83 check_entity_method_exists.py | `method_exists($asset->getTenant(), 'getX')` (Ausdruck als Argument) | **nicht entscheidbar** — der Typ eines Aufrufergebnisses steht nicht im Text; PHPStan meldet die unmögliche Prüfung auf einem typisierten Ausdruck |
+| G152 | 83 check_entity_method_exists.py | `method_exists($asset, $m)` / `method_exists($asset, "getNo"."SuchThing")` | **rot** — `test_g152…` (dynamischer Name auf einer Entity ist ein Fund; verkettete Literale werden aufgelöst); echter Treffer: `AiAgentInventoryService::complianceCompleteness` verlor Felder still aus der Wertung, jetzt ohne `method_exists` |
+| G153 | 83 check_entity_method_exists.py | `(new \ReflectionClass($asset))->hasMethod('getNoSuch')` | **rot** — `test_g153…` |
+| G154 | 103 check_a11y_static.py | Kontrolle: `<th>` ohne `scope` | vorher rot — `A11yStatic.test_g154…` |
+| G155 | 103 check_a11y_static.py | `<th data-x="scope=">` (`scope=` im Wert eines anderen Attributs) | **rot** — `test_g155…` (Attributname gegen den Tag ohne Anführungswerte geprüft, leerer Wert zählt nicht) |
+| G156 | 103 check_a11y_static.py | `<button class="btn">{{ icon_macro('trash') }}</button>` (reiner Icon-Button mit Twig-Ausgabe) | **rot** — `test_g156…` (Icon-Makro-Ausgabe zählt nicht als Name) |
+| G157 | 103 check_a11y_static.py | `<div data-action="click:once->foo#bar">` (Stimulus-Option am Event) | **rot** — `test_g157…` (`click:option->` wird erkannt) |
+| G158 | 103 check_a11y_static.py | `<canvas role="img" aria-label=" ">` (leeres Label aus Leerzeichen) | **rot** — `test_g158…` (Label aus Leerzeichen zählt nicht) |

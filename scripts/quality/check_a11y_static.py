@@ -50,6 +50,8 @@ OPT_OUT = re.compile(r"\{#\s*a11y-ok:\s*\S.*?#\}")
 TWIG_COMMENT = re.compile(r"\{#.*?#\}", re.S)
 TWIG_TAG = re.compile(r"\{%.*?%\}", re.S)
 TWIG_EXPR = re.compile(r"\{\{.*?\}\}", re.S)
+# `{{ icon('trash') }}`, `{{ _fa_icon.render(…) }}`: output that draws an icon says nothing to a screen reader.
+ICON_EXPR = re.compile(r"\{\{-?\s*[\w.]*icon[\w.]*\s*\(.*?\}\}", re.S | re.I)
 
 
 def blank(match: re.Match[str]) -> str:
@@ -89,9 +91,19 @@ def attr(tag: str, name: str) -> str | None:
     return "" if re.search(r"(?<![\w-])" + re.escape(name) + r"(?=[\s>/])", tag) else None
 
 
+def filled(tag: str, name: str) -> str:
+    """Attribute value without surrounding blanks: aria-label=" " names nothing."""
+    return (attr(tag, name) or "").strip()
+
+
+def has_attr_name(tag: str, name: str) -> bool:
+    """`name=` is an attribute of the tag, not text inside the value of another one (data-x="scope=")."""
+    bare = re.sub(r"\"[^\"]*\"|'[^']*'", '""', tag)
+    return re.search(r"(?<![\w-])" + re.escape(name) + r"\s*=", bare) is not None
+
+
 def has_name(tag: str) -> bool:
-    return any(attr(tag, a) for a in ("aria-label", "aria-labelledby", "title")) or \
-        any(attr(tag, a) is not None and "{{" in (attr(tag, a) or "") for a in ("aria-label", "title"))
+    return any(filled(tag, a) for a in ("aria-label", "aria-labelledby", "title"))
 
 
 def visible_text(inner: str) -> str:
@@ -131,11 +143,11 @@ def check_file(path: Path) -> list[str]:
         out.append(f"{rel}:{no}: [{rule}] {msg}")
 
     for start, _end, tag in open_tags(text, "th"):
-        if not re.search(r"(?<![\w-])scope\s*=", tag):
+        if not has_attr_name(tag, "scope") or not filled(tag, "scope"):
             report(start, "th-scope", '<th> without scope="col" / "row"')
 
     for start, _end, tag in open_tags(text, "canvas"):
-        labelled = attr(tag, "aria-label") or attr(tag, "aria-labelledby")
+        labelled = filled(tag, "aria-label") or filled(tag, "aria-labelledby")
         chart = "chart" in (attr(tag, "data-controller") or "").split() and attr(tag, "data-chart-label-value")
         if not chart and not (attr(tag, "role") == "img" and labelled):
             report(start, "canvas", '<canvas> without role="img" + aria-label (or data-chart-label-value)')
@@ -145,7 +157,7 @@ def check_file(path: Path) -> list[str]:
             close = re.compile(r"</" + name + r"\s*>", re.I).search(text, end)
             if not close:
                 continue
-            inner = text[end:close.start()]
+            inner = ICON_EXPR.sub(" ", text[end:close.start()])
             if TWIG_EXPR.search(inner) or has_name(tag):
                 continue
             if re.search(r"class\s*=\s*[\"'][^\"']*\b(?:visually-hidden|sr-only)\b", inner):
@@ -160,7 +172,7 @@ def check_file(path: Path) -> list[str]:
     for name in NON_INTERACTIVE:
         for start, _end, tag in open_tags(text, name):
             action = attr(tag, "data-action") or ""
-            clicks = re.findall(r"(?:^|\s)click->([\w-]+)#(\w+)", action)
+            clicks = re.findall(r"(?:^|\s)click(?::[\w-]+)*->([\w-]+)#(\w+)", action)
             if not clicks or all(exempt_click(c, m) for c, m in clicks):
                 continue
             role = (attr(tag, "role") or "").strip()

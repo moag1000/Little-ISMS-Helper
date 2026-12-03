@@ -93,7 +93,7 @@ final class AutoReactionRecapaOnIneffectiveListener
             ));
             $followUp->setActionType(CorrectiveAction::ACTION_TYPE_CORRECTIVE);
             $followUp->setPreviousCapa($subject);
-            $followUp->setStatus(CorrectiveActionStatus::Planned); // @phpstan-ignore lifecycle.directSetStatus (initial state on a pre-persist entity; matches corrective_action_lifecycle.initial_marking)
+            $followUp->setStatus(CorrectiveActionStatus::Planned); // initial state on a pre-persist entity; matches corrective_action_lifecycle.initial_marking
 
             $this->entityManager->persist($followUp);
             $this->entityManager->flush();

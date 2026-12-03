@@ -31,8 +31,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MIG_DIR = ROOT / "migrations"
 
-RE_PREPARE = re.compile(r"\bPREPARE\s+\w+\s+FROM\s+@", re.IGNORECASE)
-RE_EXECUTE_STMT = re.compile(r"\bEXECUTE\s+\w+\s*;", re.IGNORECASE)
+# Any PREPARE name FROM (a @variable or a literal), any EXECUTE name (with or without `;`, `USING`).
+RE_PREPARE = re.compile(r"\bPREPARE\s+\w+\s+FROM\b", re.IGNORECASE)
+RE_EXECUTE_STMT = re.compile(r"\bEXECUTE\s+(?!the\b)\w+\s*(?:;|USING\b|['\"]|$)", re.IGNORECASE)
 RE_DEALLOCATE = re.compile(r"\bDEALLOCATE\s+PREPARE\b", re.IGNORECASE)
 RE_SET_AT_SQL = re.compile(r"SET\s+@sql\s*:?=", re.IGNORECASE)
 
@@ -46,12 +47,23 @@ def _strip_php_comments(text: str) -> str:
     return RE_PHP_LINE_COMMENT.sub(lambda m: " " * len(m.group(0)), text)
 
 
+RE_STRING_CONCAT = re.compile(r"(['\"])\s*\.\s*\1")
+
+
+def _join_concatenation(text: str) -> str:
+    """'PRE'.'PARE s FROM @'.'sql' → 'PREPARE s FROM @sql': a keyword split over literals is still the keyword."""
+    previous = None
+    while previous != text:
+        previous, text = text, RE_STRING_CONCAT.sub("", text)
+    return text
+
+
 def scan() -> list[tuple[Path, int, str]]:
     findings: list[tuple[Path, int, str]] = []
     if not MIG_DIR.is_dir():
         return findings
     for f in sorted(MIG_DIR.glob("Version*.php")):
-        text = _strip_php_comments(f.read_text(encoding="utf-8", errors="ignore"))
+        text = _join_concatenation(_strip_php_comments(f.read_text(encoding="utf-8", errors="ignore")))
         for idx, raw in enumerate(text.splitlines(), start=1):
             for pat, label in (
                 (RE_PREPARE, "PREPARE … FROM @"),
