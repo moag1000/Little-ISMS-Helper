@@ -289,8 +289,9 @@ final class EntityTypeRegistry
 
     /**
      * Every entity class whose status is owned by a lifecycle workflow.
-     * Single source of truth for tooling such as the PHPStan rule
-     * NoDirectSetStatusRule, which must not keep its own copy.
+     * Single source of truth for tooling: OnlyCalledFromContractTest requires
+     * #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)] on the setStatus()
+     * of each of them, which OnlyCalledFromRule enforces for every caller.
      *
      * @return list<class-string>
      */

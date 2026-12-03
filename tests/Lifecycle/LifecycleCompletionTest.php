@@ -22,7 +22,7 @@ use Symfony\Component\Yaml\Yaml;
  * Smoke tests for the five staged-status entities that moved onto the
  * lifecycle (DocumentSection, TransferImpactAssessment,
  * ThreatLedPenetrationTest, SupplierQuestionnaire, AccessReviewCampaign),
- * plus the registry contract the PHPStan rule NoDirectSetStatusRule relies
+ * plus the registry contract #[OnlyCalledFrom] on setStatus() relies
  * on.
  */
 final class LifecycleCompletionTest extends TestCase
@@ -67,7 +67,7 @@ final class LifecycleCompletionTest extends TestCase
     #[Test]
     public function everyWorkflowSubjectIsInTheRegistry(): void
     {
-        // NoDirectSetStatusRule derives its entity list from the registry, so
+        // OnlyCalledFromContractTest guards the setStatus() of every registry entity, so
         // an entity with a workflow YAML but no registry entry would escape it.
         // ComplianceMapping is global catalogue data: it must not be reachable
         // through the tenant-overridable generic transition endpoint, so it

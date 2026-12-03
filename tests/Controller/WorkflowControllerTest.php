@@ -665,15 +665,16 @@ class WorkflowControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testStartWorkflowForAdmin(): void
+    public function testStartWorkflowOnAMissingRecordIsNotFound(): void
     {
         $this->loginAsUser($this->adminUser);
         $token = $this->seedSessionCsrfToken($this->client, 'workflow_start_Risk_999');
 
         $this->client->request('POST', '/en/workflow/start/Risk/999?workflow=test', ['_token' => $token]);
 
-        // Should redirect (either to new instance or with error)
-        $this->assertResponseRedirects();
+        // S38: no such record of the acting organisation → nothing to start on (own-record case:
+        // WorkflowStartTenantScopeTest).
+        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
     #[Test]

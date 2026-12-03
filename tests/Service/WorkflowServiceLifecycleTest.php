@@ -315,6 +315,9 @@ final class WorkflowServiceLifecycleTest extends TestCase
         $step->method('getApproverRole')->willReturn('ROLE_MANAGER');
 
         $dbWorkflow = $this->buildWorkflow('Risk Review', 'Risk', [$step]);
+        $risk = $this->createStub(\App\Entity\Risk::class);
+        $risk->method('getTenant')->willReturn(new \App\Entity\Tenant());
+        $this->entityManager->method('find')->willReturn($risk); // S38: an existing record of an organisation
         $this->workflowRepository->method('findBy')->willReturn([$dbWorkflow]);
 
         // Make duplicate-check return null so a new instance is created
@@ -361,6 +364,9 @@ final class WorkflowServiceLifecycleTest extends TestCase
         $this->security->method('getUser')->willReturn($currentUser);
 
         $dbWorkflow = $this->buildWorkflow('Empty Workflow', 'Risk', []);
+        $risk = $this->createStub(\App\Entity\Risk::class);
+        $risk->method('getTenant')->willReturn(new \App\Entity\Tenant());
+        $this->entityManager->method('find')->willReturn($risk); // S38: an existing record of an organisation
         $this->workflowRepository->method('findBy')->willReturn([$dbWorkflow]);
         $this->workflowInstanceRepository->method('findOneBy')->willReturn(null);
 

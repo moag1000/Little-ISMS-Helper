@@ -237,8 +237,8 @@ final class GuidedTourService
         $nextControl = $this->urlFor('app_soa_index', ['status' => 'not_started']);
         return [
             ['id' => 'welcome', 'icon' => 'ui-stars', 'target' => null, 'title_key' => 'guided_tour.junior.step.welcome.title', 'body_key' => 'guided_tour.junior.step.welcome.body', 'url' => $dashboard, 'placement' => 'center'],
-            ['id' => 'mega-menu', 'icon' => 'nav-grid', 'target' => '[data-mega-menu-target="trigger"]', 'title_key' => 'guided_tour.junior.step.mega_menu.title', 'body_key' => 'guided_tour.junior.step.mega_menu.body', 'url' => $dashboard, 'placement' => 'bottom'],
-            ['id' => 'kpis', 'icon' => 'nav-dashboard', 'target' => '.management-kpis-widget, .dashboard-stats, [data-role="kpi-grid"]', 'title_key' => 'guided_tour.junior.step.kpis.title', 'body_key' => 'guided_tour.junior.step.kpis.body', 'url' => $dashboard, 'placement' => 'top'],
+            ['id' => 'mega-menu', 'icon' => 'nav-grid', 'target' => '[data-tour="mega-menu"]', 'title_key' => 'guided_tour.junior.step.mega_menu.title', 'body_key' => 'guided_tour.junior.step.mega_menu.body', 'url' => $dashboard, 'placement' => 'bottom'],
+            ['id' => 'kpis', 'icon' => 'nav-dashboard', 'target' => '[data-tour="management-kpis"]', 'title_key' => 'guided_tour.junior.step.kpis.title', 'body_key' => 'guided_tour.junior.step.kpis.body', 'url' => $dashboard, 'placement' => 'top'],
             ['id' => 'iso9001-bridge', 'icon' => 'nav-link', 'target' => null, 'title_key' => 'guided_tour.junior.step.iso9001_bridge.title', 'body_key' => 'guided_tour.junior.step.iso9001_bridge.body', 'url' => $dashboard, 'placement' => 'center'],
             ['id' => 'command-palette', 'icon' => 'ui-magic', 'target' => null, 'title_key' => 'guided_tour.junior.step.command_palette.title', 'body_key' => 'guided_tour.junior.step.command_palette.body', 'url' => $dashboard, 'placement' => 'center'],
             ['id' => 'first-asset', 'icon' => 'nav-boxes', 'target' => null, 'title_key' => 'guided_tour.junior.step.first_asset.title', 'body_key' => 'guided_tour.junior.step.first_asset.body', 'url' => $assets, 'placement' => 'center'],
@@ -453,21 +453,21 @@ final class GuidedTourService
         return [
             [
                 'id' => 'soa-mris-column', 'module' => 'mris', 'icon' => 'nav-grid',
-                'target' => '#mris-filter, [data-tour="mris-soa-column"]',
+                'target' => '[data-tour="mris-soa-column"]',
                 'title_key' => 'guided_tour.mris.step.soa_column.title',
                 'body_key' => 'guided_tour.mris.step.soa_column.body',
                 'url' => $soaIndex, 'placement' => 'bottom',
             ],
             [
                 'id' => 'reibung-warning', 'icon' => 'nav-shield-alert',
-                'target' => '[data-tour="mris-reibung-warning"]',
+                'target' => null,
                 'title_key' => 'guided_tour.mris.step.reibung_warning.title',
                 'body_key' => 'guided_tour.mris.step.reibung_warning.body',
                 'url' => $soaIndex, 'placement' => 'center',
             ],
             [
                 'id' => 'mhc-maturity', 'icon' => 'nav-bar-chart',
-                'target' => '[data-tour="mris-maturity-table"]',
+                'target' => null,
                 'title_key' => 'guided_tour.mris.step.mhc_maturity.title',
                 'body_key' => 'guided_tour.mris.step.mhc_maturity.body',
                 'url' => $soaIndex, 'placement' => 'center',

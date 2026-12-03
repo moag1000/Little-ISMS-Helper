@@ -65,13 +65,11 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
 
     /**
      * Foreign-record routes that are known to write, with the reason, until their fix is merged. A listed route that no
-     * longer writes fails the test (remove the line): the list can only shrink.
+     * longer writes fails the test (remove the line): the list can only shrink. Empty since S38.
      *
      * @var array<string, string>
      */
-    private const array FOREIGN_KNOWN = [
-        'app_workflow_start' => 'R1 found: startWorkflow() takes any entity id, the TenantFilter hides the foreign record and the approval chain is written for the caller (hotfix open)',
-    ];
+    private const array FOREIGN_KNOWN = [];
 
     /** Minimum number of routes the refusal sweep has to find per role (a floor against a broken expectation reader). */
     private const array MIN_REFUSALS = ['ROLE_USER' => 20, 'ROLE_AUDITOR' => 20, 'ROLE_MANAGER' => 20, 'ROLE_ADMIN' => 5, 'ROLE_SUPER_ADMIN' => 1, 'ROLE_GROUP_CISO' => 20, 'ROLE_KONZERN_AUDITOR' => 20, 'ROLE_TOP_MGMT' => 20];

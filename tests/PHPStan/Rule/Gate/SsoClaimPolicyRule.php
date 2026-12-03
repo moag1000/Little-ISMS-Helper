@@ -7,9 +7,7 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -35,9 +33,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * (Host also via `$_SERVER`, `headers->get('host')`, `getBaseUrl()`, absolute router URLs), any `*link*` flag
  * with a truthy default is a linking switch, and a request id that is only ever null is no request id.
  *
- * @implements Rule<InClassNode>
  */
-final class SsoClaimPolicyRule implements Rule
+final class SsoClaimPolicyRule extends ClassLikeGateRule
 {
     private const POLICY = 'App\Service\Sso\SsoClaimPolicy';
     private const AUTHENTICATOR = 'Symfony\Component\Security\Http\Authenticator\AuthenticatorInterface';
@@ -75,19 +72,13 @@ final class SsoClaimPolicyRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
+        $class = $reflection;
         $name = $class->getName();
-        if (!str_starts_with($name, 'App\\')) {
+        if (!$class->isAnonymous() && !str_starts_with($name, 'App\\')) {
             return [];
         }
-        $classNode = $node->getOriginalNode();
         $rel = GateAst::relative($scope->getFile());
         $errors = [];
         $error = static function (string $id, Node $at, string $message) use (&$errors, $rel): void {
@@ -106,7 +97,7 @@ final class SsoClaimPolicyRule implements Rule
         }
         if (isset($this->claimChecks[$name])) {
             $checks = $this->claimChecks[$name];
-            $called = $this->policyCalls($classNode);
+            $called = $this->policyCalls($classNode, $scope);
             foreach ($checks['policy'] ?? [] as $method) {
                 if (!in_array(strtolower($method), $called, true)) {
                     $error('policyNotCalled', $classNode, sprintf(
@@ -128,25 +119,33 @@ final class SsoClaimPolicyRule implements Rule
         }
 
         $ssoCode = $this->isSsoCode($name, $classNode);
-        foreach (GateAst::find($classNode, static fn (Node $n): bool => true) as $n) {
-            if (GateAst::isMethodCall($n, 'processResponse')) {
-                $arg = GateAst::arg($n, 0, 'requestId');
-                if ($arg === null || GateAst::isNull($arg) || $this->alwaysNull($arg, $classNode)) {
-                    $error('processResponse', $n, 'processResponse() without the request id '
+        $parents = GateAst::parents($classNode);
+        foreach (GateAst::calls($classNode, $scope) as $call) {
+            $node = $call['node'];
+            if ($call['name'] === 'processresponse' && $call['kind'] !== 'function') {
+                $arg = $this->requestIdArg($call, $parents);
+                if ($arg === false || $arg === null || GateAst::isNull($arg) || $this->alwaysNull($arg, $classNode)) {
+                    $error('processResponse', $node, 'processResponse() without the request id '
                         . '(SamlMessageGuard::consumeRequestId()) — InResponseTo unchecked.');
                 }
             }
-            if ($ssoCode && !in_array($name, self::HOST_READERS, true) && $this->readsHost($n, $scope)) {
+            if ($ssoCode && !in_array($name, self::HOST_READERS, true) && $this->callReadsHost($call, $scope)) {
+                $error('hostHeader', $node, 'SSO URL from the Host header — use DEFAULT_URI (SamlAuthFactory::baseUrl()).');
+            }
+        }
+        foreach (GateAst::find($classNode, static fn (Node $n): bool => true) as $n) {
+            if ($ssoCode && !in_array($name, self::HOST_READERS, true) && $this->readsServerHost($n, $scope)) {
                 $error('hostHeader', $n, 'SSO URL from the Host header — use DEFAULT_URI (SamlAuthFactory::baseUrl()).');
             }
-            if ($this->allowsLinkingByDefault($n)) {
+            if ($this->allowsLinkingByDefault($n, $scope)) {
                 $error('emailLinkingDefault', $n, 'e-mail linking on by default.');
             }
         }
 
         // T4 S2: every SSO class, not only App\Service\Sso (an authenticator merged ID token and UserInfo unseen).
+        // G107: also every class that touches the flow types or a claim array, whatever its name.
         $claimCode = $isAuthenticator || isset($this->claimChecks[$name]) || str_starts_with($name, 'App\Service\Sso\\')
-            || preg_match('/Sso|Saml|Oidc|OAuth/i', $name) === 1;
+            || preg_match('/Sso|Saml|Oidc|OAuth/i', $name) === 1 || $this->touchesSsoFlow($classNode, $scope);
         if ($claimCode && $name !== self::POLICY) {
             foreach (GateAst::find($classNode, fn (Node $n): bool => $this->mergesClaims($n)) as $merge) {
                 $error('claimMerge', $merge, 'claims combined by hand — use SsoClaimPolicy::mergeUserInfo().');
@@ -163,7 +162,7 @@ final class SsoClaimPolicyRule implements Rule
      *
      * @return list<string>
      */
-    private function policyCalls(Node\Stmt\ClassLike $classNode): array
+    private function policyCalls(Node\Stmt\ClassLike $classNode, Scope $scope): array
     {
         $parents = GateAst::parents($classNode);
         $names = [];
@@ -174,33 +173,13 @@ final class SsoClaimPolicyRule implements Rule
             if (!str_starts_with($name, 'assert') && $parent instanceof Node\Stmt\Expression) {
                 continue;
             }
-            if ($this->dead($call, $parents)) {
+            if (GateAst::dead($call, $parents, $scope)) {
                 continue;
             }
             $names[] = $name;
         }
 
         return $names;
-    }
-
-    /** @param \SplObjectStorage<Node, Node> $parents */
-    private function dead(Node $node, \SplObjectStorage $parents): bool
-    {
-        $child = $node;
-        while (isset($parents[$child])) {
-            $parent = $parents[$child];
-            if (($parent instanceof Node\Stmt\If_ || $parent instanceof Node\Stmt\While_) && GateAst::isFalse($parent->cond)
-                && in_array($child, $parent->stmts, true)) {
-                return true;
-            }
-            if (($parent instanceof Expr\BinaryOp\BooleanAnd || $parent instanceof Expr\BinaryOp\LogicalAnd)
-                && GateAst::isFalse($parent->left) && $parent->right === $child) {
-                return true;
-            }
-            $child = $parent;
-        }
-
-        return false;
     }
 
     /** T4 S5: `$id = null; …->processResponse($id)` — a variable that is only ever null. */
@@ -225,31 +204,123 @@ final class SsoClaimPolicyRule implements Rule
     }
 
     /**
-     * The Host header or a URL built from it (T4 S3): the request getters, `$_SERVER['HTTP_HOST'|'SERVER_NAME']`,
-     * `headers->get('host')`, `getBaseUrl()`, an absolute URL from the router (it takes the request's host).
+     * The request id a processResponse call passes: its argument; null when there is none; false when the call
+     * cannot carry one (an array callable handed to something other than call_user_func).
+     *
+     * @param array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string} $call
+     * @param \SplObjectStorage<Node, Node> $parents
      */
-    private function readsHost(Node $n, Scope $scope): bool
+    private function requestIdArg(array $call, \SplObjectStorage $parents): Expr|false|null
     {
-        if (($n instanceof Expr\MethodCall || $n instanceof Expr\NullsafeMethodCall)
-            && in_array(GateAst::callName($n), [...self::HOST_HEADER_CALLS, 'getbaseurl'], true)) {
+        $node = $call['node'];
+        if ($call['kind'] !== 'callable') {
+            return $node instanceof Expr\CallLike ? GateAst::arg($node, 0, 'requestId') : null;
+        }
+        if ($node instanceof Expr\FuncCall) { // call_user_func('Class::processResponse', $id)
+            return ($call['args'][0] ?? null)?->value;
+        }
+        $parent = $parents[$node] ?? null;
+        $grand = $parent instanceof Node\Arg ? ($parents[$parent] ?? null) : null;
+        if ($grand instanceof Expr\FuncCall) {
+            $function = GateAst::callName($grand);
+            if ($function === 'call_user_func') {
+                return GateAst::arg($grand, 1);
+            }
+            if ($function === 'call_user_func_array') {
+                $list = GateAst::arg($grand, 1);
+
+                return $list instanceof Expr\Array_ && $list->items !== [] ? $list : null;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * The Host header or a URL built from it (T4 S3, G103–G106): the request getters in any spelling (`->getHttpHost()`,
+     * `->{'getHttpHost'}()`, `[$request, 'getHttpHost']`), `getBaseUrl()`, `$request->server->get('HTTP_HOST')`,
+     * `getenv('HTTP_HOST')`, `filter_input(INPUT_SERVER, 'HTTP_HOST')`, `headers->get('host')`, an absolute URL from
+     * the router (it takes the request's host).
+     *
+     * @param array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string} $call
+     */
+    private function callReadsHost(array $call, Scope $scope): bool
+    {
+        $name = $call['name'];
+        $node = $call['node'];
+        $args = $call['args'];
+        if ($name === null) {
+            return false;
+        }
+        if ($call['kind'] === 'function') {
+            $variable = match ($name) {
+                'getenv' => $args[0]->value ?? null,
+                'filter_input' => $args[1]->value ?? null,
+                default => null,
+            };
+
+            return $variable !== null && $this->isHostVariable(GateAst::fold($variable, $scope));
+        }
+        if (!in_array($call['kind'], ['method', 'callable'], true)) {
+            return false;
+        }
+        if (in_array($name, [...self::HOST_HEADER_CALLS, 'getbaseurl'], true)) {
             return true;
         }
-        if ($n instanceof Expr\ArrayDimFetch && $n->var instanceof Expr\Variable && $n->var->name === '_SERVER'
-            && in_array(strtoupper(implode('', GateAst::strings($n->dim, $scope))), ['HTTP_HOST', 'SERVER_NAME', 'HTTP_X_FORWARDED_HOST'], true)) {
-            return true;
+        $receiver = $call['receiver'];
+        if ($name === 'get' && $receiver instanceof Expr\PropertyFetch && $receiver->name instanceof Node\Identifier
+            && $node instanceof Expr\CallLike && in_array($receiver->name->toString(), ['headers', 'server'], true)) {
+            $names = GateAst::fold(GateAst::arg($node, 0), $scope);
+
+            return $names !== null && ($this->isHostVariable($names) || array_intersect(
+                array_map('strtolower', $names),
+                ['host', 'x-forwarded-host'],
+            ) !== []);
         }
-        if (GateAst::isMethodCall($n, 'get') && $n instanceof Expr\MethodCall && GateAst::isMethodCall($n->var, 'headers')
-            || ($n instanceof Expr\MethodCall && GateAst::callName($n) === 'get' && $n->var instanceof Expr\PropertyFetch
-                && $n->var->name instanceof Node\Identifier && $n->var->name->toString() === 'headers')) {
-            return in_array(strtolower(implode('', GateAst::strings(GateAst::arg($n, 0), $scope))), ['host', 'x-forwarded-host'], true);
-        }
-        if (GateAst::isMethodCall($n, 'generate', 'generateUrl')) {
-            $type = GateAst::arg($n, 2, 'referenceType');
+        if (in_array($name, ['generate', 'generateurl'], true) && $node instanceof Expr\CallLike) {
+            $type = GateAst::arg($node, 2, 'referenceType');
             if ($type instanceof Expr\ClassConstFetch && $type->name instanceof Node\Identifier
                 && in_array($type->name->toString(), ['ABSOLUTE_URL', 'NETWORK_PATH'], true)) {
                 return true;
             }
             if ($type instanceof Node\Scalar\Int_ && in_array($type->value, [0, 3], true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @param list<string>|null $names */
+    private function isHostVariable(?array $names): bool
+    {
+        return $names !== null && array_intersect(
+            array_map('strtoupper', $names),
+            ['HTTP_HOST', 'SERVER_NAME', 'HTTP_X_FORWARDED_HOST'],
+        ) !== [];
+    }
+
+    /** `$_SERVER['HTTP_HOST']`, also with the key built from parts. */
+    private function readsServerHost(Node $n, Scope $scope): bool
+    {
+        return $n instanceof Expr\ArrayDimFetch && $n->var instanceof Expr\Variable && $n->var->name === '_SERVER'
+            && $n->dim !== null && $this->isHostVariable(GateAst::fold($n->dim, $scope));
+    }
+
+    /**
+     * True when the class works with SSO flow types or claim arrays whatever it is called (G107): a reference to
+     * a class of App\Service\Sso (not the secret encryption), an OAuth/SAML/OIDC library class, or `->toArray()` on a resource owner.
+     */
+    private function touchesSsoFlow(Node\Stmt\ClassLike $classNode, Scope $scope): bool
+    {
+        if (GateAst::find($classNode, static fn (Node $n): bool => $n instanceof Node\Name
+            && preg_match('/^\\\\?App\\\\Service\\\\Sso\\\\(?!SsoSecretEncryption|SecretEncryptionInterface)|Saml|Oidc|OAuth2?\b|OneLogin|ResourceOwner/i', $n->toString()) === 1) !== []) {
+            return true;
+        }
+
+        foreach (GateAst::calls($classNode, $scope) as $call) {
+            if ($call['name'] === 'toarray' && $call['receiver'] instanceof Expr\Variable
+                && is_string($call['receiver']->name) && stripos($call['receiver']->name, 'owner') !== false) {
                 return true;
             }
         }
@@ -320,21 +391,29 @@ final class SsoClaimPolicyRule implements Rule
             || ($expr instanceof Expr\FuncCall && in_array(GateAst::callName($expr), ['time', 'count', 'strlen', 'intdiv'], true));
     }
 
-    private function allowsLinkingByDefault(Node $n): bool
+    private function allowsLinkingByDefault(Node $n, Scope $scope): bool
     {
         // T4 S4: any linking switch (`$linkByEmail = true`, `$autoLink = true`), not only the one name.
         if ($n instanceof Node\Param && $n->var instanceof Expr\Variable && is_string($n->var->name)) {
-            return preg_match('/link/i', $n->var->name) === 1 && $this->truthy($n->default);
+            return preg_match('/link/i', $n->var->name) === 1 && $this->truthy($n->default, $scope);
         }
         if ($n instanceof Node\PropertyItem) {
-            return preg_match('/link/i', $n->name->toString()) === 1 && $this->truthy($n->default);
+            return preg_match('/link/i', $n->name->toString()) === 1 && $this->truthy($n->default, $scope);
         }
 
         return false;
     }
 
-    private function truthy(?Expr $default): bool
+    private function truthy(?Expr $default, Scope $scope): bool
     {
+        if ($default === null) {
+            return false;
+        }
+        // G109: a class constant or a constant expression (`self::ON`) is read through its type
+        if ($scope->getType($default)->isTrue()->yes()) {
+            return true;
+        }
+
         return GateAst::isTrue($default)
             || ($default instanceof Node\Scalar\Int_ && $default->value !== 0)
             || ($default instanceof Node\Scalar\String_ && in_array(strtolower($default->value), ['1', 'true', 'yes', 'on'], true));

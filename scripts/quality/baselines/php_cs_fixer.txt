@@ -50,7 +50,6 @@ src/Command/SampleDataPurgeCommand.php
 src/Command/SeedBcPlanTemplatesCommand.php
 src/Command/SeedTemplatesCommand.php
 src/Command/SendNotificationDigestsCommand.php
-src/Command/SetupPermissionsCommand.php
 src/Command/TisaxConsolidateCommand.php
 src/Command/TisaxDeriveCrosswalkCommand.php
 src/Command/TisaxRestoreSnapshotCommand.php

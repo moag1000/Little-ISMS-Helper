@@ -56,6 +56,14 @@ final class ConcatenatedRepository
     }
 }
 
+final class CoalesceInRepository
+{
+    public function q(QueryBuilder $qb): QueryBuilder
+    {
+        return $qb->where('COALESCE(a.tenant, 0) IN (0, :t)'); // expect: gate72.sharedQuery
+    }
+}
+
 final class OrXRepository
 {
     public function q(QueryBuilder $qb): QueryBuilder

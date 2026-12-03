@@ -26,8 +26,8 @@ parameters:
 
     # src/Entity/ and src/Lifecycle/ are analysed like the rest of src/. They
     # used to be excluded wholesale because they may call setStatus()
-    # directly — NoDirectSetStatusRule allows those directories itself
-    # (ALLOWED_FILE_PATTERNS), so no path exclusion is needed.
+    # directly — #[OnlyCalledFrom] allows the declaring entity and
+    # App\Lifecycle itself (OnlyCalledFromRule), so no path exclusion is needed.
 
     ignoreErrors:
         # Doctrine assigns generated ids (#[ORM\GeneratedValue]) via
@@ -90,9 +90,18 @@ services:
         class: App\Tests\PHPStan\Rule\Gate\TenantPinRestoreRule
         tags:
             - phpstan.rules.rule
-    # Gate 85 — fulfilment values have one writer (receiver by type)
+    # G1a (Welle 13) — #[OnlyCalledFrom] on the method: status of lifecycle records only via LifecycleService,
+    # fulfilment values only via FulfillmentDerivationService (former Gate 85 type part + NoDirectSetStatusRule),
+    # in every call spelling and as bulk DQL/SQL UPDATE
     -
-        class: App\Tests\PHPStan\Rule\Gate\FulfillmentSingleWriterRule
+        class: App\Tests\PHPStan\Rule\Gate\OnlyCalledFromRule
+        tags:
+            - phpstan.rules.rule
+    # Gate 107 (G1a, Welle 13) — no call, class or write the gates cannot read: dynamic method/function/class
+    # names, reflection writes and Closure::bind on App or guarded classes, unserialize without allowed_classes,
+    # App classes named by string
+    -
+        class: App\Tests\PHPStan\Rule\Gate\DynamicCallRule
         tags:
             - phpstan.rules.rule
     # Gate 104 (S33) — pages of records about a person carry a read rule (PersonalDataRecordVoter)
@@ -107,17 +116,10 @@ services:
         tags:
             - phpstan.rules.rule
 
-    # X.5b — Prevents `setStatus()` outside src/Entity/ and src/Lifecycle/
-    # (the rule skips those directories, migrations and tests on its own)
-    -
-        class: App\Tests\PHPStan\Rule\NoDirectSetStatusRule
-        tags:
-            - phpstan.rules.rule
-
     # Type-aware replacement for the textual check_enum_to_json_unwrap.py:
-    # a backed enum in a JSON payload makes json_encode() return false, so the
-    # endpoint answers 500. The old gate matched getStatus() by name and every
-    # one of its five baseline entries was a false positive (all return string).
+    # a pure (non-backed) enum in a JSON payload makes json_encode() fail, so the endpoint
+    # answers 500; a backed enum is written as its value (G1a, G117). The payload is read by
+    # type (variables, array_merge, compact, nested arrays, public properties, json_encode).
     -
         class: App\Tests\PHPStan\Rule\NoEnumInJsonResponseRule
         tags:

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
@@ -271,6 +272,7 @@ class ComplianceRequirementFulfillment
         return $this->fulfillmentPercentage;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::FULFILLMENT)]
     public function setFulfillmentPercentage(int $fulfillmentPercentage): static
     {
         // Clamp value between 0 and 100
@@ -416,6 +418,7 @@ class ComplianceRequirementFulfillment
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::FULFILLMENT)]
     public function setStatus(ComplianceRequirementFulfillmentStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while
@@ -720,6 +723,7 @@ class ComplianceRequirementFulfillment
     /**
      * @param list<array<string, mixed>> $basis
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::FULFILLMENT)]
     public function setDerivation(?int $percentage, ?string $kind, array $basis, DateTimeImmutable $at): static
     {
         $this->derivedPercentage = $percentage === null ? null : max(0, min(100, $percentage));
@@ -789,6 +793,7 @@ class ComplianceRequirementFulfillment
             && $this->overrideReviewDue <= $today;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::FULFILLMENT)]
     public function markOverride(
         string $source,
         ?string $reason,
@@ -804,6 +809,7 @@ class ComplianceRequirementFulfillment
         return $this;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::FULFILLMENT)]
     public function clearOverride(): static
     {
         $this->overrideSource = null;

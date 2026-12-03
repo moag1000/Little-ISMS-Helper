@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -510,9 +511,7 @@ class Tenant
         return $this;
     }
 
-    /**
-     * Returns true when this tenant is subject to DORA (any category other than 'none').
-     */
+    /** Returns true when this tenant is subject to DORA (any category other than 'none'). */
     public function isDoraObligated(): bool
     {
         return $this->doraEntityCategory !== self::DORA_NONE;
@@ -631,6 +630,7 @@ class Tenant
      * 30+ legacy readers (including Doctrine `findBy(['isActive' => true])`)
      * stay correct.
      */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

@@ -24,6 +24,7 @@ use App\Repository\WorkflowInstanceRepository;
 use App\Repository\UserRepository;
 use App\Service\Planning\Source\Adapter\WorkflowInstanceAdapter;
 use App\Service\Responsibility\ResponsibilityResolver;
+use App\Service\Workflow\WorkflowSubjectResolver;
 use App\Workflow\Loader\RegulatoryWorkflowLoader;
 use App\Workflow\Mirror\RegulatoryWorkflowMirror;
 use Doctrine\ORM\EntityManagerInterface;
@@ -56,6 +57,8 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 class WorkflowService
 {
+    private readonly WorkflowSubjectResolver $subjects;
+
     private const WORKFLOW_NAME = 'workflow_instance_lifecycle';
 
     /**
@@ -98,7 +101,10 @@ class WorkflowService
         private readonly ?RegulatoryWorkflowMirror $regulatoryWorkflowMirror = null,
         private readonly ?ExplicitRole $explicitRole = null,
         private readonly ?ModuleConfigurationService $moduleConfiguration = null,
-    ) {}
+        ?WorkflowSubjectResolver $subjects = null,
+    ) {
+        $this->subjects = $subjects ?? new WorkflowSubjectResolver($entityManager);
+    }
 
     /**
      * Pre-check for automatic progression (time-based cron, auto-progression
@@ -158,15 +164,25 @@ class WorkflowService
      * RegulatoryWorkflowLoader), then falls back to DB-backed WorkflowRepository
      * for tenant-custom workflows not yet migrated to YAML.
      *
+     * S38: the chain runs only on a record {@see WorkflowSubjectResolver::forNewChain()} resolves
+     * (canonical type, existing record of the acting organisation); its organisation owns the
+     * instance. Nothing else: no fallback to the caller's organisation.
+     *
      * @param string $entityType The entity type (e.g., 'Incident', 'Risk')
      * @param int $entityId The entity ID
      * @param string|null $workflowName Optional specific workflow name (YAML name or DB name)
      * @param bool $autoFlush Whether to automatically flush after persisting (default: true)
-     * @return WorkflowInstance|null The workflow instance or null if no workflow found
+     * @return WorkflowInstance|null The workflow instance or null if no workflow or no such record was found
      * @throws DateMalformedStringException
      */
     public function startWorkflow(string $entityType, int $entityId, ?string $workflowName = null, bool $autoFlush = true): ?WorkflowInstance
     {
+        $subject = $this->subjects->forNewChain($entityType, $entityId);
+        $tenant = $subject !== null ? $this->subjects->ownerOf($subject) : null;
+        if (!$tenant instanceof Tenant) {
+            return null;
+        }
+
         // YAML-first lookup: resolve the YAML workflow name for this entity type.
         // When a regulatory YAML is registered, we prefer it over the DB row.
         $yamlWorkflowName = $workflowName ?? (self::ENTITY_TYPE_TO_YAML_WORKFLOW[$entityType] ?? null);
@@ -177,11 +193,15 @@ class WorkflowService
         // Find appropriate workflow — DB lookup (backwards-compat for tenant-custom workflows).
         // Even when a YAML workflow is used, we still look up the DB row so that
         // WorkflowInstance.workflow_id FK is set (required for history display).
-        $workflow = $this->findDefinition($entityType, $workflowName, $this->resolveOwningTenant($entityType, $entityId, null));
+        $workflow = $this->findDefinition($entityType, $workflowName, $tenant);
         // A regulatory chain without its database row yet (fresh install, nobody aligned the
         // definitions): write the row from the YAML instead of starting no approval at all (S17).
         if (!$workflow && $yamlSteps !== null) {
             $workflow = $this->regulatoryWorkflowMirror?->ensure($yamlWorkflowName);
+        }
+        // A named chain of another record type never runs on this record (S38).
+        if ($workflow instanceof Workflow && $workflow->getEntityType() !== $entityType) {
+            return null;
         }
 
         // If neither YAML steps nor a DB workflow was found, give up
@@ -196,9 +216,11 @@ class WorkflowService
             ->from(WorkflowInstance::class, 'wi')
             ->where('wi.entityType = :entityType')
             ->andWhere('wi.entityId = :entityId')
+            ->andWhere('wi.tenant = :tenant')
             ->andWhere($queryBuilder->expr()->in('wi.status', ':statuses'))
             ->setParameter('entityType', $entityType)
             ->setParameter('entityId', $entityId)
+            ->setParameter('tenant', $tenant)
             ->setParameter('statuses', ['pending', 'in_progress'])
             ->setMaxResults(1)
             ->getQuery()
@@ -224,9 +246,8 @@ class WorkflowService
         $workflowInstance->setEntityId($entityId);
         // Status stays at the entity default `pending` (initial marking).
         $workflowInstance->setInitiatedBy($this->security->getUser());
-        // Without a tenant the TenantFilter hides the instance from the
-        // organisation it belongs to (approval inbox, My Day, overdue lists).
-        $workflowInstance->setTenant($this->resolveOwningTenant($entityType, $entityId, $workflow));
+        // The record's organisation owns the chain (approval inbox, My Day, overdue lists).
+        $workflowInstance->setTenant($tenant);
 
         $this->entityManager->persist($workflowInstance);
 
@@ -850,13 +871,20 @@ class WorkflowService
     }
 
     /**
-     * Get workflow instance for an entity
+     * The newest chain of a record, only one of the record's own organisation (S38).
      */
     public function getWorkflowInstance(string $entityType, int $entityId): ?WorkflowInstance
     {
+        $record = $this->subjects->record($entityType, $entityId);
+        $tenant = $record !== null ? $this->subjects->ownerOf($record) : null;
+        if (!$tenant instanceof Tenant) {
+            return null;
+        }
+
         return $this->workflowInstanceRepository->findOneBy([
             'entityType' => $entityType,
             'entityId' => $entityId,
+            'tenant' => $tenant,
         ], ['id' => 'DESC']);
     }
 
@@ -900,6 +928,18 @@ class WorkflowService
     }
 
     /**
+     * The one spelling of a record class as workflow entity type (inverse of
+     * {@see subjectClass()}): its alias where one exists, else the short class name.
+     */
+    public static function subjectType(string $class): string
+    {
+        $short = (string) preg_replace('#^.*\\\\#', '', $class);
+        $alias = array_search($short, self::ENTITY_TYPE_CLASS_ALIASES, true);
+
+        return is_string($alias) ? $alias : $short;
+    }
+
+    /**
      * Active workflow definition for the record's organisation: its own custom
      * definition first, else a shared one (no tenant). Never another
      * organisation's — outside a web request the tenant filter is not armed.
@@ -917,27 +957,5 @@ class WorkflowService
         }
 
         return $shared;
-    }
-
-    /**
-     * Tenant of the workflow instance: the tenant of the record it runs on,
-     * else the tenant of a tenant-custom workflow definition, else the
-     * initiating user's tenant.
-     */
-    private function resolveOwningTenant(string $entityType, int $entityId, ?Workflow $workflow): ?Tenant
-    {
-        $class = self::subjectClass($entityType);
-        if ($class !== null && method_exists($class, 'getTenant')) {
-            $entity = $this->entityManager->find($class, $entityId);
-            if ($entity !== null && $entity->getTenant() instanceof Tenant) {
-                return $entity->getTenant();
-            }
-        }
-        if ($workflow?->getTenant() instanceof Tenant) {
-            return $workflow->getTenant();
-        }
-        $user = $this->security->getUser();
-
-        return $user instanceof User ? $user->getTenant() : null;
     }
 }

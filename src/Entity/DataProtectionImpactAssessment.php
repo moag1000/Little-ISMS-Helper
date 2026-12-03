@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use App\Entity\Trait\DpiaApproverTrait;
@@ -49,9 +50,7 @@ class DataProtectionImpactAssessment
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this DPIA
-     */
+    /** Multi-Tenancy: Tenant that owns this DPIA */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
@@ -1109,6 +1108,7 @@ class DataProtectionImpactAssessment
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(DpiaStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum

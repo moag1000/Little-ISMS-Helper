@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use ApiPlatform\Metadata\ApiResource;
@@ -477,6 +478,7 @@ class ChangeRequest
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(ChangeRequestStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\EvidenceRecord;
+use App\Attribute\OnlyCalledFrom;
 use DateTimeImmutable;
 use App\Entity\Tenant;
 use App\Enum\WorkflowInstanceStatus;
@@ -154,6 +155,7 @@ class WorkflowInstance
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(WorkflowInstanceStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum

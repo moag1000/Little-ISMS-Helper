@@ -13,6 +13,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
+use App\Attribute\OnlyCalledFrom;
 use App\Attribute\PersonalDataResource;
 use App\Attribute\RequiresModule;
 use App\State\TenantAwareStateProcessor;
@@ -95,9 +96,7 @@ class ProcessingActivity
     #[Groups(['processing_activity:read'])]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this processing activity
-     */
+    /** Multi-Tenancy: Tenant that owns this processing activity */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
@@ -1153,6 +1152,7 @@ class ProcessingActivity
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(ProcessingActivityStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum

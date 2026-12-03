@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Trait\RiskOwnerPersonTrait;
 use App\Risk\RiskMatrixThresholds;
 use DateTimeInterface;
@@ -132,9 +133,7 @@ class Risk
     #[Groups(['risk:read', 'risk:write']), ModuleField('privacy')]
     private bool $involvesSpecialCategoryData = false;
 
-    /**
-     * Legal basis for processing (Art. 6 DSGVO)
-     */
+    /** Legal basis for processing (Art. 6 DSGVO) */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
     #[Assert\Choice(
@@ -691,6 +690,7 @@ class Risk
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(?RiskStatus $status): static
     {
         $this->status = $status;

@@ -5,16 +5,21 @@ declare(strict_types=1);
 namespace App\Tests\PHPStan\Rule;
 
 use PhpParser\Node;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\Clone_;
 use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
+use PHPStan\Reflection\ClassReflection;
+use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
  * PHPStan rule: Prevent instantiation of deprecated Workflow/WorkflowStep entities.
  *
- * Fires an error when `new App\Entity\Workflow()` or `new App\Entity\WorkflowStep()`
+ * Fires an error when `new App\Entity\Workflow()` or `new App\Entity\WorkflowStep()` (also a subclass,
+ * an anonymous subclass, or `clone $workflow`)
  * appears in src/ code outside the Repository and Command namespaces.
  *
  * Exempt namespaces (allowed to instantiate for read-only/migration use):
@@ -31,7 +36,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * @see src/Entity/WorkflowStep.php @deprecated notice
  * @see docs/decisions/2026-05-17-workflow-yaml-unification.md
  *
- * @implements Rule<New_>
+ * @implements Rule<Expr>
  */
 class NoNewWorkflowOrWorkflowStepRule implements Rule
 {
@@ -57,46 +62,30 @@ class NoNewWorkflowOrWorkflowStepRule implements Rule
         'App\\Workflow\\Mirror\\',
     ];
 
+    public function __construct(private readonly ReflectionProvider $reflectionProvider)
+    {
+    }
+
     public function getNodeType(): string
     {
-        return New_::class;
+        return Expr::class;
     }
 
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node instanceof New_) {
-            return [];
-        }
-
-        $class = $node->class;
-        if (!$class instanceof Name) {
-            return [];
-        }
-
-        $fullyQualifiedName = $class->toString();
-
-        // Check if this resolves to a deprecated class name (full or short form)
-        $isDeprecated = false;
-        foreach (self::DEPRECATED_CLASSES as $deprecatedClass) {
-            if ($fullyQualifiedName === $deprecatedClass) {
-                $isDeprecated = true;
-                break;
-            }
-            // Handle short name (in same namespace context)
-            $shortName = substr($deprecatedClass, strrpos($deprecatedClass, '\\') + 1);
-            if ($fullyQualifiedName === $shortName) {
-                // Resolve via scope namespace
-                $namespacedName = $scope->getNamespace() !== null
-                    ? $scope->getNamespace() . '\\' . $shortName
-                    : $shortName;
-                if ($namespacedName === $deprecatedClass) {
-                    $isDeprecated = true;
+        $deprecated = null;
+        if ($node instanceof New_) {
+            $deprecated = $this->deprecatedOfNew($node, $scope);
+        } elseif ($node instanceof Clone_) {
+            // `clone $workflow` makes a new row just like `new` does.
+            foreach ($scope->getType($node->expr)->getObjectClassReflections() as $reflection) {
+                $deprecated = $this->deprecatedOf($reflection);
+                if ($deprecated !== null) {
                     break;
                 }
             }
         }
-
-        if (!$isDeprecated) {
+        if ($deprecated === null) {
             return [];
         }
 
@@ -108,7 +97,7 @@ class NoNewWorkflowOrWorkflowStepRule implements Rule
             }
         }
 
-        $shortClassName = substr($fullyQualifiedName, strrpos($fullyQualifiedName, '\\') + 1);
+        $shortClassName = substr($deprecated, (int) strrpos($deprecated, '\\') + 1);
 
         return [
             RuleErrorBuilder::message(sprintf(
@@ -118,7 +107,38 @@ class NoNewWorkflowOrWorkflowStepRule implements Rule
                 $shortClassName,
             ))
                 ->identifier('app.deprecatedWorkflowEntityInstantiation')
+                ->line($node->getStartLine())
                 ->build(),
         ];
+    }
+
+    /** The deprecated class a `new` creates: the named class, its subclass, an anonymous subclass. */
+    private function deprecatedOfNew(New_ $node, Scope $scope): ?string
+    {
+        $class = $node->class;
+        if ($class instanceof Node\Stmt\Class_) {
+            return $this->deprecatedOf($this->reflectionProvider->getAnonymousClassReflection($class, $scope));
+        }
+        if (!$class instanceof Name) {
+            return null; // `new $cls` is Gate 107's
+        }
+        $name = $scope->resolveName($class);
+        if (!$this->reflectionProvider->hasClass($name)) {
+            return in_array($name, self::DEPRECATED_CLASSES, true) ? $name : null;
+        }
+
+        return $this->deprecatedOf($this->reflectionProvider->getClass($name));
+    }
+
+    /** `Workflow` / `WorkflowStep` when the class is one of them or extends one. */
+    private function deprecatedOf(ClassReflection $reflection): ?string
+    {
+        foreach (self::DEPRECATED_CLASSES as $deprecated) {
+            if ($reflection->is($deprecated)) {
+                return $deprecated;
+            }
+        }
+
+        return null;
     }
 }

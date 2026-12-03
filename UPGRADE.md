@@ -72,6 +72,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   die die Sitzung verlassen (Mails, Lieferantenfragebogen, Trust Center, QR-Labels), werden nur noch
   daraus gebaut, nie aus dem Host-Header. Ohne Shell: Admin > Überwachung > Health, Karte „Umgebung“,
   Knopf „… als öffentliche Adresse übernehmen“ (Super-Admin, schreibt `.env.local`).
+- **SSO braucht `DEFAULT_URI`:** Steht sie in Produktion noch auf `localhost` oder `http://`, verweigert der
+  SSO-Start mit einem Hinweis, statt dem Identity-Provider eine falsche Rücksprungadresse zu schicken; Alva
+  zeigt Admins „SSO aktiv, aber keine öffentliche Adresse“ (#1210). Adresse setzen wie oben.
 - **`SYMFONY_TRUSTED_HOSTS`** (neu) mit den eigenen Hostnamen als verankerte Muster setzen, z. B.
   `'^isms\.example\.com$,^localhost$'` (localhost für Container-Healthchecks). Andere Host-Header
   bekommen 400. Der Health-Knopf kann den Wert mitsetzen.
@@ -100,6 +103,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Leitung zuweisen:** Leitungsentscheidungen, Risikoakzeptanzen der Leitung und Workflow-Schritte
   mit `ROLE_TOP_MGMT` gehen nicht mehr ersatzweise an Admins. Ohne Person mit dieser Rolle zeigt das
   Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
+  Alva meldet es zusätzlich auf Benutzerverwaltung und CISO-Dashboard („Keine Leitung benannt“), bis jemand
+  die Rolle hat (#1208).
 - **Risikokriterien billigen:** Die Risikoskala gilt je Organisation (Admin > Risikokriterien,
   Standard 20/12/6). Die automatische Risikoakzeptanz pausiert, bis die Leitung die Kriterien
   gebilligt hat.
@@ -168,6 +173,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   `limit` der Monitoring- und Aktivitätsseiten liegt zwischen 1 und 1000.
 
 ### Geändertes Verhalten
+
+- **Freigabeketten nur auf Datensätzen der eigenen Organisation (S38):** Eine Freigabekette startet nur auf einem
+  Datensatz, der existiert und der handelnden Organisation gehört; ihr Mandant ist der des Datensatzes. Bisher legte
+  `/workflow/start/{Typ}/{ID}` für eine fremde oder unbekannte ID still eine Kette im eigenen Mandanten an. Jetzt
+  antwortet die Seite 404, ebenso für unbekannte Typen und Klassennamen statt des Typs (`App\Entity\Risk` statt `Risk`).
+  Eine laufende Kette erreicht nur den Datensatz ihrer eigenen Organisation (Leserecht, Zuständigkeit, Erinnerungen,
+  Statusbrücke). Zu tun ist nichts: Die Seite hatte keinen Knopf, und eine Kette, die vor dem Update so entstanden sein
+  sollte, zeigt danach keinen Datensatz an und erinnert niemanden mehr.
 
 - **Assistent (MCP) und REST, #1205/#1207:** *Neu* sind die Ressourcen Geschäftsprozess (BIA), Verarbeitungstätigkeit
   (VVT) und Dokument (nur lesend, Metadaten). Geschäftsprozesse und VVT sind ab Manager schreibbar, wie ihre Formulare
@@ -556,6 +569,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Nachweisdateien eines Dokuments kommen in Evidenz-Exporten nur noch aus `var/uploads` (ein alter Pfad im
   Web-Root wird nicht mehr mitgepackt; `/quick-fix` bzw. nächtlich `app:uploads:protect` zieht ihn um). Für
   Entwickler: die Python-Gates `check_stored_file_paths.py` und `check_tenant_pin_restore.py` sind PHPStan-Regeln.
+- **G1a (Gate-Unterbau, keine Migration, nichts zu klicken):** Der Massenimport (Admin > Datenimport, Excel/CSV) weist
+  eine Zeile ab, die den Status eines Datensatzes mit Lebenszyklus oder einen Erfüllungswert ändern will
+  („Field "status" is set by its workflow, not by an import.“); Statuswechsel laufen über den Lebenszyklus. Eine
+  Statusspalte, die leer ist oder den aktuellen Wert wiederholt (Re-Import eines Exports, Anfangsstatus eines neuen
+  Datensatzes), wird übersprungen. Für Entwickler:
+  `#[OnlyCalledFrom]` ersetzt `NoDirectSetStatusRule` und den Typteil von Gate 85; neu ist Gate 107 (dynamische
+  Aufrufe, `new $klasse`, Reflection, `Closure::bind`, `unserialize`, Klassennamen als String —
+  `// @dynamic-call-ok: <Grund>`).
 
 - **R1 (Routen-Sweep mit Rollenmatrix, keine Migration):** Der Aufruf der Mandanten-Kontext-Schnittstelle
   (`/admin/tenants/api/tenants/{id}/isms-context`) schreibt den Firmennamen nicht mehr in den ISMS-Kontext; der Name wird beim

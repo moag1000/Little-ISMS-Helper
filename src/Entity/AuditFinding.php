@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Person;
 use App\Enum\AuditFindingStatus;
 use App\Repository\AuditFindingRepository;
@@ -364,6 +365,7 @@ class AuditFinding
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(AuditFindingStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

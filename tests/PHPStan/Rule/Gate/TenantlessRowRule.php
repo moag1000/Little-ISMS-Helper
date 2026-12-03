@@ -7,10 +7,8 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\ReflectionProvider;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -22,8 +20,10 @@ use PHPStan\Rules\RuleErrorBuilder;
  *   new-no-tenant  Code outside entities, fixtures, restore and migrations creates a tenant-owned entity and gives
  *                  it no tenant: the object (variable, property, or the `new` itself in a chain) gets no
  *                  `setTenant(<not null>)` in the method and no Tenant through its constructor. Class names are
- *                  resolved, so `use App\Entity\Asset as A; new A()` counts; `new $class()` and `clone` are left
- *                  to the runtime guard (TenantlessInsertGuard).
+ *                  resolved, so `use App\Entity\Asset as A; new A()` counts; `new $class()` is left
+ *                  to the runtime guard (TenantlessInsertGuard). `clone $template` of a tenant-owned entity is
+ *                  treated like `new` (identifier gate72.cloneNoTenant); a setTenant() in dead code or with a
+ *                  null-valued argument (`null`, `$n = null`, `$x ?? null`) does not count.
  *   shared-query   A query asks for "own OR global" rows on an entity without the interface — any spelling the
  *                  parser can join: `x.tenant = :t OR x.tenant IS NULL` (also `?1`, `IN (...)`, IDENTITY(),
  *                  `%s` aliases through sprintf/concatenation), `->orWhere('x.tenant IS NULL')`,
@@ -31,9 +31,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *                  `COALESCE(IDENTITY(x.tenant), :t) = :t`. The entity is the repository's (constructor
  *                  `parent::__construct($registry, X::class)` or the class name).
  *
- * @implements Rule<InClassNode>
  */
-final class TenantlessRowRule implements Rule
+final class TenantlessRowRule extends ClassLikeGateRule
 {
     private const SKIP_NEW = ['src/Entity/', 'src/DataFixtures/', 'src/Service/Restore/', 'src/Migrations/'];
     private const SHARED = 'App\Doctrine\SharedTenantRowsInterface';
@@ -46,15 +45,9 @@ final class TenantlessRowRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
-        $classNode = $node->getOriginalNode();
+        $class = $reflection;
         $file = $scope->getFile();
         $rel = GateAst::relative($file);
         if (!str_starts_with($rel, 'src/')) {
@@ -87,26 +80,38 @@ final class TenantlessRowRule implements Rule
                 continue;
             }
             $parents = GateAst::parents($method);
-            foreach (GateAst::find($method, static fn (Node $n): bool => $n instanceof Expr\New_
-                && $n->class instanceof Node\Name) as $new) {
-                \assert($new instanceof Expr\New_ && $new->class instanceof Node\Name);
-                $entity = $new->class->toString();
-                if (!$this->isTenantOwned($entity) || $this->constructorTakesTenant($entity, $new)) {
-                    continue;
+            foreach (GateAst::find($method, static fn (Node $n): bool => ($n instanceof Expr\New_
+                && $n->class instanceof Node\Name) || $n instanceof Expr\Clone_) as $new) {
+                if ($new instanceof Expr\Clone_) {
+                    // A clone copies the tenant of its template; the copy must be given its own organisation.
+                    $entities = GateAst::classesOf($new->expr, $class, $method, $scope);
+                } else {
+                    \assert($new instanceof Expr\New_ && $new->class instanceof Node\Name);
+                    $entities = [$new->class->toString()];
                 }
-                if ($this->getsTenant($new, $method, $parents)) {
-                    continue;
+                foreach ($entities as $entity) {
+                    if (!$this->isTenantOwned($entity)
+                        || ($new instanceof Expr\New_ && $this->constructorTakesTenant($entity, $new))) {
+                        continue;
+                    }
+                    if ($this->getsTenant($new, $method, $parents, $scope)) {
+                        continue;
+                    }
+                    $short = substr($entity, (int) strrpos($entity, '\\') + 1);
+                    $isClone = $new instanceof Expr\Clone_;
+                    $errors[] = RuleErrorBuilder::message(sprintf(
+                        'Gate 72 [%s::%s::%s::%s]: %s gets no setTenant(<organisation>) in %s() — the row '
+                        . 'is saved without a tenant and disappears for its own organisation.',
+                        $rel,
+                        $isClone ? 'clone-no-tenant' : 'new-no-tenant',
+                        $method->name->toString(),
+                        $short,
+                        $isClone ? 'clone of ' . $short : 'new ' . $short . '()',
+                        $method->name->toString(),
+                    ))->identifier($isClone ? 'gate72.cloneNoTenant' : 'gate72.newNoTenant')
+                        ->line($new->getStartLine())->build();
+                    break;
                 }
-                $short = substr($entity, (int) strrpos($entity, '\\') + 1);
-                $errors[] = RuleErrorBuilder::message(sprintf(
-                    'Gate 72 [%s::new-no-tenant::%s::%s]: new %s() gets no setTenant(<organisation>) in %s() — the row '
-                    . 'is saved without a tenant and disappears for its own organisation.',
-                    $rel,
-                    $method->name->toString(),
-                    $short,
-                    $short,
-                    $method->name->toString(),
-                ))->identifier('gate72.newNoTenant')->line($new->getStartLine())->build();
             }
         }
 
@@ -147,9 +152,24 @@ final class TenantlessRowRule implements Rule
             }
             $arg = GateAst::arg($new, $i, $param->getName());
 
-            return $arg !== null && !GateAst::isNull($arg);
+            return $arg !== null && !$this->isNullish($arg);
         }
 
+        return false;
+    }
+
+    /** `null`, `$n = null`, `$x ?? null` — a value that gives the row no tenant. */
+    private function isNullish(Expr $expr): bool
+    {
+        if (GateAst::isNull($expr)) {
+            return true;
+        }
+        if ($expr instanceof Expr\Assign) {
+            return $this->isNullish($expr->expr);
+        }
+        if ($expr instanceof Expr\BinaryOp\Coalesce) {
+            return $this->isNullish($expr->right);
+        }
         return false;
     }
 
@@ -157,15 +177,17 @@ final class TenantlessRowRule implements Rule
      * The new object receives a tenant: a `->setTenant(<not null>)` on it in the chain, or on the variable or
      * property it is assigned to anywhere in the method.
      *
+     * A `setTenant()` in dead code (`if (false)`, after a return) gives nothing.
+     *
      * @param \SplObjectStorage<Node, Node> $parents
      */
-    private function getsTenant(Expr\New_ $new, Node $method, \SplObjectStorage $parents): bool
+    private function getsTenant(Expr $new, Node $method, \SplObjectStorage $parents, Scope $scope): bool
     {
         $node = $new;
         while ($parents->contains($node)) {
             $parent = $parents[$node];
             if (($parent instanceof Expr\MethodCall || $parent instanceof Expr\NullsafeMethodCall) && $parent->var === $node) {
-                if ($this->setsTenant($parent)) {
+                if ($this->setsTenant($parent) && !GateAst::dead($parent, $parents, $scope)) {
                     return true;
                 }
                 $node = $parent;
@@ -181,7 +203,7 @@ final class TenantlessRowRule implements Rule
                     \assert($call instanceof Expr\MethodCall || $call instanceof Expr\NullsafeMethodCall);
                     // `$list[] = new X()`: the element is not addressable, any setTenant() of the method counts.
                     $same = str_ends_with($key, '[]') || $this->key($this->chainRoot($call->var)) === $key;
-                    if ($same && $this->setsTenant($call)) {
+                    if ($same && $this->setsTenant($call) && !GateAst::dead($call, $parents, $scope)) {
                         return true;
                     }
                 }
@@ -204,7 +226,7 @@ final class TenantlessRowRule implements Rule
         }
         $arg = GateAst::arg($call, 0);
 
-        return $arg !== null && !GateAst::isNull($arg);
+        return $arg !== null && !$this->isNullish($arg);
     }
 
     /** `$a` of `$a->setName()->setTenant()`: the object a fluent chain is called on. */
@@ -243,7 +265,7 @@ final class TenantlessRowRule implements Rule
         $p = self::PARAM;
         $ownOrNull = '/' . $t . '\s*(?:=\s*' . $p . '|IN\s*\()[^;]*?\bOR\b[\s(]*' . $t . '\s+IS\s+NULL'
             . '|' . $t . '\s+IS\s+NULL[\s)]*\bOR\b[\s(]*' . $t . '\s*(?:=\s*' . $p . '|IN\s*\()'
-            . '|COALESCE\(\s*' . $t . '\s*,\s*' . $p . '\s*\)\s*=\s*' . $p . '/i';
+            . '|COALESCE\(\s*' . $t . '\s*,[^)]*\)\s*(?:=\s*' . $p . '|IN\s*\()/i';
         $isNullOnly = '/^\s*\(?\s*' . $t . '\s+IS\s+NULL/i';
 
         foreach (GateAst::find($classNode, static fn (Node $n): bool => $n instanceof Expr) as $expr) {

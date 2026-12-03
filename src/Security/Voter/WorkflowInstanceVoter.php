@@ -8,7 +8,7 @@ use App\Entity\User;
 use App\Entity\WorkflowInstance;
 use App\Entity\WorkflowStep;
 use App\Service\WorkflowService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\Workflow\WorkflowSubjectResolver;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
@@ -36,7 +36,7 @@ final class WorkflowInstanceVoter extends Voter
 
     public function __construct(
         private readonly AccessDecisionManagerInterface $accessDecisionManager,
-        private readonly EntityManagerInterface $entityManager,
+        private readonly WorkflowSubjectResolver $subjects,
         // Lazy: WorkflowService needs the authorization checker, which collects this voter.
         #[Autowire(lazy: true)]
         private readonly WorkflowService $workflowService,
@@ -95,15 +95,11 @@ final class WorkflowInstanceVoter extends Voter
         return $record === null || $this->accessDecisionManager->decide($token, [PersonalDataRecordVoter::VIEW], $record);
     }
 
+    /** S38: the record only while it belongs to the chain's organisation. */
     private function record(WorkflowInstance $instance): ?object
     {
-        $class = WorkflowService::subjectClass($instance->getEntityType());
-        $id = $instance->getEntityId();
-        if ($class === null || $id === null) {
-            return null;
-        }
         try {
-            return $this->entityManager->find($class, $id);
+            return $this->subjects->ofInstance($instance);
         } catch (\Throwable) {
             return null;
         }

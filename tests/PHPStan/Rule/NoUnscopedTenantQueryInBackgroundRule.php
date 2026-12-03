@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\PHPStan\Rule;
 
+use App\Tests\PHPStan\Rule\Gate\GateAst;
 use PhpParser\Node;
-use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
+use PHPStan\Node\InClassMethodNode;
+use PHPStan\Node\InFunctionNode;
+use PHPStan\Node\MethodCallableNode;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\Type\ObjectType;
+use PHPStan\Type\Type;
 
 /**
  * Forbids unscoped repository reads on tenant-owned entities from code that
@@ -43,26 +49,28 @@ use PHPStan\Rules\RuleErrorBuilder;
  * is expected to be frozen in phpstan-baseline.neon rather than exempted here —
  * a new one should be a conscious, reviewed decision.
  *
- * @implements Rule<MethodCall>
+ * Also read (ninth assessment): the criteria are judged by their type, not by the literal — a variable,
+ * a spread (`...$extra`) or `['tenant' => null]` is no scope; `matching()` on a repository, a
+ * `createQueryBuilder()` / `createQuery()` on a tenant-owned entity in a method that never mentions the tenant, and
+ * the array-callable spelling (`call_user_func([$repo, 'findAll'])`) count like `findAll()`.
+ *
+ * @implements Rule<Node>
  */
 final class NoUnscopedTenantQueryInBackgroundRule implements Rule
 {
     /**
-     * findAll() always; findBy()/findOneBy() since S6 (2026-11) when the criteria
-     * array is a literal that narrows neither by organisation nor by identity:
-     * no `tenant` key, no `id` key, no key that is a relation of the entity.
-     *
-     * The first measurement (all findBy()) gave seven findings and no leak —
-     * findBy(['id' => $approverUserIds]), findBy(['training' => $training]) are
-     * scoped by explicit ids or a relation whose row was itself loaded scoped.
-     * Those stay silent now. What remains, findBy(['status' => 'open']) in a
-     * cron command, reads every organisation's rows; instance-wide maintenance
-     * code goes into phpstan-baseline.neon as a reviewed decision.
+     * findAll() always; findBy()/findOneBy() when the criteria (by type) narrow neither by organisation nor by
+     * identity: no `tenant` key (or a null one), no `id` key, no key that is a relation of the entity, and a
+     * criteria value that is not a known array is no scope either. matching() on a repository reads like findAll()
+     * unless its Criteria names the tenant.
      */
-    private const UNSCOPED_METHODS = ['findAll'];
+    private const UNSCOPED_METHODS = ['findall'];
 
     /** Unscoped only when the criteria array names no organisation, id or relation. */
-    private const CRITERIA_METHODS = ['findBy', 'findOneBy'];
+    private const CRITERIA_METHODS = ['findby', 'findoneby'];
+
+    /** Query builders: unscoped when the method never mentions the tenant. */
+    private const BUILDER_METHODS = ['createquerybuilder', 'createquery'];
 
     /** Code paths that run without an HTTP request. */
     private const BACKGROUND_FILE_PATTERNS = [
@@ -71,51 +79,121 @@ final class NoUnscopedTenantQueryInBackgroundRule implements Rule
         '#/src/MessageHandler/#',
     ];
 
+    private const REPOSITORY = 'Doctrine\\Persistence\\ObjectRepository';
+
+    /** The method or function PHPStan is walking (its body is read for a tenant predicate). */
+    private ?Node\FunctionLike $function = null;
+
+    /** @var array<string, true> */
+    private array $reported = [];
+
     public function __construct(private readonly ReflectionProvider $reflectionProvider)
     {
     }
 
     public function getNodeType(): string
     {
-        return MethodCall::class;
+        return Node::class;
     }
 
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node->name instanceof Node\Identifier) {
+        if ($node instanceof InClassMethodNode || $node instanceof InFunctionNode) {
+            $this->function = $node->getOriginalNode();
+
             return [];
         }
-
-        $method = $node->name->name;
-        $byCriteria = in_array($method, self::CRITERIA_METHODS, true);
-        if (!$byCriteria && !in_array($method, self::UNSCOPED_METHODS, true)) {
+        if ($node instanceof MethodCallableNode) {
+            $node = $node->getOriginalNode(); // `$repo->findAll(...)` reaches the rules wrapped
+        }
+        if (!$node instanceof Expr\CallLike && !$node instanceof Expr\Array_) {
             return [];
         }
-
         if (!$this->isBackgroundFile($scope->getFile())) {
             return [];
         }
 
-        $entityClass = $this->resolveEntityClass($scope, $node);
-        if ($entityClass === null || !$this->ownsTenant($entityClass)) {
-            return [];
-        }
-
-        if ($byCriteria && !$this->criteriaAreUnscoped($node, $entityClass)) {
-            return [];
-        }
-
-        return [
-            RuleErrorBuilder::message(sprintf(
+        $errors = [];
+        foreach (GateAst::calls([$node], $scope, true) as $call) {
+            if ($call['node'] !== $node || $call['name'] === null) {
+                continue;
+            }
+            $error = $this->check($call, $scope);
+            if ($error === null) {
+                continue;
+            }
+            $key = $scope->getFile() . ':' . $node->getStartLine() . ':' . $node->getStartFilePos() . ':' . $error[0];
+            if (isset($this->reported[$key])) {
+                continue; // PHPStan visits a nullsafe call twice
+            }
+            $this->reported[$key] = true;
+            $errors[] = RuleErrorBuilder::message(sprintf(
                 'Unscoped %s() on tenant-owned entity %s outside an HTTP request. '
                 . 'The Doctrine tenant_filter is only armed on kernel.request, so this reads across ALL tenants. '
                 . 'Pass the tenant into the query, or set it via TenantContext (which arms the filter).',
-                $node->name->name,
-                $entityClass,
-            ))
-            ->identifier('tenant.unscopedBackgroundQuery')
-            ->build(),
-        ];
+                $call['name'] === 'findall' ? 'findAll' : $this->displayName($error[0]),
+                $error[1],
+            ))->identifier('tenant.unscopedBackgroundQuery')->build();
+        }
+
+        return $errors;
+    }
+
+    /**
+     * @param array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string} $call
+     * @return array{string, string}|null [method name, entity class]
+     */
+    private function check(array $call, Scope $scope): ?array
+    {
+        $name = (string) $call['name'];
+        $node = $call['node'];
+        $receiver = $call['receiver'];
+        $byCriteria = in_array($name, self::CRITERIA_METHODS, true);
+        $builder = in_array($name, self::BUILDER_METHODS, true);
+        $matching = $name === 'matching';
+        if (!$byCriteria && !$builder && !$matching && !in_array($name, self::UNSCOPED_METHODS, true)) {
+            return null;
+        }
+        if ($receiver === null) {
+            return null;
+        }
+        $isRepository = (new ObjectType(self::REPOSITORY))->isSuperTypeOf($scope->getType($receiver))->yes();
+        if ($matching && !$isRepository) {
+            return null; // Collection::matching() filters what is already loaded
+        }
+
+        if ($builder) {
+            $entity = $isRepository ? $this->entityOfRepository($scope, $receiver) : $this->entityNamedInQuery($call, $scope);
+            if ($entity === null || !$this->ownsTenant($entity) || $this->mentionsTenant($scope)) {
+                return null;
+            }
+
+            return [$name, $entity];
+        }
+
+        $entity = $this->resolveEntityClass($scope, $node, $receiver, $call['kind'] === 'method');
+        if ($entity === null || !$this->ownsTenant($entity)) {
+            return null;
+        }
+        if ($byCriteria && !$this->criteriaAreUnscoped($call, $scope, $entity)) {
+            return null;
+        }
+        if ($matching && $this->criteriaNameTenant($call)) {
+            return null;
+        }
+
+        return [$name, $entity];
+    }
+
+    private function displayName(string $lower): string
+    {
+        return match ($lower) {
+            'findby' => 'findBy',
+            'findoneby' => 'findOneBy',
+            'createquerybuilder' => 'createQueryBuilder',
+            'createquery' => 'createQuery',
+            default => $lower,
+        };
     }
 
     private function isBackgroundFile(string $file): bool
@@ -130,18 +208,33 @@ final class NoUnscopedTenantQueryInBackgroundRule implements Rule
     }
 
     /**
-     * Derive the queried entity from the call's return type (array<int, T>).
-     * Returns null when the type is unresolvable — staying silent beats
-     * guessing, since a false positive here blocks the build.
+     * Derive the queried entity from the call's return type (array<int, T>), or — for a first-class callable,
+     * an array callable and a call whose return type is not typed — from the repository's template type.
+     * Returns null when the type is unresolvable — staying silent beats guessing, since a false positive here
+     * blocks the build.
      */
-    private function resolveEntityClass(Scope $scope, MethodCall $node): ?string
+    private function resolveEntityClass(Scope $scope, Node $node, Expr $receiver, bool $typedCall): ?string
     {
-        $type = $scope->getType($node);
-        $candidates = $type->isIterable()->yes()
-            ? $type->getIterableValueType()->getObjectClassNames()
-            : $type->getObjectClassNames(); // findOneBy(): T|null
+        if ($typedCall && $node instanceof Expr\CallLike && !$node->isFirstClassCallable()) {
+            $type = $scope->getType($node);
+            $candidates = $type->isIterable()->yes()
+                ? $type->getIterableValueType()->getObjectClassNames()
+                : $type->getObjectClassNames(); // findOneBy(): T|null
+            foreach ($candidates as $className) {
+                if (str_starts_with($className, 'App\\Entity\\')) {
+                    return $className;
+                }
+            }
+        }
 
-        foreach ($candidates as $className) {
+        return $this->entityOfRepository($scope, $receiver);
+    }
+
+    /** `T` of an ObjectRepository<T> (a custom repository extends ServiceEntityRepository<Entity>). */
+    private function entityOfRepository(Scope $scope, Expr $receiver): ?string
+    {
+        $template = $scope->getType($receiver)->getTemplateType(self::REPOSITORY, 'T');
+        foreach ($template->getObjectClassNames() as $className) {
             if (str_starts_with($className, 'App\\Entity\\')) {
                 return $className;
             }
@@ -151,22 +244,110 @@ final class NoUnscopedTenantQueryInBackgroundRule implements Rule
     }
 
     /**
-     * A literal criteria array without `tenant`, `id` or a relation key. A
-     * non-literal array (built elsewhere) stays silent — no guessing.
+     * The tenant-owned entity an EntityManager query builder / DQL names: `from(X::class, …)`, `update(X::class)`,
+     * `delete(X::class)` anywhere in the method, or `App\Entity\X` in the DQL string.
+     *
+     * @param array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string} $call
      */
-    private function criteriaAreUnscoped(MethodCall $node, string $entityClass): bool
+    private function entityNamedInQuery(array $call, Scope $scope): ?string
     {
-        $criteria = $node->getArgs()[0]->value ?? null;
-        if (!$criteria instanceof Node\Expr\Array_) {
+        $names = [];
+        $roots = $this->function === null ? [$call['node']] : [$this->function];
+        foreach (GateAst::find($roots, static fn (Node $n): bool => $n instanceof Node\Scalar\String_
+            || $n instanceof Expr\ClassConstFetch) as $n) {
+            if ($n instanceof Expr\ClassConstFetch && $n->class instanceof Node\Name && $n->name instanceof Node\Identifier
+                && $n->name->toLowerString() === 'class') {
+                $names[] = $scope->resolveName($n->class);
+            } elseif ($n instanceof Node\Scalar\String_
+                && preg_match_all('/App\\\\Entity\\\\\w+/', $n->value, $m) > 0) {
+                array_push($names, ...$m[0]);
+            }
+        }
+        foreach ($names as $className) {
+            if ($this->ownsTenant($className)) {
+                return $className;
+            }
+        }
+
+        return null;
+    }
+
+    /** A string or a method name of the enclosing method that mentions the tenant (`a.tenant = :t`, `forTenant()`). */
+    private function mentionsTenant(Scope $scope): bool
+    {
+        if ($this->function === null) {
             return false;
         }
+        foreach (GateAst::find([$this->function], static fn (Node $n): bool => $n instanceof Node\Scalar\String_
+            || $n instanceof Node\Scalar\InterpolatedString || $n instanceof Expr\CallLike) as $n) {
+            if ($n instanceof Node\Scalar\String_ && stripos($n->value, 'tenant') !== false) {
+                return true;
+            }
+            if ($n instanceof Node\Scalar\InterpolatedString && stripos((string) GateAst::template($n, $scope), 'tenant') !== false) {
+                return true;
+            }
+            if (($n instanceof Expr\MethodCall || $n instanceof Expr\NullsafeMethodCall || $n instanceof Expr\StaticCall)
+                && $n->name instanceof Node\Identifier && stripos($n->name->toString(), 'tenant') !== false) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** A matching() Criteria that spells out `tenant` anywhere in its argument. */
+    private function criteriaNameTenant(array $call): bool
+    {
+        foreach ($call['args'] as $arg) {
+            foreach (GateAst::find($arg->value, static fn (Node $n): bool => $n instanceof Node\Scalar\String_
+                && stripos($n->value, 'tenant') !== false) as $found) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Criteria without `tenant` (or with a null one), `id` or a relation key. The criteria are judged by their
+     * type: a spread, a variable of unknown shape, a call result is not a scope either (undecidable → report).
+     *
+     * @param array{node: Node, receiver: ?Expr, class: ?string, name: ?string, args: list<Node\Arg>, kind: string} $call
+     */
+    private function criteriaAreUnscoped(array $call, Scope $scope, string $entityClass): bool
+    {
+        $node = $call['node'];
+        if ($call['kind'] !== 'method' || !$node instanceof Expr\CallLike || $node->isFirstClassCallable()) {
+            return true; // the criteria are not visible (callable spelling): nothing proves a scope
+        }
+        $criteria = GateAst::arg($node, 0, 'criteria');
+        foreach ($call['args'] as $arg) {
+            if ($arg->unpack) {
+                return true;
+            }
+        }
+        if ($criteria === null) {
+            return true;
+        }
+        $arrays = $scope->getType($criteria)->getConstantArrays();
+        if (count($arrays) !== 1) {
+            return true;
+        }
         $entity = $this->reflectionProvider->getClass($entityClass);
-        foreach ($criteria->items as $item) {
-            if (!$item instanceof Node\ArrayItem || !$item->key instanceof Node\Scalar\String_) {
+        foreach ($arrays[0]->getKeyTypes() as $i => $keyType) {
+            $keys = $keyType->getConstantStrings();
+            if (count($keys) !== 1) {
+                continue;
+            }
+            $key = explode('.', $keys[0]->getValue())[0];
+            if ($key === 'tenant') {
+                if ($arrays[0]->getValueTypes()[$i]->isNull()->yes()) {
+                    continue; // `['tenant' => null]` is the rows without an organisation, not a scope
+                }
+
                 return false;
             }
-            $key = explode('.', $item->key->value)[0];
-            if ($key === 'tenant' || $key === 'id') {
+            if ($key === 'id') {
                 return false;
             }
             if ($entity->hasNativeProperty($key) && $this->isRelation($entity->getNativeProperty($key)->getNativeType())) {
@@ -178,9 +359,9 @@ final class NoUnscopedTenantQueryInBackgroundRule implements Rule
     }
 
     /** A property typed as an entity or a collection of entities. */
-    private function isRelation(\PHPStan\Type\Type $type): bool
+    private function isRelation(Type $type): bool
     {
-        foreach ($type->getObjectClassNames() as $name) {
+        foreach ($type->getReferencedClasses() as $name) { // also `?User` (a union with null)
             if (str_starts_with($name, 'App\\Entity\\') || str_contains($name, 'Collection')) {
                 return true;
             }

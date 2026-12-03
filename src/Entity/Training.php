@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use App\Entity\Person;
@@ -483,6 +484,7 @@ public function __construct()
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(TrainingStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum

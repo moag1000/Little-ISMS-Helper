@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\{ApiReadOnlyEvidence, ModuleField, PersonalDataResource, RequiresModule, ManagerOrResponsibleField};
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use DateTime;
@@ -115,9 +116,7 @@ class Supplier
     #[Groups(['supplier:read', 'supplier:write'])]
     private ?string $address = null;
 
-    /**
-     * Service provided by supplier
-     */
+    /** Service provided by supplier */
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: 'supplier.validation.service_description_required')]
     #[Groups(['supplier:read', 'supplier:write'])]
@@ -388,6 +387,7 @@ class Supplier
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(SupplierStatus|string $status): static
     {
         // Accept both enum and string; string-passing callers keep working unchanged.

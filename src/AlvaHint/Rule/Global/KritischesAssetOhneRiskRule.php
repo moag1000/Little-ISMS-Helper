@@ -54,10 +54,12 @@ final class KritischesAssetOhneRiskRule extends AbstractGlobalAlvaHintRule
 
     public function evaluate(Tenant $tenant, ?User $user): ?AlvaHint
     {
-        // Count high-CIA assets without any risk entry
+        // Count high-CIA assets without any risk entry. Retired/disposed assets are out of the
+        // inventory (Asset::isOperational()) and need no risk any more (#1206).
         $count = (int) $this->em->createQuery(
             'SELECT COUNT(a.id) FROM App\Entity\Asset a
              WHERE a.tenant = :tenant
+             AND a.status NOT IN (\'retired\', \'disposed\')
              AND (a.confidentialityValue >= :t OR a.integrityValue >= :t OR a.availabilityValue >= :t)
              AND a.id NOT IN (
                  SELECT IDENTITY(r.asset) FROM App\Entity\Risk r

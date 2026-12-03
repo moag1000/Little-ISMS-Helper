@@ -1,6 +1,6 @@
 <?php
 // PHPStan bootstrap: register this worktree's tests/ directory so
-// App\Tests\PHPStan\Rule\NoDirectSetStatusRule can be loaded when
+// the rules in App\Tests\PHPStan\Rule can be loaded when
 // vendor/ is symlinked from a different worktree whose autoload.php
 // does not know this directory. NOT needed in CI (vendor is built
 // from this repo directly and maps App\Tests\ correctly).

@@ -16,7 +16,7 @@ final class CsrfStateChangingActionRuleTest extends GateRuleTestCase
 {
     protected function getRule(): Rule
     {
-        return new CsrfStateChangingActionRule();
+        return new CsrfStateChangingActionRule($this->createReflectionProvider());
     }
 
     #[Test]

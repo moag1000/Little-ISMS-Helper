@@ -47,7 +47,7 @@ final class CreateApiTokenCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $email = (string) $input->getArgument('email');
 
-        $user = $this->userRepository->findOneBy(['email' => $email]);
+        $user = $this->userRepository->findOneBy(['email' => $email]); // @phpstan-ignore tenant.unscopedBackgroundQuery (operator CLI finds an account by e-mail across organisations)
         if ($user === null) {
             $io->error(sprintf('No user found with email "%s".', $email));
             return Command::FAILURE;

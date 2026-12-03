@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use DateTimeImmutable;
 use DateTimeInterface;
 use App\Repository\TransferImpactAssessmentRepository;
@@ -382,6 +383,7 @@ class TransferImpactAssessment
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

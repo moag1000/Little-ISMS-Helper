@@ -214,7 +214,7 @@ class IncidentRiskFeedbackService
         // Get all incidents that realized this risk
         $qb = $this->entityManager->createQueryBuilder();
         $qb->select('COUNT(i.id)')
-            ->from('App\Entity\Incident', 'i')
+            ->from(Incident::class, 'i')
             ->join('i.riskLinks', 'l')
             ->where('IDENTITY(l.risk) = :risk_id')
             ->andWhere('l.linkType IN (:realized)')

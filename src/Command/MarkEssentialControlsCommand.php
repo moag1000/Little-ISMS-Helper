@@ -143,7 +143,7 @@ final class MarkEssentialControlsCommand
         foreach ($this->tenantRepository->findAll() as $tenant) {
             array_push($controls, ...$this->controlRepository->findBy(['tenant' => $tenant]));
         }
-        array_push($controls, ...$this->controlRepository->findBy(['tenant' => null]));
+        array_push($controls, ...$this->controlRepository->findBy(['tenant' => null])); // @phpstan-ignore tenant.unscopedBackgroundQuery (rows without organisation, after the loop over every organisation)
 
         return $controls;
     }

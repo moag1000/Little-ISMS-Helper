@@ -41,8 +41,7 @@ class SetupPermissionsCommand
         #[Option(name: 'admin-lastname', description: 'Last name for admin user')]
         string $adminLastname = 'User',
         ?SymfonyStyle $symfonyStyle = null
-    ): int
-    {
+    ): int {
         if ($reset) {
             if (!$symfonyStyle->confirm('This will delete all existing permissions and roles. Continue?', false)) {
                 $symfonyStyle->warning('Operation cancelled.');
@@ -478,7 +477,7 @@ class SetupPermissionsCommand
 
     private function createAdminUser(string $email, string $password, string $firstName, string $lastName, SymfonyStyle $symfonyStyle): void
     {
-        $existingUser = $this->userRepository->findOneBy(['email' => $email]);
+        $existingUser = $this->userRepository->findOneBy(['email' => $email]); // @phpstan-ignore tenant.unscopedBackgroundQuery (operator CLI finds an account by e-mail across organisations)
         if ($existingUser) {
             $symfonyStyle->warning("User with email $email already exists.");
             return;

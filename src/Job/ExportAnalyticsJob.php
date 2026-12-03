@@ -111,7 +111,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
      */
     private function buildRiskRows(?Tenant $tenant): array
     {
-        $risks = $this->riskRepository->findBy($this->criteria($tenant));
+        $risks = $this->riskRepository->findBy($this->criteria($tenant)); // @phpstan-ignore tenant.unscopedBackgroundQuery (empty criteria only for a SUPER_ADMIN without organisation, set by JobTenantScope)
         $data = [
             ['ID', 'Title', 'Probability', 'Impact', 'Risk Level', 'Status', 'Created At'],
         ];
@@ -135,7 +135,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
      */
     private function buildAssetRows(?Tenant $tenant): array
     {
-        $assets = $this->assetRepository->findBy($this->criteria($tenant));
+        $assets = $this->assetRepository->findBy($this->criteria($tenant)); // @phpstan-ignore tenant.unscopedBackgroundQuery (empty criteria only for a SUPER_ADMIN without organisation, set by JobTenantScope)
         $data = [
             ['ID', 'Name', 'Type', 'Criticality', 'Owner', 'Created At'],
         ];
@@ -157,7 +157,7 @@ final class ExportAnalyticsJob implements AsyncJobInterface
      */
     private function buildComplianceRows(?Tenant $tenant): array
     {
-        $controls = $this->controlRepository->findBy($this->criteria($tenant));
+        $controls = $this->controlRepository->findBy($this->criteria($tenant)); // @phpstan-ignore tenant.unscopedBackgroundQuery (empty criteria only for a SUPER_ADMIN without organisation, set by JobTenantScope)
         $data = [
             ['Control ID', 'Name', 'Status', 'Implementation Date'],
         ];
