@@ -8,6 +8,7 @@ einer echten Installation wählt die Umgebung `instance`. Läuft **nachts auf `m
 
 - `APP_ENV=instance` = `prod` (kein Debug, echte Sessions und Security) plus ein Abfragezähler
   (`config/packages/instance/`, `tests/Instance/Support/`): jede Antwort trägt `X-Query-Count`.
+- `up.sh` lädt nach dem Seed echte Kataloge (ISO 27001 mit Annex A, BSI-Grundschutz, C5:2026, EU AI Act, EUCS; rund 2.300 Anforderungen), damit Seiten, die je Anforderung rechnen, in den Messwerten sichtbar werden.
 - `instance:seed` (`tests/Instance/Seed/`): Holding + zwei Töchter, **je Rolle ein Konto und je zwei API-Tokens
   (lesen/schreiben) in jeder Organisation** (16 Rollen × 3), Datensätze **jeder** mandantengebundenen Entität
   (Kernmodule in Zielgröße: 2.000 Assets, 500 Risiken, 300 Vorfälle …, der Rest je 24), Besitzer verteilt, leere
