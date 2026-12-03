@@ -2,21 +2,48 @@
 
 Guidelines for Claude Code in this repository.
 
-## Pre-Commit/Push Checklist
+## Pflichtprogramm je PR (gestuft nach Risiko)
 
-**Before EVERY commit:**
-- Update relevant documentation (prefer editing existing files over creating new ones)
-- Anything an operator must do or will notice on update (env var, web-server rule, data-moving
-  migration, re-login, breaking API/MCP change, changed role rights) goes into the next-release
-  section of `UPGRADE.md` — the one place for operator notes
-- Run `php bin/console lint:twig templates/` for template validation
-- Optional: Run `python3 scripts/quality/check_translation_issues.py` for translation quality check
+Der **Pfad der Änderung** entscheidet, nicht die Gewohnheit. Der Thread ordnet sich selbst ein, im Zweifel eine Stufe höher.
+Gates laufen über **einen** Befehl: `python3 scripts/quality/run_gates.py --tier N` (Liste: `scripts/quality/gates.yaml`,
+`--list` zeigt sie; CI ruft denselben Läufer).
 
-**Before EVERY push, verify:**
-1. No syntax errors: `find src -name "*.php" -print0 | xargs -0 -n1 php -l`
-2. No database errors: `php bin/console lint:container`
-3. All templates valid: `php bin/console lint:twig templates/`
-4. No runtime errors: `php bin/phpunit` (all tests pass)
+| Stufe | Was | Pflicht lokal | CI |
+|---|---|---|---|
+| **0** Doku, Texte, Kommentare (`docs/**`, `*.md`) | keine Code-Wirkung | `lint:twig` falls Template berührt; `run_gates.py --tier 0` | Doku-only: nur Gate-Läufer Stufe 0, kein PHPUnit/vitest |
+| **1** Oberfläche ohne Schreibpfad | Templates, CSS, Stimulus, Komponenten, Übersetzungen | + `--tier 1`, `lint:twig`, vitest, gezielte Tests | volle CI |
+| **2** Code ohne Recht/Schreiben | lesende Services, Reports, Berechnung, Tests | + `--tier 2`, PHPStan, gezielte PHPUnit-Tests, **Fragen 3–5** | volle CI |
+| **3** Schreibpfade, Rechte, Mandant, Lifecycle, Migration, Restore, Import, REST/MCP, Jobs, Auth, Workflows | `src/{Controller,Security,Entity,Lifecycle,Restore,Import,Mcp,Api,Job}/**`, `migrations/`, `config/{security,workflows}**` | **alles**: `--tier 3`, alle fünf Fragen im PR-Text beantwortet, Mutationsgegenprobe (Fixture oder Zeile in `scripts/README.md`), main mergen, offene PRs auf gemeinsame Dateien prüfen | volle CI |
+
+**Vor jedem Commit:** betroffene Doku mitziehen (vorhandene Datei bearbeiten statt neue anlegen). Was ein Betreiber tun muss
+oder beim Update merkt (Env-Variable, Webserver-Regel, datenbewegende Migration, Neu-Login, brechende API/MCP-Änderung,
+geänderte Rollenrechte), steht im Abschnitt des nächsten Release in `UPGRADE.md` — dem einen Ort für Betreiberhinweise.
+**Vor jedem Push:** `php -l` über geänderte Dateien, `lint:container` und `lint:twig templates/` (wenn berührt), das
+Gate-Programm der Stufe, bei Stufe ≥ 2 PHPStan (`vendor/bin/phpstan analyse`), bei Stufe ≥ 1 gezielte Tests;
+die volle Suite läuft in CI. Unverändert: nach einem Fehlschlag nur das Fehlgeschlagene neu laufen lassen, kein CI-Neustart
+ohne Grund, eigenen PR squash-mergen.
+
+## Fünf Fragen an jeden PR (Stufe 3 alle, Stufe 2 die Fragen 3–5)
+
+Kein Korsett: Antworten in zwei Sätzen im PR-Text. Wer eine Frage nicht beantworten kann, hat die Lücke gefunden.
+
+1. **Gibt es einen zweiten Weg?** Import, REST, MCP, Restore, Job, Scheduler, generischer Endpunkt. Hängt die Regel an der Entity oder der
+   Methode (Attribut, Voter, Lifecycle), oder an einer Liste von Aufrufern? Zweiten Weg auf den einen umleiten, nicht auch absichern.
+2. **Hält es unter Restore, abgeschaltetem Modul, Lese-Rolle und beim bloßen Ansehen?** Lässt der Restore die neue Regel durch,
+   gilt es mit ausgeschaltetem Modul, schreibt ein GET, darf eine Rolle ohne Schreibrecht es auslösen?
+3. **Hat es einen Verbraucher, und schlägt Fehlendes laut fehl?** Wer liest die Einstellung, das Feld, die Variable, ruft die Route,
+   verlinkt die Seite? Ist „keine Daten“ ein eigener Zustand und nicht 100 %, `ok` oder ein stiller Default?
+4. **Prüft der Test Verhalten oder schreibt er die Lücke fest?** Mach die geschützte Eigenschaft absichtlich kaputt: wird der Test rot?
+   Neuer Fund = neuer Testfall oder Fixture, nicht ein neues Gate.
+5. **Ist es das eine Muster?** Vorhandene Komponente, Resolver, Writer, Vokabular, Vorschlags-Queue genutzt statt ein zweiter Weg;
+   Text und Hilfe sagen nur, was nicht schon dasteht (Norm, Beispiel, Folge, Vorgabe).
+
+**Keine neue Gate-Nummer ohne Beleg.** Ein Fund wird zuerst ein Testfall oder Fixture (`tests/PHPStan/Rule/Gate/Fixtures`,
+Vertragstest mit Auto-Discovery), dann ein Weg, der die Fehlerklasse unmöglich macht (ein Schreiber, Regel an der Entity).
+Ein neues Gate nur, wenn derselbe Fehler **zweimal** auftrat und sich nicht strukturell lösen lässt — dann als PHPStan-AST-Regel
+mit Fixture (`// expect:`), eingetragen in `scripts/quality/gates.yaml` (nie als Schritt in `ci.yml`). Ein Gate, das die
+Mutationsrunde als hohl gezeigt hat und dessen Fehlerklasse strukturell erledigt ist, wird gestrichen, nicht gehärtet.
+Baselines wachsen nie (`GateManifestTest`); Baselines mit `deadline:` im Manifest werden bereinigt oder samt Gate gestrichen.
 
 ## Quick Reference
 
@@ -79,8 +106,8 @@ php -l src/Service/MyService.php  # syntax check single file
 php bin/console cache:clear
 php bin/console lint:container    # validate service wiring
 php bin/console lint:twig templates/  # validate all templates
-python3 scripts/quality/check_twig_macro_scope.py  # embed-macro-import scope (CI-gate since v3.5)
-python3 scripts/quality/check_translation_issues.py  # i18n quality
+python3 scripts/quality/run_gates.py --tier 1  # all repo gates up to tier 1 (see "Pflichtprogramm"); --list shows them
+python3 scripts/quality/check_translation_issues.py  # i18n quality (hand tool)
 ```
 
 ## Operator-UI (CLI-Vermeidung)
@@ -572,7 +599,7 @@ responsible people), never a bare `ROLE_AUDITOR`, which top management and the g
 - `audit_program_lifecycle`, `document_section_lifecycle` (policy section sign-off, roles empty — service-only), `transfer_impact_assessment_lifecycle` (`privacy`), `threat_led_penetration_test_lifecycle` (`nis2_dora`), `supplier_questionnaire_lifecycle`, `access_review_campaign_lifecycle`, `management_decision_lifecycle` (top-management decisions: approve/reject `ROLE_TOP_MGMT`; decisions taken elsewhere are written via `ManagementDecisionService::record()`) (as of 2026-11; full list: `config/packages/workflow.yaml` imports + `EntityTypeRegistry`)
 - `compliance_mapping_lifecycle` — global catalogue data, deliberately NOT in `EntityTypeRegistry` (no tenant overrides); `ComplianceMappingController` enforces the static YAML roles
 
-`tests/PHPStan/Rule/NoDirectSetStatusRule.php` derives its entity list from `EntityTypeRegistry::managedEntityClasses()` — registering an entity automatically bans direct `setStatus()` on it.
+`setStatus()` of a lifecycle entity carries `#[OnlyCalledFrom]` (checked by `OnlyCalledFromRule`, one rule for status, fulfilment and tenant-pin writers) — a direct call from anywhere else fails PHPStan.
 
 **Adding a new entity to the lifecycle:**
 1. `config/workflows/<entity>.yaml` — workflow definition (copy document.yaml as template); each place is
@@ -792,9 +819,9 @@ Compliance audit trail: [`docs/archive/FORM_AUDIT_2026-05.md`](docs/archive/FORM
 - 4-space indent, max 120 char lines
 - Type hints and return types required
 - Commit format: `feat(scope): message` / `fix(scope): message`
-- JSON/AJAX controller actions catch `\Throwable`, never bare `\Exception` — otherwise an
-  `\Error` escapes as an HTML 500 the fetch() caller cannot parse (CI Gate 64,
-  `scripts/quality/check_json_catch_throwable.py`)
+- JSON/AJAX callers always get JSON, also for an uncaught `\Error`: `EventSubscriber\JsonErrorSubscriber` answers
+  Accept/XHR/JSON-body requests and actions declared `: JsonResponse` (no Gate 64 any more); an action that wants its own
+  error envelope still catches `\Throwable`.
 - Doctrine ORM sort directions are `\SortDirection::Ascending` / `\SortDirection::Descending`, never `'ASC'`/`'DESC'`
   strings — `orderBy()`, `addOrderBy()` and `#[ORM\OrderBy]` (doctrine/orm 3.7 deprecation, Gate 81).
 - No `method_exists()` on a typed entity: call the getter. Always-false calls silently disabled features

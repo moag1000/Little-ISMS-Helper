@@ -184,13 +184,29 @@ Nur gegen Wegwerf-Datenbanken verwenden.
 
 ### Gate-Übersicht
 
-Alle Gates laufen im `code-quality`-Job von `.github/workflows/ci.yml`; die Nummer steht im Step-Namen. Die
-sicherheitsrelevanten Kernregeln (11, 65, 72, 91, 92-PHP, 93-Code) sind seit T3 PHPStan-Regeln und laufen im Schritt
-„Run PHPStan“ (siehe „PHPStan-Gate-Regeln“ unten).
-Nicht vergeben: 38, 39, 49, 51, 66, 88. Ohne Nummer laufen dort zusätzlich `check_twig_macro_scope.py`,
+Eine Liste, ein Läufer (G1b): `scripts/quality/gates.yaml` führt jedes Repo-Gate (Name, Skript, **Stufe 0–3**,
+Baseline); `python3 scripts/quality/run_gates.py --tier N` startet alle mit Stufe ≤ N, `--list` zeigt sie, `--only <id|Nr>`
+eins. `ci.yml` ruft nur den Läufer (ein Schritt „Repo quality gates“, die Ausgabe nennt jedes Gate wie vorher). Stufen =
+Pflichtprogramm je PR (CLAUDE.md): 0 Doku/Texte, 1 Oberfläche ohne Schreibpfad, 2 Code ohne Recht/Schreiben, 3 Schreibpfade,
+Rechte, Mandant, Migration. Ein reiner Doku-PR (`docs/**`, `*.md`) läuft in CI nur mit Stufe 0 und ohne PHPUnit/vitest.
+Ein neues Gate ist ein Eintrag in `gates.yaml`, kein Schritt in `ci.yml`; `scripts/quality/tests/test_gate_manifest.py`
+(GateManifestTest) schlägt fehl bei einem Skript ohne Eintrag, einer Baseline ohne Besitzer, einer Baseline, die wächst
+(`baseline_max`), und bei einem Gate-Skript direkt in `ci.yml`. Baselines ohne Pflege tragen `deadline:` (Ende Welle 13:
+bereinigen oder Gate streichen).
+Die sicherheitsrelevanten Kernregeln (11, 65, 72, 91, 92-PHP, 93-Code, 94, 97, 104–107) sind PHPStan-Regeln und laufen im
+Schritt „Run PHPStan“ (siehe „PHPStan-Gate-Regeln“ unten); die PHPUnit-Vertragstests und Router-Sweeps im Schritt PHPUnit.
+**Gestrichen in G1b** (Fehlerklasse strukturell erledigt, je ein Satz): 12 Flash-Domain (`|fa_flash` löst die Domain beim
+Rendern; nur 2 nackte `trans()` in Controllern übrig), 13 Freitext-Heuristik (Eigentümer-Freitextspalten gelöscht,
+`OwnerUserType` + `#[SameTenantOwner]`), 26 Übersetzungs-Nesting (Kosmetik, 430 geduldete Verstöße), 27 EM-Writes im
+Controller (Audit, Rechte, Mandant, Löschen erzwingen `WriteRuleGuard`/`TenantlessInsertGuard`/`DeletionGuard` beim
+Flush für jeden Pfad, Baseline 398), 64 JSON-Actions fangen `\Throwable`
+(`EventSubscriber\JsonErrorSubscriber` antwortet einem JSON-Aufrufer auch bei `\Error` mit JSON). **Zusammengelegt**:
+5, 16, 35 laufen mit 62 als ein Eintrag `aurora_legacy` (Altmarkup durch Komponente ersetzen; die Skripte bleiben, die Nummern
+5/16/35 entfallen). Gate 19 bleibt (Symfony 7.4 kennt `Routing\Annotation\Route` noch als veralteten Alias, 8.0 nicht mehr).
+Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 bleibt mit Frist: die 88 ungelesenen Schlüssel sind teils beschreibende Doku-Felder, ein blindes Löschen wäre Datenverlust. Ohne Nummer laufen zusätzlich `check_twig_macro_scope.py`,
 `check-dql-mismatches.php` und `check_twig_entity_properties.py`. Nicht in CI (Handwerkzeuge):
 `check_translations.py`, `verify_translations_v2.py`, `check_missing_translations.sh`, `check_aurora_icons_only.py`,
-`check_aurora_v4.sh`, `audit_eu_mappings.py`.
+`check_aurora_v4.sh`, `audit_eu_mappings.py` (im Test als `HELPERS` mit Grund geführt).
 
 | Gate | Skript (`scripts/quality/`) | Prüft |
 |---|---|---|
@@ -198,18 +214,16 @@ Nicht vergeben: 38, 39, 49, 51, 66, 88. Ohne Nummer laufen dort zusätzlich `che
 | 2 | `check_twig_embed_domain.py` | Embed-block trans_default_domain |
 | 3 | `check_migration_reserved_words.sh` | MariaDB-11 reserved-words in migrations |
 | 4 | — | entfallen: Gate 20 prüft dieselbe Regel auf allen Migrationen |
-| 5 | `check_aurora_anti_patterns.py` | Aurora anti-patterns on cards |
+| 5 | `check_aurora_anti_patterns.py` | in Gate 62 aufgegangen (Eintrag `aurora_legacy`) |
 | 6 | `check_missing_translations.py` | Missing translation keys |
 | 7 | `check_no_competitor_names.sh` | No competitor names |
 | 8 | `check_double_locale_prefix.py` | No double /{_locale}/ prefix in controllers |
 | 9 | `check_alva_hint_placeholders.py` | Alva-Hint placeholder consistency |
 | 10 | `check_route_wildcard_collisions.py` | No wildcard-vs-literal route collisions |
 | 11 | PHPStan `ModuleGateRule` + router sweep `ModuleAndJobRouteSweepTest` (T4) | Module-gating discipline (P-6): regulatory form fields and framework routes |
-| 12 | `check_flash_domain.py` | Flash translation-domain (P-5) |
-| 13 | `check_freetext_legacy.py` | Freetext-legacy heuristic (P-15) |
 | 14 | `check_workflow_configs.sh` | Workflow configs valid |
 | 15 | `check_aurora_icon_names.py` | Aurora icon-name validity |
-| 16 | `check_no_bi_classes.py` | No Bootstrap-Icons bi-* classes |
+| 16 | `check_no_bi_classes.py` | in Gate 62 aufgegangen |
 | 17 | `check_nested_forms.py` | No nested <form> tags |
 | 18 | `check_route_methods.py` | #[Route] requires methods: arg |
 | 19 | `check_legacy_route_import.py` | Forbid legacy Routing\\Annotation\\Route import |
@@ -219,8 +233,6 @@ Nicht vergeben: 38, 39, 49, 51, 66, 88. Ohne Nummer laufen dort zusätzlich `che
 | 23 | `check_translation_dynamic_keys.py` | Translation dynamic-key prefix registry |
 | 24 | `check_audit_log_tenant.py` | AuditLog must set tenant |
 | 25 | `check_god_class_size.py` | God-class size ratchet (baseline may only shrink) |
-| 26 | `check_translation_nesting.py` | Translation top-level keys match domain |
-| 27 | `check_em_writes_in_controller.py` | No EntityManager writes in controllers |
 | 28 | `check_currentuser_test_args.py` | #[CurrentUser] action test-arg count |
 | 29 | `check_form_render_completeness.py` | Form-render-completeness (fields flowing past submit) |
 | 30 | `check_macro_arg_arity.py` | Twig macro positional-arg arity |
@@ -228,7 +240,7 @@ Nicht vergeben: 38, 39, 49, 51, 66, 88. Ohne Nummer laufen dort zusätzlich `che
 | 32 | `check_version_column_explicit.py` | #[ORM\\Version] columns require explicit type + name |
 | 33 | `check_no_prepare_execute_migrations.py` | No PREPARE/EXECUTE dynamic SQL in migrations |
 | 34 | `check_raw_json_textarea.py` | No raw TextareaType for JSON+array entity columns |
-| 35 | `check_aurora_utility_misuse.py` | No Bootstrap size utilities on Aurora components |
+| 35 | `check_aurora_utility_misuse.py` | in Gate 62 aufgegangen |
 | 36 | `check_route_trailing_slash.py` | #[Route] paths must not have trailing slash |
 | 37 | `check_dql_non_portable.py` | No non-portable DQL date functions |
 | 40 | `check_auto_form_field_whitelist.py` | _auto_form include requires explicit field whitelist |
@@ -249,11 +261,10 @@ Nicht vergeben: 38, 39, 49, 51, 66, 88. Ohne Nummer laufen dort zusätzlich `che
 | 57 | `check_no_direct_job_messenger.py` | controllers must not dispatch ExecuteJobMessage directly |
 | 58 | `check_compliance_catalog.py` | compliance-catalog wiring consistency |
 | 59 | `check_form_sections.py` | FormType SectionPolicy |
-| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads |
+| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads (Baseline mit Frist: ungelesene Schlüssel löschen, dann Gate streichen) |
 | 61 | `check_design_tokens_sync.py` | CSS tokens in sync with design-system artifact |
 | 62 | `check_aurora_legacy_markup.py` | Aurora legacy-markup ratchet |
 | 63 | `check_yaml_duplicates.py` | no duplicate keys in translation YAML |
-| 64 | `check_json_catch_throwable.py` | JSON actions catch Throwable |
 | 65 | PHPStan `CsrfStateChangingActionRule` + router sweep `tests/Security/RouteSweep/CsrfRouteSweepTest` (T4) | state-changing actions need CSRF, GET actions do not write |
 | 67 | `check_native_dialogs.py` | no native browser dialogs, no inline JavaScript |
 | 68 | `check_entity_manager_reset.py` | closed EntityManager recovered only via EntityManagerRecovery |
@@ -373,7 +384,7 @@ Musterregeln jede Schreibweise einzeln einholen, prüfen CSRF, Modul-Gate und Jo
 Grund (G13, G16, G21, G46, G50, G71, G91, G108). Statt jede Regel einzeln gegen jede Schreibweise nachzurüsten, gibt
 es einen gemeinsamen Unterbau (`GateAst::calls()`, `fold()`, `dead()`, `ClassLikeGateRule` mit Trait-Sicht und
 Methodenvariablen) und eine Regel gegen das Verstecken (Gate 107, `DynamicCallRule`). G141–G158 (Python-Gates)
-gehören zu G1b.
+sind in G1b erledigt: `scripts/quality/tests/test_g1b_gate_mutations.py` (Gates 20, 33, 83, 103 gehärtet; Gate 64 gestrichen).
 
 Die Sweeps selbst: `theSpySeesAWrite` beweist den Schreib-Spion (`WriteSpy`); Schreiben jenseits des ORM erkennt er an
 den SQL-Anweisungen (`doctrine.debug_data_holder`, auch `INSERT IGNORE`, `REPLACE`, `TRUNCATE`, `MERGE`, ein
@@ -577,18 +588,6 @@ eine PHP-Datei unter `src/` wieder eine eigene EU-Liste (fünf oder mehr EU-Code
 in einem Listen-Literal) enthält.
 
 **CI-Integration:** Gate 80 im `code-quality`-Job, keine Baseline.
-
----
-
-### quality/check_translation_nesting.py (Gate 26)
-
-**Zweck:** (1) Top-Level-Keys einer `<domain>.<locale>.yaml` müssen zur Domain
-passen (Baseline `baselines/translation_nesting.txt`, darf nur schrumpfen).
-(2) Kollisionen: Symfony flacht verschachtelte und flache Punkt-Keys zu einem
-Katalog ab. Definiert eine Datei denselben Endschlüssel zweimal (z. B. `common: {loading: A}`
-und ein flaches `common.loading: B`, auf beliebiger Ebene), gewinnt die spätere
-Definition, die frühere ist tot. Das Gate meldet die frühere. Ein Skalar `a.b` neben
-einem Teilbaum `a.b.c` ist keine Kollision. Kollisionen werden nicht baselined.
 
 ---
 
@@ -1074,45 +1073,6 @@ Fix: move the {% import %} statement inside the {% block %} where it is used.
 **CI-Integration:** Läuft als `Twig Macro-Scope Check` im `code-quality`-Job in `.github/workflows/ci.yml`, direkt vor dem DQL-Field-Mismatch-Check.
 
 **Regression-Schutz für:** Commit `075e36a4` (Bulk-Fix von 48 Templates).
-
----
-
-### quality/check_flash_domain.py (Audit-S5 / P-5)
-
-**Zweck:** Stoppt `$this->translator->trans('key')`-Calls ohne explizite
-Domain in Controllern. Solche Calls fallen still auf die `messages`-Domain
-zurueck und zeigen Roh-Keys in der UI an. Bevorzugt wird
-`LocalizedFlashTrait::flashSuccess('key.with.dots')`.
-
-**Verwendung:**
-```bash
-python3 scripts/quality/check_flash_domain.py --baseline scripts/quality/baselines/flash_domain.txt --quiet
-```
-
-**Whitelist-Annotation:** `// @flash-domain-fallback-ok: <reason>`.
-
-**CI-Integration:** Gate 12 im `code-quality`-Job (BLOCKING via baseline).
-
----
-
-### quality/check_freetext_legacy.py (Audit-S5 / P-15)
-
-**Zweck:** Heuristik gegen Freitext-Felder in FormTypes, wo eine
-strukturelle Entity-Referenz existieren sollte (Auditor, Owner, Country,
-Department, Participants, …).
-
-**Verwendung:**
-```bash
-# warn-only (default)
-python3 scripts/quality/check_freetext_legacy.py
-
-# strict (CI-blocking)
-python3 scripts/quality/check_freetext_legacy.py --baseline scripts/quality/baselines/freetext_legacy.txt --strict --quiet
-```
-
-**Whitelist-Annotation:** `// @legacy-freetext: <reason>`.
-
-**CI-Integration:** Gate 13 im `code-quality`-Job (`--strict --baseline`).
 
 ---
 
