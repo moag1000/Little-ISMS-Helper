@@ -48,7 +48,8 @@ Ohne Token, per Anmeldung an dieser Instanz (OAuth):
 
 Die Verbindung handelt als du in genau deiner Organisation, mit denselben Grenzen wie ein eigenes Token (Status,
 Freigaben, Leitung, Risikoakzeptanz bleiben Vorschläge). Das Zugriffs-Token gilt eine Stunde und nur auf `/mcp`, das
-Erneuerungs-Token 90 Tage und wird bei jeder Erneuerung ausgetauscht.
+Erneuerungs-Token 90 Tage und wird bei jeder Erneuerung ausgetauscht. Eine Verbindung endet spätestens 365 Tage nach der
+Zustimmung; ein neues Passwort oder ein geänderter zweiter Faktor beendet sie sofort, dann stimmst du in der App neu zu.
 
 ## Was der Assistent kann
 
@@ -174,7 +175,7 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
   widerruft ihre Tokens. Tests: `tests/Security/ApiTokenBoundaryTest.php`.
 - OAuth (`App\Controller\OAuthController`, Logik in `App\Service\OAuth\OAuthServer`, Redirect-Regel in
   `RedirectUriPolicy`): Entdeckungs-Dokumente RFC 9728 / RFC 8414, Registrierung RFC 7591 (anonym, je IP 10 pro Stunde,
-  höchstens 500 unbenutzte Clients, unbenutzte nach einem Tag gelöscht), Autorisierung mit Zustimmungsseite
+  IPv6 je /64, höchstens 500 unbenutzte Clients — neue verdrängen die ältesten —, unbenutzte nach einer Stunde gelöscht), Autorisierung mit Zustimmungsseite
   (Voll-Login, CSRF, Ziel-Host sichtbar, CSP `form-action` nur für diese Seite um den Ziel-Ursprung erweitert), Token
   mit PKCE S256. Der Autorisierungs-Code (nur Hash, 60 s) wird atomar einmal eingelöst; Wiederverwendung widerruft alle
   Tokens des Grants. Das Ergebnis ist ein gewöhnliches `ApiToken` (`oauthClient`, `grantId`, Refresh nur als Hash,

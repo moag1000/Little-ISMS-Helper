@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\EventListener;
 
 use App\Entity\ApiToken;
+use App\Entity\MfaToken;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\OnFlushEventArgs;
@@ -21,10 +22,18 @@ use Doctrine\ORM\Events;
  * role assignment, SSO login) revokes them too (S14): a token created for a
  * reading purpose must not silently gain the new rights. The browser session
  * re-authenticates on its own (Symfony compares the roles on refresh).
+ *
+ * A new password or a changed second factor (S41, on every path: profile, reset, admin, import)
+ * ends the OAuth grants of the person: a stolen refresh token would otherwise outlive the
+ * reaction to a compromise. Hand-made tokens stay (their lifetime is capped at 365 days).
+ * A password re-hash on login counts as a change too; the app reconnects once.
  */
 #[AsDoctrineListener(event: Events::onFlush)]
 final class RevokeApiTokensOnDeactivationListener
 {
+    /** MfaToken columns that make it another factor (not counters, stamps or the use of a backup code). */
+    private const array MFA_FACTOR_FIELDS = ['secret', 'credentialId', 'publicKey', 'tokenType', 'phoneNumber', 'backupCodes'];
+
     public function onFlush(OnFlushEventArgs $args): void
     {
         $em = $args->getObjectManager();
@@ -50,7 +59,42 @@ final class RevokeApiTokensOnDeactivationListener
             }
         }
 
+        /** @var array<int, User> $credentialChanged */
+        $credentialChanged = [];
+        foreach ($uow->getScheduledEntityUpdates() as $entity) {
+            if ($entity instanceof User && $entity->getId() !== null && array_key_exists('password', $uow->getEntityChangeSet($entity))) {
+                $credentialChanged[$entity->getId()] = $entity;
+            }
+        }
+        foreach ([...$uow->getScheduledEntityInsertions(), ...$uow->getScheduledEntityDeletions()] as $entity) {
+            // an unconfirmed draft (the GET set-up page makes and discards them) is no factor yet
+            $owner = $entity instanceof MfaToken && $entity->isActive() ? $entity->getUser() : null;
+            if ($owner !== null && $owner->getId() !== null) {
+                $credentialChanged[$owner->getId()] = $owner;
+            }
+        }
+        foreach ($uow->getScheduledEntityUpdates() as $entity) {
+            // counters, last-used stamps and backup-code use change on every login; the factor itself does not
+            if (!$entity instanceof MfaToken || $entity->getUser()?->getId() === null) {
+                continue;
+            }
+            $changed = array_keys($uow->getEntityChangeSet($entity));
+            if (in_array('isActive', $changed, true) || ($entity->isActive() && array_intersect($changed, self::MFA_FACTOR_FIELDS) !== [])) {
+                $credentialChanged[$entity->getUser()->getId()] = $entity->getUser();
+            }
+        }
+
         $tokenMeta = null;
+        foreach ($credentialChanged as $id => $user) {
+            foreach ($em->getRepository(ApiToken::class)->findBy(['user' => $user, 'revoked' => false]) as $token) {
+                if ($token->getOauthClient() === null || isset($affected[$id])) {
+                    continue;
+                }
+                $token->setRevoked(true);
+                $tokenMeta ??= $em->getClassMetadata(ApiToken::class);
+                $uow->recomputeSingleEntityChangeSet($tokenMeta, $token);
+            }
+        }
         foreach ($affected as $user) {
             $tokens = $em->getRepository(ApiToken::class)->findBy(['user' => $user, 'revoked' => false]);
             foreach ($tokens as $token) {
