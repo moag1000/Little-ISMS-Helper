@@ -302,10 +302,12 @@ final class DocumentGeneratorTest extends TestCase
     }
 
     #[Test]
-    public function testUpdatesSoaApplicableTrue(): void
+    public function testGenerationKeepsTheSoaDecisionAndOnlyAttachesEvidence(): void
     {
         $tenant = $this->makeTenant();
+        // Excluded in the SoA with a reason: a generated policy must not flip it back in scope.
         $control = $this->makeControl(601, '5.15', impl: 'not_started', applicable: false);
+        $control->setJustification('Kein eigener Zutrittsbereich, Rechenzentrum beim Dienstleister.');
         $templates = [
             $this->makeTemplate(1, 'iso27001', 'access_control', ['A.5.15']),
         ];
@@ -313,8 +315,9 @@ final class DocumentGeneratorTest extends TestCase
 
         $generator->generate($this->makeRun($tenant));
 
-        self::assertTrue($control->isApplicable(), 'policy presence implies in-scope');
-        self::assertSame('in_progress', $control->getImplementationStatus(), 'wizard bumps to in_progress');
+        self::assertFalse($control->isApplicable(), 'applicability is the SoA decision, not the generator\'s');
+        self::assertSame('Kein eigener Zutrittsbereich, Rechenzentrum beim Dienstleister.', $control->getJustification());
+        self::assertCount(1, $control->getEvidenceDocuments(), 'the policy is attached as evidence');
     }
 
     #[Test]
