@@ -213,6 +213,8 @@ class ReportBuilderController extends AbstractController
         }
 
         $clone = $report->cloneAsNew($user);
+        // Using a shared template means cloning it: this is what orders the template list (a POST, not a page view).
+        $report->incrementUsageCount();
         $this->entityManager->persist($clone);
         $this->entityManager->flush();
 
@@ -302,7 +304,7 @@ class ReportBuilderController extends AbstractController
     }
 
     /**
-     * Preview report. @get-write-ok: usage counter of the report, no state a person decides on
+     * Preview report. Read only (R1: the usage counter that orders the shared templates counts clones, see clone()).
      */
     #[Route('/{id}/preview', name: 'report_builder_preview', methods: ['GET'], requirements: ['id' => '\d+'])]
     public function preview(CustomReport $report): Response
@@ -314,8 +316,6 @@ class ReportBuilderController extends AbstractController
         $renderError = null;
         try {
             $reportData = $this->reportBuilderService->generateReportData($report);
-            $report->incrementUsageCount();
-            $this->entityManager->flush();
         } catch (\Throwable $e) {
             $this->logger->error('Report preview failed', ['report_id' => $report->getId(), 'exception' => $e]);
             $renderError = true;
@@ -330,7 +330,7 @@ class ReportBuilderController extends AbstractController
     }
 
     /**
-     * Export report as PDF. @get-write-ok: usage counter of the report, no state a person decides on
+     * Export report as PDF. Read only (R1).
      */
     #[Route('/{id}/export/pdf', name: 'report_builder_export_pdf', methods: ['GET'], requirements: ['id' => '\d+'])]
     public function exportPdf(CustomReport $report): Response
@@ -340,8 +340,6 @@ class ReportBuilderController extends AbstractController
         $this->assertCanRead($report, $user);
 
         $reportData = $this->reportBuilderService->generateReportData($report);
-        $report->incrementUsageCount();
-        $this->entityManager->flush();
 
         $filename = sprintf('%s_%s.pdf',
             preg_replace('/[^a-zA-Z0-9_-]/', '_', $report->getName()),

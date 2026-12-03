@@ -8,7 +8,8 @@ use App\Entity\Incident;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Entity\WorkflowInstance;
-use App\Repository\UserRepository;
+use App\Service\Responsibility\Responsibility;
+use App\Service\Responsibility\ResponsibilityResolver;
 use App\Service\AuditLogger;
 use App\Service\EmailNotificationService;
 use App\Service\IncidentEscalationWorkflowService;
@@ -31,7 +32,10 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
 {
     private MockObject $workflowService;
     private MockObject $emailService;
-    private MockObject $userRepository;
+    private MockObject $responsibility;
+
+    /** @var array<string, list<User>> role => accounts holding it in the incident's organisation */
+    private array $roleUsers = [];
     private MockObject $auditLogger;
     private MockObject $logger;
     private MockObject $urlGenerator;
@@ -41,7 +45,24 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
     {
         $this->workflowService = $this->createMock(WorkflowService::class);
         $this->emailService = $this->createMock(EmailNotificationService::class);
-        $this->userRepository = $this->createMock(UserRepository::class);
+        $this->responsibility = $this->createMock(ResponsibilityResolver::class);
+        // The resolver's chain, as far as the service uses it: holders of the first role that has any
+        // (then the wider circle); informed roles are added to the recipients; no admin fallback in the fake.
+        $holding = fn (string ...$roles): array => array_values(array_merge([], ...array_map(fn (string $r): array => $this->roleUsers[$r] ?? [], $roles)));
+        $resolve = static function (Responsibility $r) use ($holding): array {
+            foreach ([$r->roles, $r->fallbackRoles] as $roles) {
+                if ($holding(...$roles) !== []) {
+                    return $holding(...$roles);
+                }
+            }
+
+            return [];
+        };
+        $this->responsibility->method('usersHolding')->willReturnCallback(fn (Tenant $t, string ...$roles): array => $holding(...$roles));
+        $this->responsibility->method('resolve')->willReturnCallback(fn (Responsibility $r, Tenant $t): array => $resolve($r));
+        $this->responsibility->method('recipients')->willReturnCallback(
+            static fn (Responsibility $r, Tenant $t): array => array_values(array_unique([...$resolve($r), ...$holding(...$r->informedRoles)], SORT_REGULAR)),
+        );
         $this->auditLogger = $this->createMock(AuditLogger::class);
         $this->logger = $this->createMock(LoggerInterface::class);
         $this->urlGenerator = $this->createMock(UrlGeneratorInterface::class);
@@ -61,7 +82,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $this->service = new IncidentEscalationWorkflowService(
             $this->workflowService,
             $this->emailService,
-            $this->userRepository,
+            $this->responsibility,
             $this->auditLogger,
             $this->logger,
             $this->urlGenerator,
@@ -76,8 +97,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incidentManager = $this->createUser(10, 'manager@example.com', 'Incident', 'Manager');
 
         // Mock user repository to return incident manager
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturn([$incidentManager]);
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager]];
 
         // Low severity should NOT start a workflow (only notification)
         $this->workflowService->expects($this->never())
@@ -117,8 +137,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incidentManager = $this->createUser(10, 'manager@example.com', 'Incident', 'Manager');
         $workflowInstance = $this->createWorkflowInstance('in_progress');
 
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturn([$incidentManager]);
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager]];
 
         // Medium severity should start workflow
         $this->workflowService->expects($this->once())
@@ -148,14 +167,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $workflowInstance = $this->createWorkflowInstance('in_progress');
 
         // Mock user repository for both roles
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturnCallback(function ($role) use ($incidentManager, $ciso) {
-                return match ($role) {
-                    'ROLE_ISB' => [$incidentManager],
-                    'ROLE_CISO' => [$ciso],
-                    default => []
-                };
-            });
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager], 'ROLE_CISO' => [$ciso]];
 
         $this->workflowService->expects($this->once())
             ->method('startWorkflow')
@@ -187,15 +199,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $workflowInstance = $this->createWorkflowInstance('in_progress');
 
         // Mock user repository for multiple roles
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturnCallback(function ($role) use ($incidentManager, $ciso, $manager1, $manager2) {
-                return match ($role) {
-                    'ROLE_ISB' => [$incidentManager],
-                    'ROLE_CISO' => [$ciso],
-                    'ROLE_MANAGER' => [$manager1, $manager2],
-                    default => []
-                };
-            });
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager], 'ROLE_CISO' => [$ciso], 'ROLE_MANAGER' => [$manager1, $manager2]];
 
         $this->workflowService->expects($this->once())
             ->method('startWorkflow')
@@ -223,16 +227,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $ceo = $this->createUser(50, 'ceo@example.com', 'Chief', 'Executive Officer');
         $workflowInstance = $this->createWorkflowInstance('in_progress');
 
-        // Mock user repository for data breach roles
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturnCallback(function ($role) use ($dpo, $ciso, $ceo) {
-                return match ($role) {
-                    'ROLE_DPO' => [$dpo],
-                    'ROLE_CISO' => [$ciso],
-                    'ROLE_TOP_MGMT' => [$ceo],
-                    default => []
-                };
-            });
+        $this->roleUsers = ['ROLE_DPO' => [$dpo], 'ROLE_CISO' => [$ciso], 'ROLE_TOP_MGMT' => [$ceo]];
 
         $this->workflowService->expects($this->once())
             ->method('startWorkflow')
@@ -268,10 +263,45 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
 
         // Every role lookup must be scoped to the incident's own tenant —
         // an unscoped lookup would mail incident details to other organisations.
-        $this->userRepository->expects($this->atLeastOnce())
-            ->method('findByRoleInTenant')
-            ->with($this->isString(), $this->identicalTo($incidentTenant))
+        $this->responsibility->expects($this->atLeastOnce())
+            ->method('usersHolding')
+            ->with($this->identicalTo($incidentTenant), $this->isString())
             ->willReturn([]);
+
+        $this->service->autoEscalate($incident);
+    }
+
+    #[Test]
+    public function testDataBreachWithoutDpoStillReachesCisoAndTopManagement(): void
+    {
+        $incident = $this->createIncident(11, 'INC-011', 'critical', true);
+        $ciso = $this->createUser(20, 'ciso@example.com', 'Chief', 'CISO');
+        $ceo = $this->createUser(50, 'ceo@example.com', 'Chief', 'Executive Officer');
+        $this->roleUsers = ['ROLE_CISO' => [$ciso], 'ROLE_TOP_MGMT' => [$ceo]];
+        $this->workflowService->method('startWorkflow')->willReturn($this->createWorkflowInstance('in_progress'));
+
+        $notified = [];
+        $this->emailService->method('sendDataBreachNotification')
+            ->willReturnCallback(static function (User $u) use (&$notified): void {
+                $notified[] = $u;
+            });
+
+        $result = $this->service->autoEscalate($incident);
+
+        $this->assertSame([$ciso, $ceo], $notified);
+        $this->assertSame([$ciso, $ceo], $result['notified_users']);
+    }
+
+    #[Test]
+    public function testEveryHolderOfTheRoleIsTold(): void
+    {
+        $incident = $this->createIncident(12, 'INC-012', 'critical', true);
+        $dpo1 = $this->createUser(41, 'dpo1@example.com', 'Dora', 'One');
+        $dpo2 = $this->createUser(42, 'dpo2@example.com', 'Dora', 'Two');
+        $this->roleUsers = ['ROLE_DPO' => [$dpo1, $dpo2]];
+        $this->workflowService->method('startWorkflow')->willReturn($this->createWorkflowInstance('in_progress'));
+
+        $this->emailService->expects($this->exactly(2))->method('sendDataBreachNotification');
 
         $this->service->autoEscalate($incident);
     }
@@ -285,7 +315,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incident->method('getDetectedAt')->willReturn($now);
 
         $dpo = $this->createUser(40, 'dpo@example.com', 'Data', 'Protection Officer');
-        $this->userRepository->method('findByRoleInTenant')->willReturn([$dpo]);
+        $this->roleUsers = ['ROLE_DPO' => [$dpo]];
         $this->workflowService->method('startWorkflow')->willReturn($this->createWorkflowInstance('in_progress'));
 
         $result = $this->service->autoEscalate($incident);
@@ -316,7 +346,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incidentManager = $this->createUser(10, 'manager@example.com', 'Incident', 'Manager');
         $workflowInstance = $this->createWorkflowInstance('in_progress');
 
-        $this->userRepository->method('findByRoleInTenant')->willReturn([$incidentManager]);
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager]];
 
         // First call should create workflow
         $this->workflowService->expects($this->atLeastOnce())
@@ -339,8 +369,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incident = $this->createIncident(8, 'INC-008', 'critical', true);
 
         // No DPO exists in system - should handle gracefully
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturn([]); // No users found for any role
+        $this->roleUsers = []; // nobody holds any role
 
         $this->workflowService->method('startWorkflow')
             ->willReturn($this->createWorkflowInstance('in_progress'));
@@ -364,27 +393,18 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         // Same user has multiple roles (ROLE_ISB + ROLE_CISO + ROLE_MANAGER)
         $multiRoleUser = $this->createUser(60, 'multi@example.com', 'Multi', 'Role');
 
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturnCallback(function ($role) use ($multiRoleUser) {
-                // Return same user for all roles
-                return [$multiRoleUser];
-            });
+        $this->roleUsers = ['ROLE_ISB' => [$multiRoleUser], 'ROLE_CISO' => [$multiRoleUser], 'ROLE_MANAGER' => [$multiRoleUser]];
 
         $this->workflowService->method('startWorkflow')
             ->willReturn($this->createWorkflowInstance('in_progress'));
 
-        // Should send 3 separate notifications (once per role context)
-        // This is actually expected behavior - different role contexts
-        $this->emailService->expects($this->exactly(3))
+        // One account holding three roles gets one mail, not three
+        $this->emailService->expects($this->once())
             ->method('sendIncidentEscalationNotification');
 
         $result = $this->service->autoEscalate($incident);
 
-        // User appears 3 times in notified list (once per role)
-        $this->assertCount(3, $result['notified_users']);
-
-        // Note: In production, email service should deduplicate at sending level
-        // This test documents current behavior
+        $this->assertCount(1, $result['notified_users']);
     }
 
     #[Test]
@@ -393,15 +413,7 @@ class IncidentEscalationWorkflowServiceTest extends TestCase
         $incident = $this->createIncident(10, 'INC-010', 'low', false);
         $incidentManager = $this->createUser(10, 'manager@example.com', 'Incident', 'Manager');
 
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturnCallback(function ($role) use ($incidentManager) {
-                return match ($role) {
-                    'ROLE_ISB' => [$incidentManager],
-                    'ROLE_CISO' => [$incidentManager], // Reuse same user for simplicity
-                    'ROLE_MANAGER' => [$incidentManager],
-                    default => []
-                };
-            });
+        $this->roleUsers = ['ROLE_ISB' => [$incidentManager], 'ROLE_CISO' => [$incidentManager], 'ROLE_MANAGER' => [$incidentManager]];
 
         // First escalation - low severity (no workflow)
         $result1 = $this->service->autoEscalate($incident);

@@ -259,6 +259,7 @@ final class AutoReactionDpiaSuggestListener implements ResetInterface
         }
         try {
             $tenant = $activity->getTenant();
+            // @role-lookup-ok: one-off mail to every DPO; none appointed = DpoUnassignedSource shows the gap
             $recipients = $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant);
             if (empty($recipients)) {
                 return;

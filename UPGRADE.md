@@ -189,6 +189,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Maßnahmen-Spalte (bisher auf 100 Zeichen gekürzt). Compliance-Assistent DSGVO: neuer Datencheck „Register vollständig
   (Art. 30)“ (Rechtsgrundlage, Löschfrist, Maßnahmen der veröffentlichten Tätigkeiten).
 
+
+- **Meldungen über Zuständigkeit (S36):** Die 72-h-Mail zu einer Datenpanne geht an *alle* Konten mit der Rolle DSB sowie
+  CISO und Leitung (bisher nur das jeweils erste Konto); ohne DSB bekommen CISO und Leitung sie trotzdem, und in „Mein Tag“
+  der Admins steht die Pflicht „Kein DSB bestellt“ (nur mit Modul Datenschutz; sie endet, sobald die Rolle vergeben ist). Mails
+  zu neuen oder geänderten Vorfällen gehen an die Verantwortlichen des Vorfalls statt an alle Admins. Pflichten für DSB und Leitung
+  (Datenpanne, DSFA, Betroffenenanfrage, VVT-Review, TIA, Einwilligung) fragen ohne Inhaber der Rolle keine Admins mehr an — Admins
+  erben `ROLE_DPO` nicht und bekämen einen 403. *Zu tun:* in Admin > Benutzer ein Konto mit der Rolle DSB und eines mit Leitung versehen.
 - **Freigabeketten nur auf Datensätzen der eigenen Organisation (S38):** Eine Freigabekette startet nur auf einem
   Datensatz, der existiert und der handelnden Organisation gehört; ihr Mandant ist der des Datensatzes. Bisher legte
   `/workflow/start/{Typ}/{ID}` für eine fremde oder unbekannte ID still eine Kette im eigenen Mandanten an. Jetzt
@@ -592,6 +599,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   `#[OnlyCalledFrom]` ersetzt `NoDirectSetStatusRule` und den Typteil von Gate 85; neu ist Gate 107 (dynamische
   Aufrufe, `new $klasse`, Reflection, `Closure::bind`, `unserialize`, Klassennamen als String —
   `// @dynamic-call-ok: <Grund>`).
+
+- **R1 (Routen-Sweep mit Rollenmatrix, keine Migration):** Der Aufruf der Mandanten-Kontext-Schnittstelle
+  (`/admin/tenants/api/tenants/{id}/isms-context`) schreibt den Firmennamen nicht mehr in den ISMS-Kontext; der Name wird beim
+  Speichern des Kontexts nachgezogen. Der Export eines Bibliotheks-Frameworks (CSV/YAML) steht im Audit-Log als „export“ statt
+  als „create“. Der Nutzungszähler der Berichtsvorlagen zählt Klone statt Seitenaufrufe (Vorschau und PDF schreiben nicht mehr). Eine Anfrage kann eine bestehende Zeile nicht mehr in eine Organisation außerhalb ihres Konzernbaums verschieben
+  (Super-Admin-Reparaturen ausgenommen).
 
 ### SSO (Azure, SAML, OIDC)
 
