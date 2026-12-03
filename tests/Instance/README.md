@@ -50,12 +50,37 @@ sonst bleiben Abfragen je Anforderung unsichtbar. Dieselbe Frage mehrfach pro Se
 |---|---|---|
 | `rest` | alle API-Operationen × 16 Rollen, Session **und** Token, anonym, Schwesterorganisation | 5xx; anonym 2xx; Token schreibt (muss 405); lesende Rolle (Auditor, Gruppenrollen, Leitung) schreibt; Rolle verliert ein Lese-Recht einer vererbten Rolle; Datensatz einer anderen Organisation les-/änderbar |
 | `mcp` | alle Konten: tools/list, jede Ressource, Suche, my_day …, `save_record`-Versuch | 5xx, JSON-RPC-Innenfehler, „The tool failed“ (Ausnahme im Tool), Datensatz der Schwesterorganisation sichtbar, lesende Rolle/Lese-Token schreibt |
-| `browser` | zehn Kernseiten, hell und dunkel, axe WCAG 2.2 AA (inkl. berechnetem Kontrast, gemessen bei abgeschlossenen Übergängen: die Sonde schaltet Transitions vor dem Messen ab, sonst meldet axe Farben „zwischen“ den Themes), Abfragen je Seite | 5xx oder Weiterleitung zum Login, axe-Verstoß, Abfragen über Budget |
+| `write` | je Ressource, die der Assistent anlegen darf: ein **gültiger** Schreibfall je Rolle über MCP `save_record` (Nutzlast aus der Feldbeschreibung des Servers, ergänzt aus den Validierungsmeldungen), Rücklesen, Änderung, Schwesterorganisation, dieselbe Nutzlast als REST-Sitzung des Managers | 5xx oder „API refused (5xx)“ bei gültiger Nutzlast; lesende Rolle legt an; eine Rolle verliert ein Schreibrecht der vererbten; Angelegtes liest nicht zurück; Schwesterorganisation liest, ändert oder findet es; REST und Assistent antworten verschieden; mehr „unbuildable“ Ressourcen als `budgets.json` erlaubt |
+| `runtime` | Laufzeitwege: jeder Befehl aus `Schedule::COMMAND_TASKS` als eigener Prozess; Mails über die echte Doctrine-Queue und `messenger:consume` in einen fangenden SMTP-Server (`bin/smtp-sink.php`, `var/instance/mail/`); Webhook-Ziele (Loopback, privat, Metadaten); Bulk-Import mit Spalten `tenant`/`status`; MFA-Anmeldung (Passwort allein, falscher Code, richtiger Code, derselbe Code noch einmal); Organisations-Restore mit fremder `tenant_id`, fremder Datensatz-Id und Privilegrolle (zuletzt, schreibt `tochter1` um) | Befehl endet ≠ 0 oder mit Exception; eine Organisation hat nach den Läufen andere Zahlen; Queue leert sich nicht; Mail trägt Fremdnamen oder Template-Code oder mehr Mails ohne `lang` als `budgets.json` (`runtime.mailsWithoutLangKnown`, W15 senkt); Webhook-Ziel nicht abgelehnt; Import schreibt in die fremde Organisation oder setzt `status`; MFA öffnet ohne zweiten Faktor oder nimmt einen Code zweimal; Restore verändert Fremdes oder vergibt eine Privilegrolle |
+| `browser` | die Seitenliste `browser/pages.json` (Kern-, Listen-, Detail-, Formular-, Admin-, Wizard-, Fehler-, englische und Anmeldeseiten; je Seite die Rollen), hell und dunkel, axe WCAG 2.2 AA (inkl. berechnetem Kontrast, gemessen bei abgeschlossenen Übergängen: die Sonde schaltet Transitions vor dem Messen ab, sonst meldet axe Farben „zwischen“ den Themes), Abfragen je Seite | 5xx oder Weiterleitung zum Login, axe-Verstoß, Abfragen über Budget |
 | `ux` | `ux_report.py`: ungenutzte CSS-Klassen, Übersetzungsschlüssel, Routen ohne Link | nie (nur Zahl und Änderung, De-Slop D5) |
 
 Die REST-Matrix (Operation × Rolle → Status) liegt im Ergebnis; `report.php` zeigt, welche Zellen sich gegenüber dem
 letzten Lauf geändert haben. Ein rotes Ergebnis erzeugt **ein** Sammel-Issue (Label `instance-nightly`) und hängt
 weitere rote Läufe daran.
+
+## Die Probe prüft sich selbst (W14)
+
+Jedes Ergebnis nennt unter `expect`, was ein **vollständiger** Lauf mindestens gemessen hat — aus den Eingaben des Laufs
+berechnet (Konten, Operationen, `pages.json`, `Schedule::COMMAND_TASKS`), nicht aus dem letzten Ergebnis. `report.php` stellt
+jede Zahl darunter, jede fehlende Zahl und jedes Ergebnis ohne `expect` rot (`Probe/CoverageCheck.php`, Mutationstafel
+`tests/Instance/CoverageCheckTest.php`). Ein Lauf, der bei „login failed“ endete (0 Zellen, 0 Seiten), ist damit rot, auch wenn er
+keinen Fehler zählte. Untergrenzen der Schreibprobe stehen in `budgets.json` (`write`, Ratsche: Untergrenzen nur hoch, `unbuildableMax` nur
+runter). Die Probe schweigt nicht über das, was sie nicht kann: Ressourcen ohne baubare Nutzlast stehen mit Grund im Ergebnis
+(`write.json` → `matrix.unbuildable`).
+
+## Seitenliste für die Barrierefreiheit (W15)
+
+`browser/pages.json` ist die eine Liste der Seiten. Neue Seite oder mehr Rollen = eine Zeile; die Erwartung der Probe
+(`pagesChecked`, `axeRuns`) folgt daraus. Heute: 32 Seiten, überwiegend Admin/Manager/Nutzer, Kernseiten mit den sechs
+axe-Rollen. W15 weitet `roles` auf alle 16 Rollen aus, ergänzt Reflow (320 px) und Tastaturdurchlauf; ein `{Klasse}` im Pfad wird
+durch den ersten Datensatz der Holding ersetzt.
+
+## Lokal ohne CI-Kosten
+
+`INSTANCE_RESOURCES=Risk php tests/Instance/bin/probe.php write` schreibt nur diese Ressourcen; `php tests/Instance/bin/probe.php runtime`
+braucht die laufende Instanz samt SMTP-Fänger (`up.sh` startet beide). Cloud-Thread: `INSTANCE_CHROMIUM=/opt/pw-browsers/chromium`
+für den Browser, `npm ci --ignore-scripts` einmalig.
 
 ## Messwerte für andere Pakete
 
@@ -85,3 +110,7 @@ weitere rote Läufe daran.
 | in einem MCP-Tool eine Ausnahme werfen | mcp („The tool failed“) |
 | Kontrast eines Tokens im Dunkelmodus senken | browser (axe color-contrast, dark) |
 | Abfrage in einer Schleife in „Mein Tag“ | browser (Budget) |
+| `CoverageCheck::failures()` leer zurückgeben, oder die Zeile in `report.php` entfernen | `tests/Instance/CoverageCheckTest` |
+| `MfaEnforcerSubscriber::onKernelRequest` sofort zurückkehren lassen | runtime (MFA: Dashboard öffnet mit dem Passwort allein) |
+| `RestoreTenantGuard::mayOverwrite` immer `true` (belegt am 2026-12-03: Fremdes verändert, Privilegrolle kommt durch) | runtime (Restore) |
+| ein Pflichtfeld im Entity-Callback einer Ressource auf `status` umlenken oder eine Ressource 5xx werfen lassen | write |

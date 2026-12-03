@@ -10,9 +10,15 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 export APP_ENV=instance APP_DEBUG=0
 export APP_SECRET="${APP_SECRET:-instance-secret-not-for-production}"
 export DEFAULT_URI="${DEFAULT_URI:-http://127.0.0.1:${PORT:-8000}}"
-export MAILER_DSN="${MAILER_DSN:-null://null}" MESSENGER_TRANSPORT_DSN="${MESSENGER_TRANSPORT_DSN:-sync://}"
+# Mails go to a catching SMTP server (smtp-sink.php, folder var/instance/mail) through the real Doctrine queue: the runtime
+# probe consumes it like a worker would and reads what arrived. Nothing leaves the machine.
+export MAILER_DSN="${MAILER_DSN:-smtp://127.0.0.1:${SINK_PORT:-2525}}" MESSENGER_TRANSPORT_DSN="${MESSENGER_TRANSPORT_DSN:-doctrine://default?queue_name=async&auto_setup=1}"
 
-mkdir -p var/instance/results
+mkdir -p var/instance/results var/instance/mail
+# The environment of the instance, for the runtime probe (console commands and kernel scenarios run with the same one).
+{
+    for name in DATABASE_URL APP_SECRET DEFAULT_URI MAILER_DSN MESSENGER_TRANSPORT_DSN; do printf '%s=%s\n' "$name" "${!name}"; done
+} > var/instance/instance.env
 php bin/console doctrine:schema:drop --force --full-database -q
 php bin/console doctrine:schema:create -q
 php bin/console doctrine:migrations:sync-metadata-storage -n -q
@@ -35,6 +41,8 @@ done
 ls -la config/setup_complete.lock var/setup_complete.lock 2>&1 | sed 's/^/lock: /' || true
 php tests/Instance/bin/diagnose.php 2>&1 | sed 's/^/diagnose: /' || true
 
+nohup php tests/Instance/bin/smtp-sink.php "${SINK_PORT:-2525}" > var/instance/sink.log 2>&1 &
+echo $! > var/instance/sink.pid
 PHP_CLI_SERVER_WORKERS="${WORKERS:-4}" nohup php -d variables_order=EGPCS -S "127.0.0.1:${PORT:-8000}" -t public docker/instance/router.php > var/instance/server.log 2>&1 &
 echo $! > var/instance/server.pid
 # The first request compiles nothing (cache was warmed by the seed) but may be slow; the login page needs no session.

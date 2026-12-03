@@ -13,6 +13,8 @@ final class Result
     private array $numbers = [];
     /** @var array<string, mixed> */
     private array $matrix = [];
+    /** @var array<string, int|float> number key → the least value a complete run reaches (W14) */
+    private array $expect = [];
 
     public function __construct(private readonly string $probe)
     {
@@ -26,6 +28,16 @@ final class Result
     public function number(string $key, int|float|string $value): void
     {
         $this->numbers[$key] = $value;
+    }
+
+    /**
+     * What a complete run must at least have measured, worked out from the inputs of the run (accounts, operations,
+     * pages) and not from the last result: {@see CoverageCheck} turns a number below it red. Without this a run that
+     * stopped early ("login failed", 0 cells) is only red by the failures it counted, and green when it counted none.
+     */
+    public function expect(string $key, int|float $least): void
+    {
+        $this->expect[$key] = $least;
     }
 
     /** @param array<string, mixed> $matrix */
@@ -50,6 +62,7 @@ final class Result
             'failures' => array_slice($this->failures, 0, 200),
             'failureCount' => count($this->failures),
             'numbers' => $this->numbers,
+            'expect' => $this->expect,
             'matrix' => $this->matrix,
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
         fwrite(STDERR, sprintf("%s: %d failures\n", $this->probe, count($this->failures)));

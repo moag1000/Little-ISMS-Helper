@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Instance;
+
+use App\Tests\Instance\Probe\CoverageCheck;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * W14, F-A1: the instance's green must mean "measured enough". These cases are the mutation table of
+ * {@see CoverageCheck} and of the nightly report (tests/Instance/bin/report.php): a run that stopped at "login failed"
+ * (0 cells, no failure counted) was green before; it must be red.
+ */
+final class CoverageCheckTest extends TestCase
+{
+    #[Test]
+    public function aResultThatStatesNoCoverageIsRed(): void
+    {
+        self::assertNotSame([], CoverageCheck::failures('rest', ['ok' => true, 'numbers' => ['cells' => 900]]));
+        self::assertNotSame([], CoverageCheck::failures('rest', ['ok' => true, 'numbers' => ['cells' => 900], 'expect' => []]));
+    }
+
+    #[Test]
+    public function aNumberBelowTheExpectationOrMissingIsRed(): void
+    {
+        $expect = ['cells' => 500, 'sessions' => 16];
+        self::assertSame([], CoverageCheck::failures('rest', ['numbers' => ['cells' => 500, 'sessions' => 16], 'expect' => $expect]));
+        self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 0, 'sessions' => 16], 'expect' => $expect]));
+        self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 900], 'expect' => $expect]));
+        self::assertCount(2, CoverageCheck::failures('rest', ['numbers' => [], 'expect' => $expect]));
+    }
+
+    #[Test]
+    public function theReportTurnsAnEmptyButFailureFreeRunRed(): void
+    {
+        $dir = sys_get_temp_dir() . '/w14-report-' . bin2hex(random_bytes(3));
+        mkdir($dir . '/results', 0775, true);
+        foreach (['rest', 'mcp', 'write', 'runtime', 'browser', 'ux'] as $probe) {
+            file_put_contents($dir . "/results/$probe.json", json_encode([
+                'probe' => $probe, 'ok' => true, 'failures' => [], 'failureCount' => 0,
+                'numbers' => ['cells' => 0, 'pagesChecked' => 0], 'expect' => ['cells' => 0, 'pagesChecked' => 0], 'matrix' => [],
+            ]));
+        }
+        $run = static fn (): array => (static function (string $dir): array {
+            exec(sprintf('INSTANCE_DIR=%s %s %s 2>&1', escapeshellarg($dir), escapeshellarg(PHP_BINARY), escapeshellarg(dirname(__DIR__, 2) . '/tests/Instance/bin/report.php')), $out, $code);
+
+            return [$code, implode("\n", $out)];
+        })($dir);
+
+        [$code] = $run();
+        self::assertSame(0, $code, 'everything measured at its expectation is green');
+
+        // The browser probe that visited nothing although 70 checks were expected: the old run was green here.
+        $browser = json_decode((string) file_get_contents($dir . '/results/browser.json'), true);
+        $browser['expect']['pagesChecked'] = 70;
+        file_put_contents($dir . '/results/browser.json', json_encode($browser));
+        [$code, $text] = $run();
+        self::assertSame(1, $code);
+        self::assertStringContainsString('COVERAGE browser: "pagesChecked" is 0', $text);
+    }
+}
