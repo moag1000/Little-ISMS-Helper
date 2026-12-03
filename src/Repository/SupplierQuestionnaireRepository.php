@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\SupplierQuestionnaire;
 use App\Entity\Tenant;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use App\Security\Token\PublicLinkToken;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -21,7 +22,7 @@ class SupplierQuestionnaireRepository extends ServiceEntityRepository
 
     public function findOneByToken(string $token): ?SupplierQuestionnaire
     {
-        return $this->findOneBy(['publicToken' => $token]);
+        return $this->findOneBy(['publicToken' => PublicLinkToken::hash($token)]);
     }
 
     /** @return SupplierQuestionnaire[] */

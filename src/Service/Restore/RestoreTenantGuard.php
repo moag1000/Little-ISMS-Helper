@@ -60,9 +60,31 @@ final class RestoreTenantGuard
      */
     private const array PROTECTED_FIELDS = [
         'User' => ['password', 'authProvider', 'azureObjectId', 'azureTenantId', 'azureMetadata', 'ssoExternalId'],
-        'Tenant' => ['isActive', 'status', 'isCorporateParent', 'azureTenantId', 'apiRateLimitPerMinute', 'ssoEnforced'],
+        'Tenant' => [
+            'isActive', 'status', 'isCorporateParent', 'azureTenantId', 'apiRateLimitPerMinute', 'ssoEnforced',
+            // Trust-Center link: a token from a file would publish the organisation under a link the file's author knows (T11).
+            'publicPostureToken', 'publicPostureEnabled', 'publicPostureTokenExpiresAt',
+        ],
         'TenantBranding' => ['headerHtml', 'footerHtml'],
     ];
+
+    /**
+     * Tenant.settings from the file of an organisation restore without the `ai` block: which
+     * endpoint receives personal data is the DPO's decision, not a backup's (S37b, N7).
+     *
+     * @param array<string, mixed>      $fromFile
+     * @param array<string, mixed>|null $live
+     * @return array<string, mixed>
+     */
+    public static function settingsKeepingLiveAi(array $fromFile, ?array $live): array
+    {
+        unset($fromFile['ai']);
+        if (isset($live['ai'])) {
+            $fromFile['ai'] = $live['ai'];
+        }
+
+        return $fromFile;
+    }
 
     /** Key under which the writer receives the path fields refused for a row. */
     public const string REJECTED_PATHS_KEY = '__rejected_path_fields__';

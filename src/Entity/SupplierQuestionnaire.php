@@ -9,6 +9,7 @@ use App\Attribute\OnlyCalledFrom;
 use App\Repository\SupplierQuestionnaireRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
+use App\Security\Token\PublicLinkToken;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -45,6 +46,7 @@ class SupplierQuestionnaire
     #[ORM\Column(length: 200)]
     private string $title = 'Security questionnaire';
 
+    /** SHA-256 of the link token (S37b, T18) — the token itself is never stored. */
     #[ORM\Column(name: 'public_token', length: 64, unique: true)]
     private string $publicToken;
 
@@ -147,15 +149,21 @@ class SupplierQuestionnaire
         return $this;
     }
 
-    public function getPublicToken(): string
+    /**
+     * Creates the link token and stores only its hash. The returned clear text is the
+     * only copy: show it to the sender now (S37b, T18).
+     */
+    public function issuePublicToken(): string
     {
-        return $this->publicToken;
+        $token = PublicLinkToken::issue();
+        $this->publicToken = PublicLinkToken::hash($token);
+
+        return $token;
     }
 
-    public function setPublicToken(string $publicToken): static
+    public function matchesPublicToken(#[\SensitiveParameter] string $token): bool
     {
-        $this->publicToken = $publicToken;
-        return $this;
+        return isset($this->publicToken) && PublicLinkToken::matches($this->publicToken, $token);
     }
 
     public function getStatus(): string

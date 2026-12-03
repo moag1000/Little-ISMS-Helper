@@ -33,9 +33,11 @@ final class SupplierQuestionnaireService
 
     /**
      * Create a questionnaire in DRAFT and immediately mark it SENT (a signed
-     * link is the delivery channel). Returns the persisted questionnaire.
+     * link is the delivery channel). The link token exists in clear text only in the
+     * returned `token`; the questionnaire keeps its hash (S37b, T18).
      *
      * @param list<array{id: string, text: string}> $questions
+     * @return array{questionnaire: SupplierQuestionnaire, token: string}
      */
     public function createAndSend(
         Tenant $tenant,
@@ -43,14 +45,14 @@ final class SupplierQuestionnaireService
         string $title,
         array $questions,
         ?User $sender = null,
-    ): SupplierQuestionnaire
+    ): array
     {
         $q = new SupplierQuestionnaire();
         $q->setTenant($tenant);
         $q->setSupplier($supplier);
         $q->setTitle($title !== '' ? $title : 'Security questionnaire');
         $q->setQuestions($questions);
-        $q->setPublicToken(bin2hex(random_bytes(32)));
+        $token = $q->issuePublicToken();
 
         // Persisted at the initial marking (`draft`), then moved by the
         // `send` transition — LifecycleService flushes.
@@ -66,7 +68,7 @@ final class SupplierQuestionnaireService
             description: sprintf('Questionnaire "%s" sent to supplier %s', $q->getTitle(), (string) $supplier->getName()),
         );
 
-        return $q;
+        return ['questionnaire' => $q, 'token' => $token];
     }
 
     /**

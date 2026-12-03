@@ -276,6 +276,10 @@ class NotificationChannelController extends AbstractController
             $config['delivery_mode'] = $deliveryMode;
         }
 
+        if ($channel->getType() === NotificationChannel::TYPE_WEBHOOK) {
+            // A slow receiver must not hold a worker for long: 1–5 s (S37b, N5).
+            $config['timeout'] = WebhookChannel::clampTimeout($config['timeout'] ?? null);
+        }
         $channel->setConfig($config);
 
         // Encrypt and store secret if provided

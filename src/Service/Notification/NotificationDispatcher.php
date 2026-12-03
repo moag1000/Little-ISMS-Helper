@@ -10,6 +10,7 @@ use App\Entity\Notification\NotificationRule;
 use App\Message\Notification\DispatchNotificationMessage;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 /**
@@ -24,6 +25,8 @@ class NotificationDispatcher
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly MessageBusInterface $messageBus,
+        private readonly PostResponseQueue $postResponse,
+        private readonly RequestStack $requestStack,
     ) {}
 
     /**
@@ -53,13 +56,18 @@ class NotificationDispatcher
                 $delivery = $this->createDigestDelivery($rule, $channel, $entityState);
             } else {
                 $delivery = $this->createDelivery($rule, $channel);
-                $this->messageBus->dispatch(
-                    new DispatchNotificationMessage(
-                        ruleId:      (int) $rule->getId(),
-                        channelId:   (int) $channel->getId(),
-                        entityState: $entityState,
-                    ),
+                $message = new DispatchNotificationMessage(
+                    ruleId:      (int) $rule->getId(),
+                    channelId:   (int) $channel->getId(),
+                    entityState: $entityState,
                 );
+                // A webhook is an HTTP call to somebody else's server: inside a web request it
+                // goes out after the answer (S37b, N5); CLI, scheduler and workers send at once.
+                if ($channel->getType() === NotificationChannel::TYPE_WEBHOOK && $this->requestStack->getMainRequest() !== null) {
+                    $this->postResponse->push($message);
+                } else {
+                    $this->messageBus->dispatch($message);
+                }
             }
 
             $deliveries[] = $delivery;

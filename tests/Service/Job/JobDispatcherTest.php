@@ -84,6 +84,40 @@ final class JobDispatcherTest extends TestCase
     }
 
     #[Test]
+    public function secretsTravelSealedUnderASealedName(): void
+    {
+        $encryption = new class () implements \App\Service\Sso\SecretEncryptionInterface {
+            public function encrypt(?string $plaintext): ?string
+            {
+                return 'enc:' . strrev((string) $plaintext);
+            }
+
+            public function decrypt(?string $envelope): ?string
+            {
+                return strrev(substr((string) $envelope, 4));
+            }
+        };
+        $response = new Response('ok');
+        $captured = null;
+        $this->inRequest->method('dispatch')->willReturnCallback(
+            function (string $c, array $args) use ($response, &$captured) {
+                $captured = $args;
+
+                return $response;
+            },
+        );
+
+        $dispatcher = new JobDispatcher($this->inRequest, $this->messenger, 'in_request', null, null, new \App\Service\Job\JobSecret($encryption));
+        $dispatcher->dispatch(StubJob::class, ['x' => 1], 'job-uuid', $response, null, ['adminPassword' => 'Geheim-123', 'empty' => '']);
+
+        self::assertSame(1, $captured['x']);
+        self::assertArrayNotHasKey('adminPassword', $captured);
+        self::assertStringNotContainsString('Geheim-123', json_encode($captured, JSON_THROW_ON_ERROR));
+        self::assertSame('enc:321-mieheG', $captured['adminPasswordSealed']);
+        self::assertSame('', $captured['emptySealed']);
+    }
+
+    #[Test]
     public function invalidStrategyThrows(): void
     {
         $this->expectException(\InvalidArgumentException::class);

@@ -743,6 +743,8 @@ workflow_instance.validation.entity_id_positive: 'Die Entitäts-ID muss eine pos
 'validators.supplier_criticality.code_unique': 'Diesen Code gibt es bereits.'
 'register.validation.title_required': 'Titel ist erforderlich.'
 'validators.notification.webhook_secret_required': 'Ein Webhook braucht ein HMAC-Geheimnis. Ohne Signatur kann der Empfänger gefälschte Meldungen nicht erkennen; unsignierte Webhooks werden nicht gesendet.'
+'validators.notification.webhook_url_required': 'Ein Webhook braucht eine http(s)-Adresse.'
+'validators.notification.webhook_url_internal': 'Die Adresse zeigt auf ein internes oder nicht auflösbares Ziel. Webhooks gehen nur an öffentliche Adressen.'
 'responsibility.self_assignment': 'Sich selbst als Verantwortliche oder Verantwortlicher eintragen darf nur ein Manager oder wer den Datensatz schon verantwortet: Die Zuständigkeit gibt Rechte auf den Datensatz. Bleibt das Feld leer, übernimmt die zuständige Rolle.'
 'write_rule.help.create_only': 'Beim Anlegen festgelegt; nachträglich korrigiert den Wert nur ein Manager.'
 'write_rule.help.manager_or_responsible': 'Klassifizierung: Ändern darf sie ein Manager oder wer den Datensatz verantwortet.'

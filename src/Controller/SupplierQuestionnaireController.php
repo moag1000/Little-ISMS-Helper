@@ -84,7 +84,7 @@ final class SupplierQuestionnaireController extends AbstractController
 
         $title = trim((string) $request->request->get('title')) ?: 'Security questionnaire';
         $user = $this->getUser();
-        $questionnaire = $this->service->createAndSend(
+        ['token' => $token] = $this->service->createAndSend(
             $tenant,
             $supplier,
             $title,
@@ -94,7 +94,7 @@ final class SupplierQuestionnaireController extends AbstractController
 
         $link = $this->publicUrls->generate(
             'public_supplier_questionnaire_show',
-            ['token' => $questionnaire->getPublicToken()],
+            ['token' => $token],
         );
         $this->addFlash('success', $link);
 

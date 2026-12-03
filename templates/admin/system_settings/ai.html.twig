@@ -83,6 +83,10 @@
                             <label class="form-check-label" for="ai_allow_personal">{{ 'suggestions.ai.external.allow_personal_data'|trans({}, 'suggestions') }}</label>
                         </div>
                         <div class="form-text">{{ 'suggestions.ai.external.allow_personal_data_help'|trans({}, 'suggestions') }}</div>
+                        <div class="form-text">{{ 'suggestions.ai.external.personal_text_local_only'|trans({}, 'suggestions') }}</div>
+                        {% if not may_approve_external %}
+                            <div class="form-text">{{ 'suggestions.ai.external.needs_dpo'|trans({}, 'suggestions') }}</div>
+                        {% endif %}
 
                         <h3 class="h6 mt-4">{{ 'suggestions.ai.use_cases.title'|trans({}, 'suggestions') }}</h3>
                         {% for _key in use_cases %}

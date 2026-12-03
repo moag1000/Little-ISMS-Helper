@@ -174,6 +174,37 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Links des Lieferantenfragebogens und des Trust Centers (S37b):** Die Datenbank speichert nur noch einen Prüfwert
+  (SHA-256) des Link-Tokens, nicht mehr das Token selbst; eine Kopie der Tabelle oder der Sicherung öffnet keinen Link
+  mehr. `Version20261203123000_PublicTokensHashed` stellt die Bestandsdaten um (läuft mit den übrigen Migrationen):
+  **bereits verschickte Fragebogen-Links und der veröffentlichte Trust-Center-Link funktionieren weiter**, weil die
+  Seite das Token aus der Adresse hasht und denselben Datensatz findet. Neu: Der Trust-Center-Link hat ein Ablaufdatum
+  (die Migration setzt 365 Tage ab Update; Admin > Trust Center „Link um 365 Tage verlängern“, ein abgelaufener Link
+  wird neu erzeugt). Den Link zeigt die Seite nur noch einmal, direkt nach „Aktivieren“ oder „Neu generieren“; wer ihn
+  danach braucht, erzeugt einen neuen (der alte stirbt sofort). „Aktivieren“ erzeugt jetzt immer einen neuen Link. Der
+  Link eines neuen Fragebogens erscheint wie bisher einmal in der Meldung nach dem Anlegen. **Sicherungen von vor
+  diesem Update** enthalten noch die Klartext-Token: nach einer Wiederherstellung solcher Dateien antworten offene
+  Fragebogen-Links und der Trust-Center-Link mit 404; Fragebogen erneut versenden, Trust-Center-Link neu erzeugen.
+  Eine Wiederherstellung einer einzelnen Organisation übernimmt den Trust-Center-Link und die Freigabe nie aus der Datei.
+- **KI und personenbezogene Daten (S37b):** Freitext aus Betroffenenanfragen und Datenpannen (Antwortentwurf,
+  Meldungsentwurf) geht nie an einen externen Endpunkt, auch nicht ersetzt; er läuft nur über das lokale Modell. Ohne
+  lokales Modell bieten diese beiden Vorschlagsarten keinen Entwurf an. Die Ersetzung vor externen Aufrufen erkennt
+  zusätzlich IPv6, MAC-Adressen, Anschriften, Geburtsdaten, Personalnummern, Anreden mit Namen und Vornamen der
+  Konten und Personen. Den **externen Endpunkt** (Mistral o. Ä.) einrichten oder ändern und **„Personenbezogene Daten
+  senden“ einschalten** dürfen nur der Super-Admin oder wer die Rolle DSB selbst hat (Admin erbt sie nicht);
+  ein Admin darf weiter auf „lokal“ oder „aus“ stellen und alles enger fassen. Bereits gespeicherte Einstellungen
+  bleiben. Eine Wiederherstellung einer Organisation übernimmt den KI-Block der Einstellungen nicht aus der Datei.
+- **Webhooks (S37b):** Der Aufruf geht in einer Web-Anfrage erst nach der Antwort an den Browser hinaus, der Timeout ist
+  höchstens 5 Sekunden (vorher beliebig, Standard 10; höhere Werte in bestehenden Kanälen gelten als 5). Beim Speichern
+  eines Webhook-Kanals wird die Adresse geprüft (öffentliches Ziel, auflösbar); ein Kanal mit interner oder nicht
+  auflösbarer Adresse lässt sich nicht mehr speichern, bestehende Kanäle mit interner Adresse liefern wie schon seit
+  W3 nichts. Jede Lieferung trägt eine Ereignis-ID (`X-Event-Id` und `event_id` im signierten Inhalt), damit der
+  Empfänger Wiederholungen erkennt.
+- **Passwort bei „Sicherung wiederherstellen“ (S37b):** Das Passwort des neuen Admins steht nicht mehr im Klartext in den
+  Job-Argumenten (im Messenger-Modus in `messenger_messages`), sondern verschlüsselt mit dem Instanzschlüssel
+  (`APP_SECRET`). Ein vor dem Update eingereihter Restore-Job mit Passwort ist nach dem Update nicht mehr lauffähig;
+  nichts zu tun, die Aktion einfach neu starten.
+
 - **Freigabeketten nur auf Datensätzen der eigenen Organisation (S38):** Eine Freigabekette startet nur auf einem
   Datensatz, der existiert und der handelnden Organisation gehört; ihr Mandant ist der des Datensatzes. Bisher legte
   `/workflow/start/{Typ}/{ID}` für eine fremde oder unbekannte ID still eine Kette im eigenen Mandanten an. Jetzt
