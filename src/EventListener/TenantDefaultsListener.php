@@ -10,6 +10,7 @@ use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Events;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * A new organisation gets its default rows (supplier criticality, incident SLA) with its creation — no
@@ -25,6 +26,9 @@ final class TenantDefaultsListener
     private array $created = [];
 
     public function __construct(
+        // lazy: the listener is built with the entity manager; its dependencies (tenant context, module
+        // configuration) must not be initialised before a test or request has replaced them
+        #[Autowire(lazy: true)]
         private readonly TenantDefaults $defaults,
     ) {
     }
