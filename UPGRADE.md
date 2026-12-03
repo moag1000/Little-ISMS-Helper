@@ -189,6 +189,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es
   stumm im Entwurf, die Brücke erwartete einen Klassennamen statt des gespeicherten Typs `Document`). Handelnde

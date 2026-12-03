@@ -327,6 +327,22 @@ html[data-theme="dark"] .fa-card--premium {
     box-shadow: 0 0 15px var(--danger-glow);
 }
 
+/* Danger text on a danger tint (alert banner, mega-menu): dark --danger-strong (#f87171) reaches only 3.9:1 there
+   (axe, instance probe). Lift it toward --fg. A count pill inside the button takes the button's own colour on
+   the button's own ground (the pill tint on the alert tint was 3.1:1 dark, 4.15:1 light). */
+.fa-cyber-btn--danger .fa-status-pill--danger {
+    background: transparent;
+    color: inherit;
+}
+html[data-theme="dark"] .fa-cyber-btn--danger:not(:hover) {
+    color: color-mix(in oklab, var(--danger-strong) 55%, var(--fg));
+}
+@media (prefers-color-scheme: dark) {
+    html[data-theme="system"] .fa-cyber-btn--danger:not(:hover) {
+        color: color-mix(in oklab, var(--danger-strong) 55%, var(--fg));
+    }
+}
+
 /* — Success — */
 .fa-cyber-btn--success {
     background: var(--success-strong);
@@ -2731,6 +2747,7 @@ small.text-muted,
 .form-text,
 .form-text.text-muted { color: var(--fg-3) !important; }
 .text-primary   { color: var(--primary-strong) !important; }
+.link-primary   { color: var(--primary-strong) !important; } /* Bootstrap's reads the display tone: 4.1:1 on white */
 .text-success   { color: var(--success-strong) !important; }
 .text-warning   { color: var(--warning-text) !important; }
 .text-danger    { color: var(--danger-strong)  !important; }

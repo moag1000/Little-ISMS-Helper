@@ -22,7 +22,7 @@
             {% if page.page > 1 %}
                 <a class="fa-pager__btn" href="{{ path(_route, _params|merge({page: page.page - 1})) }}" rel="prev" aria-label="{{ 'ui.pager.previous'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-left" aria-hidden="true"></i></a>
             {% else %}
-                <span class="fa-pager__btn" aria-disabled="true" aria-label="{{ 'ui.pager.previous'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-left" aria-hidden="true"></i></span>
+                <span class="fa-pager__btn" role="link" aria-disabled="true" aria-label="{{ 'ui.pager.previous'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-left" aria-hidden="true"></i></span>
             {% endif %}
             {% for p in page.window %}
                 {% if p is null %}
@@ -36,7 +36,7 @@
             {% if page.page < page.pages %}
                 <a class="fa-pager__btn" href="{{ path(_route, _params|merge({page: page.page + 1})) }}" rel="next" aria-label="{{ 'ui.pager.next'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-right" aria-hidden="true"></i></a>
             {% else %}
-                <span class="fa-pager__btn" aria-disabled="true" aria-label="{{ 'ui.pager.next'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-right" aria-hidden="true"></i></span>
+                <span class="fa-pager__btn" role="link" aria-disabled="true" aria-label="{{ 'ui.pager.next'|trans({}, 'ui') }}"><i class="fa-icon fa-icon--util-chevron-right" aria-hidden="true"></i></span>
             {% endif %}
         </nav>
         {% endif %}
