@@ -105,6 +105,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
   Alva meldet es zusätzlich auf Benutzerverwaltung und CISO-Dashboard („Keine Leitung benannt“), bis jemand
   die Rolle hat (#1208).
+- **Verantwortlichen für das VVT vervollständigen (W13):** Admin > Organisation > Datenschutz hat drei neue Felder
+  (E-Mail, Telefon des Verantwortlichen, gesetzlicher Vertreter). Zusammen mit Anschrift, DSB und EU-Vertreter (Art. 27)
+  bilden sie den Kopf von VVT-PDF und BfDI-Export (Art. 30 Abs. 1 lit. a). Bestehende Organisationen starten leer
+  (Migration `Version20261203120000_TenantControllerContact`, läuft automatisch); fehlende Angaben stehen als „—“ im Export.
 - **Risikokriterien billigen:** Die Risikoskala gilt je Organisation (Admin > Risikokriterien,
   Standard 20/12/6). Die automatische Risikoakzeptanz pausiert, bis die Leitung die Kriterien
   gebilligt hat.
@@ -174,6 +178,16 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **VVT-Exporte nach Art. 30 DSGVO vollständig (W13):** Haupt-PDF und BfDI-Export (XLSX, CSV, PDF) drucken den
+  Verantwortlichen mit Anschrift, Kontakt, gesetzlichem Vertreter, DSB und EU-Vertreter, die gemeinsam Verantwortlichen
+  (Art. 26), Drittländer samt Garantien, Löschfrist mit Rechtsgrundlage und Frist je Datenkategorie sowie die Maßnahmen
+  mit Control-Nummer und Name (die TOM-Zuordnung zeigte bisher nur „—“). *Neu:* Tätigkeiten als Auftragsverarbeiter
+  (Art. 30 Abs. 2) stehen in einem eigenen Verzeichnis (eigener Abschnitt im PDF, eigener Reiter in der Excel-Datei)
+  und nicht mehr im Verzeichnis nach Abs. 1. Der BfDI-Export enthält wie das Haupt-PDF nur veröffentlichte Tätigkeiten
+  (bisher auch Entwürfe und Archiviertes) und richtet sich nach der Sprache der anfordernden Person (bisher immer
+  Deutsch); das einfache CSV hat die Spalten Rolle, Gemeinsam Verantwortliche, Rechtsgrundlage und die volle
+  Maßnahmen-Spalte (bisher auf 100 Zeichen gekürzt). Compliance-Assistent DSGVO: neuer Datencheck „Register vollständig
+  (Art. 30)“ (Rechtsgrundlage, Löschfrist, Maßnahmen der veröffentlichten Tätigkeiten).
 - **Assistent (MCP) und REST, #1205/#1207:** *Neu* sind die Ressourcen Geschäftsprozess (BIA), Verarbeitungstätigkeit
   (VVT) und Dokument (nur lesend, Metadaten). Geschäftsprozesse und VVT sind ab Manager schreibbar, wie ihre Formulare
   (Status der VVT nur über den Lebenszyklus; Art.-9-/Art.-10-Angaben bekommt der Assistent nur mit der Rolle DSB).

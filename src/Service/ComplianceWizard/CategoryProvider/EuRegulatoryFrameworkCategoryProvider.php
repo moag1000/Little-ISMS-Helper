@@ -7,6 +7,7 @@ namespace App\Service\ComplianceWizard\CategoryProvider;
 use App\Entity\BusinessContinuityPlan;
 use App\Entity\ComplianceFramework;
 use App\Entity\Incident;
+use App\Entity\ProcessingActivity;
 use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Entity\ThreatLedPenetrationTest;
@@ -1080,6 +1081,11 @@ final class EuRegulatoryFrameworkCategoryProvider
                         'priority' => 'critical',
                         'description' => 'wizard.check.gdpr_processing_desc',
                     ],
+                    // Art. 30(1): what an authority reads in the register — legal basis, erasure period, measures
+                    'register_complete' => RecordCheck::fields('gdpr_art30_complete', ProcessingActivity::class, ['legalBasis', 'retentionPeriod', 'technicalOrganizationalMeasures'], '30', 'app_processing_activity_index', 'high', [
+                        'where' => ['status' => 'published'],
+                        'module' => 'privacy',
+                    ]),
                 ],
             ],
             'data_subject_rights' => [

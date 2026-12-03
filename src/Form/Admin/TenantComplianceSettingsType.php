@@ -122,6 +122,26 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
                 'translation_domain' => 'admin',
                 'constraints' => [new Assert\Length(max: 2)],
             ])
+            // GDPR Art. 30(1)(a) — contact of the controller and its legal representative (W13)
+            ->add('controllerEmail', EmailType::class, [
+                'label' => 'admin.tenant_settings.controller_email',
+                'required' => false,
+                'translation_domain' => 'admin',
+                'constraints' => [new Assert\Email(), new Assert\Length(max: 255)],
+            ])
+            ->add('controllerPhone', TextType::class, [
+                'label' => 'admin.tenant_settings.controller_phone',
+                'required' => false,
+                'translation_domain' => 'admin',
+                'constraints' => [new Assert\Length(max: 50)],
+            ])
+            ->add('legalRepresentative', TextType::class, [
+                'label' => 'admin.tenant_settings.legal_representative',
+                'help' => 'admin.tenant_settings.legal_representative_help',
+                'required' => false,
+                'translation_domain' => 'admin',
+                'constraints' => [new Assert\Length(max: 255)],
+            ])
             // GDPR Art. 27 — representative for non-EU controllers (M-5)
             ->add('representativeName', TextType::class, [
                 'label' => 'admin.tenant_settings.representative_name',
@@ -299,7 +319,7 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
     {
         return [
             'defaults'              => ['locale', 'timezone', 'reminderDigestHour', 'tlpDefault'],
-            'address'               => ['addressStreet', 'addressPostalCode', 'addressCity', 'addressCountry'],
+            'address'               => ['addressStreet', 'addressPostalCode', 'addressCity', 'addressCountry', 'controllerEmail', 'controllerPhone', 'legalRepresentative'],
             'privacy'               => ['dpoContactName', 'dpoContactEmail', 'dpoAppointmentDate', 'dpoIsExternal', 'dpoAuthorityNotifiedAt', 'dpoDeputyName', 'representativeName', 'representativeContact'],
             'risk_assessment'       => ['riskMethodology', 'wizardMaturityTarget'],
             'entity_classification' => ['doraEntityCategory'],

@@ -1,8 +1,8 @@
-{% trans_default_domain 'eu_authorities' %}<!DOCTYPE html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="{{ app.locale }}">
 <head>
     <meta charset="UTF-8">
-    <title>Verfahrensverzeichnis — Art. 30 DSGVO</title>
+    <title>{{ 'art30.title'|trans({}, 'privacy') }}</title>
     <style>
         @page {
             margin: 1.5cm;
@@ -84,81 +84,37 @@
 </head>
 <body>
 
-<h1>Verzeichnis von Verarbeitungstätigkeiten</h1>
-<p style="margin:0 0 12px; color:#555; font-size:9pt;">Art. 30 DSGVO — Muster des BfDI</p>
+<h1>{{ 'art30.title'|trans({}, 'privacy') }}</h1>
+<p style="margin:0 0 12px; color:#555; font-size:9pt;">{{ 'art30.subtitle'|trans({}, 'privacy') }}</p>
 
 <div class="meta">
     <table>
-        <tr><td>Verantwortlicher:</td><td>{{ tenant.name ?? '—' }}</td></tr>
-        <tr><td>Datenschutzbeauftragter:</td><td>{{ tenant.dpoContactName ?? '—' }}{{ tenant.dpoContactName and tenant.dpoExternal ? ' (extern)' : '' }} {{ tenant.dpoContactEmail ? '(' ~ tenant.dpoContactEmail ~ ')' : '' }}</td></tr>
-        <tr><td>Stellvertretung DSB:</td><td>{{ tenant.dpoDeputyName ?? '—' }}</td></tr>
-        <tr><td>DSB bestellt / Aufsichtsbehörde informiert:</td><td>{{ tenant.dpoAppointmentDate|fa_date }} / {{ tenant.dpoAuthorityNotifiedAt|fa_date }}</td></tr>
-        <tr><td>Vertreter in der EU (Art. 27 DSGVO):</td><td>{{ tenant.representativeName ?? '—' }}{{ tenant.representativeContact ? ' / ' ~ tenant.representativeContact : '' }}</td></tr>
-        <tr><td>Exportiert am:</td><td>{{ exportedAt|fa_datetime }}</td></tr>
-        <tr><td>Anzahl Verarbeitungstätigkeiten:</td><td>{{ activities|length }}</td></tr>
+        {% for key, value in header %}
+        <tr><td>{{ ('art30.header.' ~ key)|trans({}, 'privacy') }}:</td><td>{{ value ?? '—' }}</td></tr>
+        {% endfor %}
+        <tr><td>{{ 'art30.exported_at'|trans({}, 'privacy') }}:</td><td>{{ exportedAt|fa_datetime }}</td></tr>
+        <tr><td>{{ 'art30.count'|trans({}, 'privacy') }}:</td><td>{{ count }}</td></tr>
     </table>
 </div>
 
-{% if activities|length == 0 %}
-    <p style="color:#e03131; font-weight:bold;">Keine Verarbeitungstätigkeiten erfasst.</p>
+{% if rows|length == 0 %}
+    <p style="color:#e03131; font-weight:bold;">{{ 'art30.none'|trans({}, 'privacy') }}</p>
 {% else %}
 
 <table class="vvt">
     <thead>
         <tr>
-            <th scope="col" style="width:12%;">Verarbeitungstätigkeit</th>
-            <th scope="col" style="width:12%;">Verarbeitungszweck</th>
-            <th scope="col" style="width:10%;">Betroffene Personen</th>
-            <th scope="col" style="width:10%;">Kategorien pers. Daten</th>
-            <th scope="col" style="width:10%;">Empfänger</th>
-            <th scope="col" style="width:8%;">Drittland</th>
-            <th scope="col" style="width:10%;">Löschfristen</th>
-            <th scope="col" style="width:14%;">TOMs</th>
-            <th scope="col" style="width:8%;">Rechtsgrundlage</th>
+            {% for column in columns %}
+            <th scope="col">{{ column }}</th>
+            {% endfor %}
         </tr>
     </thead>
     <tbody>
-        {% for activity in activities %}
+        {% for row in rows %}
         <tr>
-            <td class="activity-name">{{ activity.name }}</td>
-            <td>{{ activity.purposes|join('; ') }}</td>
-            <td>{{ activity.dataSubjectCategories|join('; ') }}</td>
-            <td>{{ activity.personalDataCategories|join('; ') }}</td>
-            <td>
-                {% if activity.recipientCategories %}
-                    {{ activity.recipientCategories|join('; ') }}
-                {% endif %}
-                {% if activity.recipientDetails %}
-                    {{ activity.recipientDetails }}
-                {% endif %}
-                {% if not activity.recipientCategories and not activity.recipientDetails %}—{% endif %}
-            </td>
-            <td>
-                {% if activity.hasThirdCountryTransfer %}
-                    <span class="badge badge-yes">Ja</span>
-                    {% if activity.thirdCountries %}
-                        <br>{{ activity.thirdCountries|join(', ') }}
-                    {% endif %}
-                {% else %}
-                    <span class="badge badge-no">Nein</span>
-                {% endif %}
-            </td>
-            <td>
-                {{ activity.retentionPeriod ?? '—' }}
-                {% if activity.retentionPeriodDays %}
-                    ({{ activity.retentionPeriodDays }} Tage)
-                {% endif %}
-            </td>
-            <td>
-                {% if activity.technicalOrganizationalMeasures %}
-                    {{ activity.technicalOrganizationalMeasures }}
-                {% endif %}
-                {% if activity.implementedControls|length > 0 %}
-                    <br>Controls: {% for c in activity.implementedControls %}{{ c.identifier ?? c.id }}{% if not loop.last %}, {% endif %}{% endfor %}
-                {% endif %}
-                {% if not activity.technicalOrganizationalMeasures and activity.implementedControls|length == 0 %}—{% endif %}
-            </td>
-            <td>{{ activity.legalBasis ?? '—' }}</td>
+            {% for cell in row.cells %}
+            <td{% if loop.first %} class="activity-name"{% endif %}>{{ cell|nl2br }}</td>
+            {% endfor %}
         </tr>
         {% endfor %}
     </tbody>
@@ -166,10 +122,30 @@
 
 {% endif %}
 
+{% if processor_rows|length > 0 %}
+<h2>{{ 'art30.processor.title'|trans({}, 'privacy') }}</h2>
+<table class="vvt">
+    <thead>
+        <tr>
+            {% for column in processor_columns %}
+            <th scope="col">{{ column }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in processor_rows %}
+        <tr>
+            {% for cell in row %}
+            <td>{{ cell|nl2br }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
 <div class="footer">
-    Dieses Dokument wurde automatisch aus dem ISMS-Helfer generiert.
-    Verantwortlich für die Richtigkeit der Daten ist der Verantwortliche (Art. 5 Abs. 2 DSGVO).
-    Seite <span class="pageNumber"></span>
+    {{ 'art30.footer'|trans({}, 'privacy') }}
 </div>
 
 </body>

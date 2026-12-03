@@ -63,7 +63,7 @@ final class VvtExportController extends AbstractController
             throw $this->createNotFoundException('No tenant context available.');
         }
 
-        if ($this->processingActivityRepository->findByTenant($tenant) === []) {
+        if ($this->processingActivityRepository->findActiveByTenant($tenant) === []) {
             return $this->renderNoActivities();
         }
 
@@ -109,7 +109,7 @@ final class VvtExportController extends AbstractController
             throw $this->createNotFoundException('No tenant context available.');
         }
 
-        if ($this->processingActivityRepository->findByTenant($tenant) === []) {
+        if ($this->processingActivityRepository->findActiveByTenant($tenant) === []) {
             return $this->renderNoActivities();
         }
 
@@ -150,7 +150,7 @@ final class VvtExportController extends AbstractController
             throw $this->createNotFoundException('No tenant context available.');
         }
 
-        if ($this->processingActivityRepository->findByTenant($tenant) === []) {
+        if ($this->processingActivityRepository->findActiveByTenant($tenant) === []) {
             return $this->renderNoActivities();
         }
 

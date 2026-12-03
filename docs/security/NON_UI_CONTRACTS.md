@@ -200,6 +200,7 @@ Ein Nachweis bleibt. Was abgeschlossen ist, wird archiviert, nicht gelöscht (IS
 | Kein Aufruf, den die Gates nicht lesen können: dynamische Methodennamen, `new $klasse`, Reflection-Schreibzugriffe, `Closure::bind`, `unserialize` ohne `allowed_classes`, Klassennamen als String — geprüfte Ausnahmen mit Grund | Gate 107 `DynamicCallRule` (G1a) |
 | Controls hinter einer Anforderung nur aus der eigenen Organisation | Gate 86 |
 | Risikostufen aus der Skala der Organisation des Datensatzes | Gate 87, `tests/Risk/RiskScaleOfRecordOrganisationTest` |
+| Jeder Export des VVT (Haupt-PDF, BfDI-XLSX/-CSV/-PDF, einfaches CSV samt Job) druckt die Pflichtangaben nach Art. 30 Abs. 1 lit. a–g und Abs. 2 aus derselben Quelle (`Privacy\Art30Register`), nur veröffentlichte Tätigkeiten, in der Sprache der anfordernden Person; eine neue Export-Route oder -Methode ohne Eintrag im Test schlägt fehl | `tests/Service/Privacy/Art30CompletenessTest` (Pflichtangaben je Absatz, findet Routen und Exportmethoden selbst; Mutation „TOM-Spalte leer“) |
 | Exporte und Downloads werden protokolliert; jeder Datenschutz-Export (VVT, DSFA, Datenpanne, Betroffenenanfrage, Einwilligung, Behörden-VVT) trägt dieselbe Regel `PrivacyExportAccess::RULE` (DSB oder Manager) | `DownloadAuditSubscriber`, `tests/Security/PrivacyExportAccessTest` (findet die Routen selbst) |
 
 
