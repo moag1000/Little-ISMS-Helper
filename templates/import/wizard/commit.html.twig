@@ -122,7 +122,7 @@
         </div>
 
         {# ── Navigation ────────────────────────────────────────────────────── #}
-        <div class="d-flex gap-2 mt-4 flex-wrap" aria-label="{{ 'common.actions'|trans({}, 'messages') }}">
+        <div role="group" class="d-flex gap-2 mt-4 flex-wrap" aria-label="{{ 'common.actions'|trans({}, 'messages') }}">
             <a href="{{ path('app_bulk_import_diff', { _locale: app.request.locale, entityType: entityType, batchId: batch.id }) }}"
                class="fa-cyber-btn {{ isCompleted ? 'fa-cyber-btn--primary' : 'fa-cyber-btn--ghost' }}"
                aria-label="{{ 'import.commit.view_result'|trans({}, 'data_import') }}">

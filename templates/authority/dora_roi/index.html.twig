@@ -169,7 +169,7 @@
                                                    value="{{ csrf_token('dora_roi_mark_submitted_' ~ record.id) }}">
                                             <label for="confirmation-number-{{ record.id }}" class="form-label fw-semibold">
                                                 {{ 'eu_authorities.dora_roi.field.confirmation_number'|trans }}
-                                                <span class="text-danger" aria-label="{{ 'common.required'|trans({}, 'messages') }}">*</span>
+                                                <span role="img" class="text-danger" aria-label="{{ 'common.required'|trans({}, 'messages') }}">*</span>
                                             </label>
                                             <input type="text"
                                                    id="confirmation-number-{{ record.id }}"

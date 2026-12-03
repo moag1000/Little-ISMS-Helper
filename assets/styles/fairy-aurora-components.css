@@ -519,7 +519,8 @@ html[data-theme="dark"] .fa-cyber-btn--danger:not(:hover) {
 .fa-cyber-input.has-error .fa-cyber-input__frame:focus-within {
     box-shadow: 0 0 0 3px var(--danger-glow);
 }
-.fa-cyber-input.is-disabled { opacity: 0.6; }
+.fa-cyber-input.is-disabled .fa-cyber-input__frame { opacity: 0.6; }
+/* label and hint stay at full strength: dimming the whole group put the hint at 2.5:1 (WCAG 1.4.3, W15) */
 
 /* ── Symfony form-theme additions (fa_cyber_input.html.twig) ────────────── */
 /* Bootstrap's .form-control has 0,1,0 specificity and sets its own border,
@@ -4677,7 +4678,7 @@ textarea[readonly].wizard-busy-locked {
 .framework-cards-grid,
 .framework-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(450px, 100%), 1fr));
     gap: var(--spacing-lg);
     margin-bottom: var(--spacing-lg);
 }
@@ -4717,6 +4718,7 @@ html[data-theme="dark"] .framework-card {
     gap: var(--spacing-md);
 }
 
+.framework-header p { color: inherit; }
 .framework-icon { font-size: 3rem; }
 .framework-title { flex: 1; }
 .framework-title h3 {
@@ -4728,7 +4730,7 @@ html[data-theme="dark"] .framework-card {
 .framework-title p,
 .framework-subtitle {
     margin: var(--spacing-xs) 0 0 0;
-    opacity: 0.9;
+    color: inherit;
     font-size: 0.9rem;
 }
 
@@ -5229,7 +5231,7 @@ html[data-theme="dark"] .framework-card {
 }
 .fa-risk-mini-heatmap__cell--high {
     background: rgb(var(--warning-rgb), 0.35);
-    color: var(--warning-strong, var(--warning));
+    color: var(--fg);
 }
 .fa-risk-mini-heatmap__cell--critical {
     background: var(--danger-tint);
@@ -9752,9 +9754,7 @@ body[data-density="standard"] .fly-section[data-density="expert"]    { display: 
     .fa-form-layout__progress-bar { width: 100%; }
     .fa-form-layout__footer { flex-direction: column; align-items: stretch; gap: 10px; }
     .fa-form-layout__footer-actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-    .fa-audit-row { grid-template-columns: 14px minmax(0, 1fr) auto; row-gap: 4px; }
-    .fa-audit-row > :first-child { grid-column: 1 / -1; }
-    .fa-audit-row__hash { grid-column: 2 / -1; overflow-wrap: anywhere; }
+    /* .fa-audit-row at phone width: admin-panel.css (loaded after the base rule it must beat) */
 }
 
 

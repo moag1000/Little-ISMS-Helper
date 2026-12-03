@@ -263,7 +263,7 @@ html { scroll-padding-top: calc(var(--fa-header-h) + 8px); }
         padding: var(--spacing-md) max(16px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
         z-index: calc(var(--z-fixed) + 1);
         overscroll-behavior: contain;
-        transform: translateX(24px);
+        transform: translateY(12px); /* not sideways: a closed sheet 24 px right of the viewport made the page scroll at 320 px (W15) */
         visibility: hidden;
         transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out), visibility 0s linear 0.16s;
     }
@@ -351,4 +351,9 @@ html { scroll-padding-top: calc(var(--fa-header-h) + 8px); }
     .command-palette-hint { min-width: 44px; height: 44px; font-size: 0; cursor: pointer; }
     .command-palette-hint::before { content: "✕"; font-size: 16px; }
     .fly-item:hover { transform: none; }
+}
+
+/* Reflow at 320 px (WCAG 1.4.10, W15): a button with a long label wraps instead of widening the page */
+@media (max-width: 480px) {
+    .fa-cyber-btn { max-width: 100%; white-space: normal; text-align: start; }
 }

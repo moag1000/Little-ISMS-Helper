@@ -139,7 +139,7 @@
                         {%- endif -%}
                         {{- tab.label ?? '' -}}
                         {%- if hasErrors -%}
-                            <span class="fa-tabs__nav-badge"
+                            <span role="img" class="fa-tabs__nav-badge"
                                   data-{{ controller }}-target="errorBadge"
                                   data-tab-id="{{ tabId }}"
                                   aria-label="{{ 'ui.component.errors_count'|trans({'%count%': tab.errors}, 'ui') }}">{{ tab.errors }}</span>

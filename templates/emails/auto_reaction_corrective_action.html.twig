@@ -1,7 +1,7 @@
 {# Auto-CorrectiveAction notification.
    ISO 27001 Cl. 7.4 (Communication) + Cl. 10.1 on major/critical finding. #}
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app.locale|default('de') }}">
 <head>
     <meta charset="UTF-8">
     <title>{{ 'emails.auto_reaction.ca.subject'|trans({}, 'emails')|default('Corrective Action 30-day target') }}</title>

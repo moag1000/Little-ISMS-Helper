@@ -64,6 +64,15 @@ final class ConfiguredDeadlineSourceTest extends TestCase
     }
 
     #[Test]
+    public function aRecordWithEmptyTitleFieldsStillGetsAName(): void
+    {
+        // My Day links the title; an empty one is a link without a name (WCAG 2.4.4, W15).
+        $source = $this->source('certificate_expiry');
+        self::assertSame('Zertifikatsablauf', $source->titleOf(new ComplianceCertificate()));
+        self::assertSame('ISO 27001', $source->titleOf((new ComplianceCertificate())->setFrameworkCode('ISO 27001')));
+    }
+
+    #[Test]
     public function riskReviewEndsWithAClosedRisk(): void
     {
         $source = $this->source('risk_review');
