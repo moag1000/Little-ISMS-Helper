@@ -95,9 +95,11 @@ class ComplianceFrameworkRepository extends ServiceEntityRepository
         $tenant = $this->tenantContext->getCurrentTenant();
         $overview = [];
 
+        // One grouped query for all frameworks instead of four counts per framework.
+        $allStats = $tenant !== null ? $this->complianceRequirementRepository->getFrameworkStatisticsForTenantBulk($frameworks, $tenant) : [];
+
         foreach ($frameworks as $framework) {
-            // Get tenant-specific statistics
-            $stats = $this->complianceRequirementRepository->getFrameworkStatisticsForTenant($framework, $tenant);
+            $stats = $allStats[(int) $framework->getId()] ?? ['total' => 0, 'applicable' => 0, 'fulfilled' => 0, 'critical_gaps' => 0];
 
             // Calculate compliance percentage
             $compliancePercentage = $stats['applicable'] > 0

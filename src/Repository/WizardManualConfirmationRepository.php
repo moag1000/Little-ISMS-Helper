@@ -53,4 +53,27 @@ class WizardManualConfirmationRepository extends ServiceEntityRepository
 
         return $map;
     }
+
+    /**
+     * Confirmed manual checks of one organisation across all wizards in one query: wizard key => [check key => true].
+     *
+     * @return array<string, array<string, true>>
+     */
+    public function confirmedKeysByWizard(Tenant $tenant): array
+    {
+        $rows = $this->createQueryBuilder('c')
+            ->select('c.wizardKey', 'c.checkKey')
+            ->where('c.tenant = :tenant')
+            ->andWhere('c.confirmed = true')
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getScalarResult();
+
+        $map = [];
+        foreach ($rows as $row) {
+            $map[$row['wizardKey']][$row['checkKey']] = true;
+        }
+
+        return $map;
+    }
 }

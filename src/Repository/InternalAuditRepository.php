@@ -109,4 +109,23 @@ class InternalAuditRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Loads the structured findings of these audits in one query, so that counting them
+     * (AuditFindingBacklog, audit KPIs) does not lazy-load a collection per audit.
+     *
+     * @param list<\App\Entity\InternalAudit> $audits
+     */
+    public function preloadFindings(array $audits): void
+    {
+        if ($audits !== []) {
+            $this->createQueryBuilder('a')
+                ->select('PARTIAL a.{id}', 'f')
+                ->leftJoin('a.structuredFindings', 'f')
+                ->where('a IN (:audits)')
+                ->setParameter('audits', $audits)
+                ->getQuery()
+                ->getResult();
+        }
+    }
 }

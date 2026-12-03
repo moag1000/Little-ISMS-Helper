@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\ManagementDecision;
 use App\Entity\Tenant;
 use App\Enum\ManagementDecisionType;
@@ -22,9 +23,13 @@ use App\Repository\ManagementDecisionRepository;
  */
 final class ManagementDecisionCheck
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ManagementDecisionRepository $decisions,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -38,7 +43,7 @@ final class ManagementDecisionCheck
             static fn (mixed $value): ?ManagementDecisionType => is_string($value) ? ManagementDecisionType::tryFrom($value) : null,
             (array) ($check['decision_types'] ?? []),
         )));
-        $all = $tenant instanceof Tenant ? $this->decisions->findByTenant($tenant) : [];
+        $all = $tenant instanceof Tenant ? $this->memo->remember('memo:wizard:decisions.' . $tenant->getId(), fn (): array => $this->decisions->findByTenant($tenant)) : [];
 
         $total = 0;
         $effective = 0;

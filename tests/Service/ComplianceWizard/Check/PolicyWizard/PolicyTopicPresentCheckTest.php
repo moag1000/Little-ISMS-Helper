@@ -47,7 +47,7 @@ final class PolicyTopicPresentCheckTest extends TestCase
         $tenant = $this->createMock(Tenant::class);
         $check = new PolicyTopicPresentCheck($this->documentRepository, 'cryptography');
         $this->documentRepository->method('createQueryBuilder')->willReturn(
-            $this->stubScalarQueryBuilder(1),
+            $this->stubScalarQueryBuilder(1, 'cryptography'),
         );
 
         $result = $check->run($tenant);
@@ -64,7 +64,7 @@ final class PolicyTopicPresentCheckTest extends TestCase
         $tenant = $this->createMock(Tenant::class);
         $check = new PolicyTopicPresentCheck($this->documentRepository, 'logging');
         $this->documentRepository->method('createQueryBuilder')->willReturn(
-            $this->stubScalarQueryBuilder(0),
+            $this->stubScalarQueryBuilder(0, 'logging'),
         );
 
         $result = $check->run($tenant);
@@ -76,16 +76,17 @@ final class PolicyTopicPresentCheckTest extends TestCase
         self::assertSame('policy_wizard', $result->gap['translation_domain']);
     }
 
-    private function stubScalarQueryBuilder(int $count): QueryBuilder&MockObject
+    /** the check reads published topic policies of the organisation grouped by standard and topic */
+    private function stubScalarQueryBuilder(int $count, string $topic): QueryBuilder&MockObject
     {
         $query = $this->getMockBuilder(Query::class)
             ->disableOriginalConstructor()
-            ->onlyMethods(['getSingleScalarResult'])
+            ->onlyMethods(['getArrayResult'])
             ->getMock();
-        $query->method('getSingleScalarResult')->willReturn($count);
+        $query->method('getArrayResult')->willReturn($count > 0 ? [['standard' => 'iso27001', 'topic' => $topic, 'cnt' => $count]] : []);
 
         $qb = $this->createMock(QueryBuilder::class);
-        foreach (['select', 'innerJoin', 'where', 'andWhere', 'setParameter'] as $method) {
+        foreach (['select', 'innerJoin', 'where', 'andWhere', 'groupBy', 'setParameter'] as $method) {
             $qb->method($method)->willReturnSelf();
         }
         $qb->method('getQuery')->willReturn($query);

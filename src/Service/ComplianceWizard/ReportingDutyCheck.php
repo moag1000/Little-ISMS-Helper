@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\Tenant;
 use App\Enum\SlaDeadlineType;
 use App\Repository\DataBreachRepository;
@@ -23,11 +24,15 @@ use App\Service\Incident\ReportingPlanner;
  */
 final class ReportingDutyCheck
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ReportingPlanner $planner,
         private readonly IncidentRepository $incidents,
         private readonly DataBreachRepository $breaches,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -97,14 +102,28 @@ final class ReportingDutyCheck
         if (!$tenant instanceof Tenant || $types === []) {
             return;
         }
-        $records = in_array(SlaDeadlineType::GdprNotification72h, $types, true)
-            ? [...$this->incidents->findByTenant($tenant), ...$this->breaches->findByTenant($tenant)]
-            : $this->incidents->findByTenant($tenant);
-        foreach ($records as $record) {
-            foreach ($this->planner->dutiesFor($record) as $duty) {
-                if (in_array($duty->type, $types, true)) {
-                    yield $duty;
+        $withBreaches = in_array(SlaDeadlineType::GdprNotification72h, $types, true);
+        // The planner reads records per incident; every wizard that checks a reporting duty needs the same list.
+        /** @var list<ReportingDuty> $duties */
+        $duties = $this->memo->remember(
+            'memo:wizard:reporting_duties.' . $tenant->getId() . ($withBreaches ? '.b' : ''),
+            function () use ($tenant, $withBreaches): array {
+                $incidents = $this->incidents->findByTenant($tenant);
+                $this->incidents->preloadAffectedProcesses($incidents);
+                $records = $withBreaches ? [...$incidents, ...$this->breaches->findByTenant($tenant)] : $incidents;
+                $all = [];
+                foreach ($records as $record) {
+                    foreach ($this->planner->dutiesFor($record) as $duty) {
+                        $all[] = $duty;
+                    }
                 }
+
+                return $all;
+            },
+        );
+        foreach ($duties as $duty) {
+            if (in_array($duty->type, $types, true)) {
+                yield $duty;
             }
         }
     }

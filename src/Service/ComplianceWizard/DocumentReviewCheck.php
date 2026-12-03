@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\Document;
 use App\Entity\Tenant;
 use App\Repository\DocumentRepository;
@@ -17,11 +18,15 @@ use App\Repository\DocumentRepository;
  */
 final class DocumentReviewCheck
 {
+    private readonly RequestMemo $memo;
+
     private const array OK_STATUSES = ['approved', 'published'];
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -35,7 +40,7 @@ final class DocumentReviewCheck
 
         /** @var list<Document> $documents */
         $documents = $tenant !== null
-            ? $this->documentRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:documents.' . $tenant->getId(), fn (): array => $this->documentRepository->findByTenant($tenant))
             : $this->documentRepository->findBy(['isArchived' => false]);
 
         if ($categories !== []) {

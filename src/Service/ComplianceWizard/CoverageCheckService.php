@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace App\Service\ComplianceWizard;
 
 use App\Entity\AuditFinding;
+use App\Entity\Control;
 use App\Entity\Tenant;
 use App\Enum\RiskTreatmentPlanStatus;
 use App\Repository\AssetRepository;
 use App\Repository\BusinessContinuityPlanRepository;
 use App\Repository\BusinessProcessRepository;
-use App\Repository\ComplianceFrameworkRepository;
-use App\Repository\ComplianceRequirementFulfillmentRepository;
-use App\Repository\ComplianceRequirementRepository;
 use App\Repository\ConsentRepository;
 use App\Repository\ControlRepository;
 use App\Repository\DataSubjectRequestRepository;
@@ -23,6 +21,7 @@ use App\Repository\RiskRepository;
 use App\Repository\RiskTreatmentPlanRepository;
 use App\Repository\SupplierRepository;
 use App\Repository\TrainingRepository;
+use App\Service\Perf\RequestMemo;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckRegistry;
 
 /**
@@ -44,6 +43,8 @@ final class CoverageCheckService
 {
     use PrivacyCoverageChecksTrait;
 
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ControlRepository $controlRepository,
         private readonly RiskRepository $riskRepository,
@@ -58,74 +59,33 @@ final class CoverageCheckService
         private readonly ConsentRepository $consentRepository,
         private readonly DataSubjectRequestRepository $dataSubjectRequestRepository,
         private readonly ProcessingActivityRepository $processingActivityRepository,
-        private readonly ComplianceFrameworkRepository $frameworkRepository,
-        private readonly ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
         private readonly PolicyWizardCheckRegistry $policyWizardCheckRegistry,
-        private readonly ?ComplianceRequirementRepository $requirementRepository = null,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
-     * Catalogue coverage: how many ComplianceRequirements of the framework
-     * are fulfilled by the tenant (via ComplianceRequirementFulfillment).
+     * The organisation's controls with these ids (Annex A spelled either way), ordered like
+     * ControlRepository::findByControlIds(): from one read of all its controls, because a wizard page asks for
+     * dozens of different id lists.
      *
-     * @return array{total: int, covered: int, percent: float}
+     * @param array<int, string|int> $controlIds
+     * @return list<Control>
      */
-    public function getCatalogueCoverage(string $frameworkCode, ?Tenant $tenant): array
+    private function controlsByIds(Tenant $tenant, array $controlIds): array
     {
-        if ($this->requirementRepository === null) {
-            return ['total' => 0, 'covered' => 0, 'percent' => 0.0];
-        }
-        $framework = $this->frameworkRepository->findOneBy(['code' => $frameworkCode]);
-        if ($framework === null) {
-            return ['total' => 0, 'covered' => 0, 'percent' => 0.0];
-        }
-        // Denominator = the in-scope catalogue. For a BYO/tenant-uploaded
-        // framework (e.g. TISAX, where the assessor uploaded their own VDA-ISA
-        // workbook) the in-scope controls are the tenant's OWN uploaded rows —
-        // NOT the full library skeleton. Counting the skeleton (134) instead of
-        // the uploaded scope (~80) understates coverage and shows the client
-        // controls they never assessed. For shared-catalogue frameworks
-        // (ISO/NIS2/…) there is no per-tenant upload, so the catalogue is all
-        // requirements. In both cases exclude non-catalogue rows ('section'
-        // headers, 'legacy_unmapped' parked ad-hoc ids).
-        $notJunk = "(r.category IS NULL OR r.category NOT IN ('section', 'legacy_unmapped'))";
+        /** @var list<Control> $all */
+        $all = $this->memo->remember(
+            'memo:wizard:controls.all.' . $tenant->getId(),
+            fn (): array => $this->controlRepository->findBy(['tenant' => $tenant]),
+        );
+        $wanted = array_flip(ControlRepository::annexAIdVariants($controlIds));
+        $found = array_values(array_filter($all, static fn (Control $c): bool => isset($wanted[(string) $c->getControlId()])));
+        usort($found, static fn (Control $a, Control $b): int => [\strlen((string) $a->getControlId()), (string) $a->getControlId()]
+            <=> [\strlen((string) $b->getControlId()), (string) $b->getControlId()]);
 
-        $uploadedTotal = $tenant === null ? 0 : (int) $this->requirementRepository->createQueryBuilder('r')
-            ->select('COUNT(r.id)')
-            ->where('r.framework = :fw')
-            ->andWhere('r.uploadTenant = :tenant')
-            ->andWhere($notJunk)
-            ->setParameter('fw', $framework)
-            ->setParameter('tenant', $tenant)
-            ->getQuery()->getSingleScalarResult();
-
-        if ($uploadedTotal > 0) {
-            $total = $uploadedTotal;
-            $coveredQb = $this->fulfillmentRepository->createQueryBuilder('f')
-                ->select('COUNT(f.id)')->join('f.requirement', 'r')
-                ->where('r.framework = :fw')->andWhere('r.uploadTenant = :tenant')
-                ->andWhere('f.tenant = :tenant')->andWhere('f.status IN (:status)')->andWhere($notJunk)
-                ->setParameter('fw', $framework)->setParameter('tenant', $tenant)
-                ->setParameter('status', ['implemented', 'verified']);
-        } else {
-            $total = (int) $this->requirementRepository->createQueryBuilder('r')
-                ->select('COUNT(r.id)')->where('r.framework = :fw')->andWhere($notJunk)
-                ->setParameter('fw', $framework)->getQuery()->getSingleScalarResult();
-            if ($total === 0 || $tenant === null) {
-                return ['total' => $total, 'covered' => 0, 'percent' => 0.0];
-            }
-            $coveredQb = $this->fulfillmentRepository->createQueryBuilder('f')
-                ->select('COUNT(f.id)')->join('f.requirement', 'r')
-                ->where('r.framework = :fw')->andWhere('f.tenant = :tenant')
-                ->andWhere('f.status IN (:status)')->andWhere($notJunk)
-                ->setParameter('fw', $framework)->setParameter('tenant', $tenant)
-                ->setParameter('status', ['implemented', 'verified']);
-        }
-
-        $covered = min((int) $coveredQb->getQuery()->getSingleScalarResult(), $total);
-        $percent = round(($covered / $total) * 100, 1);
-        return ['total' => $total, 'covered' => $covered, 'percent' => $percent];
+        return $found;
     }
 
     /**
@@ -152,12 +112,16 @@ final class CoverageCheckService
 
         if (empty($controlIds)) {
             // Check all applicable controls
+            // The same question for every framework wizard of one page: ask the database once.
             $controls = $tenant
-                ? $this->controlRepository->findApplicableControls($tenant)
+                ? $this->memo->remember(
+                    'memo:wizard:controls.applicable.' . $tenant->getId(),
+                    fn (): array => $this->controlRepository->findApplicableControls($tenant),
+                )
                 : [];
         } else {
             $controls = $tenant
-                ? $this->controlRepository->findByControlIds($tenant, $controlIds)
+                ? $this->controlsByIds($tenant, $controlIds)
                 : [];
         }
 
@@ -232,7 +196,7 @@ final class CoverageCheckService
     public function checkRiskCoverage(array $check, ?Tenant $tenant): array
     {
         $risks = $tenant
-            ? $this->riskRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:risk.' . $tenant->getId(), fn (): array => $this->riskRepository->findByTenant($tenant))
             : $this->riskRepository->findAll();
 
         $totalRisks = count($risks);
@@ -299,7 +263,7 @@ final class CoverageCheckService
     public function checkAssetCoverage(array $check, ?Tenant $tenant): array
     {
         $assets = $tenant
-            ? $this->assetRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:asset.' . $tenant->getId(), fn (): array => $this->assetRepository->findByTenant($tenant))
             : $this->assetRepository->findAll();
 
         $totalAssets = count($assets);
@@ -358,7 +322,7 @@ final class CoverageCheckService
     public function checkIncidentProcess(array $check, ?Tenant $tenant): array
     {
         $incidents = $tenant
-            ? $this->incidentRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:incident.' . $tenant->getId(), fn (): array => $this->incidentRepository->findByTenant($tenant))
             : $this->incidentRepository->findAll();
 
         $totalIncidents = count($incidents);
@@ -435,7 +399,7 @@ final class CoverageCheckService
     public function checkBcmCoverage(array $check, ?Tenant $tenant): array
     {
         $processes = $tenant
-            ? $this->businessProcessRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:businessProcess.' . $tenant->getId(), fn (): array => $this->businessProcessRepository->findByTenant($tenant))
             : $this->businessProcessRepository->findAll();
 
         $totalProcesses = count($processes);
@@ -445,7 +409,7 @@ final class CoverageCheckService
         $criticalWithoutPlan = [];
 
         // Get all BC plans to check which processes have plans
-        $allBcPlans = $this->bcPlanRepository->findAll();
+        $allBcPlans = $this->memo->remember('memo:wizard:bc_plans.all', fn (): array => $this->bcPlanRepository->findAll());
         $processPlansMap = [];
         foreach ($allBcPlans as $plan) {
             $bp = $plan->getBusinessProcess();
@@ -528,7 +492,7 @@ final class CoverageCheckService
     public function checkTrainingCoverage(array $check, ?Tenant $tenant): array
     {
         $trainings = $tenant
-            ? $this->trainingRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:training.' . $tenant->getId(), fn (): array => $this->trainingRepository->findByTenant($tenant))
             : $this->trainingRepository->findAll();
 
         $totalTrainings = count($trainings);
@@ -582,7 +546,12 @@ final class CoverageCheckService
     public function checkAuditStatus(array $check, ?Tenant $tenant): array
     {
         $audits = $tenant
-            ? $this->auditRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:audit.' . $tenant->getId(), function () use ($tenant): array {
+                $audits = $this->auditRepository->findByTenant($tenant);
+                $this->auditRepository->preloadFindings($audits);
+
+                return $audits;
+            })
             : $this->auditRepository->findAll();
 
         $totalAudits = count($audits);
@@ -653,7 +622,7 @@ final class CoverageCheckService
     public function checkSupplierAssessment(array $check, ?Tenant $tenant): array
     {
         $suppliers = $tenant
-            ? $this->supplierRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:supplier.' . $tenant->getId(), fn (): array => $this->supplierRepository->findByTenant($tenant))
             : $this->supplierRepository->findAll();
 
         $totalSuppliers = count($suppliers);
@@ -711,7 +680,7 @@ final class CoverageCheckService
     public function checkTreatmentPlanStatus(array $check, ?Tenant $tenant): array
     {
         $plans = $tenant
-            ? $this->treatmentPlanRepository->findByTenant($tenant)
+            ? $this->memo->remember('memo:wizard:treatmentPlan.' . $tenant->getId(), fn (): array => $this->treatmentPlanRepository->findByTenant($tenant))
             : $this->treatmentPlanRepository->findAll();
 
         $totalPlans = count($plans);

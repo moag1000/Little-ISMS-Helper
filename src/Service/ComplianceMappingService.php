@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Service\Perf\RequestMemo;
 use App\Service\Compliance\Fulfillment\FulfillmentRuleEngine;
 use App\Entity\ComplianceMapping;
 use App\Entity\ComplianceRequirement;
@@ -22,6 +23,8 @@ use App\Repository\InternalAuditRepository;
  */
 class ComplianceMappingService
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly AssetRepository $assetRepository,
         private readonly BusinessProcessRepository $businessProcessRepository,
@@ -31,7 +34,10 @@ class ComplianceMappingService
         private readonly TenantContext $tenantContext,
         private readonly MappingQualityAnalysisService $mappingQualityAnalysisService,
         private readonly FulfillmentRuleEngine $fulfillmentRuleEngine,
-    ) {}
+        ?RequestMemo $memo = null,
+    ) {
+        $this->memo = $memo ?? new RequestMemo();
+    }
 
     /**
      * The current organisation's controls behind a requirement. Never
@@ -54,12 +60,12 @@ class ComplianceMappingService
      * Architecture: Tenant-aware analysis
      * - Returns tenant-specific fulfillment percentage from ComplianceRequirementFulfillment
      */
-    public function getDataReuseAnalysis(ComplianceRequirement $complianceRequirement): array
+    public function getDataReuseAnalysis(ComplianceRequirement $complianceRequirement, bool $withFulfillment = true): array
     {
         // An account without organisation (instance operator) has no fulfilment to show — 0 %,
         // not a TypeError. getOrCreateFulfillment() only builds an unsaved row; nothing is written.
         $tenant = $this->tenantContext->getCurrentTenant();
-        $percentage = $tenant === null
+        $percentage = $tenant === null || !$withFulfillment
             ? 0
             : $this->complianceRequirementFulfillmentService->getOrCreateFulfillment($tenant, $complianceRequirement)->getFulfillmentPercentage();
 
@@ -81,25 +87,25 @@ class ComplianceMappingService
 
         // Analyze asset-related evidence
         if (isset($mapping['asset_types']) && is_array($mapping['asset_types'])) {
-            $assetsAnalysis = $this->analyzeAssetsContribution($mapping['asset_types']);
+            $assetsAnalysis = $this->memo->remember('mapping.assets.' . $tenant?->getId() . '.' . md5(serialize($mapping['asset_types'])), fn (): array => $this->analyzeAssetsContribution($mapping['asset_types']));
             $analysis['sources']['assets'] = $assetsAnalysis;
         }
 
         // Analyze BCM data
         if (isset($mapping['bcm_required']) && $mapping['bcm_required'] === true) {
-            $bcmAnalysis = $this->analyzeBCMContribution();
+            $bcmAnalysis = $this->memo->remember('mapping.bcm.' . $tenant?->getId(), fn (): array => $this->analyzeBCMContribution());
             $analysis['sources']['bcm'] = $bcmAnalysis;
         }
 
         // Analyze incident data
         if (isset($mapping['incident_management']) && $mapping['incident_management'] === true) {
-            $incidentAnalysis = $this->analyzeIncidentContribution();
+            $incidentAnalysis = $this->memo->remember('mapping.incidents.' . $tenant?->getId(), fn (): array => $this->analyzeIncidentContribution());
             $analysis['sources']['incidents'] = $incidentAnalysis;
         }
 
         // Analyze audit evidence
         if (isset($mapping['audit_evidence']) && $mapping['audit_evidence'] === true) {
-            $auditAnalysis = $this->analyzeAuditContribution();
+            $auditAnalysis = $this->memo->remember('mapping.audits.' . $tenant?->getId(), fn (): array => $this->analyzeAuditContribution());
             $analysis['sources']['audits'] = $auditAnalysis;
         }
 
@@ -248,7 +254,8 @@ class ComplianceMappingService
      */
     public function calculateDataReuseValue(ComplianceRequirement $complianceRequirement): array
     {
-        $analysis = $this->getDataReuseAnalysis($complianceRequirement);
+        // only the sources count here: no fulfilment lookup per requirement over a whole catalogue
+        $analysis = $this->getDataReuseAnalysis($complianceRequirement, withFulfillment: false);
         $sourceCount = count($analysis['sources']);
 
         // Estimate hours saved per data source reused (conservative estimate)
