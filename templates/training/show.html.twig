@@ -155,7 +155,7 @@
                     </div>
                 {% endblock %}
                 {% block card_body %}
-                    {% if training.participants %}
+                    {% if training.participants and is_granted('PERSONAL_FIELDS_VIEW', training) %}
                     <p>{{ training.participants|nl2br }}</p>
                     {% else %}
                     <p class="text-muted mb-0">
@@ -205,7 +205,7 @@
             {% endif %}
 
             {# Feedback Section #}
-            {% if training.feedback %}
+            {% if training.feedback and is_granted('PERSONAL_FIELDS_VIEW', training) %}
             {% embed '_components/_card.html.twig' with { 'class': 'mb-4' } %}
                 {% block card_header %}
                     <div class="card-header">

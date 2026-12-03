@@ -318,6 +318,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   bekommen 403 bzw. eine leere Liste. Freigabeketten (`/workflow`, `/workflow/active`, Kettendetail) sehen
   Initiator, Entscheider, wer den aktuellen Schritt freigeben darf, Verantwortliche des Datensatzes und Manager;
   „Abbrechen“ erscheint nur für Admins. Keine Migration.
+- **Kontaktdaten in Notfallplänen, Schulungen und Übungen (S39):** Ein einfaches Benutzerkonto sieht am Notfallplan
+  (Reaktionsteam mit Kontakt, Benachrichtigungsliste, Alt-Teamliste), an der Schulung (Teilnehmerliste, Rückmeldungen)
+  und an der Notfallübung (Alt-Listen Teilnehmer/Beobachter) diese Felder nicht mehr — in Seite, Formular, REST und
+  Assistent (MCP) gleich. Sehen dürfen Manager (DSB inklusive) und die für den Datensatz Verantwortlichen; der Plan
+  selbst bleibt lesbar. Wer Kontaktlisten bisher als einfaches Konto pflegte, braucht dafür `ROLE_MANAGER` oder die
+  Verantwortung am Plan. Kommentare an Betroffenenanfragen und Datenpannen setzen jetzt dasselbe Leserecht voraus wie die
+  Seite, und der Aktivitätsfeed listet Freigabeläufe nur noch für Konten, die den Lauf öffnen dürfen (Initiator,
+  Freigebende, Verantwortliche, Manager) — Datenpannen-Freigaben erscheinen einfachen Konten nicht mehr. Keine Migration.
 - **Personendaten: ROLE_USER sieht weniger (S37a):** Bei Personen, Lieferanten und Interessierten Parteien sieht ein
   einfaches Benutzerkonto nur noch den Namen, nicht E-Mail, Telefon, Badge, Zutrittsgültigkeit, Notizen und
   verknüpftes Konto — in Seite, Liste, Suche, Formular, REST und Assistent (MCP) gleich. Sehen dürfen Manager (die

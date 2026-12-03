@@ -38,7 +38,7 @@ use App\Attribute\ManagerOrResponsibleField;
  * Documents BC plan testing, exercises, and drills
  */
 #[RequiresModule('bcm')]
-#[ApiResource(
+#[\App\Attribute\PersonalDataResource(fields: ['participants', 'observers']), ApiResource(
     operations: [
         new Get(security: "is_granted('API_VIEW', object)"),
         new GetCollection(security: "is_granted('ROLE_USER')"),

@@ -18,6 +18,7 @@ use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Security\SafeRedirectTarget;
+use App\Security\Voter\PersonalDataRecordVoter;
 use App\Service\AuditLogger;
 use App\Service\Comment\CommentDeletion;
 use App\Service\ModuleConfigurationService;
@@ -79,8 +80,8 @@ class CommentController extends AbstractController
         'Asset' => ['module' => null, 'attribute' => 'view'],
         'Control' => ['module' => null, 'attribute' => 'view'],
         'CorrectiveAction' => ['module' => 'corrective_actions', 'attribute' => null],
-        'DataSubjectRequest' => ['module' => 'privacy', 'attribute' => null],
-        'DataBreach' => ['module' => 'privacy', 'attribute' => null],
+        'DataSubjectRequest' => ['module' => 'privacy', 'attribute' => PersonalDataRecordVoter::VIEW],
+        'DataBreach' => ['module' => 'privacy', 'attribute' => PersonalDataRecordVoter::VIEW],
         'DataProtectionImpactAssessment' => ['module' => 'privacy', 'attribute' => null],
     ];
 
