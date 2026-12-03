@@ -1252,6 +1252,15 @@ chmod +x create_pr_url.sh
 
 ---
 
+## 🧪 Testinstanz (I1, Welle 13)
+
+Lauffähige, gefüllte Instanz als Werkzeug für CI und Threads (kein Betreiber-Feature): `APP_ENV=instance`,
+`instance:seed` (Holding + zwei Töchter, 16 Rollen × 3 Organisationen mit Konto und zwei Tokens, Datensätze jeder
+Entität), Proben `rest`, `mcp`, `browser` (axe hell/dunkel, Abfragen je Seite, Ratsche `tests/Instance/budgets.json`) und
+der UX-Nachtbericht (`ux_report.py`, nur Zahlen). Nachts auf `main` nur bei Änderungen
+(`.github/workflows/instance.yml`), rot → ein Sammel-Issue. Bedienung, Gegenproben, Messwerte für „Mein Tag“:
+`tests/Instance/README.md`.
+
 ## ⚠️ Deprecation Warnings
 
 ### Root-Wrapper (Rückwärtskompatibilität)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Suggestion;
 
+use App\Security\TenantOwnership;
 use App\Entity\Suggestion;
 use App\Enum\SuggestionOrigin;
 use App\Service\Responsibility\Responsibility;
@@ -55,10 +56,14 @@ class SuggestionResponsibility
         }
 
         try {
-            return $this->entityManager->find($class, $id);
+            $record = $this->entityManager->find($class, $id);
         } catch (\Throwable) {
             return null;
         }
+
+        // S38: only the suggestion's own organisation's record names who decides.
+        return $record !== null && method_exists($record, 'getTenant')
+            && TenantOwnership::isSameTenant($record->getTenant(), $suggestion->getTenant()) ? $record : null;
     }
 
     private function kind(string $key): ?SuggestionKind
