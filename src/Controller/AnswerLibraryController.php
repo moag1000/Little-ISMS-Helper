@@ -15,7 +15,7 @@ use App\Service\AnswerLibraryService;
 use App\Service\BulkDeleteService;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -63,20 +63,25 @@ class AnswerLibraryController extends AbstractController
             return $redirect;
         }
 
-        $tenant  = $this->tenantContext->getCurrentTenant();
-        $keyword = (string) $request->query->get('q', '');
+        $tenant   = $this->tenantContext->getCurrentTenant();
         $category = (string) $request->query->get('category', '');
 
-        $entries = $tenant
-            ? $this->answerLibraryService->search($tenant, $keyword, $category ?: null)
-            : [];
+        $qb = $this->repository->createQueryBuilder('a')
+            ->orderBy('a.useCount', \SortDirection::Descending)
+            ->addOrderBy('a.createdAt', \SortDirection::Descending);
+        $list = ListQuery::of($qb)
+            ->tenants($tenant ? [$tenant] : [])
+            ->equals('a.category', $category)
+            ->search($request, ['a.question', 'a.answer']);
 
-        // The text search already ran in SQL; the page only cuts the result.
+        $totalReuses = (int) (clone $qb)->resetDQLPart('orderBy')->select('COALESCE(SUM(a.useCount), 0)')
+            ->getQuery()->getSingleScalarResult();
+
         return $this->render('answer_library/index.html.twig', [
-            'page'          => ListPage::fromRequest($entries, $request),
+            'page'          => $list->page($request),
             'category'      => $category,
             'categories'    => AnswerLibraryEntry::VALID_CATEGORIES,
-            'total_reuses'  => array_sum(array_map(static fn(AnswerLibraryEntry $e): int => $e->getUseCount(), $entries)),
+            'total_reuses'  => $totalReuses,
         ]);
     }
 

@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use RuntimeException;
-use App\Entity\Risk;
-use App\Entity\Asset;
 use App\Form\AdminUserType;
 use App\Form\ComplianceFrameworkSelectionType;
 use App\Form\DatabaseConfigurationType;
@@ -646,8 +644,8 @@ class DeploymentWizardController extends AbstractController
             $orphanedCount = count($orphanedAssets) + count($orphanedRisks) + count($orphanedIncidents);
 
             // Detect risks without asset assignment
-            $allRisks = $this->riskRepository->findAll();
-            $risksWithoutAssets = array_filter($allRisks, fn(Risk $risk): bool => !$risk->getAsset() instanceof Asset);
+            $risksWithoutAssetsCount = (int) $this->riskRepository->createQueryBuilder('r')
+                ->select('COUNT(r.id)')->where('r.asset IS NULL')->getQuery()->getSingleScalarResult();
 
             $restoreResult = [
                 'success' => true,
@@ -666,8 +664,8 @@ class DeploymentWizardController extends AbstractController
                 $restoreResult['tenants'] = $this->tenantRepository->findAll(); // @bounded-load: organisations of the instance
                 $hasIssues = true;
             }
-            if (count($risksWithoutAssets) > 0) {
-                $restoreResult['risks_without_assets'] = count($risksWithoutAssets);
+            if ($risksWithoutAssetsCount > 0) {
+                $restoreResult['risks_without_assets'] = $risksWithoutAssetsCount;
                 $hasIssues = true;
             }
 

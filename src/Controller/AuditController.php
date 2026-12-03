@@ -24,7 +24,7 @@ use App\Service\InternalAuditCloner;
 use App\Service\PdfExportService;
 use App\Service\Prefill\RecordPrefill;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Controller\Trait\InPageFormTrait;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -65,21 +65,23 @@ class AuditController extends AbstractController
         $dateFrom = InputDate::parse($request->query->get('date_from'));
         $dateTo = InputDate::parse($request->query->get('date_to'));
 
-        $allAudits = array_values(array_filter(
-            $this->internalAuditRepository->findBy([], ['plannedDate' => 'DESC']),
-            static fn(InternalAudit $a): bool => (!$status || $a->getStatus() === $status)
-                && (!$scopeType || $a->getScopeType() === $scopeType)
-                && (!$dateFrom || $a->getPlannedDate() >= $dateFrom)
-                && (!$dateTo || $a->getPlannedDate() <= $dateTo),
-        ));
-        $statusCounts = array_count_values(array_map(static fn(InternalAudit $a): ?string => $a->getStatus(), $allAudits));
+        $list = ListQuery::of($this->internalAuditRepository->createQueryBuilder('a')->orderBy('a.plannedDate', \SortDirection::Descending))
+            ->equals('a.status', $status)
+            ->equals('a.scopeType', $scopeType)
+            ->search($request, ['a.title', 'a.auditNumber']);
+        if ($dateFrom) {
+            $list->where('a.plannedDate >= :dateFrom', ['dateFrom' => $dateFrom]);
+        }
+        if ($dateTo) {
+            $list->where('a.plannedDate <= :dateTo', ['dateTo' => $dateTo]);
+        }
+        $statusCounts = [];
+        foreach (['planned', 'in_progress', 'completed', 'reported'] as $bucket) {
+            $statusCounts[$bucket] = $list->countWhere('a.status = :bucket', ['bucket' => $bucket]);
+        }
 
         return $this->render('audit/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $allAudits,
-                $request,
-                static fn(InternalAudit $a): array => [$a->getTitle(), $a->getAuditNumber()],
-            ),
+            'page' => $list->page($request),
             'status_counts' => $statusCounts,
             'upcoming' => $this->internalAuditRepository->findUpcoming(),
         ]);
@@ -128,7 +130,7 @@ class AuditController extends AbstractController
     public function exportExcel(Request $request, \App\Service\Job\JobTenantScope $jobTenantScope): Response
     {
         $jobTenantScope->currentUserScope(); // no organisation: denied unless SUPER_ADMIN
-        $audits = $this->internalAuditRepository->findAll(); // scoped by the request's tenant filter
+        $audits = ListQuery::of($this->internalAuditRepository->createQueryBuilder('a')->orderBy('a.id'))->all(); // scoped by the request's tenant filter
 
         $headers = array_map(
             fn(string $key): string => $this->translator->trans('audit.export.header.' . $key, [], 'audit'),

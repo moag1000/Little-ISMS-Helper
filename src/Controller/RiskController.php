@@ -481,7 +481,7 @@ class RiskController extends AbstractController
         $tenant = $user?->getTenant();
 
         // Tenant-scoped query only. This route must never fall back
-        // to $riskRepository->findAll() when $tenant was null, leaking
+        // to an unscoped repository load when $tenant was null, leaking
         // cross-tenant data. With #[IsGranted('ROLE_USER')] above the user is
         // always authenticated; if they have no tenant assigned, return an
         // empty matrix rather than every tenant's risks.

@@ -9,7 +9,7 @@ use App\Entity\User;
 use App\Repository\EvidenceReverificationTaskRepository;
 use App\Service\AuditLogger;
 use App\Service\Evidence\EvidenceCascadeInvalidationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -58,27 +58,28 @@ class EvidenceReverificationController extends AbstractController
         }
 
         $filter = $request->query->get('filter', 'open'); // open | all | mine | overdue
-        $tasks = match ($filter) {
-            'all' => $this->taskRepository->findAllByTenant($tenant),
+        $open = [EvidenceReverificationTask::STATUS_PENDING, EvidenceReverificationTask::STATUS_IN_PROGRESS];
+        $qb = $this->taskRepository->createQueryBuilder('t');
+        $list = ListQuery::of(match ($filter) {
+            'all' => $qb->orderBy('t.createdAt', \SortDirection::Descending),
+            'mine' => $qb->orderBy('t.dueDate', \SortDirection::Ascending),
+            default => $qb->orderBy('t.dueDate', \SortDirection::Ascending)->addOrderBy('t.createdAt', \SortDirection::Ascending),
+        })->tenants([$tenant]);
+        match ($filter) {
+            'all' => null,
             'mine' => $user instanceof User
-                ? $this->taskRepository->findOpenByAssignee($user, $tenant)
-                : [],
-            'overdue' => $this->taskRepository->findOverdueByTenant($tenant),
-            default => $this->taskRepository->findOpenByTenant($tenant),
+                ? $list->where('t.assignedTo = :me', ['me' => $user])->in('t.status', $open)
+                : $list->in('t.id', []),
+            'overdue' => $list->in('t.status', $open)->where('t.dueDate IS NOT NULL AND t.dueDate < :today', ['today' => new \DateTimeImmutable('today')]),
+            default => $list->in('t.status', $open),
         };
+        $list->with('t.documentVersion', 'dv')->with('t.control', 'ctl')->with('t.assignedTo', 'au')
+            ->search($request, ['dv.fileName', 'ctl.controlId', 'au.firstName', 'au.lastName']);
 
         $openCount = $this->taskRepository->countOpenByTenant($tenant);
 
         return $this->render('evidence_reverification/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $tasks,
-                $request,
-                static fn (EvidenceReverificationTask $t): array => [
-                    $t->getDocumentVersion()?->getFileName(),
-                    $t->getControl()?->getControlId(),
-                    $t->getAssignedTo()?->getFullName(),
-                ],
-            ),
+            'page' => $list->page($request),
             'filter' => $filter,
             'open_count' => $openCount,
         ]);

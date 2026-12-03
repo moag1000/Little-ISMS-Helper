@@ -22,7 +22,7 @@ use App\Service\Register\RegisterProposalAdopter;
 use App\Service\Register\RegisterProposalProvider;
 use App\Service\TenantContext;
 use App\Util\CsvSanitizer;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -81,19 +81,16 @@ final class RegisterController extends AbstractController
         $registerType = RegisterType::from($type);
         $tenant = $this->tenant();
         $archived = $request->query->get('archived') === '1';
-        $entries = $this->entries->findByType($tenant, $registerType, $archived);
-        if ($archived) {
-            $entries = array_values(array_filter($entries, static fn (IsmsRegisterEntry $e): bool => $e->isArchived()));
-        }
+        $list = ListQuery::of($this->entries->createQueryBuilder('e')->orderBy('e.title', \SortDirection::Ascending))
+            ->tenants([$tenant])
+            ->equals('e.type', $registerType)
+            ->where($archived ? 'e.archivedAt IS NOT NULL' : 'e.archivedAt IS NULL')
+            ->search($request, ['e.title', 'e.description', 'e.reference']);
 
         return $this->render('register/index.html.twig', [
             'type' => $registerType,
             'archived' => $archived,
-            'page' => ListPage::fromRequest(
-                $entries,
-                $request,
-                static fn (IsmsRegisterEntry $e): array => [(string) $e->getTitle(), (string) $e->getDescription(), (string) $e->getReference()],
-            ),
+            'page' => $list->page($request),
             'proposals' => $this->isGranted('ROLE_MANAGER') ? $this->proposals->proposalsFor($tenant, $registerType) : [],
             'gaps' => $registerType === RegisterType::ROLE ? $this->gapCountByRole($tenant) : [],
             'partySchedule' => $registerType === RegisterType::COMMUNICATION && $this->modules->isModuleActive('interested_parties')
@@ -298,10 +295,13 @@ final class RegisterController extends AbstractController
      */
     private function partySchedule(Tenant $tenant): array
     {
-        $parties = array_values(array_filter(
-            $this->parties->findBy(['tenant' => $tenant]),
-            static fn ($p): bool => $p->getCommunicationFrequency() !== null || $p->getNextCommunication() !== null,
-        ));
+        $parties = $this->parties->createQueryBuilder('p')
+            ->where('p.tenant = :tenant')
+            ->andWhere('p.communicationFrequency IS NOT NULL OR p.nextCommunication IS NOT NULL')
+            ->setParameter('tenant', $tenant)
+            ->orderBy('p.nextCommunication', \SortDirection::Ascending)
+            ->setMaxResults(200)
+            ->getQuery()->getResult();
         usort($parties, static fn ($a, $b): int => ($a->getNextCommunication()?->getTimestamp() ?? PHP_INT_MAX)
             <=> ($b->getNextCommunication()?->getTimestamp() ?? PHP_INT_MAX));
 

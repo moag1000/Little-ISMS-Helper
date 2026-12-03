@@ -18,7 +18,7 @@ use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\AuditLogger;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -76,18 +76,21 @@ class AuditProgramController extends AbstractController
         }
 
         $tenant   = $this->tenantContext->getCurrentTenant();
-        $programs = $tenant !== null
-            ? $this->auditProgramRepository->findAllByTenant($tenant)
-            : [];
+        $base = fn (): ListQuery => ListQuery::of(
+            $this->auditProgramRepository->createQueryBuilder('ap')->orderBy('ap.startDate', \SortDirection::Descending),
+        )->tenants($tenant !== null ? [$tenant] : []);
 
-        $statusCounts = array_count_values(array_map(static fn(AuditProgram $p): string => $p->getStatus(), $programs));
+        $counts       = $base();
+        $statusCounts = [];
+        foreach (['active', 'planning', 'completed'] as $status) {
+            $n = $counts->countWhere('ap.status = :st', ['st' => $status]);
+            if ($n > 0) {
+                $statusCounts[$status] = $n;
+            }
+        }
 
         return $this->render('audit_program/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $programs,
-                $request,
-                static fn(AuditProgram $p): array => [$p->getName(), $p->getDescription()],
-            ),
+            'page' => $base()->search($request, ['ap.name', 'ap.description'])->page($request),
             'status_counts' => $statusCounts,
         ]);
     }

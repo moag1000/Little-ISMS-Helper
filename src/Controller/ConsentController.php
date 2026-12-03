@@ -17,7 +17,7 @@ use App\Repository\ConsentRepository;
 use App\Service\AuditLogger;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -76,46 +76,41 @@ class ConsentController extends AbstractController
         $processingActivityId = $request->query->get('processingActivity');
 
         // Build query
-        $qb = $this->consentRepository->createQueryBuilder('c')
-            ->leftJoin('c.processingActivity', 'pa')
-            ->addSelect('pa');
+        $list = ListQuery::of($this->consentRepository->createQueryBuilder('c')->orderBy('c.documentedAt', \SortDirection::Descending))
+            ->with('c.processingActivity', 'pa');
 
         if ($tenant) {
-            $qb->where('c.tenant = :tenant')
-                ->setParameter('tenant', $tenant);
+            $list->tenants([$tenant]);
         }
 
-        if ($status) {
-            $qb->andWhere('c.status = :status')
-                ->setParameter('status', $status);
-        }
+        $list->equals('c.status', $status ?: null);
 
         if (in_array($verified, ['verified', 'unverified'], true)) {
-            $qb->andWhere('c.isVerifiedByDpo = :verified')
-                ->setParameter('verified', $verified === 'verified');
+            $list->where('c.isVerifiedByDpo = :verified', ['verified' => $verified === 'verified']);
         }
 
-        if ($processingActivityId) {
-            $qb->andWhere('c.processingActivity = :pa_id')
-                ->setParameter('pa_id', $processingActivityId);
+        $list->equals('c.processingActivity', $processingActivityId ?: null);
+
+        // S37a: list and detail page follow one read rule (manager, DPO, the responsible). Managers read every row
+        // (SQL paging); anyone else is cut to the rows the voter grants, then paged the same way.
+        if (!$this->isGranted('ROLE_MANAGER')) {
+            $list->in('c.id', array_map(
+                static fn(Consent $c): ?int => $c->getId(),
+                $this->visibility->readable($list->all()),
+            ));
         }
 
-        // S37a: list and detail page follow one read rule (manager, DPO, the responsible).
-        $consents = $this->visibility->readable($qb->orderBy('c.documentedAt', \SortDirection::Descending)
-            ->getQuery()
-            ->getResult());
-
-        $statusCounts = array_count_values(array_map(static fn(Consent $c): ?string => $c->getStatus(), $consents));
+        // Chip counts before the free-text search, as before (the search only narrows the table).
+        $statusCount = static fn(ConsentStatus $s): int => $list->countWhere('c.status = :cs', ['cs' => $s->value]);
+        $activeCount = $statusCount(ConsentStatus::Active);
+        $pendingCount = $statusCount(ConsentStatus::PendingVerification);
+        $revokedCount = $statusCount(ConsentStatus::Revoked);
 
         return $this->render('consent/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $consents,
-                $request,
-                static fn(Consent $c): array => [$c->getDataSubjectIdentifier(), $c->getProcessingActivity()?->getName()],
-            ),
-            'active_count' => $statusCounts['active'] ?? 0,
-            'pending_count' => $statusCounts['pending_verification'] ?? 0,
-            'revoked_count' => $statusCounts['revoked'] ?? 0,
+            'page' => $list->search($request, ['c.dataSubjectIdentifier', 'pa.name'])->page($request),
+            'active_count' => $activeCount,
+            'pending_count' => $pendingCount,
+            'revoked_count' => $revokedCount,
         ]);
     }
 

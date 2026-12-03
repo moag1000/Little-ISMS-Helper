@@ -21,7 +21,7 @@ use App\Service\ComplianceMappingService;
 use App\Service\Compliance\MappingAccessGuard;
 use App\Service\Compliance\MappingStatistics;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -86,7 +86,7 @@ class ComplianceMappingController extends AbstractController
         $stats = $this->statistics->getMappingStatistics();
         $unreviewed = count($this->accessGuard->filterVisible($this->complianceMappingRepository->findMappingsRequiringReview()));
         $frameworkCount = $this->frameworkRepository !== null
-            ? count($this->frameworkRepository->findBy(['active' => true]))
+            ? $this->frameworkRepository->count(['active' => true])
             : 0;
 
         $tenant = $this->tenantContext->getCurrentTenant();
@@ -141,53 +141,44 @@ class ComplianceMappingController extends AbstractController
     {
         $requirementId = $request->query->get('requirement');
 
+        // Visible = shared + own uploads (MappingAccessGuard::scopeQuery, the same rule as visibleMappings()).
+        $qb = $this->accessGuard->scopeQuery($this->complianceMappingRepository->createQueryBuilder('cm'));
         if ($requirementId) {
             $requirement = $this->complianceRequirementRepository->find($requirementId);
-            $mappings = $this->accessGuard->isRequirementUsable($requirement)
-                ? array_values(array_filter(
-                    $this->complianceMappingRepository->findBySourceRequirement($requirement),
-                    $this->accessGuard->isVisible(...),
-                ))
-                : [];
+            $qb->orderBy('cm.mappingPercentage', \SortDirection::Descending);
+            if ($this->accessGuard->isRequirementUsable($requirement)) {
+                $qb->andWhere('cm.sourceRequirement = :requirement')->setParameter('requirement', $requirement);
+            } else {
+                $qb->andWhere('1 = 0');
+            }
         } else {
-            // E-6 bug-fix: was findAll() — leaks cross-tenant rows.
-            // Use tenant-scoped finder: returns global (system) mappings
-            // plus any tenant-uploaded requirement mappings for this tenant.
-            $mappings = $this->accessGuard->visibleMappings();
+            $qb->orderBy('cm.updatedAt', \SortDirection::Descending)->addOrderBy('cm.id', \SortDirection::Descending);
         }
+        $list = ListQuery::of($qb)
+            ->with('cm.sourceRequirement', 'sr')
+            ->with('cm.targetRequirement', 'tr')
+            ->with('sr.framework', 'sf')
+            ->with('tr.framework', 'tf');
 
         // Facet filters (GET, server-side): options come from the unfiltered set.
         $facets = [
-            'source_fw' => static fn(ComplianceMapping $m): ?string => $m->getSourceRequirement()?->getFramework()?->getCode(),
-            'target_fw' => static fn(ComplianceMapping $m): ?string => $m->getTargetRequirement()?->getFramework()?->getCode(),
-            'type' => static fn(ComplianceMapping $m): string => $m->getMappingType(),
-            'confidence' => static fn(ComplianceMapping $m): string => $m->getConfidence(),
-            'status' => static fn(ComplianceMapping $m): string => $m->getReviewStatus(),
+            'source_fw' => 'sf.code',
+            'target_fw' => 'tf.code',
+            'type' => 'cm.mappingType',
+            'confidence' => 'cm.confidence',
+            'status' => 'cm.reviewStatus',
         ];
         $options = [];
-        foreach ($facets as $key => $value) {
-            $values = array_values(array_unique(array_filter(array_map($value, $mappings))));
-            sort($values);
-            $options[$key] = $values;
+        foreach ($facets as $key => $field) {
+            $options[$key] = $list->distinct($field);
         }
-        foreach ($facets as $key => $value) {
-            $selected = (string) $request->query->get($key, '');
-            if ($selected !== '') {
-                $mappings = array_values(array_filter($mappings, static fn(ComplianceMapping $m): bool => $value($m) === $selected));
-            }
+        foreach ($facets as $key => $field) {
+            $list->equals($field, (string) $request->query->get($key, ''));
         }
+        $list->search($request, ['sf.code', 'sr.requirementId', 'tf.code', 'tr.requirementId']);
 
         return $this->render('compliance/mapping/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $mappings,
-                $request,
-                static fn(ComplianceMapping $m): array => [
-                    $m->getSourceRequirement()?->getFramework()?->getCode(),
-                    $m->getSourceRequirement()?->getRequirementId(),
-                    $m->getTargetRequirement()?->getFramework()?->getCode(),
-                    $m->getTargetRequirement()?->getRequirementId(),
-                ],
-            ),
+            'page' => $list->page($request),
             'facet_options' => $options,
             'selected_requirement' => $requirementId,
         ]);
@@ -300,18 +291,22 @@ class ComplianceMappingController extends AbstractController
             $requirementsByFramework[$id] = [];
         }
 
-        foreach ($this->complianceRequirementRepository->findAll() as $req) {
-            $fw = $req->getFramework();
-            $fwId = $fw?->getId();
-            $rId = $req->getId();
-            if ($fwId === null || !isset($requirementsByFramework[$fwId]) || $rId === null
-                || !$this->accessGuard->isOwnOrGlobal($req)) {
-                continue;
-            }
-            $requirementsByFramework[$fwId][] = [
-                'id' => $rId,
-                'code' => (string) $req->getRequirementId(),
-                'title' => (string) $req->getTitle(),
+        // Client-side filtered picker: every requirement of the active frameworks, own uploads + global rows,
+        // selected as scalars (no entity hydration).
+        $rows = $this->complianceRequirementRepository->createQueryBuilder('r')
+            ->select('r.id AS id', 'IDENTITY(r.framework) AS fwId', 'r.requirementId AS code', 'r.title AS title')
+            ->where('r.framework IN (:fws)')
+            ->setParameter('fws', array_keys($frameworksById) ?: [0])
+            ->orderBy('r.id');
+        if (!$this->accessGuard->canSeeAll()) {
+            $rows->andWhere('r.uploadTenant IS NULL OR r.uploadTenant = :tenant')
+                ->setParameter('tenant', $this->tenantContext->getCurrentTenant());
+        }
+        foreach ($rows->getQuery()->getResult() as $row) {
+            $requirementsByFramework[(int) $row['fwId']][] = [
+                'id' => (int) $row['id'],
+                'code' => (string) $row['code'],
+                'title' => (string) $row['title'],
             ];
         }
 

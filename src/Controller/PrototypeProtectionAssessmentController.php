@@ -7,7 +7,7 @@ namespace App\Controller;
 use App\Controller\Trait\InPageFormTrait;
 use App\Controller\Trait\ModuleGatedControllerTrait;
 use App\Entity\PrototypeProtectionAssessment;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use App\Form\PrototypeProtectionAssessmentType;
 use App\Repository\PrototypeProtectionAssessmentRepository;
 use App\Security\TenantOwnership;
@@ -58,21 +58,22 @@ class PrototypeProtectionAssessmentController extends AbstractController
         if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
 
         $tenant = $this->tenantContext->getCurrentTenant();
-        $assessments = $tenant
-            ? $this->repository->findForTenant($tenant)
-            : [];
+        $list = ListQuery::of(
+            $this->repository->createQueryBuilder('a')
+                ->orderBy('a.assessmentDate', \SortDirection::Descending)
+                ->addOrderBy('a.id', \SortDirection::Descending),
+        )->tenants($tenant ? [$tenant] : []);
         $expiring = $tenant
             ? $this->repository->findExpiringSoon($tenant)
             : [];
+        $notMet = $list->countWhere('a.overallResult = :notMet', ['notMet' => 'not_met']);
+        $inReview = $list->countWhere('a.status = :inReview', ['inReview' => 'in_review']);
+        $list->search($request, ['a.title', 'a.tisaxLevel']);
 
         return $this->render('prototype_protection/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $assessments,
-                $request,
-                static fn(PrototypeProtectionAssessment $a): array => [$a->getTitle(), $a->getTisaxLevel()],
-            ),
-            'not_met_count' => count(array_filter($assessments, static fn(PrototypeProtectionAssessment $a): bool => $a->getOverallResult() === 'not_met')),
-            'in_review_count' => count(array_filter($assessments, static fn(PrototypeProtectionAssessment $a): bool => $a->getStatus() === 'in_review')),
+            'page' => $list->page($request),
+            'not_met_count' => $notMet,
+            'in_review_count' => $inReview,
             'expiring' => $expiring,
         ]);
     }

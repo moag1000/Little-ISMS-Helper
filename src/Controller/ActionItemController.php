@@ -12,7 +12,7 @@ use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\ModuleConfigurationService;
 use App\Service\Planning\ActionItemStatusService;
 use App\Service\Planning\InvalidActionItemTransitionException;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -52,52 +52,39 @@ class ActionItemController extends AbstractController
             $filter = 'all';
         }
 
-        if ($tenant === null) {
-            $items = [];
-        } else {
-            $items = match ($filter) {
-                'open', 'due' => $this->actionItemRepository->findOpenByTenant($tenant),
-                default       => $this->actionItemRepository->findByTenant($tenant),
-            };
+        $list = ListQuery::of(
+            $this->actionItemRepository->createQueryBuilder('a')->orderBy('a.dueDate', \SortDirection::Ascending),
+        )->tenants($tenant === null ? [] : [$tenant]);
 
-            if ($filter === 'due') {
-                $cutoff = new DateTimeImmutable('+14 days');
-                $items  = array_filter(
-                    $items,
-                    static fn (ActionItem $i): bool => $i->getDueDate() !== null && $i->getDueDate() <= $cutoff,
-                );
-            } elseif ($filter === 'recurring') {
-                $items = array_filter(
-                    $items,
-                    static fn (ActionItem $i): bool => $i->getRecurrenceMonths() !== null,
-                );
-            }
+        if ($filter === 'open' || $filter === 'due') {
+            $list->notIn('a.status', [ActionItem::STATUS_DONE, ActionItem::STATUS_DISMISSED]);
         }
+        if ($filter === 'due') {
+            $list->where('a.dueDate IS NOT NULL AND a.dueDate <= :cutoff', ['cutoff' => new DateTimeImmutable('+14 days')]);
+        } elseif ($filter === 'recurring') {
+            $list->where('a.recurrenceMonths IS NOT NULL');
+        }
+
+        $overdueCount = $list->countWhere(
+            'a.dueDate IS NOT NULL AND a.dueDate < :now AND a.status IN (:overdueStatus)',
+            ['now' => new DateTimeImmutable(), 'overdueStatus' => ['open', 'planned', 'in_progress']],
+        );
+
+        $page = $list->leftJoin('a.roadmapTask', 'rt')->search($request, ['a.title', 'rt.name'])->page($request);
 
         /** @var array<int, list<string>> $transitions */
         $transitions = [];
-        foreach ($items as $item) {
+        foreach ($page->items as $item) {
             if ($item->getId() !== null) {
                 $transitions[$item->getId()] = $this->statusService->allowedTargets($item);
             }
         }
 
-        $now = new DateTimeImmutable();
-
         return $this->render('planning/action_item/index.html.twig', [
-            'page'          => ListPage::fromRequest(
-                $items,
-                $request,
-                static fn (ActionItem $i): array => [$i->getTitle(), $i->getRoadmapTask()?->getName()],
-            ),
+            'page'          => $page,
             'filter'        => $filter,
             'transitions'   => $transitions,
-            'overdue_count' => count(array_filter(
-                $items,
-                static fn (ActionItem $i): bool => $i->getDueDate() !== null
-                    && $i->getDueDate() < $now
-                    && in_array($i->getStatus(), ['open', 'planned', 'in_progress'], true),
-            )),
+            'overdue_count' => $overdueCount,
         ]);
     }
 

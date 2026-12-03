@@ -10,7 +10,7 @@ use App\Repository\SoaSnapshotRepository;
 use App\Security\Voter\AuditWorkVoter;
 use App\Service\Soa\SoaSnapshotService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -51,16 +51,17 @@ class SoaSnapshotController extends AbstractController
     public function index(Request $request): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        $snapshots = $tenant !== null
-            ? $this->snapshotRepository->findByTenant($tenant)
-            : [];
+        $list = ListQuery::of(
+            $this->snapshotRepository->createQueryBuilder('s')
+                ->orderBy('s.asOfDate', \SortDirection::Descending)
+                ->addOrderBy('s.createdAt', \SortDirection::Descending),
+        )
+            ->tenants($tenant !== null ? [$tenant] : [])
+            ->leftJoin('s.createdBy', 'cb')
+            ->search($request, ['s.purpose', 'cb.email']);
 
         return $this->render('soa_snapshot/index.html.twig', [
-            'page'   => ListPage::fromRequest(
-                $snapshots,
-                $request,
-                static fn(SoaSnapshot $s): array => [$s->getPurpose(), $s->getCreatedBy()?->getEmail()],
-            ),
+            'page'   => $list->page($request),
             'tenant' => $tenant,
         ]);
     }

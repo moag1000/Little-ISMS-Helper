@@ -19,7 +19,7 @@ use App\Repository\ManagementDecisionRepository;
 use App\Service\ManagementDecision\ManagementDecisionService;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;
@@ -56,24 +56,29 @@ final class ManagementDecisionController extends AbstractController
         $status = (string) $request->query->get('status', '');
         $type = ManagementDecisionType::tryFrom((string) $request->query->get('type', ''));
 
-        $all = $this->repository->findByTenant($tenant);
-        $rows = array_values(array_filter(
-            $all,
-            static fn (ManagementDecision $d): bool => ($status === '' || $d->getStatus() === $status)
-                && ($type === null || $d->getType() === $type),
-        ));
+        $base = fn (): ListQuery => ListQuery::of(
+            $this->repository->createQueryBuilder('d')
+                ->orderBy('d.requestedAt', \SortDirection::Descending)
+                ->addOrderBy('d.id', \SortDirection::Descending),
+        )->tenants([$tenant]);
+
+        $overview = $base();
+        $list = $base()
+            ->equals('d.status', $status)
+            ->equals('d.type', $type?->value)
+            ->search($request, ['d.title', 'd.proposal']);
 
         return $this->render('management_decision/index.html.twig', [
-            'page' => ListPage::fromRequest($rows, $request, static fn (ManagementDecision $d): array => [
-                (string) $d->getTitle(),
-                (string) $d->getProposal(),
-            ]),
+            'page' => $list->page($request),
             'status' => $status,
             'type' => $type?->value,
             'statuses' => ManagementDecisionStatus::cases(),
             'types' => ManagementDecisionType::cases(),
-            'pending_count' => count(array_filter($all, static fn (ManagementDecision $d): bool => $d->isPending())),
-            'overdue_count' => count(array_filter($all, static fn (ManagementDecision $d): bool => $d->isOverdue())),
+            'pending_count' => $overview->countWhere('d.status = :pending', ['pending' => ManagementDecisionStatus::Pending->value]),
+            'overdue_count' => $overview->countWhere(
+                'd.status = :pending AND d.dueDate IS NOT NULL AND d.dueDate < :today',
+                ['pending' => ManagementDecisionStatus::Pending->value, 'today' => new \DateTimeImmutable('today')],
+            ),
         ]);
     }
 

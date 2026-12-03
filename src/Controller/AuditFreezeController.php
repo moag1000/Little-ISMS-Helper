@@ -10,7 +10,7 @@ use App\Repository\AuditFreezeRepository;
 use App\Service\AuditFreezeService;
 use App\Service\PdfExportService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -67,15 +67,24 @@ class AuditFreezeController extends AbstractController
         $yearRaw = $request->query->get('year');
         $year = ($yearRaw !== null && $yearRaw !== '') ? (int) $yearRaw : null;
 
-        $freezes = $this->freezeRepository->findByTenantFiltered($tenant, $purpose, $year);
+        $list = ListQuery::of(
+            $this->freezeRepository->createQueryBuilder('f')
+                ->orderBy('f.stichtag', \SortDirection::Descending)
+                ->addOrderBy('f.createdAt', \SortDirection::Descending),
+        )
+            ->tenants([$tenant])
+            ->equals('f.purpose', $purpose);
+        if ($year !== null) {
+            $list->where('f.stichtag >= :yearStart AND f.stichtag <= :yearEnd', [
+                'yearStart' => new DateTimeImmutable(sprintf('%d-01-01', $year)),
+                'yearEnd' => new DateTimeImmutable(sprintf('%d-12-31', $year)),
+            ]);
+        }
         $years = $this->freezeRepository->findDistinctYears($tenant);
 
         return $this->render('audit_freeze/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $freezes,
-                $request,
-                static fn(AuditFreeze $f): array => [$f->getFreezeName(), implode(' ', $f->getFrameworkCodes())],
-            ),
+            // The framework codes are a JSON column and are not searched in SQL; the name is.
+            'page' => $list->search($request, ['f.freezeName'])->page($request),
             'years' => $years,
             'purposes' => AuditFreeze::PURPOSES,
             'selected_purpose' => $purpose,

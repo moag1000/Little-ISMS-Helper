@@ -25,7 +25,7 @@ use App\Service\CrossFrameworkLookupService;
 use App\Service\Compliance\Fulfillment\FulfillmentDerivationService;
 use App\Service\Compliance\Fulfillment\FulfillmentRuleEngine;
 use App\Service\Compliance\Fulfillment\RequirementEvidence;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -105,43 +105,41 @@ class ComplianceRequirementController extends AbstractController
             throw $this->createAccessDeniedException('No tenant assigned to user. Please contact administrator.');
         }
 
-        if ($frameworkId) {
-            $framework = $this->complianceFrameworkRepository->find($frameworkId);
+        $notJunk = "(cr.category IS NULL OR cr.category NOT IN ('section', 'legacy_unmapped'))";
+        $qb = $this->complianceRequirementRepository->createQueryBuilder('cr')
+            ->orderBy('cr.requirementId', \SortDirection::Ascending);
+        $framework = $frameworkId ? $this->complianceFrameworkRepository->find($frameworkId) : null;
+        if ($frameworkId && $framework === null) {
+            $qb->andWhere('1 = 0');
+        } elseif ($framework !== null) {
             // In-scope rows for THIS framework. For a BYO framework (TISAX) this is
             // the tenant's uploaded controls regardless of nesting; for shared
             // catalogues it is the top-level assessable requirements. Both exclude
-            // 'section' headers + 'legacy_unmapped' parked ids. See repo method.
-            $requirements = $framework
-                ? $this->complianceRequirementRepository->findInScopeForFrameworkListing($framework, $tenant instanceof Tenant ? $tenant : null)
-                : [];
+            // 'section' headers + 'legacy_unmapped' parked ids (same rule as
+            // ComplianceRequirementRepository::findInScopeForFrameworkListing()).
+            $qb->andWhere('cr.framework = :framework')->setParameter('framework', $framework)->andWhere($notJunk);
+            $hasUploads = $tenant instanceof Tenant && (int) (clone $qb)->resetDQLPart('orderBy')
+                ->select('COUNT(cr.id)')->andWhere('cr.uploadTenant = :uploadTenant')
+                ->setParameter('uploadTenant', $tenant)->getQuery()->getSingleScalarResult() > 0;
+            if ($hasUploads) {
+                $qb->andWhere('cr.uploadTenant = :uploadTenant')->setParameter('uploadTenant', $tenant);
+            } else {
+                $qb->andWhere('cr.parentRequirement IS NULL')->andWhere("cr.requirementType IN ('core', 'detailed')");
+            }
         } else {
             // Global index: top-level rows across every framework, minus the
             // non-assessable VDA-ISA 'section' / 'legacy_unmapped' rows.
-            $requirements = array_values(array_filter(
-                $this->complianceRequirementRepository->findAllTopLevel(),
-                static fn (ComplianceRequirement $r): bool => !in_array($r->getCategory(), ['section', 'legacy_unmapped'], true),
-            ));
+            $qb->andWhere('cr.parentRequirement IS NULL')->andWhere("cr.requirementType IN ('core', 'detailed')")
+                ->andWhere($notJunk);
         }
 
         // BSI 3.3: Filter by Absicherungsstufe (basis/standard/kern) and Anforderungstyp (MUSS/SOLLTE/KANN)
-        if ($absicherungsStufe) {
-            $requirements = array_values(array_filter(
-                $requirements,
-                fn(ComplianceRequirement $r): bool => $r->getAbsicherungsStufe() === $absicherungsStufe
-            ));
-        }
-        if ($anforderungsTyp) {
-            $requirements = array_values(array_filter(
-                $requirements,
-                fn(ComplianceRequirement $r): bool => $r->getAnforderungsTyp() === $anforderungsTyp
-            ));
-        }
-
-        $page = ListPage::fromRequest(
-            $requirements,
-            $request,
-            static fn(ComplianceRequirement $r): array => [$r->getRequirementId(), $r->getTitle(), $r->getFramework()?->getCode()],
-        );
+        $page = ListQuery::of($qb)
+            ->with('cr.framework', 'fw')
+            ->equals('cr.absicherungsStufe', $absicherungsStufe)
+            ->equals('cr.anforderungsTyp', $anforderungsTyp)
+            ->search($request, ['cr.requirementId', 'cr.title', 'fw.code'])
+            ->page($request);
 
         // Load tenant-specific fulfillments for the rows of the current page only.
         // For SUPER_ADMIN without tenant, show empty fulfillments
@@ -291,14 +289,16 @@ class ComplianceRequirementController extends AbstractController
             // Users of the current organisation only — never all users of
             // the instance (User is not covered by the TenantFilter).
             'available_users' => ($tenant instanceof \App\Entity\Tenant)
-                ? $this->userRepository->findBy(['tenant' => $tenant])
+                ? $this->userRepository->createQueryBuilder('u')->where('u.tenant = :t')->setParameter('t', $tenant)
+                    ->orderBy('u.id')->setMaxResults(500)->getQuery()->getResult()
                 : [],
             // Persons of the fulfillment's organisation only. findAll()
             // relied on the TenantFilter, which is unscoped for an instance
             // operator — who works in a default organisation here and was
             // offered every organisation's persons.
             'available_persons' => ($tenant instanceof \App\Entity\Tenant)
-                ? $this->personRepository->findBy(['tenant' => $tenant], ['fullName' => 'ASC'])
+                ? $this->personRepository->createQueryBuilder('p')->where('p.tenant = :t')->setParameter('t', $tenant)
+                    ->orderBy('p.fullName')->setMaxResults(500)->getQuery()->getResult()
                 : [],
         ]);
     }

@@ -15,7 +15,7 @@ use App\Form\ISMSObjectiveType;
 use App\Repository\ISMSObjectiveRepository;
 use App\Security\Voter\IsmsSteeringVoter;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -45,19 +45,16 @@ class ISMSObjectiveController extends AbstractController
     #[Route('/objective', name: 'app_objective_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        $objectives = $this->ismsObjectiveRepository->findAll();
-        $now = new DateTime();
+        $list = ListQuery::of($this->ismsObjectiveRepository->createQueryBuilder('o')->orderBy('o.id', \SortDirection::Ascending))
+            ->search($request, ['o.title', 'o.category']);
 
         return $this->render('objective/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $objectives,
-                $request,
-                static fn(ISMSObjective $o): array => [$o->getTitle(), $o->getCategory()],
+            'achieved_count' => $list->countWhere('o.status = :achieved', ['achieved' => ISMSObjectiveStatus::Achieved->value]),
+            'delayed_count' => $list->countWhere(
+                'o.status = :inProgress AND o.targetDate < :now AND o.achievedDate IS NULL',
+                ['inProgress' => ISMSObjectiveStatus::InProgress->value, 'now' => new DateTime()],
             ),
-            'achieved_count' => count(array_filter($objectives, static fn(ISMSObjective $o): bool => $o->getStatus() === ISMSObjectiveStatus::Achieved->value)),
-            'delayed_count' => count(array_filter($objectives, static fn(ISMSObjective $o): bool => $o->getStatus() === ISMSObjectiveStatus::InProgress->value
-                && $o->getTargetDate() < $now
-                && !$o->getAchievedDate())),
+            'page' => $list->page($request),
         ]);
     }
     #[Route('/objective/new', name: 'app_objective_new', methods: ['GET', 'POST'])]
