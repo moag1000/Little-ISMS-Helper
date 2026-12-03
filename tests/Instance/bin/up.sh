@@ -24,10 +24,14 @@ php bin/console asset-map:compile -q || true
 php bin/console cache:clear -q
 php bin/console instance:seed "$@"
 
+# What the setup wizard looks at (a request that lands on /de/setup means one of these is missing).
+ls -la config/setup_complete.lock var/setup_complete.lock 2>&1 | sed 's/^/lock: /' || true
+php bin/console dbal:run-sql 'SELECT COUNT(*) AS users FROM users' 2>&1 | tail -4 | sed 's/^/db: /' || true
+
 PHP_CLI_SERVER_WORKERS="${WORKERS:-4}" nohup php -S "127.0.0.1:${PORT:-8000}" -t public docker/instance/router.php > var/instance/server.log 2>&1 &
 echo $! > var/instance/server.pid
 # The first request compiles nothing (cache was warmed by the seed) but may be slow; the login page needs no session.
-for _ in $(seq 1 90); do curl -fs -o /dev/null "http://127.0.0.1:${PORT:-8000}/de/login" && { echo "instance up on port ${PORT:-8000}"; exit 0; }; sleep 1; done
+for _ in $(seq 1 90); do curl -fs -o /dev/null "http://127.0.0.1:${PORT:-8000}/de/login" && { echo "instance up on port ${PORT:-8000}"; curl -si "http://127.0.0.1:${PORT:-8000}/de/login" | head -5 | sed 's/^/login: /'; exit 0; }; sleep 1; done
 echo "instance did not start:" >&2
 curl -si "http://127.0.0.1:${PORT:-8000}/de/login" 2>&1 | head -20 >&2 || true
 tail -30 var/instance/server.log >&2; tail -30 var/instance/../log/instance.log >&2 2>/dev/null || true
