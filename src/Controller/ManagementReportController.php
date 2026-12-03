@@ -175,7 +175,7 @@ class ManagementReportController extends AbstractController
                 $level,
                 $risk->getTreatmentStrategy() ? substr($risk->getTreatmentStrategy()->value, 0, 50) : '-',
                 $risk->getStatus()?->value,
-                $risk->getRiskOwner() ? $risk->getRiskOwner()->getEmail() : '-',
+                $risk->getEffectiveRiskOwner() ?: '-', // S37a: the owner's name, not the address
             ];
         }
 

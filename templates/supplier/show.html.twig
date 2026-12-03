@@ -262,6 +262,7 @@
                                 <span class="value">{{ supplier.effectiveContactPerson ?? ('supplier.value.na'|trans({}, 'suppliers')) }}</span>
                                 {% include '_components/_deputy_persons.html.twig' with { deputies: supplier.contactDeputyPersons } only %}
                             </div>
+                            {% if is_granted('PERSONAL_FIELDS_VIEW', supplier) %}
                             <div class="detail-item">
                                 <span class="label">{{ 'supplier.field.email'|trans({}, 'suppliers') }}:</span>
                                 <span class="value">{{ supplier.email ?? ('supplier.value.na'|trans({}, 'suppliers')) }}</span>
@@ -270,6 +271,7 @@
                                 <span class="label">{{ 'supplier.field.phone'|trans({}, 'suppliers') }}:</span>
                                 <span class="value">{{ supplier.phone ?? ('supplier.value.na'|trans({}, 'suppliers')) }}</span>
                             </div>
+                            {% endif %}
                         </div>
                         {% if supplier.address %}
                             <div class="detail-item">

@@ -17,6 +17,8 @@
             body: 'common.module_not_active'|trans({'%module%': 'Persons'}, 'messages')
         }) }}
     {% else %}
+    {# S37a: contact, badge, access validity and notes are personal fields — manager, responsible, own record. #}
+    {% set seeFields = is_granted('PERSONAL_FIELDS_VIEW', person) %}
     {% include '_components/_breadcrumb.html.twig' with {
         breadcrumbs: [
             { label: 'nav.people'|trans({}, 'nav'), url: path('app_person_index') },
@@ -27,11 +29,12 @@
     {{ _fa_page_header.render({
         badge: { icon: 'role', label: ('person.type.' ~ person.personType)|trans({}, 'people') },
         title: person.fullName,
-        subtitle: person.badgeId|default(''),
-        actions: [
+        subtitle: seeFields ? person.badgeId|default('') : '',
+        actions: (is_granted('ROLE_MANAGER') ? [
             { label: 'common.edit'|trans({}, 'messages'), variant: 'primary', icon: 'ui-edit', href: path('app_person_edit', {id: person.id}) },
+        ] : [])|merge([
             { label: 'common.back_to_list'|trans({}, 'messages'), variant: 'ghost', icon: 'util-arrow-left', href: path('app_person_index') }
-        ]
+        ])
     }) }}
 
     {% set _status %}{% include '_components/_badge.html.twig' with { variant: person.isActive ? 'success' : 'secondary', content: (person.isActive ? 'show.status.active' : 'show.status.inactive')|trans({}, 'messages') } %}{% endset %}
@@ -49,8 +52,8 @@
     {{ _fa_anchor_bar.render([
         { id: 'links', label: 'show.anchor.links'|trans({}, 'messages'), show: _links is not empty },
         { id: 'details', label: 'person.section.details'|trans({}, 'messages') },
-        { id: 'contact', label: 'person.section.contact'|trans({}, 'messages') },
-        { id: 'notes', label: 'person.section.notes'|trans({}, 'messages'), show: person.notes is not empty },
+        { id: 'contact', label: 'person.section.contact'|trans({}, 'messages'), show: seeFields },
+        { id: 'notes', label: 'person.section.notes'|trans({}, 'messages'), show: seeFields and person.notes is not empty },
         { id: 'history', label: 'show.anchor.history'|trans({}, 'messages') },
     ]) }}
 
@@ -76,7 +79,7 @@
                 <span>{{ 'person.field.type'|trans({}, 'messages') }}</span>
             </div>
 
-            {% if person.badgeId %}
+            {% if seeFields and person.badgeId %}
             <div class="stat-item">
                 <strong><code>{{ person.badgeId }}</code></strong>
                 <span>{{ 'person.field.badge_id'|trans({}, 'messages') }}</span>
@@ -109,6 +112,7 @@
 </div>
 
 {# Contact Information #}
+{% if seeFields %}
 <div id="contact" class="fa-show-section">
 {% embed '_components/_card.html.twig' with {class: 'mb-4'} %}
     {% block card_header %}
@@ -143,9 +147,10 @@
     {% endblock %}
 {% endembed %}
 </div>
+{% endif %}
 
 {# Additional Information #}
-{% if person.notes %}
+{% if seeFields and person.notes %}
 <div id="notes" class="fa-show-section">
 {% embed '_components/_card.html.twig' with {class: 'mb-4'} %}
     {% block card_header %}
@@ -168,19 +173,19 @@
 
 {# Action Buttons #}
 <div class="button-group mt-xl">
-    <a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
+    {% if is_granted('ROLE_MANAGER') %}<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--primary">
         <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i> {{ 'common.edit'|trans({}, 'messages') }}
-    </a>
+    </a>{% endif %}
     <a href="{{ path('app_person_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
         <i class="fa-icon fa-icon--ui-list" aria-hidden="true"></i> {{ 'common.back_to_list'|trans({}, 'messages') }}
     </a>
-    <form method="post" action="{{ path('app_person_delete', {id: person.id}) }}" class="d-inline"
+    {% if is_granted('ROLE_ADMIN') %}<form method="post" action="{{ path('app_person_delete', {id: person.id}) }}" class="d-inline"
           data-controller="ui-actions"
           data-action="submit->ui-actions#confirm"
           data-ui-actions-message-param="{{ 'person.confirm.delete'|trans({}, 'messages') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ person.id) }}">
         <button type="submit" class="fa-cyber-btn fa-cyber-btn--danger"><i class="fa-icon fa-icon--ui-trash" aria-hidden="true"></i> {{ 'common.delete'|trans({}, 'messages') }}</button>
-    </form>
+    </form>{% endif %}
     {% endif %} {# /M-4 persons module gate #}
 </div>
 {% endblock %}

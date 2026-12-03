@@ -18,6 +18,12 @@ final readonly class PersonalDataVisibility
     {
     }
 
+    /** S37a: contact, badge and access fields of persons in lists and search — manager scope (DPO inherits it). */
+    public function mayReadContactFields(): bool
+    {
+        return $this->authorization->isGranted('ROLE_MANAGER');
+    }
+
     /**
      * @template T of object
      * @param iterable<T> $records

@@ -126,6 +126,8 @@ final class DpaController extends AbstractController
         requirements: ['id' => '\d+'],
         methods: ['GET'],
     )]
+    // S37a: an AVV names the parties' contacts — a privacy export like the VVT (PrivacyExportAccess), not for every account.
+    #[IsGranted(new \Symfony\Component\ExpressionLanguage\Expression(\App\Security\PrivacyExportAccess::RULE))]
     public function downloadPdf(int $id): Response
     {
         if ($redirect = $this->checkModuleActive('privacy')) {
