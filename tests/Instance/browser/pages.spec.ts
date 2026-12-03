@@ -67,6 +67,8 @@ function save(): void {
         ),
     ];
     const myDay = Object.values(state.queries['my-day'] ?? {});
+    const dashboard = Object.values(state.queries['dashboard'] ?? {});
+    const compliance = Object.values(state.queries['compliance'] ?? {});
     writeFileSync(
         RESULT,
         JSON.stringify(
@@ -81,6 +83,10 @@ function save(): void {
                     axeNewFindings: state.findings.filter((f) => !KNOWN.has(`${f.page}:${f.rule}`)).length,
                     myDayQueriesMax: myDay.length ? Math.max(...myDay) : 0,
                     myDayQueriesMin: myDay.length ? Math.min(...myDay) : 0,
+                    dashboardQueriesMax: dashboard.length ? Math.max(...dashboard) : 0,
+                    dashboardQueriesMin: dashboard.length ? Math.min(...dashboard) : 0,
+                    complianceQueriesMax: compliance.length ? Math.max(...compliance) : 0,
+                    complianceQueriesMin: compliance.length ? Math.min(...compliance) : 0,
                 },
                 matrix: { queries: state.queries },
                 axe: state.findings,
