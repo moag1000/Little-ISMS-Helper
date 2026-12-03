@@ -645,10 +645,7 @@ class DeploymentWizardController extends AbstractController
 
             // Detect risks without asset assignment
             $risksWithoutAssetsCount = (int) $this->riskRepository->createQueryBuilder('r')
-                ->select('COUNT(r.id)')
-                ->where('r.asset IS NULL')
-                ->getQuery()
-                ->getSingleScalarResult();
+                ->select('COUNT(r.id)')->where('r.asset IS NULL')->getQuery()->getSingleScalarResult();
 
             $restoreResult = [
                 'success' => true,
