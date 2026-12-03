@@ -34,7 +34,7 @@ final class ModuleAndJobRouteSweepTest extends WebTestCase
 {
     /** Part of messages:common.module_not_active (DE/EN), the soft "module off" page (see DeadlineLinkReachabilityTest). */
     private const array MODULE_OFF_TEXT = ['ist nicht aktiviert. Bitte Setup', 'is not active. Please activate via Setup'];
-    private const float MIN_SWEPT = 0.6;
+    private const float MIN_SWEPT = 0.95;
 
     private KernelBrowser $client;
 
@@ -80,7 +80,7 @@ final class ModuleAndJobRouteSweepTest extends WebTestCase
         }
 
         self::assertGreaterThan(50, $total, 'module route discovery broke');
-        self::assertGreaterThanOrEqual((int) ($total * self::MIN_SWEPT), $swept, "Too few module routes swept ({$swept}/{$total}):\n" . implode("\n", array_slice($skipped, 0, 60)));
+        self::assertGreaterThanOrEqual((int) ($total * self::MIN_SWEPT), $swept, "Too few module routes swept ({$swept}/{$total}):\n" . implode("\n", $skipped));
         self::assertSame([], $failures, "Module routes reachable with their module off:\n" . implode("\n", $failures));
     }
 

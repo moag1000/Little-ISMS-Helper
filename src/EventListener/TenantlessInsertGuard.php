@@ -7,12 +7,14 @@ namespace App\EventListener;
 use App\Doctrine\SharedTenantRowsInterface;
 use App\Entity\Tenant;
 use App\Entity\User;
+use App\Security\TenantOwnership;
 use App\Service\TenantContext;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Doctrine\ORM\Events;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -40,6 +42,7 @@ final class TenantlessInsertGuard
         private readonly LoggerInterface $logger,
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
+        private readonly ?Security $security = null,
     ) {
     }
 
@@ -75,13 +78,35 @@ final class TenantlessInsertGuard
             }
         }
         $current = $this->tenantContext->getCurrentTenant();
-        if ($missing === [] || !$current instanceof Tenant) {
+        if (!$current instanceof Tenant) {
             return;
         }
+        // R1 (T2): an existing row moved from one organisation to another by a request (A → B) leaves the person's
+        // organisation just like a tenant-less one does. A request may only keep a row inside its own corporate
+        // tree; instance-wide repairs run as super admin (or in the console, where nothing is checked at all).
+        $moved = [];
+        if (!$this->isSuperAdmin()) {
+            foreach ($uow->getScheduledEntityUpdates() as $entity) {
+                $meta = $em->getClassMetadata($entity::class);
+                if (!self::isTenantOwned($meta->getReflectionClass(), $meta->hasAssociation('tenant'))) {
+                    continue;
+                }
+                $change = $uow->getEntityChangeSet($entity)['tenant'] ?? null;
+                if ($change !== null && $change[0] instanceof Tenant && $change[1] instanceof Tenant && $change[0] !== $change[1]
+                    && !TenantOwnership::isSameOrDescendant($current, $change[1])) {
+                    $moved[] = $entity::class;
+                    $repairs[] = [$entity, $change[0]];
+                }
+            }
+        }
+        if ($missing === [] && $moved === []) {
+            return;
+        }
+        $missing = [...$missing, ...$moved];
 
         $message = sprintf(
-            'New %s saved without an organisation: the TenantFilter hides it from its own organisation. '
-            . 'Call setTenant() before persist().',
+            '%s saved without an organisation or moved to another organisation: the TenantFilter hides it from its own '
+            . 'organisation. Call setTenant() before persist(); a request never moves a row out of its organisation.',
             implode(', ', array_unique($missing)),
         );
         if ($this->environment === 'test') {
@@ -97,6 +122,11 @@ final class TenantlessInsertGuard
         $this->logger->warning($message . ' Repaired: new rows got the current organisation, existing rows kept theirs.', [
             'classes' => array_values(array_unique($missing)),
         ]);
+    }
+
+    private function isSuperAdmin(): bool
+    {
+        return $this->security instanceof Security && $this->security->isGranted('ROLE_SUPER_ADMIN');
     }
 
     /** @param \ReflectionClass<covariant object> $class */
