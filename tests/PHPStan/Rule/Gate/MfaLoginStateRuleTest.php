@@ -24,4 +24,10 @@ final class MfaLoginStateRuleTest extends GateRuleTestCase
     {
         $this->assertFixture('src/Security/GateFixture/HandMadeLogin.php');
     }
+
+    #[Test]
+    public function enforcerPrefixesArePinned(): void
+    {
+        $this->assertFixture('src/EventSubscriber/MfaEnforcerSubscriber.php');
+    }
 }

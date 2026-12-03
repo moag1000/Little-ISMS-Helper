@@ -50,7 +50,7 @@ final class GrantSuperAdminCommand
         #[Option(description: 'Skip the interactive confirmation (required for non-interactive runs)', shortcut: 'y')]
         bool $yes = false,
     ): int {
-        $user = $this->userRepository->findOneBy(['email' => $email]);
+        $user = $this->userRepository->findOneBy(['email' => $email]); // @phpstan-ignore tenant.unscopedBackgroundQuery (operator CLI finds an account by e-mail across organisations)
         if ($user === null) {
             $io->error(sprintf('No user with e-mail "%s" found.', $email));
 

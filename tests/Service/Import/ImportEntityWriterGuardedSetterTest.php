@@ -24,7 +24,18 @@ final class ImportEntityWriterGuardedSetterTest extends TestCase
         $this->expectException(ImportRowInvalidException::class);
         $this->expectExceptionMessage('Field "status" is set by its workflow, not by an import.');
 
-        (new ImportEntityWriter())->create('Asset', ['name' => 'x', 'status' => 'active'], new Tenant());
+        (new ImportEntityWriter())->create('Asset', ['name' => 'x', 'status' => 'retired'], new Tenant());
+    }
+
+    #[Test]
+    public function aColumnRepeatingTheCurrentStatusIsSkipped(): void
+    {
+        $asset = new Asset();
+        (new ImportEntityWriter())->update($asset, ['name' => 'Server', 'status' => 'active'], new Tenant());
+        (new ImportEntityWriter())->update($asset, ['status' => ''], new Tenant());
+
+        self::assertSame('active', $asset->getStatus());
+        self::assertSame('Server', $asset->getName());
     }
 
     #[Test]

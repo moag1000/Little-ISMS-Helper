@@ -170,3 +170,76 @@ final class MergingAuthenticator extends FixtureAuthenticator
         return array_merge($idToken, $userInfo); // expect: gate93.claimMerge
     }
 }
+
+/** G113: `true || check()` never evaluates the check. */
+final class TrueOrCheckAuthenticator extends FixtureAuthenticator // expect: gate93.policyNotCalled
+{
+    /** @param array<string, mixed> $claims */
+    public function check(array $claims): bool
+    {
+        return true || SsoClaimPolicy::isEmailVerified($claims);
+    }
+}
+
+/** Dead after a return at the top level of the method. */
+final class ReturnBeforeCheckAuthenticator extends FixtureAuthenticator // expect: gate93.policyNotCalled
+{
+    /** @param array<string, mixed> $claims */
+    public function check(array $claims): bool
+    {
+        return false;
+
+        return SsoClaimPolicy::isEmailVerified($claims);
+    }
+}
+
+/** G103–G106, G104/G111 (names built from constants), G109, G110: more spellings of the SAML mutations. */
+final class SamlMutations
+{
+    private const ON = true;
+
+    public function __construct(
+        private bool $linkByEmail = self::ON, // expect: gate93.emailLinkingDefault
+        private bool $linkSwitch = !self::ON,
+        private string $linkUrl = '/sso/link',
+        private bool $allowMerge = true,
+    ) {
+    }
+
+    public function hosts(Request $request): string
+    {
+        $host = 'HTTP_' . 'HOST';
+
+        return $request->server->get('HTTP_HOST') // expect: gate93.hostHeader
+            . $request->server->get($host) // expect: gate93.hostHeader
+            . $request->server->get('REMOTE_ADDR')
+            . getenv('HTTP_HOST') // expect: gate93.hostHeader
+            . getenv('APP_ENV')
+            . filter_input(INPUT_SERVER, 'HTTP_HOST') // expect: gate93.hostHeader
+            . filter_input(INPUT_SERVER, 'REMOTE_ADDR')
+            . $request->{'getHttpHost'}() // expect: gate93.hostHeader
+            . $request->{'get' . 'Host'}() // expect: gate93.hostHeader
+            . implode('', [$request, 'getHost']) // expect: gate93.hostHeader
+            . call_user_func([$request, 'getSchemeAndHttpHost']) // expect: gate93.hostHeader
+            . $_SERVER['HTTP_' . 'HOST']; // expect: gate93.hostHeader
+    }
+
+    public function responses(object $auth, ?string $requestId): void
+    {
+        $auth->{'processResponse'}(); // expect: gate93.processResponse
+        $auth->{'process' . 'Response'}($requestId);
+        call_user_func([$auth, 'processResponse']); // expect: gate93.processResponse
+        call_user_func([$auth, 'processResponse'], null); // expect: gate93.processResponse
+        call_user_func([$auth, 'processResponse'], $requestId);
+        call_user_func_array([$auth, 'processResponse'], [$requestId]);
+        call_user_func_array([$auth, 'processResponse'], []); // expect: gate93.processResponse
+        array_map([$auth, 'processResponse'], [1]); // expect: gate93.processResponse
+        $auth->processResponse(...); // expect: gate93.processResponse
+    }
+
+    public function anonymous(): object
+    {
+        return new class extends FixtureAuthenticator { // expect: gate93.unknownAuthenticator
+        };
+    }
+}

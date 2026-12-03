@@ -117,9 +117,9 @@ services:
             - phpstan.rules.rule
 
     # Type-aware replacement for the textual check_enum_to_json_unwrap.py:
-    # a backed enum in a JSON payload makes json_encode() return false, so the
-    # endpoint answers 500. The old gate matched getStatus() by name and every
-    # one of its five baseline entries was a false positive (all return string).
+    # a pure (non-backed) enum in a JSON payload makes json_encode() fail, so the endpoint
+    # answers 500; a backed enum is written as its value (G1a, G117). The payload is read by
+    # type (variables, array_merge, compact, nested arrays, public properties, json_encode).
     -
         class: App\Tests\PHPStan\Rule\NoEnumInJsonResponseRule
         tags:

@@ -54,9 +54,7 @@ class DataBreach
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this data breach
-     */
+    /** Multi-Tenancy: Tenant that owns this data breach */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]

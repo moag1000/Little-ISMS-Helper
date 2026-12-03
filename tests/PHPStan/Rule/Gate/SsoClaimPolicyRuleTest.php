@@ -24,6 +24,8 @@ final class SsoClaimPolicyRuleTest extends GateRuleTestCase
             'App\\Security\\GateFixture\\BareCheckAuthenticator' => ['policy' => ['isEmailVerified']],
             'App\\Security\\GateFixture\\DeadCheckAuthenticator' => ['policy' => ['isEmailVerified']],
             'App\\Security\\GateFixture\\UsedCheckAuthenticator' => ['policy' => ['isEmailVerified']],
+            'App\\Security\\GateFixture\\TrueOrCheckAuthenticator' => ['policy' => ['isEmailVerified']],
+            'App\\Security\\GateFixture\\ReturnBeforeCheckAuthenticator' => ['policy' => ['isEmailVerified']],
             'App\\Security\\GateFixture\\MergingAuthenticator' => [],
         ]);
     }
@@ -38,6 +40,12 @@ final class SsoClaimPolicyRuleTest extends GateRuleTestCase
     public function claimsAreNotMergedByHand(): void
     {
         $this->assertFixture('src/Service/Sso/GateFixtureClaims.php');
+    }
+
+    #[Test]
+    public function claimsAreNotMergedInAnyClassOfTheFlow(): void
+    {
+        $this->assertFixture('src/Service/Other/ClaimsHelper.php');
     }
 
     /** The real map names classes that exist, so a renamed authenticator cannot drop out of the gate. */

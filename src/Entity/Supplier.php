@@ -116,9 +116,7 @@ class Supplier
     #[Groups(['supplier:read', 'supplier:write'])]
     private ?string $address = null;
 
-    /**
-     * Service provided by supplier
-     */
+    /** Service provided by supplier */
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: 'supplier.validation.service_description_required')]
     #[Groups(['supplier:read', 'supplier:write'])]

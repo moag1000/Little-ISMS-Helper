@@ -99,4 +99,64 @@ final class TenantRowService
 
         return $asset;
     }
+
+    public function cloneWithoutTenant(Asset $template): Asset
+    {
+        return clone $template; // expect: gate72.cloneNoTenant
+    }
+
+    public function cloneThenTenant(Asset $template, Tenant $tenant): Asset
+    {
+        $copy = clone $template;
+        $copy->setTenant($tenant);
+
+        return $copy;
+    }
+
+    public function cloneOfAnythingElse(\DateTime $date): \DateTime
+    {
+        return clone $date;
+    }
+
+    public function tenantInDeadBranch(Tenant $tenant): Asset
+    {
+        $asset = new Asset(); // expect: gate72.newNoTenant
+        if (false) {
+            $asset->setTenant($tenant);
+        }
+
+        return $asset;
+    }
+
+    public function tenantAfterReturn(Tenant $tenant): Asset
+    {
+        $asset = new Asset(); // expect: gate72.newNoTenant
+
+        return $asset;
+        $asset->setTenant($tenant);
+    }
+
+    public function tenantArgumentAssignedNull(): void
+    {
+        $asset = new Asset(); // expect: gate72.newNoTenant
+        $asset->setTenant($n = null);
+        $this->em->persist($asset);
+    }
+
+    public function tenantArgumentCoalescedToNull(?Tenant $maybe): void
+    {
+        $asset = new Asset(); // expect: gate72.newNoTenant
+        $asset->setTenant($maybe ?? null);
+        $this->em->persist($asset);
+    }
+
+    public function tenantInLiveBranch(Tenant $tenant, bool $flag): Asset
+    {
+        $asset = new Asset();
+        if ($flag) {
+            $asset->setTenant($tenant);
+        }
+
+        return $asset;
+    }
 }

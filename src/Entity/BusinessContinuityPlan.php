@@ -76,9 +76,7 @@ class BusinessContinuityPlan
     #[Groups(['bc_plan:read', 'bc_plan:write'])]
     private ?string $description = null;
 
-    /**
-     * Associated business process
-     */
+    /** Associated business process */
     #[ORM\ManyToOne(targetEntity: BusinessProcess::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull(message: 'bc_plan.validation.business_process_required')]

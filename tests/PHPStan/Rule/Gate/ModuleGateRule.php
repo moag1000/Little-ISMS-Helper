@@ -108,10 +108,10 @@ final class ModuleGateRule extends ClassLikeGateRule
     {
         $name = $reflection->getName();
         if (str_starts_with($name, 'App\Form\\')) {
-            return $this->formPass($classNode, $scope);
+            return $this->formPass($classNode, $reflection, $scope);
         }
         if (str_starts_with($name, 'App\Controller\\') && !$reflection->isAbstract()) {
-            return $this->controllerPass($classNode, $scope);
+            return $this->controllerPass($classNode, $reflection, $scope);
         }
 
         return [];
@@ -120,7 +120,7 @@ final class ModuleGateRule extends ClassLikeGateRule
     // ── Form pass ────────────────────────────────────────────────────────
 
     /** @return list<IdentifierRuleError> */
-    private function formPass(Node\Stmt\ClassLike $classNode, Scope $scope): array
+    private function formPass(Node\Stmt\ClassLike $classNode, ClassReflection $class, Scope $scope): array
     {
         $file = $scope->getFile();
         $parents = GateAst::parents($classNode);
@@ -130,10 +130,31 @@ final class ModuleGateRule extends ClassLikeGateRule
         }
         $errors = [];
         $calls = GateAst::find($classNode, static fn (Node $n): bool => GateAst::isMethodCall($n, 'add', 'addModuleGatedField'));
+        $regulatoryClass = false;
+        foreach ($calls as $call) {
+            $viaHelper = GateAst::callName($call) === 'addmodulegatedfield';
+            foreach (GateAst::strings(GateAst::arg($call, $viaHelper ? 2 : 0, $viaHelper ? 'name' : 'child'), $scope) as $field) {
+                $regulatoryClass = $regulatoryClass || preg_match(self::REGULATORY, $field) === 1;
+            }
+        }
         foreach ($calls as $call) {
             \assert($call instanceof Expr\MethodCall || $call instanceof Expr\NullsafeMethodCall);
             $viaHelper = GateAst::callName($call) === 'addmodulegatedfield';
-            $fields = GateAst::strings(GateAst::arg($call, $viaHelper ? 2 : 0, $viaHelper ? 'name' : 'child'), $scope);
+            $nameArg = GateAst::arg($call, $viaHelper ? 2 : 0, $viaHelper ? 'name' : 'child');
+            $fields = GateAst::strings($nameArg, $scope);
+            if ($fields === [] && !$viaHelper && $nameArg !== null && $regulatoryClass
+                && $this->dynamicNameMayBeRegulatory($nameArg)
+                && !$this->markerAt($file, $call, $parents)
+                && $this->gateOf($call, $parents, $methods, $scope, $class) === null) {
+                // G58: a name that is no constant (`$prefix . 'DoraNote'`) cannot be matched against REGULATORY.
+                $errors[] = RuleErrorBuilder::message(sprintf(
+                    'Gate 11 [%s:?]: form field with a name that is not constant, added without a module gate in a '
+                    . 'form with regulatory fields (isModuleActive() block, or `// %s: <reason>` naming the field).',
+                    GateAst::relative($file),
+                    self::MARKER,
+                ))->identifier('gate11.formFieldDynamic')->line($call->name instanceof Node\Identifier
+                    ? $call->name->getStartLine() : $call->getStartLine())->build();
+            }
             foreach ($fields as $field) {
                 if (preg_match(self::REGULATORY, $field) !== 1) {
                     continue;
@@ -146,7 +167,7 @@ final class ModuleGateRule extends ClassLikeGateRule
                     $keys = GateAst::strings(GateAst::arg($call, 1, 'moduleKey'), $scope);
                     $gate = $keys === [] ? ['*'] : $keys;
                 } else {
-                    $gate = $this->gateOf($call, $parents, $methods, $scope);
+                    $gate = $this->gateOf($call, $parents, $methods, $scope, $class);
                 }
                 if ($gate === null) {
                     $errors[] = $this->formError($file, $call, $field, sprintf(
@@ -167,6 +188,20 @@ final class ModuleGateRule extends ClassLikeGateRule
         }
 
         return $errors;
+    }
+
+    /** A non-constant field name is a finding unless its constant parts show it is no framework field (`'sdm_' . $x`). */
+    private function dynamicNameMayBeRegulatory(Expr $name): bool
+    {
+        $literals = GateAst::find($name, static fn (Node $n): bool => $n instanceof Node\Scalar\String_);
+        foreach ($literals as $literal) {
+            \assert($literal instanceof Node\Scalar\String_);
+            if (preg_match(self::REGULATORY, $literal->value) === 1) {
+                return true;
+            }
+        }
+
+        return $literals === [];
     }
 
     /** @param \SplObjectStorage<Node, Node> $parents */
@@ -196,14 +231,20 @@ final class ModuleGateRule extends ClassLikeGateRule
      * @param list<string> $seen
      * @return list<string>|null
      */
-    private function gateOf(Node $node, \SplObjectStorage $parents, array $methods, Scope $scope, array $seen = []): ?array
-    {
+    private function gateOf(
+        Node $node,
+        \SplObjectStorage $parents,
+        array $methods,
+        Scope $scope,
+        ClassReflection $class,
+        array $seen = [],
+    ): ?array {
         $child = $node;
         while ($parents->contains($child)) {
             $parent = $parents[$child];
             if (($parent instanceof Node\Stmt\If_ || $parent instanceof Node\Stmt\ElseIf_)
                 && in_array($child, $parent->stmts, true)) {
-                $modules = $this->gateCondition($parent->cond, $scope);
+                $modules = $this->gateCondition($parent->cond, $scope, $class, $this->enclosingMethod($parent, $parents));
                 if ($modules !== null) {
                     return $modules;
                 }
@@ -213,14 +254,21 @@ final class ModuleGateRule extends ClassLikeGateRule
                 if (!$parent->isPrivate() && !$parent->isProtected() || in_array($name, $seen, true)) {
                     return null;
                 }
-                $callers = GateAst::find(array_values($methods), static fn (Node $n): bool => $n instanceof Expr\MethodCall
-                    && $n->var instanceof Expr\Variable && $n->var->name === 'this' && GateAst::callName($n) === $name);
+                // G59: `$this->m()`, `$this->m(...)`, `[$this, 'm']` (array_map, call_user_func) and `self::m()` call it.
+                $callers = [];
+                foreach (GateAst::calls(array_values($methods), $scope) as $call) {
+                    $own = $call['receiver'] instanceof Expr\Variable && $call['receiver']->name === 'this'
+                        || in_array($call['class'], ['self', 'static', $class->getName()], true);
+                    if ($call['name'] === $name && $own) {
+                        $callers[] = $call['node'];
+                    }
+                }
                 if ($callers === []) {
                     return null;
                 }
                 $all = [];
                 foreach ($callers as $caller) {
-                    $modules = $this->gateOf($caller, $parents, $methods, $scope, [...$seen, $name]);
+                    $modules = $this->gateOf($caller, $parents, $methods, $scope, $class, [...$seen, $name]);
                     if ($modules === null) {
                         return null;
                     }
@@ -240,21 +288,21 @@ final class ModuleGateRule extends ClassLikeGateRule
      *
      * @return list<string>|null
      */
-    private function gateCondition(Expr $cond, Scope $scope): ?array
+    private function gateCondition(Expr $cond, Scope $scope, ClassReflection $class, ?Node $method): ?array
     {
         if ($cond instanceof Expr\BinaryOp\BooleanAnd || $cond instanceof Expr\BinaryOp\LogicalAnd) {
             if (GateAst::isFalse($cond->left) || GateAst::isFalse($cond->right)) {
                 return null;
             }
-            $left = $this->gateCondition($cond->left, $scope);
-            $right = $this->gateCondition($cond->right, $scope);
+            $left = $this->gateCondition($cond->left, $scope, $class, $method);
+            $right = $this->gateCondition($cond->right, $scope, $class, $method);
             if ($left === null && $right === null) {
                 return null;
             }
 
             return array_values(array_unique([...$left ?? [], ...$right ?? []]));
         }
-        if (GateAst::isMethodCall($cond, 'isModuleActive', 'isAnyModuleActive')) {
+        if ($this->isModuleCall($cond, ['isModuleActive', 'isAnyModuleActive'], $class, $method, $scope)) {
             \assert($cond instanceof Expr\MethodCall || $cond instanceof Expr\NullsafeMethodCall);
             $keys = [];
             foreach ($cond->getArgs() as $arg) {
@@ -269,6 +317,39 @@ final class ModuleGateRule extends ClassLikeGateRule
         }
 
         return null;
+    }
+
+    /** @param \SplObjectStorage<Node, Node> $parents */
+    private function enclosingMethod(Node $node, \SplObjectStorage $parents): ?Node
+    {
+        while ($parents->contains($node)) {
+            $node = $parents[$node];
+            if ($node instanceof Node\FunctionLike) {
+                return $node;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * A call of the module switch: on `$this` (own method, ModuleAwareFormTrait, ModuleGatedControllerTrait) or on
+     * something typed ModuleConfigurationService (G60: `$this->flags->isModuleActive()` of a foreign object decides
+     * nothing). Without a class (ModuleEntityUseRule) the receiver is not checked.
+     *
+     * @param list<string> $names
+     */
+    private function isModuleCall(Node $node, array $names, ?ClassReflection $class, ?Node $method, Scope $scope): bool
+    {
+        if (!GateAst::isMethodCall($node, ...$names)) {
+            return false;
+        }
+        \assert($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall);
+        if ($class === null || ($node->var instanceof Expr\Variable && $node->var->name === 'this')) {
+            return true;
+        }
+
+        return GateAst::isA($node->var, $class, $method, $scope, 'App\Service\ModuleConfigurationService');
     }
 
     /** @return list<string> */
@@ -295,7 +376,7 @@ final class ModuleGateRule extends ClassLikeGateRule
     // ── Controller pass ──────────────────────────────────────────────────
 
     /** @return list<IdentifierRuleError> */
-    private function controllerPass(Node\Stmt\ClassLike $classNode, Scope $scope): array
+    private function controllerPass(Node\Stmt\ClassLike $classNode, ClassReflection $class, Scope $scope): array
     {
         $file = $scope->getFile();
         if (GateAst::markerOnMember($file, self::MARKER, $classNode)) {
@@ -318,7 +399,7 @@ final class ModuleGateRule extends ClassLikeGateRule
             if (GateAst::markerOnMember($file, self::MARKER, $method)) {
                 continue;
             }
-            $gated = [...$classModules, ...$this->requiredModules($method, $scope), ...$this->decidingChecks($method, $scope)];
+            $gated = [...$classModules, ...$this->requiredModules($method, $scope), ...$this->decidingChecks($method, $scope, $class)];
             [$paths, $names, $requirements] = $routes === [] ? [[''], [''], [[]]] : $this->routeParts($routes, $scope);
             foreach ($paths as $i => $path) {
                 foreach ($prefixes === [] ? [''] : $prefixes as $prefix) {
@@ -399,43 +480,63 @@ final class ModuleGateRule extends ClassLikeGateRule
 
     /**
      * Modules of checkModuleActive()/isModuleActive() calls whose result ends the action when the module is off
-     * (T4 M1–M3): the failure branch of an `if` returns or throws, and its condition is true whenever the module is
-     * off — `!isModuleActive('x')`, `isModuleActive('x') === false`, `checkModuleActive('x')` (a redirect when off),
-     * `!a || !b`. An `if (isModuleActive('x')) { return redirect }` (inverted), `&&` with another condition and a
-     * module flag passed into `render([...])` gate nothing. `if (isModuleActive('x')) { … } else { return … }` and
-     * `return isModuleActive('x') ? page : refusal` / `return checkModuleActive('x') ?? page` decide as well.
+     * (T4 M1–M3): the failure branch of an `if` refuses (redirect, 403/404, throw — G52: any other `return` serves
+     * the page anyway), and its condition is true whenever the module is off — `!isModuleActive('x')`,
+     * `isModuleActive('x') === false`, `checkModuleActive('x')` (a redirect when off), `!a || !b`. An
+     * `if (isModuleActive('x')) { return redirect }` (inverted), `&&` with another condition and a module flag
+     * passed into `render([...])` gate nothing. `if (isModuleActive('x')) { … } else { return refusal }` and
+     * `return isModuleActive('x') ? page : refusal` / `return checkModuleActive('x') ?? page` decide as well (G51:
+     * the branch taken with the module off must be the refusal). G53: the check must stand before the first side
+     * effect (flush, persist, remove, save…, file writes) of the action. G60: the receiver is `$this` or a
+     * ModuleConfigurationService (checked when $class is given).
      *
      * @return list<string>
      */
-    public function decidingChecks(ClassMethod $method, Scope $scope): array
+    public function decidingChecks(ClassMethod $method, Scope $scope, ?ClassReflection $class = null): array
     {
+        $ctx = ['class' => $class, 'method' => $method];
         $variables = [];
+        $refusing = [];
         foreach (GateAst::find($method, static fn (Node $n): bool => $n instanceof Expr\Assign, true) as $assign) {
             \assert($assign instanceof Expr\Assign);
-            if ($assign->var instanceof Expr\Variable && is_string($assign->var->name)
-                && GateAst::isMethodCall($assign->expr, 'checkModuleActive', 'isModuleActive', 'isAnyModuleActive')) {
-                $variables[$assign->var->name] = $assign->expr;
+            if ($assign->var instanceof Expr\Variable && is_string($assign->var->name)) {
+                if ($this->isModuleCall($assign->expr, ['checkModuleActive', 'isModuleActive', 'isAnyModuleActive'], $class, $method, $scope)) {
+                    $variables[$assign->var->name] = $assign->expr;
+                }
+                if ($this->isModuleCall($assign->expr, ['checkModuleActive'], $class, $method, $scope)
+                    || $this->refusalExpr($assign->expr, [])) {
+                    $refusing[] = $assign->var->name;
+                }
             }
         }
+        $firstEffect = $this->firstSideEffect($method, $scope);
 
         $modules = [];
         foreach (GateAst::find($method, static fn (Node $n): bool => true, true) as $n) {
+            if ($firstEffect !== null && $n->getStartFilePos() > $firstEffect) {
+                continue;
+            }
             if ($n instanceof Node\Stmt\If_ || $n instanceof Node\Stmt\ElseIf_) {
-                if (GateAst::endsAction($n->stmts)) {
-                    $modules = [...$modules, ...$this->offWhen($n->cond, $variables, $scope, false)];
+                if ($this->refuses($n->stmts, $refusing)) {
+                    $modules = [...$modules, ...$this->offWhen($n->cond, $variables, $scope, false, $ctx)];
                 }
                 if ($n instanceof Node\Stmt\If_ && $n->else !== null && $n->elseifs === []
-                    && GateAst::endsAction($n->else->stmts)) {
-                    $modules = [...$modules, ...$this->offWhen($n->cond, $variables, $scope, true)];
+                    && $this->refuses($n->else->stmts, $refusing)) {
+                    $modules = [...$modules, ...$this->offWhen($n->cond, $variables, $scope, true, $ctx)];
                 }
             }
             if ($n instanceof Node\Stmt\Return_) {
                 $expr = $n->expr;
                 if ($expr instanceof Expr\Ternary) {
-                    $modules = [...$modules, ...$this->offWhen($expr->cond, $variables, $scope, false),
-                        ...$this->offWhen($expr->cond, $variables, $scope, true)];
+                    if ($this->refusalExpr($expr->if ?? $expr->cond, $refusing)) {
+                        $modules = [...$modules, ...$this->offWhen($expr->cond, $variables, $scope, false, $ctx)];
+                    }
+                    if ($this->refusalExpr($expr->else, $refusing)) {
+                        $modules = [...$modules, ...$this->offWhen($expr->cond, $variables, $scope, true, $ctx)];
+                    }
                 }
-                if ($expr instanceof Expr\BinaryOp\Coalesce && GateAst::isMethodCall($expr->left, 'checkModuleActive')) {
+                if ($expr instanceof Expr\BinaryOp\Coalesce
+                    && $this->isModuleCall($expr->left, ['checkModuleActive'], $class, $method, $scope)) {
                     $modules = [...$modules, ...$this->modulesOf($expr->left, $scope)];
                 }
             }
@@ -444,13 +545,82 @@ final class ModuleGateRule extends ClassLikeGateRule
         return $modules;
     }
 
+    /** Start offset of the first call in the action that writes (G53), null when there is none. */
+    private function firstSideEffect(ClassMethod $method, Scope $scope): ?int
+    {
+        $first = null;
+        foreach (GateAst::calls($method, $scope, true) as $call) {
+            if ($call['name'] !== null && preg_match(
+                '/^(flush|persist|remove|executestatement|executeupdate|file_put_contents|unlink|save\w*|delete\w*)$/',
+                $call['name'],
+            ) === 1) {
+                $pos = $call['node']->getStartFilePos();
+                $first = $first === null ? $pos : min($first, $pos);
+            }
+        }
+
+        return $first;
+    }
+
+    /**
+     * True when the statements refuse the request: they throw, deny access or return a redirect / error response.
+     *
+     * @param Node|list<Node> $nodes
+     * @param list<string> $refusing variables that hold a refusal (`$r = $this->checkModuleActive(…)`)
+     */
+    private function refuses(Node|array $nodes, array $refusing): bool
+    {
+        foreach (GateAst::find($nodes, static fn (Node $n): bool => true, true) as $n) {
+            if ($n instanceof Expr\Throw_ || GateAst::isMethodCall($n, 'denyAccessUnlessGranted')) {
+                return true;
+            }
+            if ($n instanceof Node\Stmt\Return_ && $n->expr !== null && $this->refusalExpr($n->expr, $refusing)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @param list<string> $refusing */
+    private function refusalExpr(?Expr $expr, array $refusing): bool
+    {
+        if ($expr === null) {
+            return false;
+        }
+        if ($expr instanceof Expr\Variable) {
+            return is_string($expr->name) && in_array($expr->name, $refusing, true);
+        }
+        foreach (GateAst::find($expr, static fn (Node $n): bool => true) as $n) {
+            if ($n instanceof Expr\Throw_) {
+                return true;
+            }
+            if (($n instanceof Expr\MethodCall || $n instanceof Expr\NullsafeMethodCall || $n instanceof Expr\StaticCall)
+                && preg_match('/^(redirect\w*|createnotfoundexception|createaccessdeniedexception|forward)$/', GateAst::callName($n) ?? '') === 1) {
+                return true;
+            }
+            if ($n instanceof Expr\New_ && $n->class instanceof Node\Name
+                && preg_match('/RedirectResponse$|AccessDenied\w*Exception$|NotFound\w*Exception$|Forbidden\w*Exception$/', $n->class->toString()) === 1) {
+                return true;
+            }
+            if ($n instanceof Node\Arg && (($n->value instanceof Node\Scalar\Int_ && $n->value->value >= 300 && $n->value->value < 600)
+                || ($n->value instanceof Expr\ClassConstFetch && $n->value->name instanceof Node\Identifier
+                    && preg_match('/^HTTP_(?!OK$|CREATED$|ACCEPTED$|NO_CONTENT$|CONTINUE$)/', $n->value->name->toString()) === 1))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Modules for which $cond is true whenever the module is off ($negate: false whenever it is off).
      *
      * @param array<string, Expr> $variables
+     * @param array{class: ?ClassReflection, method: ?Node} $ctx
      * @return list<string>
      */
-    private function offWhen(Expr $cond, array $variables, Scope $scope, bool $negate): array
+    private function offWhen(Expr $cond, array $variables, Scope $scope, bool $negate, array $ctx): array
     {
         if ($cond instanceof Expr\Variable && is_string($cond->name) && isset($variables[$cond->name])) {
             $cond = $variables[$cond->name];
@@ -459,34 +629,36 @@ final class ModuleGateRule extends ClassLikeGateRule
             $cond = $cond->expr;
         }
         if ($cond instanceof Expr\BooleanNot) {
-            return $this->offWhen($cond->expr, $variables, $scope, !$negate);
+            return $this->offWhen($cond->expr, $variables, $scope, !$negate, $ctx);
         }
         if ($cond instanceof Expr\BinaryOp\Identical || $cond instanceof Expr\BinaryOp\Equal
             || $cond instanceof Expr\BinaryOp\NotIdentical || $cond instanceof Expr\BinaryOp\NotEqual) {
             $flip = $cond instanceof Expr\BinaryOp\NotIdentical || $cond instanceof Expr\BinaryOp\NotEqual;
             foreach ([[$cond->left, $cond->right], [$cond->right, $cond->left]] as [$side, $literal]) {
                 if (GateAst::isFalse($literal) || GateAst::isNull($literal)) {
-                    return $this->offWhen($side, $variables, $scope, $negate !== !$flip);
+                    return $this->offWhen($side, $variables, $scope, $negate !== !$flip, $ctx);
                 }
                 if (GateAst::isTrue($literal)) {
-                    return $this->offWhen($side, $variables, $scope, $negate !== $flip);
+                    return $this->offWhen($side, $variables, $scope, $negate !== $flip, $ctx);
                 }
             }
 
             return [];
         }
         if (!$negate && ($cond instanceof Expr\BinaryOp\BooleanOr || $cond instanceof Expr\BinaryOp\LogicalOr)) {
-            return [...$this->offWhen($cond->left, $variables, $scope, false), ...$this->offWhen($cond->right, $variables, $scope, false)];
+            return [...$this->offWhen($cond->left, $variables, $scope, false, $ctx),
+                ...$this->offWhen($cond->right, $variables, $scope, false, $ctx)];
         }
         if ($negate && ($cond instanceof Expr\BinaryOp\BooleanAnd || $cond instanceof Expr\BinaryOp\LogicalAnd)) {
             // `if (a && b) { page } else { refuse }`: off a or off b ends the action.
-            return [...$this->offWhen($cond->left, $variables, $scope, true), ...$this->offWhen($cond->right, $variables, $scope, true)];
+            return [...$this->offWhen($cond->left, $variables, $scope, true, $ctx),
+                ...$this->offWhen($cond->right, $variables, $scope, true, $ctx)];
         }
         // checkModuleActive() is truthy (a redirect) when the module is off; isModuleActive() is true when it is on.
-        if (GateAst::isMethodCall($cond, 'checkModuleActive')) {
+        if ($this->isModuleCall($cond, ['checkModuleActive'], $ctx['class'], $ctx['method'], $scope)) {
             return $negate ? [] : $this->modulesOf($cond, $scope);
         }
-        if (GateAst::isMethodCall($cond, 'isModuleActive', 'isAnyModuleActive')) {
+        if ($this->isModuleCall($cond, ['isModuleActive', 'isAnyModuleActive'], $ctx['class'], $ctx['method'], $scope)) {
             return $negate ? $this->modulesOf($cond, $scope) : [];
         }
 

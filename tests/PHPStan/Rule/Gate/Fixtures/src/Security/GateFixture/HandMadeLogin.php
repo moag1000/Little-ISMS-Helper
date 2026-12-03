@@ -101,4 +101,71 @@ final class HandMadeLogin
         $this->tokenStorage->setToken($token);
         $mfa->begin($session, $token->getUser());
     }
+
+    public function beginInDeadBranch(TokenInterface $token, SessionInterface $session): void
+    {
+        $this->tokenStorage->setToken($token); // expect: gate91.handMadeLogin
+        if (false) {
+            $this->state->begin($session, $token->getUser());
+        }
+    }
+
+    public function beginAfterReturn(TokenInterface $token, SessionInterface $session): void
+    {
+        $this->tokenStorage->setToken($token); // expect: gate91.handMadeLogin
+
+        return;
+        $this->state->begin($session, $token->getUser());
+    }
+
+    public function beginInLiveBranch(TokenInterface $token, SessionInterface $session): void
+    {
+        $this->tokenStorage->setToken($token);
+        if ($token->getUser() !== null) {
+            $this->state->begin($session, $token->getUser());
+        }
+    }
+
+    public function foldedCallable(TokenInterface $token): void
+    {
+        call_user_func([$this->tokenStorage, 'set' . 'Token'], $token); // expect: gate91.handMadeLogin
+        $name = 'set' . 'Token';
+        $this->tokenStorage->{$name}($token); // expect: gate91.handMadeLogin
+        $this->tokenStorage->setToken(...); // expect: gate91.handMadeLogin
+    }
+
+    public function foldedSessionKeys(SessionInterface $session, TokenInterface $token): void
+    {
+        $session->set(implode('_', ['', 'security', 'main']), 'x'); // expect: gate91.handMadeLogin
+        $session->set(strrev('niam_ytiruces_'), 'x'); // expect: gate91.handMadeLogin
+        $session->set(implode('_', ['', 'secure', 'main']), 'x');
+        $session->set('_security' . '.mfa_state', 'x'); // expect: gate91.sessionKey
+        $session->get(implode('.', ['_security', 'mfa_verified'])); // expect: gate91.sessionKey
+    }
+
+    public function globals(): void
+    {
+        $GLOBALS['_SESSION']['x'] = 1; // expect: gate91.handMadeLogin
+    }
+}
+
+/** Gate 91: a trait's methods are read in the context of the class that uses it. */
+trait HandMadeLoginTrait
+{
+    private TokenStorageInterface $traitStorage;
+
+    public function inTrait(TokenInterface $token): void
+    {
+        $this->traitStorage->setToken($token); // expect: gate91.handMadeLogin
+    }
+}
+
+final class HandMadeLoginUsingTrait
+{
+    use HandMadeLoginTrait;
+
+    public function __construct(TokenStorageInterface $traitStorage)
+    {
+        $this->traitStorage = $traitStorage;
+    }
 }

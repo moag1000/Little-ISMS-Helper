@@ -603,7 +603,8 @@ final class GateAst
                 }
             } elseif ($n instanceof Expr\FuncCall) {
                 $list = $n->name instanceof Node\Name ? [strtolower($n->name->getLast())] : (
-                    $n->name instanceof Expr\Array_ ? [] : $names($n->name));
+                    $n->name instanceof Expr\Array_ ? [] : $names($n->name)
+                );
                 if (!$n->name instanceof Expr\Array_) {
                     foreach ($list === [] ? [null] : $list as $name) {
                         $calls[] = ['node' => $n, 'receiver' => null, 'class' => null, 'name' => $name, 'args' => $args, 'kind' => 'function'];
@@ -655,9 +656,6 @@ final class GateAst
         $child = $node;
         while (isset($parents[$child])) {
             $parent = $parents[$child];
-            if ($parent instanceof Node\FunctionLike) {
-                return false;
-            }
             if (($parent instanceof Node\Stmt\If_ || $parent instanceof Node\Stmt\ElseIf_ || $parent instanceof Node\Stmt\While_)
                 && in_array($child, $parent->stmts, true) && $scope->getType($parent->cond)->toBoolean()->isFalse()->yes()) {
                 return true;
@@ -694,6 +692,9 @@ final class GateAst
                         }
                     }
                 }
+            }
+            if ($parent instanceof Node\FunctionLike) {
+                return false; // the body of a function is checked above; a caller of it is another question
             }
             $child = $parent;
         }

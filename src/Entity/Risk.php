@@ -133,9 +133,7 @@ class Risk
     #[Groups(['risk:read', 'risk:write']), ModuleField('privacy')]
     private bool $involvesSpecialCategoryData = false;
 
-    /**
-     * Legal basis for processing (Art. 6 DSGVO)
-     */
+    /** Legal basis for processing (Art. 6 DSGVO) */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
     #[Assert\Choice(

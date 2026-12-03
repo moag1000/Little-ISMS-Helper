@@ -66,7 +66,7 @@ class CreateScreenshotUserCommand
         }
 
         $tenant = $this->resolveTenant($tenantCode, $tenantName);
-        $user = $this->userRepository->findOneBy(['email' => $email]);
+        $user = $this->userRepository->findOneBy(['email' => $email]); // @phpstan-ignore tenant.unscopedBackgroundQuery (operator CLI finds an account by e-mail across organisations)
         $isNew = $user === null;
 
         if ($isNew) {

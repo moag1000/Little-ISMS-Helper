@@ -3,8 +3,8 @@
 src/Controller/AuditFreezeController.php:184
 src/Controller/AuditFreezeController.php:190
 src/Controller/ManagementReportController.php:906
-src/Entity/AccessReviewCampaign.php:151
-src/Entity/AccessReviewCampaign.php:180
+src/Entity/AccessReviewCampaign.php:152
+src/Entity/AccessReviewCampaign.php:182
 src/Entity/AccessReviewItem.php:174
 src/Entity/ComplianceRequirement.php:557
 src/Repository/ComplianceMappingRepository.php:67

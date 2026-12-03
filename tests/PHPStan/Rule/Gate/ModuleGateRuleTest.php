@@ -36,4 +36,22 @@ final class ModuleGateRuleTest extends GateRuleTestCase
     {
         $this->assertFixture('src/Controller/GateFixture/RecordExportController.php');
     }
+
+    #[Test]
+    public function checksInsideTheActionMustRefuseBeforeAnySideEffect(): void
+    {
+        $this->assertFixture('src/Controller/GateFixture/SupplierMutationController.php');
+    }
+
+    #[Test]
+    public function aRouteInATraitIsReadInTheUsingClass(): void
+    {
+        $this->assertFixture('src/Controller/GateFixture/SupplierTraitController.php');
+    }
+
+    #[Test]
+    public function hiddenFormGatesAndFieldNames(): void
+    {
+        $this->assertFixture('src/Form/GateFixture/ModuleMutationsType.php');
+    }
 }

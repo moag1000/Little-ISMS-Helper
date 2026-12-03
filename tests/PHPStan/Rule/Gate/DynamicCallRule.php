@@ -55,6 +55,8 @@ final class DynamicCallRule implements Rule
 
     /** @var \SplObjectStorage<Node, Node\FunctionLike>|null */
     private ?\SplObjectStorage $locals = null;
+    /** @var array<string, true> */
+    private array $reported = [];
 
     public function __construct(private readonly ReflectionProvider $reflectionProvider)
     {
@@ -82,6 +84,12 @@ final class DynamicCallRule implements Rule
         if ($id === null || GateAst::markerAbove($scope->getFile(), self::MARKER, $node->getStartLine())) {
             return [];
         }
+
+        $key = $scope->getClassReflection()?->getName() . $scope->getFile() . ':' . $node->getStartLine() . ':' . $node->getStartFilePos() . ':' . $id;
+        if (isset($this->reported[$key])) {
+            return []; // PHPStan visits a nullsafe call twice
+        }
+        $this->reported[$key] = true;
 
         return [$this->error($id, (string) $message, $node, $scope)];
     }
@@ -152,8 +160,11 @@ final class DynamicCallRule implements Rule
         }
         if ($node instanceof Node\Scalar\String_ && preg_match('/^\\\\?App\\\\[A-Za-z0-9_\\\\]+$/', $node->value) === 1
             && $this->reflectionProvider->hasClass(ltrim($node->value, '\\'))) {
-            return ['classNameString', sprintf('class `%s` named by a string — write `%s::class`, so its type is known.',
-                ltrim($node->value, '\\'), substr((string) strrchr('\\' . $node->value, '\\'), 1))];
+            return ['classNameString', sprintf(
+                'class `%s` named by a string — write `%s::class`, so its type is known.',
+                ltrim($node->value, '\\'),
+                substr((string) strrchr('\\' . $node->value, '\\'), 1)
+            )];
         }
 
         return null;
@@ -267,8 +278,12 @@ final class DynamicCallRule implements Rule
 
     private function error(string $id, string $message, Node $node, Scope $scope): IdentifierRuleError
     {
-        return RuleErrorBuilder::message(sprintf('Gate 107 [%s]: %s Reviewed exception: `// %s: <reason>`.',
-            GateAst::relative($scope->getFile()), $message, self::MARKER))
+        return RuleErrorBuilder::message(sprintf(
+            'Gate 107 [%s]: %s Reviewed exception: `// %s: <reason>`.',
+            GateAst::relative($scope->getFile()),
+            $message,
+            self::MARKER
+        ))
             ->identifier('gate107.' . $id)->line($node->getStartLine())->build();
     }
 }

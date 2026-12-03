@@ -50,9 +50,7 @@ class DataProtectionImpactAssessment
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this DPIA
-     */
+    /** Multi-Tenancy: Tenant that owns this DPIA */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]

@@ -121,6 +121,7 @@ final class ProcessCertificateOcrJob implements AsyncJobInterface
         $path = $uploads->resolve($filePath);
         if ($path === null && \App\Service\Upload\StoredFilePath::isPublicUpload($filePath, ProtectedUploads::DOCUMENTS)) {
             // Not on disk (yet): the place it belongs, never a join of the stored value (S19).
+            // @stored-path-ok: file name of a value isPublicUpload() accepted, on the fixed documents folder
             $path = $uploads->directory(ProtectedUploads::DOCUMENTS) . '/' . basename($filePath);
         }
         if ($path === null) {

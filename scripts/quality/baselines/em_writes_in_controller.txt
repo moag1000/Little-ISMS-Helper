@@ -70,11 +70,11 @@ src/Controller/Admin/SupplierCriticalityController.php:117
 src/Controller/Admin/SupplierCriticalityController.php:171
 src/Controller/Admin/SupplierCriticalityController.php:172
 src/Controller/Admin/SystemSettings/DataRetentionController.php:112
-src/Controller/Admin/TagController.php:89
-src/Controller/Admin/TagController.php:90
-src/Controller/Admin/TagController.php:113
-src/Controller/Admin/TagController.php:138
-src/Controller/Admin/TagController.php:139
+src/Controller/Admin/TagController.php:93
+src/Controller/Admin/TagController.php:94
+src/Controller/Admin/TagController.php:117
+src/Controller/Admin/TagController.php:142
+src/Controller/Admin/TagController.php:143
 src/Controller/Admin/TenantComplianceSettingsController.php:83
 src/Controller/Admin/TenantEmailBrandingController.php:54
 src/Controller/Admin/TrustCenterAdminController.php:79

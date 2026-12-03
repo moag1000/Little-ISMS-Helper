@@ -104,4 +104,47 @@ final class MarkupExtension
 
         return new PhpWord(); // expect: gate92.phpWord
     }
+
+    private const IS_SAFE = 'is_safe';
+
+    /** G27 / G33: the option key through a class constant or a concatenation. */
+    public function keyFolded(): array
+    {
+        return [
+            new TwigFilter('f', $this->a(...), [self::IS_SAFE => ['html']]), // expect: gate92.isSafe
+            new TwigFilter('g', $this->a(...), ['is_' . 'safe' => ['html']]), // expect: gate92.isSafe
+            new TwigFilter('h', $this->a(...), ['needs_environment' => true]),
+        ];
+    }
+
+    /** G25 / G28: a subclass is the class. */
+    public function subclasses(string $x): array
+    {
+        return [
+            new MyMarkup($x, 'UTF-8'), // expect: gate92.markup
+            new MyWord(), // expect: gate92.phpWord
+        ];
+    }
+}
+
+class MyMarkup extends Markup // expect: gate92.markupSubclass
+{
+}
+
+class MyWord extends PhpWord // expect: gate92.phpWordSubclass
+{
+}
+
+/** G29: a trait's `new Markup()` is reported in the context of the class that uses it. */
+trait MarkupTrait
+{
+    public function fromTrait(string $x): Markup
+    {
+        return new Markup($x, 'UTF-8'); // expect: gate92.markup
+    }
+}
+
+final class MarkupTraitUser
+{
+    use MarkupTrait;
 }

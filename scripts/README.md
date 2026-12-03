@@ -360,13 +360,20 @@ Musterregeln jede Schreibweise einzeln einholen, prüfen CSRF, Modul-Gate und Jo
 | S1–S5, B24–B26 | Gate 93 (`SsoClaimPolicyRule`, `check_sso_claim_policy.py`) | `isEmailVerified($c);` als bloße Anweisung oder in `if (false)`; `array_merge($id, $ui)` in einem Authenticator; `$_SERVER['HTTP_HOST']`, `headers->get('host')`, `getBaseUrl()`, `generate(…, ABSOLUTE_URL)`; `$linkByEmail = true`; `$id = null; processResponse($id)`; `AZURE_ALLOW_EMAIL_LINKING=true` in `.env.docker`/`.env.minimal`/Compose; Parameter als `%env(...)%`/`!php/const` | Nur fünf Host-Aufrufe, Merge-Regel nur in `App\Service\Sso`, Konfiguration nur in `.env`/`.env.prod.example` |
 | B3, B15–B20 | Gate 94 (`StoredFilePathRule`, ersetzt das Python-Gate) | `sprintf`, `implode`, `Path::join`, Interpolation, Zeilenumbruch, `->{'getLogoPath'}()`, Alias-Variable, `file_get_contents`/`unlink`/`Filesystem::remove`/`new BinaryFileResponse` auf dem gespeicherten Pfad, Marker ohne Grund | Ein-Zeilen-Regex mit fünf festen Gettern; jetzt Getter aus `StoredFilePath::FIELDS`. Fund: `EvidenceDocuments::file()` las ohne `ProtectedUploads` den rohen Dokumentpfad (jetzt null) |
 | B11–B14 | Gate 97 (`TenantPinRestoreRule`, ersetzt das Python-Gate) | `finally` liest den Kontext nur; Zeilenumbruch nach `->`; `call_user_func([$tc, 'setCurrentTenant'])`, `->{'setCurrent'.'Tenant'}()`, `$m = 'setNoOrganisation'`, `[$tc, '…']()`; Pin in einer Pfeilfunktion im `try` | Das Wort `tenantContext` im `finally` galt als Restore |
-| B41 | Gate 85 (`FulfillmentSingleWriterRule`) | `$row->setStatus('compliant')`, `->{'setStatus'}()`, `[$row, 'setFulfillmentPercentage']` auf einer `ComplianceRequirementFulfillment` | Empfänger nur über den Variablennamen erkannt |
+| B41 | Gate 85 (seit G1a `#[OnlyCalledFrom]` + `OnlyCalledFromRule`) | `$row->setStatus('compliant')`, `->{'setStatus'}()`, `[$row, 'setFulfillmentPercentage']` auf einer `ComplianceRequirementFulfillment` | Empfänger nur über den Variablennamen erkannt |
 | F1, K1–K3 | Gates 91, 92 (PHP) | `'_security' . '_main'`, `sprintf('%s_%s', '_security', 'main')`; `setSafeClasses()`/`addSafeClass()`; `'Twig\\Markup'` als String; zweites `new Markup` unter einem markierten | Konstante Teile wurden nicht gefaltet, Marker galt drei Zeilen weit |
 | B4–B6 | Gate 90 + `ModuleAndJobRouteSweepTest` | Job-Id aus `$_GET`; `->$f($id)`; `(new JobStatusService())->read($id)`. Sweep: `#[IsGranted(AsyncJobVoter::ACCESS)]` am Status-Endpunkt entfernt → andere Organisation liest den Job → rot | Wrapper-Dienst ohne „Job“ im Namen blieb unsichtbar |
 | B7–B10 | Gate 82 | Workflow in `config/packages/zz.yaml` mit `ROLE_USER`; `setApproverRole('ROLE_USER')` in `src/Service/`; über Klassenkonstante; nicht auflösbare Rolle in `findByRoleInTenant($r)` / `findUsersByRoles` | Nur `config/workflows/**` und `src/Command/` gelesen |
 | B1, B21–B23 | Gates 92 (Twig), 84 | `\|merge({...})` in `trans`-Parametern; `fputcsv(...)` als Callable, `'fputcsv'` als Variable; `@csv-sanitize-exempt:` ohne Grund; `$cell->setValue($s->getName())` | Nur die erste Map; nur direkte Aufrufe |
 | B27–B40 | Gates 62, 71, 73–75, 78–81, 87 | siehe `test_t4_quality_gate_mutations.py` (Risikowert über Variable/`in_array`/Konstante/Cast/Twig-Bereich; Copy in Template-Text und JS; `btn btn-` im `set`; Listen-/Detailseite unter anderem Namen; Zeilenumbruch vor `getManagementKPIs`; Ton über `matches`/if-Kette/anderen Alias; dynamischer Stimulus-Controller; EU-Liste geteilt/als Ländernamen; Sortierrichtung in Variable/String/benanntem Argument) | Dateinamen- und Zeilenmuster |
 | T6 | `TenantlessInsertGuard` | Zeile ohne Organisation außerhalb der Tests → `outsideTheTestEnvironmentTheRowIsRepairedNotJustLogged` | Nur Warnung, Zeile blieb für die eigene Organisation unsichtbar; jetzt repariert (neue Zeile bekommt die Organisation der Anfrage, bestehende behält ihre) und protokolliert |
+
+**G1a (Welle 13, Bericht welle11-sweep/7-mutationen, 158 Mutationen, 118 grün):** Jede Zeile hat ein Ergebnis in
+`tests/PHPStan/Rule/Gate/MUTATIONS.md` — rot (Fixture-Zeile `// expect:`), „nicht entscheidbar“ oder „kein Loch“ mit
+Grund (G13, G16, G21, G46, G50, G71, G91, G108). Statt jede Regel einzeln gegen jede Schreibweise nachzurüsten, gibt
+es einen gemeinsamen Unterbau (`GateAst::calls()`, `fold()`, `dead()`, `ClassLikeGateRule` mit Trait-Sicht und
+Methodenvariablen) und eine Regel gegen das Verstecken (Gate 107, `DynamicCallRule`). G141–G158 (Python-Gates)
+gehören zu G1b.
 
 Die Sweeps selbst: `theSpySeesAWrite` beweist den Flush-Spion; Schreiben jenseits des ORM erkennt der Sweep an den
 SQL-Anweisungen (`doctrine.debug_data_holder`), jede Anfrage läuft in einer zurückgerollten Transaktion. Routen,
@@ -748,13 +755,21 @@ lokale Aliase in jeden `Job*`-Dienst, verlangt den Guard bei jedem Platzhalter `
 
 ---
 
-### PHPStan-Gate-Regeln (T3: Gates 11, 65, 72, 91, 92, 93; T4: 85, 94, 97; S33: 104)
+### PHPStan-Gate-Regeln (T3: Gates 11, 65, 72, 91, 92, 93; T4: 85, 94, 97; S33: 104; G1a: 107, `#[OnlyCalledFrom]`)
 
 **Zweck:** Die sicherheitsrelevanten Kernregeln lesen den Code, nicht Zeilen. Der Mutationsabgleich (Bericht
 9-mutations, Welle 9) fand in drei Runden in Folge neue Schreibweisen, an denen die Regex-Gates vorbeisahen:
 Namen im Kommentar zählten als Schutz, Aliase, Group-Use, Zeilenumbrüche, Konstanten und `sprintf` blieben
 unsichtbar. Die Regeln liegen in `tests/PHPStan/Rule/Gate/`, sind in `phpstan.dist.neon` registriert und laufen im
-CI-Schritt „Run PHPStan“ über `src/`:
+CI-Schritt „Run PHPStan“ über `src/`.
+
+**Unterbau (G1a).** Die Regeln erben von `ClassLikeGateRule`: sie sehen Klassen und Traits (ein Fund im Trait wird
+je einbindender Klasse gemeldet) und falten lokale Variablen der Methode. `GateAst::calls()` liefert jeden Aufruf in
+jeder Form (`->m()`, `?->m()`, `X::m()`, first-class callable, `[$o, 'm']`, `call_user_func`, Name aus Konstanten
+gefaltet), `GateAst::fold()` faltet Konkatenation, `sprintf`/`implode`/`strrev`/…, Klassenkonstanten und Variablen
+mit einer Zuweisung, `GateAst::dead()` erkennt `if (false)`, `false &&`, `true ||` und Code nach `return`/`throw`.
+Eine neue Regel nutzt diese Helfer statt eigener Mustererkennung.
+
 
 | Gate | Regel | Rot bei |
 |---|---|---|
@@ -765,9 +780,16 @@ CI-Schritt „Run PHPStan“ über `src/`:
 | 93 | `SsoClaimPolicyRule` | Authenticator-Klasse (per Typ gefunden) ohne Eintrag in `CLAIM_CHECKS`/`NON_SSO`; fehlender `SsoClaimPolicy`-Aufruf bzw. Flow-Aufruf; `processResponse()` ohne Request-Id; Host-Header im SSO-Code; Claims per `array_merge`/`array_replace`/`+`/Spread in `src/Service/Sso`; `$allowEmailLinking` standardmäßig an |
 | 11 | `ModuleGateRule` | regulatorisches Formularfeld ohne passendes `isModuleActive()`-If (auch über private Helfer); Framework-Route ohne `#[RequiresModule]` oder entscheidendes `checkModuleActive()` — seit T4 zählt eine Prüfung nur, wenn ihr Fehlerzweig die Action beendet, sobald das Modul aus ist (`!isModuleActive()`, `=== false`, `checkModuleActive()`, `!a \|\| !b`, `else`-Zweig, Ternär, `?? Seite`). Marker `// @no-module-gate-required: <Grund>` |
 | 94 | `StoredFilePathRule` | Getter/Property einer Spalte aus `StoredFilePath::FIELDS` (auch über Alias-Variablen) in Verkettung, Interpolation, `sprintf`/`implode`, `Path::*`, Dateifunktion, `Filesystem`-Aufruf oder `new File`/`BinaryFileResponse` außerhalb von `StoredFilePath`/`ProtectedUploads`; `'/public/' . $var`. Marker `// @stored-path-ok: <Grund>` auf der Zeile oder direkt darüber |
-| 97 | `TenantPinRestoreRule` | `setCurrentTenant*()`/`setNoOrganisation()` — auch als String, dynamischer Name oder nach Zeilenumbruch — außerhalb eines `try`, dessen `finally` wirklich zurücksetzt (Aufruf auf einem Empfänger namens `*tenant*` oder `$restore…()`); Pfeilfunktion/Closure zählt als eigene Funktion. Marker `// @tenant-pin-ok: <Grund>` |
-| 85 | `FulfillmentSingleWriterRule` | `setFulfillmentPercentage/setStatus/setDerivation/markOverride/clearOverride` auf einem per Typ erkannten `ComplianceRequirementFulfillment` außerhalb von `App\Service\Compliance\Fulfillment` (auch per String/Callable). Marker `// @fulfillment-writer-ok: <Grund>` |
+| 97 | `TenantPinRestoreRule` | `setCurrentTenant*()`/`setNoOrganisation()` auf einem `TenantContext` (per Typ) — in jeder Aufrufform, auch im Trait — außerhalb eines `try`, dessen `finally` wirklich zurücksetzt (`reset()`/`restore*()`/`runAs()` auf dem `TenantContext`, `$restore…()`, oder der vorher gelesene Stand); ein zweiter Pin im `finally` ist kein Zurücksetzen; Pfeilfunktion/Closure zählt als eigene Funktion. Marker `// @tenant-pin-ok: <Grund>` |
+| 85, Lifecycle | `OnlyCalledFromRule` | Aufruf einer Methode mit `#[OnlyCalledFrom]` außerhalb ihrer Klasse und der erlaubten Aufrufer — in jeder Aufrufform und als DQL/SQL-`UPDATE … SET <Spalte>` bzw. QueryBuilder `->update()->set()`. Vorgaben (`preset`): `lifecycle` an jedem `setStatus()` einer Klasse aus `EntityTypeRegistry` (Aufrufer `App\Lifecycle\`, Kennung `lifecycle.directSetStatus`), `fulfillment` an den Schreibmethoden der Erfüllung (Aufrufer `App\Service\Compliance\Fulfillment\`, Kennung `gate85.secondWriter`). Ersetzt `NoDirectSetStatusRule` und `FulfillmentSingleWriterRule`; `OnlyCalledFromContractTest` hält die Attribute an ihrem Platz, der Massenimport weist solche Spalten ab. Marker `// @only-called-from-ok: <Grund>` bzw. `// @fulfillment-writer-ok: <Grund>` |
+| 107 | `DynamicCallRule` | in ganz `src/`: Methodenname als Ausdruck (Lesezugriffe `get/is/has/can` ausgenommen), `$f()` mit String/Array, `new $klasse`, Reflection-Schreibzugriffe und `newInstance*` auf App-Klassen oder geschützte Framework-Klassen, `Closure::bind/bindTo/call`, `unserialize()` ohne `allowed_classes`, App-Klassenname als String-Literal. Die übrigen Gates müssen versteckte Schreibweisen damit nicht einzeln kennen. Marker `// @dynamic-call-ok: <Grund>`; die geprüften Stellen (Import, Restore, Schreibregel-Wächter) stehen mit Grund in `phpstan-gates-baseline.neon` |
 | 104 | `PersonalDataReadRule` | GET-Action eines Controllers, die einen Datensatz einer Klasse mit `#[PersonalDataResource]` ohne Feldliste annimmt, ohne `#[IsGranted]` mit `PersonalDataRecordVoter::VIEW`, `RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE`, `PrivacyExportAccess::RULE` oder einer Rolle ab Manager (an Action oder Klasse; `ROLE_USER`/`ROLE_AUDITOR` zählen nicht, ein Filter im Detail auch nicht); jede andere GET-Action dieses Controllers (Liste, Dashboard) ohne solche Rolle und ohne Filter über `PersonalDataRecordVoter::VIEW` (auch in einem aufgerufenen Helfer der Klasse); Route ohne `methods`. Marker `// @personal-data-read-ok: <Grund>` |
+
+Seit G1a lesen 65, 11, 72, 91, 92, 93, 94 außerdem die Fälle aus `tests/PHPStan/Rule/Gate/MUTATIONS.md` (u. a. Schreiben
+vor der Prüfung, Routen-Unterklassen und Traits, `clone`, Senken wie `ZipArchive`/`finfo`, `$GLOBALS`, Host aus
+`getenv`/`filter_input`, anonyme Authenticatoren); dazu `NoEnumInJsonResponseRule` (nur reine Enums, nach Typ),
+`NoNewWorkflowOrWorkflowStepRule` (Unterklassen, `clone`) und `NoUnscopedTenantQueryInBackgroundRule` (Kriterien nach
+Typ, QueryBuilder/DQL, `matching()`).
 
 Marker gelten nur als Kommentar mit Grund dahinter, Namen in Kommentaren oder Docblocks nie als Schutz.
 Bekannte Ausnahmen stehen in `phpstan-gates-baseline.neon` (je Eintrag `reportUnmatched: true`: ein behobener

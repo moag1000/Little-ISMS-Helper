@@ -116,7 +116,11 @@ class ImportEntityWriter
             $method = new \ReflectionMethod($entity, $setter);
             if ($method->getAttributes(OnlyCalledFrom::class) !== []) {
                 // G1a: a status or fulfilment value is written by its workflow (LifecycleService, derivation), never
-                // by a spreadsheet — the same rule OnlyCalledFromRule holds for every caller in code.
+                // by a spreadsheet — the same rule OnlyCalledFromRule holds for every caller in code. A column that
+                // repeats the current value (re-import of an export, the initial status of a new record) is skipped.
+                if (self::isCurrentValue($entity, $property, $value)) {
+                    continue;
+                }
                 $message = sprintf('Field "%s" is set by its workflow, not by an import.', $property);
 
                 throw new ImportRowInvalidException(0, [$message], $message);
@@ -134,6 +138,20 @@ class ImportEntityWriter
             // @dynamic-call-ok: setter of a schema column; guarded setters (#[OnlyCalledFrom]) are refused above
             $entity->$setter($value);
         }
+    }
+
+    private static function isCurrentValue(object $entity, string $property, mixed $value): bool
+    {
+        $getter = 'get' . ucfirst($property);
+        if ($value === null || $value === '' || !is_callable([$entity, $getter])) {
+            return $value === null || $value === '';
+        }
+        // @dynamic-call-ok: read accessor of the same schema column
+        $current = $entity->$getter();
+        $current = $current instanceof \BackedEnum ? $current->value : $current;
+        $value = $value instanceof \BackedEnum ? $value->value : $value;
+
+        return is_scalar($current) && is_scalar($value) && (string) $current === (string) $value;
     }
 
     /**

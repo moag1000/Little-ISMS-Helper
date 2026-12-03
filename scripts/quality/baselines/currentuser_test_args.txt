@@ -31,3 +31,7 @@ tests/Template/SystemTemplateApplierTest.php:120
 tests/Template/SystemTemplateApplierTest.php:152
 tests/Twig/AppDateFormatExtensionTest.php:90
 tests/Security/RouteSweep/CsrfRouteSweepTest.php:201
+# G1a: PHPStan gate fixtures (not tests that call actions; the checker skips only tests/Fixtures)
+tests/PHPStan/Rule/Gate/Fixtures/src/Controller/GateFixture/CsrfController.php:617
+tests/PHPStan/Rule/Gate/Fixtures/src/Service/GateFixture/TenantPins.php:50
+tests/PHPStan/Rule/Gate/Fixtures/src/Service/GateFixture/TenantPins.php:70

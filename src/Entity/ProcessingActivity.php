@@ -96,9 +96,7 @@ class ProcessingActivity
     #[Groups(['processing_activity:read'])]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this processing activity
-     */
+    /** Multi-Tenancy: Tenant that owns this processing activity */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]

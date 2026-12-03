@@ -511,9 +511,7 @@ class Tenant
         return $this;
     }
 
-    /**
-     * Returns true when this tenant is subject to DORA (any category other than 'none').
-     */
+    /** Returns true when this tenant is subject to DORA (any category other than 'none'). */
     public function isDoraObligated(): bool
     {
         return $this->doraEntityCategory !== self::DORA_NONE;

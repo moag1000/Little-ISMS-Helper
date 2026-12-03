@@ -37,3 +37,12 @@ final class CsrfReviewedType extends AbstractType
         $resolver->setDefaults(['csrf_protection' => false]);
     }
 }
+
+/** G48: the option name is folded. */
+final class CsrfFoldedOffType extends AbstractType
+{
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefault('csrf_' . 'protection', false); // expect: gate65.formCsrfOff
+    }
+}
