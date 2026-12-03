@@ -518,6 +518,8 @@ tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex 
 (`DoraRegisterOfInformationExporter`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
 mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prüfungen `Dora*Check`, Fristquelle in `config/deadline_types.yaml`.
 
+**Abgrenzung und Querbezug (EBA-Leitlinien, NIS-2/BSIG, KRITIS/CER): `DORA_ABGRENZUNG.md`.** Dort steht auch, was nicht belegt ist (KRITIS-Dachgesetz, Meldefristen BSIG) — nicht aus dem Gedächtnis ergänzen.
+
 ### DORA Compliance Strategy
 
 **Phase 1: Gap Analysis**
