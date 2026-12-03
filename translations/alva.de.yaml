@@ -334,6 +334,14 @@ global:
         title: 'Abweichung von Konzern-Baseline (%konzern_name%)'
         body: '%count% Compliance-Framework-Differenz(en) zum Konzern (%konzern_name%). ISB-Abstimmung vor dem nächsten Audit empfohlen.'
         action: 'Compliance prüfen'
+    keine_leitung_benannt:
+        title: 'Keine Leitung benannt — Freigaben warten'
+        body: 'Niemand im Mandanten hat die Rolle Leitung (ROLE_TOP_MGMT). Admins erben sie nicht; Richtlinienfreigaben und Leitungsentscheidungen bleiben offen. ISO 27001 Kl. 5.1, 5.3, 9.3; NIS-2 Art. 20.'
+        action: 'Benutzer verwalten'
+    sso_ohne_oeffentliche_adresse:
+        title: 'SSO aktiv, aber keine öffentliche Adresse gesetzt'
+        body: 'DEFAULT_URI steht noch auf localhost. Der Identity-Provider erhält eine falsche Rücksprungadresse und lehnt jede SSO-Anmeldung ab.'
+        action: 'Adresse prüfen'
     missing_sso_for_enterprise:
         title: 'Kein SSO für %count% Benutzer — Authentifizierungslücke'
         body: '%count% aktive Benutzer, aber kein SSO-Identity-Provider. ISO 27001:2022 A.5.17 / A.8.5 empfehlen zentrale Authentifizierung mit MFA.'

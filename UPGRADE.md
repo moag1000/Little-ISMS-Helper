@@ -72,6 +72,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   die die Sitzung verlassen (Mails, Lieferantenfragebogen, Trust Center, QR-Labels), werden nur noch
   daraus gebaut, nie aus dem Host-Header. Ohne Shell: Admin > Überwachung > Health, Karte „Umgebung“,
   Knopf „… als öffentliche Adresse übernehmen“ (Super-Admin, schreibt `.env.local`).
+- **SSO braucht `DEFAULT_URI`:** Steht sie in Produktion noch auf `localhost` oder `http://`, verweigert der
+  SSO-Start mit einem Hinweis, statt dem Identity-Provider eine falsche Rücksprungadresse zu schicken; Alva
+  zeigt Admins „SSO aktiv, aber keine öffentliche Adresse“ (#1210). Adresse setzen wie oben.
 - **`SYMFONY_TRUSTED_HOSTS`** (neu) mit den eigenen Hostnamen als verankerte Muster setzen, z. B.
   `'^isms\.example\.com$,^localhost$'` (localhost für Container-Healthchecks). Andere Host-Header
   bekommen 400. Der Health-Knopf kann den Wert mitsetzen.
@@ -100,6 +103,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Leitung zuweisen:** Leitungsentscheidungen, Risikoakzeptanzen der Leitung und Workflow-Schritte
   mit `ROLE_TOP_MGMT` gehen nicht mehr ersatzweise an Admins. Ohne Person mit dieser Rolle zeigt das
   Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
+  Alva meldet es zusätzlich auf Benutzerverwaltung und CISO-Dashboard („Keine Leitung benannt“), bis jemand
+  die Rolle hat (#1208).
 - **Risikokriterien billigen:** Die Risikoskala gilt je Organisation (Admin > Risikokriterien,
   Standard 20/12/6). Die automatische Risikoakzeptanz pausiert, bis die Leitung die Kriterien
   gebilligt hat.
