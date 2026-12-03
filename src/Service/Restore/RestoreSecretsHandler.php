@@ -179,7 +179,7 @@ class RestoreSecretsHandler
 
         try {
             $adminUser = $this->entityManager->getRepository(User::class)->createQueryBuilder('u')
-                ->where('u.roles LIKE :role')
+                ->where('JSON_TEXT(u.roles) LIKE :role')
                 ->setParameter('role', '%"ROLE_ADMIN"%')
                 ->orderBy('u.id', \SortDirection::Ascending)
                 ->setMaxResults(1)

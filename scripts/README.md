@@ -50,8 +50,13 @@ export PATH=/opt/cloudphp/wrap:$PATH && php bin/phpunit tests/Service/AuditLogIn
 ```
 
 `importmap:install` braucht jsdelivr (gesperrt); das Skript legt leere Platzhalter unter `assets/vendor/` an, damit
-Seiten in Tests rendern. Postgres statt MySQL: rohes SQL kann abweichen — solche Fehler auf `main` gegenprüfen
-(`git stash`), CI bleibt die Referenz. Es gibt kein
+Seiten in Tests rendern. Postgres statt MySQL: Der Code selbst läuft auf beiden (B4: `JSON_TEXT()` für LIKE auf JSON-Spalten
+wie `users.roles`, Upsert/`INSERT IGNORE`/Fremdschlüssel-Schalter je Plattform, Zeiträume und Mittelwerte in PHP statt
+`DATE_SUB`/`TIMESTAMPDIFF`/`SUBSTRING`; neue Abfragen nicht mit MySQL-Funktionen oder `SELECT DISTINCT` über Entities mit
+JSON-Spalten schreiben). Was in der Cloud-Sandbox trotzdem rot bleibt, liegt an der Umgebung, nicht an SQL: ohne PHP-GD
+(`imagecreate`, TOTP-QR), als root (Schreibrechte-Tests von `EnvironmentWriterTest`), ohne Netz
+(`NoInternalIpValidatorTest`, `LocationGeocoderTest`) — Stand B4: 7 Tests von 14 721. Alles andere rot = echter Fehler, auf `main`
+gegenprüfen (`git stash`); CI bleibt die Referenz. Es gibt kein
 Transaktions-Rollback zwischen Tests (DAMA ist aus): Tests räumen selbst auf.
 
 ### setup/validate-setup.sh
@@ -208,95 +213,101 @@ Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 steht auf Ba
 `check_translations.py`, `verify_translations_v2.py`, `check_missing_translations.sh`, `check_aurora_icons_only.py`,
 `check_aurora_v4.sh`, `audit_eu_mappings.py` (im Test als `HELPERS` mit Grund geführt).
 
-| Gate | Skript (`scripts/quality/`) | Prüft |
-|---|---|---|
-| 1 | `check_twig_macro_imports.py` | Twig macro import-order |
-| 2 | `check_twig_embed_domain.py` | Embed-block trans_default_domain |
-| 3 | `check_migration_reserved_words.sh` | MariaDB-11 reserved-words in migrations |
-| 4 | — | entfallen: Gate 20 prüft dieselbe Regel auf allen Migrationen |
-| 5 | `check_aurora_anti_patterns.py` | in Gate 62 aufgegangen (Eintrag `aurora_legacy`) |
-| 6 | `check_missing_translations.py` | Missing translation keys |
-| 7 | `check_no_competitor_names.sh` | No competitor names |
-| 8 | `check_double_locale_prefix.py` | No double /{_locale}/ prefix in controllers |
-| 9 | `check_alva_hint_placeholders.py` | Alva-Hint placeholder consistency |
-| 10 | `check_route_wildcard_collisions.py` | No wildcard-vs-literal route collisions |
-| 11 | PHPStan `ModuleGateRule` + router sweep `ModuleAndJobRouteSweepTest` (T4) | Module-gating discipline (P-6): regulatory form fields and framework routes |
-| 14 | `check_workflow_configs.sh` | Workflow configs valid |
-| 15 | `check_aurora_icon_names.py` | Aurora icon-name validity |
-| 16 | `check_no_bi_classes.py` | in Gate 62 aufgegangen |
-| 17 | `check_nested_forms.py` | No nested <form> tags |
-| 18 | `check_route_methods.py` | #[Route] requires methods: arg |
-| 19 | `check_legacy_route_import.py` | Forbid legacy Routing\\Annotation\\Route import |
-| 20 | `check_ddl_transactional.py` | DDL migrations need isTransactional()=false |
-| 21 | `check_bool_accessor_usage.py` | Bool-property accessor mismatch |
-| 22 | `check_no_generic_throws.py` | Forbid generic exception throws |
-| 23 | `check_translation_dynamic_keys.py` | Translation dynamic-key prefix registry |
-| 24 | `check_audit_log_tenant.py` | AuditLog must set tenant |
-| 25 | `check_god_class_size.py` | God-class size ratchet (baseline may only shrink) |
-| 28 | `check_currentuser_test_args.py` | #[CurrentUser] action test-arg count |
-| 29 | `check_form_render_completeness.py` | Form-render-completeness (fields flowing past submit) |
-| 30 | `check_macro_arg_arity.py` | Twig macro positional-arg arity |
-| 31 | `check_nested_twig_in_string.py` | Nested Twig print-expr inside string-literal macro args |
-| 32 | `check_version_column_explicit.py` | #[ORM\\Version] columns require explicit type + name |
-| 33 | `check_no_prepare_execute_migrations.py` | No PREPARE/EXECUTE dynamic SQL in migrations |
-| 34 | `check_raw_json_textarea.py` | No raw TextareaType for JSON+array entity columns |
-| 35 | `check_aurora_utility_misuse.py` | in Gate 62 aufgegangen |
-| 36 | `check_route_trailing_slash.py` | #[Route] paths must not have trailing slash |
-| 37 | `check_dql_non_portable.py` | No non-portable DQL date functions |
-| 40 | `check_auto_form_field_whitelist.py` | _auto_form include requires explicit field whitelist |
-| 41 | `check_admin_role_scope.py` | Admin controllers declare consistent role-scope guard |
-| 42 | `check_status_enum_yaml_parity.py` | Status-Enum cases match Symfony Workflow YAML places |
-| 43 | `check_backup_entity_coverage.py` | Backup entity coverage (every src/Entity/*.php is backed up or has documented exclusion) |
-| 44 | `check_translation_issues.py` | Translation issues (hardcoded text / missing domains in Twig) — baseline-gated |
-| 45 | `check_form_template_fields.py` | FormType <-> Template field-reference drift |
-| 46 | `check_setter_nullability.py` | Entity setter param nullability matches property |
-| 47 | `check_notblank_on_not_null.py` | NotBlank/NotNull Assert on NOT NULL scalar columns |
-| 48 | `check_entity_reserved_words.py` | No SQL reserved-keyword column names in entities |
-| 50 | `check_disabled_mapped_pair.py` | disabled FormField without mapped=>false |
-| 52 | `check_twig_unsupported_tags.py` | unsupported Twig 3.x tags (continue / break) |
-| 53 | `check_template_entity_getters.py` | renamed entity getters used in templates |
-| 54 | `check_nav_area_parity.py` | sidebar main-area highlight parity |
-| 55 | `check_breadcrumb_url_key.py` | breadcrumb crumbs must link via url: |
-| 56 | `check_template_route_refs.py` | template path()/url() routes must exist |
-| 57 | `check_no_direct_job_messenger.py` | controllers must not dispatch ExecuteJobMessage directly |
-| 58 | `check_compliance_catalog.py` | compliance-catalog wiring consistency |
-| 59 | `check_form_sections.py` | FormType SectionPolicy |
-| 60 | `check_fixture_unread_keys.py` | fixture keys no loader or test reads (Baseline 0) |
-| 61 | `check_design_tokens_sync.py` | CSS tokens in sync with design-system artifact |
-| 62 | `check_aurora_legacy_markup.py` | Aurora legacy-markup ratchet |
-| 63 | `check_yaml_duplicates.py` | no duplicate keys in translation YAML |
-| 65 | PHPStan `CsrfStateChangingActionRule` + router sweep `tests/Security/RouteSweep/CsrfRouteSweepTest` (T4) | state-changing actions need CSRF, GET actions do not write |
-| 67 | `check_native_dialogs.py` | no native browser dialogs, no inline JavaScript |
-| 68 | `check_entity_manager_reset.py` | closed EntityManager recovered only via EntityManagerRecovery |
-| 69 | `check_unreferenced_ui.py` | no unreferenced templates |
-| 70 | `check_settings_readers.py` | every admin setting has a reader |
-| 71 | `check_copy_slop.py` | UI copy rules (no 'erfolgreich'/'successfully', no '!', title suffix only in base) |
-| 72 | PHPStan `TenantlessRowRule` | no tenant-less rows the TenantFilter hides |
-| 73 | `check_list_skeleton.py` | list pages use the list skeleton (_fa_list_page) |
-| 74 | `check_kpi_catalog.py` | management KPIs only via the KPI catalog |
-| 75 | `check_show_skeleton.py` | detail pages use the detail skeleton |
-| 76 | `check_trans_default_masking.py` | no \|trans\|default over a missing key |
-| 77 | `check_date_display.py` | shown dates use \|fa_date / \|fa_datetime |
-| 78 | `check_page_semantics.py` | page semantics and one status vocabulary |
-| 79 | `check_stimulus_wiring.py` | every Stimulus reference resolves, no dead controllers |
-| 80 | `check_gdpr_transfer_zones.py` | GDPR transfer zones current and in one place |
-| 81 | `check_orm_sort_direction.py` | ORM sort directions use SortDirection |
-| 82 | `check_workflow_roles.py` | workflow approvers and recipients are real roles |
-| 83 | `check_entity_method_exists.py` | no method_exists() on typed entities |
-| 84 | `check_csv_formula_injection.py` | spreadsheet cells go through CsvSanitizer |
-| 85 | `check_fulfillment_single_writer.py` + PHPStan `FulfillmentSingleWriterRule` (receiver by type, T4) | fulfilment values have one writer |
-| 86 | `check_requirement_controls_scope.py` | controls behind a requirement come from the tenant-scoped engine |
-| 87 | `check_risk_band_literals.py` | risk bands come from the organisation's risk scale |
-| 89 | `check_api_module_fields.py` | API fields of an optional module carry #[ModuleField] |
-| 90 | `check_job_id_access.py` | every route that reads an async job by id checks its owner |
-| 91 | PHPStan `MfaLoginStateRule` | one MFA state per login, no hand-made login, /setup closed while MFA is outstanding |
-| 92 | `check_raw_output.py` (Twig) + PHPStan `MarkupOutputRule` (PHP) | output escaped unless reviewed (\|raw allowlist, \|fa_json, DocxDocumentFactory, Markup) |
-| 93 | PHPStan `SsoClaimPolicyRule` + `check_sso_claim_policy.py` (config) | every SSO path checks its claims through SsoClaimPolicy |
-| 96 | `tests/Security/WritePathParityTest.php` (PHPUnit) | a write rule on the entity (`#[CreateOnly]`, `#[ManagerOrResponsibleField]`, evidence) holds in every form, the import and the API groups |
-| 94 | PHPStan `StoredFilePathRule` (T4; was `check_stored_file_paths.py`) | stored file paths only through StoredFilePath / ProtectedUploads |
-| 105 | PHPStan `EvidenceFieldNameRule` (S34) | a persisted entity field named like evidence (`approved…`, `verified…`, `actual…`, `last…Review…`) carries `#[ApiReadOnlyEvidence]` / `#[ManagerOrResponsibleField]` / `#[CreateOnly]` / `#[FrozenInEndState]`, or `// @evidence-ok: <reason>`; old cases in `phpstan-gates-baseline.neon` |
-| 97 | PHPStan `TenantPinRestoreRule` (T4; was `check_tenant_pin_restore.py`) | an organisation pinned in TenantContext is put back (runAs / try-finally) |
-| 104 | PHPStan `PersonalDataReadRule` (S33) | pages of a record about a person (`#[PersonalDataResource]`, whole class) carry a read rule; lists filter with `PersonalDataRecordVoter::VIEW` or `App\Security\PersonalDataVisibility::readable()` |
+Die Tabelle ist aus `gates.yaml` erzeugt (`python3 scripts/quality/render_gate_table.py`; `GateManifestTest` schlägt bei
+Abweichung fehl), nie von Hand ändern. Nummern ohne Zeile: gestrichen oder zusammengelegt (siehe oben). PHPStan-Regeln
+und PHPUnit-Vertragstests stehen nicht im Manifest, sondern unten unter „PHPStan-Gate-Regeln“ und hier:
+Gate 96 = `tests/Security/WritePathParityTest.php` (eine Schreibregel an der Entity gilt in jedem Formular, in REST und MCP),
+Gate 105 = PHPStan `EvidenceFieldNameRule` (ein persistiertes Feld mit Nachweisnamen trägt `#[ApiReadOnlyEvidence]`),
+Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
+
+<!-- gate-table:begin (generated by scripts/quality/render_gate_table.py from gates.yaml, do not edit) -->
+
+| Gate | Skript | Prüft | Stufe | Baseline (Zeilen, nur fallend) |
+|---|---|---|---|---|
+| 1 | `check_twig_macro_imports.py` | Twig macro import-order | 1 | — |
+| 2 | `check_twig_embed_domain.py` | Embed-block trans_default_domain | 1 | — |
+| 3 | `check_migration_reserved_words.sh` | MariaDB-11 reserved-words in migrations | 2 | — |
+| 6 | `check_missing_translations.py` | Missing translation keys | 0 | — |
+| 7 | `check_no_competitor_names.sh` | No competitor names | 0 | — |
+| 8 | `check_double_locale_prefix.py` | No double /{_locale}/ prefix in controllers | 2 | — |
+| 9 | `check_alva_hint_placeholders.py` | Alva-Hint placeholder consistency | 1 | — |
+| 10 | `check_route_wildcard_collisions.py` | No wildcard-vs-literal route collisions | 2 | — |
+| 14 | `check_workflow_configs.sh` | Workflow configs valid | 2 | — |
+| 15 | `check_aurora_icon_names.py` | Aurora icon-name validity | 1 | 1 |
+| 17 | `check_nested_forms.py` | No nested <form> tags | 1 | 0 |
+| 18 | `check_route_methods.py` | #[Route] requires methods: arg | 2 | 8 |
+| 19 | `check_legacy_route_import.py` | Forbid legacy Routing\Annotation\Route import | 2 | 0 |
+| 20 | `check_ddl_transactional.py` | DDL migrations need isTransactional()=false | 2 | 0 |
+| 21 | `check_bool_accessor_usage.py` | Bool-property accessor mismatch | 2 | 0 |
+| 22 | `check_no_generic_throws.py` | Forbid generic exception throws | 2 | 12 |
+| 23 | `check_translation_dynamic_keys.py` | Translation dynamic-key prefix registry | 0 | — |
+| 24 | `check_audit_log_tenant.py` | AuditLog must set tenant | 3 | 0 |
+| 25 | `check_god_class_size.py` | God-class size ratchet (baseline may only shrink) | 2 | 40 |
+| 28 | `check_currentuser_test_args.py` | #[CurrentUser] action test-arg count | 2 | 34 |
+| 29 | `check_form_render_completeness.py` | Form-render-completeness (fields flowing past submit) | 1 | 0 |
+| 30 | `check_macro_arg_arity.py` | Twig macro positional-arg arity | 1 | 0 |
+| 31 | `check_nested_twig_in_string.py` | Nested Twig print-expr inside string-literal macro args | 1 | 0 |
+| 32 | `check_version_column_explicit.py` | #[ORM\Version] columns require explicit type + name | 2 | 0 |
+| 33 | `check_no_prepare_execute_migrations.py` | No PREPARE/EXECUTE dynamic SQL in migrations | 2 | 0 |
+| 34 | `check_raw_json_textarea.py` | No raw TextareaType for JSON+array entity columns | 1 | 0 |
+| 36 | `check_route_trailing_slash.py` | #[Route] paths must not have trailing slash | 2 | 0 |
+| 37 | `check_dql_non_portable.py` | No non-portable DQL date functions | 2 | 0 |
+| 40 | `check_auto_form_field_whitelist.py` | _auto_form include requires explicit field whitelist | 1 | 0 |
+| 41 | `check_admin_role_scope.py` | Admin controllers declare consistent role-scope guard | 3 | 0 |
+| 42 | `check_status_enum_yaml_parity.py` | Status-Enum cases match Symfony Workflow YAML places | 2 | 0 |
+| 43 | `check_backup_entity_coverage.py` | Backup entity coverage (every src/Entity/*.php is backed up or has documented exclusion) | 2 | — |
+| 44 | `check_translation_issues_baseline.sh` | Translation issues (hardcoded text / missing domains in Twig) — baseline-gated | 0 | 1 |
+| 45 | `check_form_template_fields.py` | FormType <-> Template field-reference drift | 1 | 1 |
+| 46 | `check_setter_nullability.py` | Entity setter param nullability matches property | 2 | 0 |
+| 47 | `check_notblank_on_not_null.py` | NotBlank/NotNull Assert on NOT NULL scalar columns | 2 | 0 |
+| 48 | `check_entity_reserved_words.py` | No SQL reserved-keyword column names in entities | 2 | 0 |
+| 50 | `check_disabled_mapped_pair.py` | disabled FormField without mapped=>false | 1 | 6 |
+| 52 | `check_twig_unsupported_tags.py` | unsupported Twig 3.x tags (continue / break) | 1 | 0 |
+| 53 | `check_template_entity_getters.py` | renamed entity getters used in templates | 1 | — |
+| 54 | `check_nav_area_parity.py` | sidebar main-area highlight parity | 1 | — |
+| 55 | `check_breadcrumb_url_key.py` | breadcrumb crumbs must link via url: | 1 | — |
+| 56 | `check_template_route_refs.py` | template path()/url() routes must exist | 1 | — |
+| 57 | `check_no_direct_job_messenger.py` | controllers must not dispatch ExecuteJobMessage directly | 2 | — |
+| 58 | `check_compliance_catalog.py` | compliance-catalog wiring consistency | 2 | 0 |
+| 59 | `check_form_sections.py` | FormType SectionPolicy | 1 | 0 |
+| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads | 2 | 0 |
+| 61 | `check_design_tokens_sync.py` | CSS tokens in sync with design-system artifact | 1 | 0 |
+| 62 | `check_aurora_anti_patterns.py` | Aurora legacy markup: ratchet (62), bi-* icons (16), size utilities (35), anti-patterns on cards (5) | 1 | 2 |
+| 63 | `check_yaml_duplicates.py` | no duplicate keys in translation YAML | 0 | — |
+| 67 | `check_native_dialogs.py` | no native browser dialogs, no inline JavaScript | 1 | — |
+| 68 | `check_entity_manager_reset.py` | closed EntityManager recovered only via EntityManagerRecovery | 2 | — |
+| 69 | `check_unreferenced_ui.py` | no unreferenced templates | 1 | 0 |
+| 70 | `check_settings_readers.py` | every admin setting has a reader | 3 | — |
+| 71 | `check_copy_slop.py` | UI copy rules (no 'erfolgreich'/'successfully', no '!', title suffix only in base) | 0 | 0 |
+| 73 | `check_list_skeleton.py` | list pages use the list skeleton (_fa_list_page) | 1 | 0 |
+| 74 | `check_kpi_catalog.py` | management KPIs only via the KPI catalog | 1 | — |
+| 75 | `check_show_skeleton.py` | detail pages use the detail skeleton | 1 | 0 |
+| 76 | `check_trans_default_masking.py` | no \|trans\|default over a missing key | 0 | — |
+| 77 | `check_date_display.py` | shown dates use \|fa_date / \|fa_datetime | 1 | 0 |
+| 78 | `check_page_semantics.py` | page semantics and one status vocabulary | 1 | 0 |
+| 79 | `check_stimulus_wiring.py` | every Stimulus reference resolves, no dead controllers | 1 | 6 |
+| 80 | `check_gdpr_transfer_zones.py` | GDPR transfer zones current and in one place | 2 | — |
+| 81 | `check_orm_sort_direction.py` | ORM sort directions use SortDirection | 2 | — |
+| 82 | `check_workflow_roles.py` | workflow approvers and recipients are real roles | 3 | — |
+| 83 | `check_entity_method_exists.py` | no method_exists() on typed entities | 2 | — |
+| 84 | `check_csv_formula_injection.py` | spreadsheet cells go through CsvSanitizer | 2 | — |
+| 85 | `check_fulfillment_single_writer.py` | fulfilment values have one writer | 3 | — |
+| 86 | `check_requirement_controls_scope.py` | controls behind a requirement come from the tenant-scoped engine | 2 | 4 |
+| 87 | `check_risk_band_literals.py` | risk bands come from the organisation's risk scale | 2 | 4 |
+| 89 | `check_api_module_fields.py` | API fields of an optional module carry #[ModuleField] | 3 | — |
+| 90 | `check_job_id_access.py` | every route that reads an async job by id checks its owner | 3 | — |
+| 92 | `check_raw_output.py` | Twig output escaped unless reviewed (\|raw allowlist, \|fa_json, component slots) | 3 | — |
+| 93 | `check_sso_claim_policy.py` | SSO e-mail linking stays off by default (services.yaml, .env) | 3 | — |
+| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 80 |
+| 102 | `check_pdf_i18n.py` | evidence PDFs in one language (\|trans, <html lang> from app.locale, no raw enums) | 3 | 0 |
+| 103 | `check_a11y_static.py` | accessibility — markup rules and WCAG AA contrast of the design tokens | 1 | — |
+| — | `a11y_contrast_audit.py` | FairyAurora A11y contrast audit (critical token pairs) | 1 | — |
+| — | `check-dql-mismatches.php` | DQL field mismatch | 2 | — |
+| — | `scripts/quality/tests` | Gate self-tests and mutation counter-checks (scripts/quality/tests) | 2 | — |
+| — | `check_twig_entity_properties.py` | Twig Entity-Property Check | 1 | — |
+| — | `check_twig_macro_scope.py` | Twig Macro-Scope Check | 1 | — |
+
+<!-- gate-table:end -->
 
 Code-Stil: Job „Code Quality“ führt `vendor/bin/php-cs-fixer fix --dry-run` mit `.php-cs-fixer.dist.php` (PSR-12,
 `src/` + `tests/`) aus und schlägt fehl, sobald eine Datei abweicht. Ausgenommen sind die Dateien in

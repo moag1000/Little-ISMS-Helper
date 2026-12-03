@@ -188,7 +188,7 @@ class UserSessionRepository extends ServiceEntityRepository
         // Expects the session's user joined as alias "u".
         $conditions = [];
         if ($tenants !== []) {
-            $conditions[] = '(u.tenant IN (:scope_tenants) AND u.roles NOT LIKE :scope_super)';
+            $conditions[] = '(u.tenant IN (:scope_tenants) AND JSON_TEXT(u.roles) NOT LIKE :scope_super)';
             $queryBuilder->setParameter('scope_tenants', $tenants)
                 ->setParameter('scope_super', \App\Service\InitialAdminService::ROLE_SUPER_ADMIN_LIKE);
         }

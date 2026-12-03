@@ -188,10 +188,11 @@ class QuickFixControllerTest extends WebTestCase
         self::assertTrue($check->hasActiveSuperAdmin());
 
         $connection = $this->entityManager->getConnection();
-        $count = static fn (): int => (int) $connection->fetchOne(
-            'SELECT COUNT(*) FROM users WHERE is_active = 1 AND roles LIKE ?',
-            ['%"ROLE_SUPER_ADMIN"%'],
-        );
+        // Filtered in PHP: `roles` is json, which PostgreSQL cannot LIKE without a cast.
+        $count = static fn (): int => count(array_filter(
+            $connection->fetchFirstColumn('SELECT roles FROM users WHERE is_active = ?', [true], [\Doctrine\DBAL\ParameterType::BOOLEAN]),
+            static fn (mixed $roles): bool => str_contains((string) $roles, '"ROLE_SUPER_ADMIN"'),
+        ));
         $before = $count();
         $this->testUser->setIsActive(false);
         $this->entityManager->flush();

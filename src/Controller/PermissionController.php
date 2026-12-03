@@ -93,7 +93,7 @@ class PermissionController extends AbstractController
         }
 
         /** @var list<User> $holders */
-        $holders = $queryBuilder->select('DISTINCT u')->getQuery()->getResult();
+        $holders = $queryBuilder->select('u')->getQuery()->getResult(); // the hydrator folds the join's duplicate rows; SQL DISTINCT cannot compare the json `roles` column on PostgreSQL
 
         return count(array_filter($holders, fn (User $holder): bool => $this->isGranted(UserVoter::VIEW, $holder)));
     }

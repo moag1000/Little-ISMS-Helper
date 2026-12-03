@@ -54,20 +54,32 @@ final class MrisKpiService
      */
     private function mttc(Tenant $tenant): array
     {
+        // Plain SQL with the cutoff computed here: TIMESTAMPDIFF / DATE_SUB are MySQL-only, the average is
+        // taken in PHP (one resolved incident per row, 90 days).
         $sql = <<<'SQL'
-            SELECT AVG(TIMESTAMPDIFF(MINUTE, detected_at, resolved_at))
+            SELECT detected_at, resolved_at
             FROM incident
             WHERE tenant_id = :tenant
               AND status = 'resolved'
               AND detected_at IS NOT NULL
               AND resolved_at IS NOT NULL
-              AND detected_at >= DATE_SUB(NOW(), INTERVAL 90 DAY)
+              AND detected_at >= :cutoff
         SQL;
-        $minutes = $this->entityManager->getConnection()
-            ->executeQuery($sql, ['tenant' => $tenant->getId()])
-            ->fetchOne();
+        $rows = $this->entityManager->getConnection()
+            ->executeQuery($sql, [
+                'tenant' => $tenant->getId(),
+                'cutoff' => (new \DateTimeImmutable('-90 days'))->format('Y-m-d H:i:s'),
+            ])
+            ->fetchAllAssociative();
 
-        $hours = $minutes !== null && $minutes !== false ? round((float) $minutes / 60.0, 1) : null;
+        $sum = 0;
+        foreach ($rows as $row) {
+            $sum += (int) floor(((new \DateTimeImmutable((string) $row['resolved_at']))->getTimestamp()
+                - (new \DateTimeImmutable((string) $row['detected_at']))->getTimestamp()) / 60);
+        }
+        $minutes = $rows !== [] ? $sum / count($rows) : null;
+
+        $hours = $minutes !== null ? round($minutes / 60.0, 1) : null;
 
         return [
             'id' => 'mttc',
@@ -119,10 +131,13 @@ final class MrisKpiService
             FROM bc_exercise
             WHERE tenant_id = :tenant
               AND status = 'completed'
-              AND exercise_date >= DATE_SUB(NOW(), INTERVAL 365 DAY)
+              AND exercise_date >= :cutoff
         SQL;
         $row = $this->entityManager->getConnection()
-            ->executeQuery($sql, ['tenant' => $tenant->getId()])
+            ->executeQuery($sql, [
+                'tenant' => $tenant->getId(),
+                'cutoff' => (new \DateTimeImmutable('-365 days'))->format('Y-m-d H:i:s'),
+            ])
             ->fetchAssociative();
 
         $total = (int) ($row['total'] ?? 0);

@@ -60,7 +60,7 @@ class InitialAdminService
 
                 // Find the first admin user (lowest ID with ROLE_ADMIN or ROLE_SUPER_ADMIN)
                 $admin = $this->userRepository->createQueryBuilder('u')
-                    ->where('u.roles LIKE :role_admin OR u.roles LIKE :role_super_admin')
+                    ->where('JSON_TEXT(u.roles) LIKE :role_admin OR JSON_TEXT(u.roles) LIKE :role_super_admin')
                     ->setParameter('role_admin', self::ROLE_ADMIN_LIKE)
                     ->setParameter('role_super_admin', self::ROLE_SUPER_ADMIN_LIKE)
                     ->orderBy('u.id', \SortDirection::Ascending)

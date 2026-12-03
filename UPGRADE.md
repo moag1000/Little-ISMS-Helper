@@ -15,9 +15,28 @@ eine Handlung verlangt oder Verhalten bricht.
    Alle Migrationen sind wiederholbar: Bricht eine ab, den Knopf erneut drücken.
 4. Die Punkte des Abschnitts zur neuen Version abarbeiten.
 
-## Nach 3.16.1 (nächstes Release)
+## Upgrade auf 4.x (von 3.16.1)
 
-38 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
+Gilt für jede Instanz, die von 3.16.1 (oder älter) auf 4.0.0, 4.1.0 oder den aktuellen Stand wechselt; in einem Zug
+und ohne Zwischenstopp. Wer schon auf 4.0.0 oder 4.1.0 läuft, liest nur die Einträge, die zu seiner Version
+dazugekommen sind (Stichwort unten). Die Abschnitte sind in der Reihenfolge angeordnet, in der Betreiber sie brauchen:
+
+| Abschnitt | Wann | Inhalt |
+|---|---|---|
+| Überblick und Automatik | vor dem Update lesen | Migrationen, neue Funktionen, Update-Schritte ohne Klick |
+| Vor dem Update | vor dem Deploy | Quick-Fix-Link, Umgebungsvariablen, Webserver- und Docker-Regeln, Cron |
+| Direkt nach dem Update | nach dem Deploy | Neu anmelden, Rollen zuweisen, Einstellungen prüfen |
+| Brechende Änderungen | wenn REST, MCP oder API-Tokens genutzt werden | Clients und Integrationen anpassen |
+| Geändertes Verhalten | zur Kenntnis, bei Rückfragen von Anwendern | Rechte, Fristen, Exporte, Löschen, Berichte, Betrieb |
+| SSO | wenn Single Sign-on genutzt wird | `DEFAULT_URI`, Rollen-Mappings, Azure, SAML, OIDC |
+
+Einträge nach Version: bis 4.0.0 sind es 35 Migrationen, bis 4.1.0 weitere 5, seitdem weitere 3
+(Mandanten-Kontakt, gehashte öffentliche Token, OAuth-Anschluss); insgesamt **43 neue Migrationen**, alle über `/quick-fix`
+oder automatisch nach dem Deploy (siehe „Update-Schritte laufen jetzt von selbst“).
+
+### Überblick und Automatik
+
+43 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
 werden Personen (`Version20261108100000_OwnerTextToPersons`, danach entfallen die Textspalten),
 Nachweisdateien ziehen aus dem Web-Root (`Version20261108140000_ProtectUploads`);
 `Version20261109020000_DropWorkflowStepOverlays` löscht die nie angewendeten Schritt-Overrides
@@ -132,7 +151,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Migrationen ohnehin scheiterten). Variablen `DB_NAME`, `DB_USER`, `DB_PASSWORD` statt `POSTGRES_*`;
   pgAdmin ist entfallen.
 
-### Einmal nach dem Update
+### Direkt nach dem Update
 
 - **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
   „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
@@ -171,7 +190,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (Feststellungen am Audit, Teilnahmen, Kenntnisnahmen, Dokumentversionen, Behandlungspläne am Risiko u. a.).
   Daten ändern sich nicht.
 
-### Geänderte Schnittstellen (BREAKING)
+### Brechende Änderungen
 
 - **REST-API und MCP:** Die alten Freitextfelder für Verantwortliche gibt es nicht mehr; Clients
   schreiben die Benutzer-/Personen-Referenz. Schreibzugriff verlangt dieselbe Rolle wie das

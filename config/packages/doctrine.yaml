@@ -25,6 +25,9 @@ doctrine:
                 identity_generation_preferences:
                     Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
                 auto_mapping: true
+                dql:
+                    string_functions:
+                        JSON_TEXT: App\Doctrine\Dql\JsonText
                 filters:
                     tenant_filter:
                         class: App\Doctrine\TenantFilter

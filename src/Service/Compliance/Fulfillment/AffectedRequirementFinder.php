@@ -136,8 +136,8 @@ class AffectedRequirementFinder
         $qb = $this->em->createQueryBuilder()->select('r')->from(ComplianceRequirement::class, 'r');
         $or = $qb->expr()->orX();
         foreach ($keys as $i => $key) {
-            $or->add($qb->expr()->like('r.dataSourceMapping', ':k' . $i . 'a'));
-            $or->add($qb->expr()->like('r.dataSourceMapping', ':k' . $i . 'b'));
+            $or->add($qb->expr()->like('JSON_TEXT(r.dataSourceMapping)', ':k' . $i . 'a'));
+            $or->add($qb->expr()->like('JSON_TEXT(r.dataSourceMapping)', ':k' . $i . 'b'));
             $qb->setParameter('k' . $i . 'a', '%"' . $key . '"%');
             $qb->setParameter('k' . $i . 'b', '%"A.' . $key . '"%');
         }
@@ -169,7 +169,8 @@ class AffectedRequirementFinder
         }
 
         return $this->em->createQueryBuilder()
-            ->select('DISTINCT r')
+            // no SQL DISTINCT: the hydrator folds the join's duplicates, and PostgreSQL cannot compare the json columns
+            ->select('r')
             ->from(ComplianceRequirement::class, 'r')
             ->join('r.mappedControls', 'c')
             ->where('c.id IN (:ids)')

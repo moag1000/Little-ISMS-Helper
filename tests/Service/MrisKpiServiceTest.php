@@ -122,8 +122,9 @@ final class MrisKpiServiceTest extends TestCase
     {
         $conn = $this->createStub(Connection::class);
         $result = $this->createStub(Result::class);
-        // Returns 360 minutes = 6 hours
-        $result->method('fetchOne')->willReturn(360);
+        // One resolved incident, detected 6 hours before it was resolved
+        $result->method('fetchAllAssociative')->willReturn([['detected_at' => '2026-01-01 08:00:00', 'resolved_at' => '2026-01-01 14:00:00']]);
+        $result->method('fetchOne')->willReturn(0);
         $result->method('fetchAssociative')->willReturn(['total' => 0, 'passing' => 0]);
         $conn->method('executeQuery')->willReturn($result);
 

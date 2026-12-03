@@ -54,28 +54,28 @@ class CustomReportRepository extends ServiceEntityRepository
      */
     public function findAccessibleByUser(User $user, int $tenantId): array
     {
-        $qb = $this->createQueryBuilder('r')
+        // The share list is a JSON column; "contains" has no portable DQL form (JSON_CONTAINS is not even a
+        // registered DQL function, so the old query always threw and fell back to "owned only"). The tenant's
+        // own and shared reports are a small set — filter the list in PHP.
+        /** @var CustomReport[] $candidates */
+        $candidates = $this->createQueryBuilder('r')
             ->where('r.tenantId = :tenantId')
             ->andWhere('r.isTemplate = :notTemplate')
-            ->andWhere('r.owner = :user OR (r.isShared = :shared AND JSON_CONTAINS(r.sharedWith, :userId) = 1)')
+            ->andWhere('r.owner = :user OR r.isShared = :shared')
             ->setParameter('tenantId', $tenantId)
             ->setParameter('notTemplate', false)
             ->setParameter('user', $user)
             ->setParameter('shared', true)
-            ->setParameter('userId', (string) $user->getId())
             ->orderBy('r.updatedAt', \SortDirection::Descending)
-            ->addOrderBy('r.createdAt', \SortDirection::Descending);
+            ->addOrderBy('r.createdAt', \SortDirection::Descending)
+            ->getQuery()
+            ->getResult();
 
-        // Fallback for databases that don't support JSON_CONTAINS
-        try {
-            return $qb->getQuery()->getResult();
-        } catch (\Exception $e) {
-            // Simple fallback: just get owned reports
-            return $this->findBy(
-                ['owner' => $user, 'tenantId' => $tenantId, 'isTemplate' => false],
-                ['updatedAt' => 'DESC', 'createdAt' => 'DESC']
-            );
-        }
+        return array_values(array_filter(
+            $candidates,
+            static fn (CustomReport $r): bool => $r->getOwner()?->getId() === $user->getId()
+                || ($r->isShared() && $r->isSharedWithUser((int) $user->getId())),
+        ));
     }
 
     /**
