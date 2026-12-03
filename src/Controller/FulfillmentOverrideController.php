@@ -14,7 +14,7 @@ use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\Compliance\Fulfillment\FulfillmentDerivationService;
 use App\Service\TenantContext;
 use App\Util\InputDate;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -60,31 +60,42 @@ final class FulfillmentOverrideController extends AbstractController
         $filter = (string) $request->query->get('filter', '');
         $filter = in_array($filter, self::FILTERS, true) ? $filter : '';
 
-        $all = $this->fulfillmentRepository->findOverrides($tenant);
-        $counts = ['legacy' => 0, 'due' => 0];
-        foreach ($all as $f) {
-            $counts['legacy'] += $f->getOverrideSource() === ComplianceRequirementFulfillment::OVERRIDE_LEGACY ? 1 : 0;
-            $counts['due'] += $f->isOverrideReviewDue() ? 1 : 0;
-        }
+        $today = new \DateTimeImmutable('today');
+        $base = fn (): ListQuery => ListQuery::of(
+            $this->fulfillmentRepository->createQueryBuilder('f')
+                ->addSelect('r', 'fw')
+                ->join('f.requirement', 'r')
+                ->join('r.framework', 'fw')
+                ->where('f.overrideSource IS NOT NULL')
+                ->orderBy('f.overrideReviewDue', \SortDirection::Ascending)
+                ->addOrderBy('fw.code', \SortDirection::Ascending)
+                ->addOrderBy('r.requirementId', \SortDirection::Ascending),
+        )->tenants([$tenant]);
 
-        $rows = array_values(array_filter($all, static fn (ComplianceRequirementFulfillment $f): bool => match ($filter) {
-            '' => true,
-            'due' => $f->isOverrideReviewDue(),
-            default => $f->getOverrideSource() === $filter,
-        }));
+        $overview = $base();
+        $counts = [
+            'legacy' => $overview->countWhere('f.overrideSource = :legacy', ['legacy' => ComplianceRequirementFulfillment::OVERRIDE_LEGACY]),
+            'due' => $overview->countWhere('f.overrideReviewDue IS NOT NULL AND f.overrideReviewDue <= :today', ['today' => $today]),
+        ];
+        $legacyWithRule = $overview->countWhere(
+            'f.overrideSource = :legacy AND f.derivedPercentage IS NOT NULL',
+            ['legacy' => ComplianceRequirementFulfillment::OVERRIDE_LEGACY],
+        );
+
+        $list = $base();
+        if ($filter === 'due') {
+            $list->where('f.overrideReviewDue IS NOT NULL AND f.overrideReviewDue <= :today', ['today' => $today]);
+        } else {
+            $list->equals('f.overrideSource', $filter);
+        }
+        $list->search($request, ['r.requirementId', 'r.title', 'fw.code', 'f.overrideReason']);
 
         return $this->render('compliance/fulfillment/overrides.html.twig', [
-            'page' => ListPage::fromRequest($rows, $request, static fn (ComplianceRequirementFulfillment $f): array => [
-                (string) $f->getRequirement()?->getRequirementId(),
-                (string) $f->getRequirement()?->getTitle(),
-                (string) $f->getRequirement()?->getFramework()?->getCode(),
-                (string) $f->getOverrideReason(),
-            ]),
+            'page' => $list->page($request),
             'filter' => $filter,
             'filters' => self::FILTERS,
             'counts' => $counts,
-            'legacyWithRule' => count(array_filter($all, static fn (ComplianceRequirementFulfillment $f): bool =>
-                $f->getOverrideSource() === ComplianceRequirementFulfillment::OVERRIDE_LEGACY && $f->getDerivedPercentage() !== null)),
+            'legacyWithRule' => $legacyWithRule,
         ]);
     }
 

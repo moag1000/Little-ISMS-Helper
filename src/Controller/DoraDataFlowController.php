@@ -10,7 +10,7 @@ use App\Entity\DoraDataFlow;
 use App\Form\DoraDataFlowType;
 use App\Repository\DoraDataFlowRepository;
 use App\Service\ModuleConfigurationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -57,14 +57,18 @@ class DoraDataFlowController extends AbstractController
         }
 
         $tenant = $this->security->getUser()?->getTenant();
-        $flows = $tenant !== null ? $this->dataFlowRepository->findByTenant($tenant) : [];
 
         return $this->render('dora_data_flow/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $flows,
-                $request,
-                static fn(DoraDataFlow $f): array => [$f->getSupplier()?->getName(), $f->getReceivingCountry(), ...$f->getDataCategories()],
-            ),
+            // Search covers supplier and country; the JSON data categories are not searched in SQL.
+            'page' => ListQuery::of($this->dataFlowRepository->createQueryBuilder('df')
+                ->leftJoin('df.supplier', 's')
+                ->addSelect('s')
+                ->orderBy('s.name', \SortDirection::Ascending)
+                ->addOrderBy('df.direction', \SortDirection::Ascending)
+                ->addOrderBy('df.id', \SortDirection::Ascending))
+                ->tenants($tenant !== null ? [$tenant] : [])
+                ->search($request, ['s.name', 'df.receivingCountry'])
+                ->page($request),
         ]);
     }
 

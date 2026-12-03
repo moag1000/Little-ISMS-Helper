@@ -137,15 +137,16 @@ class TransferImpactAssessmentController extends AbstractController
         }
 
         $pa = $this->getProcessingActivity($paId);
-        $tias = $this->tiaRepository->findByProcessingActivity($pa);
+        $list = \App\Util\ListQuery::of(
+            $this->tiaRepository->createQueryBuilder('tia')
+                ->where('tia.processingActivity = :pa')
+                ->setParameter('pa', $pa)
+                ->orderBy('tia.createdAt', \SortDirection::Descending),
+        )->search($request, ['tia.recipientName', 'tia.destinationCountry']);
 
         return $this->render('tia/index.html.twig', [
             'processing_activity' => $pa,
-            'page' => \App\Util\ListPage::fromRequest(
-                $tias,
-                $request,
-                static fn(TransferImpactAssessment $t): array => [$t->getRecipientName(), $t->getDestinationCountry()],
-            ),
+            'page' => $list->page($request),
         ]);
     }
 

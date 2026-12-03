@@ -16,7 +16,7 @@ use App\Service\AuditLogger;
 use App\Service\Bsi2004ExerciseLogService;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -64,20 +64,16 @@ class Bsi2004ExerciseLogController extends AbstractController
 
         // Alva-hint deep-link: focus=improvement_overdue narrows to EXACTLY the
         // logs Bsi2004ImprovementActionOverdueRule counts (shared finder).
+        $list = ListQuery::of($this->logRepository->createQueryBuilder('l')->orderBy('l.createdAt', \SortDirection::Descending))
+            ->tenants($tenant !== null ? [$tenant] : [])
+            ->leftJoin('l.bcExercise', 'e')
+            ->search($request, ['e.name', 'l.exerciseType', 'l.overallRating']);
         if ($request->query->get('focus') === 'improvement_overdue' && $tenant !== null) {
-            $logs = $overdueLogs;
-        } else {
-            $logs = $tenant !== null
-                ? $this->logRepository->findByTenant($tenant)
-                : [];
+            $list->in('l.id', array_map(static fn(Bsi2004ExerciseLog $l): ?int => $l->getId(), $overdueLogs));
         }
 
         return $this->render('bcm/exercise_log/index.html.twig', [
-            'page'         => ListPage::fromRequest(
-                $logs,
-                $request,
-                static fn(Bsi2004ExerciseLog $l): array => [$l->getBcExercise()?->getName(), $l->getExerciseType(), $l->getOverallRating()],
-            ),
+            'page'         => $list->page($request),
             'overdueCount' => count($overdueLogs),
             'focus'        => $request->query->get('focus'),
         ]);

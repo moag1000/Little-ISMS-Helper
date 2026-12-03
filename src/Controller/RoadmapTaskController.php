@@ -9,7 +9,7 @@ use App\Entity\RoadmapTask;
 use App\Form\RoadmapTaskType;
 use App\Repository\RoadmapTaskRepository;
 use App\Service\ModuleConfigurationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -38,14 +38,17 @@ class RoadmapTaskController extends AbstractController
         if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
 
         $tenant = $this->security->getUser()?->getTenant();
-        $tasks = $tenant ? $this->roadmapTaskRepository->findActiveByTenant($tenant) : [];
+        $list = ListQuery::of(
+            $this->roadmapTaskRepository->createQueryBuilder('t')
+                ->andWhere('t.isActive = :active')
+                ->setParameter('active', true)
+                ->orderBy('t.name', \SortDirection::Ascending),
+        )->tenants($tenant ? [$tenant] : [])
+            ->leftJoin('t.group', 'g')
+            ->search($request, ['t.name', 'g.name']);
 
         return $this->render('planning/task/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $tasks,
-                $request,
-                static fn(RoadmapTask $e): array => [$e->getName(), $e->getGroup()?->getName()],
-            ),
+            'page' => $list->page($request),
         ]);
     }
 

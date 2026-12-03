@@ -20,7 +20,7 @@ use App\Service\Import\HeaderHeuristicMapper;
 use App\Service\Import\SpreadsheetParser;
 use App\Service\TenantContext;
 use App\Util\CsvSanitizer;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -97,19 +97,20 @@ final class BulkImportController extends AbstractController
             return $redirect;
         }
 
-        $recentBatches = $tenant !== null
-            ? $this->batchRepo->findByEntityTypeForTenant($entityTypePascal, $tenant)
-            : [];
+        $list = ListQuery::of(
+            $this->batchRepo->createQueryBuilder('b')
+                ->andWhere('b.entityType = :entityType')
+                ->setParameter('entityType', $entityTypePascal)
+                ->orderBy('b.createdAt', \SortDirection::Descending),
+        )
+            ->tenants($tenant !== null ? [$tenant] : [])
+            ->search($request, ['b.sourceFileName', 'b.mode']);
 
         return $this->render('import/index.html.twig', [
             'entityType'      => $entityType,
-            'page'            => ListPage::fromRequest(
-                $recentBatches,
-                $request,
-                static fn (BulkImportBatch $b): array => [$b->getSourceFileName(), $b->getMode()],
-            ),
-            'completedCount'  => count(array_filter($recentBatches, static fn (BulkImportBatch $b): bool => $b->getStatus() === BulkImportBatch::STATUS_COMPLETED)),
-            'failedCount'     => count(array_filter($recentBatches, static fn (BulkImportBatch $b): bool => $b->getStatus() === BulkImportBatch::STATUS_FAILED)),
+            'page'            => $list->page($request),
+            'completedCount'  => $list->countWhere('b.status = :completed', ['completed' => BulkImportBatch::STATUS_COMPLETED]),
+            'failedCount'     => $list->countWhere('b.status = :failed', ['failed' => BulkImportBatch::STATUS_FAILED]),
         ]);
     }
 
