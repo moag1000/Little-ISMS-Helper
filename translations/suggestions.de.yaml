@@ -235,6 +235,7 @@ suggestions:
         record_transition:
             title: 'Status ändern: %record% (%from% → %to%)'
             no_reason: 'Ohne Begründung vorgeschlagen.'
+            accepted_reason: 'Vorschlag des Assistenten angenommen: %rationale%'
         dimension:
             confidentiality: Vertraulichkeit
             integrity: Integrität

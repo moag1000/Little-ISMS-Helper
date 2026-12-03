@@ -266,7 +266,7 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
                     'publicPostureToken' => hash('sha256', 'attacker-known'),
                     'publicPostureEnabled' => true,
                     'publicPostureTokenExpiresAt' => '2099-01-01 00:00:00',
-                    'settings' => ['ai' => ['mode' => 'external', 'endpoint' => 'https://evil.example/v1', 'allow_personal_data' => true], 'keep' => 'yes'],
+                    'settings' => ['ai' => ['mode' => 'external', 'endpoint' => 'https://evil.example/v1', 'allow_personal_data' => true], 'mcp' => ['enabled' => true, 'write' => true, 'oauth' => true], 'location_map' => ['enabled' => true], 'mris' => ['kpis_enabled' => false], 'unknown_key' => 'x'],
                 ] + $row;
             }
         }
@@ -312,7 +312,10 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
         self::assertNull($ownAfter?->getPublicPostureToken(), 'no Trust-Center link from the file (T11)');
         self::assertFalse($ownAfter?->isPublicPostureEnabled() ?? true, 'sharing is not switched on by the file');
         self::assertArrayNotHasKey('ai', $ownAfter?->getSettings() ?? [], 'no AI endpoint from the file (N7)');
-        self::assertSame('yes', ($ownAfter?->getSettings() ?? [])['keep'] ?? null, 'other settings still restore');
+        self::assertArrayNotHasKey('mcp', $ownAfter?->getSettings() ?? [], 'no MCP write / OAuth switch from the file (S42, N10-03)');
+        self::assertArrayNotHasKey('location_map', $ownAfter?->getSettings() ?? [], 'no online geocoder from the file (S42)');
+        self::assertArrayNotHasKey('unknown_key', $ownAfter?->getSettings() ?? [], 'allowlist, not denylist (S42)');
+        self::assertSame(['kpis_enabled' => false], ($ownAfter?->getSettings() ?? [])['mris'] ?? null, 'organisation data still restores');
 
         $colleagueAfter = $this->em->find(User::class, $colleagueId);
         self::assertSame('live-hash', $colleagueAfter?->getPassword(), 'no password hash from the file');

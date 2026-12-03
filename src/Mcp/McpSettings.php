@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 class McpSettings
 {
-    private const string TENANT_KEY = 'mcp';
+    private const string TENANT_KEY = \App\Tenant\TenantSettingKeys::MCP;
 
     public function __construct(private readonly EntityManagerInterface $entityManager)
     {

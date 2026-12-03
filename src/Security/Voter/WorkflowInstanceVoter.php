@@ -58,9 +58,12 @@ final class WorkflowInstanceVoter extends Voter
         if (!$this->workflowService->isInstanceModuleActive($subject)) {
             return false;
         }
+        // S42 (N10-06): fail closed. A chain without organisation (old data, restore) or a person without
+        // one is nobody's but the super admin's; only two equal organisations pass.
         $tenant = $subject->getTenant();
-        if ($tenant !== null && $user->getTenant() !== null && $tenant->getId() !== $user->getTenant()->getId()
-            && !$this->accessDecisionManager->decide($token, ['ROLE_SUPER_ADMIN'])) {
+        $userTenant = $user->getTenant();
+        $sameTenant = $tenant !== null && $userTenant !== null && $tenant->getId() === $userTenant->getId();
+        if (!$sameTenant && !$this->accessDecisionManager->decide($token, ['ROLE_SUPER_ADMIN'])) {
             return false;
         }
 
@@ -91,8 +94,12 @@ final class WorkflowInstanceVoter extends Voter
         if (!$this->accessDecisionManager->decide($token, ['ROLE_MANAGER'])) {
             return false;
         }
+        // S42 (N10-06): a chain whose record is gone or foreign is not opened to every manager.
+        if ($record === null) {
+            return $this->accessDecisionManager->decide($token, ['ROLE_SUPER_ADMIN']);
+        }
 
-        return $record === null || $this->accessDecisionManager->decide($token, [PersonalDataRecordVoter::VIEW], $record);
+        return $this->accessDecisionManager->decide($token, [PersonalDataRecordVoter::VIEW], $record);
     }
 
     /** S38: the record only while it belongs to the chain's organisation. */

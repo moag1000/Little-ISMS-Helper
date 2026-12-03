@@ -1007,9 +1007,13 @@ class RestoreEntityWriter
         array &$warnings,
     ): void {
         $scopeIds = RestoreTenantGuard::scopeFromOptions($options);
-        if ($scopeIds !== [] && $entityName === 'Tenant' && is_array($data['settings'] ?? null)) {
+        if ($scopeIds !== [] && $entityName === 'Tenant' && array_key_exists('settings', $data)) {
             $live = $existingEntity instanceof \App\Entity\Tenant ? $existingEntity->getSettings() : null;
-            $data['settings'] = RestoreTenantGuard::settingsKeepingLiveAi($data['settings'], $live);
+            // Switches (ai, mcp, location_map) stay live, unknown keys are dropped (S42, N10-03).
+            $data['settings'] = \App\Tenant\TenantSettingKeys::forRestore(
+                is_array($data['settings']) ? $data['settings'] : [],
+                $live,
+            );
         }
         foreach ($meta->getFieldNames() as $fieldName) {
             if ($fieldName === 'id' && $existingEntity !== null) {

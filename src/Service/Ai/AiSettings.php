@@ -31,7 +31,7 @@ class AiSettings
     public const string DEFAULT_EXTERNAL_MODEL = 'mistral-small-latest';
 
     private const string CATEGORY = 'ai';
-    private const string TENANT_KEY = 'ai';
+    private const string TENANT_KEY = \App\Tenant\TenantSettingKeys::AI;
 
     public function __construct(
         private readonly SystemSettingsRepository $systemSettings,
