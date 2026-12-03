@@ -90,9 +90,10 @@ final class RestoreIdentityProviderLegacyDefaultTest extends KernelTestCase
         $this->em->flush();
         self::assertSame([], $failures, print_r($warnings, true));
 
-        $value = $this->em->getConnection()->fetchOne('SELECT allow_email_linking FROM identity_provider WHERE slug = ?', [$slug]);
-        self::assertNotFalse($value, 'provider not restored: ' . print_r($warnings, true));
+        // A row, not fetchOne(): PostgreSQL hands a boolean false back as PHP false, which fetchOne() also uses for "no row".
+        $stored = $this->em->getConnection()->fetchAssociative('SELECT allow_email_linking FROM identity_provider WHERE slug = ?', [$slug]);
+        self::assertNotFalse($stored, 'provider not restored: ' . print_r($warnings, true));
 
-        return (bool) $value;
+        return (bool) $stored['allow_email_linking'];
     }
 }

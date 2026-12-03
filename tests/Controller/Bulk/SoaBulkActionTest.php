@@ -61,7 +61,7 @@ class SoaBulkActionTest extends WebTestCase
         foreach ($this->frameworks as $f) {
             try {
                 $conn = $this->em->getConnection();
-                $conn->executeStatement('DELETE r FROM compliance_requirement r WHERE r.framework_id = ?', [$f->getId()]);
+                $conn->executeStatement('DELETE FROM compliance_requirement WHERE framework_id = ?', [$f->getId()]);
                 $conn->executeStatement('DELETE FROM compliance_framework WHERE id = ?', [$f->getId()]);
             } catch (\Exception) {}
         }

@@ -221,7 +221,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         /** @var list<User> $rows */
         $rows = $this->createQueryBuilder('u')
-            ->andWhere('u.roles LIKE :role')
+            ->andWhere('JSON_TEXT(u.roles) LIKE :role')
             ->andWhere('u.isActive = :active')
             ->setParameter('role', '%"ROLE_SUPER_ADMIN"%')
             ->setParameter('active', true)
@@ -291,7 +291,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $orParts = [];
         foreach ($approverRoles as $idx => $r) {
             $param = 'role' . $idx;
-            $orParts[] = sprintf('u.roles LIKE :%s', $param);
+            $orParts[] = sprintf('JSON_TEXT(u.roles) LIKE :%s', $param);
             $qb->setParameter($param, '%"' . $r . '"%');
         }
         $qb->andWhere(implode(' OR ', $orParts));
@@ -393,7 +393,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         return (int) $this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
-            ->where('u.roles LIKE :super')
+            ->where('JSON_TEXT(u.roles) LIKE :super')
             ->setParameter('super', \App\Service\InitialAdminService::ROLE_SUPER_ADMIN_LIKE)
             ->getQuery()
             ->getSingleScalarResult() > 0;
@@ -486,7 +486,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $plainCustom = [];
         $systemOnlyCustom = [];
         foreach ($roleNames as $i => $role) {
-            $matches->add('u.roles LIKE :role' . $i);
+            $matches->add('JSON_TEXT(u.roles) LIKE :role' . $i);
             $qb->setParameter('role' . $i, '%"' . $role . '"%');
             if (!\App\Security\RoleNames::isReserved($role)) {
                 $plainCustom[] = $role;

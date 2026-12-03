@@ -410,7 +410,10 @@ class RestoreDataPurger
                 }
 
                 try {
-                    $connection->executeStatement(sprintf('DELETE FROM `%s`', $pivotTable));
+                    $connection->executeStatement(sprintf(
+                        $connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform ? 'DELETE FROM `%s`' : 'DELETE FROM "%s"',
+                        $pivotTable,
+                    ));
                     $clearedPivots[] = $pivotTable;
                     $this->logger->info('Cleared ManyToMany pivot table', ['pivot' => $pivotTable, 'owner' => $entityName]);
                 } catch (Exception $e) {

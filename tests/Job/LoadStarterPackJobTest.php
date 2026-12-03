@@ -255,25 +255,24 @@ class LoadStarterPackJobTest extends KernelTestCase
         $codes = ['ISO27001', 'BSI_GRUNDSCHUTZ', 'GDPR'];
 
         $conn->executeStatement(
-            'DELETE m FROM compliance_mapping m
-             JOIN compliance_requirement r ON m.source_requirement_id = r.id
-             JOIN compliance_framework f ON r.framework_id = f.id
-             WHERE f.code IN (:codes)',
+            'DELETE FROM compliance_mapping WHERE source_requirement_id IN (
+                 SELECT r.id FROM compliance_requirement r
+                 JOIN compliance_framework f ON r.framework_id = f.id
+                 WHERE f.code IN (:codes))',
             ['codes' => $codes],
             ['codes' => \Doctrine\DBAL\ArrayParameterType::STRING],
         );
         $conn->executeStatement(
-            'DELETE m FROM compliance_mapping m
-             JOIN compliance_requirement r ON m.target_requirement_id = r.id
-             JOIN compliance_framework f ON r.framework_id = f.id
-             WHERE f.code IN (:codes)',
+            'DELETE FROM compliance_mapping WHERE target_requirement_id IN (
+                 SELECT r.id FROM compliance_requirement r
+                 JOIN compliance_framework f ON r.framework_id = f.id
+                 WHERE f.code IN (:codes))',
             ['codes' => $codes],
             ['codes' => \Doctrine\DBAL\ArrayParameterType::STRING],
         );
         $conn->executeStatement(
-            'DELETE r FROM compliance_requirement r
-             JOIN compliance_framework f ON r.framework_id = f.id
-             WHERE f.code IN (:codes)',
+            'DELETE FROM compliance_requirement WHERE framework_id IN (
+                 SELECT id FROM compliance_framework WHERE code IN (:codes))',
             ['codes' => $codes],
             ['codes' => \Doctrine\DBAL\ArrayParameterType::STRING],
         );

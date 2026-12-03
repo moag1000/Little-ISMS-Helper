@@ -49,6 +49,15 @@ class GateManifest(unittest.TestCase):
         numbers = [g["gate"] for g in self.gates if g.get("gate")]
         self.assertEqual(len(numbers), len(set(numbers)), "a gate number appears twice")
 
+    def test_readme_gate_table_is_generated_from_the_manifest(self):
+        import render_gate_table
+
+        self.assertEqual(
+            render_gate_table.build(render_gate_table.README.read_text(encoding="utf-8")),
+            render_gate_table.README.read_text(encoding="utf-8"),
+            "scripts/README.md gate table differs from gates.yaml: run python3 scripts/quality/render_gate_table.py",
+        )
+
     def test_every_check_script_is_in_the_manifest_or_a_named_helper(self):
         for path in sorted(QUALITY.iterdir()):
             if path.suffix not in {".py", ".sh", ".php"} or not (path.name.startswith("check") or path.name in HELPERS):

@@ -223,7 +223,7 @@ class LocationLayers
         }
 
         return $this->em->createQueryBuilder()
-            ->select('DISTINCT bc')
+            ->select('bc')
             ->from(BusinessContinuityPlan::class, 'bc')
             ->join('bc.businessProcess', 'p')
             ->join('p.supportingAssets', 'a')

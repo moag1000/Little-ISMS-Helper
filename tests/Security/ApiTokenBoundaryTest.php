@@ -108,7 +108,7 @@ final class ApiTokenBoundaryTest extends WebTestCase
     {
         // Deactivate behind the ORM's back, so the token is still unrevoked:
         // the UserChecker alone has to refuse it.
-        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = 0 WHERE id = ?', [$this->user->getId()]);
+        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = ? WHERE id = ?', [false, $this->user->getId()], [\Doctrine\DBAL\ParameterType::BOOLEAN, \Doctrine\DBAL\ParameterType::INTEGER]);
         $this->em->clear(); // the first request runs on this kernel: no stale User in the identity map
 
         $this->bearer('GET', '/api');
@@ -202,14 +202,14 @@ final class ApiTokenBoundaryTest extends WebTestCase
         $this->client->request('GET', '/de/dashboard');
         self::assertStringNotContainsString('/login', (string) $this->client->getResponse()->headers->get('Location'));
 
-        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = 0 WHERE id = ?', [$this->user->getId()]);
+        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = ? WHERE id = ?', [false, $this->user->getId()], [\Doctrine\DBAL\ParameterType::BOOLEAN, \Doctrine\DBAL\ParameterType::INTEGER]);
 
         $this->client->request('GET', '/de/dashboard');
         self::assertResponseRedirects();
         self::assertStringContainsString('/login', (string) $this->client->getResponse()->headers->get('Location'));
 
         // Logged out, not just bounced once: switching back on needs a new login.
-        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = 1 WHERE id = ?', [$this->user->getId()]);
+        $this->em->getConnection()->executeStatement('UPDATE users SET is_active = ? WHERE id = ?', [true, $this->user->getId()], [\Doctrine\DBAL\ParameterType::BOOLEAN, \Doctrine\DBAL\ParameterType::INTEGER]);
         $this->client->request('GET', '/de/dashboard');
         self::assertResponseRedirects();
         self::assertStringContainsString('/login', (string) $this->client->getResponse()->headers->get('Location'));

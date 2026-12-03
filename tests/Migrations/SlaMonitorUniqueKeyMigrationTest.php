@@ -32,6 +32,10 @@ final class SlaMonitorUniqueKeyMigrationTest extends KernelTestCase
         self::bootKernel();
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $this->conn = $em->getConnection();
+        if (!$this->conn->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform) {
+            // The migration and its index probe (information_schema.statistics) are MySQL/MariaDB DDL.
+            self::markTestSkipped('MySQL/MariaDB-only migration');
+        }
 
         $tenant = new Tenant();
         $tenant->setName('SLA unique migration ' . uniqid());
@@ -43,6 +47,11 @@ final class SlaMonitorUniqueKeyMigrationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
+        if (!$this->conn->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform) {
+            parent::tearDown();
+
+            return;
+        }
         if ($this->tenantId !== null) {
             $this->conn->executeStatement('DELETE FROM sla_deadline_monitor WHERE tenant_id = ?', [$this->tenantId]);
             $this->conn->executeStatement('DELETE FROM tenant WHERE id = ?', [$this->tenantId]);

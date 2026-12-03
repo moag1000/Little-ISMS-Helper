@@ -464,6 +464,8 @@ class RestoreServiceTest extends TestCase
         $pivotInserted = null;
 
         $connection = $this->createMock(Connection::class);
+        // The pivot SQL is MySQL/MariaDB flavoured here (INSERT IGNORE, backticks); other platforms get their own spelling.
+        $connection->method('getDatabasePlatform')->willReturn(new \Doctrine\DBAL\Platforms\MySQLPlatform());
         $connection->method('executeStatement')
             ->willReturnCallback(function (string $sql, array $params = []) use (&$pivotInserted) {
                 // Capture the first INSERT IGNORE call targeting a pivot table
@@ -550,6 +552,8 @@ class RestoreServiceTest extends TestCase
         $deletedTables = [];
 
         $connection = $this->createMock(Connection::class);
+        // The pivot SQL is MySQL/MariaDB flavoured here (INSERT IGNORE, backticks); other platforms get their own spelling.
+        $connection->method('getDatabasePlatform')->willReturn(new \Doctrine\DBAL\Platforms\MySQLPlatform());
         $connection->method('executeStatement')
             ->willReturnCallback(function (string $sql) use (&$deletedTables) {
                 // Capture DELETE statements targeting pivot tables
@@ -748,6 +752,8 @@ class RestoreServiceTest extends TestCase
         // ------------------------------------------------------------------ //
         $pivotInserted = [];
         $restoreConn   = $this->createMock(\Doctrine\DBAL\Connection::class);
+        // The pivot SQL is MySQL/MariaDB flavoured here (INSERT IGNORE, backticks); other platforms get their own spelling.
+        $restoreConn->method('getDatabasePlatform')->willReturn(new \Doctrine\DBAL\Platforms\MySQLPlatform());
         $restoreConn->method('executeStatement')->willReturnCallback(
             function (string $sql, array $params = []) use (&$pivotInserted): int {
                 if (str_contains($sql, 'INSERT IGNORE') && str_contains($sql, 'asset_dependencies')) {

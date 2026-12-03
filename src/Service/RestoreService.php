@@ -348,9 +348,13 @@ class RestoreService
 
         try {
             try {
-                $connection->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
-                $disableFKChecks = true;
-                $this->logger->info('Disabled foreign key checks for restore');
+                // MySQL/MariaDB only; PostgreSQL has no session switch for it (and a failed statement would
+                // abort the open transaction), so there the restore relies on its dependency order.
+                if ($connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform) {
+                    $connection->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
+                    $disableFKChecks = true;
+                    $this->logger->info('Disabled foreign key checks for restore');
+                }
             } catch (Exception $e) {
                 $this->logger->warning('Could not disable foreign key checks', ['error' => $e->getMessage()]);
             }

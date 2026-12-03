@@ -70,20 +70,21 @@ class FteTrackingMetricRepository extends ServiceEntityRepository
     {
         $since = (new DateTimeImmutable())->modify("-{$months} months")->modify('first day of this month midnight');
 
+        // Summed per month in PHP: SUBSTRING() on a datetime is MySQL-only (PostgreSQL has no such overload).
         $rows = $this->createQueryBuilder('m')
-            ->select("SUBSTRING(m.recordedAt, 1, 7) AS month_key, COALESCE(SUM(m.savingsMinutes), 0) AS total")
+            ->select('m.recordedAt AS recorded_at', 'm.savingsMinutes AS minutes')
             ->where('m.tenant = :tenant')
             ->andWhere('m.recordedAt >= :since')
             ->setParameter('tenant', $tenant)
             ->setParameter('since', $since)
-            ->groupBy('month_key')
-            ->orderBy('month_key', \SortDirection::Ascending)
+            ->orderBy('m.recordedAt', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 
         $result = [];
         foreach ($rows as $row) {
-            $result[$row['month_key']] = (int) $row['total'];
+            $month = $row['recorded_at']->format('Y-m');
+            $result[$month] = ($result[$month] ?? 0) + (int) $row['minutes'];
         }
 
         return $result;

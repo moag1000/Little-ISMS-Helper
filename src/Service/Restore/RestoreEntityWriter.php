@@ -11,6 +11,8 @@ use App\Service\Owner\LegacyOwnerColumns;
 use App\Service\Owner\OwnerTextResolver;
 use App\Service\Supplier\SubcontractorChainRows;
 use App\Service\WriteRule\CorrectionReason;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Id\AssignedGenerator;
@@ -665,6 +667,7 @@ class RestoreEntityWriter
         $dropped = 0;
         [$idsKey, $statement] = $sql;
         $connection = $this->entityManager->getConnection();
+        $statement = $this->ignoringDuplicates($connection, $statement);
         $params = $entityName === 'Incident' ? ['linkedAt' => (new \DateTimeImmutable())->format('Y-m-d H:i:s')] : [];
         $count = 0;
         $tuples = 0;
@@ -694,6 +697,27 @@ class RestoreEntityWriter
         }
     }
 
+    /** Identifier quoting by platform: backticks on MySQL/MariaDB, double quotes elsewhere (names come from mapping metadata). */
+    private function quoted(Connection $connection, string $identifier): string
+    {
+        return $connection->getDatabasePlatform() instanceof AbstractMySQLPlatform
+            ? '`' . $identifier . '`'
+            : '"' . $identifier . '"';
+    }
+
+    /**
+     * `INSERT IGNORE INTO …` is MySQL/MariaDB only; PostgreSQL and SQLite take `INSERT INTO … ON CONFLICT DO NOTHING`
+     * (same effect: an existing link row stays, nothing else is swallowed).
+     */
+    private function ignoringDuplicates(Connection $connection, string $insertIgnoreSql): string
+    {
+        if ($connection->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
+            return $insertIgnoreSql;
+        }
+
+        return preg_replace('/^INSERT IGNORE INTO/', 'INSERT INTO', $insertIgnoreSql) . ' ON CONFLICT DO NOTHING';
+    }
+
     /**
      * Pre-P5 backups carry Supplier.subcontractorChain (JSON), which becomes dora_subcontractor rows,
      * and a second AVV flag (gdprAvContract*), which folds into has_dpa / dpa_signed_date.
@@ -711,8 +735,9 @@ class RestoreEntityWriter
                 // The second AVV flag of old backups folds into has_dpa (one flag).
                 $date = is_string($data['gdprAvContractDate'] ?? null) ? substr($data['gdprAvContractDate'], 0, 10) : null;
                 $connection->executeStatement(
-                    'UPDATE supplier SET has_dpa = 1, dpa_signed_date = COALESCE(dpa_signed_date, ?) WHERE id = ?',
-                    [$date, (int) $data['id']],
+                    'UPDATE supplier SET has_dpa = ?, dpa_signed_date = COALESCE(dpa_signed_date, ?) WHERE id = ?',
+                    [true, $date, (int) $data['id']],
+                    [\Doctrine\DBAL\ParameterType::BOOLEAN, \Doctrine\DBAL\ParameterType::STRING, \Doctrine\DBAL\ParameterType::INTEGER],
                 );
             }
             $chain = $data['subcontractorChain'] ?? null;
@@ -857,13 +882,13 @@ class RestoreEntityWriter
                     $params[]     = $targetId;
                 }
 
-                $sql = sprintf(
-                    'INSERT IGNORE INTO `%s` (`%s`, `%s`) VALUES %s',
-                    $pivotTable,
-                    $ownerCol,
-                    $targetCol,
+                $sql = $this->ignoringDuplicates($connection, sprintf(
+                    'INSERT IGNORE INTO %s (%s, %s) VALUES %s',
+                    $this->quoted($connection, $pivotTable),
+                    $this->quoted($connection, $ownerCol),
+                    $this->quoted($connection, $targetCol),
                     implode(', ', $valueParts)
-                );
+                ));
 
                 try {
                     $inserted += $connection->executeStatement($sql, $params);

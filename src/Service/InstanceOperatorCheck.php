@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Service;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 
 /**
  * Does the instance have an active operator account (ROLE_SUPER_ADMIN)?
@@ -26,9 +28,13 @@ class InstanceOperatorCheck
 
     public function hasActiveSuperAdmin(): bool
     {
+        // `roles` is json: PostgreSQL has no LIKE on it without a cast (see Doctrine\Dql\JsonText).
+        $roles = $this->connection->getDatabasePlatform() instanceof PostgreSQLPlatform ? 'CAST(roles AS TEXT)' : 'roles';
+
         return (int) $this->connection->fetchOne(
-            'SELECT COUNT(*) FROM users WHERE is_active = 1 AND roles LIKE ?',
-            [InitialAdminService::ROLE_SUPER_ADMIN_LIKE],
+            'SELECT COUNT(*) FROM users WHERE is_active = ? AND ' . $roles . ' LIKE ?',
+            [true, InitialAdminService::ROLE_SUPER_ADMIN_LIKE],
+            [ParameterType::BOOLEAN, ParameterType::STRING],
         ) > 0;
     }
 }
