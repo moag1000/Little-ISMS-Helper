@@ -84,12 +84,9 @@ class ComplianceController extends AbstractController
 
         // Calculate total data reuse value
         $totalTimeSavings = 0;
-        foreach ($frameworks as $framework) {
-            $requirements = $this->complianceRequirementRepository->findApplicableByFramework($framework);
-            foreach ($requirements as $requirement) {
-                $reuseValue = $this->complianceMappingService->calculateDataReuseValue($requirement);
-                $totalTimeSavings += $reuseValue['estimated_hours_saved'];
-            }
+        foreach ($this->complianceRequirementRepository->findApplicableByFrameworks($frameworks) as $requirement) {
+            $reuseValue = $this->complianceMappingService->calculateDataReuseValue($requirement);
+            $totalTimeSavings += $reuseValue['estimated_hours_saved'];
         }
 
         $tenant = $this->tenantContext->getCurrentTenant();

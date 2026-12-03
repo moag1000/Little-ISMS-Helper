@@ -59,10 +59,7 @@ final class CoverageCheckServiceAuditStatusTest extends TestCase
             $this->createMock(ConsentRepository::class),
             $this->createMock(DataSubjectRequestRepository::class),
             $this->createMock(ProcessingActivityRepository::class),
-            $this->createMock(ComplianceFrameworkRepository::class),
-            $this->createMock(ComplianceRequirementFulfillmentRepository::class),
             new PolicyWizardCheckRegistry([]),
-            null,
         );
     }
 

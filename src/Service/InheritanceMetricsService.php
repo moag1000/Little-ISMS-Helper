@@ -53,9 +53,19 @@ class InheritanceMetricsService
      */
     public function metricsForFramework(Tenant $tenant, ComplianceFramework $framework): array
     {
-        $total = $this->countFulfillments($tenant, $framework);
-        $statusCounts = $this->countLogStatuses($tenant, $framework);
+        return $this->metricsFrom(
+            $framework,
+            $this->countFulfillments($tenant, $framework),
+            $this->countLogStatuses($tenant, $framework),
+        );
+    }
 
+    /**
+     * @param array<string, int> $statusCounts
+     * @return array<string, mixed>
+     */
+    private function metricsFrom(ComplianceFramework $framework, int $total, array $statusCounts): array
+    {
         $confirmed = $statusCounts[FulfillmentInheritanceLog::STATUS_CONFIRMED] ?? 0;
         $overridden = $statusCounts[FulfillmentInheritanceLog::STATUS_OVERRIDDEN] ?? 0;
         $pending = ($statusCounts[FulfillmentInheritanceLog::STATUS_PENDING_REVIEW] ?? 0)
@@ -112,8 +122,13 @@ class InheritanceMetricsService
             'pending_review_count' => 0,
         ];
 
+        // Two grouped queries for all frameworks instead of two per framework.
+        $totalByFramework = $this->countFulfillmentsByFramework($tenant);
+        $statusByFramework = $this->countLogStatusesByFramework($tenant);
+
         foreach ($frameworks as $framework) {
-            $metrics = $this->metricsForFramework($tenant, $framework);
+            $frameworkId = (int) $framework->getId();
+            $metrics = $this->metricsFrom($framework, $totalByFramework[$frameworkId] ?? 0, $statusByFramework[$frameworkId] ?? []);
             $perFramework[] = $metrics;
 
             $totals['fulfillments_total'] += $metrics['fulfillments_total'];
@@ -214,6 +229,51 @@ class InheritanceMetricsService
         $counts = [];
         foreach ($rows as $row) {
             $counts[(string) $row['status']] = (int) $row['cnt'];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * @return array<int, int> framework id => number of fulfilments of the tenant
+     */
+    private function countFulfillmentsByFramework(Tenant $tenant): array
+    {
+        $rows = $this->fulfillmentRepository->createQueryBuilder('f')
+            ->select('IDENTITY(r.framework) AS fw, COUNT(f.id) AS cnt')
+            ->innerJoin('f.requirement', 'r')
+            ->where('f.tenant = :tenant')
+            ->groupBy('r.framework')
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(int) $row['fw']] = (int) $row['cnt'];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * @return array<int, array<string, int>> framework id => review status => rows
+     */
+    private function countLogStatusesByFramework(Tenant $tenant): array
+    {
+        $rows = $this->logRepository->createQueryBuilder('l')
+            ->select('IDENTITY(r.framework) AS fw, l.reviewStatus AS status, COUNT(l.id) AS cnt')
+            ->innerJoin('l.fulfillment', 'f')
+            ->innerJoin('f.requirement', 'r')
+            ->where('l.tenant = :tenant')
+            ->groupBy('r.framework, l.reviewStatus')
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(int) $row['fw']][(string) $row['status']] = (int) $row['cnt'];
         }
 
         return $counts;

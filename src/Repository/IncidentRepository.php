@@ -349,4 +349,25 @@ class IncidentRepository extends ServiceEntityRepository
 
         return $result;
     }
+
+    /**
+     * Loads the affected business processes of these incidents in one query, so that the NIS-2 pre-check
+     * (getNis2SignificanceReasons) does not lazy-load them per incident.
+     *
+     * @param list<Incident> $incidents
+     */
+    public function preloadAffectedProcesses(array $incidents): void
+    {
+        if ($incidents === []) {
+            return;
+        }
+
+        $this->createQueryBuilder('i')
+            ->select('PARTIAL i.{id}', 'bp')
+            ->leftJoin('i.affectedBusinessProcesses', 'bp')
+            ->where('i IN (:incidents)')
+            ->setParameter('incidents', $incidents)
+            ->getQuery()
+            ->getResult();
+    }
 }

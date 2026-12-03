@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Repository\Trait\ComplianceRequirementBulkReads;
 use App\Entity\ComplianceRequirementFulfillment;
 use Deprecated;
 use App\Entity\ComplianceRequirement;
@@ -27,6 +28,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ComplianceRequirementRepository extends ServiceEntityRepository
 {
+    use ComplianceRequirementBulkReads;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, ComplianceRequirement::class);
@@ -530,4 +533,5 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
 
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
+
 }

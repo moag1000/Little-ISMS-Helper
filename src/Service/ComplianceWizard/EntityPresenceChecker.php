@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\Tenant;
 use App\Repository\AssetRepository;
 use App\Repository\BusinessContinuityPlanRepository;
@@ -29,6 +30,8 @@ use App\Repository\VulnerabilityRepository;
  */
 final class EntityPresenceChecker
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ISMSContextRepository $ismsContextRepository,
         private readonly InterestedPartyRepository $interestedPartyRepository,
@@ -44,7 +47,9 @@ final class EntityPresenceChecker
         private readonly ?CorrectiveActionRepository $correctiveActionRepository = null,
         private readonly ?DoraExitPlanRepository $doraExitPlanRepository = null,
         private readonly ?ThreatLedPenetrationTestRepository $tlptRepository = null,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -124,6 +129,10 @@ final class EntityPresenceChecker
             return 0;
         }
 
-        return $repository->count(['tenant' => $tenant]);
+        // every wizard that checks the same record kind asks the same question
+        return $this->memo->remember(
+            'memo:wizard:entity_count.' . $tenant->getId() . '.' . $entityKey,
+            static fn (): int => $repository->count(['tenant' => $tenant]),
+        );
     }
 }

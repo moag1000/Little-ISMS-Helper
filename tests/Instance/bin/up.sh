@@ -24,6 +24,13 @@ php bin/console asset-map:compile -q || true
 php bin/console cache:clear -q
 php bin/console instance:seed "$@"
 
+# Real catalogues (about 2,300 requirements): with the 38 rows of the seed, every query per requirement stays invisible.
+# The framework rows come from the seed; a loader whose framework is missing fails and is skipped.
+for loader in app:load-iso27001-clauses app:load-iso27001-requirements app:load-iso27001-annexa-full \
+    app:load-bsi-grundschutz-catalogue app:load-c5-2026-full-catalogue app:load-eu-ai-act-full app:load-eucs-full; do
+    php bin/console "$loader" --no-interaction -q || echo "catalogue loader $loader skipped"
+done
+
 # What the setup wizard looks at (a request that lands on /de/setup means one of these is missing).
 ls -la config/setup_complete.lock var/setup_complete.lock 2>&1 | sed 's/^/lock: /' || true
 php tests/Instance/bin/diagnose.php 2>&1 | sed 's/^/diagnose: /' || true

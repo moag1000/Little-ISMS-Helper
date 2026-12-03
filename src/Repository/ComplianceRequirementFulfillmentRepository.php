@@ -438,4 +438,34 @@ class ComplianceRequirementFulfillmentRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Fulfilment percentage per requirement id for the tenant, over the requirements of all given frameworks.
+     *
+     * @param list<ComplianceFramework> $frameworks
+     * @return array<int, int|float>
+     */
+    public function percentagesByRequirement(array $frameworks, Tenant $tenant): array
+    {
+        if ($frameworks === []) {
+            return [];
+        }
+
+        $rows = $this->createQueryBuilder('f')
+            ->select('IDENTITY(f.requirement) AS req', 'f.fulfillmentPercentage AS pct')
+            ->join('f.requirement', 'r')
+            ->where('r.framework IN (:frameworks)')
+            ->andWhere('f.tenant = :tenant')
+            ->setParameter('frameworks', $frameworks)
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getArrayResult();
+
+        $map = [];
+        foreach ($rows as $row) {
+            $map[(int) $row['req']] = $row['pct'];
+        }
+
+        return $map;
+    }
 }
