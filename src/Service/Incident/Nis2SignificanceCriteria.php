@@ -16,7 +16,7 @@ use App\Entity\Tenant;
  */
 final class Nis2SignificanceCriteria
 {
-    public const string SETTINGS_KEY = 'nis2_significance';
+    public const string SETTINGS_KEY = \App\Tenant\TenantSettingKeys::NIS2_SIGNIFICANCE;
     public const int DEFAULT_FINANCIAL_LOSS_EUR = 500000;
     public const int DEFAULT_AFFECTED_PERSONS = 100;
 

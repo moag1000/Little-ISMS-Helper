@@ -99,8 +99,7 @@ class ProcessingActivity
     /** Multi-Tenancy: Tenant that owns this processing activity */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotNull]
-    private ?Tenant $tenant = null;
+    private ?Tenant $tenant = null; // no NotNull: the API processor sets it after validation, the column is NOT NULL
 
     // ============================================================================
     // GDPR Art. 30(1)(a): Name and purposes of processing

@@ -235,6 +235,7 @@ suggestions:
         record_transition:
             title: 'Change status: %record% (%from% → %to%)'
             no_reason: 'Proposed without a reason.'
+            accepted_reason: 'Assistant proposal accepted: %rationale%'
         dimension:
             confidentiality: Confidentiality
             integrity: Integrity

@@ -49,7 +49,7 @@ final class OrganisationBackupSettingsRoundTripTest extends KernelTestCase
         $own->setTlpDefault('red')
             ->setDpoContactName('Dana DSB')
             ->setEmailFooterText('Footer Original')
-            ->setSettings(['location_map' => ['peer_comparison' => 'anonymous']]);
+            ->setSettings(['mris' => ['kpis_enabled' => false]]);
         $foreign = $this->tenant('foreign');
         $foreign->setTlpDefault('green');
         $this->em->flush();
@@ -88,7 +88,7 @@ final class OrganisationBackupSettingsRoundTripTest extends KernelTestCase
         self::assertSame('red', $restored->getTlpDefault());
         self::assertSame('Dana DSB', $restored->getDpoContactName());
         self::assertSame('Footer Original', $restored->getEmailFooterText());
-        self::assertSame(['location_map' => ['peer_comparison' => 'anonymous']], $restored->getSettings());
+        self::assertSame(['mris' => ['kpis_enabled' => false]], $restored->getSettings());
         self::assertSame($ownCode, $restored->getCode());
         self::assertNull($restored->getAzureTenantId());
         self::assertTrue($restored->isActive());

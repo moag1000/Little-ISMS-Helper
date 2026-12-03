@@ -80,7 +80,7 @@ class BusinessContinuityPlan
     #[ORM\ManyToOne(targetEntity: BusinessProcess::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull(message: 'bc_plan.validation.business_process_required')]
-    #[Groups(['bc_plan:read'])]
+    #[Groups(['bc_plan:read', 'bc_plan:write'])]
     private ?BusinessProcess $businessProcess = null;
 
     /**

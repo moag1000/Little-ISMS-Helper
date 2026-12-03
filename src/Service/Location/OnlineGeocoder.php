@@ -20,7 +20,7 @@ use App\Http\UserUrlHttpClient;
  */
 class OnlineGeocoder
 {
-    public const string SETTINGS_KEY = 'location_map';
+    public const string SETTINGS_KEY = \App\Tenant\TenantSettingKeys::LOCATION_MAP;
     public const string DEFAULT_ENDPOINT = 'https://nominatim.openstreetmap.org/search';
 
     /** Nominatim's public usage policy allows one request per second. */

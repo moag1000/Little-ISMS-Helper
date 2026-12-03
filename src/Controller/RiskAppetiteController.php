@@ -170,18 +170,17 @@ class RiskAppetiteController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function edit(Request $request, RiskAppetite $riskAppetite): Response
     {
-        $before = $riskAppetite->valueFingerprint();
+        $wasApproved = $riskAppetite->isApproved();
         $form = $this->createForm(RiskAppetiteType::class, $riskAppetite);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            if ($riskAppetite->isApproved() && $riskAppetite->valueFingerprint() !== $before) {
-                // S34 (R6): the approval vouched for the old values.
-                $riskAppetite->withdrawApproval();
-                $this->addFlash('warning', $this->translator->trans('risk_appetite.flash.approval_withdrawn', [], 'risk_appetite'));
-            }
             $riskAppetite->setUpdatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
+            if ($wasApproved && !$riskAppetite->isApproved()) {
+                // The entity rule (ApprovalWithdrawalGuard) took the approval back: it vouched for the old values.
+                $this->addFlash('warning', $this->translator->trans('risk_appetite.flash.approval_withdrawn', [], 'risk_appetite'));
+            }
 
             $this->addFlash('success', $this->translator->trans('risk_appetite.success.updated', [], 'messages'));
 
@@ -223,7 +222,7 @@ class RiskAppetiteController extends AbstractController
     public function approve(RiskAppetite $riskAppetite): Response
     {
         $user = $this->getUser();
-        if ($user instanceof \App\Entity\User) {
+        if ($user instanceof \App\Entity\User && !$riskAppetite->isApproved()) {
             $riskAppetite->approve($user, new DateTimeImmutable());
             $riskAppetite->setUpdatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
