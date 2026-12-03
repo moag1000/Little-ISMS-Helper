@@ -37,7 +37,26 @@ except ImportError:  # pragma: no cover - CI installs pyyaml
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_DIR = ROOT / "fixtures" / "library"
-PHP_DIRS = [ROOT / "src"]
+# Tests count as readers: an integrity test that checks `cross_refs` or `bsi_sn` consumes the key.
+PHP_DIRS = [ROOT / "src", ROOT / "tests"]
+
+# Blocks that document a fixture (who published it, when, how it was extracted, counts) and carry
+# no payload by design. Keys inside them are not payload, so nothing has to read them.
+DOCUMENTATION_BLOCKS = frozenset({
+    "provenance", "lifecycle", "stats", "summary", "metadata", "methodology", "changelog",
+    "deterministic_rules",
+    # recorded for provenance on purpose: no catalogue rows exist to hang them on yet
+    "article_coverage", "unresolved_references",
+})
+
+# Reference data that ships with a framework but has no consumer yet. Each entry names why it stays;
+# a key is dropped from here the day a loader reads it, or deleted from the fixture.
+REFERENCE_KEYS = {
+    "schichten": "BSI-Kompendium layer structure (frameworks/bsi-it-grundschutz-2024.yaml), reference for a Bausteine view",
+    "gefaehrdungen": "BSI elementary threats per Baustein, the template provider carries its own text",
+    "iso_hint": "review worklist in mappings/tisax-legacy-id-crosswalk.yaml, read by people (needs_human_review)",
+    "source_command": "origin of a row in the same worklist",
+}
 
 # Keys shorter than this are too generic to attribute reliably (e.g. "id").
 MIN_KEY_LEN = 3
@@ -52,6 +71,8 @@ def collect_fixture_keys() -> dict[str, set[str]]:
     def walk(node: object, origin: str) -> None:
         if isinstance(node, dict):
             for key, value in node.items():
+                if key in DOCUMENTATION_BLOCKS or key in REFERENCE_KEYS:
+                    continue
                 if isinstance(key, str) and len(key) >= MIN_KEY_LEN and RE_KEY.match(key):
                     found.setdefault(key, set()).add(origin)
                 walk(value, origin)

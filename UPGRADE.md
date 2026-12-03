@@ -27,6 +27,9 @@ Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation be
 bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
 behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
 
+**Feststellungsnummer wird Pflicht.** Eine Audit-Feststellung braucht eine Nummer (bisher als „optional“ beschriftet, ein leeres Feld
+endete beim Speichern in einem Fehler). Beim Klonen bleibt das Feld leer, die Nummer wird neu eingetragen. Kein Klick nötig.
+
 **claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
 `Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
 Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).

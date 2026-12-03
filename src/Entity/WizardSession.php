@@ -316,7 +316,7 @@ class WizardSession
         return $this->startedAt;
     }
 
-    public function setStartedAt(DateTimeImmutable $startedAt): static
+    public function setStartedAt(?DateTimeImmutable $startedAt): static
     {
         $this->startedAt = $startedAt;
         return $this;

@@ -76,6 +76,8 @@ class AuditFinding
     private ?InternalAudit $audit = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 50)]
     private ?string $findingNumber = null;
 
     #[ORM\Column(length: 255)]

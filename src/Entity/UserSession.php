@@ -163,7 +163,7 @@ class UserSession
         return $this->createdAt;
     }
 
-    public function setCreatedAt(DateTimeImmutable $createdAt): static
+    public function setCreatedAt(?DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
         return $this;
@@ -174,7 +174,7 @@ class UserSession
         return $this->lastActivityAt;
     }
 
-    public function setLastActivityAt(DateTimeImmutable $lastActivityAt): static
+    public function setLastActivityAt(?DateTimeImmutable $lastActivityAt): static
     {
         $this->lastActivityAt = $lastActivityAt;
         return $this;
