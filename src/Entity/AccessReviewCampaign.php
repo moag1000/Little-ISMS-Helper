@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use App\Repository\AccessReviewCampaignRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -174,6 +175,7 @@ class AccessReviewCampaign
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         if (!in_array($status, self::ALLOWED_STATUSES, true)) {

@@ -133,7 +133,7 @@ class SeedPolicyApprovalWorkflowCommand extends Command
         $overwrite = (bool) $input->getOption('overwrite');
 
         $repo = $this->entityManager->getRepository(Workflow::class);
-        $existing = $repo->findOneBy([
+        $existing = $repo->findOneBy([ // @phpstan-ignore tenant.unscopedBackgroundQuery (seeder of the shared workflow rows (SharedTenantRowsInterface))
             'name'       => self::WORKFLOW_NAME,
             'entityType' => self::WORKFLOW_ENTITY_TYPE,
         ]);

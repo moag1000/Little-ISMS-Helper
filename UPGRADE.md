@@ -561,6 +561,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Nachweisdateien eines Dokuments kommen in Evidenz-Exporten nur noch aus `var/uploads` (ein alter Pfad im
   Web-Root wird nicht mehr mitgepackt; `/quick-fix` bzw. nächtlich `app:uploads:protect` zieht ihn um). Für
   Entwickler: die Python-Gates `check_stored_file_paths.py` und `check_tenant_pin_restore.py` sind PHPStan-Regeln.
+- **G1a (Gate-Unterbau, keine Migration, nichts zu klicken):** Der Massenimport (Admin > Datenimport, Excel/CSV) weist
+  eine Zeile ab, die den Status eines Datensatzes mit Lebenszyklus oder einen Erfüllungswert ändern will
+  („Field "status" is set by its workflow, not by an import.“); Statuswechsel laufen über den Lebenszyklus. Eine
+  Statusspalte, die leer ist oder den aktuellen Wert wiederholt (Re-Import eines Exports, Anfangsstatus eines neuen
+  Datensatzes), wird übersprungen. Für Entwickler:
+  `#[OnlyCalledFrom]` ersetzt `NoDirectSetStatusRule` und den Typteil von Gate 85; neu ist Gate 107 (dynamische
+  Aufrufe, `new $klasse`, Reflection, `Closure::bind`, `unserialize`, Klassennamen als String —
+  `// @dynamic-call-ok: <Grund>`).
 
 ### SSO (Azure, SAML, OIDC)
 

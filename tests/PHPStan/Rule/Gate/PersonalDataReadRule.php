@@ -8,10 +8,9 @@ use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ReflectionProvider;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\IdentifierRuleError;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -30,9 +29,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * A reviewed exception carries `// @personal-data-read-ok: <reason>` in the lead of the action or class, or an
  * entry in phpstan-gates-baseline.neon (`gate104.read`). Static reflection only (ReflectionProvider).
  *
- * @implements Rule<InClassNode>
  */
-final class PersonalDataReadRule implements Rule
+final class PersonalDataReadRule extends ClassLikeGateRule
 {
     private const MARKER = '@personal-data-read-ok';
     private const ROUTE = ['Symfony\Component\Routing\Attribute\Route', 'Symfony\Component\Routing\Annotation\Route'];
@@ -57,18 +55,12 @@ final class PersonalDataReadRule implements Rule
     {
     }
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection();
+        $class = $reflection;
         if (!str_starts_with($class->getName(), 'App\Controller\\') || $class->isAbstract()) {
             return [];
         }
-        $classNode = $node->getOriginalNode();
         $file = $scope->getFile();
         if (GateAst::markerOnMember($file, self::MARKER, $classNode)) {
             return [];

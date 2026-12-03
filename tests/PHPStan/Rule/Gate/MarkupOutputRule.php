@@ -7,8 +7,7 @@ namespace App\Tests\PHPStan\Rule\Gate;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
-use PHPStan\Rules\Rule;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -24,9 +23,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *       `new Markup` no longer covers a second one two lines below), `'Twig\Markup'` as a string is refused like
  *       `Markup::class`, and escaper safe classes (`setSafeClasses()`, `addSafeClass()`) need the marker.
  *
- * @implements Rule<InClassNode>
  */
-final class MarkupOutputRule implements Rule
+final class MarkupOutputRule extends ClassLikeGateRule
 {
     private const MARKUP = 'Twig\Markup';
     private const PHPWORD = 'PhpOffice\PhpWord\PhpWord';
@@ -35,14 +33,9 @@ final class MarkupOutputRule implements Rule
     /** The filters that turn reviewed HTML / encoded JSON into Markup (`|fa_html`, `|fa_json`). */
     private const MARKUP_FILTERS = 'App\Twig\OutputEscapingExtension';
 
-    public function getNodeType(): string
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        return InClassNode::class;
-    }
-
-    public function processNode(Node $node, Scope $scope): array
-    {
-        $class = $node->getClassReflection()->getName();
+        $class = $reflection->getName();
         if (!str_starts_with($class, 'App\\')) {
             return [];
         }
@@ -54,14 +47,29 @@ final class MarkupOutputRule implements Rule
                 ->identifier('gate92.' . $id)->line($at->getStartLine())->build();
         };
 
-        foreach (GateAst::find($node->getOriginalNode(), static fn (Node $n): bool => true) as $n) {
+        if ($classNode instanceof Node\Stmt\Class_ && $class !== self::MARKUP_FILTERS
+            && $classNode->extends !== null && $reflection->isSubclassOf(self::MARKUP)) {
+            // G25: a subclass of Markup is Markup — twig marks it final by PHPDoc only.
+            $error('markupSubclass', $classNode, 'class extends Twig\\Markup — its instances print unescaped; '
+                . 'build Markup with `new Markup()` and a `// @markup-safe: <reason>` comment instead.');
+        }
+        if ($classNode instanceof Node\Stmt\Class_ && $class !== self::DOCX_FACTORY
+            && $classNode->extends !== null && $reflection->isSubclassOf(self::PHPWORD)) {
+            // G28: a PhpWord subclass can switch output escaping off in its constructor.
+            $error('phpWordSubclass', $classNode, 'class extends PhpWord — output escaping may be off; use '
+                . 'DocxDocumentFactory::create().');
+        }
+
+        foreach (GateAst::find($classNode, static fn (Node $n): bool => true) as $n) {
             $name = match (true) {
                 $n instanceof Expr\New_ && $n->class instanceof Node\Name => ltrim($n->class->toString(), '\\'),
                 $n instanceof Expr\StaticCall && $n->class instanceof Node\Name => ltrim($n->class->toString(), '\\'),
                 $n instanceof Expr\ClassConstFetch && $n->class instanceof Node\Name => ltrim($n->class->toString(), '\\'),
                 default => null,
             };
-            if ($n instanceof Expr\New_ && $name === self::PHPWORD && $class !== self::DOCX_FACTORY) {
+            $made = $n instanceof Expr\New_ ? $this->madeClasses($n, $scope) : [];
+            if ($n instanceof Expr\New_ && $class !== self::DOCX_FACTORY
+                && ($name === self::PHPWORD || (in_array(self::PHPWORD, $made, true) && $name !== self::MARKUP))) {
                 $error('phpWord', $n, 'PhpWord document created outside DocxDocumentFactory::create() — output '
                     . 'escaping may be off.');
             }
@@ -76,7 +84,8 @@ final class MarkupOutputRule implements Rule
             if ($class === self::MARKUP_FILTERS) {
                 continue;
             }
-            if ($n instanceof Expr\New_ && $name === self::MARKUP && !GateAst::markerAbove($file, '@markup-safe', $n->getStartLine())) {
+            if ($n instanceof Expr\New_ && ($name === self::MARKUP || in_array(self::MARKUP, $made, true))
+                && !GateAst::markerAbove($file, '@markup-safe', $n->getStartLine())) {
                 $error('markup', $n, '`new Markup()` — record text would print as HTML; escape it first and say how '
                     . 'in a `// @markup-safe: <reason>` comment on this or the previous line.');
             }
@@ -96,7 +105,7 @@ final class MarkupOutputRule implements Rule
                 $error('safeClass', $n, 'escaper safe class (setSafeClasses()/addSafeClass()) — its string form is '
                     . 'printed unescaped; add `// @markup-safe: <reason>`.');
             }
-            if ($this->isSafeOption($n) && !GateAst::markerAbove($file, '@markup-safe', $n->getStartLine())) {
+            if ($this->isSafeOption($n, $scope) && !GateAst::markerAbove($file, '@markup-safe', $n->getStartLine())) {
                 $error('isSafe', $n, 'Twig callable marked is_safe — its output is printed unescaped; add '
                     . '`// @markup-safe: <reason>` once it escapes record text itself.');
             }
@@ -105,11 +114,35 @@ final class MarkupOutputRule implements Rule
         return $errors;
     }
 
-    /** `'is_safe' => [...]`, `'is_safe_callback' => ...` or the named arguments `isSafe:` / `isSafeCallback:`. */
-    private function isSafeOption(Node $n): bool
+    /**
+     * The Markup / PhpWord classes a `new` creates, subclasses included (`new MyMarkup()`).
+     *
+     * @return list<string>
+     */
+    private function madeClasses(Expr\New_ $new, Scope $scope): array
     {
-        if ($n instanceof Node\ArrayItem && $n->key instanceof Node\Scalar\String_) {
-            return in_array($n->key->value, ['is_safe', 'is_safe_callback'], true)
+        $found = [];
+        foreach ($scope->getType($new)->getObjectClassReflections() as $made) {
+            foreach ([self::MARKUP, self::PHPWORD] as $base) {
+                if ($made->is($base)) {
+                    $found[] = $base;
+                }
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * `'is_safe' => [...]`, `'is_safe_callback' => ...` or the named arguments `isSafe:` / `isSafeCallback:`;
+     * the key may be a class constant or a concatenation (`self::IS_SAFE`, `'is_' . 'safe'`).
+     */
+    private function isSafeOption(Node $n, Scope $scope): bool
+    {
+        if ($n instanceof Node\ArrayItem && $n->key !== null) {
+            $keys = GateAst::fold($n->key, $scope) ?? [];
+
+            return array_intersect($keys, ['is_safe', 'is_safe_callback']) !== []
                 && !($n->value instanceof Expr\Array_ && $n->value->items === []);
         }
 

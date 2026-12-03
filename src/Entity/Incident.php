@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\{ApiReadOnlyEvidence, ModuleField, CreateOnly, ManagerOrResponsibleField};
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
@@ -250,9 +251,7 @@ class Incident
     #[Groups(['incident:read', 'incident:write']), ModuleField('nis2_dora'), ManagerOrResponsibleField('reporting duty: NIS-2 Art. 23, GDPR Art. 33, DORA Art. 18/19')]
     private ?bool $notificationRequired = null;
 
-    /**
-     * NIS2 Article 23 - Early Warning Notification (24h deadline)
-     */
+    /** NIS2 Article 23 - Early Warning Notification (24h deadline) */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['incident:read']), ModuleField('nis2_dora'), ApiReadOnlyEvidence('mark as reported (NIS-2 Art. 23)')]
     private ?DateTimeImmutable $earlyWarningReportedAt = null;
@@ -478,6 +477,7 @@ class Incident
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(?IncidentStatus $status): static
     {
         $this->status = $status;

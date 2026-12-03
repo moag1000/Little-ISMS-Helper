@@ -174,3 +174,126 @@ parameters:
             identifier: gate104.read
             path: src/Controller/ConsentController.php
             reportUnmatched: true
+
+        # Gate 107 (G1a, Welle 13) — dynamic calls and reflection writes the gates cannot read. Each one reviewed;
+        # a new one is a decision (prefer `// @dynamic-call-ok: <reason>` at the line, or call by name).
+        -
+            # dev benchmark command: times the private schema install of DeploymentWizardController, writes no record
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Command/BenchSchemaInstallCommand.php
+            reportUnmatched: true
+        -
+            # setters of the four free-text checklist fields from a fixed list (auditNotes, evidenceFound, findings, recommendations)
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicName
+            path: src/Controller/Audit/AuditChecklistController.php
+            reportUnmatched: true
+        -
+            # label getter the controller names (read only); once per controller that uses the trait
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicName
+            path: src/Controller/Trait/BulkActionTrait.php
+            count: 26
+            reportUnmatched: true
+        -
+            # blank instance to read the workflow marking of a class; never persisted
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Lifecycle/DeletionPolicy.php
+            reportUnmatched: true
+        -
+            # blank instance to look up the workflows of a class; never persisted
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Lifecycle/LifecycleRegistry.php
+            reportUnmatched: true
+        -
+            # the entity's own Choice constraint callback (static choices list), read for the field schema
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicName
+            path: src/Mcp/FieldSchema.php
+            reportUnmatched: true
+        -
+            # loads the repository's own sample/base data (fixtures/ YAML), not user input
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicName
+            path: src/Service/DataImportService.php
+            count: 3
+            reportUnmatched: true
+        -
+            # loads the repository's own sample/base data (fixtures/ YAML), not user input
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicNew
+            path: src/Service/DataImportService.php
+            reportUnmatched: true
+        -
+            # condition callable of an export column, defined in code
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicFunction
+            path: src/Service/ExcelExportService.php
+            reportUnmatched: true
+        -
+            # reader class from the fixed READERS map
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicNew
+            path: src/Service/Import/SafeSpreadsheetReader.php
+            reportUnmatched: true
+        -
+            # User/Person owner slot named by LegacyOwnerColumns; S20 SelfAssignmentGuard checks the write on flush
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicName
+            path: src/Service/Owner/OwnerTextResolver.php
+            reportUnmatched: true
+        -
+            # the guard puts the loaded values back to compare a refused write, then restores them
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Service/Responsibility/SelfAssignmentCheck.php
+            count: 2
+            reportUnmatched: true
+        -
+            # the guard puts the loaded values back to compare a refused write, then restores them
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Service/WriteRule/WriteRuleCheck.php
+            count: 2
+            reportUnmatched: true
+        -
+            # restore builds the backup's records; RestoreEvidencePolicy/RestoreTenantGuard decide what it may write (S26)
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicNew
+            path: src/Service/Restore/RestoreEntityWriter.php
+            count: 2
+            reportUnmatched: true
+        -
+            # restore writes the backup's values; RestoreEvidencePolicy decides which (S26)
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Service/Restore/RestoreEntityWriter.php
+            count: 3
+            reportUnmatched: true
+        -
+            # blank instance to read the default of an evidence field; never persisted
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicNew
+            path: src/Service/Restore/RestoreEvidencePolicy.php
+            reportUnmatched: true
+        -
+            # blank instance to read the workflows of a class; never persisted
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Service/Restore/RestoreEvidencePolicy.php
+            reportUnmatched: true
+        -
+            # restore sets the freshly hashed password of a restored user (no setter by design)
+            message: '#^Gate 107 #'
+            identifier: gate107.reflection
+            path: src/Service/Restore/RestoreSecretsHandler.php
+            reportUnmatched: true
+        -
+            # entity class of a system template shipped in the repository
+            message: '#^Gate 107 #'
+            identifier: gate107.dynamicNew
+            path: src/Template/SystemTemplateApplier.php
+            reportUnmatched: true

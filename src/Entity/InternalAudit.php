@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
 use App\Attribute\ModuleField;
+use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
 use App\Entity\Location;
@@ -590,6 +591,7 @@ public function __construct()
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(InternalAuditStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

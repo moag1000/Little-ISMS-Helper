@@ -195,7 +195,9 @@ Ein Nachweis bleibt. Was abgeschlossen ist, wird archiviert, nicht gelöscht (IS
 | Webhooks gehen nur signiert raus (HMAC, `X-Signature`); ein Kanal ohne Geheimnis sendet nichts; geteilte URLs (PWA) nur mit http(s) | `WebhookChannelTest::unsignedWebhookIsNotSent`, `NotificationChannelTypeTest`, `tests/Security/ShareTargetUrlTest` |
 | Das Docker-Image arbeitet jede Messenger-Warteschlange ab, an die Nachrichten geroutet sind (Mails über `async`) | `tests/Deployment/DockerWorkerConsumesMailQueueTest` |
 | Jede Tabellenzelle mit Datensatztext läuft durch `CsvSanitizer` — geprüft je Schreibstelle, auch in `src/Command/` | Gate 84 `check_csv_formula_injection.py` |
-| Erfüllungswerte schreibt nur `FulfillmentDerivationService`, auch nicht per Property-Name oder SQL | Gate 85 `check_fulfillment_single_writer.py` |
+| Erfüllungswerte schreibt nur `FulfillmentDerivationService`, auch nicht per Property-Name oder SQL | Gate 85 `check_fulfillment_single_writer.py`, `#[OnlyCalledFrom]` an den Schreibmethoden (PHPStan `OnlyCalledFromRule`, auch DQL/SQL-`UPDATE`) |
+| Den Status eines Lifecycle-Datensatzes und einen Erfüllungswert setzt auch kein Import: Spalten, deren Setter `#[OnlyCalledFrom]` tragen, weist der Massenimport zeilenweise ab | `ImportEntityWriterGuardedSetterTest` |
+| Kein Aufruf, den die Gates nicht lesen können: dynamische Methodennamen, `new $klasse`, Reflection-Schreibzugriffe, `Closure::bind`, `unserialize` ohne `allowed_classes`, Klassennamen als String — geprüfte Ausnahmen mit Grund | Gate 107 `DynamicCallRule` (G1a) |
 | Controls hinter einer Anforderung nur aus der eigenen Organisation | Gate 86 |
 | Risikostufen aus der Skala der Organisation des Datensatzes | Gate 87, `tests/Risk/RiskScaleOfRecordOrganisationTest` |
 | Exporte und Downloads werden protokolliert; jeder Datenschutz-Export (VVT, DSFA, Datenpanne, Betroffenenanfrage, Einwilligung, Behörden-VVT) trägt dieselbe Regel `PrivacyExportAccess::RULE` (DSB oder Manager) | `DownloadAuditSubscriber`, `tests/Security/PrivacyExportAccessTest` (findet die Routen selbst) |

@@ -30,4 +30,10 @@ final class TenantlessRowRuleTest extends GateRuleTestCase
     {
         $this->assertFixture('src/Repository/GateFixture/OwnOrGlobalRepository.php');
     }
+
+    #[Test]
+    public function aTraitMethodIsReadInTheContextOfItsUser(): void
+    {
+        $this->assertFixture('src/Service/GateFixture/TenantRowTrait.php');
+    }
 }

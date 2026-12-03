@@ -295,6 +295,8 @@ $lifecycleService->transition(
 );
 ```
 
-**Gate:** PHPStan rule `tests/PHPStan/Rule/NoDirectSetStatusRule.php` (entity list from
-`EntityTypeRegistry::managedEntityClasses()`). `check_status_enum_yaml_parity.py` (Gate 42) only checks
+**Gate:** `#[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]` on every lifecycle entity's `setStatus()`, enforced
+by the PHPStan rule `tests/PHPStan/Rule/Gate/OnlyCalledFromRule.php` (also callables, string names and DQL/SQL
+`UPDATE … SET status`); `OnlyCalledFromContractTest` keeps the attribute on every class of
+`EntityTypeRegistry::managedEntityClasses()`. `check_status_enum_yaml_parity.py` (Gate 42) only checks
 that status enum cases match the workflow YAML places.

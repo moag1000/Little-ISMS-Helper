@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\OnlyCalledFrom;
 use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
@@ -53,9 +54,7 @@ class DataBreach
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * Multi-Tenancy: Tenant that owns this data breach
-     */
+    /** Multi-Tenancy: Tenant that owns this data breach */
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
@@ -597,6 +596,7 @@ class DataBreach
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(DataBreachStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum

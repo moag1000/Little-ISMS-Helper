@@ -137,6 +137,6 @@ class ConsentWithdrawalSyncCommand
         foreach ($this->tenantRepository->findAll() as $tenant) {
             yield from $this->consentRepository->findBy(['tenant' => $tenant]);
         }
-        yield from $this->consentRepository->findBy(['tenant' => null]);
+        yield from $this->consentRepository->findBy(['tenant' => null]); // @phpstan-ignore tenant.unscopedBackgroundQuery (rows without organisation, after the loop over every organisation)
     }
 }

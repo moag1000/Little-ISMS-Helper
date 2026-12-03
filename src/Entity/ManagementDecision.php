@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use App\Attribute\OnlyCalledFrom;
 use Symfony\Component\Serializer\Attribute\Groups;
 use App\Enum\ManagementDecisionStatus;
 use App\Enum\ManagementDecisionType;
@@ -268,6 +269,7 @@ class ManagementDecision
     }
 
     /** Marking store of management_decision_lifecycle — call sites use LifecycleService. */
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(string $status): static
     {
         $this->status = $status;

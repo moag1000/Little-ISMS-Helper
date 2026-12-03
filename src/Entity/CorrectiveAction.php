@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Enum\CorrectiveActionStatus;
 use App\Repository\CorrectiveActionRepository;
 use App\Service\OwnerResolver;
@@ -326,6 +327,7 @@ class CorrectiveAction
         return $this->status;
     }
 
+    #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(CorrectiveActionStatus|string $status): static
     {
         // Accept both enum and string so new code can pass the typed enum while

@@ -40,7 +40,7 @@ class SeedIncidentWorkflowsCommand
 
             foreach ($workflows as $workflowData) {
                 // Check if workflow already exists by name
-                $existingWorkflow = $this->entityManager->getRepository(Workflow::class)
+                $existingWorkflow = $this->entityManager->getRepository(Workflow::class) // @phpstan-ignore tenant.unscopedBackgroundQuery (seeder of the shared workflow rows (SharedTenantRowsInterface))
                     ->findOneBy(['name' => $workflowData['name']]);
 
                 if ($existingWorkflow instanceof Workflow) {

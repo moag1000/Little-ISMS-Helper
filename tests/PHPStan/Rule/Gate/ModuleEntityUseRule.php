@@ -6,9 +6,8 @@ namespace App\Tests\PHPStan\Rule\Gate;
 
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
-use PHPStan\Node\InClassNode;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\IdentifierRuleError;
-use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use Symfony\Component\Yaml\Yaml;
 
@@ -27,9 +26,8 @@ use Symfony\Component\Yaml\Yaml;
  * cannot be switched off (Risk, Asset, Incident, Control, audits, reviews are required since S35) — there is no
  * single module to demand.
  *
- * @implements Rule<InClassNode>
  */
-final class ModuleEntityUseRule implements Rule
+final class ModuleEntityUseRule extends ClassLikeGateRule
 {
     private const MARKER = '@no-module-gate-required';
     private const ROUTE = ['Symfony\Component\Routing\Attribute\Route', 'Symfony\Component\Routing\Annotation\Route'];
@@ -72,19 +70,14 @@ final class ModuleEntityUseRule implements Rule
         return $owners;
     }
 
-    public function getNodeType(): string
-    {
-        return InClassNode::class;
-    }
-
     /** @return list<IdentifierRuleError> */
-    public function processNode(Node $node, Scope $scope): array
+    protected function processClassLike(Node\Stmt\ClassLike $classNode, ClassReflection $reflection, Scope $scope): array
     {
-        $reflection = $node->getClassReflection();
+        $reflection = $reflection;
         if (!str_starts_with($reflection->getName(), 'App\Controller\\') || $reflection->isAbstract()) {
             return [];
         }
-        $class = $node->getOriginalNode();
+        $class = $classNode;
         $file = $scope->getFile();
         if (!$class instanceof Node\Stmt\Class_ || GateAst::markerOnMember($file, self::MARKER, $class)) {
             return [];

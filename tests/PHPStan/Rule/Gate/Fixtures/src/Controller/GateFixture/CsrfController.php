@@ -454,3 +454,202 @@ abstract class AbstractRouteController extends AbstractController
         return new Response();
     }
 }
+
+/** G40: a subclass of #[Route] is a route. */
+#[\Attribute(\Attribute::TARGET_METHOD)]
+final class SubRoute extends Route
+{
+}
+
+/** G34-G39, G44: the ninth-assessment mutations. */
+final class CsrfMutationController extends AbstractController
+{
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+        private readonly ManagerRegistry $doctrine,
+        private readonly BulkDeleteService $bulk,
+    ) {
+    }
+
+    /** G34: the write sits before the positive guard. */
+    #[Route('/m/write-before', methods: ['POST'])]
+    public function writeBeforeGuard(Request $request): Response // expect: gate65.csrf
+    {
+        $this->em->flush();
+        if ($this->isCsrfTokenValid('x', (string) $request->request->get('_token'))) {
+            $this->addFlash('success', 'done');
+        }
+
+        return new Response();
+    }
+
+    /** G35: a negation joined by `&&` with another operand refuses nothing by itself. */
+    #[Route('/m/negated-and', methods: ['POST'])]
+    public function negatedWithAnd(Request $request): Response // expect: gate65.csrf
+    {
+        if (!$this->isCsrfTokenValid('x', (string) $request->request->get('_token')) && $request->query->has('strict')) {
+            return new Response('', 403);
+        }
+        $this->em->flush();
+
+        return new Response();
+    }
+
+    #[Route('/m/negated-or', methods: ['POST'])]
+    public function negatedWithOr(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('x', (string) $request->request->get('_token')) || $request->query->has('no')) {
+            return new Response('', 403);
+        }
+        $this->em->flush();
+
+        return new Response();
+    }
+
+    /** G36: `0` is as off as `false`. */
+    #[Route('/m/form-zero', methods: ['POST'])]
+    public function formCsrfZero(Request $request): Response // expect: gate65.csrf
+    {
+        $form = $this->createFormBuilder(null, ['csrf_protection' => 0])->getForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->em->flush();
+        }
+
+        return new Response();
+    }
+
+    #[Route('/m/form-string-zero', methods: ['POST'])]
+    public function formCsrfStringZero(Request $request): Response // expect: gate65.csrf
+    {
+        $form = $this->createFormBuilder(null, ['csrf_' . 'protection' => '0'])->getForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->em->flush();
+        }
+
+        return new Response();
+    }
+
+    /** G37: the form is handled, the result is not used. */
+    #[Route('/m/form-unused', methods: ['POST'])]
+    public function formResultUnused(Request $request): Response // expect: gate65.csrf
+    {
+        $form = $this->createFormBuilder()->getForm();
+        $form->handleRequest($request);
+        $form->isSubmitted();
+        $this->em->flush();
+
+        return new Response();
+    }
+
+    /** G37 control: the write is inside the checked branch; the other form pattern refuses first. */
+    #[Route('/m/form-guarded', methods: ['POST'])]
+    public function formGuarded(Request $request): Response
+    {
+        $form = $this->createFormBuilder()->getForm();
+        $form->handleRequest($request);
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            return $this->render('x.html.twig', ['form' => $form->createView()]);
+        }
+        $this->em->flush();
+
+        return new Response();
+    }
+
+    /** G38: a bulk DELETE through the query builder. */
+    #[Route('/m/get-qb', methods: ['GET'])]
+    public function getBulkDelete(): Response
+    {
+        $this->em->createQueryBuilder()->delete(\App\Entity\Asset::class, 'a')->getQuery()->execute(); // expect: gate65.getWrites
+
+        return new Response();
+    }
+
+    #[Route('/m/get-qb-var', methods: ['GET'])]
+    public function getBulkUpdateThroughVariable(): Response
+    {
+        $qb = $this->em->createQueryBuilder();
+        $qb->update(\App\Entity\Asset::class, 'a')->set('a.name', ':n');
+        $qb->getQuery()->execute(); // expect: gate65.getWrites
+
+        return new Response();
+    }
+
+    #[Route('/m/get-qb-select', methods: ['GET'])]
+    public function getSelectThroughQueryBuilder(): Response
+    {
+        $this->em->createQueryBuilder()->select('a')->from(\App\Entity\Asset::class, 'a')->getQuery()->execute();
+
+        return new Response();
+    }
+
+    /** G39: an array callable is a call. */
+    #[Route('/m/get-callable', methods: ['GET'])]
+    public function getWritesThroughCallable(): Response
+    {
+        call_user_func([$this->em, 'flush']); // expect: gate65.getWrites
+
+        return new Response();
+    }
+
+    /** G40: the route is a subclass of #[Route]. */
+    #[SubRoute('/m/sub-route', methods: ['POST'])]
+    public function subclassRoute(): Response // expect: gate65.csrf
+    {
+        $this->em->flush();
+
+        return new Response();
+    }
+
+    /** G44: no `methods:` = every verb, a write through a service is no link. */
+    #[Route('/m/any-verb')]
+    public function anyVerbWritesThroughService(): Response // expect: gate65.csrf
+    {
+        $this->bulk->update('x');
+
+        return new Response();
+    }
+
+    #[Route('/m/empty-verbs', methods: [])]
+    public function emptyVerbsWritesThroughService(): Response // expect: gate65.csrf
+    {
+        $this->bulk->save('x');
+
+        return new Response();
+    }
+
+    #[Route('/m/any-verb-checked')]
+    #[IsCsrfTokenValid('x')]
+    public function anyVerbChecked(): Response
+    {
+        $this->bulk->update('x');
+
+        return new Response();
+    }
+
+    #[Route('/m/any-verb-read')]
+    public function anyVerbReads(): Response
+    {
+        $this->bulk->find('x');
+
+        return new Response();
+    }
+}
+
+/** G41: a route in a trait is served by the class that uses it. */
+trait CsrfRouteTrait
+{
+    #[Route('/m/trait', methods: ['POST'])]
+    public function traitWrite(EntityManagerInterface $em): Response // expect: gate65.csrf
+    {
+        $em->flush();
+
+        return new Response();
+    }
+}
+
+final class CsrfTraitController extends AbstractController
+{
+    use CsrfRouteTrait;
+}
