@@ -702,12 +702,10 @@ final class PolicyWizardController extends AbstractController
         // and IndustryPresetBundle picker for one-shot apply.
         if ($step === WizardStepKeys::STEP_OPERATIONAL_BASELINES) {
             if (in_array('gdpr', $standards, true) || in_array('dora', $standards, true)) {
-                // @role-lookup-ok: user picker of the wizard step, not a recipient
-                $extras['dpo_user_choices'] = $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant);
+                $extras['dpo_user_choices'] = $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant); // @role-lookup-ok: user picker, no recipient
             }
             if (in_array('bcm', $standards, true)) {
-                // @role-lookup-ok: user picker of the wizard step, not a recipient
-                $extras['bcm_officer_user_choices'] = $this->userRepository->findByRoleInTenant(
+                $extras['bcm_officer_user_choices'] = $this->userRepository->findByRoleInTenant( // @role-lookup-ok: user picker, no recipient
                     'ROLE_GROUP_BCM_OFFICER',
                     $tenant,
                 );
