@@ -106,7 +106,7 @@ final class ReportingDutyCheck
         // The planner reads records per incident; every wizard that checks a reporting duty needs the same list.
         /** @var list<ReportingDuty> $duties */
         $duties = $this->memo->remember(
-            'wizard.reporting_duties.' . $tenant->getId() . ($withBreaches ? '.b' : ''),
+            'memo:wizard:reporting_duties.' . $tenant->getId() . ($withBreaches ? '.b' : ''),
             function () use ($tenant, $withBreaches): array {
                 $incidents = $this->incidents->findByTenant($tenant);
                 $this->incidents->preloadAffectedProcesses($incidents);

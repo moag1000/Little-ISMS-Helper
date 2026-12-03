@@ -64,7 +64,7 @@ final class PolicyTopicPresentCheck implements PolicyWizardCheckInterface
 
         // One grouped read of the organisation's published topic policies serves all 24 topic checks of a page.
         /** @var array<string, int> $published */
-        $published = $this->memo->remember('wizard.policy_topics.' . $tenant->getId(), function () use ($tenant): array {
+        $published = $this->memo->remember('memo:wizard:policy_topics.' . $tenant->getId(), function () use ($tenant): array {
             $rows = $this->documentRepository->createQueryBuilder('d')
                 ->select('t.standard AS standard', 't.topic AS topic', 'COUNT(d.id) AS cnt')
                 ->innerJoin('d.generatedFromTemplate', 't')

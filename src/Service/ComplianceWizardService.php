@@ -684,7 +684,7 @@ final class ComplianceWizardService implements WizardCheckSource
         if ($tenant !== null && $this->manualConfirmationRepository !== null && $wizardKey !== '' && $checkKey !== '') {
             $tenantId = (int) $tenant->getId();
             $confirmedKeys = $this->memo->remember(
-                'wizard.manual_confirmations.' . $tenantId,
+                'memo:wizard:manual_confirmations.' . $tenantId,
                 fn (): array => $this->manualConfirmationRepository->confirmedKeysByWizard($tenant),
             );
             $confirmed = isset($confirmedKeys[$wizardKey][$checkKey]);

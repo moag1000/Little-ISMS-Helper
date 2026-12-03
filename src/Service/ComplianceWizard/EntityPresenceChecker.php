@@ -131,7 +131,7 @@ final class EntityPresenceChecker
 
         // every wizard that checks the same record kind asks the same question
         return $this->memo->remember(
-            'wizard.entity_count.' . $tenant->getId() . '.' . $entityKey,
+            'memo:wizard:entity_count.' . $tenant->getId() . '.' . $entityKey,
             static fn (): int => $repository->count(['tenant' => $tenant]),
         );
     }

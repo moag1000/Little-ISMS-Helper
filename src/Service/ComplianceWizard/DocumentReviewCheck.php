@@ -40,7 +40,7 @@ final class DocumentReviewCheck
 
         /** @var list<Document> $documents */
         $documents = $tenant !== null
-            ? $this->memo->remember('wizard.documents.' . $tenant->getId(), fn (): array => $this->documentRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:documents.' . $tenant->getId(), fn (): array => $this->documentRepository->findByTenant($tenant))
             : $this->documentRepository->findBy(['isArchived' => false]);
 
         if ($categories !== []) {

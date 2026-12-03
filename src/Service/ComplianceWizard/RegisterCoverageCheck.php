@@ -43,7 +43,7 @@ final class RegisterCoverageCheck
             static fn (mixed $value): ?RegisterType => is_string($value) ? RegisterType::tryFrom($value) : null,
             (array) ($check['registers'] ?? []),
         )));
-        $stats = $tenant instanceof Tenant ? $this->memo->remember('wizard.register_stats.' . $tenant->getId(), fn (): array => $this->entries->statsByType($tenant)) : [];
+        $stats = $tenant instanceof Tenant ? $this->memo->remember('memo:wizard:register_stats.' . $tenant->getId(), fn (): array => $this->entries->statsByType($tenant)) : [];
 
         $active = 0;
         $overdue = 0;

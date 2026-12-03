@@ -77,7 +77,7 @@ final class CoverageCheckService
     {
         /** @var list<Control> $all */
         $all = $this->memo->remember(
-            'wizard.controls.all.' . $tenant->getId(),
+            'memo:wizard:controls.all.' . $tenant->getId(),
             fn (): array => $this->controlRepository->findBy(['tenant' => $tenant]),
         );
         $wanted = array_flip(ControlRepository::annexAIdVariants($controlIds));
@@ -115,7 +115,7 @@ final class CoverageCheckService
             // The same question for every framework wizard of one page: ask the database once.
             $controls = $tenant
                 ? $this->memo->remember(
-                    'wizard.controls.applicable.' . $tenant->getId(),
+                    'memo:wizard:controls.applicable.' . $tenant->getId(),
                     fn (): array => $this->controlRepository->findApplicableControls($tenant),
                 )
                 : [];
@@ -196,7 +196,7 @@ final class CoverageCheckService
     public function checkRiskCoverage(array $check, ?Tenant $tenant): array
     {
         $risks = $tenant
-            ? $this->memo->remember('wizard.risk.' . $tenant->getId(), fn (): array => $this->riskRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:risk.' . $tenant->getId(), fn (): array => $this->riskRepository->findByTenant($tenant))
             : $this->riskRepository->findAll();
 
         $totalRisks = count($risks);
@@ -263,7 +263,7 @@ final class CoverageCheckService
     public function checkAssetCoverage(array $check, ?Tenant $tenant): array
     {
         $assets = $tenant
-            ? $this->memo->remember('wizard.asset.' . $tenant->getId(), fn (): array => $this->assetRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:asset.' . $tenant->getId(), fn (): array => $this->assetRepository->findByTenant($tenant))
             : $this->assetRepository->findAll();
 
         $totalAssets = count($assets);
@@ -322,7 +322,7 @@ final class CoverageCheckService
     public function checkIncidentProcess(array $check, ?Tenant $tenant): array
     {
         $incidents = $tenant
-            ? $this->memo->remember('wizard.incident.' . $tenant->getId(), fn (): array => $this->incidentRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:incident.' . $tenant->getId(), fn (): array => $this->incidentRepository->findByTenant($tenant))
             : $this->incidentRepository->findAll();
 
         $totalIncidents = count($incidents);
@@ -399,7 +399,7 @@ final class CoverageCheckService
     public function checkBcmCoverage(array $check, ?Tenant $tenant): array
     {
         $processes = $tenant
-            ? $this->memo->remember('wizard.businessProcess.' . $tenant->getId(), fn (): array => $this->businessProcessRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:businessProcess.' . $tenant->getId(), fn (): array => $this->businessProcessRepository->findByTenant($tenant))
             : $this->businessProcessRepository->findAll();
 
         $totalProcesses = count($processes);
@@ -409,7 +409,7 @@ final class CoverageCheckService
         $criticalWithoutPlan = [];
 
         // Get all BC plans to check which processes have plans
-        $allBcPlans = $this->memo->remember('wizard.bc_plans.all', fn (): array => $this->bcPlanRepository->findAll());
+        $allBcPlans = $this->memo->remember('memo:wizard:bc_plans.all', fn (): array => $this->bcPlanRepository->findAll());
         $processPlansMap = [];
         foreach ($allBcPlans as $plan) {
             $bp = $plan->getBusinessProcess();
@@ -492,7 +492,7 @@ final class CoverageCheckService
     public function checkTrainingCoverage(array $check, ?Tenant $tenant): array
     {
         $trainings = $tenant
-            ? $this->memo->remember('wizard.training.' . $tenant->getId(), fn (): array => $this->trainingRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:training.' . $tenant->getId(), fn (): array => $this->trainingRepository->findByTenant($tenant))
             : $this->trainingRepository->findAll();
 
         $totalTrainings = count($trainings);
@@ -546,7 +546,7 @@ final class CoverageCheckService
     public function checkAuditStatus(array $check, ?Tenant $tenant): array
     {
         $audits = $tenant
-            ? $this->memo->remember('wizard.audit.' . $tenant->getId(), function () use ($tenant): array {
+            ? $this->memo->remember('memo:wizard:audit.' . $tenant->getId(), function () use ($tenant): array {
                 $audits = $this->auditRepository->findByTenant($tenant);
                 $this->auditRepository->preloadFindings($audits);
 
@@ -622,7 +622,7 @@ final class CoverageCheckService
     public function checkSupplierAssessment(array $check, ?Tenant $tenant): array
     {
         $suppliers = $tenant
-            ? $this->memo->remember('wizard.supplier.' . $tenant->getId(), fn (): array => $this->supplierRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:supplier.' . $tenant->getId(), fn (): array => $this->supplierRepository->findByTenant($tenant))
             : $this->supplierRepository->findAll();
 
         $totalSuppliers = count($suppliers);
@@ -680,7 +680,7 @@ final class CoverageCheckService
     public function checkTreatmentPlanStatus(array $check, ?Tenant $tenant): array
     {
         $plans = $tenant
-            ? $this->memo->remember('wizard.treatmentPlan.' . $tenant->getId(), fn (): array => $this->treatmentPlanRepository->findByTenant($tenant))
+            ? $this->memo->remember('memo:wizard:treatmentPlan.' . $tenant->getId(), fn (): array => $this->treatmentPlanRepository->findByTenant($tenant))
             : $this->treatmentPlanRepository->findAll();
 
         $totalPlans = count($plans);

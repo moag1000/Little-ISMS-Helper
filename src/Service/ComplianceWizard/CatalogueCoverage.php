@@ -36,7 +36,7 @@ final class CatalogueCoverage
         }
         // All frameworks once (a few dozen rows): the page asks for one per wizard.
         /** @var array<string, \App\Entity\ComplianceFramework> $frameworksByCode */
-        $frameworksByCode = $this->memo->remember('wizard.frameworks_by_code', function (): array {
+        $frameworksByCode = $this->memo->remember('memo:wizard:frameworks_by_code', function (): array {
             $byCode = [];
             foreach ($this->frameworkRepository->findAll() as $candidate) {
                 $byCode[(string) $candidate->getCode()] ??= $candidate;
