@@ -245,6 +245,14 @@ security:
         # login redirect, and refuses session cookies.
         - { path: ^/mcp$, roles: PUBLIC_ACCESS }
 
+        # OAuth for the assistant connection (claude.ai custom connector): discovery documents,
+        # client registration and token endpoint are anonymous by design (the credentials are
+        # the PKCE-bound code / the refresh token); the consent page needs a login, so an
+        # anonymous visitor is sent to the login form and back.
+        - { path: '^/\.well-known/oauth-(protected-resource|authorization-server)', roles: PUBLIC_ACCESS }
+        - { path: '^/oauth/(register|token)$', roles: PUBLIC_ACCESS }
+        - { path: '^/oauth/authorize$', roles: ROLE_USER }
+
         # Lifecycle endpoints carry no locale prefix: without this rule they sat
         # outside access_control (LifecycleController also gates class-level).
         - { path: ^/lifecycle/, roles: ROLE_USER }

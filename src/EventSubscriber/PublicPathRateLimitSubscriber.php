@@ -29,12 +29,15 @@ final class PublicPathRateLimitSubscriber
     private const string PROBE = 'probe';
     private const string SSO = 'sso';
     private const string QUICK_FIX = 'quick_fix';
+    private const string OAUTH_REGISTER = 'oauth_register';
 
     /** Path pattern => limiter, first match wins. */
     public const array PATTERNS = [
         '#^/trust/#' => self::TOKEN,
         '#^/supplier-questionnaire/#' => self::TOKEN,
         '#^/(health|readyz|metrics)$#' => self::PROBE,
+        '#^/oauth/register$#' => self::OAUTH_REGISTER,
+        '#^/\.well-known/#' => self::PROBE,
         '#^/(sso|saml|oauth)/#' => self::SSO,
         '#^/(de|en)/(sso|saml|oauth)/#' => self::SSO,
         '#^/quick-fix#' => self::QUICK_FIX,
@@ -48,12 +51,14 @@ final class PublicPathRateLimitSubscriber
         RateLimiterFactory $publicProbeLimiter,
         RateLimiterFactory $publicSsoLimiter,
         RateLimiterFactory $publicQuickFixLimiter,
+        RateLimiterFactory $publicOauthRegisterLimiter,
     ) {
         $this->limiters = [
             self::TOKEN => $publicTokenLimiter,
             self::PROBE => $publicProbeLimiter,
             self::SSO => $publicSsoLimiter,
             self::QUICK_FIX => $publicQuickFixLimiter,
+            self::OAUTH_REGISTER => $publicOauthRegisterLimiter,
         ];
     }
 

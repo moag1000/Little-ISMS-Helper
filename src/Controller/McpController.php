@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\ApiToken;
 use App\Entity\User;
 use App\EventSubscriber\ApiRateLimitSubscriber;
+use App\Mcp\McpAuthChallenge;
 use App\Mcp\McpServer;
 use App\Mcp\McpSession;
 use App\Mcp\McpSettings;
@@ -42,6 +43,7 @@ final class McpController extends AbstractController
         private readonly McpSettings $settings,
         private readonly LocaleSwitcher $localeSwitcher,
         private readonly ApiRateLimitSubscriber $rateLimit,
+        private readonly McpAuthChallenge $challenge,
     ) {
     }
 
@@ -55,7 +57,7 @@ final class McpController extends AbstractController
             return new JsonResponse(
                 self::error('Authentication required: send an API token as "Authorization: Bearer <token>".'),
                 Response::HTTP_UNAUTHORIZED,
-                ['WWW-Authenticate' => 'Bearer realm="little-isms-helper"'],
+                ['WWW-Authenticate' => $this->challenge->header()],
             );
         }
         if (!$this->sameOrigin($request)) {
@@ -68,6 +70,14 @@ final class McpController extends AbstractController
         if (!$this->settings->isEnabled($tenant)) {
             return new JsonResponse(
                 self::error('The assistant connection (MCP) is switched off for this organisation. An admin switches it on under Admin > Settings > AI.'),
+                Response::HTTP_FORBIDDEN,
+            );
+        }
+
+        if ($token->getOauthClient() !== null && !$this->settings->isOauthEnabled($tenant)) {
+            // An organisation that switched OAuth off cuts the connections made with it at once.
+            return new JsonResponse(
+                self::error('OAuth connections are switched off for this organisation.'),
                 Response::HTTP_FORBIDDEN,
             );
         }

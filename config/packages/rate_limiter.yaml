@@ -46,6 +46,11 @@ framework:
             policy: 'sliding_window'
             limit: 300
             interval: '1 minute'
+        # OAuth client registration (anonymous, creates a row): few per client IP.
+        public_oauth_register:
+            policy: 'sliding_window'
+            limit: 10
+            interval: '1 hour'
         # Quick-Fix page, its job polling (every 3 s) and actions.
         public_quick_fix:
             policy: 'sliding_window'
@@ -98,6 +103,10 @@ when@test:
                 policy: 'sliding_window'
                 limit: 100000
                 interval: '1 minute'
+            public_oauth_register:
+                policy: 'sliding_window'
+                limit: 100000
+                interval: '1 hour'
             # The export/PDF smoke tests run as a handful of users;
             # the mapping has its own test (HeavyRequestRateLimitSubscriberTest).
             heavy_request:

@@ -44,6 +44,13 @@ use Symfony\Component\HttpKernel\KernelEvents;
 #[AsEventListener(event: KernelEvents::RESPONSE, method: 'onKernelResponse', priority: -10)]
 final class SecurityHeadersSubscriber
 {
+    /**
+     * Request attribute: one extra origin the page's forms may lead to. Set only by the OAuth
+     * consent page, whose approval redirects the browser to the client's registered redirect
+     * URI (a redirect after a form POST is checked against form-action).
+     */
+    public const string FORM_ACTION_ATTRIBUTE = '_csp_form_action_origin';
+
     public function __construct(
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
@@ -79,6 +86,10 @@ final class SecurityHeadersSubscriber
         // Restricts resource loading to prevent XSS attacks. Inline scripts run
         // only with the per-request nonce; no data: (JS modules must not import
         // CSS — AssetMapper would map such an import to a data: URL).
+        $formAction = $responseEvent->getRequest()->attributes->get(self::FORM_ACTION_ATTRIBUTE);
+        $formAction = is_string($formAction) && preg_match('#^https?://[A-Za-z0-9.\-\[\]:]+$#', $formAction) === 1
+            ? " " . $formAction
+            : '';
         $csp = implode('; ', [
             "default-src 'self'",
             // All JS/CSS/fonts are served locally (AssetMapper, public/vendor) — no CDN host.
@@ -89,7 +100,7 @@ final class SecurityHeadersSubscriber
             "connect-src 'self'", // API calls
             "frame-ancestors 'self'", // Prevent embedding in iframes (clickjacking protection)
             "base-uri 'self'", // Prevent base tag injection
-            "form-action 'self'", // Forms can only submit to same origin
+            "form-action 'self'" . $formAction, // Forms can only submit to same origin
             "object-src 'none'", // Block plugins (Flash, Java, etc.)
             // Note: upgrade-insecure-requests removed - breaks localhost/HTTP deployments
             // Add it back for production HTTPS-only deployments if needed

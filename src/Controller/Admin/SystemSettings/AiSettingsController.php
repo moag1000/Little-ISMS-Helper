@@ -74,6 +74,7 @@ class AiSettingsController extends AbstractController
             'default_external_endpoint' => AiSettings::DEFAULT_EXTERNAL_ENDPOINT,
             'mcp_enabled' => $this->mcpSettings->isEnabled($tenant),
             'mcp_write_enabled' => $this->mcpSettings->isWriteEnabled($tenant),
+            'mcp_oauth_enabled' => $this->mcpSettings->isOauthEnabled($tenant),
         ]);
     }
 
@@ -194,14 +195,16 @@ class AiSettingsController extends AbstractController
         $tenant = $this->tenant();
         $enabled = $request->request->getBoolean('mcp_enabled');
         $write = $request->request->getBoolean('mcp_write');
-        $before = ['mcp_enabled' => $this->mcpSettings->isEnabled($tenant), 'mcp_write' => $this->mcpSettings->isWriteEnabled($tenant)];
+        $oauth = $request->request->getBoolean('mcp_oauth');
+        $before = ['mcp_enabled' => $this->mcpSettings->isEnabled($tenant), 'mcp_write' => $this->mcpSettings->isWriteEnabled($tenant), 'mcp_oauth' => $this->mcpSettings->isOauthEnabled($tenant)];
         $this->mcpSettings->setEnabled($tenant, $enabled);
         $this->mcpSettings->setWriteEnabled($tenant, $write);
+        $this->mcpSettings->setOauthEnabled($tenant, $oauth);
         $this->auditLogger->logUpdate(
             entityType: 'Tenant',
             entityId: $tenant->getId(),
             oldValues: $before,
-            newValues: ['mcp_enabled' => $enabled, 'mcp_write' => $enabled && $write],
+            newValues: ['mcp_enabled' => $enabled, 'mcp_write' => $enabled && $write, 'mcp_oauth' => $enabled && $oauth],
             description: 'Assistant connection (MCP) ' . ($enabled ? 'enabled' : 'disabled'),
         );
         $this->addFlash('success', 'suggestions.ai.flash.saved');

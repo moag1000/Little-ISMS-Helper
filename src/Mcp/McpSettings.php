@@ -33,6 +33,21 @@ class McpSettings
         return $this->isEnabled($tenant) && ($this->settings($tenant)['write'] ?? true) !== false;
     }
 
+    /**
+     * OAuth connections (claude.ai custom connector) are a second opt-in on top of the connection
+     * itself: off by default, because the app registers itself anonymously and the person
+     * consents on a page of this instance.
+     */
+    public function isOauthEnabled(Tenant $tenant): bool
+    {
+        return $this->isEnabled($tenant) && ($this->settings($tenant)['oauth'] ?? false) === true;
+    }
+
+    public function setOauthEnabled(Tenant $tenant, bool $enabled): void
+    {
+        $this->store($tenant, ['oauth' => $enabled]);
+    }
+
     public function setEnabled(Tenant $tenant, bool $enabled): void
     {
         $this->store($tenant, ['enabled' => $enabled]);
