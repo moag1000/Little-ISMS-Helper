@@ -54,6 +54,17 @@ weitere rote Läufe daran.
   (`tests/Instance/budgets.json`: Abfragen je Seite und bekannte axe-Funde, eine Ratsche – Werte nur senken).
 - Normbewertung: `accounts.json` (Logins), `POST /mcp` mit den Tokens.
 
+## Messwerte des letzten Laufs lesen (auch ohne Artefakt-Download)
+
+1. Actions → „Testinstanz“ → letzter Lauf → Job „Instance probes“ → Job-Zusammenfassung: dort steht `summary.md`
+   (alle Zahlen mit Änderung zum Vorlauf). Per CLI: `gh api repos/<owner>/<repo>/actions/runs/<id>/jobs` → Job-Id →
+   `gh api repos/<owner>/<repo>/actions/jobs/<id>/logs` (Log erst nach Ende des Jobs lesbar).
+2. Bei rotem Lauf steht derselbe Text als Kommentar im Sammel-Issue (Label `instance-nightly`):
+   `gh api repos/<owner>/<repo>/issues/<n>/comments --jq '.[-1].body'`.
+3. Rohdaten: Artefakt `instance-results` (30 Tage; `summary.json`, `browser.json`, `rest.json`, `mcp.json`,
+   `ux.json`). Blockiert ein Proxy den Download, genügen 1 und 2.
+4. Grenzwerte und bekannte axe-Funde: `tests/Instance/budgets.json` (Ratsche, nur senken).
+
 ## Gegenprobe (jede Probe ist bei einem absichtlichen Bruch rot)
 
 | Bruch | Probe |

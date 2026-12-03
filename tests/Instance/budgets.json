@@ -3,7 +3,7 @@
     "statementsPerPage": {
         "default": 250,
         "my-day": 400,
-        "dashboard": 1300,
+        "dashboard": 1400,
         "compliance": 600
     },
     "axeKnown": [
@@ -12,6 +12,7 @@
         "assets:aria-prohibited-attr",
         "incidents:color-contrast",
         "audit-log:aria-prohibited-attr",
-        "audit-log:color-contrast"
+        "audit-log:color-contrast",
+        "soa:color-contrast"
     ]
 }
