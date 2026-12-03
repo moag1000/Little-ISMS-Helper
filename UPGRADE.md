@@ -44,6 +44,14 @@ Voraussetzung: `DEFAULT_URI` ist die öffentliche https-Adresse, `/.well-known/o
 Rücksprung-Adressen `https://claude.ai/api/mcp/auth_callback` (ebenso `claude.com`) oder Loopback registrieren; weitere Hosts über die Umgebungsvariable
 `OAUTH_ALLOWED_REDIRECT_HOSTS` (kommagetrennt). Die Zustimmungsseite verlangt wie alle Seiten den zweiten Faktor (der Pfad-Präfix `/oauth` ist nicht mehr von der MFA-Pflicht ausgenommen, nur `/oauth/azure`); während einer Benutzer-Übernahme (Impersonation) gibt es keine Zustimmung. OAuth-Zugriffs-Token gelten nur auf `/mcp`. Bestehende Tokens und Clients
 (Claude Code, Desktop) ändern sich nicht.
+Härtung der OAuth-Verbindung (S41): Migration `Version20261203210000_OAuthGrantAge` (Spalte `grant_started_at`; bestehende
+Verbindungen beginnen mit ihrem ältesten Token). Eine Verbindung endet **spätestens 365 Tage nach der Zustimmung**, auch wenn sie
+ständig erneuert wird; danach verbindet die Person die App neu. Ein **neues Passwort** (auch Reset, Admin, Import) oder ein
+**geänderter zweiter Faktor** (anlegen, entfernen, ersetzen) beendet alle OAuth-Verbindungen der Person, die App fragt neu nach
+der Zustimmung; ein erneutes Hashen des Passworts beim Login zählt mit. Von Hand angelegte Tokens bleiben. Das API-Limit zählt
+je Verbindung statt je Token. Registrierungen: IPv6 wird auf das /64-Netz zusammengefasst; bei 500 unbenutzten Clients
+verdrängen neue die ältesten, statt mit 503 zu antworten. Audit-Einträge `oauth.token_issued`, `oauth.token_refreshed` und
+`oauth.exchange_failed` tragen jetzt die Organisation der Person.
 
 **Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
 NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den

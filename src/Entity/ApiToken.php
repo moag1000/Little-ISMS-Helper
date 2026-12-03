@@ -78,6 +78,10 @@ class ApiToken
     #[ORM\Column(name: 'refresh_consumed', type: 'boolean', options: ['default' => false])]
     private bool $refreshConsumed = false;
 
+    /** When the consent behind this OAuth grant was exchanged; every rotation carries it on (absolute grant age, S41). */
+    #[ORM\Column(name: 'grant_started_at', type: 'datetime_immutable', nullable: true)]
+    private ?DateTimeImmutable $grantStartedAt = null;
+
     public function __construct()
     {
         $this->createdAt = new DateTimeImmutable();
@@ -228,14 +232,21 @@ class ApiToken
         return $this->refreshExpiresAt;
     }
 
+    /** Start of the grant; rows from before S41 fall back to their own creation. */
+    public function getGrantStartedAt(): ?DateTimeImmutable
+    {
+        return $this->grantStartedAt ?? ($this->grantId !== null ? $this->createdAt : null);
+    }
+
     public function isRefreshConsumed(): bool
     {
         return $this->refreshConsumed;
     }
 
     /** Marks this token as made by the OAuth flow; access lifetime and refresh token are set by OAuthServer. */
-    public function bindToOAuthGrant(OAuthClient $client, string $grantId, string $refreshHash, DateTimeImmutable $refreshExpiresAt): static
+    public function bindToOAuthGrant(OAuthClient $client, string $grantId, string $refreshHash, DateTimeImmutable $refreshExpiresAt, DateTimeImmutable $grantStartedAt): static
     {
+        $this->grantStartedAt = $grantStartedAt;
         $this->oauthClient = $client;
         $this->grantId = $grantId;
         $this->refreshHash = $refreshHash;

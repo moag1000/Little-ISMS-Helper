@@ -31,6 +31,8 @@ final class OAuthServer
 {
     public const int ACCESS_LIFETIME_SECONDS = 3600;
     public const int REFRESH_LIFETIME_DAYS = 90;
+    /** Absolute age of a grant: rotating the refresh token never stretches it; after this the person consents again. */
+    public const int MAX_GRANT_AGE_DAYS = 365;
     public const int MAX_UNUSED_CLIENTS = 500;
     public const int MAX_REDIRECT_URIS = 5;
     /** A client nobody consented to within this time is deleted: an anonymous flood cannot hold the cap for long. */
@@ -78,10 +80,7 @@ final class OAuthServer
         }
 
         $this->prune();
-        $unused = (int) $this->em->createQuery('SELECT COUNT(c.id) FROM ' . OAuthClient::class . ' c WHERE c.usedAt IS NULL')->getSingleScalarResult();
-        if ($unused >= self::MAX_UNUSED_CLIENTS) {
-            throw new OAuthException('temporarily_unavailable', 'Too many pending registrations, try again later.', 503);
-        }
+        $this->makeRoomForRegistration();
 
         $name = is_string($metadata['client_name'] ?? null) ? trim($metadata['client_name']) : '';
         // control, bidi and zero-width characters out: the name is self-chosen text shown on the consent page
@@ -182,20 +181,21 @@ final class OAuthServer
             || !hash_equals($entity->getRedirectUri(), $redirectUri)
             || preg_match('/^[A-Za-z0-9._~-]{43,128}$/', $verifier) !== 1
             || !hash_equals($entity->getCodeChallenge(), self::s256($verifier))) {
-            $this->audit->logCustom(
+            // The token endpoint is anonymous: stamp the organisation of the code, or the entry has none (S41).
+            $this->audit->withTenant($entity->getTenant(), fn () => $this->audit->logCustom(
                 action: 'oauth.exchange_failed',
                 entityType: 'OAuthClient',
                 entityId: $client->getId(),
                 description: sprintf('Authorization code of %s refused (expired, redirect URI or PKCE verifier wrong)', $entity->getUser()->getUserIdentifier()),
                 userName: 'oauth',
-            );
+            ));
 
             throw new OAuthException('invalid_grant', 'Code expired, redirect URI or PKCE verifier does not match.');
         }
         $user = $entity->getUser();
         $this->assertStillAllowed($user, $entity->getTenant());
 
-        return $this->mint($client, $user, $entity->getGrantId(), $entity->canWrite(), 'oauth.token_issued');
+        return $this->mint($client, $user, $entity->getGrantId(), $entity->canWrite(), 'oauth.token_issued', new DateTimeImmutable());
     }
 
     /**
@@ -229,9 +229,14 @@ final class OAuthServer
         if ($token->getRefreshExpiresAt() === null || $token->getRefreshExpiresAt() < $now || $user === null || $tenant === null) {
             throw new OAuthException('invalid_grant', 'Refresh token expired.');
         }
+        $grantStarted = $token->getGrantStartedAt() ?? $now;
+        if ($grantStarted->modify('+' . self::MAX_GRANT_AGE_DAYS . ' days') < $now) {
+            $this->revokeGrant($grantId, 'grant reached its maximum age');
+            throw new OAuthException('invalid_grant', 'The connection reached its maximum age, connect again.');
+        }
         $this->assertStillAllowed($user, $tenant);
 
-        return $this->mint($client, $user, $grantId, $token->canWrite(), 'oauth.token_refreshed');
+        return $this->mint($client, $user, $grantId, $token->canWrite(), 'oauth.token_refreshed', $grantStarted);
     }
 
     /** Revokes every token of a grant (disconnect, replay). Returns how many were live. */
@@ -275,7 +280,7 @@ final class OAuthServer
     }
 
     /** @return array{access_token: string, refresh_token: string, scope: string} */
-    private function mint(OAuthClient $client, User $user, string $grantId, bool $canWrite, string $action): array
+    private function mint(OAuthClient $client, User $user, string $grantId, bool $canWrite, string $action, DateTimeImmutable $grantStarted): array
     {
         $access = bin2hex(random_bytes(32));
         $refresh = bin2hex(random_bytes(32));
@@ -288,23 +293,49 @@ final class OAuthServer
             ->setLabel(mb_substr($client->getName(), 0, 80) . ' (OAuth)')
             ->setCanWrite($canWrite)
             ->setExpiresAt($now->modify('+' . self::ACCESS_LIFETIME_SECONDS . ' seconds'))
-            ->bindToOAuthGrant($client, $grantId, hash('sha256', $refresh), $now->modify('+' . self::REFRESH_LIFETIME_DAYS . ' days'));
+            ->bindToOAuthGrant($client, $grantId, hash('sha256', $refresh), self::refreshExpiry($now, $grantStarted), $grantStarted);
         $this->em->persist($token);
         $this->em->flush();
 
-        $this->audit->logCustom(
+        $this->audit->withTenant($user->getTenant(), fn () => $this->audit->logCustom(
             action: $action,
             entityType: 'ApiToken',
             entityId: $token->getId(),
             description: sprintf('OAuth token for "%s" (%s) of %s', $client->getName(), $canWrite ? self::SCOPE_WRITE : self::SCOPE_READ, $user->getUserIdentifier()),
             userName: $user->getUserIdentifier(),
-        );
+        ));
 
         return [
             'access_token' => $access,
             'refresh_token' => $refresh,
             'scope' => $canWrite ? self::SCOPE_READ . ' ' . self::SCOPE_WRITE : self::SCOPE_READ,
         ];
+    }
+
+    /** 90 days from now, never past the absolute end of the grant. */
+    private static function refreshExpiry(DateTimeImmutable $now, DateTimeImmutable $grantStarted): DateTimeImmutable
+    {
+        $end = $grantStarted->modify('+' . self::MAX_GRANT_AGE_DAYS . ' days');
+        $window = $now->modify('+' . self::REFRESH_LIFETIME_DAYS . ' days');
+
+        return $window < $end ? $window : $end;
+    }
+
+    /**
+     * The cap on clients nobody consented to yet. A flood must not shut the set-up out for everybody
+     * (S41): at the cap the oldest unused clients make room, so a newcomer always gets a slot and
+     * an attacker has to keep pace with the whole flow of a real person to push one out.
+     */
+    private function makeRoomForRegistration(): void
+    {
+        $unused = (int) $this->em->createQuery('SELECT COUNT(c.id) FROM ' . OAuthClient::class . ' c WHERE c.usedAt IS NULL')->getSingleScalarResult();
+        $excess = $unused - (self::MAX_UNUSED_CLIENTS - 1);
+        if ($excess <= 0) {
+            return;
+        }
+        $oldest = $this->em->createQuery('SELECT c.id FROM ' . OAuthClient::class . ' c WHERE c.usedAt IS NULL ORDER BY c.createdAt ASC, c.id ASC')
+            ->setMaxResults($excess)->getSingleColumnResult();
+        $this->em->createQuery('DELETE ' . OAuthClient::class . ' c WHERE c.id IN (:ids) AND c.usedAt IS NULL')->setParameter('ids', $oldest)->execute();
     }
 
     /** Unused clients after an hour, spent codes after a day, long-dead OAuth tokens after the refresh window. */

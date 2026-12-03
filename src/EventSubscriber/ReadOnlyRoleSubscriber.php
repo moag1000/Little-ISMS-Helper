@@ -51,7 +51,10 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         'app_audit_resubmit_report',
         'app_comment_',
         'app_profile_',
-        'app_oauth_',            // consent to an own assistant connection (the write scope stays refused for reviewers in OAuthController)
+        'app_oauth_authorize',   // consent to an own assistant connection (the write scope stays refused for reviewers in OAuthController)
+        'app_oauth_token',       // anonymous endpoints: a reviewer's cookie must not turn them away
+        'app_oauth_register',
+        'app_oauth_decide',      // exact names, not the prefix: a new app_oauth_* write route must not inherit this (S41)
         'app_preferences_',
         'app_dashboard_',
         'app_guided_tour_',

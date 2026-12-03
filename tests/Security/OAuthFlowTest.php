@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Security;
 
 use App\Entity\ApiToken;
+use App\Entity\MfaToken;
+use App\Entity\OAuthClient;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Mcp\McpSettings;
@@ -460,6 +462,189 @@ final class OAuthFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(400);
         self::assertSame('unsupported_grant_type', json_decode((string) $this->client->getResponse()->getContent(), true)['error']);
         self::assertStringContainsString('no-store', (string) $this->client->getResponse()->headers->get('Cache-Control'));
+    }
+
+    // ---- S41: lifecycle of a grant -----------------------------------------------------------
+
+    private function liveOauthTokens(): int
+    {
+        return (int) $this->em->createQuery('SELECT COUNT(t.id) FROM ' . ApiToken::class . ' t WHERE t.user = :u AND t.oauthClient IS NOT NULL AND t.revoked = false')
+            ->setParameter('u', $this->em->find(User::class, $this->user->getId()))->getSingleScalarResult();
+    }
+
+    private function backdateGrant(int $days): void
+    {
+        $this->em->createQuery('UPDATE ' . ApiToken::class . ' t SET t.grantStartedAt = :d WHERE t.grantId IS NOT NULL')
+            ->setParameter('d', new \DateTimeImmutable('-' . $days . ' days'))->execute();
+        $this->em->clear();
+    }
+
+    #[Test]
+    public function aGrantEndsAtItsAbsoluteAgeHoweverOftenItWasRefreshed(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $t1 = $this->consentAndExchange($c['client_id']);
+        $this->backdateGrant(OAuthServer::MAX_GRANT_AGE_DAYS + 1);
+
+        $this->token(['grant_type' => 'refresh_token', 'client_id' => $c['client_id'], 'refresh_token' => $t1['refresh_token']]);
+        self::assertResponseStatusCodeSame(400);
+        self::assertSame('invalid_grant', json_decode((string) $this->client->getResponse()->getContent(), true)['error']);
+        $this->mcp($t1['access_token']);
+        self::assertResponseStatusCodeSame(401);
+        self::assertSame(0, $this->liveOauthTokens(), 'an expired grant leaves no live token');
+    }
+
+    #[Test]
+    public function theRefreshWindowNeverReachesPastTheEndOfTheGrant(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $t1 = $this->consentAndExchange($c['client_id']);
+        $this->backdateGrant(OAuthServer::MAX_GRANT_AGE_DAYS - 10);
+
+        $this->token(['grant_type' => 'refresh_token', 'client_id' => $c['client_id'], 'refresh_token' => $t1['refresh_token']]);
+        self::assertResponseIsSuccessful();
+        $t2 = json_decode((string) $this->client->getResponse()->getContent(), true);
+        $row = $this->em->getRepository(ApiToken::class)->findOneBy(['refreshHash' => hash('sha256', $t2['refresh_token'])]);
+        $end = $row->getGrantStartedAt()->modify('+' . OAuthServer::MAX_GRANT_AGE_DAYS . ' days');
+        self::assertLessThanOrEqual($end->getTimestamp(), $row->getRefreshExpiresAt()->getTimestamp());
+        self::assertSame(
+            $this->em->getRepository(ApiToken::class)->findOneBy(['refreshHash' => hash('sha256', $t2['refresh_token'])])->getGrantStartedAt()->getTimestamp(),
+            $row->getGrantStartedAt()->getTimestamp(),
+        );
+    }
+
+    #[Test]
+    public function aNewPasswordEndsTheOauthGrantsButNotAHandMadeToken(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $t = $this->consentAndExchange($c['client_id']);
+        static::getContainer()->get(ApiTokenManager::class)->mint($this->em->find(User::class, $this->user->getId()), 'hand', 30);
+        self::assertSame(1, $this->liveOauthTokens());
+
+        $user = $this->em->find(User::class, $this->user->getId());
+        $user->setPassword('another-hash');
+        $this->em->flush();
+
+        self::assertSame(0, $this->liveOauthTokens(), 'password change ends the OAuth grant');
+        $this->mcp($t['access_token']);
+        self::assertResponseStatusCodeSame(401);
+        $this->token(['grant_type' => 'refresh_token', 'client_id' => $c['client_id'], 'refresh_token' => $t['refresh_token']]);
+        self::assertResponseStatusCodeSame(400);
+        $handRow = $this->em->getRepository(ApiToken::class)->findOneBy(['user' => $user, 'oauthClient' => null]);
+        self::assertFalse($handRow->isRevoked(), 'a hand-made token has its own capped lifetime and stays');
+    }
+
+    #[Test]
+    public function aChangedSecondFactorEndsTheOauthGrantsButItsUseDoesNot(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $this->consentAndExchange($c['client_id']);
+        $user = $this->em->find(User::class, $this->user->getId());
+
+        // use of a factor: counters and stamps change on every login
+        $factor = (new MfaToken())->setUser($user)->setTokenType('totp')->setSecret('s3cret')->setIsActive(true);
+        $this->em->persist($factor);
+        $this->em->flush(); // enrolment is a change of the factor: grants are gone
+        self::assertSame(0, $this->liveOauthTokens(), 'enrolling a factor ends the grants');
+
+        $c2 = $this->register();
+        $this->consentAndExchange($c2['client_id']);
+        $factor = $this->em->getRepository(MfaToken::class)->findOneBy(['user' => $user]);
+        $factor->setCounter(($factor->getCounter() ?? 0) + 1);
+        $factor->recordUsage();
+        $this->em->flush();
+        self::assertSame(1, $this->liveOauthTokens(), 'a login with the factor keeps the grants');
+
+        $this->em->remove($factor);
+        $this->em->flush();
+        self::assertSame(0, $this->liveOauthTokens(), 'removing the factor ends the grants');
+
+        // an unconfirmed draft (GET set-up page) touches nothing
+        $this->consentAndExchange($this->register()['client_id']);
+        $draft = (new MfaToken())->setUser($this->em->find(User::class, $this->user->getId()))->setTokenType('totp')->setSecret('d')->setIsActive(false);
+        $this->em->persist($draft);
+        $this->em->flush();
+        $this->em->remove($draft);
+        $this->em->flush();
+        self::assertSame(1, $this->liveOauthTokens(), 'a pending draft is no factor');
+    }
+
+    #[Test]
+    public function aRefreshDoesNotRefillTheRateLimitBucket(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $t1 = $this->consentAndExchange($c['client_id']);
+        $this->token(['grant_type' => 'refresh_token', 'client_id' => $c['client_id'], 'refresh_token' => $t1['refresh_token']]);
+        $t2 = json_decode((string) $this->client->getResponse()->getContent(), true);
+        $rows = $this->em->getRepository(ApiToken::class)->findBy(['user' => $this->em->find(User::class, $this->user->getId())]);
+        self::assertGreaterThanOrEqual(2, count($rows));
+
+        $subscriber = static::getContainer()->get(\App\EventSubscriber\ApiRateLimitSubscriber::class);
+        $key = new \ReflectionMethod($subscriber, 'keyFor');
+        $keys = [];
+        foreach ($rows as $row) {
+            $request = new \Symfony\Component\HttpFoundation\Request();
+            $request->attributes->set(\App\Security\ApiTokenAuthenticator::TOKEN_ATTRIBUTE, $row);
+            $keys[] = $key->invoke($subscriber, $request);
+        }
+        self::assertCount(1, array_unique($keys), 'all tokens of one grant share one bucket');
+        self::assertStringStartsWith('grant:', $keys[0]);
+        unset($t2);
+    }
+
+    #[Test]
+    public function aFloodOfRegistrationsCannotShutTheSetupOut(): void
+    {
+        $this->client->loginUser($this->user);
+        for ($i = 0; $i < OAuthServer::MAX_UNUSED_CLIENTS; ++$i) {
+            $this->em->persist(new OAuthClient('flood ' . $i, [self::REDIRECT]));
+        }
+        $this->em->flush();
+
+        $c = $this->register(); // a real person still gets a slot
+        $unused = (int) $this->em->createQuery('SELECT COUNT(c.id) FROM ' . OAuthClient::class . ' c WHERE c.usedAt IS NULL')->getSingleScalarResult();
+        self::assertLessThanOrEqual(OAuthServer::MAX_UNUSED_CLIENTS, $unused);
+        self::assertNotNull(static::getContainer()->get(OAuthServer::class)->findClient($c['client_id']));
+    }
+
+    #[Test]
+    public function anIpv6AddressIsCutToItsSlash64ForPublicRateLimits(): void
+    {
+        $a = \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('2001:db8:1:2:aaaa:bbbb:cccc:dddd');
+        $b = \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('2001:db8:1:2:1::1');
+        $other = \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('2001:db8:1:3::1');
+        self::assertSame($a, $b);
+        self::assertNotSame($a, $other);
+        self::assertSame('203.0.113.5', \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('::ffff:203.0.113.5'));
+        self::assertSame('::1', \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('::1'));
+        self::assertSame('203.0.113.7', \App\EventSubscriber\PublicPathRateLimitSubscriber::clientKey('203.0.113.7'));
+    }
+
+    #[Test]
+    public function tokenIssueAndFailedExchangeAreInTheAuditLogOfTheOrganisation(): void
+    {
+        $c = $this->register();
+        $this->client->loginUser($this->user);
+        $first = $this->consent($c['client_id']);
+        $code = $this->consent($c['client_id']);
+        $this->client->getCookieJar()->clear(); // the token endpoint is anonymous: no person, no organisation in the context
+        $this->token($this->codeForm($c['client_id'], $first));
+        self::assertResponseIsSuccessful();
+        $form = $this->codeForm($c['client_id'], $code);
+        $form['code_verifier'] = str_repeat('x', 50); // wrong verifier
+        $this->token($form);
+        self::assertResponseStatusCodeSame(400);
+
+        foreach (['oauth.token_issued', 'oauth.exchange_failed'] as $action) {
+            $row = $this->em->getRepository(\App\Entity\AuditLog::class)->findOneBy(['action' => $action], ['id' => 'DESC']);
+            self::assertNotNull($row, $action);
+            self::assertSame($this->tenant->getId(), $row->getTenant()?->getId(), $action . ' must carry the organisation of the grant');
+        }
     }
 
     // ---- helpers -------------------------------------------------------------------------------

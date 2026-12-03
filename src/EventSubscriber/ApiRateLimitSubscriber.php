@@ -116,10 +116,14 @@ final class ApiRateLimitSubscriber
         ]);
     }
 
-    /** The bucket: the API token, else the logged-in user, else the client IP. */
+    /** The bucket: the OAuth grant, else the API token, else the logged-in user, else the client IP. */
     private function keyFor(Request $request): string
     {
         $token = $request->attributes->get(ApiTokenAuthenticator::TOKEN_ATTRIBUTE);
+        if ($token instanceof ApiToken && $token->getGrantId() !== null) {
+            // Every refresh makes a new token row: the bucket belongs to the grant, or a refresh would refill it (S41).
+            return 'grant:' . $token->getGrantId();
+        }
         if ($token instanceof ApiToken && $token->getId() !== null) {
             return 'token:' . $token->getId();
         }
@@ -128,6 +132,6 @@ final class ApiRateLimitSubscriber
             return 'user:' . $user->getUserIdentifier();
         }
 
-        return 'ip:' . ($request->getClientIp() ?? 'unknown');
+        return 'ip:' . PublicPathRateLimitSubscriber::clientKey($request->getClientIp());
     }
 }

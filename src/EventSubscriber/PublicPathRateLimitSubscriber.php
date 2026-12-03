@@ -87,7 +87,7 @@ final class PublicPathRateLimitSubscriber
         }
 
         $limit = $this->limiters[$key]
-            ->create('public-' . $key . '-' . ($request->getClientIp() ?? 'unknown'))
+            ->create('public-' . $key . '-' . self::clientKey($request->getClientIp()))
             ->consume(1);
         if ($limit->isAccepted()) {
             return;
@@ -98,5 +98,28 @@ final class PublicPathRateLimitSubscriber
             'Retry-After' => (string) max(1, $limit->getRetryAfter()->getTimestamp() - time()),
         ]);
         $requestEvent->setResponse($response);
+    }
+
+    /**
+     * The bucket of a client. An IPv6 address is cut to its /64: one subscriber holds 2^64 of them, so a
+     * per-address limit would cost an attacker nothing (S41).
+     */
+    public static function clientKey(?string $ip): string
+    {
+        if ($ip === null || !str_contains($ip, ':')) {
+            return $ip ?? 'unknown';
+        }
+        $packed = @inet_pton($ip);
+        if ($packed === false || strlen($packed) !== 16) {
+            return $ip;
+        }
+        if (str_starts_with($packed, str_repeat("\0", 10) . "\xff\xff")) {
+            return implode('.', array_map('ord', str_split(substr($packed, 12)))); // IPv4-mapped: the client's IPv4 address
+        }
+        if ($packed === str_repeat("\0", 15) . "\x01") {
+            return $ip; // ::1 — its /64 is every other address of the loopback net, not a subscriber
+        }
+
+        return bin2hex(substr($packed, 0, 8)) . '/64';
     }
 }
