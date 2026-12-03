@@ -1,0 +1,25 @@
+import { defineConfig, devices } from '@playwright/test';
+
+// Browser probe of the test instance (tests/Instance/README.md). Own config: the instance has its own
+// server, accounts and output folder; the E2E suite's config (playwright.config.ts) stays untouched.
+export default defineConfig({
+    testDir: '.',
+    testMatch: /.*\.spec\.ts$/,
+    outputDir: '../../../var/instance/playwright',
+    fullyParallel: false,
+    workers: 1,
+    retries: 0,
+    timeout: 120_000,
+    reporter: [['list']],
+    use: {
+        baseURL: process.env.INSTANCE_URL || 'http://127.0.0.1:8000',
+        locale: 'de-DE',
+        timezoneId: 'Europe/Berlin',
+        viewport: { width: 1440, height: 900 },
+        ignoreHTTPSErrors: true,
+        trace: 'off',
+        screenshot: 'off',
+        video: 'off',
+        ...devices['Desktop Chrome'],
+    },
+});

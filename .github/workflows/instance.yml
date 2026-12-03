@@ -1,0 +1,155 @@
+name: Test instance (nightly)
+
+# Builds the throw-away instance (APP_ENV=instance, tests/Instance/README.md), fills it with data of every module
+# and runs the probes: REST x roles, MCP x roles x organisation, axe + contrast in light and dark, statements per
+# page, UX night report. NOT per pull request (Actions cost money): nightly on main, and only when code that can
+# change the answers moved since the last run; workflow_dispatch always runs. A red result opens or extends ONE
+# collective issue.
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: 'Quantity multiplier for the generator (1 = full size)'
+        default: '1'
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: instance
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  instance:
+    name: Instance probes
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_DATABASE: isms_instance
+          MARIADB_USER: isms_user
+          MARIADB_PASSWORD: isms_password
+          MARIADB_ROOT_PASSWORD: root_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DATABASE_URL: mysql://isms_user:isms_password@127.0.0.1:3306/isms_instance?serverVersion=mariadb-11.0.0&charset=utf8mb4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Did anything change since the last run?
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(gh run list --workflow instance.yml --branch main --event schedule --status completed --limit 1 --json headSha --jq '.[0].headSha // empty' || true)
+          if [ -z "$last" ] || ! git cat-file -e "$last" 2>/dev/null; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --quiet "$last" HEAD -- src templates config migrations assets translations tests/Instance docker composer.lock; then
+            echo "Nothing relevant changed since $last — no run."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup PHP
+        if: steps.gate.outputs.run == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, pdo, pdo_mysql, gd, zip, opcache, mbstring, xml, curl
+          tools: composer:v2
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          composer install --prefer-dist --no-progress --no-interaction
+          php bin/console importmap:install || true
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Build and fill the instance
+        if: steps.gate.outputs.run == 'true'
+        run: tests/Instance/bin/up.sh --scale="${{ inputs.scale || '1' }}"
+
+      - name: Results of the last run (for the change column)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          id=$(gh run list --workflow instance.yml --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          [ -n "$id" ] && gh run download "$id" -n instance-results -D var/instance/previous || true
+
+      - name: REST probe
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: php tests/Instance/bin/probe.php rest
+
+      - name: MCP probe
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: php tests/Instance/bin/probe.php mcp
+
+      - name: Browser probe (axe light/dark, statements per page)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: npx playwright test -c tests/Instance/browser/playwright.instance.config.ts
+
+      - name: UX night report
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python3 tests/Instance/ux_report.py
+
+      - name: Summary
+        id: summary
+        if: steps.gate.outputs.run == 'true'
+        env:
+          INSTANCE_PREVIOUS: var/instance/previous/results
+        run: |
+          set +e
+          php tests/Instance/bin/report.php > /dev/null
+          echo "red=$?" >> "$GITHUB_OUTPUT"
+          cat var/instance/results/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: instance-results
+          path: |
+            var/instance/results
+            var/instance/seed-report.json
+            var/instance/server.log
+          retention-days: 30
+
+      - name: One collective issue for a red run
+        if: steps.gate.outputs.run == 'true' && steps.summary.outputs.red != '0'
+        run: |
+          gh label create instance-nightly --color B60205 --description "Test instance found something" 2>/dev/null || true
+          body="$(cat var/instance/results/summary.md)
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          open=$(gh issue list --label instance-nightly --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --label instance-nightly --title "Testinstanz: Nachtlauf rot" --body "$body"
+          fi
+
+      - name: Red run
+        if: steps.gate.outputs.run == 'true' && steps.summary.outputs.red != '0'
+        run: exit 1

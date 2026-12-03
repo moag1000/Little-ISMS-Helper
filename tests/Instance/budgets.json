@@ -1,0 +1,17 @@
+{
+    "_comment": "Ratchet like gate 25: values may only go down, known axe pairs only be removed. Measured 2026-12-03 on a small instance (scale 0.05, admin); the load package (W12) lowers 'my-day' to 60, the nightly run on the full-size instance shows the real numbers.",
+    "statementsPerPage": {
+        "default": 250,
+        "my-day": 400,
+        "dashboard": 1300,
+        "compliance": 600
+    },
+    "axeKnown": [
+        "my-day:color-contrast",
+        "dashboard:color-contrast",
+        "assets:aria-prohibited-attr",
+        "incidents:color-contrast",
+        "audit-log:aria-prohibited-attr",
+        "audit-log:color-contrast"
+    ]
+}

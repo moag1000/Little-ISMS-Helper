@@ -1,0 +1,14 @@
+# Environment "instance" (APP_ENV=instance): the throw-away test instance that runs in CI at night
+# (.github/workflows/instance.yml) and in cloud threads — see tests/Instance/README.md. It is prod
+# (no debug, real sessions, real security) plus a query counter. It does not exist on a real install:
+# nothing in an operator's setup selects this environment.
+services:
+    App\Tests\Instance\Support\QueryCountMiddleware:
+        tags: ['doctrine.middleware']
+
+    App\Tests\Instance\Support\QueryCountSubscriber:
+        autoconfigure: true
+
+    App\Tests\Instance\Seed\InstanceSeedCommand:
+        autowire: true
+        autoconfigure: true
