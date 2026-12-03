@@ -86,11 +86,12 @@ final class ApiTokenController extends AbstractController
         $mcpUrl = $this->generateUrl('app_mcp_endpoint', [], UrlGeneratorInterface::ABSOLUTE_URL);
 
         return $this->render('api_token/index.html.twig', [
-            'page'        => ListPage::fromRequest($this->repository->findBy(['user' => $user], ['createdAt' => 'DESC']), $request),
+            'page'        => ListPage::fromRequest($this->repository->findBy(['user' => $user, 'refreshConsumed' => false], ['createdAt' => 'DESC']), $request),
             'new_token'   => $newToken,
             'mcp_enabled' => $tenant !== null && $this->mcpSettings->isEnabled($tenant),
             'mcp_write_enabled' => $tenant !== null && $this->mcpSettings->isWriteEnabled($tenant)
                 && !$this->readOnlyRoles->isReadOnlyUser(),
+            'mcp_oauth_enabled' => $tenant !== null && $this->mcpSettings->isOauthEnabled($tenant),
             'mcp_url'     => $mcpUrl,
             'mcp_snippets' => McpClientConfig::snippets($mcpUrl, $newToken),
         ]);

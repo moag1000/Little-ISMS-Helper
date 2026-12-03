@@ -268,6 +268,8 @@ class BackupService
         // regeneratable via app:api-token:create, deliberately kept out of
         // backup files (same hygiene as the password/salt EXCLUDED_FIELDS).
         'ApiToken'              => 'security credential (token hashes), regeneratable via app:api-token:create',
+        'OAuthClient'           => 'self-registered app of the assistant connection (OAuth); apps connect again after a restore',
+        'OAuthAuthorizationCode' => 'single-use code of 60 seconds, never worth a backup',
     ];
 
     // Fields to exclude from backup (sensitive or regeneratable)

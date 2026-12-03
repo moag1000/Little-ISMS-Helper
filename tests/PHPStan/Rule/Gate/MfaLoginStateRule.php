@@ -43,7 +43,7 @@ final class MfaLoginStateRule extends ClassLikeGateRule
     /** Path prefixes the two enforcers may let through while the second factor is outstanding (G100/G101). */
     private const PINNED_PREFIXES = [
         '/profile/mfa', '/mfa', '/mfa-challenge', '/mfa-verify', '/logout', '/_wdt', '/_profiler', '/_error',
-        '/login', '/oauth', '/saml', '/preferences/dismiss',
+        '/login', '/oauth/azure', '/saml', '/preferences/dismiss',
     ];
     /** Strings that start with `_security_` but are no session key of a firewall: [class, value]. */
     private const NOT_A_SESSION_KEY = [

@@ -58,6 +58,17 @@ final class MfaEnrollmentEnforcerSubscriberTest extends TestCase
     }
 
     #[Test]
+    public function theAssistantConsentPageIsNoEnrolmentExemptionButAzureSsoIs(): void
+    {
+        // O1: only the Azure SSO routes sit under /oauth/azure; the consent page of the assistant connection
+        // (/oauth/authorize) must send an un-enrolled privileged person to the enrolment first.
+        foreach (['/oauth/authorize' => true, '/oauth/token' => true, '/de/oauth/azure/connect' => false] as $path => $redirected) {
+            $event = $this->dispatch(path: $path, userRoles: ['ROLE_ADMIN'], mfaEnrolled: false, policyJson: '["ROLE_ADMIN"]');
+            self::assertSame($redirected, $event->getResponse() instanceof RedirectResponse, $path);
+        }
+    }
+
+    #[Test]
     public function noRedirectWhenUserAlreadyEnrolled(): void
     {
         $event = $this->dispatch(

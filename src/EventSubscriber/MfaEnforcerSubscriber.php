@@ -63,7 +63,7 @@ final class MfaEnforcerSubscriber
         '/_profiler',   // Symfony profiler (dev)
         '/_error',      // Error pages
         '/login',       // login page itself (edge case)
-        '/oauth',       // Azure/OAuth flow
+        '/oauth/azure', // Azure SSO flow only — never the OAuth consent page of the assistant connection (O1: it needs the second factor)
         '/saml',        // SAML flow
     ];
 

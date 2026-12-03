@@ -9,6 +9,7 @@ use App\Entity\ApiToken;
 use App\Entity\DashboardLayout;
 use App\Entity\IdentityProviderUserMapping;
 use App\Entity\MfaToken;
+use App\Entity\OAuthAuthorizationCode;
 use App\Entity\ObligationNotice;
 use App\Entity\Person;
 use App\Entity\PushSubscription;
@@ -51,6 +52,7 @@ readonly class UserErasure
      */
     public const array PERSONAL_SETTINGS = [
         ApiToken::class,
+        OAuthAuthorizationCode::class, // single-use code of 60 seconds, belongs to the account only
         MfaToken::class,
         UserSession::class,
         IdentityProviderUserMapping::class,

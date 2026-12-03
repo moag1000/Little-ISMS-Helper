@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'oauth.error.title'|trans({}, 'oauth') }}{% endblock %}
+
+{% block body %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+<div class="container py-4" style="max-width: 640px;">
+    {{ _fa_page_header.render({ title: 'oauth.error.title'|trans({}, 'oauth') }) }}
+    <p>{{ message|trans({}, 'oauth') }}</p>
+</div>
+{% endblock %}

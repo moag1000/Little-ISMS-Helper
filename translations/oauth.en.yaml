@@ -1,0 +1,20 @@
+oauth:
+    authorize:
+        title: 'Allow connection'
+        intro: '"%client%" wants to access %organisation% with your account.'
+        target: 'After you agree, access goes to this address:'
+        target_warning: 'Check that you know this address. The name of the app is self-chosen and proves nothing.'
+        access: 'What the app may do'
+        read: 'Read: everything you may see yourself'
+        write: 'Also write: create and change records as far as you may'
+        write_help: 'Status, approvals, decisions of top management and risk acceptance stay suggestions a person confirms.'
+        write_off: 'Writing is not enabled for you (organisation or role).'
+        revoke: 'You disconnect it any time under Profile > API tokens.'
+        approve: 'Agree'
+        deny: 'Decline'
+    error:
+        title: 'Connection not possible'
+        unknown_client: 'The app is unknown or its registration expired. Connect it again.'
+        bad_redirect: 'The return address of the app does not match its registration.'
+        oauth_off: 'An admin has to switch on "Allow connections from claude.ai and other apps" under Admin > Settings > AI.'
+        no_organisation: 'Your account belongs to no organisation.'

@@ -32,6 +32,24 @@ Assistent nur als Entwurf in die [Vorschlags-Queue](VORSCHLAEGE.md); eine verant
 
 Danach im Assistenten z. B. „Nutze isms: was ist bei mir überfällig?“ oder einen der fertigen Prompts wählen.
 
+### claude.ai (Web, Desktop, Mobil) als Connector
+
+Ohne Token, per Anmeldung an dieser Instanz (OAuth):
+
+1. **Admin schaltet frei**: im selben Abschnitt zusätzlich „Verbindung über claude.ai und andere Apps erlauben (OAuth)“
+   (standardmäßig aus; setzt die MCP-Freigabe voraus).
+2. **In claude.ai**: *Einstellungen > Connectors > Eigenen Connector hinzufügen*, die Adresse `https://<dein-host>/mcp`
+   eintragen. Claude meldet sich selbst an (Registrierung), du landest auf einer Seite dieser Instanz, siehst Name der
+   App, **Ziel-Adresse** und die Rechte und stimmst zu. „Auch schreiben“ ist ein eigenes Häkchen, nur wenn die
+   Organisation Schreiben erlaubt und deine Rolle nicht rein lesend ist.
+3. **Trennen**: *Profil > API-Tokens*, Zeile „… (OAuth)“, „Widerrufen“. Das beendet die ganze Verbindung samt
+   Erneuerungs-Token. Schaltet der Admin OAuth aus, hören alle OAuth-Verbindungen der Organisation sofort auf zu gelten;
+   von Hand angelegte Tokens bleiben.
+
+Die Verbindung handelt als du in genau deiner Organisation, mit denselben Grenzen wie ein eigenes Token (Status,
+Freigaben, Leitung, Risikoakzeptanz bleiben Vorschläge). Das Zugriffs-Token gilt eine Stunde und nur auf `/mcp`, das
+Erneuerungs-Token 90 Tage und wird bei jeder Erneuerung ausgetauscht.
+
 ## Was der Assistent kann
 
 | Werkzeug | Antwort | Für wen typisch |
@@ -135,8 +153,12 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
   und muss die REST-API nutzen.
 - Migration `Version20261108120000_ApiTokenCanWrite` (Spalte `can_write` an `api_tokens`) über `/quick-fix` anwenden;
   bestehende Tokens bleiben lesend.
-- claude.ai-„Connectors“ im Browser verlangen OAuth und werden (noch) nicht unterstützt; Claude Desktop und Claude Code
-  funktionieren mit dem Token.
+- claude.ai-Connector (OAuth): `DEFAULT_URI` muss die öffentliche https-Adresse sein (die Entdeckungs-Dokumente nennen
+  sie), die Instanz muss aus dem Netz erreichbar sein (Anthropic ruft aus `160.79.104.0/21`; eine Web Application Firewall
+  davor darf `/.well-known/oauth-*`, `/oauth/register` und `/oauth/token` nicht blocken). Apps dürfen sich nur mit
+  der Rücksprung-Adresse `https://claude.ai/api/mcp/auth_callback` (ebenso `claude.com`) oder Loopback registrieren; weitere Hosts (kommagetrennt) über die
+  Umgebungsvariable `OAUTH_ALLOWED_REDIRECT_HOSTS`.
+- Migration `Version20261203150000_OAuthConnector` (zwei Tabellen, Spalten an `api_tokens`) über `/quick-fix`.
 
 ## Technik (für Entwickler)
 
@@ -150,6 +172,15 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
   Speicher (`RequestScopedSession`), `SecurityEventSubscriber` schreibt für Tokens keinen Login-Eintrag.
   `DeactivatedUserSubscriber` beendet offene Sitzungen deaktivierter Personen, `RevokeApiTokensOnDeactivationListener`
   widerruft ihre Tokens. Tests: `tests/Security/ApiTokenBoundaryTest.php`.
+- OAuth (`App\Controller\OAuthController`, Logik in `App\Service\OAuth\OAuthServer`, Redirect-Regel in
+  `RedirectUriPolicy`): Entdeckungs-Dokumente RFC 9728 / RFC 8414, Registrierung RFC 7591 (anonym, je IP 10 pro Stunde,
+  höchstens 500 unbenutzte Clients, unbenutzte nach einem Tag gelöscht), Autorisierung mit Zustimmungsseite
+  (Voll-Login, CSRF, Ziel-Host sichtbar, CSP `form-action` nur für diese Seite um den Ziel-Ursprung erweitert), Token
+  mit PKCE S256. Der Autorisierungs-Code (nur Hash, 60 s) wird atomar einmal eingelöst; Wiederverwendung widerruft alle
+  Tokens des Grants. Das Ergebnis ist ein gewöhnliches `ApiToken` (`oauthClient`, `grantId`, Refresh nur als Hash,
+  Rotation mit Wiederverwendungs-Erkennung); `ApiTokenAuthenticator` lässt es nur auf `/mcp` zu, `McpController` prüft den
+  OAuth-Schalter der Organisation. Kein zweiter Rechtepfad. Tests: `tests/Security/OAuthFlowTest.php`,
+  `tests/Service/OAuth/RedirectUriPolicyTest.php`.
 - Werkzeuge: `src/Mcp/Tool/*` (Tag `app.mcp_tool`). Ein neues Werkzeug nur, wenn kein generisches passt —
   neue REST-Ressourcen, Fristenquellen und Vorschlagsarten erscheinen ohne Code hier.
 - `App\Mcp\ApiResourceGateway` liest die Ressourcen aus den API-Platform-Metadaten und führt deren Get/GetCollection als

@@ -28,6 +28,7 @@ app_routes:
         - '../src/Controller/PublicPostureController.php'
         - '../src/Controller/PublicSupplierQuestionnaireController.php'
         - '../src/Controller/McpController.php'
+        - '../src/Controller/OAuthController.php'
 
 # NOTE on ordering: the `exclude` list of app_routes is not honoured by the
 # path+namespace (PSR-4 directory) loader, so every controller is also loaded
@@ -121,4 +122,10 @@ public_supplier_questionnaire_routes:
 # with; the bearer API token is the access control (see McpController).
 mcp_routes:
     resource: ../src/Controller/McpController.php
+    type: attribute
+
+# OAuth for the assistant connection (discovery documents, registration, consent, token) WITHOUT
+# locale prefix: claude.ai reads these fixed URLs from the discovery documents (RFC 8414 / 9728).
+oauth_connector_routes:
+    resource: ../src/Controller/OAuthController.php
     type: attribute

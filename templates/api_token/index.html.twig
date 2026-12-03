@@ -68,6 +68,7 @@
                     {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('admin_settings_ai') }}#mcp">{{ 'mcp.tokens.off_admin_link'|trans({}, 'mcp') }}</a>{% endif %}
                 </p>
             {% endif %}
+            {% if mcp_oauth_enabled %}<p class="small">{{ 'mcp.tokens.oauth_hint'|trans({}, 'mcp') }}</p>{% endif %}
             <p class="small mb-1 fw-bold">{{ 'mcp.tokens.endpoint'|trans({}, 'mcp') }}</p>
             <pre class="small user-select-all mb-3">{{ mcp_url }}</pre>
             {% for _key, _snippet in mcp_snippets %}
