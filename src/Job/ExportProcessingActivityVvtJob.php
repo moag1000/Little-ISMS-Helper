@@ -6,6 +6,7 @@ namespace App\Job;
 
 use App\Exception\Tenant\TenantNotFoundException;
 use App\Service\Job\JobTenantScope;
+use App\Service\Privacy\Art30Register;
 use App\Service\ProcessingActivityService;
 use Symfony\Component\HttpKernel\KernelInterface;
 use App\Util\CsvSanitizer;
@@ -16,7 +17,7 @@ use App\Util\CsvSanitizer;
  * under var/exports/<jobId>.csv.
  *
  * Mirrors {@see \App\Controller\ProcessingActivityController::exportCsv()}
- * — same column layout (17 columns), same CSV-injection sanitization.
+ * — same columns ({@see Art30Register::csvHeader()}), same CSV-injection sanitization.
  *
  * Module-gate (privacy) is enforced by the dispatching controller, not
  * the job — once a job is queued, the worker has no HTTP request scope
@@ -28,6 +29,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         private readonly ProcessingActivityService $processingActivityService,
         private readonly KernelInterface $kernel,
         private readonly JobTenantScope $tenantScope,
+        private readonly Art30Register $register,
     ) {
     }
 
@@ -54,47 +56,11 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         }
 
         try {
-            $header = [
-                'ID',
-                'Name',
-                'Description',
-                'Purposes',
-                'Data Subjects',
-                'Personal Data Categories',
-                'Special Categories',
-                'Recipients',
-                'Third Country Transfer',
-                'Retention Period',
-                'Legal Basis',
-                'TOMs',
-                'Status',
-                'Risk Level',
-                'DPIA Required',
-                'DPIA Completed',
-                'Completeness %',
-            ];
+            $header = array_map([CsvSanitizer::class, 'sanitize'], $this->register->csvHeader());
             fputcsv($handle, $header, escape: '\\');
 
             foreach ($activities as $i => $pa) {
-                $row = [
-                    $pa['id'] ?? '',
-                    $pa['name'] ?? '',
-                    $pa['description'] ?? '',
-                    implode(', ', (array) ($pa['purposes'] ?? [])),
-                    implode(', ', (array) ($pa['data_subject_categories'] ?? [])),
-                    implode(', ', (array) ($pa['personal_data_categories'] ?? [])),
-                    !empty($pa['processes_special_categories']) ? 'Yes' : 'No',
-                    implode(', ', (array) ($pa['recipient_categories'] ?? [])),
-                    !empty($pa['has_third_country_transfer']) ? 'Yes' : 'No',
-                    $pa['retention_period'] ?? '',
-                    $pa['legal_basis'] ?? '',
-                    substr((string) ($pa['technical_organizational_measures'] ?? ''), 0, 100),
-                    $pa['status'] ?? '',
-                    $pa['risk_level'] ?? '',
-                    !empty($pa['requires_dpia']) ? 'Yes' : 'No',
-                    !empty($pa['dpia_completed']) ? 'Yes' : 'No',
-                    ($pa['completeness_percentage'] ?? '') . '%',
-                ];
+                $row = $this->register->csvRow($pa);
                 fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
 
                 if (($i + 1) % 50 === 0 || $i + 1 === $total) {

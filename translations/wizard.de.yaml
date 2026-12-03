@@ -708,6 +708,8 @@ wizard:
         # GDPR specific checks
         gdpr_processing: "Verarbeitungstätigkeiten"
         gdpr_processing_desc: "Verzeichnis der Verarbeitungstätigkeiten nach Art. 30 DSGVO"
+        gdpr_art30_complete: "Register vollständig (Art. 30)"
+        gdpr_art30_complete_desc: "Veröffentlichte Verarbeitungstätigkeiten nennen Rechtsgrundlage, Löschfrist und Maßnahmen"
         gdpr_rights: "Betroffenenrechte"
         gdpr_rights_desc: "Prozesse für Betroffenenrechte (Auskunft, Löschung, etc.)"
         gdpr_tom: "Technische und organisatorische Maßnahmen"

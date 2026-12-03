@@ -20,6 +20,7 @@ use App\Lifecycle\LifecycleService;
 use App\Repository\ProcessingActivityRepository;
 use App\Service\AuditLogger;
 use App\Service\PreFiller\AvvPickerPreFiller;
+use App\Service\Privacy\Art30Register;
 use App\Service\ProcessingActivityService;
 use App\Service\PdfExportService;
 use App\Service\TenantContext;
@@ -54,6 +55,7 @@ class ProcessingActivityController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
+        private readonly Art30Register $art30Register,
         private readonly ?AvvPickerPreFiller $avvPickerPreFiller = null,
         private readonly ?ProcessingActivityRepository $processingActivityRepository = null,
         private readonly ?AuditLogger $auditLogger = null,
@@ -387,32 +389,9 @@ class ProcessingActivityController extends AbstractController
     {
         $exportData = $this->processingActivityService->generateVVTExport();
 
-        $csv = [];
-        $csv[] = [
-            'ID', 'Name', 'Description', 'Purposes', 'Data Subjects', 'Personal Data Categories', 'Special Categories',
-            'Recipients', 'Third Country Transfer', 'Retention Period', 'Legal Basis', 'TOMs', 'Status', 'Risk Level', 'DPIA Required', 'DPIA Completed', 'Completeness %',
-        ];
-
+        $csv = [$this->art30Register->csvHeader()];
         foreach ($exportData['processing_activities'] as $pa) {
-            $csv[] = [
-                $pa['id'],
-                $pa['name'],
-                $pa['description'] ?? '',
-                implode(', ', $pa['purposes']),
-                implode(', ', $pa['data_subject_categories']),
-                implode(', ', $pa['personal_data_categories']),
-                $pa['processes_special_categories'] ? 'Yes' : 'No',
-                implode(', ', $pa['recipient_categories'] ?? []),
-                $pa['has_third_country_transfer'] ? 'Yes' : 'No',
-                $pa['retention_period'] ?? '',
-                $pa['legal_basis'] ?? '',
-                substr($pa['technical_organizational_measures'] ?? '', 0, 100),
-                $pa['status'],
-                $pa['risk_level'] ?? '',
-                $pa['requires_dpia'] ? 'Yes' : 'No',
-                $pa['dpia_completed'] ? 'Yes' : 'No',
-                $pa['completeness_percentage'] . '%',
-            ];
+            $csv[] = $this->art30Register->csvRow($pa);
         }
 
         $response = new Response();

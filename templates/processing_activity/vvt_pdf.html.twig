@@ -148,24 +148,31 @@
         <p style="font-size: 11pt; color: var(--fg-2);">{{ 'processing_activity.pdf.art_30_title'|trans({}, 'privacy')}}</p>
     </div>
 
+    {% set controllerActivities = export.processing_activities|filter(pa => not pa.is_processor) %}
+
     <div class="metadata">
-        <strong>{{ 'processing_activity.pdf.organization'|trans({}, 'privacy') }}:</strong> {{ export.tenant.name }}<br>
-        <strong>{{ 'processing_activity.pdf.tenant_code'|trans({}, 'privacy') }}:</strong> {{ export.tenant.code }}<br>
+        <h3>{{ 'processing_activity.pdf.art_30_1a'|trans({}, 'privacy') }}</h3>
+        {% for key, value in export.controller_header %}
+            <strong>{{ ('art30.header.' ~ key)|trans({}, 'privacy') }}:</strong> {{ value ?? '—' }}<br>
+        {% endfor %}
         <strong>{{ 'common.generated'|trans({}, 'messages') }}:</strong> {{ export.generated_at|fa_datetime(true) }}<br>
         <strong>{{ 'processing_activity.pdf.generated_by'|trans({}, 'privacy') }}:</strong> {{ export.generated_by }}<br>
-        <strong>{{ 'processing_activity.pdf.total_activities'|trans({}, 'privacy') }}:</strong> {{ export.total_activities }}
+        <strong>{{ 'processing_activity.pdf.total_activities'|trans({}, 'privacy') }}:</strong> {{ controllerActivities|length }}
+        {% if export.processor_register|length > 0 %}
+            <br><strong>{{ 'art30.processor.count'|trans({}, 'privacy') }}:</strong> {{ export.processor_register|length }}
+        {% endif %}
     </div>
 
     <h2>{{ 'processing_activity.pdf.table_of_contents'|trans({}, 'privacy')}}</h2>
     <ul>
-        {% for pa in export.processing_activities %}
+        {% for pa in controllerActivities %}
             <li>{{ loop.index }}. {{ pa.name }} ({{ ('processing_activity.status.' ~ pa.status)|trans({}, 'privacy') }})</li>
         {% endfor %}
     </ul>
 
     <div style="page-break-before: always;"></div>
 
-    {% for pa in export.processing_activities %}
+    {% for pa in controllerActivities %}
         <div class="activity">
             <h2>{{ loop.index }}. {{ pa.name }}</h2>
 
@@ -181,6 +188,16 @@
 
             {% if pa.description %}
                 <p><strong>{{ 'processing_activity.pdf.description'|trans({}, 'privacy') }}:</strong> {{ pa.description }}</p>
+            {% endif %}
+
+            {% if pa.joint_controllers_text %}
+                <h3>{{ 'processing_activity.pdf.art_30_1a'|trans({}, 'privacy') }}</h3>
+                <table>
+                    <tr>
+                        <td style="width: 30%;">{{ 'art30.joint'|trans({}, 'privacy') }}</td>
+                        <td>{{ pa.joint_controllers_text }}</td>
+                    </tr>
+                </table>
             {% endif %}
 
             <h3>{{ 'processing_activity.pdf.art_30_1b'|trans({}, 'privacy')}}</h3>
@@ -206,7 +223,7 @@
                 <tr>
                     <td>{{ 'processing_activity.pdf.legal_basis'|trans({}, 'privacy') }}</td>
                     <td>
-                        <strong>{{ pa.legal_basis }}</strong>
+                        <strong>{{ pa.legal_basis_text }}</strong>
                         {% if pa.legal_basis_details %}
                             <br>{{ pa.legal_basis_details }}
                         {% endif %}
@@ -324,11 +341,15 @@
                     <tr>
                         <td>{{ 'processing_activity.pdf.countries'|trans({}, 'privacy') }}</td>
                         <td>
-                            <ul>
-                                {% for country in pa.third_countries ?? [] %}
-                                    <li>{{ country }}</li>
-                                {% endfor %}
-                            </ul>
+                            {% if pa.third_countries %}
+                                <ul>
+                                    {% for country in pa.third_countries %}
+                                        <li>{{ country }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                {{ 'art30.countries_missing'|trans({}, 'privacy') }}
+                            {% endif %}
                         </td>
                     </tr>
                     <tr>
@@ -360,6 +381,12 @@
                         <td>{{ pa.retention_legal_basis }}</td>
                     </tr>
                 {% endif %}
+                {% for category, period in pa.retention_per_category %}
+                    <tr>
+                        <td>{{ category }}</td>
+                        <td>{{ period }}</td>
+                    </tr>
+                {% endfor %}
             </table>
 
             <h3>{{ 'processing_activity.pdf.art_30_1g'|trans({}, 'privacy')}}</h3>
@@ -443,6 +470,26 @@
             <div style="page-break-before: always;"></div>
         {% endif %}
     {% endfor %}
+
+    {% if export.processor_register|length > 0 %}
+        <div style="page-break-before: always;"></div>
+        <h2>{{ 'art30.processor.title'|trans({}, 'privacy') }}</h2>
+        {% for entry in export.processor_register %}
+            <h3>{{ loop.index }}. {{ entry.name }}</h3>
+            <table>
+                <tr>
+                    <th scope="col" style="width: 30%;">{{ 'processing_activity.pdf.field'|trans({}, 'privacy') }}</th>
+                    <th scope="col">{{ 'processing_activity.pdf.value'|trans({}, 'privacy') }}</th>
+                </tr>
+                {% for key, text in entry.cells %}
+                    <tr>
+                        <td>{{ ('art30.processor.' ~ key)|trans({}, 'privacy') }}</td>
+                        <td>{{ text|nl2br }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endfor %}
+    {% endif %}
 
     <div style="page-break-before: always;"></div>
 

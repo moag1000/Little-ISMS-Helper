@@ -708,6 +708,8 @@ wizard:
         # GDPR specific checks
         gdpr_processing: "Processing Activities"
         gdpr_processing_desc: "Records of processing activities according to Art. 30 GDPR"
+        gdpr_art30_complete: "Register complete (Art. 30)"
+        gdpr_art30_complete_desc: "Published processing activities name legal basis, erasure period and measures"
         gdpr_rights: "Data Subject Rights"
         gdpr_rights_desc: "Processes for data subject rights (access, erasure, etc.)"
         gdpr_tom: "Technical and Organizational Measures"
