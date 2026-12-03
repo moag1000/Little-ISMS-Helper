@@ -322,7 +322,7 @@ class MfaToken
         return $this->enrolledAt;
     }
 
-    public function setEnrolledAt(DateTimeImmutable $enrolledAt): static
+    public function setEnrolledAt(?DateTimeImmutable $enrolledAt): static
     {
         $this->enrolledAt = $enrolledAt;
         return $this;
@@ -353,7 +353,7 @@ class MfaToken
         return $this->createdAt;
     }
 
-    public function setCreatedAt(DateTimeImmutable $createdAt): static
+    public function setCreatedAt(?DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
         return $this;

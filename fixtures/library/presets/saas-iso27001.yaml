@@ -48,14 +48,12 @@ frameworks:
 risk_categories:
   - name: 'Cloud Misconfiguration'
     description: 'Open S3 buckets, IAM over-permission, exposed APIs'
-    typical_assets: ['cloud-account', 'kubernetes-cluster', 'api-gateway']
   - name: 'Supply-Chain Compromise'
     description: 'Dependency injection, npm/pypi malicious packages'
   - name: 'Account Takeover'
     description: 'Credential stuffing, weak SSO config'
   - name: 'Customer Data Exposure'
     description: 'Multi-tenant data leak, broken access control'
-    typical_assets: ['production-database', 'object-storage']
   - name: 'Insider Threat'
     description: 'Departing employee, privileged access misuse'
   - name: 'Code-Injection / Application Security'
@@ -98,5 +96,3 @@ initial_documents:
     type: procedure
   - title: 'Incident Response Runbook'
     type: procedure
-
-target_alva_journey: getting_started

@@ -60,8 +60,9 @@ Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`.
 
 | Baseline file | Lines | Meaning |
 |---|---|---|
-| `notblank_on_not_null.txt` | many | NOT NULL columns without Assert\NotBlank (add when you edit the entity) |
-| `auto_form_field_whitelist.txt` | many | Whitelisted `_auto_form` fields (add new fields after review) |
+| `unbounded_loads.txt` | see file | Gate 101: loads of whole tables on the request path (may only shrink) |
+
+Gates 36, 40, 46, 47 and 60 have empty baselines: a new finding is fixed, never listed.
 
 ---
 

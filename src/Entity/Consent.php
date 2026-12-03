@@ -451,7 +451,7 @@ class Consent
         return $this->documentedAt;
     }
 
-    public function setDocumentedAt(DateTimeImmutable $documentedAt): static
+    public function setDocumentedAt(?DateTimeImmutable $documentedAt): static
     {
         $this->documentedAt = $documentedAt;
         return $this;
@@ -597,7 +597,7 @@ class Consent
         return $this->createdAt;
     }
 
-    public function setCreatedAt(DateTimeImmutable $createdAt): static
+    public function setCreatedAt(?DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
         return $this;

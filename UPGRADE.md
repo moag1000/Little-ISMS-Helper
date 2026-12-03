@@ -33,6 +33,9 @@ Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 0
 Snapshot); bereits vorhandene alte Abzüge werden beim ersten Lauf abgesichert beziehungsweise entfernt. Wer einen
 Abzug länger aufheben will, kopiert ihn vorher weg. Ohne Scheduler räumt der nächste Update-Lauf auf.
 
+**Feststellungsnummer wird Pflicht.** Eine Audit-Feststellung braucht eine Nummer (bisher als „optional“ beschriftet, ein leeres Feld
+endete beim Speichern in einem Fehler). Beim Klonen bleibt das Feld leer, die Nummer wird neu eingetragen. Kein Klick nötig.
+
 **claude.ai-Connector (OAuth für MCP, O1).** Neu, standardmäßig aus. Migration
 `Version20261203150000_OAuthConnector` (zwei Tabellen, fünf Spalten an `api_tokens`), über `/quick-fix` oder automatisch.
 Einschalten: Admin > Einstellungen > KI, „Verbindung über claude.ai und andere Apps erlauben (OAuth)“ (setzt MCP voraus).

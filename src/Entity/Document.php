@@ -72,21 +72,26 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     private ?Tenant $tenant = null;
 
     #[ORM\Column(length: 255)]
+    // @notblank-allowed: written by the upload service, never by the form or REST (read-only there)
     private ?string $filename = null;
 
     #[ORM\Column(length: 255)]
     #[Groups(['document:read'])]
+    // @notblank-allowed: written by the upload service, never by the form or REST (read-only there)
     private ?string $originalFilename = null;
 
     #[ORM\Column(length: 100)]
     #[Groups(['document:read'])]
+    // @notblank-allowed: written by the upload service, never by the form or REST (read-only there)
     private ?string $mimeType = null;
 
     #[ORM\Column(type: Types::INTEGER)]
     #[Groups(['document:read'])]
+    // @notblank-allowed: written by the upload service, never by the form or REST (read-only there)
     private ?int $fileSize = null;
 
     #[ORM\Column(length: 500)]
+    // @notblank-allowed: written by the upload service, never by the form or REST (read-only there)
     private ?string $filePath = null;
 
     #[ORM\Column(length: 100)]

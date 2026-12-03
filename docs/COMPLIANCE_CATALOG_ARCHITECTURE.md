@@ -322,10 +322,11 @@ Alles andere ist **inert** — es landet nie in der Datenbank. Zwei Sorten:
   jeder cross_ref muss aufloesen oder in der dort gepflegten, fachlich
   gepruften Liste stehen. Ein NEUER unaufloesbarer Eintrag failt.
 
-**Gate 60** (`scripts/quality/check_fixture_unread_keys.py`, Baseline mit Frist) vergleicht laufend
-„Schluessel, die wir ausliefern" gegen „Schluessel, die Code liest". Bekannte
-deskriptive Keys sind in `scripts/quality/baselines/fixture_unread_keys.txt`
-baselined; ein NEUER ungelesener Schluessel bricht die CI. Grund: genau so ist
+**Gate 60** (`scripts/quality/check_fixture_unread_keys.py`, Baseline leer) vergleicht laufend
+„Schluessel, die wir ausliefern" gegen „Schluessel, die Code oder ein Test liest". Beschreibende
+Bloecke (`provenance`, `lifecycle`, `stats`, `changelog`, `methodology` …) und die wenigen
+Referenzschluessel stehen mit Grund im Skript (`DOCUMENTATION_BLOCKS`, `REFERENCE_KEYS`);
+ein NEUER ungelesener Schluessel bricht die CI. Grund: genau so ist
 der `targets:`-Defekt entstanden — 736 Mapping-Paare unter einem Plural-Key,
 den der Importer nie gelesen hat. Valides YAML, gruene Tests, zur Laufzeit tot.
 

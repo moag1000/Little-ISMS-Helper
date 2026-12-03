@@ -350,7 +350,7 @@ audit_finding:
         audit: 'Internal audit that raised this finding. Leave empty when the nonconformity was found another way (ISO 27001 10.2).'
         # F14 — shown when audit is pre-selected (locked) via audit show-page link
         audit_locked: 'Audit is pre-selected (from audit context). Switch to the full form to choose a different audit.'
-        finding_number: 'Unique identifier (optional — e.g. F-2026-001)'
+        finding_number: 'Unique number, e.g. F-2026-001'
         description: 'Detailed description of the deviation or observation'
         type: 'Major NC = serious; Minor NC = minor; Observation = note; Opportunity = improvement chance'
         severity: 'Severity = impact magnitude (Critical/High/Medium/Low). Type = finding class per ISO 19011 (Major NC vs. Minor NC). Typical combinations: Major NC + Critical/High, Minor NC + Medium/Low, Observation/Opportunity = Medium/Low.'
