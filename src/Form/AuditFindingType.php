@@ -83,7 +83,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
         $builder
             ->add('findingNumber', TextType::class, [
                 'label' => 'audit_finding.field.finding_number',
-                'required' => false,
+                'required' => true,
                 'attr' => ['maxlength' => 50, 'placeholder' => 'audit_finding.placeholder.finding_number'],
                 'help' => 'audit_finding.help.finding_number',
             ])

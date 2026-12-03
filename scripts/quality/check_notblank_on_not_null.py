@@ -11,7 +11,8 @@ constraint, an empty form submission bypasses validation and crashes at
 
 — a user-facing HTTP 500 instead of a clean 422 form error.
 
-Scope: `src/Entity/**/*.php`. Only `?string|?int` properties (lifecycle /
+Scope: `src/Entity/**/*.php` of entities a person can fill (FormType `data_class`, ApiResource or bulk-import
+schema; entities written only by code have no empty submission). Generated ids are skipped. Only `?string|?int` properties (lifecycle /
 collection / FK fields are out of scope). Boolean and DateTime properties
 with sensible defaults are also excluded.
 
@@ -41,14 +42,44 @@ RE_PROPERTY_BLOCK = re.compile(
 RE_NULLABLE = re.compile(r"nullable\s*:\s*true")
 RE_HAS_NOTBLANK = re.compile(r"#\[Assert\\(?:NotBlank|NotNull|Choice)\b")
 RE_NAME_OVERRIDE = re.compile(r"name\s*:\s*['\"](?P<col>[^'\"]+)['\"]")
+RE_ID_ATTR = re.compile(r"#\[ORM\\Id\b")
 OPT_OUT_FILE = "@notblank-allowed"
 OPT_OUT_LINE = "@notblank-allowed"
+
+
+_WRITABLE: set[str] | None = None
+
+
+def user_writable_classes() -> set[str]:
+    """Entities a person can fill: a FormType data_class, an ApiResource or a bulk-import schema.
+
+    An entity written only by code (audit log, push subscription, session, catalogue row) has no
+    empty submission that could reach flush(), so the NOT NULL column needs no constraint there.
+    """
+    global _WRITABLE
+    if _WRITABLE is not None:
+        return _WRITABLE
+    names: set[str] = set()
+    re_form = re.compile(r"data_class['\"]?\s*(?:=>|:)\s*\\?(?:[\w\\]*\\)?(\w+)::class")
+    for php in (ROOT / "src" / "Form").rglob("*.php"):
+        names.update(re_form.findall(php.read_text(encoding="utf-8")))
+    re_import = re.compile(r"entityClass:\s*(\w+)::class")
+    for php in (ROOT / "src" / "Service" / "Import" / "Schema").rglob("*.php"):
+        names.update(re_import.findall(php.read_text(encoding="utf-8")))
+    for php in ENTITY_DIR.rglob("*.php"):
+        if "#[ApiResource" in php.read_text(encoding="utf-8"):
+            names.add(php.stem)
+    _WRITABLE = names
+    return names
 
 
 def find_violations(path: Path) -> list[tuple[int, str, str]]:
     text = path.read_text(encoding="utf-8")
     head = "\n".join(text.splitlines()[:30])
     if OPT_OUT_FILE in head:
+        return []
+
+    if path.stem not in user_writable_classes():
         return []
 
     violations: list[tuple[int, str, str]] = []
@@ -59,6 +90,8 @@ def find_violations(path: Path) -> list[tuple[int, str, str]]:
         if RE_NULLABLE.search(attrs):
             continue  # column allows NULL — fine
         block = m.group("column") + inter
+        if RE_ID_ATTR.search(text[max(0, m.start() - 120): m.start()]) or RE_ID_ATTR.search(inter):
+            continue  # generated primary key
         if RE_HAS_NOTBLANK.search(block):
             continue  # Already has NotBlank / NotNull / Choice
         # Check inline comment opt-out on line above the property

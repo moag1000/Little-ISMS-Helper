@@ -25,15 +25,6 @@ metadata:
     VDA-ISA workbook is ENX Association-licensed. Original content
     not redistributed. Use BYO-Import wizard for your licensed copy.
 
-# Maturity levels per ISO/IEC 33020 (generic -- not ENX-specific content)
-maturityLevels:
-  0: { code: incomplete,   name: Incomplete   }
-  1: { code: performed,    name: Performed    }
-  2: { code: managed,      name: Managed      }
-  3: { code: established,  name: Established  }
-  4: { code: predictable,  name: Predictable  }
-  5: { code: optimising,   name: Optimising   }
-
 # Category structure (publicly documented TISAX scope areas)
 categories:
   - code: information_security

@@ -24,7 +24,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * Reset on clone:
  *   - status → 'open' (initial lifecycle marking)
  *   - audit ref kept (caller may reassign via edit form)
- *   - findingNumber cleared (auto-generated on next save)
+ *   - findingNumber cleared (the person enters the new number)
  *   - dueDate cleared
  *   - closedAt cleared
  *   - evidence cleared (per-finding artifact)

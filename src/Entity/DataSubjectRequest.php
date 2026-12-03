@@ -582,7 +582,7 @@ class DataSubjectRequest
         return $this->deadlineAt;
     }
 
-    public function setDeadlineAt(DateTimeImmutable $deadlineAt): static
+    public function setDeadlineAt(?DateTimeImmutable $deadlineAt): static
     {
         $this->deadlineAt = $deadlineAt;
         return $this;
@@ -822,7 +822,7 @@ class DataSubjectRequest
         return $this->createdAt;
     }
 
-    public function setCreatedAt(DateTimeImmutable $createdAt): static
+    public function setCreatedAt(?DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
         return $this;

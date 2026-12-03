@@ -191,8 +191,8 @@ Pflichtprogramm je PR (CLAUDE.md): 0 Doku/Texte, 1 Oberfläche ohne Schreibpfad,
 Rechte, Mandant, Migration. Ein reiner Doku-PR (`docs/**`, `*.md`) läuft in CI nur mit Stufe 0 und ohne PHPUnit/vitest.
 Ein neues Gate ist ein Eintrag in `gates.yaml`, kein Schritt in `ci.yml`; `scripts/quality/tests/test_gate_manifest.py`
 (GateManifestTest) schlägt fehl bei einem Skript ohne Eintrag, einer Baseline ohne Besitzer, einer Baseline, die wächst
-(`baseline_max`), und bei einem Gate-Skript direkt in `ci.yml`. Baselines ohne Pflege tragen `deadline:` (Ende Welle 13:
-bereinigen oder Gate streichen).
+(`baseline_max`), und bei einem Gate-Skript direkt in `ci.yml`. Baselines ohne Pflege tragen `deadline:` (bereinigen oder Gate streichen);
+zurzeit hat keine eine, die Gates 36, 40, 46, 47 und 60 stehen auf Baseline 0.
 Die sicherheitsrelevanten Kernregeln (11, 65, 72, 91, 92-PHP, 93-Code, 94, 97, 104–107) sind PHPStan-Regeln und laufen im
 Schritt „Run PHPStan“ (siehe „PHPStan-Gate-Regeln“ unten); die PHPUnit-Vertragstests und Router-Sweeps im Schritt PHPUnit.
 **Gestrichen in G1b** (Fehlerklasse strukturell erledigt, je ein Satz): 12 Flash-Domain (`|fa_flash` löst die Domain beim
@@ -203,7 +203,7 @@ Flush für jeden Pfad, Baseline 398), 64 JSON-Actions fangen `\Throwable`
 (`EventSubscriber\JsonErrorSubscriber` antwortet einem JSON-Aufrufer auch bei `\Error` mit JSON). **Zusammengelegt**:
 5, 16, 35 laufen mit 62 als ein Eintrag `aurora_legacy` (Altmarkup durch Komponente ersetzen; die Skripte bleiben, die Nummern
 5/16/35 entfallen). Gate 19 bleibt (Symfony 7.4 kennt `Routing\Annotation\Route` noch als veralteten Alias, 8.0 nicht mehr).
-Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 bleibt mit Frist: die 88 ungelesenen Schlüssel sind teils beschreibende Doku-Felder, ein blindes Löschen wäre Datenverlust. Ohne Nummer laufen zusätzlich `check_twig_macro_scope.py`,
+Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 steht auf Baseline 0: beschreibende Blöcke (Herkunft, Lebenszyklus, Zähler) und vier Referenzschlüssel sind im Skript mit Grund benannt, tote Nutzlast (`typical_assets`, `target_alva_journey`, `maturityLevels`) ist gelöscht. Ohne Nummer laufen zusätzlich `check_twig_macro_scope.py`,
 `check-dql-mismatches.php` und `check_twig_entity_properties.py`. Nicht in CI (Handwerkzeuge):
 `check_translations.py`, `verify_translations_v2.py`, `check_missing_translations.sh`, `check_aurora_icons_only.py`,
 `check_aurora_v4.sh`, `audit_eu_mappings.py` (im Test als `HELPERS` mit Grund geführt).
@@ -261,7 +261,7 @@ Nicht vergeben: 12, 13, 26, 27, 38, 39, 49, 51, 64, 66, 88. Gate 60 bleibt mit F
 | 57 | `check_no_direct_job_messenger.py` | controllers must not dispatch ExecuteJobMessage directly |
 | 58 | `check_compliance_catalog.py` | compliance-catalog wiring consistency |
 | 59 | `check_form_sections.py` | FormType SectionPolicy |
-| 60 | `check_fixture_unread_keys.py` | fixture keys no loader reads (Baseline mit Frist: ungelesene Schlüssel löschen, dann Gate streichen) |
+| 60 | `check_fixture_unread_keys.py` | fixture keys no loader or test reads (Baseline 0) |
 | 61 | `check_design_tokens_sync.py` | CSS tokens in sync with design-system artifact |
 | 62 | `check_aurora_legacy_markup.py` | Aurora legacy-markup ratchet |
 | 63 | `check_yaml_duplicates.py` | no duplicate keys in translation YAML |

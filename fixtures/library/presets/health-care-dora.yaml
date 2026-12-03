@@ -53,10 +53,8 @@ frameworks:
 risk_categories:
   - name: 'Patientendaten-Verletzung'
     description: 'Unbefugter Zugriff auf KIS, Bildgebung, Labordaten'
-    typical_assets: ['kis', 'pacs', 'lab-system']
   - name: 'MedTech-Geräte-Sicherheit'
     description: 'Vernetzte Medizinprodukte, Insulin-Pumpen, Beatmungsgeräte'
-    typical_assets: ['medical-device', 'iot-sensor']
   - name: 'Cyber-Angriff klinischer Betrieb'
     description: 'Ransomware mit Notfall-OP-Stop, Diagnostik-Ausfall'
   - name: 'Lieferketten-Risiko (DORA)'
@@ -99,5 +97,3 @@ initial_documents:
     type: bc_plan
   - title: 'MedTech-Vulnerability-Management'
     type: procedure
-
-target_alva_journey: getting_started
