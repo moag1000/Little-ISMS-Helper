@@ -28,7 +28,7 @@ php bin/console instance:seed "$@"
 ls -la config/setup_complete.lock var/setup_complete.lock 2>&1 | sed 's/^/lock: /' || true
 php tests/Instance/bin/diagnose.php 2>&1 | sed 's/^/diagnose: /' || true
 
-PHP_CLI_SERVER_WORKERS="${WORKERS:-4}" nohup php -S "127.0.0.1:${PORT:-8000}" -t public docker/instance/router.php > var/instance/server.log 2>&1 &
+PHP_CLI_SERVER_WORKERS="${WORKERS:-4}" nohup php -d variables_order=EGPCS -S "127.0.0.1:${PORT:-8000}" -t public docker/instance/router.php > var/instance/server.log 2>&1 &
 echo $! > var/instance/server.pid
 # The first request compiles nothing (cache was warmed by the seed) but may be slow; the login page needs no session.
 for _ in $(seq 1 90); do curl -fs -o /dev/null "http://127.0.0.1:${PORT:-8000}/de/login" && { echo "instance up on port ${PORT:-8000}"; curl -si "http://127.0.0.1:${PORT:-8000}/de/login" | head -5 | sed 's/^/login: /'; tail -5 var/log/instance.log 2>/dev/null | cut -c1-300 | sed 's/^/log: /'; exit 0; }; sleep 1; done
