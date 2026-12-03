@@ -29,6 +29,8 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
     private const BRIDGE_WORKFLOW = 'document_lifecycle';
     private const BRIDGE_TRANSITION = 'approve';
 
+    private ?\App\Entity\Tenant $tenant = null;
+
     #[Test]
     public function skipsNonWorkflowInstanceEntities(): void
     {
@@ -67,7 +69,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
     public function firesTransitionWhenApprovedAndEntityClassMapped(): void
     {
         $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 7);
-        $parentEntity = new \stdClass();
+        $parentEntity = $this->parentOf($this->tenant());
 
         $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
         $lifecycleService->expects(self::once())
@@ -102,11 +104,26 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
         $bridge->postUpdate(new PostUpdateEventArgs($instance, $em));
     }
 
+    /** S38: a chain never moves another organisation's record, whatever id it carries. */
+    #[Test]
+    public function skipsParentOfAnotherOrganisation(): void
+    {
+        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 5);
+
+        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycleService->expects(self::never())->method('transition');
+
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('find')->willReturn($this->parentOf(new \App\Entity\Tenant()));
+
+        $this->makeBridge($lifecycleService)->postUpdate(new PostUpdateEventArgs($instance, $em));
+    }
+
     #[Test]
     public function swallowsExceptionFromLifecycleService(): void
     {
         $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 1);
-        $parentEntity = new \stdClass();
+        $parentEntity = $this->parentOf($this->tenant());
 
         $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
         $lifecycleService->method('transition')->willThrowException(new \RuntimeException('Lifecycle error'));
@@ -138,7 +155,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
             },
         );
         $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('find')->willReturn(new \stdClass());
+        $em->method('find')->willReturn($this->parentOf($this->tenant()));
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
         $logger->expects(self::once())->method('notice')->with(
             self::stringContains('Bridged'),
@@ -161,7 +178,21 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
         $instance->setStatus($status);
         $instance->setEntityType($entityType);
         $instance->setEntityId($entityId);
+        $instance->setTenant($this->tenant());
         return $instance;
+    }
+
+    private function tenant(): \App\Entity\Tenant
+    {
+        return $this->tenant ??= new \App\Entity\Tenant();
+    }
+
+    private function parentOf(\App\Entity\Tenant $tenant): \App\Entity\Document
+    {
+        $parent = $this->createStub(\App\Entity\Document::class);
+        $parent->method('getTenant')->willReturn($tenant);
+
+        return $parent;
     }
 
     private function makeBridge(LifecycleTransitionInterface $lifecycleService): WorkflowAutoProgressionBridge

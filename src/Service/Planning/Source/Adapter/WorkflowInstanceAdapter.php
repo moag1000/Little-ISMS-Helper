@@ -15,7 +15,7 @@ use App\Service\Deadline\DeadlineProfile;
 use App\Service\Deadline\RecordLink;
 use App\Service\Planning\Source\SourceAdapter;
 use App\Service\Responsibility\Responsibility;
-use App\Service\WorkflowService;
+use App\Service\Workflow\WorkflowSubjectResolver;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -35,6 +35,7 @@ final class WorkflowInstanceAdapter implements SourceAdapter
         private readonly WorkflowInstanceRepository $repository,
         private readonly ?UserRepository $userRepository = null,
         private readonly ?EntityManagerInterface $entityManager = null,
+        private readonly ?WorkflowSubjectResolver $subjects = null,
     ) {}
 
     public function slug(): string
@@ -157,15 +158,12 @@ final class WorkflowInstanceAdapter implements SourceAdapter
         return new DeadlineProfile(bucket: 'workflows_pending', leadDays: null, decision: true);
     }
 
+    /** S38: the record only while it belongs to the chain's organisation. */
     private function subjectOf(WorkflowInstance $instance): ?object
     {
-        $class = WorkflowService::subjectClass($instance->getEntityType());
-        $id = $instance->getEntityId();
-        if ($this->entityManager === null || $class === null || $id === null
-            || !$this->entityManager->getMetadataFactory()->hasMetadataFor($class)) {
-            return null;
-        }
+        $subjects = $this->subjects
+            ?? ($this->entityManager !== null ? new WorkflowSubjectResolver($this->entityManager) : null);
 
-        return $this->entityManager->find($class, $id);
+        return $subjects?->ofInstance($instance);
     }
 }
