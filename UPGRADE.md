@@ -178,6 +178,16 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
+  (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es
+  stumm im Entwurf, die Brücke erwartete einen Klassennamen statt des gespeicherten Typs `Document`). Handelnde
+  Person ist, wer den letzten Schritt freigegeben hat; für Richtlinien gilt weiter CISO oder Leitung
+  (fehlt das Recht, bleibt das Dokument für eine berechtigte Person stehen). Bei einem bereits freigegebenen
+  Dokument ändert sich nichts. Betreiber müssen nichts tun.
+- **Standardwerte für Lieferanten-Kritikalität und Vorfall-SLA entstehen nicht mehr beim Ansehen:** Neue
+  Organisationen bekommen sie beim Anlegen, bestehende einmalig durch den automatischen Update-Schritt „defaults“
+  nach jedem Deploy (sichtbar unter /quick-fix „Automatisches Update“); fehlen Stufen oder SLA-Zeilen ganz, legt der
+  Schritt die Standardwerte wieder an. Eigene Werte bleiben unberührt.
 - **VVT-Exporte nach Art. 30 DSGVO vollständig (W13):** Haupt-PDF und BfDI-Export (XLSX, CSV, PDF) drucken den
   Verantwortlichen mit Anschrift, Kontakt, gesetzlichem Vertreter, DSB und EU-Vertreter, die gemeinsam Verantwortlichen
   (Art. 26), Drittländer samt Garantien, Löschfrist mit Rechtsgrundlage und Frist je Datenkategorie sowie die Maßnahmen

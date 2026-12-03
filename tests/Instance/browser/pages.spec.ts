@@ -110,6 +110,9 @@ async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
         }
     }, theme);
     await page.emulateMedia({ colorScheme: theme });
+    // Components fade colour changes (`transition: color`): axe would measure the colours halfway between the
+    // two themes (light text on a dark surface) and report contrast no one sees. Settle first, then measure.
+    await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
     await page.waitForTimeout(150);
 }
 

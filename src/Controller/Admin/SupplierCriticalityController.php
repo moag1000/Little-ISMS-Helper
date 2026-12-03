@@ -40,16 +40,10 @@ class SupplierCriticalityController extends AbstractController
     ) {
     }
 
-    #[Route('', name: 'app_admin_supplier_criticality_index', methods: ['GET'])] // @get-write-ok: idempotent seed of defaults
+    #[Route('', name: 'app_admin_supplier_criticality_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
         $tenant = $this->requireTenant($request);
-
-        // Lazy-Seeding für Tenants ohne Defaults (z.B. nach Migration-Backfill
-        // übersehen oder in Tests). Idempotent — persist() ohne flush im Repo,
-        // Controller flusht selbst.
-        $this->repository->ensureDefaultsFor($tenant);
-        $this->entityManager->flush();
 
         $levels = $this->repository->findAllByTenant($tenant);
 

@@ -47,7 +47,7 @@ final class WorkflowSubjectResolver
      *
      * @return class-string|null the record class behind the type
      */
-    public function recordClass(string $type): ?string
+    public static function recordClass(string $type): ?string
     {
         if ($type === '' || str_contains($type, '\\')) {
             return null;
@@ -114,7 +114,7 @@ final class WorkflowSubjectResolver
      */
     public function record(string $type, int $id): ?object
     {
-        $class = $this->recordClass($type);
+        $class = self::recordClass($type);
         if ($class === null || $id <= 0) {
             return null;
         }
@@ -127,7 +127,7 @@ final class WorkflowSubjectResolver
     {
         // Walk up from a Doctrine proxy (or test double) to the mapped record class.
         for ($class = $record::class; $class !== false; $class = get_parent_class($class)) {
-            if ($this->recordClass(WorkflowService::subjectType($class)) === $class) {
+            if (self::recordClass(WorkflowService::subjectType($class)) === $class) {
                 $tenant = $record->getTenant();
 
                 return $tenant instanceof Tenant ? $tenant : null;

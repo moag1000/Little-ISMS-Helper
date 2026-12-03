@@ -125,7 +125,8 @@ final class CsrfRouteSweepTest extends WebTestCase
         $this->em()->flush();
         $spy->detach();
 
-        self::assertSame(['insert Tenant'], array_values(array_filter($spy->writes('POST'), static fn (string $w): bool => !str_starts_with($w, 'sql '))));
+        // A new organisation also gets its default rows (TenantDefaultsListener).
+        self::assertSame(['insert Tenant', 'insert SupplierCriticalityLevel', 'insert IncidentSlaConfig'], array_values(array_filter($spy->writes('POST'), static fn (string $w): bool => !str_starts_with($w, 'sql '))));
         foreach ([
             'INSERT IGNORE INTO foo (a) VALUES (1)' => 'foo',
             'REPLACE INTO foo (a) VALUES (1)' => 'foo',

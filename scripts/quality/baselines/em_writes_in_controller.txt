@@ -21,8 +21,7 @@ src/Controller/Admin/DataRepairController.php:657
 src/Controller/Admin/DataRepairController.php:706
 src/Controller/Admin/DataRepairController.php:1015
 src/Controller/Admin/DataRepairController.php:1020
-src/Controller/Admin/IncidentSlaConfigController.php:58
-src/Controller/Admin/IncidentSlaConfigController.php:107
+src/Controller/Admin/IncidentSlaConfigController.php:102
 src/Controller/Admin/KpiThresholdConfigController.php:109
 src/Controller/Admin/KpiThresholdConfigController.php:110
 src/Controller/Admin/KpiThresholdConfigController.php:146
@@ -63,12 +62,11 @@ src/Controller/Admin/SsoProviderController.php:450
 src/Controller/Admin/SsoProviderController.php:486
 src/Controller/Admin/SsoWizardController.php:172
 src/Controller/Admin/SsoWizardController.php:173
-src/Controller/Admin/SupplierCriticalityController.php:52
-src/Controller/Admin/SupplierCriticalityController.php:72
-src/Controller/Admin/SupplierCriticalityController.php:73
-src/Controller/Admin/SupplierCriticalityController.php:117
-src/Controller/Admin/SupplierCriticalityController.php:171
-src/Controller/Admin/SupplierCriticalityController.php:172
+src/Controller/Admin/SupplierCriticalityController.php:66
+src/Controller/Admin/SupplierCriticalityController.php:67
+src/Controller/Admin/SupplierCriticalityController.php:111
+src/Controller/Admin/SupplierCriticalityController.php:165
+src/Controller/Admin/SupplierCriticalityController.php:166
 src/Controller/Admin/SystemSettings/DataRetentionController.php:112
 src/Controller/Admin/TagController.php:93
 src/Controller/Admin/TagController.php:94
