@@ -55,7 +55,7 @@ wie `users.roles`, Upsert/`INSERT IGNORE`/Fremdschlüssel-Schalter je Plattform,
 `DATE_SUB`/`TIMESTAMPDIFF`/`SUBSTRING`; neue Abfragen nicht mit MySQL-Funktionen oder `SELECT DISTINCT` über Entities mit
 JSON-Spalten schreiben). Was in der Cloud-Sandbox trotzdem rot bleibt, liegt an der Umgebung, nicht an SQL: ohne PHP-GD
 (`imagecreate`, TOTP-QR), als root (Schreibrechte-Tests von `EnvironmentWriterTest`), ohne Netz
-(`NoInternalIpValidatorTest`, `LocationGeocoderTest`) — Stand B4: 8 Tests. Alles andere rot = echter Fehler, auf `main`
+(`NoInternalIpValidatorTest`, `LocationGeocoderTest`) — Stand B4: 7 Tests von 14 721. Alles andere rot = echter Fehler, auf `main`
 gegenprüfen (`git stash`); CI bleibt die Referenz. Es gibt kein
 Transaktions-Rollback zwischen Tests (DAMA ist aus): Tests räumen selbst auf.
 

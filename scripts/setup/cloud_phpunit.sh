@@ -69,4 +69,5 @@ foreach (require "importmap.php" as $name => $entry) {
 php bin/console cache:clear --env=test >/dev/null
 php bin/console doctrine:database:create --if-not-exists --env=test >/dev/null
 php bin/console doctrine:schema:update --force --complete --env=test >/dev/null
+php bin/console doctrine:migrations:sync-metadata-storage --env=test >/dev/null  # restore reads doctrine_migration_versions; a missing table aborts the PostgreSQL transaction
 echo "Ready: export PATH=$BASE/wrap:\$PATH && php bin/phpunit tests/…"
