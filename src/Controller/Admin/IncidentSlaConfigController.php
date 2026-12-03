@@ -47,15 +47,10 @@ class IncidentSlaConfigController extends AbstractController
     ) {
     }
 
-    #[Route('', name: 'app_admin_incident_sla_config', methods: ['GET'])] // @get-write-ok: idempotent seed of default SLA rows
+    #[Route('', name: 'app_admin_incident_sla_config', methods: ['GET'])]
     public function index(Request $request): Response
     {
         $tenant = $this->requireTenant($request);
-
-        // Defaults ggf. anlegen (Idempotent) — falls Migration für neuen Tenant noch nicht lief.
-        // Repository persists ohne flush → wir flushen hier selbst.
-        $this->repository->ensureDefaultsFor($tenant);
-        $this->entityManager->flush();
 
         $configs = $this->repository->findByTenant($tenant);
         // Nach Severity-Reihenfolge sortieren: breach, critical, high, medium, low

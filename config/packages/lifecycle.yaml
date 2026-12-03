@@ -90,17 +90,18 @@ parameters:
                 required_fields: [legalBasis, purposes, personalDataCategories]
 
     # ── WorkflowAutoProgressionBridge mappings ────────────────────────────────
-    # Maps fully-qualified entity class names to the lifecycle workflow +
-    # transition that should fire when a WorkflowInstance for that entity
-    # reaches status 'approved'. Extend as new entity lifecycles are wired.
+    # Keys are the entity type an approval chain stores (`Document`, never a class name — an
+    # unknown key throws; WorkflowSubjectResolver::recordClass() is the one spelling). When the
+    # chain reaches 'approved', `transitions` apply in order to the record, acting as the approver
+    # of the chain's last step (a step the record is not at is skipped).
     lifecycle.approval_bridges:
-        App\Entity\Document:
+        Document:
             workflow: document_lifecycle
-            transition: approve
+            transitions: [submit_for_review, approve]
         # Future entries — uncomment as lifecycle state machines are added:
-        # App\Entity\Risk:
+        # Risk:
         #     workflow: risk_lifecycle
-        #     transition: approve
-        # App\Entity\DataBreach:
+        #     transitions: [approve]
+        # DataBreach:
         #     workflow: data_breach_lifecycle
-        #     transition: close
+        #     transitions: [close]

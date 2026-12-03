@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Mcp;
 
 use App\Entity\AuditLog;
+use App\Entity\IncidentSlaConfig;
+use App\Entity\SupplierCriticalityLevel;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Mcp\McpSettings;
@@ -118,7 +120,12 @@ final class McpReadOnlyToolsWriteNothingTest extends WebTestCase
         $em = $this->em();
         $em->persist((new Tenant())->setName('MCP RO probe')->setCode('mro_probe_' . bin2hex(random_bytes(3))));
         $em->flush();
-        self::assertSame(['insert ' . Tenant::class], $this->written);
+        // A new organisation also gets its default rows (TenantDefaultsListener).
+        self::assertSame('insert ' . Tenant::class, $this->written[0] ?? null);
+        self::assertSame(
+            ['insert ' . SupplierCriticalityLevel::class, 'insert ' . IncidentSlaConfig::class],
+            array_values(array_unique(array_slice($this->written, 1))),
+        );
     }
 
     /**

@@ -50,7 +50,7 @@ sonst bleiben Abfragen je Anforderung unsichtbar. Dieselbe Frage mehrfach pro Se
 |---|---|---|
 | `rest` | alle API-Operationen × 16 Rollen, Session **und** Token, anonym, Schwesterorganisation | 5xx; anonym 2xx; Token schreibt (muss 405); lesende Rolle (Auditor, Gruppenrollen, Leitung) schreibt; Rolle verliert ein Lese-Recht einer vererbten Rolle; Datensatz einer anderen Organisation les-/änderbar |
 | `mcp` | alle Konten: tools/list, jede Ressource, Suche, my_day …, `save_record`-Versuch | 5xx, JSON-RPC-Innenfehler, „The tool failed“ (Ausnahme im Tool), Datensatz der Schwesterorganisation sichtbar, lesende Rolle/Lese-Token schreibt |
-| `browser` | zehn Kernseiten, hell und dunkel, axe WCAG 2.2 AA (inkl. berechnetem Kontrast), Abfragen je Seite | 5xx oder Weiterleitung zum Login, axe-Verstoß, Abfragen über Budget |
+| `browser` | zehn Kernseiten, hell und dunkel, axe WCAG 2.2 AA (inkl. berechnetem Kontrast, gemessen bei abgeschlossenen Übergängen: die Sonde schaltet Transitions vor dem Messen ab, sonst meldet axe Farben „zwischen“ den Themes), Abfragen je Seite | 5xx oder Weiterleitung zum Login, axe-Verstoß, Abfragen über Budget |
 | `ux` | `ux_report.py`: ungenutzte CSS-Klassen, Übersetzungsschlüssel, Routen ohne Link | nie (nur Zahl und Änderung, De-Slop D5) |
 
 Die REST-Matrix (Operation × Rolle → Status) liegt im Ergebnis; `report.php` zeigt, welche Zellen sich gegenüber dem

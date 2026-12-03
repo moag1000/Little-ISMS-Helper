@@ -198,6 +198,17 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
+- **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
+  (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es
+  stumm im Entwurf, die Brücke erwartete einen Klassennamen statt des gespeicherten Typs `Document`). Handelnde
+  Person ist, wer den letzten Schritt freigegeben hat; für Richtlinien gilt weiter CISO oder Leitung
+  (fehlt das Recht, bleibt das Dokument für eine berechtigte Person stehen). Bei einem bereits freigegebenen
+  Dokument ändert sich nichts. Betreiber müssen nichts tun.
+- **Standardwerte für Lieferanten-Kritikalität und Vorfall-SLA entstehen nicht mehr beim Ansehen:** Neue
+  Organisationen bekommen sie beim Anlegen, bestehende einmalig durch den automatischen Update-Schritt „defaults“
+  nach jedem Deploy (sichtbar unter /quick-fix „Automatisches Update“); fehlen Stufen oder SLA-Zeilen ganz, legt der
+  Schritt die Standardwerte wieder an. Eigene Werte bleiben unberührt.
 - **Links des Lieferantenfragebogens und des Trust Centers (S37b):** Die Datenbank speichert nur noch einen Prüfwert
   (SHA-256) des Link-Tokens, nicht mehr das Token selbst; eine Kopie der Tabelle oder der Sicherung öffnet keinen Link
   mehr. `Version20261203123000_PublicTokensHashed` stellt die Bestandsdaten um (läuft mit den übrigen Migrationen):

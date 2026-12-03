@@ -12,6 +12,7 @@ use App\Entity\ChangeRequest;
 use App\Entity\ComplianceRequirement;
 use App\Entity\DataBreach;
 use App\Entity\Incident;
+use App\Entity\IncidentSlaConfig;
 use App\Entity\InternalAudit;
 use App\Entity\ISMSObjective;
 use App\Entity\IsmsRegisterEntry;
@@ -19,6 +20,7 @@ use App\Entity\ManagementDecision;
 use App\Entity\MfaToken;
 use App\Entity\ProcessingActivity;
 use App\Entity\Supplier;
+use App\Entity\SupplierCriticalityLevel;
 use App\Entity\Tenant;
 use App\Entity\ThreatIntelligence;
 use App\Entity\Training;
@@ -117,6 +119,9 @@ final class RecordChangeCollector implements ResetInterface
         }
         $uow = $args->getObjectManager()->getUnitOfWork();
         foreach ([...$uow->getScheduledEntityInsertions(), ...$uow->getScheduledEntityUpdates(), ...$uow->getScheduledEntityDeletions()] as $entity) {
+            if ($entity instanceof SupplierCriticalityLevel || $entity instanceof IncidentSlaConfig) {
+                continue; // an organisation's default rows (TenantDefaultsListener): no record of any duty or check
+            }
             $tenant = self::tenantOf($entity);
             if (!$tenant instanceof Tenant || $tenant->getId() === null) {
                 continue;

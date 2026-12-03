@@ -71,6 +71,7 @@ final class PostUpdateRunnerTest extends TestCase
             $settings,
             new NullLogger(),
             $this->dir,
+            $make(\App\Service\Tenant\TenantDefaults::class),
             $failSteps,
             $called,
         ) extends PostUpdateRunner {
@@ -85,10 +86,11 @@ final class PostUpdateRunnerTest extends TestCase
                 SystemSettingsRepository $r,
                 \Psr\Log\LoggerInterface $l,
                 string $dir,
+                \App\Service\Tenant\TenantDefaults $defaults,
                 private readonly array $failSteps,
                 private array &$called,
             ) {
-                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir);
+                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults);
             }
 
             protected function migrations(): array
@@ -104,6 +106,11 @@ final class PostUpdateRunnerTest extends TestCase
             protected function protectUploads(): array
             {
                 return $this->fake('uploads');
+            }
+
+            protected function tenantDefaults(): array
+            {
+                return $this->fake('defaults');
             }
 
             /** @return array{0: string, 1: string} */
@@ -127,7 +134,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }

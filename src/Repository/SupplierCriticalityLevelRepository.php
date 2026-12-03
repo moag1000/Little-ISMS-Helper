@@ -73,23 +73,17 @@ class SupplierCriticalityLevelRepository extends ServiceEntityRepository
     }
 
     /**
-     * Idempotent seed: creates the 4 standard levels if the tenant has none yet.
-     * Called lazily from the admin page; until then SupplierType falls back to
-     * the same four codes.
+     * The standard levels a tenant lacks: the 4 canonical ones when it has none yet, else nothing.
+     * Pure read; {@see \App\Service\Tenant\TenantDefaults} is the one writer (at creation, after an update).
+     *
+     * @return list<SupplierCriticalityLevel>
      */
-    public function ensureDefaultsFor(Tenant $tenant): void
+    public function missingDefaultsFor(Tenant $tenant): array
     {
-        // findBy (kein DQL) — triggert keinen sub-flush im Kontext eines
-        // postPersist-Events. Ein Tenant.id kann null sein wenn die Entity
-        // noch nicht gespeichert wurde; in dem Fall bricht findBy ab.
-        if ($tenant->getId() === null) {
-            return;
-        }
-        if (count($this->findBy(['tenant' => $tenant], ['id' => 'ASC'], 1)) > 0) {
-            return;
+        if ($tenant->getId() === null || count($this->findBy(['tenant' => $tenant], ['id' => 'ASC'], 1)) > 0) {
+            return [];
         }
 
-        $em = $this->getEntityManager();
         $defaults = [
             ['code' => 'critical', 'labelDe' => 'Kritisch', 'labelEn' => 'Critical', 'sortOrder' => 10, 'color' => 'danger', 'isDefault' => false],
             ['code' => 'high', 'labelDe' => 'Hoch', 'labelEn' => 'High', 'sortOrder' => 20, 'color' => 'warning', 'isDefault' => false],
@@ -97,8 +91,9 @@ class SupplierCriticalityLevelRepository extends ServiceEntityRepository
             ['code' => 'low', 'labelDe' => 'Gering', 'labelEn' => 'Low', 'sortOrder' => 40, 'color' => 'secondary', 'isDefault' => false],
         ];
 
+        $rows = [];
         foreach ($defaults as $data) {
-            $level = (new SupplierCriticalityLevel())
+            $rows[] = (new SupplierCriticalityLevel())
                 ->setTenant($tenant)
                 ->setCode($data['code'])
                 ->setLabelDe($data['labelDe'])
@@ -107,8 +102,8 @@ class SupplierCriticalityLevelRepository extends ServiceEntityRepository
                 ->setColor($data['color'])
                 ->setIsDefault($data['isDefault'])
                 ->setIsActive(true);
-            $em->persist($level);
         }
-        // Kein flush() — der Admin-Controller /admin/supplier-criticality flusht.
+
+        return $rows;
     }
 }

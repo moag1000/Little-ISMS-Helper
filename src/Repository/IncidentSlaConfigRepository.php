@@ -33,24 +33,26 @@ class IncidentSlaConfigRepository extends ServiceEntityRepository
     }
 
     /**
-     * Seed-Defaults anlegen — idempotent.
+     * The default severity rows a tenant lacks. Pure read;
+     * {@see \App\Service\Tenant\TenantDefaults} is the one writer. Without a row the
+     * IncidentSlaConfigResolver reads the DEFAULTS.
+     *
+     * @return list<IncidentSlaConfig>
      */
-    public function ensureDefaultsFor(Tenant $tenant): void
+    public function missingDefaultsFor(Tenant $tenant): array
     {
         if ($tenant->getId() === null) {
-            return;
+            return [];
         }
         $existing = array_map(fn (IncidentSlaConfig $c) => $c->getSeverity(), $this->findByTenant($tenant));
-        $em = $this->getEntityManager();
+        $rows = [];
         foreach (IncidentSlaConfig::DEFAULTS as $severity => $hours) {
             if (in_array($severity, $existing, true)) {
                 continue;
             }
-            $row = new IncidentSlaConfig();
-            $row->setTenant($tenant)->setSeverity($severity)->setResponseHours($hours);
-            $em->persist($row);
+            $rows[] = (new IncidentSlaConfig())->setTenant($tenant)->setSeverity($severity)->setResponseHours($hours);
         }
-        // Kein flush() — der Admin-Controller flusht. Ohne Zeilen liest
-        // IncidentSlaConfigResolver die DEFAULTS.
+
+        return $rows;
     }
 }

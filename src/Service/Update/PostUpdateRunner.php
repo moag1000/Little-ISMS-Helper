@@ -9,6 +9,7 @@ use App\Service\AuditLogger;
 use App\Service\Backup\BackupVersionInfo;
 use App\Service\SchemaMaintenanceService;
 use App\Service\SchemaSnapshotService;
+use App\Service\Tenant\TenantDefaults;
 use App\Service\TenantContext;
 use App\Service\Upload\ProtectedUploads;
 use App\Workflow\Mirror\RegulatoryWorkflowMirror;
@@ -24,7 +25,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  1. pending Doctrine migrations (with snapshot) + non-destructive schema reconcile —
  *     destructive drift stays a manual Quick-Fix decision,
  *  2. regulatory workflow definitions aligned with their YAML (what "Workflow-Definitionen abgleichen" does),
- *  3. uploads that still lie in public/uploads moved to var/uploads.
+ *  3. uploads that still lie in public/uploads moved to var/uploads,
+ *  4. default rows (supplier criticality, incident SLA) for organisations that lack them
+ *     (new organisations get them at creation; no page seeds them on a GET any more).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -51,6 +54,7 @@ class PostUpdateRunner
         private readonly LoggerInterface $logger,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
+        private readonly TenantDefaults $defaults,
     ) {
     }
 
@@ -170,6 +174,7 @@ class PostUpdateRunner
             if ($state['steps'][0]['status'] !== 'failed') {
                 $this->step($state, 'workflows', $this->workflowDefinitions(...));
                 $this->step($state, 'uploads', $this->protectUploads(...));
+                $this->step($state, 'defaults', $this->tenantDefaults(...));
             }
         });
 
@@ -261,6 +266,14 @@ class PostUpdateRunner
         }
 
         return ['ok', sprintf('%d moved, %d already present', $result['moved'], $result['kept'])];
+    }
+
+    /** @return array{0: string, 1: string} */
+    protected function tenantDefaults(): array
+    {
+        $created = $this->defaults->seedAll();
+
+        return $created === 0 ? ['skipped', 'all organisations have their default rows'] : ['ok', sprintf('%d default row(s) created', $created)];
     }
 
     private function setupComplete(): bool

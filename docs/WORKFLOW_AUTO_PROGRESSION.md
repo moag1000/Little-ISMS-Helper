@@ -46,8 +46,10 @@ lifecycle.auto_transition_rules:
   `FourEyesValidator` (`automatic_actor`) and stays for a person.
 
 `WorkflowAutoProgressionBridge` closes the loop the other way: when an approval chain for a record reaches
-`approved`, it fires the record's lifecycle transition from `lifecycle.approval_bridges` (currently Document →
-`document_lifecycle.approve`).
+`approved`, it applies the record's lifecycle transitions from `lifecycle.approval_bridges` (currently Document →
+`document_lifecycle.submit_for_review`, `approve`; keys are the type a chain stores, `Document`, and an unknown key throws)
+after the approving flush, acting as the approver of the last step so the facade checks that person's roles (S28:
+policies need CISO or top management; without the right the record waits for a person).
 
 ## 2. Regulatory approval chains (`config/workflows/regulatory/*.yaml`)
 

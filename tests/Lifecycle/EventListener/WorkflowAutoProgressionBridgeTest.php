@@ -4,213 +4,290 @@ declare(strict_types=1);
 
 namespace App\Tests\Lifecycle\EventListener;
 
+use App\Entity\Document;
+use App\Entity\Tenant;
+use App\Entity\User;
 use App\Entity\WorkflowInstance;
 use App\Lifecycle\EventListener\WorkflowAutoProgressionBridge;
+use App\Lifecycle\Exception\TransitionAccessDeniedException;
+use App\Lifecycle\InvalidTransitionException;
 use App\Lifecycle\LifecycleTransitionInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
+use Doctrine\ORM\UnitOfWork;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Unit tests for WorkflowAutoProgressionBridge.
- *
- * Covers:
- * - Non-WorkflowInstance entity → no-op
- * - WorkflowInstance with status != 'approved' → no-op
- * - WorkflowInstance approved but entity class not in bridges → no-op
- * - WorkflowInstance approved with mapped entity class → bridge fires transition
- * - Parent entity not found (em->find returns null) → no transition
- * - Exception during transition → swallowed, WorkflowInstance update safe
+ * Unit tests for WorkflowAutoProgressionBridge: an approved chain (chain type = the stored
+ * short type "Document") applies the configured lifecycle transitions in postFlush, acting as
+ * the approver of the chain's last step.
  */
 final class WorkflowAutoProgressionBridgeTest extends TestCase
 {
-    private const ENTITY_CLASS = 'App\Entity\Document';
-    private const BRIDGE_WORKFLOW = 'document_lifecycle';
-    private const BRIDGE_TRANSITION = 'approve';
-
-    private ?\App\Entity\Tenant $tenant = null;
+    private ?Tenant $tenant = null;
 
     #[Test]
     public function skipsNonWorkflowInstanceEntities(): void
     {
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::never())->method('transition');
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $bridge = $this->makeBridge($lifecycleService);
-        $bridge->postUpdate($this->makeEvent(new \stdClass()));
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs(new \stdClass(), $this->em(null, ['status' => []])));
+        $bridge->postFlush($this->flushEvent());
     }
 
     #[Test]
     public function skipsPendingWorkflowInstance(): void
     {
-        $instance = $this->makeInstance('pending', self::ENTITY_CLASS, 42);
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::never())->method('transition');
-
-        $bridge = $this->makeBridge($lifecycleService);
-        $bridge->postUpdate($this->makeEvent($instance));
+        $instance = $this->makeInstance('pending', 'Document', 42);
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em(null, ['status' => []])));
+        $bridge->postFlush($this->flushEvent());
     }
 
     #[Test]
-    public function skipsApprovedInstanceWithUnmappedEntityClass(): void
+    public function skipsApprovedInstanceOfAnUnmappedType(): void
     {
-        $instance = $this->makeInstance('approved', 'App\Entity\UnmappedEntity', 1);
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::never())->method('transition');
-
-        $bridge = $this->makeBridge($lifecycleService);
-        $bridge->postUpdate($this->makeEvent($instance));
+        $instance = $this->makeInstance('approved', 'Risk', 1);
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em(null, ['status' => []])));
+        $bridge->postFlush($this->flushEvent());
     }
 
     #[Test]
-    public function firesTransitionWhenApprovedAndEntityClassMapped(): void
+    public function appliesTheConfiguredTransitionsAsTheLastApproverAfterTheFlush(): void
     {
-        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 7);
-        $parentEntity = $this->parentOf($this->tenant());
+        $approver = $this->approver();
+        $instance = $this->makeInstance('approved', 'Document', 7, $approver);
+        $parent = $this->parentOf($this->tenant());
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::once())
-            ->method('transition')
-            ->with(
-                $parentEntity,
-                self::BRIDGE_WORKFLOW,
-                self::BRIDGE_TRANSITION,
-                null,
-                self::stringContains('WorkflowInstance'),
-            );
+        $calls = [];
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::exactly(2))->method('transition')->willReturnCallback(
+            static function (object $e, string $wf, string $tr, ?User $user, ?string $reason) use (&$calls, $parent): void {
+                self::assertSame($parent, $e);
+                $calls[] = [$wf, $tr, $user, $reason];
+            },
+        );
 
-        $em = $this->createMock(EntityManagerInterface::class);
-        $em->expects(self::once())->method('find')->with(self::ENTITY_CLASS, 7)->willReturn($parentEntity);
-
-        $bridge = $this->makeBridge($lifecycleService);
+        $em = $this->em($parent, ['status' => ['pending', 'approved']], $approver);
+        $bridge = $this->makeBridge($lifecycle);
         $bridge->postUpdate(new PostUpdateEventArgs($instance, $em));
+        self::assertSame([], $calls, 'nothing inside the running flush (pitfall 1b)');
+
+        $bridge->postFlush($this->flushEvent());
+
+        self::assertSame(['document_lifecycle', 'submit_for_review', $approver], [$calls[0][0], $calls[0][1], $calls[0][2]]);
+        self::assertSame('approve', $calls[1][1]);
+        self::assertStringContainsString('WorkflowInstance', (string) $calls[1][3]);
+
+        $bridge->postFlush($this->flushEvent());
+        self::assertCount(2, $calls, 'the queue is drained once');
     }
 
     #[Test]
-    public function skipsWhenParentEntityNotFound(): void
+    public function aLaterSaveOfTheFinishedChainDoesNotReapprove(): void
     {
-        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 99);
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::never())->method('transition');
+        $instance = $this->makeInstance('approved', 'Document', 7, $this->approver());
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['completedAt' => []])));
+        $bridge->postFlush($this->flushEvent());
+    }
 
-        $em = $this->createMock(EntityManagerInterface::class);
-        $em->method('find')->willReturn(null);
+    #[Test]
+    public function aStepTheRecordIsNotAtIsPassedOver(): void
+    {
+        $approver = $this->approver();
+        $instance = $this->makeInstance('approved', 'Document', 7, $approver);
 
-        $bridge = $this->makeBridge($lifecycleService);
-        $bridge->postUpdate(new PostUpdateEventArgs($instance, $em));
+        $calls = [];
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->method('transition')->willReturnCallback(
+            static function (object $e, string $wf, string $tr) use (&$calls): void {
+                $calls[] = $tr;
+                if ($tr === 'submit_for_review') {
+                    throw new InvalidTransitionException('already in review', Document::class, 'in_review', 'in_review');
+                }
+            },
+        );
+
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['status' => []], $approver)));
+        $bridge->postFlush($this->flushEvent());
+
+        self::assertSame(['submit_for_review', 'approve'], $calls);
+    }
+
+    #[Test]
+    public function anApproverWithoutTheRightLeavesTheRecordForAPerson(): void
+    {
+        $approver = $this->approver();
+        $instance = $this->makeInstance('approved', 'Document', 7, $approver);
+
+        $calls = [];
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->method('transition')->willReturnCallback(
+            static function (object $e, string $wf, string $tr) use (&$calls): void {
+                $calls[] = $tr;
+                throw new TransitionAccessDeniedException('document_lifecycle', 'submit_for_review', ['ROLE_CISO']);
+            },
+        );
+        $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
+        $logger->expects(self::once())->method('notice')->with(self::stringContains('left for a person'));
+
+        $bridge = new WorkflowAutoProgressionBridge($lifecycle, $this->bridges(), $logger);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['status' => []], $approver)));
+        $bridge->postFlush($this->flushEvent());
+
+        self::assertSame(['submit_for_review'], $calls, 'stops at the first refused step');
+    }
+
+    #[Test]
+    public function withoutAnApproverInTheHistoryNothingMoves(): void
+    {
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
+
+        $instance = $this->makeInstance('approved', 'Document', 7);
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['status' => []])));
+        $bridge->postFlush($this->flushEvent());
     }
 
     /** S38: a chain never moves another organisation's record, whatever id it carries. */
     #[Test]
     public function skipsParentOfAnotherOrganisation(): void
     {
-        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 5);
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::never())->method('transition');
-
-        $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('find')->willReturn($this->parentOf(new \App\Entity\Tenant()));
-
-        $this->makeBridge($lifecycleService)->postUpdate(new PostUpdateEventArgs($instance, $em));
+        $approver = $this->approver();
+        $instance = $this->makeInstance('approved', 'Document', 5, $approver);
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf(new Tenant()), ['status' => []], $approver)));
+        $bridge->postFlush($this->flushEvent());
     }
 
     #[Test]
-    public function swallowsExceptionFromLifecycleService(): void
+    public function skipsWhenTheRecordIsGone(): void
     {
-        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 1);
-        $parentEntity = $this->parentOf($this->tenant());
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->expects(self::never())->method('transition');
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->method('transition')->willThrowException(new \RuntimeException('Lifecycle error'));
-
-        $em = $this->createMock(EntityManagerInterface::class);
-        $em->method('find')->willReturn($parentEntity);
-
-        $bridge = $this->makeBridge($lifecycleService);
-        $bridge->postUpdate(new PostUpdateEventArgs($instance, $em));
-        self::assertTrue(true); // no exception propagated
+        $instance = $this->makeInstance('approved', 'Document', 99, $this->approver());
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em(null, ['status' => []])));
+        $bridge->postFlush($this->flushEvent());
     }
 
-    /**
-     * The bridge is an automatic actor (review M-1): it declares so, and a
-     * refused parent transition is logged as a notice, never thrown.
-     */
     #[Test]
-    public function parentTransitionIsRequestedAsAutomaticAndRefusalIsLogged(): void
+    public function swallowsOtherExceptionsFromTheFacade(): void
     {
-        $instance = $this->makeInstance('approved', self::ENTITY_CLASS, 3);
+        $approver = $this->approver();
+        $instance = $this->makeInstance('approved', 'Document', 1, $approver);
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
-        $lifecycleService->expects(self::once())->method('transition')->willReturnCallback(
-            static function (object $e, string $wf, string $tr, ...$rest): void {
-                if (($rest['automatic'] ?? ($rest[6] ?? false)) !== true) {
-                    throw new \LogicException('bridge transition was not requested as automatic');
-                }
-                throw \App\Lifecycle\Exception\FourEyesRequiredException::automaticActor($wf, $tr);
-            },
-        );
-        $em = $this->createStub(EntityManagerInterface::class);
-        $em->method('find')->willReturn($this->parentOf($this->tenant()));
-        $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
-        $logger->expects(self::once())->method('notice')->with(
-            self::stringContains('Bridged'),
-            self::callback(static fn (array $ctx): bool => $ctx['reason_code'] === 'automatic_actor'),
-        );
+        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle->method('transition')->willThrowException(new \RuntimeException('Lifecycle error'));
 
-        $bridge = new WorkflowAutoProgressionBridge(
-            lifecycleService: $lifecycleService,
-            bridges: [self::ENTITY_CLASS => ['workflow' => self::BRIDGE_WORKFLOW, 'transition' => self::BRIDGE_TRANSITION]],
-            logger: $logger,
-        );
-        $bridge->postUpdate(new PostUpdateEventArgs($instance, $em));
+        $bridge = $this->makeBridge($lifecycle);
+        $bridge->postUpdate(new PostUpdateEventArgs($instance, $this->em($this->parentOf($this->tenant()), ['status' => []], $approver)));
+        $bridge->postFlush($this->flushEvent());
+        self::assertTrue(true);
+    }
+
+    /** A bridge keyed by a class name or an unknown type could never fire: it fails when built. */
+    #[Test]
+    public function aKeyThatNoChainStoresIsRefused(): void
+    {
+        foreach (['App\\Entity\\Document', 'document', 'Nope'] as $key) {
+            try {
+                new WorkflowAutoProgressionBridge(
+                    $this->createStub(LifecycleTransitionInterface::class),
+                    [$key => ['workflow' => 'document_lifecycle', 'transitions' => ['approve']]],
+                );
+                self::fail(sprintf('key "%s" must be refused', $key));
+            } catch (\InvalidArgumentException) {
+                self::assertTrue(true);
+            }
+        }
     }
 
     // ── helpers ───────────────────────────────────────────────────────────────
 
-    private function makeInstance(string $status, string $entityType, int $entityId): WorkflowInstance
+    /** @return array<string, array{workflow: string, transitions: list<string>}> */
+    private function bridges(): array
+    {
+        return ['Document' => ['workflow' => 'document_lifecycle', 'transitions' => ['submit_for_review', 'approve']]];
+    }
+
+    private function makeBridge(LifecycleTransitionInterface $lifecycle): WorkflowAutoProgressionBridge
+    {
+        return new WorkflowAutoProgressionBridge($lifecycle, $this->bridges());
+    }
+
+    private function makeInstance(string $status, string $entityType, int $entityId, ?User $approver = null): WorkflowInstance
     {
         $instance = new WorkflowInstance();
         $instance->setStatus($status);
         $instance->setEntityType($entityType);
         $instance->setEntityId($entityId);
         $instance->setTenant($this->tenant());
+        if ($approver !== null) {
+            $instance->addApprovalHistoryEntry(['action' => 'approved', 'approver_id' => 15]);
+        }
+
         return $instance;
     }
 
-    private function tenant(): \App\Entity\Tenant
+    private function tenant(): Tenant
     {
-        return $this->tenant ??= new \App\Entity\Tenant();
+        return $this->tenant ??= new Tenant();
     }
 
-    private function parentOf(\App\Entity\Tenant $tenant): \App\Entity\Document
+    private function approver(): User
     {
-        $parent = $this->createStub(\App\Entity\Document::class);
+        $user = new User();
+        $user->setTenant($this->tenant());
+
+        return $user;
+    }
+
+    private function parentOf(Tenant $tenant): Document
+    {
+        $parent = $this->createStub(Document::class);
         $parent->method('getTenant')->willReturn($tenant);
 
         return $parent;
     }
 
-    private function makeBridge(LifecycleTransitionInterface $lifecycleService): WorkflowAutoProgressionBridge
+    /**
+     * @param array<string, mixed> $changes
+     */
+    private function em(?object $record, array $changes, ?User $approver = null): EntityManagerInterface
     {
-        return new WorkflowAutoProgressionBridge(
-            lifecycleService: $lifecycleService,
-            bridges: [
-                self::ENTITY_CLASS => [
-                    'workflow' => self::BRIDGE_WORKFLOW,
-                    'transition' => self::BRIDGE_TRANSITION,
-                ],
-            ],
-        );
+        $uow = $this->createStub(UnitOfWork::class);
+        $uow->method('getEntityChangeSet')->willReturn($changes);
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getUnitOfWork')->willReturn($uow);
+        $em->method('find')->willReturnCallback(static fn (string $class): ?object => $class === User::class ? $approver : $record);
+
+        return $em;
     }
 
-    private function makeEvent(object $entity): PostUpdateEventArgs
+    private function flushEvent(): PostFlushEventArgs
     {
-        $em = $this->createMock(EntityManagerInterface::class);
-        return new PostUpdateEventArgs($entity, $em);
+        return new PostFlushEventArgs($this->createStub(EntityManagerInterface::class));
     }
 }

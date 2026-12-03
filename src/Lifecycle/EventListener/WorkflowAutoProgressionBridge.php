@@ -6,44 +6,75 @@ namespace App\Lifecycle\EventListener;
 
 use App\Entity\WorkflowInstance;
 use App\Enum\WorkflowInstanceStatus;
+use App\Entity\User;
 use App\Lifecycle\Exception\FourEyesRequiredException;
+use App\Lifecycle\Exception\TransitionAccessDeniedException;
+use App\Lifecycle\InvalidTransitionException;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Security\TenantOwnership;
+use App\Service\Workflow\WorkflowSubjectResolver;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
+use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
+use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
 /**
- * When a WorkflowInstance reaches status 'approved', fires the parent
- * entity's lifecycle transition via LifecycleService. Bridges the legacy
+ * When a WorkflowInstance reaches status 'approved', applies the record's lifecycle
+ * transitions through LifecycleService (the one status writer). Bridges the
  * multi-step approval-chain system (WorkflowInstance/WorkflowStep) with the
- * new Symfony-Workflow-backed state machine introduced with the lifecycle foundation.
+ * Symfony-Workflow-backed state machine.
  *
- * Mapping from entity class → lifecycle workflow + transition is configured
+ * Mapping from record type → lifecycle workflow + transitions is configured
  * in `config/packages/lifecycle.yaml` under the `lifecycle.approval_bridges`
- * parameter. Keys are fully-qualified entity class names; each value supplies:
- *   - workflow:    Symfony Workflow name (registered in config/workflows/*.yaml)
- *   - transition:  transition name to apply when approval is complete
+ * parameter. Keys are the ONE spelling a chain stores as its entity type
+ * ({@see WorkflowSubjectResolver::recordClass()}: `Document`, never a class name — an unknown
+ * key throws when the listener is built, so a bridge cannot silently never fire);
+ * each value supplies:
+ *   - workflow:     Symfony Workflow name (registered in config/workflows/*.yaml)
+ *   - transitions:  transition names applied in order; one the record's current place does not
+ *                   allow (a document already in review skips `submit_for_review`) is passed over
  *
- * Like FieldCompletionAutoTransition, this listener is strictly best-effort:
- * exceptions during the lifecycle transition are caught and suppressed so the
- * original WorkflowInstance update is never rolled back.
+ * The acting person is the approver of the chain's last step, so the facade checks THEIR
+ * roles with the record's own rules (a policy document is approved by CISO or top management,
+ * S28) and the evidence names them (S12). A chain whose last approver may not take the step
+ * leaves the record where it is for a person; nothing runs as an automatic actor.
+ *
+ * The transitions run in postFlush, after the flush that approved the chain (the facade flushes; a flush
+ * inside postUpdate would re-enter the running commit, pitfall 1b).
+ *
+ * Strictly best-effort like FieldCompletionAutoTransition: exceptions are logged and suppressed so
+ * the original WorkflowInstance update is never rolled back.
  *
  * @see config/packages/lifecycle.yaml  lifecycle.approval_bridges parameter
  */
 #[AsDoctrineListener(event: Events::postUpdate)]
+#[AsDoctrineListener(event: Events::postFlush)]
 final class WorkflowAutoProgressionBridge
 {
+    /** @var list<array{WorkflowInstance, EntityManagerInterface}> chains approved by the running flush */
+    private array $pending = [];
+
     /**
-     * @param array<class-string, array{workflow: string, transition: string}> $bridges
+     * @param array<string, array{workflow: string, transitions: list<string>}> $bridges
      */
     public function __construct(
         private readonly LifecycleTransitionInterface $lifecycleService,
         private readonly array $bridges = [],
         private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+    ) {
+        foreach (array_keys($this->bridges) as $type) {
+            if (WorkflowSubjectResolver::recordClass((string) $type) === null) {
+                // @intentional-assertion: config-time guard, a bridge keyed by an unknown type could never fire
+                throw new \InvalidArgumentException(sprintf(
+                    'lifecycle.approval_bridges key "%s" is no stored approval-chain entity type (use the short type such as "Document", see WorkflowSubjectResolver).',
+                    $type,
+                ));
+            }
+        }
+    }
 
     public function postUpdate(PostUpdateEventArgs $event): void
     {
@@ -57,47 +88,98 @@ final class WorkflowAutoProgressionBridge
             return;
         }
 
-        $entityClass = $entity->getEntityType();
+        // Only the flush that approves it: a later save of the finished chain must not re-approve a record a person reopened.
+        $em = $event->getObjectManager();
+        $changes = $em->getUnitOfWork()->getEntityChangeSet($entity);
+        if (isset($changes['status']) && isset($this->bridges[(string) $entity->getEntityType()])) {
+            $this->pending[] = [$entity, $em];
+        }
+    }
 
-        if ($entityClass === null || !isset($this->bridges[$entityClass])) {
+    public function postFlush(PostFlushEventArgs $event): void
+    {
+        if ($this->pending === []) {
             return;
         }
+        $pending = $this->pending;
+        $this->pending = []; // first: the facade's own flush comes back through here
+        foreach ($pending as [$instance, $em]) {
+            $this->bridge($instance, $em);
+        }
+    }
 
-        $bridge = $this->bridges[$entityClass];
-        $em = $event->getObjectManager();
-        $parent = $em->find($entityClass, $entity->getEntityId());
+    private function bridge(WorkflowInstance $entity, EntityManagerInterface $em): void
+    {
+        $type = (string) $entity->getEntityType();
+        $bridge = $this->bridges[$type];
 
         // S38: only the chain's own organisation's record, never one a chain points at elsewhere.
-        if ($parent === null || !method_exists($parent, 'getTenant')
-            || !TenantOwnership::isSameTenant($parent->getTenant(), $entity->getTenant())) {
+        $parent = (new WorkflowSubjectResolver($em))->ofInstance($entity);
+        if ($parent === null) {
             return;
         }
 
-        try {
-            $this->lifecycleService->transition(
-                $parent,
-                $bridge['workflow'],
-                $bridge['transition'],
-                null,
-                'Bridged from approval-chain (WorkflowInstance#' . $entity->getId() . ')',
-                automatic: true,
-            );
-        } catch (FourEyesRequiredException $e) {
-            // Automatic actor: a four-eyes parent transition waits for a human.
-            $this->logger->notice('[WorkflowAutoProgressionBridge] Bridged transition left for a human approval', [
-                'entity' => $entityClass,
-                'workflow' => $bridge['workflow'],
-                'transition' => $bridge['transition'],
-                'reason_code' => $e->reasonCode,
+        $approver = $this->lastApprover($entity, $em);
+        if (!$approver instanceof User) {
+            $this->logger->notice('[WorkflowAutoProgressionBridge] No approver of the last step found, record left for a person', [
+                'entity' => $type,
+                'instance' => $entity->getId(),
             ]);
-        } catch (\Throwable $e) {
-            // Best-effort: never abort the WorkflowInstance update
-            $this->logger->warning('[WorkflowAutoProgressionBridge] Bridged transition failed', [
-                'entity' => $entityClass,
-                'workflow' => $bridge['workflow'],
-                'transition' => $bridge['transition'],
-                'error' => $e->getMessage(),
-            ]);
+
+            return;
         }
+
+        foreach ($bridge['transitions'] as $transition) {
+            try {
+                $this->lifecycleService->transition(
+                    $parent,
+                    $bridge['workflow'],
+                    $transition,
+                    $approver,
+                    'Bridged from approval-chain (WorkflowInstance#' . $entity->getId() . ')',
+                );
+            } catch (InvalidTransitionException $e) {
+                // The record is already past this step (or not at it): nothing to do for it.
+                $this->logger->info('[WorkflowAutoProgressionBridge] Bridged transition not applicable', [
+                    'entity' => $type,
+                    'transition' => $transition,
+                    'error' => $e->getMessage(),
+                ]);
+            } catch (TransitionAccessDeniedException|FourEyesRequiredException $e) {
+                // The approver may not take this step on this record: it waits for a person who may.
+                $this->logger->notice('[WorkflowAutoProgressionBridge] Bridged transition left for a person with the right', [
+                    'entity' => $type,
+                    'workflow' => $bridge['workflow'],
+                    'transition' => $transition,
+                ]);
+
+                return;
+            } catch (\Throwable $e) {
+                // Best-effort: never abort the WorkflowInstance update
+                $this->logger->warning('[WorkflowAutoProgressionBridge] Bridged transition failed', [
+                    'entity' => $type,
+                    'workflow' => $bridge['workflow'],
+                    'transition' => $transition,
+                    'error' => $e->getMessage(),
+                ]);
+
+                return;
+            }
+        }
+    }
+
+    /** The person who approved the chain's last step (organisation of the chain only). */
+    private function lastApprover(WorkflowInstance $instance, EntityManagerInterface $em): ?User
+    {
+        foreach (array_reverse($instance->getApprovalHistory() ?? []) as $entry) {
+            if (($entry['action'] ?? null) !== 'approved' || !isset($entry['approver_id'])) {
+                continue;
+            }
+            $user = $em->find(User::class, (int) $entry['approver_id']);
+
+            return $user instanceof User && TenantOwnership::isSameTenant($user->getTenant(), $instance->getTenant()) ? $user : null;
+        }
+
+        return null;
     }
 }
