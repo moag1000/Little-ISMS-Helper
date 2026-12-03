@@ -684,7 +684,7 @@ policy:
                         - **Zwischenbericht:** binnen 72 Stunden nach Initialmeldung, danach woechentlich bis Normalbetrieb;
                         - **Abschlussbericht:** binnen 1 Monat nach Initialmeldung mit vollstaendiger Root-Cause-Analyse, Lessons Learned und Kosten.
 
-                        **Bedeutsame Cyberbedrohung.** Freiwillige Meldung gemaess Art. 23 DORA und Delegierter Verordnung (EU) 2024/1774 Art. 11.
+                        **Bedeutsame Cyberbedrohung.** Freiwillige Meldung gemaess Art. 19 Abs. 2 DORA und Delegierter Verordnung (EU) 2025/301 Art. 6.
 
                         **Empfaenger und Kanal.** Zustaendige Behoerde: {{ dora.competent_authority }}. Kanal: gemaess tenant-spezifischer Konfiguration. Bei datenschutzrelevantem Trigger: zusätzliche Meldung an Datenaufsichtsbehoerde gemaess Art. 33 DSGVO durch {{ roles.dpo.fullName }}.
 

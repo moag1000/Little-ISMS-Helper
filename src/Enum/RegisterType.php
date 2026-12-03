@@ -31,7 +31,7 @@ enum RegisterType: string
     case MONITORING_SOURCE = 'monitoring_source';
     /**
      * Cryptographic objects in use (certificates, keys, protocols, algorithms, libraries): the crypto inventory that
-     * crypto agility rests on (ISO 27001 A.8.24, NIS-2 Art. 21 (2) h, DORA RTS 2024/1774 Art. 7, TeleTrusT 2026).
+     * crypto agility rests on (ISO 27001 A.8.24, NIS-2 Art. 21 (2) h, DORA RTS 2024/1774 Art. 6/7, TeleTrusT 2026).
      */
     case CRYPTO_OBJECT = 'crypto_object';
 

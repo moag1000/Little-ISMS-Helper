@@ -32,8 +32,8 @@ use Doctrine\ORM\EntityManagerInterface;
  *   - 'RTS-ICT-RMF-Art.X'           — JC 2023 86 RTS on ICT Risk Management Framework
  *   - 'RTS-ICT-RMF-SIMPL-Art.X'     — JC 2023 86 simplified RMF (Art. 16 DORA scope)
  *   - 'RTS-INC-CLASS-Art.X'         — JC 2024 RTS on classification of major incidents (CDR 2024/1772)
- *   - 'RTS-INC-REPORT-Art.X'        — JC 2024 RTS on incident reporting content/templates (CDR 2024/1774)
- *   - 'ITS-INC-REPORT-Art.X'        — CIR (EU) 2024/2955 ITS incident reporting templates
+ *   - 'RTS-INC-REPORT-Art.X'        — JC 2024 RTS on incident reporting content, time limits, voluntary notification (CDR 2025/301)
+ *   - 'ITS-INC-REPORT-Art.X'        — CIR (EU) 2025/302 ITS incident reporting forms and templates
  *   - 'ITS-Register-RT.XX.YY'       — CIR (EU) 2024/2956 ITS Register of Information templates
  *   - 'RTS-Subcontracting-Art.X'    — JC 2024 RTS on subcontracting (CDR 2025/532)
  *   - 'RTS-TLPT-Art.X'              — JC 2024 RTS on Threat-Led Penetration Testing
@@ -274,7 +274,7 @@ final class DoraRtsItsCatalogueLoader
 
             // ================================================================
             // C. JC 2024 — RTS on Incident Reporting Content + Templates (Art.20(a) DORA)
-            //    + ITS on reporting format (Art.20(b) DORA) -> CIR (EU) 2024/2955
+            //    + ITS on reporting format (Art.20(b) DORA) -> CIR (EU) 2025/302
             // ================================================================
             'CDR 2025/301 (RTS) + CIR 2025/302 (ITS) — incident reporting content and templates (Art.20 DORA)' => [
                 'primary_source_url' => 'https://eur-lex.europa.eu/eli/reg_del/2025/301/oj',
