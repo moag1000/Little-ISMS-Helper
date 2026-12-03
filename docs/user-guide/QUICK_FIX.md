@@ -35,6 +35,11 @@ Audit-Log (`system.auto_update.failed`) festgehalten und nicht von selbst wieder
 „Update-Schritte jetzt ausführen“ (Super-Admin oder Installer-Token). Abschaltbar unter Admin >
 Quick-Fix-Einstellungen. Manuell bleiben destruktive Schema-Änderungen und die Datenreparaturen.
 
+Der Snapshot vor Migrationen (`var/quickfix-snapshots/`, Ordner 0700, Dateien 0600) ist ein Vollabzug aller
+Organisationen und damit Personendaten: Er dient 7 Tage als Rückweg und wird danach vom Scheduler
+(`app:snapshots:purge`, täglich 03:25) gelöscht; ältere Abzüge früherer Versionen verfallen ebenso. Wer den
+Abzug länger braucht, kopiert ihn selbst weg.
+
 ---
 
 ## Was kann ich tun?

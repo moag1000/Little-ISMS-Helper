@@ -47,6 +47,7 @@ Commands stehen in `Schedule::COMMAND_TASKS`, Messages in `addBuiltInTasks()`.
 | `35 3 * * *` | `app:import:purge-abandoned` | Upload-Dateien nie festgeschriebener Bulk-Importe löschen (> 30 Tage); festgeschriebene bleiben als Nachweis |
 | `*/15 * * * *` | `app:update:run` | Nach einem Deploy: ausstehende Migrationen, Workflow-Abgleich, Upload-Schutz (nur bei geändertem Code-Fingerabdruck) |
 | `10 4 * * *` | `app:uploads:protect` | Nachweisdateien aus `public/uploads/` nach `var/uploads/` verschieben |
+| `25 3 * * *` | `app:snapshots:purge` | Datenbank-Snapshots vor Updates nach 7 Tagen löschen (S40) |
 | `0 4 * * 0` | `EnforceRetentionMessage` | Aufbewahrungsrichtlinien durchsetzen (DSGVO Art. 5(1)(e)) |
 | `15 2 * * 0` | `app:tisax:purge-old-ip-addresses` | IP-Adressen alter TISAX-Bestätigungen entfernen |
 | `10 5 * * *` | `app:evidence:expire` | Abgelaufene Nachweise und Zertifikate markieren |

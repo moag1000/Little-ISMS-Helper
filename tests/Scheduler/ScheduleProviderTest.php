@@ -19,7 +19,7 @@ use Symfony\Contracts\Cache\CacheInterface;
  */
 final class ScheduleProviderTest extends TestCase
 {
-    private const BUILT_IN_TASKS = 25; // 3 message tasks + 22 Schedule::COMMAND_TASKS
+    private const BUILT_IN_TASKS = 26; // 3 message tasks + 23 Schedule::COMMAND_TASKS
 
     #[Test]
     public function databaseTasksAreAddedNextToTheBuiltInTasks(): void
