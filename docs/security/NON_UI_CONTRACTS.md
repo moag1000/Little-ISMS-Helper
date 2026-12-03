@@ -170,7 +170,7 @@ Wer eine Meldung oder Mail bekommt und wer für eine Pflicht angefragt wird, bea
 | Wer `ROLE_DPO` oder `ROLE_TOP_MGMT` nennt (`Responsibility::RESERVED_ROLES`), hat keinen Admin-Rückfall — in `roles()`, `orRoles()`, `thenRoles()` und damit in jeder Fristquelle, auch den Einträgen der `deadline_types.yaml` | `tests/Contract/ReservedStepsContractTest`, `tests/Service/Responsibility/ResponsibilityResolverTest` |
 | `findByRoleInTenant()` außerhalb des Repositorys steht nur mit `// @role-lookup-ok: <Grund>` (Existenzprüfung, Auswahlliste, Rolle aus geprüfter YAML, Rundmail an alle Inhaber) | `ReservedStepsContractTest::roleLookupsOutsideTheRepositoryCarryAReason`, Gate 82 `check_workflow_roles.py` (Rollennamen) |
 
-Bewusst offen: In-App-Regelmeldungen (N9, `InAppChannel`) sehen weiterhin alle Manager — Datenpannen sind nach S33 ohnehin für Manager lesbar, die Liste zeigt nur Regelname und Ereignis.
+Bewusst offen (N9): In-App-Regelmeldungen (`InAppChannel`) sehen weiterhin alle Manager, nur bei aktivem Modul des Ereignisses. Glocke und Center zeigen ausschließlich Regelname, Ereignistyp, Schweregrad und Zeit, nie den Datensatz (`entity_state` wird gespeichert, aber nicht ausgegeben); der Kreis (Manager) ist derselbe wie bei `PersonalDataRecordVoter`. Ein Empfänger je Regel wäre ein eigenes Feature mit Migration.
 
 ## Löschvertrag (S29)
 
