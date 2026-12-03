@@ -269,7 +269,7 @@ class AssetController extends AbstractController
 
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
-        $assets = $this->assetRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+        $assets = $this->assetRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
 
         return $this->checkBulkDependencies($assets, 'getName', [
             fn (Asset $asset): ?array => ($c = $asset->getRisks()->count()) > 0
@@ -582,7 +582,7 @@ class AssetController extends AbstractController
             );
         } else {
             $ids = array_slice(array_values(array_filter(array_map('intval', $ids))), 0, self::MAX_LABELS_PER_SHEET);
-            $assets = $this->assetRepository->findBy(['id' => $ids, 'tenant' => $tenant]);
+            $assets = $this->assetRepository->findBy(['id' => $ids, 'tenant' => $tenant]); // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
         }
 
         $labels = $this->assetQrCodeService->generateBulkLabelData($assets, $locale);

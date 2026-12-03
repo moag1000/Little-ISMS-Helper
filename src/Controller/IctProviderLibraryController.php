@@ -49,7 +49,7 @@ final class IctProviderLibraryController extends AbstractController
         }
 
         return $this->render('ict_provider_library/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: global provider library, a few hundred rows
                 $entries,
                 $request,
                 static fn (IctProviderLibrary $e): array => [$e->getName(), $e->getServiceType(), $e->getHeadquartersCountry()],

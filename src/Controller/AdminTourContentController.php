@@ -200,7 +200,7 @@ class AdminTourContentController extends AbstractController
         }
 
         $tenant = $this->writableTenant();
-        $existing = $this->overrideRepository->findBy([
+        $existing = $this->overrideRepository->findBy([ // @bounded-load: tour text overrides of the organisation, one per tour step
             'tenant' => $tenant,
             'tourId' => $tourId,
         ]);

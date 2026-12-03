@@ -67,11 +67,11 @@ class KpiThresholdConfigController extends AbstractController
             $tenant = $this->tenantContext->getCurrentTenant();
         }
         $configs = $tenant instanceof Tenant
-            ? $this->repository->findBy(['tenant' => $tenant], ['kpiKey' => 'ASC'])
-            : $this->repository->findAll();
+            ? $this->repository->findBy(['tenant' => $tenant], ['kpiKey' => 'ASC']) // @bounded-load: one row per KPI key and organisation
+            : $this->repository->findAll(); // @bounded-load: one row per KPI key and organisation
 
         return $this->render('admin/kpi_threshold/index.html.twig', [
-            'page' => ListPage::fromRequest($configs, $request),
+            'page' => ListPage::fromRequest($configs, $request), // @bounded-load: one row per KPI key and organisation
             'tenant' => $tenant,
         ]);
     }

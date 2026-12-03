@@ -64,7 +64,7 @@ class NotificationRuleController extends AbstractController
 
         $tenant = $user->getTenant();
 
-        $rules = $this->ruleRepository->findBy(
+        $rules = $this->ruleRepository->findBy( // @bounded-load: per-organisation configuration list, a handful of rows
             ['tenant' => $tenant],
             ['name' => 'ASC']
         );
@@ -72,7 +72,7 @@ class NotificationRuleController extends AbstractController
         $activeCount = count(array_filter($rules, static fn(NotificationRule $r): bool => $r->isActive()));
 
         return $this->render('admin/notification/rule/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $rules,
                 $request,
                 static fn(NotificationRule $r): array => [$r->getName(), $r->getEventType()],

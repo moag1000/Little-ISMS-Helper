@@ -64,7 +64,7 @@ class IncidentSlaConfigController extends AbstractController
         usort($configs, fn ($a, $b) => ($order[$a->getSeverity()] ?? 99) <=> ($order[$b->getSeverity()] ?? 99));
 
         return $this->render('admin/incident_sla_config/index.html.twig', [
-            'page' => ListPage::fromRequest($configs, $request),
+            'page' => ListPage::fromRequest($configs, $request), // @bounded-load: per-organisation configuration list, a handful of rows
             'nis2_significance' => Nis2SignificanceSettings::values($tenant),
         ]);
     }

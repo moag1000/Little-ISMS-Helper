@@ -429,7 +429,7 @@ class ProcessingActivityController extends AbstractController
 
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
-        $activities = $this->processingActivityRepository?->findBy(['id' => $ids, 'tenant' => $tenant]) ?? [];
+        $activities = $this->processingActivityRepository?->findBy(['id' => $ids, 'tenant' => $tenant]) ?? []; // @bounded-load: ids capped at 500 (BulkIdsLimitSubscriber)
 
         $em = $this->entityManager;
         return $this->checkBulkDependencies($activities, 'getName', [

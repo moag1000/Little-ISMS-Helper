@@ -87,7 +87,7 @@ class TenantManagementController extends AbstractController
         $activeCount = count(array_filter($tenants, static fn(Tenant $t): bool => $t->isActive()));
 
         return $this->render('admin/tenants/index.html.twig', [
-            'page' => ListPage::fromRequest($tenants, $request, static fn(Tenant $t): array => [$t->getCode(), $t->getName()]),
+            'page' => ListPage::fromRequest($tenants, $request, static fn(Tenant $t): array => [$t->getCode(), $t->getName()]), // @bounded-load: organisations of the instance
             'filter' => $filter,
             'activeCount' => $activeCount,
             'inactiveCount' => count($tenants) - $activeCount,

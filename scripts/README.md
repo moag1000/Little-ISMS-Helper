@@ -867,6 +867,9 @@ Tabelle laden und in PHP filtern oder blättern, halten je Aufruf einen PHP-Work
 neue Datei oder höhere Zahl rot, `--strict-shrink` verlangt das Senken eines Eintrags, `--ratchet-ref` lässt
 die Baseline gegenüber dem PR-Ziel nicht wachsen. Ein von Natur aus kleiner Katalog trägt
 `// @bounded-load: <Grund>`. Senken: `--write-baseline scripts/quality/baselines/unbounded_loads.txt`.
+Stand 2026-12: 80 Dateien. Als von Natur aus begrenzt markiert sind Konfigurationslisten, globale Kataloge, eigene Sitzungen/Tokens
+und Sammelaktionen mit höchstens 500 Ids; was bleibt, sind echte Mandanten-Listen und Berichte (Risiken, Vorfälle, Dora, ManagementReportService),
+die je Liste auf `ListQuery` umgestellt werden müssen.
 Selbsttest `scripts/quality/tests/test_check_unbounded_loads.py`; das Verhalten pinnt
 `tests/Performance/ObligationInboxQueryBudgetTest` (Mein Tag gleich viele Abfragen bei 5 und 2 000 Assets).
 

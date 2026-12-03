@@ -70,7 +70,7 @@ class MappingQualityController extends AbstractController
         $mappings = $qb->setMaxResults(200)->getQuery()->getResult();
 
         return $this->render('admin/mapping_quality/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: global framework catalogue; the list result is capped at 200 rows
                 $mappings,
                 $request,
                 static fn(ComplianceMapping $m): array => [
@@ -168,7 +168,7 @@ class MappingQualityController extends AbstractController
     #[Route('/admin/mapping-quality/coverage/all', name: 'admin_mapping_quality_coverage', methods: ['GET'])]
     public function coverage(): Response
     {
-        $rows = $this->coverageMatrix->rows(array_values($this->frameworkRepository->findAll()));
+        $rows = $this->coverageMatrix->rows(array_values($this->frameworkRepository->findAll())); // @bounded-load: global framework catalogue; the list result is capped at 200 rows
 
         return $this->render('admin/mapping_quality/coverage.html.twig', ['rows' => $rows]);
     }

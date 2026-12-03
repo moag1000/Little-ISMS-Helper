@@ -89,7 +89,7 @@ class ComplianceFrameworkController extends AbstractController
 
         return $this->render('compliance/framework/index.html.twig', [
             'compliancePercentages' => $compliancePercentages,
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: global framework catalogue
                 $frameworks,
                 $request,
                 static fn(ComplianceFramework $f): array => [$f->getCode(), $f->getName(), $f->getApplicableIndustry()],

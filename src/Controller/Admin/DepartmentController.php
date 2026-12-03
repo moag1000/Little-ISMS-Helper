@@ -45,7 +45,7 @@ final class DepartmentController extends AbstractController
         $departments = $tenant !== null ? $this->departmentRepository->findByTenant($tenant) : [];
 
         return $this->render('admin/department/index.html.twig', [
-            'page' => ListPage::fromRequest(
+            'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $departments,
                 $request,
                 static fn(Department $d): array => [$d->getName(), $d->getCode(), $d->getDescription()],

@@ -43,7 +43,7 @@ final class DeadlineTypeController extends AbstractController
         }
 
         return $this->render('admin/deadline_type/index.html.twig', [
-            'page' => ListPage::fromRequest($rows, $request, static fn (array $r): array => [
+            'page' => ListPage::fromRequest($rows, $request, static fn (array $r): array => [ // @bounded-load: one row per deadline type of config/deadline_types.yaml
                 $r['label'], $r['slug'], $r['norm'], $r['module'], $r['due'],
             ]),
             'origin' => $origin,
