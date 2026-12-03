@@ -90,9 +90,15 @@ final class McpProbe
         }
 
         $result->number('accounts', count($accounts));
+        $result->number('accountsReached', count($resourceCounts));
         $result->number('calls', $this->calls);
         $result->number('resourcesPerAccountMax', $resourceCounts === [] ? 0 : max($resourceCounts));
         $result->matrix($matrix);
+        // What a complete run reaches: every account listed its tools and resources and made more than a handful of calls.
+        $only = array_filter(explode(',', (string) getenv('INSTANCE_RESOURCES')));
+        $result->expect('accountsReached', count($accounts));
+        $result->expect('calls', count($accounts) * ($only === [] ? 10 : 4));
+        $result->expect('resourcesPerAccountMax', $only === [] ? 20 : 1);
 
         return $result;
     }

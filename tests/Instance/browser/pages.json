@@ -1,0 +1,38 @@
+{
+    "_comment": "The page list of the browser probe (W14) — and the starting point of W15 (accessibility with all roles): add a page or widen `roles` here, the probe's expectation (pagesChecked, axeRuns) is computed from this file, so a run that visits fewer pages than listed is red. `path` may carry {Class}: the first record of that entity in the holding (records.json); a page whose record does not exist is counted as skipped, not checked. `roles`: account slugs of the holding or \"all\". `axeAnyStatus`: run axe although the answer is 4xx (error pages are pages too). `anonymous`: no login.",
+    "pages": [
+        { "key": "my-day", "path": "/de/my-day", "kind": "core", "roles": "all" },
+        { "key": "dashboard", "path": "/de/dashboard", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "risks", "path": "/de/risk", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "assets", "path": "/de/asset", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "incidents", "path": "/de/incident", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "soa", "path": "/de/soa", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "documents", "path": "/de/document", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "compliance", "path": "/de/compliance", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "audit-log", "path": "/de/admin/audit-log", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+        { "key": "controls", "path": "/de/control", "kind": "core", "roles": ["admin", "manager", "auditor", "user", "top-mgmt", "dpo"] },
+
+        { "key": "assets-page-2", "path": "/de/asset?page=2", "kind": "list", "roles": ["admin", "user"] },
+        { "key": "suppliers", "path": "/de/supplier", "kind": "list", "roles": ["admin", "user"] },
+        { "key": "risk-detail", "path": "/de/risk/{Risk}", "kind": "detail", "roles": ["admin", "manager", "user"] },
+        { "key": "asset-detail", "path": "/de/asset/{Asset}", "kind": "detail", "roles": ["admin", "manager", "user"] },
+        { "key": "incident-detail", "path": "/de/incident/{Incident}", "kind": "detail", "roles": ["admin", "manager", "user"] },
+        { "key": "risk-new", "path": "/de/risk/new", "kind": "form", "roles": ["admin", "manager"] },
+        { "key": "asset-new", "path": "/de/asset/new", "kind": "form", "roles": ["admin", "manager"] },
+        { "key": "incident-new", "path": "/de/incident/new", "kind": "form", "roles": ["admin", "manager"] },
+        { "key": "admin-hub", "path": "/de/admin/hub", "kind": "admin", "roles": ["admin"] },
+        { "key": "admin-tags", "path": "/de/admin/tags", "kind": "admin", "roles": ["admin"] },
+        { "key": "admin-sso", "path": "/de/admin/sso", "kind": "admin", "roles": ["admin"] },
+        { "key": "admin-queue", "path": "/de/admin/queue-status", "kind": "admin", "roles": ["admin"] },
+        { "key": "admin-trust-center", "path": "/de/admin/trust-center", "kind": "admin", "roles": ["admin"] },
+        { "key": "admin-quick-fix-settings", "path": "/de/admin/quick-fix-settings", "kind": "admin", "roles": ["admin"] },
+        { "key": "compliance-wizard", "path": "/de/compliance-wizard", "kind": "wizard", "roles": ["admin", "manager"] },
+        { "key": "policy-wizard", "path": "/de/policy-wizard", "kind": "wizard", "roles": ["admin", "manager"] },
+        { "key": "not-found", "path": "/de/zz-no-such-page", "kind": "error", "roles": ["admin", "user"], "axeAnyStatus": true },
+        { "key": "admin-as-user", "path": "/de/admin/hub", "kind": "error", "roles": ["user"], "axeAnyStatus": true },
+        { "key": "en-dashboard", "path": "/en/dashboard", "kind": "english", "roles": ["admin", "user"] },
+        { "key": "en-risks", "path": "/en/risk", "kind": "english", "roles": ["admin", "user"] },
+        { "key": "login", "path": "/de/login", "kind": "public", "roles": [], "anonymous": true },
+        { "key": "login-en", "path": "/en/login", "kind": "public", "roles": [], "anonymous": true, "axeAnyStatus": true }
+    ]
+}

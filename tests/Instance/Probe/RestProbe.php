@@ -72,6 +72,8 @@ final class RestProbe
         $matrix = [];
         $skipped = 0;
         $cells = 0;
+        $potential = 0;
+        $holdingAccounts = count(array_filter($accounts, static fn (array $a): bool => $a['tenant'] === 'holding'));
         $only = array_filter(explode(',', (string) getenv('INSTANCE_RESOURCES')));
         foreach ($operations as $op) {
             $short = $op['short'];
@@ -88,6 +90,7 @@ final class RestProbe
                 ++$skipped;
                 continue;
             }
+            $potential += $holdingAccounts;
             $isWrite = !in_array($method, ['GET', 'HEAD', 'OPTIONS'], true);
 
             // Anonymous: never a 2xx, never a server error.
@@ -162,6 +165,19 @@ final class RestProbe
         $result->number('operations', count($operations));
         $result->number('operationsSkipped', $skipped);
         $result->number('cells', $cells);
+        $result->number('sessions', count($sessions));
+        $result->number('siblingSessions', array_sum(array_map('count', $siblings)));
+        $result->number('cellsPossible', $potential);
+        if ($only === []) {
+            // Computed from this run's own inputs (accounts, operations): a run that lost its logins or most operations
+            // is red here, not only when a failure happened to be counted (W14, F-A1).
+            $result->expect('sessions', $holdingAccounts);
+            $result->expect('siblingSessions', 6);
+            $result->expect('cells', (int) floor($potential * 0.6));
+            $result->expect('operations', 50);
+        } else {
+            $result->expect('cells', 1);
+        }
         $result->matrix($matrix);
 
         return $result;

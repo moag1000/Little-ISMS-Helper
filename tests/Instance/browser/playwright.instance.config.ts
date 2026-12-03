@@ -21,5 +21,7 @@ export default defineConfig({
         screenshot: 'off',
         video: 'off',
         ...devices['Desktop Chrome'],
+        // Cloud threads carry their own Chromium (INSTANCE_CHROMIUM=/opt/pw-browsers/chromium/...); CI downloads one.
+        launchOptions: { executablePath: process.env.INSTANCE_CHROMIUM || undefined },
     },
 });

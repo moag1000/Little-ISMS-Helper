@@ -1,8 +1,10 @@
 name: Test instance (nightly)
 
 # Builds the throw-away instance (APP_ENV=instance, tests/Instance/README.md), fills it with data of every module
-# and runs the probes: REST x roles, MCP x roles x organisation, axe + contrast in light and dark, statements per
-# page, UX night report. NOT per pull request (Actions cost money): nightly on main, and only when code that can
+# and runs the probes: REST x roles, MCP x roles x organisation, valid writes per role (read back, sibling organisation),
+# axe + contrast in light and dark over the page list tests/Instance/browser/pages.json, statements per page, runtime
+# scenarios (scheduler, mail through the queue, webhook, import, MFA, restore with a foreign tenant_id), UX night report.
+# Every probe states what a complete run reaches; fewer is red (W14). NOT per pull request (Actions cost money): nightly on main, and only when code that can
 # change the answers moved since the last run; workflow_dispatch always runs. A red result opens or extends ONE
 # collective issue.
 on:
@@ -104,10 +106,21 @@ jobs:
         continue-on-error: true
         run: php tests/Instance/bin/probe.php mcp
 
+      - name: Write probe (valid writes per role, read back, sibling organisation)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: php tests/Instance/bin/probe.php write
+
       - name: Browser probe (axe light/dark, statements per page)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: npx playwright test -c tests/Instance/browser/playwright.instance.config.ts
+
+      # After the browser probe: it rewrites the organisation "tochter1" (restore scenario) and runs every scheduled command.
+      - name: Runtime probe (scheduler, mail via queue, webhook, import, MFA, restore)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: php tests/Instance/bin/probe.php runtime
 
       - name: UX night report
         if: steps.gate.outputs.run == 'true'

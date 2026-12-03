@@ -12,3 +12,7 @@ services:
     App\Tests\Instance\Seed\InstanceSeedCommand:
         autowire: true
         autoconfigure: true
+
+    App\Tests\Instance\Seed\InstanceScenarioCommand:
+        autowire: true
+        autoconfigure: true

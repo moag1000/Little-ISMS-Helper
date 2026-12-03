@@ -10,13 +10,18 @@ declare(strict_types=1);
 $dir = (getenv('INSTANCE_DIR') ?: dirname(__DIR__, 3) . '/var/instance') . '/results';
 $previousDir = getenv('INSTANCE_PREVIOUS') ?: '';
 
+require dirname(__DIR__, 3) . '/vendor/autoload.php';
+
 $load = static function (string $dir, string $name): ?array {
     $file = $dir . '/' . $name . '.json';
 
     return is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
 };
 
-$probes = ['rest' => 'REST', 'mcp' => 'MCP', 'browser' => 'Browser (axe, Abfragen)', 'ux' => 'UX-Nachtbericht'];
+$probes = [
+    'rest' => 'REST', 'mcp' => 'MCP', 'write' => 'Schreibpfade (erlaubt, mit Rücklesen)', 'runtime' => 'Laufzeit (Restore, Import, Scheduler, Mail, MFA)',
+    'browser' => 'Browser (axe, Abfragen)', 'ux' => 'UX-Nachtbericht',
+];
 $md = ["# Testinstanz — Nachtlauf\n"];
 $summary = ['probes' => [], 'ok' => true];
 
@@ -28,6 +33,13 @@ foreach ($probes as $name => $title) {
         $summary['probes'][$name] = ['ok' => false, 'failureCount' => 1, 'numbers' => [], 'missing' => true];
         $summary['ok'] = false;
         continue;
+    }
+    // The probe's own verdict is not enough: it must also have measured what a complete run measures (W14).
+    $coverage = $name === 'ux' ? [] : \App\Tests\Instance\Probe\CoverageCheck::failures($name, $now);
+    if ($coverage !== []) {
+        $now['failures'] = [...$coverage, ...$now['failures']];
+        $now['failureCount'] += count($coverage);
+        $now['ok'] = false;
     }
     $summary['probes'][$name] = ['ok' => $now['ok'], 'failureCount' => $now['failureCount'], 'numbers' => $now['numbers']];
     $summary['ok'] = $summary['ok'] && $now['ok'];
