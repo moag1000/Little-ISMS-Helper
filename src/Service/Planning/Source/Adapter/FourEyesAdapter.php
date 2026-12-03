@@ -8,6 +8,9 @@ use App\Entity\FourEyesApprovalRequest;
 use App\Entity\Tenant;
 use App\Repository\FourEyesApprovalRequestRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -25,7 +28,7 @@ use DateTimeInterface;
  * The route links to the inbox (`app_four_eyes_inbox`) because there is no
  * per-item detail page — approvers act on requests via the shared inbox UI.
  */
-final class FourEyesAdapter implements SourceAdapter
+final class FourEyesAdapter implements SourceAdapter, PreloadsPeople, ProbesExistence
 {
     public function __construct(
         private readonly FourEyesApprovalRequestRepository $repository,
@@ -49,6 +52,7 @@ final class FourEyesAdapter implements SourceAdapter
     /** @return iterable<FourEyesApprovalRequest> */
     public function findConvertible(Tenant $tenant): iterable
     {
+        // @bounded-load: pending rows only — requests and acknowledgements that are still open, not the history
         return $this->repository->findBy([
             'tenant' => $tenant,
             'status' => FourEyesApprovalRequest::STATUS_PENDING,
@@ -90,9 +94,20 @@ final class FourEyesAdapter implements SourceAdapter
         return $this->findConvertible($tenant);
     }
 
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(FourEyesApprovalRequest::class);
+    }
+
     public function supports(object $item): bool
     {
         return $item instanceof FourEyesApprovalRequest;
+    }
+
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['requestedApproverDeputyPersons'];
     }
 
     public function responsibleOf(object $item): Responsibility

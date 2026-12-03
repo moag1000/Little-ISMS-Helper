@@ -8,6 +8,9 @@ use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Tenant;
 use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Planning\Source\SourceAdapter;
 use App\Service\Responsibility\Responsibility;
@@ -23,7 +26,7 @@ use DateTimeInterface;
  *
  * Completed when the override is gone or its review date was moved past today.
  */
-final class FulfillmentOverrideReviewAdapter implements SourceAdapter
+final class FulfillmentOverrideReviewAdapter implements SourceAdapter, PreloadsPeople, ProbesExistence
 {
     /** Lead time: an override shows up in the planner two weeks before its review date. */
     private const LEAD_DAYS = 14;
@@ -100,12 +103,23 @@ final class FulfillmentOverrideReviewAdapter implements SourceAdapter
         return $this->findConvertible($tenant);
     }
 
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(ComplianceRequirementFulfillment::class);
+    }
+
     public function supports(object $item): bool
     {
         return $item instanceof ComplianceRequirementFulfillment && $item->isOverridden();
     }
 
     /** The requirement's responsible person, else whoever set the override, else the compliance roles. */
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['responsibleDeputyPersons'];
+    }
+
     public function responsibleOf(object $item): Responsibility
     {
         assert($item instanceof ComplianceRequirementFulfillment);

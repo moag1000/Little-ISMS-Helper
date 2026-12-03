@@ -9,8 +9,10 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Service\Deadline\DeadlineProfile;
 use App\Service\Deadline\DeadlineSource;
+use App\Service\Deadline\ExistenceProbe;
 use App\Service\Deadline\HorizonFilteredSource;
 use App\Service\Deadline\HorizonValue;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use DateTimeImmutable;
@@ -28,7 +30,7 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
  * across records) stay a class implementing {@see DeadlineSource}.
  */
 #[Exclude]
-final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredSource
+final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredSource, ProbesExistence
 {
     public function __construct(
         public readonly DeadlineTypeDefinition $definition,
@@ -36,6 +38,14 @@ final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredS
         private readonly ExpressionLanguage $expressions,
         private readonly PropertyAccessorInterface $accessor,
     ) {
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        $due = $this->definition->due;
+        $metadata = $this->entityManager->getClassMetadata($this->definition->entity);
+
+        return new ExistenceProbe($this->definition->entity, $due !== null && $metadata->hasField($due) ? $due : null);
     }
 
     public function slug(): string

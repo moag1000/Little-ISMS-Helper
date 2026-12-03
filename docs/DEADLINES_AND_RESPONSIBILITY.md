@@ -104,6 +104,31 @@ reach the ISB through `StandingApprovalSource` — the board panel reads the sam
 list. Multi-tenant user assignments (`UserTenantAssignment.validTo`) get a
 source when that entity goes live.
 
+### Load of My Day (W12)
+
+The inbox is built once per request and tenant (`ObligationInbox`); what it costs is one query per source that has
+records. Four mechanisms keep that low, all optional for a source and none changes what is shown:
+
+- **Probe.** A source implementing `ProbesExistence` names the entity (and date column) it reads
+  (`ExistenceProbe`). `DeadlineProbe` asks all of them in ONE `UNION ALL` query whether the organisation has a candidate
+  record and `ObligationInbox` runs only those. The probe is a pre-filter: it ignores Doctrine filters and status
+  rules, so it can say "yes" for a record the source later drops, never "no" for one it would show.
+  `ConfiguredDeadlineSource` (every `deadline_types.yaml` type) and `EntityDeadlineSource` subclasses that read
+  only `entityClass()` are probed; a source that creates records on the fly (`Nis2RegistrationSource`), reads another
+  table or has a computed due date returns `null`/is not probed. `DeadlineProbeTest` compares the inbox with and without it.
+- **People in bundles.** A source whose `responsibleOf()` reads deputy/team collections implements `PreloadsPeople`
+  (`peopleCollections()`); `PeopleCollectionPreloader` fills them with one query per collection instead of one per record.
+- **End states in SQL from the same constant.** Adapters with a status (incident, change request, corrective action,
+  internal audit, management review, vulnerability) read their open records with `FindsOpenByStatus`; the end
+  states are one `COMPLETED` constant that `isCompleted()` and the query share. Values derived from several fields
+  (e.g. `AuditFinding::isDone()`) stay in PHP — one function per derived value.
+- **Page extras.** My Day evaluates only the tier-1 Alva rules (`getAllTenantGlobalHints(onlyTier: 1)`, the tier of a rule
+  is the tier of its hints: `GlobalRuleTierContractTest`).
+
+Measured on the test instance (every type has records, scale 0.05, `tests/Instance/budgets.json`): 166–326 → 104–113
+queries; a new organisation without much data: ≈ 118 → 45 (`ObligationInboxQueryBudgetTest`, ceiling 60). One query per type
+that has records stays — the ceiling for a fully filled organisation is the number of such types.
+
 ### Retention sweep: end states only
 
 `RetentionEnforcementService` (Sundays 04:00, `app:enforce-retention --force`)

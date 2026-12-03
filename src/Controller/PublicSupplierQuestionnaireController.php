@@ -38,6 +38,7 @@ final class PublicSupplierQuestionnaireController extends AbstractController
 
         return $this->render('supplier_questionnaire/public_show.html.twig', [
             'questionnaire' => $questionnaire,
+            'token'         => $token,
             'closed'        => !$questionnaire->isOpenForResponse(),
         ]);
     }
@@ -70,9 +71,9 @@ final class PublicSupplierQuestionnaireController extends AbstractController
     {
         $questionnaire = $this->repository->findOneByToken($token);
 
-        // Constant-time compare even though the lookup is by hash-shaped token —
-        // defence in depth against timing oracles on the token surface.
-        if ($questionnaire === null || !hash_equals($questionnaire->getPublicToken(), $token)) {
+        // The table holds only the token's hash (S37b, T18); the lookup hashes the URL token,
+        // the compare stays constant-time as defence in depth.
+        if ($questionnaire === null || !$questionnaire->matchesPublicToken($token)) {
             throw $this->createNotFoundException('Questionnaire not found.');
         }
 

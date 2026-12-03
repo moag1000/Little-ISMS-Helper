@@ -7,9 +7,6 @@ namespace App\Tests\Scheduler;
 use App\Entity\ScheduledTask;
 use App\Repository\ScheduledTaskRepository;
 use App\Schedule;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Schema\AbstractSchemaManager;
-use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -35,7 +32,7 @@ final class ScheduleProviderTest extends TestCase
         $repository = $this->createStub(ScheduledTaskRepository::class);
         $repository->method('findEnabled')->willReturn([$task]);
 
-        $schedule = $this->provider($repository, ['scheduled_task'])->getSchedule();
+        $schedule = $this->provider($repository)->getSchedule();
 
         self::assertCount(self::BUILT_IN_TASKS + 1, $schedule->getRecurringMessages());
     }
@@ -43,10 +40,11 @@ final class ScheduleProviderTest extends TestCase
     #[Test]
     public function missingTableKeepsTheBuiltInTasks(): void
     {
-        $repository = $this->createMock(ScheduledTaskRepository::class);
-        $repository->expects(self::never())->method('findEnabled');
+        // No table, no database yet (installation): the query fails and the built-in tasks stay.
+        $repository = $this->createStub(ScheduledTaskRepository::class);
+        $repository->method('findEnabled')->willThrowException(new \RuntimeException('relation "scheduled_task" does not exist'));
 
-        $schedule = $this->provider($repository, [])->getSchedule();
+        $schedule = $this->provider($repository)->getSchedule();
 
         self::assertCount(self::BUILT_IN_TASKS, $schedule->getRecurringMessages());
     }
@@ -57,25 +55,13 @@ final class ScheduleProviderTest extends TestCase
         $repository = $this->createStub(ScheduledTaskRepository::class);
         $repository->method('findEnabled')->willThrowException(new \TypeError('corrupt row'));
 
-        $schedule = $this->provider($repository, ['scheduled_task'])->getSchedule();
+        $schedule = $this->provider($repository)->getSchedule();
 
         self::assertCount(self::BUILT_IN_TASKS, $schedule->getRecurringMessages());
     }
 
-    /**
-     * @param list<string> $tables
-     */
-    private function provider(ScheduledTaskRepository $repository, array $tables): Schedule
+    private function provider(ScheduledTaskRepository $repository): Schedule
     {
-        $schemaManager = $this->createStub(AbstractSchemaManager::class);
-        $schemaManager->method('listTableNames')->willReturn($tables);
-
-        $connection = $this->createStub(Connection::class);
-        $connection->method('createSchemaManager')->willReturn($schemaManager);
-
-        $entityManager = $this->createStub(EntityManagerInterface::class);
-        $entityManager->method('getConnection')->willReturn($connection);
-
-        return new Schedule($this->createStub(CacheInterface::class), $repository, new NullLogger(), $entityManager);
+        return new Schedule($this->createStub(CacheInterface::class), $repository, new NullLogger());
     }
 }

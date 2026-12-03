@@ -33,6 +33,17 @@ Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventa
 für ISO, NIS-2 und DORA. Die Erfüllung von A.8.24 usw. kann dadurch neu abgeleitet werden (Nachtlauf). Der
 Kryptografie-Richtlinien-Text (Abschnitt 11) nennt Kryptoagilität; bereits veröffentlichte Richtlinien ändern sich nicht.
 
+**Last von „Mein Tag“ und Scheduler (W12).** Keine Migration, kein Klick. „Mein Tag“ braucht auf der Testinstanz
+statt 166–326 nun 104–113 Abfragen (kleine Organisation ≈ 45 statt ≈ 118), die Kennzahl
+„Frameworks im Vergleich“ (Dashboards, Berichte) eine statt rund 150 Abfragen. Geänderte Nachtzeiten (nur wenn eine eigene Cron-Zeile oder ein
+Monitoring daran hängt): `app:risk:schedule-reviews` 05:20 (vorher 05:30), `app:evidence:expire` 05:10 (vorher 05:00),
+`app:tisax:purge-old-ip-addresses` sonntags 02:15 (vorher 02:00). Der Scheduler startet eine Aufgabe nicht mehr, solange ihr
+voriger Lauf läuft (Sperrdateien in `var/lock/`, muss für den Web-/Worker-Benutzer beschreibbar sein wie der Rest von `var/`;
+ohne Sperrverzeichnis läuft alles wie bisher). Im Log erscheint dann „Scheduled task skipped: the previous run is still running“.
+Die Alva-Hinweise in „Mein Tag“ werden nur noch für Pflichthinweise (Stufe 1) ausgewertet; die Hinweisliste
+(`/alva-inbox`) zeigt weiter alle Stufen. `/asset/qr-labels` druckt höchstens 500 Etiketten je Blatt-Lauf und nur
+für die aktive Organisation.
+
 **Update-Schritte laufen jetzt von selbst.** Erkennt die Anwendung neuen Code (Version, neueste Migration
 oder Freigabeketten-YAML weichen vom letzten Lauf ab), führt sie aus: ausstehende Migrationen (vorher ein
 Snapshot, danach der nicht-destruktive Schema-Abgleich), „Workflow-Definitionen abgleichen“ und den
@@ -188,6 +199,36 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Organisationen bekommen sie beim Anlegen, bestehende einmalig durch den automatischen Update-Schritt „defaults“
   nach jedem Deploy (sichtbar unter /quick-fix „Automatisches Update“); fehlen Stufen oder SLA-Zeilen ganz, legt der
   Schritt die Standardwerte wieder an. Eigene Werte bleiben unberührt.
+- **Links des Lieferantenfragebogens und des Trust Centers (S37b):** Die Datenbank speichert nur noch einen Prüfwert
+  (SHA-256) des Link-Tokens, nicht mehr das Token selbst; eine Kopie der Tabelle oder der Sicherung öffnet keinen Link
+  mehr. `Version20261203123000_PublicTokensHashed` stellt die Bestandsdaten um (läuft mit den übrigen Migrationen):
+  **bereits verschickte Fragebogen-Links und der veröffentlichte Trust-Center-Link funktionieren weiter**, weil die
+  Seite das Token aus der Adresse hasht und denselben Datensatz findet. Neu: Der Trust-Center-Link hat ein Ablaufdatum
+  (die Migration setzt 365 Tage ab Update; Admin > Trust Center „Link um 365 Tage verlängern“, ein abgelaufener Link
+  wird neu erzeugt). Den Link zeigt die Seite nur noch einmal, direkt nach „Aktivieren“ oder „Neu generieren“; wer ihn
+  danach braucht, erzeugt einen neuen (der alte stirbt sofort). „Aktivieren“ erzeugt jetzt immer einen neuen Link. Der
+  Link eines neuen Fragebogens erscheint wie bisher einmal in der Meldung nach dem Anlegen. **Sicherungen von vor
+  diesem Update** enthalten noch die Klartext-Token: nach einer Wiederherstellung solcher Dateien antworten offene
+  Fragebogen-Links und der Trust-Center-Link mit 404; Fragebogen erneut versenden, Trust-Center-Link neu erzeugen.
+  Eine Wiederherstellung einer einzelnen Organisation übernimmt den Trust-Center-Link und die Freigabe nie aus der Datei.
+- **KI und personenbezogene Daten (S37b):** Freitext aus Betroffenenanfragen und Datenpannen (Antwortentwurf,
+  Meldungsentwurf) geht nie an einen externen Endpunkt, auch nicht ersetzt; er läuft nur über das lokale Modell. Ohne
+  lokales Modell bieten diese beiden Vorschlagsarten keinen Entwurf an. Die Ersetzung vor externen Aufrufen erkennt
+  zusätzlich IPv6, MAC-Adressen, Anschriften, Geburtsdaten, Personalnummern, Anreden mit Namen und Vornamen der
+  Konten und Personen. Den **externen Endpunkt** (Mistral o. Ä.) einrichten oder ändern und **„Personenbezogene Daten
+  senden“ einschalten** dürfen nur der Super-Admin oder wer die Rolle DSB selbst hat (Admin erbt sie nicht);
+  ein Admin darf weiter auf „lokal“ oder „aus“ stellen und alles enger fassen. Bereits gespeicherte Einstellungen
+  bleiben. Eine Wiederherstellung einer Organisation übernimmt den KI-Block der Einstellungen nicht aus der Datei.
+- **Webhooks (S37b):** Der Aufruf geht in einer Web-Anfrage erst nach der Antwort an den Browser hinaus, der Timeout ist
+  höchstens 5 Sekunden (vorher beliebig, Standard 10; höhere Werte in bestehenden Kanälen gelten als 5). Beim Speichern
+  eines Webhook-Kanals wird die Adresse geprüft (öffentliches Ziel, auflösbar); ein Kanal mit interner oder nicht
+  auflösbarer Adresse lässt sich nicht mehr speichern, bestehende Kanäle mit interner Adresse liefern wie schon seit
+  W3 nichts. Jede Lieferung trägt eine Ereignis-ID (`X-Event-Id` und `event_id` im signierten Inhalt), damit der
+  Empfänger Wiederholungen erkennt.
+- **Passwort bei „Sicherung wiederherstellen“ (S37b):** Das Passwort des neuen Admins steht nicht mehr im Klartext in den
+  Job-Argumenten (im Messenger-Modus in `messenger_messages`), sondern verschlüsselt mit dem Instanzschlüssel
+  (`APP_SECRET`). Ein vor dem Update eingereihter Restore-Job mit Passwort ist nach dem Update nicht mehr lauffähig;
+  nichts zu tun, die Aktion einfach neu starten.
 - **VVT-Exporte nach Art. 30 DSGVO vollständig (W13):** Haupt-PDF und BfDI-Export (XLSX, CSV, PDF) drucken den
   Verantwortlichen mit Anschrift, Kontakt, gesetzlichem Vertreter, DSB und EU-Vertreter, die gemeinsam Verantwortlichen
   (Art. 26), Drittländer samt Garantien, Löschfrist mit Rechtsgrundlage und Frist je Datenkategorie sowie die Maßnahmen

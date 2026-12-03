@@ -50,6 +50,16 @@ abstract class AbstractAiKind extends AbstractSuggestionKind implements Assistan
     /** Does the record still need this draft (same test as the nightly candidates)? */
     abstract protected function isCandidate(object $record): bool;
 
+    /**
+     * Does the model read free text about data subjects (a data subject request, a breach)?
+     * Such kinds run on a local endpoint only (S37b); a contract test finds kinds on
+     * personal-data records that forgot to say so.
+     */
+    public function personalFreeText(): bool
+    {
+        return false;
+    }
+
     /** Instruction for the model incl. the JSON keys it returns. */
     abstract protected function instructions(): string;
 
@@ -61,7 +71,7 @@ abstract class AbstractAiKind extends AbstractSuggestionKind implements Assistan
 
     public function generate(Tenant $tenant): iterable
     {
-        if (!$this->ai->isAvailable($tenant, $this->key())) {
+        if (!$this->ai->isAvailable($tenant, $this->key(), $this->personalFreeText())) {
             return;
         }
         $asked = $this->suggestions->subjectIdsWithKind($tenant, $this->key());
@@ -95,7 +105,7 @@ abstract class AbstractAiKind extends AbstractSuggestionKind implements Assistan
 
     public function draftFor(Tenant $tenant, object $record): ?SuggestionDraft
     {
-        if (!$this->ai->isAvailable($tenant, $this->key())) {
+        if (!$this->ai->isAvailable($tenant, $this->key(), $this->personalFreeText())) {
             return null;
         }
         $target = $this->recordFor($record);
@@ -178,7 +188,7 @@ abstract class AbstractAiKind extends AbstractSuggestionKind implements Assistan
 
     private function ask(Tenant $tenant, object $record): ?SuggestionDraft
     {
-        $answer = $this->ai->proposeJson($tenant, $this->key(), $this->instructions(), $this->describe($record));
+        $answer = $this->ai->proposeJson($tenant, $this->key(), $this->instructions(), $this->describe($record), $this->personalFreeText());
 
         return $answer !== null ? $this->toDraft($record, $answer['data'], $answer['model'], $tenant) : null;
     }
