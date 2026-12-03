@@ -298,7 +298,7 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 | 90 | `check_job_id_access.py` | every route that reads an async job by id checks its owner | 3 | — |
 | 92 | `check_raw_output.py` | Twig output escaped unless reviewed (\|raw allowlist, \|fa_json, component slots) | 3 | — |
 | 93 | `check_sso_claim_policy.py` | SSO e-mail linking stays off by default (services.yaml, .env) | 3 | — |
-| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 80 |
+| 101 | `check_unbounded_loads.py` | no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP) | 2 | 39 |
 | 102 | `check_pdf_i18n.py` | evidence PDFs in one language (\|trans, <html lang> from app.locale, no raw enums) | 3 | 0 |
 | 103 | `check_a11y_static.py` | accessibility — markup rules and WCAG AA contrast of the design tokens | 1 | — |
 | — | `a11y_contrast_audit.py` | FairyAurora A11y contrast audit (critical token pairs) | 1 | — |
