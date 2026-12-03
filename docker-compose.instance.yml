@@ -1,0 +1,20 @@
+# Database for the test instance (tests/Instance/README.md). The application itself runs from the checkout
+# (php -S, APP_ENV=instance) so the probes and the query counter see the code under test, not an image.
+#   docker compose -f docker-compose.instance.yml up -d --wait db
+#   DATABASE_URL='mysql://isms:isms@127.0.0.1:3307/isms?serverVersion=mariadb-11.4.0&charset=utf8mb4' tests/Instance/bin/up.sh
+services:
+    db:
+        image: mariadb:11.4
+        command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+        environment:
+            MARIADB_DATABASE: isms
+            MARIADB_USER: isms
+            MARIADB_PASSWORD: isms
+            MARIADB_ROOT_PASSWORD: root
+        ports:
+            - "127.0.0.1:3307:3306"
+        healthcheck:
+            test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+            interval: 5s
+            timeout: 5s
+            retries: 20

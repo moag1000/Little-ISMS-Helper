@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+// Summarises the probe results of one instance run: php tests/Instance/bin/report.php
+// Reads var/instance/results/{rest,mcp,browser,ux}.json, and — when INSTANCE_PREVIOUS points at the results folder
+// of the last run — shows every number with its change and lists the REST matrix cells that changed.
+// Writes summary.md (job summary / issue text) and summary.json (for the next run and for other threads:
+// "Mein Tag" statements per role live under probes.browser.numbers). Exit 1 when a probe is red.
+$dir = (getenv('INSTANCE_DIR') ?: dirname(__DIR__, 3) . '/var/instance') . '/results';
+$previousDir = getenv('INSTANCE_PREVIOUS') ?: '';
+
+$load = static function (string $dir, string $name): ?array {
+    $file = $dir . '/' . $name . '.json';
+
+    return is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+};
+
+$probes = ['rest' => 'REST', 'mcp' => 'MCP', 'browser' => 'Browser (axe, Abfragen)', 'ux' => 'UX-Nachtbericht'];
+$md = ["# Testinstanz — Nachtlauf\n"];
+$summary = ['probes' => [], 'ok' => true];
+
+foreach ($probes as $name => $title) {
+    $now = $load($dir, $name);
+    $before = $previousDir !== '' ? $load($previousDir, $name) : null;
+    if ($now === null) {
+        $md[] = "## $title\n\n**nicht gelaufen** (kein Ergebnis in `$dir/$name.json`)\n";
+        $summary['probes'][$name] = ['ok' => false, 'failureCount' => 1, 'numbers' => [], 'missing' => true];
+        $summary['ok'] = false;
+        continue;
+    }
+    $summary['probes'][$name] = ['ok' => $now['ok'], 'failureCount' => $now['failureCount'], 'numbers' => $now['numbers']];
+    $summary['ok'] = $summary['ok'] && $now['ok'];
+    $md[] = sprintf("## %s — %s\n", $title, $now['ok'] ? 'grün' : '**rot** (' . $now['failureCount'] . ')');
+    if ($now['numbers'] !== []) {
+        $md[] = "| Zahl | jetzt | Änderung |\n|---|---:|---:|";
+        foreach ($now['numbers'] as $key => $value) {
+            $old = $before['numbers'][$key] ?? null;
+            $delta = is_numeric($value) && is_numeric($old) ? sprintf('%+d', $value - $old) : '—';
+            $md[] = sprintf('| %s | %s | %s |', $key, $value, $delta);
+        }
+        $md[] = '';
+    }
+    foreach (array_slice($now['failures'], 0, 25) as $failure) {
+        $md[] = '- ' . str_replace(["\n", '|'], [' ', '\\|'], (string) $failure);
+    }
+    if ($now['failureCount'] > 25) {
+        $md[] = sprintf('- … und %d weitere (Artefakt `instance-results`)', $now['failureCount'] - 25);
+    }
+    $md[] = '';
+
+    if ($name === 'rest' && $before !== null) {
+        $changed = [];
+        foreach ($now['matrix'] as $operation => $cells) {
+            foreach ($cells as $who => $status) {
+                $old = $before['matrix'][$operation][$who] ?? null;
+                if ($old !== null && $old !== $status) {
+                    $changed[] = sprintf('%s als %s: %d → %d', $operation, $who, $old, $status);
+                }
+            }
+        }
+        $md[] = sprintf("**REST-Matrix seit dem letzten Lauf geändert:** %d Zellen\n", count($changed));
+        foreach (array_slice($changed, 0, 20) as $line) {
+            $md[] = '- ' . $line;
+        }
+        $md[] = '';
+        $summary['probes']['rest']['changedCells'] = count($changed);
+    }
+}
+
+@mkdir($dir, 0775, true);
+file_put_contents($dir . '/summary.md', implode("\n", $md));
+file_put_contents($dir . '/summary.json', json_encode($summary, JSON_PRETTY_PRINT));
+echo implode("\n", $md), "\n";
+exit($summary['ok'] ? 0 : 1);
