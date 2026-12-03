@@ -12,6 +12,7 @@ use App\Http\PublicUrlGenerator;
 use App\Repository\IdentityProviderRepository;
 use App\Service\Sso\OidcAuthenticationFlow;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +31,8 @@ final class SsoController extends AbstractController
         private readonly IdentityProviderRepository $providerRepo,
         private readonly OidcAuthenticationFlow $flow,
         private readonly PublicUrlGenerator $publicUrls,
+        #[Autowire('%kernel.environment%')]
+        private readonly string $environment = 'prod',
     ) {
     }
 
@@ -71,6 +74,13 @@ final class SsoController extends AbstractController
 
         // S25: the redirect_uri comes from DEFAULT_URI, never from the Host header.
         $redirectUri = $this->publicUrls->generate('app_sso_callback', ['slug' => $slug]);
+        // #1210: in production a placeholder or plain-http address would make the IdP refuse
+        // every login without saying why. Say it here instead of sending the visitor away.
+        if ($this->environment === 'prod' && !$this->publicUrls->isPublicHttps()) {
+            $this->addFlash('error', 'monitoring.public_address.sso_start_refused');
+
+            return $this->redirectToRoute('app_login');
+        }
         $authReq = $this->flow->buildAuthorizationRequest($provider, $redirectUri);
 
         $session = $request->getSession();
