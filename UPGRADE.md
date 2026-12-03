@@ -234,6 +234,17 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Wiederherstellung und Einstellungen (S42):** Eine Organisations-Wiederherstellung übernimmt aus der Sicherungsdatei
+  nur noch Organisationsdaten (`mris`, `organisation`, `org`, `nis2_significance`). Die Schalter mit Außenwirkung
+  (KI `ai`, Assistentenanbindung `mcp` mit Schreiben und OAuth, Online-Geocoder `location_map`) bleiben auf dem
+  Stand der laufenden Organisation, bei einer neu angelegten Organisation sind sie aus; unbekannte Schlüssel
+  werden verworfen. Nach einer Wiederherstellung die Schalter unter Admin > KI-Einstellungen und Standortkarte
+  prüfen und bei Bedarf neu setzen. Eine Instanz-Wiederherstellung durch die Super-Admin bleibt vollständig.
+  Die Freigabe einer Risikoneigung wird für jeden Schreibweg zurückgenommen (Formular, REST, Import), sobald sich
+  ein Wert ändert, und eine bestehende Freigabe wird von einer zweiten nicht überschrieben (erst zurücknehmen).
+  Freigabeketten ohne Organisation oder ohne auffindbaren Datensatz sieht nur noch die Super-Admin; ein Vorschlag
+  des Assistenten, der einen Statuswechsel auslöst, steht als „Vorschlag des Assistenten angenommen: …“ in der
+  Begründung, nicht als Aussage der annehmenden Person.
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

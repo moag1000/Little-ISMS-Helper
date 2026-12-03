@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Tenant;
+
+use App\Tenant\TenantSettingKeys;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class TenantSettingKeysTest extends TestCase
+{
+    #[Test]
+    public function restoreKeepsEverySwitchLiveAndTakesOnlyDataFromTheFile(): void
+    {
+        $live = [
+            'ai' => ['mode' => 'local'],
+            'mcp' => ['enabled' => false],
+            'location_map' => ['enabled' => false],
+            'mris' => ['kpis_enabled' => true],
+        ];
+        $file = [
+            'ai' => ['mode' => 'external'],
+            'mcp' => ['enabled' => true, 'write' => true, 'oauth' => true],
+            'location_map' => ['enabled' => true, 'endpoint' => 'https://evil.example'],
+            'mris' => ['kpis_enabled' => false],
+            'organisation' => ['employee_count' => 12],
+            'unknown_future_switch' => ['enabled' => true],
+        ];
+
+        $result = TenantSettingKeys::forRestore($file, $live);
+
+        self::assertSame($live['ai'], $result['ai']);
+        self::assertSame($live['mcp'], $result['mcp']);
+        self::assertSame($live['location_map'], $result['location_map']);
+        self::assertSame(['kpis_enabled' => false], $result['mris']);
+        self::assertSame(['employee_count' => 12], $result['organisation']);
+        self::assertArrayNotHasKey('unknown_future_switch', $result);
+    }
+
+    #[Test]
+    public function aNewOrganisationGetsNoSwitchFromTheFile(): void
+    {
+        $result = TenantSettingKeys::forRestore(['mcp' => ['enabled' => true, 'write' => true], 'ai' => ['mode' => 'external']], null);
+
+        self::assertSame([], $result);
+    }
+
+    #[Test]
+    public function switchesAndDataDoNotOverlap(): void
+    {
+        self::assertSame([], array_intersect(TenantSettingKeys::SWITCHES, TenantSettingKeys::DATA));
+    }
+}

@@ -174,7 +174,13 @@ final class RecordTransitionKind extends AbstractSuggestionKind implements Assis
             throw new StaleSuggestionException('changed_meanwhile');
         }
         // Roles, reason and four-eyes of the transition are checked for the person who accepts.
-        $this->lifecycle->transition($record, $workflow, $transition, $by, $suggestion->getRationale());
+        // The reason is the accepting person's statement (S12/S42): their own text if they gave one,
+        // otherwise the assistant's text, marked as such — never presented as the person's words.
+        $own = trim((string) $editedText);
+        $reason = $own !== '' ? $own : $this->text->t($suggestion->getTenant(), 'suggestions.text.record_transition.accepted_reason', [
+            '%rationale%' => (string) $suggestion->getRationale(),
+        ]);
+        $this->lifecycle->transition($record, $workflow, $transition, $by, $reason);
 
         return $record;
     }

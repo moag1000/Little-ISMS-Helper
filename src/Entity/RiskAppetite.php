@@ -316,20 +316,20 @@ class RiskAppetite
     }
 
     /**
-     * S34 (R6): hash of everything the approval vouches for (the thresholds and scope, not
-     * the approval itself): when it changes after an edit, the approval is withdrawn.
+     * Fields a stamped approval does not vouch for: a change of any other field withdraws it
+     * ({@see \App\EventListener\ApprovalWithdrawalGuard}, S42 N10-04).
      */
-    public function valueFingerprint(): string
-    {
-        $values = get_object_vars($this);
-        unset($values['id'], $values['tenant'], $values['approvedBy'], $values['approvedAt'], $values['createdAt'], $values['updatedAt']);
+    public const array APPROVAL_NEUTRAL_FIELDS = ['id', 'tenant', 'approvedBy', 'approvedAt', 'createdAt', 'updatedAt'];
 
-        return hash('sha256', serialize($values));
-    }
-
-    /** S34: stamped only by the approve action (CISO / top management). */
+    /**
+     * S34: stamped only by the approve action (CISO / top management). An approval that stands is
+     * evidence of who vouched when: a second call does not replace it (withdraw first).
+     */
     public function approve(User $by, DateTimeInterface $at): static
     {
+        if ($this->isApproved()) {
+            return $this;
+        }
         $this->approvedBy = $by;
         $this->approvedAt = $at;
 
