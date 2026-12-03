@@ -160,6 +160,19 @@ Was die Assistentenverbindung nur der DSB-Rolle gibt (S24), zeigt auch die Web-O
 | S38: Den Datensatz einer Freigabekette löst nur `WorkflowSubjectResolver` aus (Typ, ID) auf: Typ nur in seiner einen Schreibweise eines Datensatzes mit Organisation (kein Klassenname, kein unbekannter Typ, kein Katalog); eine neue Kette (`WorkflowService::startWorkflow()`, `/workflow/start/…` → 404) nur auf einem vorhandenen Datensatz der handelnden Organisation, ihr Mandant ist der des Datensatzes, nie der des Aufrufers; eine laufende Kette (Voter, Fristenquelle/Erinnerungen, Statusbrücke, `getWorkflowInstance()`) erreicht nur den Datensatz ihrer eigenen Organisation; der Gegenstand eines Vorschlags benennt Zuständige nur aus seiner Organisation | `tests/Controller/WorkflowStartTenantScopeTest`, `tests/Service/Workflow/WorkflowSubjectResolverTest` (alle regulatorischen Kettentypen lösen auf, andere Schreibweisen nicht, kein weiterer Aufrufer von `subjectClass()`), `WorkflowAutoProgressionBridgeTest::skipsParentOfAnotherOrganisation` |
 | Offen (Folgepaket): Einwilligungen (`ConsentController`, von `ROLE_USER` erfasst), Person, Lieferantenkontakte, Zutritt — Ausnahmen in `phpstan-gates-baseline.neon` (`gate104.read`) | — |
 
+## Empfänger und reservierte Rollen (S36)
+
+Wer eine Meldung oder Mail bekommt und wer für eine Pflicht angefragt wird, beantwortet `ResponsibilityResolver` — nicht „erster Konto-Treffer einer Rolle“ und nicht „alle Admins“.
+
+| Invariante | Beleg |
+|---|---|
+| Die 72-h-Meldung einer Datenpanne (Art. 33 DSGVO) geht an alle DSB-Konten, CISO und Leitung; ohne DSB erreicht sie CISO und Leitung, ohne alle drei als letzte Möglichkeit die Admins (nur informiert). Die Lücke steht als Pflicht „Kein DSB bestellt“ (`DpoUnassignedSource`, Modul `privacy`, Admins handeln) in „Mein Tag“ | `tests/Service/IncidentEscalationWorkflowServiceTest` (ohne DSB, mehrere DSB-Konten, ein Konto mit drei Rollen = eine Mail), `tests/Service/Privacy/DpoUnassignedSourceTest`, `DeadlineLinkReachabilityTest` |
+| Vorfall-Mails (neu, Statuswechsel) gehen an die Verantwortlichen des Vorfalls und die bei Eskalation Informierten (`ResponsibilityResolver::recipientsFor()`), nicht an alle Admins | `tests/Controller/IncidentControllerTest` |
+| Wer `ROLE_DPO` oder `ROLE_TOP_MGMT` nennt (`Responsibility::RESERVED_ROLES`), hat keinen Admin-Rückfall — in `roles()`, `orRoles()`, `thenRoles()` und damit in jeder Fristquelle, auch den Einträgen der `deadline_types.yaml` | `tests/Contract/ReservedStepsContractTest`, `tests/Service/Responsibility/ResponsibilityResolverTest` |
+| `findByRoleInTenant()` außerhalb des Repositorys steht nur mit `// @role-lookup-ok: <Grund>` (Existenzprüfung, Auswahlliste, Rolle aus geprüfter YAML, Rundmail an alle Inhaber) | `ReservedStepsContractTest::roleLookupsOutsideTheRepositoryCarryAReason`, Gate 82 `check_workflow_roles.py` (Rollennamen) |
+
+Bewusst offen (N9): In-App-Regelmeldungen (`InAppChannel`) sehen weiterhin alle Manager, nur bei aktivem Modul des Ereignisses. Glocke und Center zeigen ausschließlich Regelname, Ereignistyp, Schweregrad und Zeit, nie den Datensatz (`entity_state` wird gespeichert, aber nicht ausgegeben); der Kreis (Manager) ist derselbe wie bei `PersonalDataRecordVoter`. Ein Empfänger je Regel wäre ein eigenes Feature mit Migration.
+
 ## Löschvertrag (S29)
 
 Ein Nachweis bleibt. Was abgeschlossen ist, wird archiviert, nicht gelöscht (ISO 27001 7.5.3, DSGVO Art. 5(2)).

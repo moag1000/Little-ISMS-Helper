@@ -34,7 +34,7 @@ use App\Service\WorkflowService;
 use App\Service\IncidentRiskFeedbackService;
 use App\Service\Risk\RiskIncidentLinkService;
 use App\Repository\RiskIncidentLinkRepository;
-use App\Repository\UserRepository;
+use App\Service\Responsibility\ResponsibilityResolver;
 use App\Service\AuditLogger;
 use App\Controller\Trait\BulkActionTrait;
 use App\Controller\Trait\CurrentUserTrait;
@@ -70,7 +70,7 @@ class IncidentController extends AbstractController
         private readonly GdprBreachAssessmentService $gdprBreachAssessmentService,
         private readonly IncidentBCMImpactService $incidentBCMImpactService,
         private readonly PdfExportService $pdfExportService,
-        private readonly UserRepository $userRepository,
+        private readonly ResponsibilityResolver $responsibility,
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly IncidentEscalationWorkflowService $incidentEscalationWorkflowService,
@@ -265,8 +265,7 @@ class IncidentController extends AbstractController
 
             // Send notification for high/critical severity incidents
             if (in_array($incident->getSeverity(), [IncidentSeverity::High, IncidentSeverity::Critical])) {
-                $admins = $this->userRepository->findByRoleInTenant('ROLE_ADMIN', $incident->getTenant());
-                $this->emailNotificationService->sendIncidentNotification($incident, $admins);
+                $this->emailNotificationService->sendIncidentNotification($incident, $this->responsibility->recipientsFor($incident));
             }
 
             // Auto-progression fires via FieldCompletionAutoTransition Doctrine listener
@@ -434,9 +433,8 @@ class IncidentController extends AbstractController
 
             // Send notification if status changed
             if ($originalStatus !== $incident->getStatus()) {
-                $admins = $this->userRepository->findByRoleInTenant('ROLE_ADMIN', $incident->getTenant());
                 $changeDescription = "Status changed from {$originalStatus?->value} to {$incident->getStatus()?->value}";
-                $this->emailNotificationService->sendIncidentUpdateNotification($incident, $admins, $changeDescription);
+                $this->emailNotificationService->sendIncidentUpdateNotification($incident, $this->responsibility->recipientsFor($incident), $changeDescription);
             }
 
             // Auto-progression fires via FieldCompletionAutoTransition Doctrine listener
