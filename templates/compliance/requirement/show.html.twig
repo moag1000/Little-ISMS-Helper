@@ -121,7 +121,6 @@
 
             {# MRIS — Reifegrad-Tracking pro MHC (nur für MRIS-v1.5 Framework) #}
             {% if is_mris and mris and is_module_active('mris') %}
-                <div data-tour="mris-maturity-table">
                 {% embed '_components/_card.html.twig' with { 'class': 'mb-4' } %}
                     {% block card_header %}
                         <div class="card-header d-flex justify-content-between align-items-center">
@@ -208,7 +207,6 @@
                         {% endif %}
                     {% endblock %}
                 {% endembed %}
-                </div>
             {% endif %}
 
             {# The organisation's controls behind the requirement (what the rule reads) #}
