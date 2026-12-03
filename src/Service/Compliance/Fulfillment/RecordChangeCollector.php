@@ -17,6 +17,7 @@ use App\Entity\ISMSObjective;
 use App\Entity\IsmsRegisterEntry;
 use App\Entity\ManagementDecision;
 use App\Entity\MfaToken;
+use App\Entity\ProcessingActivity;
 use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Entity\ThreatIntelligence;
@@ -64,6 +65,7 @@ final class RecordChangeCollector implements ResetInterface
         Supplier::class => ['record_completeness'],
         ChangeRequest::class => ['record_completeness'],
         ThreatIntelligence::class => ['record_completeness'],
+        ProcessingActivity::class => ['record_completeness'],
         User::class => ['account_mfa'],
         MfaToken::class => ['account_mfa'],
         InternalAudit::class => ['audit_status'],

@@ -171,7 +171,7 @@ readonly class MyDayInboxEnricher
     private function priorityHints(): array
     {
         return array_values(array_filter(
-            $this->alvaHints->getAllTenantGlobalHints(),
+            $this->alvaHints->getAllTenantGlobalHints(onlyTier: 1),
             static fn (AlvaHint $hint): bool => $hint->priorityTier === 1,
         ));
     }

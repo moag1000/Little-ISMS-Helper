@@ -140,7 +140,11 @@ final class SelfAssignmentPathsTest extends WebTestCase
             content: $body
         );
         self::assertSame(403, $this->client->getResponse()->getStatusCode());
-        self::assertStringNotContainsString('json', (string) $this->client->getResponse()->headers->get('Content-Type'), 'denied by the role gate, not by the token check');
+        self::assertNotSame(
+            ['error' => 'Invalid CSRF token'],
+            json_decode((string) $this->client->getResponse()->getContent(), true),
+            'denied by the role gate, not by the token check',
+        );
 
         // As lead auditor the gate opens (the request then fails only on the missing CSRF token).
         LoginWithSecondFactor::login($this->client, $this->em()->find(User::class, $this->user->getId()));

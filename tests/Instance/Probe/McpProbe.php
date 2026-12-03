@@ -130,7 +130,7 @@ final class McpProbe
         $decoded = json_decode($answer['body'], true);
         if (!is_array($decoded)) {
             if (!$errorsExpected) {
-                $result->fail(sprintf('%s: HTTP %d, no JSON: %s', $what, $answer['status'], substr($answer['body'], 0, 120)));
+                $result->fail(sprintf('%s: HTTP %d -> %s, no JSON: %s', $what, $answer['status'], $answer['headers']['location'] ?? '-', substr($answer['body'], 0, 120)));
             }
 
             return [];

@@ -9,6 +9,7 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\SuggestionRepository;
 use App\Service\Ai\AiAssistant;
+use App\Service\Suggestion\Kind\AbstractAiKind;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Responsibility\ResponsibilityResolver;
 use Doctrine\ORM\EntityManagerInterface;
@@ -63,7 +64,7 @@ class RecordDrafts
                 || ($kind instanceof AssistantOnlyKind && !$byAssistant)
                 || !self::matchesClass($kind, $record)
                 || !$this->queue->isKindActive($kind, $tenant)
-                || ($kind->needsModel() && !$byAssistant && !$this->ai->isAvailable($tenant, $key))
+                || ($kind->needsModel() && !$byAssistant && !$this->ai->isAvailable($tenant, $key, $kind instanceof AbstractAiKind && $kind->personalFreeText()))
                 || !$this->mayRequest($kind, $record, $tenant)
                 || !$kind->supportsRecord($record)) {
                 continue;

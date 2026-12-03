@@ -84,6 +84,41 @@ final class TenantlessInsertGuardTest extends KernelTestCase
         $this->em->flush();
     }
 
+    /** R1 (T2): A → B. A request does not move a row out of its organisation into one outside its tree. */
+    #[Test]
+    public function anExistingRowMovedToAnotherOrganisationFailsTheFlush(): void
+    {
+        $location = $this->location();
+        $other = (new Tenant())->setName('Other')->setCode('oth_' . bin2hex(random_bytes(4)));
+        $this->em->persist($other);
+        $this->em->flush();
+        self::getContainer()->get(RequestStack::class)->push(Request::create('/de/location/1/edit', 'POST'));
+
+        $location->setTenant($other);
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('moved to another organisation');
+        $this->em->flush();
+    }
+
+    #[Test]
+    public function anExistingRowMovedToAnotherOrganisationIsMovedBackOutsideTests(): void
+    {
+        $location = $this->location();
+        $other = (new Tenant())->setName('Other')->setCode('oth_' . bin2hex(random_bytes(4)));
+        $this->em->persist($other);
+        $this->em->flush();
+        $stack = self::getContainer()->get(RequestStack::class);
+        $stack->push(Request::create('/de/location/1/edit', 'POST'));
+        $location->setTenant($other);
+
+        $guard = new TenantlessInsertGuard(self::getContainer()->get(TenantContext::class), $stack, new \Psr\Log\NullLogger(), 'prod');
+        $this->em->getUnitOfWork()->computeChangeSets();
+        $guard->onFlush(new \Doctrine\ORM\Event\OnFlushEventArgs($this->em));
+
+        self::assertSame($this->tenant->getId(), $location->getTenant()?->getId(), 'the row stays in its organisation');
+    }
+
     #[Test]
     public function anUpdateKeepingTheTenantIsSaved(): void
     {

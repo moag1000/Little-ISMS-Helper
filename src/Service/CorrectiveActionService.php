@@ -12,7 +12,7 @@ use Doctrine\ORM\EntityManagerInterface;
  *
  * ISO 27001 Clause 10.1. The controller keeps routing, form-handling, flash messages,
  * redirects and tenant-check helpers. All EntityManager writes + audit-log calls live here
- * (audit gate: em_writes_in_controller).
+ * (one place for writes).
  */
 final class CorrectiveActionService
 {

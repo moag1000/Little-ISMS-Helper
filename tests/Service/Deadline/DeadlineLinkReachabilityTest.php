@@ -17,6 +17,7 @@ use App\Service\Deadline\Source\EntityDeadlineSource;
 use App\Service\Deadline\Source\ManagementTrainee;
 use App\Service\Deadline\Source\UpcomingDeletion;
 use App\Service\ManagementDecision\BoardUnassigned;
+use App\Service\Privacy\DpoUnassigned;
 use App\Service\ManagementDecision\StandingApproval;
 use App\Service\ModuleConfigurationService;
 use App\Service\Register\CompetenceGap;
@@ -464,6 +465,7 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
             'retention_deletion' => new UpcomingDeletion('audit_log', 1, 1, new \DateTimeImmutable('+3 days')),
             'nis2_management_training' => new ManagementTrainee($user, null, new \DateTimeImmutable('+3 days')),
             'board_unassigned' => new BoardUnassigned($tenant),
+            'dpo_unassigned' => new DpoUnassigned($tenant),
             'standing_approval' => new StandingApproval(ManagementDecisionType::cases()[0]),
             'risk_acceptance_request' => new RiskAcceptanceRequest($this->riskForApprover($factory->create(Risk::class, $tenant, 'dlr'), $actor)),
             // Duty keys, register types, suggestion kinds and workflow steps decide who is reminded: pick the actor's.

@@ -357,7 +357,9 @@ final class AccessReviewCampaignService
         }
 
         // Notify CISO and Manager-role users in the same tenant
+        // @role-lookup-ok: escalation mail to every CISO and manager of the campaign's organisation, no first hit, no admin set
         $cisoRecipients    = $this->userRepository->findByRoleInTenant('ROLE_CISO', $tenant);
+        // @role-lookup-ok: escalation mail to every CISO and manager of the campaign's organisation, no first hit, no admin set
         $managerRecipients = $this->userRepository->findByRoleInTenant('ROLE_MANAGER', $tenant);
 
         // Merge and de-duplicate by user ID

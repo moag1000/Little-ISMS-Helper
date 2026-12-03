@@ -13,7 +13,9 @@ use DateTimeImmutable;
 use App\Entity\WorkflowInstance;
 use App\Entity\Incident;
 use App\Entity\User;
-use App\Repository\UserRepository;
+use App\Entity\Tenant;
+use App\Service\Responsibility\Responsibility;
+use App\Service\Responsibility\ResponsibilityResolver;
 use App\Workflow\Loader\RegulatoryWorkflowLoader;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -69,7 +71,7 @@ class IncidentEscalationWorkflowService
     public function __construct(
         private readonly WorkflowService $workflowService,
         private readonly EmailNotificationService $emailNotificationService,
-        private readonly UserRepository $userRepository,
+        private readonly ResponsibilityResolver $responsibility,
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
         // Public address (DEFAULT_URI), never the request's Host header — App\Http\PublicUrlGenerator.
@@ -144,10 +146,8 @@ class IncidentEscalationWorkflowService
         $now = new DateTimeImmutable();
         $hoursRemaining = ($deadline->getTimestamp() - $now->getTimestamp()) / 3600;
 
-        // Find DPO, CISO, and CEO
-        $dpo = $this->findUserByRole('ROLE_DPO', $incident);
-        $ciso = $this->findUserByRole('ROLE_CISO', $incident);
-        $ceo = $this->findUserByRole('ROLE_TOP_MGMT', $incident);
+        // DPO, then CISO and top management; the latter two also when nobody is DPO
+        $recipients = $this->breachRecipients($incident);
 
         // Create workflow instance for breach notification approval
         $workflowInstance = $this->workflowService->startWorkflow(
@@ -163,7 +163,7 @@ class IncidentEscalationWorkflowService
         }
 
         // Send immediate notifications
-        $this->notifyDataBreach($incident, $dpo, $ciso, $ceo, $deadline);
+        $this->notifyDataBreach($incident, $recipients, $deadline);
 
         // Audit log
         $this->auditLogger->logCustom(
@@ -175,11 +175,8 @@ class IncidentEscalationWorkflowService
                 'incident_number' => $incident->getIncidentNumber(),
                 'deadline' => $deadline->format('Y-m-d H:i:s'),
                 'hours_remaining' => round($hoursRemaining, 1),
-                'notified' => [
-                    'dpo' => $dpo?->getEmail(),
-                    'ciso' => $ciso?->getEmail(),
-                    'ceo' => $ceo?->getEmail(),
-                ],
+                'notified' => array_map(static fn (User $u): ?string => $u->getEmail(), $recipients),
+                'dpo_assigned' => $this->holding($incident, 'ROLE_DPO') !== [],
             ]
         );
 
@@ -189,7 +186,7 @@ class IncidentEscalationWorkflowService
             'workflow_instance' => $workflowInstance,
             'deadline' => $deadline,
             'hours_remaining' => round($hoursRemaining, 1),
-            'notified_users' => array_filter([$dpo, $ciso, $ceo]),
+            'notified_users' => $recipients,
             'requires_approval' => true,
             'approval_required_by' => ['DPO', 'CISO', 'CEO'],
         ];
@@ -208,9 +205,11 @@ class IncidentEscalationWorkflowService
         ]);
 
         // Find responsible roles
-        $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
-        $ciso = $this->findUserByRole('ROLE_CISO', $incident);
-        $management = $this->findUsersByRole('ROLE_MANAGER', $incident);
+        $recipients = self::distinct(
+            $this->incidentManagers($incident),
+            $this->cisos($incident),
+            $this->managers($incident),
+        );
 
         // Calculate SLA deadline
         $slaDeadline = new DateTimeImmutable()->modify('+' . $this->getSlaHours($incident, 'critical') . ' hours');
@@ -237,17 +236,9 @@ class IncidentEscalationWorkflowService
 
         // Send notifications
         $notifiedUsers = [];
-        if ($incidentManager instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($incidentManager, $incident, 'critical', $slaDeadline, $incidentUrl);
-            $notifiedUsers[] = $incidentManager;
-        }
-        if ($ciso instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($ciso, $incident, 'critical', $slaDeadline, $incidentUrl);
-            $notifiedUsers[] = $ciso;
-        }
-        foreach ($management as $manager) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($manager, $incident, 'critical', $slaDeadline, $incidentUrl);
-            $notifiedUsers[] = $manager;
+        foreach ($recipients as $recipient) {
+            $this->emailNotificationService->sendIncidentEscalationNotification($recipient, $incident, 'critical', $slaDeadline, $incidentUrl);
+            $notifiedUsers[] = $recipient;
         }
 
         // Audit log
@@ -287,8 +278,7 @@ class IncidentEscalationWorkflowService
             'incident_number' => $incident->getIncidentNumber(),
         ]);
 
-        $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
-        $ciso = $this->findUserByRole('ROLE_CISO', $incident);
+        $recipients = self::distinct($this->incidentManagers($incident), $this->cisos($incident));
 
         $slaDeadline = new DateTimeImmutable()->modify('+' . $this->getSlaHours($incident, 'high') . ' hours');
 
@@ -313,13 +303,9 @@ class IncidentEscalationWorkflowService
         );
 
         $notifiedUsers = [];
-        if ($incidentManager instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($incidentManager, $incident, 'high', $slaDeadline, $incidentUrl);
-            $notifiedUsers[] = $incidentManager;
-        }
-        if ($ciso instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($ciso, $incident, 'high', $slaDeadline, $incidentUrl);
-            $notifiedUsers[] = $ciso;
+        foreach ($recipients as $recipient) {
+            $this->emailNotificationService->sendIncidentEscalationNotification($recipient, $incident, 'high', $slaDeadline, $incidentUrl);
+            $notifiedUsers[] = $recipient;
         }
 
         $this->auditLogger->logCustom(
@@ -352,7 +338,7 @@ class IncidentEscalationWorkflowService
      */
     private function escalateMedium(Incident $incident): array
     {
-        $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
+        $incidentManagers = $this->incidentManagers($incident);
         $slaDeadline = new DateTimeImmutable()->modify('+' . $this->getSlaHours($incident, 'medium') . ' hours');
 
         $workflowInstance = $this->workflowService->startWorkflow(
@@ -374,8 +360,8 @@ class IncidentEscalationWorkflowService
             UrlGeneratorInterface::ABSOLUTE_URL
         );
 
-        if ($incidentManager instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($incidentManager, $incident, 'medium', $slaDeadline, $incidentUrl);
+        foreach ($incidentManagers as $recipient) {
+            $this->emailNotificationService->sendIncidentEscalationNotification($recipient, $incident, 'medium', $slaDeadline, $incidentUrl);
         }
 
         $this->auditLogger->logCustom(
@@ -392,7 +378,7 @@ class IncidentEscalationWorkflowService
             'workflow_instance' => $workflowInstance,
             'sla_deadline' => $slaDeadline,
             'sla_hours' => $this->getSlaHours($incident, 'medium'),
-            'notified_users' => $incidentManager instanceof User ? [$incidentManager] : [],
+            'notified_users' => $incidentManagers,
             'requires_approval' => false,
             'auto_notification' => true,
         ];
@@ -405,7 +391,7 @@ class IncidentEscalationWorkflowService
      */
     private function escalateLow(Incident $incident): array
     {
-        $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
+        $incidentManagers = $this->incidentManagers($incident);
         $slaDeadline = new DateTimeImmutable()->modify('+' . $this->getSlaHours($incident, 'low') . ' hours');
 
         // Generate incident URL for email
@@ -416,8 +402,8 @@ class IncidentEscalationWorkflowService
         );
 
         // No workflow for low severity - just track SLA
-        if ($incidentManager instanceof User) {
-            $this->emailNotificationService->sendIncidentEscalationNotification($incidentManager, $incident, 'low', $slaDeadline, $incidentUrl);
+        foreach ($incidentManagers as $recipient) {
+            $this->emailNotificationService->sendIncidentEscalationNotification($recipient, $incident, 'low', $slaDeadline, $incidentUrl);
         }
 
         $this->auditLogger->logCustom(
@@ -434,23 +420,19 @@ class IncidentEscalationWorkflowService
             'workflow_instance' => null,
             'sla_deadline' => $slaDeadline,
             'sla_hours' => $this->getSlaHours($incident, 'low'),
-            'notified_users' => $incidentManager instanceof User ? [$incidentManager] : [],
+            'notified_users' => $incidentManagers,
             'requires_approval' => false,
             'auto_notification' => true,
         ];
     }
 
     /**
-     * Send data breach notifications to DPO, CISO, CEO
+     * Send the data breach notification to everybody the 72h duty names.
+     *
+     * @param list<User> $recipients
      */
-    private function notifyDataBreach(
-        Incident $incident,
-        ?User $dpo,
-        ?User $ciso,
-        ?User $ceo,
-        DateTimeImmutable $deadline
-    ): void {
-        // Generate incident URL for email
+    private function notifyDataBreach(Incident $incident, array $recipients, DateTimeImmutable $deadline): void
+    {
         $incidentUrl = $this->urlGenerator->generate(
             'app_incident_show',
             ['id' => $incident->getId()],
@@ -465,38 +447,98 @@ class IncidentEscalationWorkflowService
             'incident_url' => $incidentUrl,
         ];
 
-        if ($dpo instanceof User) {
-            $this->emailNotificationService->sendDataBreachNotification($dpo, $context);
+        if ($recipients === []) {
+            $this->logger->critical('Data breach 72h notification reached nobody: no DPO, CISO or top management', [
+                'incident_id' => $incident->getId(),
+            ]);
         }
 
-        if ($ciso instanceof User) {
-            $this->emailNotificationService->sendDataBreachNotification($ciso, $context);
-        }
-
-        if ($ceo instanceof User) {
-            $this->emailNotificationService->sendDataBreachNotification($ceo, $context);
+        foreach ($recipients as $recipient) {
+            $this->emailNotificationService->sendDataBreachNotification($recipient, $context);
         }
     }
 
     /**
-     * First active user holding $role inside the incident's organisation.
-     * Never looks outside the incident's tenant — escalation mails carry
-     * incident details that must not reach another organisation.
-     */
-    private function findUserByRole(string $role, Incident $incident): ?User
-    {
-        $users = $this->findUsersByRole($role, $incident);
-        return $users[0] ?? null;
-    }
-
-    /**
-     * All active users holding $role inside the incident's organisation.
+     * Who is told about a data breach (GDPR Art. 33, 72 h): the DPO, the CISO and top
+     * management — every holder, not the first hit. Without a DPO the other two still
+     * get it; the gap itself shows in "Mein Tag" ({@see \App\Service\Privacy\DpoUnassignedSource}).
+     * Last resort when none of the three exists is the admins (told, not asked to act:
+     * the mail is information, the role steps stay reserved).
      *
      * @return list<User>
      */
-    private function findUsersByRole(string $role, Incident $incident): array
+    private function breachRecipients(Incident $incident): array
     {
-        return $this->userRepository->findByRoleInTenant($role, $incident->getTenant());
+        $tenant = $this->tenantOf($incident);
+        if (!$tenant instanceof Tenant) {
+            return [];
+        }
+        $users = $this->responsibility->recipients(
+            Responsibility::roles('ROLE_DPO')
+                ->thenRoles('ROLE_CISO', 'ROLE_TOP_MGMT')
+                ->alsoInform('ROLE_CISO', 'ROLE_TOP_MGMT'),
+            $tenant,
+        );
+
+        return $users !== [] ? $users : $this->responsibility->usersHolding($tenant, 'ROLE_ADMIN');
+    }
+
+    /**
+     * The incident manager: whoever the incident names as responsible (or their deputy),
+     * else the ISB, else the CISO — the resolver's chain, not "first user with a role".
+     *
+     * @return list<User>
+     */
+    private function incidentManagers(Incident $incident): array
+    {
+        $tenant = $this->tenantOf($incident);
+
+        return $tenant instanceof Tenant ? $this->responsibility->resolve(
+            Responsibility::holders($incident->getResponsiblePerson())->orRoles('ROLE_ISB')->thenRoles('ROLE_CISO'),
+            $tenant,
+        ) : [];
+    }
+
+    /** @return list<User> */
+    private function cisos(Incident $incident): array
+    {
+        return $this->holding($incident, 'ROLE_CISO');
+    }
+
+    /** @return list<User> */
+    private function managers(Incident $incident): array
+    {
+        return $this->holding($incident, 'ROLE_MANAGER');
+    }
+
+    /** @return list<User> */
+    private function holding(Incident $incident, string $role): array
+    {
+        $tenant = $this->tenantOf($incident);
+
+        return $tenant instanceof Tenant ? $this->responsibility->usersHolding($tenant, $role) : [];
+    }
+
+    /** Escalation mails carry incident details: never look outside the incident's organisation. */
+    private function tenantOf(Incident $incident): ?Tenant
+    {
+        return $incident->getTenant();
+    }
+
+    /**
+     * @param list<User> ...$groups
+     * @return list<User> each user once
+     */
+    private static function distinct(array ...$groups): array
+    {
+        $unique = [];
+        foreach ($groups as $group) {
+            foreach ($group as $user) {
+                $unique[$user->getId() ?? spl_object_id($user)] ??= $user;
+            }
+        }
+
+        return array_values($unique);
     }
 
     /**
@@ -610,29 +652,20 @@ class IncidentEscalationWorkflowService
 
         if ($isDataBreach) {
             $notifiedRoles = ['DPO', 'CISO', 'CEO'];
-            $dpo = $this->findUserByRole('ROLE_DPO', $incident);
-            $ciso = $this->findUserByRole('ROLE_CISO', $incident);
-            $ceo = $this->findUserByRole('ROLE_TOP_MGMT', $incident);
-            $notifiedUsers = array_filter([$dpo, $ciso, $ceo]);
+            $notifiedUsers = $this->breachRecipients($incident);
         } elseif ($severity === self::SEVERITY_CRITICAL) {
             $notifiedRoles = ['Incident Manager', 'CISO', 'Management'];
-            $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
-            $ciso = $this->findUserByRole('ROLE_CISO', $incident);
-            $management = $this->findUsersByRole('ROLE_MANAGER', $incident);
-            $notifiedUsers = array_merge(
-                $incidentManager instanceof User ? [$incidentManager] : [],
-                $ciso instanceof User ? [$ciso] : [],
-                $management
+            $notifiedUsers = self::distinct(
+                $this->incidentManagers($incident),
+                $this->cisos($incident),
+                $this->managers($incident),
             );
         } elseif ($severity === self::SEVERITY_HIGH) {
             $notifiedRoles = ['Incident Manager', 'CISO'];
-            $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
-            $ciso = $this->findUserByRole('ROLE_CISO', $incident);
-            $notifiedUsers = array_filter([$incidentManager, $ciso]);
+            $notifiedUsers = self::distinct($this->incidentManagers($incident), $this->cisos($incident));
         } elseif ($severity === self::SEVERITY_MEDIUM) {
             $notifiedRoles = ['Incident Manager'];
-            $incidentManager = $this->findUserByRole('ROLE_ISB', $incident);
-            $notifiedUsers = $incidentManager instanceof User ? [$incidentManager] : [];
+            $notifiedUsers = $this->incidentManagers($incident);
         }
 
         // GDPR deadline calculation

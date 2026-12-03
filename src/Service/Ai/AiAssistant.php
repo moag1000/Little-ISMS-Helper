@@ -17,6 +17,11 @@ use Psr\Log\LoggerInterface;
  * calls unless the organisation allowed it. Each call is audit-logged with
  * use case, model, host and whether data was replaced; never with prompt or
  * answer text.
+ *
+ * Free text about data subjects (use cases that read a data subject request
+ * or a breach, `$personalFreeText`) goes only to a local endpoint, never to
+ * an external one, redacted or not: pattern redaction cannot reliably find
+ * a name inside a story (S37b, N3).
  */
 class AiAssistant
 {
@@ -29,22 +34,32 @@ class AiAssistant
     ) {
     }
 
-    public function isAvailable(Tenant $tenant, string $useCase): bool
+    public function isAvailable(Tenant $tenant, string $useCase, bool $personalFreeText = false): bool
     {
-        return $this->settings->isUseCaseEnabled($tenant, $useCase) && $this->settings->endpointFor($tenant) !== null;
+        if (!$this->settings->isUseCaseEnabled($tenant, $useCase)) {
+            return false;
+        }
+        $endpoint = $this->settings->endpointFor($tenant);
+
+        return $endpoint !== null && !($personalFreeText && $endpoint->external);
     }
 
     /**
      * @param string $instructions what to do and the JSON keys to return (the language line is added)
      * @return array{data: array<string, mixed>, model: string}|null
      */
-    public function proposeJson(Tenant $tenant, string $useCase, string $instructions, string $input): ?array
+    public function proposeJson(Tenant $tenant, string $useCase, string $instructions, string $input, bool $personalFreeText = false): ?array
     {
         if (!$this->settings->isUseCaseEnabled($tenant, $useCase)) {
             return null;
         }
         $endpoint = $this->settings->endpointFor($tenant);
         if (!$endpoint instanceof AiEndpoint) {
+            return null;
+        }
+        if ($personalFreeText && $endpoint->external) {
+            $this->log($tenant, $useCase, $endpoint, false, false, 'refused_personal_free_text');
+
             return null;
         }
         $redacted = $endpoint->redactPersonalData;
@@ -117,7 +132,7 @@ class AiAssistant
         return $data;
     }
 
-    private function log(Tenant $tenant, string $useCase, AiEndpoint $endpoint, bool $redacted, bool $ok): void
+    private function log(Tenant $tenant, string $useCase, AiEndpoint $endpoint, bool $redacted, bool $ok, ?string $refusal = null): void
     {
         $this->auditLogger->logCustom(
             'ai.request',
@@ -131,6 +146,7 @@ class AiAssistant
                 'external' => $endpoint->external,
                 'personal_data_replaced' => $redacted,
                 'ok' => $ok,
+                'refusal' => $refusal,
             ],
             sprintf('AI request (%s) to %s', $useCase, $endpoint->host()),
         );

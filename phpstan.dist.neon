@@ -15,14 +15,11 @@ parameters:
     # checks — the class of static bug that previously slipped through.
     level: 5
 
-    # The prod image runs PHP 8.5 while CI analyses on PHP 8.4, so a few
-    # version-specific findings (e.g. postInc.type "++ on literal-string") land
-    # in the baseline on one version but not the other. Tolerate unmatched
-    # baseline entries — genuinely NEW errors still fail the build.
-    # Deliberately kept false (re-checked when src/Entity/ + src/Lifecycle/
-    # were brought into the analysis): turning it on would fail one of the
-    # two PHP versions on entries that only match on the other.
-    reportUnmatchedIgnoredErrors: false
+    # Analysed as PHP 8.4 on every machine (CI runs 8.4, the prod image 8.5), so a baseline entry matches
+    # or is stale regardless of the PHP that runs PHPStan. An entry that no longer matches fails the build:
+    # a fixed finding leaves the baseline, which can then only shrink (G1b; it used to be tolerated).
+    phpVersion: 80400
+    reportUnmatchedIgnoredErrors: true
 
     # src/Entity/ and src/Lifecycle/ are analysed like the rest of src/. They
     # used to be excluded wholesale because they may call setStatus()

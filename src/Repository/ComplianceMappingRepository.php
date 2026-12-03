@@ -45,7 +45,7 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ComplianceMappingRepository extends ServiceEntityRepository
 {
-    use GapRootCauseRecommendationsTrait;
+    use GapRootCauseRecommendationsTrait, \App\Repository\Trait\ComplianceMappingBulkReads;
 
     public function __construct(ManagerRegistry $registry)
     {

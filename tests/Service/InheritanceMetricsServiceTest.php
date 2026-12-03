@@ -29,6 +29,8 @@ final class InheritanceMetricsServiceTest extends TestCase
     private ComplianceRequirementFulfillmentRepository $fulfillmentRepository;
     private ComplianceFrameworkRepository $frameworkRepository;
     private CompliancePolicyService $policy;
+    /** @var array<string, int> framework code => id of the stubbed frameworks */
+    private array $frameworkIds = [];
 
     protected function setUp(): void
     {
@@ -164,9 +166,14 @@ final class InheritanceMetricsServiceTest extends TestCase
         $fulfillmentQb->method('innerJoin')->willReturnSelf();
         $fulfillmentQb->method('where')->willReturnSelf();
         $fulfillmentQb->method('andWhere')->willReturnSelf();
+        $fulfillmentQb->method('groupBy')->willReturnSelf();
         $fulfillmentQb->method('setParameter')->willReturnSelf();
         $fulfillmentQb->method('getQuery')->willReturn($fulfillmentQuery);
         $fulfillmentQuery->method('getSingleScalarResult')->willReturn(100);
+        $fulfillmentQuery->method('getArrayResult')->willReturn([
+            ['fw' => $this->frameworkIds['NIS2'], 'cnt' => 100],
+            ['fw' => $this->frameworkIds['ISO27001'], 'cnt' => 100],
+        ]);
         $this->fulfillmentRepository->method('createQueryBuilder')->willReturn($fulfillmentQb);
 
         $logQbNis2 = $this->createStub(QueryBuilder::class);
@@ -178,13 +185,10 @@ final class InheritanceMetricsServiceTest extends TestCase
         $logQbNis2->method('groupBy')->willReturnSelf();
         $logQbNis2->method('setParameter')->willReturnSelf();
         $logQbNis2->method('getQuery')->willReturn($logQueryNis2);
-        $logQueryNis2->method('getArrayResult')->willReturnOnConsecutiveCalls(
-            [
-                ['status' => FulfillmentInheritanceLog::STATUS_CONFIRMED, 'cnt' => 30],
-                ['status' => FulfillmentInheritanceLog::STATUS_OVERRIDDEN, 'cnt' => 10],
-            ],
-            [],
-        );
+        $logQueryNis2->method('getArrayResult')->willReturn([
+            ['fw' => $this->frameworkIds['NIS2'], 'status' => FulfillmentInheritanceLog::STATUS_CONFIRMED, 'cnt' => 30],
+            ['fw' => $this->frameworkIds['NIS2'], 'status' => FulfillmentInheritanceLog::STATUS_OVERRIDDEN, 'cnt' => 10],
+        ]);
         $this->logRepository->method('createQueryBuilder')->willReturn($logQbNis2);
 
         $this->stubPolicyFactor(0.3);
@@ -215,6 +219,9 @@ final class InheritanceMetricsServiceTest extends TestCase
         $framework = $this->createStub(ComplianceFramework::class);
         $framework->method('getCode')->willReturn($code);
         $framework->method('getName')->willReturn($code);
+        $id = count($this->frameworkIds) + 1;
+        $this->frameworkIds[$code] = $id;
+        $framework->method('getId')->willReturn($id);
         return $framework;
     }
 
@@ -229,6 +236,11 @@ final class InheritanceMetricsServiceTest extends TestCase
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
         $query->method('getSingleScalarResult')->willReturn($count);
+        // the tenant aggregate reads one grouped result for all frameworks
+        $query->method('getArrayResult')->willReturn(array_map(
+            static fn (int $id): array => ['fw' => $id, 'cnt' => $count],
+            array_values($this->frameworkIds),
+        ));
 
         $this->fulfillmentRepository->method('createQueryBuilder')->willReturn($qb);
     }
@@ -239,8 +251,12 @@ final class InheritanceMetricsServiceTest extends TestCase
     private function stubLogStatusCounts(array $statusCounts): void
     {
         $rows = [];
+        $groupedRows = [];
         foreach ($statusCounts as $status => $cnt) {
             $rows[] = ['status' => $status, 'cnt' => $cnt];
+            foreach ($this->frameworkIds as $id) {
+                $groupedRows[] = ['fw' => $id, 'status' => $status, 'cnt' => $cnt];
+            }
         }
 
         $qb = $this->createStub(QueryBuilder::class);
@@ -252,7 +268,7 @@ final class InheritanceMetricsServiceTest extends TestCase
         $qb->method('groupBy')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
-        $query->method('getArrayResult')->willReturn($rows);
+        $query->method('getArrayResult')->willReturnOnConsecutiveCalls($rows, $groupedRows);
 
         $this->logRepository->method('createQueryBuilder')->willReturn($qb);
     }

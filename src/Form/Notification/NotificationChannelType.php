@@ -15,6 +15,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use App\Validator\Constraint\NoInternalIp;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
@@ -64,6 +65,23 @@ final class NotificationChannelType extends AbstractType
                 'help'        => 'notification.channel.help.config',
                 'shape'       => 'object',
                 'hidden_keys' => ['delivery_mode'],
+                // S37b (N5): the target is checked when it is saved, not only when it is called.
+                'constraints' => [new Assert\Callback(static function (mixed $value, ExecutionContextInterface $context): void {
+                    $channel = $context->getRoot()->getData();
+                    if (!$channel instanceof NotificationChannel || $channel->getType() !== NotificationChannel::TYPE_WEBHOOK) {
+                        return;
+                    }
+                    $url = is_array($value) ? trim((string) ($value['url'] ?? '')) : '';
+                    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+                    if ($url === '' || !in_array($scheme, ['http', 'https'], true)) {
+                        $context->buildViolation('validators.notification.webhook_url_required')->addViolation();
+
+                        return;
+                    }
+                    if (count($context->getValidator()->validate($url, [new NoInternalIp()])) > 0) {
+                        $context->buildViolation('validators.notification.webhook_url_internal')->addViolation();
+                    }
+                })],
                 'fields'      => [
                     ['key' => 'recipients', 'type' => 'tags', 'item_type' => 'email', 'label' => 'notification.channel.config.recipients',
                         'help' => 'notification.channel.config.recipients_help'],

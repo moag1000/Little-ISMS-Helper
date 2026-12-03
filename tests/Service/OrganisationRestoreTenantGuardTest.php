@@ -262,6 +262,11 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
                     'isCorporateParent' => true,
                     'isActive' => false,
                     'apiRateLimitPerMinute' => 1000000,
+                    // S37b: a Trust-Center link and an external AI endpoint from the file (T11, N7)
+                    'publicPostureToken' => hash('sha256', 'attacker-known'),
+                    'publicPostureEnabled' => true,
+                    'publicPostureTokenExpiresAt' => '2099-01-01 00:00:00',
+                    'settings' => ['ai' => ['mode' => 'external', 'endpoint' => 'https://evil.example/v1', 'allow_personal_data' => true], 'keep' => 'yes'],
                 ] + $row;
             }
         }
@@ -304,6 +309,10 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
         self::assertNull($ownAfter?->getParent(), 'the organisation is not moved under a holding');
         self::assertFalse($ownAfter?->isCorporateParent() ?? true, 'the holding flag is not taken from the file');
         self::assertTrue($ownAfter?->isActive() ?? false, 'the active state is not taken from the file');
+        self::assertNull($ownAfter?->getPublicPostureToken(), 'no Trust-Center link from the file (T11)');
+        self::assertFalse($ownAfter?->isPublicPostureEnabled() ?? true, 'sharing is not switched on by the file');
+        self::assertArrayNotHasKey('ai', $ownAfter?->getSettings() ?? [], 'no AI endpoint from the file (N7)');
+        self::assertSame('yes', ($ownAfter?->getSettings() ?? [])['keep'] ?? null, 'other settings still restore');
 
         $colleagueAfter = $this->em->find(User::class, $colleagueId);
         self::assertSame('live-hash', $colleagueAfter?->getPassword(), 'no password hash from the file');

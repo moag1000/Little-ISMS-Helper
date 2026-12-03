@@ -1,6 +1,5 @@
 parameters:
 	ignoreErrors:
-
 		-
 			message: '#^Instanceof between App\\Entity\\Risk and App\\Entity\\Risk will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
@@ -92,6 +91,24 @@ parameters:
 			path: src/Command/AnalyzeMappingQualityCommand.php
 
 		-
+			message: '#^Parameter \#1 \$array \(non\-empty\-list\<non\-falsy\-string\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: src/Command/AuditCatalogMappingsCommand.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Command/AuditCatalogMappingsCommand.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Command/AuditCatalogMappingsCommand.php
+
+		-
 			message: '#^Comparison operation "\>\=" between int\<365, max\> and 365 is always true\.$#'
 			identifier: greaterOrEqual.alwaysTrue
 			count: 1
@@ -102,7 +119,6 @@ parameters:
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/Command/CapturePortfolioSnapshotCommand.php
-
 
 		-
 			message: '#^Instanceof between App\\Entity\\Tenant and App\\Entity\\Tenant will always evaluate to true\.$#'
@@ -135,12 +151,6 @@ parameters:
 			path: src/Command/CaptureReuseSnapshotCommand.php
 
 		-
-			message: '#^Instanceof between DateTime and DateTime will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Command/DpiaReminderCommand.php
-
-		-
 			message: '#^Offset ''requirements…'' on array\{bausteine_read\: int, requirements_read\: int, requirements_skipped_deprecated\: int, created\: int, skipped_existing\: int, errors\: list\<array\{context\: string, message\: string\}\>\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -169,25 +179,6 @@ parameters:
 			identifier: identical.alwaysFalse
 			count: 1
 			path: src/Command/ImportMappingCsvCommand.php
-
-		-
-			message: '#^Parameter \#1 \$array \(non\-empty\-list\<non\-falsy\-string\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
-			identifier: arrayFilter.same
-			count: 1
-			path: src/Command/AuditCatalogMappingsCommand.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between string and null will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/Command/AuditCatalogMappingsCommand.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/Command/AuditCatalogMappingsCommand.php
-
 
 		-
 			message: '#^Offset ''AL3'' on array\{AL1\: 1, AL2\: 2, AL3\: 3\} on left side of \?\? always exists and is not nullable\.$#'
@@ -268,35 +259,10 @@ parameters:
 			path: src/Command/MappingQualitySanityCheckCommand.php
 
 		-
-			message: '#^Instanceof between App\\Entity\\BCExercise and App\\Entity\\BCExercise will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Command/MigrateFreetextOwnersCommand.php
-
-		-
-			message: '#^Instanceof between App\\Entity\\InternalAudit and App\\Entity\\InternalAudit will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Command/MigrateFreetextOwnersCommand.php
-
-		-
-			message: '#^Instanceof between App\\Entity\\Training and App\\Entity\\Training will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Command/MigrateFreetextOwnersCommand.php
-
-		-
 			message: '#^Instanceof between App\\Entity\\ComplianceFramework and App\\Entity\\ComplianceFramework will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/Command/MrisVersionMigrationCommand.php
-
-
-		-
-			message: '#^Instanceof between DateTime and DateTime will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/Command/RiskAcceptanceExpiryReminderCommand.php
 
 		-
 			message: '#^Offset ''errors'' on array\{success\: bool, removed\: int, errors\: array\<int, string\>\} on left side of \?\? always exists and is not nullable\.$#'
@@ -347,12 +313,6 @@ parameters:
 			path: src/Command/SeedPolicyApprovalWorkflowCommand.php
 
 		-
-			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: src/Command/SendNotificationsCommand.php
-
-		-
 			message: '#^Offset 4 on array\{''asset\.create''\|''asset\.delete''\|''asset\.edit''\|''asset\.export''\|''asset\.view''\|''audit\.approve''\|''audit\.create''\|''audit\.delete''\|''audit\.edit''\|''audit\.view''\|''compliance\.edit''\|''compliance\.export''\|''compliance\.view''\|''consent\.create''\|''consent\.edit''\|''consent\.revoke''\|''consent\.view''\|''control\.create''\|''control\.delete''\|''control\.edit''\|''control\.view''\|''data_breach\.close''\|''data_breach\.create''\|''data_breach\.edit''\|''data_breach\.notify…''\|''data_breach\.view''\|''data_subject…''\|''dpia\.approve''\|''dpia\.create''\|''dpia\.edit''\|''dpia\.view''\|''incident\.approve''\|''incident\.create''\|''incident\.delete''\|''incident\.edit''\|''incident\.view''\|''kpi\.export''\|''kpi\.view''\|''policy\.approve''\|''privacy\.report…''\|''processing_activity…''\|''report\.create''\|''report\.export''\|''report\.view''\|''risk\.approve''\|''risk\.create''\|''risk\.delete''\|''risk\.edit''\|''risk\.export''\|''risk\.treat''\|''risk\.view''\|''risk_treatment_plan…''\|''role\.create''\|''role\.delete''\|''role\.edit''\|''role\.view''\|''security_event…''\|''security_event\.view''\|''user\.create''\|''user\.delete''\|''user\.edit''\|''user\.manage…''\|''user\.manage_roles''\|''user\.view''\|''user\.view_all'', ''Approve and publish…''\|''Approve audit…''\|''Approve DPIAs''\|''Approve incident…''\|''Approve risk…''\|''Close / resolve a…''\|''Create and manage…''\|''Create assets''\|''Create audits''\|''Create consent…''\|''Create controls''\|''Create data breach…''\|''Create data subject…''\|''Create DPIAs''\|''Create incidents''\|''Create processing…''\|''Create reports''\|''Create risk…''\|''Create risks''\|''Create roles''\|''Create security…''\|''Create users''\|''Delete assets''\|''Delete audits''\|''Delete controls''\|''Delete incidents''\|''Delete processing…''\|''Delete risks''\|''Delete roles''\|''Delete users''\|''Edit assets''\|''Edit audits''\|''Edit compliance data''\|''Edit consent records''\|''Edit controls''\|''Edit data breach…''\|''Edit data subject…''\|''Edit DPIAs''\|''Edit incidents''\|''Edit processing…''\|''Edit risk treatment…''\|''Edit risks''\|''Edit roles''\|''Edit users''\|''Export asset data''\|''Export compliance…''\|''Export KPI and…''\|''Export privacy /…''\|''Export reports''\|''Export risk data''\|''Manage user…''\|''Manage user roles''\|''Notify affected…''\|''Notify supervisory…''\|''Respond to and…''\|''Respond to data…''\|''Revoke consent…''\|''View all users''\|''View assets''\|''View audits''\|''View compliance data''\|''View consent records''\|''View controls''\|''View data breaches''\|''View data subject…''\|''View DPIAs''\|''View incidents''\|''View KPI dashboards…''\|''View processing…''\|''View reports''\|''View risk treatment…''\|''View risks''\|''View roles''\|''View security events''\|''View users'', ''asset''\|''audit''\|''compliance''\|''control''\|''incident''\|''policy''\|''privacy''\|''report''\|''risk''\|''role''\|''security''\|''user'', ''approve''\|''create''\|''delete''\|''edit''\|''export''\|''view'', ''analytics''\|''assets''\|''audits''\|''authentication''\|''compliance''\|''controls''\|''documents''\|''incidents''\|''privacy''\|''report_builder''\|''risk_treatment_plans''\|''risks'', ''GDPR Art\. 15\-22''\|''GDPR Art\. 30''\|''GDPR Art\. 33''\|''GDPR Art\. 33 \+ 34''\|''GDPR Art\. 34''\|''GDPR Art\. 35''\|''GDPR Art\. 35; Art\.…''\|''GDPR Art\. 5\(2\) —…''\|''GDPR Art\. 7''\|''ISO 27001 A\.5\.1''\|''ISO 27001 A\.5\.15''\|''ISO 27001 A\.5\.15; A…''\|''ISO 27001 A\.5\.18''\|''ISO 27001 A\.5\.24''\|''ISO 27001 A\.5\.24; A…''\|''ISO 27001 A\.5\.24;…''\|''ISO 27001 A\.5\.26; A…''\|''ISO 27001 A\.5\.26;…''\|''ISO 27001 A\.5\.9; A…''\|''ISO 27001 Annex A''\|''ISO 27001 Cl\. 6\.1\.2''\|''ISO 27001 Cl\. 6\.1\.3''\|''ISO 27001 Cl\. 9\.1\.1''\|''ISO 27001 Cl\. 9\.1\.2''\|''ISO 27001 Cl\. 9\.2''\|''ISO 27001 Cl\. 9\.3''\} in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.offset
 			count: 1
@@ -375,12 +335,6 @@ parameters:
 			identifier: nullCoalesce.offset
 			count: 1
 			path: src/Command/SetupPermissionsCommand.php
-
-		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 1
-			path: src/Command/WizardReportCommand.php
 
 		-
 			message: '#^Match arm comparison between ''string_nullable'' and ''string_nullable'' is always true\.$#'
@@ -425,12 +379,6 @@ parameters:
 			path: src/Controller/Admin/ComplianceImportController.php
 
 		-
-			message: '#^Property App\\Controller\\Admin\\CompliancePolicyController\:\:\$translator is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/Controller/Admin/CompliancePolicyController.php
-
-		-
 			message: '#^Offset ''id'' on array\{id\: int, label\: string, hint\?\: string\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -449,49 +397,16 @@ parameters:
 			path: src/Controller/Admin/DataRepairController.php
 
 		-
-			message: '#^Offset 1 on array\{list\<string\>, list\<non\-empty\-string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/Admin/LifecycleOverridesController.php
-
-		-
-			message: '#^Parameter \#1 \$array \(list\<non\-empty\-string\>\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
-			count: 1
-			path: src/Controller/Admin/LifecycleOverridesController.php
-
-
-		-
 			message: '#^Property App\\Controller\\Admin\\SsoWizardController\:\:\$repo is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Controller/Admin/SsoWizardController.php
 
 		-
-			message: '#^Offset ''digest_enabled'' on array\{\}\|array\{email\?\: bool, slack\?\: bool, teams\?\: bool\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/Admin/SystemSettings/NotificationPreferencesController.php
-
-		-
-			message: '#^Offset ''digest_frequency'' on array\{\}\|array\{email\?\: bool, slack\?\: bool, teams\?\: bool\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/Admin/SystemSettings/NotificationPreferencesController.php
-
-		-
-			message: '#^Offset ''webhook_timeout'' on array\{\}\|array\{email\?\: bool, slack\?\: bool, teams\?\: bool\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/Admin/SystemSettings/NotificationPreferencesController.php
-
-
-		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.expr
 			count: 1
 			path: src/Controller/AdminBackupController.php
-
 
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
@@ -502,12 +417,6 @@ parameters:
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.expr
-			count: 1
-			path: src/Controller/AdminTourCompletionController.php
-
-		-
-			message: '#^Property App\\Controller\\AdminTourCompletionController\:\:\$tourService is never read, only written\.$#'
-			identifier: property.onlyWritten
 			count: 1
 			path: src/Controller/AdminTourCompletionController.php
 
@@ -542,18 +451,6 @@ parameters:
 			path: src/Controller/Audit/AuditWorkbookController.php
 
 		-
-			message: '#^Offset ''id'' on array\{id\: int, reason\: string\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/AuditLogController.php
-
-		-
-			message: '#^Offset ''reason'' on array\{id\: int, reason\: string\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/AuditLogController.php
-
-		-
 			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 3
@@ -572,12 +469,6 @@ parameters:
 			path: src/Controller/CertificationBundleController.php
 
 		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 4
-			path: src/Controller/ComplianceExportController.php
-
-		-
 			message: '#^Offset ''coverage_percentage'' on array\{source_framework\: string, target_framework\: string, total_target_requirements\: int, covered_requirements\: int, coverage_percentage\: float, strong_mappings\: int, partial_mappings\: int, weak_mappings\: int\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 6
@@ -594,7 +485,6 @@ parameters:
 			identifier: nullCoalesce.offset
 			count: 2
 			path: src/Controller/ComplianceExportController.php
-
 
 		-
 			message: '#^Strict comparison using \!\=\= between \(int\|false\) and null will always evaluate to true\.$#'
@@ -687,12 +577,6 @@ parameters:
 			path: src/Controller/DocumentController.php
 
 		-
-			message: '#^Parameter \#1 \$array \(list\<App\\Entity\\Document\>\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
-			count: 1
-			path: src/Controller/DocumentController.php
-
-		-
 			message: '#^Property App\\Controller\\DocumentController\:\:\$evidenceCascadeInvalidationService is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
@@ -753,27 +637,9 @@ parameters:
 			path: src/Controller/HomeController.php
 
 		-
-			message: '#^Offset ''count'' on array\{count\: int, control\: App\\Entity\\Control, frameworks\: array\<string, true\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/HomeController.php
-
-		-
-			message: '#^Offset ''count'' on array\{count\: int\<2, max\>, control\: App\\Entity\\Control, frameworks\: array\<string, true\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 2
-			path: src/Controller/HomeController.php
-
-		-
 			message: '#^Offset ''danger''\|''info''\|''warning'' on array\{danger\: 0, warning\: 1, info\: 2\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 2
-			path: src/Controller/HomeController.php
-
-		-
-			message: '#^Offset ''frameworks'' on array\{count\: int\<2, max\>, control\: App\\Entity\\Control, frameworks\: array\<string, true\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
 			path: src/Controller/HomeController.php
 
 		-
@@ -817,7 +683,6 @@ parameters:
 			identifier: notIdentical.alwaysTrue
 			count: 1
 			path: src/Controller/MappingQualityController.php
-
 
 		-
 			message: '#^Offset ''pending_migrations'' on array\{mapping_in_sync\: bool, database_in_sync\: bool, mapping_errors\: array\<string, list\<string\>\>, pending_sql\: list\<string\>, pending_migrations\: list\<string\>, overall_status\: ''error''\|''healthy''\|''warning''\} on left side of \?\? always exists and is not nullable\.$#'
@@ -946,12 +811,6 @@ parameters:
 			path: src/Controller/PolicyWizardController.php
 
 		-
-			message: '#^Cannot use \+\+ on literal\-string\.$#'
-			identifier: postInc.type
-			count: 2
-			path: src/Controller/PortfolioReportController.php
-
-		-
 			message: '#^Offset ''status'' on array\{id\: string, name\: string, status\: string, message\: string\|null, progress_current\: int, progress_total\: int, started_at\: int\|null, updated_at\: int\|null, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -964,21 +823,9 @@ parameters:
 			path: src/Controller/QuickFixController.php
 
 		-
-			message: '#^Offset ''count'' on array\{count\: int, statements\: list\<string\>, destructive\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
-			message: '#^Offset ''count'' on array\{count\: int, statements\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
 			message: '#^Offset ''destructive'' on array\{count\: int, statements\: list\<string\>, destructive\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 2
+			count: 1
 			path: src/Controller/QuickFixController.php
 
 		-
@@ -988,31 +835,7 @@ parameters:
 			path: src/Controller/QuickFixController.php
 
 		-
-			message: '#^Offset ''names'' on array\{pending\: int, names\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
 			message: '#^Offset ''payload'' on array\{id\: string, name\: string, status\: string, message\: string\|null, progress_current\: int, progress_total\: int, started_at\: int\|null, updated_at\: int\|null, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
-			message: '#^Offset ''pending'' on array\{pending\: int, names\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
-			message: '#^Offset ''statements'' on array\{count\: int, statements\: list\<string\>, destructive\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/QuickFixController.php
-
-		-
-			message: '#^Offset ''statements'' on array\{count\: int, statements\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: src/Controller/QuickFixController.php
@@ -1028,7 +851,6 @@ parameters:
 			identifier: isset.offset
 			count: 1
 			path: src/Controller/QuickFixController.php
-
 
 		-
 			message: '#^Right side of && is always true\.$#'
@@ -1090,11 +912,10 @@ parameters:
 			count: 1
 			path: src/Controller/Security/ReauthController.php
 
-
 		-
 			message: '#^Unreachable statement \- code above always terminates\.$#'
 			identifier: deadCode.unreachable
-			count: 2
+			count: 1
 			path: src/Controller/SecurityController.php
 
 		-
@@ -1112,7 +933,7 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 3
+			count: 2
 			path: src/Controller/StatementOfApplicabilityController.php
 
 		-
@@ -1145,8 +966,6 @@ parameters:
 			count: 1
 			path: src/Controller/Tisax/TisaxImportWizardController.php
 
-
-
 		-
 			message: '#^Instanceof between App\\Entity\\User and App\\Entity\\User will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
@@ -1176,12 +995,6 @@ parameters:
 			identifier: function.impossibleType
 			count: 1
 			path: src/Doctrine/TenantFilter.php
-
-		-
-			message: '#^Instanceof between Doctrine\\ORM\\UnitOfWork and Doctrine\\ORM\\UnitOfWork will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/EventListener/AssetOwnerSyncListener.php
 
 		-
 			message: '#^Cannot use array destructuring on Doctrine\\ORM\\PersistentCollection\|list\<mixed\>\.$#'
@@ -1267,7 +1080,6 @@ parameters:
 			count: 1
 			path: src/EventSubscriber/SecurityEventSubscriber.php
 
-
 		-
 			message: '#^Method App\\Form\\AssetType\:\:getSecurityForOwnerPicker\(\) never returns null so it can be removed from the return type\.$#'
 			identifier: return.unusedType
@@ -1339,12 +1151,6 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Form/DataTransformer/JsonArrayTransformer.php
-
-		-
-			message: '#^Call to function is_array\(\) with non\-empty\-array\<int, mixed\> will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Form/DataTransformer/SubcontractorChainTransformer.php
 
 		-
 			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
@@ -1515,18 +1321,10 @@ parameters:
 			path: src/Listener/AutoReactionCorrectiveActionListenerForIncident.php
 
 		-
-			message: '#^Property App\\MessageHandler\\Schedule\\GenerateComplianceReportHandler\:\:\$emailService is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/MessageHandler/Schedule/GenerateComplianceReportHandler.php
-
-
-		-
 			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
 			identifier: greater.alwaysTrue
 			count: 2
 			path: src/Repository/ComplianceMappingRepository.php
-
 
 		-
 			message: '#^Parameter \#1 \$array \(list\<App\\Entity\\IdentityProvider\>\) of array_values is already a list, call has no effect\.$#'
@@ -1539,8 +1337,6 @@ parameters:
 			identifier: nullCoalesce.offset
 			count: 2
 			path: src/Repository/SupplierRepository.php
-
-
 
 		-
 			message: '#^Method App\\Security\\GenericOidcAuthenticator\:\:onAuthenticationFailure\(\) never returns null so it can be removed from the return type\.$#'
@@ -1565,6 +1361,12 @@ parameters:
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Security/GenericOidcAuthenticator.php
+
+		-
+			message: '#^Variable \$items in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: src/Service/AccessReviewCampaignService.php
 
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
@@ -1621,12 +1423,6 @@ parameters:
 			path: src/Service/AuditFreezeSnapshotBuilder.php
 
 		-
-			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
-			count: 1
-			path: src/Service/Authority/VvtBfdiExporter.php
-
-		-
 			message: '#^Call to function is_array\(\) with float\|int will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 2
@@ -1637,18 +1433,6 @@ parameters:
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Service/BCMService.php
-
-		-
-			message: '#^Match arm comparison between ''TenantBranding'' and ''TenantBranding'' is always true\.$#'
-			identifier: match.alwaysTrue
-			count: 1
-			path: src/Service/BackupService.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between non\-empty\-string and false will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/Service/BackupService.php
 
 		-
 			message: '#^Instanceof between App\\Entity\\Asset and App\\Entity\\Asset will always evaluate to true\.$#'
@@ -1764,7 +1548,6 @@ parameters:
 			count: 1
 			path: src/Service/ComplianceAnalyticsService.php
 
-
 		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
@@ -1825,7 +1608,6 @@ parameters:
 			count: 1
 			path: src/Service/ControlEffectivenessService.php
 
-
 		-
 			message: '#^Parameter &\$visited by\-ref type of method App\\Service\\CrossFrameworkLookupService\:\:walkTransitive\(\) expects array\<int, true\>, non\-empty\-array\<''''\|int, true\> given\.$#'
 			identifier: parameterByRef.type
@@ -1844,13 +1626,6 @@ parameters:
 			count: 3
 			path: src/Service/DashboardStatisticsService.php
 
-
-		-
-			message: '#^Cannot call method getStatus\(\) on string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/Service/DashboardStatisticsService.php
-
 		-
 			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
 			identifier: greater.alwaysTrue
@@ -1858,26 +1633,8 @@ parameters:
 			path: src/Service/DashboardStatisticsService.php
 
 		-
-			message: '#^Instanceof between string\|null and Traversable will always evaluate to false\.$#'
-			identifier: instanceof.alwaysFalse
-			count: 1
-			path: src/Service/DashboardStatisticsService.php
-
-		-
 			message: '#^Offset ''overall'' on array\{framework\: array\{code\: string, name\: string, version\: string\|null\}, filter\: array\{absicherungsStufe\: string\|null\}, overall\: array, by_layer\: array\<string, array\>, bausteine\: array\<string, array\>\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/DashboardStatisticsService.php
-
-		-
-			message: '#^Property App\\Service\\DashboardStatisticsService\:\:\$kpiThresholdConfigResolver is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/Service/DashboardStatisticsService.php
-
-		-
-			message: '#^Property App\\Service\\DashboardStatisticsService\:\:\$thresholdConfigRepository is never read, only written\.$#'
-			identifier: property.onlyWritten
 			count: 1
 			path: src/Service/DashboardStatisticsService.php
 
@@ -2056,12 +1813,6 @@ parameters:
 			path: src/Service/DataProtectionImpactAssessmentService.php
 
 		-
-			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Service/DocumentApprovalService.php
-
-		-
 			message: '#^Offset 5 on array\{0\: non\-falsy\-string, 1\: non\-empty\-string, 2\: non\-empty\-string, 3\: non\-empty\-string, 4\: non\-empty\-string, 5\: ''''\|numeric\-string, 6\: non\-empty\-string, 7\?\: non\-empty\-string\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -2122,12 +1873,6 @@ parameters:
 			path: src/Service/Export/CertificationBundleExporter.php
 
 		-
-			message: '#^Property App\\Service\\Export\\CertificationBundleExporter\:\:\$tenantContext is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/Service/Export/CertificationBundleExporter.php
-
-		-
 			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
 			identifier: notIdentical.alwaysFalse
 			count: 1
@@ -2144,12 +1889,6 @@ parameters:
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Service/Export/DeltaAssessmentExcelExporter.php
-
-		-
-			message: '#^Cannot use \+\+ on literal\-string\.$#'
-			identifier: postInc.type
-			count: 2
-			path: src/Service/Export/EntityListExporter.php
 
 		-
 			message: '#^Match arm comparison between ''json'' and ''json'' is always true\.$#'
@@ -2176,11 +1915,22 @@ parameters:
 			path: src/Service/GroupAuditProgramService.php
 
 		-
+			message: '#^Call to function is_writable\(\) with non\-falsy\-string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: src/Service/HealthAutoFixService.php
+
+		-
+			message: '#^Call to function is_writable\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: src/Service/HealthAutoFixService.php
+
+		-
 			message: '#^Comparison operation "\>" between 11 and 0 is always true\.$#'
 			identifier: greater.alwaysTrue
 			count: 1
 			path: src/Service/ISMSContextService.php
-
 
 		-
 			message: '#^Instanceof between App\\Entity\\ComplianceMapping and App\\Entity\\ComplianceMapping will always evaluate to true\.$#'
@@ -2218,6 +1968,11 @@ parameters:
 			count: 1
 			path: src/Service/Import/SpreadsheetParser.php
 
+		-
+			message: '#^Variable \$sheetName on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: src/Service/Import/SpreadsheetParser.php
 
 		-
 			message: '#^Property App\\Service\\IncidentRiskFeedbackService\:\:\$riskRepository is never read, only written\.$#'
@@ -2242,12 +1997,6 @@ parameters:
 			identifier: nullCoalesce.offset
 			count: 1
 			path: src/Service/Job/InRequestJobRunner.php
-
-		-
-			message: '#^Offset ''total'' on array\{summary\: array\<string, int\>, workflows_pending\: array\<int, array\<string, mixed\>\>, workflows_overdue\: array\<int, array\<string, mixed\>\>, four_eyes\: array\<int, array\<string, mixed\>\>, acknowledgements\: array\<int, array\<string, mixed\>\>, findings\: array\<int, array\<string, mixed\>\>, dsrs\: array\<int, array\<string, mixed\>\>, corrective_actions_overdue\: array\<int, array\<string, mixed\>\>, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/LiveCountAggregator.php
 
 		-
 			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
@@ -2312,12 +2061,6 @@ parameters:
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.expr
-			count: 3
-			path: src/Service/MyDayAggregator.php
-
-		-
-			message: '#^Instanceof between App\\Entity\\User and App\\Entity\\User will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/Service/MyDayAggregator.php
 
@@ -2330,18 +2073,6 @@ parameters:
 		-
 			message: '#^Offset ''name'' on array\{id\: int, name\: string, code\: string, compliance_percentage\: float, mandatory\: bool, link\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/MyDayAggregator.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between lowercase\-string&non\-empty\-string and '''' will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/Service/MyDayAggregator.php
-
-		-
-			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
 			count: 1
 			path: src/Service/MyDayAggregator.php
 
@@ -2724,12 +2455,6 @@ parameters:
 			path: src/Service/PortfolioReportService.php
 
 		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 2
-			path: src/Service/ReportBuilderService.php
-
-		-
 			message: '#^Offset ''controls_implemented'' on array\{assetCount\: int, riskCount\: int, openIncidentCount\: int, compliancePercentage\: int, assets_total\: int, assets_critical\: int, risks_total\: int, risks_high\: int, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -2755,12 +2480,6 @@ parameters:
 
 		-
 			message: '#^Property App\\Service\\ReportBuilderService\:\:\$dataBreachRepository is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/Service/ReportBuilderService.php
-
-		-
-			message: '#^Property App\\Service\\ReportBuilderService\:\:\$tenantContext is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Service/ReportBuilderService.php
@@ -2831,10 +2550,15 @@ parameters:
 			count: 1
 			path: src/Service/Restore/RestoreEntityWriter.php
 
-
 		-
 			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Service/Restore/RestoreEntityWriter.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
 			count: 1
 			path: src/Service/Restore/RestoreEntityWriter.php
 
@@ -2874,6 +2598,11 @@ parameters:
 			count: 2
 			path: src/Service/RiskAggregationService.php
 
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: src/Service/RiskForecastService.php
 
 		-
 			message: '#^Property App\\Service\\RiskForecastService\:\:\$tenantContext is never read, only written\.$#'
@@ -2916,14 +2645,6 @@ parameters:
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Service/ScheduledReportService.php
-
-		-
-			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: src/Service/ScheduledReportService.php
-
-
 
 		-
 			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
@@ -2973,7 +2694,6 @@ parameters:
 			count: 1
 			path: src/Service/Soa/SoaSnapshotService.php
 
-
 		-
 			message: '#^Property App\\Service\\Sso\\OidcDiscoveryService\:\:\$logger is never read, only written\.$#'
 			identifier: property.onlyWritten
@@ -3005,6 +2725,12 @@ parameters:
 			path: src/Service/Tisax/RequirementLevelMetadataLoader.php
 
 		-
+			message: '#^Strict comparison using \!\=\= between list\{0\: ''1\.2\.4''\|''8\.3\.1''\|''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 1\?\: ''8\.3\.1''\|''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 2\?\: ''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 3\?\: ''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 4\?\: ''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 5\?\: ''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 6\?\: ''8\.5\.1''\|''8\.5\.2'', 7\?\: ''8\.5\.2''\} and array\{\} will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/Service/Tisax/TisaxCatalogueVersionDetector.php
+
+		-
 			message: '#^Strict comparison using \!\=\= between Doctrine\\Common\\Collections\\Collection\<int, App\\Entity\\WorkflowStep\> and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
@@ -3028,7 +2754,6 @@ parameters:
 			count: 1
 			path: src/Template/SystemTemplateRegistry.php
 
-
 		-
 			message: '#^Call to function method_exists\(\) with Symfony\\Component\\Workflow\\WorkflowInterface and ''getDefinition'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
@@ -3040,52 +2765,3 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Workflow/Loader/RegulatoryWorkflowLoader.php
-
-
-		-
-			message: '#^Call to function str_starts_with\(\) with string and ''/'' will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: src/Controller/DocumentController.php
-
-		-
-			message: '#^Variable \$items in empty\(\) always exists and is not falsy\.$#'
-			identifier: empty.variable
-			count: 1
-			path: src/Service/AccessReviewCampaignService.php
-
-		-
-			message: '#^Call to function is_writable\(\) with non\-falsy\-string will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 3
-			path: src/Service/HealthAutoFixService.php
-
-		-
-			message: '#^Call to function is_writable\(\) with string will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 3
-			path: src/Service/HealthAutoFixService.php
-
-		-
-			message: '#^Variable \$sheetName on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.variable
-			count: 1
-			path: src/Service/Import/SpreadsheetParser.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
-			path: src/Service/Restore/RestoreEntityWriter.php
-
-		-
-			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
-			identifier: greater.alwaysTrue
-			count: 1
-			path: src/Service/RiskForecastService.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between list\{0\: ''1\.2\.4''\|''8\.3\.1''\|''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 1\?\: ''8\.3\.1''\|''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 2\?\: ''8\.3\.2''\|''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 3\?\: ''8\.4\.1''\|''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 4\?\: ''8\.4\.2''\|''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 5\?\: ''8\.4\.3''\|''8\.5\.1''\|''8\.5\.2'', 6\?\: ''8\.5\.1''\|''8\.5\.2'', 7\?\: ''8\.5\.2''\} and array\{\} will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/Service/Tisax/TisaxCatalogueVersionDetector.php

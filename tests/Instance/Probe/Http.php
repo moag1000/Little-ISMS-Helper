@@ -11,6 +11,7 @@ namespace App\Tests\Instance\Probe;
 final class Http
 {
     private readonly string $jar;
+    private string $loginError = '';
 
     public function __construct(private readonly string $base, private readonly ?string $bearer = null)
     {
@@ -42,6 +43,8 @@ final class Http
     {
         $page = $this->request('GET', "/$locale/login");
         if ($page['status'] !== 200) {
+            $this->loginError = sprintf('GET login: HTTP %d %s', $page['status'], $page['headers']['location'] ?? '');
+
             return false;
         }
         $answer = $this->request('POST', "/$locale/login", [
@@ -49,7 +52,15 @@ final class Http
             'Origin' => $this->base,
         ], http_build_query(['_username' => $email, '_password' => $password, '_csrf_token' => 'csrf-token']));
 
+        $this->loginError = sprintf('POST login: HTTP %d -> %s', $answer['status'], $answer['headers']['location'] ?? '-');
+
         return $answer['status'] === 302 && !str_contains($answer['headers']['location'] ?? '', '/login');
+    }
+
+    /** What the last {@see login()} saw, for the failure message. */
+    public function loginError(): string
+    {
+        return $this->loginError;
     }
 
     /**

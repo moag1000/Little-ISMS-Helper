@@ -12,7 +12,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * BusinessContinuityPlan Service — persistence + business logic for BC-Plan entities.
  *
  * The controller keeps routing, form-handling, flash messages, redirects, and
- * module-gating. All EntityManager writes live here (audit gate: em_writes_in_controller).
+ * module-gating. All EntityManager writes live here.
  */
 final class BusinessContinuityPlanService
 {

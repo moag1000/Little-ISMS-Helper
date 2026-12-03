@@ -490,14 +490,13 @@ class AdminBackupController extends AbstractController
             'dry_run' => $request->request->getBoolean('dry_run', false),
             'clear_before_restore' => $request->request->getBoolean('clear_before_restore', false),
             'best_effort' => $request->request->getBoolean('best_effort', false),
-            'admin_password' => $request->request->get('admin_password', ''),
         ];
 
         $this->logger->info('Dispatching async restore job', [
             'user'         => $this->getUser()?->getUserIdentifier(),
             'filename'     => $filename,
             'tenant_scope' => $targetTenantScope?->getId(),
-            'options'      => array_diff_key($options, ['admin_password' => '']), // Don't log password
+            'options'      => $options,
         ]);
 
         $jobId = $this->jobStatusService->create(
@@ -538,6 +537,7 @@ class AdminBackupController extends AbstractController
             $jobId,
             $response,
             $request->getSession(),
+            ['adminPassword' => (string) $request->request->get('admin_password', '')], // sealed, never in clear text in the args
         );
     }
 

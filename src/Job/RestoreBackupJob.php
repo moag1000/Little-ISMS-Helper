@@ -6,6 +6,7 @@ namespace App\Job;
 
 use App\Repository\TenantRepository;
 use App\Service\BackupService;
+use App\Service\Job\JobSecret;
 use App\Service\RestoreService;
 
 /**
@@ -19,7 +20,8 @@ use App\Service\RestoreService;
  * Args:
  *   filename          (string) — backup filename in var/backups/
  *   options           (array)  — see RestoreService::restoreFromBackup()
- *                                  (admin_password is NOT logged)
+ *                                  (without admin_password)
+ *   adminPasswordSealed (string) — the new admin's password, sealed by {@see JobSecret}
  *   targetTenantId    (?int)   — null for cross-tenant restore (ROLE_SUPER_ADMIN)
  *
  * NOTE: the controller already validated the filename pattern + tenant
@@ -31,6 +33,7 @@ final class RestoreBackupJob implements AsyncJobInterface
         private readonly BackupService $backupService,
         private readonly RestoreService $restoreService,
         private readonly TenantRepository $tenantRepository,
+        private readonly JobSecret $jobSecret,
     ) {
     }
 
@@ -46,6 +49,10 @@ final class RestoreBackupJob implements AsyncJobInterface
         }
         if (!is_array($options)) {
             $options = [];
+        }
+        $adminPassword = $this->jobSecret->open((string) $ctx->arg('adminPasswordSealed', ''));
+        if ($adminPassword !== '') {
+            $options['admin_password'] = $adminPassword;
         }
 
         $targetTenantScope = null;

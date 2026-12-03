@@ -50,7 +50,8 @@ JOB_METHODS = r"(?:read|exists|delete|mark\w+|heartbeat|update\w+)"
 # Job types a controller may hold without that reading a job by id. SetupJobStatusService keeps the
 # wizard's fixed job keys in the session of the person setting up (no var/jobs, no id from outside).
 NOT_READERS = {"JobDispatcher", "AsyncJobDispatcher", "JobTenantScope", "JobContext", "AsyncJobInterface",
-               "JobRunnerInterface", "InRequestJobRunner", "MessengerJobRunner", "SetupJobStatusService"}
+               "JobRunnerInterface", "InRequestJobRunner", "MessengerJobRunner", "SetupJobStatusService",
+               "JobSecret"}  # JobSecret seals a password for a job argument, it reads no job
 LEGACY_RECEIVERS = {"jobStatusService": "JobStatusService", "jobStatus": "JobStatusService",
                     "jobs": "JobStatusService"}
 GUARD = re.compile(r"#\[IsGranted\(\s*(?:\\?App\\Security\\Voter\\)?AsyncJobVoter::ACCESS\s*,\s*subject:\s*'(\w+)'")

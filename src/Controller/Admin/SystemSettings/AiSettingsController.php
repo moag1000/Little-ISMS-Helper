@@ -8,6 +8,7 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\SuggestionOrigin;
 use App\Mcp\McpSettings;
+use App\Security\Authority\ExplicitRole;
 use App\Service\Ai\AiAssistant;
 use App\Service\Ai\AiSettings;
 use App\Service\AuditLogger;
@@ -30,6 +31,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * API such as Mistral with its own key — and decides whether personal data
  * may leave the house and which use cases run. The AI only ever fills the
  * suggestion queue; a person decides each proposal.
+ *
+ * Personal data leaves the house only with the data protection officer's
+ * consent (S37b, N7, GDPR Art. 25/28/44): switching to an external endpoint,
+ * changing its address or key and allowing personal data need the assigned
+ * ROLE_DPO (ROLE_ADMIN does not inherit it) or the instance super admin;
+ * an organisation admin may always narrow (back to local/off, stricter).
  */
 // @no-methods-required — class-level path prefix, methods declared per action
 #[Route('/admin/settings/ai')]
@@ -45,6 +52,7 @@ class AiSettingsController extends AbstractController
         private readonly ValidatorInterface $validator,
         private readonly TranslatorInterface $translator,
         private readonly McpSettings $mcpSettings,
+        private readonly ExplicitRole $explicitRole,
     ) {
     }
 
@@ -61,6 +69,7 @@ class AiSettingsController extends AbstractController
             'instance' => $this->settings->instance(),
             'org' => $this->settings->tenant($tenant),
             'use_cases' => array_map(static fn ($k): string => $k->key(), $useCases),
+            'may_approve_external' => $this->mayApproveExternalAi(),
             'default_local_endpoint' => AiSettings::DEFAULT_LOCAL_ENDPOINT,
             'default_external_endpoint' => AiSettings::DEFAULT_EXTERNAL_ENDPOINT,
             'mcp_enabled' => $this->mcpSettings->isEnabled($tenant),
@@ -82,6 +91,17 @@ class AiSettingsController extends AbstractController
 
             return $this->redirectToRoute('admin_settings_ai');
         }
+        $current = $this->settings->tenant($tenant);
+        $allowPersonal = $request->request->getBoolean('allow_personal_data');
+        $widens = ($mode === AiSettings::MODE_EXTERNAL
+                && ($current['mode'] !== AiSettings::MODE_EXTERNAL || $endpoint !== $current['endpoint']
+                    || (string) $request->request->get('api_key', '') !== ''))
+            || ($allowPersonal && !$current['allow_personal_data']);
+        if ($widens && !$this->mayApproveExternalAi()) {
+            $this->addFlash('danger', 'suggestions.ai.flash.external_needs_dpo');
+
+            return $this->redirectToRoute('admin_settings_ai');
+        }
         $enabled = $request->request->all('use_cases');
         $all = array_map(static fn ($k): string => $k->key(), array_filter(
             $this->queue->kinds(),
@@ -95,7 +115,7 @@ class AiSettingsController extends AbstractController
             $model,
             (string) $request->request->get('api_key', '') ?: null,
             $request->request->getBoolean('clear_key'),
-            $request->request->getBoolean('allow_personal_data'),
+            $allowPersonal,
             array_values(array_diff($all, array_map('strval', $enabled))),
         );
         $this->auditLogger->logUpdate(
@@ -187,6 +207,15 @@ class AiSettingsController extends AbstractController
         $this->addFlash('success', 'suggestions.ai.flash.saved');
 
         return $this->redirectToRoute('admin_settings_ai');
+    }
+
+    /** The instance super admin, or a person who holds ROLE_DPO as assigned role (not via ROLE_ADMIN). */
+    private function mayApproveExternalAi(): bool
+    {
+        $user = $this->getUser();
+
+        return $this->isGranted('ROLE_SUPER_ADMIN')
+            || ($user instanceof User && $this->explicitRole->holdsAssigned($user, 'ROLE_DPO'));
     }
 
     /** External endpoints: https, no credentials in the URL, public address (SSRF). */

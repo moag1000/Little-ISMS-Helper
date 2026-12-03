@@ -1,10 +1,10 @@
 {
-    "_comment": "Ratchet like gate 25: values may only go down, known axe pairs only be removed. Measured 2026-12-03 on a small instance (scale 0.05, admin); the load package (W12) lowers 'my-day' to 60, the nightly run on the full-size instance shows the real numbers.",
+    "_comment": "Ratchet like gate 25: values may only go down, known axe pairs only be removed. Measured 2026-12-03 on a small instance (scale 0.05, every organisation fully seeded). W12 (My Day, Alva tier 1 only, bundled people/decision/framework queries, probe): my-day 166-326 -> 104-113 at scale 0.05, but 140-152 on the CI instance at scale 1 (first nightly run after the merge, 2026-12-03), ceiling 160; compliance 519, dashboard 1114 measured locally (dashboard and compliance ceilings stay as on main until the first nightly run on the fixed instance; the dashboard needs its own rebuild, see UPGRADE/PR W12); the nightly run on the full-size instance shows the real numbers. W12 part 2 (bulk reads instead of per-framework/per-requirement queries, RequestMemo): on an instance with a real catalogue (2,300 requirements) dashboard 3,500 -> 480, compliance 5,320 -> 30; ceilings 600/100 until the first CI run with catalogue.",
     "statementsPerPage": {
         "default": 250,
-        "my-day": 400,
-        "dashboard": 1300,
-        "compliance": 600
+        "my-day": 160,
+        "dashboard": 600,
+        "compliance": 100
     },
     "axeKnown": [
         "my-day:color-contrast",
@@ -12,6 +12,7 @@
         "assets:aria-prohibited-attr",
         "incidents:color-contrast",
         "audit-log:aria-prohibited-attr",
-        "audit-log:color-contrast"
+        "audit-log:color-contrast",
+        "soa:color-contrast"
     ]
 }

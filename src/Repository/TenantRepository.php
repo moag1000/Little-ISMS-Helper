@@ -93,14 +93,14 @@ class TenantRepository extends ServiceEntityRepository
      * This method simply queries by token; it does NOT enforce the enabled
      * gate — that is the controller's responsibility.
      *
-     * @param string $token The raw URL token from /trust/{token}
+     * @param string $token The raw URL token from /trust/{token} (the lookup hashes it)
      * @return Tenant|null Tenant entity or null when no token matches
      */
     public function findByPostureToken(string $token): ?Tenant
     {
         return $this->createQueryBuilder('t')
             ->where('t.publicPostureToken = :token')
-            ->setParameter('token', $token)
+            ->setParameter('token', \App\Security\Token\PublicLinkToken::hash($token))
             ->getQuery()
             ->getOneOrNullResult();
     }

@@ -101,15 +101,7 @@ src/Service/Deadline/Source/ThreatLedPenetrationTestSource.php findAll=0 findBy=
 src/Service/Export/EntityListExporter.php findAll=0 findBy=1 fromRequest=0
 src/Service/ManagementReportService.php findAll=16 findBy=0 fromRequest=0
 src/Service/Planning/Source/Adapter/AuditFindingAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/ChangeRequestAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/CorrectiveActionAdapter.php findAll=0 findBy=1 fromRequest=0
 src/Service/Planning/Source/Adapter/DocumentReviewAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/FourEyesAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/IncidentAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/InternalAuditAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/ManagementReviewAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/PolicyAckAdapter.php findAll=0 findBy=1 fromRequest=0
-src/Service/Planning/Source/Adapter/VulnerabilityAdapter.php findAll=0 findBy=1 fromRequest=0
 src/Service/PolicyWizard/Export/PolicyZipExporter.php findAll=0 findBy=1 fromRequest=0
 src/Service/ReportBuilderService.php findAll=2 findBy=0 fromRequest=0
 src/Twig/PeriodicReviewExtension.php findAll=0 findBy=1 fromRequest=0

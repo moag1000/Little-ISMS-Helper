@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Repository\Trait\ComplianceRequirementBulkReads;
 use App\Entity\ComplianceRequirementFulfillment;
 use Deprecated;
 use App\Entity\ComplianceRequirement;
@@ -27,6 +28,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ComplianceRequirementRepository extends ServiceEntityRepository
 {
+    use ComplianceRequirementBulkReads;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, ComplianceRequirement::class);
@@ -408,6 +411,50 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
     }
 
     /**
+     * {@see getFrameworkStatisticsForTenant()} for several frameworks in one query (W12): the four COUNTs per
+     * framework made a framework comparison ~150 queries on My Day, the dashboard and the reports.
+     * Same counting rules (top-level requirements only, `applicable` and 100 % from the tenant's fulfilment row).
+     *
+     * @param list<ComplianceFramework> $frameworks
+     * @return array<int, array{total: int, applicable: int, fulfilled: int, critical_gaps: int}> keyed by framework id
+     */
+    public function getFrameworkStatisticsForTenantBulk(array $frameworks, Tenant $tenant): array
+    {
+        if ($frameworks === []) {
+            return [];
+        }
+        $rows = $this->createQueryBuilder('cr')
+            ->select('IDENTITY(cr.framework) AS fid')
+            ->addSelect('COUNT(DISTINCT cr.id) AS total')
+            ->addSelect('COUNT(DISTINCT CASE WHEN crf.applicable = true THEN cr.id ELSE NULL END) AS applicable')
+            ->addSelect('COUNT(DISTINCT CASE WHEN crf.applicable = true AND crf.fulfillmentPercentage >= 100 THEN cr.id ELSE NULL END) AS fulfilled')
+            ->addSelect("COUNT(DISTINCT CASE WHEN crf.applicable = true AND cr.priority = 'critical' AND crf.fulfillmentPercentage < 100 THEN cr.id ELSE NULL END) AS critical_gaps")
+            ->leftJoin(ComplianceRequirementFulfillment::class, 'crf', 'WITH', 'crf.requirement = cr AND crf.tenant = :tenant')
+            ->where('cr.framework IN (:frameworks)')
+            ->andWhere("cr.parentRequirement IS NULL AND cr.requirementType IN ('core', 'detailed')")
+            ->groupBy('cr.framework')
+            ->setParameter('frameworks', $frameworks)
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getScalarResult();
+
+        $stats = [];
+        foreach ($frameworks as $framework) {
+            $stats[(int) $framework->getId()] = ['total' => 0, 'applicable' => 0, 'fulfilled' => 0, 'critical_gaps' => 0];
+        }
+        foreach ($rows as $row) {
+            $stats[(int) $row['fid']] = [
+                'total' => (int) $row['total'],
+                'applicable' => (int) $row['applicable'],
+                'fulfilled' => (int) $row['fulfilled'],
+                'critical_gaps' => (int) $row['critical_gaps'],
+            ];
+        }
+
+        return $stats;
+    }
+
+    /**
      * Get comprehensive compliance statistics for a framework (DEPRECATED - uses global data)
      *
      *
@@ -486,4 +533,5 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
 
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
+
 }
