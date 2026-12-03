@@ -368,11 +368,39 @@ Musterregeln jede Schreibweise einzeln einholen, prüfen CSRF, Modul-Gate und Jo
 | B27–B40 | Gates 62, 71, 73–75, 78–81, 87 | siehe `test_t4_quality_gate_mutations.py` (Risikowert über Variable/`in_array`/Konstante/Cast/Twig-Bereich; Copy in Template-Text und JS; `btn btn-` im `set`; Listen-/Detailseite unter anderem Namen; Zeilenumbruch vor `getManagementKPIs`; Ton über `matches`/if-Kette/anderen Alias; dynamischer Stimulus-Controller; EU-Liste geteilt/als Ländernamen; Sortierrichtung in Variable/String/benanntem Argument) | Dateinamen- und Zeilenmuster |
 | T6 | `TenantlessInsertGuard` | Zeile ohne Organisation außerhalb der Tests → `outsideTheTestEnvironmentTheRowIsRepairedNotJustLogged` | Nur Warnung, Zeile blieb für die eigene Organisation unsichtbar; jetzt repariert (neue Zeile bekommt die Organisation der Anfrage, bestehende behält ihre) und protokolliert |
 
-Die Sweeps selbst: `theSpySeesAWrite` beweist den Flush-Spion; Schreiben jenseits des ORM erkennt der Sweep an den
-SQL-Anweisungen (`doctrine.debug_data_holder`), jede Anfrage läuft in einer zurückgerollten Transaktion. Routen,
-deren Variablen sich nicht füllen lassen, werden gezählt; unter 60 % aufgerufener Routen ist der Sweep rot.
-Bewusste Schreibzugriffe beim Ansehen tragen `// @get-write-ok: <Grund>` an der Action (dieselbe Markierung, die
-Gate 65 liest), abgeleitete Tabellen stehen mit Grund in `CsrfRouteSweepTest::ALLOWED_TABLES`.
+Die Sweeps selbst: `theSpySeesAWrite` beweist den Schreib-Spion (`WriteSpy`); Schreiben jenseits des ORM erkennt er an
+den SQL-Anweisungen (`doctrine.debug_data_holder`, auch `INSERT IGNORE`, `REPLACE`, `TRUNCATE`, `MERGE`, ein
+schreibendes `WITH`), jede Anfrage läuft in einer zurückgerollten Transaktion. Bewusste Schreibzugriffe beim Ansehen
+tragen `// @get-write-ok: <Grund>` an der Action (dieselbe Markierung, die Gate 65 liest), abgeleitete Tabellen
+stehen mit Grund in `WriteSpy::ALLOWED_TABLES`.
+
+**R1 (Welle 13, T3/T4/T5/T8 der neunten Bewertung):**
+- `RouteTargets` füllt jede Pfadvariable: Entity-Argumente nach Namen, übrige `{id}` der Reihe nach, ein skalares `int $id` aus
+  dem Quelltext der Action (`$this->xRepository->find($id)`, `find(X::class, $id)`, Hilfsmethode derselben Klasse), sonst ein
+  Eintrag mit Grund in `ROUTE_VARIABLES`/`VARIABLE_ENTITIES`. Stand: 1225 von 1225 Routen erreicht (vorher 1079). Eine
+  unerreichte Route ist rot und steht als Liste in der Meldung (`RoleMatrixRouteSweepTest::everyRouteGetsAUrl`,
+  Ausnahmen nur in `NOT_REACHED` mit Grund); die Schwelle der drei Sweeps liegt bei 95 % statt 60 %.
+- POST/PUT/PATCH/DELETE tragen einen Körper (`RouteBody`: Standardfelder plus ein Eintrag je `XType::class` des Controllers unter
+  dem Block-Präfix), damit ein Formular mit `csrf_protection => false` abgeschickt wird (T3).
+- `audit_log` ist keine pauschale Ausnahme mehr: der Eintrag eines abgewiesenen Schreibaufrufs ist erlaubt, ein GET darf nur
+  die Lesespur schreiben (`view`, `export*`, `*.export`, `login_*`, `field.access.*`, `alva_hint_*`). Ein Audit-Eintrag
+  `create`/`update` auf einem GET ist ein Schreibzugriff (so fand der Sweep den Bibliotheks-Export, der „create“ protokollierte).
+- `RoleMatrixRouteSweepTest`: (1) GET schreibt nichts, für USER, AUDITOR, MANAGER, ADMIN und SUPER_ADMIN je einzeln;
+  (2) eine Rolle unter der Anforderung der Route wird abgewiesen (kein 2xx, kein Schreiben; Anforderung aus `#[IsGranted('ROLE_…')]`
+  an Klasse/Action und der Regel `/admin`, SUPER_ADMIN erbt weder ROLE_DPO noch ROLE_TOP_MGMT, also werden auch diese Routen
+  für ihn geprüft); (3) Prüferrollen (Auditor, Group-CISO, Konzern-Auditor, Leitung) schreiben nichts, wo `ReadOnlyRoleSubscriber`
+  die Route sperrt; (4) ein Administrator der Organisation A ruft jede Route mit der Id eines Datensatzes der Organisation B
+  auf (CSRF-Attributprüfung ausgeschaltet, nur in diesen Läufen, die abweisen sollen): keine Daten von B in der Antwort, kein
+  Schreiben. Bekannte Funde stehen in `FOREIGN_KNOWN` und können nur schrumpfen.
+- Gegenproben: `ReadOnlyRoleSubscriber::isReadOnlyUser()` gibt immer `false` zurück → Prüfer-Test rot (39 Formular- und
+  Schreibrouten); der Workflow-Start auf einen fremden Datensatz war der erste echte Fund des Fremdmandanten-Tests (S38).
+  Grenzen, ehrlich: Die Rollenanforderung wird aus `#[IsGranted]` und der Regel `/admin` gelesen, ein ersatzlos gestrichenes
+  Attribut an einer Nicht-Admin-Route fällt dem Test nicht auf (dafür gibt es keine zweite Quelle; Voter-Attribute und Ausdrücke
+  werden gar nicht gelesen). Ein Seitenaufruf, der in PostgreSQL an einer MySQL-Abfrage scheitert (Cloud-Threads), wird zu 500
+  und zeigt dem Fremdmandanten-Test keinen Inhalt; CI (MySQL) ist die Referenz.
+- `TenantlessInsertGuard` kennt den Wechsel A → B: eine Anfrage verschiebt keine bestehende Zeile in eine Organisation
+  außerhalb ihres Konzernbaums (Test: Flush scheitert; sonst wird die Zeile zurückgesetzt und protokolliert; Super-Admin ausgenommen).
+- Cloud-Postgres: PDO liefert `bigint` als int, die Entity führt einen String; der Spion zählt solche reinen Typunterschiede nicht.
 
 Bekannte Restlücken (bewusst nicht erkannt, je Gate): 78 `<h1>` in Partials und die 3 Lieferanten-Templates der
 `ternary-tone`-Baseline; 62 `templates/dev`; 75 ein Marker „no record“ auf einer Datensatzseite ohne Kommentar,

@@ -161,11 +161,11 @@ class LibraryImporterController extends AbstractController
         $yaml = $this->roundtripService->exportYaml($framework, $this->tenantContext->getCurrentTenant());
         $filename = sprintf('framework_%s_%s.yaml', $framework->getCode(), date('Ymd'));
 
-        $this->auditLogger->logCreate(
+        // An export is a read: logged as one (R1: the audit entry used to say `create`, i.e. a write on a GET).
+        $this->auditLogger->logExport(
             'LibraryFramework',
             $id,
-            ['framework_code' => $framework->getCode(), 'export_format' => 'yaml'],
-            AuditLogger::ACTION_LIBRARY_FRAMEWORK_EXPORTED_YAML,
+            AuditLogger::ACTION_LIBRARY_FRAMEWORK_EXPORTED_YAML . ': ' . $framework->getCode(),
         );
 
         $response = new Response($yaml);
@@ -194,11 +194,11 @@ class LibraryImporterController extends AbstractController
         $csv = $this->roundtripService->exportCsv($framework, $this->tenantContext->getCurrentTenant());
         $filename = sprintf('framework_%s_%s.csv', $framework->getCode(), date('Ymd'));
 
-        $this->auditLogger->logCreate(
+        // An export is a read: logged as one (R1: the audit entry used to say `create`, i.e. a write on a GET).
+        $this->auditLogger->logExport(
             'LibraryFramework',
             $id,
-            ['framework_code' => $framework->getCode(), 'export_format' => 'csv'],
-            AuditLogger::ACTION_LIBRARY_FRAMEWORK_EXPORTED_CSV,
+            AuditLogger::ACTION_LIBRARY_FRAMEWORK_EXPORTED_CSV . ': ' . $framework->getCode(),
         );
 
         $response = new Response($csv);

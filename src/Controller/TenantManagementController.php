@@ -785,7 +785,8 @@ class TenantManagementController extends AbstractController
         return $this->redirectToRoute('tenant_management_show', ['id' => $tenant->getId()]);
     }
     /**
-     * API endpoint to get ISMS Context for a tenant. @get-write-ok: copies the organisation name into it (idempotent)
+     * API endpoint to get ISMS Context for a tenant. Read only (R1/T9: the organisation name is shown from the
+     * tenant, the context row is kept in sync where it is saved: ISMSContextService::saveContext()).
      */
     #[Route('/admin/tenants/api/tenants/{id}/isms-context', name: 'api_tenant_isms_context', methods: ['GET'])]
     #[IsGranted(new Expression('is_granted("TENANT_VIEW")' . self::IN_SCOPE), 'tenant')]
@@ -804,10 +805,6 @@ class TenantManagementController extends AbstractController
                 ]);
             }
 
-            // Sync organization name from tenant
-            $this->ismsContextService->syncOrganizationNameFromTenant($context);
-            $this->entityManager->flush();
-
             // Get effective context (considering corporate inheritance)
             $effectiveContext = $this->ismsContextService->getEffectiveContext($context);
             $inheritanceInfo = $this->ismsContextService->getContextInheritanceInfo($context);
@@ -817,7 +814,8 @@ class TenantManagementController extends AbstractController
             // Serialize context data
             $contextData = [
                 'id' => $effectiveContext->getId(),
-                'organizationName' => $effectiveContext->getOrganizationName(),
+                // The tenant's own context shows the tenant's name; an inherited one keeps its owner's name.
+                'organizationName' => $effectiveContext === $context ? $tenant->getName() : $effectiveContext->getOrganizationName(),
                 'ismsScope' => $effectiveContext->getIsmsScope(),
                 'scopeExclusions' => $effectiveContext->getScopeExclusions(),
                 'externalIssues' => $effectiveContext->getExternalIssues(),
