@@ -372,7 +372,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         $this->client->loginUser($this->em()->find(User::class, $user->getId()) ?? $user);
         $connection = $this->em()->getConnection();
         $connection->beginTransaction();
-        $spy->reset();
+        $spy->clear();
         $status = 0;
         $body = '';
         try {

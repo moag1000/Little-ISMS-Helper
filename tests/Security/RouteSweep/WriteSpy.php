@@ -54,6 +54,9 @@ final class WriteSpy
     private array $noOpTables = [];
     private array $changedTables = [];
 
+    /** @var array<string, int> statements per connection that belong to earlier calls */
+    private array $skip = [];
+
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly object $queries,
@@ -70,12 +73,15 @@ final class WriteSpy
         $this->em->getEventManager()->removeEventListener([Events::onFlush], $this);
     }
 
-    public function reset(): void
+    public function clear(): void
     {
         $this->written = [];
         $this->noOpTables = [];
         $this->changedTables = [];
-        $this->queries->reset();
+        $this->skip = [];
+        foreach ($this->queries->getData() as $name => $connectionQueries) {
+            $this->skip[$name] = \count($connectionQueries);
+        }
     }
 
     public function onFlush(OnFlushEventArgs $args): void
@@ -127,8 +133,8 @@ final class WriteSpy
     public function writes(string $verb): array
     {
         $writes = $this->written;
-        foreach ($this->queries->getData() as $connectionQueries) {
-            foreach ($connectionQueries as $query) {
+        foreach ($this->queries->getData() as $name => $connectionQueries) {
+            foreach (\array_slice($connectionQueries, $this->skip[$name] ?? 0) as $query) {
                 $sql = trim((string) ($query['sql'] ?? ''));
                 if (self::statementTable($sql) !== null) {
                     $writes[] = 'sql ' . strtok($sql, "\n");

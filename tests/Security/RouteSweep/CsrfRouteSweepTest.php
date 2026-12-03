@@ -120,7 +120,7 @@ final class CsrfRouteSweepTest extends WebTestCase
     {
         $spy = new WriteSpy($this->em(), static::getContainer()->get('doctrine.debug_data_holder'));
         $spy->attach();
-        $spy->reset();
+        $spy->clear();
         $this->em()->persist((new Tenant())->setName('Sweep probe')->setCode('swp_probe_' . bin2hex(random_bytes(3))));
         $this->em()->flush();
         $spy->detach();
@@ -173,7 +173,7 @@ final class CsrfRouteSweepTest extends WebTestCase
             $this->client->loginUser($this->em()->find(User::class, $this->admin->getId()) ?? $this->admin);
             $connection = $this->em()->getConnection();
             $connection->beginTransaction(); // each call rolled back: a failing route cannot poison the next one
-            $spy->reset();
+            $spy->clear();
             try {
                 // T3: a write verb carries a body, so a form with CSRF off is submitted and shows up as a write.
                 $this->client->request($verb, $url, $verb === 'GET' ? [] : RouteBody::for($routes[$name]), [], ['HTTP_ACCEPT' => 'text/html']);
