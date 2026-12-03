@@ -36,10 +36,24 @@ final class Art30Register
     /** Keys of one processor-register row (Art. 30(2)), in print order. */
     public const PROCESSOR_KEYS = ['processor', 'client', 'categories', 'third_country', 'tom', 'subprocessors'];
 
+    /** Fixed wording language; null follows the translator (request, job or schedule language). */
+    private ?string $locale = null;
+
     public function __construct(
         private readonly ProcessingActivityRepository $processingActivityRepository,
         private readonly TranslatorInterface $translator,
     ) {
+    }
+
+    /**
+     * Same register with fixed wording, e.g. 'de' for the BfDI format addressed to the German authority.
+     */
+    public function inLocale(string $locale): static
+    {
+        $copy = clone $this;
+        $copy->locale = $locale;
+
+        return $copy;
     }
 
     /**
@@ -158,7 +172,7 @@ final class Art30Register
             return '—';
         }
         $id = 'processing_activity.legal_basis.' . $key;
-        $text = $this->translator->trans($id, [], 'privacy');
+        $text = $this->translator->trans($id, [], 'privacy', $this->locale);
 
         return $text === $id ? $key : $text;
     }
@@ -384,7 +398,7 @@ final class Art30Register
     /** @param array<string, scalar> $params */
     public function t(string $id, array $params = []): string
     {
-        return $this->translator->trans($id, $params, 'privacy');
+        return $this->translator->trans($id, $params, 'privacy', $this->locale);
     }
 
     private function filled(?string $value): ?string

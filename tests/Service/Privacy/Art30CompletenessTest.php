@@ -340,17 +340,18 @@ final class Art30CompletenessTest extends KernelTestCase
     }
 
     #[Test]
-    public function englishRequesterGetsEnglish(): void
+    public function mainPdfFollowsTheRequesterButBfdiStaysGerman(): void
     {
         self::getContainer()->get('translator')->setLocale('en');
         try {
-            foreach (['bfdi_xlsx', 'bfdi_csv', 'bfdi_pdf', 'main_pdf'] as $variant) {
+            $main = $this->render('main_pdf');
+            self::assertStringNotContainsString('Verantwortlicher:', $main);
+            self::assertStringContainsString('Controller', $main);
+            foreach (['bfdi_xlsx', 'bfdi_csv', 'bfdi_pdf'] as $variant) {
                 $text = $this->render($variant);
-                self::assertStringNotContainsString('Löschfristen', $text, $variant . ' still has German column titles');
-                self::assertStringNotContainsString('Verantwortlicher:', $text, $variant . ' still has German labels');
+                self::assertStringContainsString('Löschfristen', $text, $variant . ' must stay German');
+                self::assertStringNotContainsString('Erasure periods', $text, $variant);
             }
-            self::assertStringContainsString('Erasure periods', $this->render('bfdi_csv'));
-            self::assertStringContainsString('Controller', $this->render('bfdi_pdf'));
         } finally {
             self::getContainer()->get('translator')->setLocale('de');
         }

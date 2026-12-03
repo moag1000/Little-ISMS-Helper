@@ -184,8 +184,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   mit Control-Nummer und Name (die TOM-Zuordnung zeigte bisher nur „—“). *Neu:* Tätigkeiten als Auftragsverarbeiter
   (Art. 30 Abs. 2) stehen in einem eigenen Verzeichnis (eigener Abschnitt im PDF, eigener Reiter in der Excel-Datei)
   und nicht mehr im Verzeichnis nach Abs. 1. Der BfDI-Export enthält wie das Haupt-PDF nur veröffentlichte Tätigkeiten
-  (bisher auch Entwürfe und Archiviertes) und richtet sich nach der Sprache der anfordernden Person (bisher immer
-  Deutsch); das einfache CSV hat die Spalten Rolle, Gemeinsam Verantwortliche, Rechtsgrundlage und die volle
+  (bisher auch Entwürfe und Archiviertes) und bleibt immer deutsch (Formular für die deutsche Aufsichtsbehörde; das Haupt-PDF folgt der Sprache der
+  anfordernden Person); das einfache CSV hat die Spalten Rolle, Gemeinsam Verantwortliche, Rechtsgrundlage und die volle
   Maßnahmen-Spalte (bisher auf 100 Zeichen gekürzt). Compliance-Assistent DSGVO: neuer Datencheck „Register vollständig
   (Art. 30)“ (Rechtsgrundlage, Löschfrist, Maßnahmen der veröffentlichten Tätigkeiten).
 

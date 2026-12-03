@@ -24,8 +24,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  *
  * Formats: XLSX (multi-tab), CSV (BfDI column order), PDF (via Twig/DomPDF).
  * What a cell says comes from {@see Art30Register} (the same source as the VVT PDF);
- * wording follows the translator's locale, so the register is German for a German
- * authority and English when an English one asks.
+ * wording is always German (the BfDI template is the form for the German authority).
  *
  * Only published activities are part of the register (drafts, activities in review
  * and archived ones are not). Activities carried out for another controller form the
@@ -38,10 +37,16 @@ final class VvtBfdiExporter
     /** Header fill colour (BfDI uses blue tones in the official template). */
     private const HEADER_BG = 'E8F0FE';
 
+    /** The BfDI format goes to the German supervisory authority: always German (I18N-7). */
+    private const LOCALE = 'de';
+
+    private readonly Art30Register $register;
+
     public function __construct(
-        private readonly Art30Register $register,
+        Art30Register $register,
         private readonly PdfExportService $pdfExportService,
     ) {
+        $this->register = $register->inLocale(self::LOCALE);
     }
 
     // ─── XLSX Export ─────────────────────────────────────────────────────────

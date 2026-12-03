@@ -47,6 +47,7 @@ NOT_PDF = {
 # German on purpose (I18N-7): forms addressed to German authorities follow their German templates
 # (BfDI register, notifications to BfDI / Landesdatenschutz / BSI-Meldestelle and the generic DPA letter).
 GERMAN_ON_PURPOSE = {
+    "templates/processing_activity/vvt_bfdi_export.html.twig",
     "templates/authority/notification/bfdi_breach.html.twig",
     "templates/authority/notification/bsi_meldestelle.html.twig",
     "templates/authority/notification/generic_breach.html.twig",

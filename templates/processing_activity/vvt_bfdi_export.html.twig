@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ app.locale }}">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>{{ 'art30.title'|trans({}, 'privacy') }}</title>
+    <title>{{ 'art30.title'|trans({}, 'privacy', 'de') }}</title>
     <style>
         @page {
             margin: 1.5cm;
@@ -84,21 +84,21 @@
 </head>
 <body>
 
-<h1>{{ 'art30.title'|trans({}, 'privacy') }}</h1>
-<p style="margin:0 0 12px; color:#555; font-size:9pt;">{{ 'art30.subtitle'|trans({}, 'privacy') }}</p>
+<h1>{{ 'art30.title'|trans({}, 'privacy', 'de') }}</h1>
+<p style="margin:0 0 12px; color:#555; font-size:9pt;">{{ 'art30.subtitle'|trans({}, 'privacy', 'de') }}</p>
 
 <div class="meta">
     <table>
         {% for key, value in header %}
-        <tr><td>{{ ('art30.header.' ~ key)|trans({}, 'privacy') }}:</td><td>{{ value ?? '—' }}</td></tr>
+        <tr><td>{{ ('art30.header.' ~ key)|trans({}, 'privacy', 'de') }}:</td><td>{{ value ?? '—' }}</td></tr>
         {% endfor %}
-        <tr><td>{{ 'art30.exported_at'|trans({}, 'privacy') }}:</td><td>{{ exportedAt|fa_datetime }}</td></tr>
-        <tr><td>{{ 'art30.count'|trans({}, 'privacy') }}:</td><td>{{ count }}</td></tr>
+        <tr><td>{{ 'art30.exported_at'|trans({}, 'privacy', 'de') }}:</td><td>{{ exportedAt|fa_datetime }}</td></tr>
+        <tr><td>{{ 'art30.count'|trans({}, 'privacy', 'de') }}:</td><td>{{ count }}</td></tr>
     </table>
 </div>
 
 {% if rows|length == 0 %}
-    <p style="color:#e03131; font-weight:bold;">{{ 'art30.none'|trans({}, 'privacy') }}</p>
+    <p style="color:#e03131; font-weight:bold;">{{ 'art30.none'|trans({}, 'privacy', 'de') }}</p>
 {% else %}
 
 <table class="vvt">
@@ -123,7 +123,7 @@
 {% endif %}
 
 {% if processor_rows|length > 0 %}
-<h2>{{ 'art30.processor.title'|trans({}, 'privacy') }}</h2>
+<h2>{{ 'art30.processor.title'|trans({}, 'privacy', 'de') }}</h2>
 <table class="vvt">
     <thead>
         <tr>
@@ -145,7 +145,7 @@
 {% endif %}
 
 <div class="footer">
-    {{ 'art30.footer'|trans({}, 'privacy') }}
+    {{ 'art30.footer'|trans({}, 'privacy', 'de') }}
 </div>
 
 </body>
