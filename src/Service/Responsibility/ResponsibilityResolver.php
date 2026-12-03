@@ -200,6 +200,38 @@ class ResponsibilityResolver implements ResetInterface
     }
 
     /**
+     * Everybody a mail about this record goes to: whoever has to act on it
+     * ({@see responsibleFor()}) plus the people and role holders the record's
+     * deadline sources keep informed. The one answer for record mails (status
+     * change, escalation) — never "all admins" or "first user with a role".
+     *
+     * @return list<User>
+     */
+    public function recipientsFor(object $record): array
+    {
+        $tenant = method_exists($record, 'getTenant') ? $record->getTenant() : null;
+        if (!$tenant instanceof Tenant) {
+            return [];
+        }
+
+        $groups = [$this->responsibleFor($record)];
+        foreach ($this->sources->allForRecord($record) as $source) {
+            $responsibility = $source->responsibleOf($record);
+            $groups[] = $this->accounts($responsibility->informed, $tenant);
+            $groups[] = $responsibility->informedRoles !== [] ? $this->usersHolding($tenant, ...$responsibility->informedRoles) : [];
+        }
+
+        $users = [];
+        foreach ($groups as $group) {
+            foreach ($group as $user) {
+                $users[$user->getId() !== null ? 'id' . $user->getId() : 'o' . spl_object_id($user)] ??= $user;
+            }
+        }
+
+        return array_values($users);
+    }
+
+    /**
      * Whether the user is one who has to act on this record (holder, deputy or
      * fallback role of its deadline source, admins as last resort). The answer
      * behind the `RECORD_RESPONSIBLE` voter attribute: "role OR responsible".

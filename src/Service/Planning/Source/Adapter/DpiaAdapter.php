@@ -9,6 +9,9 @@ use App\Entity\Tenant;
 use App\Enum\DpiaStatus;
 use App\Repository\DataProtectionImpactAssessmentRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -26,7 +29,7 @@ use DateTimeInterface;
  * ownsRecurrence = true because GDPR Art. 35(9) requires periodic re-evaluation
  * and the DPIA entity carries the next-review cadence itself.
  */
-final class DpiaAdapter implements SourceAdapter
+final class DpiaAdapter implements SourceAdapter, PreloadsPeople, ProbesExistence
 {
     public function __construct(
         private readonly DataProtectionImpactAssessmentRepository $repository,
@@ -91,9 +94,20 @@ final class DpiaAdapter implements SourceAdapter
         return $this->findConvertible($tenant);
     }
 
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(DataProtectionImpactAssessment::class);
+    }
+
     public function supports(object $item): bool
     {
         return $item instanceof DataProtectionImpactAssessment;
+    }
+
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['conductorDeputyPersons'];
     }
 
     public function responsibleOf(object $item): Responsibility

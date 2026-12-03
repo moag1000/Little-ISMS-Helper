@@ -9,6 +9,7 @@ my_day:
         standard_dashboard: 'Standard-Dashboard'
 
     board_unassigned_title: 'Keine Leitung zugewiesen: Rolle „Leitung“ (ROLE_TOP_MGMT) in der Benutzerverwaltung vergeben, sonst bleiben Leitungsentscheidungen liegen'
+    dpo_unassigned_title: 'Kein DSB bestellt: Rolle „DSB“ (ROLE_DPO) in der Benutzerverwaltung vergeben, sonst bleiben DSB-Schritte liegen und Datenpannen gehen nur an CISO und Leitung'
     retention_title: '%count% × %type% werden gelöscht'
 
     kpi:
@@ -40,6 +41,7 @@ my_day:
         control_effectiveness_overdue: 'Wirksamkeitstests'
         supplier_reassessment_due: 'Lieferanten-Reassessment'
         dpia_review_overdue: 'DSFA-Reviews'
+        privacy_dpo_unassigned: 'DSB nicht bestellt'
         tia_review_due: 'TIA-Überprüfungen'
         bc_plan_review_overdue: 'BC-Plan-Reviews'
         risk_review_overdue: 'Risiko-Reviews'
@@ -111,6 +113,7 @@ my_day:
         control_effectiveness_overdue: 'Control-Wirksamkeitstest — fällig (ISO 27001 9.1)'
         supplier_reassessment_due: 'Lieferantenbewertung — fällig (A.5.22)'
         dpia_review_overdue: 'DSFA-Review — fällig (DSGVO Art. 35 Abs. 11)'
+        privacy_dpo_unassigned: 'DSB — nicht bestellt (DSGVO Art. 37, BDSG § 38)'
         tia_review_due: 'TIA — Überprüfung fällig (DSGVO Art. 46, EDPB 01/2020)'
         bc_plan_review_overdue: 'BC-Plan — Review fällig (ISO 22301)'
         risk_review_overdue: 'Risiko-Review — fällig (ISO 27001 6.1.3 / 8.2)'

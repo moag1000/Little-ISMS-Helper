@@ -51,7 +51,7 @@ final class RestProbe
             }
             $http = new Http($this->base);
             if (!$http->login($account['email'], $account['password'])) {
-                $result->fail('login failed for ' . $account['email']);
+                $result->fail('login failed for ' . $account['email'] . ' (' . $http->loginError() . ')');
                 continue;
             }
             $sessions[$account['role']] = $http;

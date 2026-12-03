@@ -22,6 +22,11 @@ final class ThreatLedPenetrationTestSource extends EntityDeadlineSource
 {
     public const int CADENCE_MONTHS = 36;
 
+    protected function findOpenReadsOnlyEntityClass(): bool
+    {
+        return true;
+    }
+
     protected function entityClass(): string
     {
         return ThreatLedPenetrationTest::class;

@@ -74,7 +74,6 @@ src/Controller/Admin/Notification/NotificationTemplateController.php
 src/Controller/Admin/SsoProviderController.php
 src/Controller/Admin/SystemSettings/DataRetentionController.php
 src/Controller/Admin/TagController.php
-src/Controller/Admin/TrustCenterAdminController.php
 src/Controller/Admin/WorkflowOverlayController.php
 src/Controller/AdminBackupController.php
 src/Controller/AdminLicensingController.php

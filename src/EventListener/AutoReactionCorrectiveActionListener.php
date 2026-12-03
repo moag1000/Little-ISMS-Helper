@@ -200,8 +200,10 @@ final class AutoReactionCorrectiveActionListener
             }
             // 3) Tenant fallback
             if (empty($recipients) && $this->userRepository !== null) {
+                // @role-lookup-ok: one-off mail to every auditor, else every manager of the organisation
                 $recipients = $this->userRepository->findByRoleInTenant('ROLE_AUDITOR', $tenant);
                 if (empty($recipients)) {
+                    // @role-lookup-ok: one-off mail to every auditor, else every manager of the organisation
                     $recipients = $this->userRepository->findByRoleInTenant('ROLE_MANAGER', $tenant);
                 }
             }

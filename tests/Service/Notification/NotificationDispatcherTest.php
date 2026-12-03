@@ -17,6 +17,9 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Messenger\Envelope;
+use App\Service\Notification\PostResponseQueue;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 #[AllowMockObjectsWithoutExpectations]
@@ -25,12 +28,14 @@ final class NotificationDispatcherTest extends TestCase
     private EntityManagerInterface&MockObject $em;
     private MessageBusInterface&MockObject $bus;
     private NotificationDispatcher $dispatcher;
+    private PostResponseQueue $postResponse;
+    private RequestStack $requests;
 
     protected function setUp(): void
     {
         $this->em         = $this->createMock(EntityManagerInterface::class);
         $this->bus        = $this->createMock(MessageBusInterface::class);
-        $this->dispatcher = new NotificationDispatcher($this->em, $this->bus);
+        $this->dispatcher = new NotificationDispatcher($this->em, $this->bus, $this->postResponse = new PostResponseQueue(), $this->requests = new RequestStack());
     }
 
     private function makeRule(int $ruleId): NotificationRule
@@ -88,6 +93,36 @@ final class NotificationDispatcherTest extends TestCase
         self::assertSame(10, $dispatchedMessages[0]->ruleId);
         self::assertSame(20, $dispatchedMessages[0]->channelId);
         self::assertSame(['severity' => 'high'], $dispatchedMessages[0]->entityState);
+    }
+
+    #[Test]
+    public function aWebhookInsideAWebRequestGoesOutAfterTheResponse(): void
+    {
+        $rule = $this->makeRule(10);
+        $rule->setTenant(new Tenant());
+        $webhook = $this->makeChannel(30)->setType(NotificationChannel::TYPE_WEBHOOK);
+        $rule->addChannel($webhook);
+        $this->requests->push(new Request());
+
+        $this->bus->expects($this->never())->method('dispatch');
+        $this->dispatcher->dispatch($rule, []);
+
+        $queued = $this->postResponse->drain();
+        self::assertCount(1, $queued);
+        self::assertInstanceOf(DispatchNotificationMessage::class, $queued[0]);
+    }
+
+    #[Test]
+    public function aWebhookOutsideAWebRequestIsSentAtOnce(): void
+    {
+        $rule = $this->makeRule(10);
+        $rule->setTenant(new Tenant());
+        $rule->addChannel($this->makeChannel(30)->setType(NotificationChannel::TYPE_WEBHOOK));
+
+        $this->bus->expects($this->once())->method('dispatch')->willReturn(new Envelope(new \stdClass()));
+        $this->dispatcher->dispatch($rule, []);
+
+        self::assertSame([], $this->postResponse->drain());
     }
 
     #[Test]

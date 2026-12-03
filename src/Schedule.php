@@ -10,7 +10,6 @@ use App\Message\Schedule\ExecuteScheduledTaskMessage;
 use App\Message\Schedule\SyncEuvdFeedMessage;
 use App\Repository\ScheduledTaskRepository;
 use App\Service\RetentionEnforcementService;
-use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
@@ -59,11 +58,11 @@ class Schedule implements ScheduleProviderInterface
         ['15 3 * * *', 'app:policy-wizard:purge-sandboxes'],
         // Upload files of bulk imports never committed (30 days); committed ones stay as evidence.
         ['35 3 * * *', 'app:import:purge-abandoned'],
-        ['0 2 * * 0', 'app:tisax:purge-old-ip-addresses'],
+        ['15 2 * * 0', 'app:tisax:purge-old-ip-addresses'], // not at 02:00 with the backup (W12)
         ['30 5 * * *', 'app:suggestions:generate'],
         ['0 7 * * *', 'app:notification:send-digests'],
-        ['0 5 * * *', 'app:evidence:expire'],
-        ['30 5 * * *', 'app:risk:schedule-reviews'],
+        ['10 5 * * *', 'app:evidence:expire'], // 05:00 is the EUVD feed (W12)
+        ['20 5 * * *', 'app:risk:schedule-reviews'], // before the suggestions run at 05:30 (W12)
         // Open policy acknowledgements follow audience and version (late joiners, new versions) before the 07:00 digest.
         ['40 5 * * *', 'app:policy-wizard:send-ack-requests'],
     ];
@@ -72,7 +71,6 @@ class Schedule implements ScheduleProviderInterface
         private CacheInterface $cache,
         private ScheduledTaskRepository $taskRepository,
         private LoggerInterface $logger,
-        private EntityManagerInterface $entityManager,
     ) {
     }
 
@@ -132,16 +130,8 @@ class Schedule implements ScheduleProviderInterface
     private function addDatabaseTasks(SymfonySchedule $schedule): void
     {
         try {
-            // Check if scheduled_task table exists before querying
-            $connection = $this->entityManager->getConnection();
-            $schemaManager = $connection->createSchemaManager();
-            $tables = $schemaManager->listTableNames();
-
-            if (!in_array('scheduled_task', $tables)) {
-                $this->logger->info('scheduled_task table does not exist yet, skipping database tasks');
-                return;
-            }
-
+            // No table listing per build (W12: every schedule build asked the database for all its tables).
+            // A missing table or database (installation, upgrade) fails the query below and is caught.
             $tasks = $this->taskRepository->findEnabled();
 
             foreach ($tasks as $task) {

@@ -81,6 +81,13 @@ final class InstanceSeedCommand extends Command
     ];
     private const int BASE = 24;
 
+    /** One row per organisation (unique per tenant): a second one fails the unique index. */
+    private const array ONE_PER_TENANT = [
+        'DoraRegisterOfInformation', 'Nis2RegistrationProfile', 'GuidedTourStepOverride', 'NotificationTemplate',
+        'SlaDeadlineMonitor', 'PlanningSettings', 'ReuseTrendSnapshot', 'RiskApprovalConfig', 'TenantBranding',
+        'TisaxCrosswalkEntry', 'UnavailabilityCalendar', 'AssetSubType',
+    ];
+
     /** Never built in bulk: identity, security and chained or derived records the application writes itself. */
     private const array SKIP = [
         'User', 'Tenant', 'ApiToken', 'AuditLog', 'SystemSettings', 'Role', 'Permission', 'UserSession',
@@ -234,7 +241,7 @@ final class InstanceSeedCommand extends Command
 
         $records = ['classes' => [], 'pool' => []];
         foreach ($classes as $class => $short) {
-            $total = (int) max(1, round((self::QUANTITIES[$short] ?? self::BASE) * $scale));
+            $total = in_array($short, self::ONE_PER_TENANT, true) ? 1 : (int) max(1, round((self::QUANTITIES[$short] ?? self::BASE) * $scale));
             try {
                 $records['classes'][$short] = $this->fill($class, $short, $tenantIds, $total);
             } catch (\Throwable $e) {

@@ -20,7 +20,7 @@ use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\IncidentRepository;
 use App\Repository\RiskIncidentLinkRepository;
 use App\Repository\RiskRepository;
-use App\Repository\UserRepository;
+use App\Service\Responsibility\ResponsibilityResolver;
 use App\Service\EmailNotificationService;
 use App\Service\GdprBreachAssessmentService;
 use App\Service\IncidentBCMImpactService;
@@ -102,7 +102,7 @@ class IncidentControllerTest extends TestCase
         $this->gdprBreachAssessmentService = $this->createMock(GdprBreachAssessmentService::class);
         $this->incidentBCMImpactService = $this->createMock(IncidentBCMImpactService::class);
         $this->pdfExportService = $this->createMock(PdfExportService::class);
-        $this->userRepository = $this->createMock(UserRepository::class);
+        $this->userRepository = $this->createMock(ResponsibilityResolver::class);
         $this->translator = $this->createMock(TranslatorInterface::class);
         $this->security = $this->createMock(Security::class);
         $this->incidentEscalationWorkflowService = $this->createMock(IncidentEscalationWorkflowService::class);
@@ -420,8 +420,8 @@ class IncidentControllerTest extends TestCase
         $form->method('isSubmitted')->willReturn(true);
         $form->method('isValid')->willReturn(true);
 
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturn($admins);
+        // Mail recipients come from the resolver (who is responsible for the incident), not from "all admins".
+        $this->userRepository->method('recipientsFor')->willReturn($admins);
 
         $this->emailNotificationService->expects($this->once())
             ->method('sendIncidentNotification')
@@ -553,8 +553,8 @@ class IncidentControllerTest extends TestCase
         $form->method('isSubmitted')->willReturn(true);
         $form->method('isValid')->willReturn(true);
 
-        $this->userRepository->method('findByRoleInTenant')
-            ->willReturn($admins);
+        // Mail recipients come from the resolver (who is responsible for the incident), not from "all admins".
+        $this->userRepository->method('recipientsFor')->willReturn($admins);
 
         $this->emailNotificationService->expects($this->once())
             ->method('sendIncidentUpdateNotification')

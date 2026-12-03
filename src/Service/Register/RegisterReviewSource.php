@@ -8,6 +8,7 @@ use App\Entity\IsmsRegisterEntry;
 use App\Entity\Tenant;
 use App\Repository\IsmsRegisterEntryRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\PreloadsPeople;
 use App\Service\Deadline\DeadlineSource;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
@@ -18,7 +19,7 @@ use DateTimeInterface;
  * with a next review date. Owner and deputies act; without an owner the
  * register's maintaining persona (legal → compliance, opportunity → risk, else ISB).
  */
-final class RegisterReviewSource implements DeadlineSource
+final class RegisterReviewSource implements DeadlineSource, PreloadsPeople
 {
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
@@ -78,6 +79,12 @@ final class RegisterReviewSource implements DeadlineSource
     public function supports(object $item): bool
     {
         return $item instanceof IsmsRegisterEntry;
+    }
+
+    /** @return list<string> */
+    public function peopleCollections(): array
+    {
+        return ['deputyPersons'];
     }
 
     public function responsibleOf(object $item): Responsibility

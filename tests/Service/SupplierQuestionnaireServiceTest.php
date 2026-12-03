@@ -35,7 +35,7 @@ final class SupplierQuestionnaireServiceTest extends TestCase
     #[Test]
     public function createAndSendMintsTokenAndMarksSent(): void
     {
-        $q = $this->service()->createAndSend(
+        ['questionnaire' => $q, 'token' => $token] = $this->service()->createAndSend(
             new Tenant(),
             (new Supplier())->setName('ACME'),
             'DORA due diligence',
@@ -43,7 +43,9 @@ final class SupplierQuestionnaireServiceTest extends TestCase
         );
 
         self::assertSame(SupplierQuestionnaire::STATUS_SENT, $q->getStatus());
-        self::assertSame(64, strlen($q->getPublicToken())); // 32 bytes hex
+        self::assertSame(64, strlen($token)); // 32 bytes hex
+        self::assertTrue($q->matchesPublicToken($token), 'the questionnaire keeps the hash of the token it handed out');
+        self::assertFalse($q->matchesPublicToken(hash('sha256', $token)), 'the stored hash is not a working token');
         self::assertNotNull($q->getSentAt());
         self::assertSame('DORA due diligence', $q->getTitle());
         self::assertSame(['send'], $this->lifecycle->appliedTransitions());

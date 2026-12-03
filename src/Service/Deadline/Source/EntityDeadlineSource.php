@@ -6,8 +6,10 @@ namespace App\Service\Deadline\Source;
 
 use App\Entity\Tenant;
 use App\Service\Deadline\DeadlineSource;
+use App\Service\Deadline\ExistenceProbe;
 use App\Service\Deadline\HorizonFilteredSource;
 use App\Service\Deadline\HorizonValue;
+use App\Service\Deadline\ProbesExistence;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
@@ -17,7 +19,7 @@ use Doctrine\ORM\QueryBuilder;
  * entity. A subclass names the entity, the date, when the duty is done, who
  * is responsible and its profile — nothing else.
  */
-abstract class EntityDeadlineSource implements DeadlineSource, HorizonFilteredSource
+abstract class EntityDeadlineSource implements DeadlineSource, HorizonFilteredSource, ProbesExistence
 {
     public function __construct(
         protected readonly EntityManagerInterface $entityManager,
@@ -88,6 +90,28 @@ abstract class EntityDeadlineSource implements DeadlineSource, HorizonFilteredSo
                 yield $item;
             }
         }
+    }
+
+    /**
+     * A source that reads its records through {@see findOpen()} / {@see findOpenDueBy()} of this class reads only
+     * `entityClass()`; one that overrides either may read more (or other) tables and is never probed away.
+     */
+    /** A subclass that overrides findOpen() and reads only records of entityClass() (a subset) says so here. */
+    protected function findOpenReadsOnlyEntityClass(): bool
+    {
+        return false;
+    }
+
+    public function existenceProbe(): ?ExistenceProbe
+    {
+        if ((new \ReflectionMethod($this, 'findOpenDueBy'))->getDeclaringClass()->getName() !== self::class) {
+            return null;
+        }
+        if ((new \ReflectionMethod($this, 'findOpen'))->getDeclaringClass()->getName() !== self::class && !$this->findOpenReadsOnlyEntityClass()) {
+            return null;
+        }
+
+        return new ExistenceProbe($this->entityClass(), $this->dueField());
     }
 
     public function supports(object $item): bool

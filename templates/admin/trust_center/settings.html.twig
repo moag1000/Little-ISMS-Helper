@@ -39,10 +39,11 @@
                     {% endif %}
                 </div>
                 <div class="card-body">
-                    {% if tenant.publicPostureEnabled and publicUrl %}
-                        {# Show the public link #}
+                    {% if tenant.publicPostureEnabled %}
+                        {% if publicUrl %}
+                        {# The link is shown once, right after it was issued: only its hash is stored. #}
                         <div class="mb-4">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold" for="posture-public-url">
                                 {{ 'trust_center.admin.public_link_label'|trans({}, 'trust_center') }}
                             </label>
                             <div class="input-group">
@@ -50,8 +51,7 @@
                                        class="form-control font-monospace small"
                                        id="posture-public-url"
                                        value="{{ publicUrl }}"
-                                       readonly
-                                       aria-label="{{ 'trust_center.admin.public_link_label'|trans({}, 'trust_center') }}">
+                                       readonly>
                                 <button type="button"
                                         class="fa-cyber-btn fa-cyber-btn--ghost"
                                         data-controller="ui-actions"
@@ -64,8 +64,28 @@
                             </div>
                             <div class="form-text">
                                 {{ 'trust_center.admin.public_link_hint'|trans({}, 'trust_center') }}
+                                {{ 'trust_center.admin.link_once_hint'|trans({}, 'trust_center') }}
                             </div>
                         </div>
+                        {% else %}
+                        <p class="mb-3">{{ 'trust_center.admin.link_hidden'|trans({}, 'trust_center') }}</p>
+                        {% endif %}
+                        <p class="mb-4{{ expired ? ' text-danger' : '' }}">
+                            {% if expired %}
+                                {{ 'trust_center.admin.link_expired'|trans({}, 'trust_center') }}
+                            {% else %}
+                                {{ 'trust_center.admin.link_valid_until'|trans({'%date%': tenant.publicPostureTokenExpiresAt|fa_date}, 'trust_center') }}
+                            {% endif %}
+                        </p>
+
+                        {% if not expired %}
+                        <form method="POST" action="{{ path('admin_trust_center_extend') }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('trust_center_extend') }}">
+                            <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost me-2">
+                                {{ 'trust_center.admin.extend'|trans({}, 'trust_center') }}
+                            </button>
+                        </form>
+                        {% endif %}
 
                         {# Regenerate token form #}
                         <form method="POST"

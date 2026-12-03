@@ -187,6 +187,7 @@ final class DocumentApprovalListener
             foreach (['ROLE_CISO', 'ROLE_DPO', 'ROLE_RISK_MANAGER'] as $role) {
                 $recipients = array_merge(
                     $recipients,
+                    // @role-lookup-ok: one-off mail to every CISO, DPO and risk manager of the organisation
                     $this->userRepository->findByRoleInTenant($role, $tenant) ?? []
                 );
             }

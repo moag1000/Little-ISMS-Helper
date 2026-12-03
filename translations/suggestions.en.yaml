@@ -96,6 +96,8 @@ suggestions:
             clear_key: Delete stored key
             allow_personal_data: Send personal data to the external API
             allow_personal_data_help: Off = names, e-mail addresses, phone numbers, IBANs and IP addresses are replaced before sending (GDPR Art. 5(1)(c)). Only switch on with a data processing agreement in place.
+            personal_text_local_only: Free text about data subject requests and breaches never goes to an external endpoint, only to the local model.
+            needs_dpo: An external endpoint and passing on personal data need the consent of the data protection officer (assigned role) or the super admin.
         use_cases:
             title: Use cases
             none: No AI use case is available in the active modules.
@@ -115,6 +117,7 @@ suggestions:
         flash:
             saved: Saved.
             endpoint_invalid: Invalid endpoint. Allowed are http(s) addresses without credentials, external ones https to public addresses only.
+            external_needs_dpo: An external endpoint and personal data can only be changed with the assigned data protection officer role or as super admin. Nothing saved.
             test_ok: 'Connected, model %model% answers.'
             test_failed: 'Connection failed: %error%'
             test_not_configured: AI is off or not set up for this organisation.

@@ -57,92 +57,59 @@ final class PublicPostureControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function validEnabledTokenReturns200(): void
+    public function storedHashIsNotAWorkingToken(): void
     {
-        // Attempt to find (or create) a tenant with an enabled token for smoke-test.
-        // We use the container to look up an existing enabled tenant, if any.
+        // S37b (T18): the table holds only the hash; presenting the stored value must not open the page.
         $client = static::createClient();
         $this->skipIfNoDatabaseConnection($client);
-        $container = static::getContainer();
 
-        $tenantRepo = $container->get(TenantRepository::class);
-        /** @var Tenant|null $enabledTenant */
-        $enabledTenant = null;
+        $tenantRepo = static::getContainer()->get(TenantRepository::class);
+        foreach ($tenantRepo->findAll() as $t) {
+            if ($t->getPublicPostureToken() !== null) {
+                $client->request('GET', '/trust/' . $t->getPublicPostureToken());
+                self::assertResponseStatusCodeSame(404);
 
-        // Look for the first tenant that has posture sharing enabled
-        /** @var Tenant[] $all */
-        $all = $tenantRepo->findAll();
-        foreach ($all as $t) {
-            if ($t->isPublicPostureEnabled() && $t->getPublicPostureToken() !== null) {
-                $enabledTenant = $t;
-                break;
+                return;
             }
         }
-
-        if ($enabledTenant === null) {
-            self::markTestSkipped(
-                'No tenant with publicPostureEnabled=true found in the test DB. ' .
-                'Enable sharing for a tenant via the admin UI to exercise this path.'
-            );
-        }
-
-        $client->request('GET', '/trust/' . $enabledTenant->getPublicPostureToken());
-        self::assertResponseStatusCodeSame(200);
+        self::markTestSkipped('No tenant with a Trust-Center token in the test DB.');
     }
 
     // ── Guard-logic unit tests (no kernel) ────────────────────────────────────
 
     #[Test]
-    public function controllerGuard_disabledTenantFoundByToken_shouldReturn404(): void
+    public function controllerGuard_issuedTokenIsStoredAsHashOnly(): void
     {
-        // Simulate controller guard: token matches DB but sharing is disabled.
-        $token = 'abc123abc123abc123abc123abc123abc123abc123abc123';
-
         $tenant = new Tenant();
-        $tenant->setName('Guard Test Org');
-        $tenant->setCode('guard');
-        $tenant->setPublicPostureToken($token);
-        $tenant->setPublicPostureEnabled(false);  // disabled!
+        $token = $tenant->issuePublicPostureToken();
 
-        // Guard logic mirrored from PublicPostureController::show():
-        $storedToken = $tenant->getPublicPostureToken() ?? '';
-        $tokenValid = hash_equals($storedToken, $token);
-        $sharingActive = $tenant->isPublicPostureEnabled();
-
-        self::assertTrue($tokenValid, 'hash_equals must succeed for matching token');
-        self::assertFalse($sharingActive, 'sharing is disabled — controller must 404');
+        self::assertNotSame($token, $tenant->getPublicPostureToken(), 'the clear token is not stored');
+        self::assertSame(hash('sha256', $token), $tenant->getPublicPostureToken());
+        self::assertTrue($tenant->matchesPublicPostureToken($token));
+        self::assertFalse($tenant->matchesPublicPostureToken((string) $tenant->getPublicPostureToken()), 'the hash is no token');
     }
 
     #[Test]
-    public function controllerGuard_noTenantForToken_hashEqualsFails(): void
+    public function controllerGuard_tokenExpires(): void
     {
-        // Simulate: no tenant found in DB — storedToken is empty, comparison fails.
-        $suppliedToken = 'any-token-from-url';
-        $storedToken   = '';  // empty because $tenant is null
+        $tenant = new Tenant();
+        $issued = new DateTimeImmutable('2026-01-01');
+        $tenant->issuePublicPostureToken($issued);
 
-        $tokenValid = hash_equals($storedToken, $suppliedToken);
-
-        self::assertFalse($tokenValid, 'hash_equals must fail when stored token is empty');
+        self::assertFalse($tenant->isPublicPostureTokenExpired($issued->modify('+364 days')));
+        self::assertTrue($tenant->isPublicPostureTokenExpired($issued->modify('+365 days')));
+        self::assertTrue((new Tenant())->isPublicPostureTokenExpired(), 'a token without expiry date counts as expired');
     }
 
     #[Test]
-    public function controllerGuard_enabledTenantWithMatchingToken_passes(): void
+    public function controllerGuard_extendMovesTheExpiryNotTheToken(): void
     {
-        $token = bin2hex(random_bytes(24));
-
         $tenant = new Tenant();
-        $tenant->setName('Enabled Org');
-        $tenant->setCode('enabled');
-        $tenant->setPublicPostureToken($token);
-        $tenant->setPublicPostureEnabled(true);
+        $token = $tenant->issuePublicPostureToken(new DateTimeImmutable('2026-01-01'));
+        $tenant->extendPublicPostureToken(new DateTimeImmutable('2026-06-01'));
 
-        $storedToken  = $tenant->getPublicPostureToken() ?? '';
-        $tokenValid   = hash_equals($storedToken, $token);
-        $sharingActive = $tenant->isPublicPostureEnabled();
-
-        self::assertTrue($tokenValid);
-        self::assertTrue($sharingActive);
-        // Controller would proceed to render — no 404
+        self::assertTrue($tenant->matchesPublicPostureToken($token));
+        self::assertSame('2027-06-01', $tenant->getPublicPostureTokenExpiresAt()?->format('Y-m-d'));
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────

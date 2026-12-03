@@ -20,7 +20,8 @@ use App\Entity\User;
  *                 nobody holds the first (risk specialists, then any manager)
  *   4. admins   — last resort, so a duty never reaches nobody — except for a
  *                 duty only that role may discharge ({@see withoutAdminFallback()}:
- *                 a board decision does not go to admins, who would get a 403)
+ *                 a board decision does not go to admins, who would get a 403;
+ *                 naming {@see RESERVED_ROLES} (DSB, Leitung) switches it off by itself)
  *
  * Besides the one who acts, a duty may name people to keep informed
  * ({@see alsoInform()}): they see it in My Day and get the reminder mails
@@ -29,6 +30,15 @@ use App\Entity\User;
  */
 final readonly class Responsibility
 {
+    /**
+     * Roles only their holders may act for: ROLE_ADMIN inherits neither (S28), so an admin
+     * asked in their place would get a 403. A duty naming one of them never falls back to
+     * admins — the gap is a duty of its own ("Keine Leitung / Kein DSB bestellt").
+     * One rule here instead of a {@see withoutAdminFallback()} call per source
+     * (`ReservedStepsWithoutAdminFallbackTest` walks every source).
+     */
+    public const array RESERVED_ROLES = ['ROLE_DPO', 'ROLE_TOP_MGMT'];
+
     /**
      * @param list<User|Person> $holders
      * @param list<User|Person> $deputies
@@ -59,7 +69,7 @@ final readonly class Responsibility
 
     public static function roles(string ...$roles): self
     {
-        return new self([], [], array_values($roles));
+        return new self([], [], array_values($roles), adminFallback: !self::reserves($roles));
     }
 
     /** Whoever is responsible for that record (resolved through its deadline source). */
@@ -80,7 +90,10 @@ final readonly class Responsibility
 
     public function orRoles(string ...$roles): self
     {
-        return $this->with(roles: array_values(array_unique([...$this->roles, ...$roles])));
+        return $this->with(
+            roles: array_values(array_unique([...$this->roles, ...$roles])),
+            adminFallback: $this->adminFallback && !self::reserves($roles),
+        );
     }
 
     /**
@@ -89,7 +102,10 @@ final readonly class Responsibility
      */
     public function thenRoles(string ...$roles): self
     {
-        return $this->with(fallbackRoles: array_values(array_unique([...$this->fallbackRoles, ...$roles])));
+        return $this->with(
+            fallbackRoles: array_values(array_unique([...$this->fallbackRoles, ...$roles])),
+            adminFallback: $this->adminFallback && !self::reserves($roles),
+        );
     }
 
     /**
@@ -115,6 +131,12 @@ final readonly class Responsibility
             informed: [...$this->informed, ...$people],
             informedRoles: array_values(array_unique([...$this->informedRoles, ...$roles])),
         );
+    }
+
+    /** @param list<string> $roles */
+    private static function reserves(array $roles): bool
+    {
+        return array_intersect($roles, self::RESERVED_ROLES) !== [];
     }
 
     /**

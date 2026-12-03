@@ -35,6 +35,8 @@ class ObligationInbox implements ResetInterface
         private readonly DeadlineSourceRegistry $sources,
         private readonly ResponsibilityResolver $responsibility,
         private readonly LoggerInterface $logger = new NullLogger(),
+        private readonly ?PeopleCollectionPreloader $preloader = null,
+        private readonly ?DeadlineProbe $probe = null,
     ) {
     }
 
@@ -109,16 +111,31 @@ class ObligationInbox implements ResetInterface
     {
         $today = $now->setTime(0, 0);
         $open = [];
-        foreach ($this->sources->active($tenant) as $source) {
+        $sources = array_values(array_filter(
+            $this->sources->active($tenant),
+            static function (DeadlineSource $s) use ($urgentOnly): bool {
+                try {
+                    return !$urgentOnly || $s->profile()->urgentHours !== null;
+                } catch (\Throwable) {
+                    return false;
+                }
+            },
+        ));
+        $candidates = $this->candidates($tenant, $sources, $today);
+        foreach ($sources as $source) {
+            if ($candidates !== null && !isset($candidates[$source->slug()])) {
+                continue; // the probe found no record this source could show
+            }
             try {
                 $profile = $source->profile();
-                if ($urgentOnly && $profile->urgentHours === null) {
-                    continue;
-                }
                 $horizon = $profile->leadDays !== null ? $today->modify(sprintf('+%d days', $profile->leadDays + 1)) : null;
                 $records = $horizon !== null && $source instanceof HorizonFilteredSource
                     ? $source->findOpenDueBy($tenant, $horizon)
                     : $source->findOpen($tenant);
+                if ($source instanceof PreloadsPeople && $this->preloader instanceof PeopleCollectionPreloader) {
+                    $records = [...$records];
+                    $this->preloader->preload($records, $source->peopleCollections());
+                }
                 foreach ($records as $record) {
                     if ($source->isCompleted($record)) {
                         continue;
@@ -146,6 +163,47 @@ class ObligationInbox implements ResetInterface
         }
 
         return $open;
+    }
+
+    /**
+     * One probe query for all sources that can say what they read: those without a candidate record are skipped.
+     *
+     * @param list<DeadlineSource> $sources
+     * @return array<string, true>|null slugs to run; null = run all
+     */
+    private function candidates(Tenant $tenant, array $sources, DateTimeImmutable $today): ?array
+    {
+        if (!$this->probe instanceof DeadlineProbe) {
+            return null;
+        }
+        $requests = [];
+        foreach ($sources as $source) {
+            try {
+                $probe = $source instanceof ProbesExistence ? $source->existenceProbe() : null;
+                if ($probe === null) {
+                    continue;
+                }
+                $leadDays = $source->profile()->leadDays;
+                $horizon = $leadDays !== null && $source instanceof HorizonFilteredSource
+                    ? $today->modify(sprintf('+%d days', $leadDays + 1))
+                    : null;
+                $requests[$source->slug()] = [$probe, $horizon];
+            } catch (\Throwable) {
+                // not probed: runs
+            }
+        }
+        $found = $this->probe->candidates($tenant, $requests);
+        if ($found === null) {
+            return null;
+        }
+        // Everything that was not asked about runs.
+        foreach ($sources as $source) {
+            if (!isset($requests[$source->slug()])) {
+                $found[$source->slug()] = true;
+            }
+        }
+
+        return $found;
     }
 
     /**

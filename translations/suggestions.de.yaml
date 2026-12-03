@@ -96,6 +96,8 @@ suggestions:
             clear_key: Gespeicherten Schlüssel löschen
             allow_personal_data: Personenbezogene Daten an die externe API senden
             allow_personal_data_help: Aus = Namen, E-Mail-Adressen, Telefonnummern, IBAN und IP-Adressen werden vor dem Senden ersetzt (DSGVO Art. 5 Abs. 1 c). Nur einschalten, wenn ein Auftragsverarbeitungsvertrag besteht.
+            personal_text_local_only: Freitext zu Betroffenenanfragen und Datenpannen geht nie an einen externen Endpunkt, nur an das lokale Modell.
+            needs_dpo: Externer Endpunkt und Weitergabe personenbezogener Daten brauchen die Freigabe der oder des Datenschutzbeauftragten (zugewiesene Rolle) oder des Super-Admins.
         use_cases:
             title: Einsatzzwecke
             none: Kein KI-Einsatzzweck ist in den aktiven Modulen verfügbar.
@@ -115,6 +117,7 @@ suggestions:
         flash:
             saved: Gespeichert.
             endpoint_invalid: Endpunkt ungültig. Erlaubt sind http(s)-Adressen ohne Zugangsdaten, extern nur https an öffentliche Adressen.
+            external_needs_dpo: Externer Endpunkt und personenbezogene Daten nur mit zugewiesener Rolle Datenschutzbeauftragte oder als Super-Admin änderbar. Nichts gespeichert.
             test_ok: 'Verbindung steht, Modell %model% antwortet.'
             test_failed: 'Verbindung fehlgeschlagen: %error%'
             test_not_configured: KI ist für diese Organisation aus oder nicht eingerichtet.

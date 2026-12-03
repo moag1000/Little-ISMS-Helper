@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Entity\Trait\PublicPostureTrait;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -20,6 +21,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 #[ORM\HasLifecycleCallbacks]
 class Tenant
 {
+    use PublicPostureTrait; // Trust-Center link: enabled flag, token hash, expiry
     // Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
     // 5-stage lifecycle: draft → active ⇄ suspended → terminated → archived.
     // SUPER_ADMIN-gated, 4-eyes on suspend/reactivate/terminate.
@@ -51,8 +53,6 @@ class Tenant
     private ?string $azureTenantId = null;
 
     /**
-     * Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
-     *
      * Legacy boolean preserved for backward-compat with 30+ readers:
      *   - Repository::createQueryBuilder()->where('t.isActive = :active')
      *   - findBy(['isActive' => true])  (Doctrine hits the column directly, NOT the method)
@@ -65,7 +65,6 @@ class Tenant
     private bool $isActive = true;
 
     /**
-     * Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
      * Owned by `tenant_lifecycle` — never call setStatus() directly outside
      * the initial-marking bootstrap; route transitions through
      * LifecycleService::transition().
@@ -74,7 +73,6 @@ class Tenant
     private string $status = self::STATUS_DRAFT;
 
     /**
-     * Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
      * Optimistic-lock guard for concurrent lifecycle transitions.
      */
     #[ORM\Version]
@@ -157,12 +155,7 @@ class Tenant
 
     /**
      * BSI IT-Grundschutz Vorgehensweise (assurance level):
-     * - basis:    Basis-Absicherung — rapid, reduced scope
-     * - standard: Standard-Absicherung — full IT-Grundschutz methodology (default)
-     * - kern:     Kern-Absicherung — crown-jewel-focused, high-value asset subset
-     *
-     * This is the Vorgehensweise the tenant has chosen, distinct from the
-     * requirement-tier values (basis/standard/hoch) used in AbsicherungsStufe.
+     * basis | standard (default) | kern — the Vorgehensweise chosen, not the AbsicherungsStufe requirement tier.
      */
     #[ORM\Column(length: 20, options: ['default' => 'standard'])]
     private string $bsiAssuranceLevel = 'standard';
@@ -198,13 +191,7 @@ class Tenant
     private ?string $legalForm = null;
 
     /**
-     * Legal Entity Identifier per ISO 17442.
-     * 20-character alphanumeric LEI as issued by a GLEIF-accredited LOU.
-     * Required for DORA Art. 28 ROI XBRL export — wired into B_01.01.0020
-     * (reporting-entity-LEI). Nullable to keep non-DORA-obligated tenants
-     * working without forced migration of pre-existing rows.
-     *
-     * Format: [A-Z0-9]{18}\d{2} (18 LOU-prefix + 2 ISO 17442 checksum digits).
+     * Legal Entity Identifier (ISO 17442, [A-Z0-9]{18}\d{2}), DORA Art. 28 RoI XBRL B_01.01.0020; nullable.
      */
     #[ORM\Column(length: 20, nullable: true)]
     #[Assert\Length(max: 20)]
@@ -270,10 +257,7 @@ class Tenant
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $dpoContactEmail = null;
 
-    // ── BDSG § 38 / GDPR Art. 37 — DPO appointment register (N-4) ────────────
-    // Auditors routinely ask for proof of the DPO appointment: when, internal or
-    // external, whether the supervisory authority was notified (Art. 37(7)), and
-    // the deputy. Contact name/email alone do not evidence the appointment.
+    // BDSG § 38 / GDPR Art. 37 — DPO appointment register (N-4): when, internal/external, authority notified, deputy
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $dpoAppointmentDate = null;
 
@@ -286,9 +270,16 @@ class Tenant
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $dpoDeputyName = null;
 
-    // ── GDPR Art. 30(1)(a) — postal address of the controller (M-5) ──────────
-    // A RoPA must carry the controller's contactable postal address, not just a
-    // name; without it the register is formally incomplete for an authority.
+    // GDPR Art. 30(1)(a) — contactable controller: postal address, e-mail, phone, legal representative (M-5)
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $controllerEmail = null;
+
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $controllerPhone = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $legalRepresentative = null;
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $addressStreet = null;
 
@@ -344,24 +335,6 @@ class Tenant
 
     public function isSsoEnforced(): bool { return $this->ssoEnforced; }
     public function setSsoEnforced(bool $v): static { $this->ssoEnforced = $v; return $this; }
-
-    // ── Trust-Center / Public-Posture-Page ────────────────────────────────
-    // publicPostureEnabled: tenant opt-in gate (default off — no disclosure).
-    // publicPostureToken: random 32+ char bearer used in /trust/{token} URL.
-    // TENANT-DISCLOSURE-SAFE: exposes ONLY §4 compliance-posture data;
-    // risk/asset/user/incident/DPO/findings NEVER leave the authenticated perimeter.
-
-    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
-    private bool $publicPostureEnabled = false;
-
-    #[ORM\Column(length: 64, nullable: true, unique: true)]
-    private ?string $publicPostureToken = null;
-
-    public function isPublicPostureEnabled(): bool { return $this->publicPostureEnabled; }
-    public function setPublicPostureEnabled(bool $v): static { $this->publicPostureEnabled = $v; return $this; }
-
-    public function getPublicPostureToken(): ?string { return $this->publicPostureToken; }
-    public function setPublicPostureToken(?string $v): static { $this->publicPostureToken = $v; return $this; }
 
     public function getBsiPhase(): ?string
     {
@@ -931,6 +904,12 @@ class Tenant
     public function setAddressCity(?string $v): static { $this->addressCity = $v; return $this; }
     public function getAddressCountry(): ?string { return $this->addressCountry; }
     public function setAddressCountry(?string $v): static { $this->addressCountry = $v; return $this; }
+    public function getControllerEmail(): ?string { return $this->controllerEmail; }
+    public function setControllerEmail(?string $v): static { $this->controllerEmail = $v; return $this; }
+    public function getControllerPhone(): ?string { return $this->controllerPhone; }
+    public function setControllerPhone(?string $v): static { $this->controllerPhone = $v; return $this; }
+    public function getLegalRepresentative(): ?string { return $this->legalRepresentative; }
+    public function setLegalRepresentative(?string $v): static { $this->legalRepresentative = $v; return $this; }
     public function getRepresentativeName(): ?string { return $this->representativeName; }
     public function setRepresentativeName(?string $v): static { $this->representativeName = $v; return $this; }
     public function getRepresentativeContact(): ?string { return $this->representativeContact; }

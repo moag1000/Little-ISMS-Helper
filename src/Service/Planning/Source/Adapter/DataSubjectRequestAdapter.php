@@ -8,6 +8,8 @@ use App\Entity\DataSubjectRequest;
 use App\Entity\Tenant;
 use App\Repository\DataSubjectRequestRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -21,7 +23,7 @@ use DateTimeInterface;
  * Terminal statuses: completed, rejected
  *   (received, identity_verification, in_progress, extended still require action)
  */
-final class DataSubjectRequestAdapter implements SourceAdapter
+final class DataSubjectRequestAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly DataSubjectRequestRepository $repository,
@@ -82,6 +84,11 @@ final class DataSubjectRequestAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(DataSubjectRequest::class);
     }
 
     public function supports(object $item): bool
