@@ -17,6 +17,7 @@ use App\Service\AuditLogger;
 use App\Service\EmailNotificationService;
 use App\Service\TenantContext;
 use App\Service\WorkflowService;
+use App\Service\Workflow\WorkflowSubjectResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -387,8 +388,13 @@ class WorkflowController extends AbstractController
     #[Route('/workflow/start/{entityType}/{entityId}', name: 'app_workflow_start', requirements: ['entityId' => '\d+'], methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
     #[IsCsrfTokenValid(new Expression('"workflow_start_" ~ args["entityType"] ~ "_" ~ args["entityId"]'))]
-    public function start(Request $request, string $entityType, int $entityId): Response
+    public function start(Request $request, string $entityType, int $entityId, WorkflowSubjectResolver $subjects): Response
     {
+        // S38: only a record of the acting organisation under its one type spelling; anything
+        // else (other organisation, unknown type, class name) is simply not there.
+        if ($subjects->forNewChain($entityType, $entityId) === null) {
+            throw $this->createNotFoundException('No such record.');
+        }
         $workflowName = $request->query->get('workflow');
 
         $instance = $this->workflowService->startWorkflow($entityType, $entityId, $workflowName);

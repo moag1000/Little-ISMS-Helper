@@ -169,6 +169,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Freigabeketten nur auf Datensätzen der eigenen Organisation (S38):** Eine Freigabekette startet nur auf einem
+  Datensatz, der existiert und der handelnden Organisation gehört; ihr Mandant ist der des Datensatzes. Bisher legte
+  `/workflow/start/{Typ}/{ID}` für eine fremde oder unbekannte ID still eine Kette im eigenen Mandanten an. Jetzt
+  antwortet die Seite 404, ebenso für unbekannte Typen und Klassennamen statt des Typs (`App\Entity\Risk` statt `Risk`).
+  Eine laufende Kette erreicht nur den Datensatz ihrer eigenen Organisation (Leserecht, Zuständigkeit, Erinnerungen,
+  Statusbrücke). Zu tun ist nichts: Die Seite hatte keinen Knopf, und eine Kette, die vor dem Update so entstanden sein
+  sollte, zeigt danach keinen Datensatz an und erinnert niemanden mehr.
+
 - **Assistent (MCP) und REST, #1205/#1207:** *Neu* sind die Ressourcen Geschäftsprozess (BIA), Verarbeitungstätigkeit
   (VVT) und Dokument (nur lesend, Metadaten). Geschäftsprozesse und VVT sind ab Manager schreibbar, wie ihre Formulare
   (Status der VVT nur über den Lebenszyklus; Art.-9-/Art.-10-Angaben bekommt der Assistent nur mit der Rolle DSB).
