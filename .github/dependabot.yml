@@ -31,6 +31,12 @@ updates:
         update-types:
           - patch
           - minor
+    # Symfony stays on 7.4 LTS until 8.4 LTS (decision 2026-10-11): no 8.x minors.
+    # The group above only sets update-types; without this rule Dependabot still
+    # proposes single 8.x bumps (#1240, #1243, #1245-#1247).
+    ignore:
+      - dependency-name: "symfony/*"
+        versions: [">=8.0"]
     labels:
       - dependencies
       - composer
