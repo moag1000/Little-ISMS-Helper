@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\Tenant;
 use App\Enum\RegisterType;
 use App\Repository\IsmsRegisterEntryRepository;
@@ -22,10 +23,14 @@ use App\Service\Register\RegisterProposalProvider;
  */
 final class RegisterCoverageCheck
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly IsmsRegisterEntryRepository $entries,
         private readonly ?RegisterProposalProvider $proposals = null,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -38,7 +43,7 @@ final class RegisterCoverageCheck
             static fn (mixed $value): ?RegisterType => is_string($value) ? RegisterType::tryFrom($value) : null,
             (array) ($check['registers'] ?? []),
         )));
-        $stats = $tenant instanceof Tenant ? $this->entries->statsByType($tenant) : [];
+        $stats = $tenant instanceof Tenant ? $this->memo->remember('wizard.register_stats.' . $tenant->getId(), fn (): array => $this->entries->statsByType($tenant)) : [];
 
         $active = 0;
         $overdue = 0;

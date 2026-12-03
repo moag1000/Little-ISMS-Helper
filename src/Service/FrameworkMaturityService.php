@@ -94,17 +94,26 @@ class FrameworkMaturityService
         $crossMappings = count($this->mappingRepository->findBy(['sourceRequirement' => $requirements]))
             + count($this->mappingRepository->findBy(['targetRequirement' => $requirements]));
 
-        $auditsDone = 0;
-        if ($this->auditRepository !== null) {
-            try {
-                $auditsDone = $this->countAudits($tenant);
-            } catch (\Throwable) {
-                $auditsDone = 0;
-            }
+        return $this->evaluate($coverage, $crossMappings, $this->auditsFor($tenant), $this->snapshotHistoryMonths());
+    }
+
+    private function auditsFor(?Tenant $tenant): int
+    {
+        if ($this->auditRepository === null) {
+            return 0;
         }
+        try {
+            return $this->countAudits($tenant);
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
 
-        $snapshotMonths = $this->snapshotHistoryMonths();
-
+    /**
+     * @return array{level: int, label: string, coverage_pct: int, cross_mappings: int, audits: int, snapshot_months: int, missing: list<string>}
+     */
+    private function evaluate(int $coverage, int $crossMappings, int $auditsDone, int $snapshotMonths): array
+    {
         $level = self::LEVEL_INITIAL;
         $missing = [];
 
@@ -164,17 +173,37 @@ class FrameworkMaturityService
      */
     public function computePortfolio(?Tenant $tenant = null): array
     {
+        $frameworks = array_values(array_filter(
+            $this->frameworkRepository->findBy(['active' => true]),
+            static fn (ComplianceFramework $fw): bool => (string) $fw->getCode() !== '',
+        ));
+
+        // What every framework needs, read once for all of them (the same numbers computeForFramework() reads per
+        // framework): requirement ids, fulfilments of the organisation, mappings, audits, snapshot history.
+        $idsByFramework = $this->requirementRepository->topLevelIdsByFramework($frameworks);
+        $percentages = $tenant !== null && $this->fulfillmentRepository !== null
+            ? $this->fulfillmentRepository->percentagesByRequirement($frameworks, $tenant)
+            : [];
+        $mappings = $this->mappingRepository->countTouchingTopLevel($frameworks);
+        $audits = $this->auditsFor($tenant);
+        $snapshotMonths = $this->snapshotHistoryMonths();
+
         $out = [];
-        foreach ($this->frameworkRepository->findBy(['active' => true]) as $fw) {
-            $code = (string) $fw->getCode();
-            if ($code === '') {
-                continue;
+        foreach ($frameworks as $fw) {
+            $ids = $idsByFramework[(int) $fw->getId()] ?? [];
+            $sum = 0;
+            foreach ($ids as $id) {
+                $sum += (int) ($percentages[$id] ?? 0);
             }
-            $out[$code] = [
+            $coverage = $ids === [] || $tenant === null || $this->fulfillmentRepository === null ? 0 : (int) round($sum / count($ids));
+            $out[(string) $fw->getCode()] = [
                 'framework' => $fw,
-                'maturity' => $this->computeForFramework($fw, $tenant),
+                'maturity' => $ids === []
+                    ? $this->emptyResult()
+                    : $this->evaluate($coverage, $mappings[(int) $fw->getId()] ?? 0, $audits, $snapshotMonths),
             ];
         }
+
         return $out;
     }
 

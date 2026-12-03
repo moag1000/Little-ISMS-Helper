@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard\Check\PolicyWizard;
 
+use App\Service\Perf\RequestMemo;
 use App\Entity\Tenant;
 use App\Repository\DocumentRepository;
 
@@ -19,11 +20,15 @@ use App\Repository\DocumentRepository;
  */
 final class PolicyTopicPresentCheck implements PolicyWizardCheckInterface
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly string $topic,
         private readonly string $standard = 'iso27001',
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
         if ($this->topic === '') {
             throw new \App\Exception\InvalidArgument\InvalidArgumentException('PolicyTopicPresentCheck requires a non-empty topic.', 'topic');
         }
@@ -57,20 +62,28 @@ final class PolicyTopicPresentCheck implements PolicyWizardCheckInterface
             );
         }
 
-        $count = (int) $this->documentRepository->createQueryBuilder('d')
-            ->select('COUNT(d.id)')
-            ->innerJoin('d.generatedFromTemplate', 't')
-            ->where('d.tenant = :tenant')
-            ->andWhere('d.status IN (:statuses)')
-            ->andWhere('d.isArchived = false')
-            ->andWhere('t.standard = :standard')
-            ->andWhere('t.topic = :topic')
-            ->setParameter('tenant', $tenant)
-            ->setParameter('statuses', ['published', 'approved'])
-            ->setParameter('standard', $this->standard)
-            ->setParameter('topic', $this->topic)
-            ->getQuery()
-            ->getSingleScalarResult();
+        // One grouped read of the organisation's published topic policies serves all 24 topic checks of a page.
+        /** @var array<string, int> $published */
+        $published = $this->memo->remember('wizard.policy_topics.' . $tenant->getId(), function () use ($tenant): array {
+            $rows = $this->documentRepository->createQueryBuilder('d')
+                ->select('t.standard AS standard', 't.topic AS topic', 'COUNT(d.id) AS cnt')
+                ->innerJoin('d.generatedFromTemplate', 't')
+                ->where('d.tenant = :tenant')
+                ->andWhere('d.status IN (:statuses)')
+                ->andWhere('d.isArchived = false')
+                ->groupBy('t.standard, t.topic')
+                ->setParameter('tenant', $tenant)
+                ->setParameter('statuses', ['published', 'approved'])
+                ->getQuery()
+                ->getArrayResult();
+            $map = [];
+            foreach ($rows as $row) {
+                $map[$row['standard'] . '|' . $row['topic']] = (int) $row['cnt'];
+            }
+
+            return $map;
+        });
+        $count = $published[$this->standard . '|' . $this->topic] ?? 0;
 
         if ($count > 0) {
             return new PolicyWizardCheckResult(

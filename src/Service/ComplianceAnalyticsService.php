@@ -252,29 +252,25 @@ class ComplianceAnalyticsService
 
         $tenant = $this->tenantContext->getCurrentTenant();
 
+        // One query each for gaps, fulfilments and mapped controls over all frameworks — not three per framework.
+        $gapsByFramework = $this->requirementRepository->findGapsByFrameworks($frameworks, 75, $tenant);
+        $this->requirementRepository->preloadMappedControls(array_merge(...array_values($gapsByFramework ?: [[]])));
+
+        // Tenant fulfillment map (requirementId => %). This is the SAME source the gap selection uses
+        // (ComplianceRequirementFulfillment ≤ 75 %) and that getFrameworkComparison() reports — so the displayed
+        // fulfillment is consistent with both, not the control-mapping-derived figure from
+        // ComplianceRequirement::getFulfillmentPercentage(), which could show e.g. 80 % next to a requirement
+        // listed as a 0 % gap.
+        $fulfillmentMap = $tenant !== null && $this->fulfillmentRepository !== null
+            ? $this->fulfillmentRepository->percentagesByRequirement($frameworks, $tenant)
+            : [];
+
         foreach ($frameworks as $framework) {
-            $gaps = $this->requirementRepository->findGapsByFramework($framework, 75, $tenant);
-
-            // Tenant fulfillment map (requirementId => %). This is the SAME
-            // source the gap selection above uses (ComplianceRequirementFulfillment
-            // ≤ 75 %) and that getFrameworkComparison() reports — so the displayed
-            // fulfillment is consistent with both, not the control-mapping-derived
-            // figure from ComplianceRequirement::getFulfillmentPercentage(), which
-            // could show e.g. 80 % next to a requirement listed as a 0 % gap.
-            $fulfillmentMap = [];
-            if ($tenant !== null && $this->fulfillmentRepository !== null) {
-                foreach ($this->fulfillmentRepository->findByFrameworkAndTenant($framework, $tenant) as $crf) {
-                    $reqId = $crf->getRequirement()?->getId();
-                    if ($reqId !== null) {
-                        $fulfillmentMap[$reqId] = $crf->getFulfillmentPercentage();
-                    }
-                }
-            }
-
-            foreach ($gaps as $gap) {
+            foreach ($gapsByFramework[(int) $framework->getId()] ?? [] as $gap) {
                 // Tenant fulfillment for this requirement; no record = 0 % (real gap).
                 $gapId = $gap->getId();
                 $percentage = $gapId !== null ? ($fulfillmentMap[$gapId] ?? 0) : 0;
+                $controlCount = count($this->controlsOf($gap));
 
                 $allGaps[] = [
                     'framework' => $framework->getCode(),
@@ -285,8 +281,8 @@ class ComplianceAnalyticsService
                     'priority' => $gap->getPriority(),
                     'fulfillment' => $percentage,
                     'gap_size' => 100 - $percentage,
-                    'has_mapped_controls' => $this->controlsOf($gap) !== [],
-                    'control_count' => count($this->controlsOf($gap)),
+                    'has_mapped_controls' => $controlCount > 0,
+                    'control_count' => $controlCount,
                 ];
             }
         }

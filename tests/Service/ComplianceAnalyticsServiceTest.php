@@ -232,11 +232,11 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $crf->method('getFulfillmentPercentage')->willReturn(20); // tenant fulfillment
 
         $fulfillmentRepo = $this->createMock(ComplianceRequirementFulfillmentRepository::class);
-        $fulfillmentRepo->method('findByFrameworkAndTenant')->willReturn([$crf]);
+        $fulfillmentRepo->method('percentagesByRequirement')->willReturn([$gap->getId() => 20]);
 
         $this->tenantContext->method('getCurrentTenant')->willReturn($tenant);
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
-        $this->requirementRepository->method('findGapsByFramework')->willReturn([$gap]);
+        $this->requirementRepository->method('findGapsByFrameworks')->willReturn([$framework->getId() => [$gap]]);
 
         $service = new ComplianceAnalyticsService(
             $this->frameworkRepository,
@@ -266,7 +266,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $gap2 = $this->createRequirementWithPriority('2', 'High Gap', 'high', 50.0);
 
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
-        $this->requirementRepository->method('findGapsByFramework')->willReturn([$gap1, $gap2]);
+        $this->requirementRepository->method('findGapsByFrameworks')->willReturn([$framework->getId() => [$gap1, $gap2]]);
 
         $result = $this->service->getGapAnalysis();
 
@@ -365,7 +365,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
         $this->requirementRepository->method('getFrameworkStatisticsForTenantBulk')
             ->willReturnCallback(fn (array $frameworks): array => array_fill_keys(array_map(static fn ($f): int => (int) $f->id, $frameworks), ['total' => 10, 'applicable' => 10, 'fulfilled' => 8, 'in_progress' => 1]));
-        $this->requirementRepository->method('findGapsByFramework')->willReturn([]);
+        $this->requirementRepository->method('findGapsByFrameworks')->willReturn([]);
         $this->controlRepository->method('findBy')->willReturn([]);
 
         $result = $this->service->getExecutiveSummary();
@@ -387,7 +387,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
         $this->requirementRepository->method('getFrameworkStatisticsForTenantBulk')
             ->willReturnCallback(fn (array $frameworks): array => array_fill_keys(array_map(static fn ($f): int => (int) $f->id, $frameworks), ['total' => 10, 'applicable' => 10, 'fulfilled' => 8, 'in_progress' => 1]));
-        $this->requirementRepository->method('findGapsByFramework')->willReturn([]);
+        $this->requirementRepository->method('findGapsByFrameworks')->willReturn([]);
         $this->controlRepository->method('findBy')->willReturn([]);
 
         // No KpiSnapshotRepository wired → no comparable history.
@@ -408,7 +408,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
         $this->requirementRepository->method('getFrameworkStatisticsForTenantBulk')
             ->willReturnCallback(fn (array $frameworks): array => array_fill_keys(array_map(static fn ($f): int => (int) $f->id, $frameworks), ['total' => 10, 'applicable' => 10, 'fulfilled' => 8, 'in_progress' => 1]));
-        $this->requirementRepository->method('findGapsByFramework')->willReturn([]);
+        $this->requirementRepository->method('findGapsByFrameworks')->willReturn([]);
         $this->controlRepository->method('findBy')->willReturn([]);
 
         $snapshot = $this->createMock(KpiSnapshot::class);
@@ -448,6 +448,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
     {
         $framework = $this->createMock(ComplianceFramework::class);
         $framework->id = $id;
+        $framework->method('getId')->willReturn($id);
         $framework->method('getName')->willReturn($name);
         $framework->method('getCode')->willReturn($code);
         $framework->method('getVersion')->willReturn('1.0');

@@ -1368,8 +1368,9 @@ class DashboardStatisticsService
     /** @return list<\App\Entity\InternalAudit> audits of the KPI tenant scope (also the management-review report) */
     public function auditsFor(?Tenant $tenant): array
     {
-        $repository = $this->auditRepository;
-        return $repository === null ? [] : array_values($this->tenantRecords->all($repository, $tenant));
+        $audits = $this->auditRepository === null ? [] : array_values($this->tenantRecords->all($this->auditRepository, $tenant));
+        $this->auditRepository?->preloadFindings($audits);
+        return $audits;
     }
 
     /** @return list<\App\Entity\ManagementReview> management reviews of the same tenant scope */
@@ -1386,7 +1387,6 @@ class DashboardStatisticsService
             return [];
         }
         $allAudits = $this->auditsFor($tenant);
-        // Shared definitions with the management-review report (Service\Audit).
         $year = \App\Service\Audit\AuditProgramFigures::calendarYear($allAudits);
         $openFindings = \App\Service\Audit\AuditFindingBacklog::count($allAudits)['open_findings'];
         return [

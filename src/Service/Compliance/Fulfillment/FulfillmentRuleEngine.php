@@ -12,7 +12,10 @@ use App\Entity\Tenant;
 use App\Repository\ComplianceMappingRepository;
 use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Repository\ControlRepository;
+use App\Repository\ComplianceRequirementRepository;
+use App\Service\Perf\RequestMemo;
 use App\Service\Tisax\TisaxFulfillmentSync;
+use Doctrine\ORM\PersistentCollection;
 use Symfony\Contracts\Service\ResetInterface;
 
 /**
@@ -58,13 +61,18 @@ class FulfillmentRuleEngine implements ResetInterface
     /** @var array<int, array<string, Control>> tenant id → normalised control id → control */
     private array $controlsByTenant = [];
 
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ControlRepository $controlRepository,
         private readonly ComplianceMappingRepository $mappingRepository,
         private readonly ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
         private readonly ?RecordCheckRule $recordRule = null,
         private readonly ?AuditResultRule $auditRule = null,
+        ?RequestMemo $memo = null,
+        private readonly ?ComplianceRequirementRepository $requirementRepository = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     public function derive(ComplianceRequirement $requirement, Tenant $tenant): ?FulfillmentDerivation
@@ -75,6 +83,29 @@ class FulfillmentRuleEngine implements ResetInterface
         return $this->auditRule instanceof AuditResultRule
             ? $this->auditRule->apply($derivation, $requirement, $tenant)
             : $derivation;
+    }
+
+    /**
+     * Controls mapped to the requirement by hand. A requirement whose collection is not loaded yet gets them from
+     * one read of all the organisation's mappings (no lazy load per requirement over a catalogue of thousands);
+     * a collection already loaded or changed in this request is read as it is.
+     *
+     * @return iterable<Control>
+     */
+    private function mappedControlsOf(ComplianceRequirement $requirement, Tenant $tenant): iterable
+    {
+        $collection = $requirement->getMappedControls();
+        if ($this->requirementRepository !== null && $collection instanceof PersistentCollection && !$collection->isInitialized() && !$collection->isDirty()) {
+            /** @var array<int, list<Control>> $byRequirement */
+            $byRequirement = $this->memo->remember(
+                'fulfillment.mapped_controls.' . $tenant->getId(),
+                fn (): array => $this->requirementRepository->mappedControlsByRequirement($tenant),
+            );
+
+            return $byRequirement[(int) $requirement->getId()] ?? [];
+        }
+
+        return $collection;
     }
 
     /**
@@ -100,7 +131,7 @@ class FulfillmentRuleEngine implements ResetInterface
         }
 
         $tenantId = $tenant->getId();
-        foreach ($requirement->getMappedControls() as $control) {
+        foreach ($this->mappedControlsOf($requirement, $tenant) as $control) {
             if ($control->getTenant()?->getId() === $tenantId) {
                 $found[(int) $control->getId()] = $control;
             }

@@ -34,6 +34,15 @@ CI mit MariaDB ist maßgeblich.
 
 `INSTANCE_RESOURCES=Asset,Risk` begrenzt REST- und MCP-Probe auf diese Ressourcen (schneller Lauf nach einer Änderung).
 
+## Abfragen einer Seite aufschlüsseln (lokal)
+
+Server mit `INSTANCE_QUERY_LOG=$PWD/var/instance/q.log` starten, dann
+`DEPTH=3 TOP=20 tests/Instance/bin/measure.sh /de/dashboard [slug] [tenant]` – meldet sich als Konto an, ruft die Seite
+und listet die Abfragen nach Aufrufer (Pfad im Quellcode) und Tabelle. Zahlen mit 38 Anforderungen täuschen: die
+Katalog-Lader (`app:load-bsi-grundschutz-catalogue`, `app:load-c5-2026-full-catalogue` …) vor dem Messen laufen lassen,
+sonst bleiben Abfragen je Anforderung unsichtbar. Dieselbe Frage mehrfach pro Seite: `App\Service\Perf\RequestMemo`
+(gilt bis zum nächsten Flush, kein Cache über Anfragen).
+
 ## Die Proben (Ergebnis je Probe `var/instance/results/<probe>.json`)
 
 | Probe | Läuft | Rot, wenn |

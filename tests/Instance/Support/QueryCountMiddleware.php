@@ -31,9 +31,20 @@ final class QueryCountMiddleware implements Middleware
         self::$count = 0;
     }
 
-    public static function hit(): void
+    public static function hit(?string $sql = null): void
     {
         ++self::$count;
+        // Local measuring aid: INSTANCE_QUERY_LOG=/path appends every statement (tests/Instance/bin/measure.sh).
+        if ($sql !== null && ($log = getenv('INSTANCE_QUERY_LOG')) !== false && $log !== '') {
+            $frames = [];
+            foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 60) as $frame) {
+                if (isset($frame['file']) && str_contains($frame['file'], '/src/') && !str_contains($frame['file'], '/vendor/') && !str_contains($frame['file'], '/Repository/')) {
+                    $frames[] = basename($frame['file'], '.php') . '::' . ($frame['function'] ?? '') . ':' . ($frame['line'] ?? 0);
+                }
+            }
+            $caller = implode(' < ', $frames);
+            @file_put_contents($log, $caller . "\t" . str_replace("\n", ' ', $sql) . "\n", FILE_APPEND);
+        }
     }
 
     #[\Override]
@@ -47,11 +58,16 @@ final class QueryCountMiddleware implements Middleware
                     #[\Override]
                     public function prepare(string $sql): Statement
                     {
-                        return new class (parent::prepare($sql)) extends AbstractStatementMiddleware {
+                        return new class (parent::prepare($sql), $sql) extends AbstractStatementMiddleware {
+                            public function __construct(Statement $statement, private readonly string $sql)
+                            {
+                                parent::__construct($statement);
+                            }
+
                             #[\Override]
                             public function execute(): Result
                             {
-                                QueryCountMiddleware::hit();
+                                QueryCountMiddleware::hit($this->sql);
 
                                 return parent::execute();
                             }
@@ -61,7 +77,7 @@ final class QueryCountMiddleware implements Middleware
                     #[\Override]
                     public function query(string $sql): Result
                     {
-                        QueryCountMiddleware::hit();
+                        QueryCountMiddleware::hit($sql);
 
                         return parent::query($sql);
                     }
@@ -69,7 +85,7 @@ final class QueryCountMiddleware implements Middleware
                     #[\Override]
                     public function exec(string $sql): int|string
                     {
-                        QueryCountMiddleware::hit();
+                        QueryCountMiddleware::hit($sql);
 
                         return parent::exec($sql);
                     }

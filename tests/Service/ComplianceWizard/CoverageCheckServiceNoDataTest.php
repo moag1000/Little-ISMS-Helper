@@ -60,10 +60,7 @@ final class CoverageCheckServiceNoDataTest extends TestCase
             $this->createMock(ConsentRepository::class),
             $this->createMock(DataSubjectRequestRepository::class),
             $this->createMock(ProcessingActivityRepository::class),
-            $this->createMock(ComplianceFrameworkRepository::class),
-            $this->createMock(ComplianceRequirementFulfillmentRepository::class),
             new PolicyWizardCheckRegistry([]),
-            null,
         );
     }
 
@@ -127,10 +124,7 @@ final class CoverageCheckServiceNoDataTest extends TestCase
             $this->createMock(ConsentRepository::class),
             $dsr ?? $this->createMock(DataSubjectRequestRepository::class),
             $pa ?? $this->createMock(ProcessingActivityRepository::class),
-            $this->createMock(ComplianceFrameworkRepository::class),
-            $this->createMock(ComplianceRequirementFulfillmentRepository::class),
             new PolicyWizardCheckRegistry([]),
-            null,
         );
     }
 

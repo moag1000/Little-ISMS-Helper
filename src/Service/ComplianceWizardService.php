@@ -11,7 +11,9 @@ use App\Service\ComplianceWizard\CategoryProvider\EuRegulatoryFrameworkCategoryP
 use App\Service\ComplianceWizard\CategoryProvider\IsoFrameworkCategoryProvider;
 use App\Service\ComplianceWizard\CategoryProvider\OtherFrameworkCategoryProvider;
 use App\Service\ComplianceWizard\ClauseCoverageCheck;
+use App\Service\ComplianceWizard\CatalogueCoverage;
 use App\Service\ComplianceWizard\CoverageCheckService;
+use App\Service\Perf\RequestMemo;
 use App\Service\ComplianceWizard\EntityPresenceChecker;
 use App\Service\ComplianceWizard\DocumentReviewCheck;
 use App\Service\ComplianceWizard\RecordCheck;
@@ -41,6 +43,8 @@ use App\Service\Catalog\FrameworkCode;
  */
 final class ComplianceWizardService implements WizardCheckSource
 {
+    private readonly RequestMemo $memo;
+
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfigurationService,
         private readonly ComplianceFrameworkRepository $frameworkRepository,
@@ -53,9 +57,12 @@ final class ComplianceWizardService implements WizardCheckSource
         private readonly \App\Service\Tisax\TisaxMaturityAssessmentService $tisaxMaturityAssessmentService,
         private readonly EntityPresenceChecker $entityPresenceChecker,
         private readonly DocumentReviewCheck $documentReviewCheck,
+        private readonly CatalogueCoverage $catalogueCoverage,
         private readonly ?\App\Repository\WizardManualConfirmationRepository $manualConfirmationRepository = null,
         private readonly ?RecordCheck $recordCheck = null,
+        ?RequestMemo $memo = null,
     ) {
+        $this->memo = $memo ?? new RequestMemo();
     }
 
     /**
@@ -66,7 +73,7 @@ final class ComplianceWizardService implements WizardCheckSource
      */
     private function getCatalogueCoverage(string $frameworkCode, ?Tenant $tenant): array
     {
-        return $this->coverageCheckService->getCatalogueCoverage($frameworkCode, $tenant);
+        return $this->catalogueCoverage->of($frameworkCode, $tenant);
     }
 
     /**
@@ -383,7 +390,8 @@ final class ComplianceWizardService implements WizardCheckSource
         $results = [];
 
         foreach ($wizards as $key => $config) {
-            $assessment = $this->runAssessment($key, $tenant);
+            // The definition is already built: runAssessment() would rebuild all of them per wizard (N²).
+            $assessment = $this->assess((string) $key, $config, $tenant);
 
             if ($assessment['success']) {
                 $results[$key] = [
@@ -479,6 +487,15 @@ final class ComplianceWizardService implements WizardCheckSource
             ];
         }
 
+        return $this->assess($wizardKey, $config, $tenant);
+    }
+
+    /**
+     * @param array<string, mixed> $config definition of the wizard as getAvailableWizards() returns it
+     * @return array<string, mixed>
+     */
+    private function assess(string $wizardKey, array $config, ?Tenant $tenant): array
+    {
         $activeModules = $this->moduleConfigurationService->getActiveModules();
         $categories = [];
         $totalScore = 0;
@@ -665,8 +682,12 @@ final class ComplianceWizardService implements WizardCheckSource
     {
         $confirmed = false;
         if ($tenant !== null && $this->manualConfirmationRepository !== null && $wizardKey !== '' && $checkKey !== '') {
-            $confirmation = $this->manualConfirmationRepository->findOneForCheck($tenant, $wizardKey, $checkKey);
-            $confirmed = $confirmation !== null && $confirmation->isConfirmed();
+            $tenantId = (int) $tenant->getId();
+            $confirmedKeys = $this->memo->remember(
+                'wizard.manual_confirmations.' . $tenantId,
+                fn (): array => $this->manualConfirmationRepository->confirmedKeysByWizard($tenant),
+            );
+            $confirmed = isset($confirmedKeys[$wizardKey][$checkKey]);
         }
 
         if ($confirmed) {
