@@ -12,8 +12,7 @@ use App\Form\LocationType;
 use App\Repository\LocationRepository;
 use App\Service\Location\LocationMapView;
 use App\Service\ModuleConfigurationService;
-use App\Util\IsmsScopeFilter;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -46,30 +45,25 @@ class LocationController extends AbstractController
         }
 
         $tenant = $this->security->getUser()?->getTenant();
-        $locations = $tenant ? $this->locationRepository->findBy(['tenant' => $tenant]) : [];
-
         $type = (string) $request->query->get('type', '');
-        if ($type !== '') {
-            $locations = array_values(array_filter(
-                $locations,
-                static fn (Location $l): bool => $l->getLocationType() === $type,
-            ));
-        }
-
-        $locations = IsmsScopeFilter::apply($locations, $request);
+        $list = ListQuery::of($this->locationRepository->createQueryBuilder('l')->orderBy('l.id', \SortDirection::Ascending))
+            ->tenants($tenant ? [$tenant] : [])
+            ->equals('l.locationType', $type)
+            ->ismsScope($request);
+        // Summary chips count the filtered set before the free-text search, as before.
+        $counts = [
+            'building_count' => $list->countWhere('l.locationType = :building', ['building' => 'building']),
+            'room_count' => $list->countWhere('l.locationType = :room', ['room' => 'room']),
+            'secure_count' => $list->countWhere('l.requiresBadgeAccess = true'),
+        ];
+        $list->search($request, ['l.name', 'l.code', 'l.city', 'l.country']);
 
         return $this->render('location/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $locations,
-                $request,
-                static fn (Location $l): array => [$l->getName(), $l->getCode(), $l->getCity(), $l->getCountry()],
-            ),
+            'page' => $list->page($request),
             'type' => $type,
-            'building_count' => count(array_filter($locations, static fn (Location $l): bool => $l->getLocationType() === 'building')),
-            'room_count' => count(array_filter($locations, static fn (Location $l): bool => $l->getLocationType() === 'room')),
-            'secure_count' => count(array_filter($locations, static fn (Location $l): bool => $l->requiresBadgeAccess())),
-        ]);
+        ] + $counts);
     }
+
     #[Route('/location/new', name: 'app_location_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response

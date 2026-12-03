@@ -505,7 +505,7 @@ gates:
     name: "no unbounded loads on the request path (findAll / tenant findBy / list paged in PHP)"
     tier: 2
     baselines: [scripts/quality/baselines/unbounded_loads.txt]
-    baseline_max: 54
+    baseline_max: 39
     run: |
       set -euo pipefail
       git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"

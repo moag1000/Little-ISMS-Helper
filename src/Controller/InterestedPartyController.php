@@ -12,7 +12,7 @@ use App\Repository\InterestedPartyRepository;
 use App\Controller\Trait\InPageFormTrait;
 use App\Controller\Trait\LocalizedFlashTrait;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,16 +47,13 @@ class InterestedPartyController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        $interestedParties = $this->interestedPartyRepository->findAll();
+        $list = ListQuery::of($this->interestedPartyRepository->createQueryBuilder('p')->orderBy('p.id', \SortDirection::Ascending))
+            ->search($request, ['p.name', 'p.partyType']);
         $overdueCommunications = $this->interestedPartyRepository->findOverdueCommunications();
         $highImportance = $this->interestedPartyRepository->findHighImportance();
 
         return $this->render('interested_party/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $interestedParties,
-                $request,
-                static fn (InterestedParty $p): array => [$p->getName(), $p->getPartyType()],
-            ),
+            'page' => $list->page($request),
             'overdue_communications' => $overdueCommunications,
             'high_importance' => $highImportance,
         ]);

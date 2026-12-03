@@ -9,7 +9,7 @@ use App\Attribute\RequiresModule;
 use DateTimeImmutable;
 use App\Controller\Trait\InPageFormTrait;
 use App\Entity\RiskAppetite;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use App\Form\RiskAppetiteType;
 use App\Repository\AuditLogRepository;
 use App\Repository\RiskAppetiteRepository;
@@ -46,24 +46,17 @@ class RiskAppetiteController extends AbstractController
         $category = $request->query->get('category');
         $activeOnly = $request->query->get('active_only');
 
-        // Get all risk appetites
-        $appetites = $this->riskAppetiteRepository->findAll();
-
-        // Apply filters
-        if ($category !== null && $category !== '') {
-            if ($category === 'global') {
-                $appetites = array_filter($appetites, fn(RiskAppetite $riskAppetite): bool => $riskAppetite->isGlobal());
-            } else {
-                $appetites = array_filter($appetites, fn(RiskAppetite $riskAppetite): bool => $riskAppetite->getCategory() === $category);
-            }
+        // S31: filter, count and page in SQL (the tenant filter scopes the rows)
+        $list = ListQuery::of($this->riskAppetiteRepository->createQueryBuilder('a')->orderBy('a.id', \SortDirection::Ascending))
+            ->search($request, ['a.category', 'a.description']);
+        if ($category === 'global') {
+            $list->where('a.category IS NULL');
+        } else {
+            $list->equals('a.category', $category);
         }
-
         if ($activeOnly === '1') {
-            $appetites = array_filter($appetites, fn(RiskAppetite $riskAppetite): bool => $riskAppetite->isActive());
+            $list->where('a.isActive = :filter_active', ['filter_active' => true]);
         }
-
-        // Re-index array after filtering to avoid gaps in keys
-        $appetites = array_values($appetites);
 
         // Get all risks to show appetite vs actual comparison
         $allRisks = $this->riskRepository->findAll();
@@ -81,12 +74,8 @@ class RiskAppetiteController extends AbstractController
         }
 
         return $this->render('risk_appetite/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $appetites,
-                $request,
-                static fn(RiskAppetite $a): array => [$a->getCategory(), $a->getDescription()],
-            ),
-            'active_count' => count(array_filter($appetites, static fn(RiskAppetite $a): bool => $a->isActive())),
+            'page' => $list->page($request),
+            'active_count' => $list->countWhere('a.isActive = :active', ['active' => true]),
             'categories' => $categories,
             'globalAppetite' => $globalAppetite,
             'risksExceedingAppetite' => $risksExceedingAppetite,

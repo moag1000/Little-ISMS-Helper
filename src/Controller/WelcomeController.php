@@ -178,7 +178,12 @@ class WelcomeController extends AbstractController
 
         // Incidents
         if ($this->moduleConfigurationService->isModuleActive('incidents')) {
-            $count = $tenant ? count($this->incidentRepository->findBy(['tenant' => $tenant, 'status' => [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution]])) : 0;
+            $count = $tenant ? (int) $this->incidentRepository->createQueryBuilder('i')
+                ->select('COUNT(i.id)')
+                ->where('i.tenant = :tenant AND i.status IN (:open)')
+                ->setParameter('tenant', $tenant)
+                ->setParameter('open', [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution])
+                ->getQuery()->getSingleScalarResult() : 0;
             $modules[] = [
                 'key' => 'incidents',
                 'name_key' => 'welcome.module.incidents',

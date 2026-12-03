@@ -194,22 +194,17 @@ class ComplianceFrameworkController extends AbstractController
             // When present, surface the count of VDA-ISA controls with corresponding addenda
             // so the user knows to consult those addenda in their licensed ENX workbook.
             if ($this->metadataLoader !== null) {
-                $assetRepo       = $this->entityManager->getRepository(Asset::class);
-                $tenantAssets    = $assetRepo->findBy(['tenant' => $tenant]);
-                $highCiaCount    = 0;
-                $veryHighCiaCount = 0;
-                foreach ($tenantAssets as $asset) {
-                    $maxCia = max(
-                        (int) ($asset->getConfidentialityValue() ?? 0),
-                        (int) ($asset->getIntegrityValue()        ?? 0),
-                        (int) ($asset->getAvailabilityValue()     ?? 0),
-                    );
-                    if ($maxCia >= 5) {
-                        $veryHighCiaCount++;
-                    } elseif ($maxCia >= 4) {
-                        $highCiaCount++;
-                    }
-                }
+                $ciaCount = function (int $min) use ($tenant): int {
+                    return (int) $this->entityManager->getRepository(Asset::class)->createQueryBuilder('a')
+                        ->select('COUNT(a.id)')
+                        ->where('a.tenant = :tenant')
+                        ->andWhere('a.confidentialityValue >= :min OR a.integrityValue >= :min OR a.availabilityValue >= :min')
+                        ->setParameter('tenant', $tenant)
+                        ->setParameter('min', $min)
+                        ->getQuery()->getSingleScalarResult();
+                };
+                $veryHighCiaCount = $ciaCount(5);
+                $highCiaCount     = $ciaCount(4) - $veryHighCiaCount;
 
                 if ($highCiaCount > 0 || $veryHighCiaCount > 0) {
                     $highControlCount    = count($this->metadataLoader->controlIdsWithLevel('high_protection'));
