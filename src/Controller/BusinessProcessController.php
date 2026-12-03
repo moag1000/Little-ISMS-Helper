@@ -12,8 +12,8 @@ use App\Form\BusinessProcessType;
 use App\Repository\BusinessProcessRepository;
 use App\Controller\Trait\LocalizedFlashTrait;
 use App\Service\ModuleConfigurationService;
-use App\Util\IsmsScopeFilter;
-use App\Util\ListPage;
+use App\Enum\RiskStatus;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -59,20 +59,16 @@ class BusinessProcessController extends AbstractController
         // Get view filter parameter
         $view = $request->query->get('view', 'own'); // Default: inherited
 
-        // Get business processes based on view filter
+        // View filter: own / subsidiaries / inherited (own + ancestors); without organisation every row.
+        $list = ListQuery::of($this->businessProcessRepository->createQueryBuilder('bp')->orderBy('bp.name', \SortDirection::Ascending));
         if ($tenant) {
-            $processes = match ($view) {
-                'own' => $this->businessProcessRepository->findByTenant($tenant),
-                'subsidiaries' => $this->businessProcessRepository->findByTenantIncludingSubsidiaries($tenant),
-                default => $this->businessProcessRepository->findByTenantIncludingParent($tenant),
-            };
+            $list->tenants(ListQuery::viewTenants($tenant, in_array($view, ['orphaned', 'all'], true) ? 'inherited' : $view));
             $inheritanceInfo = [
                 'hasParent' => $tenant->getParent() !== null,
                 'hasSubsidiaries' => $tenant->getSubsidiaries()->count() > 0,
                 'currentView' => $view
             ];
         } else {
-            $processes = $this->businessProcessRepository->findAll();
             $inheritanceInfo = [
                 'hasParent' => false,
                 'hasSubsidiaries' => false,
@@ -82,22 +78,21 @@ class BusinessProcessController extends AbstractController
 
         // Criticality filter (was a separate /bcm list before; one list now).
         $criticality = (string) $request->query->get('criticality', '');
-        if ($criticality !== '') {
-            $processes = array_values(array_filter($processes, static fn(BusinessProcess $p): bool => $p->getCriticality() === $criticality));
-        }
-
-        $processes = IsmsScopeFilter::apply($processes, $request);
+        $list->equals('bp.criticality', $criticality)
+            ->ismsScope($request)
+            ->leftJoin('bp.processOwnerUser', 'ou')
+            ->leftJoin('bp.processOwnerPerson', 'op')
+            ->search($request, ['bp.name', 'bp.description', 'ou.firstName', 'ou.lastName', 'op.fullName']);
 
         // Summary chips count the list as shown (view applied).
-        $criticalCount = count(array_filter($processes, static fn(BusinessProcess $p): bool => $p->getCriticality() === 'critical'));
-        $withRisksCount = count(array_filter($processes, static fn(BusinessProcess $p): bool => $p->getActiveRiskCount() > 0));
+        $criticalCount = $list->countWhere('bp.criticality = :crit', ['crit' => 'critical']);
+        $withRisksCount = $list->countWhere(
+            'EXISTS (SELECT 1 FROM ' . BusinessProcess::class . ' bpr JOIN bpr.identifiedRisks rk WHERE bpr.id = bp.id AND rk.status NOT IN (:handled))',
+            ['handled' => array_map(static fn (RiskStatus $s): string => $s->value, array_filter(RiskStatus::cases(), static fn (RiskStatus $s): bool => $s->isHandled()))],
+        );
 
         return $this->render('business_process/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $processes,
-                $request,
-                static fn(BusinessProcess $p): array => [$p->getName(), $p->getDescription(), (string) $p->getEffectiveProcessOwner()],
-            ),
+            'page' => $list->page($request),
             'critical_count' => $criticalCount,
             'with_risks_count' => $withRisksCount,
             'inheritanceInfo' => $inheritanceInfo,
