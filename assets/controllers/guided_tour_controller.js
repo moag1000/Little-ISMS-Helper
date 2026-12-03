@@ -26,7 +26,8 @@ import { faT } from '../js/fa-i18n.js';
  *  - Keyboard: ←/→ Schritte, ESC beenden, Tab-Focus-Trap im Popover
  *  - aria-live-Announce bei Step-Wechsel
  *  - prefers-reduced-motion respektieren
- *  - LocalStorage-Persistenz des aktuellen Schritts (resumable)
+ *  - Fortsetzung nach Seitenwechsel (Resume-Blob, 5 Min.); ein neuer Start
+ *    beginnt immer bei Schritt 1
  *  - Mobile < 768 px: Fallback-Info statt Tour
  *  - Markiert bei Ende via CSRF-POST als completed
  */
@@ -49,6 +50,7 @@ export default class extends Controller {
     liveRegionEl = null;
     previouslyFocusedElement = null;
     reducedMotion = false;
+    renderToken = 0;
 
     connect() {
         this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -70,7 +72,7 @@ export default class extends Controller {
 
     tryResumeAfterNavigation() {
         if (this.isMobile()) return false;
-        const key = this.storagePrefixValue + 'resume';
+        const key = this.resumeKey();
         const raw = localStorage.getItem(key);
         if (!raw) return false;
         let payload;
@@ -136,9 +138,10 @@ export default class extends Controller {
 
         if (this.steps.length === 0) return;
 
-        // Resume from persisted step if available
-        const savedStep = parseInt(localStorage.getItem(this.storageKey()), 10);
-        this.currentIndex = Number.isFinite(savedStep) && savedStep < this.steps.length ? savedStep : 0;
+        // A fresh start always begins at step 1. Only the resume blob written
+        // before a page change (tryResumeAfterNavigation) continues mid-tour.
+        this.currentIndex = 0;
+        localStorage.removeItem(this.resumeKey());
 
         this.previouslyFocusedElement = document.activeElement;
         document.addEventListener('keydown', this.boundHandleKeydown);
@@ -148,8 +151,54 @@ export default class extends Controller {
         this.renderCurrentStep();
     }
 
-    storageKey() {
-        return `${this.storagePrefixValue}${this.tourId ?? 'unknown'}.step`;
+    resumeKey() {
+        return this.storagePrefixValue + 'resume';
+    }
+
+    /** True when the browser already shows the step's page (path and, if the step names one, query). */
+    isOnStepPage(stepUrl) {
+        try {
+            const target = new URL(stepUrl, window.location.origin);
+            return target.pathname === window.location.pathname
+                && (target.search === '' || target.search === window.location.search);
+        } catch (e) {
+            return true;
+        }
+    }
+
+    /**
+     * First *visible* match of the selector list (an element inside a closed
+     * <details> or a hidden tab has no box and would put the highlight at 0/0).
+     */
+    findTarget(selector) {
+        if (!selector) return null;
+        let candidates;
+        try {
+            candidates = document.querySelectorAll(selector);
+        } catch (e) {
+            return null;
+        }
+        for (const el of candidates) {
+            const rect = el.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) return el;
+        }
+        return null;
+    }
+
+    /** After a Turbo visit the target may render a moment later: wait up to 1.5 s. */
+    waitForTarget(selector, token) {
+        return new Promise((resolve) => {
+            const started = Date.now();
+            const poll = () => {
+                const el = this.findTarget(selector);
+                if (el || token !== this.renderToken || Date.now() - started > 1500) {
+                    resolve(el);
+                    return;
+                }
+                window.setTimeout(poll, 100);
+            };
+            poll();
+        });
     }
 
     buildUi() {
@@ -189,11 +238,11 @@ export default class extends Controller {
         // FairyAurora: Seite navigieren wenn Step eine eigene URL hat und
         // wir gerade nicht schon dort sind. Erlaubt dass die Tour durch
         // mehrere Seiten führt und die besprochene Ansicht im Hintergrund zeigt.
-        if (step.url && window.location.pathname !== step.url) {
+        if (step.url && !this.isOnStepPage(step.url)) {
             // Save tour state vor Navigation damit wir im resume-check
             // auf der neuen Seite weiter machen können.
             try {
-                localStorage.setItem(this.storagePrefixValue + 'resume', JSON.stringify({
+                localStorage.setItem(this.resumeKey(), JSON.stringify({
                     index: this.currentIndex,
                     steps: this.steps,
                     tour_id: this.tourId,
@@ -209,14 +258,16 @@ export default class extends Controller {
             return;
         }
 
-        const targetEl = step.target ? document.querySelector(step.target) : null;
-
         // Auto-scroll to target FIRST so positionHighlight + positionPopover
         // can use the post-scroll getBoundingClientRect values.
         // scrollIntoView fires synchronously for behavior:'auto'; for
         // behavior:'smooth' we wait via scrollend (with a safety timeout fallback)
         // before positioning the overlay elements.
-        this.scrollToTargetThenRender(targetEl, step);
+        const token = ++this.renderToken;
+        this.waitForTarget(step.target, token).then((targetEl) => {
+            if (token !== this.renderToken || !this.popoverEl) return;
+            this.scrollToTargetThenRender(targetEl, step);
+        });
     }
 
     /**
@@ -285,9 +336,6 @@ export default class extends Controller {
     }
 
     renderStepContent(targetEl, step) {
-        this.positionHighlight(targetEl);
-        this.positionPopover(targetEl, step.placement);
-
         const isLast = this.currentIndex === this.steps.length - 1;
         const progress = `${this.currentIndex + 1} / ${this.steps.length}`;
 
@@ -320,6 +368,10 @@ export default class extends Controller {
             </div>
         `;
 
+        // Position only now: placement 'top' needs the filled popover's height.
+        this.positionHighlight(targetEl);
+        this.positionPopover(targetEl, step.placement);
+
         // Wire up clicks via delegation (per-popover)
         this.popoverEl.querySelectorAll('[data-guided-tour-action]').forEach((el) => {
             el.addEventListener('click', (e) => {
@@ -337,9 +389,6 @@ export default class extends Controller {
         // Focus trap — first focusable in popover
         const firstBtn = this.popoverEl.querySelector('button:not([disabled])');
         firstBtn?.focus();
-
-        // Persist current step
-        localStorage.setItem(this.storageKey(), String(this.currentIndex));
 
         // Announce to screen readers
         this.liveRegionEl.textContent = `${progress} — ${step.title}`;
@@ -416,6 +465,8 @@ export default class extends Controller {
 
     async finish() {
         const tourId = this.tourId;
+        this.renderToken++;
+        localStorage.removeItem(this.resumeKey());
         this.cleanup();
 
         if (!tourId) return;
@@ -429,7 +480,6 @@ export default class extends Controller {
                 body: formData,
                 headers: { 'X-CSRF-Token': this.csrfValue },
             });
-            localStorage.removeItem(this.storageKey());
         } catch (error) {
             console.warn('[guided-tour] Failed to mark complete:', error);
         }
@@ -477,7 +527,7 @@ export default class extends Controller {
             return;
         }
         const step = this.steps[this.currentIndex];
-        const targetEl = step?.target ? document.querySelector(step.target) : null;
+        const targetEl = this.findTarget(step?.target);
         this.positionHighlight(targetEl);
         this.positionPopover(targetEl, step?.placement ?? 'center');
     }
