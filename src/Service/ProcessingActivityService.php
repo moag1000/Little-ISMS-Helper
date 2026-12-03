@@ -12,6 +12,7 @@ use App\Entity\User;
 use App\Enum\ProcessingActivityStatus;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\ProcessingActivityRepository;
+use App\Service\Privacy\Art30Register;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -30,6 +31,7 @@ final class ProcessingActivityService
         private readonly TenantContext $tenantContext,
         private readonly Security $security,
         private readonly AuditLogger $auditLogger,
+        private readonly Art30Register $art30Register,
         private readonly ?LifecycleTransitionInterface $lifecycleService = null,
     ) {}
 
@@ -216,11 +218,11 @@ final class ProcessingActivityService
 
         // Mandatory fields per Art. 30(1)
         if (in_array($processingActivity->getName(), [null, '', '0'], true)) {
-            $errors[] = 'Name of processing activity is required (Art. 30(1)(a))';
+            $errors[] = 'Name of processing activity is required';
         }
 
         if ($processingActivity->getPurposes() === []) {
-            $errors[] = 'Purpose(s) of processing are required (Art. 30(1)(a))';
+            $errors[] = 'Purpose(s) of processing are required (Art. 30(1)(b))';
         }
 
         if ($processingActivity->getDataSubjectCategories() === []) {
@@ -343,30 +345,47 @@ final class ProcessingActivityService
         $processingActivities = $this->processingActivityRepository->findActiveByTenant($tenant);
 
         $export = [
+            // Art. 30(1)(a): the controller block comes from Art30Register, never from the export code
             'tenant' => [
                 'name' => $tenant->getName(),
                 'code' => $tenant->getCode(),
             ],
+            'controller_header' => $this->art30Register->header($tenant),
             'generated_at' => new DateTime(),
             'generated_by' => $this->security->getUser()?->getUserIdentifier(),
             'total_activities' => count($processingActivities),
             'processing_activities' => [],
+            'processor_register' => [],
         ];
 
         foreach ($processingActivities as $processingActivity) {
+            if ($processingActivity->isProcessor()) {
+                $export['processor_register'][] = [
+                    'name' => $processingActivity->getName(),
+                    'cells' => $this->art30Register->processorRow($processingActivity, $tenant),
+                ];
+            }
+
             $export['processing_activities'][] = [
                 'id' => $processingActivity->getId(),
+                'is_processor' => $processingActivity->isProcessor(),
+                'joint_controllers_text' => $this->art30Register->jointControllers($processingActivity),
+                'recipients_text' => $this->art30Register->recipients($processingActivity),
+                'third_country_text' => $this->art30Register->thirdCountry($processingActivity),
+                'retention_text' => $this->art30Register->retention($processingActivity),
+                'legal_basis_text' => $this->art30Register->legalBasis($processingActivity),
+                'measures_text' => $this->art30Register->measures($processingActivity),
                 'name' => $processingActivity->getName(),
                 'description' => $processingActivity->getDescription(),
 
-                // Art. 30(1)(a)
+                // Art. 30(1)(b)
                 'purposes' => $processingActivity->getPurposes(),
 
-                // Art. 30(1)(b)
+                // Art. 30(1)(c)
                 'data_subject_categories' => $processingActivity->getDataSubjectCategories(),
                 'estimated_data_subjects_count' => $processingActivity->getEstimatedDataSubjectsCount(),
 
-                // Art. 30(1)(c)
+                // Art. 30(1)(c) (data categories)
                 'personal_data_categories' => $processingActivity->getPersonalDataCategories(),
                 'processes_special_categories' => $processingActivity->getProcessesSpecialCategories(),
                 'special_categories_details' => $processingActivity->getSpecialCategoriesDetails(),
@@ -385,6 +404,7 @@ final class ProcessingActivityService
                 'retention_period' => $processingActivity->getRetentionPeriod(),
                 'retention_period_days' => $processingActivity->getRetentionPeriodDays(),
                 'retention_legal_basis' => $processingActivity->getRetentionLegalBasis(),
+                'retention_per_category' => $processingActivity->getRetentionPerCategory() ?? [],
 
                 // Art. 30(1)(g)
                 'technical_organizational_measures' => $processingActivity->getTechnicalOrganizationalMeasures(),
@@ -409,6 +429,7 @@ final class ProcessingActivityService
                 // Processors & Joint Controllers
                 'involves_processors' => $processingActivity->getInvolvesProcessors(),
                 'processors' => $processingActivity->getProcessors(),
+                'processor_client_controller' => $processingActivity->getProcessorClientController(),
                 'is_joint_controller' => $processingActivity->getIsJointController(),
                 'joint_controller_details' => $processingActivity->getJointControllerDetails(),
 

@@ -129,6 +129,8 @@ class VvtExportControllerTest extends WebTestCase
         $this->activity->setLegalBasis('contract');
         $this->activity->setRetentionPeriod('10 Jahre');
         $this->activity->setHasThirdCountryTransfer(false);
+        // the register only exports published activities
+        $this->activity->setStatus('published');
         $this->activity->setTenant($this->tenant);
         $this->em->persist($this->activity);
 

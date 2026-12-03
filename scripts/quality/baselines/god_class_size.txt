@@ -31,10 +31,10 @@ src/Command/GenerateIsoProceduresCommand.php:LOC=834 deps=0
 src/Form/ProcessingActivityType.php:LOC=808 deps=0
 src/Controller/ComplianceWizardController.php:LOC=778 deps=0
 src/Controller/AssetController.php:LOC=711 deps=0
-src/Controller/ProcessingActivityController.php:LOC=689 deps=0
 src/Controller/AdminBackupController.php:LOC=684 deps=0
 src/Controller/ComplianceMappingAdminController.php:LOC=681 deps=0
 src/Controller/DPIAController.php:LOC=680 deps=0
+src/Controller/ProcessingActivityController.php:LOC=668 deps=0
 src/Controller/QuickFixController.php:LOC=662 deps=0
 src/Controller/MonitoringController.php:LOC=615 deps=0
 src/Service/DataIntegrity/HealthIssueAggregator.php:LOC=453 deps=16

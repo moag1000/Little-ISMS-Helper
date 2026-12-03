@@ -9,6 +9,8 @@ use App\Entity\Tenant;
 use App\Repository\ProcessingActivityRepository;
 use App\Service\Authority\VvtBfdiExporter;
 use App\Service\PdfExportService;
+use App\Service\Privacy\Art30Register;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -26,8 +28,13 @@ final class VvtBfdiExporterTest extends TestCase
         $this->processingActivityRepository = $this->createMock(ProcessingActivityRepository::class);
         $this->pdfExportService             = $this->createMock(PdfExportService::class);
 
+        // The translator answers with the message id: these tests check structure, not wording
+        // (wording and mandatory items: tests/Service/Privacy/Art30CompletenessTest).
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(static fn (string $id): string => $id);
+
         $this->exporter = new VvtBfdiExporter(
-            $this->processingActivityRepository,
+            new Art30Register($this->processingActivityRepository, $translator),
             $this->pdfExportService,
         );
     }
@@ -62,6 +69,7 @@ final class VvtBfdiExporterTest extends TestCase
         $activity->setRetentionPeriod('10 Jahre nach Vertragsende (§257 HGB)');
         $activity->setHasThirdCountryTransfer(false);
         $activity->setTenant($tenant);
+        $activity->setStatus('published');
 
         return $activity;
     }
@@ -77,12 +85,12 @@ final class VvtBfdiExporterTest extends TestCase
         $activity3 = $this->buildActivity('Personalabrechnung');
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$activity1, $activity2, $activity3]);
 
         $spreadsheet = $this->exporter->exportXlsx($tenant);
 
-        // Should have 5 tabs: Cover, VVT-Hauptliste, Sub-Processors, TOMs-Mapping, Auditor-Notes
+        // Cover, register, recipients, TOM mapping, auditor notes (no processor tab without processor activities)
         self::assertCount(5, $spreadsheet->getAllSheets());
 
         $sheetTitles = array_map(
@@ -90,11 +98,9 @@ final class VvtBfdiExporterTest extends TestCase
             $spreadsheet->getAllSheets(),
         );
 
-        self::assertContains('Cover', $sheetTitles);
-        self::assertContains('VVT-Hauptliste', $sheetTitles);
-        self::assertContains('Sub-Processors', $sheetTitles);
-        self::assertContains('TOMs-Mapping', $sheetTitles);
-        self::assertContains('Auditor-Notes', $sheetTitles);
+        foreach (['cover', 'main', 'recipients', 'toms', 'audit'] as $key) {
+            self::assertContains('art30.sheet.' . $key, $sheetTitles);
+        }
     }
 
     #[Test]
@@ -103,18 +109,18 @@ final class VvtBfdiExporterTest extends TestCase
         $tenant = $this->buildTenant();
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$this->buildActivity()]);
 
         $spreadsheet = $this->exporter->exportXlsx($tenant);
 
         // Find the VVT-Hauptliste sheet
-        $mainSheet = $spreadsheet->getSheetByName('VVT-Hauptliste');
+        $mainSheet = $spreadsheet->getSheetByName('art30.sheet.main');
         self::assertNotNull($mainSheet);
 
         // Verify first header column
         $firstHeader = $mainSheet->getCell('A1')->getValue();
-        self::assertSame('Verantwortlicher', $firstHeader);
+        self::assertSame('art30.col.controller', $firstHeader);
     }
 
     #[Test]
@@ -123,15 +129,15 @@ final class VvtBfdiExporterTest extends TestCase
         $tenant = $this->buildTenant('My Test AG');
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$this->buildActivity()]);
 
         $spreadsheet = $this->exporter->exportXlsx($tenant);
 
-        $coverSheet = $spreadsheet->getSheetByName('Cover');
+        $coverSheet = $spreadsheet->getSheetByName('art30.sheet.cover');
         self::assertNotNull($coverSheet);
 
-        // B4 should contain the tenant name
+        // B4 is the controller line of the Art. 30(1)(a) block
         self::assertSame('My Test AG', $coverSheet->getCell('B4')->getValue());
     }
 
@@ -147,12 +153,12 @@ final class VvtBfdiExporterTest extends TestCase
         ];
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn($activities);
 
         $spreadsheet = $this->exporter->exportXlsx($tenant);
 
-        $mainSheet = $spreadsheet->getSheetByName('VVT-Hauptliste');
+        $mainSheet = $spreadsheet->getSheetByName('art30.sheet.main');
         self::assertNotNull($mainSheet);
 
         // Row 1 = headers, rows 2-4 = data
@@ -167,7 +173,7 @@ final class VvtBfdiExporterTest extends TestCase
         $tenant = $this->buildTenant();
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$this->buildActivity()]);
 
         $csv = $this->exporter->exportCsv($tenant);
@@ -182,15 +188,14 @@ final class VvtBfdiExporterTest extends TestCase
         $tenant = $this->buildTenant();
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$this->buildActivity()]);
 
         $csv = $this->exporter->exportCsv($tenant);
 
-        self::assertStringContainsString('Verantwortlicher', $csv);
-        self::assertStringContainsString('Datenschutzbeauftragter', $csv);
-        self::assertStringContainsString('Verarbeitungszweck', $csv);
-        self::assertStringContainsString('Löschfristen', $csv);
+        foreach (['controller', 'dpo', 'purposes', 'retention', 'tom', 'legal_basis'] as $key) {
+            self::assertStringContainsString('art30.col.' . $key, $csv);
+        }
     }
 
     #[Test]
@@ -200,7 +205,7 @@ final class VvtBfdiExporterTest extends TestCase
         $activity = $this->buildActivity('Kundenbestellung');
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$activity]);
 
         $csv = $this->exporter->exportCsv($tenant);
@@ -221,14 +226,14 @@ final class VvtBfdiExporterTest extends TestCase
         $tenant = $this->buildTenant();
 
         $this->processingActivityRepository
-            ->method('findByTenant')
+            ->method('findActiveByTenant')
             ->willReturn([$this->buildActivity()]);
 
         $this->pdfExportService
             ->expects(self::once())
             ->method('generatePdf')
             ->with('processing_activity/vvt_bfdi_export.html.twig', self::callback(
-                fn ($data) => isset($data['tenant']) && isset($data['activities']) && isset($data['exportedAt']),
+                fn ($data) => isset($data['tenant'], $data['header'], $data['rows'], $data['processor_rows'], $data['exportedAt']),
             ))
             ->willReturn('%PDF-1.4 ...');
 
