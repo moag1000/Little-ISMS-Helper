@@ -15,7 +15,7 @@ use App\Repository\ChangeRequestRepository;
 use App\Service\AuditLogger;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -53,18 +53,16 @@ class ChangeRequestController extends AbstractController
         }
 
         $tenant = $this->tenantContext->getCurrentTenant();
-        $changeRequests = $tenant ? $this->changeRequestRepository->findBy(['tenant' => $tenant]) : [];
+        $list = ListQuery::of($this->changeRequestRepository->createQueryBuilder('c')->orderBy('c.id', \SortDirection::Descending));
+        $list->tenants($tenant !== null ? [$tenant] : [])->search($request, ['c.changeNumber', 'c.title', 'c.changeType', 'c.status']);
         $statistics = $this->changeRequestRepository->getStatistics();
 
         return $this->render('change_request/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $changeRequests,
-                $request,
-                static fn(ChangeRequest $c): array => [$c->getChangeNumber(), $c->getTitle(), $c->getChangeType(), $c->getStatus()],
-            ),
+            'page' => $list->page($request),
             'statistics' => $statistics,
         ]);
     }
+
     #[Route('/change-request/new', name: 'app_change_request_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response
