@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Exception\AppException;
+use App\Entity\Asset;
+use App\Entity\Control;
+use App\Entity\Risk;
+use App\Entity\Supplier;
 use App\Entity\Tag;
 use App\Entity\User;
 use App\Form\Admin\TagType;
@@ -40,10 +44,10 @@ final class TagController extends AbstractController
      * Short form `Asset` or FQCN both accepted from the URL for convenience.
      */
     private const ALLOWED_ENTITY_CLASSES = [
-        'Asset' => 'App\\Entity\\Asset',
-        'Control' => 'App\\Entity\\Control',
-        'Risk' => 'App\\Entity\\Risk',
-        'Supplier' => 'App\\Entity\\Supplier',
+        'Asset' => Asset::class,
+        'Control' => Control::class,
+        'Risk' => Risk::class,
+        'Supplier' => Supplier::class,
     ];
 
     public function __construct(

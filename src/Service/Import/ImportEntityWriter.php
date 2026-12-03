@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Import;
 
+use App\Attribute\OnlyCalledFrom;
 use App\Entity\Asset;
 use App\Entity\Person;
 use App\Entity\Tenant;
@@ -47,7 +48,7 @@ class ImportEntityWriter
     public function create(string $entityType, array $entityData, Tenant $tenant, bool $preview = false): object
     {
         $fqcn = 'App\\Entity\\' . $entityType;
-        $entity = new $fqcn();
+        $entity = new $fqcn(); // @dynamic-call-ok: the batch's entity type, an import schema of App\Entity
         if (method_exists($entity, 'setTenant')) {
             $entity->setTenant($tenant);
         }
@@ -112,7 +113,15 @@ class ImportEntityWriter
             if (!method_exists($entity, $setter)) {
                 continue;
             }
-            $type = ((new \ReflectionMethod($entity, $setter))->getParameters()[0] ?? null)?->getType();
+            $method = new \ReflectionMethod($entity, $setter);
+            if ($method->getAttributes(OnlyCalledFrom::class) !== []) {
+                // G1a: a status or fulfilment value is written by its workflow (LifecycleService, derivation), never
+                // by a spreadsheet — the same rule OnlyCalledFromRule holds for every caller in code.
+                $message = sprintf('Field "%s" is set by its workflow, not by an import.', $property);
+
+                throw new ImportRowInvalidException(0, [$message], $message);
+            }
+            $type = ($method->getParameters()[0] ?? null)?->getType();
             if ($type instanceof \ReflectionNamedType && !self::fitsType($type, $value)) {
                 $message = sprintf('Field "%s": a %s value does not fit %s.', $property, get_debug_type($value), $type);
 
@@ -122,6 +131,7 @@ class ImportEntityWriter
         }
 
         foreach ($setters as $setter => $value) {
+            // @dynamic-call-ok: setter of a schema column; guarded setters (#[OnlyCalledFrom]) are refused above
             $entity->$setter($value);
         }
     }

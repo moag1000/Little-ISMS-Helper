@@ -255,6 +255,37 @@ final class GateAst
         }
     }
 
+    /**
+     * The enclosing-function map of withLocals() for a rule that is not a class rule: an Expr rule builds it when
+     * PHPStan enters a method or function (InClassMethodNode / InFunctionNode come before the body) and runs
+     * GateAst inside useLocals().
+     *
+     * @return \SplObjectStorage<Node, Node\FunctionLike>
+     */
+    public static function localsOf(Node $root): \SplObjectStorage
+    {
+        return self::withLocals($root, static fn (): \SplObjectStorage => self::$functions[count(self::$functions) - 1]);
+    }
+
+    /**
+     * @template T
+     * @param \SplObjectStorage<Node, Node\FunctionLike>|null $map
+     * @param callable(): T $work
+     * @return T
+     */
+    public static function useLocals(?\SplObjectStorage $map, callable $work): mixed
+    {
+        if ($map === null) {
+            return $work();
+        }
+        self::$functions[] = $map;
+        try {
+            return $work();
+        } finally {
+            array_pop(self::$functions);
+        }
+    }
+
     /** The function, method, closure or arrow function $node sits in (known inside withLocals()). */
     public static function functionOf(Node $node): ?Node\FunctionLike
     {
@@ -530,6 +561,12 @@ final class GateAst
             return $text;
         }
         $strings = self::strings($expr, $scope);
+        if ($strings === [] && $expr instanceof Expr\Variable && is_string($expr->name)) {
+            // `$getter = 'get' . ucfirst($field); …$getter`: the template of its one assignment
+            $values = self::assignedValues($expr);
+
+            return count($values) === 1 ? self::template($values[0], $scope) : null;
+        }
 
         return count($strings) === 1 ? $strings[0] : null;
     }

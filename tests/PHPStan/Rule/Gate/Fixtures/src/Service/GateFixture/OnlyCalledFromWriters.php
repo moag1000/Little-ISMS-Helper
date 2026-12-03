@@ -43,7 +43,7 @@ final class OnlyCalledFromWriters
         $this->em->getConnection()->executeStatement('UPDATE compliance_requirement_fulfillment SET applicable = 1');
         $this->em->createQuery('UPDATE App\Entity\Document d SET d.status = :s')->execute(); // expect: lifecycle.directSetStatusBulkUpdate
         $this->em->createQueryBuilder()->update(Document::class, 'd')->set('d.status', ':s')->getQuery()->execute(); // expect: lifecycle.directSetStatusBulkUpdate
-        $this->em->createQueryBuilder()->update(Document::class, 'd')->set('d.title', ':s')->getQuery()->execute();
+        $this->em->createQueryBuilder()->update(Document::class, 'd')->set('d.filename', ':s')->getQuery()->execute();
         $this->em->createQuery('SELECT d FROM App\Entity\Document d WHERE d.status = :s')->getResult();
     }
 
@@ -57,7 +57,7 @@ final class OnlyCalledFromWriters
         $cb = $doc->setStatus(...); // expect: lifecycle.directSetStatus
         $cb('x');
         call_user_func(Document::class . '::setStatus', 'x'); // expect: lifecycle.directSetStatus
-        $doc->setTitle('fine');
+        $doc->setOriginalFilename('fine.pdf');
     }
 
     public function reviewed(ComplianceRequirementFulfillment $row, Document $doc): void
