@@ -9,6 +9,8 @@ use App\Entity\Tenant;
 use App\Enum\ManagementReviewStatus;
 use App\Repository\ManagementReviewRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -22,8 +24,12 @@ use DateTimeInterface;
  *   (ManagementReviewStatus has three cases: planned, completed, follow_up_required.
  *    Only "completed" is terminal — "follow_up_required" still demands action.)
  */
-final class ManagementReviewAdapter implements SourceAdapter
+final class ManagementReviewAdapter implements SourceAdapter, ProbesExistence
 {
+    use FindsOpenByStatus;
+
+    /** End state: the review is held and closed. */
+    private const string COMPLETED = ManagementReviewStatus::Completed->value;
     public function __construct(
         private readonly ManagementReviewRepository $repository,
     ) {}
@@ -47,7 +53,7 @@ final class ManagementReviewAdapter implements SourceAdapter
     /** @return iterable<ManagementReview> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        return $this->findNotInStatus($this->repository, $tenant, [self::COMPLETED]);
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface
@@ -65,7 +71,7 @@ final class ManagementReviewAdapter implements SourceAdapter
     public function isCompleted(object $item): bool
     {
         assert($item instanceof ManagementReview);
-        return $item->getStatus() === ManagementReviewStatus::Completed->value;
+        return $item->getStatus() === self::COMPLETED;
     }
 
     public function ownsRecurrence(): bool
@@ -83,6 +89,11 @@ final class ManagementReviewAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(ManagementReview::class);
     }
 
     public function supports(object $item): bool

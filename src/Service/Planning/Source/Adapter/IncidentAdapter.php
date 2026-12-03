@@ -10,6 +10,8 @@ use App\Enum\IncidentStatus;
 use App\Repository\IncidentRepository;
 use App\Service\IncidentSlaConfigResolver;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -31,8 +33,12 @@ use DateTimeInterface;
  *    being worked; only Resolved + Closed signal that all immediate
  *    response obligations have been met)
  */
-final class IncidentAdapter implements SourceAdapter
+final class IncidentAdapter implements SourceAdapter, ProbesExistence
 {
+    use FindsOpenByStatus;
+
+    /** @var list<IncidentStatus> end states: nothing left to do */
+    private const array COMPLETED = [IncidentStatus::Resolved, IncidentStatus::Closed];
     public function __construct(
         private readonly IncidentRepository $repository,
         private readonly ?IncidentSlaConfigResolver $slaResolver = null,
@@ -56,7 +62,7 @@ final class IncidentAdapter implements SourceAdapter
     /** @return iterable<Incident> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        return $this->findNotInStatus($this->repository, $tenant, array_map(static fn (IncidentStatus $s): string => $s->value, self::COMPLETED));
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface
@@ -111,10 +117,7 @@ final class IncidentAdapter implements SourceAdapter
     public function isCompleted(object $item): bool
     {
         assert($item instanceof Incident);
-        return in_array($item->getStatus(), [
-            IncidentStatus::Resolved,
-            IncidentStatus::Closed,
-        ], true);
+        return in_array($item->getStatus(), self::COMPLETED, true);
     }
 
     public function ownsRecurrence(): bool
@@ -132,6 +135,11 @@ final class IncidentAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(Incident::class);
     }
 
     public function supports(object $item): bool

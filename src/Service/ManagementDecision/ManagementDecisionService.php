@@ -253,6 +253,30 @@ class ManagementDecisionService
         return true;
     }
 
+    /**
+     * The approvals in force of several types with one query (newest effective one per type, null where
+     * none) — same answer as {@see currentApproval()} per type.
+     *
+     * @param list<ManagementDecisionType> $types
+     * @return array<string, ?ManagementDecision> keyed by type value
+     */
+    public function currentApprovals(Tenant $tenant, array $types): array
+    {
+        $approved = $this->repository->findApprovedOfTypes($tenant, $types);
+        $current = [];
+        foreach ($types as $type) {
+            $current[$type->value] = null;
+            foreach ($approved[$type->value] ?? [] as $decision) {
+                if ($decision->isEffective()) {
+                    $current[$type->value] = $decision;
+                    break;
+                }
+            }
+        }
+
+        return $current;
+    }
+
     /** The approval in force of a type (newest), or null. */
     public function currentApproval(Tenant $tenant, ManagementDecisionType $type): ?ManagementDecision
     {

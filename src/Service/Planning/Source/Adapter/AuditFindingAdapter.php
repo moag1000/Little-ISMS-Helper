@@ -8,6 +8,8 @@ use App\Entity\AuditFinding;
 use App\Entity\Tenant;
 use App\Repository\AuditFindingRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -22,7 +24,7 @@ use DateTimeInterface;
  *    the overdue check, and STATUS_CLOSED/STATUS_VERIFIED/STATUS_RESOLVED
  *    constants on the entity)
  */
-final class AuditFindingAdapter implements SourceAdapter
+final class AuditFindingAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly AuditFindingRepository $repository,
@@ -83,6 +85,11 @@ final class AuditFindingAdapter implements SourceAdapter
     public function findOpen(Tenant $tenant): iterable
     {
         return $this->findConvertible($tenant);
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(AuditFinding::class);
     }
 
     public function supports(object $item): bool

@@ -85,9 +85,11 @@ final class SetupRequiredSubscriber
     private function databaseTablesExist(): bool
     {
         try {
-            // Try to check if the users table exists (it's one of the core tables)
-            $schemaManager = $this->connection->createSchemaManager();
-            return $schemaManager->tablesExist(['users']);
+            // The users table is one of the core tables. One cheap query on every request instead of the
+            // three schema-introspection queries of tablesExist() (W12).
+            $this->connection->executeQuery('SELECT 1 FROM users LIMIT 1')->free();
+
+            return true;
         } catch (Exception) {
             // Any error means database is not properly set up
 

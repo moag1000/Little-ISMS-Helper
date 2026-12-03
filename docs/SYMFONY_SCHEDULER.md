@@ -48,16 +48,24 @@ Commands stehen in `Schedule::COMMAND_TASKS`, Messages in `addBuiltInTasks()`.
 | `*/15 * * * *` | `app:update:run` | Nach einem Deploy: ausstehende Migrationen, Workflow-Abgleich, Upload-Schutz (nur bei geändertem Code-Fingerabdruck) |
 | `10 4 * * *` | `app:uploads:protect` | Nachweisdateien aus `public/uploads/` nach `var/uploads/` verschieben |
 | `0 4 * * 0` | `EnforceRetentionMessage` | Aufbewahrungsrichtlinien durchsetzen (DSGVO Art. 5(1)(e)) |
-| `0 2 * * 0` | `app:tisax:purge-old-ip-addresses` | IP-Adressen alter TISAX-Bestätigungen entfernen |
-| `0 5 * * *` | `app:evidence:expire` | Abgelaufene Nachweise und Zertifikate markieren |
+| `15 2 * * 0` | `app:tisax:purge-old-ip-addresses` | IP-Adressen alter TISAX-Bestätigungen entfernen |
+| `10 5 * * *` | `app:evidence:expire` | Abgelaufene Nachweise und Zertifikate markieren |
 | `0 5 * * *` | `SyncEuvdFeedMessage` | ENISA-EUVD-Feed abgleichen |
 | `30 5 * * *` | `app:suggestions:generate` | Vorschlags-Warteschlange füllen |
-| `30 5 * * *` | `app:risk:schedule-reviews` | Review-Termine für Risiken ohne Termin setzen |
+| `20 5 * * *` | `app:risk:schedule-reviews` | Review-Termine für Risiken ohne Termin setzen |
 | `40 5 * * *` | `app:policy-wizard:send-ack-requests` | Offene Richtlinien-Bestätigungen an Zielgruppe und Version angleichen |
 | `0 7 * * *` | `app:notification:send-digests` | Digest-Mails der Benachrichtigungskanäle |
 
 Jeder Command wird mit `--no-interaction` aufgerufen und begrenzt die
-Organisationen selbst. Für Tests von Hand:
+Organisationen selbst. Zwei Aufgaben liegen nie auf derselben Minute (W12: 02:00 Backup, 02:15 TISAX-IP-Bereinigung,
+05:00 EUVD-Feed, 05:10 Nachweisablauf, 05:20 Risiko-Reviews, 05:30 Vorschläge).
+
+**Kein Überlappen.** `App\Messenger\ScheduledRunLockMiddleware` nimmt für jede Nachricht des Schedulers (Kennzeichen
+`ScheduledStamp`) eine nicht blockierende Dateisperre in `var/lock/` (`flock()`, Name = Command bzw. Aufgabe). Läuft der
+vorige Lauf noch — ein Backup, das über Nacht hinausgeht, ein zweiter Worker an derselben Schedule —, wird der neue
+Lauf übersprungen und als Warnung „Scheduled task skipped“ protokolliert; die nächste Cron-Zeit ist der neue Versuch.
+Das Betriebssystem gibt die Sperre frei, wenn der Prozess endet, ein abgestürzter Worker blockiert also nichts. Von
+Hand gesendete Nachrichten (Admin „jetzt ausführen“) tragen den Stempel nicht und werden nicht gesperrt. Für Tests von Hand:
 
 ```bash
 php bin/console app:send-reminders --dry-run      # wer bekäme was

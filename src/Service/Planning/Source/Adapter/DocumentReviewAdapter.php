@@ -8,6 +8,8 @@ use App\Entity\Document;
 use App\Entity\Tenant;
 use App\Repository\DocumentRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\ExistenceProbe;
+use App\Service\Deadline\ProbesExistence;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
@@ -29,7 +31,7 @@ use DateTimeInterface;
  * emitted on the next conversion run (idempotency via refId provenance
  * prevents duplicates within the same cycle).
  */
-final class DocumentReviewAdapter implements SourceAdapter
+final class DocumentReviewAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly DocumentRepository $repository,
@@ -94,11 +96,23 @@ final class DocumentReviewAdapter implements SourceAdapter
     /** @return iterable<Document> */
     public function findOpen(Tenant $tenant): iterable
     {
-        foreach ($this->findConvertible($tenant) as $item) {
+        // Only documents with a review date are duties: not the whole library on every My Day call (W12).
+        $reviewed = $this->repository->createQueryBuilder('d')
+            ->andWhere('d.tenant = :tenant')
+            ->andWhere('d.nextReviewDate IS NOT NULL')
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getResult();
+        foreach ($reviewed as $item) {
             if ($this->dueDateOf($item) !== null) {
                 yield $item; // no date, no duty to remind of
             }
         }
+    }
+
+    public function existenceProbe(): ExistenceProbe
+    {
+        return new ExistenceProbe(Document::class);
     }
 
     public function supports(object $item): bool
