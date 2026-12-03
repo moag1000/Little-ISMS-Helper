@@ -187,7 +187,7 @@ final class VvtBfdiExporter
 
         // UTF-8 BOM for Excel compatibility
         fwrite($handle, "\xEF\xBB\xBF");
-        fputcsv($handle, $this->register->bfdiColumns(), ';', '"', '\\');
+        fputcsv($handle, array_map(CsvSanitizer::sanitize(...), $this->register->bfdiColumns()), ';', '"', '\\');
 
         foreach ($this->register->controllerActivities($tenant) as $activity) {
             fputcsv(

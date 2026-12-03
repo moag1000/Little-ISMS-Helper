@@ -56,7 +56,7 @@ final class ExportProcessingActivityVvtJob implements AsyncJobInterface
         }
 
         try {
-            $header = $this->register->csvHeader();
+            $header = array_map([CsvSanitizer::class, 'sanitize'], $this->register->csvHeader());
             fputcsv($handle, $header, escape: '\\');
 
             foreach ($activities as $i => $pa) {
