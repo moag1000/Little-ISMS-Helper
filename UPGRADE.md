@@ -560,7 +560,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **R1 (Routen-Sweep mit Rollenmatrix, keine Migration):** Der Aufruf der Mandanten-Kontext-Schnittstelle
   (`/admin/tenants/api/tenants/{id}/isms-context`) schreibt den Firmennamen nicht mehr in den ISMS-Kontext; der Name wird beim
   Speichern des Kontexts nachgezogen. Der Export eines Bibliotheks-Frameworks (CSV/YAML) steht im Audit-Log als „export“ statt
-  als „create“. Eine Anfrage kann eine bestehende Zeile nicht mehr in eine Organisation außerhalb ihres Konzernbaums verschieben
+  als „create“. Der Nutzungszähler der Berichtsvorlagen zählt Klone statt Seitenaufrufe (Vorschau und PDF schreiben nicht mehr). Eine Anfrage kann eine bestehende Zeile nicht mehr in eine Organisation außerhalb ihres Konzernbaums verschieben
   (Super-Admin-Reparaturen ausgenommen).
 
 ### SSO (Azure, SAML, OIDC)
