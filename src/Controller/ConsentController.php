@@ -26,6 +26,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Security\PersonalDataVisibility;
+use App\Security\Voter\PersonalDataRecordVoter;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -46,6 +48,7 @@ class ConsentController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly ModuleConfigurationService $moduleService,
         private readonly LifecycleService $lifecycleService,
+        private readonly PersonalDataVisibility $visibility,
         private readonly ?AuditLogger $auditLogger = null,
     ) {}
 
@@ -97,9 +100,10 @@ class ConsentController extends AbstractController
                 ->setParameter('pa_id', $processingActivityId);
         }
 
-        $consents = $qb->orderBy('c.documentedAt', \SortDirection::Descending)
+        // S37a: list and detail page follow one read rule (manager, DPO, the responsible).
+        $consents = $this->visibility->readable($qb->orderBy('c.documentedAt', \SortDirection::Descending)
             ->getQuery()
-            ->getResult();
+            ->getResult());
 
         $statusCounts = array_count_values(array_map(static fn(Consent $c): ?string => $c->getStatus(), $consents));
 
@@ -116,7 +120,7 @@ class ConsentController extends AbstractController
     }
 
     #[Route('/new', name: 'app_consent_new', methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
         if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
@@ -181,7 +185,7 @@ class ConsentController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_consent_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted(PersonalDataRecordVoter::VIEW, subject: 'consent')]
     public function show(Request $request, Consent $consent): Response
     {
         if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
@@ -206,7 +210,7 @@ class ConsentController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_consent_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_MANAGER')]
     public function edit(Request $request, Consent $consent): Response
     {
         if ($redirect = $this->checkModuleActive('privacy')) return $redirect;

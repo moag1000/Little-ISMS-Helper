@@ -304,6 +304,16 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   bekommen 403 bzw. eine leere Liste. Freigabeketten (`/workflow`, `/workflow/active`, Kettendetail) sehen
   Initiator, Entscheider, wer den aktuellen Schritt freigeben darf, Verantwortliche des Datensatzes und Manager;
   „Abbrechen“ erscheint nur für Admins. Keine Migration.
+- **Personendaten: ROLE_USER sieht weniger (S37a):** Bei Personen, Lieferanten und Interessierten Parteien sieht ein
+  einfaches Benutzerkonto nur noch den Namen, nicht E-Mail, Telefon, Badge, Zutrittsgültigkeit, Notizen und
+  verknüpftes Konto — in Seite, Liste, Suche, Formular, REST und Assistent (MCP) gleich. Sehen dürfen Manager (die
+  DSB-Rolle erbt es), die für den Datensatz Verantwortlichen und bei einer Person das eigene verknüpfte Konto.
+  **Folgen:** Personen anlegen und ändern ist jetzt `ROLE_MANAGER` (UI und REST); Einwilligungen (Liste, Detail) lesen
+  Manager und Verantwortliche, Anlegen ist `ROLE_MANAGER`; der AVV-PDF-Download folgt der Datenschutz-Exportregel
+  (DSB oder Manager); die Excel-Spalte „Owner“ der Risikoberichte nennt den Namen statt der E-Mail-Adresse.
+  Dateinamen in `Content-Disposition` werden zentral bereinigt (Anführungszeichen, Semikolon, Pfadzeichen →
+  Unterstrich), z. B. bei Vorfallnummern. Keine Migration. Wer Personen bisher als einfaches Konto pflegte, braucht
+  dafür jetzt die Manager-Rolle.
 - **Quick-Fix ohne Anmeldung nur lesend (S33):** „Ausstehende Migrationen anwenden“ und der Schema-Abgleich
   brauchen Super-Admin oder Installer-Token (siehe „Vor dem Update“). Ohne Anmeldung zeigt die Seite den Stand.
 

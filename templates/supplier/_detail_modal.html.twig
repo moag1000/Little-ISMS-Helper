@@ -56,7 +56,7 @@
             <span>{{ supplier.effectiveContactPerson }}</span>
         </div>
         {% endif %}
-        {% if supplier.email %}
+        {% if supplier.email and is_granted('PERSONAL_FIELDS_VIEW', supplier) %}
         <div class="fa-drawer__kv">
             <span class="label">{{ 'supplier.field.email'|trans({}, 'suppliers') }}</span>
             <span>{{ supplier.email }}</span>

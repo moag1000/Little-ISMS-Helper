@@ -87,7 +87,8 @@ final class SelfAssignmentPathsTest extends WebTestCase
     {
         $this->actAs($this->user);
         $form = static::getContainer()->get('form.factory')->create(PersonType::class, $this->holder);
-        self::assertTrue($form->get('linkedUser')->isDisabled());
+        // S37a: a plain account no longer opens the person form; if it were built, the link stays closed.
+        self::assertTrue(!$form->has('linkedUser') || $form->get('linkedUser')->isDisabled());
     }
 
     #[Test]

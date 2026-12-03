@@ -97,6 +97,7 @@
                         <span class="value">{{ interested_party.effectiveContactPerson ?? 'common.not_available'|trans({}, 'messages') }}</span>
                         {% include '_components/_deputy_persons.html.twig' with { deputies: interested_party.contactDeputyPersons } only %}
                     </div>
+                    {% if is_granted('PERSONAL_FIELDS_VIEW', interested_party) %}
                     <div class="detail-item">
                         <span class="label">{{ 'interested_party.field.email'|trans({}, 'interested_parties') }}:</span>
                         <span class="value">{{ interested_party.email ?? 'common.not_available'|trans({}, 'messages') }}</span>
@@ -105,6 +106,7 @@
                         <span class="label">{{ 'interested_party.field.phone'|trans({}, 'interested_parties') }}:</span>
                         <span class="value">{{ interested_party.phone ?? 'common.not_available'|trans({}, 'messages') }}</span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
 

@@ -97,7 +97,7 @@ final class ScheduledReportAttachment
                 $this->label('risk.export.level.', RiskMatrixThresholds::classify($score, $risk->getTenant()), 'risk'),
                 $this->label('risk.export.treatment.', $risk->getTreatmentStrategy()?->value, 'risk'),
                 $this->label('risk.export.status.', $risk->getStatus()?->value, 'risk'),
-                $risk->getRiskOwner()?->getEmail() ?? '-',
+                $risk->getEffectiveRiskOwner() ?: '-', // S37a: the owner's name, not the address
             ];
         }
 

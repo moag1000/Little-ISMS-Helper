@@ -31,6 +31,12 @@ final readonly class PersonalDataSearch
     ) {
     }
 
+    /** S37a: the contact fields of a person are searched and shown only to managers (DPO included). */
+    public function readsContact(): bool
+    {
+        return $this->visibility?->mayReadContactFields() === true;
+    }
+
     /** @return list<array<string, mixed>> */
     public function dataBreaches(string $query, ?Tenant $tenant): array
     {

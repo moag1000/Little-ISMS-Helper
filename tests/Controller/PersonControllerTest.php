@@ -137,12 +137,23 @@ class PersonControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testNewDisplaysFormForUser(): void
+    public function testNewDisplaysFormForManager(): void
     {
-        $this->client->loginUser($this->testUser);
+        $this->client->loginUser($this->adminUser);
         $this->client->request('GET', '/en/person/new');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('form');
+    }
+
+    #[Test]
+    public function testNewAndEditAreRefusedForAPlainUser(): void
+    {
+        // S37a: contact, badge and access validity are manager data.
+        $this->client->loginUser($this->testUser);
+        $this->client->request('GET', '/en/person/new');
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
+        $this->client->request('GET', '/en/person/' . $this->testPerson->getId() . '/edit');
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
     #[Test]
@@ -168,9 +179,9 @@ class PersonControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testEditDisplaysFormForUser(): void
+    public function testEditDisplaysFormForManager(): void
     {
-        $this->client->loginUser($this->testUser);
+        $this->client->loginUser($this->adminUser);
         $this->client->request('GET', '/en/person/' . $this->testPerson->getId() . '/edit');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('form');

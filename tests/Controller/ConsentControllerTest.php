@@ -188,9 +188,9 @@ class ConsentControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testNewDisplaysFormForUser(): void
+    public function testNewDisplaysFormForManager(): void
     {
-        $this->loginAsUser($this->testUser);
+        $this->asManager();
         $crawler = $this->client->request('GET', '/en/consent/new');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('form');
@@ -206,11 +206,22 @@ class ConsentControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testShowDisplaysConsentForUser(): void
+    public function testShowDisplaysConsentForManager(): void
     {
-        $this->loginAsUser($this->testUser);
+        $this->asManager();
         $this->client->request('GET', '/en/consent/' . $this->testConsent->getId());
         $this->assertResponseIsSuccessful();
+    }
+
+    #[Test]
+    public function testAPlainUserWithoutRelationDoesNotOpenAConsent(): void
+    {
+        // S37a: a consent describes a person — read by managers and the responsible only.
+        $this->loginAsUser($this->testUser);
+        $this->client->request('GET', '/en/consent/' . $this->testConsent->getId());
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
+        $this->client->request('GET', '/en/consent/new');
+        $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
     #[Test]
@@ -231,9 +242,9 @@ class ConsentControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function testEditDisplaysFormOrRedirectsForUser(): void
+    public function testEditDisplaysFormOrRedirectsForManager(): void
     {
-        $this->loginAsUser($this->testUser);
+        $this->asManager();
         $crawler = $this->client->request('GET', '/en/consent/' . $this->testConsent->getId() . '/edit');
         // Edit may display form or redirect (e.g., for locked consents)
         $statusCode = $this->client->getResponse()->getStatusCode();
@@ -292,5 +303,12 @@ class ConsentControllerTest extends WebTestCase
         $this->loginAsUser($this->testUser);
         $this->client->request('GET', '/en/consent/' . $this->testConsent->getId() . '/delete');
         $this->assertResponseStatusCodeSame(Response::HTTP_METHOD_NOT_ALLOWED);
+    }
+
+    private function asManager(): void
+    {
+        $this->testUser->setRoles(['ROLE_MANAGER']);
+        $this->entityManager->flush();
+        $this->loginAsUser($this->testUser);
     }
 }

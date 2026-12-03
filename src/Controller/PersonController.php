@@ -38,21 +38,27 @@ class PersonController extends AbstractController
     public function index(Request $request): Response
     {
         $tenant = $this->security->getUser()?->getTenant();
+        // S37a: contact and badge are personal fields (manager, DPO); everybody else gets names without them,
+        // and neither searches nor counts by what they may not see.
+        $seeContact = $this->isGranted('ROLE_MANAGER');
         // S31: filter, count and page in SQL.
         $list = ListQuery::of($this->personRepository->createQueryBuilder('p')->orderBy('p.fullName', \SortDirection::Ascending))
             ->tenants($tenant ? [$tenant] : [])
             ->equals('p.personType', (string) $request->query->get('type', ''))
-            ->search($request, ['p.fullName', 'p.jobTitle', 'p.company', 'p.email', 'p.department', 'p.badgeId']);
+            ->search($request, $seeContact
+                ? ['p.fullName', 'p.jobTitle', 'p.company', 'p.email', 'p.department', 'p.badgeId']
+                : ['p.fullName', 'p.jobTitle', 'p.company', 'p.department']);
 
         return $this->render('person/index.html.twig', [
             'page' => $list->page($request),
             'employee_count' => $list->countWhere("p.personType = 'employee'"),
             'contractor_count' => $list->countWhere("p.personType = 'contractor'"),
-            'badge_count' => $list->countWhere("p.badgeId IS NOT NULL AND p.badgeId <> ''"),
+            'badge_count' => $seeContact ? $list->countWhere("p.badgeId IS NOT NULL AND p.badgeId <> ''") : 0,
+            'see_contact' => $seeContact,
         ]);
     }
     #[Route('/person/new', name: 'app_person_new', methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
         $person = new Person();
@@ -138,7 +144,7 @@ class PersonController extends AbstractController
         ]);
     }
     #[Route('/person/{id}/edit', name: 'app_person_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_MANAGER')]
     public function edit(Request $request, Person $person): Response
     {
         $linkedBefore = $person->getLinkedUser()?->getId();

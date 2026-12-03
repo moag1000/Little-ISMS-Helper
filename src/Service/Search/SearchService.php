@@ -760,7 +760,7 @@ class SearchService
         }
 
         $qb = $this->personRepository->createQueryBuilder('pe')
-            ->where('pe.fullName LIKE :query OR pe.email LIKE :query OR pe.jobTitle LIKE :query')
+            ->where('pe.fullName LIKE :query OR pe.jobTitle LIKE :query' . ($this->personalDataSearch->readsContact() ? ' OR pe.email LIKE :query' : '')) // S37a
             ->setParameter('query', LikePattern::contains($query))
             ->setMaxResults(self::MAX_RESULTS_PER_CATEGORY);
 
@@ -771,7 +771,7 @@ class SearchService
         return array_map(fn(Person $e): array => [
             'id' => $e->getId(),
             'title' => $e->getFullName(),
-            'description' => $this->truncate(($e->getJobTitle() ?? '') . ($e->getEmail() ? ' · ' . $e->getEmail() : ''), 100),
+            'description' => $this->truncate(($e->getJobTitle() ?? '') . ($this->personalDataSearch->readsContact() && $e->getEmail() ? ' · ' . $e->getEmail() : ''), 100),
             'url' => $this->urlGenerator->generate('app_person_show', ['id' => $e->getId()]),
             'icon' => 'fa-icon--nav-users',
             'type' => 'person',

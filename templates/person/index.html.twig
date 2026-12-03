@@ -57,7 +57,7 @@
     {% block list_summary %}
         {% if employee_count > 0 %}<span class="fa-status-pill fa-status-pill--success">{{ 'person.summary.employees'|trans({'%count%': employee_count}, 'people') }}</span>{% endif %}
         {% if contractor_count > 0 %}<span class="fa-status-pill fa-status-pill--primary">{{ 'person.summary.contractors'|trans({'%count%': contractor_count}, 'people') }}</span>{% endif %}
-        {% if badge_count > 0 %}<span class="fa-status-pill fa-status-pill--warning">{{ 'person.summary.with_badge'|trans({'%count%': badge_count}, 'people') }}</span>{% endif %}
+        {% if see_contact and badge_count > 0 %}<span class="fa-status-pill fa-status-pill--warning">{{ 'person.summary.with_badge'|trans({'%count%': badge_count}, 'people') }}</span>{% endif %}
     {% endblock %}
     {% block list_table %}
         {% embed '_components/_table.html.twig' with { 'noMargin': true } %}
@@ -65,9 +65,9 @@
                 <tr>
                     <th scope="col">{{ 'person.field.name'|trans({}, 'people') }}</th>
                     <th scope="col">{{ 'person.field.type'|trans({}, 'people') }}</th>
-                    <th scope="col">{{ 'person.field.badge_id'|trans({}, 'people') }}</th>
+                    {% if see_contact %}<th scope="col">{{ 'person.field.badge_id'|trans({}, 'people') }}</th>{% endif %}
                     <th scope="col">{{ 'person.field.company'|trans({}, 'people') }}</th>
-                    <th scope="col">{{ 'person.field.email'|trans({}, 'people') }}</th>
+                    {% if see_contact %}<th scope="col">{{ 'person.field.email'|trans({}, 'people') }}</th>{% endif %}
                     <th scope="col">{{ 'person.field.department'|trans({}, 'people') }}</th>
                     <th scope="col" class="text-center">{{ 'common.actions'|trans({}, 'messages') }}</th>
                 </tr>
@@ -85,30 +85,30 @@
                     <td>
                         {% include '_components/_badge.html.twig' with { variant: _vocab.tone('person_type', person.personType)|trim, content: ('person.type.' ~ person.personType)|trans({}, 'people') } %}
                     </td>
-                    <td>
+                    {% if see_contact %}<td>
                         {% if person.badgeId %}
                             <code>{{ person.badgeId }}</code>
                         {% else %}
                             <span class="text-muted-color">—</span>
                         {% endif %}
-                    </td>
+                    </td>{% endif %}
                     <td>{{ person.company ?? '—' }}</td>
-                    <td>
+                    {% if see_contact %}<td>
                         {% if person.email %}
                             <a href="mailto:{{ person.email }}">{{ person.email }}</a>
                         {% else %}
                             <span class="text-muted-color">—</span>
                         {% endif %}
-                    </td>
+                    </td>{% endif %}
                     <td>{{ person.department ?? '—' }}</td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'person.actions.label'|trans({}, 'people') }}">
                             <a href="{{ path('app_person_show', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.view'|trans({}, 'messages') }} {{ person.fullName }}">
                                 <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
                             </a>
-                            <a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.edit'|trans({}, 'messages') }} {{ person.fullName }}">
+                            {% if see_contact %}<a href="{{ path('app_person_edit', {id: person.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost" aria-label="{{ 'common.edit'|trans({}, 'messages') }} {{ person.fullName }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
-                            </a>
+                            </a>{% endif %}
                         </div>
                     </td>
                 </tr>
