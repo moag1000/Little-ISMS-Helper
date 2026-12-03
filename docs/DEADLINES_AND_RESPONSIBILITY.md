@@ -305,6 +305,10 @@ Two duties live here because nothing else carried them:
 level's role — risk personas or top management — so it reaches mail and MCP
 `my_day`) and `BoardUnassignedSource` (no account holds ROLE_TOP_MGMT: admins
 act, ISB and CISO are informed; link = decision register with the role hint).
+`DpoUnassignedSource` (module `privacy`: no account holds ROLE_DPO — admins assign it, link =
+user management; GDPR Art. 37, BDSG § 38) is its sibling. A duty that names `ROLE_DPO` or
+`ROLE_TOP_MGMT` never falls back to admins (`Responsibility::RESERVED_ROLES`); mails about a record
+go through `ResponsibilityResolver::recipientsFor()`, never to "all admins".
 
 Persona questions (landing page, dashboard, tour, downloads) stay with
 `PersonaResolver`; the responsibility resolver builds on it for role checks.

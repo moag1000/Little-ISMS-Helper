@@ -205,6 +205,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (`APP_SECRET`). Ein vor dem Update eingereihter Restore-Job mit Passwort ist nach dem Update nicht mehr lauffähig;
   nichts zu tun, die Aktion einfach neu starten.
 
+- **Meldungen über Zuständigkeit (S36):** Die 72-h-Mail zu einer Datenpanne geht an *alle* Konten mit der Rolle DSB sowie
+  CISO und Leitung (bisher nur das jeweils erste Konto); ohne DSB bekommen CISO und Leitung sie trotzdem, und in „Mein Tag“
+  der Admins steht die Pflicht „Kein DSB bestellt“ (nur mit Modul Datenschutz; sie endet, sobald die Rolle vergeben ist). Mails
+  zu neuen oder geänderten Vorfällen gehen an die Verantwortlichen des Vorfalls statt an alle Admins. Pflichten für DSB und Leitung
+  (Datenpanne, DSFA, Betroffenenanfrage, VVT-Review, TIA, Einwilligung) fragen ohne Inhaber der Rolle keine Admins mehr an — Admins
+  erben `ROLE_DPO` nicht und bekämen einen 403. *Zu tun:* in Admin > Benutzer ein Konto mit der Rolle DSB und eines mit Leitung versehen.
 - **Freigabeketten nur auf Datensätzen der eigenen Organisation (S38):** Eine Freigabekette startet nur auf einem
   Datensatz, der existiert und der handelnden Organisation gehört; ihr Mandant ist der des Datensatzes. Bisher legte
   `/workflow/start/{Typ}/{ID}` für eine fremde oder unbekannte ID still eine Kette im eigenen Mandanten an. Jetzt

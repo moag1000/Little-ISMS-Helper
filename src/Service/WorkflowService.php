@@ -661,6 +661,7 @@ class WorkflowService
         $approverRole = (string) $workflowStep->getApproverRole();
         if ($recipients === [] && $approverRole !== '' && $approverRole !== WorkflowInstanceAdapter::APPROVER_OWNER) {
             $recipients = $this->responsibility?->usersHolding($tenant, $approverRole)
+                // @role-lookup-ok: only without a ResponsibilityResolver (unit tests); production resolves through it
                 ?? $this->userRepository->findByRoleInTenant($approverRole, $tenant);
         }
 
@@ -697,6 +698,7 @@ class WorkflowService
         // A role is assigned and active users hold it in this tenant
         if ($approverRole && $tenant !== null) {
             return ($this->responsibility?->usersHolding($tenant, $approverRole)
+                // @role-lookup-ok: only without a ResponsibilityResolver (unit tests); production resolves through it
                 ?? $this->userRepository->findByRoleInTenant($approverRole, $tenant)) !== [];
         }
 

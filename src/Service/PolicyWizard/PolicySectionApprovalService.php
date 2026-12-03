@@ -949,6 +949,7 @@ final class PolicySectionApprovalService
         }
         // Tenant-scoped lookup: a DPO appointed in another organisation does
         // not count for this tenant.
+        // @role-lookup-ok: existence check (is a DPO appointed), no recipient
         return $this->userRepository->findByRoleInTenant('ROLE_DPO', $tenant) !== [];
     }
 
