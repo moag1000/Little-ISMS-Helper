@@ -213,3 +213,5 @@ Gegenprobe: mit abgeschaltetem Organisationsfilter (`TenantFilter`) werden 25 de
 Mutationsgegenprobe aller Dauertests und Gates (T, Welle 7): `scripts/README.md` § Mutationsgegenprobe.
 
 Selbsttests der Gates 84, 85, 89 und 90: `scripts/quality/tests/test_s6_contract_gates.py`.
+
+Testinstanz (I1, Welle 13): die Verträge dieser Datei laufen nachts zusätzlich **real über HTTP** (REST × 16 Rollen mit Session und Token, MCP × Rollen × Organisation, axe/Kontrast hell und dunkel, Abfragen je Seite) gegen eine gefüllte Instanz — `tests/Instance/README.md`. Gegenprobe: `TenantFilter` und `view`-Recht einer Operation ausschalten → REST-Probe rot (CROSS-ORGANISATION); Ausnahme in einem MCP-Tool → MCP-Probe rot.
