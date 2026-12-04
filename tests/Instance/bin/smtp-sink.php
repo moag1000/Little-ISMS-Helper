@@ -37,6 +37,7 @@ while (true) {
             fwrite($client, "250 sink\r\n");
         } elseif ($command === 'MAIL') {
             $from = trim(substr($line, 10));
+            $to = ''; // a new transaction on the same connection starts with no recipients (the mailer keeps it open)
             fwrite($client, "250 ok\r\n");
         } elseif ($command === 'RCPT') {
             $to .= ($to === '' ? '' : ', ') . trim(substr($line, 8));
