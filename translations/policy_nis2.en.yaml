@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Cybersecurity Governance Framework of {{ tenant.legal_name }}
 
-                    *Document class: Top-level policy | Regulatory basis: Directive (EU) 2022/2555 (NIS2 Directive) Art. 20 in conjunction with Art. 21(1), German NIS2UmsuCG (Bundestag adoption 13 Nov 2025), and BSIG §§ 8a/8b | Review interval: annually and additionally upon material change*
+                    *Document class: Top-level policy | Regulatory basis: Directive (EU) 2022/2555 (NIS2 Directive) Art. 20 in conjunction with Art. 21(1), German NIS2UmsuCG (Bundestag adoption 13 Nov 2025), and BSIG §§ 30–32 | Review interval: annually and additionally upon material change*
 
                     ## 1. Purpose and Binding Nature
                     This policy establishes the cybersecurity governance framework of {{ tenant.legal_name }} pursuant to Art. 20 NIS2 Directive ("Governance"). It is the highest normative statement on cybersecurity within the meaning of Art. 21(1) NIS2 Directive and complements the information-security policy under ISO/IEC 27001:2022 Clause 5.2 with the specific requirements of EU cybersecurity law. The policy is approved by the management body pursuant to Art. 20(1) NIS2 Directive; ultimate accountability is non-delegable per Art. 20(1) sentence 2. Breaches may attract fines under Art. 34 NIS2 Directive and §§ 60-62 NIS2UmsuCG of up to EUR 10 million or 2 percent of worldwide annual turnover (essential entities).

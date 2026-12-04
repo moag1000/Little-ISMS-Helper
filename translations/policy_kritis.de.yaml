@@ -6,13 +6,13 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Energie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 2 + EnWG § 11 Abs. 1b + IT-Sicherheitskatalog Strom/Gas der BNetzA | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 2 + EnWG § 11 Abs. 1b + IT-Sicherheitskatalog Strom/Gas der BNetzA | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Schwellenwerte
-                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }}, die nach BSI-KritisV § 2 in Verbindung mit Anhang 1 dieselbe als Kritische Infrastruktur (KRITIS) im Sektor Energie qualifizieren. Erfasst sind Strom-Erzeugung, Strom-Übertragung, Strom-Verteilung, Strom-Handel, Gas-Förderung, Gas-Transport, Gas-Verteilung, Gas-Speicher, Gas-Handel sowie Mineralöl- und Fernwärme-Versorgung. Die Schwellenwerte (versorgte Personen, geleistete Energiemenge) sind in der Anlage 1 BSI-KritisV taxativ aufgeführt; ihre Überschreitung löst die Pflichten nach BSIG § 8a (Mindeststand der Technik), § 8b (Meldepflicht), § 8c (Cybersicherheitsstrategie) sowie EnWG § 11 Abs. 1b (Sicherheitskatalog) aus. Die Identifikation einschlägiger Anlagen wird durch den ISB {{ roles.isb.fullName }} jährlich aktualisiert.
+                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }}, die nach BSI-KritisV § 2 in Verbindung mit Anhang 1 dieselbe als Kritische Infrastruktur (KRITIS) im Sektor Energie qualifizieren. Erfasst sind Strom-Erzeugung, Strom-Übertragung, Strom-Verteilung, Strom-Handel, Gas-Förderung, Gas-Transport, Gas-Verteilung, Gas-Speicher, Gas-Handel sowie Mineralöl- und Fernwärme-Versorgung. Die Schwellenwerte (versorgte Personen, geleistete Energiemenge) sind in der Anlage 1 BSI-KritisV taxativ aufgeführt; ihre Überschreitung löst die Pflichten nach BSIG §§ 30, 31 (Stand der Technik), § 32 (Meldepflicht), § 8c (Cybersicherheitsstrategie) sowie EnWG § 11 Abs. 1b (Sicherheitskatalog) aus. Die Identifikation einschlägiger Anlagen wird durch den ISB {{ roles.isb.fullName }} jährlich aktualisiert.
 
                     ## 2. Sektorale Aufsichts- und Rechtslandschaft
-                    Neben dem BSI als nationaler Cyber-Sicherheitsbehörde übt die Bundesnetzagentur (BNetzA) sektorale Aufsicht aus. Zentrale Rechtsgrundlagen sind: BSIG §§ 8a/8b/8c, BSI-KritisV § 2 + Anlage 1, EnWG § 11 Abs. 1b mit dem IT-Sicherheitskatalog Strom/Gas (BNetzA), KRITIS-DachG (Resilienzpflichten), NIS-2-Umsetzungsgesetz, sowie ISO/IEC 27019:2017 (Energieversorgung-spezifische ISO-27002-Erweiterung). Ergänzend gelten technische Normen wie IEC 62443 (industrielle Kommunikation), DIN VDE 0100, FNN-Hinweise sowie die Whitepaper "Anforderungen an sichere Steuerungs- und Telekommunikationssysteme" der BNetzA.
+                    Neben dem BSI als nationaler Cyber-Sicherheitsbehörde übt die Bundesnetzagentur (BNetzA) sektorale Aufsicht aus. Zentrale Rechtsgrundlagen sind: BSIG §§ 28, 30–32, BSI-KritisV § 2 + Anlage 1, EnWG § 11 Abs. 1b mit dem IT-Sicherheitskatalog Strom/Gas (BNetzA), KRITIS-DachG (Resilienzpflichten), NIS-2-Umsetzungsgesetz, sowie ISO/IEC 27019:2017 (Energieversorgung-spezifische ISO-27002-Erweiterung). Ergänzend gelten technische Normen wie IEC 62443 (industrielle Kommunikation), DIN VDE 0100, FNN-Hinweise sowie die Whitepaper "Anforderungen an sichere Steuerungs- und Telekommunikationssysteme" der BNetzA.
 
                     ## 3. Schutzziele Energie-spezifisch
                     Über die klassischen Schutzziele hinaus sind im Sektor Energie zu berücksichtigen: Versorgungssicherheit (n-1-Kriterium nach EnWG § 11), Frequenz- und Spannungsstabilität, Schwarzfall-Wiederanlauffähigkeit, Echtzeit-Anforderungen (< 100 ms in Schutz- und Leittechnik), Manipulationssicherheit der Mess- und Verrechnungsdaten (PTB-Konformität, MID-Richtlinie), Schutz von Smart-Meter-Gateways (BSI TR-03109) sowie Sicherstellung der Cyber-Resilienz im Falle hybrider Bedrohungen. Die Schutzbedarfsfeststellung qualifiziert i.d.R. sämtliche Prozessleit- und Stationsleittechnik mit Schutzbedarf "hoch" oder "sehr hoch" in der Verfügbarkeit; daraus folgt obligatorisch die Risikoanalyse nach BSI 200-3 und in vielen Fällen die Kern-Absicherung für einzelne Zielobjekte.
@@ -21,26 +21,26 @@ policy:
                     Die fortschreitende Konvergenz von Operational Technology (OT) und IT — Stichworte Smart-Grid, Distributed-Energy-Resources (DER), virtuelle Kraftwerke, Sektorkopplung — erfordert eine besondere Architekturdisziplin. Die Trennung zwischen Office-IT, Prozess-IT und Steuerungstechnik ist mittels Zonen- und Conduit-Modell nach IEC 62443 und ergänzt um Demilitarisierte Zonen (DMZ) gemäß BSI-IT-Grundschutz-Bausteine NET.1.1 und NET.3.2 zu realisieren. Fernwartungszugriffe (Hersteller-Service, Wartungs-VPN) sind ausschließlich über Sprungserver mit Multi-Faktor-Authentisierung, Sitzungsaufzeichnung und 4-Augen-Freigabe zulässig (Cross-Ref BSI-Baustein OPS.1.2.5). Smart-Meter-Gateways sind ausschließlich nach Vorgaben der BSI Schutzprofile BSI-CC-PP-0073 und der TR-03109 zu betreiben; das Schlüsselmaterial ist im Sicherheitsmodul (HSM) der Gateway-Administration (GWA) zu schützen.
 
                     ## 5. Schwarzfall-Wiederanlauf und Notfallmanagement
-                    Die {{ tenant.legal_name }} pflegt ein Schwarzfall-Konzept gemäß EnWG § 11 Abs. 1 sowie ein darauf abgestimmtes IT-Notfallmanagement gemäß BSI-Standard 200-4 und Baustein DER.4 (Cross-Ref Notfallmanagement-Richtlinie). Das Konzept umfasst: Identifikation der "Insel-Inseln" und Inselbetriebs-Fähigkeit, Wiederanlauf-Reihenfolge der IKT-Systeme im Schwarzfall, Aufrechterhaltung der Leittechnik-Kommunikation auch bei Ausfall der öffentlichen TK-Netze (Backup-Funk, Behördenfunk BOS), Notstromversorgung der Leitwarten mit USV plus Diesel-Notstromaggregat und 72-h-Treibstoffvorrat, sowie regelmäßige Schwarzfall-Übungen mindestens alle 24 Monate gemeinsam mit dem Übertragungsnetzbetreiber. Ergebnisse werden im Notfall-Übungsbericht dokumentiert und den Prüfenden nach BSIG § 8a Abs. 3 vorgelegt.
+                    Die {{ tenant.legal_name }} pflegt ein Schwarzfall-Konzept gemäß EnWG § 11 Abs. 1 sowie ein darauf abgestimmtes IT-Notfallmanagement gemäß BSI-Standard 200-4 und Baustein DER.4 (Cross-Ref Notfallmanagement-Richtlinie). Das Konzept umfasst: Identifikation der "Insel-Inseln" und Inselbetriebs-Fähigkeit, Wiederanlauf-Reihenfolge der IKT-Systeme im Schwarzfall, Aufrechterhaltung der Leittechnik-Kommunikation auch bei Ausfall der öffentlichen TK-Netze (Backup-Funk, Behördenfunk BOS), Notstromversorgung der Leitwarten mit USV plus Diesel-Notstromaggregat und 72-h-Treibstoffvorrat, sowie regelmäßige Schwarzfall-Übungen mindestens alle 24 Monate gemeinsam mit dem Übertragungsnetzbetreiber. Ergebnisse werden im Notfall-Übungsbericht dokumentiert und den Prüfenden nach BSIG § 39 vorgelegt.
 
                     ## 6. Lieferketten- und Hersteller-Sicherheit
-                    Die Beschaffung sicherheitsrelevanter Komponenten unterliegt einer erweiterten Prüfung nach BSIG § 9b (Untersagung kritischer Komponenten) sowie der KRITIS-DachG-Lieferkettenresilienz. Hersteller von Schutz- und Stationsleittechnik, Smart-Meter-Gateways, Fernwirkanlagen, SCADA-Systemen und Energiemanagementsystemen (EMS) sind vor Vertragsschluss auf vertrauenswürdige Herkunft, Cyber-Resilience-Act-Konformität (CRA), Patch-Lebenszyklus (mind. 10 Jahre) und Verfügbarkeit von Sicherheitsupdates zu prüfen. Garantieerklärungen nach BSIG § 9b sind vom Hersteller einzuholen und im Asset-Inventar zu hinterlegen.
+                    Die Beschaffung sicherheitsrelevanter Komponenten unterliegt einer erweiterten Prüfung nach BSIG § 41 (Untersagung des Einsatzes kritischer Komponenten) sowie der KRITIS-DachG-Lieferkettenresilienz. Hersteller von Schutz- und Stationsleittechnik, Smart-Meter-Gateways, Fernwirkanlagen, SCADA-Systemen und Energiemanagementsystemen (EMS) sind vor Vertragsschluss auf vertrauenswürdige Herkunft, Cyber-Resilience-Act-Konformität (CRA), Patch-Lebenszyklus (mind. 10 Jahre) und Verfügbarkeit von Sicherheitsupdates zu prüfen. Die Herstellerangaben zur Vertrauenswürdigkeit werden im Asset-Inventar hinterlegt; das Bundesministerium des Innern kann den Einsatz kritischer Komponenten eines Herstellers untersagen (BSIG § 41).
 
                     ## 7. Prüfung, Nachweis und Meldepflichten
-                    Der Nachweis der Umsetzung dieses B3S erfolgt alle 24 Monate gegenüber dem BSI gemäß § 8a Abs. 3 BSIG durch eine Prüfung gemäß BSI-Verfahrensbeschreibung "KRITIS-Nachweis". Zusätzlich erbringt die {{ tenant.legal_name }} Nachweise nach EnWG § 11 Abs. 1b (alle zwei Jahre) gegenüber der BNetzA. Sicherheitsvorfälle sind unverzüglich an das BSI über das Meldeportal MIRROR zu melden (BSIG § 8b Abs. 4); zusätzlich bestehen ggf. Meldepflichten an die BNetzA (TK-Störung), den Energieversorgungsnetzbetreiber sowie an Datenschutz-Aufsicht und Strafverfolgung (Cross-Ref Incident-Response-Richtlinie). Eine Störung der Versorgung ist binnen 24 Stunden zu melden.
+                    Der Nachweis der Umsetzung dieses B3S erfolgt alle drei Jahre gegenüber dem BSI gemäß § 39 BSIG durch eine Prüfung gemäß BSI-Verfahrensbeschreibung "KRITIS-Nachweis". Zusätzlich erbringt die {{ tenant.legal_name }} Nachweise nach EnWG § 11 Abs. 1b (alle zwei Jahre) gegenüber der BNetzA. Sicherheitsvorfälle sind unverzüglich an das BSI über das Meldeportal MIRROR zu melden (BSIG § 32); zusätzlich bestehen ggf. Meldepflichten an die BNetzA (TK-Störung), den Energieversorgungsnetzbetreiber sowie an Datenschutz-Aufsicht und Strafverfolgung (Cross-Ref Incident-Response-Richtlinie). Eine Störung der Versorgung ist binnen 24 Stunden zu melden.
 
                     ## 8. Schnittstellen zu übergreifenden Richtlinien
                     Dieses Sektorprofil ergänzt und konkretisiert die übergreifenden Pflicht-Richtlinien der {{ tenant.legal_name }}, ohne diese zu ersetzen: IT-Sicherheitsleitlinie (ISMS.1.A4), ISMS-Konzept (ISMS.1.A6), Notfallmanagement-Richtlinie (DER.4), Detektionsrichtlinie (DER.1), Incident-Response-Richtlinie (DER.2.1), IT-Administrations- und Fernwartungsrichtlinien (OPS.1.1.2 / OPS.1.2.5), Outsourcing-Richtlinie (OPS.2.3), Kryptokonzept (CON.1) sowie Protokollierungsrichtlinie (OPS.1.1.5). Konflikte zwischen diesem B3S und übergreifenden Richtlinien sind zugunsten der strengeren Anforderung aufzulösen.
 
                     ## 9. Verantwortlichkeiten
-                    - **Leitungsebene:** Gesamtverantwortung, Genehmigung, Bereitstellung der Ressourcen (BSIG § 8a Abs. 3).
+                    - **Leitungsebene:** Gesamtverantwortung, Genehmigung, Bereitstellung der Ressourcen (BSIG § 38).
                     - **Informationssicherheitsbeauftragter (ISB):** {{ roles.isb.fullName }} – steuert die Umsetzung dieses Sektorprofils.
                     - **OT-Security-Officer:** {{ roles.ot_security.fullName }} – fachlich verantwortlich für Leit- und Stationsleittechnik (verpflichtend nach IT-Sicherheitskatalog).
                     - **Notfallbeauftragter:** {{ roles.notfallbeauftragter.fullName }} – Schwarzfall-Konzept und Wiederanlauf.
                     - **KRITIS-Ansprechpartner gegenüber BSI:** {{ roles.kritis_contact.fullName }} – Meldungen, Auskünfte, Prüfkoordination.
 
                     ## 10. Genehmigung und Prüfintervall
-                    Diese Sektor-Richtlinie tritt mit Unterzeichnung in Kraft. Prüfintervall: 24 Monate (BSIG § 8a Abs. 3) sowie anlassbezogen bei Änderung der BSI-KritisV-Schwellenwerte, Aktualisierung des IT-Sicherheitskatalogs der BNetzA, schwerwiegenden Vorfällen oder Änderung der Anlagentopologie. Genehmigungskette: {{ approval.chain }}.
+                    Diese Sektor-Richtlinie tritt mit Unterzeichnung in Kraft. Prüfintervall: 36 Monate (BSIG § 39) sowie anlassbezogen bei Änderung der BSI-KritisV-Schwellenwerte, Aktualisierung des IT-Sicherheitskatalogs der BNetzA, schwerwiegenden Vorfällen oder Änderung der Anlagentopologie. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -53,13 +53,13 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Wasser der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 3 + DVGW W 1060 (Trinkwasser) + DVGW W 1100 (IT-Sicherheit) + DWA-M 1060 (Abwasser) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 3 + DVGW W 1060 (Trinkwasser) + DVGW W 1100 (IT-Sicherheit) + DWA-M 1060 (Abwasser) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Schwellenwerte
-                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor Wasser, soweit sie nach BSI-KritisV § 3 in Verbindung mit Anhang 2 die Schwellenwerte (versorgte Personen je 500.000 für Trinkwasser, Anschlusszahl je 500.000 für Abwasser) erreichen. Erfasst sind Trinkwassergewinnung, -aufbereitung, -verteilung sowie Abwasserbeseitigung und -reinigung. Die Pflichten nach BSIG § 8a (Stand der Technik), § 8b (Meldepflicht) sowie das ergänzende fachliche Regelwerk DVGW W 1100 ("IT-Sicherheit für Wasserversorgungsunternehmen") und DWA-M 1060 ("IT-Sicherheit Abwasseranlagen") finden Anwendung.
+                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor Wasser, soweit sie nach BSI-KritisV § 3 in Verbindung mit Anhang 2 die Schwellenwerte (versorgte Personen je 500.000 für Trinkwasser, Anschlusszahl je 500.000 für Abwasser) erreichen. Erfasst sind Trinkwassergewinnung, -aufbereitung, -verteilung sowie Abwasserbeseitigung und -reinigung. Die Pflichten nach BSIG §§ 30, 31 (Stand der Technik), § 32 (Meldepflicht) sowie das ergänzende fachliche Regelwerk DVGW W 1100 ("IT-Sicherheit für Wasserversorgungsunternehmen") und DWA-M 1060 ("IT-Sicherheit Abwasseranlagen") finden Anwendung.
 
                     ## 2. Aufsicht und Rechtslandschaft
-                    Sektorale Fachaufsicht obliegt den Gesundheitsämtern (Trinkwasserverordnung, IfSG) sowie den Wasserwirtschaftsbehörden der Länder (WHG, AbwV). Cyber-Sicherheits-Aufsicht durch das BSI. Zentrale Rechtsgrundlagen: BSIG §§ 8a/8b, BSI-KritisV § 3 + Anlage 2, Trinkwasserverordnung (TrinkwV), Wasserhaushaltsgesetz (WHG), KRITIS-DachG, NIS-2-Umsetzungsgesetz. Fachregelwerke: DVGW W 1000 (Anforderungen an die Qualifikation und an die Organisation von Trinkwasserversorgern), DVGW W 1060, DVGW W 1100, DWA-M 1060, DIN EN 15975 (Sicherheit der Trinkwasserversorgung).
+                    Sektorale Fachaufsicht obliegt den Gesundheitsämtern (Trinkwasserverordnung, IfSG) sowie den Wasserwirtschaftsbehörden der Länder (WHG, AbwV). Cyber-Sicherheits-Aufsicht durch das BSI. Zentrale Rechtsgrundlagen: BSIG §§ 30–32, BSI-KritisV § 3 + Anlage 2, Trinkwasserverordnung (TrinkwV), Wasserhaushaltsgesetz (WHG), KRITIS-DachG, NIS-2-Umsetzungsgesetz. Fachregelwerke: DVGW W 1000 (Anforderungen an die Qualifikation und an die Organisation von Trinkwasserversorgern), DVGW W 1060, DVGW W 1100, DWA-M 1060, DIN EN 15975 (Sicherheit der Trinkwasserversorgung).
 
                     ## 3. Schutzziele Wasser-spezifisch
                     Schwerpunkt liegt auf Verfügbarkeit (Versorgungs- und Entsorgungssicherheit als Voraussetzung der Daseinsvorsorge nach Art. 28 GG), Integrität der Prozesssteuerung (Manipulation der Chlorung, Filtration oder Druckhaltung kann direkte Gesundheitsgefährdung der Bevölkerung hervorrufen) sowie Authentizität der Mess- und Steuerungsdaten. Die Schutzbedarfsfeststellung qualifiziert Steuerungs- und Leittechnik (PLT, SCADA) regelhaft mit Schutzbedarf "hoch" oder "sehr hoch" in den Dimensionen Verfügbarkeit und Integrität; daraus resultiert die Pflicht zur Risikoanalyse nach BSI 200-3.
@@ -71,16 +71,16 @@ policy:
                     Die {{ tenant.legal_name }} unterhält ein Notfallkonzept gemäß BSI 200-4 und DVGW W 1020 ("Sicherstellung der Trinkwasserversorgung in Krisenlagen"). Das Konzept enthält: Notbetriebs-Verfahren bei Ausfall der Prozessleittechnik (manuelle Steuerung, Pegel-Einsicht vor Ort), Notstromversorgung der Pumpwerke und Hochbehälter (USV plus Diesel-Notstromaggregat, mind. 72 h Treibstoffvorrat), redundante Kommunikationswege zu Leitwarten, Notwasserversorgung gemäß WasSG mit Trinkwasser-Notbrunnen, Bereitstellungspflichten gegenüber THW und Bundeswehr im V-Fall, sowie regelmäßige Notfall-Übungen alle 24 Monate. Cross-Ref Notfallmanagement-Richtlinie (DER.4).
 
                     ## 6. Hersteller- und Lieferkettenpflichten
-                    Hersteller von Prozessleitsystemen (z.B. Wago, Siemens, Schneider, ABB, Phoenix, Beckhoff) und SCADA-Systemen sind vertraglich zu verpflichten zu: Patch-Lebenszyklus mind. 10 Jahre, Bereitstellung kryptografisch signierter Firmware-Updates, Mitwirkungspflichten im KRITIS-Prüfverfahren, Cyber-Resilience-Act-Konformität, sowie Garantie der "vertrauenswürdigen Herkunft" gemäß BSIG § 9b. Software-Bills-of-Materials (SBOM) sind nach NIST SP 800-218 anzufordern und im Asset-Inventar zu hinterlegen.
+                    Hersteller von Prozessleitsystemen (z.B. Wago, Siemens, Schneider, ABB, Phoenix, Beckhoff) und SCADA-Systemen sind vertraglich zu verpflichten zu: Patch-Lebenszyklus mind. 10 Jahre, Bereitstellung kryptografisch signierter Firmware-Updates, Mitwirkungspflichten im KRITIS-Prüfverfahren, Cyber-Resilience-Act-Konformität, sowie Angaben zur vertrauenswürdigen Herkunft (Untersagung kritischer Komponenten: BSIG § 41). Software-Bills-of-Materials (SBOM) sind nach NIST SP 800-218 anzufordern und im Asset-Inventar zu hinterlegen.
 
                     ## 7. Meldepflichten und Prüfnachweis
-                    Störungen mit Auswirkung auf die Trinkwasserversorgung sind unverzüglich an das BSI (MIRROR) sowie an das zuständige Gesundheitsamt zu melden (BSIG § 8b Abs. 4 + § 16 IfSG). Bei mikrobiologischer oder chemischer Beeinträchtigung gilt zusätzlich die Anzeigepflicht nach § 16 TrinkwV. Prüfnachweis nach BSIG § 8a Abs. 3 alle 24 Monate gegenüber dem BSI; alternativ Anerkennung dieses B3S durch das BSI nach BSIG § 8a Abs. 2 ermöglicht reduzierten Prüfumfang.
+                    Störungen mit Auswirkung auf die Trinkwasserversorgung sind unverzüglich an das BSI (MIRROR) sowie an das zuständige Gesundheitsamt zu melden (BSIG § 32 + § 16 IfSG). Bei mikrobiologischer oder chemischer Beeinträchtigung gilt zusätzlich die Anzeigepflicht nach § 16 TrinkwV. Prüfnachweis nach BSIG § 39 alle 24 Monate gegenüber dem BSI; alternativ Anerkennung dieses B3S durch das BSI nach BSIG § 30 ermöglicht reduzierten Prüfumfang.
 
                     ## 8. Schnittstellen zu übergreifenden Richtlinien
                     Dieses Sektorprofil ergänzt: IT-Sicherheitsleitlinie (ISMS.1.A4), Notfallmanagement-Richtlinie (DER.4), Datensicherungskonzept (CON.3), Detektion (DER.1), Incident-Response (DER.2.1), Outsourcing-Richtlinie (OPS.2.3) sowie Kryptokonzept (CON.1). Konflikte sind zugunsten der strengeren Anforderung zu lösen.
 
                     ## 9. Verantwortlichkeiten
-                    - **Leitungsebene:** Gesamtverantwortung, Bereitstellung von Ressourcen (BSIG § 8a Abs. 3).
+                    - **Leitungsebene:** Gesamtverantwortung, Bereitstellung von Ressourcen (BSIG § 38).
                     - **ISB:** {{ roles.isb.fullName }} – ISMS-Steuerung.
                     - **OT-Security-Officer:** {{ roles.ot_security.fullName }} – PLT-/SCADA-Sicherheit.
                     - **Wasserschutz-Beauftragter:** verantwortet hygienisch-technische Schutzziele gemäß DVGW.
@@ -100,10 +100,10 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor IT/TK der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 6 + TKG § 165 + Sicherheitsanforderungen-Katalog der BNetzA + ETSI EN 303 645 (Endgeräte) + BSI TR-03116 | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 6 + TKG § 165 + Sicherheitsanforderungen-Katalog der BNetzA + ETSI EN 303 645 (Endgeräte) + BSI TR-03116 | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Schwellenwerte
-                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor IT/TK, soweit sie nach BSI-KritisV § 6 in Verbindung mit Anhang 6 die einschlägigen Schwellenwerte (Teilnehmerzahlen Sprach-/Daten-Dienste, Vermittlungs- und Übertragungsleistung, Bedeutung als Zugangsknoten/IXP, Domain-Registry, DNS-Resolver, Vertrauensdiensteanbieter, Cloud-Computing) erreichen. Pflichten ergeben sich aus BSIG §§ 8a/8b sowie aus dem TKG, namentlich § 165 (Sicherheitskonzept), § 167 (Störungsmeldung) und § 168 (Auflagen der BNetzA).
+                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor IT/TK, soweit sie nach BSI-KritisV § 6 in Verbindung mit Anhang 6 die einschlägigen Schwellenwerte (Teilnehmerzahlen Sprach-/Daten-Dienste, Vermittlungs- und Übertragungsleistung, Bedeutung als Zugangsknoten/IXP, Domain-Registry, DNS-Resolver, Vertrauensdiensteanbieter, Cloud-Computing) erreichen. Pflichten ergeben sich aus BSIG §§ 30–32 sowie aus dem TKG, namentlich § 165 (Sicherheitskonzept), § 167 (Störungsmeldung) und § 168 (Auflagen der BNetzA).
 
                     ## 2. Doppelaufsicht BSI/BNetzA
                     Im Sektor IT/TK bestehen zwei parallele Aufsichtssysteme: BSI als Cybersicherheitsbehörde (BSIG) und BNetzA als sektorale Regulierungsbehörde (TKG). Ein Sicherheitskonzept gemäß TKG § 165 ist der BNetzA vorzulegen und an die Anforderungen des Sicherheitsanforderungs-Katalogs (BNetzA) anzupassen. Beide Behörden können eigenständig Prüfungen durchführen; die {{ tenant.legal_name }} stellt einen einheitlichen Nachweis-Korpus bereit, der beide Prüf-Anforderungen abdeckt. Cross-Ref ENISA Threat Landscape Report sowie EECC (European Electronic Communications Code, Richtlinie (EU) 2018/1972).
@@ -118,7 +118,7 @@ policy:
                     Soweit die {{ tenant.legal_name }} Cloud-Computing-Dienste (IaaS, PaaS, SaaS) in einer Ausprägung erbringt, die unter BSI-KritisV § 6 Abs. 1 Nr. 5 fällt, sind die folgenden Anforderungen verpflichtend: Anwendung des BSI C5-Kriterienkatalogs (Auditierung Typ II durch Wirtschaftsprüfer), Datenschutz-Folgenabschätzung (DSGVO Art. 35) für alle Verarbeitungen mit hohem Risiko, Sicherstellung der Datenresidenz im EU-Raum gemäß Schrems-II-Rechtsprechung, Verschlüsselung nach BSI TR-02102 sowie verbindliche Standardvertragsklauseln (SCC) bei Drittland-Übermittlungen. Vertrauensdienste (eIDAS) unterliegen zusätzlich der Aufsicht der BNetzA und dem Common-Criteria-Regime.
 
                     ## 6. Meldepflichten — TK-spezifisch
-                    Störungen sind mehrfach zu melden: an das BSI nach BSIG § 8b (MIRROR-Meldeportal); an die BNetzA nach TKG § 168 (TK-spezifische Form); an Datenschutz-Aufsichtsbehörde nach DSGVO Art. 33 (binnen 72 h) sowie an den Bundesbeauftragten für den Datenschutz (BfDI) bei Bundes-bezogenen Diensten. Bei Verkehrs-Bestandsdatenausspähung greift zusätzlich die TKUEV-Meldekette. Die Meldungen sind über den KRITIS-Ansprechpartner ({{ roles.kritis_contact.fullName }}) und den DSB ({{ roles.dpo.fullName }}) zu koordinieren. Cross-Ref Incident-Response-Richtlinie (DER.2.1).
+                    Störungen sind mehrfach zu melden: an das BSI nach BSIG § 32 (MIRROR-Meldeportal); an die BNetzA nach TKG § 168 (TK-spezifische Form); an Datenschutz-Aufsichtsbehörde nach DSGVO Art. 33 (binnen 72 h) sowie an den Bundesbeauftragten für den Datenschutz (BfDI) bei Bundes-bezogenen Diensten. Bei Verkehrs-Bestandsdatenausspähung greift zusätzlich die TKUEV-Meldekette. Die Meldungen sind über den KRITIS-Ansprechpartner ({{ roles.kritis_contact.fullName }}) und den DSB ({{ roles.dpo.fullName }}) zu koordinieren. Cross-Ref Incident-Response-Richtlinie (DER.2.1).
 
                     ## 7. Endgeräte- und IoT-Sicherheit
                     Soweit die {{ tenant.legal_name }} an Endkunden Geräte (CPE, Mobilfunk-Modems, Kabelmodems, IoT-Hubs) ausliefert, gilt ETSI EN 303 645 als Mindeststandard (kein Default-Passwort, Update-Mechanismus, Vulnerability-Disclosure-Policy). Mit Inkrafttreten des EU-Cyber-Resilience-Act (CRA) ab 2027 sind zusätzlich CRA-Anforderungen umzusetzen (Software-Bill-of-Materials, kryptografisch signierte Firmware, automatische Sicherheitsupdates).
@@ -127,7 +127,7 @@ policy:
                     Dieses Sektorprofil ergänzt: IT-Sicherheitsleitlinie (ISMS.1.A4), Kryptokonzept (CON.1), IAM-Richtlinie (ORP.4), Datenschutz-Richtlinie (CON.2 / DSGVO), Outsourcing-Richtlinie (OPS.2.3), Cloud-Nutzungsrichtlinie (OPS.2.2), Detektionsrichtlinie (DER.1), Incident-Response-Richtlinie (DER.2.1) sowie Notfallmanagement-Richtlinie (DER.4).
 
                     ## 9. Verantwortlichkeiten
-                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 8a, TKG § 165.
+                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 38, TKG § 165.
                     - **ISB:** {{ roles.isb.fullName }} – steuert Umsetzung B3S.
                     - **DSB:** {{ roles.dpo.fullName }} – DSGVO + § 109 BDSG.
                     - **TK-Sicherheitsbeauftragter:** verantwortet TKG § 165 Sicherheitskonzept gegenüber BNetzA.
@@ -135,7 +135,7 @@ policy:
                     - **KRITIS-Ansprechpartner:** {{ roles.kritis_contact.fullName }} – Schnittstelle zum BSI.
 
                     ## 10. Genehmigung
-                    Prüfintervall: 24 Monate (BSIG § 8a Abs. 3) sowie anlassbezogen bei Aktualisierung des BNetzA-Sicherheitsanforderungs-Katalogs, neuer ENISA-Bedrohungsbewertung oder schwerwiegender Vorfälle. Genehmigungskette: {{ approval.chain }}.
+                    Prüfintervall: 36 Monate (BSIG § 39) sowie anlassbezogen bei Aktualisierung des BNetzA-Sicherheitsanforderungs-Katalogs, neuer ENISA-Bedrohungsbewertung oder schwerwiegender Vorfälle. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -148,7 +148,7 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Finanz/Versicherung der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3) zzgl. jährlicher BaFin-Berichte*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39) zzgl. jährlicher BaFin-Berichte*
 
                     ## 1. Anwendbarkeit und Pflichtenkatalog
                     Dieses Sektorprofil ist verbindlich für Finanz- und Versicherungsdienstleister der {{ tenant.legal_name }}, die nach BSI-KritisV § 7 oder direkt als Finanzunternehmen iSd Art. 2 DORA-Verordnung in Aufsicht stehen. Erfasst sind Kreditinstitute (KWG), Wertpapierinstitute (WpIG), Versicherer (VAG), Pensionsfonds (VAG), Zahlungsdienstleister (ZAG), E-Geld-Institute (ZAG), Kapitalverwaltungsgesellschaften (KAGB), zentrale Gegenparteien (CCP) sowie Zentralverwahrer (CSDR). Seit 17.01.2025 gilt DORA als lex specialis und verdrängt die nationalen Aufsichtsmitteilungen BAIT/VAIT/KAIT/ZAIT. MaRisk AT 11.2 (Auslagerung) bleibt anwendbar.
@@ -188,7 +188,7 @@ policy:
                     - **Compliance-Beauftragter:** verantwortet rechtskonforme Umsetzung gegenüber BaFin/Bundesbank.
 
                     ## 10. Genehmigung
-                    Prüfintervall: 24 Monate (BSIG § 8a Abs. 3); jährlich BaFin-/Bundesbank-Prüfung (PrPV/MaRisk-Prüfung); alle 3 Jahre TLPT für signifikante Institute. Anlassbezogene Prüfung bei DORA-RTS-Aktualisierungen, Major-Incidents oder Änderungen des Geschäftsmodells. Genehmigungskette: {{ approval.chain }}.
+                    Prüfintervall: 36 Monate (BSIG § 39); jährlich BaFin-/Bundesbank-Prüfung (PrPV/MaRisk-Prüfung); alle 3 Jahre TLPT für signifikante Institute. Anlassbezogene Prüfung bei DORA-RTS-Aktualisierungen, Major-Incidents oder Änderungen des Geschäftsmodells. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -201,10 +201,10 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Gesundheit der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + DSGVO Art. 9 + MDR (EU 2017/745) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (§ 75c SGB V Abs. 2 + BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + DSGVO Art. 9 + MDR (EU 2017/745) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (§ 75c SGB V Abs. 2 + BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Schwellenwerte
-                    Dieses Sektorprofil ist verbindlich für Einrichtungen der {{ tenant.legal_name }} im Sektor Gesundheit, soweit sie nach BSI-KritisV § 7 in Verbindung mit Anhang 5 die einschlägigen Schwellenwerte erreichen (Krankenhäuser: vollstationäre Fälle ≥ 30.000/Jahr, Apotheken/Labore: Hersteller-/Vertriebsmengen, Versicherte). Pflichten ergeben sich aus BSIG § 8a, ergänzt durch § 75c SGB V (eigenständige IT-Sicherheits-Pflicht aller Krankenhäuser unabhängig vom KRITIS-Schwellenwert), KHZG (Krankenhauszukunftsgesetz, Förderbestand-IT-Sicherheit) sowie DigiG. Anwendbar ist der "B3S Medizinische Versorgung" der DKG, von BSI gemäß BSIG § 8a Abs. 2 anerkannt.
+                    Dieses Sektorprofil ist verbindlich für Einrichtungen der {{ tenant.legal_name }} im Sektor Gesundheit, soweit sie nach BSI-KritisV § 7 in Verbindung mit Anhang 5 die einschlägigen Schwellenwerte erreichen (Krankenhäuser: vollstationäre Fälle ≥ 30.000/Jahr, Apotheken/Labore: Hersteller-/Vertriebsmengen, Versicherte). Pflichten ergeben sich aus BSIG §§ 30, 31, ergänzt durch § 75c SGB V (eigenständige IT-Sicherheits-Pflicht aller Krankenhäuser unabhängig vom KRITIS-Schwellenwert), KHZG (Krankenhauszukunftsgesetz, Förderbestand-IT-Sicherheit) sowie DigiG. Anwendbar ist der "B3S Medizinische Versorgung" der DKG, von BSI gemäß BSIG § 30 anerkannt.
 
                     ## 2. Sektorale Aufsicht und Rechtslandschaft
                     Aufsicht durch das BSI (Cyber-Sicherheit), die zuständigen Krankenhausaufsichtsbehörden der Länder (Krankenhausgesetze), die Aufsicht der Kassenärztlichen Vereinigungen (Vertragsarzt-Bereich), das Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM, Medizinprodukte-Sicherheit) sowie die Datenschutz-Aufsichtsbehörden der Länder. Rechtsgrundlagen: BSIG, BSI-KritisV § 7, § 75c SGB V, KHG, KHZG, DigiG, DSGVO Art. 9 (Gesundheitsdaten als besondere Kategorie), § 22 BDSG, § 203 StGB (Berufsgeheimnis), MDR (EU 2017/745) für Medizinprodukte, IfSG (Infektionsschutz). Fachliche Anker: B3S DKG, ISO/IEC 80001-1 (Medical IT-Networks), DIN EN 80001-1.
@@ -236,7 +236,7 @@ policy:
                     - **Notfall-/BCM-Beauftragter:** {{ roles.bcm.fullName }} – Notfallversorgung.
 
                     ## 10. Genehmigung
-                    Prüfintervall: 24 Monate (BSIG § 8a Abs. 3 / § 75c SGB V Abs. 2). Anlassbezogen bei MDR/IVDR-Updates, gematik-Spezifikationsänderungen, KHZG-Förderbestand-Prüfungen oder schwerwiegenden Vorfällen. Genehmigungskette: {{ approval.chain }}.
+                    Prüfintervall: 36 Monate (BSIG § 39 / § 75c SGB V Abs. 2). Anlassbezogen bei MDR/IVDR-Updates, gematik-Spezifikationsänderungen, KHZG-Förderbestand-Prüfungen oder schwerwiegenden Vorfällen. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -249,7 +249,7 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Transport/Verkehr der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 5 + AEG (Eisenbahn) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 5 + AEG (Eisenbahn) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Sub-Sektoren
                     Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor Transport und Verkehr, soweit sie nach BSI-KritisV § 5 + Anhang 4 als KRITIS qualifizieren. Erfasst sind: Luftverkehr (Flugverkehrskontrolle, Flughäfen, Luftfahrtunternehmen), Schienenverkehr (Eisenbahn-Infrastrukturbetreiber, Eisenbahnverkehrsunternehmen, Stellwerksanlagen, ZB-MAN), Schiffsverkehr (Hafenanlagen, See- und Binnenschifffahrt), Strassenverkehr (Autobahnbetrieb, Verkehrsleitzentralen, Logistik-Knotenpunkte), Postdienste (Briefverkehr Universaldienst). Schwellenwerte gemäß BSI-KritisV Anhang 4.
@@ -275,7 +275,7 @@ policy:
 
                     ## 6. Meldepflichten
                     Sicherheitsvorfälle sind zu melden an:
-                    - BSI gemäß BSIG § 8b (Cyber-Vorfälle).
+                    - BSI gemäß BSIG § 32 (Cyber-Vorfälle).
                     - Sektorale Aufsichtsbehörde (LBA/EASA, EBA/ERA, BSH, BNetzA, BAG).
                     - Bei Personenschaden zusätzlich Bundesstelle für Flugunfalluntersuchung (BFU), Bundesstelle für Eisenbahnunfalluntersuchung (BEU), Bundesstelle für Seeunfalluntersuchung (BSU).
                     - Datenschutz-Aufsicht bei personenbezogenen Vorfällen (DSGVO Art. 33).
@@ -289,7 +289,7 @@ policy:
                     Dieses Sektorprofil ergänzt: IT-Sicherheitsleitlinie (ISMS.1.A4), Notfallmanagement-Richtlinie (DER.4), Detektion (DER.1), Incident-Response (DER.2.1), Outsourcing-Richtlinie (OPS.2.3), Kryptokonzept (CON.1), Patch-Management-Richtlinie (OPS.1.1.3), IT-Administrations-Richtlinie (OPS.1.1.2), Fernwartungs-Richtlinie (OPS.1.2.5).
 
                     ## 9. Verantwortlichkeiten
-                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 8a.
+                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 38.
                     - **ISB:** {{ roles.isb.fullName }} – ISMS-Steuerung.
                     - **OT-Security-Officer:** {{ roles.ot_security.fullName }} – Sicherung Verkehrsleittechnik.
                     - **Safety-Officer (sektorabhängig):** Sicherheitsbeauftragter Eisenbahn / SMS-Manager Luftfahrt / DPA Schiff (Designated Person Ashore).
@@ -297,7 +297,7 @@ policy:
                     - **KRITIS-Ansprechpartner:** {{ roles.kritis_contact.fullName }}.
 
                     ## 10. Genehmigung
-                    Prüfintervall: 24 Monate (BSIG § 8a Abs. 3). Anlassbezogene Prüfung bei Änderungen sektoraler Normen (TS 50701, DO-326A, IMO 2021), bei größeren Vorfällen oder Änderungen der Verkehrstopologie. Genehmigungskette: {{ approval.chain }}.
+                    Prüfintervall: 36 Monate (BSIG § 39). Anlassbezogene Prüfung bei Änderungen sektoraler Normen (TS 50701, DO-326A, IMO 2021), bei größeren Vorfällen oder Änderungen der Verkehrstopologie. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -310,10 +310,10 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Ernährung der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8a + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSIG § 8a Abs. 3)*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 30, 31 + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 36 Monate (BSIG § 39)*
 
                     ## 1. Anwendbarkeit und Schwellenwerte
-                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor Ernährung, soweit sie nach BSI-KritisV § 4 + Anhang 3 die Schwellenwerte erreichen (Lebensmittelproduktion, -verarbeitung, -handel mit jährlichem Mindestabsatz; Wasserwerke für Lebensmittelproduktion). Erfasst sind insbesondere Schlachthöfe (Fleischproduktion ≥ 434.500 t/a), Milchverarbeitung (≥ 350.000 t/a), Bach- und Backwaren (≥ 1.733.500 t/a), Lebensmittelhandel (Logistik- und Vertriebszentren). Pflichten ergeben sich aus BSIG § 8a + § 8b sowie ergänzend dem Ernährungssicherstellungsgesetz (ErnSiG) und dem Versorgungssicherstellungsgesetz für den V-Fall.
+                    Dieses Sektorprofil ist verbindlich für Anlagen der {{ tenant.legal_name }} im Sektor Ernährung, soweit sie nach BSI-KritisV § 4 + Anhang 3 die Schwellenwerte erreichen (Lebensmittelproduktion, -verarbeitung, -handel mit jährlichem Mindestabsatz; Wasserwerke für Lebensmittelproduktion). Erfasst sind insbesondere Schlachthöfe (Fleischproduktion ≥ 434.500 t/a), Milchverarbeitung (≥ 350.000 t/a), Bach- und Backwaren (≥ 1.733.500 t/a), Lebensmittelhandel (Logistik- und Vertriebszentren). Pflichten ergeben sich aus BSIG §§ 30–32 sowie ergänzend dem Ernährungssicherstellungsgesetz (ErnSiG) und dem Versorgungssicherstellungsgesetz für den V-Fall.
 
                     ## 2. Aufsicht und Rechtslandschaft
                     Sektorale Fachaufsicht durch das Bundesministerium für Ernährung und Landwirtschaft (BMEL) sowie die Bundesanstalt für Landwirtschaft und Ernährung (BLE). Lebensmittel-Sicherheits-Aufsicht durch die Lebensmittelüberwachungs-Ämter der Länder. Cyber-Sicherheits-Aufsicht durch das BSI. Rechtsgrundlagen: BSIG, BSI-KritisV § 4, LFGB (Lebensmittel- und Futtermittelgesetzbuch), VO (EG) 178/2002 (Lebensmittel-Basis-Verordnung), VO (EG) 852/2004 (Lebensmittelhygiene), ErnSiG, EU 2022/2557 (CER), KRITIS-DachG. Fachregelwerke: ISO 22000 (Food Safety Management), HACCP, IFS Food, BRC Global Standard.
@@ -332,7 +332,7 @@ policy:
 
                     ## 7. Meldepflichten
                     Sicherheitsvorfälle sind zu melden an:
-                    - BSI gemäß BSIG § 8b (Cyber-Vorfälle MIRROR-Portal).
+                    - BSI gemäß BSIG § 32 (Cyber-Vorfälle MIRROR-Portal).
                     - BLE und ggf. Lebensmittelüberwachung der Länder bei Auswirkung auf Lebensmittelsicherheit.
                     - RASFF-Meldung bei akuter gesundheitlicher Gefahr (binnen 24 h).
                     - Datenschutz-Aufsichtsbehörden bei personenbezogenen Datenpannen (DSGVO Art. 33).
@@ -343,7 +343,7 @@ policy:
                     Dieses Sektorprofil ergänzt: IT-Sicherheitsleitlinie (ISMS.1.A4), Notfallmanagement-Richtlinie (DER.4), Outsourcing-Richtlinie (OPS.2.3 — Logistik-Outsourcing, Lohnabfüllung, Kühl-Logistik), Detektion (DER.1), Incident-Response (DER.2.1), Patch-Management (OPS.1.1.3 — beachte: Patches an OT-Anlagen erfordern HACCP-Validierung), IT-Administration (OPS.1.1.2), Datensicherungskonzept (CON.3 — Rezepturen, Chargenprotokolle).
 
                     ## 9. Verantwortlichkeiten
-                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 8a sowie LFGB.
+                    - **Leitungsebene:** Gesamtverantwortung gemäß BSIG § 38 sowie LFGB.
                     - **ISB:** {{ roles.isb.fullName }} – ISMS-Steuerung.
                     - **OT-Security-Officer:** {{ roles.ot_security.fullName }} – Schutz Produktionsanlagen, MES, SCADA.
                     - **HACCP-/Lebensmittelsicherheits-Beauftragter:** verantwortet Schnittstelle Cyber/Hygiene-CCPs.
@@ -351,7 +351,7 @@ policy:
                     - **KRITIS-Ansprechpartner:** {{ roles.kritis_contact.fullName }}.
 
                     ## 10. Genehmigung
-                    Prüfintervall: 24 Monate (BSIG § 8a Abs. 3). Anlassbezogene Prüfung bei IFS-/BRC-Re-Audits, Aktualisierung der Lebensmittelhygiene-VO, Änderung der Produktionsanlagen oder schwerwiegenden Vorfällen. Genehmigungskette: {{ approval.chain }}.
+                    Prüfintervall: 36 Monate (BSIG § 39). Anlassbezogene Prüfung bei IFS-/BRC-Re-Audits, Aktualisierung der Lebensmittelhygiene-VO, Änderung der Produktionsanlagen oder schwerwiegenden Vorfällen. Genehmigungskette: {{ approval.chain }}.
 
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
@@ -364,13 +364,13 @@ policy:
                 body: |-
                     # Branchenspezifischer Sicherheits-Standard (B3S) Sektor Staat und Verwaltung der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG § 8 (UP Bund) + IT-Konsolidierung Bund + OZG + Registermodernisierung + DSGVO + SUEG + VSA | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSI-Vorgabe UP Bund) zzgl. anlassbezogener Prüfungen*
+                    *Dokumentenklasse: Sektorprofil (B3S) | Norm-Anker: BSIG §§ 43, 44 (UP Bund) + IT-Konsolidierung Bund + OZG + Registermodernisierung + DSGVO + SUEG + VSA | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: 24 Monate (BSI-Vorgabe UP Bund) zzgl. anlassbezogener Prüfungen*
 
                     ## 1. Anwendbarkeit und Stellung des Bundes
-                    Dieses Sektorprofil ist verbindlich für Stellen der {{ tenant.legal_name }} im Sektor Staat und Verwaltung. Die Bundesverwaltung ist von der KRITIS-Definition iSd BSI-KritisV grundsätzlich ausgenommen, unterliegt jedoch direkten und über den UP Bund (Umsetzungsplan Bund) operationalisierten Pflichten gemäß BSIG § 8 (Mindeststandards) sowie BSIG § 8a für KRITIS-Stellen der öffentlichen Verwaltung. Erfasst sind: Bundesministerien, Bundesoberbehörden, Bundesanstalten, öffentlich-rechtliche Körperschaften, Stellen mit hoheitlichen Aufgaben (z.B. ITZBund, BSI, BfArM, BLE). Auf Landesebene gelten ergänzend die Umsetzungspläne der Länder (UP Land/Kommune) und die Verwaltungsvorschriften der Innenministerien.
+                    Dieses Sektorprofil ist verbindlich für Stellen der {{ tenant.legal_name }} im Sektor Staat und Verwaltung. Die Bundesverwaltung ist von der KRITIS-Definition iSd BSI-KritisV grundsätzlich ausgenommen, unterliegt jedoch direkten und über den UP Bund (Umsetzungsplan Bund) operationalisierten Pflichten gemäß BSIG § 44 (Vorgaben des Bundesamtes) sowie BSIG §§ 30, 31 für KRITIS-Stellen der öffentlichen Verwaltung. Erfasst sind: Bundesministerien, Bundesoberbehörden, Bundesanstalten, öffentlich-rechtliche Körperschaften, Stellen mit hoheitlichen Aufgaben (z.B. ITZBund, BSI, BfArM, BLE). Auf Landesebene gelten ergänzend die Umsetzungspläne der Länder (UP Land/Kommune) und die Verwaltungsvorschriften der Innenministerien.
 
                     ## 2. Aufsicht und Rechtslandschaft
-                    Aufsicht durch das BSI als nationaler Cyber-Sicherheitsbehörde gegenüber Bundesstellen (BSIG § 8 Abs. 2 + § 13). IT-Konsolidierung des Bundes durch das ITZBund unter Federführung BMI. Datenschutz-Aufsicht durch BfDI für Bundesstellen, durch Landesdatenschutzbeauftragte für Landes-/Kommunalstellen. Ergänzend: Sicherheitsüberprüfungsgesetz (SUEG, Personensicherheitsüberprüfung), Verschlusssachenanweisung (VSA, Geheimschutz), Spionageabwehr-Befugnisse des BfV. Rechtsgrundlagen: BSIG §§ 8 ff., E-Government-Gesetz (EGovG), Onlinezugangsgesetz (OZG, abgelöst durch Registermodernisierungsgesetz und OZG-Änderung), DSGVO + BDSG, SUEG, VSA, VS-NfD-Merkblatt.
+                    Aufsicht durch das BSI als nationaler Cyber-Sicherheitsbehörde gegenüber Bundesstellen (BSIG §§ 13, 44). IT-Konsolidierung des Bundes durch das ITZBund unter Federführung BMI. Datenschutz-Aufsicht durch BfDI für Bundesstellen, durch Landesdatenschutzbeauftragte für Landes-/Kommunalstellen. Ergänzend: Sicherheitsüberprüfungsgesetz (SUEG, Personensicherheitsüberprüfung), Verschlusssachenanweisung (VSA, Geheimschutz), Spionageabwehr-Befugnisse des BfV. Rechtsgrundlagen: BSIG §§ 43 ff., E-Government-Gesetz (EGovG), Onlinezugangsgesetz (OZG, abgelöst durch Registermodernisierungsgesetz und OZG-Änderung), DSGVO + BDSG, SUEG, VSA, VS-NfD-Merkblatt.
 
                     ## 3. Schutzziele und Verschlusssachen
                     Sicherheitsziele in der Verwaltung umfassen: Vertraulichkeit (rechtliche Verschwiegenheits- und Geheimhaltungspflichten, Schutz personenbezogener Verwaltungsdaten, Geheimschutz Verschlusssachen), Integrität (Manipulations-Sicherheit von Bescheiden, Akten, Registern), Authentizität (Identitätsprüfung Bürgerinnen und Bürger via eID/Online-Ausweis), Verfügbarkeit (Aufrechterhaltung der Verwaltungsverfahren, insbesondere Hoheits-Aufgaben), Manipulationssicherheit von Wahlsystemen und Registern. Verschlusssachen sind nach VSA zu klassifizieren in VS-NfD, VS-VERTRAULICH, GEHEIM, STRENG GEHEIM und entsprechend physisch und kryptografisch zu schützen.
@@ -391,7 +391,7 @@ policy:
                     Personen mit Zugang zu VS-bearbeitenden Bereichen oder zu sicherheitsempfindlichen Stellen unterliegen der Sicherheitsüberprüfung nach SUEG (Stufen Ue1, Ue2, Ue3 oder Ue3 mit erweiterten Sicherheitsmaßnahmen). Die Sicherheitsüberprüfung erfolgt durch das zuständige Sicherheitsbevollmächtigte ({{ roles.security_clearance_officer.fullName }}) in Abstimmung mit dem BfV. Cross-Ref Personalrichtlinie (ORP.2).
 
                     ## 9. Verantwortlichkeiten
-                    - **Behördenleitung:** Gesamtverantwortung gemäß BSIG § 8 + UP Bund.
+                    - **Behördenleitung:** Gesamtverantwortung gemäß BSIG § 43 + UP Bund.
                     - **IT-Sicherheitsbeauftragter (ISB) der Behörde:** {{ roles.isb.fullName }} – steuert ISMS.
                     - **DSB der Behörde:** {{ roles.dpo.fullName }} – DSGVO/BDSG.
                     - **Sicherheitsbevollmächtigter:** verantwortet Geheimschutz, Personensicherheitsüberprüfung (SUEG/VSA).
@@ -405,4 +405,4 @@ policy:
                     Genehmigt durch [Leitungsebene] am [Datum] – Unterschrift: ____________________
 
                     ---
-                    *Cross-Ref BSIG §§ 8, 13, UP Bund, EGovG, OZG, RegisterModG, DSGVO Art. 6/9/35, BDSG, SUEG, VSA, eIDAS-VO (EU) 910/2014, BSI TR-02102, BSI TR-03127, BSI TR-03116, ITZBund-Standardrahmen.*
+                    *Cross-Ref BSIG §§ 13, 44, UP Bund, EGovG, OZG, RegisterModG, DSGVO Art. 6/9/35, BDSG, SUEG, VSA, eIDAS-VO (EU) 910/2014, BSI TR-02102, BSI TR-03127, BSI TR-03116, ITZBund-Standardrahmen.*

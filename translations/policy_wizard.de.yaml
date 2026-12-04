@@ -1838,10 +1838,10 @@ compliance_check:
         pass_message: 'Tier-Filter und generierte Documents sind konsistent.'
         fail_message: 'Mindestens ein Document liegt außerhalb des deklarierten Tier-Filters — bsi.tier_filter prüfen oder Documents archivieren.'
     bsi_kritis_flag_documented:
-        title: 'KRITIS-Anwendbarkeit dokumentiert (BSIG §8a / KRITIS-DachG)'
-        description: 'Für KRITIS-Operatoren: Bestätigt, dass die IT-Sicherheitsleitlinie einen KRITIS-Hinweis (KRITIS-DachG / BSIG §8a) enthält oder die Substitution-Variable den Marker führt.'
+        title: 'KRITIS-Anwendbarkeit dokumentiert (BSIG §§ 30, 31 / KRITIS-DachG)'
+        description: 'Für KRITIS-Operatoren: Bestätigt, dass die IT-Sicherheitsleitlinie einen KRITIS-Hinweis (KRITIS-DachG / BSIG §§ 30, 31) enthält oder die Substitution-Variable den Marker führt.'
         pass_message: 'KRITIS-Sektion ist in der IT-Sicherheitsleitlinie dokumentiert.'
-        fail_message: 'KRITIS-Sektion fehlt in der IT-Sicherheitsleitlinie — Policy-Wizard erneut durchlaufen und legal_basis = „KRITIS-DachG / BSIG §8a" setzen.'
+        fail_message: 'KRITIS-Sektion fehlt in der IT-Sicherheitsleitlinie — Policy-Wizard erneut durchlaufen und legal_basis = „KRITIS-DachG / BSIG §§ 30, 31" setzen.'
     # W5 Gap-C — Works-Council BR-evidence attachment (Auditor gap, BetrVG § 87 Abs. 1 Nr. 6).
     works_council_evidence_attached:
         title: 'Betriebsrats-Beteiligungsnachweis vorhanden (BetrVG § 87 Abs. 1 Nr. 6)'

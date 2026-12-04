@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Cybersecurity-Governance-Rahmenwerk der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Top-Level-Leitlinie | Regulatorische Grundlage: Richtlinie (EU) 2022/2555 (NIS2-RL) Art. 20 in Verbindung mit Art. 21 Abs. 1 sowie deutsches NIS2UmsuCG (Bundestags-Beschluss 13.11.2025) und BSIG §§ 8a/8b | Prüfintervall: jährlich sowie anlassbezogen bei wesentlicher Änderung*
+                    *Dokumentenklasse: Top-Level-Leitlinie | Regulatorische Grundlage: Richtlinie (EU) 2022/2555 (NIS2-RL) Art. 20 in Verbindung mit Art. 21 Abs. 1 sowie deutsches NIS2UmsuCG (Bundestags-Beschluss 13.11.2025) und BSIG §§ 30–32 | Prüfintervall: jährlich sowie anlassbezogen bei wesentlicher Änderung*
 
                     ## 1. Zweck und Verbindlichkeit
                     Diese Leitlinie etabliert das Cybersecurity-Governance-Rahmenwerk der {{ tenant.legal_name }} gemäß Art. 20 NIS2-RL ("Governance"). Sie ist die höchste normative Aussage zur Cybersicherheit im Sinne von Art. 21 Abs. 1 NIS2-RL und ergänzt die Informationssicherheits-Leitlinie nach ISO/IEC 27001:2022 Klausel 5.2 um die spezifischen Anforderungen des EU-Cybersicherheitsrechts. Die Leitlinie wird gemäß Art. 20 Abs. 1 NIS2-RL durch das Leitungsorgan ("management body") genehmigt; die Letztverantwortung ist gemäß Art. 20 Abs. 1 Satz 2 NIS2-RL nicht delegierbar. Verstöße können gemäß Art. 34 NIS2-RL sowie §§ 60-62 NIS2UmsuCG mit Bußgeldern bis zu 10 Mio. EUR oder 2 Prozent des weltweiten Jahresumsatzes geahndet werden (wesentliche Einrichtungen).

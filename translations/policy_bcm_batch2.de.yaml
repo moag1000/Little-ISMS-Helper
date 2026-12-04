@@ -769,7 +769,7 @@ policy:
                     - **KRITIS-DachG § 13** – verbindliche Resilienzprüfungen alle zwei Jahre;
                     - **KRITIS-DachG § 14** – Störungsmeldepflichten an die zuständige Behörde;
                     - **BSI-Kritisverordnung** (KritisV) – sektorale Schwellenwerte;
-                    - **BSIG § 8a** – Stand der Technik in der KRITIS-Praxis;
+                    - **BSIG §§ 30, 31** – Stand der Technik in der KRITIS-Praxis;
                     - **BSIG § 32** – Meldepflichten gemäß NIS2-Umsetzung.
 
                     Für KRITIS-Anlagen wird zusätzlich ein KRITIS-Annex zum Notfallhandbuch geführt mit Stufenklassifikation, Resilienzmassnahmen und Schnittstellen zur Behörde (BSI Bonn, BBK Bonn, ggf. zuständige Landesbehörde).
@@ -855,7 +855,7 @@ policy:
                     kritis:
                         title: 'KRITIS-Bezug und Stufenmodell-2023'
                         body: |-
-                            KRITIS-Stufenmodell-2023 des BBK; KRITIS-DachG §§ 11-14 (Resilienzpflichten, Störungsmeldungen); KritisV (sektorale Schwellenwerte); BSIG § 8a (Stand der Technik); BSIG § 32 (Meldepflichten gemäß NIS2-Umsetzung). KRITIS-Annex zum Notfallhandbuch.
+                            KRITIS-Stufenmodell-2023 des BBK; KRITIS-DachG §§ 11-14 (Resilienzpflichten, Störungsmeldungen); KritisV (sektorale Schwellenwerte); BSIG §§ 30, 31 (Stand der Technik); BSIG § 32 (Meldepflichten gemäß NIS2-Umsetzung). KRITIS-Annex zum Notfallhandbuch.
                     interfaces:
                         title: 'Schnittstellen zu anderen Managementsystemen'
                         body: |-

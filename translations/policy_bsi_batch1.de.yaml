@@ -24,7 +24,7 @@ policy:
                     Die Leitungsebene erkennt an, dass die Erreichung der Geschäfts- bzw. Aufgabenziele direkt von der Verlässlichkeit der Informationsverarbeitung abhängt. Konkret werden die genannten Sicherheitsziele wie folgt mit den Geschäftszielen verknüpft: Verfügbarkeit kritischer Geschäftsprozesse stützt die Erbringung vertraglich zugesicherter Leistungen; Integrität sichert verlässliche Entscheidungsgrundlagen; Vertraulichkeit schützt Wettbewerbsfähigkeit, Geschäfts- und Betriebsgeheimnisse, personenbezogene Daten Betroffener sowie ggf. amtliche Verschlusssachen.
 
                     ## 4. Bezug zu gesetzlichen und regulatorischen Verpflichtungen
-                    Diese Leitlinie wird unter Berücksichtigung der folgenden Rechtsgrundlagen erlassen, soweit sie auf die {{ tenant.legal_name }} anwendbar sind: BSIG (insbesondere § 8a KRITIS-Pflichten und § 8b Meldepflichten), KRITIS-DachG, NIS2-UmsuG, DSGVO (Verordnung (EU) 2016/679) und BDSG, sektorspezifische Aufsichtsanforderungen (z. B. BaFin, BNetzA, BfDI), sowie ggf. Sicherheitsüberprüfungsgesetz (SUEG) und Geheimschutzhandbuch für den Umgang mit Verschlusssachen. Die Identifikation einschlägiger Anforderungen wird durch den Informationssicherheitsbeauftragten (ISB) {{ roles.isb.fullName }} laufend gepflegt.
+                    Diese Leitlinie wird unter Berücksichtigung der folgenden Rechtsgrundlagen erlassen, soweit sie auf die {{ tenant.legal_name }} anwendbar sind: BSIG (insbesondere §§ 30, 31 Risikomanagement und § 32 Meldepflichten), KRITIS-DachG, NIS2-UmsuG, DSGVO (Verordnung (EU) 2016/679) und BDSG, sektorspezifische Aufsichtsanforderungen (z. B. BaFin, BNetzA, BfDI), sowie ggf. Sicherheitsüberprüfungsgesetz (SUEG) und Geheimschutzhandbuch für den Umgang mit Verschlusssachen. Die Identifikation einschlägiger Anforderungen wird durch den Informationssicherheitsbeauftragten (ISB) {{ roles.isb.fullName }} laufend gepflegt.
 
                     ## 5. Geltungsbereich
                     Der Geltungsbereich dieser Leitlinie ist organisatorisch, geographisch und technisch festgelegt:
@@ -54,7 +54,7 @@ policy:
                     Diese Leitlinie ist für alle Beschäftigten und Beauftragten der {{ tenant.legal_name }} verbindlich. Verstöße werden gemäß der Personalrichtlinie (Baustein ORP.2) sanktioniert und können disziplinarische, arbeits-, zivil- oder strafrechtliche Konsequenzen nach sich ziehen. Auftragnehmer und externe Dienstleister werden vertraglich gemäß der Outsourcing-Richtlinie (Baustein OPS.2.3) verpflichtet.
 
                     ## 9. Verpflichtung zur kontinuierlichen Verbesserung
-                    Die Leitungsebene verpflichtet sich gemäß BSI 200-1 Kap. 9 zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen insbesondere: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen (Cross-Ref DER.2.1), interne Audits, externe Prüfungen (z. B. nach BSIG § 8a bei KRITIS-Pflicht), Managementbewertung (mindestens jährlich), Ableitung von Korrektur- und Vorbeugungsmassnahmen.
+                    Die Leitungsebene verpflichtet sich gemäß BSI 200-1 Kap. 9 zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen insbesondere: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen (Cross-Ref DER.2.1), interne Audits, externe Prüfungen (z. B. nach BSIG §§ 30, 31 bei KRITIS-Pflicht), Managementbewertung (mindestens jährlich), Ableitung von Korrektur- und Vorbeugungsmassnahmen.
 
                     ## 10. Genehmigung
                     Diese Leitlinie tritt mit der Unterzeichnung durch die Leitungsebene in Kraft und ersetzt alle vorhergehenden Versionen. Sie wird mindestens alle 24 Monate sowie anlassbezogen überprüft (z. B. bei Änderung des Geltungsbereichs, schwerwiegenden Vorfällen, regulatorischen Änderungen, Wechsel der Leitungsebene). Genehmigungskette: {{ approval.chain }}.
@@ -79,7 +79,7 @@ policy:
                     legal_basis:
                         title: 'Gesetzliche und regulatorische Verpflichtungen'
                         body: |-
-                            Anwendbare Rechtsgrundlagen umfassen BSIG (§ 8a, § 8b), KRITIS-DachG, NIS2-UmsuG, DSGVO/BDSG sowie sektorspezifische Aufsichtsanforderungen.
+                            Anwendbare Rechtsgrundlagen umfassen BSIG (§§ 30–32), KRITIS-DachG, NIS2-UmsuG, DSGVO/BDSG sowie sektorspezifische Aufsichtsanforderungen.
                     scope:
                         title: 'Geltungsbereich'
                         body: |-
@@ -306,7 +306,7 @@ policy:
                         placeholder: 'Beispiel: "ISB (Vorsitz), IT-Leiter, Anwendungs-Verantwortlicher Kernsystem A, DSB, Notfallbeauftragter, Compliance-Manager; tagt jeden ersten Donnerstag im Quartal."'
                     escalation_to_authorities:
                         label: 'Externe Eskalation – konkretisiert'
-                        placeholder: 'Beispiel: "Bei KRITIS-Vorfällen Meldung an BSI gemäß BSIG § 8b unverzüglich; bei DSGVO-Verletzung an BfDI binnen 72h; sektoral zusätzlich an BaFin."'
+                        placeholder: 'Beispiel: "Bei KRITIS-Vorfällen Meldung an BSI gemäß BSIG § 32 unverzüglich; bei DSGVO-Verletzung an BfDI binnen 72h; sektoral zusätzlich an BaFin."'
 
         organisation_directive:
             v1:

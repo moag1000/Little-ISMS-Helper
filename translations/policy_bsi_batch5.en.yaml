@@ -696,7 +696,7 @@ policy:
                     Fully physical separation of IT and OT (air-gap), unidirectional data diodes for telemetry from OT, dedicated OT-SOC with 24/7 shift operation, redundant engineering workstations in protected environments, insider-threat monitoring for privileged OT operators.
 
                     ## 7. KRITIS and NIS2 Obligations
-                    For KRITIS obligation (BSIG s. 8a) or NIS2 essentiality (NIS2 transposition act): notification obligations per BSIG s. 8b; biennial proof obligation; ISO/CISO as KRITIS officer; application of branch-specific security standard (B3S) where available.
+                    For KRITIS obligation (BSIG ss. 30, 31) or NIS2 essentiality (NIS2 transposition act): notification obligations per BSIG s. 32; proof every three years (BSIG s. 39); ISO/CISO as KRITIS officer; application of branch-specific security standard (B3S) where available.
 
                     ## 8. Cross-References
                     - NET.1.1 Network Architecture (IT/OT separation)
@@ -709,7 +709,7 @@ policy:
                     - INF.2 Data Centre (control rooms)
                     - IEC 62443 (zones, conduits, security level)
                     - BSI 200-4 BCM
-                    - BSIG s. 8a, NIS2 transposition act
+                    - BSIG ss. 30–32, NIS2 transposition act
 
                     ## 9. Review and Approval
                     Reviewed at least every 12 months and after material plant changes or ICS security incidents. Approval chain: {{ approval.chain }}.

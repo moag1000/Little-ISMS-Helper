@@ -769,7 +769,7 @@ policy:
                     - **KRITIS-DachG § 13** – mandatory resilience reviews every two years;
                     - **KRITIS-DachG § 14** – incident-reporting duties to the competent authority;
                     - **BSI Kritisverordnung (KritisV)** – sectoral thresholds;
-                    - **BSIG § 8a** – state of the art in KRITIS practice;
+                    - **BSIG §§ 30, 31** – state of the art in KRITIS practice;
                     - **BSIG § 32** – reporting duties pursuant to NIS2 transposition.
 
                     For KRITIS installations, an additional KRITIS Annex to the Emergency Manual is maintained, comprising stage classification, resilience measures and interfaces to the authority (BSI Bonn, BBK Bonn, possibly the competent state authority).
@@ -855,7 +855,7 @@ policy:
                     kritis:
                         title: 'KRITIS reference and Stufenmodell-2023'
                         body: |-
-                            KRITIS-Stufenmodell-2023 of the BBK; KRITIS-DachG §§ 11-14 (resilience duties, incident reports); KritisV (sectoral thresholds); BSIG § 8a (state of the art); BSIG § 32 (reporting duties pursuant to NIS2 transposition). KRITIS Annex to the Emergency Manual.
+                            KRITIS-Stufenmodell-2023 of the BBK; KRITIS-DachG §§ 11-14 (resilience duties, incident reports); KritisV (sectoral thresholds); BSIG §§ 30, 31 (state of the art); BSIG § 32 (reporting duties pursuant to NIS2 transposition). KRITIS Annex to the Emergency Manual.
                     interfaces:
                         title: 'Interfaces to other management systems'
                         body: |-

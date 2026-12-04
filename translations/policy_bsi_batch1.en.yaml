@@ -24,7 +24,7 @@ policy:
                     Top management acknowledges that achievement of business or task objectives depends directly on the reliability of information processing. The security objectives above are linked to business goals as follows: availability of critical processes underpins delivery of contractually committed services; integrity ensures sound decision-making bases; confidentiality protects competitive position, business and trade secrets, personal data of data subjects and, where applicable, classified information.
 
                     ## 4. Reference to Legal and Regulatory Obligations
-                    This policy is issued taking into account the following legal frameworks, where applicable to {{ tenant.legal_name }}: BSIG (in particular Section 8a critical-infrastructure obligations and Section 8b notification duties), KRITIS-DachG, NIS2-UmsuG, GDPR (Regulation (EU) 2016/679) and BDSG, sector-specific supervisory requirements (e.g. BaFin, BNetzA, BfDI), as well as the German Security Clearance Act (SUEG) and the classified-information handling rules where applicable. Identification of relevant requirements is continually maintained by the Information Security Officer (ISB) {{ roles.isb.fullName }}.
+                    This policy is issued taking into account the following legal frameworks, where applicable to {{ tenant.legal_name }}: BSIG (in particular Sections 30 and 31 risk management and Section 32 notification duties), KRITIS-DachG, NIS2-UmsuG, GDPR (Regulation (EU) 2016/679) and BDSG, sector-specific supervisory requirements (e.g. BaFin, BNetzA, BfDI), as well as the German Security Clearance Act (SUEG) and the classified-information handling rules where applicable. Identification of relevant requirements is continually maintained by the Information Security Officer (ISB) {{ roles.isb.fullName }}.
 
                     ## 5. Scope
                     The scope of this policy is defined organisationally, geographically and technically:
@@ -54,7 +54,7 @@ policy:
                     This policy is binding on all employees and authorised representatives of {{ tenant.legal_name }}. Violations are sanctioned in accordance with the Personnel Directive (building block ORP.2) and may result in disciplinary, employment, civil or criminal consequences. Contractors and external service providers are bound contractually as governed by the Outsourcing Directive (building block OPS.2.3).
 
                     ## 9. Commitment to Continual Improvement
-                    Top management commits, in accordance with BSI 200-1 chapter 9, to the continual maintenance and improvement of the ISMS. This includes, in particular: regular effectiveness reviews, evaluation of security incidents and audit findings (cross-reference DER.2.1), internal audits, external assessments (e.g. BSIG Section 8a in case of critical-infrastructure duty), management review (at least annually) and derivation of corrective and preventive actions.
+                    Top management commits, in accordance with BSI 200-1 chapter 9, to the continual maintenance and improvement of the ISMS. This includes, in particular: regular effectiveness reviews, evaluation of security incidents and audit findings (cross-reference DER.2.1), internal audits, external assessments (e.g. BSIG Sections 30 and 31 in case of critical-infrastructure duty), management review (at least annually) and derivation of corrective and preventive actions.
 
                     ## 10. Approval
                     This policy enters into force upon signature by top management and supersedes all prior versions. It is reviewed at least every 24 months and on an event-driven basis (e.g. change of scope, severe incidents, regulatory changes, change of top management). Approval chain: {{ approval.chain }}.
@@ -79,7 +79,7 @@ policy:
                     legal_basis:
                         title: 'Legal and Regulatory Obligations'
                         body: |-
-                            Applicable legal bases include BSIG (Section 8a, 8b), KRITIS-DachG, NIS2-UmsuG, GDPR/BDSG and sector-specific supervisory requirements.
+                            Applicable legal bases include BSIG (Sections 30–32), KRITIS-DachG, NIS2-UmsuG, GDPR/BDSG and sector-specific supervisory requirements.
                     scope:
                         title: 'Scope'
                         body: |-
@@ -306,7 +306,7 @@ policy:
                         placeholder: 'Example: "ISB (chair), Head of IT, owner of core system A, DPO, emergency officer, compliance manager; meets first Thursday of every quarter."'
                     escalation_to_authorities:
                         label: 'External Escalation – Concretised'
-                        placeholder: 'Example: "Critical-infrastructure incidents are notified to BSI under BSIG Section 8b without undue delay; GDPR breaches to BfDI within 72 hours; sector-specific to BaFin in addition."'
+                        placeholder: 'Example: "Critical-infrastructure incidents are notified to BSI under BSIG Section 32 without undue delay; GDPR breaches to BfDI within 72 hours; sector-specific to BaFin in addition."'
 
         organisation_directive:
             v1:

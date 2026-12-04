@@ -656,13 +656,13 @@ policy:
                 body: |-
                     # Sicherheitskonzept für Prozessleit- und Automatisierungstechnik (OT/ICS) der {{ tenant.legal_name }}
 
-                    *Norm-Anker: BSI IND.1 (Prozessleit- und Automatisierungstechnik) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Pflicht-Niveau: Basis- und Standard-Anforderungen verbindlich (KRITIS-Relevanz) | Cross-Ref: ISO/IEC 27001:2022 Annex A.5.7, A.7.4, A.8.20, A.8.21, A.8.32 | IEC 62443 (Industrial Communication Networks Security), NIS2-UmsuG, BSIG § 8a | Prüfintervall: 12 Monate*
+                    *Norm-Anker: BSI IND.1 (Prozessleit- und Automatisierungstechnik) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Pflicht-Niveau: Basis- und Standard-Anforderungen verbindlich (KRITIS-Relevanz) | Cross-Ref: ISO/IEC 27001:2022 Annex A.5.7, A.7.4, A.8.20, A.8.21, A.8.32 | IEC 62443 (Industrial Communication Networks Security), NIS2-UmsuG, BSIG §§ 30, 31 | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck und Geltungsbereich
                     Dieses Konzept regelt die Informationssicherheit für alle Prozessleit-, Automatisierungs-, SCADA- und ICS-Komponenten der {{ tenant.legal_name }}. Es ist die übergeordnete Klammer über die spezifischen IND-Bausteine (IND.2.x SPS, IND.2.4 Sicherheitsgerichtete IT, IND.3.x Sensoren/Aktoren, IND.4.x Mobile Geräte in der ICS-Umgebung).
 
                     ## 2. Verantwortlichkeiten
-                    Die fachliche Verantwortung liegt bei der OT-Leitung ({{ roles.ot_lead.fullName }}); die Abstimmung mit IT-Sicherheit beim ISB ({{ roles.isb.fullName }}). Konvergenz-Themen (IT/OT-Schnittstellen) erfordern paritätische Genehmigung. Bei KRITIS-Pflicht: ISB ist KRITIS-Beauftragter / KRITIS-Beauftragte i.S.d. BSIG § 8a Abs. 5.
+                    Die fachliche Verantwortung liegt bei der OT-Leitung ({{ roles.ot_lead.fullName }}); die Abstimmung mit IT-Sicherheit beim ISB ({{ roles.isb.fullName }}). Konvergenz-Themen (IT/OT-Schnittstellen) erfordern paritätische Genehmigung. Bei KRITIS-Pflicht: ISB ist KRITIS-Beauftragter / KRITIS-Beauftragte i.S.d. BSIG §§ 30, 31 Abs. 5.
 
                     ## 3. Besonderheiten von OT/ICS
                     Die folgenden Charakteristika unterscheiden OT von klassischer IT und sind handlungsleitend:
@@ -701,7 +701,7 @@ policy:
                     Vollständige physische Trennung von IT- und OT-Netzen (Air-Gap), unidirektionale Daten-Diodes für Telemetrie aus dem OT-Netz, dedizierter OT-SOC mit 24/7-Schichtbetrieb, redundante Engineering-Workstations in geschützter Umgebung, Insider-Threat-Monitoring für privilegierte OT-Operatoren.
 
                     ## 7. KRITIS- und NIS2-Pflichten
-                    Bei KRITIS-Pflicht (BSIG § 8a) bzw. NIS2-Wesentlichkeit (NIS2-UmsuG): Meldepflichten gemäß § 8b BSIG; Nachweispflicht alle 2 Jahre; ISB als KRITIS-Beauftragter / KRITIS-Beauftragte; Anwendung des branchenspezifischen Sicherheitsstandards (B3S) sofern verfügbar.
+                    Bei KRITIS-Pflicht (BSIG §§ 30, 31) bzw. NIS2-Wesentlichkeit (NIS2-UmsuG): Meldepflichten gemäß § 32 BSIG; Nachweispflicht alle 2 Jahre; ISB als KRITIS-Beauftragter / KRITIS-Beauftragte; Anwendung des branchenspezifischen Sicherheitsstandards (B3S) sofern verfügbar.
 
                     ## 8. Cross-Refs
                     - NET.1.1 Netzarchitektur (IT/OT-Trennung)
@@ -714,7 +714,7 @@ policy:
                     - INF.2 Rechenzentrum (Schaltzentralen)
                     - IEC 62443 (Zonen, Conduits, Security-Level)
                     - BSI 200-4 BCM
-                    - BSIG § 8a, NIS2-UmsuG
+                    - BSIG §§ 30, 31, NIS2-UmsuG
 
                     ## 9. Prüfintervall und Genehmigung
                     Prüfung mindestens alle 12 Monate sowie nach wesentlichen Anlagenänderungen oder ICS-Sicherheitsvorfällen. Genehmigungskette: {{ approval.chain }}.

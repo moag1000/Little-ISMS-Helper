@@ -518,7 +518,7 @@ policy:
                 body: |-
                     # Incident Response Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.1.A1 (definition), A2 (handling policy), A3 (notification paths), A4 (containment), A5 (recovery), A6 (post-incident) | Standard: A7-A14 (specialised teams, external support) | Regulatory: NIS2 Art. 23 (24h/72h/1m), GDPR Art. 33 (72h), DORA Art. 17-23, BSIG §8b (critical-infrastructure) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual + after each major incident*
+                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.1.A1 (definition), A2 (handling policy), A3 (notification paths), A4 (containment), A5 (recovery), A6 (post-incident) | Standard: A7-A14 (specialised teams, external support) | Regulatory: NIS2 Art. 23 (24h/72h/1m), GDPR Art. 33 (72h), DORA Art. 17-23, BSIG § 32 (critical-infrastructure) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual + after each major incident*
 
                     ## 1. Purpose
                     This directive governs the handling of security incidents at {{ tenant.legal_name }}. It defines notification paths, response phases, escalations and external notification duties.
@@ -544,7 +544,7 @@ policy:
                       - **GDPR Art. 33:** within 72 hours to supervisory authority (BfDI);
                       - **NIS2 Art. 23:** early warning 24 h, detail report 72 h, final report 1 month;
                       - **DORA Art. 19:** initial notification to supervisory authority (BaFin/ECB);
-                      - **BSIG §8b (critical-infrastructure):** without undue delay to BSI;
+                      - **BSIG § 32 (critical-infrastructure):** without undue delay to BSI;
                       - **Law enforcement:** ZAC or LKA where criminal offences exist.
 
                     ## 6. Response Phases
@@ -577,7 +577,7 @@ policy:
                     Wizard / ISB maintains a **notification-duties matrix** with concrete recipients, deadlines, templates, escalation. The matrix is updated at least annually.
 
                     ---
-                    *Cross-reference ISO/IEC 27002:2022 § 5.24-5.28 (incident management); EU-NIS2 Art. 23; GDPR Art. 33/34; EU-DORA Art. 17-23; BSIG §8b. Approval per: {{ approval.chain }}.*
+                    *Cross-reference ISO/IEC 27002:2022 § 5.24-5.28 (incident management); EU-NIS2 Art. 23; GDPR Art. 33/34; EU-DORA Art. 17-23; BSIG § 32. Approval per: {{ approval.chain }}.*
                 section:
                     definition:
                         title: 'Definition'
@@ -622,7 +622,7 @@ policy:
                 tailoring_field:
                     notification_recipients:
                         label: 'Notification Recipients'
-                        placeholder: 'Example: "BSI (critical-infrastructure §8b), BfDI (GDPR 72 h), BaFin (DORA for financial services), sectoral CERT; matrix maintained by ISB."'
+                        placeholder: 'Example: "BSI (critical-infrastructure § 32), BfDI (GDPR 72 h), BaFin (DORA for financial services), sectoral CERT; matrix maintained by ISB."'
                     csirt_provider:
                         label: 'CSIRT Provider'
                         placeholder: 'Example: "Internal CSIRT 8x5 with external retainer Z-CERT GmbH 24/7; activation at severity high or critical; annual rehearsal."'

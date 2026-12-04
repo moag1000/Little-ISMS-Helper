@@ -37,9 +37,15 @@ final class BsiKritisFlagDocumentedCheck implements PolicyWizardCheckInterface
     private const STANDARD = 'bsi';
     private const TOPIC = 'it_security_policy';
 
-    /** Markers we accept as evidence the KRITIS section is present. */
+    /**
+     * Markers we accept as evidence the KRITIS section is present. BSIG §§ 30–32 are the
+     * numbering since the NIS2UmsuCG; the old §§ 8a/8b stay so documents generated before still count.
+     */
     public const KRITIS_MARKERS = [
         'KRITIS-DachG',
+        'BSIG §§ 30',
+        'BSIG § 31',
+        'BSIG § 32',
         'BSIG §8a',
         'BSIG § 8a',
         'BSIG §8b',

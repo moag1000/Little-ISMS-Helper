@@ -518,7 +518,7 @@ policy:
                 body: |-
                     # Incident-Response-Richtlinie der {{ tenant.legal_name }}
 
-                    *Norm-Anker: BSI 200-2 | Bausteine: DER.2.1.A1 (Definition), A2 (Behandlung), A3 (Meldewege), A4 (Eindämmung), A5 (Wiederherstellung), A6 (Nachbearbeitung) | Standard: A7-A14 (Spezialisierte Teams, externe Unterstützung) | Regulatorische Cross-Ref: NIS2 Art. 23 (24h/72h/1m), DSGVO Art. 33 (72h), DORA Art. 17-23, BSIG §8b (KRITIS) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: jährlich + nach jedem Major Incident*
+                    *Norm-Anker: BSI 200-2 | Bausteine: DER.2.1.A1 (Definition), A2 (Behandlung), A3 (Meldewege), A4 (Eindämmung), A5 (Wiederherstellung), A6 (Nachbearbeitung) | Standard: A7-A14 (Spezialisierte Teams, externe Unterstützung) | Regulatorische Cross-Ref: NIS2 Art. 23 (24h/72h/1m), DSGVO Art. 33 (72h), DORA Art. 17-23, BSIG § 32 (KRITIS) | Kompendium: IT-Grundschutz-Kompendium {{ bsi.kompendium_edition }} | Prüfintervall: jährlich + nach jedem Major Incident*
 
                     ## 1. Zweck
                     Diese Richtlinie regelt die Behandlung von Sicherheitsvorfällen bei der {{ tenant.legal_name }}. Sie definiert Meldewege, Reaktions-Phasen, Eskalationen und externe Meldepflichten.
@@ -544,7 +544,7 @@ policy:
                       - **DSGVO Art. 33:** binnen 72 Stunden an Aufsichtsbehörde (BfDI);
                       - **NIS2 Art. 23:** Frühwarnung 24h, Detail-Meldung 72h, Final-Bericht 1 Monat;
                       - **DORA Art. 19:** initiale Meldung an Aufsicht (BaFin/EZB);
-                      - **BSIG §8b (KRITIS):** unverzüglich an BSI;
+                      - **BSIG § 32 (KRITIS):** unverzüglich an BSI;
                       - **Strafverfolgung:** ggf. ZAC oder LKA bei Straftatbeständen.
 
                     ## 6. Reaktions-Phasen
@@ -577,7 +577,7 @@ policy:
                     Wizard / ISB pflegt eine **Meldepflichten-Matrix** mit konkreten Empfängern, Fristen, Vorlagen, Eskalation. Diese Matrix wird mindestens jährlich aktualisiert.
 
                     ---
-                    *Cross-Ref ISO/IEC 27002:2022 § 5.24-5.28 (Incident management); EU-NIS2 Art. 23; DSGVO Art. 33/34; EU-DORA Art. 17-23; BSIG §8b. Genehmigt: {{ approval.chain }}.*
+                    *Cross-Ref ISO/IEC 27002:2022 § 5.24-5.28 (Incident management); EU-NIS2 Art. 23; DSGVO Art. 33/34; EU-DORA Art. 17-23; BSIG § 32. Genehmigt: {{ approval.chain }}.*
                 section:
                     definition:
                         title: 'Definition'
@@ -622,7 +622,7 @@ policy:
                 tailoring_field:
                     notification_recipients:
                         label: 'Meldepflicht-Empfänger'
-                        placeholder: 'Beispiel: "BSI (KRITIS-Pflicht §8b), BfDI (DSGVO 72h), BaFin (DORA bei Finanzdienstleistung), Branchen-CERT (sektoral); Pflegung der Matrix durch ISB."'
+                        placeholder: 'Beispiel: "BSI (KRITIS-Pflicht § 32), BfDI (DSGVO 72h), BaFin (DORA bei Finanzdienstleistung), Branchen-CERT (sektoral); Pflegung der Matrix durch ISB."'
                     csirt_provider:
                         label: 'CSIRT-Anbieter'
                         placeholder: 'Beispiel: "Internes CSIRT 8x5 mit externem Retainer Z-CERT GmbH 24/7; Aktivierung bei Schweregrad hoch oder kritisch; jährliche Probefahrt."'

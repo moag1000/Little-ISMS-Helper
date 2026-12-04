@@ -55,7 +55,7 @@ policy:
                     - Teilnehmerliste mit Datum und Score;
                     - Schulungsinhalt mit Versionsnummer und Norm-Anker;
                     - Aufbewahrung mind. 3 Jahre (DSGVO Art. 5 Abs. 1 lit. e: Speicherbegrenzung beachten — keine längere Speicherung als zur Nachweisführung gegenüber Aufsichtsbehörden nötig);
-                    - Bei KRITIS-/NIS2-Pflicht: 5 Jahre Aufbewahrung gemäß BSIG § 8a Abs. 4.
+                    - Bei KRITIS-/NIS2-Pflicht: 5 Jahre Aufbewahrung (interne Vorgabe).
 
                     Die Lernplattform (LMS) ist gemäß Schutzbedarfsfeststellung in den Informationsverbund einbezogen.
 
@@ -364,7 +364,7 @@ policy:
                     Diese Richtlinie etabliert das Notfallmanagement der {{ tenant.legal_name }} gemäß BSI-Standard 200-4 (Business Continuity Management) und Baustein DER.4. Sie stellt die Geschäftsfortführung bei Störungen, Notfällen und Krisen sicher und integriert die Anforderungen von ISO 22301:2019, ISO 27001 A.5.29 (Informationssicherheit während Störungen) und A.5.30 (IKT-Bereitschaft für Geschäftsfortführung). Sie operationalisiert die Verpflichtung der Leitungsebene zur Resilienz-Sicherung.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle zeitkritischen Geschäftsprozesse der {{ tenant.legal_name }} sowie deren unterstützende Ressourcen (Personal, Standorte, IT-Systeme, Daten, Lieferanten, externe Dienstleister, Cloud-Dienste). Bei KRITIS-Pflicht (BSIG § 8a) oder NIS2-/DORA-Pflicht gilt verschärftes Anforderungs-Niveau.
+                    Erfasst sind alle zeitkritischen Geschäftsprozesse der {{ tenant.legal_name }} sowie deren unterstützende Ressourcen (Personal, Standorte, IT-Systeme, Daten, Lieferanten, externe Dienstleister, Cloud-Dienste). Bei KRITIS-Pflicht (BSIG §§ 30, 31) oder NIS2-/DORA-Pflicht gilt verschärftes Anforderungs-Niveau.
 
                     ## 3. Begriffsabgrenzung
                     Es gelten folgende Eskalationsstufen (BSI 200-4 Kap. 3):
@@ -440,7 +440,7 @@ policy:
                     ## 11. Externe Meldepflichten
                     Bei meldepflichtigen Vorfällen werden externe Behörden binnen Frist informiert:
 
-                    - **BSI** bei KRITIS-Vorfall: unverzüglich gemäß BSIG § 8b;
+                    - **BSI** bei KRITIS-Vorfall: unverzüglich gemäß BSIG § 32;
                     - **BSI/BNetzA** bei NIS2-Vorfall: 24h-Früh-Warnung, 72h-Vorfallmeldung, 1-Monats-Endbericht (NIS2-UmsuG § 32);
                     - **BfDI / Aufsicht** bei Datenschutzvorfall: 72h gemäß DSGVO Art. 33 (Cross-Ref Incident-Response-Richtlinie);
                     - **BaFin** bei DORA-relevantem ICT-Vorfall (Verordnung (EU) 2022/2554 Art. 19).
@@ -449,7 +449,7 @@ policy:
                     Mindestens jährlich, anlassbezogen nach jedem Vorfall ab High-Severity. Genehmigung durch Leitungsebene + Notfallbeauftragter + ISB. Genehmigungskette: {{ approval.chain }}.
 
                     ---
-                    *Cross-Ref: BSI DER.4, BSI 200-4, ISO 22301:2019, ISO/IEC 27001:2022 A.5.29, A.5.30, BSIG § 8a, § 8b, NIS2-UmsuG § 30-32, DORA Art. 11-14, DSGVO Art. 33-34.*
+                    *Cross-Ref: BSI DER.4, BSI 200-4, ISO 22301:2019, ISO/IEC 27001:2022 A.5.29, A.5.30, BSIG §§ 30–32 (Fassung des NIS2UmsuCG), DORA Art. 11-14, DSGVO Art. 33-34.*
 
         foreign_travel_policy:
             v1:
@@ -742,7 +742,7 @@ policy:
                     |---|---|---|---|
                     | Datenschutzvorfall (Risiko) | binnen 72 h ab Kenntnis | zuständige Aufsichtsbehörde (BfDI/Land) | DSGVO Art. 33 |
                     | Datenschutzvorfall (hohes Risiko) | unverzüglich | Betroffene | DSGVO Art. 34 |
-                    | KRITIS-Vorfall | unverzüglich | BSI über Meldeweg | BSIG § 8b |
+                    | KRITIS-Vorfall | unverzüglich | BSI über Meldeweg | BSIG § 32 |
                     | NIS2-Vorfall | Früh-Warnung 24 h, Vorfallmeldung 72 h, Abschlussbericht 1 Monat | BSI / BNetzA | NIS2-UmsuG § 32 |
                     | DORA-ICT-Vorfall | initiale Meldung binnen Stundenfrist (RTS) | BaFin | DORA Art. 19 |
                     | Strafrechts-Verdacht | nach Abwägung | LKA / Polizei | StPO |
@@ -788,7 +788,7 @@ policy:
                     Mindestens jährlich, anlassbezogen nach jedem Major Incident. Genehmigung durch Leitungsebene + ISB + DSB. Genehmigungskette: {{ approval.chain }}.
 
                     ---
-                    *Cross-Ref: BSI DER.2.1, ISO/IEC 27001:2022 A.5.24-A.5.27, NIST SP 800-61 Rev. 2, DSGVO Art. 33-34, NIS2-UmsuG § 32, DORA Art. 17-23, BSIG § 8b.*
+                    *Cross-Ref: BSI DER.2.1, ISO/IEC 27001:2022 A.5.24-A.5.27, NIST SP 800-61 Rev. 2, DSGVO Art. 33-34, DORA Art. 17-23, BSIG § 32 (Fassung des NIS2UmsuCG).*
         information_exchange_policy:
             v1:
                 title: 'Richtlinie zum Informationsaustausch'
@@ -992,7 +992,7 @@ policy:
                     - Anzahl Beweismittel-Beanstandungen durch Aufsicht oder Justiz (Ziel: 0)
 
                     ## 13. Eskalation
-                    Bei Verdacht strafbarer Handlungen erfolgt Information der Leitungsebene und Prüfung der Strafanzeige durch das Justiziariat. Bei Vorfällen mit Bezug zu kritischen Infrastrukturen ist BSI binnen 24 Stunden gemäß BSIG § 8b zu informieren; bei DSGVO-Bezug greift die 72-Stunden-Frist gemäß Art. 33.
+                    Bei Verdacht strafbarer Handlungen erfolgt Information der Leitungsebene und Prüfung der Strafanzeige durch das Justiziariat. Bei Vorfällen mit Bezug zu kritischen Infrastrukturen ist BSI binnen 24 Stunden gemäß BSIG § 32 zu informieren; bei DSGVO-Bezug greift die 72-Stunden-Frist gemäß Art. 33.
 
                     ## 14. Prüfung und Genehmigung
                     Prüfintervall jährlich sowie anlassbezogen. Genehmigungskette: {{ approval.chain }}.
@@ -1139,7 +1139,7 @@ policy:
                     - Phishing-Klick-Rate (Ziel: kleiner 5 Prozent, sinkend)
 
                     ## 11. Berichtspflichten
-                    Schadprogramm-Vorfälle mit erheblicher Auswirkung werden gemäß BSIG § 8b sowie ggf. NIS2-UmsuG-Meldewegen an das BSI gemeldet. Die DSGVO-Bewertung erfolgt parallel durch den DSB.
+                    Schadprogramm-Vorfälle mit erheblicher Auswirkung werden gemäß BSIG § 32 sowie ggf. NIS2-UmsuG-Meldewegen an das BSI gemeldet. Die DSGVO-Bewertung erfolgt parallel durch den DSB.
 
                     ## 12. Prüfung und Genehmigung
                     Prüfintervall jährlich sowie anlassbezogen. Genehmigungskette: {{ approval.chain }}.
