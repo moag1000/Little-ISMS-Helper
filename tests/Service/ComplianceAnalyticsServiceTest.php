@@ -149,38 +149,7 @@ class ComplianceAnalyticsServiceTest extends TestCase
         $this->assertEquals('Low', $result['frameworks'][1]['name']);
     }
 
-    // ==================== getControlCoverageMatrix() Tests ====================
-
-    #[Test]
-    public function testGetControlCoverageMatrixWithControls(): void
-    {
-        $framework = $this->createFramework(1, 'ISO 27001', 'ISO27001', false);
-        $control = $this->createControl('A.5.1', 'Test Control', 'implemented');
-        $requirement = $this->createRequirement('5.1', 'Test Req', $framework);
-
-        $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
-        $this->controlRepository->method('findAll')->willReturn([$control]);
-        $this->requirementRepository->method('findByControl')->willReturn([$requirement]);
-
-        $result = $this->service->getControlCoverageMatrix();
-
-        $this->assertArrayHasKey('matrix', $result);
-        $this->assertArrayHasKey('controls', $result);
-        $this->assertArrayHasKey('total_controls', $result);
-        $this->assertEquals(1, $result['total_controls']);
-    }
-
-    #[Test]
-    public function testGetControlCoverageMatrixWithEmptyControls(): void
-    {
-        $this->frameworkRepository->method('findActiveFrameworks')->willReturn([]);
-        $this->controlRepository->method('findAll')->willReturn([]);
-
-        $result = $this->service->getControlCoverageMatrix();
-
-        $this->assertEquals(0, $result['total_controls']);
-        $this->assertCount(0, $result['controls']);
-    }
+    // getControlCoverageMatrix() runs one SQL query: tests/Service/ReportServicesSqlAggregatesTest.php
 
     // ==================== getFrameworkOverlap() Tests ====================
 

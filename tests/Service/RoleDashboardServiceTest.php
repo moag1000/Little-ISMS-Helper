@@ -388,7 +388,19 @@ class RoleDashboardServiceTest extends TestCase
         ];
         $capaRepo = $this->createMock(CorrectiveActionRepository::class);
         $capaRepo->method('findOverdue')->willReturn($overdue);
-        $capaRepo->method('findBy')->willReturn($all);
+        // Total / open are SQL aggregates now (DashboardMetricsProvider::correctiveActions()).
+        $open = count(array_filter($all, static fn ($a): bool => !in_array($a->getStatus(), [
+            CorrectiveAction::STATUS_COMPLETED, CorrectiveAction::STATUS_VERIFIED,
+            CorrectiveAction::STATUS_VERIFIED_EFFECTIVE, CorrectiveAction::STATUS_VERIFIED_INEFFECTIVE,
+        ], true)));
+        $query = $this->createMock(\Doctrine\ORM\Query::class);
+        $query->method('getSingleResult')->willReturn(['total' => count($all), 'open' => $open]);
+        $qb = $this->createMock(\Doctrine\ORM\QueryBuilder::class);
+        $qb->method('select')->willReturnSelf();
+        $qb->method('where')->willReturnSelf();
+        $qb->method('setParameter')->willReturnSelf();
+        $qb->method('getQuery')->willReturn($query);
+        $capaRepo->method('createQueryBuilder')->willReturn($qb);
 
         $this->setupAllMocks();
         $service = $this->createServiceWithRepos(correctiveActionRepository: $capaRepo);

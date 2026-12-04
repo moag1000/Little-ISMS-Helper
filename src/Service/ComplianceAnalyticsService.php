@@ -86,31 +86,33 @@ class ComplianceAnalyticsService
     public function getControlCoverageMatrix(): array
     {
         $frameworks = $this->frameworkRepository->findActiveFrameworks();
-        $controls = $this->controlRepository->findAll();
-
         $matrix = [];
         $controlCoverage = [];
 
-        foreach ($controls as $control) {
-            $coveredFrameworks = [];
-            $requirements = $this->requirementRepository->findByControl($control->getId());
+        // One query for every (control, framework) pair, not one per control.
+        $rows = $this->requirementRepository->createQueryBuilder('cr')
+            ->select('DISTINCT c.id AS id', 'c.controlId AS controlId', 'c.name AS name', 'c.category AS category', 'c.implementationStatus AS status', 'f.code AS code', 'f.id AS fid')
+            ->join('cr.mappedControls', 'c')
+            ->join('cr.framework', 'f')
+            ->orderBy('c.id', \SortDirection::Ascending)
+            ->addOrderBy('f.id', \SortDirection::Ascending)
+            ->getQuery()->getArrayResult();
 
-            foreach ($requirements as $requirement) {
-                $framework = $requirement->getFramework();
-                if ($framework && !in_array($framework->getCode(), $coveredFrameworks, true)) {
-                    $coveredFrameworks[] = $framework->getCode();
-                }
-            }
-
-            if (count($coveredFrameworks) > 0) {
-                $controlCoverage[$control->getControlId()] = [
-                    'control_id' => $control->getControlId(),
-                    'name' => $control->getName(),
-                    'category' => $control->getCategory(),
-                    'status' => $control->getImplementationStatus(),
-                    'frameworks_covered' => $coveredFrameworks,
-                    'coverage_count' => count($coveredFrameworks),
+        foreach ($rows as $row) {
+            $key = $row['controlId'];
+            if (!isset($controlCoverage[$key])) {
+                $controlCoverage[$key] = [
+                    'control_id' => $row['controlId'],
+                    'name' => $row['name'],
+                    'category' => $row['category'],
+                    'status' => $row['status'],
+                    'frameworks_covered' => [],
+                    'coverage_count' => 0,
                 ];
+            }
+            if (!in_array($row['code'], $controlCoverage[$key]['frameworks_covered'], true)) {
+                $controlCoverage[$key]['frameworks_covered'][] = $row['code'];
+                $controlCoverage[$key]['coverage_count']++;
             }
         }
 
@@ -135,7 +137,7 @@ class ComplianceAnalyticsService
         return [
             'matrix' => $matrix,
             'controls' => array_values(array_slice($controlCoverage, 0, 50)), // Top 50 multi-framework controls
-            'total_controls' => count($controls),
+            'total_controls' => $this->controlRepository->count([]),
             'multi_framework_controls' => count(array_filter($controlCoverage, fn($c) => $c['coverage_count'] > 1)),
         ];
     }

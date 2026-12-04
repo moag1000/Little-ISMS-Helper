@@ -18,7 +18,7 @@ use App\Service\AuditLogger;
 use App\Service\Clone\BCExerciseCloner;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -57,24 +57,18 @@ class BCExerciseController extends AbstractController
 
         $currentTenant = $this->tenantContext->getCurrentTenant();
         $allTenants = $currentTenant === null && $this->isGranted('ROLE_SUPER_ADMIN');
-        $bcExercises = match (true) {
-            $currentTenant !== null => $this->bcExerciseRepository->findBy(['tenant' => $currentTenant]),
-            $allTenants => $this->bcExerciseRepository->findAll(),
-            default => [],
-        };
+        $list = ListQuery::of($this->bcExerciseRepository->createQueryBuilder('e')->orderBy('e.id', \SortDirection::Ascending))
+            ->tenants($allTenants ? null : ($currentTenant !== null ? [$currentTenant] : []))
+            ->search($request, ['e.name', 'e.exerciseType', 'e.status']);
         $upcoming = $currentTenant !== null || $allTenants
             ? $this->bcExerciseRepository->findUpcoming($currentTenant)
             : [];
         $incompleteReports = $this->bcExerciseRepository->findIncompleteReports();
 
         return $this->render('bc_exercise/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $bcExercises,
-                $request,
-                static fn(BCExercise $e): array => [$e->getName(), $e->getExerciseType(), $e->getStatus()],
-            ),
-            'completed_count' => count(array_filter($bcExercises, static fn(BCExercise $e): bool => $e->getStatus() === 'completed')),
-            'planned_count' => count(array_filter($bcExercises, static fn(BCExercise $e): bool => $e->getStatus() === 'planned')),
+            'page' => $list->page($request),
+            'completed_count' => $list->countWhere('e.status = :st', ['st' => 'completed']),
+            'planned_count' => $list->countWhere('e.status = :st', ['st' => 'planned']),
             'upcoming' => $upcoming,
             'incomplete_reports' => $incompleteReports,
         ]);

@@ -42,7 +42,19 @@ abstract class EntityDeadlineSource implements DeadlineSource, HorizonFilteredSo
      */
     public function findOpen(Tenant $tenant): iterable
     {
-        foreach ($this->entityManager->getRepository($this->entityClass())->findBy(['tenant' => $tenant]) as $item) {
+        $field = $this->dueField();
+        $records = $field !== null
+            // a mapped date column: records without a date are no duty, so they are not loaded
+            ? $this->entityManager->createQueryBuilder()
+                ->select('e')
+                ->from($this->entityClass(), 'e')
+                ->andWhere('e.tenant = :tenant')
+                ->andWhere(sprintf('e.%s IS NOT NULL', $field))
+                ->setParameter('tenant', $tenant)
+                ->getQuery()
+                ->getResult()
+            : $this->entityManager->getRepository($this->entityClass())->findBy(['tenant' => $tenant]);
+        foreach ($records as $item) {
             if ($this->dueDateOf($item) !== null && !$this->isCompleted($item)) {
                 yield $item;
             }

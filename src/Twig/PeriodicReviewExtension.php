@@ -9,7 +9,9 @@ use App\Entity\Document;
 use App\Entity\Risk;
 use App\Entity\Supplier;
 use App\Service\Review\PeriodicReviewService;
+use App\Enum\SupplierStatus;
 use App\Service\TenantContext;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Twig\Attribute\AsTwigFunction;
 
@@ -48,8 +50,26 @@ final class PeriodicReviewExtension
         }
         $key = $type . ':' . $tenant->getId();
 
-        return $this->cache[$key] ??= count($this->periodicReviewService->filterDue(
-            $this->entityManager->getRepository($class)->findBy(['tenant' => $tenant]),
-        ));
+        return $this->cache[$key] ??= $this->countDue($class, $tenant);
+    }
+
+    /** The rule of {@see PeriodicReviewService::isDue()} counted in SQL (risk + document rule: `applyDue()`). */
+    private function countDue(string $class, \App\Entity\Tenant $tenant): int
+    {
+        $list = ListQuery::of($this->entityManager->getRepository($class)->createQueryBuilder('x'))->tenants([$tenant]);
+        $today = new \DateTime('today');
+        match ($class) {
+            Risk::class, Document::class => $this->periodicReviewService->applyDue($list, $class, true, $today),
+            Control::class => $list->where(
+                '(x.applicable IS NULL OR x.applicable = true) AND (x.lastReviewDate IS NULL OR x.nextReviewDate < :today)',
+                ['today' => $today],
+            ),
+            default => $list->where(
+                'x.status IN (:statuses) AND ((x.lastSecurityAssessment IS NULL AND x.status = :active) OR x.nextAssessmentDate < :today)',
+                ['statuses' => [SupplierStatus::Active->value, SupplierStatus::Evaluation->value], 'active' => SupplierStatus::Active->value, 'today' => $today],
+            ),
+        };
+
+        return $list->countWhere();
     }
 }

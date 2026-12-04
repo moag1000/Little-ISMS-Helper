@@ -22,7 +22,7 @@ use App\Service\Clone\TrainingCloner;
 use App\Service\FileUploadSecurityService;
 use App\Service\Prefill\RecordPrefill;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -66,19 +66,15 @@ class TrainingController extends AbstractController
         $tenant = $user?->getTenant();
         $view = $request->query->get('view', 'inherited');
 
+        $list = ListQuery::of($this->trainingRepository->createQueryBuilder('t')->orderBy('t.scheduledDate', \SortDirection::Descending));
         if ($tenant) {
-            $trainings = match ($view) {
-                'own' => $this->trainingRepository->findByTenant($tenant),
-                'subsidiaries' => $this->trainingRepository->findByTenantIncludingSubsidiaries($tenant),
-                default => $this->trainingRepository->findByTenantIncludingParent($tenant),
-            };
+            $list->tenants(ListQuery::viewTenants($tenant, $view === 'own' || $view === 'subsidiaries' ? $view : 'inherited'));
             $inheritanceInfo = [
                 'hasParent' => $tenant->getParent() !== null,
                 'hasSubsidiaries' => $tenant->getSubsidiaries()->count() > 0,
                 'currentView' => $view
             ];
         } else {
-            $trainings = $this->trainingRepository->findAll();
             $inheritanceInfo = ['hasParent' => false, 'hasSubsidiaries' => false, 'currentView' => 'own'];
         }
 
@@ -86,24 +82,25 @@ class TrainingController extends AbstractController
         $participantUser = $this->userRepository?->find($request->query->getInt('participant'));
         $participant = $participantUser !== null && $participantUser->getTenant() === $tenant ? (int) $participantUser->getId() : 0;
         if ($participant > 0) {
-            $trainings = array_values(array_filter($trainings, static fn (Training $t): bool => $t->getParticipantUsers()
-                ->exists(static fn ($k, $u): bool => $u->getId() === $participant)));
+            $list->where(
+                'EXISTS (SELECT 1 FROM ' . TrainingParticipation::class . ' tp WHERE tp.training = t AND tp.user = :participantId)',
+                ['participantId' => $participant],
+            );
         }
+        $list->leftJoin('t.trainerUser', 'tu')
+            ->leftJoin('t.trainerPerson', 'tpers')
+            ->search($request, ['t.title', 't.trainingType', 'tu.firstName', 'tu.lastName', 'tpers.fullName']);
 
         $upcoming = $this->trainingRepository->findUpcoming();
         $statistics = [
-            'total' => count($trainings),
+            'total' => $list->countWhere(),
             'upcoming' => count($upcoming),
-            'completed' => count(array_filter($trainings, fn(Training $training): bool => $training->getStatus() === TrainingStatus::Completed->value)),
-            'mandatory' => count(array_filter($trainings, fn(Training $training): bool => $training->isMandatory())),
+            'completed' => $list->countWhere('t.status = :completedStatus', ['completedStatus' => TrainingStatus::Completed->value]),
+            'mandatory' => $list->countWhere('t.mandatory = :isMandatory', ['isMandatory' => true]),
         ];
 
         return $this->render('training/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $trainings,
-                $request,
-                static fn(Training $t): array => [$t->getTitle(), $t->getEffectiveTrainer(), $t->getTrainingType()],
-            ),
+            'page' => $list->page($request),
             'upcoming' => $upcoming,
             'statistics' => $statistics,
             'inheritanceInfo' => $inheritanceInfo,
@@ -467,7 +464,7 @@ class TrainingController extends AbstractController
 
         // Tenant-scoped active users
         $candidates = $this->userRepository !== null
-            ? $this->userRepository->findBy(['tenant' => $tenant, 'isActive' => true], ['email' => 'ASC'])
+            ? $this->userRepository->findBy(['tenant' => $tenant, 'isActive' => true], ['email' => 'ASC']) // @bounded-load: audience picker offers the active users of one organisation (a selection list, not a record list)
             : [];
         $alreadyAssignedIds = [];
         if ($this->participationRepository !== null) {

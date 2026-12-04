@@ -6,6 +6,7 @@ namespace App\Service\Planning\Source\Adapter;
 
 use App\Entity\AuditFinding;
 use App\Entity\Tenant;
+use App\Enum\AuditFindingStatus;
 use App\Repository\AuditFindingRepository;
 use App\Service\Deadline\DeadlineProfile;
 use App\Service\Deadline\ExistenceProbe;
@@ -26,6 +27,8 @@ use DateTimeInterface;
  */
 final class AuditFindingAdapter implements SourceAdapter, ProbesExistence
 {
+    use FindsOpenByStatus;
+
     public function __construct(
         private readonly AuditFindingRepository $repository,
     ) {}
@@ -49,7 +52,8 @@ final class AuditFindingAdapter implements SourceAdapter, ProbesExistence
     /** @return iterable<AuditFinding> */
     public function findConvertible(Tenant $tenant): iterable
     {
-        return $this->repository->findBy(['tenant' => $tenant]);
+        // finished findings (resolved, verified, closed) are no duty and never converted
+        return $this->findNotInStatus($this->repository, $tenant, AuditFindingStatus::doneValues());
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface

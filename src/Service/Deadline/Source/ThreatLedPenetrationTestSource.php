@@ -50,19 +50,29 @@ final class ThreatLedPenetrationTestSource extends EntityDeadlineSource
     /** Running tests, or the newest closed one when none is running. */
     public function findOpen(Tenant $tenant): iterable
     {
-        $tests = $this->entityManager->getRepository(ThreatLedPenetrationTest::class)->findBy(['tenant' => $tenant]);
-        $running = array_values(array_filter($tests, static fn (ThreatLedPenetrationTest $t): bool => !in_array(
-            $t->getStatus(),
-            [ThreatLedPenetrationTest::STATUS_CLOSED, ThreatLedPenetrationTest::STATUS_CANCELLED],
-            true,
-        )));
+        $repository = $this->entityManager->getRepository(ThreatLedPenetrationTest::class);
+        $running = $repository->createQueryBuilder('t')
+            ->andWhere('t.tenant = :tenant')
+            ->andWhere('t.status NOT IN (:ended)')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('ended', [ThreatLedPenetrationTest::STATUS_CLOSED, ThreatLedPenetrationTest::STATUS_CANCELLED])
+            ->getQuery()
+            ->getResult();
         if ($running !== []) {
             return array_values(array_filter($running, fn (ThreatLedPenetrationTest $t): bool => $this->dueDateOf($t) !== null));
         }
-        $closed = array_filter($tests, static fn (ThreatLedPenetrationTest $t): bool => $t->getStatus() === ThreatLedPenetrationTest::STATUS_CLOSED);
-        usort($closed, fn (ThreatLedPenetrationTest $a, ThreatLedPenetrationTest $b): int => $this->endOf($b) <=> $this->endOf($a));
 
-        return array_slice($closed, 0, 1);
+        // none running: only the newest closed one counts (end = actual end, else planned end, else created)
+        return $repository->createQueryBuilder('t')
+            ->andWhere('t.tenant = :tenant')
+            ->andWhere('t.status = :closed')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('closed', ThreatLedPenetrationTest::STATUS_CLOSED)
+            ->orderBy('COALESCE(t.actualEndDate, t.plannedEndDate, t.createdAt)', \SortDirection::Descending)
+            ->addOrderBy('t.id', \SortDirection::Descending)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getResult();
     }
 
     public function dueDateOf(object $item): ?DateTimeInterface

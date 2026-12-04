@@ -46,6 +46,8 @@ class AnalyticsController extends AbstractController
 {
     /** Longest trend period in months (S31: the period sizes loops and queries). */
     public const int MAX_TREND_MONTHS = 36;
+    /** Risks listed per heat-map cell popup (counts are exact, lists are cut here). */
+    private const int MAX_HEAT_MAP_RISKS = 1000;
 
     public function __construct(
         private readonly AssetRepository $assetRepository,
@@ -149,23 +151,24 @@ class AnalyticsController extends AbstractController
         // Emits `band` (low/medium/high/critical) per cell so the frontend can
         // drive Aurora .isms-risk-cell[data-level] styling — replaces hand-rolled
         // hex colors. SSoT: App\Risk\RiskMatrixThresholds (ISO 27001 Cl. 6.1.2 b).
-        $risks = $this->riskRepository->findAll();
-
-        // Create 5x5 matrix (Probability x Impact)
+        // Counts per cell in SQL; the per-cell risk lists come from one bounded scalar query.
         $matrix = array_fill(1, 5, array_fill(1, 5, []));
-
-        foreach ($risks as $risk) {
-            $probability = $risk->getProbability();
-            $impact = $risk->getImpact();
-
-            if ($probability >= 1 && $probability <= 5 && $impact >= 1 && $impact <= 5) {
-                $matrix[$impact][$probability][] = [
-                    'id' => $risk->getId(),
-                    'title' => $risk->getTitle(),
-                    'level' => $risk->getInherentRiskLevel()
-                ];
-            }
+        $counts = [];
+        $inRange = fn () => $this->riskRepository->createQueryBuilder('r')
+            ->where('r.probability BETWEEN 1 AND 5')->andWhere('r.impact BETWEEN 1 AND 5');
+        foreach ($inRange()->select('r.probability AS p, r.impact AS i, COUNT(r.id) AS n')
+            ->groupBy('r.probability, r.impact')->getQuery()->getScalarResult() as $row) {
+            $counts[(int) $row['i']][(int) $row['p']] = (int) $row['n'];
         }
+        foreach ($inRange()->select('r.id AS id, r.title AS title, r.probability AS p, r.impact AS i')
+            ->orderBy('r.id')->setMaxResults(self::MAX_HEAT_MAP_RISKS)->getQuery()->getScalarResult() as $row) {
+            $matrix[(int) $row['i']][(int) $row['p']][] = [
+                'id' => (int) $row['id'],
+                'title' => $row['title'],
+                'level' => (int) $row['p'] * (int) $row['i'],
+            ];
+        }
+        $totalRisks = (int) $this->riskRepository->createQueryBuilder('r')->select('COUNT(r.id)')->getQuery()->getSingleScalarResult();
 
         // Calculate counts for each cell
         $heatMapData = [];
@@ -173,7 +176,7 @@ class AnalyticsController extends AbstractController
         for ($impact = 5; $impact >= 1; $impact--) {
             for ($probability = 1; $probability <= 5; $probability++) {
                 $cellRisks = $matrix[$impact][$probability];
-                $count = count($cellRisks);
+                $count = $counts[$impact][$probability] ?? 0;
                 $score = $probability * $impact;
                 $band = RiskMatrixThresholds::classify($score, $tenant);
 
@@ -190,27 +193,22 @@ class AnalyticsController extends AbstractController
 
         return new JsonResponse([
             'matrix' => $heatMapData,
-            'total_risks' => count($risks),
+            'total_risks' => $totalRisks,
         ]);
     }
     #[Route('/api/compliance-radar', name: 'app_analytics_compliance_radar_data', methods: ['GET'])]
     public function getComplianceRadarData(): JsonResponse
     {
-        $controls = $this->controlRepository->findAll();
-
-        // Group by Annex (A.5 - A.18)
+        // Scalar rows (controlId + status) of the organisation's controls, grouped by annex here.
         $annexGroups = [];
-        foreach ($controls as $control) {
-            $annex = $this->extractAnnex($control->getControlId());
-            if (!isset($annexGroups[$annex])) {
-                $annexGroups[$annex] = [
-                    'total' => 0,
-                    'implemented' => 0
-                ];
-            }
-
+        $rows = $this->controlRepository->createQueryBuilder('c')
+            ->select('c.controlId AS controlId, c.implementationStatus AS status')
+            ->getQuery()->getScalarResult();
+        foreach ($rows as $row) {
+            $annex = $this->extractAnnex((string) $row['controlId']);
+            $annexGroups[$annex] ??= ['total' => 0, 'implemented' => 0];
             $annexGroups[$annex]['total']++;
-            if ($control->getImplementationStatus() === 'implemented') {
+            if ($row['status'] === 'implemented') {
                 $annexGroups[$annex]['implemented']++;
             }
         }

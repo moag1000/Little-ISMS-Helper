@@ -13,7 +13,7 @@ use App\Entity\CrisisTeam;
 use App\Form\CrisisTeamType;
 use App\Repository\CrisisTeamRepository;
 use App\Service\ModuleConfigurationService;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -55,19 +55,15 @@ class CrisisTeamController extends AbstractController
 
         $user = $this->security->getUser();
         $tenant = $user instanceof UserInterface ? $user->getTenant() : null;
-        $crisisTeams = $tenant !== null
-            ? $this->crisisTeamRepository->findBy(['tenant' => $tenant])
-            : $this->crisisTeamRepository->findAll();
+        $list = ListQuery::of($this->crisisTeamRepository->createQueryBuilder('t')->orderBy('t.id', \SortDirection::Ascending))
+            ->tenants($tenant !== null ? [$tenant] : null)
+            ->search($request, ['t.teamName', 't.teamType']);
 
         return $this->render('crisis_team/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $crisisTeams,
-                $request,
-                static fn(CrisisTeam $t): array => [$t->getTeamName(), $t->getTeamType()],
-            ),
-            'active_count' => count(array_filter($crisisTeams, static fn(CrisisTeam $t): bool => $t->isActive())),
-            'operational_count' => count(array_filter($crisisTeams, static fn(CrisisTeam $t): bool => $t->getTeamType() === 'operational')),
-            'strategic_count' => count(array_filter($crisisTeams, static fn(CrisisTeam $t): bool => $t->getTeamType() === 'strategic')),
+            'page' => $list->page($request),
+            'active_count' => $list->countWhere('t.isActive = :on', ['on' => true]),
+            'operational_count' => $list->countWhere('t.teamType = :ty', ['ty' => 'operational']),
+            'strategic_count' => $list->countWhere('t.teamType = :ty', ['ty' => 'strategic']),
         ]);
     }
 
