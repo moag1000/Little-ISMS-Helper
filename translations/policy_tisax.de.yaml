@@ -93,7 +93,7 @@ policy:
                     Jeder Fachbereich und jeder Standort benennt eine fachliche Sicherheitsverantwortung. Diese Person ist erste Anlaufstelle für den ISB, fuehrt lokal die Risikobewertung durch und meldet Sicherheitsvorfaelle.
 
                     ### 3.7 Beschaeftigte
-                    Alle Beschaeftigten sind verpflichtet, die Sicherheitsanforderungen zu beachten, Schwachstellen und Vorfaelle unverzueglich zu melden und an Awareness-Massnahmen teilzunehmen.
+                    Alle Beschaeftigten sind verpflichtet, die Sicherheitsanforderungen zu beachten, Schwachstellen und Vorfaelle sofort zu melden und an Awareness-Massnahmen teilzunehmen.
 
                     ## 4. Funktionstrennung
                     Sicherheitskritische Taetigkeiten werden so verteilt, dass keine Person eine vollstaendige Transaktion allein ausfuehren und nachtraeglich verschleiern kann. Insbesondere sind administrative IT-Aufgaben, Anwendungsfreigaben sowie Zugriffsvergabe und Pruefung der Zugriffsvergabe getrennt zu organisieren. Wo eine Trennung nicht moeglich ist, sind kompensierende Kontrollen (z. B. Vier-Augen-Prinzip, vollstaendige Protokollierung) etabliert.

@@ -328,6 +328,26 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   („Zugriffsrichtlinie“ statt `policy-…-run4.md`; bestehende Entwürfe beim nächsten Erzeugen), die Kurzbeschreibung
   ist Klartext, und die Quittierseite zeigt den Richtlinientext selbst. Alle Statuswechsel im Aktionen-Menü haben
   deutsche und englische Bezeichnungen.
+  Die Zugriffsrichtlinie ist ein Text für alle Normen: Die Normbezüge stehen als Tabelle „Normbezüge“ am Anfang
+  (Norm, Anforderung, Abschnitt der Richtlinie; nur die gewählten Normen), was eine weitere Norm verlangt, steht im
+  betroffenen Satz, und die angehängten Abschnitte „Ergänzung …“ samt Norm-Anker-Zeile entfallen für dieses Thema
+  (`config/policy_norm_map.yaml`). Die übrigen Richtlinien folgen. Betreiber: Zugriffsrichtlinie neu erzeugen.
+  Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
+  „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
+  „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
+  („unverzüglich“ = ohne schuldhaftes Zögern, „angemessen“) behalten ihre rechtliche Bedeutung; der Wert ist nur eine
+  interne Obergrenze für den Regelfall und gilt nicht als Erfüllung der Rechtspflicht. Beschäftigte und Dienstleister
+  melden Sicherheitsereignisse „sofort“. Die Werte stellt
+  die Organisation im Sicherheitsprofil ein (`config/policy_parameters/terms.yaml`); eine Änderung kommt als
+  Überarbeitungsvorschlag zur Leitlinie. Das Profil speichert nicht, wenn „sofort“ länger wäre als „unverzüglich“ oder
+  „unverzüglich“ länger als „zeitnah“. Andere Richtlinien nennen nur die Wörter, im Anhang „Festgelegte Werte“ mit
+  Verweis auf die Leitlinie. Gesetzliche Fristen bleiben feste Zahlen und gelten als Obergrenze.
+  DORA-Mindestwert für den MFA-Geltungsbereich ist jetzt „privilegierte Konten und Zugänge von außen“ nach dem gelesenen
+  Text (DORA Art. 9 Abs. 4 Buchst. d, Delegierte Verordnung (EU) 2024/1774 Art. 21 Buchst. f); „alle Benutzerkonten“ mit
+  der Quelle „DORA Art. 9(3)“ war falsch belegt (Abs. 3 regelt Datenschutzziele, nicht die Authentisierung). Die
+  Zugriffsrichtlinie verlangt zusätzlich den zweiten Faktor für kritische und öffentlich erreichbare Systeme. Die
+  Branchenvorlagen Finanzsektor und KRITIS empfehlen weiter „alle Benutzerkonten“, jetzt als Empfehlung statt Pflicht.
+  Betreiber: Leitlinie neu erzeugen.
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

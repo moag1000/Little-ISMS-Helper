@@ -517,7 +517,7 @@ policy:
                     - **Keine Mitnahme oder Abgabe von USB-Sticks** an Geschaeftspartner ohne ISB-Freigabe;
                     - **Geschenke (USB-Geraete, Powerbanks)** nicht annehmen oder einstecken;
                     - **WLAN-Hotspot-Erstellung** ueber dienstliches Gerat nur mit VPN-Tunnel;
-                    - **Verlust / Diebstahl** unverzueglich an SOC und Reisestelle melden (24h-Hotline);
+                    - **Verlust / Diebstahl** sofort an SOC und Reisestelle melden (24h-Hotline);
                     - **Verdacht auf behoerdliche Pruefung / Geraete-Konfiszierung:** Geraet als kompromittiert betrachten, sofort Sperrung der Konten, Forensik bei Rueckkehr.
 
                     ## 8. Rueckkehr-Prozedur
@@ -1986,7 +1986,7 @@ policy:
                     Bei Reisen ins Ausland gelten zusätzlich: Risikobewertung des Ziellandes (z. B. Krypto-Restriktionen), Pruefung Drittlandtransfer (Schrems II), reduzierte Datenmitnahme (Reise-Notebook), VPN-Zwang für alle Verbindungen, ggf. Verzicht auf hochsensible Daten.
 
                     ## 8. Vorfallsmeldung
-                    Sicherheitsvorfaelle (Verlust, Diebstahl, Schadcode-Verdacht, unautorisierter Zugriff Dritter) sind unverzueglich, spaetestens binnen 1 Stunde, zu melden (Cross-Ref DER.2.1). Bei Verdacht auf Datenschutzverletzung Eskalation an DSB binnen 1 Stunde.
+                    Sicherheitsvorfaelle (Verlust, Diebstahl, Schadcode-Verdacht, unautorisierter Zugriff Dritter) sind sofort zu melden (Cross-Ref DER.2.1). Bei Verdacht auf Datenschutzverletzung Eskalation an DSB binnen 1 Stunde.
 
                     ## 9. Mess-Kriterien
                     - Anteil Telearbeitender mit aktueller Schulung (Ziel: ≥ 95 %)

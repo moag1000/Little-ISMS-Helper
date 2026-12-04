@@ -393,7 +393,7 @@ policy:
                     Anforderungen Heimarbeitsplatz: separater abschliessbarer Arbeitsbereich oder mindestens physische Trennung von Familienmitgliedern; Schutz vor Sichtkontakt durch Dritte; sichere Aufbewahrung dienstlicher Unterlagen (abschliessbarer Schrank); Strom-/Internet-Verfuegbarkeit; Aufzeichnung von Schluesselpersonen-Bereitschaft im DR-Plan. Mitarbeitende bestaetigen jaehrlich die Anforderungen per Self-Attestation.
 
                     ## 10. Verlust, Diebstahl, Schaden
-                    Verlust oder Diebstahl ist unverzueglich (innerhalb 1 Stunde) an IT-Service-Desk und ISB zu melden. Sofortmassnahmen: Konten-Sperrung, Geraete-Sperrung, Remote-Wipe, Pruefung Datenschutz-Vorfall (DSGVO Art. 33/34) durch DSB {{ roles.dpo.fullName }}. Verlust streng vertraulicher Daten ist meldepflichtig.
+                    Verlust oder Diebstahl ist sofort an IT-Service-Desk und ISB zu melden. Sofortmassnahmen: Konten-Sperrung, Geraete-Sperrung, Remote-Wipe, Pruefung Datenschutz-Vorfall (DSGVO Art. 33/34) durch DSB {{ roles.dpo.fullName }}. Verlust streng vertraulicher Daten ist meldepflichtig.
 
                     ## 11. Verantwortlichkeiten (RACI)
                     | Aktivitaet | R | A | C | I |

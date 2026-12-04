@@ -93,7 +93,7 @@ policy:
                     Each functional unit and each site appoints a functional security responsibility. This person is the first point of contact for the ISO, performs local risk assessment and reports security incidents.
 
                     ### 3.7 Employees
-                    All employees are obliged to observe the security requirements, to report vulnerabilities and incidents without delay and to take part in awareness measures.
+                    All employees are obliged to observe the security requirements, to report vulnerabilities and incidents immediately and to take part in awareness measures.
 
                     ## 4. Segregation of Duties
                     Security-critical activities are distributed in such a way that no single person can carry out a complete transaction alone and conceal it afterwards. In particular, administrative IT tasks, application approvals as well as the granting and review of access rights are organisationally separated. Where separation is not feasible, compensating controls (e.g. four-eyes principle, complete logging) are established.

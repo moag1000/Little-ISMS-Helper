@@ -22,7 +22,7 @@ final class FrameworkCoverageEvaluatorTest extends TestCase
     #[Test]
     public function dora_with_weak_values_reports_gaps(): void
     {
-        $resolved = ['mfa_scope' => 'privileged_external', 'approval_model' => 'single_ciso'];
+        $resolved = ['mfa_scope' => 'privileged_only', 'approval_model' => 'single_ciso'];
 
         $coverage = $this->evaluator()->evaluate(['dora'], $resolved);
 

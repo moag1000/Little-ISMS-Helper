@@ -14,10 +14,9 @@ admin.deadline_type.origin	1
 admin.location_map.peer	1
 admin.location_map.precision	1
 admin.queue.job_status	1
-admin.queue.status	1
 alva.mood	1
 annex.authority	1
-annex.value_label	1
+annex.value_label	2
 answer_library.category	2
 approval.error.four_eyes	1
 art30.col	1
@@ -180,7 +179,7 @@ journey.phase	1
 journey.status	1
 kpi_threshold.key	1
 level	1
-lifecycle	6
+lifecycle	7
 lifecycle.tenant_lifecycle	1
 lifecycle.transition	1
 location.geo.source	1
@@ -252,13 +251,14 @@ planning.team.type	1
 planning.visibility	3
 policy_wizard.auditor_score.reason	1
 policy_wizard.diff	1
+policy_wizard.document.norm_table.standard	1
 policy_wizard.konzern_rollup.trend.direction	1
 policy_wizard.mode	5
 policy_wizard.preset	1
 policy_wizard.preset.conflict.field	1
 policy_wizard.result.workflow.status	1
 policy_wizard.review.roles.role	1
-policy_wizard.standard_badge	2
+policy_wizard.standard_badge	3
 policy_wizard.status	3
 policy_wizard.step	6
 policy_wizard.step.bestandsaufnahme.action	1
@@ -286,7 +286,7 @@ privacy.likelihood	1
 privacy.risk_level	2
 privacy.sdm.goal	2
 privacy.sdm.risk_level	2
-processing_activity.legal_basis	3
+processing_activity.legal_basis	4
 processing_activity.risk_level	2
 processing_activity.status	2
 proposal.risk_criteria	1
@@ -296,7 +296,7 @@ prototype_protection.result	4
 prototype_protection.section	2
 prototype_protection.status	3
 reauth.action.confirm_sso	1
-recurring_duty.duty	4
+recurring_duty.duty	6
 recurring_duty.role	1
 register	1
 register.frequency	2

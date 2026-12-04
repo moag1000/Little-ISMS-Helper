@@ -46,7 +46,7 @@ policy:
                     Vor Loeschung werden gesetzliche und vertragliche Aufbewahrungsfristen geprueft (z. B. AO §147, HGB §257; DSGVO Art. 17 Abs. 3 Ausnahmen).
 
                     ## 10. Notfall-Vernichtung
-                    Bei Verlust oder Diebstahl wird der Vorfall unverzueglich an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1); falls relevant erfolgt zusätzlich Meldung an die Aufsichtsbehoerde (Cross-Ref CON.2 Datenschutz, Art. 33 DSGVO).
+                    Bei Verlust oder Diebstahl wird der Vorfall sofort an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1); falls relevant erfolgt zusätzlich Meldung an die Aufsichtsbehoerde (Cross-Ref CON.2 Datenschutz, Art. 33 DSGVO).
 
                     ---
                     *Cross-Ref ISO/IEC 27002:2022 § 7.10, 7.14, 8.10. Genehmigt: {{ approval.chain }}.*
@@ -124,7 +124,7 @@ policy:
                     Bei Grenzkontrollen in Hochrisikolaendern werden Travel-Geraete bevorzugt; Geraete duerfen ggf. abgegeben werden, wenn dies rechtlich gefordert wird. Nach Rueckreise erfolgt Forensik-Pruefung des Geraets, bevor es ins Unternehmensnetz zurueckgefuehrt wird.
 
                     ## 8. Verhalten bei Verlust / Diebstahl
-                    Verlust oder Diebstahl wird unverzueglich an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1). Remote-Wipe wird ausgeloest; Pruefung auf Datenschutz-Meldepflicht (Art. 33 DSGVO).
+                    Verlust oder Diebstahl wird sofort an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1). Remote-Wipe wird ausgeloest; Pruefung auf Datenschutz-Meldepflicht (Art. 33 DSGVO).
 
                     ## 9. Sichtschutz und Lauschangriffe (CON.7.A6)
                     Privacy-Filter sind verpflichtend bei Reise. Vertrauliche Telefonate sind in oeffentlichen Bereichen zu vermeiden; Notebook-Kamera und Mikrofon sind ausserhalb von Konferenzen zu deaktivieren.

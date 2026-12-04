@@ -41,7 +41,7 @@ policy:
                     2. **Klassifizierungs-Konformitaet:** Die Nutzung erfolgt im Einklang mit der Klassifizierungs- und Handhabungs-Richtlinie ({{ risk.classification_levels }} Stufen).
                     3. **Need-to-know und Least-Privilege:** Zugriff erfolgt nur im erforderlichen Umfang gemaess Zugriffskontroll-Richtlinie (A.5.15).
                     4. **Sorgfaltspflicht:** Beschaeftigte schuetzen die Vertraulichkeit, Integritaet und Verfuegbarkeit der ueberlassenen Assets aktiv.
-                    5. **Meldepflicht:** Sicherheitsereignisse werden unverzueglich gemaess A.6.8 ueber den dokumentierten Meldekanal gemeldet.
+                    5. **Meldepflicht:** Sicherheitsereignisse werden sofort gemaess A.6.8 ueber den dokumentierten Meldekanal gemeldet.
 
                     ## 5. Erlaubte Nutzung
                     - Verarbeitung dienstlicher Informationen ausschliesslich auf von der Organisation ausdruecklich freigegebenen Geraeten und Diensten.
@@ -230,7 +230,7 @@ policy:
                     MFA ist verpflichtend für alle Zugriffe gemaess Zugriffskontroll-Richtlinie. Zulaessige Verfahren in absteigender Praeferenz: FIDO2/WebAuthn (Hardware-Schluessel), Push-MFA mit Number-Matching, TOTP (zeitbasiert). Untersagt sind: SMS-OTP (SIM-Swap-Risiko), reines Push-MFA ohne Number-Matching (MFA-Fatigue-Risiko), E-Mail-OTP für privilegierte Kontexte.
 
                     ## 7. Hardware-Token und FIDO2-Schluessel
-                    Hardware-Token werden zentral durch das IAM-Team beschafft, registriert und ausgegeben. Verlust ist unverzueglich an den Service-Desk zu melden. Pflicht-Inventarisierung gemaess A.5.9; Ausgabe wird im JML-Prozess dokumentiert.
+                    Hardware-Token werden zentral durch das IAM-Team beschafft, registriert und ausgegeben. Verlust ist sofort an den Service-Desk zu melden. Pflicht-Inventarisierung gemaess A.5.9; Ausgabe wird im JML-Prozess dokumentiert.
 
                     ## 8. Service-Accounts und API-Keys
                     Service-Accounts und API-Keys werden in einem Secrets-Management-System (HashiCorp Vault oder Aequivalent) verwaltet:
@@ -244,7 +244,7 @@ policy:
                     Initiale Geheimnisse werden im Vier-Augen-Prinzip generiert und ueber einen Out-of-Band-Kanal (verschluesselte Dokumentenuebergabe, Postversand mit Empfangsbestaetigung) ausgegeben. Erst-Anmeldung erzwingt Aenderung. Initial-Geheimnisse haben eine Lebensdauer von maximal 24 Stunden.
 
                     ## 10. Verlust und Kompromittierung
-                    Verlust oder Verdacht auf Kompromittierung sind unverzueglich an den Service-Desk zu melden (A.6.8). Massnahmen: sofortige Sperrung aller Authentisierungsfaktoren, Forensik-Pruefung gemaess Sicherheitsvorfalls-Richtlinie, Bereitstellung neuer Faktoren ueber den Standardprozess. Bei Verdacht auf Kompromittierung von Daten ab Art. 9 DSGVO: Pruefung der Meldepflicht gemaess Art. 33 DSGVO durch DSB {{ roles.dpo.fullName }}.
+                    Verlust oder Verdacht auf Kompromittierung sind sofort an den Service-Desk zu melden (A.6.8). Massnahmen: sofortige Sperrung aller Authentisierungsfaktoren, Forensik-Pruefung gemaess Sicherheitsvorfalls-Richtlinie, Bereitstellung neuer Faktoren ueber den Standardprozess. Bei Verdacht auf Kompromittierung von Daten ab Art. 9 DSGVO: Pruefung der Meldepflicht gemaess Art. 33 DSGVO durch DSB {{ roles.dpo.fullName }}.
 
                     ## 11. Speicherung und Weitergabe
                     Authentisierungsinformationen duerfen nicht im Klartext gespeichert werden. Passwoerter werden ausschliesslich als gesalzener bcrypt/Argon2id-Hash persistiert. Die Weitergabe an Dritte ist ausnahmslos untersagt — auch nicht im Vertretungsfall (Stellvertretungen werden ueber RBAC abgebildet).

@@ -12,6 +12,7 @@ policy_wizard:
         sector_applied: 'Branchen-Baseline angewendet.'
         sector_unknown: 'Unbekannte Branche.'
         saved: 'Parameter gespeichert.'
+        term_order: 'Nicht gespeichert: „sofort“ darf nicht länger sein als „unverzüglich“ und „unverzüglich“ nicht länger als „zeitnah“ (ein Arbeitstag = 8 Stunden).'
     generator:
         unfilled_variable: '[zu ergänzen: %name%]'
     title: Policy-Wizard
@@ -1416,6 +1417,21 @@ policy_wizard:
 
     document:
         norm_anchor: 'Norm-Anker'
+        norm_table:
+            heading: 'Normbezüge'
+            norm: 'Norm'
+            reference: 'Anforderung'
+            sections: 'Abschnitt'
+            standard:
+                iso27001: 'ISO/IEC 27001:2022'
+                nis2: 'NIS-2 (Richtlinie (EU) 2022/2555)'
+                dora: 'DORA (Verordnung (EU) 2022/2554)'
+                bsi: 'BSI IT-Grundschutz'
+                gspp: 'BSI Grundschutz++'
+                c5: 'BSI C5:2020'
+                iso27701: 'ISO/IEC 27701'
+                soc2: 'SOC 2 (Trust Services Criteria)'
+                tisax: 'TISAX (VDA ISA)'
         extension_heading: 'Ergänzung %standard%'
         dora_validity: 'DORA gilt seit 17.01.2025'
         climate_amendment: 'ISO/IEC 27001:2022/Amd 1:2024 (Klimawandel) berücksichtigt'
@@ -2032,6 +2048,7 @@ annex:
         bool_true: 'ja'
         bool_false: 'nein'
         months: '{1} 1 Monat|]1,Inf[ %count% Monate'
+        terms: '%words%: Bedeutung und Frist wie in der Leitlinie festgelegt'
     origin:
         profile: 'Sicherheitsprofil'
         profile_default: 'Standardwert, änderbar im Sicherheitsprofil'
@@ -2039,8 +2056,10 @@ annex:
         duty_default: 'Standardwert, änderbar im Pflichtenkalender'
         review: 'Richtlinien-Assistent, Schritt Lebenszyklus'
         review_default: 'Standardwert, änderbar im Richtlinien-Assistenten'
+        terms: 'Informationssicherheits-Leitlinie, Abschnitt Begriffe und Definitionen'
     row:
         review_interval: 'Prüfintervall dieser Richtlinie'
+        terms: 'Begriffe'
     value_label:
         mfa_scope:
             none: 'nicht vorgeschrieben'

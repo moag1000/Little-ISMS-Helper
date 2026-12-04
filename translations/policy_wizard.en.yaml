@@ -12,6 +12,7 @@ policy_wizard:
         sector_applied: 'Sector baseline applied.'
         sector_unknown: 'Unknown sector.'
         saved: 'Parameters saved.'
+        term_order: 'Not saved: “immediately” may not be longer than “without undue delay”, and “without undue delay” not longer than “in a timely manner” (one working day = 8 hours).'
     generator:
         unfilled_variable: '[to be completed: %name%]'
     title: Policy Wizard
@@ -1413,6 +1414,21 @@ policy_wizard:
 
     document:
         norm_anchor: 'Normative anchors'
+        norm_table:
+            heading: 'Norm references'
+            norm: 'Norm'
+            reference: 'Requirement'
+            sections: 'Section'
+            standard:
+                iso27001: 'ISO/IEC 27001:2022'
+                nis2: 'NIS2 (Directive (EU) 2022/2555)'
+                dora: 'DORA (Regulation (EU) 2022/2554)'
+                bsi: 'BSI IT-Grundschutz'
+                gspp: 'BSI Grundschutz++'
+                c5: 'BSI C5:2020'
+                iso27701: 'ISO/IEC 27701'
+                soc2: 'SOC 2 (Trust Services Criteria)'
+                tisax: 'TISAX (VDA ISA)'
         extension_heading: '%standard% supplement'
         dora_validity: 'DORA applies since 17 January 2025'
         climate_amendment: 'ISO/IEC 27001:2022/Amd 1:2024 (climate change) considered'
@@ -2029,6 +2045,7 @@ annex:
         bool_true: 'yes'
         bool_false: 'no'
         months: '{1} 1 month|]1,Inf[ %count% months'
+        terms: '%words%: meaning and period as defined in the information security policy'
     origin:
         profile: 'Security profile'
         profile_default: 'Default, can be changed in the security profile'
@@ -2036,8 +2053,10 @@ annex:
         duty_default: 'Default, can be changed in the duty calendar'
         review: 'Policy wizard, lifecycle step'
         review_default: 'Default, can be changed in the policy wizard'
+        terms: 'Information security policy, section Terms and Definitions'
     row:
         review_interval: 'Review interval of this policy'
+        terms: 'Terms'
     value_label:
         mfa_scope:
             none: 'not required'
