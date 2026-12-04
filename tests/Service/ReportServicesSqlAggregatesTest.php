@@ -122,11 +122,12 @@ final class ReportServicesSqlAggregatesTest extends KernelTestCase
     {
         $this->risk(RiskStatus::Assessed, 5, 5);
         $controls = static::getContainer()->get(ControlRepository::class);
-        $expected = [
+        // Counted in the same organisation context as the report (the tenant filter hides tenant-less rows).
+        $expected = $this->inTenant(static fn (): array => [
             'total' => count($controls->findAll()),
             'implemented' => count($controls->findBy(['implementationStatus' => 'implemented'])),
             'in_progress' => count($controls->findBy(['implementationStatus' => 'in_progress'])),
-        ];
+        ]);
 
         $summary = $this->inTenant(fn () => static::getContainer()->get(ManagementReportService::class)->getExecutiveSummary());
 
@@ -257,7 +258,8 @@ final class ReportServicesSqlAggregatesTest extends KernelTestCase
 
         self::assertArrayHasKey('matrix', $matrix);
         self::assertArrayHasKey('controls', $matrix);
-        self::assertSame(count(static::getContainer()->get(ControlRepository::class)->findAll()), $matrix['total_controls']);
+        $visible = $this->inTenant(static fn (): int => count(static::getContainer()->get(ControlRepository::class)->findAll()));
+        self::assertSame($visible, $matrix['total_controls']);
         self::assertLessThanOrEqual(50, count($matrix['controls']));
     }
 }

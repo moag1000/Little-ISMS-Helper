@@ -29,6 +29,7 @@ use App\Service\PdfExportService;
 use App\Service\TenantContext;
 use App\Enum\SlaDeadlineType;
 use App\Service\Incident\ReportingPlanner;
+use App\Util\LikePattern;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
@@ -159,7 +160,7 @@ class DoraComplianceController extends AbstractController
             foreach ($fields as $field) {
                 $or->add('LOWER(' . $field . ') LIKE :kw' . $i);
             }
-            $qb->setParameter('kw' . $i, '%' . $keyword . '%');
+            $qb->setParameter('kw' . $i, LikePattern::contains($keyword));
         }
 
         return $qb->andWhere($or);

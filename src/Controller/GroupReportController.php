@@ -144,10 +144,10 @@ final class GroupReportController extends AbstractController
 
         $tree = $this->tenantContext->getAccessibleTenants();
         // Top 10 by residual (else inherent) score, ties newest first; counts per organisation in SQL.
-        $residual = 'COALESCE(r.residualProbability, 0) * COALESCE(r.residualImpact, 0)';
+        $residual = '(COALESCE(r.residualProbability, 0) * COALESCE(r.residualImpact, 0))';
         [$top, $perTenant] = $this->holdingScope->read(fn (): array => [
             $this->riskRepository->createQueryBuilder('r')
-                ->addSelect("(CASE WHEN $residual > 0 THEN $residual ELSE COALESCE(r.probability, 0) * COALESCE(r.impact, 0) END) AS HIDDEN score")
+                ->addSelect("(CASE WHEN $residual > 0 THEN $residual ELSE (COALESCE(r.probability, 0) * COALESCE(r.impact, 0)) END) AS HIDDEN score")
                 ->where('r.tenant IN (:tree)')->setParameter('tree', $tree)
                 ->orderBy('score', \SortDirection::Descending)->addOrderBy('r.id', \SortDirection::Descending)
                 ->setMaxResults(10)->getQuery()->getResult(),
