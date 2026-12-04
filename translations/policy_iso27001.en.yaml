@@ -88,6 +88,26 @@ policy:
                     - **Risk** – the effect of uncertainty on objectives.
                     - **Control** – a measure that modifies risk (for example Annex A controls).
 
+                    ### Binding language
+                    - **must**, **shall** and statements in the indicative ("is logged"): binding; deviations only under section 8.
+                    - **should**: binding as the rule. A deviation is allowed when it is justified, approved under section 8 and recorded in the exception register.
+                    - **may**, **can**: allowed, not required.
+                    - **appropriate**: in line with the result of the risk assessment and the state of the art; the justification is recorded with the risk or in the statement of applicability.
+
+                    ### Time terms
+                    These definitions apply to every policy of the ISMS; the policies do not repeat them. A policy may set a shorter period for its area and then states the reason, never a longer one. Legal deadlines remain unaffected: they are upper limits, and the internal definition applies in addition.
+
+                    | Term | Meaning |
+                    |---|---|
+                    | immediately | without postponement, at the latest {{ isms.term.immediately }} h after becoming aware |
+                    | without undue delay (also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable hesitation, at the latest {{ isms.term.without_delay }} h after becoming aware |
+                    | in a timely manner (also: timely) | at the latest {{ isms.term.timely }} working days after becoming aware |
+                    | in good time | at least {{ isms.term.in_good_time }} working days before the date or change |
+                    | regularly (also: periodically, periodic, regular, recurring) | at fixed intervals of at most {{ isms.term.regularly }} months, unless a policy or the duty calendar sets a shorter cycle |
+                    | continuously (also: continuous, ongoing, continual) | without interruption, automated where possible |
+                    | on time | within the period set by a policy, the duty calendar or the law |
+                    | event-driven (also: ad hoc) | in addition to the cycle, as soon as an occasion arises: significant change, security incident, audit finding or new legal requirement |
+
                     ## 12. Breaches
                     Breaches of this policy may result in disciplinary action under the Human Resources Security Policy (A.6.4), civil consequences or criminal prosecution. Third parties face contractual consequences under A.5.20.
 
@@ -242,47 +262,48 @@ policy:
                     # Access Control Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy defines who may access the information, systems and premises of {{ tenant.legal_name }}, and under which conditions. It implements ISO/IEC 27001:2022 Annex A 5.15 to 5.18 and 8.2 to 8.5.
+                    This policy defines who may access the information, systems and premises of {{ tenant.legal_name }}, and under which conditions.
 
                     ## 2. Scope
-                    The policy applies to all information systems, applications, databases, networks, cloud services and premises of {{ tenant.legal_name }}, and to all staff and third parties who access them.
+                    The policy applies to all information systems, applications, databases, networks, cloud services and premises of {{ tenant.legal_name }}, and to all staff and third parties who access them.{{#dora}} Critical systems in this policy are the systems that support critical or important functions; the asset inventory records which they are. The stricter rules of sections 6 to 9 apply to them in addition.{{/dora}}
 
                     ## 3. Principles
                     - **Least privilege:** each person receives only the rights their task requires.
-                    - **Need to know (A.8.3):** access to information exists only where the task requires it.
-                    - **Segregation of duties (A.5.3):** conflicting tasks, such as requesting and approving, lie with different people.
-                    - **Denied by default:** access exists only where it has been granted explicitly.
+                    - **Need to know:** access to information exists only where the task requires it.
+                    - **Segregation of duties:** conflicting tasks, such as requesting and approving, lie with different people.
+                    - **Denied by default:** access exists only where it has been granted explicitly.{{#tisax}} Systems and applications enforce this technically.{{/tisax}}
 
-                    ## 4. Granting access (A.5.18)
-                    Access rights are granted through roles defined by the business units. Individual rights outside a role are the justified exception.
+                    ## 4. Granting access
+                    Access rights are granted through roles defined by the business units. Individual rights outside a role are the justified exception.{{#bsi}} Roles and their rights are documented in an authorisation concept that is updated whenever the roles change.{{/bsi}}
 
-                    1. The responsible manager requests the access.
+                    1. The responsible manager requests the access{{#tisax}} in writing, and the owner of the system approves it{{/tisax}}.
                     2. Privileged access, for example to administer systems, databases or cloud services, also needs the approval of the CISO.
-                    3. Where the access concerns personal data, the data protection officer is involved.
+                    3. Where the access concerns personal data, the data protection officer is involved.{{#iso27701}} The lawful basis of the processing is recorded for every such access right.{{/iso27701}}
                     4. Access is granted only after approval. Every grant and every revocation is logged.
 
-                    ## 5. Joiners, movers, leavers (A.5.16)
+                    ## 5. Joiners, movers, leavers
                     HR and IT are jointly responsible for the process.
 
                     - **Joiners:** the rights of the role are ready on the first working day. Sign-in is set up according to the authentication information policy.
                     - **Movers:** the rights of the previous role are revoked and those of the new role granted. Rights do not accumulate.
                     - **Leavers:** all access is disabled on the last working day at the latest, and immediately when the employer ends the employment. Disabled accounts are deleted as soon as no retention obligation prevents it.
 
-                    ## 6. Privileged access (A.8.2)
+                    ## 6. Privileged access
                     - Administration uses separate accounts, apart from the everyday account.
                     - Privileged rights should apply only for the duration of the task and be granted and logged centrally.
                     - Critical changes, such as granting administrator rights, follow the four-eyes principle.
+                    {{#dora}}- On critical systems there are no standing privileged rights: they are granted for a limited time and under the four-eyes principle. Administration there is done from specially hardened workstations, and every session is recorded.{{/dora}}
 
-                    ## 7. Access reviews (A.5.18)
-                    Managers check every {{ access.review_months }} months whether the access rights of their staff are still needed. Privileged access is reviewed every {{ access.privileged_review_months }} months. Rights no longer needed are revoked without delay, and the results go to the CISO. Both reviews are in the duty calendar with due date and owner.
+                    ## 7. Access reviews
+                    Managers check every {{ access.review_months }} months whether the access rights of their staff are still needed. Privileged access is reviewed every {{ access.privileged_review_months }} months.{{#dora}} Rights on critical systems are reviewed at least every 6 months and also after every security incident that affects access rights.{{/dora}} Rights no longer needed are revoked without undue delay, and the results go to the CISO. The reviews are in the duty calendar with due date and owner.
 
-                    ## 8. Sign-in (A.5.17, A.8.5)
-                    Sign-in follows the authentication information policy. Second factor at sign-in: {{ policy.access.mfa_value }}.
+                    ## 8. Sign-in
+                    Sign-in follows the authentication information policy. Second factor at sign-in: {{ policy.access.mfa_value }}.{{#dora}} Strong authentication with a second factor is mandatory for critical systems, for publicly accessible systems, for remote access and for privileged actions.{{/dora}}{{#c5}} Privileged access to the administration of cloud services uses phishing-resistant methods such as FIDO2.{{/c5}}
 
                     ## 9. Remote access and third parties
-                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and teleworking policy. Third parties such as suppliers, auditors or consultants receive access only under a contract according to A.5.20, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.
+                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and teleworking policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
 
-                    ## 10. Source code (A.8.4)
+                    ## 10. Source code
                     Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the secure development policy).
 
                     ## 11. Logging

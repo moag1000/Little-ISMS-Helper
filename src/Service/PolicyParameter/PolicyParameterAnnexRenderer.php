@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\PolicyParameter;
 
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
+use App\Service\PolicyWizard\Terms\PolicyTerms;
 use App\Entity\Tenant;
 use App\Repository\OrganizationSecurityProfileRepository;
 use App\Repository\RecurringDutyRepository;
@@ -33,6 +35,7 @@ final readonly class PolicyParameterAnnexRenderer
         private PolicyParameterCatalog $catalog,
         private ?RecurringDutyRepository $recurringDuties = null,
         private FrameworkConstraintChecker $constraints = new FrameworkConstraintChecker(),
+        private ?PolicyTerms $terms = null,
     ) {
     }
 
@@ -106,6 +109,17 @@ final readonly class PolicyParameterAnnexRenderer
             ];
         }
 
+        // Open words ("unverzüglich") mean what the Leitlinie defines; named here, the number stands there only once.
+        $words = $this->termWords(WovenPolicyText::resolveBlocks($templateBody, $frameworks));
+        if ($words !== []) {
+            $rows[] = [
+                $t('annex.row.terms'),
+                $t('annex.value.terms', ['%words%' => implode(', ', $words)]),
+                $t('annex.origin.terms'),
+                $dash,
+            ];
+        }
+
         if ($rows === []) {
             return '';
         }
@@ -119,6 +133,27 @@ final readonly class PolicyParameterAnnexRenderer
         }
 
         return rtrim($md);
+    }
+
+    /**
+     * The term words the text uses, in catalogue order. None for the Leitlinie itself: it states the values.
+     *
+     * @return list<string>
+     */
+    private function termWords(string $templateBody): array
+    {
+        if ($this->terms === null || str_contains($templateBody, 'isms.term.')) {
+            return [];
+        }
+        $locale = substr($this->translator->getLocale(), 0, 2);
+        $found = [];
+        foreach ($this->terms->words($locale) as $entry) {
+            if (preg_match(PolicyTerms::pattern($entry['word'], $locale), $templateBody) === 1) {
+                $found[$locale === 'de' ? '„' . $entry['word'] . '“' : '“' . $entry['word'] . '”'] = true;
+            }
+        }
+
+        return array_keys($found);
     }
 
     /**

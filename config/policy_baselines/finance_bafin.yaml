@@ -6,6 +6,6 @@ regulator: bafin
 flags: { has_works_council: true, employee_band: "250+" }
 parameter_presets:
   approval_model:        { value: dual_signoff, authority: regulatory, source: "DORA Art. 5" }
-  mfa_scope:             { value: all, authority: regulatory, source: "DORA Art. 9(3)" }
+  mfa_scope:             { value: all, authority: recommended, source: "Branchenpraxis; Pflicht nach DORA RTS (EU) 2024/1774 Art. 21(f): privilegiert, Fernzugriff, kritische Systeme" }
   log_retention_days:    { value: 730, authority: benchmark, source: "Marktpraxis Finanz; keine pauschale Norm" }
   classification_scheme: { value: 4tier, authority: recommended, source: "Aufsichtspraxis" }

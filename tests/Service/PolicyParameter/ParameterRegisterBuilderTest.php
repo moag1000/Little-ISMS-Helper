@@ -45,7 +45,7 @@ final class ParameterRegisterBuilderTest extends TestCase
         $row = $this->rowsByKey($this->builder()->build(['dora'], ['mfa_scope' => 'all']))['mfa_scope'];
 
         self::assertSame('regulatory', $row->authority);
-        self::assertSame('DORA Art. 9(3)', $row->source);
+        self::assertSame('DORA RTS (EU) 2024/1774 Art. 21(f)', $row->source);
         self::assertContains('dora', $row->frameworks);
         self::assertTrue($row->isRegulatory());
     }

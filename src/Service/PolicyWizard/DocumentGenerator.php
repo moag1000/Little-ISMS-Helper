@@ -18,6 +18,7 @@ use App\Service\PolicyParameter\PolicyParameterAnnexRenderer;
 use App\Repository\DocumentSectionRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Repository\TagRepository;
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
 use App\Service\PolicyWizard\SectionExtension\SectionExtensionRegistry;
 use App\Service\TenantSettingResolver\PolicySettingProvider;
 use DateTimeImmutable;
@@ -626,7 +627,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         }
         $vars = $doc->getSubstitutionVariables() ?? [];
         try {
-            $body = $this->renderBody($template, $vars);
+            $body = WovenPolicyText::resolveBlocks($this->renderBody($template, $vars), []);
         } catch (\Throwable) {
             return null;
         }
@@ -664,6 +665,15 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         string $body,
         WizardRun $run,
     ): string {
+        $woven = $this->sectionExtensionRegistry?->woven();
+        if ($woven?->covers($template) === true) {
+            // One text for every norm: table of references, further norms in their sentences — nothing appended.
+            ['body' => $body, 'applied' => $applied] = $woven->apply($template, $body, $run->getStandardsAdopted() ?? []);
+            $this->extensionsApplied[spl_object_id($template)] = array_values(array_diff($applied, ['dora']));
+            $this->doraExtensionApplied[spl_object_id($template)] = \in_array('dora', $applied, true);
+
+            return $body;
+        }
         $body = $this->appendDoraExtensionIfApplicable($template, $body, $run);
         if ($this->sectionExtensionRegistry === null || $template->getStandard() !== 'iso27001') {
             return $body;
@@ -890,31 +900,15 @@ final class DocumentGenerator implements DocumentGeneratorInterface
     }
 
     /**
-     * Compliance-Manager / Auditor-External Wish — render a prominent
-     * "Norm-Anker" header at the very top of every generated policy
-     * body. The header makes the regulatory linkage explicit so
-     * auditors do not have to expand the EntityTag list to verify
-     * which Annex A controls / BSI Bausteine / DORA articles the
-     * document covers.
-     *
-     * Format (Markdown):
-     *   ```
-     *   > **Norm-Anker:** ISO 27001:2022 A.5.23, A.8.13 | BSI 200-2 OPS.1.2.4 | DORA Art. 6, 9
-     *   > _DORA-Stand: 2025-01-17 · Climate-Change Amd. 1:2024 angewandt_
-     *   ```
-     *
-     * Skip rules:
-     *  - Templates with no linked refs at all → no header (nothing to
-     *    anchor against; injecting an empty header would be noise).
-     *
-     * The header text is fully generator-controlled — no tenant
-     * substitution variables — so it is leak-safe. ISO climate-wording
-     * remains in the body proper (the assertion already fired in
-     * {@see renderBody}); the header just surfaces a Climate-Change
-     * marker line for visual prominence.
+     * The "Norm-Anker" line at the top of a policy (linked Annex A controls, BSI Bausteine, DORA articles, plus
+     * the DORA validity and climate amendment notes), generator text only. No linkage → no line; topics written
+     * as one text for every norm ({@see WovenPolicyText}) carry the norm-reference table instead.
      */
     public function prependNormAnkerHeader(PolicyTemplate $template, string $body): string
     {
+        if ($this->sectionExtensionRegistry?->woven()?->covers($template) === true) {
+            return $body; // the norm-reference table at the start replaces the anchor line
+        }
         $segments = [];
 
         $annexA = array_values(array_filter(

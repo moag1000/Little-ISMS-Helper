@@ -1,0 +1,58 @@
+# Which requirement of which norm a policy covers, and in which of its sections.
+#
+# A topic listed here is written as one text for every norm: the norm references stand in one table at the start
+# of the generated policy (only the norms the organisation adopted), and what a further norm adds is woven into the
+# sentence it sharpens, marked in the policy text as {{#<norm>}}…{{/<norm>}} (kept only when that norm is adopted).
+# For a listed topic no extension block of these norms is appended. Topics not listed keep the norm-anchor line and
+# the appended extension blocks until they are reworked (N4).
+#
+# <topic>:
+#   <norm key as in the wizard>:
+#     '<reference>': [<section numbers of the policy text>]
+#
+# Consumers: App\Service\PolicyWizard\NormMap\PolicyNormMap; tests/Service/PolicyWizard/PolicyNormMapTest checks that
+# every section exists in the DE and EN text, every ISO control of the template is listed and no woven block names a
+# norm without a row.
+access_control:
+    iso27001:
+        'A.5.15': [1, 3]
+        'A.5.16': [5]
+        'A.5.17': [8]
+        'A.5.18': [4, 7]
+        'A.8.2': [6]
+        'A.8.3': [3]
+        'A.8.4': [10]
+        'A.8.5': [8]
+    nis2:
+        'Art. 21(2)(i)': [3, 4, 5, 7]
+        'Art. 21(2)(j)': [8]
+    # DORA Art. 9 as the catalogue names it (paragraph not read at primary text); the detailed duties are those of the
+    # RTS on the ICT risk management framework, read 2026-12-04.
+    dora:
+        'Art. 9': [2, 6, 7, 8, 9]
+        'RTS (EU) 2024/1774 Art. 21': [2, 3, 5, 6, 7, 8, 9]
+    bsi:
+        'ORP.4': [4, 5, 6, 7]
+    gspp:
+        'ARCH.4.1': [9]
+        'BER.2.5': [5]
+        'BER.3.1': [4]
+        'BER.3.4': [4, 11]
+        'BER.3.5': [5]
+        'BER.4.1.2': [6]
+        'BER.5.8': [8]
+        'DEV.2.4': [10]
+        'PERS.6.1': [5]
+        'SENS.10.2': [6]
+    c5:
+        'IDM-02': [5]
+        'IDM-09': [8]
+    iso27701:
+        'A.7.2.2': [4]
+    soc2:
+        'CC6.1': [3, 4, 8]
+        'CC6.2': [5]
+        'CC6.3': [4, 7]
+    tisax:
+        'VDA ISA 4.1.1': [4, 7]
+        'VDA ISA 4.1.2': [3]
