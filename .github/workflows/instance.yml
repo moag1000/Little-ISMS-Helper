@@ -112,11 +112,11 @@ jobs:
         run: php tests/Instance/bin/probe.php write
 
       # Own limit below the job's: a slow walk ends this step (partial browser.json, red by the coverage check) and the
-      # steps after it, the summary and the upload, still run. Normal run: about 10 minutes (README, W16).
+      # steps after it, the summary and the upload, still run. Measured with all 16 roles: about 32 minutes (loading 19, axe 11); whole job about 65 of 90.
       - name: Browser probe (axe light/dark, statements per page)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 50
         run: npx playwright test -c tests/Instance/browser/playwright.instance.config.ts
 
       # After the browser probe: it rewrites the organisation "tochter1" (restore scenario) and runs every scheduled command.
