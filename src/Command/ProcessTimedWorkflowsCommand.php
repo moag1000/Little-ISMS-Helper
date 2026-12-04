@@ -96,7 +96,7 @@ creation failed when the record was saved (idempotent retry, only for deadlines
 still ahead), then ticks the SlaDeadlineWatcher for every active tenant. The watcher:
   • Fires approaching-deadline notifications at configured checkpoints (hours before deadline)
   • Marks overdue SlaDeadlineMonitor records as 'missed' and emits critical notifications
-  • Covers GDPR Art. 33 (72h), DORA Art. 19 (4h/24h/1mo), NIS2 Art. 23 (24h/72h/1mo),
+  • Covers GDPR Art. 33 (72h), DORA Art. 19 (4h after classification, max. 24h / 72h / 1mo), NIS2 Art. 23 (24h/72h/1mo),
     and ISO 27001 Cl. 10.1 corrective-action 30d deadlines
 
 <info>Examples:</info>

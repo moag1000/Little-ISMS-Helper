@@ -1000,9 +1000,9 @@ policy:
                     - within 15 min — confirmation of initial classification, NOC Lead informed;
                     - within 30 min — BCM Officer {{ roles.bcm_officer.fullName }} notified for an emergency, Crisis Team Lead {{ roles.crisis_team_lead.fullName }} for a crisis;
                     - within 60 min — BC Plan and/or Crisis Team activated by the authorised role;
-                    - within 4 h — DORA initial notification (where applicable);
+                    - within 4 h of classification as major, at the latest 24 h after awareness — DORA initial notification (where applicable);
                     - within 24 h — NIS2 early warning (where applicable), GDPR prepare-notification (where personal-data nexus);
-                    - within 72 h — DORA intermediate report, NIS2 incident notification, GDPR Article 33 notification;
+                    - within 72 h — NIS2 incident notification, GDPR Article 33 notification; DORA intermediate report 72 h after the initial notification;
                     - 1 month — DORA final report, NIS2 final report, where applicable corrective-action reporting.
 
                     Delays are recorded in the activation log with justification; they form part of lessons-learned and may be subject to regulatory follow-up.

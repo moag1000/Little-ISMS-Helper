@@ -13,6 +13,7 @@ use App\Service\Incident\Nis2SignificanceCriteria;
 use App\Service\Incident\ReportingPlanner;
 use App\Service\ModuleConfigurationService;
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -78,13 +79,72 @@ final class ReportingPlannerTest extends TestCase
         $duties = $this->planner()->forIncident($incident);
 
         self::assertSame(
-            [SlaDeadlineType::DoraInitialNotification4h, SlaDeadlineType::DoraIntermediate72h, SlaDeadlineType::DoraFinalReport1mo],
+            [SlaDeadlineType::DoraInitialNotification, SlaDeadlineType::DoraIntermediate72h, SlaDeadlineType::DoraFinalReport1mo],
             array_map(static fn ($d) => $d->type, $duties),
         );
-        self::assertSame('2026-05-02 08:00', $duties[0]->deadline->format('Y-m-d H:i'), '24 h at the latest');
+        self::assertSame('2026-05-02 08:00', $duties[0]->deadline->format('Y-m-d H:i'), 'no classification time recorded: 24 h after detection');
         self::assertSame('2026-05-04 11:00', $duties[1]->deadline->format('Y-m-d H:i'), '72 h after the actual initial report');
         self::assertSame('2026-06-04 11:00', $duties[2]->deadline->format('Y-m-d H:i'), 'one month after the intermediate deadline');
         self::assertTrue($duties[0]->isReportedInTime());
+    }
+
+    /**
+     * RTS 2025/301 Art. 5 (1) (a) and (2): four hours after the classification
+     * as major, at the latest 24 hours after awareness; classified later than
+     * 24 hours, four hours after the classification. Detected 2026-05-01 08:00.
+     *
+     * @return iterable<string, array{?string, string, string}>
+     */
+    public static function classificationTimes(): iterable
+    {
+        yield 'classified after 2 h' => ['2026-05-01 10:00', '2026-05-01 14:00', '2026-05-01 10:00'];
+        yield 'classified after 10 h' => ['2026-05-01 18:00', '2026-05-01 22:00', '2026-05-01 18:00'];
+        yield 'classified after 22 h: the 24-hour limit comes first' => ['2026-05-02 06:00', '2026-05-02 08:00', '2026-05-02 06:00'];
+        yield 'classified after exactly 24 h' => ['2026-05-02 08:00', '2026-05-02 08:00', '2026-05-02 08:00'];
+        yield 'classified after 30 h: four hours from the classification (Art. 5 (2))' => ['2026-05-02 14:00', '2026-05-02 18:00', '2026-05-02 14:00'];
+        yield 'no classification time recorded' => [null, '2026-05-02 08:00', '2026-05-01 08:00'];
+    }
+
+    #[Test]
+    #[DataProvider('classificationTimes')]
+    public function theDoraInitialNotificationCountsFromTheClassification(?string $classifiedAt, string $deadline, string $anchor): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
+        $incident->setIctIncidentClassification(ReportingPlanner::DORA_MAJOR);
+        // @dora-classified-at-ok: the test sets the stamp the listener writes
+        $incident->setDoraMajorClassifiedAt($classifiedAt === null ? null : new DateTimeImmutable($classifiedAt));
+
+        $duty = $this->planner()->duty($incident, SlaDeadlineType::DoraInitialNotification);
+
+        self::assertNotNull($duty);
+        self::assertSame($deadline, $duty->deadline->format('Y-m-d H:i'));
+        self::assertSame($anchor, $duty->anchor->format('Y-m-d H:i'));
+        $intermediate = $this->planner()->duty($incident, SlaDeadlineType::DoraIntermediate72h);
+        self::assertSame(
+            (new DateTimeImmutable($deadline))->modify('+72 hours')->format('Y-m-d H:i'),
+            $intermediate?->deadline->format('Y-m-d H:i'),
+            'until the initial notification is sent, the intermediate report counts from its deadline',
+        );
+    }
+
+    #[Test]
+    public function aReportWithinFourHoursOfTheClassificationIsInTimeAndALaterOneIsNot(): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
+        $incident->setIctIncidentClassification(ReportingPlanner::DORA_MAJOR);
+        // @dora-classified-at-ok: the test sets the stamp the listener writes
+        $incident->setDoraMajorClassifiedAt(new DateTimeImmutable('2026-05-01 18:00'));
+
+        $incident->setInitialReportSubmittedAt(new DateTimeImmutable('2026-05-01 21:59'));
+        self::assertTrue($this->planner()->duty($incident, SlaDeadlineType::DoraInitialNotification)?->isReportedInTime());
+
+        $incident->setInitialReportSubmittedAt(new DateTimeImmutable('2026-05-02 07:00'));
+        self::assertFalse(
+            $this->planner()->duty($incident, SlaDeadlineType::DoraInitialNotification)?->isReportedInTime(),
+            'within 24 h of detection but more than 4 h after the classification: late',
+        );
     }
 
     #[Test]

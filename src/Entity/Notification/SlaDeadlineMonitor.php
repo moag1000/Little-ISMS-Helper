@@ -21,7 +21,7 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * Compliance context:
  *  - GDPR Art. 33/34  (DataBreach 72h)
- *  - DORA Art. 19     (ICT incident 4h/24h/1mo)
+ *  - DORA Art. 19     (ICT incident 4h after classification, max. 24h / 72h / 1mo)
  *  - NIS2 Art. 23     (significant incident 24h/72h/1mo)
  *  - ISO 27001 Cl.10.1 (corrective-action 30d)
  */

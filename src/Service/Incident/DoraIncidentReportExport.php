@@ -24,7 +24,7 @@ final readonly class DoraIncidentReportExport
     public const array PHASES = ['initial', 'intermediate', 'final'];
 
     private const array DUTY = [
-        'initial' => SlaDeadlineType::DoraInitialNotification4h,
+        'initial' => SlaDeadlineType::DoraInitialNotification,
         'intermediate' => SlaDeadlineType::DoraIntermediate72h,
         'final' => SlaDeadlineType::DoraFinalReport1mo,
     ];
@@ -58,6 +58,8 @@ final readonly class DoraIncidentReportExport
                 'classification' => $incident->getIctIncidentClassification(),
                 'occurred_at' => self::date($incident->getOccurredAt()),
                 'detected_at' => self::date($incident->getDetectedAt()),
+                // RTS 2025/301 Art. 5: the initial notification counts from this moment.
+                'classified_major_at' => self::date($incident->getDoraMajorClassifiedAt()),
                 'description' => $this->description($incident),
                 'recurring' => $incident->isRecurringIncident(),
             ],

@@ -26,7 +26,9 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  * Reporting duties of an incident (NIS-2 Art. 23, DORA Art. 19):
  *  - the organisation's assessment whether the incident is reportable
  *    (NIS-2 leaves that judgement to the entity; the tool only pre-checks),
- *  - "mark as reported" for each report, which closes its SLA clock.
+ *  - "mark as reported" for each report, which closes its SLA clock,
+ *  - the time of the DORA classification as major, which the save stamps and
+ *    this controller only corrects to an earlier time, with a reason.
  * The changes are ordinary entity updates: the audit log and the SLA
  * monitor sync pick them up.
  */
@@ -147,5 +149,53 @@ final class IncidentReportingController extends AbstractController
         $this->addFlash('success', 'incident.flash.marked_reported');
 
         return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'nis2-reporting']);
+    }
+
+    /**
+     * S44, RTS 2025/301 Art. 5: the DORA initial notification counts from the
+     * classification as major, which the save stamps
+     * ({@see \App\EventListener\DoraMajorClassificationStamper}). When the
+     * classification was taken earlier than it was entered — or before the
+     * stamp existed — the time is entered here: not in the future, not before
+     * detection, never later than a recorded stamp (that would move the
+     * deadline out), always with a reason, audit-logged with the old value.
+     */
+    #[Route('/incident/{id}/reporting/dora-classified-at', name: 'app_incident_reporting_classified', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'incident')]
+    #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
+    public function correctClassifiedAt(Request $request, Incident $incident): RedirectResponse
+    {
+        if ($incident->getIctIncidentClassification() !== ReportingPlanner::DORA_MAJOR) {
+            throw new NotFoundHttpException('The incident is not classified as a major ICT-related incident.');
+        }
+        $back = $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'dora-reporting']);
+        $given = InputDate::parse($request->request->get('classified_at'));
+        $reason = mb_substr(trim((string) $request->request->get('reason')), 0, 1000);
+        $old = $incident->getDoraMajorClassifiedAt();
+        $detected = $incident->getDetectedAt();
+        $at = $given !== null ? DateTimeImmutable::createFromMutable($given) : null;
+        if ($at === null || $at > new DateTimeImmutable() || ($detected !== null && $at < $detected) || ($old !== null && $at > $old)) {
+            $this->addFlash('danger', 'incident.flash.classified_at_invalid');
+
+            return $back;
+        }
+        if ($reason === '') {
+            $this->addFlash('danger', 'incident.flash.classified_at_reason_required');
+
+            return $back;
+        }
+        $incident->setDoraMajorClassifiedAt($at);
+        $this->entityManager->flush();
+        $this->auditLogger->logCustom(
+            'incident.dora_classified_at_corrected',
+            'Incident',
+            $incident->getId(),
+            ['dora_major_classified_at' => $old?->format(DATE_ATOM)],
+            ['dora_major_classified_at' => $at->format(DATE_ATOM), 'reason' => $reason],
+            'DORA classification time entered (' . $reason . ')',
+        );
+        $this->addFlash('success', 'incident.flash.classified_at_saved');
+
+        return $back;
     }
 }

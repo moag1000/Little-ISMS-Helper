@@ -23,8 +23,13 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
  *    notification 72 h, final report one month after the notification;
  *    an intermediate report only when the CSIRT asked for one (Art. 23 (4) (c)).
  *  - DORA Art. 19 (module nis2_dora, financial entity, incident classified as
- *    major): initial notification (24 h at the latest), intermediate report
- *    72 h after the initial one, final report one month after the intermediate.
+ *    major) with Delegated Regulation (EU) 2025/301 Art. 5: initial
+ *    notification four hours after the classification as major and at the
+ *    latest 24 hours after awareness (detectedAt); classified only after those
+ *    24 hours, four hours after the classification (Art. 5 (2)). Intermediate
+ *    report 72 h after the initial one, final report one month after the
+ *    intermediate. Without a recorded classification time (incidents
+ *    classified before S44) the 24-hour limit is the deadline.
  *  - GDPR Art. 33 (data breach that needs an authority notification): 72 h
  *    after the controller became aware (detectedAt).
  *
@@ -35,6 +40,9 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
 final readonly class ReportingPlanner
 {
     public const string DORA_MAJOR = 'major_ict_incident';
+
+    /** RTS 2025/301 Art. 5 (1) (a): the initial notification at the latest 24 hours after awareness. */
+    public const int DORA_INITIAL_LATEST_HOURS = 24;
 
     /**
      * @param \Closure(): ModuleConfigurationService $modules resolved on use:
@@ -96,11 +104,11 @@ final readonly class ReportingPlanner
         }
 
         if (self::doraApplies($incident, $tenant)) {
-            $initial = self::after($detectedAt, SlaDeadlineType::DoraInitialNotification4h);
+            [$initialAnchor, $initial] = self::doraInitialDeadline($detectedAt, self::immutable($incident->getDoraMajorClassifiedAt()));
             $intermediateAnchor = $incident->getInitialReportSubmittedAt() ?? $initial;
             $intermediate = self::after($intermediateAnchor, SlaDeadlineType::DoraIntermediate72h);
             $finalAnchor = $incident->getIntermediateReportSubmittedAt() ?? $intermediate;
-            $duties[] = new ReportingDuty(SlaDeadlineType::DoraInitialNotification4h, $detectedAt, $initial, $incident->getInitialReportSubmittedAt(), 'initialReportSubmittedAt');
+            $duties[] = new ReportingDuty(SlaDeadlineType::DoraInitialNotification, $initialAnchor, $initial, $incident->getInitialReportSubmittedAt(), 'initialReportSubmittedAt');
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraIntermediate72h, $intermediateAnchor, $intermediate, $incident->getIntermediateReportSubmittedAt(), 'intermediateReportSubmittedAt');
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraFinalReport1mo, $finalAnchor, LegalPeriod::addMonths($finalAnchor, 1), $incident->getDoraFinalReportSubmittedAt(), 'doraFinalReportSubmittedAt');
         }
@@ -141,6 +149,24 @@ final readonly class ReportingPlanner
     {
         return $tenant->getDoraEntityCategory() === Tenant::DORA_FINANCIAL_ENTITY
             && $incident->getIctIncidentClassification() === self::DORA_MAJOR;
+    }
+
+    /**
+     * RTS 2025/301 Art. 5 (1) (a) and (2): four hours after the classification
+     * as major, but no later than 24 hours after awareness; a classification
+     * after those 24 hours gives four hours from the classification.
+     *
+     * @return array{DateTimeImmutable, DateTimeImmutable} anchor, deadline
+     */
+    private static function doraInitialDeadline(DateTimeImmutable $detectedAt, ?DateTimeImmutable $classifiedAt): array
+    {
+        $latest = $detectedAt->modify(sprintf('+%d hours', self::DORA_INITIAL_LATEST_HOURS));
+        if ($classifiedAt === null) {
+            return [$detectedAt, $latest];
+        }
+        $afterClassification = self::after($classifiedAt, SlaDeadlineType::DoraInitialNotification);
+
+        return [$classifiedAt, $classifiedAt <= $latest ? min($afterClassification, $latest) : $afterClassification];
     }
 
     private static function after(DateTimeImmutable $anchor, SlaDeadlineType $type): DateTimeImmutable

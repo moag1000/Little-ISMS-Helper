@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Attribute\{ApiReadOnlyEvidence, ModuleField, CreateOnly, ManagerOrResponsibleField};
-use App\Attribute\OnlyCalledFrom;
+use App\Attribute\{ApiReadOnlyEvidence, ModuleField, CreateOnly, ManagerOrResponsibleField, OnlyCalledFrom};
 use DateTimeInterface;
 use DateTimeImmutable;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
@@ -19,7 +18,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\Metadata\Delete;
-use App\Entity\Trait\{IncidentNis2ReportingTrait, IncidentReporterTrait, IncidentResponsiblePersonTrait, IncidentRiskLinksTrait};
+use App\Entity\Trait\{IncidentDoraClassificationTrait, IncidentNis2ReportingTrait, IncidentReporterTrait, IncidentResponsiblePersonTrait, IncidentRiskLinksTrait};
 use App\Enum\IncidentSeverity;
 use App\Enum\IncidentStatus;
 use App\Repository\IncidentRepository;
@@ -87,6 +86,7 @@ class Incident
 {
     use IncidentReporterTrait;
     use IncidentNis2ReportingTrait;
+    use IncidentDoraClassificationTrait;
     use IncidentResponsiblePersonTrait;
     use IncidentRiskLinksTrait;
 
@@ -1198,7 +1198,7 @@ class Incident
     private bool $replicationOfImpact = false;
 
     /**
-     * DORA Art. 19(4)(a) — Initial report submitted (4-hour deadline, distinct from NIS2 24h).
+     * DORA Art. 19(4)(a) — Initial report submitted (deadline: ReportingPlanner, RTS 2025/301 Art. 5).
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['incident:read']), ModuleField('nis2_dora'), ApiReadOnlyEvidence('mark as reported (DORA Art. 19)')]

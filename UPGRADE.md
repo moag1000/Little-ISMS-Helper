@@ -238,6 +238,18 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **DORA-Erstmeldung zählt ab der Einstufung als schwerwiegend (S44, Migration
+  `Version20261204200000_DoraMajorClassifiedAt`).** Bisher rechnete das Tool die Erstmeldung immer 24 Stunden ab
+  Erkennung. Nach der Delegierten Verordnung (EU) 2025/301 Art. 5 ist sie 4 Stunden nach der Einstufung als
+  schwerwiegend fällig, spätestens 24 Stunden nach Kenntnis; liegt die Einstufung später als diese 24 Stunden, gelten
+  4 Stunden ab der Einstufung. Das Speichern, das die Einstufung auf „schwerwiegend“ setzt (Formular, REST, MCP,
+  Import), hält den Zeitpunkt jetzt fest; Frist, „Mein Tag“, Erinnerungen, SLA-Uhren und der Meldeexport rechnen damit.
+  Wurde die Einstufung früher getroffen als eingetragen, trägt ein Manager oder die verantwortliche Person auf der
+  Vorfallseite unter „DORA-Meldungen“ den früheren Zeitpunkt mit Grund ein (Audit-Log). **Bestandsvorfälle:** Für
+  Vorfälle, die schon vor dem Update als schwerwiegend eingestuft waren, ist kein Zeitpunkt bekannt; sie behalten die
+  bisherige Frist (24 h nach Erkennung) und zeigen „Einstufungszeitpunkt nicht erfasst“. Bei offenen DORA-Vorfällen
+  ohne Erstmeldung den Zeitpunkt dort nachtragen; danach kann die Frist früher liegen und als überfällig erscheinen.
+
 - **DORA-Katalog Stufe 2: Artikelnummern nach EUR-Lex (Migration `Version20261204010000_DoraLevel2ArticleNumbers`).**
   Die Artikel von 2024/1772 (Klassifizierung), 2025/301 (Meldeinhalt, Fristen), 2025/302 (Meldeformulare; die
   Nummer „2024/2955“ gibt es nicht), 2025/532, 2025/295, 2024/1773 und 2024/1505 waren aus Entwürfen übernommen
