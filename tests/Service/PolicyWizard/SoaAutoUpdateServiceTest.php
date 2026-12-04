@@ -167,7 +167,7 @@ final class SoaAutoUpdateServiceTest extends TestCase
         $c2 = $this->makeControl(12, '5.16', null);
         $service = $this->makeService(['5.15' => $c1, '5.16' => $c2]);
 
-        $changes = $service->propagateForDocument($document, $this->makeWizardRun());
+        $changes = $service->propagateForDocument($document);
 
         self::assertSame('in_progress', $c1->getImplementationStatus());
         self::assertSame('in_progress', $c2->getImplementationStatus());
@@ -186,7 +186,7 @@ final class SoaAutoUpdateServiceTest extends TestCase
         $c = $this->makeControl(13, '5.17', 'in_progress');
         $service = $this->makeService(['5.17' => $c]);
 
-        $changes = $service->propagateForDocument($document, $this->makeWizardRun());
+        $changes = $service->propagateForDocument($document);
 
         self::assertSame('in_progress', $c->getImplementationStatus(), 'manual in_progress must not be overwritten');
         self::assertSame([], $changes, 'no-op runs return empty change-map');
@@ -202,7 +202,7 @@ final class SoaAutoUpdateServiceTest extends TestCase
         $c = $this->makeControl(14, '5.18', 'implemented');
         $service = $this->makeService(['5.18' => $c]);
 
-        $changes = $service->propagateForDocument($document, $this->makeWizardRun());
+        $changes = $service->propagateForDocument($document);
 
         self::assertSame('implemented', $c->getImplementationStatus(), 'implemented status is the target ceiling');
         self::assertSame([], $changes);
@@ -220,7 +220,8 @@ final class SoaAutoUpdateServiceTest extends TestCase
         // Multi-user tenant (no userRepo wired) → no self-assessment events.
         $service = $this->makeService(['5.15' => $c1, '5.16' => $c2]);
 
-        $service->propagateForDocument($document, $this->makeWizardRun(id: 90));
+        $document->setGeneratedFromWizardRun($this->makeWizardRun(id: 90));
+        $service->propagateForDocument($document);
 
         $bumpedEvents = array_filter(
             $this->auditEvents,
@@ -252,7 +253,7 @@ final class SoaAutoUpdateServiceTest extends TestCase
         // singleUserCount=1 → tenant has exactly ONE active user.
         $service = $this->makeService(['5.15' => $c], singleUserCount: 1);
 
-        $service->propagateForDocument($document, $this->makeWizardRun());
+        $service->propagateForDocument($document);
 
         $bumped = array_filter(
             $this->auditEvents,

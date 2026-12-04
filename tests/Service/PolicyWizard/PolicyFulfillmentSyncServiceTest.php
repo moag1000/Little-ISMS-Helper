@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\PolicyWizard;
 
+use App\Entity\ComplianceFramework;
 use App\Entity\ComplianceRequirement;
 use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Document;
 use App\Entity\PolicyTemplate;
 use App\Entity\Tenant;
-use App\Entity\WizardRun;
+use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\ComplianceRequirementRepository;
 use App\Service\ComplianceRequirementFulfillmentService;
 use App\Service\Compliance\Fulfillment\FulfillmentDerivationService;
+use App\Service\FrameworkModuleValidator;
+use App\Service\ModuleConfigurationService;
 use App\Service\PolicyWizard\PolicyFulfillmentSyncService;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -44,14 +47,6 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
         $stub = $this->createStub(Tenant::class);
         $stub->method('getId')->willReturn($id);
         return $stub;
-    }
-
-    private function makeWizardRun(int $id = 99): WizardRun
-    {
-        $run = new WizardRun();
-        $reflection = new \ReflectionProperty(WizardRun::class, 'id');
-        $reflection->setValue($run, $id);
-        return $run;
     }
 
     private function makeDocument(Tenant $tenant, PolicyTemplate $template, int $id = 501): Document
@@ -133,14 +128,21 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
                 }),
         );
 
-        return new PolicyFulfillmentSyncService($fulfillmentService, $requirementRepo, $em, $derivation);
+        // The organisation runs the modules `core` + `nis2_dora`, not `privacy`.
+        $modules = $this->createStub(ModuleConfigurationService::class);
+        $modules->method('getActiveModulesForTenant')->willReturn(['core', 'nis2_dora']);
+        $frameworks = new FrameworkModuleValidator($this->createStub(ComplianceFrameworkRepository::class), $modules);
+
+        return new PolicyFulfillmentSyncService($fulfillmentService, $requirementRepo, $em, $derivation, $frameworks);
     }
 
     /** Helper: build a ComplianceRequirement stub with a given requirementId. */
-    private function makeRequirement(string $requirementId): ComplianceRequirement
+    private function makeRequirement(string $requirementId, array $requiredModules = [], bool $active = true): ComplianceRequirement
     {
+        $framework = (new ComplianceFramework())->setActive($active)->setRequiredModules($requiredModules);
         $req = $this->createStub(ComplianceRequirement::class);
         $req->method('getRequirementId')->willReturn($requirementId);
+        $req->method('getFramework')->willReturn($framework);
         return $req;
     }
 
@@ -154,7 +156,6 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
         $tenant    = $this->makeTenant();
         $template  = $this->makePolicyTemplate(linkedAnnexAControls: ['A.5.15']);
         $document  = $this->makeDocument($tenant, $template);
-        $run       = $this->makeWizardRun();
 
         $req         = $this->makeRequirement('A.5.15');
         $fulfillment = $this->makeFulfillment('not_started', 0);
@@ -169,7 +170,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             $em,
         );
 
-        $result = $service->syncForDocument($document, $run);
+        $result = $service->syncForDocument($document);
 
         self::assertSame('in_progress', $fulfillment->getStatus());
         self::assertSame(['A.5.15' => 'in_progress'], $result);
@@ -190,7 +191,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             ['A.5.15' => [$req]],
         );
 
-        $service->syncForDocument($document, $this->makeWizardRun());
+        $service->syncForDocument($document);
 
         self::assertSame(25, $fulfillment->getFulfillmentPercentage());
     }
@@ -210,7 +211,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             ['A.5.15' => [$req]],
         );
 
-        $service->syncForDocument($document, $this->makeWizardRun());
+        $service->syncForDocument($document);
 
         self::assertTrue(
             $fulfillment->getEvidenceDocuments()->contains($document),
@@ -242,7 +243,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             $em,
         );
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame('implemented', $fulfillment->getStatus(), 'implemented must not be downgraded');
         self::assertSame([], $result, 'no-op must return empty change-map');
@@ -268,7 +269,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             $em,
         );
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame('verified', $fulfillment->getStatus());
         self::assertSame([], $result);
@@ -293,7 +294,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             $em,
         );
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame('in_progress', $fulfillment->getStatus());
         self::assertSame(50, $fulfillment->getFulfillmentPercentage(), 'existing percentage must not be overwritten');
@@ -314,7 +315,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
 
         $service = $this->makeService([], []);
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame([], $result);
     }
@@ -329,7 +330,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
 
         $service = $this->makeService([], []);
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame([], $result);
     }
@@ -344,7 +345,7 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
         // Repository returns empty for 'A.5.99'
         $service = $this->makeService([], ['A.5.99' => []]);
 
-        $result = $service->syncForDocument($document, $this->makeWizardRun());
+        $result = $service->syncForDocument($document);
 
         self::assertSame([], $result);
     }
@@ -360,7 +361,6 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
         // Use a DORA article link — no AnnexA controls
         $template = $this->makePolicyTemplate(linkedDoraArticles: ['Art. 9.4']);
         $document = $this->makeDocument($tenant, $template);
-        $run      = $this->makeWizardRun();
 
         $req         = $this->makeRequirement('Art. 9.4');
         $fulfillment = $this->makeFulfillment('not_started', 0);
@@ -375,9 +375,52 @@ final class PolicyFulfillmentSyncServiceTest extends TestCase
             $em,
         );
 
-        $result = $service->syncForDocument($document, $run);
+        $result = $service->syncForDocument($document);
 
         self::assertSame('in_progress', $fulfillment->getStatus());
         self::assertSame(['Art. 9.4' => 'in_progress'], $result);
+    }
+
+    /**
+     * "A.5.15" also sits in catalogues the organisation never took up. A requirement of a
+     * framework whose module is off, or that is switched off, gets no fulfilment row from
+     * a policy — only the one of the framework it runs. Mutation check: drop the
+     * isFrameworkOperationalFor() guard and both foreign rows are bumped.
+     */
+    #[Test]
+    public function testOnlyFrameworksTheOrganisationRunsAreBumped(): void
+    {
+        $tenant = $this->makeTenant();
+        $document = $this->makeDocument($tenant, $this->makePolicyTemplate(linkedAnnexAControls: ['A.5.15']));
+
+        $runs = $this->makeRequirement('A.5.15');
+        $moduleOff = $this->makeRequirement('A.5.15', ['privacy']);
+        $switchedOff = $this->makeRequirement('A.5.15', [], active: false);
+        $fulfillments = [];
+        $fulfillmentService = $this->createMock(ComplianceRequirementFulfillmentService::class);
+        $fulfillmentService->method('getOrCreateFulfillment')->willReturnCallback(
+            function (Tenant $t, ComplianceRequirement $req) use (&$fulfillments): ComplianceRequirementFulfillment {
+                return $fulfillments[spl_object_id($req)] = $this->makeFulfillment('not_started', 0);
+            },
+        );
+        $requirementRepo = $this->createStub(ComplianceRequirementRepository::class);
+        $requirementRepo->method('findBy')->willReturn([$moduleOff, $runs, $switchedOff]);
+        $derivation = $this->createStub(FulfillmentDerivationService::class);
+        $derivation->method('setManual')->willReturnCallback(
+            static fn (ComplianceRequirementFulfillment $f, int $p): bool => (bool) $f->setFulfillmentPercentage($p)->setStatus('in_progress'),
+        );
+        $modules = $this->createStub(ModuleConfigurationService::class);
+        $modules->method('getActiveModulesForTenant')->willReturn(['core']);
+        $service = new PolicyFulfillmentSyncService(
+            $fulfillmentService,
+            $requirementRepo,
+            $this->createStub(EntityManagerInterface::class),
+            $derivation,
+            new FrameworkModuleValidator($this->createStub(ComplianceFrameworkRepository::class), $modules),
+        );
+
+        $service->syncForDocument($document);
+
+        self::assertSame([spl_object_id($runs)], array_keys($fulfillments));
     }
 }

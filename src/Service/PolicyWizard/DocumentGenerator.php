@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\PolicyWizard;
 
-use App\Entity\Control;
 use App\Entity\Document;
-use App\Entity\DocumentControlLink;
 use App\Entity\DocumentSection;
 use App\Entity\EntityTag;
 use App\Entity\PolicyTemplate;
@@ -15,8 +13,6 @@ use App\Entity\Tenant;
 use App\Entity\WizardRun;
 use App\Enum\DocumentStatus;
 use App\Exception\Tenant\TenantOrphanException;
-use App\Repository\ControlRepository;
-use App\Repository\DocumentControlLinkRepository;
 use App\Repository\DocumentRepository;
 use App\Service\PolicyParameter\PolicyParameterAnnexRenderer;
 use App\Repository\DocumentSectionRepository;
@@ -43,11 +39,10 @@ use Throwable;
  *   3. Render the body via the `policy.<standard>.<topic>.v<n>.body`
  *      translation key.
  *   4. Create or version-bump the {@see Document} (§10 immutability).
- *   5. Link to every Annex A / Baustein / DORA-Article control via
- *      {@see DocumentControlLink} (§8.1).
- *   6. Update the SoA via {@see SoaAutoUpdateService} (max comparator on
- *      implementation_status, never downgrade) and attach the policy as
- *      evidence to the linked controls (§8.2) — never `applicable`/justification.
+ *   5./6. Nothing on controls, SoA or fulfilment: a draft is no evidence. The
+ *      approval links the policy to its controls, moves their implementation
+ *      status (never down) and the fulfilment of the organisation's active
+ *      frameworks — {@see \App\EventListener\DocumentApprovalListener}.
  *   7. Apply tags per §8.5: `policy-wizard-generated`,
  *      `standard:<code>`, `topic:<key>`, `version:<n>`,
  *      `wizard-run:<id>`, plus `dora-validity:2025-01-17` for DORA
@@ -83,8 +78,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly PolicyTemplateRepository $templateRepository,
-        private readonly ControlRepository $controlRepository,
-        private readonly DocumentControlLinkRepository $documentControlLinkRepository,
         private readonly DocumentRepository $documentRepository,
         private readonly TagRepository $tagRepository,
         private readonly VariableCollector $variableCollector,
@@ -94,10 +87,8 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         private readonly ?DoraExtensionCatalogue $doraExtensionCatalogue = null,
         private readonly ?PolicySettingProvider $policySettingProvider = null,
         private readonly ?GdprSectionInjector $gdprSectionInjector = null,
-        private readonly ?SoaAutoUpdateService $soaAutoUpdateService = null,
         private readonly ?PolicyParameterAnnexRenderer $policyParameterAnnexRenderer = null,
         private readonly ?SectionExtensionRegistry $sectionExtensionRegistry = null,
-        private readonly ?PolicyFulfillmentSyncService $policyFulfillmentSync = null,
     ) {
     }
 
@@ -250,18 +241,15 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             }
 
             // Persist + flush the Document FIRST so its auto-generated
-            // id is available for the EntityTag.entityId / DocumentControlLink
-            // foreign keys. Re-used existing rows already have an id.
+            // id is available for the EntityTag.entityId foreign key. Re-used existing rows already have an id.
             if ($document->getId() === null) {
                 $this->entityManager->persist($document);
                 $this->entityManager->flush();
             }
 
-            // §8.1 — link controls (Annex A, Bausteine, DORA articles).
-            $this->linkControls($document, $template, $tenant);
-
-            // §8.2 — SoA update with max-comparator + evidence.
-            $this->updateSoa($document, $template, $tenant, $run);
+            // §8.1/§8.2 — controls, SoA and fulfilment are NOT touched here: a draft is no
+            // evidence. The approval links the policy to its controls, moves their status
+            // and the fulfilment of active frameworks ({@see \App\EventListener\DocumentApprovalListener}).
 
             // §8.5 — tags.
             $this->applyTags($document, $template, $run, $tagCache);
@@ -1159,12 +1147,42 @@ final class DocumentGenerator implements DocumentGeneratorInterface
                 ]);
             }
             $existing->setSubstitutionVariables(array_merge($variables, ['_hash' => $hash]));
+            $this->applyReviewInterval($existing, $run, $template);
             $existing->setGeneratedFromWizardRun($run);
             $existing->setUpdatedAt(new DateTimeImmutable());
             return $existing;
         }
 
         return $this->makeFreshDocument($run, $tenant, $template, $title, $body, $variables);
+    }
+
+    /**
+     * The review interval the person chose in the wizard becomes the document's: the
+     * approval stamps `nextReviewDate` from it ({@see \App\EventListener\DocumentApprovalListener}),
+     * and "Mein Tag" reminds on that date. Order: the policy's own override (step
+     * "Lebenszyklus"), the step's default, the interval of step "Risiko". Nothing chosen
+     * keeps the document's default of 12 months.
+     */
+    private function applyReviewInterval(Document $document, WizardRun $run, PolicyTemplate $template): void
+    {
+        $inputs = $run->getInputs() ?? [];
+        $lifecycle = is_array($inputs[WizardStepKeys::STEP_LIFECYCLE] ?? null) ? $inputs[WizardStepKeys::STEP_LIFECYCLE] : [];
+        $risk = is_array($inputs[WizardStepKeys::STEP_RISK_CLASSIFICATION] ?? null)
+            ? $inputs[WizardStepKeys::STEP_RISK_CLASSIFICATION]
+            : [];
+        $overrides = is_array($lifecycle['per_policy_overrides'] ?? null) ? $lifecycle['per_policy_overrides'] : [];
+
+        foreach ([
+            $overrides[$template->getKey() ?? ''] ?? null,
+            $lifecycle['default_review_interval_months'] ?? null,
+            $risk['review_interval_months'] ?? null,
+        ] as $months) {
+            if (is_int($months) && $months >= 1) {
+                $document->setReviewIntervalMonths($months);
+
+                return;
+            }
+        }
     }
 
     private function makeFreshDocument(
@@ -1208,6 +1226,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $doc->setEntityId($template->getId());
         $doc->setGeneratedFromTemplate($template);
         $doc->setGeneratedFromWizardRun($run);
+        $this->applyReviewInterval($doc, $run, $template);
         $doc->setSubstitutionVariables(array_merge($variables, [
             '_hash' => $hash,
             '_template_version' => $version,
@@ -1234,100 +1253,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         }
         $parts = preg_split('/\R{2,}/u', $body, 2);
         return is_array($parts) && $parts !== [] ? trim($parts[0]) : $body;
-    }
-
-    /**
-     * §8.1 — link controls. Annex A → controlId match against the
-     * tenant's Control catalogue. BSI Bausteine + DORA Articles use
-     * the same Control table (single canonical SoA in this codebase),
-     * looked up via `controlId`. If no Control row exists we silently
-     * skip — wizards can run before a tenant has loaded the catalogue.
-     */
-    private function linkControls(Document $document, PolicyTemplate $template, Tenant $tenant): void
-    {
-        $refs = array_merge(
-            $template->getLinkedAnnexAControls() ?? [],
-            $template->getLinkedBausteine() ?? [],
-            $template->getLinkedDoraArticles() ?? [],
-        );
-
-        foreach ($refs as $ref) {
-            if (!is_string($ref) || $ref === '') {
-                continue;
-            }
-            $control = $this->resolveControl($tenant, $ref);
-            if ($control === null) {
-                continue;
-            }
-            $existingLink = $this->documentControlLinkRepository->findOneByDocumentAndControl(
-                $document,
-                $control,
-            );
-            if ($existingLink !== null) {
-                continue;
-            }
-            $link = new DocumentControlLink(
-                $document,
-                $control,
-                DocumentControlLink::SOURCE_POLICY_WIZARD,
-                DocumentControlLink::EVIDENCE_POLICY,
-            );
-            $this->entityManager->persist($link);
-        }
-    }
-
-    private function resolveControl(Tenant $tenant, string $ref): ?Control
-    {
-        // Strip leading "A." for ISO references (templates use "A.5.15",
-        // catalogue stores "5.15"). DORA "Art. 9.4" stays as is.
-        $candidates = [$ref];
-        if (str_starts_with($ref, 'A.')) {
-            $candidates[] = substr($ref, 2);
-        }
-        foreach ($candidates as $candidate) {
-            $hit = $this->controlRepository->findOneBy([
-                'tenant' => $tenant,
-                'controlId' => $candidate,
-            ]);
-            if ($hit instanceof Control) {
-                return $hit;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * §8.2 — SoA update. The status bump of the linked controls has one writer,
-     * {@see SoaAutoUpdateService} (max comparator, audit entry per control); the
-     * fulfilment rows go through {@see PolicyFulfillmentSyncService}. Here the policy is
-     * only attached as evidence to the controls it names.
-     *
-     * The generator does not touch `applicable` or `justification`: whether a control
-     * applies is the SoA decision (Step "Anwendbarkeit", {@see AnnexAApplicabilityApplier}),
-     * and a generated policy is no reason for an exclusion to flip or its reason to be
-     * replaced by a run stamp.
-     */
-    private function updateSoa(Document $document, PolicyTemplate $template, Tenant $tenant, WizardRun $run): void
-    {
-        $this->soaAutoUpdateService?->propagateForDocument($document, $run);
-        $this->policyFulfillmentSync?->syncForDocument($document, $run);
-
-        $refs = array_merge(
-            $template->getLinkedAnnexAControls() ?? [],
-            $template->getLinkedBausteine() ?? [],
-            $template->getLinkedDoraArticles() ?? [],
-        );
-        foreach ($refs as $ref) {
-            if (!is_string($ref) || $ref === '') {
-                continue;
-            }
-            $control = $this->resolveControl($tenant, $ref);
-            if ($control === null) {
-                continue;
-            }
-            $control->addEvidenceDocument($document);
-            $this->entityManager->persist($control);
-        }
     }
 
     /**

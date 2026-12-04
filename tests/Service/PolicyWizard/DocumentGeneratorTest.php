@@ -240,8 +240,6 @@ final class DocumentGeneratorTest extends TestCase
         return new DocumentGenerator(
             $em,
             $templateRepo,
-            $controlRepo,
-            $dclRepo,
             $documentRepo,
             $tagRepo,
             $variableCollector,
@@ -277,32 +275,7 @@ final class DocumentGeneratorTest extends TestCase
     }
 
     #[Test]
-    public function testCreatesDocumentControlLinkForAnnexAReferences(): void
-    {
-        $tenant = $this->makeTenant();
-        $controlA515 = $this->makeControl(501, '5.15');
-        $controlA518 = $this->makeControl(502, '5.18');
-        $templates = [
-            $this->makeTemplate(1, 'iso27001', 'access_control', ['A.5.15', 'A.5.18']),
-        ];
-        $generator = $this->makeGenerator($templates, [
-            '5.15' => $controlA515,
-            '5.18' => $controlA518,
-        ]);
-
-        $generator->generate($this->makeRun($tenant));
-
-        $links = $this->persistedOfType(DocumentControlLink::class);
-        self::assertCount(2, $links, 'two Annex A refs → two DocumentControlLinks');
-        foreach ($links as $link) {
-            self::assertInstanceOf(DocumentControlLink::class, $link);
-            self::assertSame(DocumentControlLink::SOURCE_POLICY_WIZARD, $link->getSource());
-            self::assertSame(DocumentControlLink::EVIDENCE_POLICY, $link->getEvidenceType());
-        }
-    }
-
-    #[Test]
-    public function testGenerationKeepsTheSoaDecisionAndOnlyAttachesEvidence(): void
+    public function testGenerationLeavesTheSoaAndWritesNoEvidence(): void
     {
         $tenant = $this->makeTenant();
         // Excluded in the SoA with a reason: a generated policy must not flip it back in scope.
@@ -317,7 +290,39 @@ final class DocumentGeneratorTest extends TestCase
 
         self::assertFalse($control->isApplicable(), 'applicability is the SoA decision, not the generator\'s');
         self::assertSame('Kein eigener Zutrittsbereich, Rechenzentrum beim Dienstleister.', $control->getJustification());
-        self::assertCount(1, $control->getEvidenceDocuments(), 'the policy is attached as evidence');
+        self::assertSame('not_started', $control->getImplementationStatus(), 'a draft moves no control');
+        self::assertCount(0, $control->getEvidenceDocuments(), 'a draft is no evidence');
+        self::assertSame([], $this->persistedOfType(DocumentControlLink::class), 'links come with the approval');
+    }
+
+    /**
+     * The interval chosen in the wizard becomes the document's, so the approval stamps the
+     * next review from it (before: always 12 months). The policy's own override wins over
+     * the step default. Mutation check: drop applyReviewInterval() and both turn 12.
+     */
+    #[Test]
+    public function testWizardReviewIntervalReachesTheDocument(): void
+    {
+        $tenant = $this->makeTenant();
+        $access = $this->makeTemplate(1, 'iso27001', 'access_control', ['A.5.15']);
+        $crypto = $this->makeTemplate(2, 'iso27001', 'cryptography', ['A.8.24']);
+        $generator = $this->makeGenerator([$access, $crypto]);
+        $run = $this->makeRun($tenant);
+        $run->setInputs(array_merge($run->getInputs() ?? [], [
+            WizardStepKeys::STEP_LIFECYCLE => [
+                'default_review_interval_months' => 24,
+                'per_policy_overrides' => [$crypto->getKey() => 6],
+            ],
+        ]));
+
+        $generator->generate($run);
+
+        $months = [];
+        foreach ($this->persistedOfType(Document::class) as $document) {
+            self::assertInstanceOf(Document::class, $document);
+            $months[$document->getGeneratedFromTemplate()?->getTopic()] = $document->getReviewIntervalMonths();
+        }
+        self::assertSame(['access_control' => 24, 'cryptography' => 6], $months);
     }
 
     #[Test]

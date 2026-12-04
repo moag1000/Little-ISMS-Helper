@@ -9,6 +9,7 @@ use App\Entity\Tenant;
 use App\Entity\WizardRun;
 use App\Repository\ComplianceRequirementRepository;
 use App\Service\AuditLogger;
+use App\Service\FrameworkModuleValidator;
 use App\Service\Compliance\Fulfillment\FulfillmentDerivationService;
 use App\Service\ComplianceRequirementFulfillmentService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,8 +20,8 @@ use Psr\Log\NullLogger;
  * Policy-Wizard — ComplianceRequirementFulfillment sync (2026-06-20).
  *
  * Closes the gap between policy generation and the per-requirement
- * compliance view: when the Policy-Wizard emits a Document,
- * {@see SoaAutoUpdateService} already bumps Control.implementationStatus
+ * compliance view: when a generated policy is APPROVED (a draft is no evidence,
+ * {@see \App\EventListener\DocumentApprovalListener}), {@see SoaAutoUpdateService} bumps Control.implementationStatus
  * in the SoA, but ComplianceRequirementFulfillment rows were not touched.
  * This service mirrors the same STATUS_RANK + bump-only (no-downgrade)
  * logic for every requirement linked to the template's catalogues
@@ -31,6 +32,12 @@ use Psr\Log\NullLogger;
  *   in_progress                    →  unchanged (manual progress preserved)
  *   implemented                    →  unchanged
  *   verified                       →  unchanged
+ *
+ * Only requirements of frameworks the organisation runs count: the framework is
+ * active and its required modules are on for the document's organisation
+ * ({@see FrameworkModuleValidator::isFrameworkOperationalFor()}). A requirement id
+ * such as "A.5.15" appears in several catalogues; a framework the organisation did
+ * not take up gets no fulfilment row from a policy.
  *
  * Additionally:
  *   - sets fulfillmentPercentage to 25 when it was still 0 (conservative signal)
@@ -59,6 +66,7 @@ final class PolicyFulfillmentSyncService
         private readonly ComplianceRequirementRepository $requirementRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly FulfillmentDerivationService $derivation,
+        private readonly FrameworkModuleValidator $frameworkModules,
         private readonly ?AuditLogger $auditLogger = null,
         private readonly LoggerInterface $logger = new NullLogger(),
     ) {
@@ -74,8 +82,9 @@ final class PolicyFulfillmentSyncService
      *
      * @return array<string, string> requirement_id => new_status
      */
-    public function syncForDocument(Document $document, WizardRun $run): array
+    public function syncForDocument(Document $document): array
     {
+        $run = $document->getGeneratedFromWizardRun();
         $template = $document->getGeneratedFromTemplate();
         if ($template === null) {
             return [];
@@ -116,6 +125,10 @@ final class PolicyFulfillmentSyncService
             }
 
             foreach ($requirements as $requirement) {
+                $framework = $requirement->getFramework();
+                if ($framework === null || !$this->frameworkModules->isFrameworkOperationalFor($framework, $tenant)) {
+                    continue;
+                }
                 $fulfillment = $this->fulfillmentService->getOrCreateFulfillment($tenant, $requirement);
 
                 // A requirement a rule computes takes its value from the controls
@@ -164,7 +177,7 @@ final class PolicyFulfillmentSyncService
      *
      * @param array<string, string> $result requirement_id => new_status
      */
-    private function emitAuditBatch(array $result, Document $document, WizardRun $run): void
+    private function emitAuditBatch(array $result, Document $document, ?WizardRun $run): void
     {
         if ($this->auditLogger === null) {
             return;
@@ -178,7 +191,7 @@ final class PolicyFulfillmentSyncService
                 'requirement_ids' => array_keys($result),
                 'new_status'      => self::TARGET_STATUS,
                 'document_id'     => $document->getId(),
-                'wizard_run_id'   => $run->getId(),
+                'wizard_run_id'   => $run?->getId(),
                 'tag'             => self::AUDIT_TAG,
             ],
             description: sprintf(
@@ -187,7 +200,7 @@ final class PolicyFulfillmentSyncService
                 count($result),
                 self::TARGET_STATUS,
                 $document->getId() ?? 0,
-                $run->getId() ?? 0,
+                $run?->getId() ?? 0,
             ),
         );
     }

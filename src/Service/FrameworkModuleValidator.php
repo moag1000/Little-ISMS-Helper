@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\ComplianceFramework;
+use App\Entity\Tenant;
 use App\Repository\ComplianceFrameworkRepository;
 
 /**
@@ -47,6 +48,22 @@ final class FrameworkModuleValidator
             ];
         }
         return $issues;
+    }
+
+    /**
+     * The framework is one the organisation runs: switched on in the catalogue and every
+     * module it needs active for that organisation (not for whoever is logged in —
+     * jobs and listeners have no request tenant).
+     */
+    public function isFrameworkOperationalFor(ComplianceFramework $framework, Tenant $tenant): bool
+    {
+        if ($framework->isActive() !== true) {
+            return false;
+        }
+        $required = $framework->getRequiredModules();
+
+        return $required === []
+            || array_diff($required, $this->moduleConfigurationService->getActiveModulesForTenant($tenant)) === [];
     }
 
     public function isFrameworkOperational(ComplianceFramework $framework): bool

@@ -53,8 +53,7 @@ final class VariableCollectorTest extends TestCase
         string $last,
         string $email = 'user@example.com',
         ?Tenant $tenant = null,
-    ): User
-    {
+    ): User {
         $user = $this->createStub(User::class);
         $user->method('getId')->willReturn($id);
         $user->method('getTenant')->willReturn($tenant);
@@ -286,8 +285,10 @@ final class VariableCollectorTest extends TestCase
                 'crypto_allowlist' => ['AES-256', 'RSA-2048'],
                 'backup_rpo_hours' => 4,
             ],
+            // The key LifecycleStep really stores (it once read `review_interval_months`,
+            // which the step never writes, so {{ review.interval_months }} stayed open).
             WizardStepKeys::STEP_LIFECYCLE => [
-                'review_interval_months' => 12,
+                'default_review_interval_months' => 18,
             ],
         ]);
         $collector = $this->makeCollector();
@@ -298,7 +299,8 @@ final class VariableCollectorTest extends TestCase
         self::assertSame(4, $vars['risk.classification_levels']);
         self::assertSame('AES-256, RSA-2048', $vars['crypto.algorithms']);
         self::assertSame(4, $vars['backup.rpo_hours']);
-        self::assertSame(12, $vars['lifecycle.review_interval_months']);
+        self::assertSame(18, $vars['lifecycle.review_interval_months']);
+        self::assertSame(18, $vars['review.interval_months']);
     }
 
     #[Test]

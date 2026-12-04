@@ -9,6 +9,8 @@ use App\Repository\UserRepository;
 use App\Service\Document\DocumentEvidenceAttachmentInterface;
 use App\Service\Document\DocumentEvidenceAttachmentService;
 use App\Service\EmailNotificationService;
+use App\Service\PolicyWizard\PolicyFulfillmentSyncService;
+use App\Service\PolicyWizard\SoaAutoUpdateService;
 use DateTime;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
@@ -16,6 +18,7 @@ use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * + WS-9 + multi-framework evidence attachment.
@@ -41,6 +44,13 @@ use Psr\Log\LoggerInterface;
  *    other frameworks. A second flush is performed only if any new
  *    entities were created (ISO 27001 Cl. 7.5.3 audit trail).
  *
+ *  Policy in force (generated policies only):
+ *    The same drain moves the linked controls' implementation status up
+ *    ({@see SoaAutoUpdateService}, never down, audit entry per control) and the
+ *    fulfilment of the organisation's operational frameworks
+ *    ({@see PolicyFulfillmentSyncService}). Generation itself touches neither:
+ *    a draft is no evidence.
+ *
  * Idempotency: change-set guard ensures we only act on the first
  * approval transition. The DocumentEvidenceAttachmentService is
  * idempotent (UNIQUE constraint on DCL; contains() check on
@@ -63,6 +73,12 @@ final class DocumentApprovalListener
         private readonly ?EmailNotificationService $emailNotifier = null,
         private readonly ?UserRepository $userRepository = null,
         private readonly ?DocumentEvidenceAttachmentInterface $evidenceAttachmentService = null,
+        // Lazy: a Doctrine listener is built with the entity manager; these pull in the
+        // module configuration, which tests and the kernel must still be able to replace.
+        #[Autowire(lazy: true)]
+        private readonly ?SoaAutoUpdateService $soaAutoUpdate = null,
+        #[Autowire(lazy: true)]
+        private readonly ?PolicyFulfillmentSyncService $fulfillmentSync = null,
     ) {
     }
 
@@ -81,7 +97,7 @@ final class DocumentApprovalListener
         $this->maybeNotifyCsirt($document);
 
         // Queue for evidence attachment in postFlush.
-        if ($this->evidenceAttachmentService !== null && $document->getGeneratedFromTemplate() !== null) {
+        if ($document->getGeneratedFromTemplate() !== null) {
             $this->pendingEvidenceAttachment[] = $document;
         }
     }
@@ -95,7 +111,7 @@ final class DocumentApprovalListener
      */
     public function postFlush(PostFlushEventArgs $args): void
     {
-        if (empty($this->pendingEvidenceAttachment) || $this->evidenceAttachmentService === null) {
+        if ($this->pendingEvidenceAttachment === []) {
             return;
         }
 
@@ -108,10 +124,15 @@ final class DocumentApprovalListener
 
         foreach ($pending as $document) {
             try {
-                $stats = $this->evidenceAttachmentService->attachOnApproval($document);
-                if ($stats['iso27001_links'] > 0 || $stats['requirement_links'] > 0) {
+                if (($this->soaAutoUpdate?->propagateForDocument($document) ?? []) !== []) {
                     $didPersist = true;
                 }
+                $stats = $this->evidenceAttachmentService?->attachOnApproval($document);
+                if ($stats !== null && ($stats['iso27001_links'] > 0 || $stats['requirement_links'] > 0)) {
+                    $didPersist = true;
+                }
+                // Flushes its own rows (fulfilment derivation needs them written).
+                $this->fulfillmentSync?->syncForDocument($document);
             } catch (\Throwable $e) {
                 $this->logger->warning('DocumentApprovalListener: evidence attachment failed', [
                     'document_id' => $document->getId(),
