@@ -61,13 +61,23 @@ final class SectionExtensionRegistry
      * `document_section` catalogues (GDPR) are not handled here. A section whose
      * translation is missing is skipped rather than rendered as a raw key.
      *
+     * Each text goes in front of the policy's closing note ({@see PolicyBodyComposer}) and, when it
+     * does not bring its own Markdown heading, under one named after the standard, so the reader
+     * sees which norm a paragraph belongs to.
+     *
      * @param list<string>                                  $standards WizardRun::getStandardsAdopted()
      * @param callable(string $key, string $standard): string $translate returns $key when untranslated
+     * @param (callable(string $standard): string)|null      $headingFor heading line for a standard ('' = none)
      *
      * @return array{body: string, applied: list<string>}
      */
-    public function appendBodyExtensions(string $body, string $topic, array $standards, callable $translate): array
-    {
+    public function appendBodyExtensions(
+        string $body,
+        string $topic,
+        array $standards,
+        callable $translate,
+        ?callable $headingFor = null,
+    ): array {
         $applied = [];
         foreach ($this->catalogues as $catalogue) {
             $standard = $catalogue->getStandard();
@@ -88,7 +98,9 @@ final class SectionExtensionRegistry
                     ]);
                     continue;
                 }
-                $body = rtrim($body) . "\n\n" . trim($text) . "\n";
+                $text = trim($text);
+                $heading = $headingFor !== null && !str_starts_with($text, '#') ? trim($headingFor($standard)) : '';
+                $body = PolicyBodyComposer::insertBeforeClosingNote($body, $heading !== '' ? $heading . "\n\n" . $text : $text);
                 $applied[] = $standard;
             }
         }
