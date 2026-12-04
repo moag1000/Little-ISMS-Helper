@@ -31,7 +31,7 @@ use App\Security\TenantOwnership;
 class VariableCollector
 {
     /** BSI IT-Grundschutz-Kompendium edition the BSI templates are written against. */
-    public const string BSI_KOMPENDIUM_EDITION = 'Edition 2023';
+    public const string BSI_KOMPENDIUM_EDITION = '2023';
 
     /** Role name in a policy text => wizard role slot that holds the same function. */
     private const array ROLE_ALIASES = [

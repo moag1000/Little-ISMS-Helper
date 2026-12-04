@@ -9,6 +9,7 @@ use App\Entity\PolicyTemplate;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\UserRepository;
+use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
 /**
  * Audience resolver for {@see Document} → list of {@see User} that must
@@ -40,29 +41,32 @@ final class PolicyAudienceResolver
      * any of the listed roles. Topics not listed default to "everyone".
      *
      * Topics map to PolicyTemplate.topic (e.g. `cryptography`, `hr_security`,
-     * `acceptable_use`). The values are RBAC role names matched via
-     * {@see User::getRoles()}.
+     * `acceptable_use`). The values are role names of `security.yaml`, matched with the
+     * role hierarchy (a super admin holds ROLE_ADMIN). There is no IT-operations or
+     * developer role: the technical topics go to the administrators, everybody else
+     * gets them only when picked on the document page. The privacy policy is for every
+     * person handling personal data, not for the DPO alone.
      *
      * @var array<string, list<string>>
      */
     private const TOPIC_AUDIENCE_MAP = [
         // Narrow audiences — only role-holders need to acknowledge.
-        'cryptography'              => ['ROLE_IT_OPERATIONS', 'ROLE_ADMIN'],
-        'logging'                   => ['ROLE_IT_OPERATIONS', 'ROLE_ADMIN'],
-        'patch_management'          => ['ROLE_IT_OPERATIONS', 'ROLE_ADMIN'],
-        'secure_configuration'      => ['ROLE_IT_OPERATIONS', 'ROLE_ADMIN'],
-        'network_security'          => ['ROLE_IT_OPERATIONS', 'ROLE_ADMIN'],
-        'secure_development'        => ['ROLE_IT_OPERATIONS', 'ROLE_DEVELOPER'],
-        'privacy_pii'               => ['ROLE_DPO'],
+        'cryptography'              => ['ROLE_ADMIN'],
+        'logging'                   => ['ROLE_ADMIN'],
+        'patch_management'          => ['ROLE_ADMIN'],
+        'secure_configuration'      => ['ROLE_ADMIN'],
+        'network_security'          => ['ROLE_ADMIN'],
+        'secure_development'        => ['ROLE_ADMIN'],
         // Everything else (acceptable_use, hr_security, information_classification,
         // information_transfer, identity_management, authentication_information,
         // backup, malware, supplier_relationships, project_management,
         // incident_management, continuity, threat_intelligence, mobile_device,
-        // asset_management, physical_security, top_level …) → all active users.
+        // asset_management, physical_security, privacy_pii, top_level …) → all active users.
     ];
 
     public function __construct(
         private readonly UserRepository $userRepository,
+        private readonly ?RoleHierarchyInterface $roleHierarchy = null,
     ) {
     }
 
@@ -200,7 +204,8 @@ final class PolicyAudienceResolver
         $rolesLookup = array_fill_keys($roles, true);
         $result = [];
         foreach ($this->filterByTenant($tenant) as $user) {
-            foreach ($user->getRoles() as $userRole) {
+            $userRoles = $this->roleHierarchy?->getReachableRoleNames($user->getRoles()) ?? $user->getRoles();
+            foreach ($userRoles as $userRole) {
                 if (isset($rolesLookup[$userRole])) {
                     $result[] = $user;
                     break;
