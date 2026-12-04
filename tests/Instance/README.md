@@ -72,9 +72,18 @@ runter). Die Probe schweigt nicht über das, was sie nicht kann: Ressourcen ohne
 ## Seitenliste für die Barrierefreiheit (W15)
 
 `browser/pages.json` ist die eine Liste der Seiten. Neue Seite oder mehr Rollen = eine Zeile; die Erwartung der Probe
-(`pagesChecked`, `axeRuns`) folgt daraus. Heute: 32 Seiten, überwiegend Admin/Manager/Nutzer, Kernseiten mit den sechs
-axe-Rollen. W15 weitet `roles` auf alle 16 Rollen aus, ergänzt Reflow (320 px) und Tastaturdurchlauf; ein `{Klasse}` im Pfad wird
-durch den ersten Datensatz der Holding ersetzt.
+(`pagesChecked`) folgt daraus. Heute 32 Seiten, die 30 angemeldeten mit **allen 16 Rollen** (eine Seite, die eine Rolle nicht sehen
+darf, antwortet 403 und zählt als besucht, axe läuft nur auf Seiten mit Antwort < 400 oder `axeAnyStatus`). Pro Seite und Rolle:
+
+- axe WCAG 2.2 AA in hell und dunkel (Ratsche `axeKnown` in `budgets.json`: leer, ein Fund ist rot);
+- **Reflow bei 320 px** (WCAG 1.4.10): die Seite selbst darf nicht seitwärts scrollen; Tabellen scrollen im eigenen Container.
+  Ratsche `reflowKnown` (Seitenschlüssel), die nur kleiner wird; Fundstelle (Element) steht im Ergebnis;
+- `modals.spec.ts`: **Tastaturdurchlauf** der Dialoge (Enter öffnet, Fokus liegt im Dialog, Tab/Umschalt+Tab verlassen ihn
+  nicht, Escape schließt, Fokus kehrt zum Auslöser zurück) auf drei Seiten mit Dialog. Fehlt der Auslöser, ist das ein Fund, kein Überspringen.
+
+Lokal braucht der Browserlauf echte Frontend-Pakete: `cloud_vendor.py` legt leere Platzhalter in `assets/vendor/` an
+(ohne Stimulus läuft kein Dialog, ohne Bootstrap-CSS stimmt kein Kontrast). Im Cloud-Thread die Pakete per `npm i` holen und
+je Paket mit `esbuild --bundle --format=esm` nach `assets/vendor/<paket>/<name>.index.js` legen, dann `asset-map:compile`.
 
 ## Lokal ohne CI-Kosten
 

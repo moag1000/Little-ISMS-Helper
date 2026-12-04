@@ -146,7 +146,7 @@
                     <i class="fa-icon fa-icon--{{ c.icon }}" aria-hidden="true"></i>
                     {{ ('my_day.section.' ~ c.key)|trans({}, 'my_day') }}
                     {% if c.key in hinted %}
-                        <i class="fa-icon fa-icon--nav-info-circle text-muted my-day-section__hint-icon d-none d-sm-inline"
+                        <i role="img" class="fa-icon fa-icon--nav-info-circle text-muted my-day-section__hint-icon d-none d-sm-inline"
                            title="{{ ('my_day.hint.' ~ c.key)|trans({}, 'my_day') }}" aria-label="{{ ('my_day.hint.' ~ c.key)|trans({}, 'my_day') }}"></i>
                     {% endif %}
                     {{ pill.render(c.count, c.tone == 'danger' ? c.tone : 'neutral', {class: 'ms-1'}) }}

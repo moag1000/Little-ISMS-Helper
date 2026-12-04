@@ -49,7 +49,7 @@
        via extras_before_actions; dialog markup lives OUTSIDE the form (after
        form_end) so the nested-<form> HTML-invalidity trap is avoided. #}
     {% set _bc_quick_create_triggers %}
-        <div class="quick-create-empty-state-row mt-3 d-flex flex-wrap gap-3 align-items-center" aria-label="{{ 'quick_create.cta'|trans({}, 'quick_create') }}">
+        <div role="group" class="quick-create-empty-state-row mt-3 d-flex flex-wrap gap-3 align-items-center" aria-label="{{ 'quick_create.cta'|trans({}, 'quick_create') }}">
             <div class="d-flex flex-column gap-2">
                 <span class="text-muted small">{{ 'quick_create.hint.missing_crisis_team'|trans({}, 'quick_create') }}</span>
                 {% include '_components/_quick_create_modal_trigger.html.twig' with {

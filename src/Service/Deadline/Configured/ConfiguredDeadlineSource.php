@@ -156,7 +156,15 @@ final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredS
 
     public function titleOf(object $item): string
     {
-        return (string) $this->expressions->evaluate($this->definition->title, ['item' => $item]);
+        $title = trim((string) $this->expressions->evaluate($this->definition->title, ['item' => $item]));
+        if ($title !== '') {
+            return $title;
+        }
+
+        // A record whose title fields are all empty still needs a name: the list link of My Day is named by it (WCAG 2.4.4).
+        $id = $this->accessor->isReadable($item, 'id') ? $this->accessor->getValue($item, 'id') : null;
+
+        return $this->definition->label . ($id !== null ? ' #' . $id : '');
     }
 
     public function isCompleted(object $item): bool

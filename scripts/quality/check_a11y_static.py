@@ -23,6 +23,10 @@ Checks over templates/ (dev-only templates under templates/dev/ excluded):
                backdrop/close handlers and `row-click#navigate` (follows the
                row's link) are exempt
 
+  label-role   `aria-label` / `aria-labelledby` on a generic element (span, div, i, p, li, td, b,
+               em, strong, small) without a `role` — axe `aria-prohibited-attr`: the name is not
+               spoken (found by the nightly run on the pager, #1281)
+
 A line may opt out with `{# a11y-ok: <reason> #}` on the same or the line before.
 
 Exit-codes: 0 clean, 1 violations, 2 I/O error.
@@ -39,6 +43,7 @@ TEMPLATES = ROOT / "templates"
 EXCLUDED_DIRS = {"dev"}
 BANNER_ALLOWED = {"base.html.twig", "base_auth.html.twig", "base_public.html.twig"}
 NON_INTERACTIVE = {"div", "span", "li", "tr", "td", "p", "section", "article", "img", "i", "header", "footer", "ul"}
+LABEL_PROHIBITED = ("span", "div", "i", "p", "li", "td", "b", "em", "strong", "small")
 INTERACTIVE_ROLES = {"button", "link", "tab", "menuitem", "checkbox", "switch", "option", "radio", "treeitem"}
 
 # A click on a dialog backdrop closes it; keyboard users close with Escape.
@@ -178,6 +183,11 @@ def check_file(path: Path) -> list[str]:
             role = (attr(tag, "role") or "").strip()
             if role not in INTERACTIVE_ROLES or attr(tag, "tabindex") is None:
                 report(start, "click", f'click handler on <{name}> without role="button" + tabindex="0"')
+
+    for name in LABEL_PROHIBITED:
+        for start, _end, tag in open_tags(text, name):
+            if (filled(tag, "aria-label") or filled(tag, "aria-labelledby")) and not (attr(tag, "role") or "").strip():
+                report(start, "label-role", f'<{name}> with aria-label but no role — a generic element is not named (use visually-hidden text)')
     return out
 
 

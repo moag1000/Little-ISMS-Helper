@@ -509,6 +509,12 @@ html * {
     --bs-tertiary-bg:           var(--surface-3);
     --bs-body-secondary-color:  var(--fg-2);
     --bs-body-tertiary-color:   var(--fg-3);
+    /* Bootstrap 5.3 reads `--bs-secondary-color` / `--bs-tertiary-color` (not the `-body-` names): unmapped they stay
+       literal dark greys (rgba(33,37,41,.75)) and vanish on the dark surfaces — W15 */
+    --bs-secondary-color:       var(--fg-2);
+    --bs-tertiary-color:        var(--fg-3);
+    /* `<code class="fw-bold">` escapes `code:not([class])`; Bootstrap's default pink #d63384 is 4.16:1 on --bg */
+    --bs-code-color:            var(--primary-strong);
     --bs-emphasis-color:        var(--fg);
     --bs-heading-color:         var(--fg);
 

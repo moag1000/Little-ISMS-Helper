@@ -351,7 +351,7 @@
 
 {# ── Tenant strip ── #}
 {% if app.user %}
-<div class="sb-tenant" aria-label="{{ 'nav.tenant_info'|trans({}, 'nav') }}">
+<div role="group" class="sb-tenant" aria-label="{{ 'nav.tenant_info'|trans({}, 'nav') }}">
     {% if app.user.tenant %}
     <div class="sb-tenant__row">
         <span class="sb-tenant__label">{{ 'nav.mega.tenant.organisation'|trans({}, 'nav') }}</span>
@@ -370,7 +370,7 @@
 {% endif %}
 
 {# ── Density toggle — endpoint + CSRF for server-side persist ── #}
-<div class="sb-density"
+<div role="group" class="sb-density"
      data-controller="density-toggle"
      data-density-toggle-endpoint-value="{{ app.user ? path('app_preferences_density') : '' }}"
      data-density-toggle-csrf-value="{{ app.user ? csrf_token('density_toggle_' ~ app.user.id) : '' }}"

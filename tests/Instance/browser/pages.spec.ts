@@ -55,19 +55,24 @@ const EXPECTED = {
     skipped: PAGES.filter((p) => !p.anonymous && resolvePath(p.path) === null).length,
 };
 /** Ratchet file: statements per page and the axe findings already known (tests/Instance/budgets.json). */
-const budgets: { statementsPerPage: Record<string, number>; axeKnown: string[] } = JSON.parse(
+const budgets: { statementsPerPage: Record<string, number>; axeKnown: string[]; reflowKnown?: string[] } = JSON.parse(
     readFileSync(resolve(__dirname, '..', 'budgets.json'), 'utf8'),
 );
 const BUDGET = budgets.statementsPerPage;
 const KNOWN = new Set(budgets.axeKnown);
+/** Pages known to scroll sideways at 320 px (WCAG 1.4.10), `page` keys — W15 removes them, never adds. */
+const REFLOW_KNOWN = new Set(budgets.reflowKnown ?? []);
+const REFLOW_WIDTH = 320;
 
 type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string };
-const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number } = {
+const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
     findings: [],
     queries: {},
     problems: [],
     checked: 0,
     axeRuns: 0,
+    reflowRuns: 0,
+    reflow: [],
 };
 
 function save(): void {
@@ -77,6 +82,9 @@ function save(): void {
         ...state.findings
             .filter((f) => !KNOWN.has(`${f.page}:${f.rule}`))
             .map((f) => `NEW axe ${f.impact} ${f.rule} × ${f.nodes} on ${f.page} as ${f.role} (${f.theme}): ${f.help}`),
+        ...state.reflow
+            .filter((f) => !REFLOW_KNOWN.has(f.page))
+            .map((f) => `NEW reflow: ${f.page} as ${f.role} scrolls sideways at ${REFLOW_WIDTH} px by ${f.overflow} px (${f.culprits.join(', ')})`),
         ...Object.entries(state.queries).flatMap(([page, perRole]) =>
             Object.entries(perRole)
                 .filter(([, n]) => n > (BUDGET[page] ?? BUDGET.default))
@@ -99,6 +107,8 @@ function save(): void {
                 numbers: {
                     pagesChecked: state.checked,
                     axeRuns: state.axeRuns,
+                    reflowRuns: state.reflowRuns,
+                    reflowFindings: state.reflow.length,
                     pagesListed: PAGES.length,
                     pagesSkippedNoRecord: EXPECTED.skipped,
                     axeFindings: state.findings.length,
@@ -112,6 +122,7 @@ function save(): void {
                 },
                 matrix: { queries: state.queries },
                 axe: state.findings,
+                reflow: state.reflow,
             },
             null,
             2,
@@ -149,6 +160,50 @@ test.describe.configure({ mode: 'serial' });
 test.setTimeout(900_000);
 test.afterAll(() => save());
 
+/**
+ * Reflow (WCAG 1.4.10): at 320 px the page must not scroll sideways. Tables and code blocks may scroll inside their own
+ * container (that is fine); what counts is the document itself. Culprits: elements whose right edge is past the
+ * viewport and that sit in no scrolling ancestor.
+ */
+async function reflow(page: Page, target: PageSpec, slug: string): Promise<void> {
+    await page.setViewportSize({ width: REFLOW_WIDTH, height: 640 });
+    await page.waitForTimeout(250);
+    const result = await page.evaluate((width) => {
+        const root = document.documentElement;
+        const overflow = Math.max(root.scrollWidth, document.body.scrollWidth) - width;
+        const inScroller = (el: Element): boolean => {
+            for (let p: Element | null = el; p && p !== document.body; p = p.parentElement) {
+                const style = getComputedStyle(p);
+                // off-canvas drawers and flyouts are fixed to the viewport and never widen the document
+                const o = p === el ? 'visible' : style.overflowX;
+                if (style.position === 'fixed' || o === 'auto' || o === 'scroll' || o === 'hidden' || o === 'clip') {
+                    return true;
+                }
+            }
+            return false;
+        };
+        const culprits: string[] = [];
+        if (overflow > 1) {
+            for (const el of Array.from(document.body.querySelectorAll('*'))) {
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && r.right > width + 1 && !inScroller(el)) {
+                    culprits.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${String(el.getAttribute('class') ?? '').split(/\s+/)[0]}`);
+                    if (culprits.length >= 3) {
+                        break;
+                    }
+                }
+            }
+        }
+        return { overflow, culprits };
+    }, REFLOW_WIDTH);
+    state.reflowRuns += 1;
+    if (result.overflow > 1) {
+        state.reflow.push({ page: target.key, role: slug, overflow: result.overflow, culprits: result.culprits });
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(100);
+}
+
 async function visit(page: Page, target: PageSpec, path: string, slug: string): Promise<void> {
     const response = await page.goto(path, { waitUntil: 'networkidle' });
     const status = response?.status() ?? 0;
@@ -167,6 +222,7 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
     if (status >= 400 && !target.axeAnyStatus) {
         return;
     }
+    await reflow(page, target, slug);
     for (const theme of ['light', 'dark'] as const) {
         await setTheme(page, theme);
         const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
