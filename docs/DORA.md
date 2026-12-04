@@ -53,7 +53,7 @@ Datei: `src/Command/LoadDoraRtsItsFullCommand.php`
 | `RTS-ICT-RMF-SIMPL-Art.X` | RTS vereinfachtes ICT-RMF (Art. 16 DORA) | JC 2023/86 |
 | `RTS-INC-CLASS-Art.X` | RTS Klassifizierung Hauptvorfaelle | CDR 2024/1772 |
 | `RTS-INC-REPORT-Art.X` | RTS Meldeinhalte/Templates | CDR 2024/1774 |
-| `ITS-INC-REPORT-Art.X` | ITS Meldetemplates | CIR (EU) 2024/2955 |
+| `ITS-INC-REPORT-Art.X` | ITS Meldetemplates | CIR (EU) 2025/302 |
 | `ITS-Register-B.XX.YY` | ITS Register of Information Templates | CIR (EU) 2024/2956 |
 | `RTS-Subcontracting-Art.X` | RTS Subcontracting | CDR 2025/532 |
 | `RTS-TLPT-Art.X` | RTS Threat-Led Penetration Testing | JC 2024 |
@@ -64,7 +64,7 @@ Datei: `src/Command/LoadDoraRtsItsFullCommand.php`
 - JC 2023/86 — Final Report RTS ICT Risk Management Framework (EBA/EIOPA/ESMA)
 - CIR (EU) 2024/1772 — RTS Klassifizierung ICT-Hauptvorfaelle (Art. 18 DORA)
 - CIR (EU) 2024/1774 — RTS Meldeinhalt ICT-Vorfaelle (Art. 20 DORA)
-- CIR (EU) 2024/2955 — ITS Meldetemplates (Art. 20 DORA)
+- CIR (EU) 2025/302 — ITS Meldeformulare und -templates (Art. 20 DORA)
 - CIR (EU) 2024/2956 — ITS Register of Information (Art. 28 Abs. 9 DORA)
 - CDR (EU) 2025/532 — RTS Subcontracting (Art. 30 Abs. 5 DORA)
 

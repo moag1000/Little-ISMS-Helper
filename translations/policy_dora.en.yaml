@@ -684,7 +684,7 @@ policy:
                         - **intermediate report:** within 72 hours of initial notification, then weekly until normal activity;
                         - **final report:** within 1 month of initial notification with full root-cause analysis, lessons learned and cost.
 
-                        **Significant cyber threat.** Voluntary reporting pursuant to Art. 23 DORA and Commission Delegated Regulation (EU) 2024/1774 Art. 11.
+                        **Significant cyber threat.** Voluntary reporting pursuant to Art. 19(2) DORA and Commission Delegated Regulation (EU) 2025/301 Art. 6.
 
                         **Recipients and channel.** Competent authority: {{ dora.competent_authority }}. Channel: per tenant-specific configuration. On a data-protection-relevant trigger: additional notification to the data protection supervisory authority pursuant to Art. 33 GDPR by {{ roles.dpo.fullName }}.
 
