@@ -554,12 +554,18 @@ incident:
     interim_request: Anforderung erfassen
     dora_title: DORA-Meldungen (Art. 19)
     dora_export: 'JSON für die Meldung'
+    dora_classified_at: 'Als schwerwiegend eingestuft: %at%'
+    dora_classified_at_missing: 'Einstufungszeitpunkt nicht erfasst. Die Erstmeldefrist gilt bis 24 h nach Erkennung, früher, wenn die Einstufung früher lag.'
+    dora_classified_at_enter: Einstufungszeitpunkt eintragen
+    dora_classified_at_field: Eingestuft am
+    dora_classified_at_reason: Grund (z. B. Protokoll der Einstufung)
+    dora_classified_at_save: Speichern
     duty:
       nis2_24h: NIS-2-Frühwarnung (24 h)
       nis2_72h: NIS-2-Meldung (72 h)
       nis2_1mo: NIS-2-Abschlussbericht (1 Monat)
       nis2_interim: 'NIS-2-Zwischenbericht auf Anforderung (Art. 23 Abs. 4 c)'
-      dora_4h: 'Erstmeldung (4 h nach Klassifizierung, spätestens 24 h)'
+      dora_4h: 'Erstmeldung (4 h nach Einstufung als schwerwiegend, spätestens 24 h nach Kenntnis)'
       dora_72h: Zwischenbericht (72 h nach der Erstmeldung)
       dora_1mo: Abschlussbericht (1 Monat nach dem Zwischenbericht)
       gdpr_72h: DSGVO-Meldung an die Aufsicht (72 h)
@@ -570,6 +576,9 @@ incident:
     reported_at_invalid: 'Meldezeitpunkt liegt in der Zukunft oder vor der Erkennung des Vorfalls.'
     reported_at_reason_required: 'Rückdatierte Meldezeit braucht eine Portal-Referenz als Grund.'
     interim_requested: Anforderung erfasst.
+    classified_at_saved: Einstufungszeitpunkt gespeichert.
+    classified_at_invalid: 'Einstufungszeitpunkt liegt in der Zukunft, vor der Erkennung oder nach dem erfassten Zeitpunkt.'
+    classified_at_reason_required: 'Der Einstufungszeitpunkt braucht einen Grund.'
 # Junior-ISB-Audit P-12 rollout — 9001-bridge for Incident form.
 iso_9001_bridge:
     incident: 'In ISO 9001 sind Vorfälle Teil von Klausel 8.7 (Steuerung nichtkonformer Ergebnisse) + 10.2 (Nichtkonformität & Korrekturmaßnahme). ISO 27001 A.5.24-27 erweitert um Plan/Bewerten/Behandeln/Lernen — die 9001-Logik bleibt: was ist passiert, was tun wir jetzt, was lernen wir daraus.'

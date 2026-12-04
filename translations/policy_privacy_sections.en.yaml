@@ -300,10 +300,10 @@ policy:
                             {{ tenant.legal_name }} operates the following stages:
 
                             1. **Detection (T0)** — Reported by employees, monitoring, a processor or third party. The Art. 33 GDPR clock starts when the controller becomes aware per EDPB Guidelines 9/2022.
-                            2. **Initial classification (T0 + 4 hours)** — For DORA-scoped tenants, the initial notification under Art. 19(4) DORA is triggered within 4 hours after major-incident classification.
+                            2. **DORA initial notification (classification + 4 hours, at the latest T0 + 24 hours)** — For DORA-scoped tenants, the initial notification under Art. 19(4) DORA is due 4 hours after classification as major, at the latest 24 hours after awareness; where the classification comes later than that, 4 hours after the classification (Delegated Regulation (EU) 2025/301 Art. 5).
                             3. **Risk assessment (T0 + 24 hours)** — Risk to the rights and freedoms of natural persons is assessed per EDPB Guidelines 9/2022 (nature and confidentiality, number of data subjects, identifiability, severity).
                             4. **Authority notification under Art. 33 GDPR (T0 + 72 hours)** — Where a likely risk is identified, the competent supervisory authority is notified with the minimum content required by Art. 33(3) GDPR. Late notifications are justified per Art. 33(1) sentence 2 GDPR.
-                            5. **DORA intermediate report (T0 + 72 hours)** — For DORA-scoped tenants, the intermediate report under Art. 19 DORA is filed within 72 hours of classification.
+                            5. **DORA intermediate report (initial notification + 72 hours)** — For DORA-scoped tenants, the intermediate report under Art. 19 DORA is filed at the latest 72 hours after submission of the initial notification.
                             6. **Communication to data subjects under Art. 34 GDPR** — Where a likely high risk is determined, data subjects are informed without undue delay in clear and plain language. Art. 34(3) GDPR measures may exclude the obligation.
                             7. **DORA final report (T0 + 1 month)** — For DORA-scoped tenants, the final report with root-cause analysis and lessons learned is filed no later than one month after classification.
 

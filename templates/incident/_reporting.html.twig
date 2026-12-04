@@ -2,6 +2,7 @@
    Macros: mark() = "Als gemeldet markieren" for one report,
    assessment() = pre-check + the organisation's decision,
    dora() = DORA report list from reporting_duties(),
+   classifiedAt() = when the incident was classified as major (RTS 2025/301 Art. 5),
    interim() = NIS-2 intermediate report on request (Art. 23 (4) (c)). #}
 
 {% macro mark(incident, field) %}
@@ -49,6 +50,7 @@
     {% import '_components/_status_pill.html.twig' as pill %}
     <div id="dora-reporting" class="detail-section fa-show-section">
         <h3 class="h5">{{ 'incident.reporting.dora_title'|trans({}, 'incident') }}</h3>
+        {{ _rep.classifiedAt(incident) }}
         <ul class="list-unstyled mb-0">
             {% for duty in duties %}
                 <li class="d-flex flex-wrap align-items-center gap-2 mb-2">
@@ -68,6 +70,35 @@
             {% endfor %}
         </ul>
     </div>
+{% endmacro %}
+
+{% macro classifiedAt(incident) %}
+    {% set _at = incident.doraMajorClassifiedAt %}
+    <p class="mb-2" data-testid="dora-classified-at">
+        {% if _at %}
+            {{ 'incident.reporting.dora_classified_at'|trans({'%at%': _at|fa_datetime}, 'incident') }}
+        {% else %}
+            <span class="text-muted">{{ 'incident.reporting.dora_classified_at_missing'|trans({}, 'incident') }}</span>
+        {% endif %}
+    </p>
+    {% if is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', incident) %}
+        <details class="mb-3">
+            <summary>{{ 'incident.reporting.dora_classified_at_enter'|trans({}, 'incident') }}</summary>
+            <form method="post" action="{{ path('app_incident_reporting_classified', {id: incident.id}) }}" class="d-flex flex-wrap align-items-end gap-2 mt-2">
+                <input type="hidden" name="_token" value="{{ csrf_token('incident_reporting_' ~ incident.id) }}">
+                <div>
+                    <label class="form-label mb-0" for="dora-classified-at-{{ incident.id }}">{{ 'incident.reporting.dora_classified_at_field'|trans({}, 'incident') }}</label>
+                    <input type="datetime-local" class="form-control form-control-sm" id="dora-classified-at-{{ incident.id }}" name="classified_at" required
+                           max="{{ (_at ?? 'now')|date('Y-m-d\\TH:i') }}"{% if incident.detectedAt %} min="{{ incident.detectedAt|date('Y-m-d\\TH:i') }}"{% endif %}>
+                </div>
+                <div>
+                    <label class="form-label mb-0" for="dora-classified-reason-{{ incident.id }}">{{ 'incident.reporting.dora_classified_at_reason'|trans({}, 'incident') }}</label>
+                    <input type="text" class="form-control form-control-sm" id="dora-classified-reason-{{ incident.id }}" name="reason" maxlength="1000" required>
+                </div>
+                <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost" data-testid="dora-classified-at-save">{{ 'incident.reporting.dora_classified_at_save'|trans({}, 'incident') }}</button>
+            </form>
+        </details>
+    {% endif %}
 {% endmacro %}
 
 {% macro interim(incident) %}

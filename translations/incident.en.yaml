@@ -544,12 +544,18 @@ incident:
     interim_request: Record request
     dora_title: DORA reports (Art. 19)
     dora_export: 'JSON for the report'
+    dora_classified_at: 'Classified as major: %at%'
+    dora_classified_at_missing: 'Classification time not recorded. The initial notification is due 24 h after detection, earlier if the classification was earlier.'
+    dora_classified_at_enter: Enter classification time
+    dora_classified_at_field: Classified at
+    dora_classified_at_reason: Reason (e.g. minutes of the classification)
+    dora_classified_at_save: Save
     duty:
       nis2_24h: NIS-2 early warning (24 h)
       nis2_72h: NIS-2 notification (72 h)
       nis2_1mo: NIS-2 final report (1 month)
       nis2_interim: 'NIS-2 intermediate report on request (Art. 23 (4) (c))'
-      dora_4h: 'Initial notification (4 h after classification, 24 h at the latest)'
+      dora_4h: 'Initial notification (4 h after classification as major, 24 h after awareness at the latest)'
       dora_72h: Intermediate report (72 h after the initial notification)
       dora_1mo: Final report (1 month after the intermediate report)
       gdpr_72h: GDPR notification to the authority (72 h)
@@ -560,6 +566,9 @@ incident:
     reported_at_invalid: 'The time of report is in the future or before the incident was detected.'
     reported_at_reason_required: 'A back-dated time of report needs a portal reference as reason.'
     interim_requested: Request recorded.
+    classified_at_saved: Classification time saved.
+    classified_at_invalid: 'The classification time is in the future, before detection or after the recorded time.'
+    classified_at_reason_required: 'The classification time needs a reason.'
 # Junior-ISB-Audit P-12 rollout — 9001 bridge for Incident form.
 iso_9001_bridge:
     incident: 'In ISO 9001 incidents are covered by Clause 8.7 (control of nonconforming outputs) + 10.2 (nonconformity & corrective action). ISO 27001 A.5.24-27 extends the cycle (plan / assess / respond / learn) — same 9001 logic: what happened, what do we do now, what do we learn from it.'

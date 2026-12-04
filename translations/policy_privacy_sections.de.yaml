@@ -300,10 +300,10 @@ policy:
                             Die {{ tenant.legal_name }} bewirtschaftet folgende Stufen:
 
                             1. **Erkennung (T0)** — Meldung durch Mitarbeitende, Monitoring, Auftragsverarbeiter oder Dritte. Die Frist nach Art. 33 DSGVO laeuft ab Kenntniserlangung durch den Verantwortlichen im Sinne der EDSA-Leitlinien 9/2022.
-                            2. **Erstklassifizierung (T0 + 4 Stunden)** — Bei DORA-pflichtigen Tenants wird die Pflicht zur Erstmeldung nach Art. 19 Abs. 4 DORA-VO innerhalb von 4 Stunden nach Klassifizierung als major incident ausgeloest.
+                            2. **DORA-Erstmeldung (Einstufung + 4 Stunden, spätestens T0 + 24 Stunden)** — Bei DORA-pflichtigen Tenants ist die Erstmeldung nach Art. 19 Abs. 4 DORA-VO 4 Stunden nach Einstufung als schwerwiegend fällig, spätestens 24 Stunden nach Kenntnis; bei Einstufung nach diesen 24 Stunden 4 Stunden nach der Einstufung (Delegierte Verordnung (EU) 2025/301 Art. 5).
                             3. **Risikobewertung (T0 + 24 Stunden)** — Bewertung des Risikos für die Rechte und Freiheiten natuerlicher Personen anhand der EDSA-Leitlinien 9/2022 (Art und Vertraulichkeit der Daten, Anzahl Betroffener, Identifizierbarkeit, Schwere).
                             4. **Aufsichtsbehoerden-Meldung nach Art. 33 DSGVO (T0 + 72 Stunden)** — Bei voraussichtlichem Risiko erfolgt die Meldung mit den Mindestangaben nach Art. 33 Abs. 3 DSGVO. Verspaetete Meldungen sind nach Art. 33 Abs. 1 Satz 2 DSGVO zu begruenden.
-                            5. **DORA-Zwischenmeldung (T0 + 72 Stunden)** — Fuer DORA-pflichtige Tenants nach Art. 19 DORA-VO innerhalb von 72 Stunden ab Klassifizierung.
+                            5. **DORA-Zwischenmeldung (Erstmeldung + 72 Stunden)** — Für DORA-pflichtige Tenants nach Art. 19 DORA-VO spätestens 72 Stunden nach Übermittlung der Erstmeldung.
                             6. **Benachrichtigung Betroffener nach Art. 34 DSGVO** — Bei voraussichtlich hohem Risiko unverzueglich in klarer und einfacher Sprache. Art. 34 Abs. 3 DSGVO kann die Pflicht entfallen lassen.
                             7. **DORA-Abschlussmeldung (T0 + 1 Monat)** — Fuer DORA-pflichtige Tenants mit Ursachenanalyse und Lessons-Learned spaetestens einen Monat nach Klassifizierung.
 

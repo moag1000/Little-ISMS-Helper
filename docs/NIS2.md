@@ -231,7 +231,7 @@ welche Meldungen ein Vorfall oder eine Datenpanne schuldet und bis wann:
 | NIS-2-Frühwarnung | 24 h | Erkennung | `earlyWarningReportedAt` |
 | NIS-2-Meldung | 72 h | Erkennung | `detailedNotificationReportedAt` |
 | NIS-2-Abschlussbericht | 1 Kalendermonat | tatsächliche 72-h-Meldung, sonst deren Frist | `finalReportSubmittedAt` |
-| DORA-Erstmeldung | 4 h nach Klassifizierung, spätestens 24 h | Erkennung | `initialReportSubmittedAt` |
+| DORA-Erstmeldung | 4 h, spätestens 24 h nach Erkennung; Einstufung nach 24 h: 4 h | Einstufung als schwerwiegend (`doraMajorClassifiedAt`), ohne sie Erkennung | `initialReportSubmittedAt` |
 | DORA-Zwischenbericht | 72 h | Erstmeldung, sonst deren Frist | `intermediateReportSubmittedAt` |
 | DORA-Abschlussbericht | 1 Kalendermonat | Zwischenbericht, sonst dessen Frist | `doraFinalReportSubmittedAt` |
 | DSGVO Art. 33 | 72 h | Kenntnisnahme (`DataBreach.detectedAt`) | `supervisoryAuthorityNotifiedAt` |

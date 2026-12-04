@@ -296,7 +296,7 @@ class DoraComplianceController extends AbstractController
         $reportedIn4h = 0;
         if ($totalMajorIncidents > 0) {
             foreach ((clone $major)->setMaxResults(1000)->getQuery()->getResult() as $incident) {
-                if ($this->reportingPlanner->duty($incident, SlaDeadlineType::DoraInitialNotification4h)?->isReportedInTime() === true) {
+                if ($this->reportingPlanner->duty($incident, SlaDeadlineType::DoraInitialNotification)?->isReportedInTime() === true) {
                     ++$reportedIn4h;
                 }
             }

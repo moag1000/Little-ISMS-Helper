@@ -109,7 +109,7 @@ sind in die Felder oben übernommen (Migration `Version20261107160000`).
 
 | Meldung | Frist | „gemeldet“-Feld |
 |---|---|---|
-| Erstmeldung | 4 h nach Klassifizierung als schwerwiegend, spätestens 24 h nach Kenntnis | `initialReportSubmittedAt` |
+| Erstmeldung | 4 h nach Einstufung als schwerwiegend, spätestens 24 h nach Kenntnis; Einstufung erst nach 24 h: 4 h ab Einstufung (RTS 2025/301 Art. 5 Abs. 1 a, Abs. 2) | `initialReportSubmittedAt` |
 | Zwischenbericht | 72 h nach der Erstmeldung | `intermediateReportSubmittedAt` |
 | Abschlussbericht | 1 Monat nach dem Zwischenbericht | `doraFinalReportSubmittedAt` |
 
@@ -117,6 +117,17 @@ Die Fristen berechnet `ReportingPlanner` (siehe `docs/NIS2.md` Abschnitt 10),
 nur für Finanzunternehmen (`doraEntityCategory = financial_entity`) und
 Vorfälle mit Klassifizierung „schwerwiegend“. Die Vorfallseite zeigt sie unter
 „DORA-Meldungen“ mit „Als gemeldet markieren“.
+
+Den Zeitpunkt der Einstufung (`doraMajorClassifiedAt`) hält das Speichern fest, das
+die Klassifizierung auf „schwerwiegend“ setzt (`DoraMajorClassificationStamper`, jeder
+Schreibweg); wird die Einstufung zurückgenommen, entfällt er. Lag die Einstufung
+früher als ihr Eintrag, tragen Manager oder Verantwortliche den früheren Zeitpunkt
+unter „DORA-Meldungen“ mit Grund nach (Audit-Log). Ohne Zeitpunkt (Vorfälle von vor
+S44) gilt die Höchstfrist 24 h nach Erkennung. Nicht abgebildet: die Verschiebung auf
+12 Uhr des nächsten Arbeitstags bei Wochenende oder Feiertag (Art. 5 Abs. 4, nicht für
+Kreditinstitute u. a., Abs. 5) — das Tool zeigt die frühere, gesetzliche Grundfrist —
+und aktualisierte Zwischenmeldungen als Anker des Abschlussberichts (Art. 5 Abs. 1 c);
+der Abschlussbericht zählt ab dem ersten Zwischenbericht, also eher zu früh.
 
 Gegenueber NIS2: DORA Art. 19 Abs. 4 lit. a (4h) ist scharfer als NIS2 Art. 23 (24h).
 Bei Ueberschneidung gilt DORA als lex specialis gemaess Art. 4 Abs. 1 NIS2-RL.

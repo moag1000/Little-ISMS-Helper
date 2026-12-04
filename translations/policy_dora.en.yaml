@@ -678,11 +678,11 @@ policy:
 
                         The auto-classification logic in the incident module evaluates these criteria automatically.
 
-                        **Reporting chain and deadlines.** Pursuant to the ITS on incident reporting (JC 2024 33):
+                        **Reporting chain and deadlines.** Pursuant to Delegated Regulation (EU) 2025/301 Art. 5:
 
-                        - **initial notification:** as soon as possible, at the latest 4 hours after classification as major and 24 hours after awareness;
-                        - **intermediate report:** within 72 hours of initial notification, then weekly until normal activity;
-                        - **final report:** within 1 month of initial notification with full root-cause analysis, lessons learned and cost.
+                        - **initial notification:** as soon as possible, at the latest 4 hours after classification as major and 24 hours after awareness; where the classification comes only after those 24 hours, 4 hours after the classification;
+                        - **intermediate report:** at the latest 72 hours after submission of the initial notification; updated intermediate reports as the status changes, and in any case once normal business operations have been restored;
+                        - **final report:** at the latest 1 month after the intermediate report or, where applicable, the latest updated intermediate report, with full root-cause analysis, lessons learned and cost.
 
                         **Significant cyber threat.** Voluntary reporting pursuant to Art. 19(2) DORA and Commission Delegated Regulation (EU) 2025/301 Art. 6.
 
