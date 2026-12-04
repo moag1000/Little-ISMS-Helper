@@ -37,6 +37,11 @@ for loader in app:load-iso27001-clauses app:load-iso27001-requirements app:load-
     php bin/console "$loader" --no-interaction -q || echo "catalogue loader $loader skipped"
 done
 
+# The policy templates: a real install gets them from the seed migrations, schema:create skips those.
+for seed in iso27001 nis2 dora bsi bcm c5 iso27701 kritis privacy soc2 tisax; do
+    php bin/console "app:policy-wizard:seed-$seed" --no-interaction -q || echo "policy template seed $seed skipped"
+done
+
 # What the setup wizard looks at (a request that lands on /de/setup means one of these is missing).
 ls -la config/setup_complete.lock var/setup_complete.lock 2>&1 | sed 's/^/lock: /' || true
 php tests/Instance/bin/diagnose.php 2>&1 | sed 's/^/diagnose: /' || true

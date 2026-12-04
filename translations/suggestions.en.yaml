@@ -132,6 +132,8 @@ suggestions:
         rejected: Rejected
         superseded: Withdrawn
     kind:
+        policy:
+            revision: Revise policy
         record:
             transition: 'Status change (assistant)'
         asset:
@@ -249,6 +251,10 @@ suggestions:
             change: '%dimension% %from% → %to% (%reason%)'
             reason_dependency: 'inherits from %asset%'
             reason_bia: 'BIA %process%, RTO %rto% h'
+        policy_revision:
+            title: 'Revise %policy%'
+            rationale: 'A value the policy states has changed: %changes%. Accepting creates a new draft; the approved version applies until the draft is approved.'
+            change: '%value%: %from% → %to%'
         risk_residual:
             title: 'Enter residual risk for %risk%'
             rationale: 'Inherent %inherent%, residual %from% → %to%. %basis%'

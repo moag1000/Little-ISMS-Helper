@@ -30,6 +30,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Workflow\Registry;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
 class LifecycleController extends AbstractController
@@ -57,6 +58,7 @@ class LifecycleController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly LifecycleCountersign $countersign,
         private readonly ModuleConfigurationService $moduleConfiguration,
+        private readonly TranslatorInterface $translator,
     ) {}
 
     #[Route('/lifecycle/{entityType}/{id}/transition', name: 'app_lifecycle_transition', methods: ['POST'])]
@@ -316,6 +318,8 @@ class LifecycleController extends AbstractController
             $allowed[] = [
                 'name' => $t->getName(),
                 'to' => $t->getTos()[0] ?? null,
+                'label' => $this->label('lifecycle.transition.' . $t->getName()),
+                'to_label' => isset($t->getTos()[0]) ? $this->label('lifecycle.' . $t->getTos()[0]) : null,
                 'reason_required' => (bool) ($effective['reason_required'] ?? false),
                 'four_eyes_required' => (bool) ($effective['four_eyes'] ?? false),
                 'roles' => $effective['roles'] ?? [],
@@ -327,6 +331,14 @@ class LifecycleController extends AbstractController
             'lock_version' => method_exists($entity, 'getLockVersion') ? $entity->getLockVersion() : null,
             'allowed_transitions' => $allowed,
         ]);
+    }
+
+    /** The menu's words in the person's language; null (the menu spells the key out) where no text exists. */
+    private function label(string $key): ?string
+    {
+        $text = $this->translator->trans($key, [], 'lifecycle');
+
+        return $text === $key ? null : $text;
     }
 
     /**

@@ -780,7 +780,7 @@ policy:
             v1:
                 nis2_extension:
                     body: |-
-                        Diese Erweiterung ergänzt die Zugangssteuerungs-Richtlinie um die Anforderungen aus Art. 21 Abs. 2 lit. i Richtlinie (EU) 2022/2555 (NIS2): Zugangskontrolle basiert auf dem Prinzip der minimalen Rechte (Least Privilege). Privilegierte Konten unterliegen verstärkter Überwachung. Regelmäßige Zugriffsrechte-Reviews stellen sicher, dass Berechtigungen aktuell und angemessen sind.
+                        Diese Erweiterung ergänzt die Zugriffsrichtlinie um die Anforderungen aus Art. 21 Abs. 2 lit. i Richtlinie (EU) 2022/2555 (NIS2): Zugangskontrolle basiert auf dem Prinzip der minimalen Rechte (Least Privilege). Privilegierte Konten unterliegen verstärkter Überwachung. Regelmäßige Zugriffsrechte-Reviews stellen sicher, dass Berechtigungen aktuell und angemessen sind.
         asset_management:
             v1:
                 nis2_extension:

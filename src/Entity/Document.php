@@ -33,8 +33,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiResource(
     operations: [
         new Get(
-            description: 'Retrieve the metadata of one document or policy',
-            security: "is_granted('view', object)"
+            description: 'Retrieve one document or policy, a generated policy with its text (policyBody, Markdown)',
+            security: "is_granted('view', object)",
+            normalizationContext: ['groups' => ['document:read', 'document:item']],
         ),
         new GetCollection(
             description: 'Retrieve the documents and policies (metadata only)',
@@ -54,6 +55,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class Document implements \App\Lifecycle\RecordTransitionRoles
 {
+    /** Review interval of a document nobody chose one for. */
+    public const int DEFAULT_REVIEW_INTERVAL_MONTHS = 12;
+
     /**
      * S28 (F-09): a policy (ISO 27001 5.2) is approved and published by the CISO or top
      * management, not by every manager; restoring an archived one counts as publishing.
@@ -277,6 +281,7 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
      * Markdown encoded — same flavour as the wizard generator emits.
      */
     #[ORM\Column(name: 'policy_body', type: Types::TEXT, nullable: true)]
+    #[Groups(['document:item'])]
     private ?string $policyBody = null;
 
     /**
@@ -352,7 +357,7 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
      */
     #[ORM\Column(name: 'review_interval_months', type: Types::INTEGER, options: ['default' => 12])]
     #[Groups(['document:read'])]
-    private int $reviewIntervalMonths = 12;
+    private int $reviewIntervalMonths = self::DEFAULT_REVIEW_INTERVAL_MONTHS;
 
     /**
      * Document version label.

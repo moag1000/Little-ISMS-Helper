@@ -165,7 +165,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         WizardRun $run,
         Tenant $tenant,
         array $templates,
-        array $variables,
+        array $runVariables,
     ): array {
         $documentIds = [];
         $tagCache = [];
@@ -194,10 +194,11 @@ final class DocumentGenerator implements DocumentGeneratorInterface
                 continue;
             }
 
+            $variables = PolicyReviewInterval::variablesFor($run, $template, $runVariables);
             $body = $this->renderBody($template, $variables);
             $body = $this->substitute($this->dispatchBodyExtensions($template, $body, $run), $variables);
             $body = $this->appendNis2LexSpecialisFooterIfApplicable($template, $body, $run);
-            $body = $this->appendPolicyParameterAnnexIfApplicable($body, $run);
+            $body = $this->appendPolicyParameterAnnexIfApplicable($body, $run, $template, $variables);
 
             // Compliance-Manager / Auditor-External Wish — prominent
             // norm-anchor header at the very top of every generated
@@ -408,14 +409,15 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      * @param list<PolicyTemplate> $templates
      * @return array{document_ids: list<int>, sandbox_preview: array<string, mixed>|null}
      */
-    private function runSandbox(WizardRun $run, array $templates, array $variables): array
+    private function runSandbox(WizardRun $run, array $templates, array $runVariables): array
     {
         $previews = [];
         foreach ($templates as $template) {
+            $variables = PolicyReviewInterval::variablesFor($run, $template, $runVariables);
             $body = $this->renderBody($template, $variables);
             $body = $this->substitute($this->dispatchBodyExtensions($template, $body, $run), $variables);
             $body = $this->appendNis2LexSpecialisFooterIfApplicable($template, $body, $run);
-            $body = $this->appendPolicyParameterAnnexIfApplicable($body, $run);
+            $body = $this->appendPolicyParameterAnnexIfApplicable($body, $run, $template, $variables);
             $body = $this->prependNormAnkerHeader($template, $body);
             $previews[] = [
                 'template_key' => $template->getKey(),
@@ -745,26 +747,33 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      *    on the underlying ISO Document.
      */
     /**
-     * Appends the "Binding Security Parameters" annex (tenant's effective
-     * policy-parameter values + framework authority/source) to the rendered
-     * policy body. No-op when the renderer is absent or the tenant has no
-     * OrganizationSecurityProfile, so policies stay unchanged for tenants that
-     * never configured parameters.
+     * Appends the "Festgelegte Werte" section: every value of the template text that the
+     * organisation sets elsewhere (security profile, duty calendar, review interval), with
+     * the place to change it ({@see PolicyParameterAnnexRenderer}). No-op when the text
+     * uses none of them.
+     *
+     * @param array<string, mixed> $variables
      */
-    public function appendPolicyParameterAnnexIfApplicable(string $body, WizardRun $run): string
-    {
-        if ($this->policyParameterAnnexRenderer === null) {
-            return $body;
-        }
-
-        $tenantId = $run->getTenantId();
-        if ($tenantId === null) {
+    public function appendPolicyParameterAnnexIfApplicable(
+        string $body,
+        WizardRun $run,
+        PolicyTemplate $template,
+        array $variables,
+    ): string {
+        $tenant = $run->getTenant();
+        if ($this->policyParameterAnnexRenderer === null || $tenant === null) {
             return $body;
         }
 
         /** @var list<string> $frameworks */
         $frameworks = array_values($run->getStandardsAdopted() ?? []);
-        $annex = $this->policyParameterAnnexRenderer->renderForTenant($tenantId, $frameworks);
+        $annex = $this->policyParameterAnnexRenderer->render(
+            $tenant,
+            $frameworks,
+            $this->resolvePolicyTranslation($template->getBodyTranslationKey() ?? '', $template->getStandard()),
+            $variables,
+            PolicyReviewInterval::chosen($run, $template) !== null,
+        );
         if ($annex === '') {
             return $body;
         }
@@ -1147,42 +1156,13 @@ final class DocumentGenerator implements DocumentGeneratorInterface
                 ]);
             }
             $existing->setSubstitutionVariables(array_merge($variables, ['_hash' => $hash]));
-            $this->applyReviewInterval($existing, $run, $template);
+            PolicyReviewInterval::apply($existing, $run, $template);
             $existing->setGeneratedFromWizardRun($run);
             $existing->setUpdatedAt(new DateTimeImmutable());
             return $existing;
         }
 
         return $this->makeFreshDocument($run, $tenant, $template, $title, $body, $variables);
-    }
-
-    /**
-     * The review interval the person chose in the wizard becomes the document's: the
-     * approval stamps `nextReviewDate` from it ({@see \App\EventListener\DocumentApprovalListener}),
-     * and "Mein Tag" reminds on that date. Order: the policy's own override (step
-     * "Lebenszyklus"), the step's default, the interval of step "Risiko". Nothing chosen
-     * keeps the document's default of 12 months.
-     */
-    private function applyReviewInterval(Document $document, WizardRun $run, PolicyTemplate $template): void
-    {
-        $inputs = $run->getInputs() ?? [];
-        $lifecycle = is_array($inputs[WizardStepKeys::STEP_LIFECYCLE] ?? null) ? $inputs[WizardStepKeys::STEP_LIFECYCLE] : [];
-        $risk = is_array($inputs[WizardStepKeys::STEP_RISK_CLASSIFICATION] ?? null)
-            ? $inputs[WizardStepKeys::STEP_RISK_CLASSIFICATION]
-            : [];
-        $overrides = is_array($lifecycle['per_policy_overrides'] ?? null) ? $lifecycle['per_policy_overrides'] : [];
-
-        foreach ([
-            $overrides[$template->getKey() ?? ''] ?? null,
-            $lifecycle['default_review_interval_months'] ?? null,
-            $risk['review_interval_months'] ?? null,
-        ] as $months) {
-            if (is_int($months) && $months >= 1) {
-                $document->setReviewIntervalMonths($months);
-
-                return;
-            }
-        }
     }
 
     private function makeFreshDocument(
@@ -1226,7 +1206,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $doc->setEntityId($template->getId());
         $doc->setGeneratedFromTemplate($template);
         $doc->setGeneratedFromWizardRun($run);
-        $this->applyReviewInterval($doc, $run, $template);
+        PolicyReviewInterval::apply($doc, $run, $template);
         $doc->setSubstitutionVariables(array_merge($variables, [
             '_hash' => $hash,
             '_template_version' => $version,
@@ -1487,7 +1467,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      * the row or duplicating content.
      *
      * Emission rules:
-     *  - tenant must have BOTH `iso27001` AND `gdpr` in `standardsAdopted`.
+     *  - tenant must have BOTH `iso27001` AND `gdpr`; a targeted run only with topic privacy_pii.
      *  - sandbox runs do NOT emit (handled upstream — runPersistent is
      *    only entered from the persistent path).
      *  - re-generation is idempotent: a single thin host per tenant.
@@ -1508,7 +1488,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         Tenant $tenant,
         array &$tagCache,
     ): ?int {
-        if (!GdprSectionInjector::isGdprScopeActive($run)) {
+        if (!GdprSectionInjector::isGdprScopeActive($run) || !in_array('privacy_pii', $run->getTargetedTopics() ?: ['privacy_pii'], true)) {
             return null;
         }
         $standards = $run->getStandardsAdopted() ?? [];

@@ -132,6 +132,8 @@ suggestions:
         rejected: Abgelehnt
         superseded: Zurückgezogen
     kind:
+        policy:
+            revision: Richtlinie überarbeiten
         record:
             transition: 'Statuswechsel (Assistent)'
         asset:
@@ -249,6 +251,10 @@ suggestions:
             change: '%dimension% %from% → %to% (%reason%)'
             reason_dependency: 'erbt von %asset%'
             reason_bia: 'BIA %process%, RTO %rto% h'
+        policy_revision:
+            title: '%policy% überarbeiten'
+            rationale: 'Ein Wert, den die Richtlinie nennt, ist geändert: %changes%. Annehmen erzeugt einen neuen Entwurf; die freigegebene Fassung gilt, bis er freigegeben ist.'
+            change: '%value%: %from% → %to%'
         risk_residual:
             title: 'Restrisiko für %risk% eintragen'
             rationale: 'Inhärent %inherent%, Restrisiko %from% → %to%. %basis%'

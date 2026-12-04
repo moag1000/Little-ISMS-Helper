@@ -86,3 +86,33 @@ describe('Turbo confirm method', () => {
         expect(window.faConfirm).toHaveBeenCalledWith('Delete?', { tone: 'danger' });
     });
 });
+
+describe('lifecycle-dropdown — menu opens for real', () => {
+    afterEach(() => stopAll());
+
+    const FIXTURE = `
+      <div data-controller="lifecycle-dropdown" data-lifecycle-dropdown-allowed-url-value="/a">
+        <button data-lifecycle-dropdown-target="trigger" data-action="lifecycle-dropdown#toggle"></button>
+        <div class="fa-menu" data-lifecycle-dropdown-target="menu" hidden></div>
+      </div>`;
+
+    it('marks the menu open (.fa-menu is transparent and click-through without is-open) and shows the server labels', async () => {
+        global.fetch = vi.fn(() => Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve({ lock_version: 1, allowed_transitions: [{ name: 'submit_for_review', to: 'in_review', label: 'Zur Prüfung einreichen', to_label: 'In Prüfung' }] }),
+        }));
+        const { element } = await mount('lifecycle-dropdown', LifecycleDropdown, FIXTURE);
+        const menu = element.querySelector('.fa-menu');
+
+        element.querySelector('[data-lifecycle-dropdown-target="trigger"]').click();
+        await tick();
+
+        expect(menu.classList.contains('is-open')).toBe(true);
+        expect(menu.textContent).toContain('Zur Prüfung einreichen');
+        expect(menu.textContent).toContain('In Prüfung');
+
+        element.querySelector('[data-lifecycle-dropdown-target="trigger"]').click();
+        expect(menu.classList.contains('is-open')).toBe(false);
+    });
+});

@@ -12,6 +12,8 @@ use App\Entity\WizardRun;
 use App\Entity\OrganizationSecurityProfile;
 use App\Repository\OrganizationSecurityProfileRepository;
 use App\Repository\PersonRepository;
+use App\Repository\RecurringDutyRepository;
+use App\Entity\RecurringDuty;
 use App\Repository\TenantPolicySettingRepository;
 use App\Repository\UserRepository;
 use App\Service\PolicyParameter\FrameworkConstraintChecker;
@@ -124,6 +126,53 @@ final class VariableCollectorTest extends TestCase
         // mfa_scope -> template_slot.interpolate policy.access.mfa_value
         self::assertSame('all', $vars['policy.access.mfa_value']);
         self::assertSame('dual_signoff', $vars['policy.governance.approval']);
+    }
+
+    #[Test]
+    public function withoutProfileTheTextGetsTheCatalogueDefaultNotAPlaceholder(): void
+    {
+        $configRoot = \dirname(__DIR__, 3) . '/config';
+        $params = new PolicyParameterCatalog($configRoot . '/policy_parameters');
+        $baselines = new PolicyBaselineCatalog($configRoot . '/policy_baselines');
+        $manager = new PolicyProfileManager(
+            $params,
+            $baselines,
+            new PolicyParameterResolver($params),
+            new PolicyBaselineApplier($baselines),
+            new FrameworkCoverageEvaluator($params, new FrameworkConstraintChecker()),
+        );
+        $profileRepo = $this->createStub(OrganizationSecurityProfileRepository::class);
+        $profileRepo->method('findForTenant')->willReturn(null);
+
+        $vars = (new VariableCollector(
+            $this->createStub(TenantPolicySettingRepository::class),
+            $this->createStub(UserRepository::class),
+            $profileRepo,
+            $manager,
+            new PolicyParameterVariables($params),
+        ))->collectFor($this->makeRun($this->makeTenant(), []));
+
+        self::assertSame('privileged_external', $vars['policy.access.mfa_value']);
+    }
+
+    #[Test]
+    public function statesTheIntervalsOfTheDutyCalendar(): void
+    {
+        $tenant = $this->makeTenant();
+        $duties = $this->createStub(RecurringDutyRepository::class);
+        $duties->method('findByTenantKeyed')->willReturn([
+            'access_review_campaign' => new RecurringDuty($tenant, 'access_review_campaign', 12, new \DateTimeImmutable('2027-01-01')),
+        ]);
+
+        $vars = (new VariableCollector(
+            $this->createStub(TenantPolicySettingRepository::class),
+            $this->createStub(UserRepository::class),
+            recurringDuties: $duties,
+        ))->collectFor($this->makeRun($tenant, []));
+
+        // The organisation's interval from the calendar, else the catalogue default.
+        self::assertSame(12, $vars['access.review_months']);
+        self::assertSame(3, $vars['access.privileged_review_months']);
     }
 
     #[Test]
@@ -315,8 +364,6 @@ final class VariableCollectorTest extends TestCase
                 'patch_sla_hours' => ['critical' => 4, 'high' => 24, 'medium' => 168],
                 'continuity_rto_hours' => ['mission_critical' => 2, 'important' => 8],
                 // 6 added in #829
-                'access_review_cadence_months' => 6,
-                'mfa_scope' => 'privileged_only',
                 'logging_retention_months' => ['security' => 12, 'app' => 3, 'system' => 3],
                 'vuln_scan_cadence' => ['external_cadence' => 'monthly', 'internal_cadence' => 'weekly'],
                 'working_modes' => ['office', 'hybrid'],
@@ -336,8 +383,6 @@ final class VariableCollectorTest extends TestCase
         self::assertSame('mission_critical: 2h, important: 8h', $vars['continuity.rto_summary']);
 
         // 6 added in #829
-        self::assertSame(6, $vars['access.review_cadence_months']);
-        self::assertSame('privileged_only', $vars['mfa.scope']);
         self::assertSame(12, $vars['logging.retention_security_months']);
         self::assertSame(3, $vars['logging.retention_app_months']);
         self::assertSame(3, $vars['logging.retention_system_months']);

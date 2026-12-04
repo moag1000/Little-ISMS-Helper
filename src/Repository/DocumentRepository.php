@@ -323,4 +323,26 @@ class DocumentRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * The organisation's generated policies in force or in progress: from a template, not
+     * archived, and not replaced by a live newer version. One per template in practice,
+     * a few dozen at most (one per template and standard).
+     *
+     * @return list<Document>
+     */
+    public function findCurrentGeneratedPolicies(Tenant $tenant): array
+    {
+        return $this->createQueryBuilder('d')
+            ->where('d.tenant = :tenant')
+            ->andWhere('d.generatedFromTemplate IS NOT NULL')
+            ->andWhere('d.isArchived = false')
+            ->andWhere("d.status NOT IN ('deleted', 'archived')")
+            ->andWhere('NOT EXISTS (SELECT 1 FROM ' . Document::class . " newer WHERE newer.supersedes = d AND newer.isArchived = false AND newer.status NOT IN ('deleted', 'archived'))")
+            ->setParameter('tenant', $tenant)
+            ->orderBy('d.id', \SortDirection::Ascending)
+            ->setMaxResults(500)
+            ->getQuery()
+            ->getResult();
+    }
 }

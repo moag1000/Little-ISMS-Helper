@@ -29,6 +29,7 @@ final class RecurringDutyCatalog
         'crypto_key_rotation' => ['module' => 'controls', 'scope' => null, 'norm' => 'ISO 27001 A.8.24', 'months' => 12, 'roles' => ['ROLE_ISB', 'ROLE_CISO']],
         'crypto_agility_review' => ['module' => 'controls', 'scope' => null, 'norm' => 'ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h', 'months' => 12, 'roles' => ['ROLE_ISB', 'ROLE_CISO']],
         'access_review_campaign' => ['module' => 'access_review', 'scope' => null, 'norm' => 'ISO 27001 A.5.18', 'months' => 6, 'roles' => ['ROLE_ISB', 'ROLE_CISO']],
+        'privileged_access_review' => ['module' => 'access_review', 'scope' => null, 'norm' => 'ISO 27001 A.8.2', 'months' => 3, 'roles' => ['ROLE_ISB', 'ROLE_CISO']],
         'bia_review' => ['module' => 'bcm', 'scope' => null, 'norm' => 'ISO 22301 8.2.2', 'months' => 12, 'roles' => ['ROLE_BCM_OFFICER']],
         'bc_exercise' => ['module' => 'bcm', 'scope' => null, 'norm' => 'ISO 22301 8.5', 'months' => 12, 'roles' => ['ROLE_BCM_OFFICER']],
         'tom_review' => ['module' => 'privacy', 'scope' => null, 'norm' => 'DSGVO Art. 32 (1) d', 'months' => 12, 'roles' => ['ROLE_DPO']],

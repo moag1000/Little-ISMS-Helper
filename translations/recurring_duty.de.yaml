@@ -63,6 +63,9 @@ recurring_duty:
         access_review_campaign:
             title: 'Zugriffsrechte rezertifizieren'
             body: 'Eine Zugriffsreview-Kampagne über alle kritischen Systeme starten.'
+        privileged_access_review:
+            title: 'Privilegierte Zugriffsrechte prüfen'
+            body: 'Administratoren- und Dienstkonten mit erweiterten Rechten prüfen und nicht mehr benötigte Rechte entziehen.'
         bia_review:
             title: 'Business-Impact-Analyse aktualisieren'
             body: 'Kritikalität, RTO und RPO der Geschäftsprozesse prüfen.'

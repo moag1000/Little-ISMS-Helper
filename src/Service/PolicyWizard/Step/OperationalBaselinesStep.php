@@ -74,7 +74,6 @@ final class OperationalBaselinesStep extends AbstractStep
 
     public const CONTINUITY_CRITICALITY_LEVELS = ['high', 'medium', 'low'];
 
-    public const MFA_SCOPE_OPTIONS = ['all_users', 'privileged_only', 'external_facing_only'];
 
     public const LOGGING_RETENTION_CATEGORIES = ['security', 'app', 'system'];
 
@@ -139,16 +138,6 @@ final class OperationalBaselinesStep extends AbstractStep
             || $existing['crypto_allowlist'] === []
         ) {
             $existing['crypto_allowlist'] = self::BSI_TR02102_DEFAULT_ALGOS;
-        }
-
-        // Access review cadence (months)
-        if (!isset($existing['access_review_cadence_months'])) {
-            $existing['access_review_cadence_months'] = 6;
-        }
-
-        // MFA scope
-        if (!isset($existing['mfa_scope']) || !in_array($existing['mfa_scope'], self::MFA_SCOPE_OPTIONS, true)) {
-            $existing['mfa_scope'] = 'all_users';
         }
 
         // Logging retention months per category
@@ -379,27 +368,7 @@ final class OperationalBaselinesStep extends AbstractStep
 
         // ── New baselines (plan spec: 6 missing fields) ─────────────────────
 
-        // 1. Access review cadence (months, 1..24)
-        $accessReviewCadence = $input['access_review_cadence_months'] ?? null;
-        if ($accessReviewCadence === null || $accessReviewCadence === '') {
-            $accessReviewCadence = 6;
-        } elseif (is_numeric($accessReviewCadence)) {
-            $accessReviewCadence = (int) $accessReviewCadence;
-            if ($accessReviewCadence < 1 || $accessReviewCadence > 24) {
-                $errors['access_review_cadence_months'][] = 'policy_wizard.error.access_review_cadence_invalid';
-                $accessReviewCadence = 6;
-            }
-        } else {
-            $errors['access_review_cadence_months'][] = 'policy_wizard.error.access_review_cadence_invalid';
-            $accessReviewCadence = 6;
-        }
-
-        // 2. MFA scope
-        $mfaScope = is_string($input['mfa_scope'] ?? null) ? trim($input['mfa_scope']) : 'all_users';
-        if (!in_array($mfaScope, self::MFA_SCOPE_OPTIONS, true)) {
-            $errors['mfa_scope'][] = 'policy_wizard.error.mfa_scope_invalid';
-            $mfaScope = 'all_users';
-        }
+        // Review intervals: duty calendar; MFA scope: security profile (one place each).
 
         // 3. Logging retention months per category (1..120)
         $loggingRetentionRaw = $input['logging_retention_months'] ?? [];
@@ -497,8 +466,6 @@ final class OperationalBaselinesStep extends AbstractStep
             // Single-key (backwards-compat).
             'industry_preset_bundle_key' => $industryPresetBundleKey,
             // New baselines (plan spec: 6 missing fields).
-            'access_review_cadence_months' => $accessReviewCadence,
-            'mfa_scope' => $mfaScope,
             'logging_retention_months' => $loggingRetention,
             'vuln_scan_cadence' => $vulnScanCadence,
             'working_modes' => $workingModes,

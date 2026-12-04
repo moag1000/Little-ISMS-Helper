@@ -9,6 +9,8 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Entity\WizardRun;
 use App\Repository\PersonRepository;
+use App\Repository\RecurringDutyRepository;
+use App\Service\RecurringDuty\RecurringDutyCatalog;
 use App\Repository\TenantPolicySettingRepository;
 use App\Repository\UserRepository;
 use App\Security\TenantOwnership;
@@ -64,6 +66,8 @@ class VariableCollector
         private readonly ?PersonRepository $personRepository = null,
         // DORA slot (operational_baselines.dora) — {{ dora.* }} markers.
         private readonly ?DoraSettingsCollector $doraSettingsCollector = null,
+        // Duty calendar: intervals the text states and "Mein Tag" reminds on.
+        private readonly ?RecurringDutyRepository $recurringDuties = null,
     ) {
     }
 
@@ -161,10 +165,6 @@ class VariableCollector
             }
 
             // New baselines (plan spec: 6 missing fields)
-            $vars['access.review_cadence_months'] = $this->scalarOrNull(
-                $opsSlot['access_review_cadence_months'] ?? null,
-            );
-            $vars['mfa.scope'] = $this->scalarOrNull($opsSlot['mfa_scope'] ?? null);
 
             $logRet = $opsSlot['logging_retention_months'] ?? null;
             if (is_array($logRet)) {
@@ -197,6 +197,18 @@ class VariableCollector
             $vars['lifecycle.review_interval_months'] = $this->scalarOrNull(
                 $lifecycleSlot['default_review_interval_months'] ?? $lifecycleSlot['review_interval_months'] ?? null,
             );
+        }
+
+        // ── Duty calendar slot ──────────────────────────────────────
+        // The organisation's interval from the duty calendar, else the catalogue
+        // default; read only (a GET preview must not seed calendar rows).
+        $duties = $tenant !== null && $this->recurringDuties !== null
+            ? $this->recurringDuties->findByTenantKeyed($tenant)
+            : [];
+        foreach (PolicyValueSources::DUTY_VARIABLES as $variable => $dutyKey) {
+            $vars[$variable] = isset($duties[$dutyKey])
+                ? $duties[$dutyKey]->getIntervalMonths()
+                : (RecurringDutyCatalog::get($dutyKey)['months'] ?? null);
         }
 
         // ── Same values under the names older policy texts use ────────
@@ -246,12 +258,11 @@ class VariableCollector
             && $this->profileManager !== null
             && $this->parameterVariables !== null
         ) {
-            $profile = $this->profileRepository->findForTenant($tenantId);
-            if ($profile !== null) {
-                $resolved = $this->profileManager->resolveAll($profile);
-                foreach ($this->parameterVariables->build($resolved) as $key => $value) {
-                    $vars[$key] = is_scalar($value) ? $value : (string) $value;
-                }
+            // No profile yet = the catalogue defaults, which the "Festgelegte Werte"
+            // section names as such, never an open placeholder.
+            $resolved = $this->profileManager->resolveAll($this->profileRepository->findForTenant($tenantId));
+            foreach ($this->parameterVariables->build($resolved) as $key => $value) {
+                $vars[$key] = is_scalar($value) ? $value : (string) $value;
             }
         }
 

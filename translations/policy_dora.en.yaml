@@ -796,21 +796,15 @@ policy:
         access_control:
             v1:
                 dora_extension:
-                    title: 'DORA extension: least privilege for ICT (DORA Art. 9.4(c))'
+                    title: 'DORA: access to ICT systems (DORA Art. 9(4)(c) and (d))'
                     body: |-
-                        This extension complements the access control policy under A.5.15 ISO/IEC 27002:2022 with the requirements of Art. 9.4(c) of Regulation (EU) 2022/2554 (DORA).
+                        As a financial entity under Regulation (EU) 2022/2554 (DORA), {{ tenant.legal_name }} additionally applies the following to systems that support critical or important functions:
 
-                        **Least privilege for CIF.** All ICT entitlements are granted on the principle of least privilege. Privileged entitlements for CIF systems are granted exclusively just-in-time and with the four-eyes principle; standing privileged access is prohibited.
-
-                        **Privileged access workstations.** Administrative access to CIF systems is performed exclusively from hardened PAWs with MFA, session recording and network isolation.
-
-                        **Multi-factor authentication.** MFA mandatory for all access to CIF systems, all remote access and all privileged actions. Phishing-resistant mechanisms preferred (FIDO2, WebAuthn, smartcard).
-
-                        **Reviews.** Periodic entitlement reviews at least every six months for CIF, annually for standard systems. Event-based reviews on role change.
-
-                        **Third-party access.** External access to CIF systems is provided exclusively via Privileged Access Management with prior approval and session recording. No standing access for external persons.
-
-                        **Review cadence.** Annually and after every access incident. Effective from: {{ dora.validity_from }}.
+                        - **Privileged rights** are granted there only for a limited time and under the four-eyes principle; standing privileged rights are not permitted.
+                        - **Strong authentication:** a second factor is mandatory for these systems, for remote access and for privileged actions. Phishing-resistant methods such as FIDO2 are preferred.
+                        - **Administration** should take place from specially hardened workstations and is recorded.
+                        - **Third parties** receive no standing access to these systems; every access is approved in advance and logged.
+                        - **Review:** rights on these systems are reviewed at the intervals set in section 7, and additionally after every security incident that concerns access rights.
         acceptable_use:
             v1:
                 dora_extension:
