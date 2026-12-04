@@ -54,15 +54,21 @@ test('policy: generate, review, approve, acknowledge', async ({ page }) => {
         problems.push('no "generate one policy" form on /de/policy-wizard for the CISO');
         return;
     }
+    if ((await form.locator('select[name="topic"] option[value="access_control"]').count()) === 0) {
+        problems.push('the access policy is not offered on /de/policy-wizard (no ISO policy templates?)');
+        return;
+    }
     await form.locator('select[name="topic"]').selectOption('access_control');
     await Promise.all([page.waitForURL(/\/de\/document\/\d+$/, { timeout: 120_000 }), form.locator('button[type="submit"]').click()]);
     actions++;
+    console.log(`policy: generated ${page.url()}`);
     const id = Number(page.url().match(/\/document\/(\d+)$/)?.[1]);
 
     await transition(page, 'submit_for_review');
     actions++;
     await transition(page, 'approve');
     actions++;
+    console.log('policy: submitted and approved');
 
     const api = await page.request.get(`/api/documents/${id}`, { headers: { Accept: 'application/ld+json' } });
     if (!api.ok()) {
