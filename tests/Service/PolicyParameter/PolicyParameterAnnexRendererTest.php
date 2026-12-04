@@ -69,7 +69,7 @@ final class PolicyParameterAnnexRendererTest extends TestCase
 
         self::assertStringContainsString('## annex.heading', $md);
         self::assertStringContainsString('annex.col.origin', $md);
-        self::assertStringContainsString('| all | annex.origin.profile | annex.authority.regulatory: DORA Art. 9(3) |', $md);
+        self::assertStringContainsString('| all | annex.origin.profile | annex.authority.regulatory: DORA Art. 9(4)(d), RTS (EU) 2024/1774 Art. 21(f) |', $md);
         self::assertStringContainsString('recurring_duty.duty.access_review_campaign.title | annex.value.months | annex.origin.duty_default', $md);
         self::assertStringContainsString('annex.row.review_interval | annex.value.months | annex.origin.review', $md);
         // The approval model is set, but this text does not use it: no row.
@@ -88,10 +88,11 @@ final class PolicyParameterAnnexRendererTest extends TestCase
     #[Test]
     public function a_value_below_an_adopted_norm_is_said_in_the_policy(): void
     {
-        // Default "privileged_external" is below DORA's minimum "all".
-        $md = $this->renderer(null)->render($this->tenant(), ['dora'], 'MFA: {{ policy.access.mfa_value }}', []);
+        // "privileged_only" is below DORA's minimum: remote access needs strong authentication too (RTS 2024/1774 Art. 21(f)).
+        $profile = (new OrganizationSecurityProfile())->setTenantId(2)->setValue('mfa_scope', 'privileged_only');
+        $md = $this->renderer($profile)->render($this->tenant(), ['dora'], 'MFA: {{ policy.access.mfa_value }}', []);
 
-        self::assertStringContainsString('| privileged_external | annex.origin.profile_default | annex.not_met |', $md);
+        self::assertStringContainsString('| privileged_only | annex.origin.profile | annex.not_met |', $md);
     }
 
     #[Test]

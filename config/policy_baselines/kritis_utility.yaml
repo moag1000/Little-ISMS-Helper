@@ -6,6 +6,6 @@ regulator: bsi
 flags: { has_works_council: true, employee_band: "250+" }
 parameter_presets:
   approval_model:        { value: dual_signoff, authority: benchmark, source: "KRITIS-Praxis" }
-  mfa_scope:             { value: all, authority: regulatory, source: "NIS2 Art. 21(2)(i)" }
+  mfa_scope:             { value: all, authority: recommended, source: "NIS2 Art. 21(2)(j), wo angemessen" }
   log_retention_days:    { value: 365, authority: benchmark, source: "Marktpraxis" }
   classification_scheme: { value: 4tier, authority: recommended, source: "BSI-Grundschutz" }

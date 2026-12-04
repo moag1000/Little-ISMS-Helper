@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\PolicyWizard\SectionExtension;
 
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -35,7 +36,17 @@ final class SectionExtensionRegistry
     public function __construct(
         private readonly iterable $catalogues,
         private readonly ?LoggerInterface $logger = null,
+        private readonly ?WovenPolicyText $woven = null,
     ) {
+    }
+
+    /**
+     * For a topic written as one text for every norm ({@see WovenPolicyText::covers()}): the norm references go into
+     * one table and further norms into their sentences, instead of the appended blocks of {@see appendBodyExtensions()}.
+     */
+    public function woven(): ?WovenPolicyText
+    {
+        return $this->woven;
     }
 
     /**

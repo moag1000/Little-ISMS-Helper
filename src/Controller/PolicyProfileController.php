@@ -10,6 +10,7 @@ use App\Service\PolicyParameter\ParameterRegisterBuilder;
 use App\Service\PolicyParameter\PolicyBaselineCatalog;
 use App\Service\PolicyParameter\PolicyParameterCatalog;
 use App\Service\PolicyParameter\PolicyProfileManager;
+use App\Service\PolicyWizard\Terms\PolicyTerms;
 use App\Service\TenantContext;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,6 +36,7 @@ class PolicyProfileController extends AbstractController
         private readonly PolicyParameterCatalog $catalog,
         private readonly PolicyBaselineCatalog $baselines,
         private readonly ParameterRegisterBuilder $registerBuilder,
+        private readonly PolicyTerms $terms,
     ) {
     }
 
@@ -90,6 +92,12 @@ class PolicyProfileController extends AbstractController
                 $raw = $values[$key];
                 $profile->setValue($key, $def->type === 'int' ? (int) $raw : (string) $raw);
             }
+        }
+        // "sofort" longer than "unverzüglich" would contradict itself in every policy: refused, nothing saved.
+        if ($this->terms->orderViolations($this->profileManager->resolveAll($profile)) !== []) {
+            $this->addFlash('error', 'policy_wizard.profile_flash.term_order');
+
+            return $this->redirectToRoute('app_policy_profile_index', ['_locale' => $request->getLocale()]);
         }
         $this->repository->save($profile);
         $this->addFlash('success', 'policy_wizard.profile_flash.saved');

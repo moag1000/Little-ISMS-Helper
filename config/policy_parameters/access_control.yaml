@@ -5,8 +5,12 @@ mfa_scope:
   default: privileged_external
   iso_clauses: [A.8.5, A.5.17]
   framework_constraints:
-    dora: { min: all, authority: regulatory, source: "DORA Art. 9(3)" }
-    nis2: { min: privileged_external, authority: regulatory, source: "NIS2 Art. 21(2)(i)" }
+    # Read at primary text 2026-12-04 (docs/compliance/rechtstexte): DORA Art. 9(4)(d) asks for strong authentication
+    # mechanisms, RTS (EU) 2024/1774 Art. 21(f)(ii) names where: remote access, privileged access, assets of critical or
+    # important functions, publicly accessible assets — not every account (Art. 9(3) is about data protection, not MFA).
+    # The policy text adds the critical and public systems the enum cannot say ({{#dora}} sentence in section 8).
+    dora: { min: privileged_external, authority: regulatory, source: "DORA Art. 9(4)(d), RTS (EU) 2024/1774 Art. 21(f)" }
+    nis2: { min: privileged_external, authority: regulatory, source: "NIS2 Art. 21(2)(j)" }
   template_slot:
     interpolate: policy.access.mfa_value
     section_if: { not: none }

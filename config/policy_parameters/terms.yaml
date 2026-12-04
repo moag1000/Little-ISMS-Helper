@@ -1,0 +1,95 @@
+# Begriffe und Fristen des ISMS — one place for what the open words of every policy mean.
+#
+# A policy may say "unverzüglich" or "soll" only because this file defines it; the definitions stand once, in the
+# information security policy (Leitlinie, section "Begriffe und Definitionen"), and every other policy refers to it.
+# The organisation sets the numbers in the security profile (/policy-profile), like every other parameter, and a
+# change reaches the Leitlinie as a revision suggestion (old → new value).
+#
+# Keys beside the parameter fields (read by App\Service\PolicyWizard\Terms\PolicyTerms):
+#   words:           the canonical word per language, the one a reworked policy uses
+#   synonyms:        words with the same meaning; texts not yet reworked still use them, the Leitlinie lists them so
+#                    nothing is undefined, the contract test counts them per policy (N4 replaces them)
+#   stricter_than:   a term whose value this one must not exceed, compared in hours (hours, working_days × 8)
+#   unit:            hours | working_days | months — what the number counts
+#   legal_term:      the word is a legal term ("unverzüglich" = ohne schuldhaftes Zögern, § 121 BGB): it keeps its legal
+#                    meaning, the value is only an internal upper limit for the normal case and never stands for having
+#                    met the legal duty; the Leitlinie row says so (PolicyTermsContractTest)
+#
+# Legal deadlines (GDPR 72 h, NIS-2 24 h/72 h, DORA reporting times) are not terms: they stay as fixed numbers where
+# the law states them, and they are upper limits — the organisation's term applies in addition, it never extends them.
+# Consumers: PolicyParameterVariables (values into the text), PolicyParameterAnnexRenderer (origin table),
+# PolicyRevisionKind (revision suggestion), PolicyProfileController (order check on save),
+# tests/Contract/PolicyTextContractTest (time_word, synonym), tests/Service/PolicyWizard/PolicyTermsTest.
+term_immediately:
+  category: terms
+  type: int
+  default: 1
+  unit: hours
+  iso_clauses: [A.5.24, A.5.26]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.term.immediately }
+  wizard_step: none
+  stricter_than: term_without_delay
+  labels: { de: "„sofort“ (Stunden)", en: "“immediately” (hours)" }
+  words: { de: sofort, en: immediately }
+  synonyms:
+    de: [unmittelbar]
+    en: []
+term_without_delay:
+  category: terms
+  type: int
+  default: 24
+  unit: hours
+  iso_clauses: [A.5.24, A.5.26, A.6.8]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.term.without_delay }
+  wizard_step: none
+  stricter_than: term_timely
+  legal_term: true
+  labels: { de: "„unverzüglich“: interne Obergrenze (Stunden)", en: "“without undue delay”: internal upper limit (hours)" }
+  words: { de: unverzüglich, en: without undue delay }
+  synonyms:
+    de: [umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich]
+    en: [without delay, promptly, as soon as possible, as soon as practicable]
+term_timely:
+  category: terms
+  type: int
+  default: 5
+  unit: working_days
+  iso_clauses: [A.5.24]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.term.timely }
+  wizard_step: none
+  labels: { de: "„zeitnah“ (Arbeitstage)", en: "“in a timely manner” (working days)" }
+  words: { de: zeitnah, en: in a timely manner }
+  synonyms:
+    de: [kurzfristig, zügig]
+    en: [timely]
+term_in_good_time:
+  category: terms
+  type: int
+  default: 10
+  unit: working_days
+  iso_clauses: [A.8.32]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.term.in_good_time }
+  wizard_step: none
+  labels: { de: "„rechtzeitig“ (Arbeitstage vorher)", en: "“in good time” (working days before)" }
+  words: { de: rechtzeitig, en: in good time }
+  synonyms:
+    de: [frühzeitig]
+    en: []
+term_regularly:
+  category: terms
+  type: int
+  default: 12
+  unit: months
+  iso_clauses: [A.5.1, A.5.35]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.term.regularly }
+  wizard_step: none
+  labels: { de: "„regelmäßig“ (höchstens Monate)", en: "“regularly” (at most months)" }
+  words: { de: regelmäßig, en: regularly }
+  synonyms:
+    de: [periodisch, turnusmäßig, wiederkehrend]
+    en: [periodically, periodic, regular, recurring]

@@ -325,7 +325,7 @@ policy:
                     ## 3. Allgemeine Verhaltensregeln am Arbeitsplatz
                     1. **Clean Desk:** Beim Verlassen des Arbeitsplatzes – auch für kurze Zeit – sind vertrauliche Unterlagen wegzuschliessen, Bildschirme zu sperren und tragbare Geraete (Notebook, Smartphone) gegen unbefugten Zugriff zu sichern.
                     2. **Bildschirmsperre:** Bildschirme sperren automatisch nach hoechstens 10 Minuten Inaktivitaet; manuelle Sperre vor Verlassen ist Pflicht.
-                    3. **Schluesselverwaltung:** Schluessel und Berechtigungsmittel sind sorgsam zu verwahren, Verlust ist unverzueglich dem Service-Desk zu melden.
+                    3. **Schluesselverwaltung:** Schluessel und Berechtigungsmittel sind sorgsam zu verwahren, Verlust ist sofort dem Service-Desk zu melden.
 
                     ## 4. Vertretungsregelungen (ORP.1.A4)
                     Fuer jede sicherheitsrelevante Funktion ist eine Vertretung benannt. Vertretungen sind in der Stellenbeschreibung dokumentiert und mit den notwendigen Berechtigungen ausgestattet (Cross-Ref ORP.4). Die Vertretung wird mindestens jaehrlich geuebt.
@@ -341,7 +341,7 @@ policy:
                     Behoerden setzen ggf. das Verschlusssachen-Schema (VS-NfD, VS-V, Geheim, Streng-Geheim) gemaess Geheimschutzhandbuch ein.
 
                     ## 6. Meldepflichten
-                    Sicherheitsereignisse, Verdachtsfaelle und Datenschutzvorfaelle sind unverzueglich an den ISB {{ roles.isb.fullName }} bzw. ueber den dokumentierten Meldekanal zu melden (Cross-Ref DER.2.1, DSGVO Art. 33). Die Meldung darf nicht durch befuerchtete Konsequenzen unterlassen oder verzoegert werden.
+                    Sicherheitsereignisse, Verdachtsfaelle und Datenschutzvorfaelle sind sofort an den ISB {{ roles.isb.fullName }} bzw. ueber den dokumentierten Meldekanal zu melden (Cross-Ref DER.2.1, DSGVO Art. 33). Die Meldung darf nicht durch befuerchtete Konsequenzen unterlassen oder verzoegert werden.
 
                     ## 7. Sanktionen
                     Verstoesse gegen diese Richtlinie werden gemaess der Personalrichtlinie (ORP.2) sanktioniert. Sanktionen reichen von Belehrung ueber Abmahnung bis zur Kuendigung; bei vorsaetzlichen Handlungen koennen zivil- oder strafrechtliche Konsequenzen folgen. Mitbestimmungsrechte des Betriebs-/Personalrats werden gewahrt.

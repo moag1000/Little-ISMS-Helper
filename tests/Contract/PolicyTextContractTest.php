@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Contract;
 
 use App\Command\SeedIsoPolicyTemplatesCommand;
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
 use App\Service\PolicyWizard\PolicyTranslationDomains;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -111,7 +112,8 @@ final class PolicyTextContractTest extends TestCase
             $strings = self::strings('iso27001', $locale);
             foreach (SeedIsoPolicyTemplatesCommand::TEMPLATES as $row) {
                 $prefix = 'policy.iso27001.' . $row['translation_topic'] . '.';
-                $text = implode("\n", array_filter($strings, static fn (string $k): bool => str_starts_with($k, $prefix), ARRAY_FILTER_USE_KEY));
+                // As an ISO-only organisation gets it: sentences woven in for further norms ({{#dora}}…{{/dora}}) dropped.
+                $text = WovenPolicyText::resolveBlocks(implode("\n", array_filter($strings, static fn (string $k): bool => str_starts_with($k, $prefix), ARRAY_FILTER_USE_KEY)), []);
                 self::assertNotSame('', $text, "no text for {$row['key']} ({$locale})");
                 $add("foreign_norm|{$locale}|{$row['topic']}", preg_match_all(self::FOREIGN_NORM, $text));
                 $add("fixed_period|{$locale}|{$row['topic']}", preg_match_all(self::FIXED_PERIOD, $text));

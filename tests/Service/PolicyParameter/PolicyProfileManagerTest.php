@@ -86,7 +86,7 @@ final class PolicyProfileManagerTest extends TestCase
         $m = $this->manager();
         $m->applySector($profile, 'finance_bafin');
 
-        $coverage = $m->coverage($profile, ['mfa_scope' => 'privileged_external']);
+        $coverage = $m->coverage($profile, ['mfa_scope' => 'privileged_only']);
 
         $dora = $coverage['dora'];
         self::assertGreaterThanOrEqual(1, count($dora->blockingViolations()));

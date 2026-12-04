@@ -46,7 +46,7 @@ policy:
                     Statutory and contractual retention obligations are checked prior to deletion (e.g. AO §147, HGB §257; GDPR Art. 17(3) exceptions).
 
                     ## 10. Emergency Destruction
-                    On loss or theft the incident is reported to the ISB {{ roles.isb.fullName }} without delay (cross-reference DER.2.1); where applicable additional notification to the supervisory authority (cross-reference CON.2 data protection, Art. 33 GDPR).
+                    On loss or theft the incident is reported to the ISB {{ roles.isb.fullName }} immediately (cross-reference DER.2.1); where applicable additional notification to the supervisory authority (cross-reference CON.2 data protection, Art. 33 GDPR).
 
                     ---
                     *Cross-reference ISO/IEC 27002:2022 § 7.10, 7.14, 8.10. Approval per: {{ approval.chain }}.*
@@ -124,7 +124,7 @@ policy:
                     At border inspections in high-risk countries, travel devices are preferred; devices may be handed over if legally required. After return, the device undergoes forensic inspection before being reconnected to the corporate network.
 
                     ## 8. Loss / Theft
-                    Loss or theft is reported to the ISB {{ roles.isb.fullName }} without delay (cross-reference DER.2.1). Remote wipe is triggered; check for data-protection notification duty (Art. 33 GDPR).
+                    Loss or theft is reported to the ISB {{ roles.isb.fullName }} immediately (cross-reference DER.2.1). Remote wipe is triggered; check for data-protection notification duty (Art. 33 GDPR).
 
                     ## 9. Visual / Eavesdropping Protection (CON.7.A6)
                     Privacy filters are mandatory for travel. Confidential phone calls are to be avoided in public areas; notebook camera and microphone are deactivated outside conferences.
