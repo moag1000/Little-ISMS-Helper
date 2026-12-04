@@ -11,7 +11,9 @@ use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\PolicyWizard\PolicyAudienceResolver;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use App\Tests\Support\ResolvedSecurityConfig;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\Security\Core\Role\RoleHierarchy;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -84,28 +86,28 @@ final class PolicyAudienceResolverTest extends TestCase
     }
 
     #[Test]
-    public function topicHeuristicNarrowsCryptographyToItOps(): void
+    public function topicHeuristicNarrowsCryptographyToAdministrators(): void
     {
         $tenant = $this->makeTenant();
-        $userIt = $this->makeUser(1, $tenant, ['ROLE_USER', 'ROLE_IT_OPERATIONS']);
-        $userPlain = $this->makeUser(2, $tenant, ['ROLE_USER']);
-        $userAdmin = $this->makeUser(3, $tenant, ['ROLE_USER', 'ROLE_ADMIN']);
+        $userPlain = $this->makeUser(1, $tenant, ['ROLE_USER']);
+        $userAdmin = $this->makeUser(2, $tenant, ['ROLE_USER', 'ROLE_ADMIN']);
+        $userSuper = $this->makeUser(3, $tenant, ['ROLE_SUPER_ADMIN']);
 
         $userRepo = $this->createMock(UserRepository::class);
-        $userRepo->method('findActiveUsers')->willReturn([$userIt, $userPlain, $userAdmin]);
+        $userRepo->method('findActiveUsers')->willReturn([$userPlain, $userAdmin, $userSuper]);
 
-        $resolver = new PolicyAudienceResolver($userRepo);
+        $resolver = new PolicyAudienceResolver($userRepo, new RoleHierarchy(['ROLE_SUPER_ADMIN' => ['ROLE_ADMIN']]));
         $audience = $resolver->resolveAudience(
             $this->makeDocument($tenant, $this->makeTemplate('cryptography')),
         );
 
         $ids = array_map(static fn (User $u): ?int => $u->getId(), $audience);
         sort($ids);
-        self::assertSame([1, 3], $ids, 'Cryptography is scoped to IT-Operations + Admins.');
+        self::assertSame([2, 3], $ids, 'Cryptography goes to the administrators, super admins included (hierarchy).');
     }
 
     #[Test]
-    public function topicHeuristicNarrowsPrivacyToDpoOnly(): void
+    public function privacyPolicyGoesToEverybodyNotTheDpoAlone(): void
     {
         $tenant = $this->makeTenant();
         $userDpo = $this->makeUser(1, $tenant, ['ROLE_USER', 'ROLE_DPO']);
@@ -120,7 +122,25 @@ final class PolicyAudienceResolverTest extends TestCase
         );
 
         $ids = array_map(static fn (User $u): ?int => $u->getId(), $audience);
-        self::assertSame([1], $ids, 'Privacy/PII policies target ROLE_DPO only.');
+        sort($ids);
+        self::assertSame([1, 2], $ids, 'Everybody handling personal data acknowledges the privacy policy.');
+    }
+
+    /** A topic mapped to a role nobody can hold has nobody to acknowledge it (ROLE_DEVELOPER did that). */
+    #[Test]
+    public function everyTopicAudienceRoleExistsInSecurityYaml(): void
+    {
+        $known = [];
+        foreach (ResolvedSecurityConfig::security('prod')['role_hierarchy'] ?? [] as $role => $inherited) {
+            $known[] = $role;
+            array_push($known, ...(array) $inherited);
+        }
+        $map = (new \ReflectionClassConstant(PolicyAudienceResolver::class, 'TOPIC_AUDIENCE_MAP'))->getValue();
+        foreach ($map as $topic => $roles) {
+            foreach ($roles as $role) {
+                self::assertContains($role, $known, "{$topic}: {$role} is not a role of security.yaml");
+            }
+        }
     }
 
     #[Test]

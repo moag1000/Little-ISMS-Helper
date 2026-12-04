@@ -30,7 +30,7 @@ use Throwable;
  * Policy-Wizard W4-A — DocumentGenerator DORA-extension append tests.
  *
  * Verifies the §3 / Task 2 contract:
- *   - ISO 27001 bodies grow a `## DORA-Erweiterung (Art. X)` section
+ *   - ISO 27001 bodies grow a `## <DORA supplement title>` section
  *     when the run.standardsAdopted lists 'dora' AND the topic has a
  *     DORA extension entry in {@see DoraExtensionCatalogue}.
  *   - Documents resulting from the append carry the
@@ -225,8 +225,24 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
             'Base ISO body for backup',
             $run,
         );
-        self::assertStringContainsString('## DORA-Erweiterung (Art. 12)', $appended);
+        self::assertStringContainsString('## Title for policy.iso27001.backup.v1.dora_extension.title', $appended);
         self::assertStringContainsString('DORA-Erweiterung body for', $appended);
+    }
+
+    /** The generator is a shared service: a DORA run must not mark the next organisation's run. */
+    #[Test]
+    public function testDoraMarkDoesNotCarryOverToTheNextRun(): void
+    {
+        $template = $this->makeTemplate('iso27001', 'backup');
+        $generator = $this->makeGenerator([$template]);
+        $generator->generate($this->makeRun($this->makeTenant(), ['iso27001', 'dora']));
+        self::assertContains('dora-extension:applied', $this->tagNames());
+
+        $this->persisted = [];
+        $generator->generate($this->makeRun($this->makeTenant(), ['iso27001']));
+
+        self::assertNotContains('dora-extension:applied', $this->tagNames());
+        self::assertStringNotContainsString('DORA', (string) $this->lastDocument()->getPolicyBody());
     }
 
     #[Test]

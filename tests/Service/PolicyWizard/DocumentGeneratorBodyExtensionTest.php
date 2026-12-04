@@ -228,7 +228,7 @@ final class DocumentGeneratorBodyExtensionTest extends TestCase
         $template = $this->makeTemplate('iso27001', 'backup');
         $this->makeGenerator([$template])->generate($this->makeRun($this->makeTenant(), ['iso27001', 'dora']));
 
-        self::assertStringContainsString('## DORA-Erweiterung', (string) $this->lastDocument()->getPolicyBody());
+        self::assertStringContainsString('## Title for policy.iso27001.backup.v1.dora_extension.title', (string) $this->lastDocument()->getPolicyBody());
         self::assertContains('dora-extension:applied', $this->tagNames());
     }
 }
