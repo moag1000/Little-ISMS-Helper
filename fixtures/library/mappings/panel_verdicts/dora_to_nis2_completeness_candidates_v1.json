@@ -13,7 +13,7 @@
     "lex_specialis_basis": "DORA Art.1(2), NIS2 Art.4(1) — EUR-Lex CELEX:32022R2554, CELEX:32022L2555",
     "run_date": "2026-06-12",
     "note": "UNREFUTED completeness proposals — NOT applied to operational mappings without further human review",
-    "candidate_count": 59
+    "candidate_count": 58
   },
   "candidates": [
     {
@@ -244,12 +244,12 @@
     {
       "target": "NIS2 Art.21.2.i",
       "mappingPercentage": 90,
-      "rationale": "DORA RTS-ICT-RMF-Art.20 — Covers access control: least privilege, segregation of duties, privileged access management (PAM). NIS2 Art.21.2(i) explicitly enumerates 'access control policies and asset management' as a required measure. This is a near-exact substantive correspondence and a clear miss; the currently-mapped 21.2(j) (MFA/secured comms) captures only the authentication slice, whereas (i) is the dedicated access-control measure."
+      "rationale": "DORA RTS-ICT-RMF-Art.21 — Covers access control: least privilege, segregation of duties, privileged access management (PAM). NIS2 Art.21.2(i) explicitly enumerates 'access control policies and asset management' as a required measure. This is a near-exact substantive correspondence and a clear miss; the currently-mapped 21.2(j) (MFA/secured comms) captures only the authentication slice, whereas (i) is the dedicated access-control measure."
     },
     {
       "target": "NIS2 Art.21.2.a",
       "mappingPercentage": 45,
-      "rationale": "DORA RTS-ICT-RMF-Art.22 — Covers ICT-related incident detection mechanisms (SIEM, EDR, UEBA, anomaly detection, alert thresholds). Beyond the existing 21.2(b) incident-handling mapping, continuous monitoring/detection is also an element of NIS2 Art.21.2(a) ('security of network and information systems'), which encompasses the monitoring capability that surfaces incidents. Moderate percentage because detection sits primarily under (b); (a) is a defensible but secondary correspondence."
+      "rationale": "DORA RTS-ICT-RMF-Art.23 — Covers ICT-related incident detection mechanisms (SIEM, EDR, UEBA, anomaly detection, alert thresholds). Beyond the existing 21.2(b) incident-handling mapping, continuous monitoring/detection is also an element of NIS2 Art.21.2(a) ('security of network and information systems'), which encompasses the monitoring capability that surfaces incidents. Moderate percentage because detection sits primarily under (b); (a) is a defensible but secondary correspondence."
     },
     {
       "target": "NIS2 Art.21.2.f",
@@ -284,7 +284,7 @@
     {
       "target": "Art.21.2.c",
       "mappingPercentage": 55,
-      "rationale": "ITS-Register-RT.05.02 — Linking ICT services to critical or important functions is the dependency-mapping prerequisite for business-continuity and disaster-recovery planning, not solely a supply-chain register concern. NIS2 Art.21.2.c (business continuity, including backup management and disaster recovery) defensibly corresponds: you cannot scope BC/DR for critical functions without knowing which third-party ICT services support them. The existing Art.21.2.d mapping captures only the supply-chain angle and misses the BC/critical-function-dependency correspondence."
+      "rationale": "ITS-Register-B_06.01 — Linking ICT services to critical or important functions is the dependency-mapping prerequisite for business-continuity and disaster-recovery planning, not solely a supply-chain register concern. NIS2 Art.21.2.c (business continuity, including backup management and disaster recovery) defensibly corresponds: you cannot scope BC/DR for critical functions without knowing which third-party ICT services support them. The existing Art.21.2.d mapping captures only the supply-chain angle and misses the BC/critical-function-dependency correspondence."
     },
     {
       "target": "Art.21.2.a",
@@ -295,11 +295,6 @@
       "target": "NIS2-21.2.a",
       "mappingPercentage": 55,
       "rationale": "RTS-Subcontracting-Art.5: Sub-outsourcing chain limits and oversight require assessing chain depth, geography and concentration — this is intrinsically a risk-analysis activity directed at the supply chain. Beyond the existing supply-chain mapping (21.2.d), the article mandates establishing risk-analysis criteria over the outsourcing chain, which maps to NIS2 'policies on risk analysis' (21.2.a). Defensible but partial: 21.2.a covers the analytical methodology, not the supply-chain control object itself."
-    },
-    {
-      "target": "NIS2-21.2.e",
-      "mappingPercentage": 50,
-      "rationale": "RTS-TLPT-Art.4: TLPT methodology / TIBER-EU phases execute adversarial red-teaming against in-scope production ICT systems. Beyond assessing overall measure effectiveness (21.2.f, already mapped), the practical output of a TLPT is the discovery and validation of exploitable weaknesses in deployed systems, which directly exercises NIS2 'security in acquisition, development and maintenance, including vulnerability handling' (21.2.e). Partial because TLPT is scenario-driven rather than a systematic SDLC/vulnerability-handling program."
     },
     {
       "target": "NIS2-21.2.d",

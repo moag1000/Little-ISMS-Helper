@@ -64,7 +64,7 @@ const KNOWN = new Set(budgets.axeKnown);
 const REFLOW_KNOWN = new Set(budgets.reflowKnown ?? []);
 const REFLOW_WIDTH = 320;
 
-type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string };
+type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string; where: string[] };
 const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; axeSkipped: number; loadMs: number; axeMs: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
     findings: [],
     queries: {},
@@ -84,7 +84,7 @@ function save(): void {
         ...state.problems,
         ...state.findings
             .filter((f) => !KNOWN.has(`${f.page}:${f.rule}`))
-            .map((f) => `NEW axe ${f.impact} ${f.rule} × ${f.nodes} on ${f.page} as ${f.role} (${f.theme}): ${f.help}`),
+            .map((f) => `NEW axe ${f.impact} ${f.rule} × ${f.nodes} on ${f.page} as ${f.role} (${f.theme}): ${f.help} — ${f.where.join(' | ')}`),
         ...state.reflow
             .filter((f) => !REFLOW_KNOWN.has(f.page))
             .map((f) => `NEW reflow: ${f.page} as ${f.role} scrolls sideways at ${REFLOW_WIDTH} px by ${f.overflow} px (${f.culprits.join(', ')})`),
@@ -250,7 +250,12 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
         const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         state.axeRuns += 1;
         for (const v of result.violations) {
-            state.findings.push({ page: target.key, role: slug, theme, rule: v.id, impact: v.impact ?? '?', nodes: v.nodes.length, help: v.help });
+            // Where it is: selector, the measured colours and the element's start tag — a finding without a place cannot be fixed from the log.
+            const where = v.nodes.slice(0, 3).map((n) => {
+                const d = (n.any[0]?.data ?? {}) as { fgColor?: string; bgColor?: string; contrastRatio?: number };
+                return `${n.target.join(' ')} ${d.fgColor ?? ''} on ${d.bgColor ?? ''} ${d.contrastRatio ?? ''} ${(n.html ?? '').slice(0, 90)}`.trim();
+            });
+            state.findings.push({ page: target.key, role: slug, theme, rule: v.id, impact: v.impact ?? '?', nodes: v.nodes.length, help: v.help, where });
         }
     }
     state.axeMs += Date.now() - t1;

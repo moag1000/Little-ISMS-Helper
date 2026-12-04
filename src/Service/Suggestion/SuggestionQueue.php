@@ -88,9 +88,11 @@ class SuggestionQueue
      * Adds a draft to the queue. Returns the new entry, or null when the
      * same proposal is already known (pending, accepted or rejected). A
      * superseded twin is reopened; an older pending proposal of the same
-     * kind for the same record is superseded by the new one.
+     * kind for the same record is superseded by the new one. A caller that
+     * offers many drafts in a row passes $flush = false and calls flush()
+     * itself: every flush runs all flush listeners (audit log, guards).
      */
-    public function offer(Tenant $tenant, SuggestionKind $kind, SuggestionDraft $draft): ?Suggestion
+    public function offer(Tenant $tenant, SuggestionKind $kind, SuggestionDraft $draft, bool $flush = true): ?Suggestion
     {
         $key = $draft->resolveDedupKey($kind->key());
         $existing = $this->repository->findOneByDedup($tenant, $kind->key(), $key);
@@ -100,7 +102,7 @@ class SuggestionQueue
             }
             $existing->reopen($draft->title, $draft->rationale);
             $this->supersedeSiblings($tenant, $kind, $draft, $existing);
-            $this->entityManager->flush();
+            $flush && $this->entityManager->flush();
 
             return $existing;
         }
@@ -113,9 +115,15 @@ class SuggestionQueue
             ->setModel($draft->model);
         $this->supersedeSiblings($tenant, $kind, $draft, $suggestion);
         $this->entityManager->persist($suggestion);
-        $this->entityManager->flush();
+        $flush && $this->entityManager->flush();
 
         return $suggestion;
+    }
+
+    /** Writes what offer(..., flush: false) has queued. */
+    public function flush(): void
+    {
+        $this->entityManager->flush();
     }
 
     /**

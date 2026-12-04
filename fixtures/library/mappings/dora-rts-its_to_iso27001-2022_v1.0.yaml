@@ -4,12 +4,13 @@ library:
   id: 'dora-rts-its_to_iso27001-2022_v1.0'
   source_framework: 'DORA'
   target_framework: 'ISO27001'
-  version: 3
+  version: 4
   effective_from: '2025-01-17'
   effective_until: null
 
   changelog:
-    - { version: 3, date: '2026-12-04', note: 'article numbers of CDR 2024/1772, 2024/1773, 2025/301, CIR 2025/302, CDR 2025/532 and 2025/295 corrected against EUR-Lex (rows renumbered in place; mappings of articles that do not exist dropped); RMF, TLPT and register rows still carry unverified numbering' }
+    - { version: 4, date: '2026-12-04', note: 'article numbers of CDR 2024/1774 (incl. Title III), CDR 2025/1190, CDR 2024/1502 and CIR 2024/2956 corrected against the primary texts (Publications Office); rows renumbered in place, mappings of articles that do not exist dropped (27 entries), no new mappings' }
+    - { version: 3, date: '2026-12-04', note: 'article numbers of CDR 2024/1772, 2024/1773, 2025/301, CIR 2025/302, CDR 2025/532 and 2025/295 corrected against EUR-Lex (rows renumbered in place; mappings of articles that do not exist dropped)' }
     - { version: 2, date: '2026-06-13', note: 'depth pass round-2: +38 panel-validated correspondences (multi-anchor depth for SIMPL/INC-REPORT/Subcontracting/TPP-Policy articles)' }
 
   provenance:
@@ -22,7 +23,7 @@ library:
       - 'Commission Delegated Regulation (EU) 2025/301 — RTS on content and deadlines of incident reports (Art.20(a) DORA)'
       - 'Commission Implementing Regulation (EU) 2025/302 — ITS on incident reporting forms and templates (Art.20(b) DORA)'
       - 'Commission Delegated Regulation (EU) 2025/532 — RTS on subcontracting of ICT services supporting CIFs (Art.30(5) DORA)'
-      - 'Commission Delegated Regulation (EU) 2025/1190 — RTS on threat-led penetration testing (Art.26(11) DORA; article numbering not yet checked at EUR-Lex)'
+      - 'Commission Delegated Regulation (EU) 2025/1190 — RTS on threat-led penetration testing (Art.26(11) DORA)'
       - 'Commission Delegated Regulation (EU) 2025/295 — RTS on harmonised conditions for oversight (Art.41(1) DORA)'
       - 'ISO/IEC 27002:2022 — implementation guidance for Annex A controls'
       - 'Provision identifiers as loaded by App\\Command\\LoadDoraRtsItsFullCommand'
@@ -45,7 +46,7 @@ library:
       4. Multi-anchor where a single RTS article touches several ISO controls
          (one primary target + cross_refs to the secondary anchors).
       5. Pure reporting-template / register provisions with no ISO control
-         equivalent (ITS-Register-RT.xx.yy, ITS-INC-REPORT-Art.x) are
+         equivalent (ITS-Register-B_xx.yy, ITS-INC-REPORT-Art.x) are
          intentionally NOT mapped — they describe supervisory submission
          formats, not security controls. Final-provision/application-date
          articles are likewise excluded.
@@ -57,7 +58,7 @@ library:
 
 # Intentionally-unmapped (no ISO 27001 Annex A control equivalent — supervisory
 # reporting/register formats, not security controls; numbers = real articles, 2026-12):
-#   - ITS-Register-RT.01.01 … RT.07.01 + ITS-Register-Frequency (register templates, ids still unverified)
+#   - ITS-Register-B_01.01 … B_99.01 + ITS-Register-Art.2/3/6 (register templates and general articles of CIR 2024/2956)
 #   - ITS-INC-REPORT-Art.1, 2, 4, 5, 7, 8, 9 (CIR 2025/302: template, combined submission, secure channel,
 #     downgrading, aggregated reporting by a provider, voluntary template, entry into force)
 #   - RTS-INC-REPORT-Art.1 (general data fields), Art.7 (entry into force)
@@ -70,55 +71,34 @@ library:
 
 mappings:
   # ════════════════════════════════════════════════════════════════════════
-  # A. RTS on ICT Risk Management Framework (CDR 2024/1774; article numbers not yet checked at EUR-Lex) — the core block.
+  # A. RTS on ICT Risk Management Framework (CDR 2024/1774, Art. 1–27) — the core block.
   #    Each article anchored to its ISO 27001:2022 Annex A control(s).
   # ════════════════════════════════════════════════════════════════════════
   - source: 'RTS-ICT-RMF-Art.1'
     target: 'A.5.1'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      RTS Art.1 (subject matter) frames the overall ICT-RMF specification set.
-      A.5.1 "Policies for information security" is the closest ISO anchor as the
-      apex policy obligation, but the RTS scopes a far broader framework.
-    cross_refs: ['A.5.2']
-
-  - source: 'RTS-ICT-RMF-Art.2'
-    target: 'A.5.1'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      RTS Art.2 ties framework design to overall risk profile and complexity
+      RTS Art.1 ties framework design to overall risk profile and complexity
       (proportionality). ISO has no dedicated proportionality control; A.5.1
       policy-setting plus the risk-based ISMS scoping (Clause 4/6) is the anchor.
     cross_refs: ['A.5.2']
 
-  - source: 'RTS-ICT-RMF-Art.3'
+  - source: 'RTS-ICT-RMF-Art.2'
     target: 'A.5.1'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      RTS Art.3 mandates the main ICT security policy plus supporting topic
+      RTS Art.2 mandates the main ICT security policy plus supporting topic
       policies — directly equivalent to A.5.1 "Policies for information security"
       (overarching + topic-specific policies, defined review cycle).
 
   - source: 'RTS-ICT-RMF-Art.4'
-    target: 'A.5.2'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS Art.4 requires an independent ICT risk management function with a
-      reporting line to the management body. A.5.2 "Information security roles
-      and responsibilities" anchors role allocation; RTS adds the independence
-      and board-reporting prescription.
-    cross_refs: ['A.5.3', 'A.5.4']
-
-  - source: 'RTS-ICT-RMF-Art.5'
     target: 'A.5.9'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.5 (ICT asset management policy — ownership, classification,
+      RTS Art.4 (ICT asset management policy — ownership, classification,
       criticality tagging) maps to A.5.9 "Inventory of information and other
       associated assets", with A.5.12 classification and A.8.9 configuration.
     cross_refs: ['A.5.12', 'A.8.9']
@@ -231,85 +211,75 @@ mappings:
       cycle" plus A.8.28 secure coding and A.8.30 outsourced development.
     cross_refs: ['A.8.28', 'A.8.30', 'A.8.26']
 
-  - source: 'RTS-ICT-RMF-Art.17'
+  - source: 'RTS-ICT-RMF-Art.18'
     target: 'A.7.4'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.17 (physical and environmental security — data centre, controlled
+      RTS Art.18 (physical and environmental security — data centre, controlled
       access, BCP-relevant facilities) anchors to A.7.4 "Physical security
       monitoring" plus A.7.1 perimeter and A.7.11 supporting utilities.
     cross_refs: ['A.7.1', 'A.7.2', 'A.7.11']
 
-  - source: 'RTS-ICT-RMF-Art.18'
+  - source: 'RTS-ICT-RMF-Art.19'
     target: 'A.6.1'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.18 (human resources policy — vetting, NDAs, role-based training,
+      RTS Art.19 (human resources policy — vetting, NDAs, role-based training,
       secure separation) anchors to A.6.1 "Screening" plus A.6.3 awareness/
       training and A.6.5 responsibilities after termination.
     cross_refs: ['A.6.3', 'A.6.5', 'A.6.6']
 
-  - source: 'RTS-ICT-RMF-Art.19'
+  - source: 'RTS-ICT-RMF-Art.20'
     target: 'A.5.16'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      RTS Art.19 (identity management — joiner-mover-leaver lifecycle, unique
+      RTS Art.20 (identity management — joiner-mover-leaver lifecycle, unique
       attribution, periodic review) is equivalent to A.5.16 "Identity
       management".
     cross_refs: ['A.5.18']
 
-  - source: 'RTS-ICT-RMF-Art.20'
+  - source: 'RTS-ICT-RMF-Art.21'
     target: 'A.5.15'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.20 (access control — least privilege, segregation of duties,
+      RTS Art.21 (access control — least privilege, segregation of duties,
       privileged access management) anchors to A.5.15 "Access control" plus
       A.8.2 privileged access rights and A.5.3 segregation of duties.
     cross_refs: ['A.8.2', 'A.5.3', 'A.5.18']
 
-  - source: 'RTS-ICT-RMF-Art.21'
+  - source: 'RTS-ICT-RMF-Art.22'
     target: 'A.5.24'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.21 (ICT-related incident management policy — detection,
+      RTS Art.22 (ICT-related incident management policy — detection,
       classification, escalation criteria) anchors to A.5.24 "Information
       security incident management planning and preparation" plus A.5.26
       response.
     cross_refs: ['A.5.25', 'A.5.26']
 
-  - source: 'RTS-ICT-RMF-Art.22'
+  - source: 'RTS-ICT-RMF-Art.23'
     target: 'A.8.16'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.22 (incident detection mechanisms — SIEM, EDR, UEBA, anomaly
+      RTS Art.23 (incident detection mechanisms — SIEM, EDR, UEBA, anomaly
       detection, alert thresholds) anchors to A.8.16 "Monitoring activities";
       RTS prescribes detection-tooling categories and alert thresholds.
     cross_refs: ['A.8.15']
-
-  - source: 'RTS-ICT-RMF-Art.23'
-    target: 'A.5.30'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS Art.23 (ICT business continuity policy — RTO, RPO, alternate sites,
-      scenario coverage) anchors to A.5.30 "ICT readiness for business
-      continuity" plus A.5.29 continuity during disruption.
-    cross_refs: ['A.5.29']
 
   - source: 'RTS-ICT-RMF-Art.24'
     target: 'A.5.30'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS Art.24 (components of the ICT business continuity plans — activation
-      criteria, roles, communication) anchors to A.5.30 "ICT readiness for
-      business continuity" plus A.5.29.
+      RTS Art.24 (ICT business continuity policy — RTO, RPO, alternate sites,
+      scenario coverage) anchors to A.5.30 "ICT readiness for business
+      continuity" plus A.5.29 continuity during disruption.
     cross_refs: ['A.5.29']
 
   - source: 'RTS-ICT-RMF-Art.25'
@@ -332,170 +302,102 @@ mappings:
     cross_refs: ['A.8.13', 'A.5.29']
 
   - source: 'RTS-ICT-RMF-Art.27'
-    target: 'A.8.13'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS Art.27 (backup policies and procedures — segregation from production,
-      immutability options, restoration tests) anchors to A.8.13 "Information
-      backup" plus A.8.14 redundancy; RTS prescribes restore-testing.
-    cross_refs: ['A.8.14']
-
-  - source: 'RTS-ICT-RMF-Art.28'
     target: 'A.5.36'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      RTS Art.28 (reporting on review of the ICT-RMF — content, frequency,
-      addressee = management body) anchors to A.5.36 "Compliance with policies,
-      rules and standards" plus A.5.35 independent review; RTS adds the
-      board-addressee and frequency prescription.
-    cross_refs: ['A.5.35']
-
-  - source: 'RTS-ICT-RMF-Art.29'
-    target: 'A.5.36'
-    relationship: 'superset'
-    confidence: 'medium'
-    rationale: |
-      RTS Art.29 (format and content of the ICT-RMF review report — minimum
+      RTS Art.27 (format and content of the ICT-RMF review report — minimum
       sections) is the documentation facet of the framework-review obligation;
       A.5.36/A.5.35 anchor the review, A.5.37 the documented procedures.
     cross_refs: ['A.5.35', 'A.5.37']
 
   # ════════════════════════════════════════════════════════════════════════
-  # A2. Simplified framework (CDR 2024/1774, Art.16 DORA scope; numbering not yet checked) — proportionate set.
+  # A2. Simplified framework (CDR 2024/1774 Title III, Art. 28–41, Art.16 DORA scope) — proportionate set.
   # ════════════════════════════════════════════════════════════════════════
-  - source: 'RTS-ICT-RMF-SIMPL-Art.1'
-    target: 'A.5.1'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      Simplified RTS Art.1 (subject matter — coverage for small and non-
-      interconnected entities) frames a proportionate framework; A.5.1 policy
-      obligation is the closest ISO anchor.
-
-  - source: 'RTS-ICT-RMF-SIMPL-Art.2'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.28'
     target: 'A.5.2'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.2 (governance and organisation — proportionate
+      Simplified RTS Art.28 (governance and organisation — proportionate
       management-body responsibilities) anchors to A.5.2 "Information security
       roles and responsibilities" plus A.5.4 management responsibilities.
     cross_refs: ['A.5.4']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.3'
-    target: 'A.5.3'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      Simplified RTS Art.3 (internal controls framework — basic three-lines-of-
-      defence) anchors to A.5.3 "Segregation of duties" and the governance
-      controls; ISO has no dedicated three-lines control.
-    cross_refs: ['A.5.2', 'A.5.36']
-
-  - source: 'RTS-ICT-RMF-SIMPL-Art.4'
-    target: 'A.5.37'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      Simplified RTS Art.4 (documentation of the framework — minimum content)
-      anchors to A.5.37 "Documented operating procedures" plus A.5.1 policies.
-    cross_refs: ['A.5.1']
-
-  - source: 'RTS-ICT-RMF-SIMPL-Art.5'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.30'
     target: 'A.5.9'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.5 (identification of functions, information assets and
+      Simplified RTS Art.30 (identification of functions, information assets and
       ICT assets — register-grade list) anchors to A.5.9 "Inventory of
       information and other associated assets".
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.6'
-    target: 'A.5.12'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      Simplified RTS Art.6 (classification of functions and assets — at least
-      binary critical/non-critical) anchors to A.5.12 "Classification of
-      information".
-
-  - source: 'RTS-ICT-RMF-SIMPL-Art.7'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.31'
     target: 'A.8.8'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      Simplified RTS Art.7 (risk assessment — annual + on material change)
+      Simplified RTS Art.31 (risk assessment — annual + on material change)
       anchors to the ISMS risk-assessment process (Clause 6.1.2) with A.8.8
       vulnerability identification as the technical facet.
     cross_refs: ['A.5.7']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.8'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.32'
     target: 'A.7.1'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.8 (physical and environmental security — proportionate
+      Simplified RTS Art.32 (physical and environmental security — proportionate
       measures) anchors to A.7.1 "Physical security perimeters" plus A.7.4
       monitoring.
     cross_refs: ['A.7.4']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.9'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.33'
     target: 'A.5.15'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.9 (access control — basic IAM + privileged-access
+      Simplified RTS Art.33 (access control — basic IAM + privileged-access
       separation) anchors to A.5.15 "Access control" plus A.8.2 privileged
       access rights.
     cross_refs: ['A.8.2', 'A.5.16']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.8'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.10 (ICT operations security — patching cadence + basic
+      Simplified RTS Art.34 (ICT operations security — patching cadence + basic
       baseline) anchors to A.8.8 "Management of technical vulnerabilities" plus
       A.8.9 configuration management.
     cross_refs: ['A.8.9']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.11'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.35'
     target: 'A.8.22'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.11 (network security — perimeter and segregation
+      Simplified RTS Art.35 (network security — perimeter and segregation
       appropriate to size) anchors to A.8.22 "Segregation of networks" plus
       A.8.20 networks security.
     cross_refs: ['A.8.20']
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.12'
-    target: 'A.5.24'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      Simplified RTS Art.12 (ICT-related incident management — proportionate
-      detection, classification, escalation) anchors to A.5.24 "Information
-      security incident management planning and preparation" plus A.5.26.
-    cross_refs: ['A.5.26', 'A.8.16']
-
-  - source: 'RTS-ICT-RMF-SIMPL-Art.13'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.39'
     target: 'A.8.13'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      Simplified RTS Art.13 (backup and recovery — at least one off-site, tested
+      Simplified RTS Art.39 (backup and recovery — at least one off-site, tested
       copy) anchors to A.8.13 "Information backup"; RTS prescribes off-site +
       restore-test minimum.
 
-  - source: 'RTS-ICT-RMF-SIMPL-Art.14'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.41'
     target: 'A.6.3'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      Simplified RTS Art.14 (documentation, awareness training and annual review)
+      Simplified RTS Art.41 (documentation, awareness training and annual review)
       anchors to A.6.3 "Awareness, education and training" plus A.5.36 compliance
       review and A.5.37 documentation.
     cross_refs: ['A.5.36', 'A.5.37']
@@ -711,99 +613,70 @@ mappings:
       qualitative criteria) goes beyond A.8.29; ISO does not mandate which
       entities undergo adversarial testing.
 
-  - source: 'RTS-TLPT-Art.3'
-    target: 'A.8.29'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS-TLPT Art.3 (TLPT scope — critical/important functions and supporting
-      ICT systems) anchors to A.8.29 "Security testing" with the criticality
-      scoping from A.5.9 asset inventory.
-    cross_refs: ['A.5.9']
-
-  - source: 'RTS-TLPT-Art.4'
-    target: 'A.8.29'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS-TLPT Art.4 (methodology and TIBER-EU alignment — phases, artefacts,
-      role separation) anchors to A.8.29 "Security testing in development and
-      acceptance"; RTS prescribes a far more detailed adversarial methodology.
-
-  - source: 'RTS-TLPT-Art.5'
+  - source: 'RTS-TLPT-Art.9'
     target: 'A.8.29'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      RTS-TLPT Art.5 (preparation phase — engagement, governance, scoping,
+      RTS-TLPT Art.9 (preparation phase — engagement, governance, scoping,
       risk-management plan) anchors to A.8.29 security testing planning; RTS
       adds prescriptive governance + risk-management-plan requirements.
 
-  - source: 'RTS-TLPT-Art.6'
+  - source: 'RTS-TLPT-Art.10'
     target: 'A.5.7'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS-TLPT Art.6 (threat-intelligence phase — generic + targeted threat-
+      RTS-TLPT Art.10 (threat-intelligence phase — generic + targeted threat-
       intel report) anchors to A.5.7 "Threat intelligence", feeding the
       A.8.29 test scenarios.
     cross_refs: ['A.8.29']
 
-  - source: 'RTS-TLPT-Art.7'
+  - source: 'RTS-TLPT-Art.11'
     target: 'A.8.29'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS-TLPT Art.7 (red-team phase — execution on production, leg-up rules,
+      RTS-TLPT Art.11 (red-team phase — execution on production, leg-up rules,
       escalation safeguards) anchors to A.8.29 "Security testing"; RTS prescribes
       production-system execution with control-safeguards.
 
-  - source: 'RTS-TLPT-Art.8'
-    target: 'A.8.16'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      RTS-TLPT Art.8 (blue-team phase — detection, response, remediation by
-      defenders) anchors to A.8.16 "Monitoring activities" plus A.5.26 incident
-      response — the defensive side observed during TLPT.
-    cross_refs: ['A.5.26']
-
-  - source: 'RTS-TLPT-Art.9'
+  - source: 'RTS-TLPT-Art.12'
     target: 'A.8.8'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      RTS-TLPT Art.9 (closure phase — replay workshops, remediation plan,
+      RTS-TLPT Art.12 (closure phase — replay workshops, remediation plan,
       attestation) anchors to A.8.8 "Management of technical vulnerabilities"
       (remediation of findings) plus A.5.27 learning.
     cross_refs: ['A.5.27', 'A.8.29']
 
-  - source: 'RTS-TLPT-Art.10'
+  - source: 'RTS-TLPT-Art.8'
     target: 'A.8.29'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      RTS-TLPT Art.10 (pooled TLPT — joint testing across entities sharing common
+      RTS-TLPT Art.8 (pooled TLPT — joint testing across entities sharing common
       ICT TPPs) is a supervisory coordination concept; A.8.29 testing plus A.5.21
       supply-chain security are the nearest anchors.
     cross_refs: ['A.5.21']
 
-  - source: 'RTS-TLPT-Art.11'
+  - source: 'RTS-TLPT-Art.7'
     target: 'A.8.29'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      RTS-TLPT Art.11 (requirements for testers — independence, certification,
+      RTS-TLPT Art.7 (requirements for testers — independence, certification,
       experience) anchors to A.8.29 security testing; RTS prescribes tester
       independence/competence the ISO control does not detail.
     cross_refs: ['A.5.35']
 
-  - source: 'RTS-TLPT-Art.12'
+  - source: 'RTS-TLPT-Art.16'
     target: 'A.8.29'
     relationship: 'related'
     confidence: 'low'
     rationale: |
-      RTS-TLPT Art.12 (mutual recognition of TLPT results — passporting between
+      RTS-TLPT Art.16 (mutual recognition of TLPT results — passporting between
       authorities) is a supervisory-recognition rule with only a weak A.8.29
       anchor (the underlying test artefact).
 
@@ -899,151 +772,115 @@ mappings:
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 60%).
-  - source: 'RTS-ICT-RMF-Art.27'
-    target: 'A.5.30'
-    relationship: 'partial_overlap'
-    confidence: 'high'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 70%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.4'
-    target: 'A.5.2'
-    relationship: 'related'
-    confidence: 'high'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.4'
-    target: 'A.5.4'
-    relationship: 'partial_overlap'
-    confidence: 'medium'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 65%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.5'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.30'
     target: 'A.5.1'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.6'
-    target: 'A.7.2'
-    relationship: 'subset'
-    confidence: 'high'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 70%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.6'
-    target: 'A.7.5'
-    relationship: 'subset'
-    confidence: 'high'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 75%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.6'
-    target: 'A.7.8'
-    relationship: 'subset'
-    confidence: 'medium'
-    rationale: |
-      Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 65%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.7'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.31'
     target: 'A.5.18'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.7'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.31'
     target: 'A.5.15'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.7'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.31'
     target: 'A.8.2'
     relationship: 'subset'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 70%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.7'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.31'
     target: 'A.8.5'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 65%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.8'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.32'
     target: 'A.6.1'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 62%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.8'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.32'
     target: 'A.6.3'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 75%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.8'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.32'
     target: 'A.6.5'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 60%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.9'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.33'
     target: 'A.5.16'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 82%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.9'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.33'
     target: 'A.5.17'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.9'
     relationship: 'related'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 80%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.7'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 60%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.15'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 60%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.16'
     relationship: 'partial_overlap'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 70%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.10'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.34'
     target: 'A.8.6'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 50%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.11'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.35'
     target: 'A.8.32'
     relationship: 'partial_overlap'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 75%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.11'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.35'
     target: 'A.8.31'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 65%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.11'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.35'
     target: 'A.8.25'
     relationship: 'partial_overlap'
     confidence: 'high'
     rationale: |
       Panel-validated additional correspondence (4-expert consensus + adversarial refutation, round-2 depth pass, 70%).
-  - source: 'RTS-ICT-RMF-SIMPL-Art.11'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.35'
     target: 'A.8.29'
     relationship: 'related'
     confidence: 'medium'
@@ -1094,30 +931,20 @@ mappings:
 
   # === DACH Phase-3 long-tail: panel-graded promotions (1 AI-judge + 1 survived refuter) ===
   - source: 'RTS-ICT-RMF-Art.1'
-    target: 'A.5.2'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 70%). Art.1 mandates assigning roles/responsibilities for the ICT security policies it requires; A.5.2 (InfoSec roles and responsibilities) is the direct counterpart, distinct from A.5.1 policies. Defensible.'
-  - source: 'RTS-ICT-RMF-Art.2'
     target: 'A.5.4'
     relationship: 'related'
     confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 75%). Art.2 codifies governance/management-body accountability for the ICT-RMF; A.5.4 (Management responsibilities) is the correct Annex-A counterpart, beyond A.5.1 policy existence. Defensible.'
-  - source: 'RTS-ICT-RMF-Art.3'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 75%). Art.1 codifies governance/management-body accountability for the ICT-RMF; A.5.4 (Management responsibilities) is the correct Annex-A counterpart, beyond A.5.1 policy existence. Defensible.'
+  - source: 'RTS-ICT-RMF-Art.2'
     target: 'A.5.3'
     relationship: 'related'
     confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.3 explicitly requires segregation of functions/duties in the security policy; A.5.3 (Segregation of duties) is the precise control, not captured by A.5.1. Defensible.'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.2 explicitly requires segregation of functions/duties in the security policy; A.5.3 (Segregation of duties) is the precise control, not captured by A.5.1. Defensible.'
   - source: 'RTS-ICT-RMF-Art.4'
-    target: 'A.5.10'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.4 mandates acceptable use/handling of ICT assets beyond inventory; A.5.10 (Acceptable use) covers the handling dimension that A.5.9 inventory omits. Defensible.'
-  - source: 'RTS-ICT-RMF-Art.5'
     target: 'A.8.24'
     relationship: 'related'
     confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 95%). Art.5 is an encryption/cryptographic-controls policy article; maps directly to A.8.24 (Use of cryptography). Near-exact correspondence; clearly required addition.'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 95%). Art.4 is an encryption/cryptographic-controls policy article; maps directly to A.8.24 (Use of cryptography). Near-exact correspondence; clearly required addition.'
   - source: 'RTS-ICT-RMF-Art.7'
     target: 'A.8.6'
     relationship: 'related'
@@ -1158,66 +985,41 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 75%). Art.16 mandates security testing of code/apps before deployment; A.8.29 (Security testing in dev/acceptance) directly covers this beyond SDLC anchor A.8.25.'
-  - source: 'RTS-ICT-RMF-Art.17'
+  - source: 'RTS-ICT-RMF-Art.18'
     target: 'A.7.5'
     relationship: 'related'
     confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Art.17 physical/environmental security obligates protection against environmental threats; A.7.5 is the direct control beyond physical monitoring (A.7.4). Defensible.'
-  - source: 'RTS-ICT-RMF-Art.18'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Art.18 physical/environmental security obligates protection against environmental threats; A.7.5 is the direct control beyond physical monitoring (A.7.4). Defensible.'
+  - source: 'RTS-ICT-RMF-Art.19'
     target: 'A.6.3'
     relationship: 'related'
     confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 80%). Art.18 HR policy mandates awareness/training; A.6.3 (awareness, education, training) is a direct clause beyond pre-employment screening A.6.1. Defensible.'
-  - source: 'RTS-ICT-RMF-Art.20'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 80%). Art.19 HR policy mandates awareness/training; A.6.3 (awareness, education, training) is a direct clause beyond pre-employment screening A.6.1. Defensible.'
+  - source: 'RTS-ICT-RMF-Art.21'
     target: 'A.5.18'
     relationship: 'related'
     confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 75%). Art.20 access mgmt covers access-rights lifecycle (grant/review/revoke); A.5.18 (access rights) is the direct control beyond access-control policy A.5.15.'
-  - source: 'RTS-ICT-RMF-Art.21'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 75%). Art.21 access mgmt covers access-rights lifecycle (grant/review/revoke); A.5.18 (access rights) is the direct control beyond access-control policy A.5.15.'
+  - source: 'RTS-ICT-RMF-Art.22'
     target: 'A.5.26'
     relationship: 'related'
     confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Art.21 incident management process mandates response; A.5.26 (response to incidents) is core of ISO incident cluster beyond planning anchor A.5.24. Defensible.'
-  - source: 'RTS-ICT-RMF-Art.24'
-    target: 'A.5.29'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.24 response/recovery plans and testing; A.5.29 (security during disruption) covers maintaining controls during recovery beyond BC-readiness anchor A.5.30. Defensible.'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Art.22 incident management process mandates response; A.5.26 (response to incidents) is core of ISO incident cluster beyond planning anchor A.5.24. Defensible.'
   - source: 'RTS-ICT-RMF-Art.27'
-    target: 'A.8.14'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 55%). Art.27 references redundant resources to meet recovery objectives; A.8.14 redundancy of processing facilities is a defensible additional mapping where redundancy is explicit.'
-  - source: 'RTS-ICT-RMF-Art.28'
-    target: 'A.5.19'
-    relationship: 'related'
-    confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 80%). Art.28 prescribes the policy on use of third-party ICT services for critical functions; A.5.19 IS in supplier relationships is the substantive ISO control, closer than A.5.36.'
-  - source: 'RTS-ICT-RMF-Art.28'
-    target: 'A.5.21'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 70%). Art.28 targets ICT supply chain incl. subcontracting for critical functions; A.5.21 managing IS in ICT supply chain is the dedicated control and defensible addition.'
-  - source: 'RTS-ICT-RMF-Art.29'
     target: 'A.5.22'
     relationship: 'related'
     confidence: 'high'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 80%). Art.29 governs ongoing review/monitoring of ICT third-party services; A.5.22 monitoring/review of supplier services is the precise ISO counterpart, missing under A.5.36.'
-  - source: 'RTS-ICT-RMF-SIMPL-Art.8'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 80%). Art.27 governs ongoing review/monitoring of ICT third-party services; A.5.22 monitoring/review of supplier services is the precise ISO counterpart, missing under A.5.36.'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.32'
     target: 'A.6.2'
     relationship: 'related'
     confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.8 HR policy embeds IS responsibilities in employment terms; A.6.2 terms/conditions of employment is a direct facet. Defensible additional control.'
-  - source: 'RTS-ICT-RMF-SIMPL-Art.12'
-    target: 'A.8.7'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 70%). Art.12 ICT operations security explicitly mandates anti-malware; A.8.7 protection against malware is a direct, defensible addition beyond the incident-readiness anchor.'
-  - source: 'RTS-ICT-RMF-SIMPL-Art.13'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Art.32 HR policy embeds IS responsibilities in employment terms; A.6.2 terms/conditions of employment is a direct facet. Defensible additional control.'
+  - source: 'RTS-ICT-RMF-SIMPL-Art.39'
     target: 'A.5.30'
     relationship: 'related'
     confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 60%). Art.13 covers restoration/recovery beyond backup creation; A.5.30 ICT readiness for business continuity maps the recovery objective A.8.13 misses.'
+    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 60%). Art.39 covers restoration/recovery beyond backup creation; A.5.30 ICT readiness for business continuity maps the recovery objective A.8.13 misses.'
   - source: 'RTS-INC-REPORT-Art.2'
     target: 'A.5.5'
     relationship: 'related'
@@ -1243,32 +1045,27 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 55%). Notification/objection rights on subcontracting changes must be contractually embedded; A.5.20 Addressing IS within supplier agreements is the defensible contractual basis.'
-  - source: 'RTS-TLPT-Art.6'
+  - source: 'RTS-TLPT-Art.10'
     target: 'A.5.3'
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 60%). Independence safeguard (testers not those who design/operate tested systems) is a direct conflict-of-interest/duty-separation requirement matching A.5.3 Segregation of duties.'
   - source: 'RTS-TLPT-Art.8'
-    target: 'A.5.7'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 70%). Threat-intelligence-led scenario design maps directly to A.5.7 Threat intelligence. A.8.16 (monitoring) covers detection-side, not TI production/consumption, so this is a defensible distinct mapping.'
-  - source: 'RTS-TLPT-Art.10'
     target: 'A.8.8'
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 65%). Closure-phase remediation plans for identified weaknesses map to A.8.8 management of technical vulnerabilities. A.8.29 produces findings; A.8.8 covers their treatment. Defensible.'
-  - source: 'RTS-TLPT-Art.11'
+  - source: 'RTS-TLPT-Art.7'
     target: 'A.5.5'
     relationship: 'related'
     confidence: 'low'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 50%). Authority liaison and mutual recognition of TLPT attestations corresponds to A.5.5 Contact with authorities. Distinct from the testing control. Defensible.'
-  - source: 'RTS-TLPT-Art.12'
+  - source: 'RTS-TLPT-Art.16'
     target: 'A.6.6'
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 60%). Tester confidentiality/secrecy obligations over scope and findings map directly to A.6.6 NDAs/confidentiality agreements. A.8.29 does not cover contractual secrecy. Defensible.'
-  - source: 'RTS-TLPT-Art.12'
+  - source: 'RTS-TLPT-Art.16'
     target: 'A.5.19'
     relationship: 'related'
     confidence: 'medium'
