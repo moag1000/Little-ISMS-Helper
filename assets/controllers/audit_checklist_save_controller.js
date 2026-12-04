@@ -8,21 +8,48 @@ import { faToast } from '../js/fa-alerts.js';
  * Collects all checklist-item state from the page (status-selects + textareas
  * marked with data-item-id + data-field) and POSTs as JSON to the save-route.
  *
- * Targets: button (the save trigger).
+ * Targets: button (the save trigger), status (state line: Unsaved / Saving / Saved / Not saved).
+ * Saving stays a deliberate click (audit evidence); the state line only tells whether the page is saved.
  *
  * Values:
  *   - url: POST endpoint URL
  *   - csrfToken: CSRF token for the save action
  */
 export default class extends Controller {
-    static targets = ['button'];
+    static targets = ['button', 'status'];
     static values = {
         url: String,
         csrfToken: String,
     };
 
+    connect() {
+        this.onEdit = () => this.state('unsaved');
+        this.element.addEventListener('input', this.onEdit);
+        this.element.addEventListener('change', this.onEdit);
+    }
+
+    disconnect() {
+        this.element.removeEventListener('input', this.onEdit);
+        this.element.removeEventListener('change', this.onEdit);
+    }
+
+    state(name) {
+        if (!this.hasStatusTarget) {
+            return;
+        }
+        const texts = {
+            unsaved: faT('autosave.unsaved'),
+            saving: faT('autosave.saving'),
+            saved: faT('autosave.saved'),
+            failed: faT('autosave.failed'),
+        };
+        this.statusTarget.textContent = texts[name] ?? '';
+        this.statusTarget.dataset.state = name;
+    }
+
     async save(event) {
         event.preventDefault();
+        this.state('saving');
         if (this.hasButtonTarget) {
             this.buttonTarget.disabled = true;
             this.originalText = this.buttonTarget.textContent;
@@ -39,11 +66,14 @@ export default class extends Controller {
             });
             const payload = await response.json();
             if (response.ok) {
+                this.state('saved');
                 this.flash(payload.message || faT('saved'), 'success');
             } else {
+                this.state('failed');
                 this.flash(payload.error || faT('save_failed'), 'danger');
             }
         } catch (e) {
+            this.state('failed');
             this.flash(`${faT('network_error')}: ${e.message}`, 'danger');
         } finally {
             if (this.hasButtonTarget) {

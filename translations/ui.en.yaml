@@ -237,6 +237,7 @@ ui:
         error: 'Error'
         forbidden: 'Permission denied'
         autosave:
+            unsaved: 'Unsaved changes'
             saving: 'Saving …'
             saved: 'Saved'
             failed: 'Not saved'

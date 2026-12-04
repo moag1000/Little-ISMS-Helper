@@ -158,6 +158,10 @@
             {% if is_terminal %}
                 {# Submit handled by separate complete-form on review_generate template #}
             {% else %}
+                <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost" data-draft
+                        formaction="{{ path('app_policy_wizard_step_draft', { runId: run.id, step: step }) }}" formnovalidate>
+                    <span class="fa-cyber-btn__label">{{ 'policy_wizard.action.save_draft'|trans }}</span>
+                </button>
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
                     <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
                     <span class="fa-cyber-btn__label">{{ 'policy_wizard.action.continue'|trans }}</span>

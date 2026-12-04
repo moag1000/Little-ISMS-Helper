@@ -261,7 +261,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Autosave für reine Einstellungen.** Die Karten „Erinnerungen“ und „Alva“ im Profil speichern nach kurzer
   Verzögerung selbst, sofort beim Verlassen der Seite; der Stand „Speichert / Gespeichert / Nicht gespeichert“ steht
   neben dem Speichern-Knopf, der Knopf bleibt. Alles mit Nachweiswirkung (Freigaben, Statusschritte, Werte mit
-  Begründung) bleibt ein bewusster Klick.
+  Begründung) bleibt ein bewusster Klick. Im Richtlinien-Assistenten sichert „Als Entwurf sichern“ die Eingaben des
+  Schritts ohne Prüfung und ohne Weiterschalten (Migration `Version20261204210000_WizardRunDraft`); die Audit-Checkliste
+  zeigt „Ungespeicherte Änderungen / Gespeichert / Nicht gespeichert“, gespeichert wird weiter per Klick.
 - **Paralleles Bearbeiten (Migration `Version20261204200000_VersionColumnForEditableEntities`).** Bisher gewann beim
   gleichzeitigen Bearbeiten derselben Zeile der letzte Klick, ohne Hinweis. Jede Entität mit Bearbeiten-Formular trägt
   jetzt eine Versionsspalte (`lock_version`, Bestandszeilen 0); ein Formular, das vor einer fremden Speicherung

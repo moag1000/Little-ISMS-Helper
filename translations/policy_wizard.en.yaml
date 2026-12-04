@@ -1001,7 +1001,11 @@ policy_wizard:
                     example: 'Example: backup policy v3 becomes v4. v3 stays visible under "Archive" in the document module.'
                     reversibility: 'Existing approved versions are ARCHIVED, NOT deleted — recoverable from the document module.'
 
+    draft:
+        saved: 'Draft saved.'
+        too_large: 'The draft is too large and was not saved.'
     action:
+        save_draft: 'Save as draft'
         start_full: 'Start full run'
         start_targeted: 'Start targeted re-run'
         start_sandbox: 'Start sandbox run'

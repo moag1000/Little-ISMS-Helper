@@ -99,6 +99,15 @@ class WizardRun
     private ?array $inputs = null;
 
     /**
+     * Unvalidated draft of the step forms ("Als Entwurf sichern"): raw form values per step key, no
+     * effect on the run (not part of `inputs`, never read by the generator). Step-neutral on purpose.
+     *
+     * @var array<string, array<string, mixed>>|null
+     */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $draft = null;
+
+    /**
      * Lifecycle status. Allowed:
      * in_progress | completed | cancelled | failed | sandbox
      */
@@ -260,6 +269,22 @@ class WizardRun
     public function setInputs(?array $inputs): static
     {
         $this->inputs = $inputs;
+        return $this;
+    }
+
+    /** @return array<string, mixed> raw form values saved as a draft for $step */
+    public function getDraftFor(string $step): array
+    {
+        return $this->draft[$step] ?? [];
+    }
+
+    /** @param array<string, mixed> $values */
+    public function setDraftFor(string $step, array $values): static
+    {
+        $draft = $this->draft ?? [];
+        $draft[$step] = $values;
+        $this->draft = $draft;
+
         return $this;
     }
 

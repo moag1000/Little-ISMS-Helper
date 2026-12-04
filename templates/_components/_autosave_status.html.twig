@@ -5,7 +5,9 @@
  # Usage (inside <form data-controller="autosave" data-unsaved-guard="off" …>):
  #   {% import '_components/_autosave_status.html.twig' as _autosave %}
  #   {{ _autosave.status() }}
+ # The state line also serves forms that save by a deliberate click (audit checklist): pass the
+ # controller identifier whose `status` target it is, e.g. _autosave.status('audit-checklist-save').
  #}
-{% macro status() %}
-    <span class="fa-autosave-status small" role="status" aria-live="polite" data-autosave-target="status"></span>
+{% macro status(controller = 'autosave') %}
+    <span class="fa-autosave-status small" role="status" aria-live="polite" data-{{ controller }}-target="status"></span>
 {% endmacro %}
