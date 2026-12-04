@@ -192,8 +192,10 @@ class VariableCollector
         // ── Lifecycle slot ──────────────────────────────────────────
         $lifecycleSlot = $inputs[WizardStepKeys::STEP_LIFECYCLE] ?? [];
         if (is_array($lifecycleSlot)) {
+            // LifecycleStep stores the interval as `default_review_interval_months`;
+            // `review_interval_months` is the key of runs from before the rename.
             $vars['lifecycle.review_interval_months'] = $this->scalarOrNull(
-                $lifecycleSlot['review_interval_months'] ?? null,
+                $lifecycleSlot['default_review_interval_months'] ?? $lifecycleSlot['review_interval_months'] ?? null,
             );
         }
 

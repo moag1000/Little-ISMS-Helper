@@ -125,8 +125,9 @@ class DocumentEvidenceAttachmentServiceTest extends TestCase
         $result = $this->svc->attachOnApproval($doc);
 
         $this->assertSame(1, $result['iso27001_links']);
-        // Status should be upgraded from not_started → in_progress.
-        $this->assertSame('in_progress', $control->getImplementationStatus());
+        // The link only: the status bump has one writer, SoaAutoUpdateService (audited),
+        // which DocumentApprovalListener calls before this service.
+        $this->assertSame('not_started', $control->getImplementationStatus());
     }
 
     #[Test]

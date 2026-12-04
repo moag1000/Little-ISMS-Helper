@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\EventListener;
 
+use App\Entity\Control;
 use App\Entity\Document;
 use App\Entity\PolicyTemplate;
+use App\Entity\Tenant;
 use App\EventListener\DocumentApprovalListener;
+use App\Repository\ControlRepository;
+use App\Service\PolicyWizard\SoaAutoUpdateService;
 use App\Service\Document\DocumentEvidenceAttachmentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PostFlushEventArgs;
@@ -120,8 +124,11 @@ class DocumentApprovalListenerTest extends TestCase
 
         $attachCalled = false;
         $svc = new class ($attachCalled) implements DocumentEvidenceAttachmentInterface {
-            public function __construct(private bool &$called) {}
-            public function attachOnApproval(Document $doc): array {
+            public function __construct(private bool &$called)
+            {
+            }
+            public function attachOnApproval(Document $doc): array
+            {
                 $this->called = true;
                 return ['iso27001_links' => 1, 'requirement_links' => 0, 'skipped' => 0];
             }
@@ -153,8 +160,11 @@ class DocumentApprovalListenerTest extends TestCase
 
         $attachCalled = false;
         $svc = new class ($attachCalled) implements DocumentEvidenceAttachmentInterface {
-            public function __construct(private bool &$called) {}
-            public function attachOnApproval(Document $doc): array {
+            public function __construct(private bool &$called)
+            {
+            }
+            public function attachOnApproval(Document $doc): array
+            {
                 $this->called = true;
                 return ['iso27001_links' => 0, 'requirement_links' => 0, 'skipped' => 0];
             }
@@ -174,6 +184,45 @@ class DocumentApprovalListenerTest extends TestCase
         $listener->postFlush($postFlushArgs);
 
         $this->assertFalse($attachCalled, 'attachOnApproval should not be called for non-template docs');
+    }
+
+    /**
+     * N0: a generated policy moves its controls only once it is in force. The draft and
+     * the review leave the SoA alone; the approval bumps (never down) with an audit entry.
+     * Mutation check: call propagateForDocument() for every status change and the first
+     * assertion turns red.
+     */
+    #[Test]
+    public function generatedPolicyMovesItsControlsOnApprovalOnly(): void
+    {
+        $tenant = $this->createStub(Tenant::class);
+        $template = (new PolicyTemplate())->setLinkedAnnexAControls(['A.5.15']);
+        $control = (new Control())->setControlId('A.5.15')->setImplementationStatus('not_started');
+        $controls = $this->createStub(ControlRepository::class);
+        $controls->method('findOneBy')->willReturnCallback(
+            static fn (array $criteria): ?Control => $criteria['controlId'] === 'A.5.15' ? $control : null,
+        );
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getUnitOfWork')->willReturn($this->createStub(UnitOfWork::class));
+        $listener = new DocumentApprovalListener(
+            $this->logger,
+            null,
+            null,
+            null,
+            new SoaAutoUpdateService($controls, $em),
+        );
+
+        $doc = $this->doc('in_review');
+        $doc->setTenant($tenant);
+        $doc->setGeneratedFromTemplate($template);
+
+        $listener->preUpdate($doc, $this->preUpdateArgs($doc, $em, ['status' => ['draft', 'in_review']]));
+        $listener->postFlush(new PostFlushEventArgs($em));
+        $this->assertSame('not_started', $control->getImplementationStatus(), 'a policy under review is not in force');
+
+        $listener->preUpdate($doc, $this->preUpdateArgs($doc, $em, ['status' => ['in_review', 'approved']]));
+        $listener->postFlush(new PostFlushEventArgs($em));
+        $this->assertSame('in_progress', $control->getImplementationStatus());
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────────

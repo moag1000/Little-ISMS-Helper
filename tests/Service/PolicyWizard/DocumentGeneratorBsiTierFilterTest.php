@@ -143,8 +143,6 @@ final class DocumentGeneratorBsiTierFilterTest extends TestCase
         return new DocumentGenerator(
             $em,
             $templateRepo,
-            $controlRepo,
-            $dclRepo,
             $documentRepo,
             $tagRepo,
             $variableCollector,
@@ -318,8 +316,6 @@ final class DocumentGeneratorBsiTierFilterTest extends TestCase
         $generator = new DocumentGenerator(
             $em,
             $templateRepo,
-            $controlRepo,
-            $dclRepo,
             $documentRepo,
             $tagRepo,
             $variableCollector,

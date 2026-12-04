@@ -103,8 +103,6 @@ final class DocumentGeneratorNis2LexSpecialisFooterTest extends TestCase
         return new DocumentGenerator(
             $em,
             $templateRepo,
-            $controlRepo,
-            $dclRepo,
             $documentRepo,
             $tagRepo,
             $variableCollector,

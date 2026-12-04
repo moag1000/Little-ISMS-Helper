@@ -68,11 +68,19 @@ final class PolicyTailoringFieldsCheck implements PolicyWizardCheckInterface
 
         $total = count($policies);
         if ($total === 0) {
+            // No approved policy is no evidence of tailored policies — "keine Daten",
+            // like the approval-chain and acknowledgement checks, never 100 %.
             return new PolicyWizardCheckResult(
                 checkId: self::CHECK_ID,
-                score: 100.0,
-                passed: true,
-                details: ['policies_total' => 0],
+                score: 0.0,
+                passed: false,
+                details: ['reason' => 'no_data', 'policies_total' => 0],
+                gap: [
+                    'title' => sprintf('compliance_check.%s.fail_message', self::CHECK_ID),
+                    'priority' => 'medium',
+                    'route' => 'app_policy_wizard_index',
+                    'translation_domain' => 'policy_wizard',
+                ],
             );
         }
 

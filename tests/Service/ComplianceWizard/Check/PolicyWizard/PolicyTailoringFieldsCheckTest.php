@@ -56,6 +56,22 @@ final class PolicyTailoringFieldsCheckTest extends TestCase
         self::assertSame(1, $result->details['policies_complete']);
     }
 
+    /**
+     * No approved policy is no evidence of tailored policies: "keine Daten" (0, failed),
+     * like the approval-chain and acknowledgement checks — never a silent 100 %.
+     */
+    #[Test]
+    public function noApprovedPolicyIsNoDataNotAPass(): void
+    {
+        $this->documentRepository->method('createQueryBuilder')->willReturn($this->stubResultQueryBuilder([]));
+
+        $result = $this->check->run($this->createStub(Tenant::class));
+
+        self::assertFalse($result->passed);
+        self::assertSame(0.0, $result->score);
+        self::assertSame('no_data', $result->details['reason'] ?? null);
+    }
+
     #[Test]
     public function failsWhenMandatoryVariableIsEmptyOrMissing(): void
     {

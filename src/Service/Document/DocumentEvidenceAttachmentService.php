@@ -6,7 +6,6 @@ namespace App\Service\Document;
 
 use App\Entity\ComplianceFramework;
 use App\Entity\ComplianceRequirement;
-use App\Entity\Control;
 use App\Entity\Document;
 use App\Entity\DocumentControlLink;
 use App\Entity\PolicyTemplate;
@@ -62,14 +61,6 @@ final class DocumentEvidenceAttachmentService implements DocumentEvidenceAttachm
         'BSI_GRUNDSCHUTZ' => ['BSI', 'BSI-Grundschutz', 'BSI IT-Grundschutz'],
         'TISAX'           => ['TISAX', 'tisax', 'VDA-ISA'],
     ];
-
-    /**
-     * Implementation-status values that qualify for upgrade to 'documented'.
-     * Only bump when the control has not yet reached documentation evidence.
-     *
-     * @var list<string>
-     */
-    private const array UPGRADEABLE_STATUSES = ['not_started', 'planned'];
 
     public function __construct(
         private readonly EntityManagerInterface $em,
@@ -222,8 +213,6 @@ final class DocumentEvidenceAttachmentService implements DocumentEvidenceAttachm
 
     /**
      * Create or skip a DocumentControlLink for an ISO 27001 Annex A control.
-     * Optionally upgrades the control's implementationStatus to 'in_progress'
-     * when it was previously 'not_started' or 'planned'.
      */
     private function attachIso27001Control(Document $document, Tenant $tenant, string $controlId): ?DocumentControlLink
     {
@@ -253,9 +242,8 @@ final class DocumentEvidenceAttachmentService implements DocumentEvidenceAttachm
             evidenceType: DocumentControlLink::EVIDENCE_POLICY,
         );
         $this->em->persist($link);
-
-        // Optionally bump implementation status.
-        $this->maybeUpgradeControlStatus($control);
+        // The status bump has one writer, SoaAutoUpdateService (audited), called by
+        // DocumentApprovalListener right before this.
 
         $this->logger->info('DocumentEvidenceAttachment: ISO 27001 DCL created', [
             'document_id' => $document->getId(),
@@ -354,24 +342,6 @@ final class DocumentEvidenceAttachmentService implements DocumentEvidenceAttachm
             return $this->frameworkRepository->findOneBy(['code' => $fallbackCode]);
         }
         return null;
-    }
-
-    /**
-     * Upgrade a control's implementationStatus from an upgradeable tier
-     * to 'in_progress' (documents the control → next step for ISB).
-     */
-    private function maybeUpgradeControlStatus(Control $control): void
-    {
-        if (!in_array($control->getImplementationStatus(), self::UPGRADEABLE_STATUSES, true)) {
-            return;
-        }
-        $control->setImplementationStatus('in_progress');
-        $this->em->persist($control);
-
-        $this->logger->info('DocumentEvidenceAttachment: control status upgraded to in_progress', [
-            'control_id' => $control->getId(),
-            'control_ref' => $control->getControlId(),
-        ]);
     }
 
     /**

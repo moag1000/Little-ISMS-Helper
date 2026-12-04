@@ -20,12 +20,12 @@ use Throwable;
  * Policy-Wizard — SoA-Auto-Update Service (User-Mandate 2026-05-08).
  *
  * Closes the user-reported gap: "wenn nur ein Nutzer dann auch die
- * Control-Umsetzungsbewertung ändern jeweils". When a Document is
- * generated, the SoA rows for the linked Annex-A controls (plus any
+ * Control-Umsetzungsbewertung ändern jeweils". When a generated policy is
+ * APPROVED ({@see \App\EventListener\DocumentApprovalListener}; a draft is no evidence), the SoA rows for the linked Annex-A controls (plus any
  * BSI Bausteine / DORA Articles surfaced via the same template) are
  * bumped from `not_implemented`/`null` → `in_progress` so the auditor
  * sees the policy roll-out reflected in the Statement of Applicability
- * the moment the wizard emits the artefact.
+ * once the policy is in force.
  *
  * Status-transition matrix (NEVER downgrades):
  *   not_implemented / not_started / null  →  in_progress
@@ -43,8 +43,7 @@ use Throwable;
  *     (no separation of duties possible). Multi-user tenants get only
  *     the standard event.
  *
- * Sandbox runs are skipped by the caller (DocumentGenerator) — this
- * service is invoked only inside the persistent-transaction path.
+ * Sandbox runs persist no Document, so nothing ever reaches the approval.
  */
 final class SoaAutoUpdateService
 {
@@ -95,8 +94,9 @@ final class SoaAutoUpdateService
      *
      * @return array<string, string> control_ref => new_status
      */
-    public function propagateForDocument(Document $document, WizardRun $run): array
+    public function propagateForDocument(Document $document): array
     {
+        $run = $document->getGeneratedFromWizardRun();
         $template = $document->getGeneratedFromTemplate();
         if ($template === null) {
             return [];
@@ -222,7 +222,7 @@ final class SoaAutoUpdateService
         string $oldStatus,
         string $newStatus,
         Document $document,
-        WizardRun $run,
+        ?WizardRun $run,
         string $controlRef,
     ): void {
         if ($this->auditLogger === null) {
@@ -237,7 +237,7 @@ final class SoaAutoUpdateService
                 'implementation_status' => $newStatus,
                 'control_ref'           => $controlRef,
                 'document_id'           => $document->getId(),
-                'wizard_run_id'         => $run->getId(),
+                'wizard_run_id'         => $run?->getId(),
                 'tag'                   => self::AUDIT_TAG,
             ],
             description: sprintf(
@@ -247,7 +247,7 @@ final class SoaAutoUpdateService
                 $oldStatus,
                 $newStatus,
                 $document->getId() ?? 0,
-                $run->getId() ?? 0,
+                $run?->getId() ?? 0,
             ),
         );
     }
@@ -255,7 +255,7 @@ final class SoaAutoUpdateService
     private function emitAuditSelfAssessment(
         Control $control,
         Document $document,
-        WizardRun $run,
+        ?WizardRun $run,
         string $controlRef,
     ): void {
         if ($this->auditLogger === null) {
@@ -269,7 +269,7 @@ final class SoaAutoUpdateService
             newValues: [
                 'control_ref'   => $controlRef,
                 'document_id'   => $document->getId(),
-                'wizard_run_id' => $run->getId(),
+                'wizard_run_id' => $run?->getId(),
                 'reason'        => 'tenant.single_active_user',
                 'tag'           => self::AUDIT_TAG,
             ],

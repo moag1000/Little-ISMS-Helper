@@ -249,13 +249,22 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   DORA-Abschnitt (19 Themen, z. B. Art. 5–6 in der Leitlinie, Art. 28–30 bei Lieferanten); der Text lag in der
   DORA-Übersetzung und wurde nie gefunden, die Richtlinien kamen ohne ihn heraus. Norm-Ergänzungen (DORA, NIS-2,
   BSI, …) stehen unter einer eigenen Überschrift vor dem Schlussvermerk statt dahinter, der Kopf „Norm-Anker“
-  erscheint in der Sprache der Richtlinie. Eine Richtlinie zu erzeugen ändert in der SoA nur noch Umsetzungsstand
-  (nach oben) und Nachweis; eine ausgeschlossene Maßnahme bleibt ausgeschlossen und ihre Begründung bleibt stehen
+  erscheint in der Sprache der Richtlinie. Eine Richtlinie ändert die Anwendbarkeit in der SoA nicht mehr (Umsetzungsstand
+  und Nachweis erst mit der Freigabe, siehe N0); eine ausgeschlossene Maßnahme bleibt ausgeschlossen und ihre Begründung bleibt stehen
   (vorher setzte die Erzeugung „anwendbar“ und schrieb einen Laufvermerk in leere Begründungen). Kenntnisnahme:
   Die technischen Richtlinien (Kryptografie, Protokollierung, Patch, Härtung, Netz, sichere Entwicklung) gehen an die
   Administratoren, die Datenschutzrichtlinie an alle; vorher zielten sie auf Rollen, die es nicht gibt, die
   Richtlinie zur sicheren Entwicklung erreichte niemanden. Betreiber: bei DORA-Organisationen die Richtlinien neu
   erzeugen (gezielter Lauf genügt), freigegebene Fassungen werden dabei als neue Version zur Freigabe angelegt.
+- **Richtlinien-Assistent (N0, kein stilles Grün):** Ein erzeugter Entwurf ändert nichts mehr an SoA und
+  Erfüllung. Erst die Freigabe einer Richtlinie verknüpft sie mit ihren Maßnahmen, hebt deren Umsetzungsstand auf
+  „in Umsetzung“ (nie nach unten, mit Audit-Eintrag) und setzt die Erfüllung der verknüpften Anforderungen auf
+  mindestens 25 %, und zwar nur für Frameworks, deren Module die Organisation aktiv hat (vorher schon beim Entwurf und
+  für jeden Katalog mit derselben Nummer). Das im Assistenten gewählte Prüfintervall (Schritt „Lebenszyklus“, je
+  Richtlinie überschreibbar) wird zum Intervall des Dokuments; das nächste Prüfdatum bei der Freigabe folgt ihm statt
+  fest 12 Monaten, und die Textstelle `{{ review.interval_months }}` bleibt nicht mehr offen. Die Prüfung
+  „Tailoring-Felder“ meldet ohne freigegebene Richtlinie „keine Daten“ statt 100 %. Betreiber müssen nichts tun;
+  Stände aus früheren Entwürfen bleiben stehen (keine stille Herabstufung).
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

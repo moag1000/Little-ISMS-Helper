@@ -15,9 +15,7 @@ use App\Repository\DocumentControlLinkRepository;
 use App\Repository\DocumentRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Repository\TagRepository;
-use App\Service\AuditLogger;
 use App\Service\PolicyWizard\DocumentGenerator;
-use App\Service\PolicyWizard\SoaAutoUpdateService;
 use App\Service\PolicyWizard\VariableCollector;
 use App\Service\PolicyWizard\WizardStepKeys;
 use Doctrine\ORM\EntityManagerInterface;
@@ -28,15 +26,13 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 /**
- * Policy-Wizard — DocumentGenerator integration with SoaAutoUpdateService.
+ * Policy-Wizard — a generated DRAFT is no evidence (N0, 2026-12).
  *
- * Verifies that DocumentGenerator delegates SoA-status propagation to
- * SoaAutoUpdateService when wired:
- *  - persistent run  → propagateForDocument() called once per emitted Document
- *  - sandbox run     → SoaAutoUpdateService NOT called (no persistence)
- *
- * The service-internal status-bump and audit-emission semantics are
- * covered separately by {@see SoaAutoUpdateServiceTest}.
+ * Generation leaves the SoA alone: no control status moves, no control link is
+ * written. Both happen on approval ({@see \App\EventListener\DocumentApprovalListener},
+ * covered by DocumentApprovalListenerTest). Mutation check: put a
+ * `setImplementationStatus('in_progress')` back into the generator and the first test
+ * turns red.
  */
 #[AllowMockObjectsWithoutExpectations]
 final class DocumentGeneratorSoaPropagationTest extends TestCase
@@ -44,13 +40,10 @@ final class DocumentGeneratorSoaPropagationTest extends TestCase
     /** @var list<object> */
     private array $persisted = [];
 
-    /** @var list<string> actions logged via the audit-logger spy */
-    private array $auditActions = [];
 
     protected function setUp(): void
     {
         $this->persisted = [];
-        $this->auditActions = [];
     }
 
     private function makeTenant(int $id = 41): Tenant
@@ -186,30 +179,9 @@ final class DocumentGeneratorSoaPropagationTest extends TestCase
             },
         );
 
-        // Real SoaAutoUpdateService (final → cannot be mocked) wired
-        // with an audit-logger spy. We observe SoA propagation by
-        // counting `policy_wizard.soa_auto_updated` events emitted on
-        // the spy: one per persistent Document, zero in sandbox mode.
-        $auditLogger = $this->createMock(AuditLogger::class);
-        $auditLogger->method('logCustom')->willReturnCallback(
-            function (string $action): void {
-                $this->auditActions[] = $action;
-            },
-        );
-
-        $soaService = new SoaAutoUpdateService(
-            $controlRepo,
-            $em,
-            $auditLogger,
-            null, // userRepo — multi-user path; not relevant here
-            new \Psr\Log\NullLogger(),
-        );
-
         return new DocumentGenerator(
             $em,
             $templateRepo,
-            $controlRepo,
-            $dclRepo,
             $documentRepo,
             $tagRepo,
             $variableCollector,
@@ -219,17 +191,16 @@ final class DocumentGeneratorSoaPropagationTest extends TestCase
             null, // doraExtensionCatalogue
             null, // policySettingProvider
             null, // gdprSectionCatalogue
-            $soaService,
         );
     }
 
     #[Test]
-    public function testGenerateDocumentTriggersSoaUpdate(): void
+    public function testGeneratingADraftMovesNoControlAndWritesNoLink(): void
     {
         $tenant = $this->makeTenant();
         $templates = [
             $this->makeTemplate(1, 'access_control', ['A.5.15']),
-            $this->makeTemplate(2, 'cryptography',   ['A.8.24']),
+            $this->makeTemplate(2, 'cryptography', ['A.8.24']),
         ];
         $controls = [
             '5.15' => $this->makeControl(501, '5.15', 'not_implemented'),
@@ -239,43 +210,24 @@ final class DocumentGeneratorSoaPropagationTest extends TestCase
 
         $generator->generate($this->makeRun($tenant));
 
-        // Two emitted Documents, each with one Annex-A control bumped
-        // → exactly two `policy_wizard.soa_auto_updated` audit events.
-        $bumps = array_filter(
-            $this->auditActions,
-            static fn (string $a): bool => $a === 'policy_wizard.soa_auto_updated',
-        );
-        self::assertCount(
-            2,
-            $bumps,
-            'SoaAutoUpdateService must emit one soa_auto_updated event per generated Document with linked controls',
-        );
+        foreach ($controls as $control) {
+            self::assertSame('not_implemented', $control->getImplementationStatus(), 'a draft must not move the SoA');
+            self::assertCount(0, $control->getEvidenceDocuments(), 'a draft is no evidence');
+        }
+        self::assertSame([], array_filter(
+            $this->persisted,
+            static fn (object $o): bool => $o instanceof \App\Entity\DocumentControlLink,
+        ), 'control links are written on approval');
     }
 
     #[Test]
-    public function testSandboxRunSkipsSoaUpdate(): void
+    public function testSandboxRunPersistsNothing(): void
     {
         $tenant = $this->makeTenant();
-        $templates = [
-            $this->makeTemplate(1, 'access_control', ['A.5.15']),
-        ];
-        $controls = [
-            '5.15' => $this->makeControl(501, '5.15', 'not_implemented'),
-        ];
-        $generator = $this->makeGenerator($templates, $controls);
+        $generator = $this->makeGenerator([$this->makeTemplate(1, 'access_control', ['A.5.15'])], []);
 
         $generator->generate($this->makeRun($tenant, mode: WizardStepKeys::MODE_SANDBOX));
 
-        // Sandbox runs neither persist Documents nor invoke updateSoa
-        // → no audit events of any kind from the SoA pipeline.
-        $bumps = array_filter(
-            $this->auditActions,
-            static fn (string $a): bool => $a === 'policy_wizard.soa_auto_updated',
-        );
-        self::assertCount(
-            0,
-            $bumps,
-            'sandbox runs do not persist Documents → SoaAutoUpdateService must NOT be invoked',
-        );
+        self::assertSame([], array_filter($this->persisted, static fn (object $o): bool => $o instanceof Document));
     }
 }
