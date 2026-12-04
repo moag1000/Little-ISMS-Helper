@@ -95,10 +95,12 @@ final class PolicyRevisionKindTest extends KernelTestCase
 
         $drafts = iterator_to_array($kind->generate($this->tenant), false);
         self::assertCount(1, $drafts);
-        self::assertSame($ids[0], $drafts[0]->subjectId());
-        self::assertStringContainsString('3 → 6', $drafts[0]->rationale);
+        $revision = array_shift($drafts);
+        self::assertInstanceOf(\App\Service\Suggestion\SuggestionDraft::class, $revision);
+        self::assertSame($ids[0], $revision->subjectId());
+        self::assertStringContainsString('3 → 6', $revision->rationale);
 
-        $suggestion = $container->get(SuggestionQueue::class)->offer($this->tenant, $kind, $drafts[0]);
+        $suggestion = $container->get(SuggestionQueue::class)->offer($this->tenant, $kind, $revision);
         self::assertInstanceOf(Suggestion::class, $suggestion);
         $draft = $kind->apply($suggestion, $this->user, null);
 
