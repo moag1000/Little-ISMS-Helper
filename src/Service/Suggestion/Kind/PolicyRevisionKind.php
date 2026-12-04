@@ -6,6 +6,7 @@ namespace App\Service\Suggestion\Kind;
 
 use App\Controller\PolicyTopicController;
 use App\Entity\Document;
+use App\Enum\DocumentStatus;
 use App\Entity\Suggestion;
 use App\Entity\Tenant;
 use App\Entity\User;
@@ -73,6 +74,10 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
     public function generate(Tenant $tenant): iterable
     {
         foreach ($this->documents->findCurrentGeneratedPolicies($tenant) as $document) {
+            // In review the reviewers decide on the text they were sent; the suggestion follows after.
+            if ($document->getStatus() === DocumentStatus::InReview->value) {
+                continue;
+            }
             $changes = $this->changes($document);
             if ($changes === []) {
                 continue;
@@ -104,6 +109,9 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
         $topic = $document?->getGeneratedFromTemplate()?->getTopic();
         if (!$document instanceof Document || $document->getTenant() !== $suggestion->getTenant() || $topic === null) {
             throw new StaleSuggestionException('policy_gone');
+        }
+        if ($document->getStatus() === DocumentStatus::InReview->value) {
+            throw new StaleSuggestionException('policy_in_review');
         }
         $now = array_column($this->changes($document), 'to', 'variable');
         if ($now === [] || $now != ($suggestion->getPayload()['changes'] ?? null)) {

@@ -6,6 +6,7 @@ policy_wizard:
         submit: 'Generate'
         done: 'Draft generated.'
         nothing: 'There is no template for this topic.'
+        in_review: 'Not regenerated. The policy is in review; after the decision the tool proposes the changed values as a revision.'
         unknown: 'Unknown topic.'
     profile_flash:
         sector_applied: 'Sector baseline applied.'

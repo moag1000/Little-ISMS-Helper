@@ -2227,12 +2227,6 @@ parameters:
 			path: src/Service/PolicyWizard/DocumentGenerator.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between non\-empty\-list\<string\> and array\{\} will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/Service/PolicyWizard/DocumentGenerator.php
-
-		-
 			message: '#^Instanceof between App\\Entity\\Document and App\\Entity\\Document will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1

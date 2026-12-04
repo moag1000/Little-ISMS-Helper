@@ -8,6 +8,7 @@ use App\Entity\Document;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\DocumentRepository;
+use App\Service\PolicyWizard\Export\PolicyPdfExporter;
 use App\Service\PolicyWizard\PolicyAcknowledgementService;
 use App\Service\TenantContext;
 use RuntimeException;
@@ -42,6 +43,7 @@ final class PolicyAcknowledgementController extends AbstractController
         private readonly DocumentRepository $documentRepository,
         private readonly TenantContext $tenantContext,
         private readonly TranslatorInterface $translator,
+        private readonly PolicyPdfExporter $pdfExporter,
     ) {
     }
 
@@ -77,6 +79,8 @@ final class PolicyAcknowledgementController extends AbstractController
             'document' => $document,
             'coverage' => $coverage,
             'already_acknowledged' => $alreadyAcknowledged,
+            // What is acknowledged is the policy text itself, rendered as on the document page.
+            'policy_body_html' => $document->getGeneratedFromTemplate() !== null ? $this->pdfExporter->renderBodyMarkup($document, false) : null,
         ]);
     }
 
