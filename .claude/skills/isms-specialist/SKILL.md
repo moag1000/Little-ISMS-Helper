@@ -354,7 +354,7 @@ Automatically engage when the user mentions:
 - A.8.16: Monitoring activities
 - A.8.19: Installation of software on operational systems
 - A.8.23: Web filtering
-- A.8.24: Use of cryptography
+- A.8.24: Use of cryptography (Kryptoinventar-Register im Tool; PQC-Migration und TR-02102-Fristen: `bsi-specialist/references/BSI_KRYPTO_PQC.md`, Fristen dort noch unbestätigt)
 - A.8.28: Secure coding
 
 ## BaFin Requirements Knowledge
@@ -444,13 +444,16 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 - Crypto-asset service providers
 - **ICT third-party service providers** (critical/important services to financial entities)
 
-**Enforcement Status:**
-- ✅ DORA fully applicable since January 17, 2025
-- ✅ Critical ICT third-party providers (CTPPs) designated: **November 18, 2025**
-- ✅ 19 CTPPs identified: AWS, Google Cloud, Microsoft, Oracle, SAP, Deutsche Telekom, etc.
-- ✅ Active supervision: On-site inspections, reporting obligations, annual risk analyses
-- ⚠️  Penalties active: Up to 2% of global turnover for financial entities, up to €5M for CTPPs
-- 🔴 EU Commission opened infringement procedures (March 2025) against 13 Member States for incomplete transposition
+**Enforcement Status (Stand 2026-12, Quellen: ESAs/EBA-Pressemeldungen; Sekundärliteratur nicht gegen Primärtexte geprüft):**
+- DORA gilt voll seit 17.01.2025.
+- 18.11.2025: ESAs benennen die ersten kritischen IKT-Drittdienstleister (CTPP, Art. 31), laut Sekundärquelle 19. **Namen nur aus der ESAs-Liste zitieren, nie aus dem Gedächtnis** (die frühere Namensliste hier war unbelegt).
+- 2026: erster Aufsichtszyklus der CTPP (Lead Overseer, Joint Examination Teams). Die ESAs-Agenda 2027 nennt Update der CTPP-Liste und zweiten Zyklus.
+- Informationsregister (RoI): jährlicher Zyklus, zweite Erhebung Stichtag 31.12.2025, nationale Meldung an ESAs bis 31.03.2026. Nächster Stichtag 31.12.2026. Hinweis auf eine mögliche ITS-/RTS-Ablehnung durch die Kommission (nur Sekundärquelle, Juli 2026) beobachten, nicht als Tatsache nennen.
+- 03.06.2026: erster ESAs-Bericht zu schweren IKT-Vorfällen (3.383 Meldungen laut Pressemeldung).
+- 18.09.2026: EBA/GL/2026/09 Drittparteien-Risikomanagement für **Nicht-IKT**-Dienste (löst Outsourcing-Leitlinien 2019 ab, noch nicht anwendbar). IKT-Dienste bleiben DORA. Betrifft MaRisk AT 9 / Nicht-IKT-Auslagerung.
+- 19.11.2025: Digital-Omnibus-Vorschlag der Kommission (zentrale Meldestelle bei ENISA für NIS2/DSGVO/DORA u. a.), in Verhandlung; bis zur Annahme ändern sich die DORA-Meldepflichten nicht. Status vor Aussagen neu prüfen.
+- 2028: Überprüfung nach Art. 58 (u. a. Abschlussprüfer).
+- Sanktionen und Vertragsverletzungsverfahren: Zahlen hier früher unbelegt, nur aus Primärquelle nennen.
 
 ### Core Pillars
 
@@ -495,55 +498,27 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 - Cyber threat information sharing arrangements
 - Mapping: **ISO 27001 A.5.7 (threat intelligence)**
 
-### DORA Regulatory Technical Standards (RTS)
+### DORA Level 2 (verbindliche Nummern: `DORA_REFERENCE.md`, Katalog `DoraRtsItsCatalogueLoader`)
 
-**Published RTS by European Supervisory Authorities (ESAs)**:
+| Thema | Rechtsakt |
+|---|---|
+| ICT-Risikomanagement-RTS (Art. 15, 16(3); Verschlüsselung Art. 6, Schlüsselmanagement Art. 7, Daten-/Systemsicherheit Art. 11) | CDR (EU) 2024/1774 |
+| Klassifizierung schwerer IKT-Vorfälle und Schwellen (Art. 18(4)) | CDR (EU) 2024/1772 |
+| Vertragspolitik IKT-Drittdienste kritischer Funktionen (Art. 28(2)/(10)) | CDR (EU) 2024/1773 |
+| Meldeinhalt, Fristen und freiwillige Meldung bedeutender Cyberbedrohungen (Art. 20, 19(2); 2025/301 Art. 1–6) / Formulare | CDR (EU) 2025/301 / CIR (EU) 2025/302 |
+| Unterauftragsvergabe (Art. 30(5)) | CDR (EU) 2025/532 |
+| TLPT (Art. 26(11)) | CDR (EU) 2025/1190 |
+| Aufsicht: Kriterien/Gebühren, Bedingungen, JET | 2024/1502, 2024/1505, 2025/295, 2025/420 |
+| Informationsregister (Art. 28(3)) | CIR (EU) 2024/2956 |
 
-1. **Commission Delegated Regulation (EU) 2024/1772** (July 17, 2024)
-   - **RTS on ICT Risk Management** (Articles 5-16 DORA)
-   - Specifies governance, risk management framework, ICT systems management
-   - Published: Official Journal L 1772, July 19, 2024
-   - Application: From January 17, 2025
+Gegen EUR-Lex (Titel, Rechtsgrundlage, Daten) gelesen am 2026-12-03: alle Zeilen der Tabelle außer Artikelangaben zu 2025/532, 2025/1190 und 2024/1502 (nur Kopf gelesen). „2024/2955“ als Meldeformular-ITS ist unbelegt (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
+tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
 
-2. **Commission Delegated Regulation (EU) 2024/1773** (July 17, 2024)
-   - **RTS on Incident Reporting** (Article 20 DORA)
-   - Classification criteria (major vs. significant incidents)
-   - Reporting timelines (initial 4h, updates, final report)
-   - Published: Official Journal L 1773, July 19, 2024
-   - Application: From January 17, 2025
+**Im Tool schon abgedeckt (vor einer „Lücke“ prüfen):** DORA-Katalog Level 1 + Level 2, Mappings DORA↔ISO 27001/NIS-2/BAIT, RoI-Export
+(`DoraRegisterOfInformationExporter`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
+mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prüfungen `Dora*Check`, Fristquelle in `config/deadline_types.yaml`.
 
-3. **Commission Delegated Regulation (EU) 2024/1774** (July 17, 2024)
-   - **RTS on TLPT** (Article 26 DORA - Threat-Led Penetration Testing)
-   - Testing methodology, testers' qualifications, cooperation procedures
-   - Published: Official Journal L 1774, July 19, 2024
-   - Application: From January 17, 2025
-
-4. **Commission Delegated Regulation (EU) 2024/1859** (July 31, 2024)
-   - **RTS on Oversight Framework** (Articles 31-44 DORA)
-   - Critical ICT third-party service providers designation
-   - Oversight mechanisms, penalty procedures
-   - Published: Official Journal L 1859, August 2, 2024
-   - Application: From January 30, 2025
-
-5. **Commission Delegated Regulation (EU) 2024/1932** (June 12, 2024)
-   - **RTS on Subcontracting** (Article 30(5) DORA)
-   - Contractual arrangements for ICT services involving sub-contractors
-   - Published: Official Journal L 1932, July 23, 2024
-   - Application: From January 17, 2025
-
-**Additional ITS (Implementing Technical Standards)**:
-
-6. **Commission Implementing Regulation (EU) 2024/1502** (May 29, 2024)
-   - **ITS on Incident Reporting Templates** (Article 20 DORA)
-   - Standardized forms for incident notifications
-   - Published: Official Journal L 1502, June 3, 2024
-   - Application: From January 17, 2025
-
-7. **Commission Implementing Regulation (EU) 2024/1689** (June 14, 2024)
-   - **ITS on Register of Information** (Article 28(9) DORA)
-   - Format for ICT third-party provider register
-   - Published: Official Journal L 1689, June 28, 2024
-   - Application: From January 17, 2025
+**Abgrenzung und Querbezug (EBA-Leitlinien, NIS-2/BSIG, KRITIS/CER): `DORA_ABGRENZUNG.md`.** Dort steht auch, was nicht belegt ist (KRITIS-Dachgesetz, Meldefristen BSIG) — nicht aus dem Gedächtnis ergänzen.
 
 ### DORA Compliance Strategy
 
