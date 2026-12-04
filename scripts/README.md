@@ -1341,3 +1341,9 @@ cd scripts/deployment && chmod +x deployment-check.sh && ./deployment-check.sh
 Mapping-Quellen gegen den Katalog, Umschlüsselungsziele) und `DoraLevel2ArticleNumbersMigrationTest` (Erfüllung bleibt an
 der Zeile). Gegenprobe: `RTS-INC-CLASS-Art.2` in `DoraLevel2Rekey::MAP` auf `null` setzen → Migrationstest rot (Zeile wird
 `LEGACY-…`, Erfüllung hängt nicht mehr an Art. 1); in einem Mapping „2024/2955“ eintragen → Konsistenztest rot.
+
+Zweite Welle (2024/1774, 2025/1190, 2024/1502, 2024/2956): `DoraLevel2ArticleNumbersWave2MigrationTest` und die Welle-Prüfung
+im Konsistenztest. Gegenproben: `RTS-ICT-RMF-Art.20` in `DoraLevel2Rekey::MAP_WAVE2` auf `null` setzen → Wave2-Test rot (Zeile
+wird `LEGACY-…`, Erfüllung bleibt nicht an Art. 21); `DoraLevel2Renumbering` ohne den Block „Ziel von einer stehenden Zeile belegt“
+→ `a_target_taken_by_a_row_that_stays_is_not_overwritten` rot (Unique-Key-Fehler); in `MAP_WAVE2` einen Schlüssel aus `MAP` eintragen
+→ Konsistenztest „zwei Wellen teilen keine Altnummer“ rot.

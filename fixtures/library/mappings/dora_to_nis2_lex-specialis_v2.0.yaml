@@ -1422,7 +1422,7 @@ mappings:
       Integritaetsschutz und Mindestaufbewahrung (typisch >= 1 Jahr).
       Voraussetzung fuer Detection und Forensic-Bewaeltigung von
       Sicherheitsvorfaellen gemaess NIS2 Art. 21(2)(b).
-    cross_refs: ['RTS-ICT-RMF-Art.22', 'Art.10']
+    cross_refs: ['RTS-ICT-RMF-Art.23', 'Art.10']
     audit_evidence_hint: 'Logging-Policy mit Retention-Pflicht, SIEM-Architektur, Tamper-Resistance-Nachweis.'
 
   # ----- RTS ICT-RMF Art.13 (Network Security) -> NIS2 21.2.e -----
@@ -1438,38 +1438,38 @@ mappings:
     cross_refs: ['Art.9']
     audit_evidence_hint: 'Netzwerk-Segmentierungs-Diagramm, Allow-Listing-Policy, Firewall-Regelwerk-Reviews.'
 
-  # ----- RTS ICT-RMF Art.20 (Access Control / PAM) -> NIS2 21.2.j -----
-  - source: 'RTS-ICT-RMF-Art.20'
+  # ----- RTS ICT-RMF Art.21 (Access Control / PAM) -> NIS2 21.2.j -----
+  - source: 'RTS-ICT-RMF-Art.21'
     target: 'Art.21.2.j'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      JC 2023 86 RTS Art. 20 spezifiziert Least-Privilege, Segregation
+      JC 2023 86 RTS Art. 21 spezifiziert Least-Privilege, Segregation
       of Duties und Privileged-Access-Management (PAM). Konkretere
       Erfuellung von NIS2 Art. 21(2)(j) Authentifizierungs-Anforderung
       als DORA Level-1 Art. 9.
     cross_refs: ['Art.9']
     audit_evidence_hint: 'PAM-Tooling-Inventar, Just-in-time-Access-Logs, Session-Recording-Beispiele, MFA-Coverage privilegierte Konten.'
 
-  # ----- RTS ICT-RMF Art.22 (Detection) -> NIS2 21.2.b -----
-  - source: 'RTS-ICT-RMF-Art.22'
+  # ----- RTS ICT-RMF Art.23 (Detection) -> NIS2 21.2.b -----
+  - source: 'RTS-ICT-RMF-Art.23'
     target: 'Art.21.2.b'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      JC 2023 86 RTS Art. 22 verlangt Detection-Mechanismen (SIEM, EDR,
+      JC 2023 86 RTS Art. 23 verlangt Detection-Mechanismen (SIEM, EDR,
       UEBA, Anomaly-Detection, Alert-Thresholds). Konkretere Erfuellung
       des Detection-Anteils von NIS2 Art. 21(2)(b) als DORA Art. 10.
     cross_refs: ['Art.10']
     audit_evidence_hint: 'SIEM/EDR-Coverage-Map, Alert-Threshold-Doku, UEBA-Use-Cases, MTTD-KPI.'
 
-  # ----- RTS ICT-RMF Art.23-26 (BC/Recovery) -> NIS2 21.2.c -----
-  - source: 'RTS-ICT-RMF-Art.23'
+  # ----- RTS ICT-RMF Art.24-26 (BC/Recovery) -> NIS2 21.2.c -----
+  - source: 'RTS-ICT-RMF-Art.24'
     target: 'Art.21.2.c'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      JC 2023 86 RTS Art. 23 verlangt explizite BC-Policy mit RTO/RPO,
+      JC 2023 86 RTS Art. 24 verlangt explizite BC-Policy mit RTO/RPO,
       Alternate-Sites und Szenario-Coverage. Konkretere Erfuellung
       von NIS2 Art. 21(2)(c) als DORA Level-1 Art. 11.
     cross_refs: ['RTS-ICT-RMF-Art.24', 'RTS-ICT-RMF-Art.25', 'Art.11']
@@ -1485,18 +1485,6 @@ mappings:
       Art. 21(2)(c) Krisenmgmt + zusaetzliche Test-Frequenz-Pflicht.
     cross_refs: ['Art.11']
     audit_evidence_hint: 'BC-Test-Plan, Test-Berichte letzte 12 Monate, Severe-Scenario-Test-Protokolle.'
-
-  - source: 'RTS-ICT-RMF-Art.27'
-    target: 'Art.21.2.c'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      JC 2023 86 RTS Art. 27 spezifiziert Backup-Trennung von
-      Produktion, Immutability-Optionen und Restoration-Tests.
-      Konkretere Erfuellung des Backup-Anteils von NIS2 Art. 21(2)(c)
-      als DORA Level-1 Art. 12.
-    cross_refs: ['Art.12']
-    audit_evidence_hint: 'Backup-Architektur mit Immutable-Tier, Restoration-Test-Berichte, Air-Gap-Doku.'
 
   # ----- RTS Inc-Class — quantitative thresholds vs NIS2 23.1 -----
   - source: 'RTS-INC-CLASS-Art.1'
@@ -1583,7 +1571,7 @@ mappings:
     audit_evidence_hint: 'Final-Report-Template (RTS-konform) mit Root-Cause-Analyse, parallel zu BSI-Final-Meldung.'
 
   # ----- ITS Register of Information -> NIS2 21.2.d -----
-  - source: 'ITS-Register-RT.02.01'
+  - source: 'ITS-Register-B_02.01'
     target: 'Art.21.2.d'
     relationship: 'superset'
     confidence: 'high'
@@ -1595,7 +1583,7 @@ mappings:
     cross_refs: ['Art.28']
     audit_evidence_hint: 'Register of Information Snapshot, jaehrlicher Submission-Nachweis an Competent Authority.'
 
-  - source: 'ITS-Register-RT.05.02'
+  - source: 'ITS-Register-B_06.01'
     target: 'Art.21.2.d'
     relationship: 'superset'
     confidence: 'high'
@@ -1605,10 +1593,10 @@ mappings:
       oder wichtigen Funktionen. NIS2 21(2)(d) erwartet Lieferketten-
       Sicherheits-Bewertung; CIF-Linkage liefert die operative
       Bewertungsgrundlage.
-    cross_refs: ['ITS-Register-RT.04.02', 'Art.28']
+    cross_refs: ['Art.28']
     audit_evidence_hint: 'CIF-zu-ICT-Service-Mapping, Substitutability-Bewertung im RoI.'
 
-  - source: 'ITS-Register-RT.06.02'
+  - source: 'ITS-Register-Art.2'
     target: 'Art.21.2.d'
     relationship: 'superset'
     confidence: 'medium'
@@ -1633,25 +1621,13 @@ mappings:
     cross_refs: ['Art.30']
     audit_evidence_hint: 'Subcontractor-Due-Diligence-Reports, Chain-of-Custody-Doku, Contract-Inheritance-Klauseln.'
 
-  # ----- RTS TLPT -> NIS2 21.2.f (Wirksamkeit) -----
-  - source: 'RTS-TLPT-Art.4'
-    target: 'Art.21.2.f'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      JC 2024 RTS TLPT Art. 4 verlangt TIBER-EU-konforme Methodik
-      mit Phase-Trennung (Threat-Intel, Red-Team, Closure). NIS2
-      Art. 21(2)(f) Wirksamkeitsbewertung wird durch ehrgeizigste
-      Test-Methodik der Branche uebererfuellt.
-    cross_refs: ['Art.26']
-    audit_evidence_hint: 'TLPT-Test-Plan TIBER-EU, Threat-Intel-Provider-Vertrag, Red-Team-Closure-Workshop-Protokoll.'
-
-  - source: 'RTS-TLPT-Art.11'
+  # ----- RTS TLPT -> NIS2 21.2.f (Wirksamkeit; Art.4 methodology row dropped, no such article) -----
+  - source: 'RTS-TLPT-Art.7'
     target: 'Art.21.2.f'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      JC 2024 RTS TLPT Art. 11 verlangt Tester-Unabhaengigkeit,
+      JC 2024 RTS TLPT Art. 7 verlangt Tester-Unabhaengigkeit,
       Zertifizierung (z.B. CREST, OSCP-aequivalent) und Erfahrung.
       NIS2 21(2)(f) hat KEINE Tester-Qualifikations-Vorgaben.
       DORA strenger.
@@ -1733,7 +1709,7 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 70%). DORA-19.1 major-incident notification lifecycle includes intermediate/ongoing updates; NIS2 Art.23.5 progress/monthly reports are part of the same continuing notification duty. Defensible additional link.'
-  - source: 'RTS-ICT-RMF-Art.20'
+  - source: 'RTS-ICT-RMF-Art.21'
     target: 'Art.21.2.i'
     relationship: 'related'
     confidence: 'high'

@@ -47,26 +47,29 @@ Datei: `src/Command/LoadDoraRtsItsFullCommand.php`
 
 ### 3.1 Identifier-Schema
 
-Die Zahl hinter `Art.` ist der Artikel des Rechtsakts selbst (gegen EUR-Lex gelesen, 2026-12-04). Verbindliche Tabelle der
+Die Zahl hinter `Art.` ist der Artikel des Rechtsakts selbst (am Rechtsakt gelesen: EUR-Lex bzw. Amt für Veröffentlichungen, 2026-12-04). Verbindliche Tabelle der
 Rechtsaktnummern: `config/dora_level2_acts.yaml`, geprüft von `DoraLevel2CatalogueConsistencyTest`.
 
 | Praefx | Regelwerk | Quelle | Artikel geprüft |
 |---|---|---|---|
-| `RTS-ICT-RMF-Art.X` | RTS ICT-Risikomanagement (Art. 15 DORA) | CDR (EU) 2024/1774 | nein, nur Art. 1–3 |
-| `RTS-ICT-RMF-SIMPL-Art.X` | vereinfachtes ICT-RMF (Art. 16 DORA) | CDR (EU) 2024/1774 | nein |
+| `RTS-ICT-RMF-Art.X` | RTS ICT-Risikomanagement (Art. 15 DORA) | CDR (EU) 2024/1774 | ja, Art. 1–27 |
+| `RTS-ICT-RMF-SIMPL-Art.X` | vereinfachtes ICT-RMF (Art. 16 DORA), Titel III, Art. 28–41 | CDR (EU) 2024/1774 | ja, Art. 28–41 |
 | `RTS-INC-CLASS-Art.X` | Klassifizierung von Vorfällen, Schwellen | CDR (EU) 2024/1772 | ja |
 | `RTS-INC-REPORT-Art.X` | Meldeinhalt, Fristen, freiwillige Meldung | CDR (EU) 2025/301 | ja |
 | `ITS-INC-REPORT-Art.X` | Meldeformulare und -vorlagen | CIR (EU) 2025/302 | ja |
-| `ITS-Register-RT.XX.YY` | Register-Vorlagen (der Rechtsakt nennt sie `B_XX.YY`) | CIR (EU) 2024/2956 | nein |
+| `ITS-Register-B_XX.YY`, `ITS-Register-Art.X` | Register-Vorlagen B_01.01 … B_99.01 und Art. 2, 3, 6 | CIR (EU) 2024/2956 | ja |
 | `RTS-Subcontracting-Art.X` | Unterauftragsvergabe (Art. 30 Abs. 5) | CDR (EU) 2025/532 | ja |
-| `RTS-TLPT-Art.X` | Threat-Led Penetration Testing (Art. 26 Abs. 11) | CDR (EU) 2025/1190 | nein |
+| `RTS-TLPT-Art.X` | Threat-Led Penetration Testing (Art. 26 Abs. 11) | CDR (EU) 2025/1190 | ja, Art. 1–17 |
 | `RTS-Oversight-Art.X` | Bedingungen der Überwachung (Art. 41) | CDR (EU) 2025/295 | ja |
 | `RTS-TPP-Policy-Art.X` | Vertragspolitik IKT-Drittdienste (Art. 28 Abs. 10) | CDR (EU) 2024/1773 | ja |
-| `RTS-CTPP-Crit-Art.X` | Kriterien kritische Drittdienstleister (Art. 31) | CDR (EU) 2024/1502 | nein |
+| `RTS-CTPP-Crit-Art.X` | Kriterien kritische Drittdienstleister (Art. 31) | CDR (EU) 2024/1502 | ja, Art. 1–7 |
 | `CDR-Oversight-Fees-Art.X` | Überwachungsgebühren (Art. 43 Abs. 2) | CDR (EU) 2024/1505 | ja |
 
-Zeilen mit „nein“ tragen den Validierungs-Hinweis; ihre Nummern vor Zitaten am Rechtsakt prüfen. Frühere Nummern
-(erfundene oder aus Entwürfen übernommene Artikel) setzt die Migration `Version20261204010000_DoraLevel2ArticleNumbers`
+Alle zwölf Rechtsakte der Tabelle sind am Primärtext gelesen. CDR (EU) 2025/420 (Zusammensetzung des gemeinsamen
+Untersuchungsteams, Art. 41 Abs. 2) richtet sich nur an die Behörden und hat keine Katalogzeilen. Von 2024/1774 ist der
+Text bis Art. 41 Abs. 2 Buchst. a gelesen; die Schlussbestimmungen dahinter nicht, der Katalog führt sie nicht. Frühere
+Nummern (erfundene oder aus Entwürfen übernommene Artikel) setzen die Migrationen `Version20261204010000_DoraLevel2ArticleNumbers`
+(Welle 1) und `Version20261204020000_DoraLevel2ArticleNumbersWave2` (2024/1774, 2025/1190, 2024/1502, 2024/2956)
 in place um; Einzelheiten und Betreiberhinweise in `UPGRADE.md`.
 
 ### 3.2 Wichtige Quellen

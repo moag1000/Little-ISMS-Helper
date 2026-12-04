@@ -26,8 +26,8 @@ use Psr\Log\NullLogger;
  * 1. FIXTURE INTEGRITY
  *    - dora_to_nis2_panel_v1.json exists and has provenance header.
  *    - dora_to_nis2_completeness_candidates_v1.json exists and has provenance header.
- *    - Exactly 61 ki_validiert, 27 reject, 34 needs_review verdicts.
- *    - Exactly 59 completeness candidates.
+ *    - Exactly 59 ki_validiert, 27 reject, 34 needs_review verdicts.
+ *    - Exactly 58 completeness candidates.
  *
  * 2. APPLIER: ki_validiert → panel/approved + trustOf returns ki_validiert.
  *    reject → deprecated; not in OPERATIONAL_STATES.
@@ -158,19 +158,19 @@ final class DoraNis2QualityTest extends TestCase
         $reject   = array_filter($verdicts, static fn (array $v): bool => $v['state'] === 'reject');
         $review   = array_filter($verdicts, static fn (array $v): bool => $v['state'] === 'needs_review');
 
-        self::assertCount(61, $ki,     'Panel must have exactly 61 ki_validiert verdicts');
+        self::assertCount(59, $ki,     'Panel must have exactly 59 ki_validiert verdicts');
         self::assertCount(27, $reject, 'Panel must have exactly 27 reject verdicts');
         self::assertCount(34, $review, 'Panel must have exactly 34 needs_review verdicts');
-        self::assertCount(122, $verdicts, 'Panel must have exactly 122 total verdicts');
+        self::assertCount(120, $verdicts, 'Panel must have exactly 120 total verdicts');
     }
 
     #[Test]
-    public function completenessFixtureHas59Candidates(): void
+    public function completenessFixtureHas58Candidates(): void
     {
         $data       = json_decode((string) file_get_contents(self::FIXTURE_CANDIDATES), true, 512, JSON_THROW_ON_ERROR);
         $candidates = $data['candidates'] ?? [];
 
-        self::assertCount(59, $candidates, 'Completeness candidates must have exactly 59 entries');
+        self::assertCount(58, $candidates, 'Completeness candidates must have exactly 58 entries');
     }
 
     #[Test]
@@ -453,13 +453,13 @@ final class DoraNis2QualityTest extends TestCase
     // ── ACCEPTANCE: panel fixture verdicts after apply ─────────────────────
 
     #[Test]
-    public function fixtureHas61KiValidiertVerdicts(): void
+    public function fixtureHas59KiValidiertVerdicts(): void
     {
         $data     = json_decode((string) file_get_contents(self::FIXTURE_PANEL), true, 512, JSON_THROW_ON_ERROR);
         $verdicts = $data['verdicts'] ?? [];
         $ki       = array_filter($verdicts, static fn (array $v): bool => $v['state'] === 'ki_validiert');
 
-        self::assertCount(61, $ki, '61 panel-validated pairings must be ki_validiert');
+        self::assertCount(59, $ki, '59 panel-validated pairings must be ki_validiert');
     }
 
     #[Test]
