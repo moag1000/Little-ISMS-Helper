@@ -29,23 +29,24 @@ use Doctrine\ORM\EntityManagerInterface;
  * invisible at runtime.
  *
  * Identifier convention (Level-2) — the number after `Art.` is the article of the act itself
- * (EUR-Lex, checked 2026-12; the binding act table is docs/DORA.md):
- *   - 'RTS-ICT-RMF-Art.X'           — CDR (EU) 2024/1774 (UNVERIFIED numbering, see `unverified`)
- *   - 'RTS-ICT-RMF-SIMPL-Art.X'     — CDR (EU) 2024/1774, simplified framework (UNVERIFIED)
+ * (EUR-Lex / Publications Office, read 2026-12; the binding act table is docs/DORA.md). CDR (EU) 2025/420
+ *     (joint examination team) is read but has no rows: it addresses the authorities only.:
+ *   - 'RTS-ICT-RMF-Art.X'           — CDR (EU) 2024/1774
+ *   - 'RTS-ICT-RMF-SIMPL-Art.X'     — CDR (EU) 2024/1774, Title III simplified framework (Art. 28–41)
  *   - 'RTS-INC-CLASS-Art.X'         — CDR (EU) 2024/1772 classification of incidents
  *   - 'RTS-INC-REPORT-Art.X'        — CDR (EU) 2025/301 content and deadlines of incident reports
  *   - 'ITS-INC-REPORT-Art.X'        — CIR (EU) 2025/302 reporting forms and templates
- *   - 'ITS-Register-RT.XX.YY'       — CIR (EU) 2024/2956 register templates (UNVERIFIED; the act names them B_XX.YY)
+ *   - 'ITS-Register-RT.XX.YY'       — CIR (EU) 2024/2956 register templates (B_XX.YY as the act names them) and Art. 2/3/6 (`ITS-Register-Art.X`)
  *   - 'RTS-Subcontracting-Art.X'    — CDR (EU) 2025/532 subcontracting
- *   - 'RTS-TLPT-Art.X'              — CDR (EU) 2025/1190 threat-led penetration testing (UNVERIFIED)
+ *   - 'RTS-TLPT-Art.X'              — CDR (EU) 2025/1190 threat-led penetration testing
  *   - 'RTS-TPP-Policy-Art.X'        — CDR (EU) 2024/1773 contractual arrangements policy
  *   - 'RTS-Oversight-Art.X'         — CDR (EU) 2025/295 harmonised oversight conditions
- *   - 'RTS-CTPP-Crit-Art.X'         — CDR (EU) 2024/1502 CTPP designation criteria (UNVERIFIED)
+ *   - 'RTS-CTPP-Crit-Art.X'         — CDR (EU) 2024/1502 CTPP designation criteria
  *   - 'CDR-Oversight-Fees-Art.X'    — CDR (EU) 2024/1505 oversight fees
  *   - 'GL-JC-NN'                    — Joint Guidelines (where applicable)
  *
  * Earlier releases numbered the articles of 1772, 2025/301, 2025/532, 2025/295, 1773 and 1505
- * from drafts and invented some; {@see DoraLevel2Rekey} maps every old id to its real article
+ * from drafts and invented some; {@see DoraLevel2Rekey} maps every old id (MAP: first wave, MAP_WAVE2: 2024/1774, 2025/1190, 2024/1502, 2024/2956; blocks carry `wave`) to its real article
  * (or retires it) and the migration moves the rows in place, so fulfilments, evidence and
  * mappings stay attached to the same row.
  *
@@ -199,7 +200,7 @@ final class DoraRtsItsCatalogueLoader
     /**
      * Pure data, no services: the catalogue migration reads it too.
      *
-     * @return array<string, array{primary_source_url: string, category: string, priority?: string, lifecycle_state?: string, unverified?: bool, items: array<string, string|array{title: string, priority?: string, rationale?: string, unsure?: bool}>}>
+     * @return array<string, array{primary_source_url: string, category: string, priority?: string, lifecycle_state?: string, unverified?: bool, wave?: int, items: array<string, string|array{title: string, priority?: string, rationale?: string, unsure?: bool}>}>
      */
     public static function blocks(): array
     {
@@ -208,47 +209,39 @@ final class DoraRtsItsCatalogueLoader
             // A. CDR 2024/1774 — RTS on ICT Risk Management Framework (Art.15 DORA)
             // ================================================================
             'CDR 2024/1774 — RTS on ICT risk management tools, methods, processes and policies (Art.15 DORA)' => [
-                'primary_source_url' => 'https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1774',
+                'primary_source_url' => 'https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj',
                 'category' => 'RTS — ICT Risk Management Framework (CDR 2024/1774)',
                 'priority' => 'high',
                 'lifecycle_state' => 'published',
-                'unverified' => true, // article numbers/titles not yet read at EUR-Lex (see docs/DORA.md)
+                'wave' => 2,
                 'items' => [
-                    // Section I — General Provisions
-                    'RTS-ICT-RMF-Art.1' => 'Subject matter — overall coverage of ICT risk management framework specifications',
-                    'RTS-ICT-RMF-Art.2' => 'Overall risk profile and complexity — proportionality dimensions for framework design',
-                    // Section II — ICT Security Policies, Procedures, Protocols, Tools
-                    'RTS-ICT-RMF-Art.3' => 'ICT security policies, procedures, protocols and tools — main policy and supporting policies set',
-                    'RTS-ICT-RMF-Art.4' => 'ICT risk management function — independence, role, reporting line to management body',
-                    'RTS-ICT-RMF-Art.5' => 'ICT asset management policy and procedure — ownership, classification, criticality tagging',
-                    'RTS-ICT-RMF-Art.6' => 'Encryption and cryptography — algorithms, key management lifecycle, post-quantum-readiness assessment',
-                    'RTS-ICT-RMF-Art.7' => 'Cryptographic key management policy — generation, storage, rotation, revocation, HSM governance',
-                    'RTS-ICT-RMF-Art.8' => 'ICT operations security — capacity, performance, configuration baseline management',
-                    'RTS-ICT-RMF-Art.9' => 'Capacity and performance management procedures — forecasting, monitoring, scaling',
-                    'RTS-ICT-RMF-Art.10' => 'Vulnerability and patch management — discovery, assessment, prioritisation, remediation timelines',
-                    'RTS-ICT-RMF-Art.11' => 'Data and system security — protection at rest, in transit, in use; data leakage prevention',
-                    'RTS-ICT-RMF-Art.12' => 'Logging — centralised log retention, integrity protection, retention period (commonly >= 1 year)',
-                    'RTS-ICT-RMF-Art.13' => 'Network security — segmentation, segregation, perimeter, micro-segmentation, allow-listing',
-                    'RTS-ICT-RMF-Art.14' => 'Securing information in transit — encryption-in-transit standards, certificate lifecycle',
-                    'RTS-ICT-RMF-Art.15' => 'ICT project and change management — pre-prod testing, segregation of duties, rollback plans',
-                    'RTS-ICT-RMF-Art.16' => 'ICT systems acquisition, development and maintenance — secure SDLC, dependency mgmt',
-                    // Section II continued — Identity & Access
-                    'RTS-ICT-RMF-Art.17' => 'Physical and environmental security — data center, BCP-relevant facilities, controlled access',
-                    'RTS-ICT-RMF-Art.18' => 'Human resources policy — vetting, NDAs, role-based training, secure separation processes',
-                    'RTS-ICT-RMF-Art.19' => 'Identity management — lifecycle (joiner-mover-leaver), unique attribution, periodic review',
-                    'RTS-ICT-RMF-Art.20' => 'Access control — least privilege, segregation of duties, privileged access management (PAM)',
-                    'RTS-ICT-RMF-Art.21' => 'ICT-related incident management policy — detection, classification, escalation criteria',
-                    // Section II continued — Detection / Response / Continuity
-                    'RTS-ICT-RMF-Art.22' => 'ICT-related incident detection mechanisms — SIEM, EDR, UEBA, anomaly detection, alert thresholds',
-                    'RTS-ICT-RMF-Art.23' => 'ICT business continuity policy — RTO, RPO, alternate sites, scenario coverage',
-                    'RTS-ICT-RMF-Art.24' => 'Components of the ICT business continuity plans — activation criteria, roles, communication',
-                    'RTS-ICT-RMF-Art.25' => 'Testing of ICT business continuity plans — annual testing minimum, severe scenario coverage',
-                    'RTS-ICT-RMF-Art.26' => 'ICT response and recovery plans — sequencing, dependencies, recovery point validation',
-                    'RTS-ICT-RMF-Art.27' => 'Backup policies and procedures — segregation from production, immutability options, restoration tests',
-                    // Section III — Specific Cases
-                    'RTS-ICT-RMF-Art.28' => 'Reporting on review of the ICT risk management framework — content, frequency, addressee (management body)',
-                    'RTS-ICT-RMF-Art.29' => 'Format and content of report on review of ICT risk management framework — minimum sections',
-                    'RTS-ICT-RMF-Art.30' => 'Final provisions — entry into force, transitional measures',
+                    'RTS-ICT-RMF-Art.1' => 'Art. 1 Overall risk profile and complexity — size, risk profile and complexity decide how far the security policies go',
+                    'RTS-ICT-RMF-Art.2' => 'Art. 2 General elements of ICT security policies, procedures, protocols and tools — embedded in the framework, approved by the management body with date, metrics, exceptions, responsibilities, three lines, review',
+                    'RTS-ICT-RMF-Art.3' => 'Art. 3 ICT risk management — approved risk tolerance, assessment method, treatment, residual-risk register with review at least yearly, threat monitoring',
+                    'RTS-ICT-RMF-Art.4' => 'Art. 4 ICT asset management policy — lifecycle and per-asset records (owner, classification, supported functions, RTO/RPO, internet exposure, dependencies, end of support)',
+                    'RTS-ICT-RMF-Art.5' => 'Art. 5 ICT asset management procedure — criteria for the criticality of information and ICT assets by impact on confidentiality, integrity and availability',
+                    'RTS-ICT-RMF-Art.6' => 'Art. 6 Encryption and cryptographic controls — policy from data classification and risk assessment for data at rest, in transit and in use; documented reasons where encryption is not possible',
+                    'RTS-ICT-RMF-Art.7' => 'Art. 7 Cryptographic key management — keys over the whole lifecycle, loss and compromise procedures, certificate register for critical or important functions, timely renewal',
+                    'RTS-ICT-RMF-Art.8' => 'Art. 8 Policies and procedures for ICT operations — operation, monitoring, recovery, backup and restore, audit logs, separation of production and non-production, restricted and approved tests in production',
+                    'RTS-ICT-RMF-Art.9' => 'Art. 9 Capacity and performance management — capacity needs, resource optimisation, availability, bottleneck avoidance',
+                    'RTS-ICT-RMF-Art.10' => 'Art. 10 Vulnerability and patch management — automated scans at least weekly for critical or important functions, third-party review, responsible disclosure, patch procedure with deadlines and escalation',
+                    'RTS-ICT-RMF-Art.11' => 'Art. 11 Data and system security — access restrictions, security baseline, authorised software only, malware protection, mobile devices, secure deletion, data-loss prevention, remote work',
+                    'RTS-ICT-RMF-Art.12' => 'Art. 12 Logging — access, capacity, change, operations and network logs, tamper protection, detection of logging failures, time synchronisation; retention period set by the entity',
+                    'RTS-ICT-RMF-Art.13' => 'Art. 13 Network security management — segmentation, documented connections and data flows, separate admin network, access control, encryption, firewall rules reviewed at least every six months for critical systems, yearly architecture review',
+                    'RTS-ICT-RMF-Art.14' => 'Art. 14 Securing information in transit — availability, authenticity, integrity and confidentiality in transmission, data-leakage prevention, secure transfer to external parties',
+                    'RTS-ICT-RMF-Art.15' => 'Art. 15 ICT project management — project policy with governance, risk assessment, milestones and pre-production tests; reporting to the management body for projects touching critical or important functions',
+                    'RTS-ICT-RMF-Art.16' => 'Art. 16 ICT systems acquisition, development and maintenance — tests before use, static and dynamic code review, third-party and open-source checks, anonymised data in non-production',
+                    'RTS-ICT-RMF-Art.17' => 'Art. 17 ICT change management — change procedure with security review, separation of approval and implementation, fallback, retrospective approval of emergency changes',
+                    'RTS-ICT-RMF-Art.18' => 'Art. 18 Physical and environmental security — protection against attacks, accidents and environmental hazards, asset security on and off premises, clear desk and clear screen',
+                    'RTS-ICT-RMF-Art.19' => 'Art. 19 Human resources policy — ICT security responsibilities of staff and third parties, reporting channels, return of ICT assets on leaving',
+                    'RTS-ICT-RMF-Art.20' => 'Art. 20 Identity management — unique identification and authentication, one account per person, account lifecycle from creation to blocking',
+                    'RTS-ICT-RMF-Art.21' => 'Art. 21 Access control — need-to-know and least privilege, segregation of duties, user accountability, rights withdrawn without undue delay and reviewed yearly (every six months for critical or important functions), strong authentication, physical access',
+                    'RTS-ICT-RMF-Art.22' => 'Art. 22 ICT-related incident management policy — handling procedure, contact list, detection, secure evidence, analysis of recurring incidents',
+                    'RTS-ICT-RMF-Art.23' => 'Art. 23 Anomalous activities detection and criteria for ICT-related incidents detection and response — roles, event collection and correlation, alerts for critical assets, logged detection data, response criteria',
+                    'RTS-ICT-RMF-Art.24' => 'Art. 24 Components of the ICT business continuity policy — mandatory elements; central counterparties and central securities depositories: recovery time for critical functions not longer than two hours, secondary site with own risk profile',
+                    'RTS-ICT-RMF-Art.25' => 'Art. 25 Testing of the ICT business continuity plans — severe but plausible scenarios, third-party providers involved, results documented, weaknesses reported to the management body',
+                    'RTS-ICT-RMF-Art.26' => 'Art. 26 ICT response and recovery plans — activation conditions, mandatory scenarios (cyberattack, site loss, insider, power failure), alternative options, measures against third-party failure',
+                    'RTS-ICT-RMF-Art.27' => 'Art. 27 Format and content of the report on the review of the ICT risk management framework — searchable electronic format, approval date, review period, responsible function, actions with deadlines and resources',
                 ],
             ],
 
@@ -256,26 +249,26 @@ final class DoraRtsItsCatalogueLoader
             // A2. CDR 2024/1774 — RTS on Simplified ICT Risk Management Framework
             // ================================================================
             'CDR 2024/1774 — simplified ICT risk management framework (Art.16 DORA)' => [
-                'primary_source_url' => 'https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1774',
-                'category' => 'RTS — Simplified ICT Risk Management Framework (CDR 2024/1774)',
+                'primary_source_url' => 'https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj',
+                'category' => 'RTS — Simplified ICT Risk Management Framework (CDR 2024/1774, Title III)',
                 'priority' => 'medium',
                 'lifecycle_state' => 'published',
-                'unverified' => true, // article numbers/titles not yet read at EUR-Lex (see docs/DORA.md)
+                'wave' => 2,
                 'items' => [
-                    'RTS-ICT-RMF-SIMPL-Art.1' => 'Subject matter — simplified framework coverage for small and non-interconnected entities',
-                    'RTS-ICT-RMF-SIMPL-Art.2' => 'Governance and organisation — proportionate management body responsibilities',
-                    'RTS-ICT-RMF-SIMPL-Art.3' => 'Internal controls framework — basic three-lines-of-defence approach',
-                    'RTS-ICT-RMF-SIMPL-Art.4' => 'Documentation of ICT risk management framework — minimum content',
-                    'RTS-ICT-RMF-SIMPL-Art.5' => 'Identification of functions, information assets and ICT assets — register-grade list',
-                    'RTS-ICT-RMF-SIMPL-Art.6' => 'Classification of functions and assets — at least binary critical / non-critical tag',
-                    'RTS-ICT-RMF-SIMPL-Art.7' => 'Risk assessment — annual, plus on material change',
-                    'RTS-ICT-RMF-SIMPL-Art.8' => 'Physical and environmental security — proportionate measures',
-                    'RTS-ICT-RMF-SIMPL-Art.9' => 'Access control — basic IAM controls + privileged access separation',
-                    'RTS-ICT-RMF-SIMPL-Art.10' => 'ICT operations security — patching cadence and basic baseline',
-                    'RTS-ICT-RMF-SIMPL-Art.11' => 'Network security — perimeter and segregation appropriate to size',
-                    'RTS-ICT-RMF-SIMPL-Art.12' => 'ICT-related incident management — detection, classification, escalation (proportionate)',
-                    'RTS-ICT-RMF-SIMPL-Art.13' => 'Backup and recovery — at least one off-site and tested copy',
-                    'RTS-ICT-RMF-SIMPL-Art.14' => 'Documentation, awareness training and review — annual review of simplified framework',
+                    'RTS-ICT-RMF-SIMPL-Art.28' => 'Art. 28 Governance and organisation — management body bears overall responsibility, budget reviewed at least yearly, internal audit of the framework, critical findings fixed promptly',
+                    'RTS-ICT-RMF-SIMPL-Art.29' => 'Art. 29 Information security policy and measures — policy plus the measures of Art. 30 to 38',
+                    'RTS-ICT-RMF-SIMPL-Art.30' => 'Art. 30 Classification of information assets and ICT assets — identification and classification of critical functions and assets, third-party dependencies',
+                    'RTS-ICT-RMF-SIMPL-Art.31' => 'Art. 31 ICT risk management (simplified) — risk tolerance, assessment, mitigation, threat monitoring, alert thresholds',
+                    'RTS-ICT-RMF-SIMPL-Art.32' => 'Art. 32 Physical and environmental security (simplified) — physical measures and protection against environmental hazards',
+                    'RTS-ICT-RMF-SIMPL-Art.33' => 'Art. 33 Access control (simplified) — need-to-know, user accountability, account management, authentication, regular review; strong authentication for remote, privileged and publicly reachable access',
+                    'RTS-ICT-RMF-SIMPL-Art.34' => 'Art. 34 ICT operations security (simplified) — asset lifecycle, vulnerability scans, logging, threat monitoring, patches',
+                    'RTS-ICT-RMF-SIMPL-Art.35' => 'Art. 35 Data, system and network security (simplified) — data at use, in transit and at rest, network security, secure deletion and disposal, remote work',
+                    'RTS-ICT-RMF-SIMPL-Art.36' => 'Art. 36 ICT security testing (simplified) — test plan for security measures, results assessed and measures adapted without undue delay',
+                    'RTS-ICT-RMF-SIMPL-Art.37' => 'Art. 37 ICT systems acquisition, development and maintenance (simplified) — requirements before acquisition, tests before first use, protection against manipulation',
+                    'RTS-ICT-RMF-SIMPL-Art.38' => 'Art. 38 ICT project and change management (simplified) — procedure for ICT projects, controlled change management with logging, tests and approval',
+                    'RTS-ICT-RMF-SIMPL-Art.39' => 'Art. 39 Components of the ICT business continuity plan (simplified) — plans approved by the management body, recovery objectives, backup procedures with minimum frequency, communication and escalation',
+                    'RTS-ICT-RMF-SIMPL-Art.40' => 'Art. 40 Testing of business continuity plans (simplified) — backup and recovery tested at least yearly and after material changes, results documented, weaknesses reported to the management body',
+                    'RTS-ICT-RMF-SIMPL-Art.41' => 'Art. 41 Format and content of the report on the review of the simplified ICT risk management framework — searchable electronic format, introduction, summary of risks and controls',
                 ],
             ],
 
@@ -350,34 +343,26 @@ final class DoraRtsItsCatalogueLoader
                 'category' => 'ITS — Register of Information (CIR 2024/2956)',
                 'priority' => 'critical',
                 'lifecycle_state' => 'published',
-                'unverified' => true, // article numbers/titles not yet read at EUR-Lex (see docs/DORA.md)
+                'wave' => 2,
                 'items' => [
-                    // RT.01 — Identification info
-                    'ITS-Register-RT.01.01' => 'Register of Information — RT.01.01 Identifying information of the financial entity (LEI, name, country)',
-                    'ITS-Register-RT.01.02' => 'Register of Information — RT.01.02 List of branches and subsidiaries within the scope',
-                    'ITS-Register-RT.01.03' => 'Register of Information — RT.01.03 Reference dates and reporting period',
-                    // RT.02 — Contractual arrangements
-                    'ITS-Register-RT.02.01' => 'Register of Information — RT.02.01 Contractual arrangements for ICT services with third-party providers',
-                    'ITS-Register-RT.02.02' => 'Register of Information — RT.02.02 Specifics of contractual arrangements (contract date, term, governing law)',
-                    'ITS-Register-RT.02.03' => 'Register of Information — RT.02.03 List of intra-group ICT service contracts',
-                    // RT.03 — ICT third-party service providers
-                    'ITS-Register-RT.03.01' => 'Register of Information — RT.03.01 ICT third-party service providers identification (LEI, country, ultimate parent)',
-                    'ITS-Register-RT.03.02' => 'Register of Information — RT.03.02 Specifics of contractual arrangements with ICT third-party service providers',
-                    'ITS-Register-RT.03.03' => 'Register of Information — RT.03.03 ICT services classification per provider (taxonomy)',
-                    // RT.04 — ICT services
-                    'ITS-Register-RT.04.01' => 'Register of Information — RT.04.01 ICT services classification and taxonomy mapping (S01-S26)',
-                    'ITS-Register-RT.04.02' => 'Register of Information — RT.04.02 Reliance on ICT services supporting critical or important functions (CIF flag)',
-                    // RT.05 — Functions linkage
-                    'ITS-Register-RT.05.01' => 'Register of Information — RT.05.01 Information on the functions and ICT services',
-                    'ITS-Register-RT.05.02' => 'Register of Information — RT.05.02 Linkage of ICT services to critical or important functions',
-                    'ITS-Register-RT.05.03' => 'Register of Information — RT.05.03 Substitutability assessment per ICT third-party provider',
-                    // RT.06 — Sub-contractors
-                    'ITS-Register-RT.06.01' => 'Register of Information — RT.06.01 Information about ICT sub-contractors supporting CIFs',
-                    'ITS-Register-RT.06.02' => 'Register of Information — RT.06.02 Sub-contracting chain — depth and material sub-contractors',
-                    // RT.07 — Concentration
-                    'ITS-Register-RT.07.01' => 'Register of Information — RT.07.01 Risk concentration assessment of ICT third-party arrangements',
-                    // Reporting metadata
-                    'ITS-Register-Frequency' => 'Reporting frequency and submission — annual reporting at least, ad-hoc on material change',
+                    'ITS-Register-B_01.01' => 'Template B_01.01 Entity maintaining the register of information',
+                    'ITS-Register-B_01.02' => 'Template B_01.02 List of entities within the scope of consolidation',
+                    'ITS-Register-B_01.03' => 'Template B_01.03 List of branches',
+                    'ITS-Register-B_02.01' => 'Template B_02.01 Contractual arrangements – general information',
+                    'ITS-Register-B_02.02' => 'Template B_02.02 Contractual arrangements – specific information',
+                    'ITS-Register-B_02.03' => 'Template B_02.03 List of intra-group contractual arrangements',
+                    'ITS-Register-B_03.01' => 'Template B_03.01 Entities signing the contractual arrangements for receiving ICT service(s) or on behalf of the entities making use of the ICT service(s)',
+                    'ITS-Register-B_03.02' => 'Template B_03.02 ICT third-party service providers signing the contractual arrangements for providing ICT service(s)',
+                    'ITS-Register-B_03.03' => 'Template B_03.03 Entities signing the contractual arrangements for providing ICT service(s) to other entities within the scope of consolidation',
+                    'ITS-Register-B_04.01' => 'Template B_04.01 Entities making use of the ICT services',
+                    'ITS-Register-B_05.01' => 'Template B_05.01 ICT third-party service providers',
+                    'ITS-Register-B_05.02' => 'Template B_05.02 ICT service supply chain',
+                    'ITS-Register-B_06.01' => 'Template B_06.01 Functions identification',
+                    'ITS-Register-B_07.01' => 'Template B_07.01 Assessments of the ICT services',
+                    'ITS-Register-B_99.01' => 'Template B_99.01 Definitions from entities making use of the ICT Services',
+                    'ITS-Register-Art.2' => 'Art. 2 Ranking of ICT third-party providers in the supply chain — the direct provider has rank 1, subcontractors higher ranks',
+                    'ITS-Register-Art.3' => 'Art. 3 General requirements for the templates of the register of information — Annexes I to IV, all ICT services and relevant subcontractors, data quality, LEI or EUID',
+                    'ITS-Register-Art.6' => 'Art. 6 Scope at sub-consolidated and consolidated level — all financial entities and intra-group ICT providers of the (sub-)group',
                 ],
             ],
 
@@ -410,21 +395,25 @@ final class DoraRtsItsCatalogueLoader
                 'category' => 'RTS — Threat-Led Penetration Testing (TLPT, CDR 2025/1190, Art.26(11) DORA)',
                 'priority' => 'high',
                 'lifecycle_state' => 'published',
-                'unverified' => true, // article numbers/titles not yet read at EUR-Lex (see docs/DORA.md)
+                'wave' => 2,
                 'items' => [
-                    'RTS-TLPT-Art.1' => 'Subject matter and definitions — TLPT, red team, blue team, white team, threat intelligence provider, control team',
-                    'RTS-TLPT-Art.2' => 'Identification of in-scope financial entities — quantitative + qualitative criteria from competent authorities',
-                    'RTS-TLPT-Art.3' => 'TLPT scope — critical or important functions and supporting ICT systems',
-                    'RTS-TLPT-Art.4' => 'TLPT methodology and TIBER-EU alignment — phases, artefacts, role separation',
-                    'RTS-TLPT-Art.5' => 'Preparation phase — engagement, governance, scoping, risk-management plan',
-                    'RTS-TLPT-Art.6' => 'Threat Intelligence phase — threat-intel provider sourcing, generic + targeted threat intel report (GTI/TTI)',
-                    'RTS-TLPT-Art.7' => 'Red Team phase — execution on production systems, leg-up rules, escalation safeguards',
-                    'RTS-TLPT-Art.8' => 'Blue Team phase — detection, response, remediation observation by defenders',
-                    'RTS-TLPT-Art.9' => 'Closure phase — replay workshops, remediation plan, attestation by competent authority',
-                    'RTS-TLPT-Art.10' => 'Pooled TLPT — joint testing across financial entities sharing common ICT TPPs',
-                    'RTS-TLPT-Art.11' => 'Requirements for testers — independence, certification, prior experience (incl. internal tester carve-out)',
-                    'RTS-TLPT-Art.12' => 'Mutual recognition of TLPT results — passporting between Member States and competent authorities',
-                    'RTS-TLPT-Art.13' => 'Final provisions — frequency (default every 3 years), application date',
+                    'RTS-TLPT-Art.1' => 'Art. 1 Definitions — control team, blue team, red team, TLPT authority, threat intelligence provider, leg-up, flags, pooled and joint TLPT',
+                    'RTS-TLPT-Art.2' => 'Art. 2 Identification of financial entities required to perform TLPT — authorities weigh size, interconnectedness, criticality, substitutability, complexity and ICT risk profile; fixed groups (G-SII/O-SII, large payment and e-money institutions, CSDs, CCPs, trading venues, large insurers) over thresholds in two preceding years',
+                    'RTS-TLPT-Art.3' => 'Art. 3 TCT and TLPT test managers — the authority names a TLPT cyber team and one test manager (plus deputy) per test and takes part in all phases',
+                    'RTS-TLPT-Art.4' => 'Art. 4 Organisational arrangements for financial entities — control team lead, need-to-know, test managers consulted before blue team members are involved, secrecy and code names',
+                    'RTS-TLPT-Art.5' => 'Art. 5 Risk management for TLPT — risk assessment in the preparation phase for tests on live production systems, including effects on the financial sector and financial stability',
+                    'RTS-TLPT-Art.6' => 'Art. 6 Risk management for pooled or joint TLPTs — each entity assesses its own risks, the designated authority assesses the shared ones',
+                    'RTS-TLPT-Art.7' => 'Art. 7 Selection of TLPT providers — minimum experience (threat intelligence: three references, five years manager; red team: five references, five years manager, two testers of two years each), separation duties, restoration after the test',
+                    'RTS-TLPT-Art.8' => 'Art. 8 Specificities for pooled or joint TLPTs — Art. 9 to 15 apply per entity unless the leading authority decides otherwise',
+                    'RTS-TLPT-Art.9' => 'Art. 9 Preparation phase — initiation information within 3 months of notification, scope specification within 6 months approved by the management body, providers vetted before the contract',
+                    'RTS-TLPT-Art.10' => 'Art. 10 Testing phase: threat intelligence — targeted threat intelligence report, at least three scenarios chosen by the control team lead (at most one not threat-led), approved by the authority',
+                    'RTS-TLPT-Art.11' => 'Art. 11 Testing phase: red team test — red team test plan after approval, active phase of at least 12 weeks, weekly reports, suspension or purple teaming in exceptional cases',
+                    'RTS-TLPT-Art.12' => 'Art. 12 Closure phase — red team report within 4 weeks of the active phase, blue team report and replay (purple teaming) within 10 weeks, summary report within 8 weeks',
+                    'RTS-TLPT-Art.13' => 'Art. 13 Remediation plan — within 8 weeks, per finding the weakness, prioritised measures, root cause, responsible parties and risks',
+                    'RTS-TLPT-Art.14' => 'Art. 14 Attestation — content per Annex VIII, issued by the leading authority where several are involved',
+                    'RTS-TLPT-Art.15' => 'Art. 15 Use of internal testers — policy, test lead plus at least two members, at least 12 months of employment, use disclosed in the documents',
+                    'RTS-TLPT-Art.16' => 'Art. 16 Cooperation and mutual recognition — host authorities have 20 working days to observe or provide a test manager; leading authority coordinates joint and pooled tests',
+                    'RTS-TLPT-Art.17' => 'Art. 17 Entry into force — twentieth day after publication',
                 ],
             ],
 
@@ -480,15 +469,15 @@ final class DoraRtsItsCatalogueLoader
                 'category' => 'RTS — CTPP Designation Criteria (CDR 2024/1502)',
                 'priority' => 'high',
                 'lifecycle_state' => 'published',
-                'unverified' => true, // article numbers/titles not yet read at EUR-Lex (see docs/DORA.md)
+                'wave' => 2,
                 'items' => [
-                    'RTS-CTPP-Crit-Art.1' => 'Subject matter — criteria for designating critical ICT third-party service providers',
-                    'RTS-CTPP-Crit-Art.2' => 'Systemic impact — number and significance of financial entities relying on the provider',
-                    'RTS-CTPP-Crit-Art.3' => 'Systemic character / importance of the financial entities served',
-                    'RTS-CTPP-Crit-Art.4' => 'Reliance on the provider for critical or important functions',
-                    'RTS-CTPP-Crit-Art.5' => 'Substitutability — degree of dependence and migration difficulty',
-                    'RTS-CTPP-Crit-Art.6' => 'Quantitative relevance thresholds and assessment methodology',
-                    'RTS-CTPP-Crit-Art.7' => 'Final provisions — application date',
+                    'RTS-CTPP-Crit-Art.1' => 'Art. 1 Assessment approach — two steps: sub-criteria of step 1 must all be met, then step 2 criteria; designation by the ESAs on the Oversight Forum recommendation',
+                    'RTS-CTPP-Crit-Art.2' => 'Art. 2 Systemic impact on stability, continuity or quality of financial services — share of financial entities and of total assets relying on the provider (step 1: at least 10 % in one category), intensity of impact and shared subcontractors (step 2)',
+                    'RTS-CTPP-Crit-Art.3' => 'Art. 3 Systemic character and importance of the ICT services — used by a G-SII, three O-SIIs or an O-SII with score above 3,000 or by systemic entities (step 1); interdependencies (step 2)',
+                    'RTS-CTPP-Crit-Art.4' => 'Art. 4 Criticality or importance of the functions — service supports functions critical for the financial entities (step 2)',
+                    'RTS-CTPP-Crit-Art.5' => 'Art. 5 Degree of substitutability — share without alternative provider or with very difficult migration, at least 10 % in a category (step 1)',
+                    'RTS-CTPP-Crit-Art.6' => 'Art. 6 Information sources to enable criticality assessment — registers of information under Art. 28(3) DORA and other data, latest data of the assessment year',
+                    'RTS-CTPP-Crit-Art.7' => 'Art. 7 Entry into force and application — sub-criterion 1.4 applies from 16 January 2025',
                 ],
             ],
 

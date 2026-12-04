@@ -14,10 +14,10 @@
     "run_date": "2026-06-12",
     "note": "relationship amtlich, pairings panel-validated",
     "verdict_counts": {
-      "total": 122,
-      "ki_validiert": 61,
-      "reject": 27,
-      "needs_review": 34
+      "total": 120,
+      "ki_validiert": 59,
+      "needs_review": 34,
+      "reject": 27
     }
   },
   "verdicts": [
@@ -645,21 +645,21 @@
       "realVotes": 1
     },
     {
-      "source": "RTS-ICT-RMF-Art.20",
+      "source": "RTS-ICT-RMF-Art.21",
       "target": "Art.21.2.j",
       "state": "reject",
       "mappingPercentage": 78,
       "realVotes": 1
     },
     {
-      "source": "RTS-ICT-RMF-Art.22",
+      "source": "RTS-ICT-RMF-Art.23",
       "target": "Art.21.2.b",
       "state": "ki_validiert",
       "mappingPercentage": 60,
       "realVotes": 4
     },
     {
-      "source": "RTS-ICT-RMF-Art.23",
+      "source": "RTS-ICT-RMF-Art.24",
       "target": "Art.21.2.c",
       "state": "needs_review",
       "mappingPercentage": 82,
@@ -671,13 +671,6 @@
       "state": "ki_validiert",
       "mappingPercentage": 72,
       "realVotes": 3
-    },
-    {
-      "source": "RTS-ICT-RMF-Art.27",
-      "target": "Art.21.2.c",
-      "state": "ki_validiert",
-      "mappingPercentage": 65,
-      "realVotes": 4
     },
     {
       "source": "RTS-INC-CLASS-Art.1",
@@ -722,21 +715,21 @@
       "realVotes": 4
     },
     {
-      "source": "ITS-Register-RT.02.01",
+      "source": "ITS-Register-B_02.01",
       "target": "Art.21.2.d",
       "state": "ki_validiert",
       "mappingPercentage": 55,
       "realVotes": 4
     },
     {
-      "source": "ITS-Register-RT.05.02",
+      "source": "ITS-Register-B_06.01",
       "target": "Art.21.2.d",
       "state": "ki_validiert",
       "mappingPercentage": 50,
       "realVotes": 4
     },
     {
-      "source": "ITS-Register-RT.06.02",
+      "source": "ITS-Register-Art.2",
       "target": "Art.21.2.d",
       "state": "ki_validiert",
       "mappingPercentage": 50,
@@ -750,14 +743,7 @@
       "realVotes": 3
     },
     {
-      "source": "RTS-TLPT-Art.4",
-      "target": "Art.21.2.f",
-      "state": "ki_validiert",
-      "mappingPercentage": 55,
-      "realVotes": 4
-    },
-    {
-      "source": "RTS-TLPT-Art.11",
+      "source": "RTS-TLPT-Art.7",
       "target": "Art.21.2.f",
       "state": "ki_validiert",
       "mappingPercentage": 45,
@@ -850,7 +836,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "source": "RTS-ICT-RMF-Art.20",
+      "source": "RTS-ICT-RMF-Art.21",
       "target": "Art.21.2.i",
       "state": "ki_validiert",
       "mappingPercentage": 90,

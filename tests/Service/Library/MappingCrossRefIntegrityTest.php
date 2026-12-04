@@ -44,7 +44,7 @@ final class MappingCrossRefIntegrityTest extends TestCase
         'BSI-C5→BSI_GRUNDSCHUTZ' => ['MA-01'],
         'BSI-C5→EUCS' => ['A16-1', 'IM-02', 'OS-03'],
         'DORA→BAIT' => ['BAIT 10.1', 'BAIT 10.4', 'BAIT 2', 'BAIT 9'],
-        'DORA→NIS2' => ['Art.19', 'Art.25', 'Art.26', 'DORA.Art.11.6', 'DORA.Art.5.4', 'ITS-Register-RT.04.02'],
+        'DORA→NIS2' => ['Art.19', 'Art.25', 'Art.26', 'DORA.Art.11.6', 'DORA.Art.5.4'],
         'DORA→NIS2UMSUCG' => ['Art.19', 'Art.25', 'Art.26', 'Art.29', 'Art.30'],
         'EU-AI-ACT→GDPR' => ['Art.34', 'Art.6'],
         'EU-AI-ACT→ISO42001' => ['A.2.3', 'A.2.4', 'A.6.2.5'],

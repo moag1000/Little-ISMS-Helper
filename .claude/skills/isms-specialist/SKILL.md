@@ -511,8 +511,8 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 | Aufsicht: Kriterien/Gebühren, Bedingungen, JET | 2024/1502, 2024/1505, 2025/295, 2025/420 |
 | Informationsregister (Art. 28(3)) | CIR (EU) 2024/2956 |
 
-Gegen EUR-Lex gelesen: Titel, Rechtsgrundlage und Daten aller Zeilen (2026-12-03); Artikelgliederung samt Inhalt von 2024/1505, 1772, 1773, 2025/295, 301, 302 und 532 (2026-12-04, Katalogkorrektur, Tabelle `config/dora_level2_acts.yaml`).
-**Artikelnummern von 2024/1774 (nur Art. 1–3), 2025/1190, 2024/1502, 2025/420 und die Register-Vorlagen von 2024/2956 sind nicht bestätigt** — nicht zitieren, ohne EUR-Lex zu öffnen.
+Gegen den Primärtext gelesen: Titel, Rechtsgrundlage und Daten aller Zeilen (2026-12-03); Artikelgliederung samt Inhalt aller zwölf Akte der Tabelle `config/dora_level2_acts.yaml` (2026-12-04, Katalogkorrektur in zwei Wellen; 2025/420 nur Behörden, ohne Zeilen; 2024/1774 gelesen bis Art. 41 Abs. 2 Buchst. a).
+Die Artikelnummern aller zwölf Akte sind bestätigt; die Schlussbestimmungen von 2024/1774 (hinter Art. 41 Abs. 2) sind nicht gelesen.
 „2024/2955“ als Meldeformular-ITS gibt es nicht (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
 tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
 

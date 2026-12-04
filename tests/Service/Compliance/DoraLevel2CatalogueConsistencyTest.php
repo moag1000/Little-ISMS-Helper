@@ -54,7 +54,11 @@ final class DoraLevel2CatalogueConsistencyTest extends TestCase
             'src/Service/Compliance/DoraRtsItsCatalogueLoader.php',
             'src/Service/Compliance/DoraLevel2Rekey.php',
             'migrations/Version20261204010000_DoraLevel2ArticleNumbers.php',
+            'migrations/Version20261204020000_DoraLevel2ArticleNumbersWave2.php',
+            'src/Service/Compliance/DoraLevel2Renumbering.php',
             ...self::MAPPING_FILES,
+            'fixtures/library/mappings/bafin-bait_to_dora_v1.0.yaml',
+            'fixtures/library/mappings/dora_to_bafin-bait_v1.0.yaml',
         ];
         $unknown = [];
         foreach ($sources as $file) {
@@ -104,13 +108,17 @@ final class DoraLevel2CatalogueConsistencyTest extends TestCase
     {
         $ids = $this->catalogueIds();
         $problems = [];
-        foreach (DoraLevel2Rekey::MAP as $old => $new) {
-            if ($new !== null && !isset($ids[$new])) {
-                $problems[] = "{$old} -> {$new}: target is no catalogue row";
+        foreach ([1 => DoraLevel2Rekey::MAP, 2 => DoraLevel2Rekey::MAP_WAVE2] as $wave => $map) {
+            foreach ($map as $old => $new) {
+                if ($new !== null && !isset($ids[$new])) {
+                    $problems[] = "wave {$wave}: {$old} -> {$new}: target is no catalogue row";
+                }
             }
+            $targets = array_filter($map, static fn ($n) => $n !== null);
+            self::assertSame(count($targets), count(array_unique($targets)), "Wave {$wave}: two old ids move to the same article");
         }
-        $targets = array_filter(DoraLevel2Rekey::MAP, static fn ($n) => $n !== null);
-        self::assertSame(count($targets), count(array_unique($targets)), 'Two old ids move to the same article');
+        // A migration applies exactly its own wave: the two tables never share an old id.
+        self::assertSame([], array_keys(array_intersect_key(DoraLevel2Rekey::MAP, DoraLevel2Rekey::MAP_WAVE2)));
         self::assertSame([], $problems);
     }
 
@@ -131,6 +139,28 @@ final class DoraLevel2CatalogueConsistencyTest extends TestCase
                 $flagged = (bool) ($block['unverified'] ?? false);
                 if ($verified === $flagged) {
                     $problems[] = "{$name}: articles_checked={$verified} but unverified={$flagged}";
+                }
+            }
+        }
+        self::assertSame([], $problems);
+    }
+
+    #[Test]
+    public function every_block_belongs_to_the_wave_of_its_migration(): void
+    {
+        $problems = [];
+        $waveOfPrefix = [];
+        foreach ([1 => DoraLevel2Rekey::MAP, 2 => DoraLevel2Rekey::MAP_WAVE2] as $wave => $map) {
+            foreach (array_keys($map) as $old) {
+                $waveOfPrefix[(string) preg_replace('~(Art\.|RT\.).*$~', '', $old)] = $wave;
+            }
+        }
+        foreach (DoraRtsItsCatalogueLoader::blocks() as $name => $block) {
+            $wave = $block['wave'] ?? 1;
+            foreach (array_keys($block['items']) as $id) {
+                $prefix = (string) preg_replace('~(Art\.|RT\.|B_).*$~', '', (string) $id);
+                if (isset($waveOfPrefix[$prefix]) && $waveOfPrefix[$prefix] !== $wave) {
+                    $problems[] = "{$name}: {$id} sits in wave {$wave}, the re-key table of {$prefix} is wave {$waveOfPrefix[$prefix]}";
                 }
             }
         }
