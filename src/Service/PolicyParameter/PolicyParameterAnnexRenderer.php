@@ -4,19 +4,24 @@ declare(strict_types=1);
 
 namespace App\Service\PolicyParameter;
 
+use App\Entity\Tenant;
 use App\Repository\OrganizationSecurityProfileRepository;
+use App\Repository\RecurringDutyRepository;
+use App\Service\PolicyWizard\PolicyValueSources;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Renders the "Binding Security Parameters" annex appended to every generated
- * policy document. It surfaces the tenant's effective policy-parameter values
- * (override → profile → baseline → default) together with the strongest
- * applicable framework authority + source — the same data as the cross-framework
- * parameter register, formatted as a Markdown section so the wizard's
- * DocumentGenerator can append it to the policy body.
+ * Renders the "Festgelegte Werte" section of a generated policy: every value the policy
+ * text uses that the organisation sets somewhere else, with the place to change it.
  *
- * Returns an empty string when the tenant has no OrganizationSecurityProfile,
- * so policies for tenants that never configured parameters stay unchanged.
+ * - policy parameters of the security profile (`{{ policy.* }}`), with the strongest
+ *   framework obligation and its source;
+ * - intervals of the duty calendar ({@see PolicyValueSources::DUTY_VARIABLES});
+ * - the review interval of the document itself.
+ *
+ * Only values the template text actually uses get a row, so the section says where each
+ * number in this policy comes from and nothing else. A value nobody set yet is named as
+ * the default and where to set it. Returns an empty string when the text uses none.
  */
 final readonly class PolicyParameterAnnexRenderer
 {
@@ -26,51 +31,91 @@ final readonly class PolicyParameterAnnexRenderer
         private ParameterRegisterBuilder $registerBuilder,
         private TranslatorInterface $translator,
         private PolicyParameterCatalog $catalog,
+        private ?RecurringDutyRepository $recurringDuties = null,
+        private FrameworkConstraintChecker $constraints = new FrameworkConstraintChecker(),
     ) {
     }
 
     /**
-     * @param list<string> $frameworks the standards adopted in the wizard run
+     * @param list<string>         $frameworks   the standards adopted in the wizard run
+     * @param string               $templateBody the raw template text, before substitution
+     * @param array<string, mixed> $variables    the substituted values (review interval)
+     * @param bool                 $reviewChosen whether the review interval was chosen, not the default
      */
-    public function renderForTenant(int $tenantId, array $frameworks): string
-    {
-        $profile = $this->profiles->findForTenant($tenantId);
-        if ($profile === null) {
-            return '';
+    public function render(
+        Tenant $tenant,
+        array $frameworks,
+        string $templateBody,
+        array $variables,
+        bool $reviewChosen = true,
+    ): string {
+        $t = fn (string $key, array $params = []): string => $this->translator->trans($key, $params, 'policy_wizard');
+        $dash = '–';
+        $rows = [];
+
+        $tenantId = $tenant->getId();
+        $profile = $tenantId !== null ? $this->profiles->findForTenant($tenantId) : null;
+        $resolved = $this->profileManager->resolveAll($profile);
+        foreach ($this->registerBuilder->build($frameworks, $resolved) as $row) {
+            $interpolate = $this->catalog->get($row->paramKey)->templateSlot['interpolate'] ?? null;
+            if (!\is_string($interpolate) || !PolicyValueSources::uses($templateBody, $interpolate)) {
+                continue;
+            }
+            $requirement = $row->authority !== null
+                ? $t('annex.authority.' . $row->authority) . ($row->source !== null ? ': ' . $row->source : '')
+                : $dash;
+            // A value below what an adopted norm requires is said in the policy, not hidden.
+            foreach ($frameworks as $framework) {
+                $violation = $this->constraints->check($this->catalog->get($row->paramKey), $row->value, $framework);
+                if ($violation !== null && $violation->isBlocking()) {
+                    $requirement = $t('annex.not_met', [
+                        '%source%' => $violation->source ?? strtoupper($framework),
+                        '%required%' => $this->formatValue($row->paramKey, $violation->requiredMin),
+                    ]);
+                    break;
+                }
+            }
+            $rows[] = [
+                $this->localizedParamLabel($row->paramKey, $row->label),
+                $this->formatValue($row->paramKey, $row->value),
+                $t($profile?->getValue($row->paramKey) !== null ? 'annex.origin.profile' : 'annex.origin.profile_default'),
+                $requirement,
+            ];
         }
 
-        $resolved = $this->profileManager->resolveAll($profile);
-        $rows = $this->registerBuilder->build($frameworks, $resolved);
+        $duties = $this->recurringDuties !== null ? $this->recurringDuties->findByTenantKeyed($tenant) : [];
+        foreach (PolicyValueSources::DUTY_VARIABLES as $variable => $dutyKey) {
+            if (!PolicyValueSources::uses($templateBody, $variable) || !isset($variables[$variable])) {
+                continue;
+            }
+            $rows[] = [
+                $this->translator->trans('recurring_duty.duty.' . $dutyKey . '.title', [], 'recurring_duty'),
+                $t('annex.value.months', ['%count%' => $variables[$variable]]),
+                $t(isset($duties[$dutyKey]) ? 'annex.origin.duty' : 'annex.origin.duty_default'),
+                $dash,
+            ];
+        }
+
+        $review = PolicyValueSources::REVIEW_INTERVAL;
+        if (PolicyValueSources::uses($templateBody, $review) && isset($variables[$review])) {
+            $rows[] = [
+                $t('annex.row.review_interval'),
+                $t('annex.value.months', ['%count%' => $variables[$review]]),
+                $t($reviewChosen ? 'annex.origin.review' : 'annex.origin.review_default'),
+                $dash,
+            ];
+        }
+
         if ($rows === []) {
             return '';
         }
 
-        $t = fn (string $key): string => $this->translator->trans($key, [], 'policy_wizard');
-        $dash = '–';
-
-        $md = '## ' . $t('annex.heading') . "\n\n";
-        $md .= $t('annex.intro') . "\n\n";
-        $md .= '| ' . $t('annex.col.parameter')
-            . ' | ' . $t('annex.col.value')
-            . ' | ' . $t('annex.col.authority')
-            . ' | ' . $t('annex.col.source')
-            . ' | ' . $t('annex.col.frameworks') . " |\n";
-        $md .= "|---|---|---|---|---|\n";
-
-        foreach ($rows as $row) {
-            $authority = $row->authority !== null ? $t('annex.authority.' . $row->authority) : $dash;
-            $frameworksCol = $row->frameworks !== []
-                ? strtoupper(implode(', ', $row->frameworks))
-                : $dash;
-
-            $md .= sprintf(
-                "| %s | %s | %s | %s | %s |\n",
-                $this->localizedParamLabel($row->paramKey, $row->label),
-                $this->formatValue($row->paramKey, $row->value),
-                $authority,
-                $row->source ?? $dash,
-                $frameworksCol,
-            );
+        $md = '## ' . $t('annex.heading') . "\n\n" . $t('annex.intro') . "\n\n";
+        $md .= '| ' . $t('annex.col.parameter') . ' | ' . $t('annex.col.value') . ' | '
+            . $t('annex.col.origin') . ' | ' . $t('annex.col.requirement') . " |\n";
+        $md .= "|---|---|---|---|\n";
+        foreach ($rows as $cells) {
+            $md .= '| ' . implode(' | ', array_map(static fn (string $c): string => str_replace('|', '/', $c), $cells)) . " |\n";
         }
 
         return rtrim($md);

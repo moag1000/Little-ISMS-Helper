@@ -265,6 +265,21 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   fest 12 Monaten, und die Textstelle `{{ review.interval_months }}` bleibt nicht mehr offen. Die Prüfung
   „Tailoring-Felder“ meldet ohne freigegebene Richtlinie „keine Daten“ statt 100 %. Betreiber müssen nichts tun;
   Stände aus früheren Entwürfen bleiben stehen (keine stille Herabstufung).
+- **Zugriffsrichtlinie neu (Pilot der Richtlinien-Überarbeitung):** Die ISO-Zugriffsrichtlinie ist neu geschrieben
+  (kürzer, keine Pflicht zu PAM, SIEM oder ZTNA, keine festen Fristen, Rollen statt Namen), ebenso ihr DORA-Abschnitt.
+  Die Rezertifizierungsintervalle stehen im Pflichtenkalender: „Zugriffsrechte rezertifizieren“ wie bisher und neu
+  „Privilegierte Zugriffsrechte prüfen“ (ISO 27001 A.8.2, Standard 3 Monate, Modul Zugriffsprüfung); der Text nennt das
+  dort eingestellte Intervall. Der MFA-Umfang kommt aus dem Sicherheitsprofil, auch ohne angelegtes Profil (dann der
+  Standardwert); der Assistent fragt beides nicht mehr ab. Der Anhang „Verbindliche Sicherheitsparameter“ heißt jetzt
+  „Festgelegte Werte“ und nennt nur die Werte, die der jeweilige Text verwendet, mit der Stelle, an der sie geändert
+  werden, und mit dem Hinweis, wenn ein Wert unter dem liegt, was eine gewählte Norm verlangt. Das Prüfintervall im
+  Text ist das der jeweiligen Richtlinie. Betreiber: Intervalle im Pflichtenkalender prüfen, dann die Zugriffsrichtlinie
+  neu erzeugen; freigegebene Fassungen bleiben in Kraft, bis die neue freigegeben ist. Neu dazu: „Einzelne Richtlinie
+  erzeugen“ auf der Seite des Richtlinien-Assistenten (ein Thema, Werte aus dem bisher Erfassten, ohne die sieben
+  Schritte); ändert sich ein Wert, den eine erzeugte Richtlinie nennt, schlägt die Vorschlags-Queue „Richtlinie
+  überarbeiten“ mit altem und neuem Wert vor (CISO/ISB; Annehmen erzeugt einen neuen Entwurf). Der Einzelabruf
+  `GET /api/documents/{id}` liefert jetzt den Richtlinientext (`policyBody`), damit auch über den KI-Assistenten (MCP);
+  die Liste bleibt bei den Metadaten.
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

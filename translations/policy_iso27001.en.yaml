@@ -241,80 +241,61 @@ policy:
                 body: |-
                     # Access Control Policy of {{ tenant.legal_name }}
 
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.15, ISO/IEC 27002:2022 § 5.15 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This policy establishes rules to control physical and logical access to information and other associated assets in accordance with ISO/IEC 27002:2022 § 5.15: *"Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements."* It gives effect to A.5.16 (Identity management), A.5.17 (Authentication information), A.5.18 (Access rights), A.8.2 (Privileged access rights), A.8.3 (Information access restriction), A.8.4 (Access to source code) and A.8.5 (Secure authentication).
+                    This policy defines who may access the information, systems and premises of {{ tenant.legal_name }}, and under which conditions. It implements ISO/IEC 27001:2022 Annex A 5.15 to 5.18 and 8.2 to 8.5.
 
                     ## 2. Scope
-                    This policy applies to all information systems, applications, databases, network resources, cloud services and physical areas of {{ tenant.legal_name }}, including third-party access to such resources.
+                    The policy applies to all information systems, applications, databases, networks, cloud services and premises of {{ tenant.legal_name }}, and to all staff and third parties who access them.
 
-                    ## 3. Guiding Principles
-                    Access control at {{ tenant.legal_name }} rests on the following principles:
+                    ## 3. Principles
+                    - **Least privilege:** each person receives only the rights their task requires.
+                    - **Need to know (A.8.3):** access to information exists only where the task requires it.
+                    - **Segregation of duties (A.5.3):** conflicting tasks, such as requesting and approving, lie with different people.
+                    - **Denied by default:** access exists only where it has been granted explicitly.
 
-                    - **Least privilege** – permissions are limited to the minimum necessary for performing the duties assigned.
-                    - **Need-to-know** – access to information is granted only where required for the duties.
-                    - **Segregation of duties (A.5.3)** – conflicting duties (for example approval and execution, accounting and payment release) are split across distinct individuals.
-                    - **Default deny** – access is refused by default unless expressly granted.
-                    - **Four-eyes principle** for privileged actions (for example granting administrative rights).
+                    ## 4. Granting access (A.5.18)
+                    Access rights are granted through roles defined by the business units. Individual rights outside a role are the justified exception.
 
-                    ## 4. Authorisation Model
-                    {{ tenant.legal_name }} operates a role-based access control (RBAC) model. Business areas define roles together with the permissions required. Role assignment is performed exclusively through the documented request and approval process (see Section 5). Direct grants of individual permissions outside of roles are not permitted.
+                    1. The responsible manager requests the access.
+                    2. Privileged access, for example to administer systems, databases or cloud services, also needs the approval of the CISO.
+                    3. Where the access concerns personal data, the data protection officer is involved.
+                    4. Access is granted only after approval. Every grant and every revocation is logged.
 
-                    ## 5. Request and Approval Process
-                    1. Requests are raised through the IT service management system by the line manager of the requesting individual.
-                    2. For privileged permissions (administrator, database administrator, cloud administrator), additional approval by the CISO {{ roles.ciso.fullName }} is required.
-                    3. For access to personal data the DPO {{ roles.dpo.fullName }} is consulted.
-                    4. Provisioning takes place only after approvals are complete; every grant is logged (A.5.18).
+                    ## 5. Joiners, movers, leavers (A.5.16)
+                    HR and IT are jointly responsible for the process.
 
-                    ## 6. Joiner-Mover-Leaver Process (JML)
-                    The JML process is jointly owned by HR and IT:
+                    - **Joiners:** the rights of the role are ready on the first working day. Sign-in is set up according to the authentication information policy.
+                    - **Movers:** the rights of the previous role are revoked and those of the new role granted. Rights do not accumulate.
+                    - **Leavers:** all access is disabled on the last working day at the latest, and immediately when the employer ends the employment. Disabled accounts are deleted as soon as no retention obligation prevents it.
 
-                    - **Joiner** – before first working day, default permissions for the role are provisioned; personal authentication is set up under the Authentication Information Policy (initial password + forced change + MFA).
-                    - **Mover** – on role change, all previous roles are revoked and new roles are granted; role accumulation is not permitted.
-                    - **Leaver** – on termination of employment, all permissions are deactivated immediately (on the last working day; immediately on involuntary termination). Accounts are retained in deactivated state for 30 days and subsequently deleted.
+                    ## 6. Privileged access (A.8.2)
+                    - Administration uses separate accounts, apart from the everyday account.
+                    - Privileged rights should apply only for the duration of the task and be granted and logged centrally.
+                    - Critical changes, such as granting administrator rights, follow the four-eyes principle.
 
-                    ## 7. Privileged Access Rights (A.8.2)
-                    Privileged accounts are subject to enhanced requirements:
+                    ## 7. Access reviews (A.5.18)
+                    Managers check every {{ access.review_months }} months whether the access rights of their staff are still needed. Privileged access is reviewed every {{ access.privileged_review_months }} months. Rights no longer needed are revoked without delay, and the results go to the CISO. Both reviews are in the duty calendar with due date and owner.
 
-                    - separation between standard account and admin account;
-                    - mandatory multi-factor authentication;
-                    - use through the privileged access management (PAM) solution with session recording;
-                    - just-in-time entitlements with time limits (maximum 8 hours);
-                    - four-eyes approval for critical actions.
+                    ## 8. Sign-in (A.5.17, A.8.5)
+                    Sign-in follows the authentication information policy. Second factor at sign-in: {{ policy.access.mfa_value }}.
 
-                    ## 8. Access Reviews (A.5.18)
-                    Permissions are recertified at least every six months by the line managers as part of the annual access recertification programme. Privileged permissions are reviewed quarterly. Permissions no longer required are revoked without delay. Recertification results are reported to the CISO.
+                    ## 9. Remote access and third parties
+                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and teleworking policy. Third parties such as suppliers, auditors or consultants receive access only under a contract according to A.5.20, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.
 
-                    ## 9. Authentication
-                    Authentication is governed by the Authentication Information Policy. Multi-factor authentication is mandatory for all employees and third parties when accessing from external networks, for all privileged accounts, and for all applications providing access to personal or confidential data.
+                    ## 10. Source code (A.8.4)
+                    Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the secure development policy).
 
-                    ## 10. Remote Access
-                    Remote access to internal resources is permitted only through approved VPN or zero-trust network access solutions. Remote access is governed by the Mobile Device & Remote Working Policy. Third-party remote access takes place exclusively through dedicated third-party access nodes with session recording.
+                    ## 11. Logging
+                    Sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the logging and monitoring policy. Anomalies, such as repeated failed sign-ins, are analysed.
 
-                    ## 11. Third-Party Access
-                    Third-party access (suppliers, auditors, external consultants) is granted under the following conditions: a written contract with security clauses pursuant to A.5.20, individually named accounts (no shared accounts), MFA, time-limited grants, and supervision by internal owners during sensitive activities.
+                    ## 12. Emergency access
+                    Emergency accounts are managed according to the authentication information policy. Only an emergency team named by the CISO uses them; every use is logged and reviewed afterwards.
 
-                    ## 12. Access to Source Code (A.8.4)
-                    Access to the source code of {{ tenant.legal_name }} is restricted to the development team and to legitimate review functions. Code repositories are protected by four-eyes pull-request reviews. Write access to production branches requires successful code review and passing automated security checks (see Secure Development Policy).
+                    ## 13. Violations
+                    Violations are handled according to the personnel security policy. Anyone who bypasses access controls, shares credentials or uses another person's account must expect their access to be blocked and consequences under employment law.
 
-                    ## 13. Logging and Monitoring
-                    All access events are logged pursuant to the Logging & Monitoring Policy: sign-ins (successful and failed), permission changes, privileged actions, access to confidential data. Suspicious patterns (for example multiple failed sign-ins, unusual sign-in times) trigger SIEM alerts.
-
-                    ## 14. Breaches
-                    Breaches of this policy are addressed under the Human Resources Security Policy. Wilful circumvention of access controls, sharing of permissions or use of another person's account may result in immediate suspension of all permissions, employment-law consequences and civil or criminal proceedings. Cases are assessed under the four-eyes principle by HR leadership and the CISO {{ roles.ciso.fullName }}.
-
-                    ## 15. Training and Awareness
-                    Personnel with privileged permissions receive role-specific training on privileged-access risks (phishing, social engineering, side-channel risks, operational-security hygiene) in addition to annual awareness training. Training outcomes are recorded in the training module.
-
-                    ## 16. Emergency Access
-                    For emergencies, only the break-glass accounts governed under Section 12 of the Authentication Information Policy are used. Their use is restricted to an emergency team designated by the CISO and is fully logged.
-
-                    ## 17. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months and upon material changes to the RBAC architecture, the introduction of new critical applications, or changes to the provisioning tooling.
-
-                    ## 18. Linked Annex A Controls
-                    A.5.15, A.5.16, A.5.17, A.5.18, A.8.2, A.8.3, A.8.4, A.8.5.
+                    ## 14. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and whenever the authorisation concept or the tools used to grant access change fundamentally.
                 tailoring_field:
                     access_review_cadence:
                         label: 'Recertification Cadence'

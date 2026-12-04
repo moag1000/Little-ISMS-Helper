@@ -8,6 +8,7 @@ use App\Service\PolicyParameter\PolicyParameterCatalog;
 use App\Service\PolicyParameter\PolicyParameterVariables;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class PolicyParameterVariablesTest extends TestCase
 {
@@ -42,5 +43,21 @@ final class PolicyParameterVariablesTest extends TestCase
         $vars = $this->variables()->build([]);
 
         self::assertSame('privileged_external', $vars['policy.access.mfa_value']);
+    }
+
+    #[Test]
+    public function enum_values_reach_the_text_as_words(): void
+    {
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(
+            static fn (string $id): string => $id === 'annex.value_label.mfa_scope.all' ? 'alle Benutzerkonten' : $id,
+        );
+        $vars = (new PolicyParameterVariables(
+            new PolicyParameterCatalog(\dirname(__DIR__, 3) . '/config/policy_parameters'),
+            $translator,
+        ))->build(['mfa_scope' => 'all', 'log_retention_days' => 180]);
+
+        self::assertSame('alle Benutzerkonten', $vars['policy.access.mfa_value']);
+        self::assertSame(180, $vars['policy.logging.retention']); // ints stay numbers
     }
 }

@@ -81,6 +81,13 @@
         }) }}
     </div>
 
+    {# One policy from recorded data, without the steps #}
+    {% if is_granted('POLICY_WIZARD_RUN_TARGETED') %}
+        <div class="mt-4">
+            {{ render(controller('App\\Controller\\PolicyTopicController::form')) }}
+        </div>
+    {% endif %}
+
     {# Mode selection #}
     <div class="mt-4">
         {% set mode_body %}

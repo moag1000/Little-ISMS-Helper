@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Service\Suggestion\Kind;
+
+use App\Entity\Document;
+use App\Entity\RecurringDuty;
+use App\Entity\Suggestion;
+use App\Entity\Tenant;
+use App\Entity\User;
+use App\Entity\WizardRun;
+use App\Service\PolicyWizard\SingleTopicPolicyRun;
+use App\Service\Suggestion\Kind\PolicyRevisionKind;
+use App\Service\Suggestion\StaleSuggestionException;
+use App\Service\Suggestion\SuggestionQueue;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\Test;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+
+/**
+ * A value the access policy states is changed in the duty calendar: the policy gets a
+ * revision suggestion that names the old and new value; accepting it yields a new draft
+ * with the new value, and a suggestion whose values moved on is stale.
+ */
+final class PolicyRevisionKindTest extends KernelTestCase
+{
+    private EntityManagerInterface $em;
+    private Tenant $tenant;
+    private User $user;
+
+    protected function setUp(): void
+    {
+        self::bootKernel();
+        try {
+            $this->em = self::getContainer()->get(EntityManagerInterface::class);
+            $this->em->getConnection()->executeQuery('SELECT 1');
+        } catch (\Throwable $e) {
+            self::markTestSkipped('Database not available: ' . $e->getMessage());
+        }
+        $id = uniqid('prk_', true);
+        $this->tenant = (new Tenant())->setName('Revision ' . $id)->setCode('prk_' . substr(md5($id), 0, 12));
+        $this->tenant->setLegalName('Muster Maschinenbau GmbH');
+        $this->em->persist($this->tenant);
+        $this->user = new User();
+        $this->user->setEmail($id . '@example.test');
+        $this->user->setFirstName('Clara');
+        $this->user->setLastName('Ciso');
+        $this->user->setRoles(['ROLE_USER', 'ROLE_CISO']);
+        $this->user->setPassword('x');
+        $this->user->setTenant($this->tenant);
+        $this->user->setIsActive(true);
+        $this->em->persist($this->user);
+        $this->em->flush();
+    }
+
+    protected function tearDown(): void
+    {
+        if (isset($this->em) && $this->em->isOpen()) {
+            try {
+                foreach ([Suggestion::class, Document::class, WizardRun::class, RecurringDuty::class] as $class) {
+                    foreach ($this->em->getRepository($class)->findBy(['tenant' => $this->tenant]) as $row) {
+                        $this->em->remove($row);
+                    }
+                }
+                $this->em->remove($this->user);
+                $this->em->remove($this->tenant);
+                $this->em->flush();
+            } catch (\Throwable) {
+                // tolerated like the other database tests
+            }
+        }
+        parent::tearDown();
+    }
+
+    #[Test]
+    public function aChangedIntervalYieldsARevisionWithTheDifference(): void
+    {
+        $container = self::getContainer();
+        $kind = $container->get(PolicyRevisionKind::class);
+        $ids = $container->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'access_control');
+        self::assertCount(1, $ids);
+
+        self::assertSame([], iterator_to_array($kind->generate($this->tenant), false), 'unchanged values, no suggestion');
+
+        $duty = new RecurringDuty($this->tenant, 'privileged_access_review', 6, new \DateTimeImmutable('+6 months'));
+        $this->em->persist($duty);
+        $this->em->flush();
+
+        $drafts = iterator_to_array($kind->generate($this->tenant), false);
+        self::assertCount(1, $drafts);
+        self::assertSame($ids[0], $drafts[0]->subjectId());
+        self::assertStringContainsString('3 → 6', $drafts[0]->rationale);
+
+        $suggestion = $container->get(SuggestionQueue::class)->offer($this->tenant, $kind, $drafts[0]);
+        self::assertInstanceOf(Suggestion::class, $suggestion);
+        $draft = $kind->apply($suggestion, $this->user, null);
+
+        self::assertInstanceOf(Document::class, $draft);
+        self::assertSame($ids[0], $draft->getId(), 'a draft is updated in place; an approved policy gets a new draft');
+        self::assertStringContainsString('alle 6 Monate', (string) $draft->getPolicyBody());
+
+        $duty->setIntervalMonths(12);
+        $this->em->flush();
+        $this->expectException(StaleSuggestionException::class);
+        $kind->apply($suggestion, $this->user, null);
+    }
+}

@@ -1,4 +1,12 @@
 policy_wizard:
+    topic_generate:
+        title: 'Einzelne Richtlinie erzeugen'
+        intro: 'Erzeugt eine Richtlinie aus den Angaben Ihres letzten Laufs, dem Sicherheitsprofil und dem Pflichtenkalender, ohne die Schritte des Assistenten. Danach folgen auf der Dokumentseite „Zur Prüfung“ und „Freigeben“.'
+        topic_label: 'Richtlinie'
+        submit: 'Erzeugen'
+        done: 'Entwurf erzeugt.'
+        nothing: 'Für dieses Thema gibt es keine Vorlage.'
+        unknown: 'Unbekanntes Thema.'
     profile_flash:
         sector_applied: 'Branchen-Baseline angewendet.'
         sector_unknown: 'Unbekannte Branche.'
@@ -768,15 +776,10 @@ policy_wizard:
             preset_bundle_help: 'Ein-Klick-Vorbefüllung sektor-spezifischer Defaults. Bestehende Eingaben bleiben erhalten.'
             preset_bundle_help_multi: 'Mehrere Presets wählbar. Konflikte bei Skalar-Feldern: zuletzt gewähltes Preset gewinnt, manuell anpassbar.'
             access_identity_section_title: 'Zugang, Identität & Protokollierung'
-            access_identity_section_subtitle: 'Basiswerte für Zugangsprüfung, MFA-Umfang, Protokollaufbewahrung, Schwachstellen-Scans und Betriebsstruktur.'
-            access_review_cadence_label: 'Zugangsprüfungs-Intervall (Monate)'
-            access_review_cadence_help: 'ISO 27001 A.8.2 — wie häufig Benutzerrechte überprüft werden. Empfehlung: 6 Monate.'
-            mfa_scope_label: 'MFA-Geltungsbereich'
-            mfa_scope_help: 'Welche Benutzergruppen unterliegen der Mehrfaktor-Authentifizierung (MFA).'
-            mfa_scope:
-                all_users: 'Alle Benutzer'
-                privileged_only: 'Nur privilegierte Konten'
-                external_facing_only: 'Nur extern exponierte Dienste'
+            access_identity_section_subtitle: 'Basiswerte für Protokollaufbewahrung, Schwachstellen-Scans und Betriebsstruktur.'
+            access_values_elsewhere: 'Rezertifizierung der Zugriffsrechte und zweiter Faktor werden je einmal festgelegt: die Intervalle im Pflichtenkalender, der MFA-Umfang im Sicherheitsprofil. Die Zugriffsrichtlinie übernimmt beide.'
+            open_duty_calendar: 'Pflichtenkalender'
+            open_security_profile: 'Sicherheitsprofil'
             logging_retention_security_label: 'Log-Aufbewahrung Sicherheit (Monate)'
             logging_retention_security_help: 'Sicherheits-Logs (SIEM, Auth, IDS) — empfohlen: 12 Monate (ISO 27001 A.8.15).'
             logging_retention_app_label: 'Log-Aufbewahrung Anwendung (Monate)'
@@ -1265,7 +1268,6 @@ policy_wizard:
             alva_hint_on_review: 'Alva-Erinnerung 30 Tage vor Review'
 
     error:
-        access_review_cadence_invalid: 'Prüfintervall für Zugriffsrechte ist ungültig.'
         cloud_onprem_mix_pct_invalid: 'Cloud-Anteil muss zwischen 0 und 100 Prozent liegen.'
         confirmation_required: 'Bitte die Generierung bestätigen.'
         data_classification_invalid: 'Anzahl der Klassifizierungsstufen ist ungültig (3 oder 4).'
@@ -1273,7 +1275,6 @@ policy_wizard:
         legal_name_required: 'Rechtlicher Name der Organisation fehlt.'
         legal_name_too_long: 'Rechtlicher Name ist zu lang (höchstens 191 Zeichen).'
         logging_retention_invalid: 'Aufbewahrung der Protokolle muss zwischen 1 und 120 Monaten liegen.'
-        mfa_scope_invalid: 'MFA-Geltungsbereich ist ungültig.'
         mode_invalid: 'Wizard-Modus ist ungültig.'
         risk_appetite_invalid: 'Risikoappetit ist ungültig.'
         risk_appetite_out_of_range: 'Risikoappetit muss zwischen 1 und 5 liegen.'
@@ -2014,14 +2015,14 @@ compliance_check:
 
 
 annex:
-    heading: 'Verbindliche Sicherheitsparameter'
-    intro: 'Die folgenden Sicherheitsparameter wurden organisationsweit im Sicherheitsprofil festgelegt und sind für diese Richtlinie verbindlich. Maßgeblich ist der jeweils angegebene Nachweis bzw. die regulatorische Quelle.'
+    heading: 'Festgelegte Werte'
+    intro: 'Die Zahlen und Festlegungen dieser Richtlinie stammen aus den folgenden Einstellungen. Geändert werden sie dort, nicht im Text.'
     col:
         parameter: 'Parameter'
         value: 'Festlegung'
-        authority: 'Verbindlichkeit'
-        source: 'Nachweis / Quelle'
-        frameworks: 'Rahmenwerke'
+        origin: 'Festgelegt in'
+        requirement: 'Vorgabe'
+    not_met: 'Nicht erfüllt: %source% verlangt mindestens „%required%“'
     authority:
         regulatory: 'Pflicht'
         benchmark: 'Marktpraxis'
@@ -2029,11 +2030,21 @@ annex:
     value:
         bool_true: 'ja'
         bool_false: 'nein'
+        months: '{1} 1 Monat|]1,Inf[ %count% Monate'
+    origin:
+        profile: 'Sicherheitsprofil'
+        profile_default: 'Standardwert, änderbar im Sicherheitsprofil'
+        duty: 'Pflichtenkalender'
+        duty_default: 'Standardwert, änderbar im Pflichtenkalender'
+        review: 'Richtlinien-Assistent, Schritt Lebenszyklus'
+        review_default: 'Standardwert, änderbar im Richtlinien-Assistenten'
+    row:
+        review_interval: 'Prüfintervall dieser Richtlinie'
     value_label:
         mfa_scope:
-            none: 'keine MFA-Pflicht'
+            none: 'nicht vorgeschrieben'
             privileged_only: 'nur privilegierte Konten'
-            privileged_external: 'privilegierte Konten + alle externen Zugänge'
+            privileged_external: 'privilegierte Konten und alle Zugänge von außerhalb des Firmennetzes'
             all: 'alle Benutzerkonten'
         classification_scheme:
             3tier: '3-stufig (öffentlich / intern / vertraulich)'

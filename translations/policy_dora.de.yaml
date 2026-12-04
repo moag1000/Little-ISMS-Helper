@@ -796,21 +796,15 @@ policy:
         access_control:
             v1:
                 dora_extension:
-                    title: 'DORA-Erweiterung: Least-Privilege für IKT (Art. 9.4.c DORA)'
+                    title: 'DORA: Zugriff auf IKT-Systeme (Art. 9 Abs. 4 lit. c und d DORA)'
                     body: |-
-                        Diese Erweiterung ergaenzt die Zugriffskontroll-Richtlinie nach A.5.15 ISO/IEC 27002:2022 um die Anforderungen aus Art. 9.4 lit. c Verordnung (EU) 2022/2554 (DORA).
+                        Für die {{ tenant.legal_name }} als Finanzunternehmen nach Verordnung (EU) 2022/2554 (DORA) gilt zusätzlich für Systeme, die kritische oder wichtige Funktionen unterstützen:
 
-                        **Least Privilege für CIF.** Saemtliche IKT-Berechtigungen werden nach dem Prinzip "geringste Rechte" vergeben. Privilegierte Berechtigungen für CIF-Systeme werden ausschliesslich just-in-time und mit Vier-Augen-Prinzip vergeben; standardmaessige Dauerberechtigungen sind untersagt.
-
-                        **Privileged Access Workstations.** Administrative Zugriffe auf CIF-Systeme erfolgen ausschliesslich von gehaerteten PAWs mit MFA, Session-Recording und Netzwerkisolation.
-
-                        **Multi-Faktor-Authentisierung.** MFA verbindlich für alle Zugriffe auf CIF-Systeme, alle Fernzugriffe und alle privilegierten Aktionen. Phishing-resistente Verfahren bevorzugt (FIDO2, WebAuthn, Smartcard).
-
-                        **Reviews.** Periodische Berechtigungs-Reviews mindestens halbjaehrlich für CIF, jaehrlich für Standard-Systeme. Anlassbezogene Reviews bei Rollenwechsel.
-
-                        **Drittparteien-Zugriff.** Externe Zugriffe auf CIF-Systeme erfolgen ausschliesslich ueber Privileged-Access-Management mit Vorlaufgenehmigung und Session-Recording. Kein Dauerzugriff für externe Personen.
-
-                        **Pruefintervall.** Jaehrlich sowie nach jedem Zugriffs-Inzident. Geltungsbeginn: {{ dora.validity_from }}.
+                        - **Privilegierte Rechte** werden dort nur befristet und im Vier-Augen-Prinzip vergeben; dauerhafte privilegierte Rechte sind nicht zulässig.
+                        - **Starke Authentisierung:** Für diese Systeme, für Fernzugriffe und für privilegierte Aktionen ist ein zweiter Faktor Pflicht. Phishingresistente Verfahren wie FIDO2 werden bevorzugt.
+                        - **Administration** soll von besonders gehärteten Arbeitsplätzen aus erfolgen und wird aufgezeichnet.
+                        - **Dritte** erhalten auf diese Systeme keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.
+                        - **Überprüfung:** Die Rechte auf diesen Systemen werden in den Abständen nach Abschnitt 7 geprüft, zusätzlich nach jedem Sicherheitsvorfall, der Zugriffsrechte betrifft.
         acceptable_use:
             v1:
                 dora_extension:

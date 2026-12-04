@@ -1,0 +1,28 @@
+{% import '_components/_fa_section.html.twig' as _fa_section %}
+{% import '_components/_fa_cyber_field.html.twig' as _fa_cyber %}
+{# One policy from the organisation's records, without the wizard steps (PolicyTopicController). #}
+{% set topic_body %}
+    <p class="text-muted mb-3">{{ 'policy_wizard.topic_generate.intro'|trans({}, 'policy_wizard') }}</p>
+    <form method="post" action="{{ path('app_policy_wizard_topic_generate') }}" class="d-flex flex-wrap align-items-end gap-3">
+        <input type="hidden" name="_token" value="{{ csrf_token('policy_wizard_topic') }}">
+        {% set options = [] %}
+        {% for topic, label in topics %}
+            {% set options = options|merge([{ value: topic, label: label }]) %}
+        {% endfor %}
+        <div class="flex-grow-1">
+            {{ _fa_cyber.select('topic', options, {
+                id: 'policy-topic',
+                label: 'policy_wizard.topic_generate.topic_label'|trans({}, 'policy_wizard'),
+                value: 'access_control',
+                required: true
+            }) }}
+        </div>
+        <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
+            <span class="fa-cyber-btn__label">{{ 'policy_wizard.topic_generate.submit'|trans({}, 'policy_wizard') }}</span>
+        </button>
+    </form>
+{% endset %}
+{{ _fa_section.render({
+    title: 'policy_wizard.topic_generate.title'|trans({}, 'policy_wizard'),
+    body: topic_body
+}) }}

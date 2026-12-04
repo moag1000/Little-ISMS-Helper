@@ -69,7 +69,9 @@ Zustimmung; ein neues Passwort oder ein geänderter zweiter Faktor beendet sie s
 **Neu seit #1205/#1207:** Geschäftsprozesse (mit BIA: RTO/RPO/MTPD, unterstützende Assets, Abhängigkeiten) und
 Verarbeitungstätigkeiten (VVT, Art. 30 DSGVO) sind Ressourcen, schreibbar ab Manager wie im Formular
 (Status nur lesend; Art.-9-/Art.-10-Angaben der VVT bekommt nur die DSB-Rolle). Dokumente und Richtlinien gibt es
-als Metadaten lesend (Kategorie, Status, Version, Verantwortliche, Prüfdatum; nie Datei, Pfad oder Richtlinientext).
+als Metadaten lesend (Kategorie, Status, Version, Verantwortliche, Prüfdatum; nie Datei oder Pfad). Den Text einer
+erzeugten Richtlinie (`policyBody`, Markdown) liefert der Einzelabruf eines Dokuments, nicht die Liste; wer das Dokument
+in der App sehen darf, darf ihn lesen. Geschrieben wird er nur in der App.
 
 **Was bewusst nicht per Assistent geht:** *Löschen* (Datensätze in einem Endzustand werden archiviert; ein
 Statuswechsel zu „archiviert“/„ausgemustert“ ist der Vorschlag `record.transition`, das endgültige Löschen eines

@@ -51,8 +51,6 @@
 {% set gdpr_in_scope = 'gdpr' in standards %}
 {% set bsi_in_scope = 'bsi' in standards %}
 {% set dora_not_applicable_hint = defaults._dora_not_applicable_hint|default(false) %}
-{% set access_review_default = defaults.access_review_cadence_months|default(6) %}
-{% set mfa_scope_default = defaults.mfa_scope|default('all_users') %}
 {% set logging_default = defaults.logging_retention_months|default({'security': 12, 'app': 3, 'system': 3}) %}
 {% set vuln_default = defaults.vuln_scan_cadence|default({'external_cadence': 'monthly', 'internal_cadence': 'weekly'}) %}
 {% set working_modes_default = defaults.working_modes|default(['office', 'hybrid']) %}
@@ -195,36 +193,14 @@
 {# ── Access, Identity & Logging baselines ───────────────────────── #}
 {% set access_identity_body %}
     <div class="row g-3">
-        {# ── Access review cadence ──────────────────────────────── #}
-        <div class="col-md-4">
-            {{ _fa_cyber.text('access_review_cadence_months', {
-                id: 'op-access-review',
-                type: 'number',
-                label: 'policy_wizard.step.operational_baselines.access_review_cadence_label'|trans,
-                help: 'policy_wizard.step.operational_baselines.access_review_cadence_help'|trans,
-                value: access_review_default,
-                extra_attrs: {
-                    'min': '1',
-                    'max': '24'
-                }
-            }) }}
-        </div>
-
-        {# ── MFA scope ─────────────────────────────────────────── #}
-        <div class="col-md-4">
-            {% set mfa_options = [] %}
-            {% for opt in ['all_users', 'privileged_only', 'external_facing_only'] %}
-                {% set mfa_options = mfa_options|merge([{
-                    value: opt,
-                    label: ('policy_wizard.step.operational_baselines.mfa_scope.' ~ opt)|trans
-                }]) %}
-            {% endfor %}
-            {{ _fa_cyber.select('mfa_scope', mfa_options, {
-                id: 'op-mfa-scope',
-                label: 'policy_wizard.step.operational_baselines.mfa_scope_label'|trans,
-                help: 'policy_wizard.step.operational_baselines.mfa_scope_help'|trans,
-                value: mfa_scope_default
-            }) }}
+        {# Review intervals and the second factor are set once, where they act: the duty
+           calendar reminds on the intervals, the security profile holds the MFA scope.
+           The access policy states both and names where they are set. #}
+        <div class="col-md-8">
+            <p class="small text-muted mb-1">{{ 'policy_wizard.step.operational_baselines.access_values_elsewhere'|trans({}, 'policy_wizard') }}</p>
+            <a href="{{ path('app_recurring_duty_index') }}">{{ 'policy_wizard.step.operational_baselines.open_duty_calendar'|trans({}, 'policy_wizard') }}</a>
+            <span class="text-muted" aria-hidden="true">·</span>
+            <a href="{{ path('app_policy_profile_index') }}">{{ 'policy_wizard.step.operational_baselines.open_security_profile'|trans({}, 'policy_wizard') }}</a>
         </div>
 
         {# ── Cloud/on-prem mix ─────────────────────────────────── #}

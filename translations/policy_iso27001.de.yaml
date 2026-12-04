@@ -237,84 +237,65 @@ policy:
                         placeholder: 'Beispiel: "Protokollierung gemaess Betriebsvereinbarung Nr. 2024-03 vom 15.04.2024. Inhaltliche Ueberwachung nur anlassbezogen mit Vier-Augen-Prinzip CISO + Betriebsratsvorsitz + DSB. Aufbewahrung: Sicherheitslogs 12 Monate, Anwendungslogs 90 Tage."'
         access_control:
             v1:
-                title: 'Zugriffskontroll-Richtlinie'
+                title: 'Zugriffsrichtlinie'
                 body: |-
-                    # Zugriffskontroll-Richtlinie der {{ tenant.legal_name }}
-
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.15, ISO/IEC 27002:2022 § 5.15 | Pruefintervall: {{ review.interval_months }} Monate*
+                    # Zugriffsrichtlinie der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie etabliert Regeln zur Steuerung des physischen und logischen Zugriffs auf Informationen und andere zugehoerige Assets gemaess ISO/IEC 27002:2022 § 5.15: *"Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements."* Sie konkretisiert die Anforderungen aus A.5.16 (Identitaetsmanagement), A.5.17 (Authentisierungsinformationen), A.5.18 (Zugriffsrechte), A.8.2 (Privilegierte Zugriffsrechte), A.8.3 (Einschraenkung des Informationszugangs), A.8.4 (Zugang zum Quellcode) und A.8.5 (Sichere Authentisierung).
+                    Diese Richtlinie legt fest, wer unter welchen Bedingungen auf Informationen, Systeme und Räume der {{ tenant.legal_name }} zugreifen darf. Sie setzt ISO/IEC 27001:2022 Anhang A 5.15 bis 5.18 und 8.2 bis 8.5 um.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für saemtliche Informationssysteme, Anwendungen, Datenbanken, Netzwerkressourcen, Cloud-Dienste und physischen Bereiche der {{ tenant.legal_name }}, einschliesslich Drittpartei-Zugriffe auf diese Ressourcen.
+                    Die Richtlinie gilt für alle Informationssysteme, Anwendungen, Datenbanken, Netzwerke, Cloud-Dienste und Räume der {{ tenant.legal_name }} und für alle Beschäftigten und Dritten, die darauf zugreifen.
 
-                    ## 3. Grundprinzipien
-                    Die Zugriffskontrolle der {{ tenant.legal_name }} basiert auf folgenden Prinzipien:
+                    ## 3. Grundsätze
+                    - **Geringste Rechte:** Jede Person erhält nur die Rechte, die ihre Aufgabe erfordert.
+                    - **Kenntnis nur bei Bedarf (A.8.3):** Zugriff auf Informationen besteht nur, wenn die Aufgabe ihn verlangt.
+                    - **Funktionstrennung (A.5.3):** Unvereinbare Aufgaben, etwa Beantragen und Genehmigen, liegen bei verschiedenen Personen.
+                    - **Standardmäßig gesperrt:** Zugriff besteht nur, wenn er ausdrücklich gewährt wurde.
 
-                    - **Geringste Rechte (Least Privilege)** – Berechtigungen werden auf das für die Aufgabenerfuellung minimal Notwendige beschraenkt.
-                    - **Need-to-know** – Zugriff auf Informationen wird nur gewaehrt, wenn dies für die Aufgabenerfuellung erforderlich ist.
-                    - **Funktionstrennung (Segregation of Duties, A.5.3)** – Konfliktbehaftete Aufgaben (z. B. Genehmigung und Ausfuehrung, Buchhaltung und Zahlungsfreigabe) werden auf verschiedene Personen verteilt.
-                    - **Default-Deny** – Zugriff wird grundsaetzlich verweigert, sofern nicht explizit gewaehrt.
-                    - **Vier-Augen-Prinzip** für privilegierte Aktionen (z. B. Vergabe von Administrator-Rechten).
+                    ## 4. Vergabe von Berechtigungen (A.5.18)
+                    Berechtigungen werden über Rollen vergeben, die die Fachbereiche festlegen. Einzelrechte ohne Rolle sind die begründete Ausnahme.
 
-                    ## 4. Berechtigungsmodell
-                    Die {{ tenant.legal_name }} setzt ein rollenbasiertes Berechtigungsmodell (RBAC) ein. Fachbereiche definieren Rollen mit den jeweils erforderlichen Berechtigungen. Die Vergabe von Rollen erfolgt ausschliesslich ueber den dokumentierten Antrags- und Genehmigungsprozess (siehe Abschnitt 5). Direktvergaben von Einzelberechtigungen ohne Rollenbezug sind unzulaessig.
+                    1. Die zuständige Führungskraft beantragt die Berechtigung.
+                    2. Privilegierte Berechtigungen, etwa zur Administration von Systemen, Datenbanken oder Cloud-Diensten, genehmigt zusätzlich der CISO.
+                    3. Betrifft der Zugriff personenbezogene Daten, wird die oder der Datenschutzbeauftragte beteiligt.
+                    4. Vergeben wird erst nach der Genehmigung. Jede Vergabe und jeder Entzug wird protokolliert.
 
-                    ## 5. Antrags- und Genehmigungsprozess
-                    1. Der Antrag erfolgt ueber das ITSM-System durch den Fachvorgesetzten der antragstellenden Person.
-                    2. Bei privilegierten Berechtigungen (Administrator, Datenbank-Admin, Cloud-Admin) ist zusätzlich die Genehmigung des CISO {{ roles.ciso.fullName }} erforderlich.
-                    3. Bei Zugriff auf personenbezogene Daten ist der DSB {{ roles.dpo.fullName }} einzubeziehen.
-                    4. Die Vergabe erfolgt erst nach abgeschlossener Genehmigung; jede Vergabe wird protokolliert (A.5.18).
+                    ## 5. Eintritt, Wechsel, Austritt (A.5.16)
+                    Personalabteilung und IT verantworten den Ablauf gemeinsam.
 
-                    ## 6. Joiner-Mover-Leaver-Prozess (JML)
-                    Der JML-Prozess wird gemeinsam durch HR und IT verantwortet:
+                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie zu Authentisierungsinformationen eingerichtet.
+                    - **Wechsel:** Die Rechte der bisherigen Rolle werden entzogen, die der neuen vergeben. Rechte sammeln sich nicht an.
+                    - **Austritt:** Alle Zugänge werden spätestens am letzten Arbeitstag gesperrt, bei einer Trennung durch den Arbeitgeber sofort. Gesperrte Konten werden gelöscht, sobald keine Aufbewahrungspflicht mehr entgegensteht.
 
-                    - **Joiner** – Vor dem ersten Arbeitstag werden Standardberechtigungen für die Rolle bereitgestellt; die persoenliche Authentisierung wird gemaess Authentisierungsinformations-Richtlinie eingerichtet (Initialpasswort + erzwungener Wechsel + MFA).
-                    - **Mover** – Bei Rollenwechsel werden saemtliche bisherigen Rollen entzogen und neue Rollen vergeben; eine Rollenakkumulation ist unzulaessig.
-                    - **Leaver** – Bei Beendigung des Beschaeftigungsverhaeltnisses werden alle Berechtigungen unmittelbar (am letzten Arbeitstag, bei unfreiwilliger Beendigung sofort) deaktiviert. Konten werden 30 Tage in deaktiviertem Zustand vorgehalten und anschliessend geloescht.
+                    ## 6. Privilegierte Zugänge (A.8.2)
+                    - Für die Administration gibt es eigene Konten, getrennt vom Alltagskonto.
+                    - Privilegierte Rechte sollen nur für die Dauer der Aufgabe gelten und zentral vergeben und protokolliert werden.
+                    - Kritische Änderungen, etwa die Vergabe von Administratorrechten, erfolgen im Vier-Augen-Prinzip.
 
-                    ## 7. Privilegierte Zugriffsrechte (A.8.2)
-                    Privilegierte Konten unterliegen verschaerften Anforderungen:
+                    ## 7. Überprüfung der Berechtigungen (A.5.18)
+                    Die Führungskräfte prüfen alle {{ access.review_months }} Monate, ob die Berechtigungen ihrer Beschäftigten noch erforderlich sind. Privilegierte Berechtigungen werden alle {{ access.privileged_review_months }} Monate geprüft. Nicht mehr benötigte Rechte werden umgehend entzogen, die Ergebnisse gehen an den CISO. Beide Prüfungen stehen mit Termin und Verantwortlichen im Pflichtenkalender.
 
-                    - Trennung von normalem Konto und Admin-Konto;
-                    - Mehr-Faktor-Authentisierung verpflichtend;
-                    - Nutzung ueber Privileged-Access-Management-Loesung (PAM) mit Session-Recording;
-                    - Just-in-Time-Berechtigungen mit zeitlicher Befristung (max. 8 Stunden);
-                    - Vier-Augen-Genehmigung für kritische Aktionen.
+                    ## 8. Anmeldung (A.5.17, A.8.5)
+                    Die Anmeldung folgt der Richtlinie zu Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.
 
-                    ## 8. Zugriffsueberpruefung (A.5.18)
-                    Berechtigungen werden gemaess der jaehrlichen Zugriffs-Rezertifizierung mindestens halbjaehrlich durch die Fachvorgesetzten ueberprueft. Privilegierte Berechtigungen werden vierteljaehrlich ueberprueft. Nicht mehr benoetigte Berechtigungen sind unverzueglich zu entziehen. Die Rezertifizierungsergebnisse werden dem CISO berichtet.
+                    ## 9. Fernzugriff und Dritte
+                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie zu mobilen Geräten und Telearbeit. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit Vertrag nach A.5.20, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.
 
-                    ## 9. Authentisierung
-                    Die Authentisierung erfolgt gemaess Authentisierungsinformations-Richtlinie. Mehr-Faktor-Authentisierung ist verpflichtend für alle Beschaeftigten und Drittparteien beim Zugriff von extern, für alle privilegierten Konten und für alle Anwendungen mit Zugriff auf personenbezogene oder vertrauliche Daten.
+                    ## 10. Quellcode (A.8.4)
+                    Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
 
-                    ## 10. Fernzugriff
-                    Der Fernzugriff auf interne Ressourcen ist nur ueber zugelassene VPN- oder ZTNA-Loesungen zulaessig. Der Fernzugriff ist gemaess Richtlinie für mobile Geraete und Telearbeit geregelt. Drittpartei-Fernzugriffe erfolgen ausschliesslich ueber dedizierte Drittpartei-Zugangsknoten mit Session-Recording.
+                    ## 11. Protokollierung
+                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zu Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
 
-                    ## 11. Drittpartei-Zugriff
-                    Zugriffe Dritter (Lieferanten, Auditorinnen und Auditoren, externe Beraterinnen und Berater) erfolgen unter folgenden Bedingungen: schriftlicher Vertrag mit Sicherheitsklauseln gemaess A.5.20, individuelle benannte Konten (keine Sammelkonten), MFA, zeitlich befristete Vergabe, Begleitung durch interne Verantwortliche bei sensiblen Taetigkeiten.
+                    ## 12. Notfallzugänge
+                    Notfallkonten werden nach der Richtlinie zu Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
 
-                    ## 12. Zugang zum Quellcode (A.8.4)
-                    Der Zugang zum Quellcode der {{ tenant.legal_name }} ist auf das Entwicklungsteam und legitimierte Pruefungsfunktionen beschraenkt. Code-Repositories werden mit Vier-Augen-Pull-Request-Reviews geschuetzt. Schreibender Zugang zu Produktiv-Branches setzt erfolgreichen Code-Review und bestandene automatisierte Sicherheitspruefungen voraus (siehe Richtlinie für sichere Entwicklung).
+                    ## 13. Verstöße
+                    Verstöße werden nach der Richtlinie zur Personalsicherheit behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
 
-                    ## 13. Logging und Monitoring
-                    Saemtliche Zugriffsereignisse werden gemaess Protokollierungs- und Monitoring-Richtlinie protokolliert: Anmeldungen (erfolgreich und fehlgeschlagen), Berechtigungsaenderungen, privilegierte Aktionen, Zugriffe auf vertrauliche Daten. Auffaellige Muster (z. B. mehrfache Fehlanmeldungen, ungewoehnliche Anmeldezeiten) loesen Alarme im SIEM aus.
-
-                    ## 14. Verstoesse
-                    Verstoesse gegen diese Richtlinie werden gemaess Personalsicherheits-Richtlinie sanktioniert. Vorsaetzliche Umgehung der Zugriffskontrollen, Weitergabe von Berechtigungen oder Nutzung fremder Konten koennen zur sofortigen Sperrung saemtlicher Berechtigungen, zu arbeitsrechtlichen Konsequenzen sowie zu zivil- und strafrechtlicher Verfolgung fuehren. Die Bewertung erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }}.
-
-                    ## 15. Schulung und Awareness
-                    Beschaeftigte mit privilegierten Berechtigungen werden zusätzlich zur jaehrlichen Awareness-Schulung in einer rollenspezifischen Schulung zu Privileged-Access-Risiken geschult (Phishing, Social-Engineering, Side-Channel-Risiken, Operational-Security-Hygiene). Schulungserfolge werden im Trainingsmodul dokumentiert.
-
-                    ## 16. Notfallzugaenge
-                    Fuer den Notfall werden ausschliesslich gemaess Abschnitt 12 der Authentisierungsinformations-Richtlinie verwaltete Break-Glass-Konten genutzt. Der Einsatz dieser Konten erfolgt nur durch ein vom CISO benanntes Notfall-Team und wird vollstaendig protokolliert.
-
-                    ## 17. Pruefintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Aenderungen der RBAC-Architektur, der Einfuehrung neuer kritischer Anwendungen oder Aenderung der Provisioning-Werkzeuge ueberprueft.
-
-                    ## 18. Verbundene Annex-A-Massnahmen
-                    A.5.15, A.5.16, A.5.17, A.5.18, A.8.2, A.8.3, A.8.4, A.8.5.
+                    ## 14. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei grundlegenden Änderungen am Berechtigungskonzept oder an den Werkzeugen der Rechtevergabe.
                 tailoring_field:
                     access_review_cadence:
                         label: 'Rezertifizierungs-Turnus'

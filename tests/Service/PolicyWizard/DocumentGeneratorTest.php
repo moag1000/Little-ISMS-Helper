@@ -232,7 +232,7 @@ final class DocumentGeneratorTest extends TestCase
         $translator->method('trans')->willReturnCallback(
             static fn (string $key): string => match (true) {
                 str_ends_with($key, '.title') => 'Title for ' . $key,
-                str_ends_with($key, '.body') => "Body for {$key}\n\nMore content. Tenant: {{ tenant.legal_name }} / Scope: {{ tenant.scope_statement }}",
+                str_ends_with($key, '.body') => "Body for {$key}\n\nMore content. Tenant: {{ tenant.legal_name }} / Scope: {{ tenant.scope_statement }} / Review: {{ review.interval_months }}",
                 default => $key,
             },
         );
@@ -321,6 +321,8 @@ final class DocumentGeneratorTest extends TestCase
         foreach ($this->persistedOfType(Document::class) as $document) {
             self::assertInstanceOf(Document::class, $document);
             $months[$document->getGeneratedFromTemplate()?->getTopic()] = $document->getReviewIntervalMonths();
+            // The text states the interval "Mein Tag" reminds on, the policy's own override included.
+            self::assertStringContainsString('Review: ' . $document->getReviewIntervalMonths(), (string) $document->getPolicyBody());
         }
         self::assertSame(['access_control' => 24, 'cryptography' => 6], $months);
     }

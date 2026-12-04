@@ -29,13 +29,13 @@ final readonly class PolicyProfileManager
     }
 
     /**
-     * Effective value of every catalog parameter for this profile.
+     * Effective value of every catalog parameter for this profile (none yet = catalogue defaults).
      *
      * @param array<string, mixed> $overrides per-run override values
      *
      * @return array<string, mixed> param-key => effective value
      */
-    public function resolveAll(OrganizationSecurityProfile $profile, array $overrides = []): array
+    public function resolveAll(?OrganizationSecurityProfile $profile, array $overrides = []): array
     {
         $baseline = $this->baselinePresets($profile);
 
@@ -61,9 +61,9 @@ final readonly class PolicyProfileManager
     }
 
     /** @return array<string, mixed> */
-    private function baselinePresets(OrganizationSecurityProfile $profile): array
+    private function baselinePresets(?OrganizationSecurityProfile $profile): array
     {
-        $sector = $profile->getSectorKey();
+        $sector = $profile?->getSectorKey();
 
         return $sector !== null ? $this->baselines->get($sector)->presetValues() : [];
     }

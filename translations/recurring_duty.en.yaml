@@ -63,6 +63,9 @@ recurring_duty:
         access_review_campaign:
             title: 'Recertify access rights'
             body: 'Start an access review campaign covering all critical systems.'
+        privileged_access_review:
+            title: 'Review privileged access rights'
+            body: 'Review administrator and service accounts with elevated rights and revoke rights no longer needed.'
         bia_review:
             title: 'Update the business impact analysis'
             body: 'Check criticality, RTO and RPO of the business processes.'

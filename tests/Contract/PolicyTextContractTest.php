@@ -21,7 +21,10 @@ use Symfony\Component\Yaml\Yaml;
  * - fixed_period: an ISO base text states a period (24 Stunden, 12 Monate) as text
  *   instead of a `{{ variable }}`, so what the organisation set never reaches it.
  * - transliteration: a German policy text spells a word without its umlaut or ß
- *   ("gemaess", "fuer") although the corrected spelling occurs in the policy texts too.
+ *   ("gemaess", "fuer"). Counted against a fixed word list (Fixtures/policy_transliterations.txt,
+ *   also the list the mechanical clean-up N3 works from), so correcting one text does not raise
+ *   the count of another; the list is found by comparing with the corrected spellings in the
+ *   policy texts and grows with the update run below.
  * - generator_meta: a line about how the text was made ("Sprache: Deutsch (Sie-Form)")
  *   instead of policy content.
  *
@@ -29,12 +32,13 @@ use Symfony\Component\Yaml\Yaml;
  * domains, so a new template is covered without touching this test. A finding below its
  * baseline fails as well: lower the count in the fixture in the same change
  * (`UPDATE_POLICY_TEXT_BASELINE=1 bin/phpunit tests/Contract/PolicyTextContractTest.php`
- * rewrites it; the diff must only shrink).
+ * rewrites it and adds newly found transliterations to the word list; the counts must only shrink).
  */
 final class PolicyTextContractTest extends TestCase
 {
     private const string ROOT = __DIR__ . '/../..';
     private const string BASELINE = __DIR__ . '/Fixtures/policy_text_findings.json';
+    private const string WORD_LIST = __DIR__ . '/Fixtures/policy_transliterations.txt';
 
     private const string FOREIGN_NORM = '/\b(DORA|NIS-?2|NIS2UmsuCG|BSIG|BSI|IT-Grundschutz|Grundschutz|DSGVO|GDPR|BDSG|KRITIS|TISAX|C5)\b/u';
     private const string FIXED_PERIOD = '/\b\d+\s*(Stunden|Tagen|Tage|Werktagen|Wochen|Monaten|Monate|Jahren|Jahre|hours|days|business days|weeks|months|years)\b/u';
@@ -43,13 +47,17 @@ final class PolicyTextContractTest extends TestCase
     #[Test]
     public function policy_texts_do_not_grow_back_what_the_clean_up_removes(): void
     {
-        $actual = $this->findings();
         if (getenv('UPDATE_POLICY_TEXT_BASELINE') === '1') {
+            $words = array_unique(array_merge(self::wordList(), $this->detectedTransliterations()));
+            sort($words);
+            file_put_contents(self::WORD_LIST, implode("\n", $words) . "\n");
+            $actual = $this->findings();
             ksort($actual);
             file_put_contents(self::BASELINE, json_encode($actual, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n");
             self::markTestSkipped('baseline rewritten');
         }
 
+        $actual = $this->findings();
         /** @var array<string, int> $baseline */
         $baseline = json_decode((string) file_get_contents(self::BASELINE), true, flags: JSON_THROW_ON_ERROR);
 
@@ -111,23 +119,12 @@ final class PolicyTextContractTest extends TestCase
         }
 
         // Every policy text of every standard: language and generator meta.
-        $deFiles = glob(self::ROOT . '/translations/policy_*.de.yaml') ?: [];
-        $corpus = [];
-        $texts = [];
-        foreach ($deFiles as $file) {
-            $domain = basename($file, '.de.yaml');
-            if ($domain === 'policy_wizard') {
-                continue; // the wizard's own UI, not policy text
-            }
-            $texts[$domain] = implode("\n", self::flatten(Yaml::parseFile($file)));
-            foreach (preg_split('/[^\p{L}]+/u', $texts[$domain]) ?: [] as $word) {
-                if (preg_match('/[äöüÄÖÜß]/u', $word)) {
-                    $corpus[$word] = true;
-                }
-            }
-        }
-        foreach ($texts as $domain => $text) {
-            $add("transliteration|de|{$domain}", count(self::transliterations($text, $corpus)));
+        $list = array_fill_keys(self::wordList(), true);
+        foreach (self::policyTexts() as $domain => $text) {
+            $add("transliteration|de|{$domain}", \count(array_filter(
+                preg_split('/[^\p{L}]+/u', $text) ?: [],
+                static fn (string $w): bool => isset($list[$w]),
+            )));
             $add("generator_meta|de|{$domain}", preg_match_all(self::GENERATOR_META, $text));
             $enFile = self::ROOT . '/translations/' . $domain . '.en.yaml';
             if (is_file($enFile)) {
@@ -136,6 +133,48 @@ final class PolicyTextContractTest extends TestCase
         }
 
         return $found;
+    }
+
+    /** @return array<string, string> domain => German policy text */
+    private static function policyTexts(): array
+    {
+        $texts = [];
+        foreach (glob(self::ROOT . '/translations/policy_*.de.yaml') ?: [] as $file) {
+            $domain = basename($file, '.de.yaml');
+            if ($domain !== 'policy_wizard') { // the wizard's own UI, not policy text
+                $texts[$domain] = implode("\n", self::flatten(Yaml::parseFile($file)));
+            }
+        }
+
+        return $texts;
+    }
+
+    /** @return list<string> */
+    private static function wordList(): array
+    {
+        return array_values(array_filter(array_map('trim', file(self::WORD_LIST) ?: [])));
+    }
+
+    /** @return list<string> transliterated words in the policy texts, found against their corrected spellings */
+    private function detectedTransliterations(): array
+    {
+        $texts = self::policyTexts();
+        $corpus = [];
+        foreach ($texts as $text) {
+            foreach (preg_split('/[^\p{L}]+/u', $text) ?: [] as $word) {
+                if (preg_match('/[äöüÄÖÜß]/u', $word)) {
+                    $corpus[$word] = true;
+                }
+            }
+        }
+        $found = [];
+        foreach ($texts as $text) {
+            foreach (self::transliterations($text, $corpus) as $word) {
+                $found[$word] = true;
+            }
+        }
+
+        return array_keys($found);
     }
 
     /**
