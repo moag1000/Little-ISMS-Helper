@@ -9,7 +9,7 @@ import { faT } from '../js/fa-i18n.js';
  *
  * Features:
  * - 4-step wizard with progress tracking
- * - Form state persistence via localStorage
+ * - Form state persistence via sessionStorage (gone with the tab, never shared between users of one browser)
  * - Automatic risk calculation
  * - Pre-fills incident form with results
  * - WCAG 2.1 AA keyboard navigation
@@ -496,7 +496,7 @@ export default class extends Controller {
                 _timestamp: Date.now(),
                 _ttl: 30 * 60 * 1000 // 30 minutes TTL
             };
-            localStorage.setItem('gdpr_wizard_data', JSON.stringify(data));
+            sessionStorage.setItem('gdpr_wizard_data', JSON.stringify(data));
         } catch (error) {
         }
     }
@@ -506,7 +506,7 @@ export default class extends Controller {
      */
     loadFromLocalStorage() {
         try {
-            const stored = localStorage.getItem('gdpr_wizard_data');
+            const stored = sessionStorage.getItem('gdpr_wizard_data');
             if (!stored) return null;
 
             const data = JSON.parse(stored);
@@ -535,6 +535,8 @@ export default class extends Controller {
      */
     clearLocalStorage() {
         try {
+            sessionStorage.removeItem('gdpr_wizard_data');
+            // Drafts of earlier versions lived in localStorage and survived the tab.
             localStorage.removeItem('gdpr_wizard_data');
         } catch (error) {
         }
