@@ -10,6 +10,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Audit Freeze Entity
@@ -79,6 +80,7 @@ class AuditFreeze
     private array $frameworkCodes = [];
 
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(choices: ['certification', 'surveillance', 'internal_audit', 'management_review', 'other'])]
     private string $purpose = self::PURPOSE_SURVEILLANCE;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

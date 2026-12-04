@@ -8,6 +8,7 @@ use App\Repository\RiskIncidentLinkRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * RiskIncidentLink
@@ -57,6 +58,7 @@ class RiskIncidentLink
      *   materialized | suspected | related | mitigation_failed
      */
     #[ORM\Column(name: 'link_type', length: 32)]
+    #[Assert\Choice(choices: ['materialized', 'suspected', 'related', 'mitigation_failed'])]
     private string $linkType = 'related';
 
     #[ORM\Column(name: 'linked_at', type: Types::DATETIME_IMMUTABLE)]

@@ -8,13 +8,13 @@ use App\Enum\IncidentSeverity;
 use App\Enum\IncidentStatus;
 use App\Enum\RiskStatus;
 use App\Enum\RiskTreatmentPlanStatus;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use App\Service\Tisax\TisaxReportSectionBuilder;
 use App\Service\Kpi\KpiCatalog;
 use DateTime;
 use DateTimeImmutable;
-use App\Entity\Risk;
-use App\Entity\Control;
-use App\Entity\Incident;
 use App\Entity\Tenant;
 use App\Repository\AssetRepository;
 use App\Repository\RiskRepository;
@@ -46,6 +46,13 @@ use App\Risk\RiskMatrixThresholds;
  */
 final class ManagementReportService
 {
+    /**
+     * Rows a report lists in detail (risk register, plans, exercises, processes, assets, breaches).
+     * The figures of a report are SQL aggregates over every row; only the listing is capped, and
+     * `truncated` says so (Gate 101).
+     */
+    public const int DETAIL_LIMIT = 2000;
+
     public function __construct(
         private readonly AssetRepository $assetRepository,
         private readonly RiskRepository $riskRepository,
@@ -76,38 +83,21 @@ final class ManagementReportService
      */
     public function getExecutiveSummary(?\DateTime $from = null, ?\DateTime $to = null): array
     {
-        $risks = $this->riskRepository->findAll();
-        $controls = $this->controlRepository->findAll();
-
-        // Apply date range filter if provided
-        if ($from !== null || $to !== null) {
-            $risks = $this->filterByDateRange($risks, $from, $to);
-        }
-
-        // Risk analysis
-        // Each risk in its own organisation's scale (ISO 27001 6.1.2 b).
-        $band = static fn(Risk $r): string => RiskMatrixThresholds::classify($r->getRiskScore(), $r->getTenant());
-        $criticalRisks = array_filter($risks, fn(Risk $r): bool => $band($r) === 'critical');
-        $highRisks = array_filter($risks, fn(Risk $r): bool => $band($r) === 'high');
-        $mediumRisks = array_filter($risks, fn(Risk $r): bool => $band($r) === 'medium');
-        $lowRisks = array_filter($risks, fn(Risk $r): bool => $band($r) === 'low');
-
-        // Control analysis
-        $implementedControls = array_filter($controls, fn(Control $c): bool => $c->getImplementationStatus() === 'implemented');
-        $inProgressControls = array_filter($controls, fn(Control $c): bool => $c->getImplementationStatus() === 'in_progress');
+        // Risk analysis: each risk in its own organisation's scale (ISO 27001 6.1.2 b), counted in SQL.
+        $riskFigures = $this->riskFigures($this->riskQuery([], $from, $to));
+        $controls = $this->controlCounts();
 
         // Incident analysis (last 12 months)
         $yearAgo = new DateTimeImmutable('-12 months');
-        $recentIncidents = array_filter(
-            $this->incidentRepository->findAll(),
-            fn(Incident $i): bool => $i->getDetectedAt() >= $yearAgo
-        );
-        $openIncidents = array_filter($recentIncidents, fn(Incident $i): bool => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true));
+        $recentIncidents = $this->countOf($this->incidentRepository, 'e.detectedAt >= :yearAgo', ['yearAgo' => $yearAgo]);
+        $openIncidents = $this->countOf($this->incidentRepository, 'e.detectedAt >= :yearAgo AND e.status IN (:open)', [
+            'yearAgo' => $yearAgo,
+            'open' => [IncidentStatus::Reported->value, IncidentStatus::InInvestigation->value, IncidentStatus::InResolution->value],
+        ]);
 
         // Compliance calculation (implemented / applicable to match getComplianceStatusReport)
-        $applicableControls = array_filter($controls, fn(Control $c): bool => $c->isApplicable());
-        $compliancePercentage = count($applicableControls) > 0
-            ? round((count($implementedControls) / count($applicableControls)) * 100, 1)
+        $compliancePercentage = $controls['applicable'] > 0
+            ? round(($controls['implemented'] / $controls['applicable']) * 100, 1)
             : 0;
 
         // Same tenant-scoped source and calendar-year definition as the audit KPI.
@@ -117,25 +107,20 @@ final class ManagementReportService
             'generated_at' => new DateTime(),
             'summary' => [
                 'total_assets' => $this->assetRepository->count([]),
-                'total_risks' => count($risks),
-                'total_controls' => count($controls),
+                'total_risks' => $riskFigures['total'],
+                'total_controls' => $controls['total'],
                 'compliance_percentage' => $compliancePercentage,
             ],
-            'risk_distribution' => [
-                'critical' => count($criticalRisks),
-                'high' => count($highRisks),
-                'medium' => count($mediumRisks),
-                'low' => count($lowRisks),
-            ],
+            'risk_distribution' => $riskFigures['levels'],
             'control_status' => [
-                'implemented' => count($implementedControls),
-                'in_progress' => count($inProgressControls),
-                'not_started' => count($controls) - count($implementedControls) - count($inProgressControls),
+                'implemented' => $controls['implemented'],
+                'in_progress' => $controls['in_progress'],
+                'not_started' => $controls['total'] - $controls['implemented'] - $controls['in_progress'],
             ],
             'incident_summary' => [
-                'total_12_months' => count($recentIncidents),
-                'open' => count($openIncidents),
-                'resolved' => count($recentIncidents) - count($openIncidents),
+                'total_12_months' => $recentIncidents,
+                'open' => $openIncidents,
+                'resolved' => $recentIncidents - $openIncidents,
             ],
             'audit_summary' => [
                 'total_audits' => count($audits),
@@ -159,33 +144,23 @@ final class ManagementReportService
      */
     public function getRiskManagementReport(array $filters = [], ?\DateTime $from = null, ?\DateTime $to = null): array
     {
-        $risks = $this->riskRepository->findAll();
+        $query = $this->riskQuery($filters, $from, $to);
 
-        // Apply date range filter if provided
-        if ($from !== null || $to !== null) {
-            $risks = $this->filterByDateRange($risks, $from, $to);
-        }
+        // Figures: SQL aggregates over every matching risk.
+        $figures = $this->riskFigures($query);
 
-        // Apply filters
-        if (!empty($filters['status'])) {
-            // Accept the enum or its backing value (e.g. a query parameter);
-            // comparing the RiskStatus enum to a string never matched.
-            $statusFilter = $filters['status'] instanceof RiskStatus
-                ? $filters['status']
-                : RiskStatus::tryFrom((string) $filters['status']);
-            $risks = array_filter($risks, fn(Risk $r): bool => $statusFilter !== null && $r->getStatus() === $statusFilter);
-        }
-        if (!empty($filters['category'])) {
-            $risks = array_filter($risks, fn(Risk $r): bool => $r->getCategory() === $filters['category']);
-        }
+        // Listing: the highest-rated risks first, capped.
+        $risks = (clone $query)
+            ->addSelect('(COALESCE(r.probability, 0) * COALESCE(r.impact, 0)) AS HIDDEN score')
+            ->orderBy('score', \SortDirection::Descending)
+            ->addOrderBy('r.id', \SortDirection::Ascending)
+            ->setMaxResults(self::DETAIL_LIMIT)
+            ->getQuery()->getResult();
 
         // Group by category
         $byCategory = [];
         foreach ($risks as $risk) {
             $category = $risk->getCategory() ?? 'Uncategorized';
-            if (!isset($byCategory[$category])) {
-                $byCategory[$category] = [];
-            }
             $byCategory[$category][] = $risk;
         }
 
@@ -200,30 +175,17 @@ final class ManagementReportService
             $byLevel[RiskMatrixThresholds::classify($risk->getRiskScore(), $risk->getTenant())][] = $risk;
         }
 
-        // Treatment plan summary
-        $treatmentPlans = $this->riskTreatmentPlanRepository->findAll();
-        $activePlans = array_filter($treatmentPlans, fn($p): bool => $p->getStatus() === RiskTreatmentPlanStatus::InProgress->value);
-        $overduePlans = array_filter($treatmentPlans, fn($p): bool => $p->getTargetCompletionDate() !== null && $p->getTargetCompletionDate() < new DateTime() && $p->getStatus() !== RiskTreatmentPlanStatus::Completed->value);
-
         return [
             'generated_at' => new DateTime(),
-            'total_risks' => count($risks),
+            'total_risks' => $figures['total'],
+            'truncated' => $figures['total'] > count($risks),
             'risks' => $risks,
             'by_category' => $byCategory,
             'by_level' => $byLevel,
-            'level_counts' => [
-                'critical' => count($byLevel['critical']),
-                'high' => count($byLevel['high']),
-                'medium' => count($byLevel['medium']),
-                'low' => count($byLevel['low']),
-            ],
-            'treatment_plans' => [
-                'total' => count($treatmentPlans),
-                'active' => count($activePlans),
-                'overdue' => count($overduePlans),
-            ],
-            'average_risk_score' => count($risks) > 0
-                ? round(array_sum(array_map(fn(Risk $r): int => $r->getRiskScore(), $risks)) / count($risks), 2)
+            'level_counts' => $figures['levels'],
+            'treatment_plans' => $this->treatmentPlanCounts(),
+            'average_risk_score' => $figures['total'] > 0
+                ? round($figures['score_sum'] / $figures['total'], 2)
                 : 0,
         ];
     }
@@ -242,39 +204,33 @@ final class ManagementReportService
     {
         $trends = [];
         $now = new DateTime();
-        $allRisks = $this->riskRepository->findAll();
 
         for ($i = $months - 1; $i >= 0; $i--) {
             $monthStart = (clone $now)->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
             $monthEnd = (clone $monthStart)->modify('last day of this month')->setTime(23, 59, 59);
 
-            // Cumulative: count risks that EXISTED at month-end
-            // (created before month-end, excluding closed risks for accuracy)
+            // Cumulative: risks that EXISTED at month-end (created before it); closed risks no
+            // longer represent active exposure.
+            $existing = $this->riskRepository->createQueryBuilder('r')
+                ->where('r.createdAt <= :monthEnd')
+                ->andWhere('(r.status IS NULL OR r.status != :closed)')
+                ->setParameter('monthEnd', $monthEnd, Types::DATETIME_MUTABLE)
+                ->setParameter('closed', RiskStatus::Closed);
             $existingAtMonthEnd = 0;
             $highCriticalAtMonthEnd = 0;
-            $newInMonth = 0;
-
-            foreach ($allRisks as $risk) {
-                $created = $risk->getCreatedAt();
-                if ($created === null || $created > $monthEnd) {
-                    continue; // Not yet created at this month-end
-                }
-
-                // Count as new if created within this specific month
-                if ($created >= $monthStart && $created <= $monthEnd) {
-                    $newInMonth++;
-                }
-
-                // Skip closed risks (they no longer represent active exposure)
-                if ($risk->getStatus() === RiskStatus::Closed) {
-                    continue;
-                }
-
-                $existingAtMonthEnd++;
-                if ($risk->getInherentRiskLevel() >= RiskMatrixThresholds::highMin($risk->getTenant())) {
-                    $highCriticalAtMonthEnd++;
+            foreach ($this->riskGroups($existing) as $group) {
+                $existingAtMonthEnd += $group['n'];
+                if ($group['score'] >= RiskMatrixThresholds::highMin($group['tenant'])) {
+                    $highCriticalAtMonthEnd += $group['n'];
                 }
             }
+
+            // New: created within this specific month (any status)
+            $newInMonth = $this->countOf(
+                $this->riskRepository,
+                'e.createdAt >= :monthStart AND e.createdAt <= :monthEnd',
+                ['monthStart' => $monthStart, 'monthEnd' => $monthEnd],
+            );
 
             $trends[] = [
                 'month' => $monthStart->format('Y-m'),
@@ -297,44 +253,42 @@ final class ManagementReportService
      */
     public function getBCMReport(): array
     {
-        $bcPlans = $this->bcPlanRepository->findAll();
-        $exercises = $this->bcExerciseRepository->findAll();
-        $processes = $this->businessProcessRepository->findAll();
-
-        // Classify plans by status
-        $activePlans = array_filter($bcPlans, fn($p): bool => $p->getStatus() === 'active' || $p->getStatus() === 'approved');
-        $draftPlans = array_filter($bcPlans, fn($p): bool => $p->getStatus() === 'draft');
-        $reviewPlans = array_filter($bcPlans, fn($p): bool => $p->getStatus() === 'review');
+        $planStatus = $this->countsBy($this->bcPlanRepository, 'status');
+        $bcPlans = $this->bcPlanRepository->findBy([], ['id' => 'ASC'], self::DETAIL_LIMIT);
+        $exercises = $this->bcExerciseRepository->findBy([], ['id' => 'ASC'], self::DETAIL_LIMIT);
+        $processes = $this->businessProcessRepository->findBy([], ['id' => 'ASC'], self::DETAIL_LIMIT);
 
         // Exercise analysis (last 12 months)
         $yearAgo = new DateTimeImmutable('-12 months');
-        $recentExercises = array_filter($exercises, function ($e) use ($yearAgo): bool {
-            $date = $e->getExerciseDate();
-            return $date !== null && $date >= $yearAgo;
-        });
+        $totalExercises = $this->countOf($this->bcExerciseRepository);
+        $recentExercises = $this->countOf($this->bcExerciseRepository, 'e.exerciseDate >= :yearAgo', ['yearAgo' => $yearAgo]);
 
         // Process criticality analysis
-        $criticalProcesses = array_filter($processes, fn($p): bool => $p->getCriticality() === 'critical' || $p->getCriticality() === 'high');
+        $totalProcesses = $this->countOf($this->businessProcessRepository);
+        $criticalProcesses = $this->countOf($this->businessProcessRepository, 'e.criticality IN (:levels)', ['levels' => ['critical', 'high']]);
 
         return [
             'generated_at' => new DateTime(),
             'bc_plans' => [
-                'total' => count($bcPlans),
-                'active' => count($activePlans),
-                'draft' => count($draftPlans),
-                'review' => count($reviewPlans),
+                'total' => array_sum($planStatus),
+                'active' => ($planStatus['active'] ?? 0) + ($planStatus['approved'] ?? 0),
+                'draft' => $planStatus['draft'] ?? 0,
+                'review' => $planStatus['review'] ?? 0,
                 'plans' => $bcPlans,
             ],
             'exercises' => [
-                'total' => count($exercises),
-                'last_12_months' => count($recentExercises),
+                'total' => $totalExercises,
+                'last_12_months' => $recentExercises,
                 'exercises' => $exercises,
             ],
             'business_processes' => [
-                'total' => count($processes),
-                'critical' => count($criticalProcesses),
+                'total' => $totalProcesses,
+                'critical' => $criticalProcesses,
                 'processes' => $processes,
             ],
+            'truncated' => count($bcPlans) < array_sum($planStatus)
+                || count($exercises) < $totalExercises
+                || count($processes) < $totalProcesses,
         ];
     }
 
@@ -345,41 +299,30 @@ final class ManagementReportService
      */
     public function getBIASummary(): array
     {
-        $processes = $this->businessProcessRepository->findAll();
+        $total = $this->countOf($this->businessProcessRepository);
+        $byLevel = $this->countsBy($this->businessProcessRepository, 'criticality');
 
-        // Group by criticality
-        $byCriticality = [
-            'critical' => [],
-            'high' => [],
-            'medium' => [],
-            'low' => [],
-        ];
-
-        foreach ($processes as $process) {
-            $criticality = $process->getCriticality() ?? 'medium';
-            if (isset($byCriticality[$criticality])) {
-                $byCriticality[$criticality][] = $process;
+        // Group by criticality (no level = medium; unknown levels are not listed)
+        $byCriticality = ['critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0];
+        foreach ($byLevel as $level => $n) {
+            $level = $level === '' ? 'medium' : $level;
+            if (isset($byCriticality[$level])) {
+                $byCriticality[$level] += $n;
             }
         }
 
         // RTO/RPO analysis
-        $processesWithRTO = array_filter($processes, fn($p): bool => $p->getRto() !== null);
-        $processesWithRPO = array_filter($processes, fn($p): bool => $p->getRpo() !== null);
+        $withRto = $this->countOf($this->businessProcessRepository, 'e.rto IS NOT NULL');
+        $withRpo = $this->countOf($this->businessProcessRepository, 'e.rpo IS NOT NULL');
 
         return [
             'generated_at' => new DateTime(),
-            'total_processes' => count($processes),
-            'by_criticality' => [
-                'critical' => count($byCriticality['critical']),
-                'high' => count($byCriticality['high']),
-                'medium' => count($byCriticality['medium']),
-                'low' => count($byCriticality['low']),
-            ],
-            'processes' => $byCriticality,
-            'rto_defined' => count($processesWithRTO),
-            'rpo_defined' => count($processesWithRPO),
-            'coverage' => count($processes) > 0
-                ? round((count($processesWithRTO) / count($processes)) * 100, 1)
+            'total_processes' => $total,
+            'by_criticality' => $byCriticality,
+            'rto_defined' => $withRto,
+            'rpo_defined' => $withRpo,
+            'coverage' => $total > 0
+                ? round(($withRto / $total) * 100, 1)
                 : 0,
         ];
     }
@@ -395,11 +338,9 @@ final class ManagementReportService
      */
     public function getComplianceStatusReport(?\DateTime $from = null, ?\DateTime $to = null): array
     {
+        // @bounded-load: global catalogue of compliance frameworks (a few dozen rows)
         $frameworks = $this->complianceFrameworkRepository->findAll();
-        $controls = $this->controlRepository->findAll();
-
-        $implementedControls = array_filter($controls, fn(Control $c): bool => $c->getImplementationStatus() === 'implemented');
-        $applicableControls = array_filter($controls, fn(Control $c): bool => $c->isApplicable());
+        $controls = $this->controlCounts();
 
         // Framework compliance summary
         $frameworkStatus = [];
@@ -413,14 +354,14 @@ final class ManagementReportService
 
         return [
             'generated_at' => new DateTime(),
-            'overall_compliance' => count($applicableControls) > 0
-                ? round((count($implementedControls) / count($applicableControls)) * 100, 1)
+            'overall_compliance' => $controls['applicable'] > 0
+                ? round(($controls['implemented'] / $controls['applicable']) * 100, 1)
                 : 0,
             'controls' => [
-                'total' => count($controls),
-                'applicable' => count($applicableControls),
-                'implemented' => count($implementedControls),
-                'not_applicable' => count($controls) - count($applicableControls),
+                'total' => $controls['total'],
+                'applicable' => $controls['applicable'],
+                'implemented' => $controls['implemented'],
+                'not_applicable' => $controls['total'] - $controls['applicable'],
             ],
             'frameworks' => $frameworkStatus,
             'active_frameworks' => count(array_filter($frameworks, fn($f): bool => $f->isActive())),
@@ -489,33 +430,27 @@ final class ManagementReportService
      */
     public function getAssetManagementReport(): array
     {
-        $assets = $this->assetRepository->findAll();
+        $assets = $this->assetRepository->findBy([], ['id' => 'ASC'], self::DETAIL_LIMIT);
 
-        // Group by type
+        // Group by type / classification (SQL counts over every asset)
         $byType = [];
-        foreach ($assets as $asset) {
-            $type = $asset->getAssetType() ?? 'Other';
-            if (!isset($byType[$type])) {
-                $byType[$type] = [];
-            }
-            $byType[$type][] = $asset;
+        foreach ($this->countsBy($this->assetRepository, 'assetType') as $type => $n) {
+            $key = $type === '' ? 'Other' : $type;
+            $byType[$key] = ($byType[$key] ?? 0) + $n;
         }
-
-        // Group by classification
         $byClassification = [];
-        foreach ($assets as $asset) {
-            $classification = $asset->getDataClassification() ?? 'Unclassified';
-            if (!isset($byClassification[$classification])) {
-                $byClassification[$classification] = [];
-            }
-            $byClassification[$classification][] = $asset;
+        foreach ($this->countsBy($this->assetRepository, 'dataClassification') as $classification => $n) {
+            $key = $classification === '' ? 'Unclassified' : $classification;
+            $byClassification[$key] = ($byClassification[$key] ?? 0) + $n;
         }
+        $total = array_sum($byType);
 
         return [
             'generated_at' => new DateTime(),
-            'total_assets' => count($assets),
-            'by_type' => array_map(fn($arr): int => count($arr), $byType),
-            'by_classification' => array_map(fn($arr): int => count($arr), $byClassification),
+            'total_assets' => $total,
+            'truncated' => count($assets) < $total,
+            'by_type' => $byType,
+            'by_classification' => $byClassification,
             'assets' => $assets,
         ];
     }
@@ -529,47 +464,38 @@ final class ManagementReportService
      */
     public function getDataBreachReport(): array
     {
-        $breaches = $this->dataBreachRepository->findAll();
+        $breaches = $this->dataBreachRepository->findBy([], ['id' => 'ASC'], self::DETAIL_LIMIT);
+        $total = $this->countOf($this->dataBreachRepository);
 
-        // Group by severity
-        $bySeverity = [
-            'critical' => [],
-            'high' => [],
-            'medium' => [],
-            'low' => [],
-        ];
-
-        foreach ($breaches as $breach) {
-            $severity = $breach->getSeverity() ?? 'medium';
+        // Group by severity (no severity = medium)
+        $bySeverity = ['critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0];
+        foreach ($this->countsBy($this->dataBreachRepository, 'severity') as $severity => $n) {
+            $severity = $severity === '' ? 'medium' : $severity;
             if (isset($bySeverity[$severity])) {
-                $bySeverity[$severity][] = $breach;
+                $bySeverity[$severity] += $n;
             }
         }
 
         // Notification status
-        $notified = array_filter($breaches, fn($b): bool => $b->isNotificationRequired() && $b->getNotificationDate() !== null);
-        $pendingNotification = array_filter($breaches, fn($b): bool => $b->isNotificationRequired() && $b->getNotificationDate() === null);
+        $notified = $this->countOf($this->dataBreachRepository, 'e.requiresAuthorityNotification = true AND e.supervisoryAuthorityNotifiedAt IS NOT NULL');
+        $pendingNotification = $this->countOf($this->dataBreachRepository, 'e.requiresAuthorityNotification = true AND e.supervisoryAuthorityNotifiedAt IS NULL');
 
         // This year's breaches
-        $thisYear = (new DateTime())->format('Y');
-        $breachesThisYear = array_filter($breaches, function ($b) use ($thisYear): bool {
-            $date = $b->getDetectedAt();
-            return $date !== null && $date->format('Y') === $thisYear;
-        });
+        $yearStart = new DateTimeImmutable('first day of January this year 00:00:00');
+        $breachesThisYear = $this->countOf($this->dataBreachRepository, 'e.detectedAt >= :from AND e.detectedAt < :to', [
+            'from' => $yearStart,
+            'to' => $yearStart->modify('+1 year'),
+        ]);
 
         return [
             'generated_at' => new DateTime(),
-            'total_breaches' => count($breaches),
-            'this_year' => count($breachesThisYear),
-            'by_severity' => [
-                'critical' => count($bySeverity['critical']),
-                'high' => count($bySeverity['high']),
-                'medium' => count($bySeverity['medium']),
-                'low' => count($bySeverity['low']),
-            ],
+            'total_breaches' => $total,
+            'truncated' => count($breaches) < $total,
+            'this_year' => $breachesThisYear,
+            'by_severity' => $bySeverity,
             'notification_status' => [
-                'notified' => count($notified),
-                'pending' => count($pendingNotification),
+                'notified' => $notified,
+                'pending' => $pendingNotification,
             ],
             'breaches' => $breaches,
         ];
@@ -587,24 +513,19 @@ final class ManagementReportService
     {
         $trends = [];
         $now = new DateTime();
-        $incidents = $this->incidentRepository->findAll();
+        $highSeverity = [IncidentSeverity::High->value, IncidentSeverity::Critical->value];
 
         for ($i = $months - 1; $i >= 0; $i--) {
             $monthStart = (clone $now)->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
             $monthEnd = (clone $monthStart)->modify('last day of this month')->setTime(23, 59, 59);
-
-            $incidentsInMonth = array_filter($incidents, function (Incident $inc) use ($monthStart, $monthEnd): bool {
-                $detected = $inc->getDetectedAt();
-                return $detected !== null && $detected >= $monthStart && $detected <= $monthEnd;
-            });
-
-            $highSeverity = array_filter($incidentsInMonth, fn(Incident $inc): bool => in_array($inc->getSeverity(), [IncidentSeverity::High, IncidentSeverity::Critical]));
+            $inMonth = 'e.detectedAt >= :monthStart AND e.detectedAt <= :monthEnd';
+            $params = ['monthStart' => $monthStart, 'monthEnd' => $monthEnd];
 
             $trends[] = [
                 'month' => $monthStart->format('Y-m'),
                 'month_name' => $monthStart->format('M Y'),
-                'total' => count($incidentsInMonth),
-                'high_critical' => count($highSeverity),
+                'total' => $this->countOf($this->incidentRepository, $inMonth, $params),
+                'high_critical' => $this->countOf($this->incidentRepository, $inMonth . ' AND e.severity IN (:severities)', $params + ['severities' => $highSeverity]),
             ];
         }
 
@@ -811,9 +732,7 @@ final class ManagementReportService
         $kpiSummary = $this->getKPISummaryForReport($locale);
 
         // Treatment plan data
-        $treatmentPlans = $this->riskTreatmentPlanRepository->findAll();
-        $activePlans = array_filter($treatmentPlans, fn($p): bool => $p->getStatus() === RiskTreatmentPlanStatus::InProgress->value);
-        $overduePlans = array_filter($treatmentPlans, fn($p): bool => $p->getTargetCompletionDate() !== null && $p->getTargetCompletionDate() < new DateTime() && $p->getStatus() !== RiskTreatmentPlanStatus::Completed->value);
+        $treatmentPlans = $this->treatmentPlanCounts();
 
         // TISAX per-tier breakdown for PDF report (null when module/framework/data missing)
         $tisaxSection = $this->tisaxReportSection?->build();
@@ -825,47 +744,161 @@ final class ManagementReportService
             'audit_data' => $auditReport,
             'compliance_data' => $complianceReport,
             'kpi_summary' => $kpiSummary['summary_kpis'] ?? [],
-            'treatment_data' => [
-                'total' => count($treatmentPlans),
-                'active' => count($activePlans),
-                'overdue' => count($overduePlans),
-            ],
+            'treatment_data' => $treatmentPlans,
             'tisax_section' => $tisaxSection,
         ];
     }
 
     // ===================== DATE RANGE FILTERING =====================
 
-    /**
-     * Filter entities by creation date range
-     *
-     * @param array $entities Entities with getCreatedAt() method
-     * @param ?\DateTime $from Start date (inclusive)
-     * @param ?\DateTime $to End date (inclusive, set to end of day)
-     * @return array Filtered entities
-     */
-    private function filterByDateRange(array $entities, ?\DateTime $from = null, ?\DateTime $to = null): array
+    // ===================== SQL AGGREGATES =====================
+
+    /** @param array<string, mixed> $params */
+    private function countOf(EntityRepository $repository, string $where = '', array $params = []): int
     {
-        if ($to !== null) {
-            $to = (clone $to)->setTime(23, 59, 59);
+        $qb = $repository->createQueryBuilder('e')->select('COUNT(e.id)');
+        if ($where !== '') {
+            $qb->where($where);
+            foreach ($params as $name => $value) {
+                $qb->setParameter($name, $value, match (true) {
+                    $value instanceof DateTimeImmutable => Types::DATETIME_IMMUTABLE,
+                    $value instanceof \DateTimeInterface => Types::DATETIME_MUTABLE,
+                    default => null,
+                });
+            }
         }
 
-        return array_filter($entities, function ($entity) use ($from, $to): bool {
-            if (!method_exists($entity, 'getCreatedAt')) {
-                return true;
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Row counts per value of a string column; no value is the key ''.
+     *
+     * @return array<string, int>
+     */
+    private function countsBy(EntityRepository $repository, string $field): array
+    {
+        $rows = $repository->createQueryBuilder('e')
+            ->select("e.$field AS v", 'COUNT(e.id) AS n')
+            ->groupBy("e.$field")
+            ->getQuery()->getArrayResult();
+        $counts = [];
+        foreach ($rows as $row) {
+            $key = (string) ($row['v'] ?? '');
+            $counts[$key] = ($counts[$key] ?? 0) + (int) $row['n'];
+        }
+
+        return $counts;
+    }
+
+    /** @return array{total: int, implemented: int, in_progress: int, applicable: int} */
+    private function controlCounts(): array
+    {
+        $row = $this->controlRepository->createQueryBuilder('c')
+            ->select(
+                'COUNT(c.id) AS total',
+                "SUM(CASE WHEN c.implementationStatus = 'implemented' THEN 1 ELSE 0 END) AS implemented",
+                "SUM(CASE WHEN c.implementationStatus = 'in_progress' THEN 1 ELSE 0 END) AS in_progress",
+                'SUM(CASE WHEN c.applicable = true THEN 1 ELSE 0 END) AS applicable',
+            )
+            ->getQuery()->getSingleResult();
+
+        return [
+            'total' => (int) $row['total'],
+            'implemented' => (int) $row['implemented'],
+            'in_progress' => (int) $row['in_progress'],
+            'applicable' => (int) $row['applicable'],
+        ];
+    }
+
+    /** @return array{total: int, active: int, overdue: int} */
+    private function treatmentPlanCounts(): array
+    {
+        $repository = $this->riskTreatmentPlanRepository;
+
+        return [
+            'total' => $this->countOf($repository),
+            'active' => $this->countOf($repository, 'e.status = :s', ['s' => RiskTreatmentPlanStatus::InProgress->value]),
+            'overdue' => $this->countOf(
+                $repository,
+                'e.targetCompletionDate IS NOT NULL AND e.targetCompletionDate < :now AND e.status != :done',
+                ['now' => new DateTime(), 'done' => RiskTreatmentPlanStatus::Completed->value],
+            ),
+        ];
+    }
+
+    /**
+     * Risks matching the report filters (creation date range, status, category).
+     *
+     * @param array<string, mixed> $filters
+     */
+    private function riskQuery(array $filters, ?\DateTime $from, ?\DateTime $to): QueryBuilder
+    {
+        $qb = $this->riskRepository->createQueryBuilder('r');
+        // A risk without creation date passes the date range, as before.
+        if ($from !== null) {
+            $qb->andWhere('(r.createdAt IS NULL OR r.createdAt >= :from)')->setParameter('from', $from, Types::DATETIME_MUTABLE);
+        }
+        if ($to !== null) {
+            $qb->andWhere('(r.createdAt IS NULL OR r.createdAt <= :to)')
+                ->setParameter('to', (clone $to)->setTime(23, 59, 59), Types::DATETIME_MUTABLE);
+        }
+        if (!empty($filters['status'])) {
+            // Accept the enum or its backing value (e.g. a query parameter).
+            $status = $filters['status'] instanceof RiskStatus
+                ? $filters['status']
+                : RiskStatus::tryFrom((string) $filters['status']);
+            if ($status === null) {
+                $qb->andWhere('1 = 0');
+            } else {
+                $qb->andWhere('r.status = :status')->setParameter('status', $status);
             }
-            $date = $entity->getCreatedAt();
-            if ($date === null) {
-                return true;
-            }
-            if ($from !== null && $date < $from) {
-                return false;
-            }
-            if ($to !== null && $date > $to) {
-                return false;
-            }
-            return true;
-        });
+        }
+        if (!empty($filters['category'])) {
+            $qb->andWhere('r.category = :category')->setParameter('category', $filters['category']);
+        }
+
+        return $qb;
+    }
+
+    /**
+     * Risks of the query grouped by organisation and rating (the band edges are the organisation's,
+     * so the band is decided per group in PHP; the counting is SQL).
+     *
+     * @return list<array{tenant: ?Tenant, score: int, n: int}>
+     */
+    private function riskGroups(QueryBuilder $query): array
+    {
+        $qb = (clone $query)
+            ->select('IDENTITY(r.tenant) AS tid', 'r.probability AS p', 'r.impact AS i', 'COUNT(r.id) AS n')
+            ->groupBy('r.tenant, r.probability, r.impact');
+        $em = $qb->getEntityManager();
+
+        $groups = [];
+        foreach ($qb->getQuery()->getArrayResult() as $row) {
+            $groups[] = [
+                'tenant' => $row['tid'] !== null ? $em->getReference(Tenant::class, $row['tid']) : null,
+                'score' => ((int) $row['p']) * ((int) $row['i']),
+                'n' => (int) $row['n'],
+            ];
+        }
+
+        return $groups;
+    }
+
+    /** @return array{total: int, score_sum: int, levels: array{critical: int, high: int, medium: int, low: int}} */
+    private function riskFigures(QueryBuilder $query): array
+    {
+        $levels = ['critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0];
+        $total = 0;
+        $scoreSum = 0;
+        foreach ($this->riskGroups($query) as $group) {
+            $levels[RiskMatrixThresholds::classify($group['score'], $group['tenant'])] += $group['n'];
+            $total += $group['n'];
+            $scoreSum += $group['score'] * $group['n'];
+        }
+
+        return ['total' => $total, 'score_sum' => $scoreSum, 'levels' => $levels];
     }
 
     /**

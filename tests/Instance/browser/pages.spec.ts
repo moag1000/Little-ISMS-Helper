@@ -25,7 +25,7 @@ const accounts: Array<{ tenant: string; slug: string; role: string; email: strin
  * The page list lives in pages.json (W14; W15 widens it). What the run must have visited is computed from it:
  * accounts × pages × roles, with {Class} resolved to the first record of that entity in the holding.
  */
-type PageSpec = { key: string; path: string; kind: string; roles: string[] | 'all'; axeAnyStatus?: boolean; anonymous?: boolean };
+type PageSpec = { key: string; path: string; kind: string; roles: string[] | 'all'; axeAnyStatus?: boolean; anonymous?: boolean; axeRoles?: 'all' };
 const PAGES: PageSpec[] = JSON.parse(readFileSync(resolve(__dirname, 'pages.json'), 'utf8')).pages;
 const records: { classes: Record<string, Record<string, { first: number | null }>> } = JSON.parse(
     readFileSync(resolve(OUT, 'records.json'), 'utf8'),
@@ -65,13 +65,16 @@ const REFLOW_KNOWN = new Set(budgets.reflowKnown ?? []);
 const REFLOW_WIDTH = 320;
 
 type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string };
-const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
+const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; axeSkipped: number; loadMs: number; axeMs: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
     findings: [],
     queries: {},
     problems: [],
     checked: 0,
     axeRuns: 0,
     reflowRuns: 0,
+    axeSkipped: 0,
+    loadMs: 0,
+    axeMs: 0,
     reflow: [],
 };
 
@@ -108,6 +111,7 @@ function save(): void {
                     pagesChecked: state.checked,
                     axeRuns: state.axeRuns,
                     reflowRuns: state.reflowRuns,
+                    axeSkippedRoles: state.axeSkipped, loadSeconds: Math.round(state.loadMs / 1000), axeSeconds: Math.round(state.axeMs / 1000),
                     reflowFindings: state.reflow.length,
                     pagesListed: PAGES.length,
                     pagesSkippedNoRecord: EXPECTED.skipped,
@@ -159,6 +163,8 @@ test.describe.configure({ mode: 'serial' });
 // One test per account visits every page of its roles in two themes: minutes, not the default two.
 test.setTimeout(900_000);
 test.afterAll(() => save());
+// Partial results survive a cut-off run: the file is rewritten after every account (the coverage check turns a short run red).
+test.afterEach(() => save());
 
 /**
  * Reflow (WCAG 1.4.10): at 320 px the page must not scroll sideways. Tables and code blocks may scroll inside their own
@@ -204,8 +210,19 @@ async function reflow(page: Page, target: PageSpec, slug: string): Promise<void>
     await page.waitForTimeout(100);
 }
 
+/**
+ * Every role loads every page (status, bounce to the login, statements per page: the rights and the load differ per role).
+ * Axe and reflow judge markup, colours and layout, which differ per role only where the page itself differs: the persona
+ * pages (`axeRoles: "all"` in pages.json) run for every role, all others for the roles below — one per rights level.
+ * Measured in the first run with all 16 roles: dedupe by markup hash saved 20 of 360 runs, so it is a fixed list now.
+ */
+const AXE_ROLES = ['user', 'auditor', 'manager', 'admin', 'super-admin'];
+const axeFor = (page: PageSpec, slug: string): boolean => (page.axeRoles === 'all' ? true : AXE_ROLES.includes(slug) || slug === 'anonymous');
+
 async function visit(page: Page, target: PageSpec, path: string, slug: string): Promise<void> {
+    const t0 = Date.now();
     const response = await page.goto(path, { waitUntil: 'networkidle' });
+    state.loadMs += Date.now() - t0;
     const status = response?.status() ?? 0;
     state.checked += 1;
     const count = Number(response?.headers()['x-query-count'] ?? NaN);
@@ -222,6 +239,11 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
     if (status >= 400 && !target.axeAnyStatus) {
         return;
     }
+    if (!axeFor(target, slug)) {
+        state.axeSkipped += 1;
+        return;
+    }
+    const t1 = Date.now();
     await reflow(page, target, slug);
     for (const theme of ['light', 'dark'] as const) {
         await setTheme(page, theme);
@@ -231,6 +253,7 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
             state.findings.push({ page: target.key, role: slug, theme, rule: v.id, impact: v.impact ?? '?', nodes: v.nodes.length, help: v.help });
         }
     }
+    state.axeMs += Date.now() - t1;
 }
 
 for (const account of holding) {

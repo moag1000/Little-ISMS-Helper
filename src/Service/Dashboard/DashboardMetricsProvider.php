@@ -107,7 +107,6 @@ class DashboardMetricsProvider
         }
 
         $overdue = $this->correctiveActionRepository->findOverdue($tenant);
-        $all = $this->correctiveActionRepository->findBy(['tenant' => $tenant]);
 
         // Post-completion (closed) set per CAPA lifecycle — mirrors
         // CorrectiveAction::isOverdue(); anything else is still open.
@@ -118,16 +117,16 @@ class DashboardMetricsProvider
             CorrectiveAction::STATUS_VERIFIED_INEFFECTIVE,
         ];
 
-        $open = 0;
-        foreach ($all as $action) {
-            if (!in_array($action->getStatus(), $closedStatuses, true)) {
-                $open++;
-            }
-        }
+        $counts = $this->correctiveActionRepository->createQueryBuilder('a')
+            ->select('COUNT(a.id) AS total, SUM(CASE WHEN a.status IN (:closed) THEN 0 ELSE 1 END) AS open')
+            ->where('a.tenant = :tenant')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('closed', $closedStatuses)
+            ->getQuery()->getSingleResult();
 
         return [
-            'total' => count($all),
-            'open' => $open,
+            'total' => (int) $counts['total'],
+            'open' => (int) $counts['open'],
             'overdue_count' => count($overdue),
             'items' => $overdue,
         ];

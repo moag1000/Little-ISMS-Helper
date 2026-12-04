@@ -127,6 +127,7 @@ class CorrectiveAction
      * Values: corrective | preventive | improvement (proactive variant)
      */
     #[ORM\Column(length: 50, nullable: true)]
+    #[Assert\Choice(choices: ['corrective', 'preventive', 'improvement'])]
     private ?string $actionType = null;
 
     /**

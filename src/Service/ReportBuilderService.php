@@ -6,7 +6,9 @@ namespace App\Service;
 
 use App\Entity\CustomReport;
 use App\Entity\User;
+use App\Entity\Tenant;
 use App\Enum\IncidentStatus;
+use App\Enum\RiskStatus;
 use App\Repository\CustomReportRepository;
 use App\Repository\RiskRepository;
 use App\Repository\ControlRepository;
@@ -22,6 +24,8 @@ use App\Risk\RiskMatrixThresholds;
 use App\Util\BoundedQuery;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -75,7 +79,7 @@ final class ReportBuilderService
     public const WIDGET_TEXT_HEADER = 'text_header';
     public const WIDGET_TEXT_CUSTOM = 'text_custom';
 
-    /** @var array<class-string, list<object>>|null repository rows while a report is generated */
+    /** @var array<string, mixed>|null SQL aggregates read while a report is generated (once per report) */
     private ?array $loaded = null;
 
     public function __construct(
@@ -503,18 +507,114 @@ final class ReportBuilderService
     }
 
     /**
-     * All rows of a repository (tenant filter applies). While a report is generated
-     * each repository is read once, not once per widget (S31).
+     * One SQL aggregate per report, not one per widget (S31): the value of $load is kept while a
+     * report is generated.
      *
-     * @return list<object>
+     * @template T
+     * @param \Closure(): T $load
+     * @return T
      */
-    private function all(ServiceEntityRepository $repository): array
+    private function once(string $key, \Closure $load): mixed
     {
         if ($this->loaded === null) {
-            return $repository->findAll();
+            return $load();
         }
 
-        return $this->loaded[$repository::class] ??= $repository->findAll();
+        return $this->loaded[$key] ??= $load();
+    }
+
+    /**
+     * Control counts by implementation status (tenant filter applies).
+     *
+     * @return array{total: int, implemented: int, by_status: array<string, int>}
+     */
+    private function controlCounts(): array
+    {
+        return $this->once('control_counts', function (): array {
+            $rows = $this->controlRepository->createQueryBuilder('c')
+                ->select('c.implementationStatus AS s', 'COUNT(c.id) AS n')
+                ->groupBy('c.implementationStatus')
+                ->getQuery()->getArrayResult();
+            $byStatus = [];
+            $total = 0;
+            foreach ($rows as $row) {
+                $byStatus[(string) $row['s']] = (int) $row['n'];
+                $total += (int) $row['n'];
+            }
+
+            return ['total' => $total, 'implemented' => $byStatus['implemented'] ?? 0, 'by_status' => $byStatus];
+        });
+    }
+
+    /**
+     * Risks grouped by organisation and rating: the band edges are the organisation's, so the
+     * band is decided per group in PHP, the counting in SQL.
+     *
+     * @return list<array{tenant: ?Tenant, probability: ?int, impact: ?int, n: int}>
+     */
+    private function riskGroups(): array
+    {
+        return $this->once('risk_groups', function (): array {
+            $qb = $this->riskRepository->createQueryBuilder('r')
+                ->select('IDENTITY(r.tenant) AS tid', 'r.probability AS p', 'r.impact AS i', 'COUNT(r.id) AS n')
+                ->groupBy('r.tenant, r.probability, r.impact');
+
+            return $this->riskGroupRows($qb);
+        });
+    }
+
+    /** @return list<array{tenant: ?Tenant, probability: ?int, impact: ?int, n: int}> */
+    private function riskGroupRows(QueryBuilder $qb): array
+    {
+        $em = $qb->getEntityManager();
+        $groups = [];
+        foreach ($qb->getQuery()->getArrayResult() as $row) {
+            $groups[] = [
+                'tenant' => $row['tid'] !== null ? $em->getReference(Tenant::class, $row['tid']) : null,
+                'probability' => $row['p'] !== null ? (int) $row['p'] : null,
+                'impact' => $row['i'] !== null ? (int) $row['i'] : null,
+                'n' => (int) $row['n'],
+            ];
+        }
+
+        return $groups;
+    }
+
+    /** Risks at or above their organisation's "high" edge. */
+    private function highRiskCount(): int
+    {
+        $count = 0;
+        foreach ($this->riskGroups() as $g) {
+            if (($g['probability'] ?? 0) * ($g['impact'] ?? 0) >= RiskMatrixThresholds::highMin($g['tenant'])) {
+                $count += $g['n'];
+            }
+        }
+
+        return $count;
+    }
+
+    private function countOf(ServiceEntityRepository $repository, string $where = '', array $params = []): int
+    {
+        $qb = $repository->createQueryBuilder('e')->select('COUNT(e.id)');
+        if ($where !== '') {
+            $qb->where($where);
+            foreach ($params as $name => $value) {
+                $qb->setParameter($name, $value, match (true) {
+                    $value instanceof DateTimeImmutable => Types::DATETIME_IMMUTABLE,
+                    $value instanceof \DateTimeInterface => Types::DATETIME_MUTABLE,
+                    default => null,
+                });
+            }
+        }
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /** @return list<\App\Entity\ComplianceFramework> */
+    private function frameworks(): array
+    {
+        // @bounded-load: global catalogue of compliance frameworks (a few dozen rows)
+        return $this->once('frameworks', fn(): array => $this->frameworkRepository->findAll());
     }
 
     /** Rows of a table widget: 1 to MAX_TABLE_ROWS, whatever the stored config says. */
@@ -658,9 +758,7 @@ final class ReportBuilderService
 
     private function getKpiHighRisks(): array
     {
-        $risks = $this->all($this->riskRepository);
-        $highRisks = array_filter($risks, fn($r) => $r->getRiskScore() >= RiskMatrixThresholds::highMin($r->getTenant()));
-        $count = count($highRisks);
+        $count = $this->highRiskCount();
         return [
             'value' => $count,
             'label' => $this->translator->trans('report_builder.widget.kpi_high_risks', [], 'report_builder'),
@@ -682,9 +780,7 @@ final class ReportBuilderService
 
     private function getKpiControlImplementation(): array
     {
-        $controls = $this->all($this->controlRepository);
-        $total = count($controls);
-        $implemented = count(array_filter($controls, fn($c) => $c->getImplementationStatus() === 'implemented'));
+        ['total' => $total, 'implemented' => $implemented] = $this->controlCounts();
         $percentage = $total > 0 ? round(($implemented / $total) * 100) : 0;
         return [
             'value' => $percentage . '%',
@@ -719,8 +815,9 @@ final class ReportBuilderService
 
     private function getKpiOpenIncidents(): array
     {
-        $incidents = $this->all($this->incidentRepository);
-        $open = count(array_filter($incidents, fn($i) => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true)));
+        $open = $this->countOf($this->incidentRepository, 'e.status IN (:open)', ['open' => [
+            IncidentStatus::Reported->value, IncidentStatus::InInvestigation->value, IncidentStatus::InResolution->value,
+        ]]);
         return [
             'value' => $open,
             'label' => $this->translator->trans('report_builder.widget.kpi_open_incidents', [], 'report_builder'),
@@ -731,9 +828,7 @@ final class ReportBuilderService
 
     private function getKpiComplianceScore(): array
     {
-        $controls = $this->all($this->controlRepository);
-        $total = count($controls);
-        $implemented = count(array_filter($controls, fn($c) => $c->getImplementationStatus() === 'implemented'));
+        ['total' => $total, 'implemented' => $implemented] = $this->controlCounts();
         $score = $total > 0 ? round(($implemented / $total) * 100) : 0;
         return [
             'value' => $score . '%',
@@ -745,15 +840,12 @@ final class ReportBuilderService
 
     private function getKpiOverdueTreatments(): array
     {
-        $risks = $this->all($this->riskRepository);
-        $now = new DateTimeImmutable();
-        $overdue = 0;
-        foreach ($risks as $risk) {
-            $reviewDue = $risk->getReviewDate() !== null && $risk->getReviewDate() < $now;
-            if ($reviewDue && $risk->getStatus()?->requiresPeriodicReview() !== false) {
-                $overdue++;
-            }
-        }
+        // Review date passed and the status still needs periodic review (RiskStatus::requiresPeriodicReview()).
+        $overdue = $this->countOf(
+            $this->riskRepository,
+            'e.reviewDate IS NOT NULL AND e.reviewDate < :now AND (e.status IS NULL OR e.status != :closed)',
+            ['now' => new DateTimeImmutable(), 'closed' => RiskStatus::Closed],
+        );
         return [
             'value' => $overdue,
             'label' => $this->translator->trans('report_builder.widget.kpi_overdue_treatments', [], 'report_builder'),
@@ -764,10 +856,8 @@ final class ReportBuilderService
 
     private function getKpiBcmCoverage(): array
     {
-        $processes = $this->all($this->businessProcessRepository);
-        $plans = $this->all($this->bcPlanRepository);
-        $critical = count(array_filter($processes, fn($p) => $p->getCriticality() === 'critical' || $p->getCriticality() === 'high'));
-        $covered = count($plans);
+        $critical = $this->countOf($this->businessProcessRepository, 'e.criticality IN (:levels)', ['levels' => ['critical', 'high']]);
+        $covered = $this->countOf($this->bcPlanRepository);
         $percentage = $critical > 0 ? min(100, round(($covered / $critical) * 100)) : 100;
         return [
             'value' => $percentage . '%',
@@ -782,7 +872,6 @@ final class ReportBuilderService
 
     private function getChartRiskMatrix(): array
     {
-        $risks = $this->all($this->riskRepository);
         $tenant = $this->tenantContext->getCurrentTenant(); // the organisation the report covers
         $matrix = [];
         $bands = [];
@@ -793,10 +882,10 @@ final class ReportBuilderService
                 $bands[$likelihood][$impact] = RiskMatrixThresholds::classify($likelihood * $impact, $tenant);
             }
         }
-        foreach ($risks as $risk) {
-            $l = min(5, max(1, $risk->getProbability() ?? 1));
-            $i = min(5, max(1, $risk->getImpact() ?? 1));
-            $matrix[$l][$i]++;
+        foreach ($this->riskGroups() as $group) {
+            $l = min(5, max(1, $group['probability'] ?? 1));
+            $i = min(5, max(1, $group['impact'] ?? 1));
+            $matrix[$l][$i] += $group['n'];
         }
         return [
             'type' => 'heatmap',
@@ -811,11 +900,14 @@ final class ReportBuilderService
 
     private function getChartRiskByCategory(): array
     {
-        $risks = $this->all($this->riskRepository);
+        $rows = $this->riskRepository->createQueryBuilder('r')
+            ->select('r.category AS c', 'COUNT(r.id) AS n')
+            ->groupBy('r.category')
+            ->getQuery()->getArrayResult();
         $byCategory = [];
-        foreach ($risks as $risk) {
-            $category = $risk->getCategory() ?? 'Other';
-            $byCategory[$category] = ($byCategory[$category] ?? 0) + 1;
+        foreach ($rows as $row) {
+            $category = $row['c'] ?? 'Other';
+            $byCategory[$category] = ($byCategory[$category] ?? 0) + (int) $row['n'];
         }
         return [
             'type' => 'pie',
@@ -828,18 +920,13 @@ final class ReportBuilderService
     {
         $months = [];
         $data = [];
-        $allRisks = $this->all($this->riskRepository);
         for ($i = 5; $i >= 0; $i--) {
             $date = new DateTimeImmutable("-{$i} months");
             $monthEnd = $date->modify('last day of this month')->setTime(23, 59, 59);
             $months[] = $date->format('M Y');
 
             // Count risks that existed by end of each month (created on or before monthEnd)
-            $count = count(array_filter($allRisks, function ($risk) use ($monthEnd) {
-                $createdAt = $risk->getCreatedAt();
-                return $createdAt !== null && $createdAt <= $monthEnd;
-            }));
-            $data[] = $count;
+            $data[] = $this->countOf($this->riskRepository, 'e.createdAt <= :monthEnd', ['monthEnd' => $monthEnd]);
         }
         return [
             'type' => 'line',
@@ -852,14 +939,13 @@ final class ReportBuilderService
 
     private function getChartControlStatus(): array
     {
-        $controls = $this->all($this->controlRepository);
         $status = ['implemented' => 0, 'in_progress' => 0, 'not_started' => 0];
-        foreach ($controls as $control) {
-            $s = $control->getImplementationStatus() ?? 'not_started';
+        foreach ($this->controlCounts()['by_status'] as $s => $n) {
+            $s = $s === '' ? 'not_started' : $s;
             if (isset($status[$s])) {
-                $status[$s]++;
+                $status[$s] += $n;
             } else {
-                $status['not_started']++;
+                $status['not_started'] += $n;
             }
         }
         return [
@@ -872,15 +958,12 @@ final class ReportBuilderService
 
     private function getChartComplianceRadar(): array
     {
-        $frameworks = $this->all($this->frameworkRepository);
         $labels = [];
         $data = [];
-        foreach ($frameworks as $framework) {
+        foreach ($this->frameworks() as $framework) {
             $labels[] = $framework->getName();
             // Calculate actual compliance from controls mapped to this framework
-            $controls = $this->all($this->controlRepository);
-            $total = count($controls);
-            $implemented = count(array_filter($controls, fn($c) => $c->getImplementationStatus() === 'implemented'));
+            ['total' => $total, 'implemented' => $implemented] = $this->controlCounts();
             // Use overall control implementation as proxy when per-framework data isn't available
             $data[] = $total > 0 ? round(($implemented / $total) * 100) : 0;
         }
@@ -902,7 +985,6 @@ final class ReportBuilderService
     {
         $months = [];
         $data = [];
-        $allIncidents = $this->all($this->incidentRepository);
         for ($i = 5; $i >= 0; $i--) {
             $date = new DateTimeImmutable("-{$i} months");
             $monthStart = $date->modify('first day of this month')->setTime(0, 0, 0);
@@ -910,11 +992,11 @@ final class ReportBuilderService
             $months[] = $date->format('M Y');
 
             // Count incidents detected within each month
-            $count = count(array_filter($allIncidents, function ($incident) use ($monthStart, $monthEnd) {
-                $detectedAt = $incident->getDetectedAt();
-                return $detectedAt !== null && $detectedAt >= $monthStart && $detectedAt <= $monthEnd;
-            }));
-            $data[] = $count;
+            $data[] = $this->countOf(
+                $this->incidentRepository,
+                'e.detectedAt >= :monthStart AND e.detectedAt <= :monthEnd',
+                ['monthStart' => $monthStart, 'monthEnd' => $monthEnd],
+            );
         }
         return [
             'type' => 'bar',
@@ -927,24 +1009,24 @@ final class ReportBuilderService
 
     private function getChartAssetCriticality(): array
     {
-        $assets = $this->all($this->assetRepository);
         $criticality = ['critical' => 0, 'high' => 0, 'medium' => 0, 'low' => 0];
-        foreach ($assets as $asset) {
+        $groups = $this->assetRepository->createQueryBuilder('a')
+            ->select('a.confidentialityValue AS c', 'a.integrityValue AS i', 'a.availabilityValue AS av', 'COUNT(a.id) AS n')
+            ->groupBy('a.confidentialityValue, a.integrityValue, a.availabilityValue')
+            ->getQuery()->getArrayResult();
+        foreach ($groups as $group) {
             // Calculate criticality from CIA values
-            $maxCia = max(
-                $asset->getConfidentialityValue() ?? 1,
-                $asset->getIntegrityValue() ?? 1,
-                $asset->getAvailabilityValue() ?? 1
-            );
+            $maxCia = max($group['c'] ?? 1, $group['i'] ?? 1, $group['av'] ?? 1);
+            $n = (int) $group['n'];
 
             if ($maxCia >= 4) {
-                $criticality['critical']++;
+                $criticality['critical'] += $n;
             } elseif ($maxCia >= 3) {
-                $criticality['high']++;
+                $criticality['high'] += $n;
             } elseif ($maxCia >= 2) {
-                $criticality['medium']++;
+                $criticality['medium'] += $n;
             } else {
-                $criticality['low']++;
+                $criticality['low'] += $n;
             }
         }
         return [
@@ -957,15 +1039,12 @@ final class ReportBuilderService
 
     private function getChartFrameworkComparison(): array
     {
-        $frameworks = $this->all($this->frameworkRepository);
         $labels = [];
         $data = [];
-        foreach ($frameworks as $framework) {
+        foreach ($this->frameworks() as $framework) {
             $labels[] = $framework->getName();
             // Calculate actual compliance from controls
-            $controls = $this->all($this->controlRepository);
-            $total = count($controls);
-            $implemented = count(array_filter($controls, fn($c) => $c->getImplementationStatus() === 'implemented'));
+            ['total' => $total, 'implemented' => $implemented] = $this->controlCounts();
             $data[] = $total > 0 ? round(($implemented / $total) * 100) : 0;
         }
         if (empty($labels)) {
@@ -985,10 +1064,12 @@ final class ReportBuilderService
     private function getTableTopRisks(array $config): array
     {
         $limit = self::tableLimit($config);
-        $risks = $this->all($this->riskRepository);
-
-        usort($risks, fn($a, $b) => ($b->getRiskScore() ?? 0) - ($a->getRiskScore() ?? 0));
-        $risks = array_slice($risks, 0, $limit);
+        $risks = $this->riskRepository->createQueryBuilder('r')
+            ->addSelect('(COALESCE(r.probability, 0) * COALESCE(r.impact, 0)) AS HIDDEN score')
+            ->orderBy('score', \SortDirection::Descending)
+            ->addOrderBy('r.id', \SortDirection::Ascending)
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
 
         $rows = [];
         foreach ($risks as $risk) {
@@ -1033,11 +1114,12 @@ final class ReportBuilderService
     private function getTableOverdueControls(array $config): array
     {
         $limit = self::tableLimit($config);
-        $controls = $this->all($this->controlRepository);
-        $now = new DateTimeImmutable();
-
-        $overdue = array_filter($controls, fn($c) => $c->getNextReviewDate() && $c->getNextReviewDate() < $now);
-        $overdue = array_slice($overdue, 0, $limit);
+        $overdue = $this->controlRepository->createQueryBuilder('c')
+            ->where('c.nextReviewDate IS NOT NULL AND c.nextReviewDate < :now')
+            ->setParameter('now', new DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
+            ->orderBy('c.id', \SortDirection::Ascending)
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
 
         $rows = [];
         foreach ($overdue as $control) {
@@ -1058,16 +1140,17 @@ final class ReportBuilderService
     private function getTableCriticalAssets(array $config): array
     {
         $limit = self::tableLimit($config);
-        $assets = $this->all($this->assetRepository);
 
         // Sort by max CIA value
-        usort($assets, function ($a, $b) {
-            $maxA = max($a->getConfidentialityValue() ?? 0, $a->getIntegrityValue() ?? 0, $a->getAvailabilityValue() ?? 0);
-            $maxB = max($b->getConfidentialityValue() ?? 0, $b->getIntegrityValue() ?? 0, $b->getAvailabilityValue() ?? 0);
-            return $maxB - $maxA;
-        });
-
-        $assets = array_slice($assets, 0, $limit);
+        $c = 'COALESCE(a.confidentialityValue, 0)';
+        $i = 'COALESCE(a.integrityValue, 0)';
+        $av = 'COALESCE(a.availabilityValue, 0)';
+        $assets = $this->assetRepository->createQueryBuilder('a')
+            ->addSelect("(CASE WHEN $c >= $i AND $c >= $av THEN $c WHEN $i >= $av THEN $i ELSE $av END) AS HIDDEN maxCia")
+            ->orderBy('maxCia', \SortDirection::Descending)
+            ->addOrderBy('a.id', \SortDirection::Ascending)
+            ->setMaxResults($limit)
+            ->getQuery()->getResult();
 
         $rows = [];
         foreach ($assets as $asset) {
@@ -1134,12 +1217,9 @@ final class ReportBuilderService
     private function getStatusRag(): array
     {
         // Calculate overall RAG status based on multiple factors
-        $controls = $this->all($this->controlRepository);
-        $risks = $this->all($this->riskRepository);
-        $totalControls = count($controls);
-        $implemented = count(array_filter($controls, fn($c) => $c->getImplementationStatus() === 'implemented'));
+        ['total' => $totalControls, 'implemented' => $implemented] = $this->controlCounts();
         $implementationRate = $totalControls > 0 ? ($implemented / $totalControls) * 100 : 0;
-        $highRisks = count(array_filter($risks, fn($r) => $r->getRiskScore() >= RiskMatrixThresholds::highMin($r->getTenant())));
+        $highRisks = $this->highRiskCount();
         // Determine RAG status
         if ($implementationRate >= 80 && $highRisks <= 3) {
             $status = 'green';

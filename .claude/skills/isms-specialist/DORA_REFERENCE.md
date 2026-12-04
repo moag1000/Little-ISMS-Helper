@@ -402,7 +402,14 @@ Must include:
   Art. 41), CDR 2025/301 + CIR 2025/302 (incident reporting content and templates, Art. 20),
   CDR 2025/532 (subcontracting, Art. 30(5)), CDR 2025/1190 (threat-led penetration testing, Art. 26(11))
 
-**Level-2 acts carried in the application catalogue** (13 acts, 150 requirements — see
-`src/Service/Compliance/DoraRtsItsCatalogueLoader.php`): 2024/1502, 2024/1505, 2024/1772, 2024/1773,
+**Level-2 acts carried in the application catalogue** (12 acts; machine-readable binding table `config/dora_level2_acts.yaml`,
+checked by `DoraLevel2CatalogueConsistencyTest`): 2024/1502, 2024/1505, 2024/1772, 2024/1773,
 2024/1774, 2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190.
+Article numbers of the catalogue rows were read at EUR-Lex (2026-12-04) for 2024/1505, 1772, 1773, 2025/295, 301, 302, 532.
+**Not yet confirmed at the source** (rows flagged `unverified`, description carries the validation hint): 2024/1774 (only Art. 1–3 read),
+2025/1190, 2024/1502, 2025/420, and the register templates of 2024/2956 (the act names them `B_01.01 … B_99.01`, the catalogue still says `RT.xx.yy`).
+Article spine of the verified acts: 2025/301 — Art. 1 general data, 2 initial, 3 intermediate, 4 final, 5 deadlines (4 h after classification and 24 h after
+awareness; 72 h; 1 month), 6 voluntary cyber-threat notification. 2025/302 — Art. 1 template, 2 combined submission, 3 recurring incidents, 4 channels,
+5 downgrading, 6 outsourced reporting, 7 aggregated reporting by a provider, 8 voluntary template. 2024/1772 — Art. 1–7 criteria, 8 major incident,
+9 thresholds, 10 significant cyber threats, 11–12 other authorities.
 - **December 14, 2022**: DORA adopted

@@ -72,6 +72,7 @@ class Tag implements SharedTenantRowsInterface
     private ?string $frameworkCode = null;
 
     #[ORM\Column(length: 20, options: ['default' => 'secondary'])]
+    #[Assert\Choice(choices: ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark'])]
     private string $color = 'secondary';
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

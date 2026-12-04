@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Security\Voter\TenantScopedAdminVoter;
 use App\Service\AuditLogger;
+use App\Service\Job\FailedMailReport;
 use App\Service\Job\WorkerHealthService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -43,6 +44,7 @@ final class QueueStatusController extends AbstractController
 
     public function __construct(
         private readonly WorkerHealthService $workerHealth,
+        private readonly FailedMailReport $failedMails,
         private readonly AuditLogger $auditLogger,
         private readonly KernelInterface $kernel,
         private readonly TranslatorInterface $translator,
@@ -68,8 +70,14 @@ final class QueueStatusController extends AbstractController
                 ownerTenantId: $user instanceof \App\Entity\User ? ($user->getTenant()?->getId() ?? 0) : 0,
             );
 
+        // The failure transport holds the mails of every organisation: recipients and reasons only for the operator.
+        $failedMails = $snapshot['failed_mails'] > 0 && $this->isGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)
+            ? $this->failedMails->list()
+            : [];
+
         return $this->render('admin/queue_status/index.html.twig', [
             'snapshot' => $snapshot,
+            'failed_mails' => $failedMails,
             'recent_jobs' => $recent,
             'cron_command' => '* * * * * cd ' . $this->projectDir
                 // Same transports as the Docker worker: the Symfony Scheduler (reminders, nightly
@@ -172,6 +180,31 @@ final class QueueStatusController extends AbstractController
                 ], 'admin'),
             );
         }
+
+        return $this->redirectToRoute('admin_queue_status');
+    }
+
+    /**
+     * "Remove failed mails": the operator has seen recipient and reason on the page and fixed the cause (or accepts
+     * the loss); the traffic light turns green again. Removes mails only, failed jobs stay. Audit-logged with the
+     * count, never with recipients or contents.
+     */
+    #[Route('/admin/jobs/discard-failed-mails', name: 'admin_queue_discard_failed_mails', methods: ['POST'])]
+    #[IsGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP)]
+    #[IsCsrfTokenValid('admin_queue_discard_failed_mails')]
+    public function discardFailedMails(): Response
+    {
+        $removed = $this->failedMails->discardAll();
+
+        $this->auditLogger->logCustom(
+            'admin.queue.failed_mails_discarded',
+            'WorkerQueue',
+            null,
+            null,
+            ['count' => $removed],
+            sprintf('%d failed mail(s) removed from the failure transport', $removed),
+        );
+        $this->addFlash('success', $this->translator->trans('admin.queue.failed_mails.discarded', ['%count%' => $removed], 'admin'));
 
         return $this->redirectToRoute('admin_queue_status');
     }

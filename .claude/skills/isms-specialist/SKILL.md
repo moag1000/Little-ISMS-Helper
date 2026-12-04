@@ -511,7 +511,9 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 | Aufsicht: Kriterien/Gebühren, Bedingungen, JET | 2024/1502, 2024/1505, 2025/295, 2025/420 |
 | Informationsregister (Art. 28(3)) | CIR (EU) 2024/2956 |
 
-Gegen EUR-Lex (Titel, Rechtsgrundlage, Daten) gelesen am 2026-12-03: alle Zeilen der Tabelle außer Artikelangaben zu 2025/532, 2025/1190 und 2024/1502 (nur Kopf gelesen). „2024/2955“ als Meldeformular-ITS ist unbelegt (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
+Gegen EUR-Lex gelesen: Titel, Rechtsgrundlage und Daten aller Zeilen (2026-12-03); Artikelgliederung samt Inhalt von 2024/1505, 1772, 1773, 2025/295, 301, 302 und 532 (2026-12-04, Katalogkorrektur, Tabelle `config/dora_level2_acts.yaml`).
+**Artikelnummern von 2024/1774 (nur Art. 1–3), 2025/1190, 2024/1502, 2025/420 und die Register-Vorlagen von 2024/2956 sind nicht bestätigt** — nicht zitieren, ohne EUR-Lex zu öffnen.
+„2024/2955“ als Meldeformular-ITS gibt es nicht (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
 tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
 
 **Im Tool schon abgedeckt (vor einer „Lücke“ prüfen):** DORA-Katalog Level 1 + Level 2, Mappings DORA↔ISO 27001/NIS-2/BAIT, RoI-Export

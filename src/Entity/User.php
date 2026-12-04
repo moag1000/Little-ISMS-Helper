@@ -167,6 +167,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * 'other' | 'none' | NULL.
      */
     #[ORM\Column(length: 32, nullable: true)]
+    #[Assert\Choice(choices: ['iso_9001', 'iso_14001', 'other', 'none'])]
     private ?string $previousQmsBackground = null;
 
     // -------------------------------------------------------------------------

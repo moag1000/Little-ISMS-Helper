@@ -171,7 +171,7 @@ class DataProtectionImpactAssessment
     /**
      * Legal basis for processing (Art. 6 GDPR)
      */
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50), Assert\Choice(choices: \App\Validator\FixedValues::DATA_PROTECTION_IMPACT_ASSESSMENT_LEGAL_BASIS)]
     #[Assert\NotBlank]
     private ?string $legalBasis = null;
 

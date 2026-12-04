@@ -139,6 +139,7 @@ class IdentityProvider implements SharedTenantRowsInterface
     private bool $autoApprove = false;
 
     #[ORM\Column(length: 32, options: ['default' => 'ROLE_USER'])]
+    #[Assert\Choice(choices: ['ROLE_USER', 'ROLE_AUDITOR', 'ROLE_MANAGER'])]
     private string $defaultRole = 'ROLE_USER';
 
     /**
@@ -166,6 +167,7 @@ class IdentityProvider implements SharedTenantRowsInterface
 
     /** Fallback role assigned to JIT-provisioned users when no role-mapping matches. */
     #[ORM\Column(length: 64, nullable: true, options: ['default' => 'ROLE_USER'])]
+    #[Assert\Choice(choices: ['ROLE_USER', 'ROLE_AUDITOR', 'ROLE_MANAGER'])]
     private ?string $defaultFallbackRole = 'ROLE_USER';
 
     /**

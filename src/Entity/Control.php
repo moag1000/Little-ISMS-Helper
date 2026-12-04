@@ -115,6 +115,7 @@ class Control
     #[Groups(['control:read', 'control:write'])]
     #[Assert\NotBlank(message: 'control.validation.category_required')]
     #[Assert\Length(max: 100, maxMessage: 'control.validation.category_max_length')]
+    #[Assert\Choice(choices: ['organizational', 'people', 'physical', 'technological'])]
     private ?string $category = null;
 
     #[ORM\Column(type: Types::BOOLEAN)]
@@ -756,6 +757,7 @@ class Control
      */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['control:read']), \App\Attribute\ApiReadOnlyEvidence('control form within the derivation rules, effectiveness suggestion (ISO 27001 9.1)')]
+    #[Assert\Choice(choices: ['not_assessed', 'ineffective', 'partially_effective', 'effective', 'highly_effective'])]
     private ?string $effectiveness = null;
 
     /**
@@ -764,6 +766,7 @@ class Control
      */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['control:read', 'control:write'])]
+    #[Assert\Choice(choices: ['preventive', 'detective', 'corrective', 'deterrent', 'recovery'])]
     private ?string $controlType = null;
 
     /**
@@ -772,6 +775,7 @@ class Control
      */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['control:read', 'control:write'])]
+    #[Assert\Choice(choices: ['manual', 'semi_automated', 'fully_automated'])]
     private ?string $automationLevel = null;
 
     /**
@@ -835,6 +839,7 @@ class Control
      */
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['control:read', 'control:write']), ModuleField('cloud_security')]
+    #[Assert\Choice(choices: ['customer', 'provider', 'shared'])]
     private ?string $customerOrProviderResponsibility = null;
 
     public function getEffectiveness(): ?string

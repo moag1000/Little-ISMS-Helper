@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Attribute\RequiresModule;
-use App\Entity\Control;
 use App\Entity\Incident;
 use App\Entity\InternalAudit;
-use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\ControlRepository;
@@ -16,6 +14,7 @@ use App\Repository\IncidentRepository;
 use App\Repository\InternalAuditRepository;
 use App\Repository\RiskRepository;
 use App\Repository\SupplierRepository;
+use App\Util\ListQuery;
 use App\Service\Group\HoldingScope;
 use App\Service\Group\OrganisationComparison;
 use App\Service\Group\OrganisationComparisonExporter;
@@ -144,26 +143,31 @@ final class GroupReportController extends AbstractController
         }
 
         $tree = $this->tenantContext->getAccessibleTenants();
-        $risks = $this->holdingScope->read(fn (): array => $this->riskRepository->findBy(['tenant' => $tree], ['id' => 'DESC']));
-
-        usort($risks, static function (Risk $a, Risk $b): int {
-            $aScore = $a->getResidualRiskLevel() > 0 ? $a->getResidualRiskLevel() : $a->getInherentRiskLevel();
-            $bScore = $b->getResidualRiskLevel() > 0 ? $b->getResidualRiskLevel() : $b->getInherentRiskLevel();
-            return $bScore <=> $aScore;
-        });
-
-        $top = array_slice($risks, 0, 10);
+        // Top 10 by residual (else inherent) score, ties newest first; counts per organisation in SQL.
+        $residual = '(COALESCE(r.residualProbability, 0) * COALESCE(r.residualImpact, 0))';
+        [$top, $perTenant] = $this->holdingScope->read(fn (): array => [
+            $this->riskRepository->createQueryBuilder('r')
+                ->addSelect("(CASE WHEN $residual > 0 THEN $residual ELSE (COALESCE(r.probability, 0) * COALESCE(r.impact, 0)) END) AS HIDDEN score")
+                ->where('r.tenant IN (:tree)')->setParameter('tree', $tree)
+                ->orderBy('score', \SortDirection::Descending)->addOrderBy('r.id', \SortDirection::Descending)
+                ->setMaxResults(10)->getQuery()->getResult(),
+            $this->riskRepository->createQueryBuilder('r')
+                ->select('t.code AS code, COUNT(r.id) AS n')->leftJoin('r.tenant', 't')
+                ->where('r.tenant IN (:tree)')->setParameter('tree', $tree)
+                ->groupBy('t.code')->getQuery()->getScalarResult(),
+        ]);
         $byTenant = [];
-        foreach ($risks as $risk) {
-            $code = (string) $risk->getTenant()?->getCode();
-            $byTenant[$code] = ($byTenant[$code] ?? 0) + 1;
+        $totalRisks = 0;
+        foreach ($perTenant as $row) {
+            $byTenant[(string) $row['code']] = (int) $row['n'];
+            $totalRisks += (int) $row['n'];
         }
 
         return $this->render('group_report/risks.html.twig', [
             'root' => $root,
             'tenants' => $tree,
             'top_risks' => $top,
-            'total_risks' => count($risks),
+            'total_risks' => $totalRisks,
             'risks_by_tenant' => $byTenant,
         ]);
     }
@@ -226,36 +230,35 @@ final class GroupReportController extends AbstractController
         }
 
         $tree = $this->tenantContext->getAccessibleTenants();
-        $controls = $this->holdingScope->read(fn (): array => $this->controlRepository->findBy(['tenant' => $tree]));
+        // Matrix cells only need three fields: scalar rows (controls x organisations), totals counted in SQL.
+        $base = fn () => $this->controlRepository->createQueryBuilder('c')
+            ->leftJoin('c.tenant', 't')->where('c.tenant IN (:tree)')->setParameter('tree', $tree);
+        [$rows, $counts] = $this->holdingScope->read(fn (): array => [
+            $base()->select('c.controlId AS cid, t.code AS code, c.applicable AS applicable, c.implementationStatus AS status')
+                ->getQuery()->getScalarResult(),
+            $base()->select('COUNT(c.id) AS cells, SUM(CASE WHEN c.applicable = true THEN 1 ELSE 0 END) AS applicable, '
+                . "SUM(CASE WHEN c.implementationStatus = 'implemented' THEN 1 ELSE 0 END) AS implemented")
+                ->getQuery()->getSingleResult(),
+        ]);
 
-        // Build lookup: controlId => tenantCode => Control
-        // ISO 27001 Annex A control IDs are shared across tenants, so a
-        // tenant's row is identified by the Control.controlId value.
+        // Build lookup: controlId => tenantCode => cell (Annex A control IDs are shared across tenants)
         $byControlId = [];
         $controlIdsSeen = [];
-        foreach ($controls as $control) {
-            $cid = (string) $control->getControlId();
+        foreach ($rows as $row) {
+            $cid = (string) $row['cid'];
             $controlIdsSeen[$cid] = true;
-            $tenantCode = (string) $control->getTenant()?->getCode();
-            $byControlId[$cid][$tenantCode] = $control;
+            $byControlId[$cid][(string) $row['code']] = [
+                'applicable' => (bool) $row['applicable'],
+                'implementationStatus' => $row['status'],
+            ];
         }
         ksort($controlIdsSeen);
 
-        // Header KPIs: applicable / implemented counts across the tree
         $totals = [
-            'cells' => 0,
-            'applicable' => 0,
-            'implemented' => 0,
+            'cells' => (int) $counts['cells'],
+            'applicable' => (int) $counts['applicable'],
+            'implemented' => (int) $counts['implemented'],
         ];
-        foreach ($controls as $control) {
-            $totals['cells']++;
-            if ($control->isApplicable()) {
-                $totals['applicable']++;
-            }
-            if ($control->getImplementationStatus() === 'implemented') {
-                $totals['implemented']++;
-            }
-        }
 
         return $this->render('group_report/soa_matrix.html.twig', [
             'root' => $root,

@@ -123,6 +123,36 @@ WantedBy=multi-user.target
 systemctl enable --now isms-worker
 ```
 
+## Beim Ausrollen: Reihenfolge
+
+Ein Worker lädt den Symfony-Container (`var/cache/prod/Container…`) einmal und liest Teile davon später
+nach. Baut ein Deploy den Cache neu, während der Worker läuft, findet er die alte Datei nicht mehr
+(`Failed opening required var/cache/prod/Container…`), stürzt ab, und eine gerade laufende Aufgabe scheitert.
+`messenger:stop-workers` allein hilft nicht, wenn es **nach** `cache:clear`/`cache:warmup` steht: das Signal liegt
+im Cache und geht mit ihm verloren, und der Worker beendet sich erst nach der aktuellen Nachricht, nicht sofort.
+
+Richtig ist: erst den Worker sauber anhalten und auf sein Ende warten, dann Code und Cache tauschen, dann starten.
+
+```bash
+# eigener Server mit systemd: SIGTERM, der Worker beendet die laufende Nachricht und endet dann
+systemctl stop isms-worker            # wartet bis zum Ende (TimeoutStopSec, Standard 90 s)
+
+composer install --no-dev --optimize-autoloader
+php bin/console cache:clear --env=prod && php bin/console cache:warmup --env=prod
+php bin/console doctrine:migrations:migrate --no-interaction   # oder die automatischen Update-Schritte abwarten
+
+systemctl start isms-worker
+```
+
+- **Ohne systemd** (eigene Prozessverwaltung): `php bin/console messenger:stop-workers`, dann warten, bis kein
+  `messenger:consume` mehr läuft (`while pgrep -f messenger:consume; do sleep 2; done`), erst danach den Cache bauen.
+- **Cron-Zeile (Shared Hosting):** Die Läufe dauern höchstens 55 s. Die Zeile während des Deploys in Plesk/crontab
+  auskommentieren oder nach dem Cache-Neubau 1 Minute abwarten, bevor Fehler im Worker-Log als Problem gelten.
+- **Docker:** Ein neues Image startet den Container samt Worker neu; nichts zu tun.
+- **Automatische Update-Schritte** (`app:update:run`, Admin > Quick-Fix) bauen den Cache nicht neu und führen nur
+  Migrationen und Datenschritte aus; sie brauchen keinen Worker-Stopp.
+- **Fehlende Mails** werden nach drei Versuchen nicht mehr still verworfen, siehe nächster Abschnitt.
+
 ## Prüfen, ob er läuft
 
 ### Worker-Status-Seite

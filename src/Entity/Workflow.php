@@ -45,6 +45,7 @@ class Workflow implements \App\Doctrine\SharedTenantRowsInterface
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Assert\Choice(choices: ['Risk', 'Control', 'Incident', 'Asset', 'ChangeRequest', 'Document', 'InternalAudit'])]
     private ?string $entityType = null; // e.g., 'Risk', 'Control', 'Incident'
 
     #[ORM\Column(type: Types::BOOLEAN)]

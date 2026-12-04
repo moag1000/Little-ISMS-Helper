@@ -1584,6 +1584,8 @@ admin:
                 message: 'Worker is slow to respond (last heartbeat %age% s ago). Cron may run with delay — usually drains on the next cycle.'
             red:
                 message: 'Worker offline — no heartbeat for %age% s. %depth% messages queued. Check cron entry or click "Process now".'
+            mails_failed:
+                message: 'Mails not delivered: the worker gave up on %count% e-mail(s) after several attempts. Recipients and reasons are listed below.'
             unknown:
                 message: 'No heartbeat recorded yet. The traffic light activates as soon as the worker runs for the first time.'
         kpi:
@@ -1628,10 +1630,22 @@ admin:
             succeeded: 'Completed'
             failed: 'Failed'
             unknown: 'Unknown'
+        failed_mails:
+            title: 'Undelivered e-mails (%count%)'
+            description: 'The mail server rejected these mails three times. The reason is the server''s answer; if it lies with the recipient mailbox (e.g. unknown, full, blocked) it has to be fixed there. Daily notifications are created again the next day.'
+            col:
+                recipient: 'Recipient'
+                subject: 'Subject'
+                reason: 'Reason'
+            discard: 'Remove as seen'
+            operator_only: 'Only the instance operator sees recipients and reasons.'
+            discarded: '%count% removed.'
         banner:
             title: 'Async worker offline.'
             message: 'No heartbeat for %age% s, %depth% messages queued. Admin jobs (backup, data repair, exports) are stuck until the worker resumes.'
             mails_stuck: '%count% e-mails have been waiting in the queue for more than 15 minutes: reminders, approvals and incident mails reach nobody until the worker runs. The queue status page can process the queue right away.'
+            title_mails_failed: 'E-mails not delivered.'
+            mails_failed: '%count% e-mail(s) could not be delivered even after several attempts (the recipient''s mailbox or the mail server rejects them). The queue status page shows recipients and reasons.'
             link: 'Open queue status →'
         hub:
             label: 'Queue status'

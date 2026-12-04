@@ -17,7 +17,7 @@ use App\Service\BusinessContinuityPlanService;
 use App\Service\Clone\BusinessContinuityPlanCloner;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
-use App\Util\ListPage;
+use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -54,16 +54,14 @@ class BusinessContinuityPlanController extends AbstractController
         if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
 
         $tenant = $this->tenantContext->getCurrentTenant();
-        $bcPlans = $tenant ? $this->businessContinuityPlanRepository->findBy(['tenant' => $tenant]) : [];
+        $list = ListQuery::of($this->businessContinuityPlanRepository->createQueryBuilder('p')->orderBy('p.id', \SortDirection::Ascending))
+            ->tenants($tenant ? [$tenant] : [])
+            ->search($request, ['p.name', 'p.status']);
         $overdueTests = $this->businessContinuityPlanRepository->findOverdueTests();
         $overdueReviews = $this->businessContinuityPlanRepository->findOverdueReviews();
 
         return $this->render('business_continuity_plan/index.html.twig', [
-            'page' => ListPage::fromRequest(
-                $bcPlans,
-                $request,
-                static fn(BusinessContinuityPlan $p): array => [$p->getName(), $p->getStatus()],
-            ),
+            'page' => $list->page($request),
             'overdue_tests' => $overdueTests,
             'overdue_reviews' => $overdueReviews,
         ]);

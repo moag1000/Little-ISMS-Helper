@@ -47,6 +47,11 @@ class ComplianceFramework
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Assert\Choice(choices: [
+        'all_sectors', 'automotive', 'financial_services', 'healthcare', 'telecommunications', 'pharmaceutical',
+        'cloud_services', 'critical_infrastructure', 'energy', 'manufacturing', 'retail', 'transportation',
+        'public_sector', 'education', 'insurance',
+    ])]
     private ?string $applicableIndustry = null;
 
     #[ORM\Column(length: 100)]

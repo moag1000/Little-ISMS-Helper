@@ -83,6 +83,7 @@ class ISMSObjective
 
     #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['isms_objective:read', 'isms_objective:write'])]
+    #[Assert\Choice(choices: ['%', 'days', 'hours', 'count', 'incidents', 'employees', '€', 'points'])]
     private ?string $unit = null;
 
     /**
@@ -173,6 +174,7 @@ class ISMSObjective
     #[ORM\Column(length: 64, nullable: true)]
     #[Groups(['isms_objective:read', 'isms_objective:write'])]
     #[Assert\Length(max: 64)]
+    #[Assert\Choice(choices: \App\Service\Kpi\ObjectiveKpiProgress::KEYS)]
     private ?string $kpiKey = null;
 
     /** Optional scope of a location KPI: one site; null = the whole organisation. */

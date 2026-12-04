@@ -35,6 +35,30 @@ framework:
         # Note: sid_length and sid_bits_per_character removed (deprecated in Symfony 7.2/PHP 8.4)
         # PHP now manages session ID generation automatically with secure defaults
 
+    # A 4xx answer is the client's mistake (scanner, bot, stale form), not an application error:
+    # Symfony would log every HttpException below 500 at "error", which the prod handler
+    # (fingers_crossed at "error") then flushes as noise. 5xx and every other exception keep their level.
+    # 404/405 are excluded in monolog.yaml already; tests/Config/ClientErrorLogLevelTest keeps this list whole.
+    exceptions:
+        Symfony\Component\HttpKernel\Exception\BadRequestHttpException:
+            log_level: warning
+            status_code: 400
+        Symfony\Component\HttpKernel\Exception\ConflictHttpException:
+            log_level: warning
+            status_code: 409
+        Symfony\Component\HttpKernel\Exception\GoneHttpException:
+            log_level: warning
+            status_code: 410
+        Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException:
+            log_level: warning
+            status_code: 422
+        Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException:
+            log_level: warning
+            status_code: 415
+        Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException:
+            log_level: warning
+            status_code: 429
+
     #esi: true
     #fragments: true
 

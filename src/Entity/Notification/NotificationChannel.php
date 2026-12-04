@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NotificationChannelRepository::class)]
 #[ORM\Table(name: 'notification_channel')]
@@ -51,6 +52,7 @@ class NotificationChannel
 
     /** One of: email, webhook, in_app */
     #[ORM\Column(length: 32)]
+    #[Assert\Choice(choices: ['email', 'webhook', 'in_app'])]
     private string $type = self::TYPE_EMAIL;
 
     /** @var array<string, mixed> */

@@ -101,6 +101,10 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
     #[Groups(['document:read'])]
+    #[Assert\Choice(choices: [
+        'asset', 'risk', 'incident', 'control', 'audit', 'compliance', 'training', 'general', 'communication_plan',
+        'dpa',
+    ])]
     private ?string $category = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -188,6 +192,7 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
      * Values: public, internal, confidential, strictly_confidential, prototype.
      */
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['public', 'internal', 'confidential', 'strictly_confidential'])]
     private ?string $tisaxInformationClassification = null;
 
     /**

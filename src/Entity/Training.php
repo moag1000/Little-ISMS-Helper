@@ -102,6 +102,10 @@ class Training
     #[Groups(['training:read', 'training:write'])]
     #[Assert\NotBlank(message: 'training.validation.training_type_required')]
     #[Assert\Length(max: 100, maxMessage: 'training.validation.training_type_max_length')]
+    #[Assert\Choice(choices: [
+        'security_awareness', 'technical', 'compliance', 'emergency_drill', 'phishing_simulation', 'data_protection',
+        'cyber_security', 'other',
+    ])]
     private ?string $trainingType = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]

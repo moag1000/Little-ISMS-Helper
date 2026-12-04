@@ -15,6 +15,8 @@ namespace App\Tests\Instance\Probe;
  *  - what was created reads back the same way (get_record), a change reads back as changed;
  *  - a member of a sibling organisation neither reads, changes nor finds the new record;
  *  - the manager's REST session answers the same payload like the assistant does (same entity rules on the second path);
+ *  - a value outside the fixed set of a field (the server's own `allowed`) and a text longer than its column (`max_length`)
+ *    is refused as "Not saved" on the saved record — never saved, never a 5xx ("Data too long" was a 500, production 2026-12);
  *  - nothing answers 5xx or "The tool failed".
  *
  * A resource whose payload this probe cannot complete is counted ("unbuildable", ratchet in budgets.json), not hidden.
@@ -28,6 +30,9 @@ final class WriteProbe
     /** @var array<string, list<string>> */
     private array $reaches;
     private int $calls = 0;
+    private int $invalidChecks = 0;
+    /** @var array<string, array<string, array<string, mixed>>> resource → described writable fields */
+    private array $described = [];
     private string $why = '';
 
     public function __construct(private readonly string $base, private readonly string $dir)
@@ -106,6 +111,7 @@ final class WriteProbe
             // Read back, change, sibling organisation — on the admin's record.
             $id = $createdByAdmin['id'];
             $this->readBack($clients['ROLE_ADMIN'], $siblingClient, $resource, $id, $template, $result);
+            $this->refusesInvalid($clients['ROLE_ADMIN'], $resource, $id, $result);
 
             // The second path: the manager's REST session with the same payload.
             if ($restManagerIn && isset($items[$resource])) {
@@ -119,6 +125,7 @@ final class WriteProbe
         $result->number('resourcesUnbuildable', count($unbuildable));
         $result->number('createdCells', $createdCells);
         $result->number('restParityChecks', $parity);
+        $result->number('invalidValueChecks', $this->invalidChecks);
         $result->number('calls', $this->calls);
         $result->matrix(['outcomes' => $matrix, 'unbuildable' => $unbuildable]);
         if ($only === []) {
@@ -126,6 +133,7 @@ final class WriteProbe
             $result->expect('resourcesCreated', (int) $budget['resourcesCreatedMin']);
             $result->expect('createdCells', (int) $budget['createdCellsMin']);
             $result->expect('restParityChecks', (int) $budget['restParityMin']);
+            $result->expect('invalidValueChecks', (int) ($budget['invalidValueChecksMin'] ?? 0));
             if (count($unbuildable) > (int) $budget['unbuildableMax']) {
                 $result->fail(sprintf('%d resources could not be written by the probe (budget %d): %s', count($unbuildable), $budget['unbuildableMax'], implode(', ', array_keys($unbuildable))));
             }
@@ -149,6 +157,7 @@ final class WriteProbe
         foreach ((array) ($described['data']['writable_fields'] ?? []) as $field) {
             $fields[(string) $field['name']] = $field;
         }
+        $this->described[$resource] = $fields;
         if ($fields === []) {
             $this->why = 'no writable fields described: ' . substr($described['text'], 0, 200);
 
@@ -388,6 +397,32 @@ final class WriteProbe
         $list = $sibling->call('search', ['query' => self::MARK]);
         if (str_contains((string) json_encode($list['data']), self::MARK . ' ' . $resource)) {
             $result->fail(sprintf('CROSS-ORGANISATION search of the sibling organisation found the new %s of the holding', $resource));
+        }
+    }
+
+    /**
+     * The same rule on the second value of every field: what the server describes as a fixed set or a maximum length is
+     * enforced when somebody sends something else. A refusal is "Not saved"; saved, or a server error, is a finding.
+     */
+    private function refusesInvalid(McpClient $admin, string $resource, int $id, Result $result): void
+    {
+        foreach ($this->described[$resource] ?? [] as $name => $field) {
+            $type = (string) ($field['type'] ?? 'string');
+            $allowed = $field['allowed'] ?? null;
+            if (is_array($allowed) && $allowed !== [] && !str_starts_with($type, 'array')) {
+                $bad = 'zz_not_allowed';
+            } elseif ($type === 'string' && (int) ($field['max_length'] ?? 0) > 0 && (int) $field['max_length'] < 5000) {
+                $bad = str_repeat('x', (int) $field['max_length'] + 1);
+            } else {
+                continue;
+            }
+            $answer = $this->save($admin, $resource, $id, [$name => $bad]);
+            ++$this->invalidChecks;
+            if (self::serverFailed($answer)) {
+                $result->fail(sprintf('%s.%s: an invalid value answered a server error (HTTP %d %s) instead of a validation message', $resource, $name, $answer['status'], substr($answer['text'], 0, 100)));
+            } elseif (!$answer['error']) {
+                $result->fail(sprintf('%s.%s: an invalid value (%s) was saved — the field has a fixed set or a maximum length that only the form checks', $resource, $name, strlen($bad) > 20 ? 'too long' : $bad));
+            }
         }
     }
 

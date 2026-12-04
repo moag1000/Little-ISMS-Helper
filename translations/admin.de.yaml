@@ -1600,6 +1600,8 @@ admin:
                 message: 'Worker reagiert verzögert (Heartbeat vor %age% s). Cron könnte langsam takten — drainiert sich meist im nächsten Lauf.'
             red:
                 message: 'Worker offline — kein Heartbeat seit %age% s. %depth% Nachrichten stauen sich. Cron-Eintrag prüfen oder „Jetzt verarbeiten" klicken.'
+            mails_failed:
+                message: 'Mails wurden nicht zugestellt: %count% E-Mail(s) hat der Worker nach mehreren Versuchen aufgegeben. Empfänger und Grund stehen unten.'
             unknown:
                 message: 'Noch kein Heartbeat aufgezeichnet. Sobald der Worker das erste Mal läuft, wird die Ampel aktiv.'
         kpi:
@@ -1644,10 +1646,22 @@ admin:
             succeeded: 'Abgeschlossen'
             failed: 'Fehlgeschlagen'
             unknown: 'Unbekannt'
+        failed_mails:
+            title: 'Nicht zugestellte E-Mails (%count%)'
+            description: 'Der Mailserver hat diese Mails dreimal abgelehnt. Der Grund ist die Antwort des Servers; liegt sie beim Empfängerpostfach (z. B. unbekannt, voll, gesperrt), muss sie dort behoben werden. Tägliche Benachrichtigungen entstehen am nächsten Tag neu.'
+            col:
+                recipient: 'Empfänger'
+                subject: 'Betreff'
+                reason: 'Grund'
+            discard: 'Als gesehen entfernen'
+            operator_only: 'Empfänger und Gründe sieht nur die Betreiber-Administration der Instanz.'
+            discarded: '%count% entfernt.'
         banner:
             title: 'Async-Worker offline.'
             message: 'Kein Heartbeat seit %age% s, %depth% Nachrichten stauen sich. Admin-Jobs (Backup, Daten-Reparatur, Exports) bleiben hängen, bis der Worker wieder läuft.'
             mails_stuck: '%count% E-Mails warten seit über 15 Minuten in der Warteschlange: Erinnerungen, Freigaben und Vorfallsmeldungen erreichen niemanden, bis der Worker läuft. Auf der Queue-Status-Seite lässt sich die Queue sofort abarbeiten.'
+            title_mails_failed: 'E-Mails nicht zugestellt.'
+            mails_failed: '%count% E-Mail(s) konnten auch nach mehreren Versuchen nicht zugestellt werden (Empfängerpostfach oder Mailserver lehnt sie ab). Empfänger und Grund zeigt die Queue-Status-Seite.'
             link: 'Queue-Status öffnen →'
         hub:
             label: 'Queue-Status'

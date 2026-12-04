@@ -7,8 +7,11 @@ namespace App\Controller;
 use App\Attribute\RequiresModule;
 use App\Enum\BCExerciseStatus;
 use App\Enum\IncidentStatus;
-use App\Enum\TreatmentStrategy;
 use DateTime;
+use DateTimeImmutable;
+use Doctrine\ORM\QueryBuilder;
+use App\Entity\BusinessContinuityPlan;
+use App\Enum\AssetStatus;
 use App\Entity\Incident;
 use App\Risk\RiskMatrixThresholds;
 use App\Repository\AssetRepository;
@@ -26,6 +29,7 @@ use App\Service\PdfExportService;
 use App\Service\TenantContext;
 use App\Enum\SlaDeadlineType;
 use App\Service\Incident\ReportingPlanner;
+use App\Util\LikePattern;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
@@ -144,71 +148,104 @@ class DoraComplianceController extends AbstractController
     }
 
     /**
+     * AND-condition: one of the keywords occurs (case-insensitive) in one of the string fields.
+     *
+     * @param list<string> $fields
+     * @param list<string> $keywords
+     */
+    private function matching(QueryBuilder $qb, array $fields, array $keywords): QueryBuilder
+    {
+        $or = $qb->expr()->orX();
+        foreach ($keywords as $i => $keyword) {
+            foreach ($fields as $field) {
+                $or->add('LOWER(' . $field . ') LIKE :kw' . $i);
+            }
+            $qb->setParameter('kw' . $i, LikePattern::contains($keyword));
+        }
+
+        return $qb->andWhere($or);
+    }
+
+    /** COUNT of the query's root rows (the doctrine tenant filter applies like for findAll()). */
+    private function countRows(QueryBuilder $qb): int
+    {
+        return (int) (clone $qb)->select('COUNT(' . $qb->getRootAliases()[0] . '.id)')->getQuery()->getSingleScalarResult();
+    }
+
+    /**
      * PILLAR 1: ICT Risk Management Metrics (Art. 5-16)
      */
     private function getIctRiskManagementMetrics(): array
     {
-        // Get all risks
-        $allRisks = $this->riskRepository->findAll();
-        $totalRisks = count($allRisks);
+        $totalRisks = $this->countRows($this->riskRepository->createQueryBuilder('r'));
 
         // ICT-related risks (filter by category or name containing ICT/IT/Cyber)
-        $ictRisks = array_filter($allRisks, function ($risk) {
-            $category = strtolower($risk->getCategory() ?? '');
-            $name = strtolower($risk->getTitle() ?? '');
-            $description = strtolower($risk->getDescription() ?? '');
-            $keywords = ['ict', 'it ', 'cyber', 'digital', 'system', 'network', 'data', 'software', 'hardware'];
+        $ictRisks = $this->matching(
+            $this->riskRepository->createQueryBuilder('r'),
+            ['r.category', 'r.title', 'r.description'],
+            ['ict', 'it ', 'cyber', 'digital', 'system', 'network', 'data', 'software', 'hardware'],
+        );
+        $totalIctRisks = $this->countRows($ictRisks);
 
-            foreach ($keywords as $keyword) {
-                if (str_contains($category, $keyword) || str_contains($name, $keyword) || str_contains($description, $keyword)) {
-                    return true;
-                }
-            }
-            return false;
-        });
-
-        $totalIctRisks = count($ictRisks);
-        $highIctRisks = count(array_filter($ictRisks, fn($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::highMin($r->getTenant())));
-        $criticalIctRisks = count(array_filter($ictRisks, fn($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::criticalMin($r->getTenant())));
-        $treatedIctRisks = count(array_filter($ictRisks, fn($r) => $r->getTreatmentStrategy() !== null));
+        // Risk bands are the organisation's (RiskMatrixThresholds): group by tenant + score inputs
+        $highIctRisks = 0;
+        $criticalIctRisks = 0;
+        $bands = (clone $ictRisks)
+            ->select('t AS tenant, r.probability AS p, r.impact AS i, COUNT(r.id) AS n')
+            ->leftJoin('r.tenant', 't')
+            ->groupBy('t.id, r.probability, r.impact')
+            ->getQuery()->getResult();
+        foreach ($bands as $band) {
+            $level = (int) $band['p'] * (int) $band['i'];
+            $highIctRisks += $level >= RiskMatrixThresholds::highMin($band['tenant']) ? (int) $band['n'] : 0;
+            $criticalIctRisks += $level >= RiskMatrixThresholds::criticalMin($band['tenant']) ? (int) $band['n'] : 0;
+        }
+        $treatedIctRisks = $this->countRows((clone $ictRisks)->andWhere('r.treatmentStrategy IS NOT NULL'));
         $treatmentRate = $totalIctRisks > 0 ? round(($treatedIctRisks / $totalIctRisks) * 100) : 0;
 
         // ICT Assets inventory (Art. 8)
         $tenant = $this->getUser()?->getTenant();
-        $allAssets = $tenant ? $this->assetRepository->findActiveAssets($tenant) : [];
-        $ictAssets = array_filter($allAssets, function ($asset) {
-            $type = strtolower($asset->getAssetType() ?? '');
-            $name = strtolower($asset->getName() ?? '');
-            $keywords = ['hardware', 'software', 'network', 'server', 'database', 'application', 'system', 'ict'];
-
-            foreach ($keywords as $keyword) {
-                if (str_contains($type, $keyword) || str_contains($name, $keyword)) {
-                    return true;
-                }
-            }
-            return false;
-        });
-        $totalIctAssets = count($ictAssets);
-        $classifiedIctAssets = count(array_filter($ictAssets, fn($a) => $a->getConfidentialityValue() > 0 || $a->getIntegrityValue() > 0 || $a->getAvailabilityValue() > 0
-        ));
+        $totalIctAssets = 0;
+        $classifiedIctAssets = 0;
+        if ($tenant) {
+            $ictAssets = $this->matching(
+                $this->assetRepository->createQueryBuilder('a')
+                    ->where('a.tenant = :tenant')->andWhere('a.status = :status')
+                    ->setParameter('tenant', $tenant)->setParameter('status', AssetStatus::Active->value),
+                ['a.assetType', 'a.name'],
+                ['hardware', 'software', 'network', 'server', 'database', 'application', 'system', 'ict'],
+            );
+            $totalIctAssets = $this->countRows($ictAssets);
+            $classifiedIctAssets = $this->countRows((clone $ictAssets)->andWhere(
+                'a.confidentialityValue > 0 OR a.integrityValue > 0 OR a.availabilityValue > 0'
+            ));
+        }
         $assetClassificationRate = $totalIctAssets > 0 ? round(($classifiedIctAssets / $totalIctAssets) * 100) : 0;
 
         // Critical business functions (Art. 8)
-        $allProcesses = $this->businessProcessRepository->findAll();
-        $criticalProcesses = array_filter($allProcesses, fn($p) => $p->getCriticality() === 'critical' || $p->getCriticality() === 'high');
-        $processesWithRto = array_filter($criticalProcesses, fn($p) => $p->getRto() !== null);
-        $rtoCoverage = count($criticalProcesses) > 0 ? round((count($processesWithRto) / count($criticalProcesses)) * 100) : 0;
+        $criticalProcesses = $this->businessProcessRepository->createQueryBuilder('p')
+            ->where('p.criticality IN (:levels)')->setParameter('levels', ['critical', 'high']);
+        $criticalProcessCount = $this->countRows($criticalProcesses);
+        $processesWithRto = $this->countRows((clone $criticalProcesses)->andWhere('p.rto IS NOT NULL'));
+        $rtoCoverage = $criticalProcessCount > 0 ? round(($processesWithRto / $criticalProcessCount) * 100) : 0;
 
         // Controls implementation (Art. 9)
-        $ictControls = $this->controlRepository->findBy(['category' => ['access_control', 'cryptography', 'network_security', 'operations_security', 'system_acquisition']]);
-        if (count($ictControls) === 0) {
-            // Fallback: get all applicable controls
-            $ictControls = $tenant
-                ? $this->controlRepository->findApplicableControls($tenant)
-                : [];
+        $ictControls = $this->controlRepository->createQueryBuilder('c')
+            ->where('c.category IN (:categories)')
+            ->setParameter('categories', ['access_control', 'cryptography', 'network_security', 'operations_security', 'system_acquisition']);
+        if ($this->countRows($ictControls) === 0) {
+            // Fallback: all applicable controls
+            $ictControls = $this->controlRepository->createQueryBuilder('c')
+                ->where('c.tenant = :tenant')->andWhere('c.applicable = :applicable')
+                ->setParameter('tenant', $tenant)->setParameter('applicable', true);
+            $controlTotal = $tenant ? $this->countRows($ictControls) : 0;
+        } else {
+            $controlTotal = $this->countRows($ictControls);
         }
-        $implementedControls = count(array_filter($ictControls, fn($c) => $c->getImplementationStatus() === 'implemented'));
-        $controlImplementationRate = count($ictControls) > 0 ? round(($implementedControls / count($ictControls)) * 100) : 0;
+        $implementedControls = $controlTotal > 0
+            ? $this->countRows((clone $ictControls)->andWhere('c.implementationStatus = :implemented')->setParameter('implemented', 'implemented'))
+            : 0;
+        $controlImplementationRate = $controlTotal > 0 ? round(($implementedControls / $controlTotal) * 100) : 0;
 
         return [
             'total_risks' => $totalRisks,
@@ -218,7 +255,7 @@ class DoraComplianceController extends AbstractController
             'treatment_rate' => $treatmentRate,
             'ict_assets' => $totalIctAssets,
             'asset_classification_rate' => $assetClassificationRate,
-            'critical_processes' => count($criticalProcesses),
+            'critical_processes' => $criticalProcessCount,
             'rto_coverage' => $rtoCoverage,
             'control_implementation_rate' => $controlImplementationRate,
             'score' => round(($treatmentRate + $assetClassificationRate + $rtoCoverage + $controlImplementationRate) / 4),
@@ -230,75 +267,65 @@ class DoraComplianceController extends AbstractController
      */
     private function getIctIncidentManagementMetrics(): array
     {
-        $allIncidents = $this->incidentRepository->findAll();
-        $thisYear = (new DateTime())->format('Y');
+        $yearStart = new DateTimeImmutable('first day of january this year midnight');
+        $yearEnd = $yearStart->modify('+1 year');
+        $openStates = [IncidentStatus::Reported->value, IncidentStatus::InInvestigation->value, IncidentStatus::InResolution->value];
 
-        // Filter for ICT-related incidents
-        $ictIncidents = array_filter($allIncidents, function ($incident) {
-            $category = strtolower($incident->getCategory() ?? '');
-            $title = strtolower($incident->getTitle() ?? '');
-            $keywords = ['ict', 'cyber', 'system', 'network', 'data', 'security', 'malware', 'breach', 'outage'];
-
-            foreach ($keywords as $keyword) {
-                if (str_contains($category, $keyword) || str_contains($title, $keyword)) {
-                    return true;
-                }
-            }
-
-            // No ICT keyword matched → not counted as ICT-related. (Previously
-            // this returned true, so EVERY incident was classified ICT and the
-            // keyword filter above was dead code — DORA Art. 17 ICT-incident
-            // counts were really just total-incident counts.)
-            return false;
-        });
-
-        $totalIctIncidents = count($ictIncidents);
+        // Filter for ICT-related incidents (no keyword match = not ICT-related)
+        $ictIncidents = $this->matching(
+            $this->incidentRepository->createQueryBuilder('i'),
+            ['i.category', 'i.title'],
+            ['ict', 'cyber', 'system', 'network', 'data', 'security', 'malware', 'breach', 'outage'],
+        );
+        $totalIctIncidents = $this->countRows($ictIncidents);
 
         // Major ICT-related incidents: the DORA Art. 18 classification, not the severity.
-        $isMajor = static fn ($i): bool => $i->getIctIncidentClassification() === ReportingPlanner::DORA_MAJOR;
-        $majorIncidents = array_filter($ictIncidents, $isMajor);
-        $totalMajorIncidents = count($majorIncidents);
+        $major = (clone $ictIncidents)->andWhere('i.ictIncidentClassification = :major')->setParameter('major', ReportingPlanner::DORA_MAJOR);
+        $totalMajorIncidents = $this->countRows($major);
 
-        // Incidents this year
-        $incidentsThisYear = array_filter($ictIncidents, fn($i) => $i->getDetectedAt() !== null && $i->getDetectedAt()->format('Y') === $thisYear
-        );
-        $majorIncidentsYtd = count(array_filter($incidentsThisYear, $isMajor));
+        $thisYear = static fn (QueryBuilder $qb): QueryBuilder => (clone $qb)
+            ->andWhere('i.detectedAt >= :yearStart')->andWhere('i.detectedAt < :yearEnd')
+            ->setParameter('yearStart', $yearStart)->setParameter('yearEnd', $yearEnd);
+        $majorIncidentsYtd = $this->countRows($thisYear($major));
 
-        // Open incidents
-        $openIncidents = array_filter($ictIncidents, fn($i) => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true));
-        $openMajorIncidents = array_filter($majorIncidents, fn($i) => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true));
+        $open = static fn (QueryBuilder $qb): QueryBuilder => (clone $qb)->andWhere('i.status IN (:open)')->setParameter('open', $openStates);
+        $openIncidents = $this->countRows($open($ictIncidents));
+        $openMajorIncidents = $this->countRows($open($major));
 
-        // Initial notification in time (Art. 19 (4) (a)), from the DORA reporting duties
-        $reportedIn4h = count(array_filter(
-            $majorIncidents,
-            fn ($i): bool => $this->reportingPlanner->duty($i, SlaDeadlineType::DoraInitialNotification4h)?->isReportedInTime() === true,
-        ));
-        $reportingComplianceRate = $totalMajorIncidents > 0 ? round(($reportedIn4h / $totalMajorIncidents) * 100) : 0;
-
-        // Mean Time To Resolve (MTTR)
-        $resolvedIncidents = array_filter($incidentsThisYear, fn($i) => $i->getResolvedAt() !== null);
-        $mttrHours = 0;
-        if (count($resolvedIncidents) > 0) {
-            $totalHours = 0;
-            foreach ($resolvedIncidents as $incident) {
-                if ($incident->getDetectedAt() !== null) {
-                    $diff = $incident->getDetectedAt()->diff($incident->getResolvedAt());
-                    $totalHours += ($diff->days * 24) + $diff->h;
+        // Initial notification in time (Art. 19 (4) (a)), from the DORA reporting duties: needs the major rows
+        $reportedIn4h = 0;
+        if ($totalMajorIncidents > 0) {
+            foreach ((clone $major)->setMaxResults(1000)->getQuery()->getResult() as $incident) {
+                if ($this->reportingPlanner->duty($incident, SlaDeadlineType::DoraInitialNotification4h)?->isReportedInTime() === true) {
+                    ++$reportedIn4h;
                 }
             }
-            $mttrHours = round($totalHours / count($resolvedIncidents));
+        }
+        $reportingComplianceRate = $totalMajorIncidents > 0 ? round(($reportedIn4h / $totalMajorIncidents) * 100) : 0;
+
+        // Mean Time To Resolve (MTTR): only the two dates of this year's resolved incidents
+        $resolved = $thisYear($ictIncidents)->andWhere('i.resolvedAt IS NOT NULL')
+            ->select('i.detectedAt AS detected, i.resolvedAt AS resolved')->getQuery()->getScalarResult();
+        $mttrHours = 0;
+        if (count($resolved) > 0) {
+            $totalHours = 0;
+            foreach ($resolved as $row) {
+                $diff = (new DateTimeImmutable($row['detected']))->diff(new DateTimeImmutable($row['resolved']));
+                $totalHours += ($diff->days * 24) + $diff->h;
+            }
+            $mttrHours = round($totalHours / count($resolved));
         }
 
         // Incident classification compliance
-        $classifiedIncidents = count(array_filter($ictIncidents, fn($i) => $i->getSeverity() !== null));
+        $classifiedIncidents = $this->countRows((clone $ictIncidents)->andWhere('i.severity IS NOT NULL'));
         $classificationRate = $totalIctIncidents > 0 ? round(($classifiedIncidents / $totalIctIncidents) * 100) : 0;
 
         return [
             'total_incidents' => $totalIctIncidents,
             'major_incidents' => $totalMajorIncidents,
             'major_incidents_ytd' => $majorIncidentsYtd,
-            'open_incidents' => count($openIncidents),
-            'open_major_incidents' => count($openMajorIncidents),
+            'open_incidents' => $openIncidents,
+            'open_major_incidents' => $openMajorIncidents,
             'reporting_compliance_rate' => $reportingComplianceRate,
             'mttr_hours' => $mttrHours,
             'classification_rate' => $classificationRate,
@@ -311,50 +338,46 @@ class DoraComplianceController extends AbstractController
      */
     private function getResilienceTestingMetrics(): array
     {
-        $thisYear = (new DateTime())->format('Y');
+        $yearStart = new DateTimeImmutable('first day of january this year midnight');
 
         // BC Exercises / Resilience Tests
-        $allExercises = $this->bcExerciseRepository->findAll();
-        $exercisesThisYear = array_filter($allExercises, fn($e) => $e->getExerciseDate() !== null && $e->getExerciseDate()->format('Y') === $thisYear
-        );
-        $completedExercises = array_filter($exercisesThisYear, fn($e) => $e->getStatus() === BCExerciseStatus::Completed->value);
+        $exercisesThisYear = $this->bcExerciseRepository->createQueryBuilder('e')
+            ->where('e.exerciseDate >= :yearStart')->andWhere('e.exerciseDate < :yearEnd')
+            ->setParameter('yearStart', $yearStart)->setParameter('yearEnd', $yearStart->modify('+1 year'));
+        $exercisesPlanned = $this->countRows($exercisesThisYear);
+        $exercisesCompleted = $this->countRows((clone $exercisesThisYear)
+            ->andWhere('e.status = :completed')->setParameter('completed', BCExerciseStatus::Completed->value));
 
         // BC Plans coverage
-        $allPlans = $this->bcPlanRepository->findAll();
-        $activePlans = array_filter($allPlans, fn($p) => $p->getStatus() === 'approved' || $p->getStatus() === 'active');
-        $testedPlans = array_filter($activePlans, fn($p) => $p->getLastTested() !== null
-        );
+        $activePlans = $this->bcPlanRepository->createQueryBuilder('p')
+            ->where('p.status IN (:active)')->setParameter('active', ['approved', 'active']);
+        $activePlanCount = $this->countRows($activePlans);
 
-        // Critical processes with BC plans
-        $criticalProcesses = array_filter($this->businessProcessRepository->findAll(), fn($p) => $p->getCriticality() === 'critical');
-        // BusinessProcess has no getBusinessContinuityPlan() — the relation is owned by
-        // BusinessContinuityPlan (ManyToOne → BusinessProcess). Query the BC plan repo instead.
-        $processesWithBcPlan = array_filter($criticalProcesses, fn($p) => $this->bcPlanRepository->findOneBy(['businessProcess' => $p]) !== null);
-        $bcPlanCoverage = count($criticalProcesses) > 0 ? round((count($processesWithBcPlan) / count($criticalProcesses)) * 100) : 0;
+        // Critical processes with BC plans (the relation is owned by BusinessContinuityPlan)
+        $criticalProcesses = $this->businessProcessRepository->createQueryBuilder('bp')
+            ->where('bp.criticality = :critical')->setParameter('critical', 'critical');
+        $criticalCount = $this->countRows($criticalProcesses);
+        $withPlan = $this->countRows((clone $criticalProcesses)->andWhere(
+            'EXISTS (SELECT 1 FROM ' . BusinessContinuityPlan::class . ' pl WHERE pl.businessProcess = bp)'
+        ));
+        $bcPlanCoverage = $criticalCount > 0 ? round(($withPlan / $criticalCount) * 100) : 0;
 
         // Training / awareness for resilience
-        $allTrainings = $this->trainingRepository->findAll();
-        $resilienceTrainings = array_filter($allTrainings, function ($t) {
-            $searchText = strtolower(($t->getTitle() ?? '') . ' ' . ($t->getDescription() ?? '') . ' ' . ($t->getTrainingType() ?? ''));
-            $keywords = ['resilience', 'continuity', 'disaster', 'recovery', 'backup', 'incident'];
-
-            foreach ($keywords as $keyword) {
-                if (str_contains($searchText, $keyword)) {
-                    return true;
-                }
-            }
-            return false;
-        });
+        $resilienceTrainings = $this->countRows($this->matching(
+            $this->trainingRepository->createQueryBuilder('t'),
+            ['t.title', 't.description', 't.trainingType'],
+            ['resilience', 'continuity', 'disaster', 'recovery', 'backup', 'incident'],
+        ));
 
         // Minimum 1 exercise per year requirement
-        $exerciseCompliance = count($completedExercises) >= 1 ? 100 : (count($exercisesThisYear) > 0 ? 50 : 0);
+        $exerciseCompliance = $exercisesCompleted >= 1 ? 100 : ($exercisesPlanned > 0 ? 50 : 0);
 
         return [
-            'exercises_planned' => count($exercisesThisYear),
-            'exercises_completed' => count($completedExercises),
-            'active_bc_plans' => count($activePlans),
+            'exercises_planned' => $exercisesPlanned,
+            'exercises_completed' => $exercisesCompleted,
+            'active_bc_plans' => $activePlanCount,
             'bc_plan_coverage' => $bcPlanCoverage,
-            'resilience_trainings' => count($resilienceTrainings),
+            'resilience_trainings' => $resilienceTrainings,
             'exercise_compliance' => $exerciseCompliance,
             'score' => round(($exerciseCompliance + $bcPlanCoverage) / 2),
         ];
@@ -365,50 +388,41 @@ class DoraComplianceController extends AbstractController
      */
     private function getThirdPartyRiskMetrics(): array
     {
-        $allSuppliers = $this->supplierRepository->findAll();
-
         // ICT third-party providers (Supplier has no generic "type"; use ictFunctionType + serviceProvided)
-        $ictProviders = array_filter($allSuppliers, function ($supplier) {
-            $type = strtolower($supplier->getIctFunctionType() ?? '');
-            $services = strtolower($supplier->getServiceProvided() ?? '');
-            $keywords = ['ict', 'it ', 'cloud', 'software', 'hosting', 'data', 'network', 'saas', 'iaas', 'paas'];
-
-            foreach ($keywords as $keyword) {
-                if (str_contains($type, $keyword) || str_contains($services, $keyword)) {
-                    return true;
-                }
-            }
-            return false;
-        });
-
-        $totalIctProviders = count($ictProviders);
+        $ictProviders = $this->matching(
+            $this->supplierRepository->createQueryBuilder('s'),
+            ['s.ictFunctionType', 's.serviceProvided'],
+            ['ict', 'it ', 'cloud', 'software', 'hosting', 'data', 'network', 'saas', 'iaas', 'paas'],
+        );
+        $totalIctProviders = $this->countRows($ictProviders);
 
         // Critical ICT providers
-        $criticalProviders = array_filter($ictProviders, fn($s) => $s->getCriticality() === 'critical' || $s->getCriticality() === 'high');
-        $totalCriticalProviders = count($criticalProviders);
+        $criticalProviders = (clone $ictProviders)->andWhere('s.criticality IN (:critical)')->setParameter('critical', ['critical', 'high']);
+        $totalCriticalProviders = $this->countRows($criticalProviders);
 
-        // Assessed providers (Supplier uses getLastSecurityAssessment())
-        $assessedProviders = array_filter($criticalProviders, fn($s) => $s->getLastSecurityAssessment() !== null);
-        $assessmentRate = $totalCriticalProviders > 0 ? round((count($assessedProviders) / $totalCriticalProviders) * 100) : 0;
+        // Assessed providers
+        $assessed = $this->countRows((clone $criticalProviders)->andWhere('s.lastSecurityAssessment IS NOT NULL'));
+        $assessmentRate = $totalCriticalProviders > 0 ? round(($assessed / $totalCriticalProviders) * 100) : 0;
 
-        // Overdue assessments (> 12 months)
-        $overdueAssessments = count(array_filter($criticalProviders, fn($s) => $s->getLastSecurityAssessment() === null || $s->getLastSecurityAssessment()->diff(new DateTime())->days > 365
-        ));
+        // Overdue assessments (more than 365 full days ago, or never)
+        $overdueAssessments = $this->countRows((clone $criticalProviders)
+            ->andWhere('s.lastSecurityAssessment IS NULL OR s.lastSecurityAssessment <= :overdue')
+            ->setParameter('overdue', new DateTimeImmutable('-366 days')));
 
-        // Concentration risk — use getIctCriticality() or getCriticality(); no getDependencyLevel() on Supplier
-        $highDependencyProviders = array_filter($ictProviders, fn($s) => $s->getIctCriticality() === 'critical' || $s->getIctCriticality() === 'important');
+        // Concentration risk
+        $highDependencyProviders = $this->countRows((clone $ictProviders)
+            ->andWhere('s.ictCriticality IN (:dependency)')->setParameter('dependency', ['critical', 'important']));
 
-        // Exit strategies (Supplier has hasExitStrategy() bool; no getExitStrategy() string getter)
-        $providersWithExitStrategy = array_filter($criticalProviders, fn($s) => $s->hasExitStrategy()
-        );
-        $exitStrategyRate = $totalCriticalProviders > 0 ? round((count($providersWithExitStrategy) / $totalCriticalProviders) * 100) : 0;
+        // Exit strategies
+        $withExitStrategy = $this->countRows((clone $criticalProviders)->andWhere('s.hasExitStrategy = true'));
+        $exitStrategyRate = $totalCriticalProviders > 0 ? round(($withExitStrategy / $totalCriticalProviders) * 100) : 0;
 
         return [
             'total_ict_providers' => $totalIctProviders,
             'critical_providers' => $totalCriticalProviders,
             'assessment_rate' => $assessmentRate,
             'overdue_assessments' => $overdueAssessments,
-            'high_dependency_providers' => count($highDependencyProviders),
+            'high_dependency_providers' => $highDependencyProviders,
             'exit_strategy_rate' => $exitStrategyRate,
             'score' => round(($assessmentRate + $exitStrategyRate) / 2),
         ];
@@ -419,27 +433,31 @@ class DoraComplianceController extends AbstractController
      */
     private function getInformationSharingMetrics(): array
     {
-        // Information sharing is mostly organizational/process based
-        // This can be tracked through documented processes and controls
-
+        // Information sharing is mostly organizational/process based, tracked through controls
         $tenant = $this->getUser()?->getTenant();
-        $infoSharingControls = $this->controlRepository->findBy(['category' => 'information_sharing']);
-        if (count($infoSharingControls) === 0) {
-            // Look for controls with information sharing in name
-            $allControls = $tenant
-                ? $this->controlRepository->findApplicableControls($tenant)
-                : [];
-            $infoSharingControls = array_filter($allControls, function ($c) {
-                $name = strtolower($c->getName() ?? '');
-                return str_contains($name, 'information sharing') || str_contains($name, 'threat intelligence');
-            });
+        $controls = $this->controlRepository->createQueryBuilder('c')
+            ->where('c.category = :category')->setParameter('category', 'information_sharing');
+        if ($this->countRows($controls) === 0) {
+            // Look for applicable controls with information sharing in the name
+            $controls = $this->matching(
+                $this->controlRepository->createQueryBuilder('c')
+                    ->where('c.tenant = :tenant')->andWhere('c.applicable = :applicable')
+                    ->setParameter('tenant', $tenant)->setParameter('applicable', true),
+                ['c.name'],
+                ['information sharing', 'threat intelligence'],
+            );
+            $total = $tenant ? $this->countRows($controls) : 0;
+        } else {
+            $total = $this->countRows($controls);
         }
 
-        $implemented = count(array_filter($infoSharingControls, fn($c) => $c->getImplementationStatus() === 'implemented'));
-        $implementationRate = count($infoSharingControls) > 0 ? round(($implemented / count($infoSharingControls)) * 100) : 0;
+        $implemented = $total > 0
+            ? $this->countRows((clone $controls)->andWhere('c.implementationStatus = :implemented')->setParameter('implemented', 'implemented'))
+            : 0;
+        $implementationRate = $total > 0 ? round(($implemented / $total) * 100) : 0;
 
         return [
-            'controls_total' => count($infoSharingControls),
+            'controls_total' => $total,
             'controls_implemented' => $implemented,
             'implementation_rate' => $implementationRate,
             'score' => $implementationRate,

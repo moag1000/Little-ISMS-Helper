@@ -12,6 +12,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NotificationRuleRepository::class)]
 #[ORM\Table(name: 'notification_rule')]
@@ -34,6 +35,11 @@ class NotificationRule
     private string $name = '';
 
     #[ORM\Column(name: 'event_type', length: 80)]
+    #[Assert\Choice(choices: [
+        'data_breach.created', 'data_breach.severity_changed', 'incident.created', 'incident.severity_high',
+        'risk.created', 'risk.score_critical', 'control.evidence_expired', 'audit.finding_created',
+        'document.approval_required',
+    ])]
     private string $eventType = '';
 
     /** @var array<int, mixed> persisted JSON — elements are expected to be arrays, but legacy rows may hold strays */
@@ -41,6 +47,7 @@ class NotificationRule
     private array $conditions = [];
 
     #[ORM\Column(name: 'severity_filter', length: 32, nullable: true)]
+    #[Assert\Choice(choices: ['low', 'medium', 'high', 'critical'])]
     private ?string $severityFilter = null;
 
     #[ORM\Column(name: 'is_active')]

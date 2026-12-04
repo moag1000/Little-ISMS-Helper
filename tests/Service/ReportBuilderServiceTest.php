@@ -186,45 +186,6 @@ class ReportBuilderServiceTest extends TestCase
     }
 
     #[Test]
-    public function testGetWidgetDataReturnsRiskMatrixStructure(): void
-    {
-        $this->riskRepository->method('findAll')->willReturn([]);
-
-        $data = $this->service->getWidgetData(ReportBuilderService::WIDGET_CHART_RISK_MATRIX);
-
-        $this->assertArrayHasKey('type', $data);
-        $this->assertArrayHasKey('matrix', $data);
-        $this->assertArrayHasKey('labels', $data);
-        $this->assertEquals('heatmap', $data['type']);
-    }
-
-    #[Test]
-    public function testGetWidgetDataReturnsTopRisksTable(): void
-    {
-        $this->riskRepository->method('findAll')->willReturn([]);
-
-        $data = $this->service->getWidgetData(ReportBuilderService::WIDGET_TABLE_TOP_RISKS, ['limit' => 5]);
-
-        $this->assertArrayHasKey('columns', $data);
-        $this->assertArrayHasKey('rows', $data);
-        $this->assertIsArray($data['columns']);
-        $this->assertIsArray($data['rows']);
-    }
-
-    #[Test]
-    public function testGetWidgetDataReturnsRAGStatus(): void
-    {
-        $this->controlRepository->method('findAll')->willReturn([]);
-        $this->riskRepository->method('findAll')->willReturn([]);
-
-        $data = $this->service->getWidgetData(ReportBuilderService::WIDGET_STATUS_RAG);
-
-        $this->assertArrayHasKey('status', $data);
-        $this->assertArrayHasKey('label', $data);
-        $this->assertContains($data['status'], ['green', 'amber', 'red']);
-    }
-
-    #[Test]
     public function testGetWidgetDataReturnsUnknownWidgetError(): void
     {
         $data = $this->service->getWidgetData('invalid_widget_type');

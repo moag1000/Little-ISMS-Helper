@@ -77,6 +77,7 @@ class SupplierCriticalityLevel
      */
     #[ORM\Column(length: 30, nullable: true)]
     #[Assert\Length(max: 30)]
+    #[Assert\Choice(choices: ['danger', 'warning', 'info', 'secondary', 'success', 'primary', 'dark'])]
     private ?string $color = null;
 
     /**

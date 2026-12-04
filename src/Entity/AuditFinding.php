@@ -89,9 +89,11 @@ class AuditFinding
     private ?string $description = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(choices: ['major_nc', 'minor_nc', 'observation', 'opportunity'])]
     private string $type = self::TYPE_MINOR_NC;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['critical', 'high', 'medium', 'low'])]
     private string $severity = self::SEVERITY_MEDIUM;
 
     #[ORM\Column(length: 30)]
@@ -106,6 +108,9 @@ class AuditFinding
      * Values: internal_audit | external_audit | incident | review | customer_complaint | management_review
      */
     #[ORM\Column(length: 50, nullable: true)]
+    #[Assert\Choice(choices: [
+        'internal_audit', 'external_audit', 'incident', 'review', 'customer_complaint', 'management_review',
+    ])]
     private ?string $source = null;
 
     /** Clause/control reference (e.g. "ISO 27001 A.5.1", "Clause 9.3"). */
