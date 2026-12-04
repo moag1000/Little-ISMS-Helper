@@ -28,8 +28,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *   - Linked Annex A controls (ISO 27001:2022)
  *   - Linked BSI Bausteine (200-2)
  *   - Linked DORA articles
- *   - DORA-Stand stamp (`2025-01-17`) when DORA-relevant
- *   - Climate-Change-Amd. 1:2024 marker (ISO top_level only)
+ *   - DORA validity line when DORA-relevant
+ *   - ISO/IEC 27001 Amd 1:2024 (climate change) line (ISO top_level only)
  *
  * No tenant variables flow into the header — the generator owns the
  * full text — so the leak detector cannot trip on it.
@@ -46,7 +46,14 @@ final class DocumentGeneratorNormAnkerHeaderTest extends TestCase
         $documentRepo = $this->createMock(DocumentRepository::class);
         $tagRepo = $this->createMock(TagRepository::class);
         $variableCollector = $this->createMock(VariableCollector::class);
+        // The header labels come from the policy_wizard domain, in the policy's language.
         $translator = $this->createMock(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(static fn (string $key): string => match ($key) {
+            'policy_wizard.document.norm_anchor' => 'Norm-Anker',
+            'policy_wizard.document.dora_validity' => 'DORA gilt seit 17.01.2025',
+            'policy_wizard.document.climate_amendment' => 'ISO/IEC 27001:2022/Amd 1:2024 (Klimawandel) berücksichtigt',
+            default => $key,
+        });
         $sectionRepo = $this->createMock(DocumentSectionRepository::class);
 
         return new DocumentGenerator(
@@ -118,7 +125,7 @@ final class DocumentGeneratorNormAnkerHeaderTest extends TestCase
         $generator = $this->makeGenerator();
         $output = $generator->prependNormAnkerHeader($template, 'body');
 
-        self::assertStringContainsString('DORA-Stand: 2025-01-17', $output);
+        self::assertStringContainsString('DORA gilt seit 17.01.2025', $output);
     }
 
     #[Test]
@@ -134,7 +141,7 @@ final class DocumentGeneratorNormAnkerHeaderTest extends TestCase
         $generator = $this->makeGenerator();
         $output = $generator->prependNormAnkerHeader($template, 'body');
 
-        self::assertStringContainsString('Climate-Change Amd. 1:2024 angewandt', $output);
+        self::assertStringContainsString('Amd 1:2024 (Klimawandel)', $output);
         self::assertStringContainsString('A.5.1', $output);
     }
 
@@ -151,7 +158,7 @@ final class DocumentGeneratorNormAnkerHeaderTest extends TestCase
         $generator = $this->makeGenerator();
         $output = $generator->prependNormAnkerHeader($template, 'body');
 
-        self::assertStringNotContainsString('Climate-Change Amd. 1:2024', $output);
+        self::assertStringNotContainsString('Amd 1:2024', $output);
     }
 
     #[Test]

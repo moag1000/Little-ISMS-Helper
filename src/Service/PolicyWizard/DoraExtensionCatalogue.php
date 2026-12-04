@@ -16,7 +16,7 @@ use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
  *
  *   - 6 NEW   — standalone DORA-only PolicyTemplate rows seeded by
  *               {@see \App\Command\SeedDoraPolicyTemplatesCommand}.
- *   - 19 EXT  — appended as a `## DORA-Erweiterung (Art. X)` section
+ *   - 19 EXT  — appended as a `## <DORA supplement title>` section
  *               to the equivalent ISO topic policy (this catalogue).
  *   - 1 REP   — Network Security (Art. 9.4) — DORA replaces the ISO
  *               A.8.20-A.8.23 set wholesale; surfaced here as a single

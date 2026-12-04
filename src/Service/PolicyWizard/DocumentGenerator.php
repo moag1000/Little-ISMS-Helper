@@ -45,9 +45,9 @@ use Throwable;
  *   4. Create or version-bump the {@see Document} (§10 immutability).
  *   5. Link to every Annex A / Baustein / DORA-Article control via
  *      {@see DocumentControlLink} (§8.1).
- *   6. Update the SoA on the matching {@see Control} entity:
- *      max-comparator on implementation_status (NEVER downgrade),
- *      attach evidence-document, snapshot justification (§8.2).
+ *   6. Update the SoA via {@see SoaAutoUpdateService} (max comparator on
+ *      implementation_status, never downgrade) and attach the policy as
+ *      evidence to the linked controls (§8.2) — never `applicable`/justification.
  *   7. Apply tags per §8.5: `policy-wizard-generated`,
  *      `standard:<code>`, `topic:<key>`, `version:<n>`,
  *      `wizard-run:<id>`, plus `dora-validity:2025-01-17` for DORA
@@ -80,31 +80,6 @@ use Throwable;
  */
 final class DocumentGenerator implements DocumentGeneratorInterface
 {
-    /**
-     * Implementation-status rank used by the §8.2 max-comparator.
-     * Higher = more advanced; we only ever bump UP. The wizard's own
-     * level is `partial_documented`. Existing tenant labels follow
-     * Control entity's enum (`not_started`/`planned`/`in_progress`/
-     * `implemented`/`verified`); we coerce via {@see STATUS_RANK}.
-     */
-    private const STATUS_RANK = [
-        'not_started' => 0,
-        'not_implemented' => 0,
-        'planned' => 1,
-        'partial_documented' => 2,
-        'in_progress' => 3,
-        'implemented' => 4,
-        'fully_implemented' => 4,
-        'verified' => 5,
-    ];
-
-    /**
-     * Status the wizard wants to write when bumping (§8.2 — "Policy
-     * generation = documented but not yet operating"). Mapped to the
-     * Control entity's existing enum so the column constraint holds.
-     */
-    private const WIZARD_STATUS_LABEL = 'in_progress';
-
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly PolicyTemplateRepository $templateRepository,
@@ -143,6 +118,11 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      */
     public function generate(WizardRun $run): array
     {
+        // Per-run state: the service lives on in a worker or a test kernel, and a template
+        // object is the same for the next organisation — its DORA mark must not carry over.
+        $this->doraExtensionApplied = [];
+        $this->extensionsApplied = [];
+
         $tenant = $run->getTenant();
         if ($tenant === null) {
             throw new TenantOrphanException(null, 'WizardRun must have a tenant.');
@@ -703,6 +683,11 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             (string) $template->getTopic(),
             $run->getStandardsAdopted() ?? [],
             fn (string $key, string $standard): string => $this->resolvePolicyTranslation($key, $standard),
+            fn (string $standard): string => '## ' . $this->translator->trans(
+                'policy_wizard.document.extension_heading',
+                ['%standard%' => $this->translator->trans('policy_wizard.standard_badge.' . $standard, [], 'policy_wizard')],
+                'policy_wizard',
+            ),
         );
         $this->extensionsApplied[spl_object_id($template)] = $result['applied'];
 
@@ -823,27 +808,47 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             return $body;
         }
 
-        $extensionKey = sprintf(
-            'policy.iso27001.%s.v%d.dora_extension.body',
-            $topic,
-            $template->getVersion(),
-        );
-        $extensionBody = $this->resolvePolicyTranslation($extensionKey, 'iso27001');
+        // The DORA supplements of the ISO topics are DORA prose: they live in the DORA domain
+        // (policy_dora), keyed under the ISO topic. Looking only in the ISO domains never found
+        // them, so no DORA organisation ever got a DORA section.
+        $prefix = sprintf('policy.iso27001.%s.v%d.dora_extension', $topic, $template->getVersion());
+        $extensionBody = $this->resolveExtensionText($prefix . '.body');
         // No text for this topic → nothing appended and no tag: the policy must
         // never claim (or print as a stub) a DORA section it does not contain.
-        if ($extensionBody === $extensionKey) {
+        if ($extensionBody === null) {
             return $body;
         }
 
-        $heading = sprintf(
-            '## DORA-Erweiterung (%s)',
+        $title = $this->resolveExtensionText($prefix . '.title') ?? sprintf(
+            '%s (%s)',
+            $this->translator->trans(
+                'policy_wizard.document.extension_heading',
+                ['%standard%' => $this->translator->trans('policy_wizard.standard_badge.dora', [], 'policy_wizard')],
+                'policy_wizard',
+            ),
             implode(' / ', $articles),
         );
 
         // Mark for tag emission downstream.
         $this->doraExtensionApplied[spl_object_id($template)] = true;
 
-        return rtrim($body) . "\n\n" . $heading . "\n\n" . $extensionBody . "\n\n";
+        return SectionExtension\PolicyBodyComposer::insertBeforeClosingNote(
+            $body,
+            '## ' . $title . "\n\n" . trim($extensionBody),
+        );
+    }
+
+    /** A DORA supplement text (DORA domain first, then the ISO domains), or null when not written. */
+    private function resolveExtensionText(string $key): ?string
+    {
+        foreach (['dora', 'iso27001'] as $standard) {
+            $text = $this->resolvePolicyTranslation($key, $standard);
+            if ($text !== '' && $text !== $key) {
+                return $text;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -945,7 +950,8 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             return $body;
         }
 
-        $header = '> **Norm-Anker:** ' . implode(' | ', $segments);
+        $header = '> **' . $this->translator->trans('policy_wizard.document.norm_anchor', [], 'policy_wizard')
+            . ':** ' . implode(' | ', $segments);
 
         $supplements = [];
         // DORA-Stand line — emit when the template itself is DORA OR
@@ -953,7 +959,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $isDoraTemplate = $template->getStandard() === 'dora';
         $isDoraExtension = ($this->doraExtensionApplied[spl_object_id($template)] ?? false) === true;
         if ($isDoraTemplate || $isDoraExtension) {
-            $supplements[] = 'DORA-Stand: 2025-01-17';
+            $supplements[] = $this->translator->trans('policy_wizard.document.dora_validity', [], 'policy_wizard');
         }
 
         // Climate-Change line — only on ISO 27001 top-level renders that
@@ -964,7 +970,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             && $template->getTopic() === 'top_level'
             && $template->isClimateChangeWording()
         ) {
-            $supplements[] = 'Climate-Change Amd. 1:2024 angewandt';
+            $supplements[] = $this->translator->trans('policy_wizard.document.climate_amendment', [], 'policy_wizard');
         }
 
         if ($supplements !== []) {
@@ -1291,39 +1297,26 @@ final class DocumentGenerator implements DocumentGeneratorInterface
     }
 
     /**
-     * §8.2 — SoA update. The Control entity *is* the SoA row in this
-     * codebase (it carries `applicable`, `implementationStatus`,
-     * `justification`, `evidenceDocuments`). We:
-     *   - flip `applicable=true` if not already (policy presence implies in-scope)
-     *   - bump `implementationStatus` to `in_progress` ONLY if currently lower
-     *   - attach `document` to `evidenceDocuments` ManyToMany
-     *   - write a justification snapshot describing the wizard run
+     * §8.2 — SoA update. The status bump of the linked controls has one writer,
+     * {@see SoaAutoUpdateService} (max comparator, audit entry per control); the
+     * fulfilment rows go through {@see PolicyFulfillmentSyncService}. Here the policy is
+     * only attached as evidence to the controls it names.
+     *
+     * The generator does not touch `applicable` or `justification`: whether a control
+     * applies is the SoA decision (Step "Anwendbarkeit", {@see AnnexAApplicabilityApplier}),
+     * and a generated policy is no reason for an exclusion to flip or its reason to be
+     * replaced by a run stamp.
      */
     private function updateSoa(Document $document, PolicyTemplate $template, Tenant $tenant, WizardRun $run): void
     {
+        $this->soaAutoUpdateService?->propagateForDocument($document, $run);
+        $this->policyFulfillmentSync?->syncForDocument($document, $run);
+
         $refs = array_merge(
             $template->getLinkedAnnexAControls() ?? [],
             $template->getLinkedBausteine() ?? [],
             $template->getLinkedDoraArticles() ?? [],
         );
-
-        // User-mandate (2026-05-08): delegate the implementation-status
-        // bump + audit-trail emission to {@see SoaAutoUpdateService} so
-        // a `policy_wizard.soa_auto_updated` event lands in the trail
-        // for every actually-changed row + a `soa_self_assessment` event
-        // is added on single-user tenants. The service mirrors the same
-        // STATUS_RANK matrix as this class, so semantics stay identical.
-        // Falls back to the inline max-comparator when the service is
-        // not wired (legacy unit tests instantiate DocumentGenerator
-        // without it).
-        if ($this->soaAutoUpdateService !== null) {
-            $this->soaAutoUpdateService->propagateForDocument($document, $run);
-        }
-
-        $this->policyFulfillmentSync?->syncForDocument($document, $run);
-
-        $wizardRank = self::STATUS_RANK[self::WIZARD_STATUS_LABEL];
-
         foreach ($refs as $ref) {
             if (!is_string($ref) || $ref === '') {
                 continue;
@@ -1332,39 +1325,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             if ($control === null) {
                 continue;
             }
-
-            // Applicability — never downgrade from `false` to `false`,
-            // but the guarantee here is: policy implies applicable.
-            if ($control->isApplicable() !== true) {
-                $control->setApplicable(true);
-            }
-
-            // Implementation-status max-comparator (NEVER downgrade).
-            // Kept inline as belt-and-suspenders fallback when
-            // SoaAutoUpdateService is not wired; idempotent when the
-            // service already bumped the row (same target + comparator).
-            $current = $control->getImplementationStatus() ?? 'not_started';
-            $currentRank = self::STATUS_RANK[$current] ?? 0;
-            if ($currentRank < $wizardRank) {
-                $control->setImplementationStatus(self::WIZARD_STATUS_LABEL);
-            }
-
-            // Evidence link.
             $control->addEvidenceDocument($document);
-
-            // Justification snapshot — only set when empty so we never
-            // clobber tenant-authored text. Re-runs append per §8.2.
-            $existingJustification = $control->getJustification();
-            $stamp = sprintf(
-                'Policy "%s" generated by Policy-Wizard run #%d on %s',
-                $document->getOriginalFilename() ?? 'policy',
-                $run->getId() ?? 0,
-                (new DateTimeImmutable())->format('Y-m-d'),
-            );
-            if ($existingJustification === null || $existingJustification === '') {
-                $control->setJustification($stamp);
-            }
-
             $this->entityManager->persist($control);
         }
     }

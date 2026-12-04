@@ -38,7 +38,7 @@ use Throwable;
  * refactor in STEP 5 can be proven byte-identical:
  *
  *  (a) DORA scope active  → generated Document body contains
- *      `## DORA-Erweiterung (Art. X)` prose + dora tags.
+ *      `## <DORA supplement title>` prose + dora tags.
  *  (b) GDPR scope active  → DocumentSection rows created on the host ISO
  *      policy, one per catalogue entry for the matching topic.
  *
@@ -227,7 +227,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
     /**
      * When a run includes 'dora' in standardsAdopted, the ISO 27001 policy
      * body for topics that have a DORA extension MUST contain the
-     * `## DORA-Erweiterung (Art. X)` heading AND the dora tags must be emitted.
+     * `## <DORA supplement title>` heading AND the dora tags must be emitted.
      *
      * This pins the current DocumentGenerator.appendDoraExtensionIfApplicable
      * path so the registry-driven generic loop can be verified byte-identical.
@@ -249,7 +249,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
         $appended = $generator->appendDoraExtensionIfApplicable($template, $rawIsoBody, $run);
 
         self::assertStringContainsString(
-            '## DORA-Erweiterung (Art. 12)',
+            '## Title: policy.iso27001.backup.v1.dora_extension.title',
             $appended,
             'DORA extension heading must be present in body when scope is active',
         );
@@ -448,7 +448,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
         // DORA extension prose (checked via public helper).
         $rawBody = 'ISO body for policy.iso27001.incident_management.v1.body';
         $appended = $generator->appendDoraExtensionIfApplicable($template, $rawBody, $run);
-        self::assertStringContainsString('## DORA-Erweiterung', $appended, 'DORA prose must be present');
+        self::assertStringContainsString('## Title: policy.iso27001.incident_management.v1.dora_extension.title', $appended, 'DORA prose must be present');
 
         // GDPR section rows.
         $gdprSections = array_values(array_filter(
