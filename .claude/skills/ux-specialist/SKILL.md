@@ -1357,6 +1357,34 @@ export default class extends Controller {
 }
 ```
 
+## Gelernt im Projekt (Stand Welle 13) — vor jeder UI-Arbeit lesen
+
+Leitlinie des Auftraggebers: UI **einheitlich, schnell, sinnvoll**, KISS, HTML nur über Komponenten, möglichst Datenwiederverwendung.
+Quellen: De-Slop-Runde (`ux-review/*.csv`, Plan Welle 13 § 4), Gate-Liste in `CLAUDE.md`, Memory-Notizen, W15 (Barrierefreiheit, vorläufig).
+
+**De-Slop-Erkenntnisse (je mit Gate/Test):**
+1. *Phantom-Funktion:* Was fertig aussieht, aber niemand liest, ruft oder verlinkt (Einstellung ohne Leser, Variable ohne Erzeuger, Route ohne Link, Stimulus-Target ohne Controller). Vor dem Bauen den Verbraucher benennen (Gates 69/70/79, `AdminSettingConsumersTest`).
+2. *Stilles Grün:* „Keine Daten“ ist ein eigener Zustand, nie 100 %, „ok“ oder `|trans|default` über fehlendem Schlüssel (Gate 76). Leere Menge ≠ erfüllt.
+3. *Ein Vokabular, viele Schreibweisen:* ein Weg für Button, Pill, Modal, Statuston, Datum, Leerwert „—“ (Gates 62/71/77/78; `StatusVocabulary`, `|fa_date`). Neue Variante = Komponente erweitern, nicht daneben bauen.
+4. *Texte sparsam:* Toast = Partizip („Gespeichert.“), kein „erfolgreich“, kein „!“ (Gate 71); Hilfetext nur mit Norm, Beispiel, Folge oder Vorgabe, nie das Label wiederholen; Seitenuntertitel nur, wenn dort entschieden wird; Leerzustand „Keine X vorhanden.“; Alva-Hinweis ≤ 140 Zeichen mit einer Aktion.
+5. *Skelette statt Einzelseiten:* Liste = `fa-list-page`, Detail = Statusband + Anker + Links + Historie (Gates 73/75), Dialog = `fa-modal`, Seitenpanel = `fa-drawer`.
+
+**Interaktions-Regeln aus Fehlern:**
+- Keine nativen `alert/confirm/prompt` (Gate 67; `faToast`/`ui-actions#confirm`). Keine Inline-Zellbearbeitung: Änderungen über Drawer oder Formular.
+- Native Formulare mit `required` und unsichtbarem Fehlerfeld blocken lautlos: `novalidate` plus Guard, der `:invalid` sichtbar markiert; der `unsaved-changes`-Wächter gilt für alle POST-Formulare.
+- Aurora-CSS nie als `@import`-Barrel (FOUC), jede Datei als eigener `<link>` in `_aurora_styles.html.twig` und `assets/styles.css` in gleicher Reihenfolge (Test `stylesheet_wiring`).
+- Controller-Routen tragen kein eigenes `/{_locale}/`; Links über `path()`, nie fest verdrahtet.
+- Proaktive Hinweise im Alva-Stil, wo das System Daten übernehmen oder Setup vereinfachen kann (Übernahme anbieten, statt erneut erfassen zu lassen).
+- Ein GET schreibt nie (Vorschlag/Ableitung erst auf Klick, T4); Statuswerte und Nachweise setzt der Workflow-Schritt, das Formular zeigt sie `disabled`.
+
+**Barrierefreiheit (WCAG 2.2 AA, hell und dunkel, Gate 103):** Textfarbe nie aus Display-Tokens (`--primary` → `--primary-strong`, Warnung → `--warning-text`), Kontrast ≥ 4,5:1 je Fläche, Eingaberand ≥ 3:1; jede `<th>` mit `scope`, `<canvas>` mit `role="img"` + `aria-label`, Icon-Buttons mit `aria-label`, Klick auf Nicht-Interaktives nur mit `role="button"`, `tabindex="0"`, Enter/Space. Aus W15 (PR #1296, noch nicht gelesen, vor Zitat prüfen): nicht gemappte Bootstrap-Farbvariablen (`--bs-*` und `-rgb` Zwillinge), Reflow bei 320 px, Tastaturdurchlauf der Dialoge (Fokusfalle, Rückgabe, Esc), `aria-label` nicht an rollenlosen Elementen (wirkungslos).
+
+**Mobil:** unter 576 px werden Dialoge zum Bottom-Sheet (volle Breite, 44-px-Ziele, 16-px-Eingaben); Navigation unter 768 px = dieselbe Kopfzeile/Seitenleiste, kein zweites Menüsystem; Hover nur für `pointerType === 'mouse'`; Tabellen scrollen horizontal.
+
+**Prüfung vor dem PR:** `lint:twig`, Gates `--tier 1`, vitest, `check_a11y_static.py`, bei neuen Texten DE und EN (Domain explizit). „Sieht geprüft aus“ ist kein Beleg: Eigenschaft absichtlich kaputt machen, Test muss rot werden.
+
+**Lücke:** Erkenntnisse aus Michels anderen Projekten liegen dem Repo nicht vor; hier ergänzen, wenn er sie liefert.
+
 ## Design System Maintenance
 
 ### When to Create a New Component

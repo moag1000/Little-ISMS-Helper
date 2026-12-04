@@ -1,5 +1,8 @@
 # NIS2 Directive - Complete Reference Document
 
+> **Stand 2026-12:** Die Aussagen „expected before end of 2025“ sind überholt: NIS2UmsuCG ist in Kraft (BGBl. 2025 I Nr. 301), die gesetzliche Registrierungsfrist beim BSI ist abgelaufen. Aktuelles und DORA/KRITIS-Abgrenzung: `DORA_ABGRENZUNG.md`.
+
+
 **Directive (EU) 2022/2555** - Network and Information Security Directive 2
 
 ## Official Information

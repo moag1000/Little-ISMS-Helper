@@ -1,5 +1,7 @@
 # DORA RTS - ICT Risk Management Framework
 
+> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: ICT-Risikomanagement-RTS ist CDR (EU) 2024/1774 (2024/1772 ist die Klassifizierung von Vorfällen). Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
+
 **Commission Delegated Regulation (EU) 2024/1772**
 
 ## Official Information

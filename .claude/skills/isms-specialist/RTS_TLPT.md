@@ -1,5 +1,7 @@
 # DORA RTS - Threat-Led Penetration Testing (TLPT)
 
+> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: TLPT-RTS ist CDR (EU) 2025/1190 (Art. 26(11)); 2024/1774 ist der ICT-RMF-RTS. Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
+
 **Commission Delegated Regulation (EU) 2024/1774**
 
 ## Official Information
