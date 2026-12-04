@@ -741,6 +741,10 @@ select.fa-cyber-input__field {
 .fa-status-pill--warning { background: var(--warning-tint); color: var(--warning-text); border-color: var(--warning); }
 .fa-status-pill--danger  { background: var(--danger-tint);  color: var(--danger-strong);  border-color: var(--danger); }
 .fa-status-pill--neutral { background: var(--surface-2);    color: var(--fg-2);    border-color: var(--border); }
+/* The tints are translucent: on a Bootstrap `*-subtle` surface the pill's text lost contrast (danger 4.12:1, W15 nightly
+   run). Inside such a surface the pill sits on the opaque card surface. */
+.bg-warning-subtle .fa-status-pill, .bg-danger-subtle .fa-status-pill, .bg-success-subtle .fa-status-pill,
+.bg-info-subtle .fa-status-pill, .bg-primary-subtle .fa-status-pill { background-color: var(--surface); }
 
 /* ═══════════════════════════════════════════════════════════════════
    ENTITY-BADGE — ISMS-Entitäts-Marker (Finding, Risk, Control, …)
