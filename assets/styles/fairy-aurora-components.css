@@ -2840,6 +2840,13 @@ small.text-muted,
 .bg-success-subtle .text-muted,
 .bg-info-subtle .text-muted,
 .bg-primary-subtle .text-muted { color: var(--fg-2) !important; }
+/* `small.text-muted` / `.text-muted.small` (--fg-3, below) tie with the rule above and come later: on the tinted surfaces
+   --fg-3 is 4.15:1 (W15, nightly run). One more class wins. */
+.bg-warning-subtle .text-muted.small, .bg-warning-subtle small.text-muted,
+.bg-danger-subtle .text-muted.small,  .bg-danger-subtle small.text-muted,
+.bg-success-subtle .text-muted.small, .bg-success-subtle small.text-muted,
+.bg-info-subtle .text-muted.small,    .bg-info-subtle small.text-muted,
+.bg-primary-subtle .text-muted.small, .bg-primary-subtle small.text-muted { color: var(--fg-2) !important; }
 
 /* .lead (Bootstrap Hero-Paragraph) — Aurora-contrast */
 .lead { color: var(--fg); }

@@ -2623,6 +2623,15 @@ table.table-borderless td {
     color: var(--fg-3) !important;
 }
 
+/* On the tinted *-subtle surfaces muted text takes --fg-2 (the components sheet says so, this later rule won with 3.3:1 — W15) */
+[data-theme="dark"] .bg-warning-subtle .text-muted,
+[data-theme="dark"] .bg-danger-subtle .text-muted,
+[data-theme="dark"] .bg-success-subtle .text-muted,
+[data-theme="dark"] .bg-info-subtle .text-muted,
+[data-theme="dark"] .bg-primary-subtle .text-muted {
+    color: var(--fg-2) !important;
+}
+
 /* Small text */
 [data-theme="dark"] small {
     color: var(--fg-2);
