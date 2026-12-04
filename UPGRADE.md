@@ -238,6 +238,25 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **DORA-Katalog Stufe 2: Artikelnummern nach EUR-Lex (Migration `Version20261204010000_DoraLevel2ArticleNumbers`).**
+  Die Artikel von 2024/1772 (Klassifizierung), 2025/301 (Meldeinhalt, Fristen), 2025/302 (Meldeformulare; die
+  Nummer „2024/2955“ gibt es nicht), 2025/532, 2025/295, 2024/1773 und 2024/1505 waren aus Entwürfen übernommen
+  oder erfunden (z. B. stand die Erstmeldung unter Art. 1, sie steht in 2025/301 unter Art. 2, die Fristen unter
+  Art. 5). Die Migration ändert bei bestehenden Zeilen nur die Nummer (`RTS-INC-CLASS-Art.2` wird `…Art.1`) und
+  den Text; die Zeile selbst bleibt, **Erfüllungen, Nachweise, Kontrollzuordnungen und Zuordnungen hängen weiter
+  an ihr**, kein Prozentwert wird angefasst. Fehlende echte Artikel (z. B. Schwellenwerte Art. 9 von 2024/1772,
+  Fristen Art. 5 von 2025/301) kommen als neue Zeilen dazu. Zeilen, deren Artikel es so nicht gibt (z. B.
+  „Gegenstand und Begriffe“ von 2024/1772), werden gelöscht, wenn nichts an ihnen hängt, sonst bleiben sie als
+  `LEGACY-<alte Nummer>` in der Kategorie „Entfallen (Katalogkorrektur 2026-12)“. Wer dort etwas erfasst hatte:
+  Inhalt prüfen, dem passenden echten Artikel zuordnen und die Altzeile je Organisation als „nicht anwendbar“
+  markieren (sie zählt sonst als offen mit). Die Zuordnungs-Bibliothek
+  `dora-rts-its_to_iso27001-2022` steht auf Version 3 (Zuordnungen nicht existierender Artikel entfallen, drei
+  neue Artikel sind zugeordnet).
+  **Nicht bestätigt, Nummern unverändert** (Zeilen tragen den Validierungs-Hinweis): 2024/1774 (RMF, nur Art. 1–3
+  gelesen), 2025/1190 (TLPT), 2024/1502, 2025/420 und die Register-Vorlagen von 2024/2956 (der Rechtsakt nennt sie
+  `B_01.01 …`, der Katalog `RT.01.01 …`). Wer eine dieser Nummern in Richtlinien oder Nachweisen
+  zitiert, prüft sie bis zur Bestätigung am Rechtsakt.
+
 - **Wiederherstellung und Einstellungen (S42):** Eine Organisations-Wiederherstellung übernimmt aus der Sicherungsdatei
   nur noch Organisationsdaten (`mris`, `organisation`, `org`, `nis2_significance`). Die Schalter mit Außenwirkung
   (KI `ai`, Assistentenanbindung `mcp` mit Schreiben und OAuth, Online-Geocoder `location_map`) bleiben auf dem
