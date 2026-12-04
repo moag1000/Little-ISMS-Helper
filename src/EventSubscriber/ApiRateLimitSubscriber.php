@@ -48,7 +48,8 @@ final class ApiRateLimitSubscriber
     public function __construct(
         private readonly RateLimiterFactory $apiLimiter,
         private readonly Security $security,
-    ) {}
+    ) {
+    }
 
     /**
      * Take $tokens more from the caller's bucket (an MCP batch of n messages

@@ -42,7 +42,7 @@ final class CommaOrLinesListTransformer implements DataTransformerInterface
         }
         $parts = array_values(array_filter(
             array_map('trim', preg_split('/[,;\r\n]+/', $raw) ?: []),
-            static fn(string $v): bool => $v !== '',
+            static fn (string $v): bool => $v !== '',
         ));
         return $parts === [] ? null : $parts;
     }

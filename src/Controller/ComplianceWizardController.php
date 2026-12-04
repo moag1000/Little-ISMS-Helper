@@ -478,7 +478,7 @@ class ComplianceWizardController extends AbstractController
         $availableKeys = array_keys($this->wizardService->getAvailableWizards());
         $requested = array_filter(
             (array) $request->query->all('wizards'),
-            static fn($v) => is_string($v) && $v !== '',
+            static fn ($v) => is_string($v) && $v !== '',
         );
         $selected = array_values(array_intersect($requested, $availableKeys));
         if ($selected === []) {
@@ -674,7 +674,8 @@ class ComplianceWizardController extends AbstractController
             $sessionType = $this->mapWizardCodeToSessionType($wizard);
             $sessions = $this->wizardSessionRepository->findBy(
                 ['tenant' => $tenant, 'wizardType' => $sessionType, 'status' => WizardSession::STATUS_COMPLETED],
-                ['completedAt' => 'DESC'], 200, // newest 200 snapshots
+                ['completedAt' => 'DESC'],
+                200, // newest 200 snapshots
             );
         }
 

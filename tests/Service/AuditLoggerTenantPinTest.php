@@ -115,7 +115,10 @@ final class AuditLoggerTenantPinTest extends TestCase
     {
         $code = (string) file_get_contents(dirname(__DIR__, 2) . '/src/EventSubscriber/AuditLogSubscriber.php');
 
-        self::assertSame(3, substr_count($code, '$this->auditLogger->aboutRecord($entity'),
-            'create, update and delete rows take the organisation of the record as fallback');
+        self::assertSame(
+            3,
+            substr_count($code, '$this->auditLogger->aboutRecord($entity'),
+            'create, update and delete rows take the organisation of the record as fallback'
+        );
     }
 }

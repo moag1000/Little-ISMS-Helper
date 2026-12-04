@@ -66,7 +66,8 @@ final class DocumentCloner implements EntityClonerInterface
         }
 
         $baseTitle = (string) $source->getOriginalFilename();
-        $clone->setOriginalFilename($titleOverride !== null && $titleOverride !== ''
+        $clone->setOriginalFilename(
+            $titleOverride !== null && $titleOverride !== ''
             ? $titleOverride
             : ($baseTitle !== '' ? $baseTitle . ' (Kopie)' : 'Kopie')
         );

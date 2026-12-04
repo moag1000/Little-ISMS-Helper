@@ -28,9 +28,9 @@ final class LocationType extends AbstractType implements SectionMapInterface
             'overview'      => ['name', 'inIsmsScope', 'locationType', 'code', 'description', 'parentLocation'],
             'address'       => ['address', 'city', 'postalCode', 'country', 'latitude', 'longitude'],
             'security_zone' => ['securityLevel'],
-            'access_control'=> ['requiresBadgeAccess', 'requiresEscort', 'cameraMonitored', 'accessControlSystem'],
+            'access_control' => ['requiresBadgeAccess', 'requiresEscort', 'cameraMonitored', 'accessControlSystem'],
             'environmental' => ['capacity', 'squareMeters'],
-            'audit_metadata'=> ['responsiblePersonUser', 'responsiblePersonRef', 'responsibleDeputyPersons', 'active', 'notes'],
+            'audit_metadata' => ['responsiblePersonUser', 'responsiblePersonRef', 'responsibleDeputyPersons', 'active', 'notes'],
         ];
     }
 

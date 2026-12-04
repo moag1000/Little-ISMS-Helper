@@ -84,7 +84,9 @@ class AutoReactionCorrectiveActionListenerTest extends TestCase
         $persisted = [];
         $em = $this->createMock(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repo);
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
 
         $args = new PostPersistEventArgs($finding, $em);
@@ -100,7 +102,7 @@ class AutoReactionCorrectiveActionListenerTest extends TestCase
 
         $caInstances = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof CorrectiveAction,
+            static fn ($e) => $e instanceof CorrectiveAction,
         ));
         $this->assertCount(1, $caInstances);
         /** @var CorrectiveAction $ca */
@@ -125,7 +127,9 @@ class AutoReactionCorrectiveActionListenerTest extends TestCase
         $persisted = [];
         $em = $this->createMock(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repo);
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
 
         $args = new PostPersistEventArgs($finding, $em);
@@ -141,7 +145,7 @@ class AutoReactionCorrectiveActionListenerTest extends TestCase
 
         $caInstances = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof CorrectiveAction,
+            static fn ($e) => $e instanceof CorrectiveAction,
         ));
         $this->assertCount(1, $caInstances);
     }

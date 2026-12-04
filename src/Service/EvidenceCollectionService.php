@@ -41,7 +41,8 @@ final class EvidenceCollectionService
         private readonly string $projectDir,
         private readonly ?ComplianceRequirementFulfillmentRepository $fulfillmentRepository = null,
         private readonly ?RequirementEvidence $requirementEvidence = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Upload a document and link it to an entity.

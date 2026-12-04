@@ -71,7 +71,7 @@ final class DoraRegisterOfInformationExporterTest extends TestCase
 
         $csv = $this->exporter->export($this->tenant);
         $withoutBom = substr($csv, 3);
-        $rows = array_values(array_filter(explode("\n", rtrim($withoutBom, "\n")), static fn(string $r): bool => $r !== ''));
+        $rows = array_values(array_filter(explode("\n", rtrim($withoutBom, "\n")), static fn (string $r): bool => $r !== ''));
 
         self::assertCount(4, $rows, 'Expect 1 header + 3 data rows.');
     }

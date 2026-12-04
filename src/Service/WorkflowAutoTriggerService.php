@@ -38,7 +38,8 @@ class WorkflowAutoTriggerService
         private readonly RiskTreatmentPlanApprovalService $riskTreatmentPlanApprovalService,
         private readonly DocumentApprovalService $documentApprovalService,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Trigger workflows for a newly created or updated Incident

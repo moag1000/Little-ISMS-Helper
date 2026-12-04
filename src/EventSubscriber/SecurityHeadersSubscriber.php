@@ -55,7 +55,8 @@ final class SecurityHeadersSubscriber
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
         private readonly CspNonce $cspNonce,
-    ) {}
+    ) {
+    }
 
     public function onKernelResponse(ResponseEvent $responseEvent): void
     {

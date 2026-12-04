@@ -69,7 +69,7 @@ class PruneBackupsCommand extends Command
         }
 
         // Sort newest-first so we can apply keep-last by index
-        usort($files, static fn(array $a, array $b): int => $b['mtime'] <=> $a['mtime']);
+        usort($files, static fn (array $a, array $b): int => $b['mtime'] <=> $a['mtime']);
 
         $now      = time();
         $cutoff   = $now - ($keepDays * 86400);

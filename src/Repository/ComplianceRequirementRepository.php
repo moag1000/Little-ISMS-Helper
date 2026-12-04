@@ -281,11 +281,11 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
         if ($tenant !== null) {
             // LEFT JOIN: include requirements with no fulfillment record (= 0% fulfilled)
             $qb->leftJoin(
-                    ComplianceRequirementFulfillment::class,
-                    'crf',
-                    'ON',
-                    'crf.requirement = cr AND crf.tenant = :tenant'
-                )
+                ComplianceRequirementFulfillment::class,
+                'crf',
+                'ON',
+                'crf.requirement = cr AND crf.tenant = :tenant'
+            )
                 ->setParameter('tenant', $tenant)
                 ->andWhere('crf.fulfillmentPercentage IS NULL OR crf.fulfillmentPercentage <= :maxFulfillment')
                 ->setParameter('maxFulfillment', $maxFulfillment);

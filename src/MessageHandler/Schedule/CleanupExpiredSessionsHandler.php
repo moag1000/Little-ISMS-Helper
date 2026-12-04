@@ -21,7 +21,8 @@ class CleanupExpiredSessionsHandler
     public function __construct(
         private readonly UserSessionRepository $sessionRepository,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     public function __invoke(CleanupExpiredSessionsMessage $message): void
     {

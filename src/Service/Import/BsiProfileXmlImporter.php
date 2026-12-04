@@ -226,9 +226,15 @@ final class BsiProfileXmlImporter
                 $errors[] = sprintf('Mapping %d: %s', $lineNo, $parsed['error']);
                 $skipped++;
                 $this->recordIfEnabled(
-                    $recorder, $importSession, $lineNo,
+                    $recorder,
+                    $importSession,
+                    $lineNo,
                     ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $sourceRow,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $sourceRow,
                     $parsed['error'],
                 );
                 continue;
@@ -246,9 +252,16 @@ final class BsiProfileXmlImporter
                 $errors[] = $errMsg;
                 $skipped++;
                 $this->recordIfEnabled(
-                    $recorder, $importSession, $lineNo,
+                    $recorder,
+                    $importSession,
+                    $lineNo,
                     ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $sourceRow, $errMsg,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $sourceRow,
+                    $errMsg,
                 );
                 continue;
             }
@@ -267,9 +280,16 @@ final class BsiProfileXmlImporter
                 $errors[] = $errMsg;
                 $skipped++;
                 $this->recordIfEnabled(
-                    $recorder, $importSession, $lineNo,
+                    $recorder,
+                    $importSession,
+                    $lineNo,
                     ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $sourceRow, $errMsg,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $sourceRow,
+                    $errMsg,
                 );
                 continue;
             }
@@ -319,12 +339,18 @@ final class BsiProfileXmlImporter
             ];
 
             $this->recordIfEnabled(
-                $recorder, $importSession, $lineNo,
+                $recorder,
+                $importSession,
+                $lineNo,
                 $existing instanceof ComplianceMapping
                     ? ImportRowEvent::DECISION_UPDATE
                     : ImportRowEvent::DECISION_IMPORT,
-                'ComplianceMapping', $new->getId(),
-                $beforeState, $afterState, $sourceRow, null,
+                'ComplianceMapping',
+                $new->getId(),
+                $beforeState,
+                $afterState,
+                $sourceRow,
+                null,
             );
         }
 

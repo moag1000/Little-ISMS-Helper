@@ -136,7 +136,7 @@ final class TrainingType extends AbstractType implements SectionMapInterface
             // textarea kept read-only for migration data.
             ->add('participantUsers', OwnerUserType::class, [
                 'label' => 'training.field.participant_users',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,
@@ -193,7 +193,7 @@ final class TrainingType extends AbstractType implements SectionMapInterface
             ->add('coveredControls', EntityType::class, [
                 'label' => 'training.field.covered_controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
+                'choice_label' => fn (Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
                 'multiple' => true,
                 'required' => false,
                 'attr' => [

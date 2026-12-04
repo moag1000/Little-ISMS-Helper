@@ -19,7 +19,8 @@ final class CorrectiveActionService
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * Persist a new CorrectiveAction and write audit-log.

@@ -106,7 +106,8 @@ class MigrateLegacyWorkflowsCommand extends Command
                 InputOption::VALUE_REQUIRED,
                 'Limit report to a specific tenant ID.'
             )
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
 <info>Usage:</info>
   php bin/console app:migrate-legacy-workflows           # Report only (safe, no writes)
   php bin/console app:migrate-legacy-workflows --archive # Archive obsolete DB rows

@@ -41,7 +41,8 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
                 if ($plan) {
                     $this->entityManager->remove($plan);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testRisk) {
@@ -50,7 +51,8 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
                 if ($risk) {
                     $this->entityManager->remove($risk);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testUser) {
@@ -59,7 +61,8 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->adminUser) {
@@ -68,7 +71,8 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -77,12 +81,14 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }
@@ -217,7 +223,9 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/risk-treatment-plan/' . $this->testPlan->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -234,7 +242,9 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/risk-treatment-plan/' . $this->testPlan->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -265,7 +275,9 @@ class RiskTreatmentPlanControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/risk-treatment-plan/' . $this->testPlan->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form')->first()->form();
         $values = $form->getPhpValues();

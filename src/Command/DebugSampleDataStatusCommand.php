@@ -49,7 +49,7 @@ final class DebugSampleDataStatusCommand
         $counts  = $this->sampleImportRepository->countsByKey($tenant);
 
         $io->writeln('Active modules: ' . implode(',', $active));
-        $io->writeln('countsByKey raw keys: ' . implode(',', array_map(static fn($k) => var_export($k, true), array_keys($counts))));
+        $io->writeln('countsByKey raw keys: ' . implode(',', array_map(static fn ($k) => var_export($k, true), array_keys($counts))));
         $io->writeln('');
 
         $rows = [];

@@ -73,7 +73,8 @@ final class TrainingCloner implements EntityClonerInterface
         }
 
         $baseTitle = (string) $source->getTitle();
-        $clone->setTitle($titleOverride !== null && $titleOverride !== ''
+        $clone->setTitle(
+            $titleOverride !== null && $titleOverride !== ''
             ? $titleOverride
             : ($baseTitle !== '' ? $baseTitle . ' (Kopie)' : 'Kopie')
         );

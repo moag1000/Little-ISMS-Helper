@@ -65,7 +65,7 @@ class PolicyWizardVoterTest extends TestCase
 
         $repo = $this->createMock(ComplianceFrameworkRepository::class);
         $repo->method('findOneBy')->willReturnCallback(
-            static fn(array $criteria): ?ComplianceFramework =>
+            static fn (array $criteria): ?ComplianceFramework =>
                 ($criteria['code'] ?? null) === 'DORA' ? $framework : null,
         );
 
@@ -124,10 +124,10 @@ class PolicyWizardVoterTest extends TestCase
         $token = $this->createMock(TokenInterface::class);
         $token->method('getUser')->willReturn($user);
         $token->method('hasAttribute')->willReturnCallback(
-            static fn(string $name): bool => array_key_exists($name, $attributes),
+            static fn (string $name): bool => array_key_exists($name, $attributes),
         );
         $token->method('getAttribute')->willReturnCallback(
-            static fn(string $name): mixed => $attributes[$name] ?? null,
+            static fn (string $name): mixed => $attributes[$name] ?? null,
         );
         return $token;
     }

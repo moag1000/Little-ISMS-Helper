@@ -60,7 +60,8 @@ class AnalyticsController extends AbstractController
         private readonly AssetCriticalityService $assetCriticalityService,
         private readonly KpiSnapshotRepository $kpiSnapshotRepository,
         private readonly TenantContext $tenantContext,
-    ) {}
+    ) {
+    }
     #[Route('', name: 'app_analytics_dashboard', methods: ['GET'])]
     public function dashboard(): Response
     {
@@ -229,7 +230,7 @@ class AnalyticsController extends AbstractController
         }
 
         // Sort by annex number
-        usort($radarData, fn(array $a, array $b): int => strcmp($a['label'], $b['label']));
+        usort($radarData, fn (array $a, array $b): int => strcmp($a['label'], $b['label']));
 
         return new JsonResponse([
             'data' => $radarData,

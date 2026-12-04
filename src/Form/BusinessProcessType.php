@@ -61,7 +61,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
             'overview'        => ['name', 'inIsmsScope', 'description', 'criticality'],
             'owner'           => ['processOwnerUser', 'processOwnerPerson', 'processOwnerDeputyPersons'],
             'criticality'     => ['reputationalImpact', 'regulatoryImpact', 'operationalImpact', 'financialImpactPerHour', 'financialImpactPerDay'],
-            'recovery_targets'=> ['rto', 'rpo', 'mtpd'],
+            'recovery_targets' => ['rto', 'rpo', 'mtpd'],
             'dependencies'    => ['upstreamProcesses', 'downstreamProcesses', 'dependenciesUpstream', 'dependenciesDownstream', 'recoveryStrategy'],
             'resources'       => ['supportingAssets', 'identifiedRisks'],
         ];
@@ -221,7 +221,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
                 'class' => BusinessProcess::class,
                 'multiple' => true,
                 'required' => false,
-                'choice_label' => fn(BusinessProcess $p) => $p->getName(),
+                'choice_label' => fn (BusinessProcess $p) => $p->getName(),
                 'help' => 'business_process.help.upstream_processes',
                 'attr' => ['data-controller' => 'tom-select'],
                 'query_builder' => function (BusinessProcessRepository $r) use ($options) {
@@ -244,7 +244,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
                 'class' => BusinessProcess::class,
                 'multiple' => true,
                 'required' => false,
-                'choice_label' => fn(BusinessProcess $p) => $p->getName(),
+                'choice_label' => fn (BusinessProcess $p) => $p->getName(),
                 'help' => 'business_process.help.downstream_processes',
                 'attr' => ['data-controller' => 'tom-select'],
                 'query_builder' => function (BusinessProcessRepository $r) use ($options) {

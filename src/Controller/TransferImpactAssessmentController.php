@@ -76,7 +76,8 @@ class TransferImpactAssessmentController extends AbstractController
         private readonly TransferImpactAssessmentRepository $tiaRepository,
         private readonly LifecycleService $lifecycleService,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
 

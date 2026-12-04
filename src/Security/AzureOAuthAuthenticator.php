@@ -74,7 +74,7 @@ class AzureOAuthAuthenticator extends OAuth2Authenticator implements Authenticat
         $accessToken = $this->fetchAccessToken($oAuth2Client, self::redirectOptions($this->publicUrls));
 
         return new SelfValidatingPassport(
-            new UserBadge($accessToken->getToken(), function() use ($accessToken, $oAuth2Client) {
+            new UserBadge($accessToken->getToken(), function () use ($accessToken, $oAuth2Client) {
                 /** @var AzureResourceOwner $resourceOwner */
                 $resourceOwner = $oAuth2Client->fetchUserFromToken($accessToken);
 

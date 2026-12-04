@@ -126,13 +126,13 @@ final class DocumentType extends AbstractType implements SectionMapInterface
                 // `soft_delete` workflow transition — never user-pickable.
                 'choices' => array_filter(
                     DocumentStatus::cases(),
-                    static fn(DocumentStatus $s): bool => $s !== DocumentStatus::Deleted,
+                    static fn (DocumentStatus $s): bool => $s !== DocumentStatus::Deleted,
                 ),
-                'choice_label' => fn(DocumentStatus $s): string => 'document.status.' . $s->value,
+                'choice_label' => fn (DocumentStatus $s): string => 'document.status.' . $s->value,
                 // Status is stored as VARCHAR (?string) on the entity; accept either
                 // an enum case OR its raw string value so EnumType can resolve the
                 // currently-selected option from both Doctrine hydration paths.
-                'choice_value' => fn(DocumentStatus|string|null $c): ?string =>
+                'choice_value' => fn (DocumentStatus|string|null $c): ?string =>
                     $c instanceof DocumentStatus ? $c->value : $c,
                 'required' => false,
                 'disabled' => true,
@@ -172,7 +172,7 @@ final class DocumentType extends AbstractType implements SectionMapInterface
             // `requiresAcknowledgement = false`.
             ->add('acknowledgementAudience', OwnerUserType::class, [
                 'label' => 'document.field.acknowledgement_audience',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,

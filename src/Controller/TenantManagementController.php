@@ -79,15 +79,15 @@ class TenantManagementController extends AbstractController
         $isOperator = $this->isGranted('ROLE_SUPER_ADMIN');
         $scope = array_values(array_filter(
             $this->tenantRepository->findBy([], ['createdAt' => 'DESC']),
-            fn(Tenant $tenant): bool => $isOperator || $this->tenantContext->canAccessTenant($tenant),
+            fn (Tenant $tenant): bool => $isOperator || $this->tenantContext->canAccessTenant($tenant),
         ));
-        $tenants = array_values(array_filter($scope, static fn(Tenant $t): bool => match ($filter) {
+        $tenants = array_values(array_filter($scope, static fn (Tenant $t): bool => match ($filter) {
             'active' => $t->isActive(), 'inactive' => !$t->isActive(), default => true,
         }));
-        $activeCount = count(array_filter($tenants, static fn(Tenant $t): bool => $t->isActive()));
+        $activeCount = count(array_filter($tenants, static fn (Tenant $t): bool => $t->isActive()));
 
         return $this->render('admin/tenants/index.html.twig', [
-            'page' => ListPage::fromRequest($tenants, $request, static fn(Tenant $t): array => [$t->getCode(), $t->getName()]), // @bounded-load: organisations of the instance
+            'page' => ListPage::fromRequest($tenants, $request, static fn (Tenant $t): array => [$t->getCode(), $t->getName()]), // @bounded-load: organisations of the instance
             'filter' => $filter,
             'activeCount' => $activeCount,
             'inactiveCount' => count($tenants) - $activeCount,
@@ -194,7 +194,7 @@ class TenantManagementController extends AbstractController
         $isOperator = $this->isGranted('ROLE_SUPER_ADMIN'); // others: own organisation + subsidiaries
         $allTenants = array_values(array_filter(
             $this->tenantRepository->findBy(['isActive' => true], ['name' => 'ASC']),
-            fn(Tenant $tenant): bool => $isOperator || $this->tenantContext->canAccessTenant($tenant),
+            fn (Tenant $tenant): bool => $isOperator || $this->tenantContext->canAccessTenant($tenant),
         ));
         $corporateGroups = [];
         foreach ($allTenants as $tenant) {
@@ -206,7 +206,7 @@ class TenantManagementController extends AbstractController
         }
 
         // Get standalone tenants (not part of any corporate structure)
-        $standaloneTenants = array_filter($allTenants, fn(Tenant $tenant): bool => !$tenant->isPartOfCorporateStructure());
+        $standaloneTenants = array_filter($allTenants, fn (Tenant $tenant): bool => !$tenant->isPartOfCorporateStructure());
 
         return $this->render('admin/tenants/corporate_structure.html.twig', [
             'corporateGroups' => $corporateGroups,
@@ -224,7 +224,7 @@ class TenantManagementController extends AbstractController
         $this->denyUnlessTenantInScope($tenant);
         // Get user statistics
         $users = $tenant->getUsers();
-        $activeUsers = $users->filter(fn($user): bool => $user->isActive())->count();
+        $activeUsers = $users->filter(fn ($user): bool => $user->isActive())->count();
 
         // Get recent activity from users
         $recentActivity = [];

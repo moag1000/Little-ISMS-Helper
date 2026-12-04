@@ -23,7 +23,8 @@ final class ProtectionRequirementService
         private readonly BusinessProcessRepository $businessProcessRepository,
         private readonly IncidentRepository $incidentRepository,
         private readonly RiskRepository $riskRepository
-    ) {}
+    ) {
+    }
 
     /**
      * Berechnet den Schutzbedarf Verfügbarkeit basierend auf BCM-Daten

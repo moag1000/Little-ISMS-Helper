@@ -33,7 +33,8 @@ class AuditLogController extends AbstractController
         private readonly AsyncJobDispatcher $asyncJobDispatcher,
         private readonly JobTenantScope $jobTenantScope,
         private readonly ?AuditLogIntegrityService $integrityService = null,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -89,7 +90,7 @@ class AuditLogController extends AbstractController
         ];
 
         // Remove empty filters
-        $filters = array_filter($filters, fn(int|DateTime|string|null $value): bool => $value !== null && $value !== '');
+        $filters = array_filter($filters, fn (int|DateTime|string|null $value): bool => $value !== null && $value !== '');
 
         // Get logs based on filters. countSearch() gives the REAL total so
         // pagination is correct; search() pages via limit+offset (previously the

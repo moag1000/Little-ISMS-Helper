@@ -29,13 +29,16 @@ class RoadmapTaskController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     #[Route('/planning/tasks', name: 'app_planning_task_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
         $list = ListQuery::of(
@@ -56,7 +59,9 @@ class RoadmapTaskController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $task = new RoadmapTask();
         $tenant = $this->security->getUser()?->getTenant();
@@ -89,7 +94,9 @@ class RoadmapTaskController extends AbstractController
     #[IsGranted('edit', 'roadmapTask')]
     public function edit(Request $request, RoadmapTask $roadmapTask): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(RoadmapTaskType::class, $roadmapTask);
         $form->handleRequest($request);
@@ -115,7 +122,9 @@ class RoadmapTaskController extends AbstractController
     #[IsGranted('delete', 'roadmapTask')]
     public function delete(Request $request, RoadmapTask $roadmapTask): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$roadmapTask->getId(), $request->request->get('_token'))) {
             $this->entityManager->remove($roadmapTask);

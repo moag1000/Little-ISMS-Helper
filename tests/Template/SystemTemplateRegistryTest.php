@@ -39,8 +39,13 @@ final class SystemTemplateRegistryTest extends TestCase
     {
         $tpl = $this->tpl('p.one', Risk::class, 'risks');
         $provider = new class ($tpl) implements TemplateProviderInterface {
-            public function __construct(private readonly SystemTemplate $t) {}
-            public function provide(): iterable { yield $this->t; }
+            public function __construct(private readonly SystemTemplate $t)
+            {
+            }
+            public function provide(): iterable
+            {
+                yield $this->t;
+            }
         };
 
         $registry = new SystemTemplateRegistry([$provider]);

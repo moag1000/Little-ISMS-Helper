@@ -33,7 +33,8 @@ final class FulfillmentOverrideReviewAdapter implements SourceAdapter, PreloadsP
 
     public function __construct(
         private readonly ComplianceRequirementFulfillmentRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

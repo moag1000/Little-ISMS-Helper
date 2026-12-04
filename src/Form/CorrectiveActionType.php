@@ -41,7 +41,7 @@ final class CorrectiveActionType extends AbstractType implements SectionMapInter
             ->add('finding', EntityType::class, [
                 'label' => 'corrective_action.field.finding',
                 'class' => AuditFinding::class,
-                'choice_label' => fn(AuditFinding $f): string => ($f->getFindingNumber() ?? '#' . $f->getId()) . ' — ' . ($f->getTitle() ?? ''),
+                'choice_label' => fn (AuditFinding $f): string => ($f->getFindingNumber() ?? '#' . $f->getId()) . ' — ' . ($f->getTitle() ?? ''),
                 'placeholder' => 'corrective_action.placeholder.finding',
                 'required' => true,
                 'disabled' => $options['finding_locked'],
@@ -70,7 +70,7 @@ final class CorrectiveActionType extends AbstractType implements SectionMapInter
             ->add('relatedControls', EntityType::class, [
                 'label' => 'corrective_action.field.related_controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $c): string => ($c->getControlId() ?? '') . ' — ' . ($c->getName() ?? ''),
+                'choice_label' => fn (Control $c): string => ($c->getControlId() ?? '') . ' — ' . ($c->getName() ?? ''),
                 'multiple' => true,
                 'required' => false,
                 'help' => 'corrective_action.help.related_controls',
@@ -109,7 +109,7 @@ final class CorrectiveActionType extends AbstractType implements SectionMapInter
             ])
             ->add('responsiblePersonUser', OwnerUserType::class, [
                 'label' => 'corrective_action.field.responsible_person_user',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'placeholder' => 'corrective_action.placeholder.responsible_person_user',
                 'required' => false,
             ])

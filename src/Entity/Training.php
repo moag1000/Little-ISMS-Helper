@@ -313,7 +313,7 @@ class Training
     #[ORM\OneToMany(mappedBy: 'training', targetEntity: TrainingParticipation::class, fetch: 'EXTRA_LAZY')]
     private Collection $participations;
 
-public function __construct()
+    public function __construct()
     {
         $this->coveredControls = new ArrayCollection();
         $this->complianceRequirements = new ArrayCollection();

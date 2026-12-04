@@ -48,7 +48,7 @@ final class MappingGapItemTenantIsolationTest extends KernelTestCase
         $tenant = new Tenant();
         $global = (new ComplianceRequirement())->setUploadTenant(null);
         $uploaded = (new ComplianceRequirement())->setUploadTenant($tenant);
-        $mapping = static fn(ComplianceRequirement $source, ComplianceRequirement $target): ComplianceMapping
+        $mapping = static fn (ComplianceRequirement $source, ComplianceRequirement $target): ComplianceMapping
             => (new ComplianceMapping())->setSourceRequirement($source)->setTargetRequirement($target);
 
         self::assertNull((new MappingGapItem())->setMapping($mapping($global, $global))->getTenant());
@@ -91,7 +91,7 @@ final class MappingGapItemTenantIsolationTest extends KernelTestCase
         $this->scopeTo($tenant);
         $this->em->clear();
         $ids = array_map(
-            static fn(MappingGapItem $gap): ?int => $gap->getId(),
+            static fn (MappingGapItem $gap): ?int => $gap->getId(),
             $this->repository()->findHighPriorityGaps(),
         );
         $visible = array_values(array_intersect($candidateIds, $ids));

@@ -54,7 +54,10 @@ final class RiskIncidentLinkControllerTest extends WebTestCase
         $links = $this->em->getRepository(RiskIncidentLink::class)->findAll();
         foreach ($links as $link) {
             if ($link->getTenant() === $this->tenant) {
-                try { $this->em->remove($link); } catch (\Throwable) {}
+                try {
+                    $this->em->remove($link);
+                } catch (\Throwable) {
+                }
             }
         }
 
@@ -62,8 +65,11 @@ final class RiskIncidentLinkControllerTest extends WebTestCase
             if ($entity) {
                 try {
                     $managed = $this->em->find(get_class($entity), $entity->getId());
-                    if ($managed) { $this->em->remove($managed); }
-                } catch (\Throwable) {}
+                    if ($managed) {
+                        $this->em->remove($managed);
+                    }
+                } catch (\Throwable) {
+                }
             }
         }
 
@@ -71,19 +77,28 @@ final class RiskIncidentLinkControllerTest extends WebTestCase
             if ($user) {
                 try {
                     $managed = $this->em->find(User::class, $user->getId());
-                    if ($managed) { $this->em->remove($managed); }
-                } catch (\Throwable) {}
+                    if ($managed) {
+                        $this->em->remove($managed);
+                    }
+                } catch (\Throwable) {
+                }
             }
         }
 
         if ($this->tenant) {
             try {
                 $managed = $this->em->find(Tenant::class, $this->tenant->getId());
-                if ($managed) { $this->em->remove($managed); }
-            } catch (\Throwable) {}
+                if ($managed) {
+                    $this->em->remove($managed);
+                }
+            } catch (\Throwable) {
+            }
         }
 
-        try { $this->em->flush(); } catch (\Throwable) {}
+        try {
+            $this->em->flush();
+        } catch (\Throwable) {
+        }
     }
 
     private function createFixtures(): void
@@ -188,7 +203,7 @@ final class RiskIncidentLinkControllerTest extends WebTestCase
 
         $this->client->request('POST', "/de/incident/{$incidentId}/link-risk", [
             'risk_id'  => $riskId,
-            'link_type'=> 'suspected',
+            'link_type' => 'suspected',
             '_token'   => 'bad_token',
         ]);
 

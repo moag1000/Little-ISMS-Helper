@@ -89,9 +89,11 @@ final class DomainEventNotifierLoggingTest extends TestCase
         // expectation ordering constraints.
         $warnMessages = [];
         $infoMessages = [];
-        $capturingLogger = new class($warnMessages, $infoMessages) extends \Psr\Log\AbstractLogger {
+        $capturingLogger = new class ($warnMessages, $infoMessages) extends \Psr\Log\AbstractLogger {
             /** @param string[] $warns @param string[] $infos */
-            public function __construct(private array &$warns, private array &$infos) {}
+            public function __construct(private array &$warns, private array &$infos)
+            {
+            }
             public function log(mixed $level, string|\Stringable $message, array $context = []): void
             {
                 if ($level === 'warning') {

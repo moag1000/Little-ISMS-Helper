@@ -46,7 +46,7 @@ class AppliedBaselineRepository extends ServiceEntityRepository
     public function findInheritedByTenant(Tenant $tenant): array
     {
         $ownCodes = array_map(
-            static fn(AppliedBaseline $a): string => $a->getBaselineCode(),
+            static fn (AppliedBaseline $a): string => $a->getBaselineCode(),
             $this->findByTenant($tenant)
         );
 

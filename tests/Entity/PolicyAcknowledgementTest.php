@@ -47,8 +47,10 @@ class PolicyAcknowledgementTest extends TestCase
         $ack->setTenant($tenant);
 
         $this->assertSame($tenant, $ack->getTenant());
-        $this->assertNull($ack->getTenantId(),
-            'in-memory tenant has null id; getTenantId proxies safely');
+        $this->assertNull(
+            $ack->getTenantId(),
+            'in-memory tenant has null id; getTenantId proxies safely'
+        );
     }
 
     #[Test]
@@ -86,7 +88,10 @@ class PolicyAcknowledgementTest extends TestCase
             ->setDocumentVersion('v2')
             ->setAcknowledgementMethod('email_token');
 
-        $this->assertNotSame($ack->getDocumentVersion(), $ack2->getDocumentVersion(),
-            'a re-version does not collide with the existing acknowledgement under the unique tuple');
+        $this->assertNotSame(
+            $ack->getDocumentVersion(),
+            $ack2->getDocumentVersion(),
+            'a re-version does not collide with the existing acknowledgement under the unique tuple'
+        );
     }
 }

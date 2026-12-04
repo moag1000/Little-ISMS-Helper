@@ -38,7 +38,7 @@ final class FrameworkPanelCompositionTest extends TestCase
 
         self::assertCount(2, $result['experts']);
         self::assertSame('isms-specialist', $result['experts'][0]['skill']);
-        self::assertSame('bsi-specialist',  $result['experts'][1]['skill']);
+        self::assertSame('bsi-specialist', $result['experts'][1]['skill']);
         $this->assertLensesPresent($result);
     }
 
@@ -49,7 +49,7 @@ final class FrameworkPanelCompositionTest extends TestCase
 
         self::assertCount(2, $result['experts']);
         self::assertSame('isms-specialist', $result['experts'][0]['skill']);
-        self::assertSame('bsi-specialist',  $result['experts'][1]['skill']);
+        self::assertSame('bsi-specialist', $result['experts'][1]['skill']);
         $this->assertLensesPresent($result);
     }
 
@@ -59,7 +59,7 @@ final class FrameworkPanelCompositionTest extends TestCase
         $result = $this->composition->compose('GDPR', 'ISO27701');
 
         self::assertCount(2, $result['experts']);
-        self::assertSame('dpo-specialist',  $result['experts'][0]['skill']);
+        self::assertSame('dpo-specialist', $result['experts'][0]['skill']);
         self::assertSame('isms-specialist', $result['experts'][1]['skill']);
         $this->assertLensesPresent($result);
     }
@@ -71,9 +71,12 @@ final class FrameworkPanelCompositionTest extends TestCase
         $result = $this->composition->compose('DORA', 'ISO27001');
 
         self::assertCount(2, $result['experts']);
-        self::assertSame('isms-specialist',          $result['experts'][0]['skill']);
-        self::assertSame('risk-management-specialist', $result['experts'][1]['skill'],
-            'When both frameworks map to isms-specialist, second expert must fall back to risk-management-specialist');
+        self::assertSame('isms-specialist', $result['experts'][0]['skill']);
+        self::assertSame(
+            'risk-management-specialist',
+            $result['experts'][1]['skill'],
+            'When both frameworks map to isms-specialist, second expert must fall back to risk-management-specialist'
+        );
         $this->assertLensesPresent($result);
     }
 
@@ -84,9 +87,12 @@ final class FrameworkPanelCompositionTest extends TestCase
         $result = $this->composition->compose('ISO27701', 'GDPR');
 
         self::assertCount(2, $result['experts']);
-        self::assertSame('dpo-specialist',  $result['experts'][0]['skill']);
-        self::assertSame('isms-specialist', $result['experts'][1]['skill'],
-            'dpo+dpo same-specialist fallback must produce isms-specialist');
+        self::assertSame('dpo-specialist', $result['experts'][0]['skill']);
+        self::assertSame(
+            'isms-specialist',
+            $result['experts'][1]['skill'],
+            'dpo+dpo same-specialist fallback must produce isms-specialist'
+        );
         $this->assertLensesPresent($result);
     }
 
@@ -111,7 +117,7 @@ final class FrameworkPanelCompositionTest extends TestCase
         $result = $this->composition->compose('ISO27001', 'BSI_GRUNDSCHUTZ');
 
         self::assertSame('.claude/skills/isms-specialist/references/', $result['experts'][0]['refs']);
-        self::assertSame('.claude/skills/bsi-specialist/references/',  $result['experts'][1]['refs']);
+        self::assertSame('.claude/skills/bsi-specialist/references/', $result['experts'][1]['refs']);
     }
 
     // ── lenses — always present ───────────────────────────────────────────
@@ -130,8 +136,8 @@ final class FrameworkPanelCompositionTest extends TestCase
 
         foreach ($pairs as [$src, $tgt]) {
             $result = $this->composition->compose($src, $tgt);
-            self::assertContains('persona-consultant-senior',  $result['lenses'], "$src↔$tgt missing consultant lens");
-            self::assertContains('persona-auditor-external',   $result['lenses'], "$src↔$tgt missing auditor lens");
+            self::assertContains('persona-consultant-senior', $result['lenses'], "$src↔$tgt missing consultant lens");
+            self::assertContains('persona-auditor-external', $result['lenses'], "$src↔$tgt missing auditor lens");
         }
     }
 
@@ -192,6 +198,6 @@ final class FrameworkPanelCompositionTest extends TestCase
     {
         self::assertArrayHasKey('lenses', $result, 'Result must have lenses key');
         self::assertContains('persona-consultant-senior', $result['lenses']);
-        self::assertContains('persona-auditor-external',  $result['lenses']);
+        self::assertContains('persona-auditor-external', $result['lenses']);
     }
 }

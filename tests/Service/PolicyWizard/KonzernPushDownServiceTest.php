@@ -167,7 +167,7 @@ final class KonzernPushDownServiceTest extends TestCase
     private function makeRepoStub(): TenantPolicySettingRepository
     {
         $repo = $this->createMock(TenantPolicySettingRepository::class);
-        $store =& $this->store;
+        $store = & $this->store;
 
         $repo->method('findOneByTenantAndKey')->willReturnCallback(
             static function (Tenant $tenant, string $key) use (&$store): ?TenantPolicySetting {
@@ -194,7 +194,7 @@ final class KonzernPushDownServiceTest extends TestCase
     private function makeAuditLoggerStub(): AuditLogger
     {
         $audit = $this->createMock(AuditLogger::class);
-        $calls =& $this->auditCalls;
+        $calls = & $this->auditCalls;
         $audit->method('logCustom')->willReturnCallback(
             static function (
                 string $action,

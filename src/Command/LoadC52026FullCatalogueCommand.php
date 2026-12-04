@@ -63,7 +63,8 @@ final class LoadC52026FullCatalogueCommand extends Command implements FrameworkL
         $framework = $this->resolveFramework();
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
 
         foreach (glob($catDir . '/*.yml') ?: [] as $f) {
             $area = basename($f, '.yml');

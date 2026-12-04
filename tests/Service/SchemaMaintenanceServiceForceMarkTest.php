@@ -255,8 +255,14 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
             'overall_status' => 'warning',
         ]);
         $ops = [];
-        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$ops) { $ops[] = 'insert'; return 1; });
-        $this->connection->method('delete')->willReturnCallback(function (...$a) use (&$ops) { $ops[] = 'delete'; return 1; });
+        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$ops) {
+            $ops[] = 'insert';
+            return 1;
+        });
+        $this->connection->method('delete')->willReturnCallback(function (...$a) use (&$ops) {
+            $ops[] = 'delete';
+            return 1;
+        });
 
         $result = $this->service->markMigrationAsExecuted(self::VERSION_STRING);
 
@@ -278,7 +284,10 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
             'overall_status' => 'healthy',
         ]);
         $inserted = false;
-        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) { $inserted = true; return 1; });
+        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
+            $inserted = true;
+            return 1;
+        });
         $this->connection->expects(self::never())->method('delete');
 
         $result = $this->service->markMigrationAsExecuted(self::VERSION_STRING);
@@ -294,7 +303,10 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
         // validate() would report drift, but verify:false must NOT consult it.
         $this->schemaHealthService->expects(self::never())->method('validate');
         $inserted = false;
-        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) { $inserted = true; return 1; });
+        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
+            $inserted = true;
+            return 1;
+        });
         $this->connection->expects(self::never())->method('delete');
 
         $result = $this->service->markMigrationAsExecuted(self::VERSION_STRING, verify: false);

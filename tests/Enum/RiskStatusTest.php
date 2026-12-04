@@ -18,7 +18,7 @@ final class RiskStatusTest extends TestCase
     #[Test]
     public function handledCasesAreClosedAcceptedMitigatedTreatedMonitored(): void
     {
-        $handled = array_values(array_filter(RiskStatus::cases(), static fn(RiskStatus $s): bool => $s->isHandled()));
+        $handled = array_values(array_filter(RiskStatus::cases(), static fn (RiskStatus $s): bool => $s->isHandled()));
 
         self::assertSame(
             [RiskStatus::Treated, RiskStatus::Mitigated, RiskStatus::Monitored, RiskStatus::Closed, RiskStatus::Accepted],

@@ -29,7 +29,8 @@ final class DataBreachAdapter implements SourceAdapter, PreloadsPeople, ProbesEx
 {
     public function __construct(
         private readonly DataBreachRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

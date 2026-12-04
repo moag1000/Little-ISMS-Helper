@@ -28,7 +28,8 @@ class BCMController extends AbstractController
         private readonly ProtectionRequirementService $protectionRequirementService,
         private readonly ModuleConfigurationService $moduleService,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
     /** One business-process list: /bcm forwards to it (filters kept). */
     #[Route('/bcm', name: 'app_bcm_index', methods: ['GET'])]
     public function index(Request $request): Response
@@ -39,7 +40,9 @@ class BCMController extends AbstractController
     #[Route('/bcm/data-reuse-insights', name: 'app_bcm_data_reuse', methods: ['GET'])]
     public function dataReuseInsights(): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $processes = $this->businessProcessRepository->findAll();
 

@@ -112,17 +112,17 @@ final class ReportDocMacroTest extends TestCase
         ]);
 
         // All five mandatory slots present.
-        self::assertStringContainsString('report-doc__cover',            $rendered);
-        self::assertStringContainsString('report-doc__exec-summary',     $rendered);
-        self::assertStringContainsString('report-doc__data-section',     $rendered);
-        self::assertStringContainsString('report-doc__appendix',         $rendered);
+        self::assertStringContainsString('report-doc__cover', $rendered);
+        self::assertStringContainsString('report-doc__exec-summary', $rendered);
+        self::assertStringContainsString('report-doc__data-section', $rendered);
+        self::assertStringContainsString('report-doc__appendix', $rendered);
         self::assertStringContainsString('report-doc__footer-disclaimer', $rendered);
 
         // Audience-modifier class applied.
         self::assertStringContainsString('report-doc--' . $audience, $rendered);
 
         // Status-modifier class applied + data-attribute.
-        self::assertStringContainsString('report-doc--final',          $rendered);
+        self::assertStringContainsString('report-doc--final', $rendered);
         self::assertStringContainsString('data-report-status="final"', $rendered);
 
         // Final status MUST NOT carry a watermark attribute.
@@ -147,7 +147,7 @@ final class ReportDocMacroTest extends TestCase
             'brand_name' => 'Acme GmbH',
         ]);
 
-        self::assertStringContainsString('report-doc--draft',         $rendered);
+        self::assertStringContainsString('report-doc--draft', $rendered);
         self::assertStringContainsString('data-watermark="report.doc.watermark.draft"', $rendered);
     }
 
@@ -164,9 +164,9 @@ final class ReportDocMacroTest extends TestCase
             'brand_name' => 'Acme GmbH',
         ]);
 
-        self::assertStringContainsString('report-doc--auditor-only',         $rendered);
+        self::assertStringContainsString('report-doc--auditor-only', $rendered);
         self::assertStringContainsString('data-watermark="report.doc.watermark.auditor_only"', $rendered);
-        self::assertStringContainsString('data-report-audience="aufsicht"',  $rendered);
+        self::assertStringContainsString('data-report-audience="aufsicht"', $rendered);
     }
 
     #[Test]
@@ -187,9 +187,9 @@ final class ReportDocMacroTest extends TestCase
         ]);
 
         self::assertStringContainsString('report-doc__distribution-list', $rendered);
-        self::assertStringContainsString('M. Lange',  $rendered);
+        self::assertStringContainsString('M. Lange', $rendered);
         self::assertStringContainsString('T. Berger', $rendered);
-        self::assertStringContainsString('CISO',      $rendered);
+        self::assertStringContainsString('CISO', $rendered);
     }
 
     /**

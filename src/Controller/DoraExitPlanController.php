@@ -41,7 +41,8 @@ class DoraExitPlanController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     #[Route('', name: 'index', methods: ['GET'])]
     public function index(Request $request): Response

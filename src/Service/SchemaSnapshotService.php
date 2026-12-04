@@ -68,7 +68,9 @@ final class SchemaSnapshotService
                 @chmod($dumpPath, 0600);
                 $this->auditLogger->logCustom(
                     'admin.schema.snapshot.created',
-                    'Doctrine', null, null,
+                    'Doctrine',
+                    null,
+                    null,
                     ['method' => 'mysqldump', 'path' => $dumpPath, 'reason' => $reason],
                     sprintf('Quick-Fix snapshot (mysqldump) before %s -> %s', $reason, $dumpPath),
                 );
@@ -84,7 +86,9 @@ final class SchemaSnapshotService
             );
             $this->auditLogger->logCustom(
                 'admin.schema.snapshot.created',
-                'Doctrine', null, null,
+                'Doctrine',
+                null,
+                null,
                 ['method' => 'logical', 'path' => $path, 'reason' => $reason],
                 sprintf('Quick-Fix snapshot (logical export) before %s -> %s', $reason, $path),
             );
@@ -93,7 +97,9 @@ final class SchemaSnapshotService
             $warning = sprintf('No snapshot taken before %s - mysqldump unavailable and logical export failed: %s', $reason, $e->getMessage());
             $this->auditLogger->logCustom(
                 'admin.schema.snapshot.skipped',
-                'Doctrine', null, null,
+                'Doctrine',
+                null,
+                null,
                 ['reason' => $reason, 'error' => $e->getMessage()],
                 'CRITICAL: ' . $warning,
             );

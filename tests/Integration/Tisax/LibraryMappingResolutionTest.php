@@ -408,7 +408,9 @@ final class LibraryMappingResolutionTest extends TestCase
         $mappingSources = array_column($mappingData['mappings'] ?? [], 'source');
 
         // IS controls (chapter 1-7) must exist in metadata; PP/DP may differ
-        $isControls = array_filter($mappingSources, static fn(string $id): bool =>
+        $isControls = array_filter(
+            $mappingSources,
+            static fn (string $id): bool =>
             preg_match('/^[1-7]\./', $id) === 1
         );
 

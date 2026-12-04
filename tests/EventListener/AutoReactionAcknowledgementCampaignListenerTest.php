@@ -163,7 +163,9 @@ class AutoReactionAcknowledgementCampaignListenerTest extends TestCase
         $em = $this->createMock(EntityManagerInterface::class);
 
         $persisted = [];
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
 
         $args = $this->createPostUpdateArgs($document, $em);
@@ -179,7 +181,7 @@ class AutoReactionAcknowledgementCampaignListenerTest extends TestCase
 
         $ackRows = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof PolicyAcknowledgement,
+            static fn ($e) => $e instanceof PolicyAcknowledgement,
         ));
         $this->assertCount(2, $ackRows, 'One pending acknowledgement per active user');
         foreach ($ackRows as $row) {
@@ -231,7 +233,9 @@ class AutoReactionAcknowledgementCampaignListenerTest extends TestCase
         $em = $this->createMock(EntityManagerInterface::class);
 
         $persisted = [];
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
 
         $args = $this->createPostUpdateArgs($document, $em);
@@ -252,7 +256,7 @@ class AutoReactionAcknowledgementCampaignListenerTest extends TestCase
 
         $ackRows = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof PolicyAcknowledgement,
+            static fn ($e) => $e instanceof PolicyAcknowledgement,
         ));
         $this->assertCount(1, $ackRows, 'One pending acknowledgement per audience user');
         $this->assertSame($u1, $ackRows[0]->getUser());

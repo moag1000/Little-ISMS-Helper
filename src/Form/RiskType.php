@@ -153,7 +153,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             ->add('person', EntityType::class, [
                 'label' => 'risk.field.person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $person): ?string => $person->getFullName(),
+                'choice_label' => fn (Person $person): ?string => $person->getFullName(),
                 'placeholder' => 'risk.placeholder.person',
                 'required' => false,
                 'attr' => [
@@ -220,7 +220,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             ->add('treatmentStrategy', EnumType::class, [
                 'label' => 'risk.field.treatment_strategy',
                 'class' => TreatmentStrategy::class,
-                'choice_label' => fn(TreatmentStrategy $t): string => 'risk.treatment.' . $t->value,
+                'choice_label' => fn (TreatmentStrategy $t): string => 'risk.treatment.' . $t->value,
                 'placeholder' => 'risk.placeholder.treatment_strategy',
                 'required' => false,
                 'help' => 'risk.help.treatment',
@@ -240,7 +240,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             // @intentional-bind: shown read-only, disabled fields are not submitted, the workflow's value stays
             ->add('acceptanceApprovedByUser', OwnerUserType::class, [
                 'label' => 'risk.field.acceptance_approved_by',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'required' => false,
                 'disabled' => true,
                 'help' => 'risk.help.acceptance_set_by_workflow',
@@ -315,7 +315,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             // @intentional-bind: shown read-only, disabled fields are not submitted, the action's value stays
             ->add('decisionApprovedByUser', OwnerUserType::class, [
                 'label' => 'risk.field.decision_approved_by_user',
-                'choice_label' => fn(User $u) => $u->getFullName() ?: $u->getEmail(),
+                'choice_label' => fn (User $u) => $u->getFullName() ?: $u->getEmail(),
                 'required' => false,
                 'disabled' => true,
                 'help' => 'risk.help.decision_approved_by_action',
@@ -337,7 +337,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
                 'label' => 'risk.field.status',
                 'help' => 'risk.help.status_readonly',
                 'class' => RiskStatus::class,
-                'choice_label' => fn(RiskStatus $s): string => 'risk.status.' . $s->value,
+                'choice_label' => fn (RiskStatus $s): string => 'risk.status.' . $s->value,
                 'required' => false,
                 'disabled' => true,
                 // mapped=false: entity status stays untouched regardless of POST value.
@@ -481,7 +481,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             ->add('threatIntelligence', EntityType::class, [
                 'label' => 'risk.field.threat_intelligence',
                 'class' => ThreatIntelligence::class,
-                'choice_label' => fn(ThreatIntelligence $t): string => (string) ($t->getTitle() ?? ''),
+                'choice_label' => fn (ThreatIntelligence $t): string => (string) ($t->getTitle() ?? ''),
                 'required' => false,
                 'placeholder' => 'risk.placeholder.threat_intelligence',
                 'help' => 'risk.help.threat_intelligence',
@@ -489,7 +489,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             ->add('linkedVulnerability', EntityType::class, [
                 'label' => 'risk.field.linked_vulnerability',
                 'class' => Vulnerability::class,
-                'choice_label' => fn(Vulnerability $v): string => ($v->getCveId() ?? '') . ' — ' . ($v->getTitle() ?? ''),
+                'choice_label' => fn (Vulnerability $v): string => ($v->getCveId() ?? '') . ' — ' . ($v->getTitle() ?? ''),
                 'required' => false,
                 'placeholder' => 'risk.placeholder.linked_vulnerability',
                 'help' => 'risk.help.linked_vulnerability',

@@ -40,7 +40,8 @@ class ComplianceFrameworkController extends AbstractController
         private readonly TisaxMaturityAssessmentService $tisaxMaturityAssessmentService,
         private readonly ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
         private readonly ?RequirementLevelMetadataLoader $metadataLoader = null,
-    ) {}
+    ) {
+    }
     #[Route('/compliance/framework', name: 'app_compliance_framework_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
@@ -92,7 +93,7 @@ class ComplianceFrameworkController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: global framework catalogue
                 $frameworks,
                 $request,
-                static fn(ComplianceFramework $f): array => [$f->getCode(), $f->getName(), $f->getApplicableIndustry()],
+                static fn (ComplianceFramework $f): array => [$f->getCode(), $f->getName(), $f->getApplicableIndustry()],
             ),
             'filters' => $filters,
             'industries' => array_column($industries, 'applicableIndustry'),

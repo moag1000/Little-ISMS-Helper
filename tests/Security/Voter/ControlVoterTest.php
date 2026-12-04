@@ -164,7 +164,7 @@ class ControlVoterTest extends TestCase
         $user = $this->createMock(User::class);
         $user->method('getRoles')->willReturn(['ROLE_USER']);
         $user->method('getTenant')->willReturn($this->tenant);
-        $user->method('hasPermission')->willReturnCallback(static fn(string $p): bool => $p === 'control.edit');
+        $user->method('hasPermission')->willReturnCallback(static fn (string $p): bool => $p === 'control.edit');
 
         self::assertSame(
             VoterInterface::ACCESS_GRANTED,

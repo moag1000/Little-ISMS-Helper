@@ -80,9 +80,9 @@ class HubController extends AbstractController
         unset($group);
 
         // Drop empty groups so the hub header doesn't render zero-card sections.
-        $groups = array_values(array_filter($groups, static fn(array $g): bool => count($g['modules']) > 0));
+        $groups = array_values(array_filter($groups, static fn (array $g): bool => count($g['modules']) > 0));
 
-        $totalModules = array_sum(array_map(static fn(array $g): int => count($g['modules']), $groups));
+        $totalModules = array_sum(array_map(static fn (array $g): int => count($g['modules']), $groups));
 
         return $this->render('admin/hub.html.twig', [
             'groups' => $groups,

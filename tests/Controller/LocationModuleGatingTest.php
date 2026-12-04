@@ -85,7 +85,7 @@ class LocationModuleGatingTest extends WebTestCase
     {
         $mock = $this->createMock(ModuleConfigurationService::class);
         $mock->method('isModuleActive')->willReturnCallback(
-            fn(string $key): bool => in_array($key, $activeModules, true)
+            fn (string $key): bool => in_array($key, $activeModules, true)
         );
         static::getContainer()->set(ModuleConfigurationService::class, $mock);
     }

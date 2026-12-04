@@ -53,7 +53,7 @@ class AuditWorkbookControllerTest extends WebTestCase
         // Mock ModuleConfigurationService — identical allow-list to BCExerciseControllerTest
         $moduleService = $this->createMock(\App\Service\ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturnCallback(
-            fn(string $key) => in_array($key, [
+            fn (string $key) => in_array($key, [
                 'core', 'authentication', 'assets', 'risks', 'controls',
                 'incidents', 'audits', 'training', 'reviews', 'bcm',
                 'compliance', 'audit_logging', 'privacy', 'nis2_dora',
@@ -66,7 +66,7 @@ class AuditWorkbookControllerTest extends WebTestCase
 
         // AuditWorkbookGenerator is final — substitute a real instance built
         // with a single fake inner generator that emits a tiny StreamedResponse.
-        $fakeInnerGenerator = new class implements AuditWorkbookGeneratorInterface {
+        $fakeInnerGenerator = new class () implements AuditWorkbookGeneratorInterface {
             public function supportsExportType(string $exportType): bool
             {
                 return true; // accept every export type

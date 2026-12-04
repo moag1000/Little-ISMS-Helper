@@ -19,7 +19,8 @@ final class ISMSObjectiveService
         private readonly ISMSObjectiveRepository $ismsObjectiveRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly ?LifecycleTransitionInterface $lifecycleService = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new ISMS objective
@@ -68,7 +69,7 @@ final class ISMSObjectiveService
             'total' => count($objectives),
             'active' => count($active),
             'achieved' => count($this->ismsObjectiveRepository->findBy(['status' => ISMSObjectiveStatus::Achieved->value])),
-            'delayed' => count(array_filter($objectives, fn(ISMSObjective $obj): bool => $obj->getStatus() === ISMSObjectiveStatus::InProgress->value &&
+            'delayed' => count(array_filter($objectives, fn (ISMSObjective $obj): bool => $obj->getStatus() === ISMSObjectiveStatus::InProgress->value &&
                    $obj->getTargetDate() < new DateTime() &&
                    !$obj->getAchievedDate())),
             'at_risk' => $this->countAtRiskObjectives($objectives),
@@ -82,7 +83,7 @@ final class ISMSObjectiveService
     {
         $thirtyDaysFromNow = new DateTime()->modify('+30 days');
 
-        return count(array_filter($objectives, fn($obj): bool => $obj->getStatus() === ISMSObjectiveStatus::InProgress->value &&
+        return count(array_filter($objectives, fn ($obj): bool => $obj->getStatus() === ISMSObjectiveStatus::InProgress->value &&
                $obj->getTargetDate() <= $thirtyDaysFromNow &&
                $obj->getTargetDate() >= new DateTime()));
     }
@@ -102,7 +103,7 @@ final class ISMSObjectiveService
     {
         $objectives = $this->ismsObjectiveRepository->findActive();
 
-        return array_filter($objectives, fn(ISMSObjective $obj): bool => $obj->getTargetDate() < new DateTime());
+        return array_filter($objectives, fn (ISMSObjective $obj): bool => $obj->getTargetDate() < new DateTime());
     }
 
     /**
@@ -113,7 +114,7 @@ final class ISMSObjectiveService
         $objectives = $this->ismsObjectiveRepository->findActive();
         $thirtyDaysFromNow = new DateTime()->modify('+30 days');
 
-        return array_filter($objectives, fn(ISMSObjective $obj): bool => $obj->getTargetDate() <= $thirtyDaysFromNow &&
+        return array_filter($objectives, fn (ISMSObjective $obj): bool => $obj->getTargetDate() <= $thirtyDaysFromNow &&
                $obj->getTargetDate() >= new DateTime());
     }
 

@@ -75,8 +75,15 @@ final class ActivityFeedTest extends TestCase
         $this->stubEmptyQueryBuilder($this->documentRepo, 'd');
         $this->stubEmptyQueryBuilder($this->riskRepo, 'r');
 
-        $feed = new ActivityFeed($this->auditLogRepo, $this->workflowRepo, $this->documentRepo, $this->riskRepo,
-            $this->tenantContext, $this->urlGenerator, $this->authorization(false));
+        $feed = new ActivityFeed(
+            $this->auditLogRepo,
+            $this->workflowRepo,
+            $this->documentRepo,
+            $this->riskRepo,
+            $this->tenantContext,
+            $this->urlGenerator,
+            $this->authorization(false)
+        );
 
         self::assertSame([], array_filter($feed->recent(), static fn (array $i): bool => $i['source'] === 'audit_log'));
     }

@@ -66,7 +66,8 @@ class RiskAcceptanceWorkflowService
         private readonly LifecycleTransitionInterface $lifecycleService,
         private readonly ManagementDecisionService $managementDecisions,
         private readonly PersonaResolver $personaResolver,
-    ) {}
+    ) {
+    }
 
     /**
      * Request formal acceptance for a risk

@@ -21,7 +21,8 @@ final class ModuleGateGuard
     public function __construct(
         private readonly LifecycleConfigResolverInterface $resolver,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     public function onGuard(GuardEvent $event): void
     {

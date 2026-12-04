@@ -34,7 +34,7 @@ class ValidateFrameworkModulesCommand
         $symfonyStyle->table(
             ['Framework', 'Missing modules'],
             array_map(
-                static fn(array $i): array => [
+                static fn (array $i): array => [
                     $i['framework_code'] . ' — ' . $i['framework_name'],
                     implode(', ', $i['missing_modules']),
                 ],

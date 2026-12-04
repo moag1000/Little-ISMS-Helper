@@ -73,8 +73,9 @@ class AccessReviewCampaignServiceTest extends TestCase
                 $this->equalTo(AccessReviewCampaignService::ACTION_ACCESS_REVIEW_DECISION),
                 $this->equalTo('AccessReviewItem'),
                 $this->isNull(),          // item.id is null before DB flush in unit test
-                $this->callback(fn(array $old): bool => ($old['decision'] ?? null) === 'pending'),
-                $this->callback(fn(array $new): bool =>
+                $this->callback(fn (array $old): bool => ($old['decision'] ?? null) === 'pending'),
+                $this->callback(
+                    fn (array $new): bool =>
                     ($new['decision'] ?? null) === 'approved'
                     && ($new['reviewer'] ?? null) === 'reviewer@example.com'
                     && ($new['reviewed_role'] ?? null) === 'ROLE_ADMIN'

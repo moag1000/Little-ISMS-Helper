@@ -35,7 +35,8 @@ class AdminLicensingController extends AbstractController
 
     public function __construct(
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {

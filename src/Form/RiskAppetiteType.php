@@ -94,7 +94,7 @@ final class RiskAppetiteType extends AbstractType implements SectionMapInterface
             // @intentional-bind: stamped by the approve action, shown read-only (S34)
             ->add('approvedBy', OwnerUserType::class, [
                 'label' => 'risk_appetite.field.approved_by',
-                'choice_label' => fn(User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
+                'choice_label' => fn (User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
                 'placeholder' => 'risk_appetite.placeholder.approved_by',
                 'required' => false,
                 'disabled' => true, // S34: stamped by the "Freigeben" action only

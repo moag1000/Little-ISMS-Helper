@@ -52,7 +52,8 @@ class ComplianceExportController extends AbstractController
         private readonly AppDateFormatExtension $dateFormat,
         private readonly \App\Service\Compliance\Pairs\CrossFrameworkPairLoader $pairLoader,
         private readonly ?TranslatorInterface $translator = null,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -386,7 +387,7 @@ class ComplianceExportController extends AbstractController
         $statusMap = [
             'not_applicable'       => $tg->trans('export.status.not_applicable', [], 'compliance'),
             'not_implemented'      => $tg->trans('export.status.not_implemented', [], 'compliance'),
-            'partially_implemented'=> $tg->trans('export.status.partially_implemented', [], 'compliance'),
+            'partially_implemented' => $tg->trans('export.status.partially_implemented', [], 'compliance'),
             'implemented'          => $tg->trans('export.status.implemented', [], 'compliance'),
             'not_assessed'         => $tg->trans('export.status.not_assessed', [], 'compliance'),
         ];
@@ -1048,9 +1049,9 @@ class ComplianceExportController extends AbstractController
         $avgMappingQuality = $qualityCount > 0 ? round($qualitySum / $qualityCount, 1) : 0;
 
         // Sort framework relationships by impact score (highest first)
-        usort($frameworkRelationships, fn(array $a, array $b): int => $b['impact_score'] <=> $a['impact_score']);
-        usort($quickWins, fn(array $a, array $b): int => $b['roi'] <=> $a['roi']);
-        usort($highImpactRelationships, fn(array $a, array $b): int => $b['impact_score'] <=> $a['impact_score']);
+        usort($frameworkRelationships, fn (array $a, array $b): int => $b['impact_score'] <=> $a['impact_score']);
+        usort($quickWins, fn (array $a, array $b): int => $b['roi'] <=> $a['roi']);
+        usort($highImpactRelationships, fn (array $a, array $b): int => $b['impact_score'] <=> $a['impact_score']);
 
         // Calculate average coverage and impact
         $avgCoverage = 0;
@@ -1327,7 +1328,7 @@ class ComplianceExportController extends AbstractController
         $this->excelExportService->autoSizeColumns($detailsSheet);
 
         // === TAB 3: Framework 1 Unique ===
-        $framework1Unique = array_filter($comparisonDetails, fn(array $d): bool => !$d['mapped']);
+        $framework1Unique = array_filter($comparisonDetails, fn (array $d): bool => !$d['mapped']);
         if ($framework1Unique !== []) {
             $unique1Sheet = $this->excelExportService->createSheet($spreadsheet, 'Unique ' . substr((string) $framework1->getCode(), 0, 10));
 
@@ -1420,7 +1421,7 @@ class ComplianceExportController extends AbstractController
         $unmapped = $framework1Count - $mappedCount;
 
         // Find unique requirements
-        $uniqueFramework1 = array_filter($comparisonDetails, fn(array $d): bool => !$d['mapped']);
+        $uniqueFramework1 = array_filter($comparisonDetails, fn (array $d): bool => !$d['mapped']);
 
         // Calculate bidirectional coverage
         $bidirectionalCoverage = $this->complianceMappingRepository->calculateBidirectionalCoverage($framework1, $framework2);

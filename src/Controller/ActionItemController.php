@@ -42,7 +42,9 @@ class ActionItemController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $user   = $this->security->getUser();
         $tenant = $user?->getTenant();
@@ -92,7 +94,9 @@ class ActionItemController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $item   = new ActionItem();
         $tenant = $this->security->getUser()?->getTenant();
@@ -130,7 +134,9 @@ class ActionItemController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::EDIT_OR_RESPONSIBLE), 'actionItem')]
     public function edit(Request $request, ActionItem $actionItem): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(ActionItemType::class, $actionItem);
         $form->handleRequest($request);
@@ -161,7 +167,9 @@ class ActionItemController extends AbstractController
     #[IsGranted('delete', 'actionItem')]
     public function delete(Request $request, ActionItem $actionItem): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$actionItem->getId(), $request->request->get('_token'))) {
             $this->entityManager->remove($actionItem);
@@ -180,7 +188,9 @@ class ActionItemController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::EDIT_OR_RESPONSIBLE), 'actionItem')]
     public function transition(Request $request, ActionItem $actionItem): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if (!$this->isCsrfTokenValid('transition'.$actionItem->getId(), $request->request->get('_token'))) {
             $this->addFlash(

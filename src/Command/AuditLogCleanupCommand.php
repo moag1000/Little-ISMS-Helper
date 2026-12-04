@@ -84,8 +84,7 @@ class AuditLogCleanupCommand
         #[Option(description: 'Delete without asking (the scheduler runs without a terminal)', name: 'force')]
         bool $force = false,
         ?SymfonyStyle $symfonyStyle = null
-    ): int
-    {
+    ): int {
         // Resolve retention from SystemSettings (global Setting, kein Tenant-Override)
         // Ceiling: Wenn Setting gelöscht oder korrupt → DEFAULT_RETENTION_DAYS (730, ISO 27001 Clause 9.1).
         $retentionDays ??= $this->resolveRetentionDays();
@@ -119,7 +118,8 @@ class AuditLogCleanupCommand
             return Command::SUCCESS;
         }
         $symfonyStyle->section('Analysis');
-        $symfonyStyle->writeln(sprintf('Found <fg=yellow>%d</> audit log entries older than <fg=cyan>%s</>',
+        $symfonyStyle->writeln(sprintf(
+            'Found <fg=yellow>%d</> audit log entries older than <fg=cyan>%s</>',
             $count,
             $cutoffDate->format('Y-m-d H:i:s')
         ));

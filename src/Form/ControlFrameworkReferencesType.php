@@ -217,7 +217,7 @@ final class ControlFrameworkReferencesType extends AbstractType
         // Direct/prefix match against the known slugs (longest first so e.g.
         // "bsic5" beats "bsi", "nistcsf" beats "nist").
         $known = self::KNOWN_FRAMEWORKS;
-        usort($known, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
+        usort($known, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
         foreach ($known as $slug) {
             $needle = str_replace('_', '', $slug);
             if (str_starts_with($normalised, $needle)) {

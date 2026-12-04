@@ -84,7 +84,7 @@ final class DataExportAsyncController extends AbstractController
         // instance-wide) reach the job.
         $selectedEntities = array_values(array_filter(
             $selectedEntities,
-            fn(mixed $v): bool => is_string($v) && $this->exporter->isExportable($v, $scope),
+            fn (mixed $v): bool => is_string($v) && $this->exporter->isExportable($v, $scope),
         ));
 
         if ($selectedEntities === []) {

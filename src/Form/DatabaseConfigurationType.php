@@ -310,7 +310,7 @@ final class DatabaseConfigurationType extends AbstractType implements SectionMap
             $config['name'] = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
         }
 
-        return array_filter($config, fn($v): bool => $v !== null);
+        return array_filter($config, fn ($v): bool => $v !== null);
     }
 
     /**

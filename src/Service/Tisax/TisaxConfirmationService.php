@@ -22,7 +22,8 @@ final class TisaxConfirmationService
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly TisaxLicenseConfirmationRepository $repository,
-    ) {}
+    ) {
+    }
 
     /**
      * Persist a new licence confirmation and return the saved entity.

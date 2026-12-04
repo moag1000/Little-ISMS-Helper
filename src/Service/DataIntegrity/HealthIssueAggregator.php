@@ -233,7 +233,7 @@ final class HealthIssueAggregator
                 ->getResult();
             $incomplete = array_filter(
                 $allActiveActivities,
-                fn($pa): bool =>
+                fn ($pa): bool =>
                     empty($pa->getName()) ||
                     empty($pa->getPurposes()) ||
                     empty($pa->getLegalBasis())

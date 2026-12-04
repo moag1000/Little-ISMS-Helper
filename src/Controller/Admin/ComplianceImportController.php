@@ -599,8 +599,15 @@ final class ComplianceImportController extends AbstractController
                 $errors[] = $errMsg;
                 $skipped++;
                 $this->recordRowEventIfEnabled(
-                    $importSession, $lineNo, ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $rawRow, $errMsg,
+                    $importSession,
+                    $lineNo,
+                    ImportRowEvent::DECISION_ERROR,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $rawRow,
+                    $errMsg,
                 );
                 continue;
             }
@@ -620,8 +627,15 @@ final class ComplianceImportController extends AbstractController
                 $errors[] = $errMsg;
                 $skipped++;
                 $this->recordRowEventIfEnabled(
-                    $importSession, $lineNo, ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $data, $errMsg,
+                    $importSession,
+                    $lineNo,
+                    ImportRowEvent::DECISION_ERROR,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $data,
+                    $errMsg,
                 );
                 continue;
             }
@@ -640,8 +654,15 @@ final class ComplianceImportController extends AbstractController
                 $errors[] = $errMsg;
                 $skipped++;
                 $this->recordRowEventIfEnabled(
-                    $importSession, $lineNo, ImportRowEvent::DECISION_ERROR,
-                    null, null, null, null, $data, $errMsg,
+                    $importSession,
+                    $lineNo,
+                    ImportRowEvent::DECISION_ERROR,
+                    null,
+                    null,
+                    null,
+                    null,
+                    $data,
+                    $errMsg,
                 );
                 continue;
             }

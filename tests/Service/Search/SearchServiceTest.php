@@ -338,7 +338,7 @@ class SearchServiceTest extends TestCase
         // controls inactive → app_soa_index must not appear in nav results
         $moduleConfig = $this->createMock(ModuleConfigurationService::class);
         $moduleConfig->method('isModuleActive')->willReturnCallback(
-            static fn(string $key): bool => $key !== 'controls'
+            static fn (string $key): bool => $key !== 'controls'
         );
 
         $authChecker = $this->createMock(AuthorizationCheckerInterface::class);

@@ -23,7 +23,8 @@ final class ISMSContextService
         private readonly TranslatorInterface $translator,
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?Security $security = null
-    ) {}
+    ) {
+    }
 
     /**
      * Get the current ISMS context or create a new one if none exists
@@ -126,7 +127,7 @@ final class ISMSContextService
         ];
 
         $totalFields = count($fields);
-        $filledFields = count(array_filter($fields, fn(?string $field): bool => !in_array($field, [null, '', '0'], true)));
+        $filledFields = count(array_filter($fields, fn (?string $field): bool => !in_array($field, [null, '', '0'], true)));
 
         return $totalFields > 0 ? (int)(($filledFields / $totalFields) * 100) : 0;
     }

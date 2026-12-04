@@ -39,7 +39,8 @@ class RegulatoryWorkflowLoader
 
     public function __construct(
         private readonly Registry $workflowRegistry,
-    ) {}
+    ) {
+    }
 
     /**
      * Return the steps metadata for a regulatory workflow YAML.

@@ -39,7 +39,8 @@ final class WorkflowAutoTriggerListener
     public function __construct(
         private readonly WorkflowAutoTriggerService $workflowAutoTriggerService,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Handle post-persist events (new entities)

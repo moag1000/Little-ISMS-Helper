@@ -87,11 +87,11 @@ final class RestoreEntityWriterTest extends TestCase
         $result = $this->writer->orderEntitiesByDependency($input);
 
         $tenantIdx = array_search('Tenant', $result, true);
-        $roleIdx   = array_search('Role',   $result, true);
-        $userIdx   = array_search('User',   $result, true);
+        $roleIdx   = array_search('Role', $result, true);
+        $userIdx   = array_search('User', $result, true);
 
         self::assertLessThan($roleIdx, $tenantIdx, 'Tenant must come before Role');
-        self::assertLessThan($userIdx, $roleIdx,   'Role must come before User');
+        self::assertLessThan($userIdx, $roleIdx, 'Role must come before User');
     }
 
     #[Test]
@@ -132,7 +132,7 @@ final class RestoreEntityWriterTest extends TestCase
         $result = $this->writer->orderEntitiesByDependency($input);
 
         self::assertSame('Control', $result[0]);
-        self::assertSame('Asset',   $result[1]);
+        self::assertSame('Asset', $result[1]);
     }
 
     // ────────────────────────────────────────────────────────────────────────

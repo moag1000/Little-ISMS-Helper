@@ -310,9 +310,10 @@ Gate 106 = PHPStan `ModuleEntityUseRule` (siehe „Gate 106“ unten).
 <!-- gate-table:end -->
 
 Code-Stil: Job „Code Quality“ führt `vendor/bin/php-cs-fixer fix --dry-run` mit `.php-cs-fixer.dist.php` (PSR-12,
-`src/` + `tests/`) aus und schlägt fehl, sobald eine Datei abweicht. Ausgenommen sind die Dateien in
-`baselines/php_cs_fixer.txt` (Altlast vor Einführung): eine davon mit
-`vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <datei>` richten und die Zeile löschen, nie Zeilen ergänzen.
+`src/` + `tests/`) aus und schlägt fehl, sobald eine Datei abweicht. Es gibt keine Baseline mehr (einmaliges Reformat F1, 2026-12, 744 Dateien,
+rein mechanisch): eine Datei mit `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <datei>` richten.
+Gate 25 zählt seither keine Zeilen, die nur `{` oder `}` enthalten (die Zahl hängt nicht am Klammerstil); die Baseline
+wurde dabei nur gesenkt.
 
 ### Mutationsgegenprobe der Dauertests (T, Welle 7; T2, Welle 8; T3, Welle 9)
 

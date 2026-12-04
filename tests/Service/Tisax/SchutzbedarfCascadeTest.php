@@ -131,8 +131,11 @@ class SchutzbedarfCascadeTest extends TestCase
     {
         $highIds = $this->loader->controlIdsWithLevel('high_protection');
         // Based on pre-seeded structural data: expect 20+ controls with high addenda
-        self::assertGreaterThan(20, count($highIds),
-            'Expected at least 20 controls with high-protection addenda in the fixture');
+        self::assertGreaterThan(
+            20,
+            count($highIds),
+            'Expected at least 20 controls with high-protection addenda in the fixture'
+        );
     }
 
     #[Test]
@@ -140,8 +143,11 @@ class SchutzbedarfCascadeTest extends TestCase
     {
         $high     = count($this->loader->controlIdsWithLevel('high_protection'));
         $veryHigh = count($this->loader->controlIdsWithLevel('very_high_protection'));
-        self::assertLessThan($high, $veryHigh,
-            'Very-high addendum controls must be fewer than high addendum controls');
+        self::assertLessThan(
+            $high,
+            $veryHigh,
+            'Very-high addendum controls must be fewer than high addendum controls'
+        );
     }
 
     // ─────────────────────────────────────────────────────────────────────────

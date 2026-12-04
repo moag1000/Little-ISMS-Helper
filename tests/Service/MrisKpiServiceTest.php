@@ -93,7 +93,7 @@ final class MrisKpiServiceTest extends TestCase
         $conn->method('executeQuery')->willReturn($result);
 
         $kpis = $this->makeService($conn)->computeAll($this->makeTenant());
-        $computable = array_filter($kpis, static fn(array $k): bool => $k['computable']);
+        $computable = array_filter($kpis, static fn (array $k): bool => $k['computable']);
 
         self::assertCount(3, $computable, 'Drei KPIs sollten automatisch berechnet werden: MTTC, MFA-Share, Restore-Test-Quote.');
     }
@@ -108,7 +108,7 @@ final class MrisKpiServiceTest extends TestCase
         $conn->method('executeQuery')->willReturn($result);
 
         $kpis = $this->makeService($conn)->computeAll($this->makeTenant());
-        $manual = array_filter($kpis, static fn(array $k): bool => $k['computable'] === false);
+        $manual = array_filter($kpis, static fn (array $k): bool => $k['computable'] === false);
 
         self::assertCount(5, $manual);
         foreach ($manual as $kpi) {
@@ -129,7 +129,7 @@ final class MrisKpiServiceTest extends TestCase
         $conn->method('executeQuery')->willReturn($result);
 
         $kpis = $this->makeService($conn)->computeAll($this->makeTenant());
-        $mttc = array_values(array_filter($kpis, static fn(array $k): bool => $k['id'] === 'mttc'))[0];
+        $mttc = array_values(array_filter($kpis, static fn (array $k): bool => $k['id'] === 'mttc'))[0];
 
         self::assertSame(6.0, $mttc['value']);
         self::assertSame('Stunden', $mttc['unit']);
@@ -146,7 +146,7 @@ final class MrisKpiServiceTest extends TestCase
         $conn->method('executeQuery')->willReturn($result);
 
         $kpis = $this->makeService($conn)->computeAll($this->makeTenant());
-        $rate = array_values(array_filter($kpis, static fn(array $k): bool => $k['id'] === 'restore_test_success_rate'))[0];
+        $rate = array_values(array_filter($kpis, static fn (array $k): bool => $k['id'] === 'restore_test_success_rate'))[0];
 
         self::assertSame(80.0, $rate['value']);
     }
@@ -171,8 +171,8 @@ final class MrisKpiServiceTest extends TestCase
         ]);
 
         $kpis = $this->makeService($conn)->computeAll($tenant);
-        $sbom = array_values(array_filter($kpis, static fn(array $k): bool => $k['id'] === 'sbom_coverage'))[0];
-        $tlpt = array_values(array_filter($kpis, static fn(array $k): bool => $k['id'] === 'tlpt_findings_closure'))[0];
+        $sbom = array_values(array_filter($kpis, static fn (array $k): bool => $k['id'] === 'sbom_coverage'))[0];
+        $tlpt = array_values(array_filter($kpis, static fn (array $k): bool => $k['id'] === 'tlpt_findings_closure'))[0];
 
         self::assertSame(67.5, $sbom['value']);
         self::assertSame(92.0, $tlpt['value']);

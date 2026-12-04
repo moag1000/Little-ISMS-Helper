@@ -57,7 +57,9 @@ class PrivacyModuleBulkActionTest extends WebTestCase
         $this->em = $container->get(EntityManagerInterface::class);
 
         $lock = $container->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         // Mock all modules active
         $moduleService = $this->createMock(ModuleConfigurationService::class);
@@ -110,16 +112,43 @@ class PrivacyModuleBulkActionTest extends WebTestCase
         ];
         foreach ($classes as $class => $entities) {
             foreach ($entities as $e) {
-                if ($e) { try { $x = $this->em->find($class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+                if ($e) {
+                    try {
+                        $x = $this->em->find($class, $e->getId());
+                        if ($x) {
+                            $this->em->remove($x);
+                        }
+                    } catch (\Exception) {
+                    }
+                }
             }
         }
         foreach ([$this->userRole, $this->auditorRole, $this->managerRole] as $u) {
-            if ($u) { try { $x = $this->em->find(User::class, $u->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($u) {
+                try {
+                    $x = $this->em->find(User::class, $u->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -136,8 +165,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     #[Test]
     public function dataBreachExportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/data-breach/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-breach/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -145,8 +180,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dataBreachExportReturnsCsv(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/data-breach/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-breach/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -155,8 +196,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dataBreachExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/data-breach/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherBreach->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-breach/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherBreach->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -165,8 +212,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     {
         // W3: personal data of a breach leaves the tool only for DPO or Manager, like every privacy export.
         $this->client->loginUser($this->auditorRole);
-        $this->client->request('POST', '/en/data-breach/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-breach/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->breach->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -184,8 +237,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dpiaExportReturnsCsv(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/dpia/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->dpia->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/dpia/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->dpia->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -194,8 +253,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dpiaExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/dpia/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherDpia->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/dpia/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherDpia->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -213,8 +278,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityExportReturnsCsv(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -223,8 +294,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherPa->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherPa->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -234,8 +311,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     {
         $this->client->loginUser($this->userRole);
         foreach (['/en/dpia/bulk-export' => $this->dpia, '/en/processing-activity/bulk-export' => $this->pa] as $url => $record) {
-            $this->client->request('POST', $url, [], [], ['CONTENT_TYPE' => 'application/json'],
-                json_encode(['ids' => [$record->getId()], '_token' => $this->getBulkCsrfToken()]));
+            $this->client->request(
+                'POST',
+                $url,
+                [],
+                [],
+                ['CONTENT_TYPE' => 'application/json'],
+                json_encode(['ids' => [$record->getId()], '_token' => $this->getBulkCsrfToken()])
+            );
             $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN, $url);
         }
     }
@@ -254,8 +337,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityStatusChangeRequiresManagerRole(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review', '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review', '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -263,8 +352,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityStatusChangeReturnsJson(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review', '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review', '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertArrayHasKey('ok', $body);
@@ -279,8 +374,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
         $this->em->flush();
 
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'published', 'reason' => 'Processing resumed', '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'published', 'reason' => 'Processing resumed', '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertSame(1, $body['changed'], json_encode($body['rejected'] ?? []));
@@ -293,8 +394,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     {
         // draft → published skips review/approval; not allowed in bulk.
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'published', '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'published', '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertSame(0, $body['changed']);
@@ -307,8 +414,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityExportRejectsMissingCsrfToken(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()]]));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()]])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -316,8 +429,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function processingActivityStatusChangeRejectsMissingCsrfToken(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/processing-activity/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review']));
+        $this->client->request(
+            'POST',
+            '/en/processing-activity/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->pa->getId()], 'newStatus' => 'in_review'])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -325,8 +444,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dataBreachExportRejectsMissingCsrfToken(): void
     {
         $this->client->loginUser($this->auditorRole);
-        $this->client->request('POST', '/en/data-breach/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->breach->getId()]]));
+        $this->client->request(
+            'POST',
+            '/en/data-breach/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->breach->getId()]])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -344,8 +469,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function consentExportReturnsCsv(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/consent/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->consent->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/consent/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->consent->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -354,8 +485,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function consentExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/consent/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherConsent->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/consent/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherConsent->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -373,8 +510,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dsrExportReturnsCsv(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/data-subject-request/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->dsr->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-subject-request/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->dsr->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -383,8 +526,14 @@ class PrivacyModuleBulkActionTest extends WebTestCase
     public function dsrExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->dpoRole);
-        $this->client->request('POST', '/en/data-subject-request/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherDsr->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/data-subject-request/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherDsr->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

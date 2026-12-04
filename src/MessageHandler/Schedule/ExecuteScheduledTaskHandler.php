@@ -95,7 +95,8 @@ class ExecuteScheduledTaskHandler
         private readonly LoggerInterface $logger,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir
-    ) {}
+    ) {
+    }
 
     public function __invoke(ExecuteScheduledTaskMessage $message): void
     {

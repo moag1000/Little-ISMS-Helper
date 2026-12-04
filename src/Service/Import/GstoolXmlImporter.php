@@ -57,10 +57,10 @@ final class GstoolXmlImporter
     public const array EINTRITTSHAEUFIGKEIT_MAP = [
         'selten'      => 1,
         'mittel'      => 2,
-        'gelegentlich'=> 2,
+        'gelegentlich' => 2,
         'haeufig'     => 4,
         'häufig'      => 4,
-        'sehr haeufig'=> 5,
+        'sehr haeufig' => 5,
         'sehr häufig' => 5,
         'sehrhaeufig' => 5,
         'sehrhäufig'  => 5,

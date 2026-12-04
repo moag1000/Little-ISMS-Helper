@@ -129,7 +129,8 @@ final class LoadIso42001FullCommand extends Command implements FrameworkLoaderIn
         }
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::ANNEX_A + self::CLAUSES as $reqId => $title) {
             $isAnnex = str_starts_with($reqId, 'A.');
             $req = $reqRepo->findOneBy(['framework' => $framework, 'requirementId' => $reqId]);

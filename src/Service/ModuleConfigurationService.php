@@ -105,7 +105,7 @@ class ModuleConfigurationService
      */
     public function getRequiredModules(): array
     {
-        return array_filter($this->modules, fn(array $module) => $module['required'] ?? false);
+        return array_filter($this->modules, fn (array $module) => $module['required'] ?? false);
     }
 
     /**
@@ -113,7 +113,7 @@ class ModuleConfigurationService
      */
     public function getOptionalModules(): array
     {
-        return array_filter($this->modules, fn(array $module): bool => !($module['required'] ?? false));
+        return array_filter($this->modules, fn (array $module): bool => !($module['required'] ?? false));
     }
 
     /**

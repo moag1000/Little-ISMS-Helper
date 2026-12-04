@@ -241,8 +241,7 @@ final class SuggestionController extends AbstractController
         #[MapEntity(id: 'id')] Control $control,
         #[MapEntity(id: 'requirement')] ComplianceRequirement $requirement,
         Request $request,
-    ): Response
-    {
+    ): Response {
         $tenant = $this->tenant();
         $kind = $this->queue->kind(ControlRequirementLinkKind::KEY);
         $uploadTenant = $requirement->getUploadTenant();

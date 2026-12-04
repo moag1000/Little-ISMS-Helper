@@ -55,7 +55,8 @@ class MfaTokenController extends AbstractController
         private readonly LoggerInterface $logger,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -79,14 +80,14 @@ class MfaTokenController extends AbstractController
                     $this->tenantContext->getAccessibleTenants(),
                     $actor instanceof User ? $actor : null,
                 ),
-                fn(MfaToken $mfaToken): bool => $this->isGranted(UserVoter::EDIT, $mfaToken->getUser()),
+                fn (MfaToken $mfaToken): bool => $this->isGranted(UserVoter::EDIT, $mfaToken->getUser()),
             ));
         }
 
         // Statistics
-        $activeCount = count(array_filter($mfaTokens, fn(MfaToken $mfaToken): bool => $mfaToken->isActive()));
-        $totpCount = count(array_filter($mfaTokens, fn(MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'totp'));
-        $webauthnCount = count(array_filter($mfaTokens, fn(MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'webauthn'));
+        $activeCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->isActive()));
+        $totpCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'totp'));
+        $webauthnCount = count(array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->getTokenType() === 'webauthn'));
 
         // Group tokens by user
         $tokensByUser = [];

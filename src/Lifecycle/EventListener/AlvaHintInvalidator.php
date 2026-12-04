@@ -21,7 +21,8 @@ final class AlvaHintInvalidator
 {
     public function __construct(
         private readonly AlvaHintDismissalRepository $dismissalRepository,
-    ) {}
+    ) {
+    }
 
     public function onCompleted(CompletedEvent $event): void
     {

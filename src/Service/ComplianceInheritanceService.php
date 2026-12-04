@@ -399,8 +399,7 @@ class ComplianceInheritanceService
         User $reviewer,
         string $comment,
         ?ComplianceFramework $framework = null,
-    ): array
-    {
+    ): array {
         $this->assertMinLength($comment, $this->minCommentLength(), 'bulk_review_comment');
 
         if ($framework !== null) {

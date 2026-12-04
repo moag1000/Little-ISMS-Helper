@@ -210,8 +210,13 @@ class RetentionEnforcementServiceTest extends TestCase
 
         $audit = $this->createMock(\App\Repository\AuditLogRepository::class);
         $audit->method('lastChangeAt')->with('Incident', [41])->willReturn([41 => new \DateTimeImmutable('-2 days')]);
-        $service = new RetentionEnforcementService($this->entityManager, $this->tenantRepository, $this->auditLogger,
-            $this->createMock(LoggerInterface::class), $audit);
+        $service = new RetentionEnforcementService(
+            $this->entityManager,
+            $this->tenantRepository,
+            $this->auditLogger,
+            $this->createMock(LoggerInterface::class),
+            $audit
+        );
 
         $this->entityManager->expects($this->never())->method('remove');
         $this->assertSame(0, $service->enforce(true)[0]['expired']);

@@ -166,7 +166,8 @@ class KpiSnapshotCommand
         if ($errors > 0) {
             $symfonyStyle->warning(sprintf('%d tenant(s) failed. Check the errors above.', $errors));
         } else {
-            $symfonyStyle->success($dryRun
+            $symfonyStyle->success(
+                $dryRun
                 ? sprintf('Dry run complete. %d snapshot(s) would be created.', $created)
                 : sprintf('Successfully captured %d snapshot(s).', $created)
             );

@@ -17,7 +17,7 @@ namespace App\Message\Job;
  * request: TenantFilterSubscriber never fires there, so without this the
  * Doctrine tenant_filter stays unarmed and jobs read across ALL tenants.
  */
-readonly final class ExecuteJobMessage
+final readonly class ExecuteJobMessage
 {
     /**
      * @param string               $jobClass FQCN of class implementing AsyncJobInterface

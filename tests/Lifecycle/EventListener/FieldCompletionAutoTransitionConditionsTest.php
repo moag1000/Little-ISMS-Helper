@@ -459,13 +459,23 @@ final class FieldCompletionAutoTransitionConditionsTest extends TestCase
                 private readonly ?string $severity,
                 private readonly ?int    $count,
                 private readonly ?bool   $accepted,
-            ) {}
+            ) {
+            }
 
-            public function getSeverity(): ?string { return $this->severity; }
+            public function getSeverity(): ?string
+            {
+                return $this->severity;
+            }
 
-            public function getAffectedDataSubjectsCount(): ?int { return $this->count; }
+            public function getAffectedDataSubjectsCount(): ?int
+            {
+                return $this->count;
+            }
 
-            public function isAcceptedManually(): ?bool { return $this->accepted; }
+            public function isAcceptedManually(): ?bool
+            {
+                return $this->accepted;
+            }
         };
     }
 
@@ -478,11 +488,18 @@ final class FieldCompletionAutoTransitionConditionsTest extends TestCase
             public function __construct(
                 private readonly int $residualRisk,
                 private readonly int $appetiteThreshold,
-            ) {}
+            ) {
+            }
 
-            public function getResidualRisk(): int { return $this->residualRisk; }
+            public function getResidualRisk(): int
+            {
+                return $this->residualRisk;
+            }
 
-            public function getRiskAppetiteThreshold(): int { return $this->appetiteThreshold; }
+            public function getRiskAppetiteThreshold(): int
+            {
+                return $this->appetiteThreshold;
+            }
         };
     }
 }

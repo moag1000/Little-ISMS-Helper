@@ -203,7 +203,8 @@ final class LoadEuAiActFullCommand extends Command implements FrameworkLoaderInt
             $this->em->flush();
         }
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::ARTICLES as $reqId => $title) {
             $reqId = (string) $reqId;
             $artNum = str_starts_with($reqId, 'Annex') ? null : (int) substr($reqId, 4);

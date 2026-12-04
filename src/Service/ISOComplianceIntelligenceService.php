@@ -28,7 +28,8 @@ final class ISOComplianceIntelligenceService
         private readonly BCExerciseRepository $bcExerciseRepository,
         private readonly ChangeRequestRepository $changeRequestRepository,
         private readonly RiskRepository $riskRepository
-    ) {}
+    ) {
+    }
 
     /**
      * Get overall ISO compliance dashboard
@@ -149,9 +150,9 @@ final class ISOComplianceIntelligenceService
         $risks = $this->riskRepository->findAll();
         // "Accept" as strategy is a proposal; accepted is only what went
         // through the formal acceptance (ISO 27001 6.1.3 f, risk owner).
-        $acceptRisks = array_filter($risks, fn(Risk $risk): bool => $risk->getTreatmentStrategy() === TreatmentStrategy::Accept);
-        $pendingApproval = array_filter($acceptRisks, fn(Risk $risk): bool => $risk->isAcceptanceApprovalRequired());
-        $acceptedRisks = array_filter($acceptRisks, fn(Risk $risk): bool => !$risk->isAcceptanceApprovalRequired());
+        $acceptRisks = array_filter($risks, fn (Risk $risk): bool => $risk->getTreatmentStrategy() === TreatmentStrategy::Accept);
+        $pendingApproval = array_filter($acceptRisks, fn (Risk $risk): bool => $risk->isAcceptanceApprovalRequired());
+        $acceptedRisks = array_filter($acceptRisks, fn (Risk $risk): bool => !$risk->isAcceptanceApprovalRequired());
 
         $score = 100;
 
@@ -276,7 +277,7 @@ final class ISOComplianceIntelligenceService
 
         // Risk acceptance actions
         $risks = $this->riskRepository->findAll();
-        $pendingApproval = array_filter($risks, fn(Risk $risk): bool => $risk->isAcceptanceApprovalRequired());
+        $pendingApproval = array_filter($risks, fn (Risk $risk): bool => $risk->isAcceptanceApprovalRequired());
         foreach ($pendingApproval as $risk) {
             $actions[] = [
                 'priority' => 'high',

@@ -39,7 +39,8 @@ class EvidenceController extends AbstractController
         private readonly Security $security,
         private readonly TranslatorInterface $translator,
         private readonly SecurityEventLogger $securityEventLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * Evidence dashboard: coverage stats, recent uploads, gap overview.

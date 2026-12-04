@@ -199,7 +199,7 @@ class DataRepairController extends AbstractController
         // reassign forms can't render. Scoped to this sub-page only;
         // never visited from the main index after the refactor.
         $orphaned = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findAllOrphanedEntities()
+            fn () => $this->dataIntegrityService->findAllOrphanedEntities()
         );
 
         return $this->render('admin/data_repair/orphans.html.twig', [
@@ -219,7 +219,7 @@ class DataRepairController extends AbstractController
     public function duplicates(): Response
     {
         $duplicates = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findDuplicateEntities()
+            fn () => $this->dataIntegrityService->findDuplicateEntities()
         );
 
         return $this->render('admin/data_repair/duplicates.html.twig', [
@@ -235,13 +235,13 @@ class DataRepairController extends AbstractController
     public function brokenReferences(): Response
     {
         $broken = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findBrokenReferences()
+            fn () => $this->dataIntegrityService->findBrokenReferences()
         );
         $cascade = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findCascadeOrphans()
+            fn () => $this->dataIntegrityService->findCascadeOrphans()
         );
         $uploads = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findOrphanedUploads()
+            fn () => $this->dataIntegrityService->findOrphanedUploads()
         );
 
         return $this->render('admin/data_repair/broken_references.html.twig', [
@@ -885,7 +885,7 @@ class DataRepairController extends AbstractController
         }
 
         $orphans = $this->withoutTenantFilter(
-            fn() => $this->dataIntegrityService->findOrphanedUploads()
+            fn () => $this->dataIntegrityService->findOrphanedUploads()
         );
         $uploadsDir = $orphans['uploads_dir'] ?? null;
         if (!is_string($uploadsDir) || $uploadsDir === '' || count($orphans['files']) === 0) {
@@ -1088,4 +1088,3 @@ class DataRepairController extends AbstractController
         );
     }
 }
-

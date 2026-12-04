@@ -97,7 +97,7 @@ final class LocalizedFlashTraitTest extends TestCase
         $requestStack = new RequestStack();
         $requestStack->push($request);
 
-        $translator = new class implements TranslatorInterface {
+        $translator = new class () implements TranslatorInterface {
             public array $lastParams = [];
             public string $lastDomain = '';
 

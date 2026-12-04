@@ -201,7 +201,7 @@ final class IsoBsiGapControllerTest extends TestCase
         $this->tenant->method('getBsiAssuranceLevel')->willReturn('standard');
 
         $this->frameworkRepo->method('findOneBy')
-            ->willReturnCallback(fn(array $c) => $c['code'] === 'ISO27001' ? $this->iso : $this->bsi);
+            ->willReturnCallback(fn (array $c) => $c['code'] === 'ISO27001' ? $this->iso : $this->bsi);
 
         $result = new BsiGapResult(
             items: [],
@@ -231,7 +231,7 @@ final class IsoBsiGapControllerTest extends TestCase
         $this->tenant->method('getBsiAssuranceLevel')->willReturn('standard');
 
         $gspp = $this->createMock(ComplianceFramework::class);
-        $this->frameworkRepo->method('findOneBy')->willReturnCallback(fn(array $c) => match ($c['code']) {
+        $this->frameworkRepo->method('findOneBy')->willReturnCallback(fn (array $c) => match ($c['code']) {
             'ISO27001' => $this->iso,
             'BSI-GSPP' => $gspp,
             default => $this->bsi,
@@ -403,13 +403,19 @@ final class IsoBsiGapControllerTest extends TestCase
         $this->assertGreaterThan(0, $result->bucketCounts['pruefen'], 'pruefen must be > 0 for unmapped SYS req');
 
         // Anti-overstatement: fixture 3 must NOT be erledigt
-        $sysItem = array_filter($result->items, fn(array $i) => $i['requirementId'] === 'SYS.1.1.A5');
+        $sysItem = array_filter($result->items, fn (array $i) => $i['requirementId'] === 'SYS.1.1.A5');
         $sysItem = array_values($sysItem);
         $this->assertCount(1, $sysItem);
-        $this->assertNotSame('erledigt', $sysItem[0]['state'],
-            'SYS.1.1.A5 with no ISO mapping must NOT be classified erledigt');
-        $this->assertSame('pruefen', $this->bucketOf($sysItem[0]['state'], $sysItem[0]['trust']),
-            'SYS.1.1.A5 must land in pruefen bucket');
+        $this->assertNotSame(
+            'erledigt',
+            $sysItem[0]['state'],
+            'SYS.1.1.A5 with no ISO mapping must NOT be classified erledigt'
+        );
+        $this->assertSame(
+            'pruefen',
+            $this->bucketOf($sysItem[0]['state'], $sysItem[0]['trust']),
+            'SYS.1.1.A5 must land in pruefen bucket'
+        );
     }
 
     // ── Helpers for acceptance test ──────────────────────────────────────────

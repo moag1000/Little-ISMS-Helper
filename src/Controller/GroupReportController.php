@@ -362,7 +362,7 @@ final class GroupReportController extends AbstractController
         ));
         $visible = array_values(array_filter(
             $all,
-            static fn(Incident $i): bool =>
+            static fn (Incident $i): bool =>
                 $i->getTenant() === $ownTenant || $i->isVisibleToHolding()
         ));
 
@@ -412,7 +412,7 @@ final class GroupReportController extends AbstractController
 
         $subsidiaries = array_values(array_filter(
             $this->tenantContext->getAccessibleTenants(),
-            static fn(Tenant $t): bool => $t !== $root
+            static fn (Tenant $t): bool => $t !== $root
         ));
 
         // matrix[program_id][subsidiary_code] = derived InternalAudit|null
@@ -463,7 +463,7 @@ final class GroupReportController extends AbstractController
 
         $subsidiaries = array_values(array_filter(
             $this->tenantContext->getAccessibleTenants(),
-            static fn(Tenant $t): bool => $t !== $root
+            static fn (Tenant $t): bool => $t !== $root
         ));
         if ($subsidiaries === []) {
             $this->addFlash('warning', $this->translator->trans('group_report.audit_program.flash.no_subsidiaries', [], 'group_report'));

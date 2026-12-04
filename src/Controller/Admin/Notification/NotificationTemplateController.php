@@ -52,7 +52,8 @@ class NotificationTemplateController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly ModuleConfigurationService $moduleService,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     #[Route('', name: 'index', methods: ['GET'])]
     public function index(

@@ -100,7 +100,7 @@ class MappingQualityScoreServiceTest extends TestCase
     #[Test]
     public function testConfidenceMappingsScale(): void
     {
-        $base = static fn() => (new ComplianceMapping())
+        $base = static fn () => (new ComplianceMapping())
             ->setProvenanceSource('BSI-Crosswalk')
             ->setMethodologyType('published_official_mapping')
             ->setMethodologyDescription('Offiziell.')
@@ -118,7 +118,7 @@ class MappingQualityScoreServiceTest extends TestCase
     #[Test]
     public function testLifecycleScale(): void
     {
-        $base = static fn() => (new ComplianceMapping())
+        $base = static fn () => (new ComplianceMapping())
             ->setProvenanceSource('BSI-Crosswalk')
             ->setMethodologyType('published_official_mapping')
             ->setMethodologyDescription('Offiziell.')

@@ -45,10 +45,16 @@ class RiskControllerLinkMatrixTest extends WebTestCase
         // Clean up risks that may have been created during test runs
         $riskRepo = $this->entityManager->getRepository(Risk::class);
         foreach ($riskRepo->findBy(['tenant' => $this->tenantA]) as $risk) {
-            try { $this->entityManager->remove($risk); } catch (\Exception $e) {}
+            try {
+                $this->entityManager->remove($risk);
+            } catch (\Exception $e) {
+            }
         }
         foreach ($riskRepo->findBy(['tenant' => $this->tenantB]) as $risk) {
-            try { $this->entityManager->remove($risk); } catch (\Exception $e) {}
+            try {
+                $this->entityManager->remove($risk);
+            } catch (\Exception $e) {
+            }
         }
 
         foreach ([$this->vulnA, $this->vulnB] as $vuln) {
@@ -58,7 +64,8 @@ class RiskControllerLinkMatrixTest extends WebTestCase
                     if ($managed) {
                         $this->entityManager->remove($managed);
                     }
-                } catch (\Exception $e) {}
+                } catch (\Exception $e) {
+                }
             }
         }
 
@@ -68,7 +75,8 @@ class RiskControllerLinkMatrixTest extends WebTestCase
                 if ($managed) {
                     $this->entityManager->remove($managed);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         foreach ([$this->tenantA, $this->tenantB] as $tenant) {
@@ -78,13 +86,15 @@ class RiskControllerLinkMatrixTest extends WebTestCase
                     if ($managed) {
                         $this->entityManager->remove($managed);
                     }
-                } catch (\Exception $e) {}
+                } catch (\Exception $e) {
+                }
             }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }

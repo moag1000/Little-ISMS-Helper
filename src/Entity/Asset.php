@@ -462,36 +462,99 @@ class Asset
         }
     }
 
-    public function getAiAgentClassification(): ?string { return $this->aiAgentClassification; }
-    public function setAiAgentClassification(?string $v): static { $this->aiAgentClassification = $v; return $this; }
+    public function getAiAgentClassification(): ?string
+    {
+        return $this->aiAgentClassification;
+    }
+    public function setAiAgentClassification(?string $v): static
+    {
+        $this->aiAgentClassification = $v;
+        return $this;
+    }
 
-    public function getAiAgentPurpose(): ?string { return $this->aiAgentPurpose; }
-    public function setAiAgentPurpose(?string $v): static { $this->aiAgentPurpose = $v; return $this; }
+    public function getAiAgentPurpose(): ?string
+    {
+        return $this->aiAgentPurpose;
+    }
+    public function setAiAgentPurpose(?string $v): static
+    {
+        $this->aiAgentPurpose = $v;
+        return $this;
+    }
 
-    public function getAiAgentDataSources(): ?string { return $this->aiAgentDataSources; }
-    public function setAiAgentDataSources(?string $v): static { $this->aiAgentDataSources = $v; return $this; }
+    public function getAiAgentDataSources(): ?string
+    {
+        return $this->aiAgentDataSources;
+    }
+    public function setAiAgentDataSources(?string $v): static
+    {
+        $this->aiAgentDataSources = $v;
+        return $this;
+    }
 
-    public function getAiAgentOversightMechanism(): ?string { return $this->aiAgentOversightMechanism; }
-    public function setAiAgentOversightMechanism(?string $v): static { $this->aiAgentOversightMechanism = $v; return $this; }
+    public function getAiAgentOversightMechanism(): ?string
+    {
+        return $this->aiAgentOversightMechanism;
+    }
+    public function setAiAgentOversightMechanism(?string $v): static
+    {
+        $this->aiAgentOversightMechanism = $v;
+        return $this;
+    }
 
-    public function getAiAgentProvider(): ?string { return $this->aiAgentProvider; }
-    public function setAiAgentProvider(?string $v): static { $this->aiAgentProvider = $v; return $this; }
+    public function getAiAgentProvider(): ?string
+    {
+        return $this->aiAgentProvider;
+    }
+    public function setAiAgentProvider(?string $v): static
+    {
+        $this->aiAgentProvider = $v;
+        return $this;
+    }
 
-    public function getAiAgentModelVersion(): ?string { return $this->aiAgentModelVersion; }
-    public function setAiAgentModelVersion(?string $v): static { $this->aiAgentModelVersion = $v; return $this; }
+    public function getAiAgentModelVersion(): ?string
+    {
+        return $this->aiAgentModelVersion;
+    }
+    public function setAiAgentModelVersion(?string $v): static
+    {
+        $this->aiAgentModelVersion = $v;
+        return $this;
+    }
 
     /** @return array<int, string>|null */
-    public function getAiAgentCapabilityScope(): ?array { return $this->aiAgentCapabilityScope; }
+    public function getAiAgentCapabilityScope(): ?array
+    {
+        return $this->aiAgentCapabilityScope;
+    }
     /** @param array<int, string>|null $v */
-    public function setAiAgentCapabilityScope(?array $v): static { $this->aiAgentCapabilityScope = $v; return $this; }
+    public function setAiAgentCapabilityScope(?array $v): static
+    {
+        $this->aiAgentCapabilityScope = $v;
+        return $this;
+    }
 
-    public function getAiAgentThreatModelDocId(): ?int { return $this->aiAgentThreatModelDocId; }
-    public function setAiAgentThreatModelDocId(?int $v): static { $this->aiAgentThreatModelDocId = $v; return $this; }
+    public function getAiAgentThreatModelDocId(): ?int
+    {
+        return $this->aiAgentThreatModelDocId;
+    }
+    public function setAiAgentThreatModelDocId(?int $v): static
+    {
+        $this->aiAgentThreatModelDocId = $v;
+        return $this;
+    }
 
     /** @return array<int, string>|null */
-    public function getAiAgentExtensionAllowlist(): ?array { return $this->aiAgentExtensionAllowlist; }
+    public function getAiAgentExtensionAllowlist(): ?array
+    {
+        return $this->aiAgentExtensionAllowlist;
+    }
     /** @param array<int, string>|null $v */
-    public function setAiAgentExtensionAllowlist(?array $v): static { $this->aiAgentExtensionAllowlist = $v; return $this; }
+    public function setAiAgentExtensionAllowlist(?array $v): static
+    {
+        $this->aiAgentExtensionAllowlist = $v;
+        return $this;
+    }
 
     public function getLocation(): ?string
     {
@@ -729,7 +792,7 @@ class Asset
         }
 
         // Assets with active (not handled — RiskStatus::isHandled()) risks are high-risk
-        $activeRisks = $this->risks->filter(fn($r): bool => $r->getStatus()?->isHandled() !== true)->count();
+        $activeRisks = $this->risks->filter(fn ($r): bool => $r->getStatus()?->isHandled() !== true)->count();
         return $activeRisks > 0;
     }
 

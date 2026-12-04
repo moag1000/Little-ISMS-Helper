@@ -38,7 +38,7 @@ final class UploadStepType extends AbstractType
             array_map(
                 // PascalCase entity type → snake_case i18n slug, acronym-aware
                 // ('ProcessingActivity' → processing_activity, 'ISMSContext' → isms_context).
-                static fn(string $t): string => 'import.entity_type.' . self::toSnakeSlug($t),
+                static fn (string $t): string => 'import.entity_type.' . self::toSnakeSlug($t),
                 $entityTypes,
             ),
             $entityTypes,

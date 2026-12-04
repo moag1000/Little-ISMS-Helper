@@ -81,7 +81,8 @@ final class MigrateCapaToCanonicalCommand extends Command
                 InputOption::VALUE_NONE,
                 'Explicit dry-run flag. Default behaviour even without this flag is preview-only.'
             )
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
 <info>Usage:</info>
   php bin/console app:migrate-capa                        # Dry-run preview across all tenants (default).
   php bin/console app:migrate-capa --tenant=5             # Dry-run for tenant ID 5 only.
@@ -127,7 +128,8 @@ HELP
             : $tenantRepo->findAll();
 
         if (empty($tenants)) {
-            $io->error($tenantId !== null
+            $io->error(
+                $tenantId !== null
                 ? sprintf('Tenant with ID %d not found.', $tenantId)
                 : 'No tenants found in the database.'
             );
@@ -182,19 +184,31 @@ HELP
         $io->listing([
             sprintf('CorrectiveAction rows scanned: %d', $totals['scanned']),
             sprintf('Rows updated (%s): %d', $apply ? 'committed' : 'would-be', $totals['updated']),
-            sprintf('  by source_type — audit_finding: %d, incident: %d, change_request: %d, manual: %d',
-                $totals['audit_finding'], $totals['incident'], $totals['change_request'], $totals['manual']),
-            sprintf('Incident candidates for auto-CA listener (severity>=high + rootCause): %d',
-                $totals['incident_candidates']),
+            sprintf(
+                '  by source_type — audit_finding: %d, incident: %d, change_request: %d, manual: %d',
+                $totals['audit_finding'],
+                $totals['incident'],
+                $totals['change_request'],
+                $totals['manual']
+            ),
+            sprintf(
+                'Incident candidates for auto-CA listener (severity>=high + rootCause): %d',
+                $totals['incident_candidates']
+            ),
             sprintf('Total ChangeRequest rows (informational only): %d', $totals['cr_total']),
         ]);
 
         if ($apply) {
-            $io->success(sprintf('Backfill complete. %d row(s) updated across %d tenant(s).',
-                $totals['updated'], count($tenants)));
+            $io->success(sprintf(
+                'Backfill complete. %d row(s) updated across %d tenant(s).',
+                $totals['updated'],
+                count($tenants)
+            ));
         } else {
-            $io->success(sprintf('Dry-run complete. %d row(s) would be updated. Re-run with --apply to write.',
-                $totals['updated']));
+            $io->success(sprintf(
+                'Dry-run complete. %d row(s) would be updated. Re-run with --apply to write.',
+                $totals['updated']
+            ));
         }
 
         return Command::SUCCESS;

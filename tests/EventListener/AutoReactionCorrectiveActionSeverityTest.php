@@ -180,7 +180,9 @@ class AutoReactionCorrectiveActionSeverityTest extends TestCase
 
         $em = $this->createMock(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repo);
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
         return $em;
     }

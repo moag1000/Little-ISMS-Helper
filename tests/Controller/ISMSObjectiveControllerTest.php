@@ -38,7 +38,8 @@ class ISMSObjectiveControllerTest extends WebTestCase
                 if ($objective) {
                     $this->entityManager->remove($objective);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testUser) {
@@ -47,7 +48,8 @@ class ISMSObjectiveControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->adminUser) {
@@ -56,7 +58,8 @@ class ISMSObjectiveControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -65,12 +68,14 @@ class ISMSObjectiveControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }

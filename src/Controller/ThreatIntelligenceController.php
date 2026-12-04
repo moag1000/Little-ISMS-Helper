@@ -43,7 +43,8 @@ class ThreatIntelligenceController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly ModuleConfigurationService $moduleService,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
 
     #[Route('/threat-intelligence', name: 'app_threat_intelligence_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]

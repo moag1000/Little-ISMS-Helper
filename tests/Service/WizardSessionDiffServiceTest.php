@@ -115,7 +115,7 @@ class WizardSessionDiffServiceTest extends TestCase
         ];
 
         $from = $this->makeSession(100, $this->assessmentWithOneCategory('access', 'Access', $fromItems));
-        $to   = $this->makeSession(80,  $this->assessmentWithOneCategory('access', 'Access', $toItems));
+        $to   = $this->makeSession(80, $this->assessmentWithOneCategory('access', 'Access', $toItems));
 
         $result = $this->service->diff($from, $to);
 
@@ -125,7 +125,7 @@ class WizardSessionDiffServiceTest extends TestCase
 
         $addedItem = array_values(array_filter(
             $result['sections']['access']['items'],
-            static fn($i) => $i['changeType'] === 'added',
+            static fn ($i) => $i['changeType'] === 'added',
         ))[0];
         self::assertSame('check_b', $addedItem['question']);
         self::assertNull($addedItem['oldAnswer']);
@@ -152,7 +152,7 @@ class WizardSessionDiffServiceTest extends TestCase
 
         $removedItem = array_values(array_filter(
             $result['sections']['access']['items'],
-            static fn($i) => $i['changeType'] === 'removed',
+            static fn ($i) => $i['changeType'] === 'removed',
         ))[0];
         self::assertSame('check_b', $removedItem['question']);
         self::assertSame(60, $removedItem['oldAnswer']);

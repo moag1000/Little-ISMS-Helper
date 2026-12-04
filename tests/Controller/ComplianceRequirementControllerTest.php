@@ -42,7 +42,8 @@ class ComplianceRequirementControllerTest extends WebTestCase
                     $this->entityManager->remove($req);
                     $this->entityManager->flush();
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testFramework) {
@@ -52,7 +53,8 @@ class ComplianceRequirementControllerTest extends WebTestCase
                     $this->entityManager->remove($fw);
                     $this->entityManager->flush();
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testUser) {
@@ -61,7 +63,8 @@ class ComplianceRequirementControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->adminUser) {
@@ -70,7 +73,8 @@ class ComplianceRequirementControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -79,12 +83,14 @@ class ComplianceRequirementControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }
@@ -248,7 +254,9 @@ class ComplianceRequirementControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/compliance/requirement/' . $this->testRequirement->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -265,7 +273,9 @@ class ComplianceRequirementControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/compliance/requirement/' . $this->testRequirement->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -296,7 +306,9 @@ class ComplianceRequirementControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/compliance/requirement/' . $this->testRequirement->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form[name="compliance_requirement"]')->first()->form();
         $values = $form->getPhpValues();

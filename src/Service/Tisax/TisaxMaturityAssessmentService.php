@@ -83,7 +83,8 @@ final class TisaxMaturityAssessmentService
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly ?RequirementLevelMetadataLoader $metadataLoader = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Return the suggested Assessment Levels for a requirement based on

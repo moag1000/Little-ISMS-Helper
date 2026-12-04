@@ -66,8 +66,7 @@ final class ManagementReviewOutcomeController extends AbstractController
     public function completeTask(
         #[MapEntity(id: 'id')] ManagementReview $review,
         #[MapEntity(id: 'task')] ActionItem $task,
-    ): Response
-    {
+    ): Response {
         $user = $this->getUser();
         if (!$this->outcome->belongsTo($task, $review) || !$user instanceof User) {
             throw $this->createNotFoundException();

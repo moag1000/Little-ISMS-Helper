@@ -640,17 +640,35 @@ class RestoreServiceTest extends TestCase
         mkdir($projectDir, 0755, true);
 
         // Minimal Asset-like fixture objects (anonymous classes — no Doctrine needed)
-        $asset1 = new class {
-            public function getId(): int    { return 1; }
-            public function getName(): string { return 'Server Alpha'; }
+        $asset1 = new class () {
+            public function getId(): int
+            {
+                return 1;
+            }
+            public function getName(): string
+            {
+                return 'Server Alpha';
+            }
         };
-        $asset2 = new class {
-            public function getId(): int    { return 2; }
-            public function getName(): string { return 'DB Primary'; }
+        $asset2 = new class () {
+            public function getId(): int
+            {
+                return 2;
+            }
+            public function getName(): string
+            {
+                return 'DB Primary';
+            }
         };
-        $asset3 = new class {
-            public function getId(): int    { return 3; }
-            public function getName(): string { return 'NAS Storage'; }
+        $asset3 = new class () {
+            public function getId(): int
+            {
+                return 3;
+            }
+            public function getName(): string
+            {
+                return 'NAS Storage';
+            }
         };
 
         // ------------------------------------------------------------------ //
@@ -676,15 +694,21 @@ class RestoreServiceTest extends TestCase
         $assetMetadata = $this->createMock(ClassMetadata::class);
         $assetMetadata->method('getFieldNames')->willReturn(['id', 'name']);
         $assetMetadata->method('getFieldMapping')->willReturnCallback(
-            fn(string $f) => $f === 'id' ? $fieldMappingId : $fieldMappingName
+            fn (string $f) => $f === 'id' ? $fieldMappingId : $fieldMappingName
         );
         // Single combined getFieldValue: handles both scalar fields and association collections.
         // BackupService::serializeEntities() calls getFieldValue for field names AND for association names.
         $assetMetadata->method('getFieldValue')->willReturnCallback(
             function (object $entity, string $field) use ($dependsOnCollection, $emptyCollection): mixed {
-                if ($field === 'id')        { return $entity->getId(); }
-                if ($field === 'name')      { return $entity->getName(); }
-                if ($field === 'dependsOn') { return $entity->getId() === 1 ? $dependsOnCollection : $emptyCollection; }
+                if ($field === 'id') {
+                    return $entity->getId();
+                }
+                if ($field === 'name') {
+                    return $entity->getName();
+                }
+                if ($field === 'dependsOn') {
+                    return $entity->getId() === 1 ? $dependsOnCollection : $emptyCollection;
+                }
                 return null;
             }
         );
@@ -703,7 +727,7 @@ class RestoreServiceTest extends TestCase
             ],
         ]);
         $assetMetadata->method('getIdentifierValues')->willReturnCallback(
-            fn(object $item): array => ['id' => $item->getId()]
+            fn (object $item): array => ['id' => $item->getId()]
         );
 
         $backupConn = $this->createMock(\Doctrine\DBAL\Connection::class);
@@ -711,7 +735,7 @@ class RestoreServiceTest extends TestCase
 
         $backupEm = $this->createMock(\Doctrine\ORM\EntityManagerInterface::class);
         $backupEm->method('getRepository')->willReturnCallback(
-            fn(string $class): object => str_ends_with($class, 'Asset') ? $assetRepo : $emptyRepo
+            fn (string $class): object => str_ends_with($class, 'Asset') ? $assetRepo : $emptyRepo
         );
         $backupEm->method('getClassMetadata')->willReturn($assetMetadata);
         $backupEm->method('getConnection')->willReturn($backupConn);
@@ -726,7 +750,7 @@ class RestoreServiceTest extends TestCase
         $this->assertCount(3, $backupData['data']['Asset'], 'All 3 assets must be backed up');
 
         $asset1Serialized = $backupData['data']['Asset'][0];
-        $this->assertEquals(1,              $asset1Serialized['id']);
+        $this->assertEquals(1, $asset1Serialized['id']);
         $this->assertEquals('Server Alpha', $asset1Serialized['name']);
         $this->assertArrayHasKey('dependsOn_ids', $asset1Serialized, 'dependsOn_ids must be serialized');
         $this->assertCount(2, $asset1Serialized['dependsOn_ids'], 'Asset 1 must reference 2 dependsOn');
@@ -742,9 +766,9 @@ class RestoreServiceTest extends TestCase
         $this->assertCount(3, $loadedBackup['data']['Asset'], 'Reloaded backup must have 3 assets');
 
         $loadedAsset1 = $loadedBackup['data']['Asset'][0];
-        $this->assertEquals(1,              $loadedAsset1['id'],   'ID must survive round-trip');
+        $this->assertEquals(1, $loadedAsset1['id'], 'ID must survive round-trip');
         $this->assertEquals('Server Alpha', $loadedAsset1['name'], 'Name must survive round-trip');
-        $this->assertCount(2, $loadedAsset1['dependsOn_ids'],       'ManyToMany refs must survive round-trip');
+        $this->assertCount(2, $loadedAsset1['dependsOn_ids'], 'ManyToMany refs must survive round-trip');
 
         // ------------------------------------------------------------------ //
         // 5. Restore phase: verify restore runs without error and emits       //
@@ -887,7 +911,7 @@ class RestoreServiceTest extends TestCase
         $userMetadata->method('getTypeOfField')->willReturn('string');
         $userMetadata->method('getAssociationNames')->willReturn(['tenant']);
         $userMetadata->method('isSingleValuedAssociation')->willReturnCallback(
-            fn(string $name): bool => $name === 'tenant'
+            fn (string $name): bool => $name === 'tenant'
         );
         $userMetadata->method('getAssociationMappings')->willReturn([]);
         $userMetadata->method('hasAssociation')->willReturnCallback(fn (string $name): bool => $name === 'tenant');
@@ -924,8 +948,11 @@ class RestoreServiceTest extends TestCase
 
         // Only 1 entity (User A) should have been created, User B must be skipped
         $this->assertArrayHasKey('User', $result['statistics']);
-        $this->assertEquals(1, $result['statistics']['User']['created'],
-            'Only User A (in scope) must be created; User B must be skipped');
+        $this->assertEquals(
+            1,
+            $result['statistics']['User']['created'],
+            'Only User A (in scope) must be created; User B must be skipped'
+        );
 
         // #1059: the password hint must not point to app:setup-permissions,
         // which only creates new admins and ignores restored accounts.
@@ -969,7 +996,7 @@ class RestoreServiceTest extends TestCase
         $userMetadata->method('getTypeOfField')->willReturn('string');
         $userMetadata->method('getAssociationNames')->willReturn(['tenant']);
         $userMetadata->method('isSingleValuedAssociation')->willReturnCallback(
-            fn(string $name): bool => $name === 'tenant'
+            fn (string $name): bool => $name === 'tenant'
         );
         $userMetadata->method('getAssociationMappings')->willReturn([]);
         $userMetadata->method('hasAssociation')->willReturnCallback(fn (string $name): bool => $name === 'tenant');
@@ -1006,8 +1033,11 @@ class RestoreServiceTest extends TestCase
 
         // Only 1 entity (User A) should have been created, User B must be skipped
         $this->assertArrayHasKey('User', $result['statistics']);
-        $this->assertEquals(1, $result['statistics']['User']['created'],
-            'An organisation backup restored instance-wide stays within its recorded scope');
+        $this->assertEquals(
+            1,
+            $result['statistics']['User']['created'],
+            'An organisation backup restored instance-wide stays within its recorded scope'
+        );
     }
 
     /**
@@ -1057,8 +1087,10 @@ class RestoreServiceTest extends TestCase
                 break;
             }
         }
-        $this->assertTrue($crossTenantWarningFound,
-            'Cross-Tenant-Restore warning must appear in warnings array');
+        $this->assertTrue(
+            $crossTenantWarningFound,
+            'Cross-Tenant-Restore warning must appear in warnings array'
+        );
     }
 
     private function createMockMetadata(string $entityClass): MockObject
@@ -1154,7 +1186,7 @@ class RestoreServiceTest extends TestCase
         $warnings = $result['warnings'];
         $legacyWarningFound = (bool) array_filter(
             $warnings,
-            fn(string $w): bool => str_contains($w, 'SHA256') || str_contains($w, 'Legacy backup') || str_contains($w, 'hash')
+            fn (string $w): bool => str_contains($w, 'SHA256') || str_contains($w, 'Legacy backup') || str_contains($w, 'hash')
         );
         $this->assertTrue($legacyWarningFound, 'A warning about missing hash must be present');
     }
@@ -1264,8 +1296,11 @@ class RestoreServiceTest extends TestCase
 
         $this->assertTrue($result['success']);
         $this->assertArrayHasKey('failures', $result);
-        $this->assertSame([], $result['failures'],
-            'Clean backup in best_effort mode must produce zero failures');
+        $this->assertSame(
+            [],
+            $result['failures'],
+            'Clean backup in best_effort mode must produce zero failures'
+        );
     }
 
     /**
@@ -1324,18 +1359,26 @@ class RestoreServiceTest extends TestCase
 
         $this->assertArrayHasKey('failures', $result);
         // At least one failure was recorded (the second row that threw on persist)
-        $this->assertNotEmpty($result['failures'],
-            'Expected at least one failure entry for the FK-violating persist');
+        $this->assertNotEmpty(
+            $result['failures'],
+            'Expected at least one failure entry for the FK-violating persist'
+        );
 
         $entityNames = array_column($result['failures'], 'entity');
-        $this->assertContains('Role', $entityNames,
-            'Failure must be attributed to the Role entity');
+        $this->assertContains(
+            'Role',
+            $entityNames,
+            'Failure must be attributed to the Role entity'
+        );
 
         // Row ID 2 must be the one that failed
-        $roleFailures = array_filter($result['failures'], fn($f) => $f['entity'] === 'Role');
+        $roleFailures = array_filter($result['failures'], fn ($f) => $f['entity'] === 'Role');
         $failedRowIds = array_column(array_values($roleFailures), 'row_id');
-        $this->assertContains(2, $failedRowIds,
-            'The failure must capture the row ID of the failing row');
+        $this->assertContains(
+            2,
+            $failedRowIds,
+            'The failure must capture the row ID of the failing row'
+        );
     }
 
     /**
@@ -1360,8 +1403,11 @@ class RestoreServiceTest extends TestCase
 
         $this->assertTrue($result['success']);
         // Even in strict mode, the failures key must be present (just empty)
-        $this->assertArrayHasKey('failures', $result,
-            'failures key must always be present in the result, even in strict mode');
+        $this->assertArrayHasKey(
+            'failures',
+            $result,
+            'failures key must always be present in the result, even in strict mode'
+        );
         $this->assertSame([], $result['failures']);
     }
 
@@ -1393,10 +1439,12 @@ class RestoreServiceTest extends TestCase
         $this->assertArrayHasKey('failures', $result);
         $integrityFailure = array_filter(
             $result['failures'],
-            fn(array $f): bool => $f['entity'] === '__integrity__'
+            fn (array $f): bool => $f['entity'] === '__integrity__'
         );
-        $this->assertNotEmpty($integrityFailure,
-            'Best-effort SHA256 mismatch must produce an __integrity__ failure record');
+        $this->assertNotEmpty(
+            $integrityFailure,
+            'Best-effort SHA256 mismatch must produce an __integrity__ failure record'
+        );
     }
 
     /**
@@ -1473,15 +1521,20 @@ class RestoreServiceTest extends TestCase
         $this->assertArrayHasKey('failures', $result);
         $systemSettingsFailures = array_filter(
             $result['failures'],
-            fn(array $f): bool => $f['entity'] === 'SystemSettings'
+            fn (array $f): bool => $f['entity'] === 'SystemSettings'
         );
-        $this->assertNotEmpty($systemSettingsFailures,
-            'Best-effort decryption failure must produce a SystemSettings failure record');
+        $this->assertNotEmpty(
+            $systemSettingsFailures,
+            'Best-effort decryption failure must produce a SystemSettings failure record'
+        );
 
         // The row ID must be captured
         $failure = array_values($systemSettingsFailures)[0];
-        $this->assertSame(42, $failure['row_id'],
-            'Failure record must include the row ID of the failing SystemSettings row');
+        $this->assertSame(
+            42,
+            $failure['row_id'],
+            'Failure record must include the row ID of the failing SystemSettings row'
+        );
     }
 
     /**
@@ -1534,8 +1587,10 @@ class RestoreServiceTest extends TestCase
 
         $result = $this->service->validateBackup($backup, $tenant1);
 
-        $this->assertTrue($result['valid'],
-            'Own-tenant restore must pass validation when scopes overlap');
+        $this->assertTrue(
+            $result['valid'],
+            'Own-tenant restore must pass validation when scopes overlap'
+        );
     }
 
     /**
@@ -1579,8 +1634,9 @@ class RestoreServiceTest extends TestCase
 
         $result = $this->service->validateBackup($backup, null);
 
-        $this->assertTrue($result['valid'],
-            'SUPER_ADMIN (null scope) must bypass tenant-scope rejection');
+        $this->assertTrue(
+            $result['valid'],
+            'SUPER_ADMIN (null scope) must bypass tenant-scope rejection'
+        );
     }
 }
-

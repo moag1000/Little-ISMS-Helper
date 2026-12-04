@@ -46,7 +46,7 @@ final class RiskTreatmentPlanType extends AbstractType implements SectionMapInte
     {
         return [
             'overview'        => ['risk', 'title', 'description'],
-            'treatment_option'=> ['status', 'priority', 'completionPercentage'],
+            'treatment_option' => ['status', 'priority', 'completionPercentage'],
             'details'         => ['startDate', 'targetCompletionDate', 'actualCompletionDate', 'budget'],
             'responsibility'  => ['responsiblePersonUser', 'responsiblePerson', 'responsibleDeputyPersons'],
             'controls'        => ['controls'],
@@ -160,7 +160,7 @@ final class RiskTreatmentPlanType extends AbstractType implements SectionMapInte
             ])
             ->add('responsiblePersonUser', OwnerUserType::class, [
                 'label' => 'risk_treatment_plan.field.responsible_person_user',
-                'choice_label' => fn(User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
+                'choice_label' => fn (User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
                 'placeholder' => 'risk_treatment_plan.placeholder.responsible_person_user',
                 'required' => false,
                                 'help' => 'risk_treatment_plan.help.responsible_person_user'
@@ -184,7 +184,7 @@ final class RiskTreatmentPlanType extends AbstractType implements SectionMapInte
             ->add('controls', EntityType::class, [
                 'label' => 'risk_treatment_plan.field.controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $control): string => $control->getControlId() . ': ' . $control->getName(),
+                'choice_label' => fn (Control $control): string => $control->getControlId() . ': ' . $control->getName(),
                 'multiple' => true,
                 'required' => false,
                 // One list with the risk (P5): writes go through addControl()/removeControl().

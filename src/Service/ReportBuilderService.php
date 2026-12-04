@@ -155,7 +155,7 @@ final class ReportBuilderService
      */
     public function getWidgetLibrary(): array
     {
-        $t = fn(string $key): string => $this->translator->trans($key, [], 'report_builder');
+        $t = fn (string $key): string => $this->translator->trans($key, [], 'report_builder');
 
         return [
             self::WIDGET_CATEGORY_KPI => [
@@ -614,7 +614,7 @@ final class ReportBuilderService
     private function frameworks(): array
     {
         // @bounded-load: global catalogue of compliance frameworks (a few dozen rows)
-        return $this->once('frameworks', fn(): array => $this->frameworkRepository->findAll());
+        return $this->once('frameworks', fn (): array => $this->frameworkRepository->findAll());
     }
 
     /** Rows of a table widget: 1 to MAX_TABLE_ROWS, whatever the stored config says. */
@@ -628,7 +628,7 @@ final class ReportBuilderService
      */
     public function getPredefinedTemplates(): array
     {
-        $t = fn(string $key): string => $this->translator->trans($key, [], 'report_builder');
+        $t = fn (string $key): string => $this->translator->trans($key, [], 'report_builder');
 
         return [
             'executive_summary' => [

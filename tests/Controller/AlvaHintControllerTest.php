@@ -36,13 +36,13 @@ class AlvaHintControllerTest extends TestCase
         $this->tokenStorage = $this->createMock(\Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface::class);
 
         $this->container->method('has')->willReturnCallback(
-            static fn(string $id): bool => in_array($id, [
+            static fn (string $id): bool => in_array($id, [
                 'security.csrf.token_manager',
                 'security.token_storage',
             ], true),
         );
         $this->container->method('get')->willReturnCallback(
-            fn(string $id): object => match ($id) {
+            fn (string $id): object => match ($id) {
                 'security.csrf.token_manager' => $this->csrfTokenManager,
                 'security.token_storage' => $this->tokenStorage,
                 default => throw new \LogicException("unexpected $id"),

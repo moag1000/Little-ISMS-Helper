@@ -43,7 +43,8 @@ final class TenantStatusService
         private readonly UserRepository $userRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly LifecycleCountersign $countersign,
-    ) {}
+    ) {
+    }
 
     /** The transition a toggle would apply, or null in a terminal status. */
     public function nextTransition(Tenant $tenant): ?string

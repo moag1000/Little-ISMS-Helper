@@ -156,21 +156,21 @@ final class Nis2RegistrationProfileType extends AbstractType implements SectionM
             ->add('incidentReportingContact', OwnerUserType::class, [
                 'label' => 'eu_authorities.nis2_registration.field.incident_contact',
                 'required' => true,
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'constraints' => [new NotBlank()],
                 'translation_domain' => 'eu_authorities',
             ])
             ->add('securityResponsibleContact', OwnerUserType::class, [
                 'label' => 'eu_authorities.nis2_registration.field.security_contact',
                 'required' => true,
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'constraints' => [new NotBlank()],
                 'translation_domain' => 'eu_authorities',
             ])
             ->add('backupSecurityContact', OwnerUserType::class, [
                 'label' => 'eu_authorities.nis2_registration.field.backup_contact',
                 'required' => false,
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'placeholder' => 'eu_authorities.nis2_registration.placeholder.backup_contact',
                 'translation_domain' => 'eu_authorities',
             ])

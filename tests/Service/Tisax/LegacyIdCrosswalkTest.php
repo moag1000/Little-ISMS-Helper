@@ -258,8 +258,8 @@ final class LegacyIdCrosswalkTest extends TestCase
             'SUP-1.1 has domain SUP'             => ['SUP-1.1',  'SUP'],
             'TISAX-CONF-SC-1.1 has domain CONF'  => ['TISAX-CONF-SC-1.1', 'CONF'],
             'TISAX-DATA-1.1 has domain DP'       => ['TISAX-DATA-1.1', 'DP'],
-            'TISAX-AVAIL-VH-1.1 has domain AVAIL'=> ['TISAX-AVAIL-VH-1.1', 'AVAIL'],
-            'TISAX-PROTO-GEN-1.1 has domain PROTO'=> ['TISAX-PROTO-GEN-1.1', 'PROTO'],
+            'TISAX-AVAIL-VH-1.1 has domain AVAIL' => ['TISAX-AVAIL-VH-1.1', 'AVAIL'],
+            'TISAX-PROTO-GEN-1.1 has domain PROTO' => ['TISAX-PROTO-GEN-1.1', 'PROTO'],
         ];
     }
 

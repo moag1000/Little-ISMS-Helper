@@ -134,8 +134,10 @@ final class ControlFrameworkReferencesTypeTest extends TypeTestCase
         $form = $this->factory->create(ControlFrameworkReferencesType::class);
         $form->setData($entityData);
 
-        self::assertTrue($form->has('tenant_custom_framework'),
-            'Custom slug must be auto-registered via PRE_SET_DATA');
+        self::assertTrue(
+            $form->has('tenant_custom_framework'),
+            'Custom slug must be auto-registered via PRE_SET_DATA'
+        );
     }
 
     #[Test]

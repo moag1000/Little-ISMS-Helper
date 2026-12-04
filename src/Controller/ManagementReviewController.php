@@ -45,7 +45,8 @@ class ManagementReviewController extends AbstractController
         private readonly ManagementReviewAutoCollector $managementReviewAutoCollector,
         private readonly Security $security,
         private readonly ReviewOutcomeService $reviewOutcome,
-    ) {}
+    ) {
+    }
     #[Route('/management-review', name: 'app_management_review_index', methods: ['GET'])]
     public function index(Request $request): Response
     {

@@ -203,7 +203,7 @@ final class CrossFrameworkMappingImporter
                 continue;
             }
             $rows[] = array_map(
-                static fn(mixed $v): string => is_string($v) ? $v : (string) $v,
+                static fn (mixed $v): string => is_string($v) ? $v : (string) $v,
                 $row
             );
         }

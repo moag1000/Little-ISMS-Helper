@@ -58,7 +58,7 @@ class NotificationRuleEvaluator
         }
 
         $results = array_map(
-            fn(array $cond) => $this->evaluateCondition($cond, $entityState),
+            fn (array $cond) => $this->evaluateCondition($cond, $entityState),
             $realConditions,
         );
 
@@ -120,7 +120,7 @@ class NotificationRuleEvaluator
         }
 
         // Severity-aware comparison
-        $actualSev   = is_string($actual)   ? (self::SEVERITY_ORDER[strtolower($actual)]   ?? null) : null;
+        $actualSev   = is_string($actual) ? (self::SEVERITY_ORDER[strtolower($actual)]   ?? null) : null;
         $expectedSev = is_string($expected) ? (self::SEVERITY_ORDER[strtolower($expected)] ?? null) : null;
 
         if ($actualSev !== null && $expectedSev !== null) {

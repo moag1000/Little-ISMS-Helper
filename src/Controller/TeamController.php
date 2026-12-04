@@ -32,13 +32,16 @@ class TeamController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     #[Route('/planning/teams', name: 'app_planning_team_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
         $teams = $tenant ? $this->teamRepository->findByTenant($tenant) : [];
@@ -47,7 +50,7 @@ class TeamController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $teams,
                 $request,
-                static fn(Team $e): array => [$e->getName(), $e->getType()],
+                static fn (Team $e): array => [$e->getName(), $e->getType()],
             ),
         ]);
     }
@@ -56,7 +59,9 @@ class TeamController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $team = new Team();
         $tenant = $this->security->getUser()?->getTenant();
@@ -90,7 +95,9 @@ class TeamController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::EDIT_OR_RESPONSIBLE), subject: 'team')]
     public function edit(Request $request, Team $team): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(TeamType::class, $team);
         $form->handleRequest($request);
@@ -117,7 +124,9 @@ class TeamController extends AbstractController
     #[IsGranted('delete', 'team')]
     public function delete(Request $request, Team $team): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$team->getId(), $request->request->get('_token'))) {
             $this->entityManager->remove($team);

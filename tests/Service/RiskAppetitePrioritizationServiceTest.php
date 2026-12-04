@@ -88,7 +88,7 @@ class RiskAppetitePrioritizationServiceTest extends TestCase
 
         $this->riskAppetiteRepository->expects($this->exactly(2))
             ->method('findOneBy')
-            ->willReturnCallback(function($criteria) use ($globalAppetite) {
+            ->willReturnCallback(function ($criteria) use ($globalAppetite) {
                 if ($criteria['category'] === 'Operational') {
                     return null; // No category-specific appetite
                 }

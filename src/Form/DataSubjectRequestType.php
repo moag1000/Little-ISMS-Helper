@@ -117,7 +117,7 @@ final class DataSubjectRequestType extends AbstractType implements SectionMapInt
             // ================================================================
             ->add('assignedTo', OwnerUserType::class, [
                 'label' => 'dsr.form.assigned_to',
-                'choice_label' => fn(User $user): string => sprintf(
+                'choice_label' => fn (User $user): string => sprintf(
                     '%s %s (%s)',
                     $user->getFirstName(),
                     $user->getLastName(),
@@ -130,7 +130,7 @@ final class DataSubjectRequestType extends AbstractType implements SectionMapInt
             ->add('assignedPerson', EntityType::class, [
                 'label' => 'dsr.form.assigned_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'dsr.form.placeholder.assigned_person',
                 'required' => false,
                 'help' => 'dsr.form.help.assigned_person',
@@ -138,7 +138,7 @@ final class DataSubjectRequestType extends AbstractType implements SectionMapInt
             ->add('assignedDeputyPersons', EntityType::class, [
                 'label' => 'dsr.form.assigned_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -150,7 +150,7 @@ final class DataSubjectRequestType extends AbstractType implements SectionMapInt
             ->add('dpoPerson', EntityType::class, [
                 'label' => 'dsr.form.dpo_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'dsr.form.placeholder.dpo_person',
                 'required' => false,
                 'help' => 'dsr.form.help.dpo_person',

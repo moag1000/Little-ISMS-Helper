@@ -46,7 +46,7 @@ class DashboardMetricsProvider
         $total = count($controls);
 
         // Controls with evidence (having a recorded review)
-        $withEvidence = count(array_filter($controls, fn($c) => $c->getLastReviewDate() !== null));
+        $withEvidence = count(array_filter($controls, fn ($c) => $c->getLastReviewDate() !== null));
 
         return [
             'total_controls' => $total,

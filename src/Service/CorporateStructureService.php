@@ -43,7 +43,7 @@ class CorporateStructureService
             return 0;
         }
 
-        $perEntity = array_map(static fn(CorporateGovernance $rule): array => [
+        $perEntity = array_map(static fn (CorporateGovernance $rule): array => [
             'action' => 'delete',
             'entity_id' => $rule->getId(),
             'old_values' => [

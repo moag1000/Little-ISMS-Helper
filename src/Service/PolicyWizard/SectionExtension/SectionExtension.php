@@ -23,5 +23,6 @@ final readonly class SectionExtension
         public string $approvalRole,       // 'ciso' | 'dpo' | 'joint'
         public string $bodyTranslationKey,
         public string $renderMode,         // 'document_section' (GDPR-style rows) | 'body_extension' (DORA-style prose)
-    ) {}
+    ) {
+    }
 }

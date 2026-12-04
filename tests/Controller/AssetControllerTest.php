@@ -564,7 +564,9 @@ class AssetControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/asset/' . $this->testAsset->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -581,7 +583,9 @@ class AssetControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/asset/' . $this->testAsset->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -612,7 +616,9 @@ class AssetControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/asset/' . $this->testAsset->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form[name="asset"]')->first()->form();
         $values = $form->getPhpValues();

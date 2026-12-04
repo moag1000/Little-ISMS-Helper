@@ -59,7 +59,8 @@ final class SendNotificationDigestsCommand
         private readonly MailerInterface                $mailer,
         private readonly AuditLogger                    $auditLogger,
         private readonly RecipientFilter                $recipientFilter,
-    ) {}
+    ) {
+    }
 
     public function __invoke(
         #[Option(name: 'dry-run', description: 'Preview what would be sent without actually sending')]

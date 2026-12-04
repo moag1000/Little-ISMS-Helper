@@ -31,9 +31,8 @@ HELPERS = {
     "check_aurora_v4.sh": "hand tool: Aurora v4 status report",
     "audit_eu_mappings.py": "hand tool: framework mapping audit",
 }
-# Baseline-shaped files a gate reads without a ratchet count (allowlists with a reason per line, or the
-# php-cs-fixer debt list that F1 deletes).
-OTHER_BASELINES = {"php_cs_fixer.txt": "PHP CS Fixer debt list (F1 reformats and deletes it)"}
+# Baseline-shaped files a gate reads without a ratchet count (allowlists with a reason per line).
+OTHER_BASELINES: dict[str, str] = {}
 
 
 def lines(path: Path) -> int:

@@ -68,7 +68,7 @@ final class VdaIsaWorkbookValidatorTest extends TestCase
 
         self::assertFalse($out['ok']);
         self::assertTrue(
-            count(array_filter($out['errors'], fn($e) => str_contains($e, 'do not match'))) > 0,
+            count(array_filter($out['errors'], fn ($e) => str_contains($e, 'do not match'))) > 0,
             'Expected malformed-ID error'
         );
     }
@@ -87,7 +87,7 @@ final class VdaIsaWorkbookValidatorTest extends TestCase
                 'titleDe'     => 1,
                 'titleEn'     => 2,
                 'iso27001Ref' => 3,
-                'evidenceHint'=> 4,
+                'evidenceHint' => 4,
                 'description' => 5,
             ],
         );

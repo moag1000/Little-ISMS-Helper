@@ -21,7 +21,8 @@ final class ReasonValidator
 {
     public function __construct(
         private readonly LifecycleConfigResolverInterface $resolver,
-    ) {}
+    ) {
+    }
 
     public function onTransition(TransitionEvent $event): void
     {

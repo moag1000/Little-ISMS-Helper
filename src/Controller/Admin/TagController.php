@@ -65,13 +65,13 @@ final class TagController extends AbstractController
         $tenant = $this->tenantContext->getCurrentTenant();
         $tags = $this->tagRepository->findVisibleFor($tenant);
 
-        $globalCount = count(array_filter($tags, static fn(Tag $t): bool => $t->getTenant() === null));
+        $globalCount = count(array_filter($tags, static fn (Tag $t): bool => $t->getTenant() === null));
 
         return $this->render('admin/tag/index.html.twig', [
             'page' => ListPage::fromRequest( // @bounded-load: tag vocabulary of the organisation
                 $tags,
                 $request,
-                static fn(Tag $t): array => [$t->getName(), $t->getFrameworkCode(), $t->getDescription()],
+                static fn (Tag $t): array => [$t->getName(), $t->getFrameworkCode(), $t->getDescription()],
             ),
             'global_count' => $globalCount,
             'tenant_count' => count($tags) - $globalCount,
@@ -250,8 +250,8 @@ final class TagController extends AbstractController
         $tagIds = array_values(array_unique(array_map('intval', (array) $tagIds)));
 
         // strip zeros
-        $entityIds = array_values(array_filter($entityIds, static fn(int $v): bool => $v > 0));
-        $tagIds = array_values(array_filter($tagIds, static fn(int $v): bool => $v > 0));
+        $entityIds = array_values(array_filter($entityIds, static fn (int $v): bool => $v > 0));
+        $tagIds = array_values(array_filter($tagIds, static fn (int $v): bool => $v > 0));
 
         return ['entity_ids' => $entityIds, 'tag_ids' => $tagIds];
     }

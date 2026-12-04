@@ -53,7 +53,8 @@ final class InternalAuditCloner
         $clone = new InternalAudit();
 
         $baseTitle = (string) $source->getTitle();
-        $clone->setTitle($titleOverride !== null && $titleOverride !== ''
+        $clone->setTitle(
+            $titleOverride !== null && $titleOverride !== ''
             ? $titleOverride
             : ($baseTitle !== '' ? $baseTitle . ' (Kopie)' : 'Kopie')
         );

@@ -45,7 +45,7 @@ final class CheckGodClassSizeTest extends TestCase
     #[Test]
     public function aShrunkFileWithAnUnloweredEntryFailsUnderStrictShrink(): void
     {
-        $inflated = $this->baselineWith(static fn(int $loc): int => $loc + 10);
+        $inflated = $this->baselineWith(static fn (int $loc): int => $loc + 10);
 
         [$lenientExit, $lenientOut] = $this->run_(['--baseline', $inflated]);
         self::assertSame(0, $lenientExit, $lenientOut);
@@ -59,7 +59,7 @@ final class CheckGodClassSizeTest extends TestCase
     #[Test]
     public function aFileGrowingPastItsEntryFails(): void
     {
-        $tight = $this->baselineWith(static fn(int $loc): int => $loc - 1);
+        $tight = $this->baselineWith(static fn (int $loc): int => $loc - 1);
 
         [$exit, $out] = $this->run_(['--baseline', $tight]);
         self::assertSame(1, $exit, $out);
@@ -69,7 +69,7 @@ final class CheckGodClassSizeTest extends TestCase
     #[Test]
     public function theRatchetRejectsARaisedBaselineEntry(): void
     {
-        $raised = $this->baselineWith(static fn(int $loc): int => $loc + 10);
+        $raised = $this->baselineWith(static fn (int $loc): int => $loc + 10);
 
         [$exit, $out] = $this->run_(['--baseline', $raised, '--ratchet-base-file', $this->baseline]);
         self::assertSame(1, $exit, $out);
@@ -80,7 +80,7 @@ final class CheckGodClassSizeTest extends TestCase
     public function theRatchetRejectsAnAddedBaselineEntry(): void
     {
         $lines = file($this->baseline, FILE_IGNORE_NEW_LINES) ?: [];
-        $entries = array_values(array_filter($lines, static fn(string $l): bool => $l !== '' && $l[0] !== '#'));
+        $entries = array_values(array_filter($lines, static fn (string $l): bool => $l !== '' && $l[0] !== '#'));
         self::assertNotEmpty($entries);
         // The base lacks the first entry → the current baseline "added" it.
         $base = $this->tmp(implode("\n", array_diff($lines, [$entries[0]])) . "\n");
@@ -107,7 +107,7 @@ final class CheckGodClassSizeTest extends TestCase
 
         return $this->tmp((string) preg_replace_callback(
             '/LOC=(\d+)/',
-            static fn(array $m): string => 'LOC=' . $map((int) $m[1]),
+            static fn (array $m): string => 'LOC=' . $map((int) $m[1]),
             $text,
         ));
     }

@@ -64,12 +64,12 @@ class AuditChecklist
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $updatedAt = null;
 
-    
+
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: true)]
     private ?Tenant $tenant = null;
 
-public function __construct()
+    public function __construct()
     {
         $this->createdAt = new DateTimeImmutable();
     }

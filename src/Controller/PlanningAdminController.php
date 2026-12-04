@@ -54,7 +54,9 @@ final class PlanningAdminController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         return $this->redirectToRoute('app_planning_admin');
     }
@@ -63,7 +65,9 @@ final class PlanningAdminController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function admin(): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
 
@@ -106,7 +110,9 @@ final class PlanningAdminController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function personEdit(Request $request, Person $person): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
         if ($tenant === null || $person->getTenant() !== $tenant) {

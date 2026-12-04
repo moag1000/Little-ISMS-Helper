@@ -86,10 +86,14 @@ final class SprintY5LifecycleShapeTest extends TestCase
     public function entityHasStatusFieldAndAccessors(string $fqcn, string $slug, string $workflow, string $initial): void
     {
         $entity = new $fqcn();
-        $this->assertTrue(method_exists($entity, 'getStatus'),
-            "$fqcn must have getStatus() — Workflow marking-store: method");
-        $this->assertTrue(method_exists($entity, 'setStatus'),
-            "$fqcn must have setStatus() — Workflow marking-store: method");
+        $this->assertTrue(
+            method_exists($entity, 'getStatus'),
+            "$fqcn must have getStatus() — Workflow marking-store: method"
+        );
+        $this->assertTrue(
+            method_exists($entity, 'setStatus'),
+            "$fqcn must have setStatus() — Workflow marking-store: method"
+        );
     }
 
     /**
@@ -100,10 +104,15 @@ final class SprintY5LifecycleShapeTest extends TestCase
     public function entityHasLockVersionAccessor(string $fqcn, string $slug, string $workflow, string $initial): void
     {
         $entity = new $fqcn();
-        $this->assertTrue(method_exists($entity, 'getLockVersion'),
-            "$fqcn must expose getLockVersion() for optimistic-locking");
-        $this->assertSame(0, $entity->getLockVersion(),
-            "$fqcn fresh instance must start at lock_version = 0");
+        $this->assertTrue(
+            method_exists($entity, 'getLockVersion'),
+            "$fqcn must expose getLockVersion() for optimistic-locking"
+        );
+        $this->assertSame(
+            0,
+            $entity->getLockVersion(),
+            "$fqcn fresh instance must start at lock_version = 0"
+        );
     }
 
     /**
@@ -114,8 +123,10 @@ final class SprintY5LifecycleShapeTest extends TestCase
     public function entityHasTenantAccessor(string $fqcn, string $slug, string $workflow, string $initial): void
     {
         $entity = new $fqcn();
-        $this->assertTrue(method_exists($entity, 'getTenant'),
-            "$fqcn must expose getTenant() — TenantGuard precondition");
+        $this->assertTrue(
+            method_exists($entity, 'getTenant'),
+            "$fqcn must expose getTenant() — TenantGuard precondition"
+        );
     }
 
     /**

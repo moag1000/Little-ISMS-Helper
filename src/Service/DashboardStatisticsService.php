@@ -126,7 +126,7 @@ class DashboardStatisticsService
             $checklist['soa_generated'] = 1;
             $implemented = count(array_filter(
                 $applicableControls,
-                fn($c): bool => $c->getImplementationStatus() === 'implemented'
+                fn ($c): bool => $c->getImplementationStatus() === 'implemented'
             ));
             $pct = (count($applicableControls) > 0) ? ($implemented / count($applicableControls)) : 0;
             if ($pct >= 0.80) {
@@ -252,7 +252,7 @@ class DashboardStatisticsService
         if ($tenant) {
             // Get all accessible assets (own + inherited from parent + from subsidiaries)
             $allAccessibleAssets = $this->getAllAccessibleAssets($tenant);
-            $activeAssets = array_filter($allAccessibleAssets, fn($asset): bool => $asset->isOperational());
+            $activeAssets = array_filter($allAccessibleAssets, fn ($asset): bool => $asset->isOperational());
             $assetCount = count($activeAssets);
 
             // Get all accessible risks
@@ -261,7 +261,7 @@ class DashboardStatisticsService
 
             // Get all accessible incidents
             $allAccessibleIncidents = $this->getAllAccessibleIncidents($tenant);
-            $openIncidents = array_filter($allAccessibleIncidents, fn($incident): bool => in_array($incident->getStatus(), [
+            $openIncidents = array_filter($allAccessibleIncidents, fn ($incident): bool => in_array($incident->getStatus(), [
                 \App\Enum\IncidentStatus::Reported,
                 \App\Enum\IncidentStatus::InInvestigation,
                 \App\Enum\IncidentStatus::InResolution,
@@ -416,11 +416,11 @@ class DashboardStatisticsService
     private function countCriticalAssetsAccessible(Tenant $tenant): int
     {
         $allAssets = $this->getAllAccessibleAssets($tenant);
-        $activeAssets = array_filter($allAssets, fn($asset): bool => $asset->isOperational());
+        $activeAssets = array_filter($allAssets, fn ($asset): bool => $asset->isOperational());
 
         return count(array_filter(
             $activeAssets,
-            fn($asset): bool => $asset->getConfidentialityValue() >= 4
+            fn ($asset): bool => $asset->getConfidentialityValue() >= 4
         ));
     }
 
@@ -436,7 +436,7 @@ class DashboardStatisticsService
 
         return count(array_filter(
             $allRisks,
-            fn($risk): bool => $risk->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($risk->getTenant())
+            fn ($risk): bool => $risk->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($risk->getTenant())
         ));
     }
 
@@ -450,7 +450,7 @@ class DashboardStatisticsService
     {
         return count(array_filter(
             $applicableControls,
-            fn($control): bool => $control->getImplementationStatus() === 'implemented'
+            fn ($control): bool => $control->getImplementationStatus() === 'implemented'
         ));
     }
 
@@ -705,7 +705,7 @@ class DashboardStatisticsService
             $applicableControls = $this->controlRepository->findApplicableControls($tenant);
             $implementedControls = array_filter(
                 $applicableControls,
-                fn($c): bool => $c->getImplementationStatus() === 'implemented'
+                fn ($c): bool => $c->getImplementationStatus() === 'implemented'
             );
             $totalFrameworkCoverage = 0;
             $controlCount = count($implementedControls);
@@ -783,18 +783,36 @@ class DashboardStatisticsService
             if ($this->bcPlanRepository !== null) {
                 foreach ($this->tenantRecords->all($this->bcPlanRepository, $tenant) as $plan) {
                     $due = $plan->getNextReviewDate();
-                    if ($due === null) { continue; }
-                    if ($due < $now) { $overdue++; } elseif ($due <= $horizon) { $upcoming++; }
+                    if ($due === null) {
+                        continue;
+                    }
+                    if ($due < $now) {
+                        $overdue++;
+                    } elseif ($due <= $horizon) {
+                        $upcoming++;
+                    }
                     $dueTest = $plan->getNextTestDate();
-                    if ($dueTest === null) { continue; }
-                    if ($dueTest < $now) { $overdue++; } elseif ($dueTest <= $horizon) { $upcoming++; }
+                    if ($dueTest === null) {
+                        continue;
+                    }
+                    if ($dueTest < $now) {
+                        $overdue++;
+                    } elseif ($dueTest <= $horizon) {
+                        $upcoming++;
+                    }
                 }
             }
             if ($this->treatmentPlanRepository !== null) {
                 foreach ($this->tenantRecords->all($this->treatmentPlanRepository, $tenant) as $plan) {
                     $due = $plan->getTargetCompletionDate();
-                    if ($due === null || $plan->getStatus() === RiskTreatmentPlanStatus::Completed->value) { continue; }
-                    if ($due < $now) { $overdue++; } elseif ($due <= $horizon) { $upcoming++; }
+                    if ($due === null || $plan->getStatus() === RiskTreatmentPlanStatus::Completed->value) {
+                        continue;
+                    }
+                    if ($due < $now) {
+                        $overdue++;
+                    } elseif ($due <= $horizon) {
+                        $upcoming++;
+                    }
                 }
             }
         }
@@ -868,8 +886,8 @@ class DashboardStatisticsService
 
         if (in_array('risks', $activeModules, true)) {
             $risks = $tenant ? $this->getAllAccessibleRisks($tenant) : []; // no tenant: fail closed
-            $critical = count(array_filter($risks, fn($r): bool => $r->getResidualRiskLevel() >= \App\Risk\RiskMatrixThresholds::criticalMin($r->getTenant())));
-            $high = count(array_filter($risks, fn($r): bool => \App\Risk\RiskMatrixThresholds::classify($r->getResidualRiskLevel(), $r->getTenant()) === 'high'));
+            $critical = count(array_filter($risks, fn ($r): bool => $r->getResidualRiskLevel() >= \App\Risk\RiskMatrixThresholds::criticalMin($r->getTenant())));
+            $high = count(array_filter($risks, fn ($r): bool => \App\Risk\RiskMatrixThresholds::classify($r->getResidualRiskLevel(), $r->getTenant()) === 'high'));
             $riskScore = $risks === [] ? 0.0 : max(0.0, 100.0 - ($critical * 15.0) - ($high * 5.0));
             $components['risk_exposure'] = [0.25, round($riskScore, 1)];
         }
@@ -877,7 +895,7 @@ class DashboardStatisticsService
         if (in_array('incidents', $activeModules, true)) {
             $incidents = $tenant ? $this->getAllAccessibleIncidents($tenant) : []; // no tenant: fail closed
             $total = count($incidents);
-            $open = count(array_filter($incidents, fn($i): bool => in_array($i->getStatus(), [
+            $open = count(array_filter($incidents, fn ($i): bool => in_array($i->getStatus(), [
                 \App\Enum\IncidentStatus::Reported,
                 \App\Enum\IncidentStatus::InInvestigation,
                 \App\Enum\IncidentStatus::InResolution,
@@ -889,10 +907,10 @@ class DashboardStatisticsService
         // Asset classification (recompute to avoid coupling to asset_management KPI shape)
         if (in_array('assets', $activeModules, true)) {
             $assets = $tenant ? $this->getAllAccessibleAssets($tenant) : [];
-            $active = array_filter($assets, fn($a): bool => $a->isOperational());
+            $active = array_filter($assets, fn ($a): bool => $a->isOperational());
             $total = count($active);
             $classified = $total > 0
-                ? count(array_filter($active, fn($a): bool => $a->getConfidentialityValue() > 0 && $a->getIntegrityValue() > 0 && $a->getAvailabilityValue() > 0))
+                ? count(array_filter($active, fn ($a): bool => $a->getConfidentialityValue() > 0 && $a->getIntegrityValue() > 0 && $a->getAvailabilityValue() > 0))
                 : 0;
             $components['asset_classification'] = [0.15, $total > 0 ? round(($classified / $total) * 100, 1) : 0.0];
         }
@@ -1049,9 +1067,9 @@ class DashboardStatisticsService
         $allRisks = $tenant ? $this->getAllAccessibleRisks($tenant) : []; // no tenant: fail closed
 
         $totalRisks = count($allRisks);
-        $highRisks = count(array_filter($allRisks, fn($r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant())));
-        $criticalRisks = count(array_filter($allRisks, fn($r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::criticalMin($r->getTenant())));
-        $treatedRisks = count(array_filter($allRisks, fn($r): bool => $r->getTreatmentStrategy() !== null));
+        $highRisks = count(array_filter($allRisks, fn ($r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant())));
+        $criticalRisks = count(array_filter($allRisks, fn ($r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::criticalMin($r->getTenant())));
+        $treatedRisks = count(array_filter($allRisks, fn ($r): bool => $r->getTreatmentStrategy() !== null));
         $treatmentRate = $totalRisks > 0 ? (int) round(($treatedRisks / $totalRisks) * 100) : 0;
 
         // A3: Residual Risk Exposure — sum of all residual risk levels, plus counts by severity
@@ -1086,7 +1104,9 @@ class DashboardStatisticsService
         $overdueTreatments = 0;
         if ($this->treatmentPlanRepository !== null) {
             $allPlans = $this->tenantRecords->all($this->treatmentPlanRepository, $tenant);
-            $overdueTreatments = count(array_filter($allPlans, fn($p): bool => $p->getTargetCompletionDate() !== null && $p->getTargetCompletionDate() < new \DateTime() && $p->getStatus() !== RiskTreatmentPlanStatus::Completed->value
+            $overdueTreatments = count(array_filter(
+                $allPlans,
+                fn ($p): bool => $p->getTargetCompletionDate() !== null && $p->getTargetCompletionDate() < new \DateTime() && $p->getStatus() !== RiskTreatmentPlanStatus::Completed->value
             ));
         }
 
@@ -1150,11 +1170,15 @@ class DashboardStatisticsService
             ? $this->getAllAccessibleAssets($tenant)
             : [];
 
-        $activeAssets = array_filter(\App\Util\IsmsScopeFilter::inScope($allAssets), fn($a): bool => $a->isOperational());
+        $activeAssets = array_filter(\App\Util\IsmsScopeFilter::inScope($allAssets), fn ($a): bool => $a->isOperational());
         $totalAssets = count($activeAssets);
-        $criticalAssets = count(array_filter($activeAssets, fn($a): bool => $a->getConfidentialityValue() >= 4 || $a->getIntegrityValue() >= 4 || $a->getAvailabilityValue() >= 4
+        $criticalAssets = count(array_filter(
+            $activeAssets,
+            fn ($a): bool => $a->getConfidentialityValue() >= 4 || $a->getIntegrityValue() >= 4 || $a->getAvailabilityValue() >= 4
         ));
-        $classifiedAssets = count(array_filter($activeAssets, fn($a): bool => $a->getConfidentialityValue() > 0 && $a->getIntegrityValue() > 0 && $a->getAvailabilityValue() > 0
+        $classifiedAssets = count(array_filter(
+            $activeAssets,
+            fn ($a): bool => $a->getConfidentialityValue() > 0 && $a->getIntegrityValue() > 0 && $a->getAvailabilityValue() > 0
         ));
         $classificationRate = $totalAssets > 0 ? (int) round(($classifiedAssets / $totalAssets) * 100) : 0;
 
@@ -1187,14 +1211,14 @@ class DashboardStatisticsService
     {
         $allIncidents = $tenant ? $this->getAllAccessibleIncidents($tenant) : []; // no tenant: fail closed
 
-        $openIncidents = array_filter($allIncidents, fn($i): bool => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true));
-        $resolvedIncidents = array_filter($allIncidents, fn($i): bool => $i->getStatus() === IncidentStatus::Resolved || $i->getStatus() === IncidentStatus::Closed);
+        $openIncidents = array_filter($allIncidents, fn ($i): bool => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true));
+        $resolvedIncidents = array_filter($allIncidents, fn ($i): bool => $i->getStatus() === IncidentStatus::Resolved || $i->getStatus() === IncidentStatus::Closed);
 
         // Calculate MTTR (Mean Time To Resolve) for resolved incidents this year
         $thisYear = (new \DateTime())->format('Y');
         $resolvedThisYear = array_filter(
             $resolvedIncidents,
-            fn($i): bool => $i->getResolvedAt() !== null && $i->getResolvedAt()->format('Y') === $thisYear
+            fn ($i): bool => $i->getResolvedAt() !== null && $i->getResolvedAt()->format('Y') === $thisYear
         );
 
         $mttrHours = 0;
@@ -1227,7 +1251,7 @@ class DashboardStatisticsService
         // Count overdue incidents (open > 7 days)
         $overdueIncidents = count(array_filter(
             $openIncidents,
-            fn($i): bool => $i->getDetectedAt() !== null && $i->getDetectedAt()->diff(new \DateTime())->days > 7
+            fn ($i): bool => $i->getDetectedAt() !== null && $i->getDetectedAt()->diff(new \DateTime())->days > 7
         ));
 
         return [
@@ -1284,8 +1308,8 @@ class DashboardStatisticsService
         // Business processes with BIA
         if ($this->businessProcessRepository !== null) {
             $allProcesses = \App\Util\IsmsScopeFilter::inScope($this->tenantRecords->all($this->businessProcessRepository, $tenant));
-            $criticalProcesses = array_filter($allProcesses, fn($p): bool => $p->getCriticality() === 'critical' || $p->getCriticality() === 'high');
-            $processesWithBia = array_filter($criticalProcesses, fn($p): bool => $p->getRto() !== null || $p->getRpo() !== null);
+            $criticalProcesses = array_filter($allProcesses, fn ($p): bool => $p->getCriticality() === 'critical' || $p->getCriticality() === 'high');
+            $processesWithBia = array_filter($criticalProcesses, fn ($p): bool => $p->getRto() !== null || $p->getRpo() !== null);
             $biaCoverage = count($criticalProcesses) > 0
                 ? (int) round((count($processesWithBia) / count($criticalProcesses)) * 100)
                 : 0;
@@ -1306,7 +1330,7 @@ class DashboardStatisticsService
         // BC Plans
         if ($this->bcPlanRepository !== null) {
             $allPlans = $this->tenantRecords->all($this->bcPlanRepository, $tenant);
-            $activePlans = array_filter($allPlans, fn($p): bool => $p->getStatus() === 'approved' || $p->getStatus() === 'active');
+            $activePlans = array_filter($allPlans, fn ($p): bool => $p->getStatus() === 'approved' || $p->getStatus() === 'active');
 
             $kpis['active_bc_plans'] = [
                 'label' => 'kpi.active_bc_plans',
@@ -1321,7 +1345,7 @@ class DashboardStatisticsService
             $thisYear = (new \DateTime())->format('Y');
             $exercisesThisYear = array_filter(
                 $allExercises,
-                fn($e): bool => $e->getExerciseDate() !== null && $e->getExerciseDate()->format('Y') === $thisYear
+                fn ($e): bool => $e->getExerciseDate() !== null && $e->getExerciseDate()->format('Y') === $thisYear
             );
 
             $kpis['bc_exercises_ytd'] = [
@@ -1341,10 +1365,10 @@ class DashboardStatisticsService
             return [];
         }
         $allTrainings = $this->tenantRecords->all($this->trainingRepository, $tenant);
-        $completedTrainings = array_filter($allTrainings, fn($t): bool => $t->getStatus() === TrainingStatus::Completed->value);
+        $completedTrainings = array_filter($allTrainings, fn ($t): bool => $t->getStatus() === TrainingStatus::Completed->value);
         $overdueTrainings = array_filter(
             $allTrainings,
-            fn($t): bool => $t->getScheduledDate() !== null && $t->getScheduledDate() < new \DateTime() && $t->getStatus() !== TrainingStatus::Completed->value
+            fn ($t): bool => $t->getScheduledDate() !== null && $t->getScheduledDate() < new \DateTime() && $t->getStatus() !== TrainingStatus::Completed->value
         );
         $completionRate = count($allTrainings) > 0
             ? (int) round((count($completedTrainings) / count($allTrainings)) * 100)
@@ -1420,11 +1444,11 @@ class DashboardStatisticsService
         $allSuppliers = \App\Util\IsmsScopeFilter::inScope($this->tenantRecords->all($this->supplierRepository, $tenant));
         $criticalSuppliers = array_filter(
             $allSuppliers,
-            fn($s): bool => $s->getCriticality() === 'critical' || $s->getCriticality() === 'high'
+            fn ($s): bool => $s->getCriticality() === 'critical' || $s->getCriticality() === 'high'
         );
         $assessedSuppliers = array_filter(
             $criticalSuppliers,
-            fn($s): bool => $s->getLastSecurityAssessment() !== null
+            fn ($s): bool => $s->getLastSecurityAssessment() !== null
         );
         $hasCriticalSuppliers = count($criticalSuppliers) > 0;
         $assessmentRate = $hasCriticalSuppliers
@@ -1433,7 +1457,7 @@ class DashboardStatisticsService
         // Check for overdue assessments (> 12 months)
         $overdueAssessments = count(array_filter(
             $criticalSuppliers,
-            fn($s): bool => $s->getLastSecurityAssessment() === null ||
+            fn ($s): bool => $s->getLastSecurityAssessment() === null ||
                 $s->getLastSecurityAssessment()->diff(new \DateTime())->days > 365
         ));
         return [
@@ -1476,12 +1500,12 @@ class DashboardStatisticsService
         $activeDocuments = array_filter(
             $allDocuments,
             // 'active' is a legacy/pre-migration value kept for backward-compat; not a DocumentStatus enum case.
-            fn($d): bool => $d->getStatus() === DocumentStatus::Approved->value || $d->getStatus() === 'active' || $d->getStatus() === null
+            fn ($d): bool => $d->getStatus() === DocumentStatus::Approved->value || $d->getStatus() === 'active' || $d->getStatus() === null
         );
         // Documents needing review (> 12 months since last review)
         $documentsNeedingReview = count(array_filter(
             $activeDocuments,
-            fn($d): bool => method_exists($d, 'getLastReviewDate') && (
+            fn ($d): bool => method_exists($d, 'getLastReviewDate') && (
                 $d->getLastReviewDate() === null ||
                 $d->getLastReviewDate()->diff(new \DateTime())->days > 365
             )
@@ -1489,7 +1513,7 @@ class DashboardStatisticsService
         // Documents without owner
         $documentsWithoutOwner = count(array_filter(
             $activeDocuments,
-            fn($d): bool => method_exists($d, 'getOwner') && $d->getOwner() === null
+            fn ($d): bool => method_exists($d, 'getOwner') && $d->getOwner() === null
         ));
         return [
             'total_documents' => [
@@ -1556,7 +1580,7 @@ class DashboardStatisticsService
         // Filter for ICT-related risks (assuming category or tag)
         $ictRisks = array_filter(
             $allRisks,
-            fn(Risk $r): bool => stripos($r->getCategory() ?? '', 'ICT') !== false
+            fn (Risk $r): bool => stripos($r->getCategory() ?? '', 'ICT') !== false
         );
 
         return [
@@ -1568,9 +1592,9 @@ class DashboardStatisticsService
             ],
             'ict_risks_high' => [
                 'label' => 'kpi.dora.ict_risks_high',
-                'value' => count(array_filter($ictRisks, fn(Risk $r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant()))),
+                'value' => count(array_filter($ictRisks, fn (Risk $r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant()))),
                 'unit' => '',
-                'status' => count(array_filter($ictRisks, fn(Risk $r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant()))) > 0 ? 'warning' : 'good',
+                'status' => count(array_filter($ictRisks, fn (Risk $r): bool => $r->getInherentRiskLevel() >= \App\Risk\RiskMatrixThresholds::highMin($r->getTenant()))) > 0 ? 'warning' : 'good',
             ],
         ];
     }
@@ -1583,13 +1607,13 @@ class DashboardStatisticsService
         // Major ICT incidents (high severity)
         $majorIncidents = array_filter(
             $allIncidents,
-            fn($i): bool => method_exists($i, 'getSeverity') && in_array($i->getSeverity(), [IncidentSeverity::Critical, IncidentSeverity::High], true)
+            fn ($i): bool => method_exists($i, 'getSeverity') && in_array($i->getSeverity(), [IncidentSeverity::Critical, IncidentSeverity::High], true)
         );
 
         // Check for 4h initial reporting compliance
         $reportedWithin4h = count(array_filter(
             $majorIncidents,
-            fn($i): bool => $i->getDetectedAt() !== null &&
+            fn ($i): bool => $i->getDetectedAt() !== null &&
                 method_exists($i, 'getReportedAt') &&
                 $i->getReportedAt() !== null &&
                 $i->getDetectedAt()->diff($i->getReportedAt())->h <= 4 &&
@@ -1628,7 +1652,7 @@ class DashboardStatisticsService
             $thisYear = (new \DateTime())->format('Y');
             $exercisesThisYear = array_filter(
                 $allExercises,
-                fn($e): bool => $e->getExerciseDate() !== null && $e->getExerciseDate()->format('Y') === $thisYear
+                fn ($e): bool => $e->getExerciseDate() !== null && $e->getExerciseDate()->format('Y') === $thisYear
             );
 
             $kpis['resilience_tests_ytd'] = [
@@ -1653,11 +1677,11 @@ class DashboardStatisticsService
         // ICT Third-party providers (assuming type or category)
         $ictProviders = array_filter(
             $allSuppliers,
-            fn($s): bool => method_exists($s, 'getType') && stripos($s->getType() ?? '', 'ICT') !== false
+            fn ($s): bool => method_exists($s, 'getType') && stripos($s->getType() ?? '', 'ICT') !== false
         );
         $criticalIctProviders = array_filter(
             $ictProviders,
-            fn($s): bool => $s->getCriticality() === 'critical'
+            fn ($s): bool => $s->getCriticality() === 'critical'
         );
         return [
             'ict_providers' => [

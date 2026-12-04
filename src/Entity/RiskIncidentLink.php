@@ -166,7 +166,7 @@ class RiskIncidentLink
         return match ($this->linkType) {
             'materialized'     => 'Materialized',
             'suspected'        => 'Suspected',
-            'mitigation_failed'=> 'Mitigation Failed',
+            'mitigation_failed' => 'Mitigation Failed',
             default            => 'Related',
         };
     }

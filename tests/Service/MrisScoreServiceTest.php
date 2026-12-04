@@ -42,7 +42,7 @@ final class MrisScoreServiceTest extends TestCase
         $assetRepo = $this->createStub(AssetRepository::class);
 
         // AiAgentInventoryService is final → use anonymous override.
-        $aiInventory = new class($assetRepo, $aiStats) extends AiAgentInventoryService {
+        $aiInventory = new class ($assetRepo, $aiStats) extends AiAgentInventoryService {
             public function __construct(AssetRepository $repo, private array $stub)
             {
                 parent::__construct($repo);
@@ -57,7 +57,7 @@ final class MrisScoreServiceTest extends TestCase
         // A test writes it on the requirement for brevity; it is moved to $tenant here.
         $fulfillmentRepo = $this->createStub(ComplianceRequirementFulfillmentRepository::class);
         $fulfillmentRepo->method('findOrCreateForTenantAndRequirement')->willReturnCallback(
-            static fn(Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
+            static fn (Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
                 => (new ComplianceRequirementFulfillment())->setTenant($t)->setRequirement($r),
         );
         $maturity = new RequirementMaturity($fulfillmentRepo, $this->createStub(EntityManagerInterface::class));

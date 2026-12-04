@@ -260,7 +260,7 @@ class IncidentRepository extends ServiceEntityRepository
     public function findOrphaned(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('i')
+            fn () => $this->createQueryBuilder('i')
                 ->where('i.tenant IS NULL')
                 ->orderBy('i.detectedAt', \SortDirection::Descending)
                 ->getQuery()
@@ -279,7 +279,7 @@ class IncidentRepository extends ServiceEntityRepository
     public function findAllAcrossTenants(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('i')
+            fn () => $this->createQueryBuilder('i')
                 ->orderBy('i.detectedAt', \SortDirection::Descending)
                 ->getQuery()
                 ->getResult()

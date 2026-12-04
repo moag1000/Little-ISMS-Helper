@@ -10,7 +10,7 @@ namespace App\Message\Notification;
  * Carries only scalar IDs to avoid serialising entity graphs.
  * The handler re-fetches channel + rule from the database.
  */
-readonly final class DispatchNotificationMessage
+final readonly class DispatchNotificationMessage
 {
     /**
      * @param array<string, mixed> $entityState Snapshot of the entity state at dispatch time.
@@ -19,5 +19,6 @@ readonly final class DispatchNotificationMessage
         public int $ruleId,
         public int $channelId,
         public array $entityState,
-    ) {}
+    ) {
+    }
 }

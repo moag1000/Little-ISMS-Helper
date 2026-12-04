@@ -35,7 +35,8 @@ final class CorrectiveActionAdapter implements SourceAdapter, ProbesExistence
     ];
     public function __construct(
         private readonly CorrectiveActionRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

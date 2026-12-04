@@ -24,8 +24,14 @@ final class SsoDiscoveryApiControllerTest extends WebTestCase
     public function endpointRequiresAdminAuthentication(): void
     {
         $client = static::createClient();
-        $client->request('POST', '/de/api/sso/validate-discovery', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['discoveryUrl' => 'https://example.com']));
+        $client->request(
+            'POST',
+            '/de/api/sso/validate-discovery',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['discoveryUrl' => 'https://example.com'])
+        );
         self::assertContains($client->getResponse()->getStatusCode(), [302, 403], 'Anonymous callers never reach the fetch.');
     }
 
@@ -34,8 +40,14 @@ final class SsoDiscoveryApiControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getOrCreateAdminUser($client));
-        $client->request('POST', '/de/api/sso/validate-discovery', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['discoveryUrl' => 'https://93.184.215.14/.well-known/openid-configuration']));
+        $client->request(
+            'POST',
+            '/de/api/sso/validate-discovery',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['discoveryUrl' => 'https://93.184.215.14/.well-known/openid-configuration'])
+        );
         self::assertResponseStatusCodeSame(403);
     }
 
@@ -85,8 +97,14 @@ final class SsoDiscoveryApiControllerTest extends WebTestCase
         $token = (new \Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator())->generateToken();
         $session->set('_csrf/sso_discovery', $token);
         $session->save();
-        $client->request('POST', '/de/api/sso/validate-discovery', [], [],
-            ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $token], $body);
+        $client->request(
+            'POST',
+            '/de/api/sso/validate-discovery',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $token],
+            $body
+        );
     }
 
     /**

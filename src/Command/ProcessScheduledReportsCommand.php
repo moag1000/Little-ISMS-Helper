@@ -46,7 +46,8 @@ class ProcessScheduledReportsCommand extends Command
             ->addOption('report', 'r', InputOption::VALUE_REQUIRED, 'Process specific report by ID')
             ->addOption('list', 'l', InputOption::VALUE_NONE, 'List all active scheduled reports')
             ->addOption('show-due', null, InputOption::VALUE_NONE, 'Show only reports that are due')
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
                 The <info>%command.name%</info> command processes scheduled reports and sends them via email.
 
                 <info>Process all due reports:</info>

@@ -34,7 +34,8 @@ final readonly class ParsedWorkbookResult
          * is supported by the importer; older workbooks are rejected upstream.
          */
         public ?string $workbookVersion = null,
-    ) {}
+    ) {
+    }
 
     public function getControlCount(): int
     {

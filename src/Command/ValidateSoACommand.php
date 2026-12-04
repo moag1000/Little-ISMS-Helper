@@ -51,14 +51,14 @@ class ValidateSoACommand
             return Command::SUCCESS;
         }
 
-        $errors = array_values(array_filter($issues, static fn(array $i): bool => $i['severity'] === 'error'));
-        $warnings = array_values(array_filter($issues, static fn(array $i): bool => $i['severity'] === 'warning'));
+        $errors = array_values(array_filter($issues, static fn (array $i): bool => $i['severity'] === 'error'));
+        $warnings = array_values(array_filter($issues, static fn (array $i): bool => $i['severity'] === 'warning'));
 
         $symfonyStyle?->section(sprintf('Issues: %d error(s), %d warning(s)', count($errors), count($warnings)));
         $symfonyStyle?->table(
             ['Control', 'Rule', 'Severity'],
             array_map(
-                static fn(array $i): array => [
+                static fn (array $i): array => [
                     $i['control_id'] . ' — ' . $i['control_name'],
                     $i['rule'],
                     $i['severity'],

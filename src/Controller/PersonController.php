@@ -32,7 +32,8 @@ class PersonController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
     #[Route('/person', name: 'app_person_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response

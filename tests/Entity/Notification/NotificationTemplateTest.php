@@ -63,9 +63,9 @@ final class NotificationTemplateTest extends TestCase
     #[Test]
     public function testCategoryConstants(): void
     {
-        self::assertSame('incident',   NotificationTemplate::CATEGORY_INCIDENT);
+        self::assertSame('incident', NotificationTemplate::CATEGORY_INCIDENT);
         self::assertSame('compliance', NotificationTemplate::CATEGORY_COMPLIANCE);
-        self::assertSame('sla',        NotificationTemplate::CATEGORY_SLA);
-        self::assertSame('privacy',    NotificationTemplate::CATEGORY_PRIVACY);
+        self::assertSame('sla', NotificationTemplate::CATEGORY_SLA);
+        self::assertSame('privacy', NotificationTemplate::CATEGORY_PRIVACY);
     }
 }

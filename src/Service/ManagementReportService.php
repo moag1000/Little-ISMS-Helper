@@ -364,7 +364,7 @@ final class ManagementReportService
                 'not_applicable' => $controls['total'] - $controls['applicable'],
             ],
             'frameworks' => $frameworkStatus,
-            'active_frameworks' => count(array_filter($frameworks, fn($f): bool => $f->isActive())),
+            'active_frameworks' => count(array_filter($frameworks, fn ($f): bool => $f->isActive())),
         ];
     }
 

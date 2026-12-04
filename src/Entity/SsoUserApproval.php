@@ -69,18 +69,59 @@ class SsoUserApproval
         $this->requestedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $t): self { $this->tenant = $t; return $this; }
-    public function getProvider(): ?IdentityProvider { return $this->provider; }
-    public function setProvider(IdentityProvider $p): self { $this->provider = $p; return $this; }
-    public function getEmail(): ?string { return $this->email; }
-    public function setEmail(?string $e): self { $this->email = $e; return $this; }
-    public function getExternalId(): ?string { return $this->externalId; }
-    public function setExternalId(?string $id): self { $this->externalId = $id; return $this; }
-    public function getClaims(): array { return $this->claims; }
-    public function setClaims(array $c): self { $this->claims = $c; return $this; }
-    public function getStatus(): string { return $this->status; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $t): self
+    {
+        $this->tenant = $t;
+        return $this;
+    }
+    public function getProvider(): ?IdentityProvider
+    {
+        return $this->provider;
+    }
+    public function setProvider(IdentityProvider $p): self
+    {
+        $this->provider = $p;
+        return $this;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function setEmail(?string $e): self
+    {
+        $this->email = $e;
+        return $this;
+    }
+    public function getExternalId(): ?string
+    {
+        return $this->externalId;
+    }
+    public function setExternalId(?string $id): self
+    {
+        $this->externalId = $id;
+        return $this;
+    }
+    public function getClaims(): array
+    {
+        return $this->claims;
+    }
+    public function setClaims(array $c): self
+    {
+        $this->claims = $c;
+        return $this;
+    }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
     public function setStatus(SsoUserApprovalStatus|string $s): self
     {
         // Accept both enum and string so new code can pass the typed enum
@@ -93,12 +134,39 @@ class SsoUserApproval
     {
         return SsoUserApprovalStatus::from($this->status);
     }
-    public function getRequestedAt(): ?DateTimeImmutable { return $this->requestedAt; }
-    public function getReviewedBy(): ?User { return $this->reviewedBy; }
-    public function setReviewedBy(?User $u): self { $this->reviewedBy = $u; return $this; }
-    public function getReviewedAt(): ?DateTimeImmutable { return $this->reviewedAt; }
-    public function setReviewedAt(?DateTimeImmutable $d): self { $this->reviewedAt = $d; return $this; }
-    public function getRejectReason(): ?string { return $this->rejectReason; }
-    public function setRejectReason(?string $r): self { $this->rejectReason = $r; return $this; }
-    public function isPending(): bool { return $this->status === self::STATUS_PENDING; }
+    public function getRequestedAt(): ?DateTimeImmutable
+    {
+        return $this->requestedAt;
+    }
+    public function getReviewedBy(): ?User
+    {
+        return $this->reviewedBy;
+    }
+    public function setReviewedBy(?User $u): self
+    {
+        $this->reviewedBy = $u;
+        return $this;
+    }
+    public function getReviewedAt(): ?DateTimeImmutable
+    {
+        return $this->reviewedAt;
+    }
+    public function setReviewedAt(?DateTimeImmutable $d): self
+    {
+        $this->reviewedAt = $d;
+        return $this;
+    }
+    public function getRejectReason(): ?string
+    {
+        return $this->rejectReason;
+    }
+    public function setRejectReason(?string $r): self
+    {
+        $this->rejectReason = $r;
+        return $this;
+    }
+    public function isPending(): bool
+    {
+        return $this->status === self::STATUS_PENDING;
+    }
 }

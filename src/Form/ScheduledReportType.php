@@ -159,7 +159,7 @@ final class ScheduledReportType extends AbstractType implements SectionMapInterf
             }
             $candidates = array_values(array_filter(
                 array_map('trim', preg_split('/[\n,;]+/', $recipientsText) ?: []),
-                static fn($email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false,
+                static fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false,
             ));
 
             $tenantId = $report->getTenantId();

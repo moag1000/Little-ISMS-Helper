@@ -40,7 +40,9 @@ class SoaBulkActionTest extends WebTestCase
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $lock = static::getContainer()->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         $uid = uniqid('bulk_soa_', true);
         $this->tenant = (new Tenant())->setName('Tenant ' . $uid)->setCode('tsoa_' . substr($uid, -7));
@@ -63,18 +65,46 @@ class SoaBulkActionTest extends WebTestCase
                 $conn = $this->em->getConnection();
                 $conn->executeStatement('DELETE FROM compliance_requirement WHERE framework_id = ?', [$f->getId()]);
                 $conn->executeStatement('DELETE FROM compliance_framework WHERE id = ?', [$f->getId()]);
-            } catch (\Exception) {}
+            } catch (\Exception) {
+            }
         }
         foreach ([$this->control, $this->otherControl] as $e) {
-            if ($e) { try { $x = $this->em->find(Control::class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($e) {
+                try {
+                    $x = $this->em->find(Control::class, $e->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->userRole, ...$this->extraUsers] as $u) {
-            if ($u) { try { $x = $this->em->find(User::class, $u->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($u) {
+                try {
+                    $x = $this->em->find(User::class, $u->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -89,8 +119,14 @@ class SoaBulkActionTest extends WebTestCase
     #[Test]
     public function exportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/soa/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->control->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/soa/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->control->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -98,8 +134,14 @@ class SoaBulkActionTest extends WebTestCase
     public function exportReturnsCsv(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/soa/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->control->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/soa/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->control->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -108,8 +150,14 @@ class SoaBulkActionTest extends WebTestCase
     public function exportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/soa/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherControl->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/soa/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherControl->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

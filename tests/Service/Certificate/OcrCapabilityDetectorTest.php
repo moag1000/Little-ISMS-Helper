@@ -22,14 +22,14 @@ class OcrCapabilityDetectorTest extends TestCase
         /** @var ModuleConfigurationService $stub */
         $stub = $this->createStub(ModuleConfigurationService::class);
         $stub->method('isModuleActive')
-            ->willReturnCallback(fn(string $key) => $key === 'ocr_processing' && $isActive);
+            ->willReturnCallback(fn (string $key) => $key === 'ocr_processing' && $isActive);
 
         return $stub;
     }
 
     private function makeBinaryResolver(array $presentBins): \Closure
     {
-        return fn(string $bin) => in_array($bin, $presentBins, true) ? "/usr/bin/$bin" : null;
+        return fn (string $bin) => in_array($bin, $presentBins, true) ? "/usr/bin/$bin" : null;
     }
 
     #[Test]

@@ -63,7 +63,8 @@ class DoraRegisterExportControllerTest extends WebTestCase
                     if ($managed) {
                         $this->entityManager->remove($managed);
                     }
-                } catch (\Exception) {}
+                } catch (\Exception) {
+                }
             }
         }
 
@@ -73,12 +74,14 @@ class DoraRegisterExportControllerTest extends WebTestCase
                 if ($managed) {
                     $this->entityManager->remove($managed);
                 }
-            } catch (\Exception) {}
+            } catch (\Exception) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception) {}
+        } catch (\Exception) {
+        }
 
         parent::tearDown();
     }

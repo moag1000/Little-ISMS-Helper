@@ -122,7 +122,8 @@ final class LoadDoraFullCommand extends Command
             return Command::FAILURE;
         }
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::REQUIREMENTS as $reqId => $title) {
             $reqId = (string) $reqId;
             $artNum = (int) (preg_match('/Art\.(\d+)/', $reqId, $m) ? $m[1] : 0);

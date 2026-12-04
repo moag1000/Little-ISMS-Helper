@@ -34,7 +34,8 @@ class ComplianceMappingControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -43,12 +44,14 @@ class ComplianceMappingControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }

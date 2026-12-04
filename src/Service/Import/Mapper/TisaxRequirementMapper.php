@@ -65,7 +65,8 @@ final class TisaxRequirementMapper
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly \App\Service\Tisax\TisaxCatalogueProvider $catalogueProvider,
-    ) {}
+    ) {
+    }
 
     /**
      * Find or create the canonical TISAX framework.

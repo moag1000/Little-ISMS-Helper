@@ -47,7 +47,7 @@ class QuickFixGuardTest extends TestCase
     public function defaultsToOpenWhenAllTogglesOff(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
 
         $this->assertTrue($this->guard->mayAccess(Request::create('/quick-fix')));
@@ -58,7 +58,7 @@ class QuickFixGuardTest extends TestCase
     public function aMissingInstallerTokenIsCreatedOnceAndThenUnlocksPrivilegedActions(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
         self::assertNull($this->guard->installerToken());
 
@@ -75,7 +75,7 @@ class QuickFixGuardTest extends TestCase
     public function fallbackUiEnabledDefaultTrue(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
 
         $this->assertTrue($this->guard->fallbackUiEnabled());
@@ -85,7 +85,7 @@ class QuickFixGuardTest extends TestCase
     public function fallbackUiCanBeDisabled(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'fallback_ui_enabled' ? false : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'fallback_ui_enabled' ? false : $default
         );
 
         $this->assertFalse($this->guard->fallbackUiEnabled());
@@ -96,7 +96,7 @@ class QuickFixGuardTest extends TestCase
     {
         file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
         );
 
         $this->assertFalse($this->guard->mayAccess(Request::create('/quick-fix')));
@@ -107,7 +107,7 @@ class QuickFixGuardTest extends TestCase
     {
         file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
         );
 
         $this->assertTrue($this->guard->mayAccess(Request::create('/quick-fix?token=secret123')));
@@ -118,7 +118,7 @@ class QuickFixGuardTest extends TestCase
     {
         file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'require_installer_token' ? true : $default
         );
 
         $this->assertFalse($this->guard->mayAccess(Request::create('/quick-fix?token=wrong')));
@@ -128,7 +128,7 @@ class QuickFixGuardTest extends TestCase
     public function devOnlyGuardBlocksProd(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'allow_in_dev_only' ? true : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'allow_in_dev_only' ? true : $default
         );
 
         $this->assertFalse($this->guard->mayAccess(Request::create('/quick-fix')));
@@ -138,7 +138,7 @@ class QuickFixGuardTest extends TestCase
     public function ipAllowlistBlocksUnknownIp(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '10.0.0.1, 192.168.1.5' : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '10.0.0.1, 192.168.1.5' : $default
         );
 
         $request = Request::create('/quick-fix');
@@ -151,7 +151,7 @@ class QuickFixGuardTest extends TestCase
     public function ipAllowlistAllowsListedIp(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '10.0.0.1, 192.168.1.5' : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '10.0.0.1, 192.168.1.5' : $default
         );
 
         $request = Request::create('/quick-fix');
@@ -166,7 +166,7 @@ class QuickFixGuardTest extends TestCase
         // Regression: a CIDR entry never matched under the old in_array() check,
         // so an operator who allowlisted their subnet locked everyone out.
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '192.168.1.0/24' : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '192.168.1.0/24' : $default
         );
 
         $request = Request::create('/quick-fix');
@@ -179,7 +179,7 @@ class QuickFixGuardTest extends TestCase
     public function ipAllowlistBlocksIpOutsideCidrRange(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '192.168.1.0/24' : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '192.168.1.0/24' : $default
         );
 
         $request = Request::create('/quick-fix');
@@ -192,7 +192,7 @@ class QuickFixGuardTest extends TestCase
     public function ipAllowlistMatchesAcrossMixedExactAndCidrEntries(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '8.8.8.8, 10.0.0.0/8, ::1' : $default
+            fn (string $cat, string $key, mixed $default) => $key === 'ip_allowlist' ? '8.8.8.8, 10.0.0.0/8, ::1' : $default
         );
 
         $inRange = Request::create('/quick-fix');
@@ -222,7 +222,7 @@ class QuickFixGuardTest extends TestCase
     public function privilegedActionsAreClosedForAnonymousVisitorsByDefault(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
         $security = $this->createMock(Security::class);
         $security->method('isGranted')->willReturn(false);
@@ -237,10 +237,10 @@ class QuickFixGuardTest extends TestCase
     public function privilegedActionsOpenForSuperAdmin(): void
     {
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
         $security = $this->createMock(Security::class);
-        $security->method('isGranted')->willReturnCallback(fn(string $role) => $role === 'ROLE_SUPER_ADMIN');
+        $security->method('isGranted')->willReturnCallback(fn (string $role) => $role === 'ROLE_SUPER_ADMIN');
         $guard = new QuickFixGuard($this->settings, $this->kernel, $security);
 
         $this->assertTrue($guard->mayRunPrivileged(Request::create('/quick-fix/repair/all', 'POST')));
@@ -251,7 +251,7 @@ class QuickFixGuardTest extends TestCase
     {
         file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
         $this->settings->method('getSetting')->willReturnCallback(
-            fn(string $cat, string $key, mixed $default) => $default
+            fn (string $cat, string $key, mixed $default) => $default
         );
         $request = Request::create('/quick-fix/reconcile', 'POST', [], ['quick_fix_token' => 'secret123']);
 

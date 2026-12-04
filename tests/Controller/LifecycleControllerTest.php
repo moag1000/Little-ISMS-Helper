@@ -18,7 +18,9 @@ class LifecycleControllerTest extends WebTestCase
     public function testUnknownEntityTypeReturns404(): void
     {
         $client = static::createClient();
-        $client->request('POST', '/lifecycle/unknown/1/transition',
+        $client->request(
+            'POST',
+            '/lifecycle/unknown/1/transition',
             server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => 'invalid'],
             content: json_encode(['transition' => 'submit_for_review']),
         );
@@ -105,7 +107,9 @@ class LifecycleControllerTest extends WebTestCase
     {
         [$client, $doc, $token] = $this->documentWithRenderedToken();
 
-        $client->request('POST', '/lifecycle/document/' . $doc->getId() . '/transition',
+        $client->request(
+            'POST',
+            '/lifecycle/document/' . $doc->getId() . '/transition',
             server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $token],
             content: (string) json_encode(['transition' => 'submit_for_review']),
         );
@@ -120,7 +124,9 @@ class LifecycleControllerTest extends WebTestCase
         [$client, $doc, $token] = $this->documentWithRenderedToken();
 
         // Token in the JSON body only (the old, never-sent location) is not accepted.
-        $client->request('POST', '/lifecycle/document/' . $doc->getId() . '/transition',
+        $client->request(
+            'POST',
+            '/lifecycle/document/' . $doc->getId() . '/transition',
             server: ['CONTENT_TYPE' => 'application/json'],
             content: (string) json_encode(['transition' => 'submit_for_review', '_token' => $token]),
         );
@@ -133,7 +139,9 @@ class LifecycleControllerTest extends WebTestCase
     {
         [$client, $doc] = $this->documentWithRenderedToken();
 
-        $client->request('POST', '/lifecycle/document/bulk-transition',
+        $client->request(
+            'POST',
+            '/lifecycle/document/bulk-transition',
             server: ['CONTENT_TYPE' => 'application/json'],
             content: (string) json_encode(['transition' => 'submit_for_review', 'ids' => [$doc->getId()]]),
         );
@@ -152,7 +160,9 @@ class LifecycleControllerTest extends WebTestCase
         $session->set('_csrf/lifecycle_bulk_transition', $token);
         $session->save();
 
-        $client->request('POST', '/lifecycle/document/bulk-transition',
+        $client->request(
+            'POST',
+            '/lifecycle/document/bulk-transition',
             server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $token],
             content: (string) json_encode(['transition' => 'submit_for_review', 'ids' => [$doc->getId()]]),
         );

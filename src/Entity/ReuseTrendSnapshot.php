@@ -77,23 +77,63 @@ class ReuseTrendSnapshot
             ?: $capturedAt;
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): Tenant { return $this->tenant; }
+    public function getTenant(): Tenant
+    {
+        return $this->tenant;
+    }
 
-    public function getCapturedAt(): DateTimeImmutable { return $this->capturedAt; }
+    public function getCapturedAt(): DateTimeImmutable
+    {
+        return $this->capturedAt;
+    }
 
-    public function getCapturedDay(): DateTimeImmutable { return $this->capturedDay; }
+    public function getCapturedDay(): DateTimeImmutable
+    {
+        return $this->capturedDay;
+    }
 
-    public function getFteSavedTotal(): float { return $this->fteSavedTotal; }
-    public function setFteSavedTotal(float $v): self { $this->fteSavedTotal = $v; return $this; }
+    public function getFteSavedTotal(): float
+    {
+        return $this->fteSavedTotal;
+    }
+    public function setFteSavedTotal(float $v): self
+    {
+        $this->fteSavedTotal = $v;
+        return $this;
+    }
 
-    public function getInheritedCount(): int { return $this->inheritedCount; }
-    public function setInheritedCount(int $v): self { $this->inheritedCount = $v; return $this; }
+    public function getInheritedCount(): int
+    {
+        return $this->inheritedCount;
+    }
+    public function setInheritedCount(int $v): self
+    {
+        $this->inheritedCount = $v;
+        return $this;
+    }
 
-    public function getFulfillmentsTotal(): int { return $this->fulfillmentsTotal; }
-    public function setFulfillmentsTotal(int $v): self { $this->fulfillmentsTotal = $v; return $this; }
+    public function getFulfillmentsTotal(): int
+    {
+        return $this->fulfillmentsTotal;
+    }
+    public function setFulfillmentsTotal(int $v): self
+    {
+        $this->fulfillmentsTotal = $v;
+        return $this;
+    }
 
-    public function getInheritanceRatePct(): int { return $this->inheritanceRatePct; }
-    public function setInheritanceRatePct(int $v): self { $this->inheritanceRatePct = $v; return $this; }
+    public function getInheritanceRatePct(): int
+    {
+        return $this->inheritanceRatePct;
+    }
+    public function setInheritanceRatePct(int $v): self
+    {
+        $this->inheritanceRatePct = $v;
+        return $this;
+    }
 }

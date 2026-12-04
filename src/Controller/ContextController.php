@@ -29,7 +29,8 @@ class ContextController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly InterestedPartyRepository $interestedPartyRepository,
         private readonly IsmsScopeSummary $ismsScopeSummary,
-    ) {}
+    ) {
+    }
     #[Route('/context', name: 'app_context_index', methods: ['GET'])]
     public function index(): Response
     {

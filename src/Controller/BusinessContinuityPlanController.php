@@ -46,12 +46,15 @@ class BusinessContinuityPlanController extends AbstractController
         private readonly Security $security,
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?BusinessContinuityPlanCloner $bcPlanCloner = null,
-    ) {}
+    ) {
+    }
     #[Route('/business-continuity-plan', name: 'app_bc_plan_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $tenant = $this->tenantContext->getCurrentTenant();
         $list = ListQuery::of($this->businessContinuityPlanRepository->createQueryBuilder('p')->orderBy('p.id', \SortDirection::Ascending))
@@ -70,7 +73,9 @@ class BusinessContinuityPlanController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $businessContinuityPlan = new BusinessContinuityPlan();
         $businessContinuityPlan->setTenant($this->tenantContext->getCurrentTenant());
@@ -109,7 +114,9 @@ class BusinessContinuityPlanController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function show(Request $request, BusinessContinuityPlan $businessContinuityPlan): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         // In-modal → condensed read-only detail; direct URL → full page (fallback).
         if ($this->isTurboFrameRequest($request)) {
@@ -131,7 +138,9 @@ class BusinessContinuityPlanController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function clone(Request $request, BusinessContinuityPlan $businessContinuityPlan): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
         if (!$this->isCsrfTokenValid('clone_bc_plan_' . $businessContinuityPlan->getId(), (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -154,7 +163,9 @@ class BusinessContinuityPlanController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function edit(Request $request, BusinessContinuityPlan $businessContinuityPlan): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(BusinessContinuityPlanType::class, $businessContinuityPlan);
         $form->handleRequest($request);
@@ -205,7 +216,9 @@ class BusinessContinuityPlanController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, BusinessContinuityPlan $businessContinuityPlan): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$businessContinuityPlan->getId(), $request->request->get('_token'))) {
             $this->businessContinuityPlanService->delete($businessContinuityPlan);

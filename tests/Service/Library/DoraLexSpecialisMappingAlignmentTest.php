@@ -439,7 +439,7 @@ final class DoraLexSpecialisMappingAlignmentTest extends TestCase
         $mappings = $data['mappings'] ?? [];
 
         $nis2Ids = array_map(
-            static fn(array $entry): string => (string) ($entry[$nis2Side] ?? ''),
+            static fn (array $entry): string => (string) ($entry[$nis2Side] ?? ''),
             $mappings,
         );
 

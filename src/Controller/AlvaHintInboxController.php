@@ -39,7 +39,7 @@ class AlvaHintInboxController extends AbstractController
 
         // Filter by tier if requested (0 = all)
         $filtered = $tierFilter > 0
-            ? array_values(array_filter($hints, static fn(AlvaHint $h): bool => $h->priorityTier === $tierFilter))
+            ? array_values(array_filter($hints, static fn (AlvaHint $h): bool => $h->priorityTier === $tierFilter))
             : $hints;
 
         // Group by tier for display

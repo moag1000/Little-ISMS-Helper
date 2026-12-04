@@ -319,7 +319,10 @@ class BackupService
     }
 
     private function collectBackup(
-        bool $includeAuditLog, bool $includeUserSessions, bool $includeFiles, ?Tenant $tenantScope,
+        bool $includeAuditLog,
+        bool $includeUserSessions,
+        bool $includeFiles,
+        ?Tenant $tenantScope,
     ): array {
         // Determine scope tree (self + all subsidiaries for holding tenants)
         $scopeIds = $this->resolveScopeIds($tenantScope);
@@ -485,7 +488,7 @@ class BackupService
             $ids[] = $subsidiary->getId();
         }
 
-        return array_filter($ids, fn($id): bool => $id !== null);
+        return array_filter($ids, fn ($id): bool => $id !== null);
     }
 
     /**
@@ -728,7 +731,7 @@ class BackupService
         // Strip Phase-5 sidecar files (`*.meta.json`) from the listing.
         $files = array_values(array_filter(
             $files,
-            static fn(string $f): bool => !str_ends_with($f, '.meta.json')
+            static fn (string $f): bool => !str_ends_with($f, '.meta.json')
         ));
 
         $accessibleIds = $this->resolveScopeIds($scope);
@@ -755,7 +758,7 @@ class BackupService
         }
 
         // Sort by creation date (newest first)
-        usort($backups, fn(array $a, array $b): int => $b['created_at'] <=> $a['created_at']);
+        usort($backups, fn (array $a, array $b): int => $b['created_at'] <=> $a['created_at']);
 
         return $backups;
     }
@@ -869,7 +872,7 @@ class BackupService
             if (is_array($sidecar) && array_key_exists('tenant_scope', $sidecar)) {
                 $scope = $sidecar['tenant_scope'];
                 return is_array($scope)
-                    ? array_values(array_map(static fn($v): int => (int) $v, $scope))
+                    ? array_values(array_map(static fn ($v): int => (int) $v, $scope))
                     : null;
             }
         }
@@ -887,7 +890,7 @@ class BackupService
         }
 
         $scopeIds = is_array($scope)
-            ? array_values(array_map(static fn($v): int => (int) $v, $scope))
+            ? array_values(array_map(static fn ($v): int => (int) $v, $scope))
             : [];
 
         // Opportunistic sidecar write (best-effort — silent on failure)
@@ -1320,7 +1323,7 @@ class BackupService
      */
     private function filterExistingFiles(array $fileRefs): array
     {
-        return array_filter($fileRefs, fn(string $absPath): bool => file_exists($absPath) && is_file($absPath));
+        return array_filter($fileRefs, fn (string $absPath): bool => file_exists($absPath) && is_file($absPath));
     }
 
     /**

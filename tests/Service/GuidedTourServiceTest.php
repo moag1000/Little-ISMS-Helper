@@ -185,7 +185,7 @@ class GuidedTourServiceTest extends TestCase
         $service = $this->buildService();
         $all = $service->allMeta();
         $this->assertCount(count(GuidedTourService::ALL_TOURS), $all);
-        $ids = array_map(static fn(array $m): string => $m['id'], $all);
+        $ids = array_map(static fn (array $m): string => $m['id'], $all);
         foreach (GuidedTourService::ALL_TOURS as $tourId) {
             $this->assertContains($tourId, $ids);
         }

@@ -45,8 +45,7 @@ final class SupplierQuestionnaireService
         string $title,
         array $questions,
         ?User $sender = null,
-    ): array
-    {
+    ): array {
         $q = new SupplierQuestionnaire();
         $q->setTenant($tenant);
         $q->setSupplier($supplier);

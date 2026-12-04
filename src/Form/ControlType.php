@@ -149,7 +149,7 @@ final class ControlType extends AbstractType implements SectionMapInterface
                     'control.implementation_status.implemented' => 'implemented',
                     'control.implementation_status.verified' => 'verified',
                 ],
-                'choice_attr' => fn(string $choice): array => [
+                'choice_attr' => fn (string $choice): array => [
                     'title' => 'control.implementation_status_desc.' . $choice,
                     'data-description' => 'control.implementation_status_desc.' . $choice,
                 ],
@@ -182,14 +182,14 @@ final class ControlType extends AbstractType implements SectionMapInterface
             ])
             ->add('responsiblePersonUser', OwnerUserType::class, [
                 'label' => 'control.field.responsible_person',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'required' => false,
                 'placeholder' => 'control.placeholder.responsible_person_user',
             ])
             ->add('responsiblePersonRef', EntityType::class, [
                 'label' => 'control.field.responsible_person_contact',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'control.placeholder.responsible_person_contact',
                 'help' => 'control.help.responsible_person_contact',
@@ -197,7 +197,7 @@ final class ControlType extends AbstractType implements SectionMapInterface
             ->add('responsibleDeputyPersons', EntityType::class, [
                 'label' => 'control.field.responsible_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

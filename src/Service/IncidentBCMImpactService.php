@@ -29,7 +29,8 @@ class IncidentBCMImpactService
         private readonly BusinessProcessRepository $businessProcessRepository,
         private readonly TenantContext $tenantContext,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /** Texts of the analysis in the user's language (domain `incident`, keys below incident.bcm_impact_page). */
     private function t(string $key, array $params = []): string
@@ -40,7 +41,7 @@ class IncidentBCMImpactService
     /** @return list<string> */
     private function actions(string ...$keys): array
     {
-        return array_map(fn(string $k): string => $this->t('action.' . $k), $keys);
+        return array_map(fn (string $k): string => $this->t('action.' . $k), $keys);
     }
 
     /**
@@ -171,7 +172,7 @@ class IncidentBCMImpactService
 
         // Get manually linked processes to avoid duplicates
         $manualProcessIds = $incident->getAffectedBusinessProcesses()
-            ->map(fn($p): ?int => $p->getId())
+            ->map(fn ($p): ?int => $p->getId())
             ->toArray();
 
         $autoDetectedProcesses = [];
@@ -543,7 +544,7 @@ class IncidentBCMImpactService
         $processes = $analysis['affected_processes']['processes'];
 
         return [
-            'financial_by_process' => array_map(fn(array $p): array => [
+            'financial_by_process' => array_map(fn (array $p): array => [
                 'name' => $p['process_name'],
                 'value' => $p['financial_impact'],
             ], $processes),
@@ -551,8 +552,8 @@ class IncidentBCMImpactService
             'criticality_distribution' => $this->aggregateBy($processes, 'criticality'),
 
             'rto_compliance' => [
-                'compliant' => count(array_filter($processes, fn(array $p): bool => !$p['rto_violated'])),
-                'violated' => count(array_filter($processes, fn(array $p) => $p['rto_violated'])),
+                'compliant' => count(array_filter($processes, fn (array $p): bool => !$p['rto_violated'])),
+                'violated' => count(array_filter($processes, fn (array $p) => $p['rto_violated'])),
             ],
 
             'impact_severity' => $this->aggregateBy($processes, 'impact_severity'),

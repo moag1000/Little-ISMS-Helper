@@ -160,7 +160,7 @@ final class SoaSnapshotServiceTest extends TestCase
         $this->setEntityId($approverLate, 2);
 
         $earlyInstance = $this->makeApprovedWorkflowInstance(11, $approverEarly, '2026-02-15');
-        $lateInstance  = $this->makeApprovedWorkflowInstance(12, $approverLate,  '2026-05-30');
+        $lateInstance  = $this->makeApprovedWorkflowInstance(12, $approverLate, '2026-05-30');
         $futureInstance = $this->makeApprovedWorkflowInstance(13, $approverLate, '2026-07-01'); // after cut-off
 
         $this->controlRepository->method('findByTenant')->willReturn([$control]);

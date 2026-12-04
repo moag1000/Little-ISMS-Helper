@@ -91,7 +91,7 @@ final class AsyncJobVoterTest extends TestCase
     {
         $security = $this->createStub(Security::class);
         $security->method('isGranted')->willReturnCallback(
-            static fn(string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN' && $superAdmin,
+            static fn (string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN' && $superAdmin,
         );
         $voter = new AsyncJobVoter($this->service(null), $security);
 

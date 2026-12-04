@@ -42,7 +42,8 @@ class ChangeRequestController extends AbstractController
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
     #[Route('/change-request', name: 'app_change_request_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response

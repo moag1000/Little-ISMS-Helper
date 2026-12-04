@@ -179,7 +179,7 @@ final class SlaDeadlineMonitorSpawnerTest extends TestCase
     {
         $em = $this->createStub(EntityManagerInterface::class);
         $em->method('flush')->willThrowException(new \RuntimeException('deadlock'));
-        $logger = new class extends \Psr\Log\AbstractLogger {
+        $logger = new class () extends \Psr\Log\AbstractLogger {
             /** @var list<string> */
             public array $errors = [];
 
@@ -209,7 +209,7 @@ final class SlaDeadlineMonitorSpawnerTest extends TestCase
         $em->method('flush')->willThrowException(
             (new \ReflectionClass(\Doctrine\DBAL\Exception\UniqueConstraintViolationException::class))->newInstanceWithoutConstructor(),
         );
-        $logger = new class extends \Psr\Log\AbstractLogger {
+        $logger = new class () extends \Psr\Log\AbstractLogger {
             /** @var list<string> */
             public array $levels = [];
 

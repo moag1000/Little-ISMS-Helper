@@ -44,7 +44,8 @@ class IncidentRiskFeedbackService
         private readonly RiskRepository $riskRepository,
         private readonly WorkflowService $workflowService,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Process incident feedback to update related risks

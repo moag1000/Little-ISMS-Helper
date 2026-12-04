@@ -37,7 +37,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             'overview'         => ['audit', 'findingNumber', 'title', 'description'],
             'classification'   => ['type', 'severity', 'status', 'source', 'clauseReference'],
             'root_cause'       => ['evidence', 'relatedControls'],
-            'corrective_action'=> ['assignedTo', 'assignedPerson', 'assignedDeputyPersons', 'dueDate'],
+            'corrective_action' => ['assignedTo', 'assignedPerson', 'assignedDeputyPersons', 'dueDate'],
             // CAPA Hybrid JSON fields (ISO 27001 Cl. 10.2 b) + d)).
             // `nonconformityDetails` carries the structured CAPA sub-schema
             // (rootCauseAnalysisMethod + correctiveActions[] + verification*)
@@ -62,7 +62,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             $builder->add('audit', EntityType::class, [
                 'label' => 'audit_finding.field.audit',
                 'class' => InternalAudit::class,
-                'choice_label' => fn(InternalAudit $a): string => ($a->getAuditNumber() ?? '') . ' — ' . ($a->getTitle() ?? ''),
+                'choice_label' => fn (InternalAudit $a): string => ($a->getAuditNumber() ?? '') . ' — ' . ($a->getTitle() ?? ''),
                 'placeholder' => 'audit_finding.placeholder.audit',
                 'required' => false,
                 'help' => 'audit_finding.help.audit_locked',
@@ -73,7 +73,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             $builder->add('audit', EntityType::class, [
                 'label' => 'audit_finding.field.audit',
                 'class' => InternalAudit::class,
-                'choice_label' => fn(InternalAudit $a): string => ($a->getAuditNumber() ?? '') . ' — ' . ($a->getTitle() ?? ''),
+                'choice_label' => fn (InternalAudit $a): string => ($a->getAuditNumber() ?? '') . ' — ' . ($a->getTitle() ?? ''),
                 'placeholder' => 'audit_finding.placeholder.audit_none',
                 'required' => false,
                 'help' => 'audit_finding.help.audit',
@@ -174,7 +174,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             ->add('relatedControls', EntityType::class, [
                 'label' => 'audit_finding.field.related_controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $c): string => ($c->getControlId() ?? '') . ' — ' . ($c->getName() ?? ''),
+                'choice_label' => fn (Control $c): string => ($c->getControlId() ?? '') . ' — ' . ($c->getName() ?? ''),
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,
@@ -207,7 +207,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             ->add('reportedByPerson', EntityType::class, [
                 'label' => 'audit_finding.field.reported_by_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'audit_finding.placeholder.reported_by_person',
                 'required' => false,
                 'help' => 'audit_finding.help.reported_by_person',
@@ -215,7 +215,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             ->add('reportedByDeputyPersons', EntityType::class, [
                 'label' => 'audit_finding.field.reported_by_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -234,7 +234,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             ->add('linkedRequirements', EntityType::class, [
                 'label' => 'audit_finding.field.linked_requirements',
                 'class' => ComplianceRequirement::class,
-                'choice_label' => fn(ComplianceRequirement $r): string => ($r->getRequirementId() ?? '') . ' — ' . ($r->getTitle() ?? ''),
+                'choice_label' => fn (ComplianceRequirement $r): string => ($r->getRequirementId() ?? '') . ' — ' . ($r->getTitle() ?? ''),
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -274,7 +274,7 @@ final class AuditFindingType extends AbstractType implements SectionMapInterface
             ->add('ncVerifiedBy', OwnerUserType::class, [
                 'disabled' => true,
                 'label' => 'audit_finding.field.nc_verified_by',
-                'choice_label' => fn(User $u): string => $u->getEmail() ?? (string) $u->getId(),
+                'choice_label' => fn (User $u): string => $u->getEmail() ?? (string) $u->getId(),
                 'placeholder' => 'audit_finding.placeholder.nc_verified_by',
                 'required' => false,
                 'help' => 'audit_finding.step_evidence.nc_verified_by',

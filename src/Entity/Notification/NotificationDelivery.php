@@ -105,18 +105,45 @@ class NotificationDelivery
     #[ORM\Column(name: 'lock_version', type: Types::INTEGER, options: ['default' => 0])]
     private int $lockVersion = 0;
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getRule(): ?NotificationRule { return $this->rule; }
-    public function setRule(?NotificationRule $rule): static { $this->rule = $rule; return $this; }
+    public function getRule(): ?NotificationRule
+    {
+        return $this->rule;
+    }
+    public function setRule(?NotificationRule $rule): static
+    {
+        $this->rule = $rule;
+        return $this;
+    }
 
-    public function getChannel(): ?NotificationChannel { return $this->channel; }
-    public function setChannel(?NotificationChannel $channel): static { $this->channel = $channel; return $this; }
+    public function getChannel(): ?NotificationChannel
+    {
+        return $this->channel;
+    }
+    public function setChannel(?NotificationChannel $channel): static
+    {
+        $this->channel = $channel;
+        return $this;
+    }
 
-    public function getStatus(): string { return $this->status; }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
 
     /**
      * Marking-store mutator for the `notification_delivery_lifecycle`.
@@ -154,24 +181,63 @@ class NotificationDelivery
         return NotificationDeliveryStatus::tryFrom($this->status);
     }
 
-    public function getRetries(): int { return $this->retries; }
-    public function setRetries(int $retries): static { $this->retries = $retries; return $this; }
-    public function incrementRetries(): static { $this->retries++; return $this; }
+    public function getRetries(): int
+    {
+        return $this->retries;
+    }
+    public function setRetries(int $retries): static
+    {
+        $this->retries = $retries;
+        return $this;
+    }
+    public function incrementRetries(): static
+    {
+        $this->retries++;
+        return $this;
+    }
 
     /** @return array<string, mixed>|null */
-    public function getResponsePayload(): ?array { return $this->responsePayload; }
+    public function getResponsePayload(): ?array
+    {
+        return $this->responsePayload;
+    }
 
     /** @param array<string, mixed>|null $responsePayload */
-    public function setResponsePayload(?array $responsePayload): static { $this->responsePayload = $responsePayload; return $this; }
+    public function setResponsePayload(?array $responsePayload): static
+    {
+        $this->responsePayload = $responsePayload;
+        return $this;
+    }
 
-    public function getAttemptedAt(): ?DateTimeImmutable { return $this->attemptedAt; }
-    public function setAttemptedAt(?DateTimeImmutable $attemptedAt): static { $this->attemptedAt = $attemptedAt; return $this; }
+    public function getAttemptedAt(): ?DateTimeImmutable
+    {
+        return $this->attemptedAt;
+    }
+    public function setAttemptedAt(?DateTimeImmutable $attemptedAt): static
+    {
+        $this->attemptedAt = $attemptedAt;
+        return $this;
+    }
 
-    public function getDeliveredAt(): ?DateTimeImmutable { return $this->deliveredAt; }
-    public function setDeliveredAt(?DateTimeImmutable $deliveredAt): static { $this->deliveredAt = $deliveredAt; return $this; }
+    public function getDeliveredAt(): ?DateTimeImmutable
+    {
+        return $this->deliveredAt;
+    }
+    public function setDeliveredAt(?DateTimeImmutable $deliveredAt): static
+    {
+        $this->deliveredAt = $deliveredAt;
+        return $this;
+    }
 
-    public function getErrorMessage(): ?string { return $this->errorMessage; }
-    public function setErrorMessage(?string $errorMessage): static { $this->errorMessage = $errorMessage; return $this; }
+    public function getErrorMessage(): ?string
+    {
+        return $this->errorMessage;
+    }
+    public function setErrorMessage(?string $errorMessage): static
+    {
+        $this->errorMessage = $errorMessage;
+        return $this;
+    }
 
     public function markSent(array $responsePayload = []): static
     {
@@ -190,10 +256,17 @@ class NotificationDelivery
     }
 
     /** @return array<string, mixed>|null */
-    public function getPayload(): ?array { return $this->payload; }
+    public function getPayload(): ?array
+    {
+        return $this->payload;
+    }
 
     /** @param array<string, mixed>|null $payload */
-    public function setPayload(?array $payload): static { $this->payload = $payload; return $this; }
+    public function setPayload(?array $payload): static
+    {
+        $this->payload = $payload;
+        return $this;
+    }
 
     /**
      * Digest mode — mark this delivery as queued for batching.

@@ -22,7 +22,8 @@ final readonly class SectoralDpiaPreFiller
 {
     public function __construct(
         private DpiaTemplateCatalogue $catalogue,
-    ) {}
+    ) {
+    }
 
     /**
      * Applies the template identified by $key to $dpia.

@@ -113,7 +113,7 @@ final class CertificationBundleExporterKonzernTest extends TestCase
         $frameworkRepo = $this->createMock(ComplianceFrameworkRepository::class);
         $frameworkRepo->method('findActiveFrameworks')->willReturn([$framework]);
         $frameworkRepo->method('findOneBy')->willReturnCallback(
-            static fn(array $criteria): ?ComplianceFramework => ($criteria['code'] ?? null) === 'ISO27001' ? $framework : null,
+            static fn (array $criteria): ?ComplianceFramework => ($criteria['code'] ?? null) === 'ISO27001' ? $framework : null,
         );
 
         $reqRepo = $this->createMock(ComplianceRequirementRepository::class);
@@ -144,7 +144,7 @@ final class CertificationBundleExporterKonzernTest extends TestCase
 
         $pdfExporter = $this->createMock(PolicyPdfExporter::class);
         $pdfExporter->method('exportDocument')->willReturnCallback(
-            static fn(Document $doc): string => 'PDFFAKE:' . ($doc->getId() ?? 0),
+            static fn (Document $doc): string => 'PDFFAKE:' . ($doc->getId() ?? 0),
         );
 
         return new CertificationBundleExporter(

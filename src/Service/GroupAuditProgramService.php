@@ -101,7 +101,7 @@ final class GroupAuditProgramService
                     'derived_count' => count($derived),
                     'skipped_count' => count($skipped),
                     'derived_tenant_ids' => array_map(
-                        static fn(InternalAudit $a): ?int => $a->getTenant()?->getId(),
+                        static fn (InternalAudit $a): ?int => $a->getTenant()?->getId(),
                         $derived
                     ),
                 ],

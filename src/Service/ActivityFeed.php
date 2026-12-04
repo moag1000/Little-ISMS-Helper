@@ -165,9 +165,11 @@ final class ActivityFeed
                 'tone'      => $instance->getStatus() === WorkflowInstanceStatus::Rejected->value ? 'danger'
                     : ($instance->getStatus() === WorkflowInstanceStatus::Approved->value ? 'success' : 'warning'),
                 'icon'      => 'fa-icon--ui-circle',
-                'title'     => sprintf('Workflow %s — %s',
+                'title'     => sprintf(
+                    'Workflow %s — %s',
                     $instance->getWorkflow()?->getName() ?? '?',
-                    $instance->getStatus()),
+                    $instance->getStatus()
+                ),
                 'subtitle'  => $instance->getCurrentStep()?->getName() ?? '',
                 'link'      => $this->safeUrl('app_workflow_instance_show', ['id' => $instance->getId()]),
                 'timestamp' => $instance->getStartedAt(),

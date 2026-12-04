@@ -288,7 +288,7 @@ class CorporateStructureController extends AbstractController
         }
 
         $context = $this->withoutTenantFilter(
-            fn(): ?ISMSContext => $this->corporateStructureService->getEffectiveISMSContext($tenant),
+            fn (): ?ISMSContext => $this->corporateStructureService->getEffectiveISMSContext($tenant),
         );
 
         if (!$context instanceof ISMSContext) {
@@ -394,7 +394,7 @@ class CorporateStructureController extends AbstractController
         }
 
         $context = $this->withoutTenantFilter(
-            fn(): ?ISMSContext => $this->corporateStructureService->getEffectiveISMSContext($tenant),
+            fn (): ?ISMSContext => $this->corporateStructureService->getEffectiveISMSContext($tenant),
         );
 
         if (!$context instanceof ISMSContext) {
@@ -406,7 +406,7 @@ class CorporateStructureController extends AbstractController
         }
 
         $updatedCount = $this->withoutTenantFilter(
-            fn(): int => $this->corporateStructureService->propagateContextChanges($tenant, $context),
+            fn (): int => $this->corporateStructureService->propagateContextChanges($tenant, $context),
         );
 
         return $this->json([
@@ -432,11 +432,11 @@ class CorporateStructureController extends AbstractController
         }
 
         $rules = $this->withoutTenantFilter(
-            fn(): array => $this->corporateGovernanceRepository
+            fn (): array => $this->corporateGovernanceRepository
                 ->findBy(['tenant' => $tenant], ['scope' => 'ASC', 'scopeId' => 'ASC']), // @bounded-load: governance rules of one organisation, a handful
         );
 
-        $result = array_map(fn(CorporateGovernance $rule): array => [
+        $result = array_map(fn (CorporateGovernance $rule): array => [
             'id' => $rule->getId(),
             'scope' => $rule->getScope(),
             'scopeId' => $rule->getScopeId(),

@@ -61,8 +61,8 @@ final class FrameworkReferencesTransformer implements DataTransformerInterface
             }
 
             $cleaned = array_values(array_filter(
-                array_map(static fn(mixed $r): string => trim((string) $r), $refs),
-                static fn(string $r): bool => $r !== '',
+                array_map(static fn (mixed $r): string => trim((string) $r), $refs),
+                static fn (string $r): bool => $r !== '',
             ));
             $out[$slug] = implode(',', $cleaned);
         }
@@ -99,10 +99,10 @@ final class FrameworkReferencesTransformer implements DataTransformerInterface
                 continue;
             }
 
-            $raw = is_array($raw) ? implode(',', array_map(static fn(mixed $r): string => (string) $r, $raw)) : (string) $raw;
+            $raw = is_array($raw) ? implode(',', array_map(static fn (mixed $r): string => (string) $r, $raw)) : (string) $raw;
             $parts = array_values(array_filter(
                 array_map('trim', explode(',', $raw)),
-                static fn(string $r): bool => $r !== '',
+                static fn (string $r): bool => $r !== '',
             ));
             if ($parts === []) {
                 continue;

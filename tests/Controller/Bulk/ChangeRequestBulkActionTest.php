@@ -33,7 +33,9 @@ class ChangeRequestBulkActionTest extends WebTestCase
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $lock = static::getContainer()->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         $uid = uniqid('bulk_cr_', true);
         $this->tenant = (new Tenant())->setName('Tenant ' . $uid)->setCode('tc_' . substr($uid, -8));
@@ -52,13 +54,40 @@ class ChangeRequestBulkActionTest extends WebTestCase
     protected function tearDown(): void
     {
         foreach ([$this->cr, $this->otherCr] as $e) {
-            if ($e) { try { $x = $this->em->find(ChangeRequest::class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($e) {
+                try {
+                    $x = $this->em->find(ChangeRequest::class, $e->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        if ($this->userRole) { try { $x = $this->em->find(User::class, $this->userRole->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+        if ($this->userRole) {
+            try {
+                $x = $this->em->find(User::class, $this->userRole->getId());
+                if ($x) {
+                    $this->em->remove($x);
+                }
+            } catch (\Exception) {
+            }
+        }
         foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -73,8 +102,14 @@ class ChangeRequestBulkActionTest extends WebTestCase
     #[Test]
     public function exportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/change-request/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->cr->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/change-request/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->cr->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -82,8 +117,14 @@ class ChangeRequestBulkActionTest extends WebTestCase
     public function exportReturnsCsv(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/change-request/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->cr->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/change-request/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->cr->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -92,8 +133,14 @@ class ChangeRequestBulkActionTest extends WebTestCase
     public function exportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/change-request/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherCr->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/change-request/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherCr->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

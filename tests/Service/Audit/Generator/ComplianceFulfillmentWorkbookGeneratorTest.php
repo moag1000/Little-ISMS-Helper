@@ -63,7 +63,7 @@ final class ComplianceFulfillmentWorkbookGeneratorTest extends TestCase
         $generator = new ComplianceFulfillmentWorkbookGenerator($repo);
         $spreadsheet = $generator->generate($this->buildTenantStub());
 
-        $names = array_map(fn($s): string => $s->getTitle(), $spreadsheet->getAllSheets());
+        $names = array_map(fn ($s): string => $s->getTitle(), $spreadsheet->getAllSheets());
 
         self::assertContains('Cover', $names);
         self::assertContains('Fulfillments', $names);

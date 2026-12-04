@@ -64,7 +64,8 @@ final class BulkImportController extends AbstractController
         private readonly string $projectDir,
         private readonly ?\App\Service\Import\Schema\ImportSchemaRegistry $schemaRegistry = null,
         private readonly ?\App\Service\ModuleConfigurationService $moduleConfiguration = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Module-gate: when the entity's import schema declares a required module,

@@ -100,11 +100,11 @@ final class EnxScheduleExporterTest extends TestCase
 
         $result = $this->exporter->buildSpreadsheet($framework, $tenant);
 
-        $sheetTitles = array_map(fn(Worksheet $s) => $s->getTitle(), $result->getAllSheets());
+        $sheetTitles = array_map(fn (Worksheet $s) => $s->getTitle(), $result->getAllSheets());
 
-        self::assertContains('Information Security (IS)',   $sheetTitles);
+        self::assertContains('Information Security (IS)', $sheetTitles);
         self::assertContains('Prototype Protection (Proto)', $sheetTitles);
-        self::assertContains('Data Protection (DataPro)',   $sheetTitles);
+        self::assertContains('Data Protection (DataPro)', $sheetTitles);
     }
 
     #[Test]

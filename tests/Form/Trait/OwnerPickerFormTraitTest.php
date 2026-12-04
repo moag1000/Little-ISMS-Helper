@@ -372,7 +372,7 @@ class OwnerPickerTraitFixtureType_DefaultUser extends AbstractType
             return null;
         }
         $user = self::$injectedUser;
-        return new class($user) extends Security {
+        return new class ($user) extends Security {
             public function __construct(private readonly User $injectedUser)
             {
                 // Skip parent constructor — we override only getUser() so the

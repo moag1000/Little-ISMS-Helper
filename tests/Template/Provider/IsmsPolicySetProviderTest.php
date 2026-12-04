@@ -38,8 +38,11 @@ final class IsmsPolicySetProviderTest extends TestCase
             $this->assertArrayHasKey('policyBody', $template->prefill);
 
             // Policy body is non-trivial Markdown
-            $this->assertGreaterThan(500, strlen($template->prefill['policyBody']),
-                sprintf('%s policyBody too short to be a useful starter', $template->key));
+            $this->assertGreaterThan(
+                500,
+                strlen($template->prefill['policyBody']),
+                sprintf('%s policyBody too short to be a useful starter', $template->key)
+            );
             $this->assertStringContainsString('#', $template->prefill['policyBody']);
         }
     }

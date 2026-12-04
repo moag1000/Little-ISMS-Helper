@@ -169,7 +169,7 @@ class DataProtectionImpactAssessmentRepository extends ServiceEntityRepository
     {
         $all = $this->findByTenant($tenant);
 
-        return array_filter($all, fn(DataProtectionImpactAssessment $dataProtectionImpactAssessment): bool => !$dataProtectionImpactAssessment->isComplete());
+        return array_filter($all, fn (DataProtectionImpactAssessment $dataProtectionImpactAssessment): bool => !$dataProtectionImpactAssessment->isComplete());
     }
 
     /**
@@ -295,7 +295,7 @@ class DataProtectionImpactAssessmentRepository extends ServiceEntityRepository
 
         // Calculate completeness rate
         $allDPIAs = $this->findByTenant($tenant);
-        $completeDPIAs = array_filter($allDPIAs, fn($dpia) => $dpia->isComplete());
+        $completeDPIAs = array_filter($allDPIAs, fn ($dpia) => $dpia->isComplete());
         $completenessRate = $total > 0 ? (int) ((count($completeDPIAs) / $total) * 100) : 0;
 
         // Approval rate

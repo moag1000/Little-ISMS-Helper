@@ -25,7 +25,7 @@ class AdminHubCatalogTest extends TestCase
         $this->assertCount(8, $groups);
         $this->assertSame(
             ['organisation', 'identity', 'isms_data', 'audit_compliance', 'notifications', 'integrations', 'system', 'branding_ux'],
-            array_map(static fn(array $group): string => $group['key'], $groups),
+            array_map(static fn (array $group): string => $group['key'], $groups),
         );
     }
 

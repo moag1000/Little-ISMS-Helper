@@ -67,7 +67,8 @@ class ComplianceWizardControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->managerUser) {
@@ -76,7 +77,8 @@ class ComplianceWizardControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->adminUser) {
@@ -85,7 +87,8 @@ class ComplianceWizardControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -94,12 +97,14 @@ class ComplianceWizardControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }
@@ -264,8 +269,11 @@ class ComplianceWizardControllerTest extends WebTestCase
         // bcm module not active in this test env). Both are acceptable
         // smoke-test outcomes — what we want to rule out is a 500.
         $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302],
-            "Expected 200 or 302 from iso22301 start, got $status");
+        $this->assertContains(
+            $status,
+            [200, 302],
+            "Expected 200 or 302 from iso22301 start, got $status"
+        );
     }
 
     #[Test]
@@ -275,8 +283,11 @@ class ComplianceWizardControllerTest extends WebTestCase
         // 200 (rendered) or 302 (redirect to index because controls module
         // inactive in this test env) — both acceptable. Rule out 500.
         $status = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($status, [200, 302],
-            "Expected 200 or 302 from iso27701 start, got $status");
+        $this->assertContains(
+            $status,
+            [200, 302],
+            "Expected 200 or 302 from iso27701 start, got $status"
+        );
     }
 
     #[Test]

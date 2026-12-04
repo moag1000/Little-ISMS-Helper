@@ -134,7 +134,7 @@ final class IncidentType extends AbstractType implements SectionMapInterface
             ->add('severity', EnumType::class, [
                 'label' => 'incident.field.severity',
                 'class' => IncidentSeverity::class,
-                'choice_label' => fn(IncidentSeverity $s): string => 'incident.severity.' . $s->value,
+                'choice_label' => fn (IncidentSeverity $s): string => 'incident.severity.' . $s->value,
                 'required' => true,
                 'help' => 'incident.help.severity',
                 'choice_translation_domain' => 'incident',
@@ -190,7 +190,7 @@ final class IncidentType extends AbstractType implements SectionMapInterface
             ->add('responsiblePerson', EntityType::class, [
                 'label' => 'incident.field.responsible_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'incident.placeholder.responsible_person',
                 'help' => 'incident.help.responsible_person',
@@ -205,7 +205,7 @@ final class IncidentType extends AbstractType implements SectionMapInterface
                 'label' => 'incident.field.status',
                 'help' => 'incident.help.status_readonly',
                 'class' => IncidentStatus::class,
-                'choice_label' => fn(IncidentStatus $s): string => 'incident.status.' . $s->value,
+                'choice_label' => fn (IncidentStatus $s): string => 'incident.status.' . $s->value,
                 'required' => false,
                 'disabled' => true,
                 // mapped=false: entity status stays untouched regardless of POST value.

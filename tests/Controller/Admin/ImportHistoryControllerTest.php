@@ -157,8 +157,11 @@ final class ImportHistoryControllerTest extends WebTestCase
 
         $mappingId = 987654;
         $recorder->recordRow(
-            $session, 1, ImportRowEvent::DECISION_IMPORT,
-            'ComplianceMapping', $mappingId,
+            $session,
+            1,
+            ImportRowEvent::DECISION_IMPORT,
+            'ComplianceMapping',
+            $mappingId,
             null,
             ['mapping_percentage' => 80, 'confidence' => 'high'],
             ['source_framework' => 'ISO27001'],

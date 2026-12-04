@@ -42,7 +42,8 @@ final class IncidentAdapter implements SourceAdapter, ProbesExistence
     public function __construct(
         private readonly IncidentRepository $repository,
         private readonly ?IncidentSlaConfigResolver $slaResolver = null,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

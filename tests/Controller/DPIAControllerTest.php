@@ -44,7 +44,7 @@ class DPIAControllerTest extends WebTestCase
 
         $moduleService = $this->createMock(\App\Service\ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturnCallback(
-            fn(string $key) => in_array($key, [
+            fn (string $key) => in_array($key, [
                 'core', 'authentication', 'assets', 'risks', 'controls',
                 'incidents', 'audits', 'training', 'reviews', 'bcm',
                 'compliance', 'audit_logging', 'privacy', 'nis2_dora',
@@ -276,7 +276,9 @@ class DPIAControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/dpia/' . $this->testDPIA->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -293,7 +295,9 @@ class DPIAControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/dpia/' . $this->testDPIA->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -326,7 +330,9 @@ class DPIAControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/dpia/' . $this->testDPIA->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form')->first()->form();
         $values = $form->getPhpValues();

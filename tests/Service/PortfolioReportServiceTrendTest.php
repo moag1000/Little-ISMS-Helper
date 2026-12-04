@@ -152,7 +152,7 @@ class PortfolioReportServiceTrendTest extends TestCase
 
         $snapshotRepo = $this->createStub(PortfolioSnapshotRepository::class);
         $snapshotRepo->method('findClosestCellOnOrBefore')->willReturnCallback(
-            fn(Tenant $t, \DateTimeInterface $d, string $fw, string $cat): ?PortfolioSnapshot =>
+            fn (Tenant $t, \DateTimeInterface $d, string $fw, string $cat): ?PortfolioSnapshot =>
                 ($fw === 'ISO27001' && $cat === 'Protect') ? $previous : null
         );
 

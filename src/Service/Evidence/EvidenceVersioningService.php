@@ -45,7 +45,8 @@ final class EvidenceVersioningService
         private readonly ContentHashCalculator $contentHashCalculator,
         private readonly RequestStack $requestStack,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new DocumentVersion for the given document from an uploaded file.

@@ -24,7 +24,7 @@ class RiskMatrixServiceTest extends TestCase
         $translator = $this->createMock(TranslatorInterface::class);
         // Return the translation key so existing label assertions stay comparable.
         $translator->method('trans')->willReturnCallback(
-            static fn(string $id): string => $id
+            static fn (string $id): string => $id
         );
         $this->service = new RiskMatrixService($this->riskRepository, $translator);
     }
@@ -220,7 +220,7 @@ class RiskMatrixServiceTest extends TestCase
         $this->assertArrayHasKey('color', $firstCell);
 
         // Find the cell with our risk (4,5)
-        $cellWithRisk = array_filter($result, fn($cell) => $cell['x'] === 5 && $cell['y'] === 4);
+        $cellWithRisk = array_filter($result, fn ($cell) => $cell['x'] === 5 && $cell['y'] === 4);
         $this->assertNotEmpty($cellWithRisk);
 
         $cell = reset($cellWithRisk);

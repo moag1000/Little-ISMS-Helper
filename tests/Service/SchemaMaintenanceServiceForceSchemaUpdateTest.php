@@ -155,7 +155,7 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
         // We test this by creating a subclass that forces the SQL list to be
         // non-empty and makes updateSchema throw.
 
-        $failingService = new class(
+        $failingService = new class (
             $this->schemaHealthService,
             $this->dependencyFactory,
             $this->auditLogger,

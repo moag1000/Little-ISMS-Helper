@@ -41,7 +41,8 @@ class AuditWorkbookController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly EntityManagerInterface $em,
         private readonly ComplianceFrameworkRepository $frameworkRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Index page — lists all available audit-workbook export types.

@@ -138,9 +138,11 @@ final class ReferenceIntegrityChecker
                     'entity_type' => 'Risk',
                     'entity_id' => $risk->getId(),
                     'entity_name' => $risk->getTitle(),
-                    'issue' => sprintf('Risk tenant (%s) differs from asset tenant (%s)',
+                    'issue' => sprintf(
+                        'Risk tenant (%s) differs from asset tenant (%s)',
                         $risk->getTenant()->getName(),
-                        $asset->getTenant()->getName()),
+                        $asset->getTenant()->getName()
+                    ),
                 ];
             }
         }
@@ -168,9 +170,11 @@ final class ReferenceIntegrityChecker
                         'entity_type' => 'Incident',
                         'entity_id' => $incident->getId(),
                         'entity_name' => $incident->getTitle(),
-                        'issue' => sprintf('Incident tenant (%s) differs from asset tenant (%s)',
+                        'issue' => sprintf(
+                            'Incident tenant (%s) differs from asset tenant (%s)',
                             $incident->getTenant()->getName(),
-                            $asset->getTenant()->getName()),
+                            $asset->getTenant()->getName()
+                        ),
                     ];
                     break;
                 }
@@ -320,7 +324,7 @@ final class ReferenceIntegrityChecker
         }
 
         // Risk status validation — pass enum values (strings) to DQL, not enum cases.
-        $validRiskStatuses = array_map(static fn(\App\Enum\RiskStatus $s): string => $s->value, \App\Enum\RiskStatus::cases());
+        $validRiskStatuses = array_map(static fn (\App\Enum\RiskStatus $s): string => $s->value, \App\Enum\RiskStatus::cases());
         try {
             $invalidRiskStatuses = $this->riskRepository->createQueryBuilder('r')
                 ->where('r.status NOT IN (:valid)')->setParameter('valid', $validRiskStatuses)
@@ -333,7 +337,7 @@ final class ReferenceIntegrityChecker
         }
 
         // Risk: accept without formal acceptance
-        $unacceptedAccepts = array_filter($risks, fn($r) => $r->getTreatmentStrategy() === TreatmentStrategy::Accept && !$r->isFormallyAccepted());
+        $unacceptedAccepts = array_filter($risks, fn ($r) => $r->getTreatmentStrategy() === TreatmentStrategy::Accept && !$r->isFormallyAccepted());
         if (count($unacceptedAccepts) > 0) {
             $inconsistent['accept_without_formal'] = array_values($unacceptedAccepts);
         }
@@ -362,7 +366,9 @@ final class ReferenceIntegrityChecker
             }
 
             $allDsr = $this->entitiesCache['dsr'] ?? [];
-            $overdueOpen = array_filter($allDsr, fn($d) =>
+            $overdueOpen = array_filter(
+                $allDsr,
+                fn ($d) =>
                 $d->getEffectiveDeadline() !== null &&
                 $d->getEffectiveDeadline() < new \DateTimeImmutable() &&
                 !in_array($d->getStatus(), ['completed', 'rejected'])
@@ -371,7 +377,9 @@ final class ReferenceIntegrityChecker
                 $inconsistent['overdue_data_subject_requests'] = array_values($overdueOpen);
             }
 
-            $completedNoResponse = array_filter($allDsr, fn($d) =>
+            $completedNoResponse = array_filter(
+                $allDsr,
+                fn ($d) =>
                 $d->getStatus() === 'completed' && empty($d->getResponseDescription())
             );
             if (count($completedNoResponse) > 0) {
@@ -383,7 +391,7 @@ final class ReferenceIntegrityChecker
         if ($this->kpiSnapshotRepository !== null) {
             $emptySnapshots = array_filter(
                 $this->entitiesCache['kpi_snapshots'] ?? [],
-                fn($s) => empty($s->getKpiData())
+                fn ($s) => empty($s->getKpiData())
             );
             if (count($emptySnapshots) > 0) {
                 $inconsistent['empty_kpi_snapshots'] = array_values($emptySnapshots);

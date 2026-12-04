@@ -29,7 +29,8 @@ final class TisaxImportSupportService
         private readonly EntityManagerInterface $em,
         private readonly TisaxMaturityAssessmentService $maturityService,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * Serialise parsed control DTOs into a plain array for session storage.

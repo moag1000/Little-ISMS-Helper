@@ -59,7 +59,8 @@ class LifecycleController extends AbstractController
         private readonly LifecycleCountersign $countersign,
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     #[Route('/lifecycle/{entityType}/{id}/transition', name: 'app_lifecycle_transition', methods: ['POST'])]
     // fetch() callers (lifecycle_dropdown_controller.js) send the token as X-CSRF-Token header.

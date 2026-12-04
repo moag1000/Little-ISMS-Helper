@@ -25,7 +25,8 @@ final class DocumentReuseAnalyticsService
         private readonly EntityManagerInterface $entityManager,
         private readonly ControlRepository $controlRepository,
         private readonly ?FteRecorderService $fteRecorder = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Per-document reuse factor.

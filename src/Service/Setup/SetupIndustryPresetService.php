@@ -89,7 +89,7 @@ final class SetupIndustryPresetService
                 'modules_count' => count($config['modules'] ?? []),
                 'frameworks_count' => count(array_filter(
                     $config['frameworks'] ?? [],
-                    static fn(array $f) => (bool) ($f['activate'] ?? false),
+                    static fn (array $f) => (bool) ($f['activate'] ?? false),
                 )),
                 'controls_count' => count($config['initial_controls'] ?? []),
                 'documents_count' => count($config['initial_documents'] ?? []),
@@ -97,7 +97,7 @@ final class SetupIndustryPresetService
                 'primary_frameworks' => $primary,
             ];
         }
-        usort($out, static fn(array $a, array $b) => strcmp($a['name'], $b['name']));
+        usort($out, static fn (array $a, array $b) => strcmp($a['name'], $b['name']));
         return $out;
     }
 

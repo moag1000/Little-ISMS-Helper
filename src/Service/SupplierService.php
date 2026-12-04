@@ -20,7 +20,8 @@ final class SupplierService
         private readonly SupplierRepository $supplierRepository,
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?CorporateGovernanceRepository $corporateGovernanceRepository = null
-    ) {}
+    ) {
+    }
 
     /**
      * Get all suppliers visible to a tenant (own + inherited based on governance)

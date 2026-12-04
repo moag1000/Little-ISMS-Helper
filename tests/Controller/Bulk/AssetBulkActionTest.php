@@ -35,7 +35,9 @@ class AssetBulkActionTest extends WebTestCase
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $lock = static::getContainer()->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         $uid = uniqid('bulk_asset_', true);
 
@@ -57,15 +59,42 @@ class AssetBulkActionTest extends WebTestCase
     protected function tearDown(): void
     {
         foreach ([$this->asset, $this->otherAsset] as $e) {
-            if ($e) { try { $x = $this->em->find(Asset::class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($e) {
+                try {
+                    $x = $this->em->find(Asset::class, $e->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->userRole, $this->managerRole, $this->otherUser] as $u) {
-            if ($u) { try { $x = $this->em->find(User::class, $u->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($u) {
+                try {
+                    $x = $this->em->find(User::class, $u->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -80,8 +109,14 @@ class AssetBulkActionTest extends WebTestCase
     #[Test]
     public function exportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/asset/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -89,8 +124,14 @@ class AssetBulkActionTest extends WebTestCase
     public function exportReturnsCsvForOwnAsset(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/asset/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -99,8 +140,14 @@ class AssetBulkActionTest extends WebTestCase
     public function exportSkipsCrossTenantAsset(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/asset/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherAsset->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherAsset->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -110,8 +157,14 @@ class AssetBulkActionTest extends WebTestCase
     public function exportRejectsMissingCsrfToken(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/asset/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()]]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()]])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -119,8 +172,14 @@ class AssetBulkActionTest extends WebTestCase
     public function assignRejectsMissingCsrfToken(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/asset/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->managerRole->getId()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->managerRole->getId()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -136,8 +195,14 @@ class AssetBulkActionTest extends WebTestCase
     public function assignRequiresManagerRole(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/asset/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->userRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->userRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -145,8 +210,14 @@ class AssetBulkActionTest extends WebTestCase
     public function assignUpdatesOwnerUser(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/asset/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->asset->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertTrue($body['ok'] ?? false);
@@ -157,8 +228,14 @@ class AssetBulkActionTest extends WebTestCase
     public function assignSkipsCrossTenantAsset(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/asset/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherAsset->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/asset/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherAsset->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertSame(0, $body['changed'] ?? -1);

@@ -72,7 +72,7 @@ final class WebhookChannelTest extends TestCase
         $response->method('getStatusCode')->willReturn(302);
         $this->httpClient->expects($this->once())->method('request')
             ->with('POST', 'https://hooks.example.com/r', $this->callback(
-                static fn(array $options): bool => ($options['max_redirects'] ?? null) === 0,
+                static fn (array $options): bool => ($options['max_redirects'] ?? null) === 0,
             ))
             ->willReturn($response);
 

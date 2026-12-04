@@ -95,7 +95,7 @@ class ExportRoutesCommand
             ];
         }
 
-        usort($rows, static fn(array $a, array $b): int => strcmp($a['path'], $b['path']));
+        usort($rows, static fn (array $a, array $b): int => strcmp($a['path'], $b['path']));
 
         $outputPath = $this->projectDir . '/var/browser-coverage/routes.json';
         if (!is_dir(dirname($outputPath))) {

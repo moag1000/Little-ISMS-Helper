@@ -250,7 +250,7 @@ class MfaServiceTest extends TestCase
 
         $token->expects($this->once())
             ->method('setBackupCodes')
-            ->with($this->callback(fn($codes) => count($codes) === 1));
+            ->with($this->callback(fn ($codes) => count($codes) === 1));
 
         $token->expects($this->once())->method('recordUsage');
 
@@ -359,7 +359,7 @@ class MfaServiceTest extends TestCase
 
         $token->expects($this->once())
             ->method('setBackupCodes')
-            ->with($this->callback(fn($codes) => count($codes) === 10));
+            ->with($this->callback(fn ($codes) => count($codes) === 10));
 
         $this->entityManager->expects($this->once())->method('flush');
 

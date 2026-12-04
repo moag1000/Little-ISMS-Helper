@@ -72,7 +72,8 @@ final class LoadNistCsf2FullCatalogueCommand extends Command implements Framewor
         }
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach ($inventory as $reqId => $title) {
             // Function code is the prefix (GV, ID, PR, DE, RS, RC)
             $function = explode('.', (string) $reqId, 2)[0] ?? null;

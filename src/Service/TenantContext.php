@@ -243,7 +243,7 @@ class TenantContext implements ResetInterface
         }
 
         // Find root tenants (no parent)
-        $rootTenants = array_filter($activeTenants, fn(Tenant $tenant): bool => !$tenant->getParent() instanceof Tenant);
+        $rootTenants = array_filter($activeTenants, fn (Tenant $tenant): bool => !$tenant->getParent() instanceof Tenant);
 
         if (count($rootTenants) === 1) {
             return reset($rootTenants);
@@ -251,14 +251,18 @@ class TenantContext implements ResetInterface
 
         if (count($rootTenants) > 1) {
             // Sort by createdAt ascending (oldest first)
-            usort($rootTenants, fn(Tenant $a, Tenant $b): int =>
+            usort(
+                $rootTenants,
+                fn (Tenant $a, Tenant $b): int =>
                 $a->getCreatedAt() <=> $b->getCreatedAt()
             );
             return $rootTenants[0];
         }
 
         // No root tenants found, return oldest tenant
-        usort($activeTenants, fn(Tenant $a, Tenant $b): int =>
+        usort(
+            $activeTenants,
+            fn (Tenant $a, Tenant $b): int =>
             $a->getCreatedAt() <=> $b->getCreatedAt()
         );
         return $activeTenants[0];

@@ -267,7 +267,7 @@ class CrisisTeam
     #[ORM\JoinColumn(nullable: true)]
     private ?Tenant $tenant = null;
 
-public function __construct()
+    public function __construct()
     {
         $this->businessContinuityPlans = new ArrayCollection();
         $this->bcPlans = new ArrayCollection();

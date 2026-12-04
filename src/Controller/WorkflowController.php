@@ -45,7 +45,8 @@ class WorkflowController extends AbstractController
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?EmailNotificationService $emailNotificationService = null,
         private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+    ) {
+    }
 
     /**
      * Smart redirect logic: Return to referrer page (entity show page) if available,

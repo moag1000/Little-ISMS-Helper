@@ -78,11 +78,11 @@ final class KonzernTrendCalculatorTest extends TestCase
         // Two docs in 2026-Q1 (one published, one draft).
         $this->documentsByTenant[2] = [
             $this->makeDocument(101, $tochter, 'iso27001_a51', 'published', new DateTimeImmutable('2026-02-15')),
-            $this->makeDocument(102, $tochter, 'iso27001_a52', 'draft',     new DateTimeImmutable('2026-03-10')),
+            $this->makeDocument(102, $tochter, 'iso27001_a52', 'draft', new DateTimeImmutable('2026-03-10')),
             // Outside window — must NOT count.
             $this->makeDocument(103, $tochter, 'iso27001_a53', 'published', new DateTimeImmutable('2024-01-15')),
             // Archived — must NOT count.
-            $this->makeDocument(104, $tochter, 'iso27001_a54', 'archived',  new DateTimeImmutable('2026-02-01')),
+            $this->makeDocument(104, $tochter, 'iso27001_a54', 'archived', new DateTimeImmutable('2026-02-01')),
         ];
 
         $calculator = $this->makeCalculator();

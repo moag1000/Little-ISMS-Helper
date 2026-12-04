@@ -28,7 +28,7 @@ class LoadIso27001ClausesCommand
     }
 
     public function __invoke(#[Option(name: 'update', shortcut: 'u', description: 'Update existing requirements instead of skipping them')]
-    bool $update = false, ?SymfonyStyle $symfonyStyle = null): int
+        bool $update = false, ?SymfonyStyle $symfonyStyle = null): int
     {
         $symfonyStyle?->title('Loading ISO 27001:2022 Clauses 4-10');
         $symfonyStyle?->text(sprintf('Mode: %s', $update ? 'UPDATE existing' : 'CREATE new (skip existing)'));
@@ -78,7 +78,9 @@ class LoadIso27001ClausesCommand
         $this->entityManager->flush();
         $symfonyStyle?->success(sprintf(
             'ISO 27001 Clauses 4-10: %d created, %d updated, %d skipped',
-            $stats['created'], $stats['updated'], $stats['skipped']
+            $stats['created'],
+            $stats['updated'],
+            $stats['skipped']
         ));
         return Command::SUCCESS;
     }

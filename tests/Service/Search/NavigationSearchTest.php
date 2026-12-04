@@ -24,7 +24,7 @@ final class NavigationSearchTest extends TestCase
         $modules->method('isModuleActive')->willReturn($modulesActive);
         if ($urls === null) {
             $urls = $this->createStub(UrlGeneratorInterface::class);
-            $urls->method('generate')->willReturnCallback(static fn(string $route): string => '/' . $route);
+            $urls->method('generate')->willReturnCallback(static fn (string $route): string => '/' . $route);
         }
 
         return new NavigationSearch($urls, $auth, $modules, self::translator('de'));
@@ -75,7 +75,7 @@ final class NavigationSearchTest extends TestCase
         $modules = $this->createStub(ModuleConfigurationService::class);
         $modules->method('isModuleActive')->willReturn(true);
         $urls = $this->createStub(UrlGeneratorInterface::class);
-        $urls->method('generate')->willReturnCallback(static fn(string $route): string => '/' . $route);
+        $urls->method('generate')->willReturnCallback(static fn (string $route): string => '/' . $route);
         $search = new NavigationSearch($urls, $auth, $modules, self::translator('en'));
 
         $byTitle = array_column($search->search('Benutzerverwaltung'), null, 'title');

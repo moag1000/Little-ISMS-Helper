@@ -28,7 +28,7 @@ final class ISMSContextType extends AbstractType implements SectionMapInterface
             'scope_definition'       => ['ismsScope', 'scopeExclusions'],
             'internal_issues'        => ['internalIssues'],
             'external_issues'        => ['externalIssues'],
-            'interested_parties_link'=> ['interestedPartiesRequirements'],
+            'interested_parties_link' => ['interestedPartiesRequirements'],
             'details'                => ['legalRequirements', 'regulatoryRequirements', 'contractualObligations', 'ismsPolicyDocument', 'ismsPolicy', 'rolesAndResponsibilities'],
             'audit_metadata'         => ['lastReviewDate', 'nextReviewDate'],
         ];

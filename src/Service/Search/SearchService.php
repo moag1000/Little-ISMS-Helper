@@ -79,7 +79,8 @@ class SearchService
         private readonly NavigationSearch $navigationSearch,
         private readonly ModuleConfigurationService $moduleConfig,
         private readonly PersonalDataSearch $personalDataSearch,
-    ) {}
+    ) {
+    }
 
     /**
      * Run a global search across all entity categories and navigation targets.
@@ -191,7 +192,7 @@ class SearchService
             $qb->andWhere('a.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Asset $e): array => [
+        return array_map(fn (Asset $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -247,7 +248,7 @@ class SearchService
             $qb->andWhere('c.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Control $e): array => [
+        return array_map(fn (Control $e): array => [
             'id' => $e->getId(),
             'title' => $e->getControlId() . ' - ' . $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -273,7 +274,7 @@ class SearchService
             $qb->andWhere('i.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Incident $e): array => [
+        return array_map(fn (Incident $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -299,7 +300,7 @@ class SearchService
             $qb->andWhere('t.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Training $e): array => [
+        return array_map(fn (Training $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -325,7 +326,7 @@ class SearchService
             $qb->andWhere('d.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Document $e): array => [
+        return array_map(fn (Document $e): array => [
             'id' => $e->getId(),
             'title' => $e->getOriginalFilename() ?? $e->getFilename(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -351,7 +352,7 @@ class SearchService
             $qb->andWhere('s.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Supplier $e): array => [
+        return array_map(fn (Supplier $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -377,7 +378,7 @@ class SearchService
             $qb->andWhere('pa.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(ProcessingActivity $e): array => [
+        return array_map(fn (ProcessingActivity $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -403,7 +404,7 @@ class SearchService
             $qb->andWhere('dp.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(DataProtectionImpactAssessment $e): array => [
+        return array_map(fn (DataProtectionImpactAssessment $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getProcessingDescription(), 100),
@@ -434,7 +435,7 @@ class SearchService
             $qb->andWhere('af.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(AuditFinding $e): array => [
+        return array_map(fn (AuditFinding $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -460,7 +461,7 @@ class SearchService
             $qb->andWhere('ca.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(CorrectiveAction $e): array => [
+        return array_map(fn (CorrectiveAction $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -486,7 +487,7 @@ class SearchService
             $qb->andWhere('cr.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(ChangeRequest $e): array => [
+        return array_map(fn (ChangeRequest $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -512,7 +513,7 @@ class SearchService
             $qb->andWhere('ia.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(InternalAudit $e): array => [
+        return array_map(fn (InternalAudit $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getScope(), 100),
@@ -538,7 +539,7 @@ class SearchService
             $qb->andWhere('bp.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(BusinessProcess $e): array => [
+        return array_map(fn (BusinessProcess $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -564,7 +565,7 @@ class SearchService
             $qb->andWhere('bc.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(BusinessContinuityPlan $e): array => [
+        return array_map(fn (BusinessContinuityPlan $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -590,7 +591,7 @@ class SearchService
             $qb->andWhere('bce.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(BCExercise $e): array => [
+        return array_map(fn (BCExercise $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -616,7 +617,7 @@ class SearchService
             $qb->andWhere('ct.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(CrisisTeam $e): array => [
+        return array_map(fn (CrisisTeam $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTeamName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -642,7 +643,7 @@ class SearchService
             $qb->andWhere('mr.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(ManagementReview $e): array => [
+        return array_map(fn (ManagementReview $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDecisions(), 100),
@@ -664,7 +665,7 @@ class SearchService
             $qb->andWhere('o.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(ISMSObjective $e): array => [
+        return array_map(fn (ISMSObjective $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -690,7 +691,7 @@ class SearchService
             $qb->andWhere('v.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Vulnerability $e): array => [
+        return array_map(fn (Vulnerability $e): array => [
             'id' => $e->getId(),
             'title' => ($e->getCveId() ? $e->getCveId() . ' – ' : '') . $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -716,7 +717,7 @@ class SearchService
             $qb->andWhere('p.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Patch $e): array => [
+        return array_map(fn (Patch $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -742,7 +743,7 @@ class SearchService
             $qb->andWhere('ti.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(ThreatIntelligence $e): array => [
+        return array_map(fn (ThreatIntelligence $e): array => [
             'id' => $e->getId(),
             'title' => $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -768,7 +769,7 @@ class SearchService
             $qb->andWhere('pe.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Person $e): array => [
+        return array_map(fn (Person $e): array => [
             'id' => $e->getId(),
             'title' => $e->getFullName(),
             'description' => $this->truncate(($e->getJobTitle() ?? '') . ($this->personalDataSearch->readsContact() && $e->getEmail() ? ' · ' . $e->getEmail() : ''), 100),
@@ -794,7 +795,7 @@ class SearchService
             $qb->andWhere('ip.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(InterestedParty $e): array => [
+        return array_map(fn (InterestedParty $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName(),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -820,7 +821,7 @@ class SearchService
             $qb->andWhere('co.tenant = :tenant')->setParameter('tenant', $tenant);
         }
 
-        return array_map(fn(Consent $e): array => [
+        return array_map(fn (Consent $e): array => [
             'id' => $e->getId(),
             'title' => $e->getDataSubjectIdentifier(),
             'description' => $this->truncate($e->getConsentText(), 100),
@@ -850,7 +851,7 @@ class SearchService
             ->setParameter('query', LikePattern::contains($query))
             ->setMaxResults(self::MAX_RESULTS_PER_CATEGORY);
 
-        return array_map(fn(ComplianceFramework $e): array => [
+        return array_map(fn (ComplianceFramework $e): array => [
             'id' => $e->getId(),
             'title' => $e->getName() . ($e->getVersion() ? ' ' . $e->getVersion() : ''),
             'description' => $this->truncate($e->getDescription(), 100),
@@ -875,7 +876,7 @@ class SearchService
             ->setParameter('query', LikePattern::contains($query))
             ->setMaxResults(self::MAX_RESULTS_PER_CATEGORY);
 
-        return array_map(fn(ComplianceRequirement $e): array => [
+        return array_map(fn (ComplianceRequirement $e): array => [
             'id' => $e->getId(),
             'title' => ($e->getRequirementId() ? $e->getRequirementId() . ' – ' : '') . $e->getTitle(),
             'description' => $this->truncate($e->getDescription(), 100),

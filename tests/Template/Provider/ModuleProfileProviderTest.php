@@ -38,8 +38,11 @@ final class ModuleProfileProviderTest extends TestCase
         $this->assertContains('tisax', $modules, 'Automotive profile must activate TISAX');
         $this->assertContains('tisax_isa', $modules, 'Automotive profile must activate TISAX-ISA');
         $this->assertContains('suppliers', $modules);
-        $this->assertNotContains('marisk', $modules,
-            'Automotive supplier is not under MaRisk by default');
+        $this->assertNotContains(
+            'marisk',
+            $modules,
+            'Automotive supplier is not under MaRisk by default'
+        );
     }
 
     #[Test]
@@ -48,8 +51,10 @@ final class ModuleProfileProviderTest extends TestCase
         $provider = new ModuleProfileProvider();
         foreach ($provider->provide() as $template) {
             $this->assertSame(Tenant::class, $template->entityClass);
-            $this->assertNull($template->module,
-                'Module-Profile templates must not be module-gated (they enable modules)');
+            $this->assertNull(
+                $template->module,
+                'Module-Profile templates must not be module-gated (they enable modules)'
+            );
             $this->assertArrayHasKey('activeModules', $template->prefill);
             $this->assertArrayHasKey('profileKey', $template->prefill);
         }
@@ -70,8 +75,11 @@ final class ModuleProfileProviderTest extends TestCase
 
         $modules = $kmu->prefill['activeModules'];
         foreach (['core', 'assets', 'risks', 'controls', 'incidents', 'privacy'] as $expected) {
-            $this->assertContains($expected, $modules,
-                sprintf('KMU profile should activate %s', $expected));
+            $this->assertContains(
+                $expected,
+                $modules,
+                sprintf('KMU profile should activate %s', $expected)
+            );
         }
     }
 
@@ -97,8 +105,11 @@ final class ModuleProfileProviderTest extends TestCase
         foreach ($provider->provide() as $template) {
             if ($template->prefill['profileKey'] === 'verein' && $template->language === 'de') {
                 $modules = $template->prefill['activeModules'];
-                $this->assertLessThan(10, count($modules),
-                    'Verein profile should be minimal (< 10 modules)');
+                $this->assertLessThan(
+                    10,
+                    count($modules),
+                    'Verein profile should be minimal (< 10 modules)'
+                );
                 $this->assertContains('privacy', $modules);
                 return;
             }

@@ -173,7 +173,7 @@ class DataBreachRepository extends ServiceEntityRepository
     {
         $allBreaches = $this->findByTenant($tenant);
 
-        return array_filter($allBreaches, fn(DataBreach $dataBreach): bool => !$dataBreach->isComplete());
+        return array_filter($allBreaches, fn (DataBreach $dataBreach): bool => !$dataBreach->isComplete());
     }
 
     /**

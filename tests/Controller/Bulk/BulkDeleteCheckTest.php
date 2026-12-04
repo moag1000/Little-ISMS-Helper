@@ -62,7 +62,8 @@ class BulkDeleteCheckTest extends WebTestCase
                     if ($x) {
                         $this->em->remove($x);
                     }
-                } catch (\Exception) {}
+                } catch (\Exception) {
+                }
             }
         }
         if ($this->tenant) {
@@ -71,11 +72,13 @@ class BulkDeleteCheckTest extends WebTestCase
                 if ($x) {
                     $this->em->remove($x);
                 }
-            } catch (\Exception) {}
+            } catch (\Exception) {
+            }
         }
         try {
             $this->em->flush();
-        } catch (\Exception) {}
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 

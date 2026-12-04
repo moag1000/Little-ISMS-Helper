@@ -67,7 +67,7 @@ final class DataReuseHubService
 
         usort(
             $scored,
-            static fn(array $a, array $b): int => $b['requirement_count'] <=> $a['requirement_count']
+            static fn (array $a, array $b): int => $b['requirement_count'] <=> $a['requirement_count']
         );
 
         return array_slice($scored, 0, $limit);
@@ -107,7 +107,7 @@ final class DataReuseHubService
 
         usort(
             $scored,
-            static fn(array $a, array $b): int => $b['requirement_count'] <=> $a['requirement_count']
+            static fn (array $a, array $b): int => $b['requirement_count'] <=> $a['requirement_count']
         );
 
         return array_slice($scored, 0, $limit);

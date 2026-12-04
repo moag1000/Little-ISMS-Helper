@@ -38,7 +38,8 @@ final class WorkflowInstanceAdapter implements SourceAdapter, ProbesExistence
         private readonly ?UserRepository $userRepository = null,
         private readonly ?EntityManagerInterface $entityManager = null,
         private readonly ?WorkflowSubjectResolver $subjects = null,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

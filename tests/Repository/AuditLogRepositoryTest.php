@@ -65,8 +65,8 @@ class AuditLogRepositoryTest extends KernelTestCase
         self::assertCount(10, $page2);
 
         // No overlap between the two pages.
-        $ids1 = array_map(static fn(AuditLog $l): ?int => $l->getId(), $page1);
-        $ids2 = array_map(static fn(AuditLog $l): ?int => $l->getId(), $page2);
+        $ids1 = array_map(static fn (AuditLog $l): ?int => $l->getId(), $page1);
+        $ids2 = array_map(static fn (AuditLog $l): ?int => $l->getId(), $page2);
         self::assertSame([], array_intersect($ids1, $ids2));
     }
 }

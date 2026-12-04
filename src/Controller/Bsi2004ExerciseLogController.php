@@ -69,7 +69,7 @@ class Bsi2004ExerciseLogController extends AbstractController
             ->leftJoin('l.bcExercise', 'e')
             ->search($request, ['e.name', 'l.exerciseType', 'l.overallRating']);
         if ($request->query->get('focus') === 'improvement_overdue' && $tenant !== null) {
-            $list->in('l.id', array_map(static fn(Bsi2004ExerciseLog $l): ?int => $l->getId(), $overdueLogs));
+            $list->in('l.id', array_map(static fn (Bsi2004ExerciseLog $l): ?int => $l->getId(), $overdueLogs));
         }
 
         return $this->render('bcm/exercise_log/index.html.twig', [

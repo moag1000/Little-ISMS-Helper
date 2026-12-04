@@ -567,7 +567,7 @@ class Control
     #[Groups(['control:read'])]
     public function getHighRiskAssetCount(): int
     {
-        return $this->protectedAssets->filter(fn($asset): bool => $asset->isHighRisk())->count();
+        return $this->protectedAssets->filter(fn ($asset): bool => $asset->isHighRisk())->count();
     }
 
     /**

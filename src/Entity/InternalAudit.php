@@ -379,7 +379,7 @@ class InternalAudit
     #[ORM\JoinColumn(name: 'audit_program_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     private ?AuditProgram $auditProgram = null;
 
-public function __construct()
+    public function __construct()
     {
         $this->scopedAssets = new ArrayCollection();
         $this->auditedSubsidiaries = new ArrayCollection();

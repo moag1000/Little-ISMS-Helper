@@ -45,7 +45,8 @@ class WelcomeController extends AbstractController
         private readonly WorkflowInstanceRepository $workflowInstanceRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly WorkflowService $workflowService,
-    ) {}
+    ) {
+    }
 
     #[Route('/welcome', name: 'app_welcome', methods: ['GET'])]
     public function index(Request $request): Response
@@ -68,7 +69,7 @@ class WelcomeController extends AbstractController
 
         // Get compliance wizard status for incomplete wizards
         $complianceWizards = $this->complianceWizardService->getQuickStatus($tenant);
-        $incompleteWizards = array_filter($complianceWizards, fn($w) => $w['score'] < 100);
+        $incompleteWizards = array_filter($complianceWizards, fn ($w) => $w['score'] < 100);
 
         // Compute overall compliance score from all wizard scores
         $overallCompliance = 0;
@@ -250,7 +251,7 @@ class WelcomeController extends AbstractController
         $overdueReviews = $this->riskReviewService->getOverdueReviews($tenant);
         if (count($overdueReviews) > 0) {
             // Sort by review date ascending (most overdue first)
-            usort($overdueReviews, fn($a, $b) => ($a->getReviewDate() ?? new \DateTime('1970-01-01')) <=> ($b->getReviewDate() ?? new \DateTime('1970-01-01')));
+            usort($overdueReviews, fn ($a, $b) => ($a->getReviewDate() ?? new \DateTime('1970-01-01')) <=> ($b->getReviewDate() ?? new \DateTime('1970-01-01')));
             $topReview = $overdueReviews[0];
             $reviewDate = $topReview->getReviewDate();
             $daysOverdue = $this->signedDaysFromNow($reviewDate);
@@ -372,7 +373,7 @@ class WelcomeController extends AbstractController
         }
 
         // Sort by priority (lower = more urgent)
-        usort($tasks, fn($a, $b) => $a['priority'] <=> $b['priority']);
+        usort($tasks, fn ($a, $b) => $a['priority'] <=> $b['priority']);
 
         return $tasks;
     }

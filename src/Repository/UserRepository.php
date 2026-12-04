@@ -247,7 +247,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function findByIdsInTenant(array $ids, mixed $tenant): array
     {
         $tenantId = $tenant instanceof \App\Entity\Tenant ? $tenant->getId() : (is_int($tenant) ? $tenant : null);
-        $ids = array_values(array_filter(array_map('intval', $ids), static fn(int $id): bool => $id > 0));
+        $ids = array_values(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0));
         if ($tenantId === null || $ids === []) {
             return [];
         }
@@ -332,10 +332,10 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $queryBuilder = $this->createQueryBuilder('u');
 
         return $queryBuilder->andWhere($queryBuilder->expr()->orX(
-                $queryBuilder->expr()->like('u.firstName', ':query'),
-                $queryBuilder->expr()->like('u.lastName', ':query'),
-                $queryBuilder->expr()->like('u.email', ':query')
-            ))
+            $queryBuilder->expr()->like('u.firstName', ':query'),
+            $queryBuilder->expr()->like('u.lastName', ':query'),
+            $queryBuilder->expr()->like('u.email', ':query')
+        ))
             ->setParameter('query', LikePattern::contains($query))
             ->orderBy('u.lastName', \SortDirection::Ascending)
             ->addOrderBy('u.firstName', \SortDirection::Ascending)

@@ -80,7 +80,8 @@ class ProcessTimedWorkflowsCommand extends Command
     {
         $this
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would be processed without making changes')
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
 This command processes time-based workflow auto-progression AND SLA deadline monitoring.
 
 <info>Time-Based Auto-Progression:</info>
@@ -487,8 +488,7 @@ HELP
         WorkflowStep $step,
         User $user,
         string $comment,
-    ): void
-    {
+    ): void {
         $workflowInstance->addApprovalHistoryEntry([
             'step_id' => $step->getId(),
             'step_name' => $step->getName(),

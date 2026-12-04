@@ -189,7 +189,7 @@ final class ThreatIntelligenceType extends AbstractType implements SectionMapInt
             // Tri-State assignee fields
             ->add('assignedTo', OwnerUserType::class, [
                 'label' => 'field.assigned_to_user',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'required' => false,
                 'placeholder' => 'placeholder.assigned_to_user',
                 'help' => 'help.assigned_to_user',
@@ -197,7 +197,7 @@ final class ThreatIntelligenceType extends AbstractType implements SectionMapInt
             ->add('assignedPerson', EntityType::class, [
                 'label' => 'field.assigned_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'placeholder.assigned_person',
                 'help' => 'help.assigned_person',
@@ -205,7 +205,7 @@ final class ThreatIntelligenceType extends AbstractType implements SectionMapInt
             ->add('assignedDeputyPersons', EntityType::class, [
                 'label' => 'field.assigned_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

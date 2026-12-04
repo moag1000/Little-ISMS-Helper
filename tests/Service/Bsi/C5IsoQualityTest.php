@@ -146,7 +146,7 @@ final class C5IsoQualityTest extends TestCase
         $verdicts = $data['verdicts'] ?? [];
 
         $counts = array_count_values(array_column($verdicts, 'state'));
-        self::assertSame(4, $counts['reject'] ?? 0,       '4 reject verdicts expected');
+        self::assertSame(4, $counts['reject'] ?? 0, '4 reject verdicts expected');
         self::assertSame(4, $counts['needs_review'] ?? 0, '4 needs_review verdicts expected');
         self::assertSame(0, $counts['ki_validiert'] ?? 0, '0 ki_validiert verdicts (official table covers strong pairs)');
     }
@@ -179,8 +179,8 @@ final class C5IsoQualityTest extends TestCase
         $this->entityManager->expects(self::once())->method('flush');
         $result = $service->corroborate($c5, $iso, self::OFFICIAL_PROVENANCE, dryRun: false);
 
-        self::assertSame(1, $result['corroborated'],     'C5↔ISO: 1 heuristic corroborated by official table');
-        self::assertSame(0, $result['residual'],         'C5↔ISO: 0 residual');
+        self::assertSame(1, $result['corroborated'], 'C5↔ISO: 1 heuristic corroborated by official table');
+        self::assertSame(0, $result['residual'], 'C5↔ISO: 0 residual');
         self::assertSame(1, $result['already_official'], 'C5↔ISO: 1 official row unchanged');
         self::assertSame(
             IsoToBsiGapService::PROVENANCE_CRT_CORROBORATED,
@@ -277,8 +277,8 @@ final class C5IsoQualityTest extends TestCase
         $applier = new PanelVerdictApplier($mappingRepo, $this->entityManager, $this->tempDir);
         $counts  = $applier->apply($fixturePath, $c5, $iso, dryRun: false);
 
-        self::assertSame(1, $counts['rejected'],     'Reject verdict must deprecate the mapping');
-        self::assertSame(0, $counts['not_matched'],  'Mapping must be found by (c5, iso) index key');
+        self::assertSame(1, $counts['rejected'], 'Reject verdict must deprecate the mapping');
+        self::assertSame(0, $counts['not_matched'], 'Mapping must be found by (c5, iso) index key');
         self::assertSame('deprecated', $mapping->getLifecycleState());
     }
 
@@ -304,7 +304,7 @@ final class C5IsoQualityTest extends TestCase
         $counts  = $applier->apply($fixturePath, $c5, $iso, dryRun: false);
 
         self::assertSame(1, $counts['needs_review'], 'needs_review verdict must flag the mapping');
-        self::assertSame(0, $counts['not_matched'],  'Mapping must be found by (c5, iso) index key');
+        self::assertSame(0, $counts['not_matched'], 'Mapping must be found by (c5, iso) index key');
         self::assertSame('needs_review', $mapping->getReviewStatus());
         self::assertTrue($mapping->isRequiresReview());
     }
@@ -382,7 +382,7 @@ final class C5IsoQualityTest extends TestCase
         $corroborationResult = $corroborationService->corroborate($c5, $iso, self::OFFICIAL_PROVENANCE, dryRun: false);
 
         self::assertSame(2, $corroborationResult['corroborated'], '2 heuristic pairs match the official table');
-        self::assertSame(1, $corroborationResult['residual'],     '1 heuristic pair is residual (panel candidate)');
+        self::assertSame(1, $corroborationResult['residual'], '1 heuristic pair is residual (panel candidate)');
 
         // After corroboration, elevated pairs are amtlich_gestuetzt
         self::assertSame(
@@ -408,7 +408,7 @@ final class C5IsoQualityTest extends TestCase
         $applier = new PanelVerdictApplier($mappingRepo, $this->entityManager, $this->tempDir);
         $panelResult = $applier->apply($fixturePath, $c5, $iso, dryRun: false);
 
-        self::assertSame(1, $panelResult['rejected'],    'Panel reject → deprecated');
+        self::assertSame(1, $panelResult['rejected'], 'Panel reject → deprecated');
         self::assertSame(0, $panelResult['not_matched'], 'Residual mapping found by index');
 
         // STEP 3: Verify tier distribution
@@ -428,8 +428,8 @@ final class C5IsoQualityTest extends TestCase
         }
 
         self::assertSame(2, $tiers['amtlich_gestuetzt'], '2 corroborated (amtlich_gestuetzt)');
-        self::assertSame(1, $tiers['deprecated'],        '1 deprecated by panel reject');
-        self::assertSame(0, $tiers['heuristisch'],       'No unreviewed heuristic mappings remain');
+        self::assertSame(1, $tiers['deprecated'], '1 deprecated by panel reject');
+        self::assertSame(0, $tiers['heuristisch'], 'No unreviewed heuristic mappings remain');
 
         // Completeness: in production, 205 amtlich + corroborated + panel dominate
         // (rejects are deprecated, not deleted — audit trail preserved)

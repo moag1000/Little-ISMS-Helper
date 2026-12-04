@@ -13,7 +13,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Delete;
-
 use App\Enum\BCExerciseStatus;
 use App\Attribute\RequiresModule;
 use App\Repository\BCExerciseRepository;
@@ -928,7 +927,7 @@ class BCExercise
         }
 
         $total = count($this->successCriteria);
-        $met = count(array_filter($this->successCriteria, fn($value): bool => $value === true));
+        $met = count(array_filter($this->successCriteria, fn ($value): bool => $value === true));
 
         return (int)(($met / $total) * 100);
     }

@@ -50,7 +50,7 @@ final class WriteActionRoleGateTest extends TestCase
     public function actionNeedsRole(string $class, string $method, string $role): void
     {
         $roles = array_map(
-            static fn(\ReflectionAttribute $a): string => (string) $a->newInstance()->attribute,
+            static fn (\ReflectionAttribute $a): string => (string) $a->newInstance()->attribute,
             (new ReflectionMethod($class, $method))->getAttributes(IsGranted::class),
         );
 

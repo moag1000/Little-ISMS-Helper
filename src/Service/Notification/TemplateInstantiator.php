@@ -23,7 +23,8 @@ final class TemplateInstantiator
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly NotificationChannelRepository $channelRepo,
-    ) {}
+    ) {
+    }
 
     /**
      * Clone the template's defaults into a new NotificationRule for the tenant.

@@ -45,7 +45,7 @@ final class AuditProgramTemplateProviderTest extends TestCase
     public function shipsThreeDistinctProgramKeys(): void
     {
         $provider = new AuditProgramTemplateProvider();
-        $keys = array_map(static fn(SystemTemplate $t): string => $t->key, iterator_to_array($provider->provide()));
+        $keys = array_map(static fn (SystemTemplate $t): string => $t->key, iterator_to_array($provider->provide()));
 
         $expectedKeys = [
             'audit.program.iso27001_standard_audit.de',

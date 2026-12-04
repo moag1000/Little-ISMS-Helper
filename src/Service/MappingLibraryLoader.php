@@ -84,7 +84,7 @@ final class MappingLibraryLoader
             ];
         }
 
-        usort($matches, static fn(array $a, array $b): int => strcmp($a['path'], $b['path']));
+        usort($matches, static fn (array $a, array $b): int => strcmp($a['path'], $b['path']));
 
         return $matches;
     }

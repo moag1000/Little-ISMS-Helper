@@ -41,7 +41,9 @@ class SoaSnapshotControllerTest extends WebTestCase
                 }
             }
             foreach ([$this->userBasic, $this->auditor] as $u) {
-                if ($u === null) { continue; }
+                if ($u === null) {
+                    continue;
+                }
                 $managed = $this->entityManager->find(User::class, $u->getId());
                 if ($managed) {
                     $this->entityManager->remove($managed);

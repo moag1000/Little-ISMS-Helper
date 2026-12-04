@@ -79,7 +79,7 @@ class SessionController extends AbstractController
 
         // Filter activities from last 7 days
         $sevenDaysAgo = new DateTime('-7 days');
-        $recentActivities = array_filter($userActivities, fn(AuditLog $log): bool => $log->getCreatedAt() >= $sevenDaysAgo);
+        $recentActivities = array_filter($userActivities, fn (AuditLog $log): bool => $log->getCreatedAt() >= $sevenDaysAgo);
 
         // Group by date for timeline
         $activityTimeline = [];
@@ -92,10 +92,10 @@ class SessionController extends AbstractController
         }
 
         // Get unique IP addresses
-        $ipAddresses = array_unique(array_map(fn(AuditLog $log): ?string => $log->getIpAddress(), $recentActivities));
+        $ipAddresses = array_unique(array_map(fn (AuditLog $log): ?string => $log->getIpAddress(), $recentActivities));
 
         // Get unique user agents
-        $userAgents = array_unique(array_filter(array_map(fn(AuditLog $log): ?string => $log->getUserAgent(), $recentActivities)));
+        $userAgents = array_unique(array_filter(array_map(fn (AuditLog $log): ?string => $log->getUserAgent(), $recentActivities)));
 
         return $this->render('session/show.html.twig', [
             'user_name' => $userName,

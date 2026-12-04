@@ -31,7 +31,8 @@ class PublicPostureController extends AbstractController
     public function __construct(
         private readonly TenantRepository $tenantRepository,
         private readonly PostureSnapshotService $postureSnapshotService,
-    ) {}
+    ) {
+    }
 
     #[Route('/trust/{token}', name: 'app_public_posture', methods: ['GET'])]
     public function show(string $token): Response

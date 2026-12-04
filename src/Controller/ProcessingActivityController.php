@@ -62,7 +62,8 @@ class ProcessingActivityController extends AbstractController
         private readonly ?LifecycleService $lifecycleService = null,
         private readonly ?Security $security = null,
         private readonly ?TransferImpactAssessmentRepository $tiaRepository = null,
-    ) {}
+    ) {
+    }
 
     /** List all processing activities (VVT index) */
     #[Route('/processing-activity', name: 'app_processing_activity_index', methods: ['GET'])]
@@ -84,11 +85,11 @@ class ProcessingActivityController extends AbstractController
             'page' => ListPage::fromRequest(
                 $processingActivities,
                 $request,
-                static fn(ProcessingActivity $pa): array => [$pa->getName(), $pa->getLegalBasis(), ...$pa->getPurposes()],
+                static fn (ProcessingActivity $pa): array => [$pa->getName(), $pa->getLegalBasis(), ...$pa->getPurposes()],
             ),
-            'special_count' => count(array_filter($processingActivities, static fn(ProcessingActivity $pa): bool => $pa->getProcessesSpecialCategories())),
-            'dpia_count' => count(array_filter($processingActivities, static fn(ProcessingActivity $pa): bool => $pa->requiresDPIA() && !$pa->getDpiaCompleted())),
-            'third_country_count' => count(array_filter($processingActivities, static fn(ProcessingActivity $pa): bool => $pa->getHasThirdCountryTransfer())),
+            'special_count' => count(array_filter($processingActivities, static fn (ProcessingActivity $pa): bool => $pa->getProcessesSpecialCategories())),
+            'dpia_count' => count(array_filter($processingActivities, static fn (ProcessingActivity $pa): bool => $pa->requiresDPIA() && !$pa->getDpiaCompleted())),
+            'third_country_count' => count(array_filter($processingActivities, static fn (ProcessingActivity $pa): bool => $pa->getHasThirdCountryTransfer())),
             'current_filter' => $filter,
         ]);
     }
@@ -511,7 +512,7 @@ class ProcessingActivityController extends AbstractController
                 return $this->redirectToRoute('app_processing_activity_avv_picker', ['id' => $processingActivity->getId()]);
             }
 
-            $supplierIds = array_map('intval', array_filter((array) $request->request->all('supplier_ids'), static fn($id): bool => is_string($id) && ctype_digit($id)));
+            $supplierIds = array_map('intval', array_filter((array) $request->request->all('supplier_ids'), static fn ($id): bool => is_string($id) && ctype_digit($id)));
             $this->avvPickerPreFiller?->assign($processingActivity, array_values($supplierIds), $tenant);
 
             $this->addFlash('success', $this->translator->trans('processing_activity.avv_required.flash_saved', [], 'alva'));

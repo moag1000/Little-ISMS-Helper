@@ -27,8 +27,8 @@ trait TenantOriginStatsTrait
         $subsidiariesCount = 0;
 
         // Get ancestors and subsidiaries for comparison
-        $ancestorIds = array_map(static fn(Tenant $t) => $t->getId(), $currentTenant->getAllAncestors());
-        $subsidiaryIds = array_map(static fn(Tenant $t) => $t->getId(), $currentTenant->getAllSubsidiaries());
+        $ancestorIds = array_map(static fn (Tenant $t) => $t->getId(), $currentTenant->getAllAncestors());
+        $subsidiaryIds = array_map(static fn (Tenant $t) => $t->getId(), $currentTenant->getAllSubsidiaries());
         $currentTenantId = $currentTenant->getId();
 
         foreach ($items as $item) {

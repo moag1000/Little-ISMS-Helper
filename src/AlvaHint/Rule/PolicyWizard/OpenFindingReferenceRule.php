@@ -30,7 +30,7 @@ use DateTimeImmutable;
  * targeted re-run pre-seeded with the finding reference, so the
  * user can ack-and-act in one click.
  *
- * Spec anchor: `07-phase4-sprint-reconciliation.md` 
+ * Spec anchor: `07-phase4-sprint-reconciliation.md`
  * (Alva-Hints catalogue, finding-reference item).
  */
 final class OpenFindingReferenceRule extends AbstractAlvaHintRule

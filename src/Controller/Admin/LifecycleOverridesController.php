@@ -50,7 +50,8 @@ final class LifecycleOverridesController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly TranslatorInterface $translator,
         private readonly RoleHierarchyInterface $roleHierarchy,
-    ) {}
+    ) {
+    }
 
     #[Route('', name: 'admin_lifecycle_overrides_index', methods: ['GET'])]
     public function index(Request $request): Response

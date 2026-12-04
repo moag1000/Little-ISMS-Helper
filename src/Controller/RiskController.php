@@ -81,7 +81,8 @@ class RiskController extends AbstractController
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?UserRepository $userRepository = null,
         private readonly ?RiskCloner $riskCloner = null,
-    ) {}
+    ) {
+    }
 
     /**
      * @return Risk[] the caller's organisation's risks; every risk only for a SUPER_ADMIN without one
@@ -492,7 +493,7 @@ class RiskController extends AbstractController
         $risksByLevel = $this->riskMatrixService->getRisksByLevel();
 
         // Serialize risks for JavaScript consumption
-        $serializedRisks = array_map(fn(Risk $risk): array => [
+        $serializedRisks = array_map(fn (Risk $risk): array => [
             'id' => $risk->getId(),
             'title' => $risk->getTitle(),
             'probability' => $risk->getProbability() ?? 1,
@@ -938,7 +939,9 @@ class RiskController extends AbstractController
 
         $result = $this->applyBulkAssign(
             $risks,
-            static function (Risk $r, User $u): void { $r->setRiskOwner($u); },
+            static function (Risk $r, User $u): void {
+                $r->setRiskOwner($u);
+            },
             $assignee,
             'Risk',
             $this->auditLogger,

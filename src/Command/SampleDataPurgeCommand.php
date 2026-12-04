@@ -63,9 +63,12 @@ final class SampleDataPurgeCommand
             $io->error('No tenant found.');
             return Command::FAILURE;
         }
-        $io->writeln(sprintf('<info>Tenant: %s (id=%d)%s</info>',
-            $tenant->getName() ?? '?', $tenant->getId(),
-            $dryRun ? ' — DRY-RUN' : ''));
+        $io->writeln(sprintf(
+            '<info>Tenant: %s (id=%d)%s</info>',
+            $tenant->getName() ?? '?',
+            $tenant->getId(),
+            $dryRun ? ' — DRY-RUN' : ''
+        ));
 
         $repo = $this->entityManager->getRepository(SampleDataImport::class);
         $tracks = $repo->findBy(['tenant' => $tenant]);
@@ -107,8 +110,12 @@ final class SampleDataPurgeCommand
             $result = $this->importer->removeSampleData((string) $key, $tenant);
             $totalRemoved += $result['removed'] ?? 0;
             $errors = $result['errors'] ?? [];
-            $io->writeln(sprintf('  sample[%s]: removed=%d errors=%d',
-                $key, $result['removed'] ?? 0, count($errors)));
+            $io->writeln(sprintf(
+                '  sample[%s]: removed=%d errors=%d',
+                $key,
+                $result['removed'] ?? 0,
+                count($errors)
+            ));
             foreach ($errors as $err) {
                 $io->writeln('    <error>' . $err . '</error>');
                 $allErrors[] = $err;

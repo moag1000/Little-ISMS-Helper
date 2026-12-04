@@ -31,7 +31,8 @@ final class NotificationRuleType extends AbstractType implements SectionMapInter
 
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfiguration,
-    ) {}
+    ) {
+    }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

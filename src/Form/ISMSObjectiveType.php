@@ -27,6 +27,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final class ISMSObjectiveType extends AbstractType implements SectionMapInterface
 {
+    use OwnerPickerFormTrait;
+    use ModuleAwareFormTrait;
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly ?Security $security = null,
@@ -38,17 +40,14 @@ final class ISMSObjectiveType extends AbstractType implements SectionMapInterfac
         return $this->security;
     }
 
-    use OwnerPickerFormTrait;
-    use ModuleAwareFormTrait;
-
     public static function getSectionMap(): array
     {
         return [
             'overview'      => ['title', 'description', 'category'],
             'target_metric' => ['measurableIndicators', 'kpiKey', 'kpiLocation', 'targetValue', 'currentValue', 'unit'],
             'monitoring'    => ['measurementPerson', 'responsibleForMeasurement', 'measurementFrequency', 'measurementMethod'],
-            'responsibility'=> ['responsiblePersonUser', 'responsiblePersonRef', 'responsibleDeputyPersons', 'targetDate'],
-            'audit_metadata'=> ['status', 'progressNotes'],
+            'responsibility' => ['responsiblePersonUser', 'responsiblePersonRef', 'responsibleDeputyPersons', 'targetDate'],
+            'audit_metadata' => ['status', 'progressNotes'],
         ];
     }
 

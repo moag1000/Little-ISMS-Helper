@@ -284,7 +284,7 @@ class ComplianceMappingServiceTest extends TestCase
         ]);
         $requirement->method('getMappedControls')->willReturn(new ArrayCollection([$control]));
 
-        $this->assetRepo->method('count')->willReturnCallback(fn($c) => empty($c) ? 50 : 10);
+        $this->assetRepo->method('count')->willReturnCallback(fn ($c) => empty($c) ? 50 : 10);
         $this->businessProcessRepo->method('count')->willReturn(3);
         $this->businessProcessRepo->method('findCriticalProcesses')->willReturn([]);
         $this->incidentRepo->method('count')->willReturn(5);
@@ -317,7 +317,7 @@ class ComplianceMappingServiceTest extends TestCase
         $requirement->method('getMappedControls')->willReturn(new ArrayCollection([$control]));
 
         // Make assets contribute (100), but BCM not contribute (0)
-        $this->assetRepo->method('count')->willReturnCallback(fn($c) => empty($c) ? 50 : 10);
+        $this->assetRepo->method('count')->willReturnCallback(fn ($c) => empty($c) ? 50 : 10);
         $this->businessProcessRepo->method('count')->willReturn(0); // No BCM data
         $this->businessProcessRepo->method('findCriticalProcesses')->willReturn([]);
 
@@ -341,7 +341,7 @@ class ComplianceMappingServiceTest extends TestCase
         $requirement->method('getMappedControls')->willReturn(new ArrayCollection());
 
         // Only assets contribute
-        $this->assetRepo->method('count')->willReturnCallback(fn($c) => empty($c) ? 50 : 10);
+        $this->assetRepo->method('count')->willReturnCallback(fn ($c) => empty($c) ? 50 : 10);
         $this->businessProcessRepo->method('count')->willReturn(0);
         $this->businessProcessRepo->method('findCriticalProcesses')->willReturn([]);
         $this->incidentRepo->method('count')->willReturn(0);
@@ -389,7 +389,7 @@ class ComplianceMappingServiceTest extends TestCase
         ]);
         $requirement->method('getMappedControls')->willReturn(new ArrayCollection([$control]));
 
-        $this->assetRepo->method('count')->willReturnCallback(fn($c) => empty($c) ? 50 : 10);
+        $this->assetRepo->method('count')->willReturnCallback(fn ($c) => empty($c) ? 50 : 10);
         $this->businessProcessRepo->method('count')->willReturn(5);
         $this->businessProcessRepo->method('findCriticalProcesses')->willReturn([]);
         $this->incidentRepo->method('count')->willReturn(3);

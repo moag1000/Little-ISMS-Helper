@@ -55,7 +55,8 @@ final class DoraRegisterOfInformationExporter
 
     public function __construct(
         private readonly SupplierRepository $supplierRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Build the ITS-conformant CSV body for a tenant's suppliers.
@@ -157,10 +158,10 @@ final class DoraRegisterOfInformationExporter
     {
         $normalized = array_values(array_filter(
             array_map(
-                static fn(mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+                static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
                 $values,
             ),
-            static fn(string $v): bool => $v !== '',
+            static fn (string $v): bool => $v !== '',
         ));
         return implode('|', $normalized);
     }

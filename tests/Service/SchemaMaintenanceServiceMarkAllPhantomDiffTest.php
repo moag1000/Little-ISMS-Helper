@@ -124,9 +124,13 @@ class SchemaMaintenanceServiceMarkAllPhantomDiffTest extends TestCase
      */
     private function makePlanList(string $version): MigrationPlanList
     {
-        $migrationStub = new class($this->connection, $this->createMock(\Psr\Log\LoggerInterface::class)) extends AbstractMigration {
-            public function up(\Doctrine\DBAL\Schema\Schema $schema): void {}
-            public function down(\Doctrine\DBAL\Schema\Schema $schema): void {}
+        $migrationStub = new class ($this->connection, $this->createMock(\Psr\Log\LoggerInterface::class)) extends AbstractMigration {
+            public function up(\Doctrine\DBAL\Schema\Schema $schema): void
+            {
+            }
+            public function down(\Doctrine\DBAL\Schema\Schema $schema): void
+            {
+            }
         };
 
         $plan = new MigrationPlan(new Version($version), $migrationStub, Direction::UP);
@@ -166,9 +170,13 @@ class SchemaMaintenanceServiceMarkAllPhantomDiffTest extends TestCase
     {
         $items = [];
         foreach ($versions as $v) {
-            $migStub = new class($this->connection, $this->createMock(\Psr\Log\LoggerInterface::class)) extends AbstractMigration {
-                public function up(\Doctrine\DBAL\Schema\Schema $schema): void {}
-                public function down(\Doctrine\DBAL\Schema\Schema $schema): void {}
+            $migStub = new class ($this->connection, $this->createMock(\Psr\Log\LoggerInterface::class)) extends AbstractMigration {
+                public function up(\Doctrine\DBAL\Schema\Schema $schema): void
+                {
+                }
+                public function down(\Doctrine\DBAL\Schema\Schema $schema): void
+                {
+                }
             };
             $items[] = new AvailableMigration(new Version($v), $migStub);
         }

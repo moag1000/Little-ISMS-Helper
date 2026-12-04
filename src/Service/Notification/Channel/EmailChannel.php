@@ -33,7 +33,8 @@ class EmailChannel
         private readonly MailerInterface $mailer,
         private readonly RecipientFilter $recipientFilter,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $entityState

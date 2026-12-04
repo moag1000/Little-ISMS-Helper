@@ -68,7 +68,7 @@ final class AssetSubTypeController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $subTypes,
                 $request,
-                static fn(AssetSubType $st): array => [$st->getName(), $st->getDescription(), $st->getTopType()],
+                static fn (AssetSubType $st): array => [$st->getName(), $st->getDescription(), $st->getTopType()],
             ),
             'counts_by_top_type' => $counts,
             'top_types' => AssetSubType::TOP_TYPES,

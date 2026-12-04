@@ -199,8 +199,11 @@ final class FormLayoutMacroTest extends KernelTestCase
 
         $output = $this->renderMacro($config);
 
-        self::assertStringContainsString('name="done_field"', $output,
-            'A done section\'s body must be in the DOM — collapse is visual-only via CSS');
+        self::assertStringContainsString(
+            'name="done_field"',
+            $output,
+            'A done section\'s body must be in the DOM — collapse is visual-only via CSS'
+        );
     }
 
     /**

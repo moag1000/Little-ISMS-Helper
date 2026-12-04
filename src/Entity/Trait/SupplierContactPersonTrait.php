@@ -23,7 +23,7 @@ trait SupplierContactPersonTrait
 {
     /**
      * Pattern A dual-state: preferred structured contact (system user).
-     * 
+     *
      */
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(name: 'contact_person_user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]

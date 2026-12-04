@@ -36,7 +36,8 @@ final class InternalAuditAdapter implements SourceAdapter, PreloadsPeople, Probe
     private const array COMPLETED = [InternalAuditStatus::Closed->value, InternalAuditStatus::Cancelled->value];
     public function __construct(
         private readonly InternalAuditRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

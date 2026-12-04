@@ -53,10 +53,18 @@ final class TisaxDeriveCrosswalkCommand extends Command
     #[\Override]
     protected function configure(): void
     {
-        $this->addOption('write-confirmed', null, InputOption::VALUE_NONE,
-            'Write the unique high-confidence (derived) targets to a local var/ file.');
-        $this->addOption('persist', null, InputOption::VALUE_NONE,
-            'Persist the derived targets to the per-tenant DB crosswalk (survives re-runs; needs --tenant).');
+        $this->addOption(
+            'write-confirmed',
+            null,
+            InputOption::VALUE_NONE,
+            'Write the unique high-confidence (derived) targets to a local var/ file.'
+        );
+        $this->addOption(
+            'persist',
+            null,
+            InputOption::VALUE_NONE,
+            'Persist the derived targets to the per-tenant DB crosswalk (survives re-runs; needs --tenant).'
+        );
         $this->addOption('tenant', null, InputOption::VALUE_REQUIRED, 'Tenant id (required with --persist).');
     }
 
@@ -124,7 +132,11 @@ final class TisaxDeriveCrosswalkCommand extends Command
 
         $io->success(sprintf(
             'Bridge: %d unique-derived, %d ambiguous, %d unresolved (of %d). Proposal: %s',
-            count($derived), count($ambiguous), count($unresolved), count($anchors), $outPath,
+            count($derived),
+            count($ambiguous),
+            count($unresolved),
+            count($anchors),
+            $outPath,
         ));
         $io->note('Unique-derived are high-confidence CANDIDATES for human confirmation, not certified targets.');
 

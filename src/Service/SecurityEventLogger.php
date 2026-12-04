@@ -37,7 +37,8 @@ class SecurityEventLogger
         private readonly RequestStack $requestStack,
         private readonly AuditLogger $auditLogger,
         private readonly SessionManager $sessionManager
-    ) {}
+    ) {
+    }
 
     /**
      * Security: Log successful login

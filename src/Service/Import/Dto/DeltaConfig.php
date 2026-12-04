@@ -27,5 +27,6 @@ final readonly class DeltaConfig
         public Tenant $tenant,
         public bool $includeDeletes = false,
         public array $ignoredFields = ['updatedAt', 'createdAt'],
-    ) {}
+    ) {
+    }
 }

@@ -86,7 +86,8 @@ class DocumentController extends AbstractController
         private readonly ?TenantContext $tenantContext = null,
         private readonly ?LifecycleService $lifecycleService = null,
         private readonly ?DocumentCloner $documentCloner = null,
-    ) {}
+    ) {
+    }
 
     #[Route('/document', name: 'app_document_index', methods: ['GET'])]
     public function index(Request $request, ?PeriodicReviewService $periodicReviewService = null): Response
@@ -1013,7 +1014,7 @@ class DocumentController extends AbstractController
         $allDocuments = $tenant ? $this->documentService->getDocumentsForTenant($tenant) : $this->documentRepository->findAll();
 
         // Filter by type
-        $documents = array_filter($allDocuments, fn(Document $document): bool => $document->getMimeType() === $type);
+        $documents = array_filter($allDocuments, fn (Document $document): bool => $document->getMimeType() === $type);
 
         return $this->render('document/by_type.html.twig', [
             'documents' => $documents,
@@ -1101,7 +1102,7 @@ class DocumentController extends AbstractController
 
             $userIds = array_filter(
                 (array) $request->request->all('user_ids'),
-                static fn($id): bool => is_string($id) && ctype_digit($id),
+                static fn ($id): bool => is_string($id) && ctype_digit($id),
             );
 
             // Reset + re-attach (idempotent)

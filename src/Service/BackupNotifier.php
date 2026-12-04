@@ -23,7 +23,7 @@ class BackupNotifier
 
         $warnings = $result['warnings'] ?? [];
         $warningBlock = $warnings !== []
-            ? "\nWarnings:\n" . implode("\n", array_map(static fn(string $w): string => '  - ' . $w, $warnings))
+            ? "\nWarnings:\n" . implode("\n", array_map(static fn (string $w): string => '  - ' . $w, $warnings))
             : '';
 
         $body = sprintf(

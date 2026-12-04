@@ -91,9 +91,13 @@ class SchemaMaintenanceServiceExecuteDeltaTest extends TestCase
 
     private function makeNoopMigration(): \Doctrine\Migrations\AbstractMigration
     {
-        return new class($this->createMock(\Doctrine\DBAL\Connection::class), $this->createMock(\Psr\Log\LoggerInterface::class)) extends \Doctrine\Migrations\AbstractMigration {
-            public function up(\Doctrine\DBAL\Schema\Schema $schema): void {}
-            public function down(\Doctrine\DBAL\Schema\Schema $schema): void {}
+        return new class ($this->createMock(\Doctrine\DBAL\Connection::class), $this->createMock(\Psr\Log\LoggerInterface::class)) extends \Doctrine\Migrations\AbstractMigration {
+            public function up(\Doctrine\DBAL\Schema\Schema $schema): void
+            {
+            }
+            public function down(\Doctrine\DBAL\Schema\Schema $schema): void
+            {
+            }
         };
     }
 }

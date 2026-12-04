@@ -74,9 +74,15 @@ final class VvtStandardSetProviderTest extends TestCase
         $valid = ['consent', 'contract', 'legal_obligation', 'vital_interest', 'public_task', 'legitimate_interest', 'pre_contractual'];
         $provider = new VvtStandardSetProvider();
         foreach ($provider->provide() as $template) {
-            $this->assertContains($template->prefill['legalBasis'], $valid,
-                sprintf('Template %s legal_basis "%s" must be GDPR Art. 6 value',
-                    $template->key, $template->prefill['legalBasis']));
+            $this->assertContains(
+                $template->prefill['legalBasis'],
+                $valid,
+                sprintf(
+                    'Template %s legal_basis "%s" must be GDPR Art. 6 value',
+                    $template->key,
+                    $template->prefill['legalBasis']
+                )
+            );
         }
     }
 }

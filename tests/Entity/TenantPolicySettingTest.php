@@ -43,8 +43,10 @@ class TenantPolicySettingTest extends TestCase
         $setting->setTenant($tenant);
 
         $this->assertSame($tenant, $setting->getTenant());
-        $this->assertNull($setting->getTenantId(),
-            'in-memory tenant has null id, getTenantId proxies safely');
+        $this->assertNull(
+            $setting->getTenantId(),
+            'in-memory tenant has null id, getTenantId proxies safely'
+        );
     }
 
     #[Test]

@@ -83,7 +83,8 @@ final class TisaxImportWizardController extends AbstractController
         private readonly TisaxCatalogueProvider $catalogueProvider,
         private readonly string $uploadDir,
         private readonly ?RequirementLevelMetadataLoader $metadataLoader = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Catalogue version for the workbook currently in the wizard session.

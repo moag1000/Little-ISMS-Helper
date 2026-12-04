@@ -93,7 +93,8 @@ final class SystemRequirementsChecker
             'status' => $allLoaded ? 'success' : 'error',
             'message' => $allLoaded
                 ? sprintf('Alle %d erforderlichen Extensions sind geladen', count($requiredExtensions))
-                : sprintf('%d von %d Extensions fehlen: %s',
+                : sprintf(
+                    '%d von %d Extensions fehlen: %s',
                     count($missingExtensions),
                     count($requiredExtensions),
                     implode(', ', $missingExtensions)
@@ -170,7 +171,8 @@ final class SystemRequirementsChecker
             'status' => $allWritable ? 'success' : 'error',
             'message' => $allWritable
                 ? sprintf('Alle %d Verzeichnisse sind beschreibbar', count($requiredDirs))
-                : sprintf('%d von %d Verzeichnissen sind nicht beschreibbar: %s',
+                : sprintf(
+                    '%d von %d Verzeichnissen sind nicht beschreibbar: %s',
                     count($notWritable),
                     count($requiredDirs),
                     implode(', ', $notWritable)

@@ -77,7 +77,8 @@ final class AccessReviewCampaignService
         private readonly UserRepository         $userRepository,
         private readonly EmailNotificationService $emailNotificationService,
         private readonly LifecycleTransitionInterface $lifecycle,
-    ) {}
+    ) {
+    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // Public API
@@ -439,7 +440,7 @@ final class AccessReviewCampaignService
         if ($scope === AccessReviewCampaign::SCOPE_PRIVILEGED) {
             return array_filter(
                 $all,
-                fn(User $u): bool => $this->hasAnyPrivilegedRole($u),
+                fn (User $u): bool => $this->hasAnyPrivilegedRole($u),
             );
         }
 
@@ -460,13 +461,13 @@ final class AccessReviewCampaignService
     {
         $roles = array_filter(
             $user->getRoles(),
-            fn(string $r): bool => $r !== 'ROLE_USER',
+            fn (string $r): bool => $r !== 'ROLE_USER',
         );
 
         if ($scope === AccessReviewCampaign::SCOPE_PRIVILEGED) {
             $roles = array_filter(
                 $roles,
-                fn(string $r): bool => in_array($r, self::PRIVILEGED_ROLES, true),
+                fn (string $r): bool => in_array($r, self::PRIVILEGED_ROLES, true),
             );
         }
 

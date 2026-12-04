@@ -149,7 +149,7 @@ class AiAgentInventoryService
 
         return array_values(array_filter(
             $highRisk,
-            fn(Asset $a): bool => $this->complianceCompleteness($a)['percentage'] < 100.0
+            fn (Asset $a): bool => $this->complianceCompleteness($a)['percentage'] < 100.0
                 || $this->isMissingDpia($a),
         ));
     }

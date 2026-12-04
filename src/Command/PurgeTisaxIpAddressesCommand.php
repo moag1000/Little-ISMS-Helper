@@ -60,7 +60,8 @@ final class PurgeTisaxIpAddressesCommand
         private readonly TisaxLicenseConfirmationRepository $repository,
         private readonly EntityManagerInterface $entityManager,
         private readonly int $ipRetentionDays,
-    ) {}
+    ) {
+    }
 
     public function __invoke(
         #[Option(description: 'Show which rows would be updated without writing any changes', name: 'dry-run')]

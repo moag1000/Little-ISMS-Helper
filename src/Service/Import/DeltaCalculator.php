@@ -31,7 +31,8 @@ final class DeltaCalculator
         private readonly EntityManagerInterface $em,
         // S22: checks each row like the commit will (validator, derived values); null = type checks only
         private readonly ?ImportEntityWriter $writer = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Run the delta calculation for a full parsed spreadsheet.

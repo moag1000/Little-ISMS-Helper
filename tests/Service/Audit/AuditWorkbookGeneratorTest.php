@@ -39,7 +39,7 @@ final class AuditWorkbookGeneratorTest extends TestCase
     {
         $mockGenerator = $this->createMock(AuditWorkbookGeneratorInterface::class);
         $mockGenerator->method('supportsExportType')->willReturnCallback(
-            fn(string $type): bool => $type === 'soa'
+            fn (string $type): bool => $type === 'soa'
         );
 
         $orchestrator = new AuditWorkbookGenerator([$mockGenerator]);

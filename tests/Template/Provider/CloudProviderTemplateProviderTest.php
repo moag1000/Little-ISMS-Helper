@@ -30,11 +30,15 @@ final class CloudProviderTemplateProviderTest extends TestCase
             $this->assertSame('suppliers', $template->module);
 
             $this->assertSame('medium', $template->prefill['criticality']);
-            $this->assertTrue($template->prefill['hasISO27001'],
-                'Hyperscaler entries must declare ISO 27001');
+            $this->assertTrue(
+                $template->prefill['hasISO27001'],
+                'Hyperscaler entries must declare ISO 27001'
+            );
             $this->assertTrue($template->prefill['hasDPA']);
-            $this->assertTrue($template->prefill['isDoraRelevant'],
-                'Cloud providers are DORA-relevant by default');
+            $this->assertTrue(
+                $template->prefill['isDoraRelevant'],
+                'Cloud providers are DORA-relevant by default'
+            );
             $this->assertSame('US', $template->prefill['countryOfHeadOffice']);
         }
     }

@@ -595,7 +595,9 @@ class RiskControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/risk/' . $this->testRisk->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -612,7 +614,9 @@ class RiskControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/risk/' . $this->testRisk->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -643,7 +647,9 @@ class RiskControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/risk/' . $this->testRisk->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form[name="risk"]')->first()->form();
         $values = $form->getPhpValues();

@@ -51,7 +51,8 @@ class NotificationRuleController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly ModuleConfigurationService $moduleService,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     #[Route('', name: 'index', methods: ['GET'])]
     public function index(
@@ -69,13 +70,13 @@ class NotificationRuleController extends AbstractController
             ['name' => 'ASC']
         );
 
-        $activeCount = count(array_filter($rules, static fn(NotificationRule $r): bool => $r->isActive()));
+        $activeCount = count(array_filter($rules, static fn (NotificationRule $r): bool => $r->isActive()));
 
         return $this->render('admin/notification/rule/index.html.twig', [
             'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $rules,
                 $request,
-                static fn(NotificationRule $r): array => [$r->getName(), $r->getEventType()],
+                static fn (NotificationRule $r): array => [$r->getName(), $r->getEventType()],
             ),
             'active_count' => $activeCount,
             'inactive_count' => count($rules) - $activeCount,

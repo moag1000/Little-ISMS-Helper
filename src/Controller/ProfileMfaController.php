@@ -33,7 +33,8 @@ class ProfileMfaController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
         private readonly TranslatorInterface $translator
-    ) {}
+    ) {
+    }
 
     #[Route('/profile/mfa', name: 'app_profile_mfa_index', methods: ['GET'])]
     public function index(): Response
@@ -42,7 +43,7 @@ class ProfileMfaController extends AbstractController
         $mfaTokens = $this->mfaTokenRepository->findBy(['user' => $user], ['createdAt' => 'DESC']);
 
         // Calculate MFA statistics
-        $activeTokens = array_filter($mfaTokens, fn(MfaToken $mfaToken): bool => $mfaToken->isActive());
+        $activeTokens = array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->isActive());
         $tokensByType = [];
         foreach ($mfaTokens as $mfaToken) {
             $type = $mfaToken->getTokenType();

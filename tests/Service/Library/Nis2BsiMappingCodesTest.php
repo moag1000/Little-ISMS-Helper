@@ -227,7 +227,7 @@ final class Nis2BsiMappingCodesTest extends TestCase
 
         // Collect all NIS2 source/target IDs in this mapping
         $nis2Ids = array_map(
-            static fn(array $entry): string => (string) ($entry[$nis2Side] ?? ''),
+            static fn (array $entry): string => (string) ($entry[$nis2Side] ?? ''),
             $mappings,
         );
 

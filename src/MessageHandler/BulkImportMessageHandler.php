@@ -22,7 +22,8 @@ final class BulkImportMessageHandler
     public function __construct(
         private readonly BulkImportOrchestrator $orchestrator,
         private readonly BulkImportBatchRepository $batchRepo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(BulkImportMessage $message): void
     {

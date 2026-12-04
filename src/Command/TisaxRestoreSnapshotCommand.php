@@ -72,8 +72,12 @@ final class TisaxRestoreSnapshotCommand extends Command
             foreach ($rows as $r) {
                 isset($existing[(int) $r['id']]) ? $updates++ : $inserts++;
             }
-            $io->note(sprintf('DRY-RUN: would update %d, re-insert %d rows; reactivate framework %s.',
-                $updates, $inserts, (string) ($snap['legacy_framework_id'] ?? '?')));
+            $io->note(sprintf(
+                'DRY-RUN: would update %d, re-insert %d rows; reactivate framework %s.',
+                $updates,
+                $inserts,
+                (string) ($snap['legacy_framework_id'] ?? '?')
+            ));
             return Command::SUCCESS;
         }
 
@@ -142,8 +146,12 @@ final class TisaxRestoreSnapshotCommand extends Command
         $this->auditLogger->logImport(
             'ComplianceRequirement',
             $updates + $inserts,
-            sprintf('TISAX consolidation ROLLBACK from snapshot %s: %d updated, %d re-inserted, legacy framework reactivated.',
-                basename($path), $updates, $inserts),
+            sprintf(
+                'TISAX consolidation ROLLBACK from snapshot %s: %d updated, %d re-inserted, legacy framework reactivated.',
+                basename($path),
+                $updates,
+                $inserts
+            ),
         );
 
         $io->success(sprintf('Restored: %d updated, %d re-inserted; framework reactivated.', $updates, $inserts));

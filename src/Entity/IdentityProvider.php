@@ -206,100 +206,304 @@ class IdentityProvider implements SharedTenantRowsInterface
         $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): self { $this->tenant = $tenant; return $this; }
-    public function isGlobal(): bool { return $this->tenant === null; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): self
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
+    public function isGlobal(): bool
+    {
+        return $this->tenant === null;
+    }
 
-    public function getSlug(): ?string { return $this->slug; }
-    public function setSlug(?string $slug): self { $this->slug = $slug; return $this; }
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+    public function setSlug(?string $slug): self
+    {
+        $this->slug = $slug;
+        return $this;
+    }
 
-    public function getName(): ?string { return $this->name; }
-    public function setName(?string $name): self { $this->name = $name; return $this; }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function setName(?string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
 
-    public function getType(): string { return $this->type; }
-    public function setType(string $type): self { $this->type = $type; return $this; }
+    public function getType(): string
+    {
+        return $this->type;
+    }
+    public function setType(string $type): self
+    {
+        $this->type = $type;
+        return $this;
+    }
 
-    public function isEnabled(): bool { return $this->enabled; }
-    public function setEnabled(bool $enabled): self { $this->enabled = $enabled; return $this; }
+    public function isEnabled(): bool
+    {
+        return $this->enabled;
+    }
+    public function setEnabled(bool $enabled): self
+    {
+        $this->enabled = $enabled;
+        return $this;
+    }
 
-    public function getClientId(): ?string { return $this->clientId; }
-    public function setClientId(?string $clientId): self { $this->clientId = $clientId; return $this; }
+    public function getClientId(): ?string
+    {
+        return $this->clientId;
+    }
+    public function setClientId(?string $clientId): self
+    {
+        $this->clientId = $clientId;
+        return $this;
+    }
 
-    public function getClientSecretEncrypted(): ?string { return $this->clientSecretEncrypted; }
-    public function setClientSecretEncrypted(?string $value): self { $this->clientSecretEncrypted = $value; return $this; }
+    public function getClientSecretEncrypted(): ?string
+    {
+        return $this->clientSecretEncrypted;
+    }
+    public function setClientSecretEncrypted(?string $value): self
+    {
+        $this->clientSecretEncrypted = $value;
+        return $this;
+    }
 
-    public function getDiscoveryUrl(): ?string { return $this->discoveryUrl; }
-    public function setDiscoveryUrl(?string $url): self { $this->discoveryUrl = $url; return $this; }
+    public function getDiscoveryUrl(): ?string
+    {
+        return $this->discoveryUrl;
+    }
+    public function setDiscoveryUrl(?string $url): self
+    {
+        $this->discoveryUrl = $url;
+        return $this;
+    }
 
-    public function getIssuer(): ?string { return $this->issuer; }
-    public function setIssuer(?string $v): self { $this->issuer = $v; return $this; }
+    public function getIssuer(): ?string
+    {
+        return $this->issuer;
+    }
+    public function setIssuer(?string $v): self
+    {
+        $this->issuer = $v;
+        return $this;
+    }
 
-    public function getAuthorizationEndpoint(): ?string { return $this->authorizationEndpoint; }
-    public function setAuthorizationEndpoint(?string $v): self { $this->authorizationEndpoint = $v; return $this; }
+    public function getAuthorizationEndpoint(): ?string
+    {
+        return $this->authorizationEndpoint;
+    }
+    public function setAuthorizationEndpoint(?string $v): self
+    {
+        $this->authorizationEndpoint = $v;
+        return $this;
+    }
 
-    public function getTokenEndpoint(): ?string { return $this->tokenEndpoint; }
-    public function setTokenEndpoint(?string $v): self { $this->tokenEndpoint = $v; return $this; }
+    public function getTokenEndpoint(): ?string
+    {
+        return $this->tokenEndpoint;
+    }
+    public function setTokenEndpoint(?string $v): self
+    {
+        $this->tokenEndpoint = $v;
+        return $this;
+    }
 
-    public function getUserinfoEndpoint(): ?string { return $this->userinfoEndpoint; }
-    public function setUserinfoEndpoint(?string $v): self { $this->userinfoEndpoint = $v; return $this; }
+    public function getUserinfoEndpoint(): ?string
+    {
+        return $this->userinfoEndpoint;
+    }
+    public function setUserinfoEndpoint(?string $v): self
+    {
+        $this->userinfoEndpoint = $v;
+        return $this;
+    }
 
-    public function getJwksUri(): ?string { return $this->jwksUri; }
-    public function setJwksUri(?string $v): self { $this->jwksUri = $v; return $this; }
+    public function getJwksUri(): ?string
+    {
+        return $this->jwksUri;
+    }
+    public function setJwksUri(?string $v): self
+    {
+        $this->jwksUri = $v;
+        return $this;
+    }
 
     /** @return list<string> */
-    public function getScopes(): array { return $this->scopes; }
+    public function getScopes(): array
+    {
+        return $this->scopes;
+    }
     /** @param array<array-key, string> $scopes reindexed to a list */
-    public function setScopes(array $scopes): self { $this->scopes = array_values($scopes); return $this; }
+    public function setScopes(array $scopes): self
+    {
+        $this->scopes = array_values($scopes);
+        return $this;
+    }
 
     /** @return array<string,string> */
-    public function getAttributeMap(): array { return $this->attributeMap; }
+    public function getAttributeMap(): array
+    {
+        return $this->attributeMap;
+    }
     /** @param array<string,string> $map */
-    public function setAttributeMap(array $map): self { $this->attributeMap = $map; return $this; }
+    public function setAttributeMap(array $map): self
+    {
+        $this->attributeMap = $map;
+        return $this;
+    }
 
-    public function getButtonLabel(): ?string { return $this->buttonLabel; }
-    public function setButtonLabel(?string $v): self { $this->buttonLabel = $v; return $this; }
+    public function getButtonLabel(): ?string
+    {
+        return $this->buttonLabel;
+    }
+    public function setButtonLabel(?string $v): self
+    {
+        $this->buttonLabel = $v;
+        return $this;
+    }
 
-    public function getButtonIcon(): ?string { return $this->buttonIcon; }
-    public function setButtonIcon(?string $v): self { $this->buttonIcon = $v; return $this; }
+    public function getButtonIcon(): ?string
+    {
+        return $this->buttonIcon;
+    }
+    public function setButtonIcon(?string $v): self
+    {
+        $this->buttonIcon = $v;
+        return $this;
+    }
 
-    public function getButtonColor(): ?string { return $this->buttonColor; }
-    public function setButtonColor(?string $v): self { $this->buttonColor = $v; return $this; }
+    public function getButtonColor(): ?string
+    {
+        return $this->buttonColor;
+    }
+    public function setButtonColor(?string $v): self
+    {
+        $this->buttonColor = $v;
+        return $this;
+    }
 
     /** @return list<string> */
-    public function getDomainBindings(): array { return $this->domainBindings; }
+    public function getDomainBindings(): array
+    {
+        return $this->domainBindings;
+    }
     /** @param array<array-key, string> $list reindexed to a list */
-    public function setDomainBindings(array $list): self { $this->domainBindings = array_values($list); return $this; }
+    public function setDomainBindings(array $list): self
+    {
+        $this->domainBindings = array_values($list);
+        return $this;
+    }
 
-    public function getDomainBindingMode(): string { return $this->domainBindingMode; }
-    public function setDomainBindingMode(string $mode): self { $this->domainBindingMode = $mode; return $this; }
+    public function getDomainBindingMode(): string
+    {
+        return $this->domainBindingMode;
+    }
+    public function setDomainBindingMode(string $mode): self
+    {
+        $this->domainBindingMode = $mode;
+        return $this;
+    }
 
-    public function isJitProvisioning(): bool { return $this->jitProvisioning; }
-    public function setJitProvisioning(bool $v): self { $this->jitProvisioning = $v; return $this; }
+    public function isJitProvisioning(): bool
+    {
+        return $this->jitProvisioning;
+    }
+    public function setJitProvisioning(bool $v): self
+    {
+        $this->jitProvisioning = $v;
+        return $this;
+    }
 
-    public function isAutoApprove(): bool { return $this->autoApprove; }
-    public function setAutoApprove(bool $v): self { $this->autoApprove = $v; return $this; }
+    public function isAutoApprove(): bool
+    {
+        return $this->autoApprove;
+    }
+    public function setAutoApprove(bool $v): self
+    {
+        $this->autoApprove = $v;
+        return $this;
+    }
 
-    public function isAllowEmailLinking(): bool { return $this->allowEmailLinking; }
-    public function setAllowEmailLinking(bool $v): self { $this->allowEmailLinking = $v; return $this; }
+    public function isAllowEmailLinking(): bool
+    {
+        return $this->allowEmailLinking;
+    }
+    public function setAllowEmailLinking(bool $v): self
+    {
+        $this->allowEmailLinking = $v;
+        return $this;
+    }
 
-    public function getDefaultRole(): string { return $this->defaultRole; }
-    public function setDefaultRole(string $v): self { $this->defaultRole = $v; return $this; }
+    public function getDefaultRole(): string
+    {
+        return $this->defaultRole;
+    }
+    public function setDefaultRole(string $v): self
+    {
+        $this->defaultRole = $v;
+        return $this;
+    }
 
-    public function getPresetType(): ?string { return $this->presetType; }
-    public function setPresetType(?string $v): self { $this->presetType = $v; return $this; }
+    public function getPresetType(): ?string
+    {
+        return $this->presetType;
+    }
+    public function setPresetType(?string $v): self
+    {
+        $this->presetType = $v;
+        return $this;
+    }
 
-    public function getDefaultFallbackRole(): ?string { return $this->defaultFallbackRole; }
-    public function setDefaultFallbackRole(?string $v): self { $this->defaultFallbackRole = $v; return $this; }
+    public function getDefaultFallbackRole(): ?string
+    {
+        return $this->defaultFallbackRole;
+    }
+    public function setDefaultFallbackRole(?string $v): self
+    {
+        $this->defaultFallbackRole = $v;
+        return $this;
+    }
 
-    public function getMfaInheritance(): ?string { return $this->mfaInheritance; }
-    public function setMfaInheritance(?string $v): self { $this->mfaInheritance = $v; return $this; }
+    public function getMfaInheritance(): ?string
+    {
+        return $this->mfaInheritance;
+    }
+    public function setMfaInheritance(?string $v): self
+    {
+        $this->mfaInheritance = $v;
+        return $this;
+    }
 
-    public function getCreatedAt(): ?DateTimeImmutable { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeImmutable { return $this->updatedAt; }
+    public function getCreatedAt(): ?DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
 
     /** @return Collection<int, IdentityProviderRoleMapping> */
-    public function getRoleMappings(): Collection { return $this->roleMappings; }
+    public function getRoleMappings(): Collection
+    {
+        return $this->roleMappings;
+    }
 
     public function addRoleMapping(IdentityProviderRoleMapping $m): self
     {

@@ -37,7 +37,8 @@ final class SpreadsheetParser
     public function __construct(
         private readonly LoggerInterface $logger,
         private readonly SafeSpreadsheetReader $reader = new SafeSpreadsheetReader(),
-    ) {}
+    ) {
+    }
 
     /**
      * Parse an XLSX or CSV file and return a typed DTO.

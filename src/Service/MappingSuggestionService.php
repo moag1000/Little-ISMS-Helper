@@ -126,14 +126,14 @@ class MappingSuggestionService
         foreach ($byFramework as $code => $rows) {
             usort(
                 $rows,
-                static fn(array $a, array $b): int => $b['confidence'] <=> $a['confidence']
+                static fn (array $a, array $b): int => $b['confidence'] <=> $a['confidence']
             );
             $byFramework[$code] = array_slice($rows, 0, $limitPerFramework);
         }
 
         uksort(
             $byFramework,
-            static fn(string $a, string $b): int => strcmp($a, $b)
+            static fn (string $a, string $b): int => strcmp($a, $b)
         );
 
         return $byFramework;

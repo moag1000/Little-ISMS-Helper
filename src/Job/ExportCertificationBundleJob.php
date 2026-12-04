@@ -54,7 +54,7 @@ final class ExportCertificationBundleJob implements AsyncJobInterface
         $frameworks = (array) $ctx->arg('frameworks', ['ISO27001']);
         $frameworks = array_values(array_filter(
             $frameworks,
-            static fn(mixed $v): bool => is_string($v) && $v !== '',
+            static fn (mixed $v): bool => is_string($v) && $v !== '',
         ));
         if ($frameworks === []) {
             $frameworks = ['ISO27001'];
@@ -80,7 +80,7 @@ final class ExportCertificationBundleJob implements AsyncJobInterface
 
         $result = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->exporter->export($tenant, $frameworks, $asOfDate),
+            fn () => $this->exporter->export($tenant, $frameworks, $asOfDate),
         );
 
         $ctx->progress(2, 3, 'Assembling ZIP…');

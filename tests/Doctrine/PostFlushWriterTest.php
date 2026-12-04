@@ -25,7 +25,7 @@ final class PostFlushWriterTest extends TestCase
         $em->expects(self::once())->method('persist')->with($row);
         $em->expects(self::once())->method('flush')
             // The drain flush fires postFlush again — it must not recurse.
-            ->willReturnCallback(static fn() => $writer->postFlush(new PostFlushEventArgs($em)));
+            ->willReturnCallback(static fn () => $writer->postFlush(new PostFlushEventArgs($em)));
 
         $writer->postFlush(new PostFlushEventArgs($em));
         $writer->postFlush(new PostFlushEventArgs($em)); // queue is empty now

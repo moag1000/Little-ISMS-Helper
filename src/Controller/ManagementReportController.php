@@ -101,7 +101,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/executive_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/executive_pdf.html.twig', [
                 'summary' => $summary,
                 'risk_trends' => $riskTrends,
                 'incident_trends' => $incidentTrends,
@@ -140,7 +140,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/risk_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/risk_pdf.html.twig', [
                 'report' => $riskReport,
                 'trends' => $trends,
                 'generated_at' => new DateTime(),
@@ -232,7 +232,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/bcm_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/bcm_pdf.html.twig', [
                 'report' => $bcmReport,
                 'bia' => $biaSummary,
                 'generated_at' => new DateTime(),
@@ -267,7 +267,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/compliance_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/compliance_pdf.html.twig', [
                 'report' => $complianceReport,
                 'generated_at' => new DateTime(),
                 'version' => (new DateTime())->format('Y.m.d'),
@@ -299,7 +299,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/audit_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/audit_pdf.html.twig', [
                 'report' => $auditReport,
                 'generated_at' => new DateTime(),
                 'version' => (new DateTime())->format('Y.m.d'),
@@ -331,7 +331,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/assets_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/assets_pdf.html.twig', [
                 'report' => $assetReport,
                 'generated_at' => new DateTime(),
                 'version' => (new DateTime())->format('Y.m.d'),
@@ -391,7 +391,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/gdpr_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/gdpr_pdf.html.twig', [
                 'report' => $dataBreachReport,
                 'generated_at' => new DateTime(),
                 'version' => (new DateTime())->format('Y.m.d'),
@@ -414,7 +414,7 @@ class ManagementReportController extends AbstractController
         // Top 5 risks sorted by inherent risk level
         $tenant = $this->security->getUser()?->getTenant();
         $allRisks = $tenant ? $this->riskRepository->findByTenant($tenant) : [];
-        usort($allRisks, fn($a, $b) => $b->getInherentRiskLevel() - $a->getInherentRiskLevel());
+        usort($allRisks, fn ($a, $b) => $b->getInherentRiskLevel() - $a->getInherentRiskLevel());
         $topRiskEntities = array_slice($allRisks, 0, 5);
 
         // Convert to arrays with 'level' key for template compatibility
@@ -446,7 +446,7 @@ class ManagementReportController extends AbstractController
 
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('reports/board_one_pager.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('reports/board_one_pager.html.twig', [
                 'board_data' => $boardData,
                 'kpis' => $kpis,
                 'top_risks' => $topRisks,
@@ -485,7 +485,7 @@ class ManagementReportController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf(
+            fn () => $this->pdfExportService->generatePdf(
                 'management_reports/certification_readiness_pdf.html.twig',
                 $data,
                 ['classification' => 'CONFIDENTIAL']
@@ -830,7 +830,7 @@ class ManagementReportController extends AbstractController
 
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/review_output_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/review_output_pdf.html.twig', [
                 'generated_at' => $generatedAt,
                 'executive_data' => $reviewData['executive_data'],
                 'risk_data' => $reviewData['risk_data'],
@@ -880,7 +880,7 @@ class ManagementReportController extends AbstractController
 
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf('management_reports/quarterly_trend_pdf.html.twig', [
+            fn () => $this->pdfExportService->generatePdf('management_reports/quarterly_trend_pdf.html.twig', [
                 'metrics' => $metrics['metrics'],
                 'has_historical_data' => $metrics['has_historical_data'],
                 'generated_at' => $generatedAt,

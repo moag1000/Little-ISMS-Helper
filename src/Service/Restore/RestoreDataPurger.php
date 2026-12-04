@@ -47,7 +47,7 @@ class RestoreDataPurger
             $ids[] = $subsidiary->getId();
         }
 
-        return array_values(array_filter($ids, fn($id): bool => $id !== null));
+        return array_values(array_filter($ids, fn ($id): bool => $id !== null));
     }
 
     /**
@@ -103,7 +103,7 @@ class RestoreDataPurger
         if ($entityName === 'Tenant') {
             return array_values(array_filter(
                 $entities,
-                static fn(array $data): bool => isset($data['id']) && in_array((int) $data['id'], $scopeIds, true),
+                static fn (array $data): bool => isset($data['id']) && in_array((int) $data['id'], $scopeIds, true),
             ));
         }
 
@@ -393,9 +393,9 @@ class RestoreDataPurger
 
             foreach ($classMetadata->getAssociationMappings() as $mapping) {
                 // Doctrine 3.x → 4.0: AssociationMapping ArrayAccess deprecated.
-                $type        = is_array($mapping) ? ($mapping['type'] ?? null)        : ($mapping->type        ?? null);
+                $type        = is_array($mapping) ? ($mapping['type'] ?? null) : ($mapping->type        ?? null);
                 $isOwning    = is_array($mapping) ? ($mapping['isOwningSide'] ?? false) : ($mapping->isOwningSide ?? false);
-                $joinTable   = is_array($mapping) ? ($mapping['joinTable'] ?? null)   : ($mapping->joinTable   ?? null);
+                $joinTable   = is_array($mapping) ? ($mapping['joinTable'] ?? null) : ($mapping->joinTable   ?? null);
 
                 if ($type !== \Doctrine\ORM\Mapping\ClassMetadata::MANY_TO_MANY) {
                     continue;

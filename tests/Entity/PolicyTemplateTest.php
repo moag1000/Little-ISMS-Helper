@@ -58,10 +58,14 @@ class PolicyTemplateTest extends TestCase
         // documents that contract by asserting the entity exposes no
         // tenant accessor, while still being instantiable.
         $template = new PolicyTemplate();
-        $this->assertFalse(method_exists($template, 'getTenant'),
-            'PolicyTemplate is system-shared and must NOT carry a Tenant relation');
-        $this->assertFalse(method_exists($template, 'getTenantId'),
-            'PolicyTemplate is system-shared and must NOT expose tenantId');
+        $this->assertFalse(
+            method_exists($template, 'getTenant'),
+            'PolicyTemplate is system-shared and must NOT carry a Tenant relation'
+        );
+        $this->assertFalse(
+            method_exists($template, 'getTenantId'),
+            'PolicyTemplate is system-shared and must NOT expose tenantId'
+        );
     }
 
     #[Test]

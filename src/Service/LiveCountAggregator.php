@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Service\MyDay\MyDayInboxEnricher;
-
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\AuditLogRepository;

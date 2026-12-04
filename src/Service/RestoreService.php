@@ -166,7 +166,7 @@ class RestoreService
         $result = $validator->validateBackup(
             $backup,
             $callerScope,
-            fn(?Tenant $t): array => $purger->resolveTenantScopeIds($t),
+            fn (?Tenant $t): array => $purger->resolveTenantScopeIds($t),
             function (string $class, string $name, array $rows) use ($validator): void {
                 $validator->validateEntityData($class, $name, $rows);
             },
@@ -477,9 +477,15 @@ class RestoreService
 
                     try {
                         $entityWriter->restoreEntity(
-                            $entityClass, $orderedEntity, $entities, $options,
-                            $this->failures, $this->statistics, $this->warnings,
-                            $this->entityManagerRecovery, $secretsHandler,
+                            $entityClass,
+                            $orderedEntity,
+                            $entities,
+                            $options,
+                            $this->failures,
+                            $this->statistics,
+                            $this->warnings,
+                            $this->entityManagerRecovery,
+                            $secretsHandler,
                         );
                         if ($savepointCreated) {
                             try {
@@ -525,9 +531,15 @@ class RestoreService
                     }
                 } else {
                     $entityWriter->restoreEntity(
-                        $entityClass, $orderedEntity, $entities, $options,
-                        $this->failures, $this->statistics, $this->warnings,
-                        $this->entityManagerRecovery, $secretsHandler,
+                        $entityClass,
+                        $orderedEntity,
+                        $entities,
+                        $options,
+                        $this->failures,
+                        $this->statistics,
+                        $this->warnings,
+                        $this->entityManagerRecovery,
+                        $secretsHandler,
                     );
                 }
             }
@@ -550,8 +562,12 @@ class RestoreService
                         continue;
                     }
                     $entityWriter->restoreManyToManyAssociations(
-                        $entityClass, $orderedEntity, $entities,
-                        $this->statistics, $this->warnings, $targetScopeIds,
+                        $entityClass,
+                        $orderedEntity,
+                        $entities,
+                        $this->statistics,
+                        $this->warnings,
+                        $targetScopeIds,
                     );
                 }
                 $this->logger->info('ManyToMany second-pass restore completed');

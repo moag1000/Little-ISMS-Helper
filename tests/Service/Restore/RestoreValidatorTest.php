@@ -44,8 +44,8 @@ final class RestoreValidatorTest extends TestCase
         $result = $this->validator->validateBackup(
             $backup,
             null,
-            fn() => [],
-            fn() => null,
+            fn () => [],
+            fn () => null,
         );
 
         self::assertTrue($result['valid']);
@@ -57,7 +57,7 @@ final class RestoreValidatorTest extends TestCase
     {
         $backup = ['data' => []];
 
-        $result = $this->validator->validateBackup($backup, null, fn() => [], fn() => null);
+        $result = $this->validator->validateBackup($backup, null, fn () => [], fn () => null);
 
         self::assertFalse($result['valid']);
         self::assertStringContainsString('Missing metadata', $result['errors'][0]);
@@ -68,7 +68,7 @@ final class RestoreValidatorTest extends TestCase
     {
         $backup = ['metadata' => ['version' => '2.0']];
 
-        $result = $this->validator->validateBackup($backup, null, fn() => [], fn() => null);
+        $result = $this->validator->validateBackup($backup, null, fn () => [], fn () => null);
 
         self::assertFalse($result['valid']);
         self::assertStringContainsString('data section', $result['errors'][0]);
@@ -82,7 +82,7 @@ final class RestoreValidatorTest extends TestCase
             'data'     => [],
         ];
 
-        $result = $this->validator->validateBackup($backup, null, fn() => [], fn() => null);
+        $result = $this->validator->validateBackup($backup, null, fn () => [], fn () => null);
 
         self::assertFalse($result['valid']);
         self::assertStringContainsString('Unsupported backup version', $result['errors'][0]);
@@ -96,7 +96,7 @@ final class RestoreValidatorTest extends TestCase
             'data'     => ['NonExistentEntity123' => []],
         ];
 
-        $result = $this->validator->validateBackup($backup, null, fn() => [], fn() => null);
+        $result = $this->validator->validateBackup($backup, null, fn () => [], fn () => null);
 
         self::assertTrue($result['valid']);
         $warningText = implode(' ', $result['warnings']);
@@ -123,8 +123,8 @@ final class RestoreValidatorTest extends TestCase
         $this->validator->validateBackup(
             $backup,
             $caller,
-            fn($t) => [1],
-            fn() => null,
+            fn ($t) => [1],
+            fn () => null,
         );
     }
 
@@ -144,8 +144,8 @@ final class RestoreValidatorTest extends TestCase
         $this->validator->validateBackup(
             $backup,
             $caller,
-            fn($t) => [1, 2],  // caller has IDs 1 and 2
-            fn() => null,
+            fn ($t) => [1, 2],  // caller has IDs 1 and 2
+            fn () => null,
         );
     }
 
@@ -162,8 +162,8 @@ final class RestoreValidatorTest extends TestCase
         $result = $this->validator->validateBackup(
             $backup,
             $caller,
-            fn($t) => [1, 3],  // 1 overlaps
-            fn() => null,
+            fn ($t) => [1, 3],  // 1 overlaps
+            fn () => null,
         );
 
         self::assertTrue($result['valid']);

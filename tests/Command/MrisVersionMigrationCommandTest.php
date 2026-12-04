@@ -130,7 +130,7 @@ final class MrisVersionMigrationCommandTest extends TestCase
         self::assertStringContainsString('Modus: APPLY', $output);
         // 2 ADDs (MHC-14, MHC-15)
         self::assertCount(2, $persisted, 'Beide neuen MHCs müssen persistiert werden.');
-        $persistedIds = array_map(fn(ComplianceRequirement $r) => $r->getRequirementId(), $persisted);
+        $persistedIds = array_map(fn (ComplianceRequirement $r) => $r->getRequirementId(), $persisted);
         self::assertContains('MHC-14', $persistedIds);
         self::assertContains('MHC-15', $persistedIds);
 
@@ -148,7 +148,7 @@ final class MrisVersionMigrationCommandTest extends TestCase
 
         // Audit-Logs: ADD (2) + UPDATE rename (1) + DEPRECATE (1) = 4. Maturity-Reset
         // wird vom MrisMaturityService selbst geloggt (nicht über logCustom hier).
-        $migrationLogs = array_filter($auditCalls, fn(array $c) => $c['action'] === 'MrisVersionMigration');
+        $migrationLogs = array_filter($auditCalls, fn (array $c) => $c['action'] === 'MrisVersionMigration');
         self::assertGreaterThanOrEqual(4, count($migrationLogs), 'Mind. 4 Audit-Einträge mit Action MrisVersionMigration.');
     }
 

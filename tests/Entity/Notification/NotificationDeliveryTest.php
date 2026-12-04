@@ -37,12 +37,12 @@ final class NotificationDeliveryTest extends TestCase
         // (added `delivered` end-to-end-ACK + `archived` post-retention).
         // F3 digest mode — extended to 7 stages (added `pending_digest` for
         // deliveries queued for batching via `app:notification:send-digests`).
-        self::assertSame('pending',        NotificationDelivery::STATUS_PENDING);
-        self::assertSame('sent',           NotificationDelivery::STATUS_SENT);
-        self::assertSame('delivered',      NotificationDelivery::STATUS_DELIVERED);
-        self::assertSame('failed',         NotificationDelivery::STATUS_FAILED);
-        self::assertSame('retrying',       NotificationDelivery::STATUS_RETRYING);
-        self::assertSame('archived',       NotificationDelivery::STATUS_ARCHIVED);
+        self::assertSame('pending', NotificationDelivery::STATUS_PENDING);
+        self::assertSame('sent', NotificationDelivery::STATUS_SENT);
+        self::assertSame('delivered', NotificationDelivery::STATUS_DELIVERED);
+        self::assertSame('failed', NotificationDelivery::STATUS_FAILED);
+        self::assertSame('retrying', NotificationDelivery::STATUS_RETRYING);
+        self::assertSame('archived', NotificationDelivery::STATUS_ARCHIVED);
         self::assertSame('pending_digest', NotificationDelivery::STATUS_PENDING_DIGEST);
         self::assertCount(7, NotificationDelivery::VALID_STATUSES);
     }

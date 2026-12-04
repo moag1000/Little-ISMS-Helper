@@ -47,7 +47,7 @@ final class AssetQuickType extends AbstractType implements SectionMapInterface
             ])
             ->add('ownerUser', OwnerUserType::class, [
                 'label' => 'asset.field.owner',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'required' => false,
                 'placeholder' => 'asset.placeholder.owner_user',
             ])
@@ -57,7 +57,7 @@ final class AssetQuickType extends AbstractType implements SectionMapInterface
             ->add('ownerPerson', EntityType::class, [
                 'label' => 'asset.field.owner_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'asset.placeholder.owner_person',
             ])

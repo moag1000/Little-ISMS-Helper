@@ -78,7 +78,8 @@ final class FourEyesValidator
         private readonly LifecycleConfigResolverInterface $resolver,
         private readonly UserRepository $userRepository,
         private readonly RoleHierarchyInterface $roleHierarchy,
-    ) {}
+    ) {
+    }
 
     public function onTransition(TransitionEvent $event): void
     {

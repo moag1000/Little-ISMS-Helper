@@ -102,13 +102,13 @@ final class SsoProviderController extends AbstractController
 
         $pendingCount = count($this->approvalRepo->findPendingForTenant($this->tenantContext->getCurrentTenant()));
 
-        $enabledCount = count(array_filter($providers, static fn(IdentityProvider $p): bool => $p->isEnabled()));
+        $enabledCount = count(array_filter($providers, static fn (IdentityProvider $p): bool => $p->isEnabled()));
 
         return $this->render('admin/sso/index.html.twig', [
             'page' => ListPage::fromRequest( // @bounded-load: identity providers of the instance, a handful
                 $providers,
                 $request,
-                static fn(IdentityProvider $p): array => [$p->getName(), $p->getSlug(), $p->getType()],
+                static fn (IdentityProvider $p): array => [$p->getName(), $p->getSlug(), $p->getType()],
             ),
             'enabled_count' => $enabledCount,
             'disabled_count' => count($providers) - $enabledCount,

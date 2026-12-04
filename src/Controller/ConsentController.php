@@ -50,7 +50,8 @@ class ConsentController extends AbstractController
         private readonly LifecycleService $lifecycleService,
         private readonly PersonalDataVisibility $visibility,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -66,7 +67,9 @@ class ConsentController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $tenant = $this->tenantContext->getCurrentTenant();
 
@@ -95,13 +98,13 @@ class ConsentController extends AbstractController
         // (SQL paging); anyone else is cut to the rows the voter grants, then paged the same way.
         if (!$this->isGranted('ROLE_MANAGER')) {
             $list->in('c.id', array_map(
-                static fn(Consent $c): ?int => $c->getId(),
+                static fn (Consent $c): ?int => $c->getId(),
                 $this->visibility->readable($list->all()),
             ));
         }
 
         // Chip counts before the free-text search, as before (the search only narrows the table).
-        $statusCount = static fn(ConsentStatus $s): int => $list->countWhere('c.status = :cs', ['cs' => $s->value]);
+        $statusCount = static fn (ConsentStatus $s): int => $list->countWhere('c.status = :cs', ['cs' => $s->value]);
         $activeCount = $statusCount(ConsentStatus::Active);
         $pendingCount = $statusCount(ConsentStatus::PendingVerification);
         $revokedCount = $statusCount(ConsentStatus::Revoked);
@@ -118,7 +121,9 @@ class ConsentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $consent = new Consent();
         $tenant = $this->tenantContext->getCurrentTenant();
@@ -183,7 +188,9 @@ class ConsentController extends AbstractController
     #[IsGranted(PersonalDataRecordVoter::VIEW, subject: 'consent')]
     public function show(Request $request, Consent $consent): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         // In-modal → condensed read-only detail; direct URL → full page (fallback).
         if ($this->isTurboFrameRequest($request)) {
@@ -208,7 +215,9 @@ class ConsentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function edit(Request $request, Consent $consent): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         // Only allow editing if pending or active
         if (!in_array($consent->getStatus(), [ConsentStatus::PendingVerification->value, ConsentStatus::Active->value], true)) {
@@ -262,7 +271,9 @@ class ConsentController extends AbstractController
     #[IsGranted('ROLE_DPO')]
     public function verify(Request $request, Consent $consent): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         if (!$this->isCsrfTokenValid('verify' . $consent->getId(), $request->request->get('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));
@@ -296,7 +307,9 @@ class ConsentController extends AbstractController
     #[IsGranted('lifecycle.consent_lifecycle.revoke', subject: 'consent')]
     public function revoke(Request $request, Consent $consent): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         if (!$this->isCsrfTokenValid('revoke' . $consent->getId(), $request->request->get('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));
@@ -354,7 +367,9 @@ class ConsentController extends AbstractController
     #[IsGranted('ROLE_DPO')]
     public function delete(Request $request, Consent $consent): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         if (!$this->isCsrfTokenValid('delete' . $consent->getId(), $request->request->get('_token'))) {
             $this->addFlash('error', $this->translator->trans('consent.error.invalid_token', [], 'consent'));

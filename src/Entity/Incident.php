@@ -809,7 +809,7 @@ class Incident
     #[Groups(['incident:read'])]
     public function hasCriticalAssetsAffected(): bool
     {
-        return $this->affectedAssets->exists(fn($k, $asset): bool => $asset->isHighRisk());
+        return $this->affectedAssets->exists(fn ($k, $asset): bool => $asset->isHighRisk());
     }
 
     /**
@@ -966,7 +966,7 @@ class Incident
     public function hasCriticalProcessesAffected(): bool
     {
         return $this->affectedBusinessProcesses->exists(
-            fn($k, $process): bool => $process->getCriticality() === 'critical'
+            fn ($k, $process): bool => $process->getCriticality() === 'critical'
         );
     }
 
@@ -991,7 +991,7 @@ class Incident
         }
 
         $processes = $this->affectedBusinessProcesses->toArray();
-        usort($processes, fn($a, $b): int => $a->getRto() <=> $b->getRto());
+        usort($processes, fn ($a, $b): int => $a->getRto() <=> $b->getRto());
         return $processes[0];
     }
 

@@ -71,7 +71,7 @@ class BackupRepairServiceTest extends TestCase
                 'scope_type' => 'global',
             ],
             'data'       => $entityData,
-            'statistics' => array_map(fn(array $rows): int => count($rows), $entityData),
+            'statistics' => array_map(fn (array $rows): int => count($rows), $entityData),
         ];
     }
 

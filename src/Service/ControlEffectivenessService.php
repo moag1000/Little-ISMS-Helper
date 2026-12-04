@@ -183,7 +183,7 @@ class ControlEffectivenessService
         }
 
         // Sort by effectiveness score
-        usort($performance, fn($a, $b) => $b['effectiveness_score'] <=> $a['effectiveness_score']);
+        usort($performance, fn ($a, $b) => $b['effectiveness_score'] <=> $a['effectiveness_score']);
 
         return [
             'top_performing' => array_slice($performance, 0, 10),
@@ -278,7 +278,7 @@ class ControlEffectivenessService
         }
 
         // Sort overdue controls by days overdue
-        usort($overdueControls, fn($a, $b) => ($b['days_overdue'] ?? 9999) <=> ($a['days_overdue'] ?? 9999));
+        usort($overdueControls, fn ($a, $b) => ($b['days_overdue'] ?? 9999) <=> ($a['days_overdue'] ?? 9999));
 
         return [
             'distribution' => $aging,
@@ -366,7 +366,7 @@ class ControlEffectivenessService
         }
 
         // Sort by total reduction descending
-        usort($matrix, fn($a, $b) => $b['total_reduction'] <=> $a['total_reduction']);
+        usort($matrix, fn ($a, $b) => $b['total_reduction'] <=> $a['total_reduction']);
 
         return [
             'matrix' => $matrix,
@@ -428,7 +428,7 @@ class ControlEffectivenessService
         }
 
         // Sort by category name (A.5, A.6, etc.)
-        usort($result, fn($a, $b) => strcmp($a['category'], $b['category']));
+        usort($result, fn ($a, $b) => strcmp($a['category'], $b['category']));
 
         return $result;
     }

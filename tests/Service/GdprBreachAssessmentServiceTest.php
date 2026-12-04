@@ -305,13 +305,27 @@ class GdprBreachAssessmentServiceTest extends TestCase
             $assessment = $this->service->assessBreachRisk($dataTypes, $scale);
 
             // Assert
-            $this->assertSame($expectedLevel, $assessment['risk_level'],
-                sprintf("[%s] Risk level mismatch for data types: %s at scale: %s (score: %s)",
-                    $name, implode(', ', $dataTypes), $scale, $assessment['score'])
+            $this->assertSame(
+                $expectedLevel,
+                $assessment['risk_level'],
+                sprintf(
+                    "[%s] Risk level mismatch for data types: %s at scale: %s (score: %s)",
+                    $name,
+                    implode(', ', $dataTypes),
+                    $scale,
+                    $assessment['score']
+                )
             );
-            $this->assertSame($expectedReportable, $assessment['is_reportable'],
-                sprintf("[%s] Reportability mismatch for data types: %s at scale: %s (score: %s)",
-                    $name, implode(', ', $dataTypes), $scale, $assessment['score'])
+            $this->assertSame(
+                $expectedReportable,
+                $assessment['is_reportable'],
+                sprintf(
+                    "[%s] Reportability mismatch for data types: %s at scale: %s (score: %s)",
+                    $name,
+                    implode(', ', $dataTypes),
+                    $scale,
+                    $assessment['score']
+                )
             );
         }
     }

@@ -224,8 +224,14 @@ final class MfaLoginPathsTest extends TestCase
         $user = self::user(9, mfa: true);
         $session = self::session();
         $passport = new SelfValidatingPassport(new UserBadge('u9', static fn () => $user));
-        $event = new LoginSuccessEvent($this->createStub(AuthenticatorInterface::class), $passport,
-            new PostAuthenticationToken($user, 'api_token', []), self::request($session), null, 'api_token');
+        $event = new LoginSuccessEvent(
+            $this->createStub(AuthenticatorInterface::class),
+            $passport,
+            new PostAuthenticationToken($user, 'api_token', []),
+            self::request($session),
+            null,
+            'api_token'
+        );
         $this->listener()->onLoginSuccess($event);
 
         self::assertNull($session->get(MfaSessionState::KEY));
@@ -257,8 +263,14 @@ final class MfaLoginPathsTest extends TestCase
             ? new \ReflectionClass($authenticator)->newInstanceWithoutConstructor()
             : $this->createStub(AuthenticatorInterface::class);
         self::assertInstanceOf(AuthenticatorInterface::class, $instance);
-        $event = new LoginSuccessEvent($instance, $passport, $token,
-            self::request($session), new RedirectResponse('/de/target'), 'main');
+        $event = new LoginSuccessEvent(
+            $instance,
+            $passport,
+            $token,
+            self::request($session),
+            new RedirectResponse('/de/target'),
+            'main'
+        );
         $this->listener()->onLoginSuccess($event);
 
         return $event;

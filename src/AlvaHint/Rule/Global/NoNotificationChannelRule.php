@@ -26,7 +26,8 @@ class NoNotificationChannelRule extends AbstractGlobalAlvaHintRule
 {
     public function __construct(
         private readonly NotificationChannelRepository $channelRepository,
-    ) {}
+    ) {
+    }
 
     public function key(): string
     {

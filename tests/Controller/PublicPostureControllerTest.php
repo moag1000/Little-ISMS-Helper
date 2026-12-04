@@ -51,8 +51,11 @@ final class PublicPostureControllerTest extends WebTestCase
 
         // Should be 404 (no such token) and NOT a 302 redirect to /de/trust/...
         $response = $client->getResponse();
-        self::assertNotSame(302, $response->getStatusCode(),
-            'Route must not redirect to a locale-prefixed URL. Got: ' . $response->headers->get('Location'));
+        self::assertNotSame(
+            302,
+            $response->getStatusCode(),
+            'Route must not redirect to a locale-prefixed URL. Got: ' . $response->headers->get('Location')
+        );
         self::assertSame(404, $response->getStatusCode());
     }
 

@@ -57,7 +57,7 @@ final class ExportPolicyTenantZipJob implements AsyncJobInterface
         $standards = (array) $ctx->arg('standards', ExportOptions::DEFAULT_STANDARDS);
         $standards = array_values(array_filter(
             $standards,
-            static fn(mixed $v): bool => is_string($v) && $v !== '',
+            static fn (mixed $v): bool => is_string($v) && $v !== '',
         ));
         if ($standards === []) {
             $standards = ExportOptions::DEFAULT_STANDARDS;

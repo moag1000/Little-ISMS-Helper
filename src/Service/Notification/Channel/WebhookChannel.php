@@ -48,7 +48,8 @@ class WebhookChannel
         private readonly UserUrlHttpClient $httpClient,
         private readonly SecretEncryptionInterface $encryption,
         private readonly ValidatorInterface $validator,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $entityState

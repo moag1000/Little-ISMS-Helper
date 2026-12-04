@@ -41,7 +41,8 @@ class EvidenceReverificationController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
-    ) {}
+    ) {
+    }
 
     /**
      * Reviewer queue — all open tasks for the current tenant.

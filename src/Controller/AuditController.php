@@ -56,7 +56,8 @@ class AuditController extends AbstractController
         private readonly RecordPrefill $recordPrefill,
         private readonly \App\Twig\AppDateFormatExtension $dateFormat,
         private readonly ?InternalAuditCloner $internalAuditCloner = null,
-    ) {}
+    ) {
+    }
     #[Route('/audit', name: 'app_audit_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
@@ -133,7 +134,7 @@ class AuditController extends AbstractController
         $audits = ListQuery::of($this->internalAuditRepository->createQueryBuilder('a')->orderBy('a.id'))->all(); // scoped by the request's tenant filter
 
         $headers = array_map(
-            fn(string $key): string => $this->translator->trans('audit.export.header.' . $key, [], 'audit'),
+            fn (string $key): string => $this->translator->trans('audit.export.header.' . $key, [], 'audit'),
             ['id', 'title', 'scope', 'status', 'planned_date', 'actual_date'],
         );
         $data = [];

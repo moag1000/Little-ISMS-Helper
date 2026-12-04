@@ -26,7 +26,8 @@ final class OcrCapabilityDetector implements OcrCapabilityInterface
         private readonly string $pdftotextBin = 'pdftotext',
         private readonly string $tesseractBin = 'tesseract',
         private readonly ?\Closure $binaryResolver = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Returns true iff the ocr_processing module is active AND both required

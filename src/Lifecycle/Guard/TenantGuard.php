@@ -18,7 +18,8 @@ final class TenantGuard
 {
     public function __construct(
         private readonly TenantContext $tenantContext,
-    ) {}
+    ) {
+    }
 
     public function onGuard(GuardEvent $event): void
     {

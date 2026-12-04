@@ -788,7 +788,7 @@ final class DataImportService
         $trackingRepo = $this->entityManager->getRepository(SampleDataImport::class);
         $trackedImports = $trackingRepo->findBy(['sampleKey' => $sampleKey, 'tenant' => $tenant]);
         // Umgekehrt sortieren → FK-sicherer, neueste Inserts zuerst gelöscht.
-        usort($trackedImports, fn(SampleDataImport $a, SampleDataImport $b) => $b->getId() <=> $a->getId());
+        usort($trackedImports, fn (SampleDataImport $a, SampleDataImport $b) => $b->getId() <=> $a->getId());
 
         $removed = 0;
         $errors = [];

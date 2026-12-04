@@ -132,7 +132,7 @@ final class CrossFrameworkCoverageServiceTest extends TestCase
         // DORA is not in scope, so its transitive coverage should not appear
         self::assertSame(0, $report->transitiveOnlyCount($iso9001));
         $summary = $report->summaryRows();
-        $names = array_map(static fn(array $row): string => $row['framework']->getName(), $summary);
+        $names = array_map(static fn (array $row): string => $row['framework']->getName(), $summary);
         self::assertNotContains('DORA', $names);
     }
 
@@ -255,7 +255,7 @@ final class CrossFrameworkCoverageServiceTest extends TestCase
      */
     private function stubRepository(array $outbound = [], array $inbound = []): ComplianceMappingRepository
     {
-        return new class($outbound, $inbound) extends ComplianceMappingRepository {
+        return new class ($outbound, $inbound) extends ComplianceMappingRepository {
             /**
              * @param array<int, list<ComplianceMapping>> $outbound
              * @param array<int, list<ComplianceMapping>> $inbound
