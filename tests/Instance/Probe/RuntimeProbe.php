@@ -81,11 +81,13 @@ final class RuntimeProbe
         $before = $this->assetTotals($sessions);
         $ran = 0;
         $slowest = 0.0;
+        $seconds = [];
         foreach (Schedule::COMMAND_TASKS as [, $line]) {
             $started = microtime(true);
             $answer = $this->console(explode(' ', $line . ' --no-interaction'), 280);
             $took = microtime(true) - $started;
             $slowest = max($slowest, $took);
+            $seconds[$line] = $took;
             ++$ran;
             ++$this->scenarioChecks;
             $output = $answer['stdout'] . $answer['stderr'];
@@ -101,6 +103,13 @@ final class RuntimeProbe
         }
         $result->number('scheduledCommandsRun', $ran);
         $result->number('slowestCommandSeconds', (int) round($slowest));
+        // Which command is slow stays readable in the job summary (the artifact is not always reachable).
+        arsort($seconds);
+        $result->number('slowestCommands', implode('; ', array_map(
+            static fn (string $line, float $took): string => sprintf('%s %d s', $line, (int) round($took)),
+            array_keys(array_slice($seconds, 0, 3, true)),
+            array_slice($seconds, 0, 3, true),
+        )));
         $result->expect('scheduledCommandsRun', count(Schedule::COMMAND_TASKS));
     }
 
@@ -114,14 +123,20 @@ final class RuntimeProbe
         }
         $data = $this->scenario('mail', $result);
         $recipient = (string) ($data['mails']['to'] ?? '');
-        // A worker: consume the queue until it is empty (the scheduler runs above queued mails too).
-        for ($round = 0; $round < 6; ++$round) {
-            $this->console(['messenger:consume', 'async', '--limit=100', '--time-limit=8', '-q'], 60);
-            if ($this->queueDepth() === 0) {
+        // A worker: consume the queue until it is empty (the scheduler runs above queued mails too — a few hundred
+        // reminder mails stand before the two of this scenario, so the loop is bounded by time, not by a round count).
+        $until = time() + 240;
+        while (time() < $until) {
+            $this->console(['messenger:consume', 'async', '--limit=200', '--time-limit=20', '-q'], 90);
+            if ($this->queueDepth() <= 0) {
                 break;
             }
         }
-        $result->number('mailQueueLeft', $this->queueDepth());
+        $left = $this->queueDepth();
+        if ($left < 0) {
+            $result->fail('mail: `messenger:stats` printed no count for the async transport');
+        }
+        $result->number('mailQueueLeft', $left);
         $mails = [];
         foreach (glob($folder . '/*.eml') ?: [] as $file) {
             $mails[] = (string) file_get_contents($file);
@@ -130,17 +145,30 @@ final class RuntimeProbe
         $ours = array_values(array_filter($mails, static fn (string $m): bool => str_contains($m, $recipient) && str_contains($m, 'ISMS')));
         $this->scenarioChecks += 3;
         if (count($ours) < 2) {
-            $result->fail(sprintf('mail: %d of the 2 queued mails to %s reached the SMTP sink (queue left %d)', count($ours), $recipient, $this->queueDepth()));
+            $result->fail(sprintf('mail: %d of the 2 queued mails to %s reached the SMTP sink (queue left %d)', count($ours), $recipient, $left));
         }
         $withoutLang = 0;
+        $leaks = [];
         foreach ($mails as $mail) {
             $body = quoted_printable_decode($mail);
-            if (str_contains($body, 'zztochter')) {
-                $result->fail('mail: a mail of the holding carries a record name of a subsidiary');
+            // A mail to an account of organisation X carries records of X only: names are `zz<code> …`, accounts
+            // `<slug>@<code>.instance.test` (InstanceSeedCommand). Mails to the subsidiaries carry their own marker.
+            $envelope = preg_match('/^X-Envelope-To: (.*)$/m', $body, $to) === 1 ? $to[1] : '';
+            preg_match_all('/@([a-z0-9]+)\.instance\.test/', $envelope, $domains);
+            foreach (array_unique($domains[1]) as $code) {
+                preg_match_all('/zz(holding|tochter1|tochter2)\b/', $body, $names);
+                foreach (array_unique($names[1]) as $name) {
+                    if ($name !== $code) {
+                        $leaks[$code . ' → ' . $name] = ($leaks[$code . ' → ' . $name] ?? 0) + 1;
+                    }
+                }
             }
-            if (preg_match('/\{\{|\{%|Twig\\\\Error|Unable to find template/', $body) === 1) {
+            if (preg_match('/\{\{|\{%|Twig\\Error|Unable to find template/', $body) === 1) {
                 $result->fail('mail: a mail carries unrendered template code');
             }
+        }
+        foreach ($leaks as $direction => $count) {
+            $result->fail(sprintf('mail: %d mails to an account of one organisation carry a record name of another (%s)', $count, $direction));
         }
         // `lang` is judged on the two mails this run asked for (the queue may hold more, from other runs): a count that
         // depended on how many reminders happened to be due would not be a ratchet.
@@ -155,8 +183,8 @@ final class RuntimeProbe
             $result->fail(sprintf('mail: %d mails without <html lang> (known %d) — WCAG 3.1.1, one language per mail', $withoutLang, $known));
         }
         $result->expect('mailsCaught', 2);
-        if ($this->queueDepth() !== 0) {
-            $result->fail('mail: the queue did not empty after 6 worker runs');
+        if ($left > 0) {
+            $result->fail(sprintf('mail: the queue did not empty within 240 s of worker runs (%d left, %d mails caught)', $left, count($mails)));
         }
     }
 
@@ -239,17 +267,15 @@ final class RuntimeProbe
         return (array) ($decoded['data'] ?? []);
     }
 
+    /** Messages waiting in the async transport; -1 when `messenger:stats` could not be read (never a silent 0). */
     private function queueDepth(): int
     {
         $answer = $this->console(['messenger:stats', '--format=json'], 60);
-        $stats = json_decode(substr($answer['stdout'], (int) strpos($answer['stdout'], '[') ?: (int) strpos($answer['stdout'], '{')), true);
-        foreach ((array) ($stats['transports'] ?? $stats ?? []) as $key => $row) {
-            if (($row['name'] ?? $key) === 'async') {
-                return (int) ($row['count'] ?? 0);
-            }
-        }
+        // The JSON object comes first; `uncountable_transports` holds a list, so the first `[` is NOT the start.
+        $stats = json_decode(substr($answer['stdout'], (int) strpos($answer['stdout'], '{')), true);
+        $count = is_array($stats) ? ($stats['transports']['async']['count'] ?? null) : null;
 
-        return 0;
+        return is_int($count) ? $count : -1;
     }
 
     /**
