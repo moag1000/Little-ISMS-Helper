@@ -18,6 +18,7 @@ use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
 use Doctrine\ORM\Events;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * + WS-9 + multi-framework evidence attachment.
@@ -72,7 +73,11 @@ final class DocumentApprovalListener
         private readonly ?EmailNotificationService $emailNotifier = null,
         private readonly ?UserRepository $userRepository = null,
         private readonly ?DocumentEvidenceAttachmentInterface $evidenceAttachmentService = null,
+        // Lazy: a Doctrine listener is built with the entity manager; these pull in the
+        // module configuration, which tests and the kernel must still be able to replace.
+        #[Autowire(lazy: true)]
         private readonly ?SoaAutoUpdateService $soaAutoUpdate = null,
+        #[Autowire(lazy: true)]
         private readonly ?PolicyFulfillmentSyncService $fulfillmentSync = null,
     ) {
     }
