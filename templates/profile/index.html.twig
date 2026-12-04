@@ -137,7 +137,8 @@
                     </div>
                 {% endblock %}
                 {% block card_body %}
-                    <form method="post" action="{{ path('app_profile_reminder_settings') }}">
+                    {% import '_components/_autosave_status.html.twig' as _autosave %}
+                    <form method="post" action="{{ path('app_profile_reminder_settings') }}" data-controller="autosave" data-unsaved-guard="off">
                         <input type="hidden" name="_token" value="{{ csrf_token('reminder_settings') }}">
                         <div class="form-check form-switch mb-2">
                             <input class="form-check-input" type="checkbox" role="switch" id="reminderDigestEnabled"
@@ -147,7 +148,8 @@
                             </label>
                         </div>
                         <p class="small text-muted mb-3">{{ 'user.profile.reminders.digest_help'|trans({'%hour%': '%02d:00'|format(reminder_digest_hour)}, 'user') }}</p>
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-end align-items-center">
+                            {{ _autosave.status() }}
                             <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">{{ 'common.save'|trans({}, 'messages') }}</button>
                         </div>
                     </form>
@@ -166,7 +168,8 @@
                 {% endblock %}
                 {% block card_body %}
                     {% import '_components/_alva.html.twig' as faAlvaPrev %}
-                    <form method="post" action="{{ path('app_profile_alva_settings') }}">
+                    {% import '_components/_autosave_status.html.twig' as _autosave %}
+                    <form method="post" action="{{ path('app_profile_alva_settings') }}" data-controller="autosave" data-unsaved-guard="off">
                         <input type="hidden" name="_token" value="{{ csrf_token('alva_settings_' ~ user.id) }}">
 
                         {# Preview + controls side-by-side on md+ #}
@@ -229,7 +232,8 @@
                             </div>
                         </div>
 
-                        <div class="mt-3 d-flex justify-content-end">
+                        <div class="mt-3 d-flex justify-content-end align-items-center">
+                            {{ _autosave.status() }}
                             <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm">
                                 <i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i>
                                 {{ 'common.save'|trans({}, 'messages') }}

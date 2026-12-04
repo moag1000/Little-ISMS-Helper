@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Controller\Trait\AutosaveResponseTrait;
 use App\Entity\User;
 use App\Enum\MenuDensity;
 use App\Form\UserType;
@@ -31,6 +32,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted('ROLE_USER')]
 class ProfileController extends AbstractController
 {
+    use AutosaveResponseTrait;
+
     public function __construct(
         private readonly FileUploadSecurityService $fileUploadSecurityService,
         private readonly SluggerInterface $slugger,
@@ -182,6 +185,9 @@ class ProfileController extends AbstractController
         $user->setAlvaCompanionPosition($position);
 
         $entityManager->flush();
+        if ($this->isAutosave($request)) {
+            return $this->autosaved();
+        }
 
         $this->addFlash('success', $translator->trans('user.profile.success.alva_settings', [], 'user'));
 
@@ -197,6 +203,9 @@ class ProfileController extends AbstractController
         $user = $this->getUser();
         $user->setReminderDigestEnabled($request->request->getBoolean('reminder_digest_enabled'));
         $entityManager->flush();
+        if ($this->isAutosave($request)) {
+            return $this->autosaved();
+        }
         $this->addFlash('success', 'user.profile.success.reminder_settings');
 
         return $this->redirectToRoute('app_profile', ['_locale' => $request->getLocale()]);

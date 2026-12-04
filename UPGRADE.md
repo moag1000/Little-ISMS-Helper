@@ -258,6 +258,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   alles wie bisher.
 
 - **Paralleles Bearbeiten (Migration `Version20261204220000_VersionColumnForEditableEntities`).** Bisher gewann beim
+- **Autosave für reine Einstellungen.** Die Karten „Erinnerungen“ und „Alva“ im Profil speichern nach kurzer
+  Verzögerung selbst, sofort beim Verlassen der Seite; der Stand „Speichert / Gespeichert / Nicht gespeichert“ steht
+  neben dem Speichern-Knopf, der Knopf bleibt. Alles mit Nachweiswirkung (Freigaben, Statusschritte, Werte mit
+  Begründung) bleibt ein bewusster Klick.
+- **Paralleles Bearbeiten (Migration `Version20261204200000_VersionColumnForEditableEntities`).** Bisher gewann beim
   gleichzeitigen Bearbeiten derselben Zeile der letzte Klick, ohne Hinweis. Jede Entität mit Bearbeiten-Formular trägt
   jetzt eine Versionsspalte (`lock_version`, Bestandszeilen 0); ein Formular, das vor einer fremden Speicherung
   geöffnet wurde, zeigt „inzwischen geändert“, die Eingaben bleiben stehen. Ein echtes Gleichzeitig-Speichern endet

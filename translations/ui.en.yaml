@@ -236,6 +236,10 @@ ui:
             settings_imported: 'Dashboard settings imported.'
         error: 'Error'
         forbidden: 'Permission denied'
+        autosave:
+            saving: 'Saving …'
+            saved: 'Saved'
+            failed: 'Not saved'
         unsaved_changes:
             title: 'Unsaved changes'
             message: 'If you leave this page, your entries are lost.'

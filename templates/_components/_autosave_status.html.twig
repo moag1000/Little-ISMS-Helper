@@ -1,0 +1,11 @@
+{#
+ # Autosave state line ("Speichert …" / "Gespeichert" / "Nicht gespeichert") for a settings form
+ # mounted with the `autosave` Stimulus controller. Always visible, announced politely.
+ #
+ # Usage (inside <form data-controller="autosave" data-unsaved-guard="off" …>):
+ #   {% import '_components/_autosave_status.html.twig' as _autosave %}
+ #   {{ _autosave.status() }}
+ #}
+{% macro status() %}
+    <span class="fa-autosave-status small" role="status" aria-live="polite" data-autosave-target="status"></span>
+{% endmacro %}

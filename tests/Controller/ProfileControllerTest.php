@@ -163,6 +163,26 @@ class ProfileControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function testReminderSettingsAutosaveAnswers204WithoutFlashAndStaysAForm(): void
+    {
+        $this->loginAsUser($this->testUser);
+        $crawler = $this->client->request('GET', '/en/profile');
+        $form = $crawler->filter('form[action$="/profile/reminder-settings"]');
+        // Without JavaScript the form still has its save button; with it, the autosave controller.
+        $this->assertCount(1, $form);
+        $this->assertCount(1, $form->filter('button[type="submit"]'));
+        $this->assertSame('autosave', $form->attr('data-controller'));
+
+        $this->client->request('POST', '/en/profile/reminder-settings', [
+            '_token' => $form->filter('input[name="_token"]')->attr('value'),
+            '_autosave' => '1',
+            'reminder_digest_enabled' => '0',
+        ]);
+        $this->assertResponseStatusCodeSame(204);
+        $this->assertEmpty($this->client->getRequest()->getSession()->getFlashBag()->peekAll());
+    }
+
+    #[Test]
     public function testEditDisplaysProfileForm(): void
     {
         $this->loginAsUser($this->testUser);

@@ -212,6 +212,12 @@ eine echte Kollision auf Flush ist 409 statt 500 (`OptimisticLockSubscriber`, AP
 | Veraltetes `If-Match` an PUT/PATCH = 409 | `TenantAwareStateProcessorIfMatchTest` |
 | Der MCP-Schreibweg läuft als Unteranfrage über /api, also über denselben Prozessor und dieselbe 409-Abbildung; er sendet kein `If-Match` | `TenantAwareStateProcessorIfMatchTest` |
 
+## Autosave
+
+Autosave gibt es nur für reine Einstellungen (Stimulus `autosave`, Antwort 204 über `AutosaveResponseTrait`), nie für
+Formulare mit Nachweiswirkung; der Speichern-Knopf bleibt. Ein Autosave-Post ist ein normaler POST mit CSRF-Token und
+denselben Rechten wie der Knopf; GET schreibt nie.
+
 ## Öffentliche Wege (S25)
 
 | Invariante | Beleg |

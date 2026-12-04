@@ -9935,3 +9935,14 @@ a.fa-tabs__nav-item {
 .fa-suggestion__text {
     white-space: pre-line;
 }
+
+/* Autosave state line next to the save button of a settings form (never colour alone: the words change). */
+.fa-autosave-status {
+    margin-inline-end: var(--space-3);
+    color: var(--text-muted);
+}
+
+.fa-autosave-status[data-state="failed"] {
+    color: var(--danger-strong);
+    font-weight: 600;
+}
