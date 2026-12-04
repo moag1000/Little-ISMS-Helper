@@ -37,7 +37,7 @@ final class CoverageCheckTest extends TestCase
     {
         $dir = sys_get_temp_dir() . '/w14-report-' . bin2hex(random_bytes(3));
         mkdir($dir . '/results', 0775, true);
-        foreach (['rest', 'mcp', 'write', 'runtime', 'browser', 'ux'] as $probe) {
+        foreach (['rest', 'mcp', 'write', 'runtime', 'browser', 'modals', 'ux'] as $probe) {
             file_put_contents($dir . "/results/$probe.json", json_encode([
                 'probe' => $probe, 'ok' => true, 'failures' => [], 'failureCount' => 0,
                 'numbers' => ['cells' => 0, 'pagesChecked' => 0], 'expect' => ['cells' => 0, 'pagesChecked' => 0], 'matrix' => [],
