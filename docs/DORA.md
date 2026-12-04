@@ -66,8 +66,8 @@ Rechtsaktnummern: `config/dora_level2_acts.yaml`, geprüft von `DoraLevel2Catalo
 | `CDR-Oversight-Fees-Art.X` | Überwachungsgebühren (Art. 43 Abs. 2) | CDR (EU) 2024/1505 | ja |
 
 Alle zwölf Rechtsakte der Tabelle sind am Primärtext gelesen. CDR (EU) 2025/420 (Zusammensetzung des gemeinsamen
-Untersuchungsteams, Art. 41 Abs. 2) richtet sich nur an die Behörden und hat keine Katalogzeilen. Von 2024/1774 ist der
-Text bis Art. 41 Abs. 2 Buchst. a gelesen; die Schlussbestimmungen dahinter nicht, der Katalog führt sie nicht. Frühere
+Untersuchungsteams, Art. 41 Abs. 2) richtet sich nur an die Behörden und hat keine Katalogzeilen. 2024/1774 ist vollständig gelesen
+(Art. 1–41, Art. 42 Inkrafttreten; der Katalog führt Art. 42 nicht). Frühere
 Nummern (erfundene oder aus Entwürfen übernommene Artikel) setzen die Migrationen `Version20261204010000_DoraLevel2ArticleNumbers`
 (Welle 1) und `Version20261204020000_DoraLevel2ArticleNumbersWave2` (2024/1774, 2025/1190, 2024/1502, 2024/2956)
 in place um; Einzelheiten und Betreiberhinweise in `UPGRADE.md`.

@@ -805,27 +805,20 @@ BSI Standard 200-4 provides the German Federal Office for Information Security's
 ### NIS2 Directive Compliance
 **When user asks**: "Are we NIS2 compliant for BCM?" or "NIS2 BCM requirements"
 **Response**:
-1. **Article 21(2)(d)**: Business continuity, crisis management, emergency procedures
+1. **Article 21(2)(c)**: Aufrechterhaltung des Betriebs, Backup-Management, Wiederherstellung nach einem Notfall, Krisenmanagement
    - ✅ BC plans exist (`BusinessContinuityPlan`)
    - ✅ Crisis teams configured (`CrisisTeam`)
    - ⚠️ Emergency procedures documented but not automated
-2. **Article 21(2)(e)**: Security in network and information systems
-   - ✅ ICT readiness via asset-process relationships
-   - ✅ Backup procedures documented
+2. **Article 21(2)(c)** (Backup/Wiederherstellung) und **(i)** (Management von Anlagen): ICT readiness via asset-process relationships, Backup-Verfahren dokumentiert
 3. **Article 23**: Reporting Obligations
-   - ⚠️ **Gap**: No 24h early warning mechanism
-   - ⚠️ **Gap**: No 72h incident report automation
-   - Workaround: Manual incident reporting via `Incident` entity
-4. **Article 21(3)**: Risk management
+   - ✅ Fristen 24 h / 72 h / ein Monat plant `Incident\ReportingPlanner` (Modul `nis2_dora`), Erinnerung über `ReportingDutySource` (Quelle: `Incident::requiresNis2Reporting()`); Zwischenbericht nur auf Ersuchen des CSIRT (Art. 23 Abs. 4 Buchst. c)
+4. **Article 21(3)**: Lieferkette (Schwachstellen der unmittelbaren Anbieter) — Risikobezug BIA/Risiko
    - ✅ BIA integrated with risk assessment
    - ✅ `BusinessProcess::getProcessRiskLevel()` combines BIA + risks
 
 **Current Compliance**: ~65% ✅
 
-**Gaps to Address**:
-1. 🔴 **Critical**: 24h/72h reporting SLA tracking
-2. 🔴 **Critical**: Early warning system for critical incidents
-3. 🟠 **High**: Automated BCM escalation from incidents
+**Gaps to Address:** Der frühere Gap „24h/72h-Fristen und Frühwarnung“ ist durch den `ReportingPlanner` geschlossen. Offen prüfen: automatische BCM-Eskalation aus Vorfällen (vor „fehlt“ im Code nachsehen).
 
 ## Troubleshooting & Optimization
 

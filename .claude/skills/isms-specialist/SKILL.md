@@ -268,46 +268,31 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 
 ### Core Pillars
 
-**1. ICT Risk Management (Articles 5-16)**
-- **Article 6**: ICT systems, protocols, tools
-  - Mapping: **ISO 27001 A.8.1, A.8.9, A.8.16, A.8.19**
-- **Article 8**: Identification & classification
-  - Mapping: **ISO 27001 A.5.9, A.5.10, Asset Management**
-- **Article 9**: Protection & prevention
-  - Mapping: **ISO 27001 A.8.5, A.8.24 (crypto), A.8.23 (filtering)**
-- **Article 10**: Detection
-  - Mapping: **ISO 27001 A.8.16 (monitoring)**
-- **Article 11**: Response & recovery
-  - Mapping: **ISO 27001 A.5.24-A.5.28 (incident), A.5.29-A.5.30** (→ BCM)
-- **Article 13**: Communication
-  - Mapping: **ISO 27001 A.5.24, A.5.26**
-- **Article 15**: ICT-related incident management
-  - Mapping: **ISO 27001 A.5.24-A.5.28**
+**Artikelüberschriften der VO (EU) 2022/2554, DE-Fassung geprüft 2026-12-04 (`docs/compliance/rechtstexte/`, PR #1317):**
 
-**2. ICT-related Incident Reporting (Articles 17-23)**
-- **Article 19**: Classification of incidents (major/significant)
-- **Article 20**: Voluntary notifications
-- **Article 23**: Centralized reporting to authorities
-- **Timeline**: Initial report within 4h, interim updates, final report
-- Mapping: **ISO 27001 A.5.24, A.5.26, A.6.8**
+**1. IKT-Risikomanagement (Art. 5–16)**
+- **Art. 5** Governance und Organisation · **Art. 6** IKT-Risikomanagementrahmen · **Art. 7** IKT-Systeme, -Protokolle und -Tools — ISO 27001 A.8.1, A.8.9, A.8.16, A.8.19
+- **Art. 8** Identifizierung (Funktionen, Assets, Abhängigkeiten) — A.5.9, A.5.10
+- **Art. 9** Schutz und Prävention (Abs. 4 u. a. starke Authentifizierung, Kryptografie) — A.8.5, A.8.24, A.8.23
+- **Art. 10** Erkennung — A.8.16 · **Art. 11** Reaktion und Wiederherstellung — A.5.24–A.5.30 (→ BCM)
+- **Art. 12** Backup, Wiedergewinnung · **Art. 13** Lernprozesse · **Art. 14** Kommunikation · **Art. 15** Harmonisierung (RTS) · **Art. 16** vereinfachter Rahmen
 
-**3. Digital Operational Resilience Testing (Articles 24-27)**
-- **Article 25**: General testing requirements
-- **Article 26**: Advanced testing (TLPT - Threat-Led Penetration Testing)
-- **Article 27**: Requirements for testers
-- Mapping: **ISO 27001 A.5.7 (threat intel), A.8.8 (vuln mgmt)**
+**2. IKT-Vorfälle (Art. 17–23)**
+- **Art. 17** Behandlungsprozess · **Art. 18** Klassifizierung von Vorfällen und Cyberbedrohungen · **Art. 19** Meldung schwerwiegender Vorfälle und freiwillige Meldung erheblicher Cyberbedrohungen
+- **Art. 20** Harmonisierung von Inhalt und Vorlagen · **Art. 21** Zentralisierung der Berichterstattung · **Art. 22** Rückmeldungen der Aufsicht · **Art. 23** zahlungsbezogene Vorfälle
+- Fristen und Inhalte stehen im CDR 2025/301 (nicht in der Verordnung); Mapping: A.5.24, A.5.26, A.6.8
 
-**4. ICT Third-Party Risk Management (Articles 28-44)**
-- **Article 28**: Key contractual provisions
-- **Article 29**: Preliminary assessment
-- **Article 30**: Key elements of ICT contracts
-- **Article 31**: Oversight framework
-- **Critical/Important ICT service providers**: Enhanced obligations
-- Mapping: **ISO 27001 A.5.19-A.5.23 (supplier security)**
+**3. Testen der Resilienz (Art. 24–27)**
+- **Art. 24** allgemeine Anforderungen · **Art. 25** Test von IKT-Tools und -Systemen · **Art. 26** TLPT (mindestens alle drei Jahre, Abs. 1; Umsetzung CDR 2025/1190) · **Art. 27** Anforderungen an Tester
+- Mapping: A.5.7, A.8.8
 
-**5. Information Sharing (Articles 45-49)**
-- Cyber threat information sharing arrangements
-- Mapping: **ISO 27001 A.5.7 (threat intelligence)**
+**4. IKT-Drittparteien (Art. 28–44)**
+- **Art. 28** allgemeine Prinzipien (u. a. Informationsregister) · **Art. 29** Konzentrationsrisiko · **Art. 30** wesentliche Vertragsbestimmungen
+- **Art. 31** Einstufung kritischer IKT-Drittdienstleister · **Art. 32–40** Überwachungsrahmen (federführende Überwachungsbehörde, Befugnisse, Inspektionen) · **Art. 41** Harmonisierung der Überwachungsvoraussetzungen · **Art. 43** Gebühren · **Art. 44** internationale Zusammenarbeit
+- Mapping: A.5.19–A.5.23
+
+**5. Informationsaustausch und Aufsicht (Art. 45–58)**
+- **Art. 45** Vereinbarungen über den Austausch von Informationen zu Cyberbedrohungen (A.5.7); Art. 46–49 Behörden und Zusammenarbeit; Art. 50–54 Sanktionen; Art. 58 Überprüfungsklausel; Art. 64 Anwendung ab 17.01.2025
 
 ### DORA Level 2 (verbindliche Nummern: `DORA_REFERENCE.md`, Katalog `DoraRtsItsCatalogueLoader`)
 
@@ -323,7 +308,7 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 | Informationsregister (Art. 28(3)) | CIR (EU) 2024/2956 |
 
 Gegen den Primärtext gelesen: Titel, Rechtsgrundlage und Daten aller Zeilen (2026-12-03); Artikelgliederung samt Inhalt aller zwölf Akte der Tabelle `config/dora_level2_acts.yaml` (2026-12-04, Katalogkorrektur in zwei Wellen; 2025/420 nur Behörden, ohne Zeilen; 2024/1774 gelesen bis Art. 41 Abs. 2 Buchst. a).
-Die Artikelnummern aller zwölf Akte sind bestätigt; die Schlussbestimmungen von 2024/1774 (hinter Art. 41 Abs. 2) sind nicht gelesen.
+Die Artikelnummern aller zwölf Akte sind bestätigt; 2024/1774 ist seit 2026-12-04 vollständig gelesen (Art. 42 Inkrafttreten am zwanzigsten Tag nach Veröffentlichung). Die PDFs liegen in `docs/compliance/rechtstexte/` (PR #1317).
 „2024/2955“ als Meldeformular-ITS gibt es nicht (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
 tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
 
@@ -342,7 +327,7 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
 
 **Phase 2: Implementation**
 1. Enhance incident classification (major vs. significant)
-2. Implement 4h reporting capability
+2. Meldefristen im Tool nutzen (Planer `Incident\ReportingPlanner`, Frist-Quelle `ReportingDutySource`; Inhalte/Fristen: CDR 2025/301)
 3. Establish TLPT program (for in-scope entities)
 4. Review all ICT contracts for DORA clauses
 
@@ -359,7 +344,7 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
 - **Published**: Official Journal L 333, December 27, 2022
 - **Entry into force**: January 16, 2023
 - **Transposition deadline**: October 17, 2024 (Member States)
-- **Application**: October 18, 2024 (21-month grace period for entities)
+- **Application**: ab 18. Oktober 2024 (Art. 41 Abs. 1; Umsetzungsfrist 17. Oktober 2024) — eine „Schonfrist von 21 Monaten“ steht nicht im Text
 - **Official Text**: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
 - **Replaces**: Directive (EU) 2016/1148 (NIS1)
 
@@ -370,10 +355,7 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
   6 March 2026, and the BSI grace period **expired on 31 July 2026** — late
   registration is now subject to fines. Scope grew from ~4,500 to ~29,500
   entities.
-- **Entry into Force**: Before end of 2025 (law enters into force day after promulgation)
-- **Impact**: ~29,000 companies will be obliged to implement cybersecurity measures
-- **No Transition Period**: Obligations apply immediately from law's entry into force
-- **Previous Delays**: Legislative process delayed due to early Federal elections (February 2025), requiring reintroduction of draft bill
+- **Impact**: ca. 29.000 Einrichtungen betroffen (Sekundärangabe)
 
 **Scope**:
 - **Essential entities**: Energy, transport, banking, health, critical infrastructure
@@ -384,27 +366,17 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
 
 **Article 21: Cybersecurity Risk Management Measures**
 
-**Article 21(2) - Technical & Organizational Measures**:
-- **(a)** Risk analysis & information security policies
-  - Mapping: **ISO 27001 Clause 6.1, A.5.1**
-- **(b)** Incident handling
-  - Mapping: **ISO 27001 A.5.24-A.5.28**
-- **(c)** Business continuity (backup, disaster recovery, crisis management)
-  - Mapping: **ISO 27001 A.5.29, A.5.30** (→ BCM specialist)
-- **(d)** Supply chain security
-  - Mapping: **ISO 27001 A.5.19-A.5.23**
-- **(e)** Security in network & information systems (procurement, development, maintenance)
-  - Mapping: **ISO 27001 A.8.9, A.8.25-A.8.34**
-- **(f)** Access control policies
-  - Mapping: **ISO 27001 A.5.15-A.5.18, A.8.2-A.8.5**
-- **(g)** Asset management
-  - Mapping: **ISO 27001 A.5.9, A.5.10**
-- **(h)** Authentication (MFA, encryption, privileged accounts)
-  - Mapping: **ISO 27001 A.8.5, A.8.24**
-- **(i)** Cryptography
-  - Mapping: **ISO 27001 A.8.24**
-- **(j)** Personnel security, awareness training
-  - Mapping: **ISO 27001 A.6.1-A.6.8**
+**Article 21(2) - Maßnahmen (Buchstaben am Wortlaut der Richtlinie, DE-Fassung, geprüft 2026-12-04)**:
+- **(a)** Konzepte zu Risikoanalyse und Sicherheit für Informationssysteme — ISO 27001 Cl. 6.1, A.5.1
+- **(b)** Bewältigung von Sicherheitsvorfällen — A.5.24–A.5.28
+- **(c)** Aufrechterhaltung des Betriebs (Backup, Wiederherstellung, Krisenmanagement) — A.5.29, A.5.30 (→ BCM specialist)
+- **(d)** Sicherheit der Lieferkette — A.5.19–A.5.23
+- **(e)** Erwerb, Entwicklung, Wartung von Netz-/Informationssystemen inkl. Management und Offenlegung von Schwachstellen — A.8.8, A.8.9, A.8.25–A.8.34
+- **(f)** Konzepte und Verfahren zur Bewertung der Wirksamkeit der Maßnahmen — Cl. 9.1, 9.3
+- **(g)** Cyberhygiene und Schulungen — A.6.3
+- **(h)** Kryptografie und gegebenenfalls Verschlüsselung — A.8.24
+- **(i)** Sicherheit des Personals, Zugriffskontrolle, Management von Anlagen — A.6.1–A.6.8, A.5.9, A.5.10, A.5.15–A.5.18, A.8.2–A.8.5
+- **(j)** Multi-Faktor- oder kontinuierliche Authentifizierung, gesicherte Kommunikation, ggf. Notfallkommunikation — A.8.5, A.5.14. MFA ist hier eine Maßnahmenkategorie unter dem risikobasierten Abs. 1, **keine** Pflicht „MFA für alle Konten“ (Belege: `docs/compliance/rechtstexte/README.md`).
 
 **Article 23: Reporting Obligations**
 - **Early warning**: Within 24h of awareness
@@ -412,21 +384,17 @@ mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prü
 - **Final report**: Within 1 month
 - Mapping: **ISO 27001 A.5.26**
 
-**Article 24: Supervisory Measures**
-- National authorities can conduct on-site inspections
-- Compliance audits
+**Article 20 / 24 / 32–34** (am Text geprüft): Art. 20 Governance — Leitungsorgane billigen die Maßnahmen, überwachen die Umsetzung und haften; Art. 24 Verwendung europäischer Cybersicherheitszertifizierungsschemata (nicht Aufsicht); Aufsicht über wesentliche Einrichtungen Art. 32, über wichtige Art. 33; Geldbußen Art. 34.
 
 ### German NIS2UmsuCG Specifics
 
 **Key Changes**:
 1. **BSI** (Bundesamt für Sicherheit in der Informationstechnik) = competent authority
 2. **Sectoral authorities** for specific sectors (BaFin for finance, etc.)
-3. **Penalties**: Up to €10M or 2% of global turnover (essential), €7M/1.4% (important)
+3. **Bußgelder** (Richtlinie Art. 34 Abs. 4/5): Höchstbetrag von mindestens 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes (wesentliche), mindestens 7 Mio. EUR oder 1,4 % (wichtige); die deutschen Beträge im BSIG nicht aus der Richtlinie ableiten
 4. **Management liability**: Board members personally liable
 
-**Registration Requirement**:
-- Entities must register with BSI
-- Deadline: 6 months after German law effective
+**Registration Requirement**: Registrierung beim BSI (Fristen und Portalstand: `DORA_ABGRENZUNG.md` Abschnitt 2)
 
 ## TISAX / VDA-ISA Knowledge
 
@@ -479,7 +447,7 @@ covers a requirement before proposing new work.
   - BaFin requirements
 - Example: A.8.5 (Secure authentication) covers:
   - DORA Art. 9 (Protection)
-  - NIS2 Art. 21(2)(h) (Authentication)
+  - NIS2 Art. 21(2)(j) (Multi-Faktor-Authentifizierung)
   - BAIT 2.2 (Access control) — only for institutions still outside DORA scope
 
 **3. Evidence Reuse**
@@ -638,7 +606,7 @@ covers a requirement before proposing new work.
      - Implement missing controls
      - Document in SoA: `/soa/`
    - **Incident Reporting** (Art. 17-23):
-     - Implement 4h reporting workflow (custom development needed)
+     - Meldefristen: im Tool vorhanden (`Incident\ReportingPlanner`), Erstmeldung/Folgemeldungen nach CDR 2025/301
      - Define incident classification (major vs. significant)
      - Establish authority contact procedures
    - **Resilience Testing** (Art. 24-27):
