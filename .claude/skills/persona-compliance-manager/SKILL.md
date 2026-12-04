@@ -92,14 +92,14 @@ allowed-tools: Read, Grep, Glob
 
 **Die Idee:** Frameworks, Mappings und Branchen-Profile gehören in **versionierte YAML-Files** statt nur als DB-Daten oder Excel-Imports.
 
-- **Frameworks** (`fixtures/frameworks/iso27001-2022.yaml`, `bsi-it-grundschutz-kompendium-2024.yaml`, `dora.yaml`, `nis2-directive.yaml`, `bdsg.yaml`, …):
-  - Schema-validiertes YAML (JSON-Schema in `docs/library-schema.json`)
+- **Frameworks** (`fixtures/library/frameworks/` (z. B. `bsi-it-grundschutz-2024.yaml`, `nis2-art21_v1.0.yaml`) und `fixtures/library/catalogues/`, …):
+  - Schema-validiertes YAML (JSON-Schema in `docs/library-schema.json` (siehe `fixtures/library/README.md`))
   - Git-versioniert → Diff zwischen ISO 27001:2013 → 2022 ist nachvollziehbar
   - Community-Contribute-fähig: Verbände, Zertifizierungsstellen, Behörden können Bibliotheken pflegen
-- **Mappings** (`fixtures/mappings/iso27001-to-nis2-art21.yaml`, `dora-to-iso27001.yaml`, …):
+- **Mappings** (`fixtures/library/mappings/` (z. B. `bafin-bait_to_dora_v1.0.yaml`), …):
   - Eigenständige Artefakte mit eigener Versionierung, Validity-Range, Quelle/Methodik-Beschreibung
   - Diff-fähig: "Mapping wurde in v2 überarbeitet, weil ENISA-Guidance 2024-09 erschien"
-- **Branchen-Presets** (`fixtures/presets/de-mittelstand-nis2.yaml`, `de-bafin-financial.yaml`, `kritis-energie.yaml`, …):
+- **Branchen-Presets** (`fixtures/library/presets/de-mittelstand-nis2.yaml`, `de-bafin-financial.yaml`, `kritis-energie.yaml`, …):
   - Bündel: Liste von Frameworks + Default-Risikoappetit + sinnvolle Tags + initiale Maßnahmen
   - Onboarding-Wizard: "Profil 'KRITIS-Energie' wählen → Lädt 5 Frameworks + 12 Mappings + 200 vorausgewählte Controls"
 

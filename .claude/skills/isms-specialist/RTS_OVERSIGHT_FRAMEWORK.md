@@ -1,6 +1,6 @@
 # DORA RTS - Oversight Framework for Critical ICT Third-Party Providers
 
-> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: Aufsichtsbedingungen/JET: CDR (EU) 2025/295 und 2025/420 (Art. 41); Kriterien kritische Anbieter 2024/1502, Gebühren 2024/1505; 2024/1859 gibt es hier nicht. Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
+> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: Aufsichtsbedingungen: CDR (EU) 2025/295; CDR (EU) 2025/420 betrifft nur das gemeinsame Untersuchungsteam (Art. 1–6, richtet sich an die Behörden, im Tool keine Zeilen); Kriterien kritische Anbieter 2024/1502, Gebühren 2024/1505; 2024/1859 gibt es hier nicht. Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
 
 **Commission Delegated Regulation (EU) 2024/1859**
 

@@ -1,6 +1,6 @@
-# DORA im Umfeld: EBA-Leitlinien, NIS-2, KRITIS/CER, BSIG — Stand 2026-12-03
+# DORA im Umfeld: EBA-Leitlinien, NIS-2, KRITIS/CER, BSIG — Stand 2026-12-04
 
-**Quellenlage:** Behördenseiten (BSI, EBA) gelesen, keine Gesetzestexte (BGBl., EU-Texte). Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
+**Quellenlage:** Behördenseiten (BSI, EBA) gelesen; Gesetzestext nur für das KRITIS-Dachgesetz (Abschnitt 3), BSIG und EU-Texte nicht. Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
 Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung ersetzt das nicht.
 
 ## 1. DORA ↔ NIS-2 (Lex specialis)
@@ -22,7 +22,10 @@ Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung er
 - Meldefristen (BSI-Seite „NIS-2-Meldepflicht“, Stand 06/2026, gelesen): Frühwarnung innerhalb 24 Stunden nach Kenntnis, Folgemeldung 72 Stunden, Abschlussmeldung spätestens nach einem Monat; Einrichtungen, die ab 06.12.2025 betroffen sind, melden vor der Registrierung über ein MIP-Formular. Konkretes Registrierungsdatum und Nachweispflichten bwE/wE: nicht gelesen. Im Tool siehe `NIS2_REFERENCE.md`.
 
 ## 3. KRITIS-Dachgesetz / CER-Richtlinie
-- BSI „KRITIS aktuell“ (gelesen 2026-12-03, Seite Stand 11/2026): Eintrag vom 17.03.2026, das KRITIS-Dachgesetz (setzt die CER-Richtlinie um) „ist in Kraft getreten“. Registrierungs- und Resilienzpflichten sowie die genaue Verkündungsstelle: **nicht ermittelt**, BMI-Seite war nicht abrufbar. Vor Aussagen prüfen: BMI, BBK, Bundesgesetzblatt.
+- **Belegt am Gesetzestext (gesetze-im-internet.de, gelesen 2026-12-04):** KRITIS-Dachgesetz vom 11.03.2026 (BGBl. 2026 I Nr. 66), Textnachweis ab 17.03.2026, geändert durch Art. 8 des Gesetzes vom 21.07.2026 (BGBl. 2026 I Nr. 221; Änderungstext nicht gelesen). Inkrafttreten Art. 11 Abs. 1: 17.03.2026; § 14 Abs. 3–5 erst 01.01.2030.
+  Registrierung beim BBK über die gemeinsame Stelle von BSI und BBK innerhalb von drei Monaten nach Geltung als kritische Anlage (§ 8 Abs. 1); Änderungen nach zwei Wochen, Versorgungsgrad jährlich (§ 8 Abs. 6); Pflichten aus § 12 gelten neun Monate, aus §§ 13, 18, 20 zehn Monate nach Registrierung (§ 8 Abs. 7).
+  Risikoanalyse des Betreibers bei Bedarf, mindestens alle vier Jahre (§ 12 Abs. 1); Resilienzplan (§ 13 Abs. 4), BBK-Vorlagen acht Monate nach der Rechtsverordnung (§ 13 Abs. 5); Vorfallmeldung an das BBK unverzüglich, spätestens 24 Stunden nach Kenntnis, Bericht nach einem Monat (§ 18 Abs. 1; Bezugspunkt der Kenntnis im Wortlaut unklar); Nachweis durch Audits (§ 16); Zertifikate aus anderen Pflichten können dienen (§ 17). Die Rechtsverordnungen nach § 4 Abs. 3, § 5 Abs. 1, § 14 Abs. 1 (Schwellenwerte, Vorlagen) sind **nicht gelesen**.
+- BSI „KRITIS aktuell“ (gelesen 2026-12-03, Seite Stand 11/2026): Eintrag vom 17.03.2026 „ist in Kraft getreten“ — deckt sich mit dem Gesetzestext. Die BSI-Seite war am 2026-12-04 nicht abrufbar.
 - Grundstruktur (aus CER-Richtlinie 2022/2557, nicht aus deutschen Quellen belegt): CER regelt **physische** und organisatorische Resilienz
   kritischer Einrichtungen, NIS-2 die Cybersicherheit; Pflichten laufen parallel (Risikoanalyse, Resilienzmaßnahmen, Meldung von Störungen).
   Für Finanzunternehmen nach DORA entfallen laut CER Art. 8 die CER-Resilienzpflichten für Banken/Finanzmarktinfrastruktur im Wesentlichen — **zu prüfen**.
