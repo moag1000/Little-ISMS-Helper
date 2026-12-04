@@ -1,5 +1,6 @@
 # DORA ITS - Register of Information on ICT Third-Party Arrangements
 
+> **Korrektur 2026-12-04:** Die Nummer unten ist falsch und die Artikelgliederung nicht geprüft. Register-Vorlagen: CIR (EU) 2024/2956 (am Primärtext gelesen: Art. 2/3/6, Vorlagen `B_01.01 … B_99.01`). Verbindlich: `DORA_REFERENCE.md` und `config/dora_level2_acts.yaml`.
 **Commission Implementing Regulation (EU) 2024/1689**
 
 ## Official Information

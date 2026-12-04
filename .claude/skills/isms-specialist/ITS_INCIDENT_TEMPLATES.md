@@ -1,5 +1,6 @@
 # DORA ITS - Incident Reporting Templates
 
+> **Korrektur 2026-12-04:** Die Nummer unten ist falsch und die Artikelgliederung nicht geprüft. Meldeformulare/-vorlagen: CIR (EU) 2025/302 (Inhalt/Fristen: CDR 2025/301); 2024/1502 regelt die Kriterien kritischer IKT-Drittanbieter (Art. 1–7). Verbindlich: `DORA_REFERENCE.md` (Abschnitt Level 2) und `config/dora_level2_acts.yaml`.
 **Commission Implementing Regulation (EU) 2024/1502**
 
 ## Official Information
