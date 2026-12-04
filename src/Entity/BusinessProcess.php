@@ -87,6 +87,7 @@ class BusinessProcess
     #[ORM\Column(length: 50)]
     #[Assert\NotBlank]
     #[Groups(['business_process:read', 'business_process:write'])]
+    #[Assert\Choice(choices: ['critical', 'high', 'medium', 'low'])]
     private ?string $criticality = null; // critical, high, medium, low
 
     // Business Impact Analysis (BIA) Daten

@@ -26,7 +26,8 @@
     {{ _fa_alert.render({
         variant: bannerVariant,
         dismissible: false,
-        body: ('admin.queue.status.' ~ st ~ '.message')|trans({
+        body: ('admin.queue.status.' ~ (snapshot.reason == 'mails_failed' ? 'mails_failed' : st) ~ '.message')|trans({
+            '%count%': snapshot.failed_mails,
             '%age%': snapshot.heartbeat_age_seconds|default(0),
             '%depth%': snapshot.queue_depth,
         }, 'admin'),
@@ -79,6 +80,51 @@
             }) }}
         </div>
     </div>
+
+    {# Mails the worker gave up on: recipient and reason (instance operator only, the queue holds every organisation's mails) #}
+    {% if snapshot.failed_mails > 0 %}
+        <section class="fa-section mb-4" id="failed-mails">
+            <div class="fa-section__header">
+                <h2 class="fa-section__title">
+                    <i class="fa-icon fa-icon--status-error" aria-hidden="true"></i>
+                    {{ 'admin.queue.failed_mails.title'|trans({'%count%': snapshot.failed_mails}, 'admin') }}
+                </h2>
+            </div>
+            <div class="fa-section__body">
+                {% if is_granted('ADMIN_GLOBAL_OP') %}
+                    <p>{{ 'admin.queue.failed_mails.description'|trans({}, 'admin') }}</p>
+                    <div class="fa-table-wrap mb-3">
+                        <table class="fa-table fa-table--hover fa-table--compact">
+                            <thead class="fa-table__head">
+                                <tr>
+                                    <th scope="col" class="fa-table__th">{{ 'admin.queue.failed_mails.col.recipient'|trans({}, 'admin') }}</th>
+                                    <th scope="col" class="fa-table__th">{{ 'admin.queue.failed_mails.col.subject'|trans({}, 'admin') }}</th>
+                                    <th scope="col" class="fa-table__th">{{ 'admin.queue.failed_mails.col.reason'|trans({}, 'admin') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="fa-table__body">
+                                {% for mail in failed_mails %}
+                                    <tr class="fa-table__row">
+                                        <td class="fa-table__cell">{{ mail.recipients|join(', ')|default('—') }}</td>
+                                        <td class="fa-table__cell">{{ mail.subject|default('—') }}</td>
+                                        <td class="fa-table__cell small">{{ mail.reason|default('—') }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <form method="post" action="{{ path('admin_queue_discard_failed_mails') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_queue_discard_failed_mails') }}">
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
+                            {{ 'admin.queue.failed_mails.discard'|trans({}, 'admin') }}
+                        </button>
+                    </form>
+                {% else %}
+                    <p class="mb-0">{{ 'admin.queue.failed_mails.operator_only'|trans({}, 'admin') }}</p>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
 
     {# Manual trigger + cron-recipe section #}
     <section class="fa-section mb-4">

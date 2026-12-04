@@ -93,6 +93,7 @@ class Patch
      * - hotfix: Emergency hotfix
      */
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['security', 'critical', 'feature', 'bugfix', 'hotfix'])]
     private ?string $patchType = 'security';
 
     /**
@@ -104,6 +105,7 @@ class Patch
      */
     #[ORM\Column(length: 20)]
     #[ManagerOrResponsibleField('Priority and deadline decide how fast it must be deployed (ISO 27001 A.8.8)')]
+    #[Assert\Choice(choices: ['critical', 'high', 'medium', 'low'])]
     private ?string $priority = 'medium';
 
     /**

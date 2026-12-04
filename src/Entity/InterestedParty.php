@@ -91,7 +91,8 @@ class InterestedParty
     #[Assert\NotBlank]
     #[Assert\Choice(choices: [
         'customer', 'shareholder', 'employee', 'regulator', 'supplier',
-        'partner', 'public', 'media', 'government', 'competitor', 'other'
+        'partner', 'public', 'media', 'government', 'competitor', 'other',
+        'works_council', 'supervisory_board', 'union',
     ])]
     #[Groups(['interested_party:read', 'interested_party:write'])]
     private ?string $partyType = null;

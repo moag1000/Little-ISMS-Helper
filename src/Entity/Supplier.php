@@ -130,7 +130,7 @@ class Supplier
      */
     #[ORM\Column(length: 50)]
     #[Assert\NotBlank]
-    #[Groups(['supplier:read', 'supplier:write']), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
+    #[Groups(['supplier:read', 'supplier:write']), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28'), Assert\Choice(choices: \App\Validator\FixedValues::SUPPLIER_CRITICALITY)]
     private ?string $criticality = 'medium';
 
     /**
@@ -806,13 +806,13 @@ class Supplier
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $leiCode = null;
 
-    #[ORM\Column(length: 20, nullable: true), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
+    #[ORM\Column(length: 20, nullable: true), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28'), Assert\Choice(choices: ['non_ict', 'important', 'critical'])]
     private ?string $ictCriticality = null;  // non_ict|important|critical
 
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $ictFunctionType = null;
 
-    #[ORM\Column(length: 20, nullable: true)]
+    #[ORM\Column(length: 20, nullable: true), Assert\Choice(choices: ['easy', 'medium', 'hard'])]
     private ?string $substitutability = null;  // easy|medium|hard
 
     #[ORM\Column]
@@ -831,7 +831,7 @@ class Supplier
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Document $exitStrategyDocument = null;
 
-    #[ORM\Column(length: 30, nullable: true)]
+    #[ORM\Column(length: 30, nullable: true), Assert\Choice(choices: \App\Validator\FixedValues::SUPPLIER_GDPR_PROCESSOR_STATUS)]
     private ?string $gdprProcessorStatus = null;  // controller|processor|joint_controller|none
 
     #[ORM\Column(length: 50, nullable: true)]
@@ -852,7 +852,7 @@ class Supplier
     private bool $thirdCountryTransfer = false;
 
     /** Art. 45–49 safeguard: adequacy_decision|scc|bcr|certification|derogation|none */
-    #[ORM\Column(length: 50, nullable: true)]
+    #[ORM\Column(length: 50, nullable: true), Assert\Choice(choices: \App\Validator\FixedValues::SUPPLIER_TRANSFER_SAFEGUARDS)]
     private ?string $transferSafeguards = null;
 
     // ── LkSG (Lieferkettensorgfaltspflichtengesetz) ──────────────────────────
@@ -1007,7 +1007,7 @@ class Supplier
      * Note: separate from DORA's "critical or important" classification.
      */
     #[ORM\Column(length: 50, nullable: true)]
-    #[Groups(['supplier:read', 'supplier:write']), ModuleField('marisk'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
+    #[Groups(['supplier:read', 'supplier:write']), ModuleField('marisk'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28'), Assert\Choice(choices: ['substantial', 'non_substantial'])]
     private ?string $outsourcingClassification = null;
 
     /**

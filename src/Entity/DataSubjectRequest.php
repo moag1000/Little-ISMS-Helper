@@ -255,6 +255,7 @@ class DataSubjectRequest
      * Channel used to deliver the response (Art. 12(1): same format as request where possible)
      */
     #[ORM\Column(length: 50, nullable: true)]
+    #[Assert\Choice(choices: ['email', 'letter', 'portal', 'in_person'])]
     private ?string $responseMethod = null;
 
     /**

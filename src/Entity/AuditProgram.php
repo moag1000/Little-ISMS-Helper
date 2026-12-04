@@ -104,6 +104,7 @@ class AuditProgram
 
     /** Repeat cadence: annual / biennial / quarterly / monthly */
     #[ORM\Column(length: 50, nullable: true)]
+    #[Assert\Choice(choices: ['annual', 'biennial', 'quarterly', 'monthly'])]
     private ?string $frequency = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]

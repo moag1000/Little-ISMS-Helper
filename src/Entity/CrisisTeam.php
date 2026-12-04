@@ -53,6 +53,7 @@ class CrisisTeam
      * - communication: Crisis communication team
      */
     #[ORM\Column(length: 30)]
+    #[Assert\Choice(choices: ['operational', 'strategic', 'technical', 'communication'])]
     private ?string $teamType = 'operational';
 
     /**

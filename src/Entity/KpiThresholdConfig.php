@@ -35,6 +35,11 @@ class KpiThresholdConfig
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Assert\Choice(choices: [
+        'control_compliance', 'control_compliance_weighted', 'risk_treatment_rate', 'asset_classification_rate',
+        'training_completion_rate', 'supplier_assessment_rate', 'bia_coverage', 'implementation_readiness',
+        'isms_health_score', 'location_checks_rate',
+    ])]
     private ?string $kpiKey = null;
 
     #[ORM\Column(type: Types::INTEGER)]

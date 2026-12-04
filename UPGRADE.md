@@ -121,6 +121,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (`app:send-…`, `app:kpi-snapshot`, `app:backup:create` usw.) aus der Crontab löschen und durch die
   eine Zeile aus [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md) ersetzen, sonst laufen
   Aufgaben doppelt.
+- **Worker beim Deploy:** Den Worker (`systemctl stop isms-worker`) **vor** `composer install` und
+  `cache:clear`/`cache:warmup` anhalten und danach starten. `messenger:stop-workers` nach dem Cache-Neubau kommt zu
+  spät; der Worker stürzt mit „Failed opening required var/cache/prod/Container…“ ab und eine laufende Aufgabe
+  scheitert. Ablauf: [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md), „Beim Ausrollen“.
 - **Proxy:** Steht ein öffentlicher Proxy/CDN vor der Anwendung, dessen Adressen in
   `SYMFONY_TRUSTED_PROXIES` eintragen. Ohne Eintrag gelten nur Loopback und private Netze;
   Anmelde-Drosselung und Protokoll sehen sonst die Proxy-Adresse.
@@ -716,6 +720,18 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (`messenger:consume scheduler_default scheduler async …`, Admin > Queue-Status zeigt sie); ohne
   liefen die eingebauten Zeitpläne in diesem Modus nicht. Mails, die länger als 15 Minuten in der
   Warteschlange liegen, färben den Worker-Status rot.
+- **Nicht zugestellte Mails** verschwinden nicht mehr still: Mails, die der Worker nach drei Versuchen aufgibt (Mailserver
+  oder Empfängerpostfach lehnt sie ab), liegen in der Fehler-Warteschlange; sie färben den Worker-Status rot, der
+  rote Hinweis oben nennt die Anzahl, und Admin > Queue-Status zeigt Empfänger, Betreff und die Antwort des Servers
+  (nur der Instanz-Betreiber, „Als gesehen entfernen“ setzt die Ampel zurück). Die Antwort des Servers nennt die Ursache;
+  sie liegt beim Mailserver bzw. Empfängerpostfach, nicht in der Anwendung.
+- **Feste Wertelisten auch über REST, MCP und Import:** Felder mit festem Wertevorrat (Rechtsgrundlage Art. 9,
+  Kritikalität, Kategorie, Schweregrad u. a., rund 75) prüft jetzt die Entität selbst. Ein unbekannter Wert ergibt
+  eine Validierungsmeldung („Not saved“ bzw. 422) statt „Data too long“ und 500. Ein bestehender Datensatz mit einem
+  Wert außerhalb der Liste lässt sich erst nach Korrektur speichern (das Formular verlangte das schon). Der Test
+  `FixedValueFieldsValidatedTest` findet neue Felder selbst.
+- **Logs:** Ein Client-Fehler (400, 409, 410, 415, 422, 429, etwa ein Login-POST ohne Benutzername) steht als
+  Warnung statt als ERROR im Log; 5xx und alle anderen Ausnahmen behalten ihre Stufe.
 - **Hintergrundaufgaben je Organisation:** Der Worker setzt nach jeder Aufgabe den
   Organisationskontext zurück. Bisher konnte ein geplanter Bericht, der KPI-Snapshot oder ein
   Admin-Job die Organisation für die nächste Aufgabe festhalten: das nächtliche Instanz-Backup enthielt

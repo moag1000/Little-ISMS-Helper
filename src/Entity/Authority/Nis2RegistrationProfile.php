@@ -12,6 +12,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * NIS-2 BSI-Portal Registrierungsprofil
@@ -126,9 +127,15 @@ class Nis2RegistrationProfile
     private array $naceCodes = [];
 
     #[ORM\Column(type: Types::STRING, length: 100)]
+    #[Assert\Choice(choices: [
+        'energy', 'transport', 'banking', 'financial_market', 'health', 'drinking_water', 'waste_water',
+        'digital_infrastructure', 'ict_service_management', 'public_administration', 'space', 'postal_courier',
+        'waste_management', 'chemicals', 'food', 'manufacturing', 'digital_providers', 'research', 'other',
+    ])]
     private string $nis2Sector = '';
 
     #[ORM\Column(type: Types::STRING, length: 20)]
+    #[Assert\Choice(choices: ['essential', 'important', 'not_regulated'])]
     private string $nis2EntityCategory = self::CATEGORY_IMPORTANT;
 
     #[ORM\Column(type: Types::INTEGER)]

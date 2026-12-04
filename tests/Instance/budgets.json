@@ -11,6 +11,7 @@
         "resourcesCreatedMin": 12,
         "createdCellsMin": 120,
         "restParityMin": 12,
+        "invalidValueChecksMin": 5,
         "unbuildableMax": 6
     },
     "runtime": {
