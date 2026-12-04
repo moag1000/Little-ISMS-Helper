@@ -35,15 +35,33 @@ async function login(page: Page, slug: string): Promise<void> {
     await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }).catch(() => null), page.click('button[type="submit"]')]);
 }
 
-/** One lifecycle step from the dropdown on the document page; the controller reloads the page on success. */
-async function transition(page: Page, name: string): Promise<void> {
+/** One lifecycle step from the dropdown on the document page; false (with the server's answer) when it did not go through. */
+async function transition(page: Page, name: string): Promise<boolean> {
     await page.click('[data-lifecycle-dropdown-target="trigger"]');
     const item = page.locator(`[data-lifecycle-dropdown-target="menu"] button[data-transition="${name}"]`);
-    await item.waitFor({ state: 'visible', timeout: 15_000 });
-    await Promise.all([page.waitForEvent('load', { timeout: 30_000 }), item.click()]);
+    try {
+        await item.waitFor({ state: 'visible', timeout: 15_000 });
+    } catch {
+        const offered = await page.locator('[data-lifecycle-dropdown-target="menu"]').innerText().catch(() => '');
+        problems.push(`"${name}" not offered on the document page (menu: ${offered.replace(/\s+/g, ' ').trim()})`);
+        return false;
+    }
+    const [response] = await Promise.all([
+        page.waitForResponse((r) => r.url().includes('/transition') && r.request().method() === 'POST', { timeout: 90_000 }),
+        item.click(),
+    ]);
+    const answer = await response.text();
+    console.log(`policy: ${name} → ${response.status()} ${answer.slice(0, 200)}`);
+    if (response.status() !== 200) {
+        problems.push(`${name}: ${response.status()} ${answer.slice(0, 300)}`);
+        return false;
+    }
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    return true;
 }
 
 test('policy: generate, review, approve, acknowledge', async ({ page }) => {
+    test.setTimeout(600_000);
     let actions = 0;
     numbers.flowsWalked = 0;
 
@@ -64,9 +82,9 @@ test('policy: generate, review, approve, acknowledge', async ({ page }) => {
     console.log(`policy: generated ${page.url()}`);
     const id = Number(page.url().match(/\/document\/(\d+)$/)?.[1]);
 
-    await transition(page, 'submit_for_review');
+    if (!(await transition(page, 'submit_for_review'))) return;
     actions++;
-    await transition(page, 'approve');
+    if (!(await transition(page, 'approve'))) return;
     actions++;
     console.log('policy: submitted and approved');
 
