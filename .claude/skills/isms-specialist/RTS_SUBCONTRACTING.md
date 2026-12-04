@@ -1,5 +1,7 @@
 # DORA RTS - Subcontracting of ICT Services
 
+> **Korrektur 2026-12:** Die CDR-Nummern und die Kapitel-/Artikelgliederung in dieser Datei wurden nicht gegen EUR-Lex geprüft und sind teils falsch. Richtig: Unterauftragsvergabe: CDR (EU) 2025/532 (Art. 30(5)); 2024/1932 gibt es nicht. Verbindlich ist `DORA_REFERENCE.md` (Abschnitt Level 2) und die Primärquelle auf EUR-Lex; Artikelnummern nie aus dieser Datei zitieren, ohne den Text zu öffnen.
+
 **Commission Delegated Regulation (EU) 2024/1932**
 
 ## Official Information
