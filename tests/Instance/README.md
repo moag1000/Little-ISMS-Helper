@@ -75,11 +75,12 @@ runter). Die Probe schweigt nicht über das, was sie nicht kann: Ressourcen ohne
 (`pagesChecked`) folgt daraus. Heute 32 Seiten, die 30 angemeldeten mit **allen 16 Rollen** (eine Seite, die eine Rolle nicht sehen
 darf, antwortet 403 und zählt als besucht, axe läuft nur auf Seiten mit Antwort < 400 oder `axeAnyStatus`). Pro Seite und Rolle:
 
-- **Laufzeit:** jede Rolle lädt jede Seite (Status, Weiterleitung zum Login, Abfragen), axe und Reflow laufen aber nur einmal je
-  **Struktur** einer Seite (Hash aus Tag, Klasse und Rolle aller Elemente, `fingerprint()` in `pages.spec.ts`): Rollen mit demselben Menü
-  und denselben Blöcken zeigen dieselbe Seite und bekommen kein zweites Mal denselben axe-Lauf, eine Rolle mit anderer Seite wird
-  gemessen (`numbers.sameStructureSkipped` im Ergebnis). Der Schritt hat ein eigenes Limit von 40 Minuten und `browser.json` wird nach
-  jedem Konto geschrieben, ein Abbruch verliert Zusammenfassung und Hochladen also nicht (die Abdeckungsprüfung färbt ihn rot);
+- **Laufzeit:** jede Rolle lädt jede Seite (Status, Weiterleitung zum Login, Abfragen). Axe und Reflow laufen für die Personaseiten
+  (`axeRoles: "all"` in `pages.json`: Mein Tag, Dashboard) mit allen 16 Rollen, für alle anderen Seiten mit je einer Rolle je Rechtestufe
+  (`AXE_ROLES` in `pages.spec.ts`: user, auditor, manager, admin, super-admin): Markup und Farben unterscheiden sich nur, wo die Seite
+  selbst sich unterscheidet. Ein Hash des Markups je Seite sparte im ersten Messlauf nur 20 von 360 Läufen und wurde verworfen.
+  Das Ergebnis nennt `numbers.loadSeconds` und `axeSeconds`. Der Schritt hat ein eigenes Limit von 40 Minuten und `browser.json`
+  wird nach jedem Konto geschrieben, ein Abbruch verliert Zusammenfassung und Hochladen also nicht (die Abdeckungsprüfung färbt ihn rot);
 - axe WCAG 2.2 AA in hell und dunkel (Ratsche `axeKnown` in `budgets.json`: leer, ein Fund ist rot);
 - **Reflow bei 320 px** (WCAG 1.4.10): die Seite selbst darf nicht seitwärts scrollen; Tabellen scrollen im eigenen Container.
   Ratsche `reflowKnown` (Seitenschlüssel), die nur kleiner wird; Fundstelle (Element) steht im Ergebnis;
