@@ -148,6 +148,41 @@ final class ReportingPlannerTest extends TestCase
     }
 
     #[Test]
+    public function aTrustServiceProviderNotifiesWithin24Hours(): void
+    {
+        $incident = $this->incident();
+        $incident->setNotificationRequired(true);
+        self::assertSame('2026-05-04 08:00', $this->planner()->duty($incident, SlaDeadlineType::Nis2Notification72h)?->deadline->format('Y-m-d H:i'));
+
+        $incident->getTenant()?->setNis2TrustServiceProvider(true);
+        self::assertSame(
+            '2026-05-02 08:00',
+            $this->planner()->duty($incident, SlaDeadlineType::Nis2Notification72h)?->deadline->format('Y-m-d H:i'),
+            'NIS-2 Art. 23 (4) subparagraph 2',
+        );
+        self::assertSame('2026-06-02 08:00', $this->planner()->duty($incident, SlaDeadlineType::Nis2FinalReport1mo)?->deadline->format('Y-m-d H:i'));
+    }
+
+    #[Test]
+    public function theLatestUpdatedIntermediateReportAnchorsTheDoraFinalReport(): void
+    {
+        $incident = $this->incident();
+        $incident->getTenant()?->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
+        $incident->setIctIncidentClassification(ReportingPlanner::DORA_MAJOR);
+        $incident->setInitialReportSubmittedAt(new DateTimeImmutable('2026-05-01 11:00'));
+        $incident->setIntermediateReportSubmittedAt(new DateTimeImmutable('2026-05-03 09:00'));
+        self::assertSame('2026-06-03 09:00', $this->planner()->duty($incident, SlaDeadlineType::DoraFinalReport1mo)?->deadline->format('Y-m-d H:i'));
+
+        // @dora-classified-at-ok: the test sets what "mark as reported" writes
+        $incident->setDoraIntermediateUpdatedAt(new DateTimeImmutable('2026-05-10 15:00'));
+        self::assertSame(
+            '2026-06-10 15:00',
+            $this->planner()->duty($incident, SlaDeadlineType::DoraFinalReport1mo)?->deadline->format('Y-m-d H:i'),
+            'RTS 2025/301 Art. 5 (1) (c): one month after the latest updated intermediate report',
+        );
+    }
+
+    #[Test]
     public function theIntermediateReportIsADutyOnlyOnRequest(): void
     {
         $incident = $this->incident();

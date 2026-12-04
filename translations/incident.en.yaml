@@ -83,7 +83,7 @@ incident:
       must be reported within defined deadlines.
   timeline:
     early_warning: Early Warning (24h)
-    detailed_notification: Detailed Notification (72h)
+    detailed_notification: 'Detailed notification (72 h, trust service providers 24 h)'
     final_report: Final Report (1 month)
     deadline: Deadline
     reported: Reported
@@ -550,14 +550,16 @@ incident:
     dora_classified_at_field: Classified at
     dora_classified_at_reason: Reason (e.g. minutes of the classification)
     dora_classified_at_save: Save
+    dora_intermediate_updated: 'Latest updated intermediate report: %at%'
+    dora_intermediate_update_mark: Updated intermediate report submitted
     duty:
       nis2_24h: NIS-2 early warning (24 h)
-      nis2_72h: NIS-2 notification (72 h)
+      nis2_72h: 'NIS-2 notification (72 h, trust service providers 24 h)'
       nis2_1mo: NIS-2 final report (1 month)
       nis2_interim: 'NIS-2 intermediate report on request (Art. 23 (4) (c))'
       dora_4h: 'Initial notification (4 h after classification as major, 24 h after awareness at the latest)'
       dora_72h: Intermediate report (72 h after the initial notification)
-      dora_1mo: Final report (1 month after the intermediate report)
+      dora_1mo: 'Final report (1 month after the latest intermediate report)'
       gdpr_72h: GDPR notification to the authority (72 h)
   flash:
     assessed_reportable: Assessed as reportable.

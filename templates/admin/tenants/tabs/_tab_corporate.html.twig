@@ -2,7 +2,7 @@
  # Tenant form — tab: corporate
  # Fields: parent, isCorporateParent, corporateNotes,
  #         legalName, legalForm, naceCode,
- #         nis2Classification, nis2Sector, nis2ContactPoint, nis2RegisteredAt
+ #         nis2Classification, nis2Sector, nis2TrustServiceProvider, nis2ContactPoint, nis2RegisteredAt
  #}
 {% trans_default_domain 'tenant' %}
 
@@ -35,5 +35,6 @@
 
 {{ form_row(form.nis2Classification) }}
 {{ form_row(form.nis2Sector) }}
+{{ form_row(form.nis2TrustServiceProvider) }}
 {{ form_row(form.nis2ContactPoint) }}
 {{ form_row(form.nis2RegisteredAt) }}

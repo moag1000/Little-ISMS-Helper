@@ -155,6 +155,42 @@ final class DoraMajorClassificationTest extends WebTestCase
         self::assertSame(Response::HTTP_NOT_FOUND, $this->client->getResponse()->getStatusCode());
     }
 
+    #[Test]
+    public function anUpdatedIntermediateReportIsRecordedOnlyAfterTheIntermediateReport(): void
+    {
+        $this->tenant->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
+        $this->classifyAsMajor();
+        $this->client->loginUser($this->user(['ROLE_MANAGER']));
+
+        $this->mark('doraIntermediateUpdatedAt', '');
+        self::assertSame(Response::HTTP_NOT_FOUND, $this->client->getResponse()->getStatusCode(), 'no intermediate report yet');
+
+        $this->mark('intermediateReportSubmittedAt', '');
+        $this->mark('doraIntermediateUpdatedAt', (new DateTimeImmutable('-1 day'))->format('Y-m-d\TH:i'), 'Portal 4711');
+        self::assertNull($this->reload()->getDoraIntermediateUpdatedAt(), 'not before the intermediate report');
+
+        $this->mark('doraIntermediateUpdatedAt', '');
+        $first = $this->reload()->getDoraIntermediateUpdatedAt();
+        self::assertNotNull($first);
+        sleep(1);
+        $this->mark('doraIntermediateUpdatedAt', '');
+        self::assertGreaterThanOrEqual($first, $this->reload()->getDoraIntermediateUpdatedAt(), 'repeatable, the latest counts');
+    }
+
+    private function mark(string $field, string $reportedAt, string $reason = ''): void
+    {
+        $this->client->request('GET', '/');
+        $session = $this->client->getRequest()->getSession();
+        $token = (new UriSafeTokenGenerator())->generateToken();
+        $session->set('_csrf/incident_reporting_' . $this->incident->getId(), $token);
+        $session->save();
+        $this->client->request('POST', '/en/incident/' . $this->incident->getId() . '/reporting/' . $field . '/mark', [
+            '_token' => $token,
+            'reported_at' => $reportedAt,
+            'backdate_reason' => $reason,
+        ]);
+    }
+
     private function classifyAsMajor(): void
     {
         $this->incident->setIctIncidentClassification(ReportingPlanner::DORA_MAJOR);

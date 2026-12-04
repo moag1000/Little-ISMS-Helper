@@ -270,6 +270,8 @@ corporate:
         nis2_classification_help: 'Determined per legal entity under BSIG §28 — not aggregated across the group.'
         nis2_sector: 'NIS2 sector'
         nis2_sector_help: 'BSI sector label, e.g. "Digital Infrastructure", "Energy", "Health".'
+        nis2_trust_service_provider: 'Trust service provider (eIDAS)'
+        nis2_trust_service_provider_help: 'NIS-2 Art. 23 (4): the notification of significant incidents is then due 24 instead of 72 hours after awareness. The tool applies it to every reportable incident of the organisation.'
         nis2_contact_point: 'BSI reporting contact'
         nis2_contact_point_help: 'Person or function registered with BSI as contact point.'
         nis2_registered_at: 'Registered with BSI on'

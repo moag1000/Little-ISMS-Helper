@@ -229,11 +229,11 @@ welche Meldungen ein Vorfall oder eine Datenpanne schuldet und bis wann:
 | Meldung | Frist | Anker | „gemeldet“-Feld |
 |---|---|---|---|
 | NIS-2-Frühwarnung | 24 h | Erkennung | `earlyWarningReportedAt` |
-| NIS-2-Meldung | 72 h | Erkennung | `detailedNotificationReportedAt` |
+| NIS-2-Meldung | 72 h; Vertrauensdiensteanbieter 24 h (Art. 23 Abs. 4 UAbs. 2, Merkmal an der Organisation) | Erkennung | `detailedNotificationReportedAt` |
 | NIS-2-Abschlussbericht | 1 Kalendermonat | tatsächliche 72-h-Meldung, sonst deren Frist | `finalReportSubmittedAt` |
 | DORA-Erstmeldung | 4 h, spätestens 24 h nach Erkennung; Einstufung nach 24 h: 4 h | Einstufung als schwerwiegend (`doraMajorClassifiedAt`), ohne sie Erkennung | `initialReportSubmittedAt` |
 | DORA-Zwischenbericht | 72 h | Erstmeldung, sonst deren Frist | `intermediateReportSubmittedAt` |
-| DORA-Abschlussbericht | 1 Kalendermonat | Zwischenbericht, sonst dessen Frist | `doraFinalReportSubmittedAt` |
+| DORA-Abschlussbericht | 1 Kalendermonat | letzte (aktualisierte) Zwischenmeldung, sonst Frist des Zwischenberichts | `doraFinalReportSubmittedAt` |
 | DSGVO Art. 33 | 72 h | Kenntnisnahme (`DataBreach.detectedAt`) | `supervisoryAuthorityNotifiedAt` |
 
 NIS-2 gilt, wenn das Modul `nis2_dora` aktiv ist, die Organisation nicht als
@@ -246,6 +246,17 @@ Schwellen der Organisation (Vorgabe nach DVO (EU) 2024/2690 Art. 3: 100
 Betroffene, 500.000 EUR; anpassbar unter Admin > Incident-SLAs), Verdacht auf
 böswillige Handlung). DORA gilt für Finanzunternehmen
 (`Tenant::DORA_FINANCIAL_ENTITY`) bei Klassifizierung „schwerwiegend“.
+
+Vertrauensdiensteanbieter (eIDAS) setzen das Merkmal „Vertrauensdiensteanbieter“ in den
+Organisationsdaten (NIS-2-Abschnitt); die Meldung ist dann 24 h nach Kenntnis fällig. Das
+Gesetz verlangt das für Vorfälle, die sich auf die Vertrauensdienste auswirken; das Tool
+wendet die kürzere Frist auf jeden meldepflichtigen Vorfall der Organisation an.
+
+Nicht abgebildet ist Art. 23 Abs. 4 Buchst. e: Dauert der Vorfall bei Fälligkeit des
+Abschlussberichts noch an, ist dann ein Fortschrittsbericht fällig und der Abschlussbericht
+einen Monat nach Abschluss der Behandlung. Das Tool zeigt den Abschlussbericht zur
+ursprünglichen Frist, also eher zu früh; der Fortschrittsbericht wird dort als Abschluss-
+bericht markiert oder außerhalb des Tools geführt.
 
 Je Meldung gibt es einen `SlaDeadlineMonitor` (Spawner bei jedem Speichern,
 Retry über `app:process-timed-workflows`). „Als gemeldet markieren“ auf der

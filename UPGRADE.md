@@ -249,6 +249,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Vorfälle, die schon vor dem Update als schwerwiegend eingestuft waren, ist kein Zeitpunkt bekannt; sie behalten die
   bisherige Frist (24 h nach Erkennung) und zeigen „Einstufungszeitpunkt nicht erfasst“. Bei offenen DORA-Vorfällen
   ohne Erstmeldung den Zeitpunkt dort nachtragen; danach kann die Frist früher liegen und als überfällig erscheinen.
+- **NIS-2-Meldung für Vertrauensdiensteanbieter 24 h, DORA-Abschlussbericht ab der letzten aktualisierten
+  Zwischenmeldung (Migration `Version20261205000000_ReportingDeadlineRest`).** Organisationen, die Vertrauensdienste
+  nach eIDAS erbringen, setzen unter Organisation > NIS-2 das neue Merkmal „Vertrauensdiensteanbieter“; die
+  NIS-2-Meldung ist dann 24 statt 72 Stunden nach Kenntnis fällig (Art. 23 Abs. 4 UAbs. 2), auch für schon laufende
+  Vorfälle. Unter dem DORA-Zwischenbericht gibt es „Aktualisierte Zwischenmeldung übermittelt“; der Abschlussbericht ist
+  einen Monat nach der letzten aktualisierten Zwischenmeldung fällig (RTS 2025/301 Art. 5 Abs. 1 c). Ohne Eintrag bleibt
+  alles wie bisher.
 
 - **DORA-Katalog Stufe 2: Artikelnummern nach EUR-Lex (Migration `Version20261204010000_DoraLevel2ArticleNumbers`).**
   Die Artikel von 2024/1772 (Klassifizierung), 2025/301 (Meldeinhalt, Fristen), 2025/302 (Meldeformulare; die

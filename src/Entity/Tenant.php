@@ -181,6 +181,13 @@ class Tenant
     #[ORM\Column(length: 150, nullable: true)]
     private ?string $nis2Sector = null;
 
+    /**
+     * Trust service provider (eIDAS Regulation (EU) No 910/2014 Art. 3 (19)): NIS-2 Art. 23 (4) subparagraph 2 —
+     * the incident notification is due 24 hours after awareness instead of 72 (Incident::getDetailedNotificationDeadline()).
+     */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $nis2TrustServiceProvider = false;
+
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $naceCode = null;
 
@@ -393,6 +400,17 @@ class Tenant
     public function setNis2Sector(?string $value): static
     {
         $this->nis2Sector = $value;
+        return $this;
+    }
+
+    public function isNis2TrustServiceProvider(): bool
+    {
+        return $this->nis2TrustServiceProvider;
+    }
+
+    public function setNis2TrustServiceProvider(bool $value): static
+    {
+        $this->nis2TrustServiceProvider = $value;
         return $this;
     }
 

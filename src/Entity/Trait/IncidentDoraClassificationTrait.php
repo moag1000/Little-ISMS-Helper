@@ -28,6 +28,31 @@ trait IncidentDoraClassificationTrait
     #[Groups(['incident:read']), ModuleField('nis2_dora'), ApiReadOnlyEvidence('classification as major (DORA RTS 2025/301 Art. 5)')]
     private ?DateTimeImmutable $doraMajorClassifiedAt = null;
 
+    /**
+     * RTS 2025/301 Art. 5 (1) (b)/(c): the latest updated intermediate report; the final report is due one month
+     * after it. Written only by "mark as reported" (IncidentReportingController), never before the intermediate report.
+     */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    #[Groups(['incident:read']), ModuleField('nis2_dora'), ApiReadOnlyEvidence('mark as reported (DORA RTS 2025/301 Art. 5)')]
+    private ?DateTimeImmutable $doraIntermediateUpdatedAt = null;
+
+    public function getDoraIntermediateUpdatedAt(): ?DateTimeImmutable
+    {
+        return $this->doraIntermediateUpdatedAt;
+    }
+
+    #[OnlyCalledFrom(
+        callers: [\App\Controller\IncidentReportingController::class],
+        reason: 'an updated intermediate report is recorded by "mark as reported" (S12)',
+        marker: '@dora-classified-at-ok',
+        identifier: 'incident.doraIntermediateUpdatedAt',
+    )]
+    public function setDoraIntermediateUpdatedAt(?DateTimeImmutable $updatedAt): static
+    {
+        $this->doraIntermediateUpdatedAt = $updatedAt;
+        return $this;
+    }
+
     public function getDoraMajorClassifiedAt(): ?DateTimeImmutable
     {
         return $this->doraMajorClassifiedAt;

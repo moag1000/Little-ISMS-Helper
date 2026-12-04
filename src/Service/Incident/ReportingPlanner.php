@@ -28,7 +28,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
  *    latest 24 hours after awareness (detectedAt); classified only after those
  *    24 hours, four hours after the classification (Art. 5 (2)). Intermediate
  *    report 72 h after the initial one, final report one month after the
- *    intermediate. Without a recorded classification time (incidents
+ *    intermediate or the latest updated intermediate report (Art. 5 (1) (c)). Without a recorded classification time (incidents
  *    classified before S44) the 24-hour limit is the deadline.
  *  - GDPR Art. 33 (data breach that needs an authority notification): 72 h
  *    after the controller became aware (detectedAt).
@@ -107,7 +107,12 @@ final readonly class ReportingPlanner
             [$initialAnchor, $initial] = self::doraInitialDeadline($detectedAt, self::immutable($incident->getDoraMajorClassifiedAt()));
             $intermediateAnchor = $incident->getInitialReportSubmittedAt() ?? $initial;
             $intermediate = self::after($intermediateAnchor, SlaDeadlineType::DoraIntermediate72h);
+            // RTS 2025/301 Art. 5 (1) (c): one month after the intermediate report or the latest updated one.
             $finalAnchor = $incident->getIntermediateReportSubmittedAt() ?? $intermediate;
+            $updated = $incident->getDoraIntermediateUpdatedAt();
+            if ($updated !== null && $updated > $finalAnchor) {
+                $finalAnchor = $updated;
+            }
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraInitialNotification, $initialAnchor, $initial, $incident->getInitialReportSubmittedAt(), 'initialReportSubmittedAt');
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraIntermediate72h, $intermediateAnchor, $intermediate, $incident->getIntermediateReportSubmittedAt(), 'intermediateReportSubmittedAt');
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraFinalReport1mo, $finalAnchor, LegalPeriod::addMonths($finalAnchor, 1), $incident->getDoraFinalReportSubmittedAt(), 'doraFinalReportSubmittedAt');
