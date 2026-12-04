@@ -556,7 +556,7 @@ covers a requirement before proposing new work.
    - Prioritize applicable controls
    - Implement controls: Update `/soa/{id}` with implementation details
    - Collect evidence: Link documents to controls
-   - Assign owners: Bulk assign via `/soa/bulk-update`
+   - Assign owners: Bulk-Aktion `/soa/bulk/applicability` (nur Anwendbarkeit)
 
 4. **Phase 4: Documentation** (Clause 7.5)
    - ISMS Manual (optional): `/document/new` (type: Policy)
@@ -572,7 +572,7 @@ covers a requirement before proposing new work.
    - SoA completeness check: Ensure all 93 controls assessed
    - Evidence completeness: Verify all "implemented" controls have evidence
    - Gap closure: Address any findings
-   - Export SoA: `/soa/export/pdf`
+   - Export SoA: `/soa/report/pdf`
 
 **Timeline**: 6-12 months depending on organization size
 
@@ -732,7 +732,7 @@ compliance plan around a circular that no longer exists.
 
 7. **Audit preparation**
    - Supervisors expect ISO 27001 certification or demonstrable equivalence
-   - Export SoA: `/soa/export/pdf`
+   - Export SoA: `/soa/report/pdf`
    - Evidence repository: `/document/`
    - Document transitive compliance: show how ISO 27001 controls cover the DORA
      articles (the app ships the mappings — reuse them rather than rebuilding)
@@ -749,8 +749,8 @@ compliance plan around a circular that no longer exists.
 
 **Issue**: "SoA completion is slow - too many controls"
 **Solution**:
-1. Use bulk mode: `/soa/bulk-update`
-2. Filter by domain: `/soa/category/{domain}` - Focus on one domain at a time
+1. Bulk-Modus: `/soa/bulk/applicability`
+2. Filter by domain: `/soa/category/{category}` - Focus on one domain at a time
 3. Prioritize by risk: Show only controls linked to high-risk assets
 4. Quick wins: Mark "not applicable" controls first (with justification)
 5. Delegate: Assign control groups to different team members

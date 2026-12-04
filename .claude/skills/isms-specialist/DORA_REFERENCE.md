@@ -116,9 +116,7 @@
 - Anonymised reporting possible
 
 **Article 20: Harmonised Reporting of Major ICT-Related Incidents**
-- **Initial notification**: Significant impact becomes apparent (**≤4 hours**)
-- **Intermediate report**: Regular updates
-- **Final report**: Within 1 month after initial notification
+- Fristen stehen in CDR (EU) 2025/301 Art. 5 (am Text gelesen 2026-12-04): **Erstmeldung** innerhalb von 4 Stunden nach Einstufung als schwerwiegend, spätestens 24 Stunden nach Kenntnis; **Zwischenmeldung** spätestens 72 Stunden nach der Erstmeldung; **Abschlussmeldung** spätestens einen Monat nach der Zwischenmeldung. Art. 5 Abs. 2: bei verspäteter Einstufung (nach 24 h) Erstmeldung binnen 4 Stunden nach Einstufung.
 
 **Article 21: Centralised Reporting**
 - Incidents reported to competent authorities

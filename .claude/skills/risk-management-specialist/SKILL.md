@@ -44,12 +44,11 @@ IT Risk Management expert combining **ISO 27005:2022**, **ISO 31000:2018**, and 
 |---|---|
 | `RiskService` | CRUD + Score-Berechnung |
 | `RiskMatrixService` | Matrix-Rendering (5×5 default) |
-| `RiskAppetiteService` | Klassifikation `acceptable` / `review_required` / `exceeds_appetite` |
-| `RiskTreatmentPlanService` | Treatment-Workflow + Approval |
+| `RiskAppetitePrioritizationService` | Priorisierung/Klassifikation gegen die Risikobereitschaft |
+| `RiskTreatmentPlanApprovalService` | Freigabe des Behandlungsplans |
 | `RiskReviewService` | Periodische Reviews nach ISO 27001 Clause 6.1.3.d |
 | `AssetRiskCalculator` | Aggregations-Score 0-100 über CIA + Risks + Incidents + Controls + Kritikalität |
-| `RiskImpactCalculatorService` | Impact-Schätzung aus Asset-Wert + Incident-Historie |
-| `RiskProbabilityAdjustmentService` | Likelihood-Anpassung aus Incident-Frequenz |
+| `RiskIncidentLinkService` | Verknüpfung Risiko ↔ Vorfall (`RiskIncidentLink`) |
 | `RiskForecastService` | Trend-Projektion + KRI-Berechnungen |
 
 → Worked examples für Score-Berechnung, Aggregation, Cost-Benefit-Acceptance: **`references/CALCULATION_EXAMPLES.md`**
@@ -89,8 +88,8 @@ Die wichtigste Effizienz-Quelle des Tools — Risikobewertungen NICHT von Null a
 
 | Pattern | Was wiederverwenden | Wie |
 |---|---|---|
-| **Asset → Risk** | Asset-CIA-Bewertung als Impact-Anhalt | `RiskImpactCalculatorService` liest `Asset.confidentialityScore/...` und schlägt Impact-Range vor |
-| **Incident → Risk** | Historische Frequenz als Likelihood-Anhalt | `RiskProbabilityAdjustmentService` zählt `Incident`s der letzten 12 Monate für ähnliche Bedrohungen |
+| **Asset → Risk** | Asset-CIA-Bewertung als Impact-Anhalt | Asset-CIA-Werte stehen am `Asset`; ein eigener Impact-Rechner existiert nicht (Anhalt manuell oder per Vorschlag) |
+| **Incident → Risk** | Historische Frequenz als Likelihood-Anhalt | Vorfälle hängen über `RiskIncidentLink` am Risiko; eine automatische Likelihood-Anpassung gibt es nicht |
 | **Control → Risk** | Bestehende Controls reduzieren Residual | `Risk.controls` ManyToMany; Effektivität multiplikativ blendend |
 | **BusinessProcess → Risk** | RTO/RPO + Kritikalität → Impact | BCM-Daten aus `BusinessProcess` ergänzen Geschäfts-Impact |
 | **Risk → DPIA** | DSFA aus Risk-Inventar ableiten wenn `requiresDpia = true` | Verknüpfung zu `DataProtectionImpactAssessment` |
