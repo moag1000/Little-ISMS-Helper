@@ -53,11 +53,21 @@ foreach ($probes as $name => $title) {
         }
         $md[] = '';
     }
-    foreach (array_slice($now['failures'], 0, 25) as $failure) {
-        $md[] = '- ' . str_replace(["\n", '|'], [' ', '\\|'], (string) $failure);
+    // Group by the message without digits/ids: one example plus a count, so 99 findings of three kinds are readable
+    // (the first 25 lines used to hide the rest).
+    $groups = [];
+    foreach ($now['failures'] as $failure) {
+        $text = str_replace(["\n", '|'], [' ', '\\|'], (string) $failure);
+        $key = preg_replace('/[0-9]+/', '#', mb_substr($text, 0, 60)) ?? $text;
+        $groups[$key] ??= ['example' => $text, 'count' => 0];
+        ++$groups[$key]['count'];
     }
-    if ($now['failureCount'] > 25) {
-        $md[] = sprintf('- … und %d weitere (Artefakt `instance-results`)', $now['failureCount'] - 25);
+    uasort($groups, static fn (array $a, array $b): int => $b['count'] <=> $a['count']);
+    foreach (array_slice($groups, 0, 25) as $group) {
+        $md[] = sprintf('- %d× %s', $group['count'], $group['example']);
+    }
+    if (count($groups) > 25) {
+        $md[] = sprintf('- … und %d weitere Gruppen (Artefakt `instance-results`)', count($groups) - 25);
     }
     $md[] = '';
 
