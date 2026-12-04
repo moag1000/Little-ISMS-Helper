@@ -246,4 +246,27 @@ final class PolicyAcknowledgementControllerTest extends WebTestCase
         $body = (string) $this->client->getResponse()->getContent();
         self::assertStringContainsString('Test policy body for acknowledgement-flow tests', $body);
     }
+
+    #[Test]
+    public function aGeneratedPolicyIsShownAsRenderedText(): void
+    {
+        $template = \App\Tests\Support\IsoAccessPolicyTemplate::ensure($this->entityManager);
+        try {
+            $this->publishedDocument->setGeneratedFromTemplate(
+                $this->entityManager->getRepository(\App\Entity\PolicyTemplate::class)->findOneBy(['key' => 'iso27001.access_control']),
+            );
+            $this->publishedDocument->setPolicyBody("> **Norm-Anker:** A.5.15\n\n## 1. Zweck\nDiese **Richtlinie** regelt den Zugriff.");
+            $this->entityManager->flush();
+            $this->client->loginUser($this->testUser);
+
+            $this->client->request('GET', '/en/policy-ack/view/' . $this->publishedDocument->getId());
+
+            $this->assertResponseIsSuccessful();
+            $body = (string) $this->client->getResponse()->getContent();
+            self::assertStringContainsString('<strong>Richtlinie</strong>', $body, 'the policy text, rendered');
+            self::assertStringNotContainsString('**', $body, 'no raw markdown');
+        } finally {
+            \App\Tests\Support\IsoAccessPolicyTemplate::remove($this->entityManager, $template);
+        }
+    }
 }

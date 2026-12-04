@@ -6,6 +6,7 @@ policy_wizard:
         submit: 'Erzeugen'
         done: 'Entwurf erzeugt.'
         nothing: 'Für dieses Thema gibt es keine Vorlage.'
+        in_review: 'Nicht neu erzeugt. Die Richtlinie ist in Prüfung; nach der Entscheidung schlägt das Tool die geänderten Werte als Überarbeitung vor.'
         unknown: 'Unbekanntes Thema.'
     profile_flash:
         sector_applied: 'Branchen-Baseline angewendet.'

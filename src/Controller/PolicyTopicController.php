@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Document;
 use App\Entity\User;
+use App\Enum\DocumentStatus;
+use App\Repository\DocumentRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Service\PolicyWizard\PolicyTranslationDomains;
 use App\Service\PolicyWizard\SingleTopicPolicyRun;
@@ -29,6 +32,7 @@ final class PolicyTopicController extends AbstractController
         private readonly PolicyTemplateRepository $templates,
         private readonly TenantContext $tenantContext,
         private readonly TranslatorInterface $translator,
+        private readonly DocumentRepository $documents,
     ) {
     }
 
@@ -76,7 +80,13 @@ final class PolicyTopicController extends AbstractController
 
             return $this->redirectToRoute('app_policy_wizard_index');
         }
-        $this->addFlash('success', 'policy_wizard.topic_generate.done');
+        $document = $this->documents->find($documentIds[0]);
+        // A policy in review is left as the reviewers got it (DocumentGenerator); say so instead of "generated".
+        if ($document instanceof Document && $document->getStatus() === DocumentStatus::InReview->value) {
+            $this->addFlash('warning', 'policy_wizard.topic_generate.in_review');
+        } else {
+            $this->addFlash('success', 'policy_wizard.topic_generate.done');
+        }
 
         return $this->redirectToRoute('app_document_show', ['id' => $documentIds[0]]);
     }

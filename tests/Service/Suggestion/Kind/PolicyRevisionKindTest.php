@@ -113,4 +113,29 @@ final class PolicyRevisionKindTest extends KernelTestCase
         $this->expectException(StaleSuggestionException::class);
         $kind->apply($suggestion, $this->user, null);
     }
+
+    #[Test]
+    public function aPolicyInReviewIsNeitherOverwrittenNorProposed(): void
+    {
+        $container = self::getContainer();
+        $run = $container->get(SingleTopicPolicyRun::class);
+        $ids = $run->generate($this->tenant, $this->user, 'access_control');
+        $document = $this->em->find(Document::class, $ids[0]);
+        self::assertInstanceOf(Document::class, $document);
+        self::assertSame('Zugriffsrichtlinie', $document->getOriginalFilename(), 'the title people see, not a file name');
+        self::assertStringStartsWith('Diese Richtlinie', (string) $document->getDescription(), 'summary = first prose paragraph');
+        self::assertStringNotContainsString('**', (string) $document->getDescription());
+
+        $this->em->getConnection()->executeStatement("UPDATE document SET status = 'in_review' WHERE id = ?", [$ids[0]]);
+        $this->em->refresh($document);
+        $sent = $document->getPolicyBody();
+        $this->em->persist(new RecurringDuty($this->tenant, 'privileged_access_review', 6, new \DateTimeImmutable('+6 months')));
+        $this->em->flush();
+
+        self::assertSame([], iterator_to_array($container->get(PolicyRevisionKind::class)->generate($this->tenant), false), 'no suggestion while in review');
+        self::assertSame($ids, $run->generate($this->tenant, $this->user, 'access_control'));
+        $this->em->refresh($document);
+        self::assertSame($sent, $document->getPolicyBody(), 'the reviewers keep the text they were sent');
+        self::assertSame('in_review', $document->getStatus());
+    }
 }

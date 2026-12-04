@@ -311,6 +311,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   überarbeiten“ mit altem und neuem Wert vor (CISO/ISB; Annehmen erzeugt einen neuen Entwurf). Der Einzelabruf
   `GET /api/documents/{id}` liefert jetzt den Richtlinientext (`policyBody`), damit auch über den KI-Assistenten (MCP);
   die Liste bleibt bei den Metadaten.
+  Erneutes Erzeugen lässt eine Richtlinie in Prüfung unverändert (vorher wurde ihr Text still ersetzt); der
+  Überarbeitungsvorschlag folgt nach der Entscheidung. Erzeugte Richtlinien heißen nach ihrer Vorlage
+  („Zugriffsrichtlinie“ statt `policy-…-run4.md`; bestehende Entwürfe beim nächsten Erzeugen), die Kurzbeschreibung
+  ist Klartext, und die Quittierseite zeigt den Richtlinientext selbst. Alle Statuswechsel im Aktionen-Menü haben
+  deutsche und englische Bezeichnungen.
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

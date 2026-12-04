@@ -46,7 +46,9 @@
                 </small>
             </header>
 
-            {% if document.description %}
+            {% if policy_body_html %}
+                <div class="policy-doc__body">{{ policy_body_html }}</div>
+            {% elseif document.description %}
                 <div class="policy-ack-description">
                     {{ document.description|nl2br }}
                 </div>

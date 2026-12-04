@@ -1082,11 +1082,12 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         // template + tenant. The DocumentRepository default
         // `findBy(['tenant' => …])` is too broad; we use plain
         // criteria here because the link is via `generatedFromTemplate`.
+        // Newest first: after an approved policy got its next draft, that draft is the one to update.
         return $this->documentRepository->findOneBy([
             'tenant' => $tenant,
             'generatedFromTemplate' => $template,
             'isArchived' => false,
-        ]);
+        ], ['id' => \SortDirection::Descending]);
     }
 
     /**
@@ -1094,7 +1095,10 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      *   - existing approved + same hash  → reuse, no new row.
      *   - existing approved + new hash   → create NEW Document with
      *                                       supersedes link to the old.
-     *   - existing draft (not approved)  → replace its content (bump).
+     *   - existing approved/published    → as approved.
+     *   - existing in review             → left as it is: the reviewers decide on the text they
+     *                                       were sent; the revision suggestion follows after.
+     *   - existing draft                 → replace its content (bump).
      *   - no existing                    → create fresh draft.
      */
     private function createOrVersionDocument(
@@ -1110,7 +1114,12 @@ final class DocumentGenerator implements DocumentGeneratorInterface
 
         if ($existing !== null) {
             $existingHash = $this->hashOf($existing);
-            $isApproved = $existing->getStatus() === DocumentStatus::Approved->value || $existing->isImmutable();
+            $status = $existing->getStatus();
+            if ($status === DocumentStatus::InReview->value) {
+                return $existing;
+            }
+            $isApproved = in_array($status, [DocumentStatus::Approved->value, DocumentStatus::Published->value], true)
+                || $existing->isImmutable();
 
             if ($isApproved && $existingHash === $hash) {
                 // Identical content → reuse.
@@ -1144,7 +1153,8 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             // Draft path — overwrite in place. Only overwrite
             // `policyBody` when no post-generation edits exist; the
             // wizard never silently destroys tenant work.
-            $existing->setDescription($this->firstParagraph($body));
+            $existing->setDescription(GeneratedPolicyText::summary($body));
+            $existing->setOriginalFilename(GeneratedPolicyText::name($title, $template, (string) $existing->getOriginalFilename()));
             if (!$existing->hasPostGenerationEdits()) {
                 $existing->setPolicyBody($body);
             } else {
@@ -1186,12 +1196,12 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $doc = new Document();
         $doc->setTenant($tenant);
         $doc->setFilename($filename);
-        $doc->setOriginalFilename($filename);
+        $doc->setOriginalFilename(GeneratedPolicyText::name($title, $template, $filename));
         $doc->setMimeType('text/markdown');
         $doc->setFileSize(strlen($body));
         $doc->setFilePath('virtual:policy-wizard/' . $filename);
         $doc->setCategory($template->getDocumentType() ?? 'policy');
-        $doc->setDescription($this->firstParagraph($body));
+        $doc->setDescription(GeneratedPolicyText::summary($body));
         // Persist the full rendered body so post-generation tenant
         // customisation has a baseline to start from and the PDF
         // exporter does not have to re-render from translation on
@@ -1223,16 +1233,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             return $vars['_hash'];
         }
         return $document->getSha256Hash();
-    }
-
-    private function firstParagraph(string $body): string
-    {
-        $body = trim($body);
-        if ($body === '') {
-            return '';
-        }
-        $parts = preg_split('/\R{2,}/u', $body, 2);
-        return is_array($parts) && $parts !== [] ? trim($parts[0]) : $body;
     }
 
     /**
@@ -1529,7 +1529,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $doc->setFileSize(strlen($body));
         $doc->setFilePath('virtual:policy-wizard/' . $filename);
         $doc->setCategory('policy');
-        $doc->setDescription($this->firstParagraph($body));
+        $doc->setDescription(GeneratedPolicyText::summary($body));
         // Persist body so the exporter does not have to re-render
         // and so a tenant can later append cross-references.
         $doc->setPolicyBody($body);
