@@ -57,6 +57,8 @@ export default class extends Controller {
         this.triggerTarget.setAttribute('aria-expanded', 'true');
         this.menuTarget.innerHTML = `<div class="fa-menu__item fa-menu__item--loading" aria-disabled="true" role="menuitem"><span class="spinner-border spinner-border-sm me-2" role="status"></span>${this._t('loading')}</div>`;
         this.menuTarget.hidden = false;
+        // .fa-menu stays transparent and lets clicks through until .is-open (fairy-aurora-components.css).
+        this.menuTarget.classList.add('is-open');
         this.isOpen = true;
         document.addEventListener('click', this._boundOutside);
         document.addEventListener('keydown', this._boundKeydown);
@@ -81,6 +83,7 @@ export default class extends Controller {
     _close() {
         if (!this.hasMenuTarget) return;
         this.menuTarget.hidden = true;
+        this.menuTarget.classList.remove('is-open');
         this.isOpen = false;
         this.triggerTarget.setAttribute('aria-expanded', 'false');
         this._removeListeners();
@@ -96,8 +99,8 @@ export default class extends Controller {
         }
         this.menuTarget.innerHTML = transitions
             .map(t => {
-                const label = this._transitionLabel(t.name);
-                const toLabel = this._statusLabel(t.to ?? '');
+                const label = t.label ?? this._transitionLabel(t.name);
+                const toLabel = t.to_label ?? this._statusLabel(t.to ?? '');
                 const hint = toLabel ? ` <small class="text-muted ms-auto">→ ${toLabel}</small>` : '';
                 return `<button type="button"
                             class="fa-menu__item"

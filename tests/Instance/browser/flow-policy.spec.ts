@@ -46,17 +46,30 @@ async function transition(page: Page, name: string): Promise<boolean> {
         problems.push(`"${name}" not offered on the document page (menu: ${offered.replace(/\s+/g, ' ').trim()})`);
         return false;
     }
-    const [response] = await Promise.all([
-        page.waitForResponse((r) => r.url().includes('/transition') && r.request().method() === 'POST', { timeout: 90_000 }),
-        item.click(),
-    ]);
-    const answer = await response.text();
+    const posted = page.waitForResponse((r) => r.url().includes('/transition') && r.request().method() === 'POST', { timeout: 60_000 });
+    // On success the menu reloads the page itself (lifecycle_dropdown_controller.js).
+    const reloaded = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(() => null);
+    try {
+        await item.click({ timeout: 10_000 });
+    } catch {
+        // What a person would hit instead of the menu entry: a finding, then the entry is pressed directly.
+        const cover = await item.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return top === null ? 'nothing' : `${top.tagName.toLowerCase()}.${String(top.className).replace(/\s+/g, '.')}`;
+        });
+        problems.push(`"${name}" menu entry not clickable, covered by ${cover}`);
+        await item.dispatchEvent('click');
+    }
+    const response = await posted;
+    // The controller reloads on success, after which the body is gone: the status is the answer then.
+    const answer = await response.text().catch(() => '');
     console.log(`policy: ${name} → ${response.status()} ${answer.slice(0, 200)}`);
     if (response.status() !== 200) {
         problems.push(`${name}: ${response.status()} ${answer.slice(0, 300)}`);
         return false;
     }
-    await page.reload({ waitUntil: 'domcontentloaded' });
+    await reloaded;
     return true;
 }
 
@@ -114,7 +127,8 @@ test('policy: generate, review, approve, acknowledge', async ({ page }) => {
         problems.push('approved policy not in the plain user\'s acknowledgement inbox');
         return;
     }
-    await Promise.all([page.waitForURL(/\/policy-ack\/inbox/, { timeout: 30_000 }), ack.first().click()]);
+    // Already on the inbox, so wait for the form's own round trip rather than for the URL.
+    await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30_000 }), ack.first().click()]);
     numbers.userActionsToAcknowledge = 1;
     if ((await page.locator(`form[action*="/policy-ack/acknowledge/${id}"]`).count()) !== 0) {
         problems.push('acknowledgement did not close the inbox item');

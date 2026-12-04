@@ -182,6 +182,7 @@ kpi_threshold.key	1
 level	1
 lifecycle	6
 lifecycle.tenant_lifecycle	1
+lifecycle.transition	1
 location.geo.source	1
 location.map.area	1
 location.map.bulk	1
@@ -263,7 +264,6 @@ policy_wizard.step	6
 policy_wizard.step.bestandsaufnahme.action	1
 policy_wizard.step.operational_baselines.dora.significance_self_check	1
 policy_wizard.step.operational_baselines.dora_entity_type	1
-policy_wizard.step.operational_baselines.mfa_scope	1
 policy_wizard.step.operational_baselines.vuln_scan_cadence	1
 policy_wizard.step.operational_baselines.working_modes	1
 policy_wizard.step.roles.field	1
