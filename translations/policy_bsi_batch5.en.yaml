@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Web Server Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI APP.3.2 (Web Server) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.9, A.8.20, A.8.21, A.8.23, A.8.26 | Review interval: 12 months*
+                    *Norm anchor: BSI APP.3.2 (Web Server) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.9, A.8.20, A.8.21, A.8.23, A.8.26 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     This policy governs the secure configuration, operation, and decommissioning of all web servers operated by {{ tenant.legal_name }} regardless of product line (e.g., Apache HTTP Server, nginx, Microsoft IIS) or deployment model (on-premises, virtualised, container, IaaS). It implements the BSI IT-Grundschutz building block APP.3.2, edition {{ bsi.kompendium_edition }}, and complements the Web Application Policy (CON.10) and the Detection Policy (DER.1).
@@ -50,7 +50,7 @@ policy:
                 body: |-
                     # Samba File and Print Server Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI APP.3.4 (Samba) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.15, A.8.2, A.8.20 | Review interval: 24 months*
+                    *Norm anchor: BSI APP.3.4 (Samba) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.15, A.8.2, A.8.20 | Review interval: 24 months*
 
                     ## 1. Purpose and Scope
                     This policy governs the use of Samba for file and print service delivery in heterogeneous environments at {{ tenant.legal_name }}. It covers Samba servers operated as domain members, standalone servers, or Active Directory domain-controller equivalents.
@@ -89,7 +89,7 @@ policy:
                 body: |-
                     # Database Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI APP.4.3 (Relational Database Systems) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.2, A.8.13, A.8.15, A.8.24 | GDPR Art. 32 (TOMs) | Review interval: 12 months*
+                    *Norm anchor: BSI APP.4.3 (Relational Database Systems) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.2, A.8.13, A.8.15, A.8.24 | GDPR Art. 32 (TOMs) | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     This policy governs procurement, configuration, operation, and decommissioning of relational database management systems (RDBMS) at {{ tenant.legal_name }}. It covers commercial and open-source systems (e.g., Oracle, PostgreSQL, MySQL/MariaDB, MS SQL Server, IBM Db2) on-premises and as Database-as-a-Service.
@@ -138,7 +138,7 @@ policy:
                 body: |-
                     # Email Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI APP.5.3 (General Email Client and Server) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.14, A.8.20, A.8.23 | GDPR Art. 32 | Review interval: 12 months*
+                    *Norm anchor: BSI APP.5.3 (General Email Client and Server) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.14, A.8.20, A.8.23 | GDPR Art. 32 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     This policy governs the secure operation of email clients and servers at {{ tenant.legal_name }} as well as user behaviour with email. It covers on-premises mail servers (e.g., MS Exchange, Postfix, Dovecot) and SaaS email subscriptions.
@@ -187,7 +187,7 @@ policy:
                 body: |-
                     # General Server Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI SYS.1.1 (General Server) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.1, A.8.5, A.8.8, A.8.9, A.8.18 | Review interval: 12 months*
+                    *Norm anchor: BSI SYS.1.1 (General Server) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory, Standard requirements for normal protection needs | Cross-ref: ISO/IEC 27001:2022 Annex A.8.1, A.8.5, A.8.8, A.8.9, A.8.18 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     This policy governs baseline security requirements for all server systems at {{ tenant.legal_name }} regardless of operating system, form factor (physical/virtual/container), or deployment model (on-premises/IaaS). It is the umbrella over the specific OS-level building blocks SYS.1.2.2 (Windows Server), SYS.1.3 (Linux/Unix), and SYS.1.6 (Container).
@@ -235,7 +235,7 @@ policy:
                 body: |-
                     # Windows Server Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI SYS.1.2.2 (Windows Server 2022) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.8, A.8.9 | Parent: SYS.1.1 | Review interval: 12 months*
+                    *Norm anchor: BSI SYS.1.2.2 (Windows Server 2022) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.8, A.8.9 | Parent: SYS.1.1 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Concretises SYS.1.1 for Microsoft Windows Server (versions from Windows Server 2019, primarily 2022) at {{ tenant.legal_name }}. Covers domain controllers, application, database, and file servers on Windows.
@@ -279,7 +279,7 @@ policy:
                 body: |-
                     # Linux/Unix Server Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI SYS.1.3 (Linux/Unix Servers) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.8, A.8.9, A.8.18 | Parent: SYS.1.1 | Review interval: 12 months*
+                    *Norm anchor: BSI SYS.1.3 (Linux/Unix Servers) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.8, A.8.9, A.8.18 | Parent: SYS.1.1 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Concretises SYS.1.1 for Linux and Unix servers (e.g., RHEL, SLES, Debian, Ubuntu LTS, AIX, Solaris) at {{ tenant.legal_name }}.
@@ -324,7 +324,7 @@ policy:
                 body: |-
                     # General Client Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI SYS.2.1 (General Client) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.10, A.8.1, A.8.5, A.8.7 | Review interval: 12 months*
+                    *Norm anchor: BSI SYS.2.1 (General Client) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.5.10, A.8.1, A.8.5, A.8.7 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Governs procurement, configuration, operation, and decommissioning of end-user devices (desktops, notebooks, thin clients) at {{ tenant.legal_name }}. Umbrella over OS-specific client building blocks like SYS.2.2.3 (Windows Client) and SYS.2.5 (Client virtualisation).
@@ -371,7 +371,7 @@ policy:
                 body: |-
                     # Removable Media Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI SYS.4.5 (Removable Media) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.7.10, A.7.14, A.8.10, A.8.12, A.8.24 | GDPR Art. 32 | Review interval: 24 months*
+                    *Norm anchor: BSI SYS.4.5 (Removable Media) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.7.10, A.7.14, A.8.10, A.8.12, A.8.24 | GDPR Art. 32 | Review interval: 24 months*
 
                     ## 1. Purpose and Scope
                     Governs the handling of removable media (USB storage, external drives, optical media, memory cards) at {{ tenant.legal_name }}. Complements the Deletion Policy (CON.6) and the Foreign Travel Policy (CON.7).
@@ -417,7 +417,7 @@ policy:
                 body: |-
                     # Network Architecture and Design of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI NET.1.1 (Network Architecture and Design) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.20, A.8.21, A.8.22 | Review interval: 24 months*
+                    *Norm anchor: BSI NET.1.1 (Network Architecture and Design) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.20, A.8.21, A.8.22 | Review interval: 24 months*
 
                     ## 1. Purpose and Scope
                     This concept documents the architecture and design of the network of {{ tenant.legal_name }}. It is the basis for all downstream network building blocks (NET.1.2 Network Management, NET.3.1 Routers/Switches, NET.3.2 Firewall, NET.3.3 VPN, NET.4.x WLAN/Mobile).
@@ -462,7 +462,7 @@ policy:
                 body: |-
                     # Router and Switch Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI NET.3.1 (Routers and Switches) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.20, A.8.21 | Parent: NET.1.1 | Review interval: 12 months*
+                    *Norm anchor: BSI NET.3.1 (Routers and Switches) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.8.5, A.8.20, A.8.21 | Parent: NET.1.1 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Governs procurement, configuration, and operation of routers and switches at {{ tenant.legal_name }}. Covers backbone components, access-layer switches, and edge routers.
@@ -507,7 +507,7 @@ policy:
                 body: |-
                     # Firewall Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI NET.3.2 (Firewall) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (critical zone-crossing function) | Cross-ref: ISO/IEC 27001:2022 Annex A.8.20, A.8.21, A.8.22, A.8.23 | Parent: NET.1.1 | Review interval: 12 months*
+                    *Norm anchor: BSI NET.3.2 (Firewall) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (critical zone-crossing function) | Cross-ref: ISO/IEC 27001:2022 Annex A.8.20, A.8.21, A.8.22, A.8.23 | Parent: NET.1.1 | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Governs selection, configuration, and operation of all firewalls (perimeter, segment, cloud, web application firewalls) at {{ tenant.legal_name }}. Central technical implementation of the security zones defined in NET.1.1.
@@ -529,7 +529,7 @@ policy:
                     - **NET.3.2.A11 Configuration backup:** Daily configuration backups; restore tested at least annually.
 
                     ## 4. Standard Requirements
-                    - Periodic ruleset review (at least semi-annually) for currency, necessity, and consistency
+                    - Regular ruleset review (at least semi-annually) for currency, necessity, and consistency
                     - High availability (HA cluster) at the perimeter
                     - Application-layer inspection (next-generation firewall functionality) for critical application protocols
                     - Intrusion Prevention System (IPS) in active mode at the perimeter
@@ -558,7 +558,7 @@ policy:
                 body: |-
                     # Building Security Policy of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI INF.1 (General Building) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.7.1, A.7.2, A.7.3, A.7.5, A.7.6, A.7.7 | Review interval: 24 months*
+                    *Norm anchor: BSI INF.1 (General Building) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic requirements mandatory | Cross-ref: ISO/IEC 27001:2022 Annex A.7.1, A.7.2, A.7.3, A.7.5, A.7.6, A.7.7 | Review interval: 24 months*
 
                     ## 1. Purpose and Scope
                     Governs physical and environmental security measures for all premises of {{ tenant.legal_name }}. Umbrella over specific blocks INF.2 (Data Centre), INF.7 (Office Room), INF.9 (Mobile Workplace).
@@ -603,7 +603,7 @@ policy:
                 body: |-
                     # Data Centre and Server Room Concept of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI INF.2 (Data Centre and Server Room) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (critical infrastructure) | Cross-ref: ISO/IEC 27001:2022 Annex A.7.1, A.7.4, A.7.5, A.7.8, A.7.11, A.7.12 | EN 50600 (data centre standard) | Review interval: 12 months*
+                    *Norm anchor: BSI INF.2 (Data Centre and Server Room) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (critical infrastructure) | Cross-ref: ISO/IEC 27001:2022 Annex A.7.1, A.7.4, A.7.5, A.7.8, A.7.11, A.7.12 | EN 50600 (data centre standard) | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Governs construction, operation, and security of all data centres and server rooms of {{ tenant.legal_name }}. Concretises INF.1 (General Building) and INF.7 (Office Room) for technically used spaces.
@@ -651,7 +651,7 @@ policy:
                 body: |-
                     # OT/ICS Security Concept (Process Control and Automation) of {{ tenant.legal_name }}
 
-                    *Norm anchor: BSI IND.1 (Process Control and Automation Technology) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (KRITIS-relevance) | Cross-ref: ISO/IEC 27001:2022 Annex A.5.7, A.7.4, A.8.20, A.8.21, A.8.32 | IEC 62443 (Industrial Communication Networks Security), NIS2 transposition act, BSIG s. 8a | Review interval: 12 months*
+                    *Norm anchor: BSI IND.1 (Process Control and Automation Technology) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Tier: Basic and Standard requirements mandatory (KRITIS-relevance) | Cross-ref: ISO/IEC 27001:2022 Annex A.5.7, A.7.4, A.8.20, A.8.21, A.8.32 | IEC 62443 (Industrial Communication Networks Security), NIS2 transposition act, BSIG s. 8a | Review interval: 12 months*
 
                     ## 1. Purpose and Scope
                     Governs information security for all process control, automation, SCADA, and ICS components at {{ tenant.legal_name }}. Umbrella over specific IND blocks (IND.2.x PLC, IND.2.4 Safety-instrumented systems, IND.3.x Sensors/Actuators, IND.4.x Mobile devices in ICS environments).

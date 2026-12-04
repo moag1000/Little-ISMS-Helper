@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Information Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Top-level policy | Normative anchor: VDA ISA 1.1, 1.2, 1.3, 1.4 | ISO 27001:2022 A.5.1, A.5.2 | TISAX assessment catalogue: VDA ISA edition {{ tisax.isa_edition }} | Language: formal English | Review interval: 12 months*
+                    *Document class: Top-level policy | Normative anchor: VDA ISA 1.1, 1.2, 1.3, 1.4 | ISO 27001:2022 A.5.1, A.5.2 | TISAX assessment catalogue: VDA ISA edition {{ tisax.isa_edition }} | Review interval: 12 months*
 
                     ## 1. Significance of Information Security
                     As a participant in the automotive value chain, {{ tenant.legal_name }} processes substantial volumes of confidential business information from customers, suppliers and development partners, including engineering data, sourcing specifications, tooling preliminaries and – where applicable – prototype information. Top management acknowledges that maintaining the confidentiality, integrity and availability of this information is an indispensable prerequisite for retaining customer approvals (TISAX label), fulfilling contractual confidentiality obligations and protecting against significant economic, legal and reputational consequences. Top management therefore commits unreservedly to establishing, maintaining and continually improving an Information Security Management System (ISMS) based on VDA ISA edition {{ tisax.isa_edition }} and ISO/IEC 27001:2022.
@@ -286,7 +286,7 @@ policy:
                     This policy applies to all IT systems and applications within the TISAX scope, including servers, endpoints, network components, cloud workloads, OT and IoT systems.
 
                     ## 3. Configuration Management
-                    The principle of *secure-by-default* applies. For relevant system and application types, hardened standard configurations exist (CIS Benchmarks or equivalent). Deviations are recorded in an exception database and reviewed periodically. Configuration changes are processed via change management.
+                    The principle of *secure-by-default* applies. For relevant system and application types, hardened standard configurations exist (CIS Benchmarks or equivalent). Deviations are recorded in an exception database and reviewed regularly. Configuration changes are processed via change management.
 
                     ## 4. Patch and Vulnerability Management
 
@@ -351,7 +351,7 @@ policy:
                     ## 6. Data Protection – Processing on Behalf (GDPR Art. 28)
                     Where personal data is processed on behalf, a DPA in accordance with GDPR Art. 28 is concluded. Reviews cover: list of processing activities, technical and organisational measures (TOM), sub-processor list with consent regime, third-country transfer and Schrems II review, support for data-subject rights, deletion or return obligation upon contract termination, notification obligation for personal-data breaches within 24 hours.
 
-                    ## 7. Onboarding and Ongoing Monitoring
+                    ## 7. Onboarding and Continuous Monitoring
                     Before productive use, technical onboarding is performed (access provisioning, security-policy training, security awareness). In operation, SLA reviews are performed at least annually and – at level 3 / 4 – security audits or re-assessments are performed. In case of incidents the escalation and reporting procedure under the incident response policy is activated.
 
                     ## 8. Offboarding
@@ -508,7 +508,7 @@ policy:
                     Requests for access, rectification, erasure, restriction, data portability or objection are answered within a deadline of one month – extendable to three months in cases of complexity. Procedural instructions, identification verification and escalation paths are documented in the data protection procedure.
 
                     ## 11. Personal-Data Breaches (Art. 33, 34 GDPR)
-                    On the occurrence of a personal-data breach, the DPO is informed without delay, no later than within 24 hours. The controller notifies the supervisory authority of the breach within 72 hours, unless the breach is unlikely to result in a risk. Data subjects are informed without delay where the breach is likely to result in a high risk (Art. 34).
+                    On the occurrence of a personal-data breach, the DPO is informed without undue delay, no later than within 24 hours. The controller notifies the supervisory authority of the breach within 72 hours, unless the breach is unlikely to result in a risk. Data subjects are informed without undue delay where the breach is likely to result in a high risk (Art. 34).
 
                     ## 12. Training and Commitment
                     Employees who process personal data receive data-protection training before commencing the activity and at least annually thereafter and are bound to data secrecy in accordance with BDSG § 53.
@@ -581,7 +581,7 @@ policy:
                     body: |-
                         ### TISAX Extension: Business Continuity (VDA ISA 1.6.3, 5.2.8)
 
-                        VDA ISA 1.6.3 requires, for all target objects with protection-need high or very high, the definition of Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) as well as the documentation and periodic testing of restart procedures. VDA ISA 5.2.8 further requires that continuity plans explicitly address the continuation of critical business processes in the automotive environment (production support, engineering continuity) and are tested at least annually.
+                        VDA ISA 1.6.3 requires, for all target objects with protection-need high or very high, the definition of Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) as well as the documentation and regular testing of restart procedures. VDA ISA 5.2.8 further requires that continuity plans explicitly address the continuation of critical business processes in the automotive environment (production support, engineering continuity) and are tested at least annually.
         backup:
             v1:
                 tisax_extension:

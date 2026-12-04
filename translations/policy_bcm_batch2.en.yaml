@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Crisis Management Plan of {{ tenant.legal_name }}
 
-                    *Document class: Plan (operational, but at the apex of the incident pyramid) | Regulatory basis: ISO 22301:2019 Clause 8.4.4 in conjunction with Clause 8.4.2 (Warning and communication), BSI 200-4:2023 Chapter 5.4 ("Krisenstabsordnung" / Crisis Team Charter); cross-references: ISO/IEC 27001:2022 A.5.29, EU-DORA Art. 11 paragraph 6 (crisis communication), KRITIS-Dachgesetz §§ 11–13 for operators of critical infrastructure | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to ISO 22301 Cl. 9.3 and after every activation*
+                    *Document class: Plan (operational, but at the apex of the incident pyramid) | Regulatory basis: ISO 22301:2019 Clause 8.4.4 in conjunction with Clause 8.4.2 (Warning and communication), BSI 200-4:2023 Chapter 5.4 ("Krisenstabsordnung" / Crisis Team Charter); cross-references: ISO/IEC 27001:2022 A.5.29, EU-DORA Art. 11 paragraph 6 (crisis communication), KRITIS-Dachgesetz §§ 11–13 for operators of critical infrastructure | Effective date: {{ generation_date }} | Review interval: annually pursuant to ISO 22301 Cl. 9.3 and after every activation*
 
                     ## 1. Purpose and binding effect
                     This Crisis Management Plan establishes the binding organisational and procedural arrangements for the Crisis Team of {{ tenant.legal_name }} pursuant to ISO 22301:2019 Clause 8.4.4 ("Business continuity plans and procedures") in conjunction with Clause 8.4.2. It translates the top-management commitment expressed in the Business Continuity Policy (Clause 5.2) into operational crisis-management arrangements and at the same time satisfies the requirements of BSI 200-4 Chapter 5.4. For operators of critical infrastructure within the meaning of the German KRITIS-Dachgesetz (KRITIS-DachG), this charter forms the basis for the resilience-oriented Crisis-Team operations required by §§ 11–13 KRITIS-DachG.
@@ -127,7 +127,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually, cadence {{ bcm.review_interval_months }} months; ad hoc after every activation. Approval of changes via {{ approval.chain }}.
+                            At least annually, cadence {{ bcm.review_interval_months }} months; additionally after every activation. Approval of changes via {{ approval.chain }}.
                 tailoring_field:
                     crisis_team_composition_local:
                         label: 'Local Crisis Team composition with deputies'
@@ -144,7 +144,7 @@ policy:
                 body: |-
                     # Recovery and Restoration Plan Standard of {{ tenant.legal_name }}
 
-                    *Document class: Procedure (defines plan-authoring rules; individual recovery plans are records linked per asset) | Regulatory basis: ISO 22301:2019 Clause 8.4.5 ("Recovery"), BSI 200-4:2023 Chapter 6.2 ("Wiederanlauf- und Wiederherstellungsplaene"); cross-references: ISO/IEC 27001:2022 A.5.30 (ICT readiness for business continuity) and A.8.13 (Backup), EU-DORA Art. 12 (backup, restoration and recovery policies) | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to ISO 22301 Clause 9.3*
+                    *Document class: Procedure (defines plan-authoring rules; individual recovery plans are records linked per asset) | Regulatory basis: ISO 22301:2019 Clause 8.4.5 ("Recovery"), BSI 200-4:2023 Chapter 6.2 ("Wiederanlauf- und Wiederherstellungsplaene"); cross-references: ISO/IEC 27001:2022 A.5.30 (ICT readiness for business continuity) and A.8.13 (Backup), EU-DORA Art. 12 (backup, restoration and recovery policies) | Effective date: {{ generation_date }} | Review interval: annually pursuant to ISO 22301 Clause 9.3*
 
                     ## 1. Purpose and binding effect
                     This Standard defines the binding structure, minimum content and validation rules for all recovery and restoration plans of {{ tenant.legal_name }} pursuant to ISO 22301:2019 Clause 8.4.5. It applies to all assets classified as critical or high in line with the separate Asset Classification Policy, in particular to all "crown jewel" assets identified in the ISMS protection-needs analysis.
@@ -206,7 +206,7 @@ policy:
                     Each recovery and restoration plan must be tested at least annually with documented evidence pursuant to ISO 22301 Clause 8.6. For critical ICT assets (CIF under DORA, KRITIS installations), the test frequency is {{ bcm.exercise_frequency }} with documented success criteria. Failed tests automatically generate an audit finding and a CAPA entry.
 
                     ## 8. Review and change cycle
-                    This Standard is reviewed at least annually (cadence {{ bcm.review_interval_months }} months) and ad hoc after material architecture changes, new critical assets or failed tests. Approval pursuant to the approval chain {{ approval.chain }}.
+                    This Standard is reviewed at least annually (cadence {{ bcm.review_interval_months }} months) and additionally after material architecture changes, new critical assets or failed tests. Approval pursuant to the approval chain {{ approval.chain }}.
 
                     ## 9. Consequences of non-conformity
                     Missing or outdated recovery and restoration plans for critical assets constitute an audit major finding pursuant to ISO 22301 Clause 8.4.5. With DORA reference, an authority notification pursuant to Art. 17 paragraph 1 must be considered.
@@ -248,7 +248,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually, cadence {{ bcm.review_interval_months }} months, ad hoc after material architecture changes or failed tests. Approval via {{ approval.chain }}.
+                            At least annually, cadence {{ bcm.review_interval_months }} months, additionally after material architecture changes or failed tests. Approval via {{ approval.chain }}.
                 tailoring_field:
                     crown_jewel_assets:
                         label: 'Crown-jewel asset list of the organisation'
@@ -265,7 +265,7 @@ policy:
                 body: |-
                     # Exercise and Testing Programme of {{ tenant.legal_name }}
 
-                    *Document class: Programme | Regulatory basis: ISO 22301:2019 Clause 8.6 ("Exercise programme"), BSI 200-4:2023 Chapter 8 ("Tests und Uebungen"); cross-references: ISO/IEC 27001:2022 A.5.29 paragraph c and A.5.30 paragraph c, EU-DORA Art. 24–27 (Digital Operational Resilience Testing including TLPT), KRITIS-DachG § 13 (resilience measures) | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to ISO 22301 Clause 9.3*
+                    *Document class: Programme | Regulatory basis: ISO 22301:2019 Clause 8.6 ("Exercise programme"), BSI 200-4:2023 Chapter 8 ("Tests und Uebungen"); cross-references: ISO/IEC 27001:2022 A.5.29 paragraph c and A.5.30 paragraph c, EU-DORA Art. 24–27 (Digital Operational Resilience Testing including TLPT), KRITIS-DachG § 13 (resilience measures) | Effective date: {{ generation_date }} | Review interval: annually pursuant to ISO 22301 Clause 9.3*
 
                     ## 1. Purpose and binding effect
                     This Exercise and Testing Programme defines on a binding basis the frequency, scope and methodology with which the capability of {{ tenant.legal_name }} to manage emergencies and crises is tested. It satisfies the requirement of ISO 22301:2019 Clause 8.6 ("The organization shall implement and maintain a programme of exercising and testing"), BSI 200-4:2023 Chapter 8 and EU-DORA Art. 24 in conjunction with Art. 25 (comprehensive testing programme).
@@ -366,7 +366,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually, cadence {{ bcm.review_interval_months }} months. Ad hoc upon major incident, changed threat landscape or regulatory change. Approval via {{ approval.chain }}.
+                            At least annually, cadence {{ bcm.review_interval_months }} months. Additionally upon major incident, changed threat landscape or regulatory change. Approval via {{ approval.chain }}.
                 tailoring_field:
                     annual_roadmap:
                         label: 'Annual exercise roadmap of the organisation'
@@ -383,7 +383,7 @@ policy:
                 body: |-
                     # BCMS Internal Audit Programme of {{ tenant.legal_name }}
 
-                    *Document class: Programme | Regulatory basis: ISO 22301:2019 Clause 9.2 ("Internal audit"); cross-references: ISO 19011:2018 (guidelines for auditing management systems), ISO/IEC 27001:2022 Clause 9.2 (joint audit programmes permitted), EU-DORA Art. 6 paragraph 6 (independent internal review of the ICT-RMF) | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to Clause 9.3*
+                    *Document class: Programme | Regulatory basis: ISO 22301:2019 Clause 9.2 ("Internal audit"); cross-references: ISO 19011:2018 (guidelines for auditing management systems), ISO/IEC 27001:2022 Clause 9.2 (joint audit programmes permitted), EU-DORA Art. 6 paragraph 6 (independent internal review of the ICT-RMF) | Effective date: {{ generation_date }} | Review interval: annually pursuant to Clause 9.3*
 
                     ## 1. Purpose and binding effect
                     This Programme governs the binding conduct of internal audits of the BCMS of {{ tenant.legal_name }} pursuant to ISO 22301:2019 Clause 9.2 ("The organization shall conduct internal audits at planned intervals"). Internal audits provide systematic, documented evidence of whether the BCMS meets the organisation's own requirements, the requirements of ISO 22301 and applicable regulatory requirements and is effectively implemented.
@@ -451,7 +451,7 @@ policy:
                     {{ tenant.legal_name }} runs the BCMS audit programme jointly with the ISMS audit programme pursuant to ISO/IEC 27001 Clause 9.2 (recommended for efficiency). Clause coverage of both standards is documented in a combined audit matrix; overlapping topics (e.g. A.5.29 and A.5.30 ISO 27001 in conjunction with ISO 22301 Clause 8.4) are audited once with cross-reference to both standards.
 
                     ## 10. Review and change cycle
-                    This Programme is reviewed at least annually (cadence {{ bcm.review_interval_months }} months), ad hoc upon material BCMS scope changes or regulatory changes. Approval pursuant to the approval chain {{ approval.chain }}.
+                    This Programme is reviewed at least annually (cadence {{ bcm.review_interval_months }} months), additionally upon material BCMS scope changes or regulatory changes. Approval pursuant to the approval chain {{ approval.chain }}.
 
                     ---
                     *This Audit Programme has been approved by the top management of {{ tenant.legal_name }} pursuant to the approval chain {{ approval.chain }} and is binding from {{ generation_date }}.*
@@ -487,7 +487,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually, cadence {{ bcm.review_interval_months }} months. Ad hoc upon material BCMS changes or regulatory change. Approval via {{ approval.chain }}.
+                            At least annually, cadence {{ bcm.review_interval_months }} months. Additionally upon material BCMS changes or regulatory change. Approval via {{ approval.chain }}.
                 tailoring_field:
                     auditor_pool:
                         label: 'Auditor pool and independence rules'
@@ -504,7 +504,7 @@ policy:
                 body: |-
                     # BCMS Management Review Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Regulatory basis: ISO 22301:2019 Clause 9.3 ("Management review"); cross-references: ISO/IEC 27001:2022 Clause 9.3 (joint management review possible), EU-DORA Art. 5 paragraph 2 (annual review of the ICT-RMF by the management body) | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to Clause 9.3*
+                    *Document class: Procedure | Regulatory basis: ISO 22301:2019 Clause 9.3 ("Management review"); cross-references: ISO/IEC 27001:2022 Clause 9.3 (joint management review possible), EU-DORA Art. 5 paragraph 2 (annual review of the ICT-RMF by the management body) | Effective date: {{ generation_date }} | Review interval: annually pursuant to Clause 9.3*
 
                     ## 1. Purpose and binding effect
                     This Procedure governs the binding conduct of the management review of the BCMS of {{ tenant.legal_name }} pursuant to ISO 22301:2019 Clause 9.3. The management review is the central strategic review of the suitability, adequacy and effectiveness of the BCMS and provides the decision basis for resource allocation, BCMS scope changes and corrective actions.
@@ -601,7 +601,7 @@ policy:
                 body: |-
                     # BCMS Nonconformity and Corrective Action Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Regulatory basis: ISO 22301:2019 Clause 10.1 ("Nonconformity and corrective action"); cross-references: ISO/IEC 27001:2022 Clause 10.1 (joint procedure permitted), EU-DORA Art. 13 (Lessons-Learned) | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: every two years pursuant to Clause 9.3*
+                    *Document class: Procedure | Regulatory basis: ISO 22301:2019 Clause 10.1 ("Nonconformity and corrective action"); cross-references: ISO/IEC 27001:2022 Clause 10.1 (joint procedure permitted), EU-DORA Art. 13 (Lessons-Learned) | Effective date: {{ generation_date }} | Review interval: every two years pursuant to Clause 9.3*
 
                     ## 1. Purpose and binding effect
                     This Procedure governs the binding capture, evaluation, treatment and closure of nonconformities and corrective actions ("CAPA") in the BCMS of {{ tenant.legal_name }} pursuant to ISO 22301:2019 Clause 10.1. It is binding on all employees and persons accountable within the BCMS scope.
@@ -668,7 +668,7 @@ policy:
                     {{ tenant.legal_name }} runs the BCMS CAPA procedure jointly with the ISMS CAPA procedure pursuant to ISO/IEC 27001 Clause 10.1 (recommended for efficiency). CAPA records are tagged with the standard reference (ISO 22301 or ISO 27001 or both).
 
                     ## 11. Review and change cycle
-                    This Procedure is reviewed every two years (cadence 24 months), ad hoc upon material changes. Approval of changes via {{ approval.chain }}.
+                    This Procedure is reviewed every two years (cadence 24 months), additionally upon material changes. Approval of changes via {{ approval.chain }}.
 
                     ---
                     *This Procedure has been approved by the top management of {{ tenant.legal_name }} pursuant to the approval chain {{ approval.chain }} and is binding from {{ generation_date }}.*
@@ -704,7 +704,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            Two-year review (cadence 24 months); ad hoc upon material changes. Approval via {{ approval.chain }}.
+                            Two-year review (cadence 24 months); additionally upon material changes. Approval via {{ approval.chain }}.
                 tailoring_field:
                     capa_tool:
                         label: 'CAPA tool and data model of the organisation'
@@ -721,7 +721,7 @@ policy:
                 body: |-
                     # Emergency Manual (Notfallhandbuch) of {{ tenant.legal_name }}
 
-                    *Document class: Programme (overarching documentation bundling all BCMS architecture descriptions) | Regulatory basis: BSI 200-4:2023 Chapter 7 ("Notfallhandbuch"); cross-references: ISO 22301:2019 Clauses 4–10 (overall BCMS), ISO/IEC 27001:2022 A.5.29 and A.5.30, BSI Grundschutz building block DER.4 ("Notfallmanagement"), KRITIS-Dachgesetz §§ 11–13 (resilience duties), KRITIS-Stufenmodell-2023 of the German BBK | Effective date: {{ generation_date }} | Language: English (formal British / EU register) | Review interval: annually pursuant to BSI 200-4 Ch. 7.4 and ad hoc upon material changes | Classification: Internal-Confidential*
+                    *Document class: Programme (overarching documentation bundling all BCMS architecture descriptions) | Regulatory basis: BSI 200-4:2023 Chapter 7 ("Notfallhandbuch"); cross-references: ISO 22301:2019 Clauses 4–10 (overall BCMS), ISO/IEC 27001:2022 A.5.29 and A.5.30, BSI Grundschutz building block DER.4 ("Notfallmanagement"), KRITIS-Dachgesetz §§ 11–13 (resilience duties), KRITIS-Stufenmodell-2023 of the German BBK | Effective date: {{ generation_date }} | Review interval: annually pursuant to BSI 200-4 Ch. 7.4 and additionally upon material changes | Classification: Internal-Confidential*
 
                     ## 1. Purpose and binding effect
                     The Emergency Manual (Notfallhandbuch) bundles all architecture, governance and procedural documents of the emergency management of {{ tenant.legal_name }} into a consolidated reference document pursuant to BSI 200-4:2023 Chapter 7. It is the central point of reference for all persons acting in an emergency or crisis, for supervisory authorities and for internal and external auditors.
@@ -836,7 +836,7 @@ policy:
                     - communication aids for authority crisis communications.
 
                     ## 12. Review and change cycle
-                    The Emergency Manual is reviewed at least annually (cadence {{ bcm.review_interval_months }} months) and ad hoc upon material changes (scope change, regulatory change, occurrence of a major incident, changed threat landscape, organisational restructuring). Approval of changes via {{ approval.chain }}.
+                    The Emergency Manual is reviewed at least annually (cadence {{ bcm.review_interval_months }} months) and additionally upon material changes (scope change, regulatory change, occurrence of a major incident, changed threat landscape, organisational restructuring). Approval of changes via {{ approval.chain }}.
 
                     ## 13. Relationship to certification and supervisory inspection
                     The Emergency Manual is subject to inspection by BSI 200-4 audits, ISO 22301 audits, KRITIS supervisory inspections and, where applicable, DORA supervisory inspections. The BCM Officer ensures availability to auditors and supervisors; requests are processed within five working days.
@@ -875,7 +875,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually, cadence {{ bcm.review_interval_months }} months; ad hoc upon material changes. Approval via {{ approval.chain }}.
+                            At least annually, cadence {{ bcm.review_interval_months }} months; additionally upon material changes. Approval via {{ approval.chain }}.
                 tailoring_field:
                     kritis_classification:
                         label: 'KRITIS classification and stage assignment'

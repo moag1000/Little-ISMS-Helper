@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Energy Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 2 + EnWG § 11 (1b) + BNetzA IT-Security Catalogue Electricity/Gas | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 2 + EnWG § 11 (1b) + BNetzA IT-Security Catalogue Electricity/Gas | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3))*
 
                     ## 1. Scope and Thresholds
                     This sector profile is binding for facilities of {{ tenant.legal_name }} that qualify as Critical Infrastructure (KRITIS) in the Energy sector pursuant to BSI-KritisV § 2 in conjunction with Annex 1. Covered are electricity generation, transmission, distribution, trading; gas extraction, transport, distribution, storage, trading; mineral oil supply and district heating. Thresholds (number of persons supplied, energy delivered) are conclusively listed in Annex 1 BSI-KritisV; exceeding them triggers obligations under BSIG § 8a (state-of-the-art), § 8b (notification duty), § 8c (cybersecurity strategy), and EnWG § 11 (1b) (security catalogue). The {{ roles.isb.fullName }} (CISO) updates the inventory of in-scope assets annually.
@@ -27,7 +27,7 @@ policy:
                     Procurement of security-relevant components is subject to enhanced review per BSIG § 9b (prohibition of critical components) and KRITIS-DachG supply-chain resilience. Manufacturers of protection and substation-control technology, Smart Meter Gateways, telecontrol units, SCADA, and Energy Management Systems (EMS) must be vetted before contract on trustworthy origin, Cyber Resilience Act (CRA) conformity, patch lifecycle (≥ 10 years), and security-update availability. BSIG § 9b vendor declarations must be obtained and recorded in the asset inventory.
 
                     ## 7. Audit, Evidence, and Notification Duties
-                    Evidence of B3S implementation is provided every 24 months to the BSI per § 8a (3) BSIG via an audit per the BSI procedure description "KRITIS proof". Additionally, {{ tenant.legal_name }} provides evidence per EnWG § 11 (1b) (every two years) to BNetzA. Security incidents must be reported without delay to the BSI via the MIRROR portal (BSIG § 8b (4)); additional reporting duties may apply to BNetzA (telco disruption), the energy-network operator, the data-protection authority, and law-enforcement (cross-ref Incident-Response Policy). A supply disruption must be reported within 24 hours.
+                    Evidence of B3S implementation is provided every 24 months to the BSI per § 8a (3) BSIG via an audit per the BSI procedure description "KRITIS proof". Additionally, {{ tenant.legal_name }} provides evidence per EnWG § 11 (1b) (every two years) to BNetzA. Security incidents must be reported without undue delay to the BSI via the MIRROR portal (BSIG § 8b (4)); additional reporting duties may apply to BNetzA (telco disruption), the energy-network operator, the data-protection authority, and law-enforcement (cross-ref Incident-Response Policy). A supply disruption must be reported within 24 hours.
 
                     ## 8. Interfaces to Cross-Cutting Policies
                     This sector profile complements and operationalises — does not replace — the cross-cutting mandatory policies of {{ tenant.legal_name }}: IT Security Policy (ISMS.1.A4), ISMS Concept (ISMS.1.A6), Emergency-Management Policy (DER.4), Detection Policy (DER.1), Incident-Response Policy (DER.2.1), IT-Administration and Remote-Maintenance policies (OPS.1.1.2 / OPS.1.2.5), Outsourcing Policy (OPS.2.3), Crypto Concept (CON.1), and Logging Policy (OPS.1.1.5). Conflicts between this B3S and cross-cutting policies are resolved in favour of the stricter requirement.
@@ -53,7 +53,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Water Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 3 + DVGW W 1060 (drinking water) + DVGW W 1100 (IT security) + DWA-M 1060 (wastewater) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 3 + DVGW W 1060 (drinking water) + DVGW W 1100 (IT security) + DWA-M 1060 (wastewater) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3))*
 
                     ## 1. Scope and Thresholds
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the Water sector that exceed BSI-KritisV § 3 + Annex 2 thresholds (500,000 persons supplied for drinking water; 500,000 connected for wastewater). Covered are drinking-water abstraction, treatment, and distribution as well as wastewater disposal and treatment. The duties of BSIG § 8a (state of the art) and § 8b (notification) plus the supplementary technical rule sets DVGW W 1100 ("IT Security for Water Utilities") and DWA-M 1060 ("IT Security for Wastewater Plants") apply.
@@ -74,7 +74,7 @@ policy:
                     Manufacturers of process-control systems and SCADA (e.g. industrial PLC, distributed control systems) must be contractually bound to: patch lifecycle ≥ 10 years, provision of cryptographically signed firmware updates, cooperation in the KRITIS audit, Cyber Resilience Act conformity, and § 9b BSIG "trustworthy origin" warranty. Software Bills of Materials (SBOM) per NIST SP 800-218 must be requested and stored in the asset inventory.
 
                     ## 7. Notification and Evidence
-                    Disruptions affecting drinking-water supply must be reported without delay to the BSI (MIRROR) and to the competent public-health office (BSIG § 8b (4) + § 16 IfSG). For microbiological or chemical impact, the duty to notify per § 16 TrinkwV applies additionally. Evidence per BSIG § 8a (3) every 24 months to the BSI; alternatively, BSI recognition of this B3S per BSIG § 8a (2) reduces audit scope.
+                    Disruptions affecting drinking-water supply must be reported without undue delay to the BSI (MIRROR) and to the competent public-health office (BSIG § 8b (4) + § 16 IfSG). For microbiological or chemical impact, the duty to notify per § 16 TrinkwV applies additionally. Evidence per BSIG § 8a (3) every 24 months to the BSI; alternatively, BSI recognition of this B3S per BSIG § 8a (2) reduces audit scope.
 
                     ## 8. Interfaces to Cross-Cutting Policies
                     This sector profile complements: IT Security Policy (ISMS.1.A4), Emergency-Management Policy (DER.4), Backup Concept (CON.3), Detection (DER.1), Incident Response (DER.2.1), Outsourcing (OPS.2.3), Crypto Concept (CON.1). Conflicts resolve in favour of the stricter requirement.
@@ -100,7 +100,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) IT/Telco Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 6 + TKG § 165 + BNetzA Security Requirements Catalogue + ETSI EN 303 645 (devices) + BSI TR-03116 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 6 + TKG § 165 + BNetzA Security Requirements Catalogue + ETSI EN 303 645 (devices) + BSI TR-03116 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3))*
 
                     ## 1. Scope and Thresholds
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the IT/Telco sector that exceed BSI-KritisV § 6 + Annex 6 thresholds (subscribers for voice/data services, switching/transmission capacity, importance as access node/IXP, Domain Registry, DNS Resolver, Trust Service Provider, cloud computing). Duties arise from BSIG §§ 8a/8b plus the German Telecommunications Act (TKG), notably § 165 (security concept), § 167 (incident reporting), and § 168 (BNetzA orders).
@@ -148,7 +148,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Finance/Insurance Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3)) plus annual BaFin reporting*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3)) plus annual BaFin reporting*
 
                     ## 1. Scope and Duty Catalogue
                     This sector profile is binding for finance and insurance providers of {{ tenant.legal_name }} that are supervised under BSI-KritisV § 7 or directly as financial entities per Art. 2 DORA. Covered are credit institutions (KWG), investment firms (WpIG), insurers (VAG), pension funds (VAG), payment service providers (ZAG), e-money institutions (ZAG), capital management companies (KAGB), central counterparties (CCP), and central securities depositories (CSDR). Since 17 January 2025, DORA applies as lex specialis and supersedes the national supervisory communications BAIT/VAIT/KAIT/ZAIT. MaRisk AT 11.2 (outsourcing) remains applicable.
@@ -159,7 +159,7 @@ policy:
                     ## 3. DORA Pillar Mapping
                     DORA's duty framework is structured in five pillars addressed in this B3S:
                     1. **ICT Risk Management** (Art. 5-15) — governance, risk inventory, protection objectives, asset classification, crypto lifecycle.
-                    2. **ICT-related Incident Reporting** (Art. 17-23) — four-tier classification, Major-ICT-Incident notification to BaFin/Bundesbank within 4 hours initial notification, 72 h interim report, 1 month final report.
+                    2. **ICT-related Incident Reporting** (Art. 17-23) — classification under Art. 18 DORA; reporting of major ICT-related incidents to BaFin: initial notification within 4 hours of classification as major and at the latest 24 hours after becoming aware, intermediate report at the latest 72 hours after the initial notification, final report at the latest one month after the latest intermediate report (Delegated Regulation (EU) 2025/301 Art. 5).
                     3. **Digital Operational Resilience Testing** (Art. 24-27) — TLPT (Threat-Led Penetration Testing) every 3 years for significant institutions, annual resilience tests for all financial entities.
                     4. **Third-Party Risk** (Art. 28-44) — Register of Information (RoI) for all ICT third-party service providers, critical CTPP under direct ESA oversight (Oversight Framework).
                     5. **Information Sharing** (Art. 45) — voluntary threat-intelligence sharing within GDPR limits.
@@ -168,7 +168,7 @@ policy:
                     Outsourcing arrangements are subject to a three-stage materiality test: (a) materiality per MaRisk AT 9 / KWG § 25b, (b) criticality per DORA Art. 28, (c) classification as cloud-computing outsourcing per the EBA Cloud Outsourcing Guidelines. Contracts must contain: audit rights (BaFin + internal audit + ESAs), sub-outsourcing approval requirement, EU/EEA data residency, exit strategy and emergency handover, technical and organisational measures (TOMs) per DORA RTS Art. 30. Cross-ref Outsourcing/Vendor Policy (OPS.2.3).
 
                     ## 5. ICT Incident Reporting (DORA Art. 17 ff.)
-                    Major ICT incidents must be reported within 4 hours of classification initially to BaFin (MVP portal), with cross-notification to Bundesbank, ESAs, and BSI (BSIG § 8b). Classification criteria per RTS Art. 18: number of customers affected, geographical reach, data criticality, reputational impact, financial loss, duration, system criticality. Significant cyber threats are also notifiable. Cross-ref Incident-Response Policy (DER.2.1).
+                    Major ICT-related incidents are reported to BaFin (MVP portal) within 4 hours of classification as major and at the latest 24 hours after becoming aware (Delegated Regulation (EU) 2025/301 Art. 5); national law decides which further bodies receive the report (Art. 19(1) DORA). Classification criteria under Art. 18(1) DORA: number and relevance of affected clients including reputational impact, duration, geographical spread, data losses, criticality of services, economic impact. Significant cyber threats may be reported voluntarily (Art. 19(2) DORA). Cross-ref Incident-Response Policy (DER.2.1).
 
                     ## 6. Operational Resilience Testing (DORA Art. 24-27)
                     Mandatory test types: vulnerability assessment (annual), network security assessment, source-code review for critical in-house developments, performance testing, end-to-end testing, penetration testing (≥ every 3 years; for significant institutions with TLPT methodology per TIBER-EU). TLPT requirements: White Team in the line, Red Team via external providers with minimum experience, Threat-Intelligence provider, BaFin/Bundesbank participation in scoping and test closure. Evidence is documented in run-books and the DORA Resilience Report.
@@ -201,7 +201,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Healthcare Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + GDPR Art. 9 + MDR (EU 2017/745) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (§ 75c SGB V (2) + BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + GDPR Art. 9 + MDR (EU 2017/745) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (§ 75c SGB V (2) + BSIG § 8a (3))*
 
                     ## 1. Scope and Thresholds
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the Healthcare sector that exceed BSI-KritisV § 7 + Annex 5 thresholds (hospitals: ≥ 30,000 inpatient cases/year; pharmacies/labs: production/distribution volumes; insurers: insured persons). Duties arise from BSIG § 8a, complemented by § 75c SGB V (independent IT-security duty for all hospitals regardless of KRITIS threshold), KHZG (Hospital Future Act, IT-security funding component), and DigiG. The "B3S Medical Care" of the German Hospital Federation (DKG), recognised by the BSI per BSIG § 8a (2), is the applicable industry standard.
@@ -249,7 +249,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Transport/Traffic Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 5 + AEG (railway) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 5 + AEG (railway) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3))*
 
                     ## 1. Scope and Sub-Sectors
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the Transport and Traffic sector that qualify per BSI-KritisV § 5 + Annex 4. Covered are: aviation (air traffic control, airports, airlines), rail (rail-infrastructure operators, railway undertakings, interlocking systems, ZB-MAN), shipping (port facilities, maritime and inland waterway), road traffic (motorway operations, traffic-control centres, logistics hubs), postal services (universal letter service). Thresholds per BSI-KritisV Annex 4.
@@ -310,7 +310,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Food Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSIG § 8a (3))*
 
                     ## 1. Scope and Thresholds
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the Food sector that exceed BSI-KritisV § 4 + Annex 3 thresholds (food production, processing, retail with annual minimum throughput; water plants for food production). Covered notably: slaughterhouses (meat ≥ 434,500 t/y), dairy (≥ 350,000 t/y), bakery (≥ 1,733,500 t/y), food retail (logistics and distribution centres). Duties arise from BSIG § 8a + § 8b plus the Food Supply Security Act (ErnSiG) and the Supply Security Act for the V-case.
@@ -364,7 +364,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) State and Public Administration Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8 (UP Bund) + Federal IT Consolidation + OZG + Register Modernisation + GDPR + SUEG + VSA | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSI guidance UP Bund) plus event-driven*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8 (UP Bund) + Federal IT Consolidation + OZG + Register Modernisation + GDPR + SUEG + VSA | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSI guidance UP Bund) plus event-driven*
 
                     ## 1. Scope and Position of the Federal Government
                     This sector profile is binding for entities of {{ tenant.legal_name }} in the State and Administration sector. The federal administration is generally exempt from KRITIS classification under BSI-KritisV but is subject to direct duties (operationalised via the UP Bund — Federal Implementation Plan) per BSIG § 8 (Minimum Standards) and to BSIG § 8a for KRITIS-classified public-sector entities. Covered are: federal ministries, federal upper authorities, federal institutes, public-law corporations, entities with sovereign tasks (e.g. ITZBund, BSI, BfArM, BLE). At Land level, the Land implementation plans (UP Land/Kommune) and the administrative provisions of the Interior Ministries apply analogously.

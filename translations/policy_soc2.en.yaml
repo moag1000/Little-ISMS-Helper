@@ -62,7 +62,7 @@ policy:
                     - **CISO:** designs, implements and operates the security programme; reports control issues to the Audit Committee.
                     - **Risk Owner:** named for each risk in the risk register.
                     - **Control Owner:** named for each control in the Statement of Applicability; responsible for design and operating effectiveness.
-                    - **Internal Audit (or independent reviewer):** performs the periodic effectiveness assessment supporting CC4.
+                    - **Internal Audit (or independent reviewer):** performs the regular effectiveness assessment supporting CC4.
 
                     ## 8. SOC 2 Report Type and Audit Window
                     A **Type-I** report describes the design of controls at a point in time. A **Type-II** report tests operating effectiveness over a defined audit window (typically 6-12 months). {{ tenant.legal_name }} maintains evidence to support a Type-II opinion at all times so that any audit window can be examined retrospectively.
@@ -101,7 +101,7 @@ policy:
                     Role changes trigger access review within 5 working days. Access not required in the new role is removed.
                     ### 3.3 Leavers (CC6.5)
                     Termination triggers immediate revocation of authentication credentials at the next business hour, and complete deprovisioning within 24 hours. For involuntary terminations, immediate revocation is performed in coordination with HR before notification.
-                    ### 3.4 Periodic User Access Review (CC6.8)
+                    ### 3.4 Regular User Access Review (CC6.8)
                     Access is reviewed quarterly by the system owner; privileged access is reviewed monthly. Reviews are evidenced via signed-off reports in the GRC tool. Discrepancies must be remediated within 5 working days.
 
                     ## 4. Authentication (CC6.1, CC6.6)
@@ -299,7 +299,7 @@ policy:
                     Before contract signature for Tier 1 and Tier 2 vendors: security questionnaire, review of SOC 2 / ISO 27001 / equivalent attestation, data-protection screening (where personal data is involved), legal review of contractual terms.
                     ### 4.4 Contractual Requirements
                     Tier 1 vendor contracts include: defined security commitments, breach notification timelines (≤72 hours preferred), audit rights or attestation rights, data ownership and return-on-termination, sub-processor disclosure, indemnification.
-                    ### 4.5 Ongoing Monitoring
+                    ### 4.5 Continuous Monitoring
                     Tier 1 vendors are reviewed annually: refreshed attestation reviewed; CSOCs re-validated; risk score recalculated; performance against SLAs reviewed; incident history reviewed.
                     ### 4.6 Offboarding
                     Vendor offboarding triggers: revocation of access, return or destruction of data with documented evidence, contract closure record retained for 3 years.
@@ -465,7 +465,7 @@ policy:
                     ### 5.1 Idempotency
                     Operations affecting customer data are idempotent or use exactly-once semantics. Duplicate processing is prevented by deduplication keys.
                     ### 5.2 Reconciliation
-                    Periodic reconciliations between sub-systems verify record counts, control totals and balances. Discrepancies trigger alerts and a documented investigation.
+                    Regular reconciliations between sub-systems verify record counts, control totals and balances. Discrepancies trigger alerts and a documented investigation.
                     ### 5.3 Error Handling
                     Errors are classified (transient, permanent, security-relevant). Transient errors retry with exponential backoff and bounded attempts; permanent errors are quarantined to a dead-letter queue and surfaced to operations.
                     ### 5.4 Auditability
@@ -481,7 +481,7 @@ policy:
 
                     ## 7. Stored Information Quality (PI1.5)
                     ### 7.1 Data Integrity
-                    Critical data stores employ checksums, hashes or transaction logs to detect corruption. Periodic integrity scans run at least monthly for Tier-1 datasets.
+                    Critical data stores employ checksums, hashes or transaction logs to detect corruption. Regular integrity scans run at least monthly for Tier-1 datasets.
                     ### 7.2 Anomaly Detection
                     Statistical anomaly detection on processing volumes and error rates surfaces deviations from baseline.
                     ### 7.3 Customer-Reported Issues
@@ -587,7 +587,7 @@ policy:
                     ### 4.2 Identification
                     Sources of detection: SIEM alerts, EDR alerts, vulnerability disclosures, customer reports, external researcher reports (responsible disclosure), monitoring anomalies. Each candidate is triaged and classified per §5.
                     ### 4.3 Containment
-                    Short-term containment limits ongoing damage (isolate host, revoke credential, block IP). Long-term containment restores trustworthy operation (rebuild, rotate keys, patch).
+                    Short-term containment limits further damage (isolate host, revoke credential, block IP). Long-term containment restores trustworthy operation (rebuild, rotate keys, patch).
                     ### 4.4 Eradication
                     Root cause is identified and removed. Persistence mechanisms are eliminated.
                     ### 4.5 Recovery
@@ -650,11 +650,11 @@ policy:
         access_control:
             v1:
                 soc2_extension:
-                    body: 'SOC 2 extension (CC6.1, CC6.2, CC6.3): CC6.1 requires logical access to in-scope systems to be restricted to authorised users through the use of identification, authentication and authorisation mechanisms. CC6.2 requires that user access is added, removed or modified in a timely manner following Joiner-Mover-Leaver events. CC6.3 requires that role-based access is granted based on need-to-know and least-privilege principles, with periodic access reviews evidenced. Access-change records must be retained for the full SOC 2 audit window.'
+                    body: 'SOC 2 extension (CC6.1, CC6.2, CC6.3): CC6.1 requires logical access to in-scope systems to be restricted to authorised users through the use of identification, authentication and authorisation mechanisms. CC6.2 requires that user access is added, removed or modified in a timely manner following Joiner-Mover-Leaver events. CC6.3 requires that role-based access is granted based on need-to-know and least-privilege principles, with regular access reviews evidenced. Access-change records must be retained for the full SOC 2 audit window.'
         identity_management:
             v1:
                 soc2_extension:
-                    body: 'SOC 2 extension (CC6.1, CC6.2, CC6.3): Identity lifecycle management directly satisfies CC6.1 (unique identification of users), CC6.2 (timely provisioning and deprovisioning) and CC6.3 (authorisation restricted to need-to-know). The identity provider (IdP) must be the single source of truth for all in-scope system identities. Local accounts are prohibited except for documented break-glass scenarios. Periodic User Access Reviews must be signed off and retained as evidence.'
+                    body: 'SOC 2 extension (CC6.1, CC6.2, CC6.3): Identity lifecycle management directly satisfies CC6.1 (unique identification of users), CC6.2 (timely provisioning and deprovisioning) and CC6.3 (authorisation restricted to need-to-know). The identity provider (IdP) must be the single source of truth for all in-scope system identities. Local accounts are prohibited except for documented break-glass scenarios. Regular User Access Reviews must be signed off and retained as evidence.'
         authentication_information:
             v1:
                 soc2_extension:
@@ -674,7 +674,7 @@ policy:
         patch_management:
             v1:
                 soc2_extension:
-                    body: 'SOC 2 extension (CC7.1): CC7.1 requires identification and evaluation of new vulnerabilities on an ongoing basis. Patch management is the primary operational control satisfying this requirement. Patch SLAs are: Critical (CVSS 9.0+) within 7 days, High (CVSS 7.0-8.9) within 30 days, Medium within 90 days, Low at next maintenance window. Exceptions require CISO sign-off with a documented compensating control and fixed remediation date. Patch compliance rates and open exceptions are reviewed by the CISO monthly.'
+                    body: 'SOC 2 extension (CC7.1): CC7.1 requires identification and evaluation of new vulnerabilities continuously. Patch management is the primary operational control satisfying this requirement. Patch SLAs are: Critical (CVSS 9.0+) within 7 days, High (CVSS 7.0-8.9) within 30 days, Medium within 90 days, Low at next maintenance window. Exceptions require CISO sign-off with a documented compensating control and fixed remediation date. Patch compliance rates and open exceptions are reviewed by the CISO monthly.'
         incident_management:
             v1:
                 soc2_extension:

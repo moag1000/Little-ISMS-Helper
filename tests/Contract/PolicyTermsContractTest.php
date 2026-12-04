@@ -151,6 +151,17 @@ final class PolicyTermsContractTest extends TestCase
     }
 
     #[Test]
+    public function only_the_fixed_terms_of_norms_and_laws_are_left_out(): void
+    {
+        $de = PolicyTerms::withoutFixedPhrases('Die kontinuierliche Verbesserung und die kontinuierliche Überwachung.', 'de');
+        self::assertStringNotContainsString('Verbesserung', $de);
+        self::assertMatchesRegularExpression(PolicyTerms::pattern('kontinuierlich'), $de);
+        $en = PolicyTerms::withoutFixedPhrases('Continual improvement through continual monitoring.', 'en');
+        self::assertStringNotContainsString('improvement', $en);
+        self::assertMatchesRegularExpression(PolicyTerms::pattern('continual', 'en'), $en);
+    }
+
+    #[Test]
     public function the_looser_rule_sees_what_it_is_meant_to_see(): void
     {
         $terms = self::terms();
@@ -212,9 +223,10 @@ final class PolicyTermsContractTest extends TestCase
             foreach (self::policyTexts($locale) as $domain => $text) {
                 $text = str_replace($leitlinie, '', $text); // the definitions name every synonym on purpose
                 $synonyms = 0;
+                $plain = PolicyTerms::withoutFixedPhrases($text, $locale); // "kontinuierliche Verbesserung" is the norm's term
                 foreach ($terms->words($locale) as $entry) {
                     if (!$entry['canonical']) {
-                        $synonyms += preg_match_all(PolicyTerms::pattern($entry['word'], $locale), $text);
+                        $synonyms += preg_match_all(PolicyTerms::pattern($entry['word'], $locale), $plain);
                     }
                 }
                 if ($synonyms > 0) {

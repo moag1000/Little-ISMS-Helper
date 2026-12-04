@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Awareness and Training Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI ORP.3 (Awareness and training) + ISO/IEC 27001:2022 Annex A.6.3 + GDPR Art. 39(1)(b) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: formal English | Review interval: 24 months, event-driven on material threat landscape changes*
+                    *Document class: Topic policy | Normative anchor: BSI ORP.3 (Awareness and training) + ISO/IEC 27001:2022 Annex A.6.3 + GDPR Art. 39(1)(b) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months, event-driven on material threat landscape changes*
 
                     ## 1. Purpose
                     This policy governs the systematic planning, delivery and effectiveness measurement of information-security awareness, training and continuing education for all personnel of {{ tenant.legal_name }}. It fully implements building block ORP.3 and complements the overarching IT Security Policy (ISMS.1.A4). The objective is that every person processing information or operating IT processes of {{ tenant.legal_name }} understands and applies their role-based security duties in daily work.
@@ -86,7 +86,7 @@ policy:
                 body: |-
                     # Cloud Usage Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI OPS.2.2 (Cloud usage) + BSI C5:2020/2026 + ISO/IEC 27001:2022 Annex A.5.23 (Cloud services) + GDPR Art. 28 + Art. 44–49 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
+                    *Document class: Topic policy | Normative anchor: BSI OPS.2.2 (Cloud usage) + BSI C5:2020/2026 + ISO/IEC 27001:2022 Annex A.5.23 (Cloud services) + GDPR Art. 28 + Art. 44–49 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy governs the selection, procurement, use, monitoring and termination of cloud services by {{ tenant.legal_name }}. It protects against lock-in, compliance breaches, shadow IT and uncontrolled third-country data transfers. It operationalises building block OPS.2.2 and Annex A.5.23 and ensures cloud services are deployed only under documented risk analysis and contractual safeguards.
@@ -169,7 +169,7 @@ policy:
                 body: |-
                     # Deletion Concept of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI CON.6 (Deletion and destruction) + ISO/IEC 27001:2022 Annex A.8.10 (Information deletion) + GDPR Art. 5(1)(e) (storage limitation) + Art. 17 (right to erasure) + DIN 66399 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months*
+                    *Document class: Topic policy | Normative anchor: BSI CON.6 (Deletion and destruction) + ISO/IEC 27001:2022 Annex A.8.10 (Information deletion) + GDPR Art. 5(1)(e) (storage limitation) + Art. 17 (right to erasure) + DIN 66399 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months*
 
                     ## 1. Purpose
                     This deletion concept governs the systematic, traceable and evidentiary deletion and destruction of information, data carriers and devices of {{ tenant.legal_name }}. It operationalises BSI CON.6, ISO 27001 Annex A.8.10 as well as GDPR Art. 5 (storage limitation), Art. 17 (right to erasure), Art. 32 (security of processing) and BDSG Section 35. The objective is that no information is retained beyond what is functionally, legally or contractually required, and that deletion is verifiable.
@@ -252,7 +252,7 @@ policy:
                 body: |-
                     # Detection Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI DER.1 (Detection of security-relevant events) + ISO/IEC 27001:2022 Annex A.8.16 (Monitoring activities) + A.8.15 (Logging) + NIS2-UmsuG Section 30(2)(5) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
+                    *Document class: Topic policy | Normative anchor: BSI DER.1 (Detection of security-relevant events) + ISO/IEC 27001:2022 Annex A.8.16 (Monitoring activities) + A.8.15 (Logging) + NIS2-UmsuG Section 30(2)(5) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy defines requirements for timely detection of security-relevant events, for logging, correlation and alerting in the information network of {{ tenant.legal_name }}. It operationalises building block DER.1 as well as ISO 27001 A.8.15/A.8.16 and ensures that attacks, anomalies and misconfigurations are detected early and escalated to the incident response team (cross-reference Incident Response Policy).
@@ -358,7 +358,7 @@ policy:
                 body: |-
                     # Emergency Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy / Emergency-management directive | Normative anchor: BSI DER.4 + BSI Standard 200-4 (BCM) + ISO/IEC 22301:2019 + ISO/IEC 27001:2022 Annex A.5.29-A.5.30 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, exercise at least annually*
+                    *Document class: Topic policy / Emergency-management directive | Normative anchor: BSI DER.4 + BSI Standard 200-4 (BCM) + ISO/IEC 22301:2019 + ISO/IEC 27001:2022 Annex A.5.29-A.5.30 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, exercise at least annually*
 
                     ## 1. Purpose
                     This policy establishes the emergency management of {{ tenant.legal_name }} in accordance with BSI Standard 200-4 (Business Continuity Management) and building block DER.4. It safeguards business continuity in disruptions, emergencies and crises and integrates the requirements of ISO 22301:2019, ISO 27001 A.5.29 (information security during disruption) and A.5.30 (ICT readiness for business continuity). It operationalises top management's commitment to resilience.
@@ -440,7 +440,7 @@ policy:
                     ## 11. External Notification Duties
                     For reportable events external authorities are informed within deadlines:
 
-                    - **BSI** for KRITIS incidents: without delay per BSIG Section 8b;
+                    - **BSI** for KRITIS incidents: without undue delay per BSIG Section 8b;
                     - **BSI/BNetzA** for NIS2 incidents: 24 h early warning, 72 h incident notification, 1-month final report (NIS2-UmsuG Section 32);
                     - **BfDI / supervisory authority** for data-breach: 72 h per GDPR Art. 33 (cross-reference Incident Response Policy);
                     - **BaFin** for DORA-relevant ICT incident (Regulation (EU) 2022/2554 Art. 19).
@@ -457,7 +457,7 @@ policy:
                 body: |-
                     # Foreign-Travel Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI CON.7 (Information security on foreign travel) + ISO/IEC 27001:2022 Annex A.6.7 (Remote working) + A.5.10 (Acceptable use) + GDPR Art. 44–49 (third-country transfers) + travel advisories of the German Federal Foreign Office | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months*
+                    *Document class: Topic policy | Normative anchor: BSI CON.7 (Information security on foreign travel) + ISO/IEC 27001:2022 Annex A.6.7 (Remote working) + A.5.10 (Acceptable use) + GDPR Art. 44–49 (third-country transfers) + travel advisories of the German Federal Foreign Office | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months*
 
                     ## 1. Purpose
                     This policy protects information, IT devices and personnel of {{ tenant.legal_name }} during business travel abroad against elevated threats such as industrial espionage, customs inspections, hostile network infrastructure, governmental data access and personal exposure. It operationalises building block CON.7 and ISO 27001 A.6.7 and A.5.10 and complements the GDPR-conformant third-country transfer regime.
@@ -517,7 +517,7 @@ policy:
                     - **No carrying or handover of USB sticks** with business partners without ISO approval;
                     - **Gifts (USB devices, power banks)** not to be accepted or plugged in;
                     - **Wi-Fi tethering** via business device only with VPN tunnel;
-                    - **Loss / theft** report immediately to SOC and travel office (24h hotline);
+                    - **Loss / theft** report immediately to SOC and travel office (hotline around the clock);
                     - **Suspicion of governmental inspection / device confiscation:** Treat device as compromised, immediately lock accounts, forensics on return.
 
                     ## 8. Return Procedure
@@ -559,7 +559,7 @@ policy:
                 body: |-
                     # Identity and Access Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI ORP.4 (Identity and access management) + ISO/IEC 27001:2022 Annex A.5.15 (Access control), A.5.16 (Identity management), A.5.17 (Authentication information), A.5.18 (Access rights) + GDPR Art. 32 + NIS2-UmsuG Section 30(2)(4) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, recertification half-yearly*
+                    *Document class: Topic policy | Normative anchor: BSI ORP.4 (Identity and access management) + ISO/IEC 27001:2022 Annex A.5.15 (Access control), A.5.16 (Identity management), A.5.17 (Authentication information), A.5.18 (Access rights) + GDPR Art. 32 + NIS2-UmsuG Section 30(2)(4) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, recertification half-yearly*
 
                     ## 1. Purpose
                     This policy governs the organisational and technical control of identities, authentication credentials and entitlements within the information network of {{ tenant.legal_name }}. It fully operationalises building block ORP.4 and the ISO 27001 controls A.5.15-A.5.18. The objective: every human and non-human identity holds exactly the entitlements necessary to perform their tasks (need-to-know, least-privilege), and identities are reliably managed across the entire lifecycle.
@@ -669,7 +669,7 @@ policy:
                 body: |-
                     # Incident Response Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic policy | Normative anchor: BSI DER.2.1 (Handling of security incidents) + ISO/IEC 27001:2022 Annex A.5.24 (Planning), A.5.25 (Assessment), A.5.26 (Response), A.5.27 (Lessons learned) + GDPR Art. 33-34 + NIS2-UmsuG Section 32 + DORA Art. 17-23 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, tabletop at least annually*
+                    *Document class: Topic policy | Normative anchor: BSI DER.2.1 (Handling of security incidents) + ISO/IEC 27001:2022 Annex A.5.24 (Planning), A.5.25 (Assessment), A.5.26 (Response), A.5.27 (Lessons learned) + GDPR Art. 33-34 + NIS2-UmsuG Section 32 + DORA Art. 17-23 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months, tabletop at least annually*
 
                     ## 1. Purpose
                     This policy governs the detection, classification, containment, response and post-incident review of information-security incidents at {{ tenant.legal_name }}. It operationalises building block DER.2.1 and the ISO 27001 controls A.5.24-A.5.27 and integrates the regulatory notification duties under GDPR, NIS2 and DORA. The objective is to minimise damage, ensure business continuity and avoid recurrent incidents through structured lessons learned.
@@ -742,7 +742,7 @@ policy:
                     |---|---|---|---|
                     | Personal-data breach (risk) | Within 72 h of awareness | Competent supervisory authority (BfDI/Land) | GDPR Art. 33 |
                     | Personal-data breach (high risk) | Without undue delay | Data subjects | GDPR Art. 34 |
-                    | KRITIS incident | Without delay | BSI via reporting channel | BSIG Section 8b |
+                    | KRITIS incident | Without undue delay | BSI via reporting channel | BSIG Section 8b |
                     | NIS2 incident | Early warning 24 h, incident notification 72 h, final report 1 month | BSI / BNetzA | NIS2-UmsuG Section 32 |
                     | DORA ICT incident | Initial notification within hours (RTS) | BaFin | DORA Art. 19 |
                     | Suspicion of crime | After deliberation | LKA / police | StPO |
@@ -752,7 +752,7 @@ policy:
                     ## 9. Personal-Data Breaches (Sub-Process, GDPR Art. 33/34)
                     On suspicion of personal-data breach:
 
-                    1. Notify DPO without delay (within 1 h);
+                    1. Notify DPO without undue delay (within 1 h);
                     2. Risk assessment per Art. 33: confidentiality / integrity / availability, number of subjects, data categories (in particular Art. 9 — special categories), likelihood of harm;
                     3. On risk: 72-h notification to supervisory authority with content per Art. 33(3) (nature and circumstances, number, subjects, data categories, consequences, measures, DPO contact);
                     4. On high risk: additionally inform data subjects per Art. 34;
@@ -795,7 +795,7 @@ policy:
                 body: |-
                     # Information Exchange Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI CON.5 (Development & Operation of General Applications) in conjunction with CON.1 (Cryptographic Concept), OPS.1.2.2 (Archiving) | ISO/IEC 27001:2022 Annex A 5.14 (Information Transfer) | EU GDPR Art. 32, 44–49 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI CON.5 (Development & Operation of General Applications) in conjunction with CON.1 (Cryptographic Concept), OPS.1.2.2 (Archiving) | ISO/IEC 27001:2022 Annex A 5.14 (Information Transfer) | EU GDPR Art. 32, 44–49 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose and protection objective
                     This policy governs the secure exchange of information between {{ tenant.legal_name }} and internal departments, external partners, customers, contractors, supervisory authorities and other third parties. The objective is to preserve confidentiality, integrity, authenticity and accountability throughout the entire transmission lifecycle, including preparation, transport, receipt, acknowledgement and audit-proof storage. The policy operationalises the IT Security Policy and the classification scheme contained in the Organisation Policy (Building Block ORP.1) and is binding on all employees and authorised representatives of {{ tenant.legal_name }}.
@@ -828,7 +828,7 @@ policy:
                     External transmission of confidential information must be end-to-end encrypted (S/MIME or OpenPGP) using valid certificates issued by the internal trust centre. Transport encryption (TLS 1.2 or above per BSI TR-02102-2) is mandatory at minimum. Attachments containing personal data are subject to receipt and read-confirmation requirements.
 
                     ### 5.2 File and bulk transfer
-                    Recurring bulk transfers must use the Managed File Transfer system of {{ tenant.legal_name }}. Ad-hoc transfers via approved cloud sharing platforms are permitted provided tenant separation, encryption at-rest and in-transit, and audit-proof logging are guaranteed (cross-ref OPS.2.2).
+                    Repeated bulk transfers must use the Managed File Transfer system of {{ tenant.legal_name }}. Ad-hoc transfers via approved cloud sharing platforms are permitted provided tenant separation, encryption at-rest and in-transit, and audit-proof logging are guaranteed (cross-ref OPS.2.2).
 
                     ### 5.3 API interfaces
                     APIs must be protected by mTLS or OAuth 2.0 with token binding; non-mutually authenticated interfaces are not permitted. Schemas are versioned; every interface is recorded in the interface register and subject to review in the annual penetration test plan.
@@ -872,7 +872,7 @@ policy:
                 body: |-
                     # IT Administration Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI APP.1.1 (Office) in conjunction with OPS.1.1.2 (Proper IT Administration), ORP.4 (IAM) | ISO/IEC 27001:2022 Annex A 8.2 (Privileged Access Rights) + A 8.3 (Information Access Restriction) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI APP.1.1 (Office) in conjunction with OPS.1.1.2 (Proper IT Administration), ORP.4 (IAM) | ISO/IEC 27001:2022 Annex A 8.2 (Privileged Access Rights) + A 8.3 (Information Access Restriction) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy ensures that administrative activities on the IT systems of {{ tenant.legal_name }} are justified, documented, monitored and accountable. It guards against misuse, error, unintended configuration changes and insider threats and provides the organisational foundation for audit-proof operations per BSI 200-2.
@@ -905,7 +905,7 @@ policy:
                     Administrative activities require a competency record. Before initial granting of administrative rights, technical training and a security and confidentiality briefing are mandatory. Refresher training at least every twelve months.
 
                     ## 9. Break-glass accounts
-                    Break-glass accounts are stored in a sealed vault (digital or physical), labelled with unique hashes and subject to recurring inspection. Activation is permitted only on written instruction of the on-call crisis lead. After use, the password is rotated immediately and the event documented in the incident register within 24 hours.
+                    Break-glass accounts are stored in a sealed vault (digital or physical), labelled with unique hashes and subject to regular inspection. Activation is permitted only on written instruction of the on-call crisis lead. After use, the password is rotated immediately. The event is documented in the incident register within 24 hours.
 
                     ## 10. External administrators
                     External providers with administrative rights are governed by the Outsourcing Policy (Building Block OPS.2.1). They receive just-in-time access via PAM only; persistent VPN tunnels for maintenance partners are prohibited. Maintenance windows are pre-registered through change management and acknowledged in an audit-proof manner upon completion.
@@ -934,7 +934,7 @@ policy:
                 body: |-
                     # IT Forensics Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI DER.2.2 (Forensic Readiness) in conjunction with DER.2.1 (Incident Handling) | ISO/IEC 27001:2022 Annex A 5.28 (Collection of Evidence) | German Code of Criminal Procedure (StPO) §§ 94 ff., BDSG §§ 26, 32 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI DER.2.2 (Forensic Readiness) in conjunction with DER.2.1 (Incident Handling) | ISO/IEC 27001:2022 Annex A 5.28 (Collection of Evidence) | German Code of Criminal Procedure (StPO) §§ 94 ff., BDSG §§ 26, 32 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy establishes the organisational, personnel and technical preconditions for evidentially sound preservation, analysis and, where applicable, hand-over of digital evidence to law enforcement or supervisory authorities after a security incident. It complements incident handling (Building Block DER.2.1) with a forensically robust chain of evidence and ensures that {{ tenant.legal_name }} can demonstrate due care under the BSIG, NIS2 implementation act and GDPR Art. 33.
@@ -1006,7 +1006,7 @@ policy:
                 body: |-
                     # Logging Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.5 (Logging) | ISO/IEC 27001:2022 Annex A 8.15 (Logging) + A 8.16 (Monitoring Activities) | GDPR Art. 32, 25 | BetrVG § 87 (1) No. 6 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.5 (Logging) | ISO/IEC 27001:2022 Annex A 8.15 (Logging) + A 8.16 (Monitoring Activities) | GDPR Art. 32, 25 | BetrVG § 87 (1) No. 6 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy governs the scope, method, retention, protection and evaluation of log data on IT systems, applications and cloud services of {{ tenant.legal_name }}. It establishes the basis for detecting security-relevant events, forensic post-incident analysis, fulfilment of statutory record-keeping duties, and continuous effectiveness assessment of security controls.
@@ -1089,7 +1089,7 @@ policy:
                 body: |-
                     # Malware Protection Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.4 (Protection Against Malware) in conjunction with SYS.2.1, NET.1.1, OPS.1.1.5 | ISO/IEC 27001:2022 Annex A 8.7 (Protection Against Malware) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.4 (Protection Against Malware) in conjunction with SYS.2.1, NET.1.1, OPS.1.1.5 | ISO/IEC 27001:2022 Annex A 8.7 (Protection Against Malware) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose and protection objective
                     This policy sets binding requirements on prevention, detection, response and recovery in relation to malware. The objective is to limit the likelihood of compromise, to detect and contain incidents early, and to recover business operations in an orderly manner. It complements the IT Security Policy and is embedded in the incident and continuity management framework (cross-ref DER.2.1, DER.4).
@@ -1153,7 +1153,7 @@ policy:
                 body: |-
                     # Organisation Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI ORP.1 (Organisation) | ISO/IEC 27001:2022 Annex A 5.2 (Information Security Roles & Responsibilities), A 5.3 (Segregation of Duties), A 5.4 (Management Responsibilities) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI ORP.1 (Organisation) | ISO/IEC 27001:2022 Annex A 5.2 (Information Security Roles & Responsibilities), A 5.3 (Segregation of Duties), A 5.4 (Management Responsibilities) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy operationalises the organisational embedding of information security within {{ tenant.legal_name }}. It governs roles, responsibilities, segregation of duties, reporting lines and cooperation models, ensuring that security requirements are exercised continuously, unambiguously and traceably across the organisational and process structure.
@@ -1226,7 +1226,7 @@ policy:
                 body: |-
                     # Outsourcing and Supplier Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI OPS.2.1 (Outsourcing for the Customer) in conjunction with OPS.2.2 (Cloud Usage) | ISO/IEC 27001:2022 Annex A 5.19–A 5.23 (Supplier Relationships) | EU DORA Art. 28–30 (ICT third-party risk) | GDPR Art. 28 (Processor agreements) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI OPS.2.1 (Outsourcing for the Customer) in conjunction with OPS.2.2 (Cloud Usage) | ISO/IEC 27001:2022 Annex A 5.19–A 5.23 (Supplier Relationships) | EU DORA Art. 28–30 (ICT third-party risk) | GDPR Art. 28 (Processor agreements) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy governs the orderly management of external service providers, suppliers and processors that deliver security- or privacy-relevant services to {{ tenant.legal_name }}. The objective is to embed information security and data protection across the entire contract lifecycle, including need analysis, selection, contracting, steering, escalation and termination. It frames BSI outsourcing requirements, ISO/IEC 27001 A.5.19 ff., GDPR Art. 28 and the ICT third-party duties under EU DORA Art. 28–30 (applicable from 17 January 2025).
@@ -1251,7 +1251,7 @@ policy:
                     | Pre-contract due diligence | Procurement | ISO | DPO, Legal | Business unit |
                     | Contract drafting | Legal | CFO | ISO, DPO | Procurement |
                     | Onboarding (technical) | IT Operations | CIO | ISO | Business unit |
-                    | Ongoing steering | Contract manager | Business head | ISO | – |
+                    | Continuous steering | Contract manager | Business head | ISO | – |
                     | Effectiveness review / audit | ISO | Executive Board | Legal | Supplier |
                     | Termination and data return | Contract manager | Business head | ISO, DPO | IT Operations |
 
@@ -1307,18 +1307,18 @@ policy:
                 body: |-
                     # Patch and Change Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.3 (Patch and Change Management) in conjunction with OPS.1.2.4 (Software Tests and Releases) | ISO/IEC 27001:2022 Annex A 8.32 (Change Management) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI OPS.1.1.3 (Patch and Change Management) in conjunction with OPS.1.2.4 (Software Tests and Releases) | ISO/IEC 27001:2022 Annex A 8.32 (Change Management) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
-                    This policy governs the orderly planning, evaluation, approval, execution and documentation of changes to IT systems, applications, network components, cloud configurations and security infrastructure of {{ tenant.legal_name }}. It reduces the risk of unintended outages and unauthorised configuration drift, closes vulnerabilities promptly, and ensures auditability.
+                    This policy governs the orderly planning, evaluation, approval, execution and documentation of changes to IT systems, applications, network components, cloud configurations and security infrastructure of {{ tenant.legal_name }}. It reduces the risk of unintended outages and unauthorised configuration drift, closes vulnerabilities without undue delay, and ensures auditability.
 
                     ## 2. Scope
                     The policy covers all components of the IT compound including servers, clients, network, applications, databases, containers, security tooling, and configuration changes in cloud tenants and IaC pipelines.
 
                     ## 3. Change classes
-                    1. **Standard change:** pre-defined, low risk, automated; e.g. recurring security patch within the maintenance window.
+                    1. **Standard change:** pre-defined, low risk, automated; e.g. regular security patch within the maintenance window.
                     2. **Normal change:** novel or with relevant risk; reviewed by the Change Advisory Board (CAB).
-                    3. **Emergency change:** required without delay to avert harm; abridged procedure with after-the-fact documentation.
+                    3. **Emergency change:** required without undue delay to avert harm; abridged procedure with after-the-fact documentation.
 
                     ## 4. Responsibilities (RACI)
                     | Activity | R | A | C | I |
@@ -1383,7 +1383,7 @@ policy:
                 body: |-
                     # Personnel Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic Policy | Norm anchor: BSI ORP.2 (Personnel) | ISO/IEC 27001:2022 Annex A 6.1–A 6.7 (People Controls) | GDPR Art. 32 in conjunction with BetrVG, KSchG, BDSG | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal, legal) | Review interval: 12 months*
+                    *Document class: Topic Policy | Norm anchor: BSI ORP.2 (Personnel) | ISO/IEC 27001:2022 Annex A 6.1–A 6.7 (People Controls) | GDPR Art. 32 in conjunction with BetrVG, KSchG, BDSG | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy governs personnel-related security requirements before employment, during employment and upon termination. The objective is to ensure that persons working on behalf of {{ tenant.legal_name }} have the trustworthiness, competence and confidentiality undertakings required for their tasks, and that joiner / mover / leaver processes are executed securely.
@@ -1455,7 +1455,7 @@ policy:
                 body: |-
                     # Data Protection Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI CON.2 (Data Protection) + ISO/IEC 27001:2022 A.5.34 + GDPR Art. 5, 24, 25, 28, 32 + German BDSG | Building Block: CON.2.A1-A18 + ORP.5 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 12 months (GDPR Art. 24 (1)) and event-driven*
+                    *Document Class: Binding Policy | Norm Anchor: BSI CON.2 (Data Protection) + ISO/IEC 27001:2022 A.5.34 + GDPR Art. 5, 24, 25, 28, 32 + German BDSG | Building Block: CON.2.A1-A18 + ORP.5 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 12 months (GDPR Art. 24 (1)) and event-driven*
 
                     ## 1. Purpose and Objective
                     This policy operationalises the requirements of the GDPR, the German BDSG and sector-specific data protection laws for {{ tenant.legal_name }} and integrates them with the ISMS based on BSI IT-Grundschutz edition {{ bsi.kompendium_edition }}. The objective is to ensure lawfulness, fairness and transparency (GDPR Art. 5 (1) (a)) for every processing of personal data. The policy establishes the organisational and technical baseline for protecting the rights and freedoms of data subjects in line with GDPR Art. 24 in conjunction with Art. 32 and explicitly considers building block CON.2 (Data Protection) and ORP.5 (Compliance Management).
@@ -1543,7 +1543,7 @@ policy:
                 body: |-
                     # Protection Needs Methodology of {{ tenant.legal_name }}
 
-                    *Document Class: Methodology | Norm Anchor: BSI 200-2 chapter 6 + BSI 200-3 + ISO/IEC 27005:2022 | Building Block: ISMS.1.A6 + CON.7 (Inheritance) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 24 months and after methodology changes*
+                    *Document Class: Methodology | Norm Anchor: BSI 200-2 chapter 6 + BSI 200-3 + ISO/IEC 27005:2022 | Building Block: ISMS.1.A6 + CON.7 (Inheritance) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 24 months and after methodology changes*
 
                     ## 1. Purpose
                     This methodology defines how {{ tenant.legal_name }} determines protection needs for business processes, applications, IT systems, ICS/OT, rooms and communication links per BSI 200-2 chapter 6. It ensures comparability across business areas, traceability of assessments and forms the basis for building-block modelling and supplementary risk analysis per BSI 200-3.
@@ -1624,7 +1624,7 @@ policy:
                 body: |-
                     # Remote Maintenance Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI OPS.2.4 (Remote Maintenance) + ISO/IEC 27001:2022 A.5.14 + A.8.1 + A.8.16 | Building Block: OPS.2.4.A1-A12 + NET.3.3 (VPN) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 12 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI OPS.2.4 (Remote Maintenance) + ISO/IEC 27001:2022 A.5.14 + A.8.1 + A.8.16 | Building Block: OPS.2.4.A1-A12 + NET.3.3 (VPN) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 12 months*
 
                     ## 1. Purpose
                     This policy governs the secure execution of remote-maintenance access to IT, ICS/OT, applications and network components of {{ tenant.legal_name }} by internal administrators and external service providers. The objective is to control the risk of remote-maintenance-related unauthorised access, data leakage and manipulation per building block OPS.2.4.
@@ -1696,7 +1696,7 @@ policy:
                 body: |-
                     # Security Organisation of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI ORP.1 (Organisation) + ISO/IEC 27001:2022 A.5.2-A.5.6 + clause 5.3 | Building Block: ORP.1.A1-A15 + ISMS.1.A1-A3 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 24 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI ORP.1 (Organisation) + ISO/IEC 27001:2022 A.5.2-A.5.6 + clause 5.3 | Building Block: ORP.1.A1-A15 + ISMS.1.A1-A3 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 24 months*
 
                     ## 1. Purpose
                     This policy defines the organisational structures, roles, responsibilities and escalation paths for information security at {{ tenant.legal_name }}. It operationalises ISO/IEC 27001 clause 5.3 and the requirements ORP.1, ISMS.1.A1-A3 and provides the basis for a verifiable security governance.
@@ -1749,7 +1749,7 @@ policy:
                     ## 6. Reporting and Escalation
                     - **Routine:** Quarterly ISO report to top management; brief report after each Security Management Team meeting.
                     - **Event-driven:** Immediate report on protection-need change to very high, supervisory matters, security incidents with reputational risk.
-                    - **Emergency:** Crisis team activation per DER.4 within 1 hour; top management informed without delay.
+                    - **Emergency:** Crisis team activation per DER.4 within 1 hour; top management informed without undue delay.
 
                     ## 7. Deputy Coverage
                     For every key role a named deputy is documented. For absences exceeding 30 days, formal hand-over is recorded.
@@ -1778,7 +1778,7 @@ policy:
                 body: |-
                     # Software Development Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI APP.6 (General Software Development) + ISO/IEC 27001:2022 A.8.25-A.8.31 + OWASP ASVS | Building Block: APP.6.A1-A14 + APP.4.4 (CI/CD) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 12 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI APP.6 (General Software Development) + ISO/IEC 27001:2022 A.8.25-A.8.31 + OWASP ASVS | Building Block: APP.6.A1-A14 + APP.4.4 (CI/CD) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 12 months*
 
                     ## 1. Purpose
                     This policy establishes binding requirements for the secure development of software by and on behalf of {{ tenant.legal_name }}. It anchors security-by-design and privacy-by-design across the full SDLC per building block APP.6 and ISO/IEC 27001:2022 A.8.25-A.8.31.
@@ -1864,7 +1864,7 @@ policy:
                 body: |-
                     # Software Test and Release Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI APP.6.A5 + APP.6.A7 + ISO/IEC 27001:2022 A.8.29 + A.8.32 | Building Block: APP.6 + OPS.1.1.4 (Change) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 12 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI APP.6.A5 + APP.6.A7 + ISO/IEC 27001:2022 A.8.29 + A.8.32 | Building Block: APP.6 + OPS.1.1.4 (Change) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 12 months*
 
                     ## 1. Purpose
                     This policy defines how software is tested, approved and transitioned to production. The objective is to safeguard functional security, security requirements and compliance per APP.6.A5 (security tests) and APP.6.A7 (software release).
@@ -1939,7 +1939,7 @@ policy:
                 body: |-
                     # Teleworking / Home-Office Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI INF.9 (Mobile Workplace) + ISO/IEC 27001:2022 A.6.7 + A.7.9 | Building Block: INF.9.A1-A12 + ORP.4 + SYS.3.1 (Notebook) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 24 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI INF.9 (Mobile Workplace) + ISO/IEC 27001:2022 A.6.7 + A.7.9 | Building Block: INF.9.A1-A12 + ORP.4 + SYS.3.1 (Notebook) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 24 months*
 
                     ## 1. Purpose
                     This policy governs the secure processing of information and use of IT belonging to {{ tenant.legal_name }} at teleworking and home-office workplaces and at mobile work locations. It operationalises building block INF.9 and ISO/IEC 27001:2022 A.6.7 (Remote Working) and A.7.9 (Security of Assets Off-Premises).
@@ -2010,7 +2010,7 @@ policy:
                 body: |-
                     # Web Application Policy of {{ tenant.legal_name }}
 
-                    *Document Class: Binding Policy | Norm Anchor: BSI APP.3.1 (Web Applications) + ISO/IEC 27001:2022 A.8.26 + OWASP Top-10 + OWASP ASVS | Building Block: APP.3.1.A1-A18 + APP.3.2 (Web Server) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English (formal) | Review Cycle: 12 months*
+                    *Document Class: Binding Policy | Norm Anchor: BSI APP.3.1 (Web Applications) + ISO/IEC 27001:2022 A.8.26 + OWASP Top-10 + OWASP ASVS | Building Block: APP.3.1.A1-A18 + APP.3.2 (Web Server) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review Cycle: 12 months*
 
                     ## 1. Purpose
                     This policy establishes binding security requirements for web applications developed, operated or procured by {{ tenant.legal_name }}. It anchors the requirements from building block APP.3.1, ISO/IEC 27001:2022 A.8.26 (Application Security Requirements) and OWASP Top-10 / ASVS.

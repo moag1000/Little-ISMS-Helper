@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Cryptography Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.24 (Use of cryptography) | ISO/IEC 27002:2022 § 8.24 | BSI CON.1 (Cryptographic concept) in conjunction with SYS.1.x, NET.3.3 | BSI TR-02102-1/2/3/4 | GDPR Art. 32(1)(a) | DORA Art. 9(4)(b) and Art. 28 | NIS2 Art. 21(2)(h) | eIDAS Regulation (EU) 910/2014 | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.24 (Use of cryptography) | ISO/IEC 27002:2022 § 8.24 | BSI CON.1 (Cryptographic concept) in conjunction with SYS.1.x, NET.3.3 | BSI TR-02102-1/2/3/4 | GDPR Art. 32(1)(a) | DORA Art. 9(4)(b) and Art. 28 | NIS2 Art. 21(2)(h) | eIDAS Regulation (EU) 910/2014 | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the selection, deployment, operation, key management and decommissioning of cryptographic mechanisms and keys throughout the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 Annex A 8.24 and complements it with BSI CON.1 (cryptographic concept), the technical guidelines BSI TR-02102-1 to -4, and the regulatory requirements from GDPR Art. 32, EU-DORA Art. 9 + 28, NIS2 Art. 21 and the eIDAS Regulation. The objective is to safeguard confidentiality, integrity and authenticity of protected information and to prepare the organisation for the migration to post-quantum-capable schemes (PQC).
@@ -153,7 +153,7 @@ policy:
                     9:
                         title: 'Review and Update'
                         body: |
-                            This policy is reviewed at least every {{ review.interval_months }} months, and ad hoc upon: (a) publication of new algorithm-deprecation notices from BSI, NIST or ENISA; (b) material changes to regulatory requirements (DORA RTS updates, NIS2 implementing acts); (c) introduction of new cryptographic platforms.
+                            This policy is reviewed at least every {{ review.interval_months }} months, and additionally upon: (a) publication of new algorithm-deprecation notices from BSI, NIST or ENISA; (b) material changes to regulatory requirements (DORA RTS updates, NIS2 implementing acts); (c) introduction of new cryptographic platforms.
                 tailoring_field:
                     1:
                         label: 'Cryptographic baseline source'
@@ -171,7 +171,7 @@ policy:
                 body: |-
                     # Backup Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.13 (Information backup) | ISO/IEC 27002:2022 § 8.13 | A.5.29/A.5.30 (ICT continuity) | BSI CON.3 (Data backup concept) | BSI 200-4 BCM | GDPR Art. 32(1)(c) | DORA Art. 12 (ICT business continuity, backup) | NIS2 Art. 21(2)(c) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.13 (Information backup) | ISO/IEC 27002:2022 § 8.13 | A.5.29/A.5.30 (ICT continuity) | BSI CON.3 (Data backup concept) | BSI 200-4 BCM | GDPR Art. 32(1)(c) | DORA Art. 12 (ICT business continuity, backup) | NIS2 Art. 21(2)(c) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates strategy, procedures, scope, retention, protection, restoration and test requirements for data backup throughout the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 Annex A 8.13 (literally required ISMS document) and complements requirements from BSI CON.3, BSI 200-4 (BCM), GDPR Art. 32(1)(c), EU-DORA Art. 12 and NIS2 Art. 21(2)(c). The objective is recoverability of information, applications and systems within agreed RPO/RTO and resilience against ransomware and destructive attacks.
@@ -280,7 +280,7 @@ policy:
                         body: |
                             All backup media are encrypted at rest using AES-256. Keys used for backup encryption are stored separately from the backup payload; refer to the Cryptography Policy. For cloud-based backups the customer-managed-key principle applies — the cloud provider must not have access to plaintext data.
 
-                            Backup integrity is verified by cryptographic checksums (SHA-256 or higher) at creation and prior to every restore. Damaged backups are treated as non-existent and re-created without delay.
+                            Backup integrity is verified by cryptographic checksums (SHA-256 or higher) at creation and prior to every restore. Damaged backups are treated as non-existent and re-created without undue delay.
 
                             Backup data owners retain control over their data throughout the backup lifecycle. When external backup providers are engaged a data-processing agreement per Art. 28 GDPR is concluded that mandates encryption, data locations and post-contract deletion duties.
 
@@ -320,7 +320,7 @@ policy:
                     8:
                         title: 'Review'
                         body: |
-                            This policy is reviewed at least every {{ review.interval_months }} months, and ad hoc upon material changes to the IT infrastructure, introduction of new backup tooling or regulatory changes.
+                            This policy is reviewed at least every {{ review.interval_months }} months, and additionally upon material changes to the IT infrastructure, introduction of new backup tooling or regulatory changes.
                 tailoring_field:
                     1:
                         label: 'RPO/RTO matrix per tier'
@@ -338,7 +338,7 @@ policy:
                 body: |-
                     # Logging and Monitoring Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.15 (Logging), A.8.16 (Monitoring activities), A.8.17 (Clock synchronization) | ISO/IEC 27002:2022 §§ 8.15-8.17 | BSI OPS.1.1.5 (Logging) | BSI DER.1 (Detection of security-relevant events) | GDPR Art. 5(1)(c), Art. 25, Art. 32 | BetrVG § 87(1) No. 6 | NIS2 Art. 21(2)(f), Art. 23 | DORA Art. 10, 17, 19 | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.15 (Logging), A.8.16 (Monitoring activities), A.8.17 (Clock synchronization) | ISO/IEC 27002:2022 §§ 8.15-8.17 | BSI OPS.1.1.5 (Logging) | BSI DER.1 (Detection of security-relevant events) | GDPR Art. 5(1)(c), Art. 25, Art. 32 | BetrVG § 87(1) No. 6 | NIS2 Art. 21(2)(f), Art. 23 | DORA Art. 10, 17, 19 | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the scope, procedures, protection, retention, analysis and erasure of security-relevant log data of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 Annex A 8.15-8.17 in conjunction with BSI OPS.1.1.5 and provides the basis for detection, forensic investigation, fulfilment of statutory record obligations and effectiveness evidence for security controls. It also fulfils GDPR Art. 32, NIS2 Art. 21/23 and DORA Art. 17/19 requirements.
@@ -514,7 +514,7 @@ policy:
                 body: |-
                     # Vulnerability and Patch Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.8 (Management of technical vulnerabilities), A.8.32 (Change management) | ISO/IEC 27002:2022 §§ 8.8, 8.32 | BSI OPS.1.1.3 (Patch and change management) in conjunction with SYS.1.x, SYS.2.x, APP.x | GDPR Art. 32 | DORA Art. 9(4)(b) and Art. 13 | NIS2 Art. 21(2)(e) and (f) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.8 (Management of technical vulnerabilities), A.8.32 (Change management) | ISO/IEC 27002:2022 §§ 8.8, 8.32 | BSI OPS.1.1.3 (Patch and change management) in conjunction with SYS.1.x, SYS.2.x, APP.x | GDPR Art. 32 | DORA Art. 9(4)(b) and Art. 13 | NIS2 Art. 21(2)(e) and (f) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the identification, evaluation, remediation and reporting of technical vulnerabilities and the controlled deployment of patches and security-relevant changes throughout the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.8.8 in conjunction with BSI OPS.1.1.3 and fulfils requirements from GDPR Art. 32, DORA Art. 9/13 and NIS2 Art. 21. The objective is to reduce the attack surface through timely patch application while preventing availability disruptions through uncoordinated changes.
@@ -678,7 +678,7 @@ policy:
                     9:
                         title: 'Review'
                         body: |
-                            This policy is reviewed at least every {{ review.interval_months }} months, and ad hoc upon material changes in the threat landscape or tooling.
+                            This policy is reviewed at least every {{ review.interval_months }} months, and additionally upon material changes in the threat landscape or tooling.
                 tailoring_field:
                     1:
                         label: 'Patch SLA matrix by severity and exposure'
@@ -696,7 +696,7 @@ policy:
                 body: |-
                     # Malware Protection Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.7 (Protection against malware) | ISO/IEC 27002:2022 § 8.7 | BSI OPS.1.1.4 (Protection against malware) in conjunction with SYS.2.1, NET.1.1, OPS.1.1.5 | GDPR Art. 32 | DORA Art. 9, 11 | NIS2 Art. 21(2)(a), (c), (e) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.7 (Protection against malware) | ISO/IEC 27002:2022 § 8.7 | BSI OPS.1.1.4 (Protection against malware) in conjunction with SYS.2.1, NET.1.1, OPS.1.1.5 | GDPR Art. 32 | DORA Art. 9, 11 | NIS2 Art. 21(2)(a), (c), (e) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the organisational and technical measures to protect against malware (viruses, worms, trojans, ransomware, spyware, cryptominers, rootkits, fileless attacks) within the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 Annex A 8.7 in conjunction with BSI OPS.1.1.4 and fulfils GDPR Art. 32, DORA Art. 9/11 and NIS2 Art. 21 requirements. The objective is a multi-layered defense-in-depth concept (prevention, detection, response, recovery) with measurable effectiveness.
@@ -818,7 +818,7 @@ policy:
                         body: |
                             Exceptions from mandatory EDR (e.g. specialised hardware, OT systems, legacy applications incompatible with EDR) are permitted only with compensating controls (network segmentation, restricted connectivity, intensified monitoring) and require written approval by {{ roles.ciso.fullName }}.
 
-                            Exceptions are tracked in the exceptions register with a fixed term (max. 12 months), compensating controls, the next review date and the justification. Once the underlying reason no longer applies the exception must be revoked without delay.
+                            Exceptions are tracked in the exceptions register with a fixed term (max. 12 months), compensating controls, the next review date and the justification. Once the underlying reason no longer applies the exception must be revoked without undue delay.
                     7:
                         title: 'KPIs and Reporting'
                         body: |
@@ -846,7 +846,7 @@ policy:
                 body: |-
                     # Secure Configuration Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.9 (Configuration management), A.8.27 (Secure system architecture and engineering principles), A.8.32 (Change management) | ISO/IEC 27002:2022 §§ 8.9, 8.27, 8.32 | BSI SYS.1.x, SYS.2.x, NET.1.x, APP.x | GDPR Art. 25, 32 | DORA Art. 9, 13 | NIS2 Art. 21(2)(e) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.9 (Configuration management), A.8.27 (Secure system architecture and engineering principles), A.8.32 (Change management) | ISO/IEC 27002:2022 §§ 8.9, 8.27, 8.32 | BSI SYS.1.x, SYS.2.x, NET.1.x, APP.x | GDPR Art. 25, 32 | DORA Art. 9, 13 | NIS2 Art. 21(2)(e) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the definition, documentation, implementation, monitoring and review of secure configurations ("hardening baselines") for hardware, software, services and networks within the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.8.9 in conjunction with the BSI building blocks SYS.1.x/SYS.2.x/NET/APP and fulfils GDPR Art. 25/32, DORA Art. 9/13 and NIS2 Art. 21 requirements. The objective is to minimise the attack surface through consistent, reproducible and verifiable configurations ("Secure by Default", "Least Functionality").
@@ -882,7 +882,7 @@ policy:
                     3. **Inventory:** CMDB with target configuration; asset reference A.5.9.
                     4. **Monitoring:** continuous compliance scans, drift detection ({{ posture.tools }}).
                     5. **Change:** change management per A.8.32; CAB approvals for major changes.
-                    6. **Re-hardening:** quarterly baseline review; ad hoc on threat landscape changes.
+                    6. **Re-hardening:** quarterly baseline review; additionally on threat landscape changes.
                     7. **Decommissioning:** secure erase per Cryptography policy.
 
                     ## 6. Specific hardening requirements (excerpt)
@@ -1016,7 +1016,7 @@ policy:
                 body: |-
                     # Network Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.20 (Networks security), A.8.21 (Security of network services), A.8.22 (Segregation of networks), A.8.23 (Web filtering) | ISO/IEC 27002:2022 §§ 8.20-8.23 | BSI NET.1.1 (Network architecture and design), NET.1.2 (Network management), NET.2.x (WLAN), NET.3.x (Router/Switch/Firewall) | GDPR Art. 32 | DORA Art. 9 | NIS2 Art. 21(2)(d), (e), (f) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.8.20 (Networks security), A.8.21 (Security of network services), A.8.22 (Segregation of networks), A.8.23 (Web filtering) | ISO/IEC 27002:2022 §§ 8.20-8.23 | BSI NET.1.1 (Network architecture and design), NET.1.2 (Network management), NET.2.x (WLAN), NET.3.x (Router/Switch/Firewall) | GDPR Art. 32 | DORA Art. 9 | NIS2 Art. 21(2)(d), (e), (f) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the architecture, operation, protection and monitoring of all networks and network services within the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.8.20-A.8.23 in conjunction with the BSI building blocks NET.1.x, NET.2.x, NET.3.x and fulfils GDPR Art. 32, DORA Art. 9 and NIS2 Art. 21 requirements. The strategic target architecture is Zero Trust ("never trust, always verify"); defense-in-depth with segmented zones is the minimum baseline.
@@ -1176,13 +1176,13 @@ policy:
 
                             **Cloud platform owners:** Responsibility for implementing the zone-model requirements in cloud VPCs, configuration of cloud-native security groups.
 
-                            **Asset owners:** Requesting new connectivity, responsibility for the ongoing need of firewall rules in their own systems, contribution to recertifications.
+                            **Asset owners:** Requesting new connectivity, responsibility for the continued need of firewall rules in their own systems, contribution to recertifications.
 
                             **Internal Audit:** Sample-based review of the firewall rule base and zone separation, reporting to the audit committee.
                     10:
                         title: 'Review'
                         body: |
-                            This policy is reviewed at least every {{ review.interval_months }} months, and ad hoc upon material changes to the network architecture, cloud migrations or new regulatory requirements.
+                            This policy is reviewed at least every {{ review.interval_months }} months, and additionally upon material changes to the network architecture, cloud migrations or new regulatory requirements.
                 tailoring_field:
                     1:
                         label: 'Zone model and site list'

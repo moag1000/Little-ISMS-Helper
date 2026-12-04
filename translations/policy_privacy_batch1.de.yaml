@@ -6,118 +6,118 @@ policy:
                 body: |-
                     # Datenschutz-Leitlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Leitlinie (oberste Ebene Datenschutz) | Norm-Anker: DSGVO Art. 5, Art. 24 / ISO 27701:2025 Klauseln 5.1 und 5.2 / BDSG-neu § 1 | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate | Genehmigung: {{ approval.chain }}*
+                    *Dokumentenklasse: Leitlinie (oberste Ebene Datenschutz) | Norm-Anker: DSGVO Art. 5, Art. 24 / ISO 27701:2025 Klauseln 5.1 und 5.2 / BDSG-neu § 1 | Prüfintervall: 12 Monate | Genehmigung: {{ approval.chain }}*
 
                     ## 1. Zweck und Bekenntnis (ISO 27701 Cl. 5.2)
 
-                    Diese Datenschutz-Leitlinie ist die hoechste normative Aussage der {{ tenant.legal_name }} (nachfolgend "die Organisation") zum Schutz personenbezogener Daten und stellt das Pendant zur Informationssicherheits-Leitlinie auf der Datenschutzebene dar. Sie wird durch die oberste Leitung erlassen und verpflichtet die Organisation gemaess Art. 24 Abs. 1 DSGVO zur Implementierung geeigneter technischer und organisatorischer Massnahmen, um die Konformitaet aller Verarbeitungstaetigkeiten mit der Verordnung (EU) 2016/679 (DSGVO), dem Bundesdatenschutzgesetz (BDSG-neu) sowie ISO 27701:2025 nachweisen zu koennen ("Rechenschaftspflicht" / Accountability).
+                    Diese Datenschutz-Leitlinie ist die höchste normative Aussage der {{ tenant.legal_name }} (nachfolgend "die Organisation") zum Schutz personenbezogener Daten und stellt das Pendant zur Informationssicherheits-Leitlinie auf der Datenschutzebene dar. Sie wird durch die oberste Leitung erlassen und verpflichtet die Organisation gemäß Art. 24 Abs. 1 DSGVO zur Implementierung geeigneter technischer und organisatorischer Maßnahmen, um die Konformität aller Verarbeitungstätigkeiten mit der Verordnung (EU) 2016/679 (DSGVO), dem Bundesdatenschutzgesetz (BDSG-neu) sowie ISO 27701:2025 nachweisen zu können ("Rechenschaftspflicht" / Accountability).
 
-                    Die oberste Leitung erkennt an, dass der Schutz personenbezogener Daten ein Grundrecht der betroffenen Personen ist (Art. 8 Charta der Grundrechte der Europaeischen Union; Art. 16 AEUV) und dass Verstoesse erhebliche Bussgelder (Art. 83 DSGVO bis zu 20 Mio. EUR oder 4 % des weltweiten Konzernumsatzes), Reputationsschaeden, zivilrechtliche Anspruechen (Art. 82 DSGVO) sowie aufsichtsbehoerdliche Anordnungen (Art. 58 DSGVO) nach sich ziehen koennen. Diese Leitlinie ist angemessen für den Zweck der Organisation und stellt den Rahmen für die Festlegung von Datenschutzzielen bereit (ISO 27701:2025 Cl. 5.2 a + b).
+                    Die oberste Leitung erkennt an, dass der Schutz personenbezogener Daten ein Grundrecht der betroffenen Personen ist (Art. 8 Charta der Grundrechte der Europäischen Union; Art. 16 AEUV) und dass Verstöße erhebliche Bußgelder (Art. 83 DSGVO bis zu 20 Mio. EUR oder 4 % des weltweiten Konzernumsatzes), Reputationsschäden, zivilrechtliche Ansprüchen (Art. 82 DSGVO) sowie aufsichtsbehördliche Anordnungen (Art. 58 DSGVO) nach sich ziehen können. Diese Leitlinie ist angemessen für den Zweck der Organisation und stellt den Rahmen für die Festlegung von Datenschutzzielen bereit (ISO 27701:2025 Cl. 5.2 a + b).
 
                     ## 2. Geltungsbereich
 
-                    Diese Leitlinie gilt für alle Verarbeitungstaetigkeiten der Organisation in ihrer Rolle als Verantwortlicher i.S.v. Art. 4 Nr. 7 DSGVO sowie als Auftragsverarbeiter i.S.v. Art. 4 Nr. 8 DSGVO. Erfasst sind saemtliche Beschaeftigte (unbefristet, befristet, in Probezeit), Werkstudierende, Praktikantinnen und Praktikanten, Auftragnehmer, gemeinsam Verantwortliche (Art. 26 DSGVO) sowie Auftragsverarbeiter und Sub-Auftragsverarbeiter (Art. 28 DSGVO).
+                    Diese Leitlinie gilt für alle Verarbeitungstätigkeiten der Organisation in ihrer Rolle als Verantwortlicher i.S.v. Art. 4 Nr. 7 DSGVO sowie als Auftragsverarbeiter i.S.v. Art. 4 Nr. 8 DSGVO. Erfasst sind sämtliche Beschäftigte (unbefristet, befristet, in Probezeit), Werkstudierende, Praktikantinnen und Praktikanten, Auftragnehmer, gemeinsam Verantwortliche (Art. 26 DSGVO) sowie Auftragsverarbeiter und Sub-Auftragsverarbeiter (Art. 28 DSGVO).
 
-                    Inhaltlich erfasst die Leitlinie alle Lebenszyklusphasen personenbezogener Daten: Erhebung, Erfassung, Organisation, Ordnung, Speicherung, Anpassung, Auslesen, Abfragen, Verwendung, Offenlegung durch Uebermittlung, Verbreitung, Bereitstellung, Abgleich, Verknuepfung, Einschraenkung, Loeschung und Vernichtung (Art. 4 Nr. 2 DSGVO).
+                    Inhaltlich erfasst die Leitlinie alle Lebenszyklusphasen personenbezogener Daten: Erhebung, Erfassung, Organisation, Ordnung, Speicherung, Anpassung, Auslesen, Abfragen, Verwendung, Offenlegung durch Übermittlung, Verbreitung, Bereitstellung, Abgleich, Verknüpfung, Einschränkung, Löschung und Vernichtung (Art. 4 Nr. 2 DSGVO).
 
-                    ## 3. Die sieben Grundsaetze nach Art. 5 DSGVO (verbatim)
+                    ## 3. Die sieben Grundsätze nach Art. 5 DSGVO (verbatim)
 
-                    Die Organisation verarbeitet personenbezogene Daten ausschliesslich nach den folgenden Grundsaetzen, die für alle Verarbeitungstaetigkeiten verbindlich sind:
+                    Die Organisation verarbeitet personenbezogene Daten ausschließlich nach den folgenden Grundsätzen, die für alle Verarbeitungstätigkeiten verbindlich sind:
 
-                    1. **Rechtmaessigkeit, Verarbeitung nach Treu und Glauben, Transparenz** (Art. 5 Abs. 1 lit. a) — jede Verarbeitung beruht auf einer der sechs Rechtsgrundlagen des Art. 6 Abs. 1 DSGVO; Standard-Rechtsgrundlage in der Organisation: {{ gdpr.legal_basis_default }}. Besondere Kategorien (Art. 9) erfordern zusätzlich eine Rechtsgrundlage nach Art. 9 Abs. 2 DSGVO oder § 22 BDSG-neu. Strafrechtliche Verurteilungen werden nur auf Basis von Art. 10 DSGVO i.V.m. § 24 BDSG-neu verarbeitet.
+                    1. **Rechtmäßigkeit, Verarbeitung nach Treu und Glauben, Transparenz** (Art. 5 Abs. 1 lit. a) — jede Verarbeitung beruht auf einer der sechs Rechtsgrundlagen des Art. 6 Abs. 1 DSGVO; Standard-Rechtsgrundlage in der Organisation: {{ gdpr.legal_basis_default }}. Besondere Kategorien (Art. 9) erfordern zusätzlich eine Rechtsgrundlage nach Art. 9 Abs. 2 DSGVO oder § 22 BDSG-neu. Strafrechtliche Verurteilungen werden nur auf Basis von Art. 10 DSGVO i.V.m. § 24 BDSG-neu verarbeitet.
                     2. **Zweckbindung** (Art. 5 Abs. 1 lit. b) — eindeutige, festgelegte und legitime Zwecke vor Beginn jeder Verarbeitung.
-                    3. **Datenminimierung** (Art. 5 Abs. 1 lit. c) — beschraenkt auf das für den Zweck notwendige Mass.
+                    3. **Datenminimierung** (Art. 5 Abs. 1 lit. c) — beschränkt auf das für den Zweck notwendige Maß.
                     4. **Richtigkeit** (Art. 5 Abs. 1 lit. d) — proaktive Korrektur unrichtiger Daten.
-                    5. **Speicherbegrenzung** (Art. 5 Abs. 1 lit. e) — Loeschung bzw. Anonymisierung nach Zweckerfuellung gemaess Aufbewahrungs- und Loeschrichtlinie.
-                    6. **Integritaet und Vertraulichkeit** (Art. 5 Abs. 1 lit. f) — gewaehrleistet durch das ISMS und die Massnahmen nach Art. 32 DSGVO.
-                    7. **Rechenschaftspflicht** (Art. 5 Abs. 2) — Nachweis der Einhaltung durch das gesamte Datenschutz-Managementsystem (PIMS) gemaess ISO 27701:2025.
+                    5. **Speicherbegrenzung** (Art. 5 Abs. 1 lit. e) — Löschung bzw. Anonymisierung nach Zweckerfüllung gemäß Aufbewahrungs- und Löschrichtlinie.
+                    6. **Integrität und Vertraulichkeit** (Art. 5 Abs. 1 lit. f) — gewährleistet durch das ISMS und die Maßnahmen nach Art. 32 DSGVO.
+                    7. **Rechenschaftspflicht** (Art. 5 Abs. 2) — Nachweis der Einhaltung durch das gesamte Datenschutz-Managementsystem (PIMS) gemäß ISO 27701:2025.
 
                     ## 4. Bekenntnis zu Betroffenenrechten (Art. 12-22 DSGVO)
 
-                    Die Organisation gewaehrleistet die Ausuebung saemtlicher Betroffenenrechte: Auskunft (Art. 15), Berichtigung (Art. 16), Loeschung / "Recht auf Vergessenwerden" (Art. 17), Einschraenkung (Art. 18), Mitteilungspflicht bei Berichtigung/Loeschung (Art. 19), Datenuebertragbarkeit (Art. 20), Widerspruch (Art. 21) sowie das Recht, keiner ausschliesslich automatisierten Entscheidungsfindung einschliesslich Profiling unterworfen zu werden (Art. 22). Antraege werden innerhalb von {{ gdpr.dsr_response_deadline_days }} Kalendertagen gemaess Art. 12 Abs. 3 DSGVO beantwortet; die Verlaengerung um zwei Monate bei komplexen Antraegen ist zulaessig und wird der betroffenen Person begruendet mitgeteilt. Das Verfahren ist im separaten Dokument *Verfahren Betroffenenrechte* (siehe Cross-Reference unten) geregelt.
+                    Die Organisation gewährleistet die Ausübung sämtlicher Betroffenenrechte: Auskunft (Art. 15), Berichtigung (Art. 16), Löschung / "Recht auf Vergessenwerden" (Art. 17), Einschränkung (Art. 18), Mitteilungspflicht bei Berichtigung/Löschung (Art. 19), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) sowie das Recht, keiner ausschließlich automatisierten Entscheidungsfindung einschließlich Profiling unterworfen zu werden (Art. 22). Anträge werden innerhalb von {{ gdpr.dsr_response_deadline_days }} Kalendertagen gemäß Art. 12 Abs. 3 DSGVO beantwortet; die Verlängerung um zwei Monate bei komplexen Anträgen ist zulässig und wird der betroffenen Person begründet mitgeteilt. Das Verfahren ist im separaten Dokument *Verfahren Betroffenenrechte* (siehe Cross-Reference unten) geregelt.
 
                     ## 5. Rechtsgrundlagen-Disziplin
 
-                    Vor Beginn jeder Verarbeitungstaetigkeit wird die Rechtsgrundlage dokumentiert (Methodik: Methodik zur Festlegung der Rechtsgrundlage). Eine Verarbeitung ohne dokumentierte Rechtsgrundlage ist untersagt. Wird Einwilligung als Rechtsgrundlage gewaehlt, gelten die Bedingungen des Art. 7 DSGVO und die Einwilligungs-Management-Richtlinie; eingesetzt wird das Werkzeug {{ gdpr.consent_management_tool }}. Berechtigte Interessen i.S.v. Art. 6 Abs. 1 lit. f erfordern eine dokumentierte Interessensabwaegung (Legitimate Interest Assessment, LIA) gemaess Erwaegungsgrund 47.
+                    Vor Beginn jeder Verarbeitungstätigkeit wird die Rechtsgrundlage dokumentiert (Methodik: Methodik zur Festlegung der Rechtsgrundlage). Eine Verarbeitung ohne dokumentierte Rechtsgrundlage ist untersagt. Wird Einwilligung als Rechtsgrundlage gewählt, gelten die Bedingungen des Art. 7 DSGVO und die Einwilligungs-Management-Richtlinie; eingesetzt wird das Werkzeug {{ gdpr.consent_management_tool }}. Berechtigte Interessen i.S.v. Art. 6 Abs. 1 lit. f erfordern eine dokumentierte Interessensabwägung (Legitimate Interest Assessment, LIA) gemäß Erwägungsgrund 47.
 
                     ## 6. Rahmenwerk der Rechenschaftspflicht
 
                     Diese Leitlinie verweist auf die nachgelagerten verbindlichen Methodiken und Verfahren des Datenschutz-Managementsystems der Organisation:
 
-                    - **Verfahrensverzeichnis** (RoPA, Art. 30 DSGVO) — gefuehrt im Modul `ProcessingActivity` gemaess der RoPA-Methodik.
-                    - **Datenschutz-Folgenabschaetzung (DSFA)** — Methodik gemaess Art. 35 DSGVO; Schwellwert-Score: {{ gdpr.dpia_threshold_score }}; Vorabkonsultation der Aufsichtsbehoerde gemaess Art. 36 bei Resterisiko hoch.
+                    - **Verfahrensverzeichnis** (RoPA, Art. 30 DSGVO) — geführt im Modul `ProcessingActivity` gemäß der RoPA-Methodik.
+                    - **Datenschutz-Folgenabschätzung (DSFA)** — Methodik gemäß Art. 35 DSGVO; Schwellwert-Score: {{ gdpr.dpia_threshold_score }}; Vorabkonsultation der Aufsichtsbehörde gemäß Art. 36 bei Resterisiko hoch.
                     - **Verfahren Betroffenenrechte** (Art. 12-22 DSGVO).
                     - **Verfahren zur Meldung von Datenschutzverletzungen** (Art. 33 / Art. 34 DSGVO).
                     - **Methodik zur Festlegung der Rechtsgrundlage** (Art. 6, 9, 10 DSGVO; § 22 BDSG-neu).
                     - **Einwilligungs-Management-Richtlinie** (Art. 7, 8 DSGVO).
                     - **Methodik zur gemeinsamen Verantwortlichkeit** (Art. 26 DSGVO).
-                    - **Richtlinie zur Uebermittlung in Drittlaender** (Kapitel V DSGVO; Schrems-II-konform mit ergaenzenden Massnahmen).
-                    - **Aufbewahrungs- und Loeschrichtlinie** (Art. 5 Abs. 1 lit. e DSGVO; § 35 BDSG-neu; HGB § 257; AO § 147).
+                    - **Richtlinie zur Übermittlung in Drittländer** (Kapitel V DSGVO; Schrems-II-konform mit ergänzenden Maßnahmen).
+                    - **Aufbewahrungs- und Löschrichtlinie** (Art. 5 Abs. 1 lit. e DSGVO; § 35 BDSG-neu; HGB § 257; AO § 147).
                     - **Methodik Privacy by Design und Default** (Art. 25 DSGVO; ISO 27701 Cl. 7.4.x).
 
                     ## 7. Designation des Datenschutzbeauftragten (Art. 37-39 DSGVO; ISO 27701 Cl. 5.3)
 
                     Die Organisation hat den Datenschutzbeauftragten (DSB) {{ roles.dpo.fullName }} benannt, dessen Bestellungs- und Aufgabenbeschreibung im separaten Dokument *Bestellung und Aufgabenbeschreibung des Datenschutzbeauftragten* dokumentiert ist. Der DSB berichtet unmittelbar an die oberste Leitung (Art. 38 Abs. 3 DSGVO), ist nicht weisungsgebunden in Datenschutzfragen und steht in keinem Interessenkonflikt (Art. 38 Abs. 6 DSGVO). Der DSB ist von der Funktion des Informationssicherheitsbeauftragten (ISB) {{ roles.ciso.fullName }} **zwingend zu trennen** (BSI-Empfehlung "DSB ungleich ISB"); eine Personalunion stellt einen Interessenkonflikt dar.
 
-                    Die Kontaktdaten des DSB werden gemaess Art. 37 Abs. 7 DSGVO der Aufsichtsbehoerde mitgeteilt und auf der Website der Organisation veroeffentlicht (postalische Adresse, E-Mail, Telefon).
+                    Die Kontaktdaten des DSB werden gemäß Art. 37 Abs. 7 DSGVO der Aufsichtsbehörde mitgeteilt und auf der Website der Organisation veröffentlicht (postalische Adresse, E-Mail, Telefon).
 
-                    ## 8. Federfuehrende Aufsichtsbehoerde (Art. 56 DSGVO)
+                    ## 8. Federführende Aufsichtsbehörde (Art. 56 DSGVO)
 
-                    Die federfuehrende Aufsichtsbehoerde der Organisation wird ueber das Konzept der Hauptniederlassung (Art. 4 Nr. 16 DSGVO) bestimmt. Bei grenzueberschreitender Verarbeitung gilt der One-Stop-Shop-Mechanismus. Sekundaere Aufsichtsbehoerden in betroffenen Mitgliedstaaten werden gemaess Art. 60 DSGVO einbezogen. Die zustaendige federfuehrende Aufsichtsbehoerde ist im Setup-Wizard hinterlegt und wird durch die Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} kontaktiert.
+                    Die federführende Aufsichtsbehörde der Organisation wird über das Konzept der Hauptniederlassung (Art. 4 Nr. 16 DSGVO) bestimmt. Bei grenzüberschreitender Verarbeitung gilt der One-Stop-Shop-Mechanismus. Sekundäre Aufsichtsbehörden in betroffenen Mitgliedstaaten werden gemäß Art. 60 DSGVO einbezogen. Die zuständige federführende Aufsichtsbehörde ist im Setup-Wizard hinterlegt und wird durch die Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} kontaktiert.
 
                     ## 9. Bekenntnis zur Reaktion auf Datenschutzverletzungen
 
-                    Die Organisation verpflichtet sich, Datenschutzverletzungen i.S.v. Art. 4 Nr. 12 DSGVO unverzueglich, spaetestens jedoch binnen 72 Stunden ab Kenntnisnahme, der federfuehrenden Aufsichtsbehoerde zu melden (Art. 33 Abs. 1 DSGVO). Bei voraussichtlich hohem Risiko für die Rechte und Freiheiten betroffener Personen wird zusätzlich die Benachrichtigung der Betroffenen gemaess Art. 34 DSGVO veranlasst. Saemtliche Datenschutzverletzungen werden gemaess Art. 33 Abs. 5 DSGVO unabhängig von der Meldepflicht intern dokumentiert (Modul `DataBreach`). Bei Finanzdienstleistern wird parallel die DORA Art. 19 ICT-Major-Incident-Meldung mit 4-Stunden-Initial / 72-Stunden-Zwischen-Bericht ausgeloest.
+                    Die Organisation verpflichtet sich, Datenschutzverletzungen i.S.v. Art. 4 Nr. 12 DSGVO unverzüglich, spätestens jedoch binnen 72 Stunden ab Kenntnisnahme, der federführenden Aufsichtsbehörde zu melden (Art. 33 Abs. 1 DSGVO). Bei voraussichtlich hohem Risiko für die Rechte und Freiheiten betroffener Personen wird zusätzlich die Benachrichtigung der Betroffenen gemäß Art. 34 DSGVO veranlasst. Sämtliche Datenschutzverletzungen werden gemäß Art. 33 Abs. 5 DSGVO unabhängig von der Meldepflicht intern dokumentiert (Modul `DataBreach`). Bei Finanzdienstleistern wird parallel die DORA Art. 19 ICT-Major-Incident-Meldung mit 4-Stunden-Initial / 72-Stunden-Zwischen-Bericht ausgelöst.
 
-                    ## 10. Pruef- und Aenderungszyklus
+                    ## 10. Prüf- und Änderungszyklus
 
-                    Diese Leitlinie wird mindestens alle 12 Monate sowie ausserplanmaessig auf folgende Trigger geprueft: neue Verarbeitungstaetigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Aenderung sektoraler Vorgaben (z. B. AI Act, EHDS), neue Leitlinien der federfuehrenden Aufsichtsbehoerde oder des Europaeischen Datenschutzausschusses (EDSA), wesentliche organisatorische Aenderung der Organisation. Aenderungen unterliegen der Genehmigungskette {{ approval.chain }} mit der zwingenden Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
+                    Diese Leitlinie wird mindestens alle 12 Monate sowie ausserplanmäßig auf folgende Trigger geprüft: neue Verarbeitungstätigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Änderung sektoraler Vorgaben (z. B. AI Act, EHDS), neue Leitlinien der federführenden Aufsichtsbehörde oder des Europäischen Datenschutzausschusses (EDSA), wesentliche organisatorische Änderung der Organisation. Änderungen unterliegen der Genehmigungskette {{ approval.chain }} mit der zwingenden Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
 
                     ## 11. Anhang A — Kinder als Betroffene (Art. 8 DSGVO)
 
-                    Sofern die Organisation Dienste der Informationsgesellschaft direkt gegenueber Kindern anbietet, gelten die zusätzlichen Anforderungen des Art. 8 DSGVO i.V.m. § 8 BDSG-neu (DE-Standard: 16 Jahre als Schwelle elterlicher Einwilligung). Werbliche Ansprache Minderjaehriger ist untersagt. Eine DSFA gemaess EDSA-Kriterium "vulnerable subjects" ist verpflichtend. Details: Richtlinie zum Umgang mit Daten Minderjaehriger.
+                    Sofern die Organisation Dienste der Informationsgesellschaft direkt gegenüber Kindern anbietet, gelten die zusätzlichen Anforderungen des Art. 8 DSGVO i.V.m. § 8 BDSG-neu (DE-Standard: 16 Jahre als Schwelle elterlicher Einwilligung). Werbliche Ansprache Minderjähriger ist untersagt. Eine DSFA gemäß EDSA-Kriterium "vulnerable subjects" ist verpflichtend. Details: Richtlinie zum Umgang mit Daten Minderjähriger.
 
                     ## 12. Anhang B — Besondere Kategorien personenbezogener Daten (Art. 9 + 10 DSGVO; § 22 BDSG-neu)
 
-                    Verarbeitungen besonderer Kategorien (Rasse, ethnische Herkunft, politische Meinungen, religioese / weltanschauliche Ueberzeugungen, Gewerkschaftszugehoerigkeit, genetische Daten, biometrische Daten zur eindeutigen Identifizierung, Gesundheitsdaten, Daten zum Sexualleben, sexuelle Orientierung) sowie strafrechtliche Daten erfordern eine dokumentierte Rechtsgrundlage nach Art. 9 Abs. 2 lit. a-j bzw. Art. 10 i.V.m. § 22 / § 24 BDSG-neu. Im Beschaeftigungskontext gilt zusätzlich § 26 Abs. 3 BDSG-neu (Mitwirkung des Betriebsrats). Eine DSFA ist verpflichtend. Details: Richtlinie für besondere Kategorien personenbezogener Daten.
+                    Verarbeitungen besonderer Kategorien (Rasse, ethnische Herkunft, politische Meinungen, religiöse / weltanschauliche Überzeugungen, Gewerkschaftszugehörigkeit, genetische Daten, biometrische Daten zur eindeutigen Identifizierung, Gesundheitsdaten, Daten zum Sexualleben, sexuelle Orientierung) sowie strafrechtliche Daten erfordern eine dokumentierte Rechtsgrundlage nach Art. 9 Abs. 2 lit. a-j bzw. Art. 10 i.V.m. § 22 / § 24 BDSG-neu. Im Beschäftigungskontext gilt zusätzlich § 26 Abs. 3 BDSG-neu (Mitwirkung des Betriebsrats). Eine DSFA ist verpflichtend. Details: Richtlinie für besondere Kategorien personenbezogener Daten.
 
                     ## 13. Cross-References zu ISO 27001:2022 und weiteren Frameworks
 
-                    - **A.5.34** (Privacy and protection of PII) — diese Leitlinie ist der Inhalt des A.5.34-Controls; Verweis-Dokument *Privatsphaere und Schutz von PII (A.5.34)* leitet auf diese Leitlinie weiter.
+                    - **A.5.34** (Privacy and protection of PII) — diese Leitlinie ist der Inhalt des A.5.34-Controls; Verweis-Dokument *Privatsphäre und Schutz von PII (A.5.34)* leitet auf diese Leitlinie weiter.
                     - **A.5.31** (Legal, statutory, regulatory requirements) — DSGVO als zentrale gesetzliche Anforderung.
                     - **A.5.24-A.5.30** (Incident management) — Reaktion auf Datenschutzverletzungen verzahnt mit ISO-27001-Vorfallsmanagement.
                     - **A.6.3** (Information security awareness, education, training) — erweitert durch das Datenschutz-Schulungs- und Awareness-Programm.
-                    - **ISO 27701:2025 Cl. 5.1, 5.2** — Leadership-Bekenntnis, PIMS-Erklaerung.
-                    - **ISO 27701:2025 Cl. 6.13** — Reaktion auf Datenschutzverletzungen (frueher 6.13.1.5 in :2019).
+                    - **ISO 27701:2025 Cl. 5.1, 5.2** — Leadership-Bekenntnis, PIMS-Erklärung.
+                    - **ISO 27701:2025 Cl. 6.13** — Reaktion auf Datenschutzverletzungen (früher 6.13.1.5 in :2019).
                     - **EU-DORA Art. 19** — ICT-Incident-Meldepflicht (sofern Finanzdienstleister).
                     - **NIS2 Art. 23** — Cybersecurity-Incident-Meldungen (sofern wesentliche/wichtige Einrichtung).
 
                     ---
 
-                    *Genehmigt durch DPO {{ roles.dpo.fullName }} am [Datum] — der DSB-Sign-off ist gemaess Art. 38 Abs. 3 DSGVO und ISO 27701:2025 Cl. 5.1 unabhängig vom CISO-Sign-off zu erteilen und kann durch CISO-Bulk-Approval nicht ueberstimmt werden.*
+                    *Genehmigt durch DPO {{ roles.dpo.fullName }} am [Datum] — der DSB-Sign-off ist gemäß Art. 38 Abs. 3 DSGVO und ISO 27701:2025 Cl. 5.1 unabhängig vom CISO-Sign-off zu erteilen und kann durch CISO-Bulk-Approval nicht überstimmt werden.*
 
                     *Genehmigungskette: {{ approval.chain }}*
                 section:
                     purpose:
                         title: 'Zweck und Bekenntnis'
                         body: |-
-                            Diese Leitlinie etabliert das Datenschutz-Managementsystem (PIMS) der {{ tenant.legal_name }} gemaess ISO 27701:2025 Cl. 5.2 und verpflichtet die Organisation gemaess Art. 24 Abs. 1 DSGVO zur Rechenschaftspflicht. Sie ist das Pendant zur ISO-27001-Informationssicherheits-Leitlinie auf der Datenschutzebene.
+                            Diese Leitlinie etabliert das Datenschutz-Managementsystem (PIMS) der {{ tenant.legal_name }} gemäß ISO 27701:2025 Cl. 5.2 und verpflichtet die Organisation gemäß Art. 24 Abs. 1 DSGVO zur Rechenschaftspflicht. Sie ist das Pendant zur ISO-27001-Informationssicherheits-Leitlinie auf der Datenschutzebene.
                     scope:
                         title: 'Geltungsbereich'
                         body: |-
-                            Erfasst sind alle Verarbeitungstaetigkeiten der Organisation in den Rollen Verantwortlicher (Art. 4 Nr. 7 DSGVO) und Auftragsverarbeiter (Art. 4 Nr. 8 DSGVO) sowie alle Beschaeftigten und Drittparteien.
+                            Erfasst sind alle Verarbeitungstätigkeiten der Organisation in den Rollen Verantwortlicher (Art. 4 Nr. 7 DSGVO) und Auftragsverarbeiter (Art. 4 Nr. 8 DSGVO) sowie alle Beschäftigten und Drittparteien.
                     principles:
-                        title: 'Grundsaetze nach Art. 5 DSGVO'
+                        title: 'Grundsätze nach Art. 5 DSGVO'
                         body: |-
-                            Verbindlich sind die sieben Grundsaetze: Rechtmaessigkeit, Zweckbindung, Datenminimierung, Richtigkeit, Speicherbegrenzung, Integritaet und Vertraulichkeit, Rechenschaftspflicht.
+                            Verbindlich sind die sieben Grundsätze: Rechtmäßigkeit, Zweckbindung, Datenminimierung, Richtigkeit, Speicherbegrenzung, Integrität und Vertraulichkeit, Rechenschaftspflicht.
                     data_subject_rights:
                         title: 'Bekenntnis zu Betroffenenrechten'
                         body: |-
-                            Die Rechte gemaess Art. 12-22 DSGVO werden innerhalb von {{ gdpr.dsr_response_deadline_days }} Kalendertagen gewaehrt; das Verfahren ist gesondert dokumentiert.
+                            Die Rechte gemäß Art. 12-22 DSGVO werden innerhalb von {{ gdpr.dsr_response_deadline_days }} Kalendertagen gewährt; das Verfahren ist gesondert dokumentiert.
                     lawful_basis:
                         title: 'Rechtsgrundlagen-Disziplin'
                         body: |-
-                            Standard-Rechtsgrundlage: {{ gdpr.legal_basis_default }}. Einwilligungen werden ueber {{ gdpr.consent_management_tool }} verwaltet. Berechtigte Interessen erfordern eine dokumentierte Abwaegung (LIA).
+                            Standard-Rechtsgrundlage: {{ gdpr.legal_basis_default }}. Einwilligungen werden über {{ gdpr.consent_management_tool }} verwaltet. Berechtigte Interessen erfordern eine dokumentierte Abwägung (LIA).
                     accountability:
                         title: 'Rahmenwerk der Rechenschaftspflicht'
                         body: |-
@@ -125,19 +125,19 @@ policy:
                     dpo_designation:
                         title: 'Designation des Datenschutzbeauftragten'
                         body: |-
-                            Der DSB {{ roles.dpo.fullName }} ist gemaess Art. 37-39 DSGVO bestellt, berichtet an die oberste Leitung, ist weisungsfrei und steht nicht in Personalunion mit dem ISB {{ roles.ciso.fullName }} (BSI-Trennungsgebot).
+                            Der DSB {{ roles.dpo.fullName }} ist gemäß Art. 37-39 DSGVO bestellt, berichtet an die oberste Leitung, ist weisungsfrei und steht nicht in Personalunion mit dem ISB {{ roles.ciso.fullName }} (BSI-Trennungsgebot).
                     supervisory_authority:
-                        title: 'Federfuehrende Aufsichtsbehoerde'
+                        title: 'Federführende Aufsichtsbehörde'
                         body: |-
-                            Die Bestimmung erfolgt nach Art. 56 DSGVO ueber die Hauptniederlassung; One-Stop-Shop-Mechanismus mit Sekundaerbehoerden gemaess Art. 60.
+                            Die Bestimmung erfolgt nach Art. 56 DSGVO über die Hauptniederlassung; One-Stop-Shop-Mechanismus mit Sekundärbehörden gemäß Art. 60.
                     breach_commitment:
                         title: 'Reaktion auf Datenschutzverletzungen'
                         body: |-
-                            Meldung an die Aufsichtsbehoerde binnen 72h (Art. 33), Benachrichtigung Betroffener bei hohem Risiko (Art. 34), interne Dokumentation aller Verletzungen (Art. 33 Abs. 5).
+                            Meldung an die Aufsichtsbehörde binnen 72h (Art. 33), Benachrichtigung Betroffener bei hohem Risiko (Art. 34), interne Dokumentation aller Verletzungen (Art. 33 Abs. 5).
                     review_cadence:
-                        title: 'Pruef- und Aenderungszyklus'
+                        title: 'Prüf- und Änderungszyklus'
                         body: |-
-                            Pruefintervall 12 Monate; ausserplanmaessige Pruefung auf Trigger (neue Hochrisiko-Verarbeitung, neuer Auftragsverarbeiter im Drittland, EDSA-Leitlinien, sektorale Aenderungen).
+                            Prüfintervall 12 Monate; ausserplanmäßige Prüfung auf Trigger (neue Hochrisiko-Verarbeitung, neuer Auftragsverarbeiter im Drittland, EDSA-Leitlinien, sektorale Änderungen).
                     children_appendix:
                         title: 'Anhang Kinder'
                         body: |-
@@ -149,69 +149,69 @@ policy:
                 tailoring_field:
                     organisation_data_protection_objectives:
                         label: 'Organisations-spezifische Datenschutzziele'
-                        placeholder: 'Beispiel: "Wir streben jaehrlich eine DSR-Quote von 100 % beantworteter Antraege binnen 14 Tagen statt der gesetzlichen 30 Tage an, eine Reduktion der Anzahl meldepflichtiger Datenschutzverletzungen gegenueber Vorjahr um 25 % sowie eine 100-prozentige Schulungsabschlussquote im Bereich Datenschutz bis Ende Q3."'
+                        placeholder: 'Beispiel: "Wir streben jährlich eine DSR-Quote von 100 % beantworteter Anträge binnen 14 Tagen statt der gesetzlichen 30 Tage an, eine Reduktion der Anzahl meldepflichtiger Datenschutzverletzungen gegenüber Vorjahr um 25 % sowie eine 100-prozentige Schulungsabschlussquote im Bereich Datenschutz bis Ende Q3."'
                     sector_specific_privacy_threats:
                         label: 'Sektor-spezifische Datenschutzrisiken'
-                        placeholder: 'Beispiel: "Als Anbieter im Gesundheitssektor verarbeiten wir Gesundheitsdaten i.S.v. Art. 9 Abs. 1 DSGVO und unterliegen aerztlicher Schweigepflicht (§ 203 StGB) sowie ggf. dem KHZG / EHDS. Daraus abgeleitete Schwerpunkte: Pseudonymisierung patientenbezogener Forschungsdaten, strikte Rollen-und-Rechte-Trennung in der KIS-Umgebung, jaehrliche DSFA-Wiederholung für Gesundheits-IT-Verfahren."'
+                        placeholder: 'Beispiel: "Als Anbieter im Gesundheitssektor verarbeiten wir Gesundheitsdaten i.S.v. Art. 9 Abs. 1 DSGVO und unterliegen ärztlicher Schweigepflicht (§ 203 StGB) sowie ggf. dem KHZG / EHDS. Daraus abgeleitete Schwerpunkte: Pseudonymisierung patientenbezogener Forschungsdaten, strikte Rollen-und-Rechte-Trennung in der KIS-Umgebung, jährliche DSFA-Wiederholung für Gesundheits-IT-Verfahren."'
                     public_facing_privacy_notice_url:
-                        label: 'URL der oeffentlich zugaenglichen Datenschutzhinweise'
-                        placeholder: 'Beispiel: "https://www.example-organisation.de/datenschutz und im Konzern-Login https://intranet.example-organisation.de/datenschutz; barrierefreie Variante gemaess BITV 2.0 unter /datenschutz-leichte-sprache."'
+                        label: 'URL der öffentlich zugänglichen Datenschutzhinweise'
+                        placeholder: 'Beispiel: "https://www.example-organisation.de/datenschutz und im Konzern-Login https://intranet.example-organisation.de/datenschutz; barrierefreie Variante gemäß BITV 2.0 unter /datenschutz-leichte-sprache."'
         ropa_methodology:
             v1:
                 title: 'Verfahrensverzeichnis-Methodik (RoPA)'
                 body: |-
                     # Verfahrensverzeichnis-Methodik der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Methodik | Norm-Anker: DSGVO Art. 30 / ISO 27701:2025 Cl. 7.2.8 und 8.2.6 / BDSG-neu § 70 | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 24 Monate*
+                    *Dokumentenklasse: Methodik | Norm-Anker: DSGVO Art. 30 / ISO 27701:2025 Cl. 7.2.8 und 8.2.6 / BDSG-neu § 70 | Prüfintervall: 24 Monate*
 
                     ## 1. Zweck
 
-                    Diese Methodik regelt verbindlich, wie die {{ tenant.legal_name }} das Verzeichnis von Verarbeitungstaetigkeiten (Records of Processing Activities, RoPA) gemaess Art. 30 DSGVO erstellt, fuehrt, aktualisiert, ueberprueft und der Aufsichtsbehoerde auf Anfrage gemaess Art. 30 Abs. 4 DSGVO zur Verfuegung stellt. Das eigentliche RoPA-Register wird im bestehenden Modul `ProcessingActivity` gefuehrt; diese Methodik definiert die Pflege-Disziplin und ist die Anwendung von ISO 27701:2025 Cl. 7.2.8 (Verantwortlicher) und Cl. 8.2.6 (Auftragsverarbeiter) in der Organisation.
+                    Diese Methodik regelt verbindlich, wie die {{ tenant.legal_name }} das Verzeichnis von Verarbeitungstätigkeiten (Records of Processing Activities, RoPA) gemäß Art. 30 DSGVO erstellt, führt, aktualisiert, überprüft und der Aufsichtsbehörde auf Anfrage gemäß Art. 30 Abs. 4 DSGVO zur Verfügung stellt. Das eigentliche RoPA-Register wird im bestehenden Modul `ProcessingActivity` geführt; diese Methodik definiert die Pflege-Disziplin und ist die Anwendung von ISO 27701:2025 Cl. 7.2.8 (Verantwortlicher) und Cl. 8.2.6 (Auftragsverarbeiter) in der Organisation.
 
                     ## 2. Geltungsbereich
 
-                    Erfasst sind alle Verarbeitungstaetigkeiten in beiden DSGVO-Rollen:
+                    Erfasst sind alle Verarbeitungstätigkeiten in beiden DSGVO-Rollen:
 
-                    - **Verantwortlicher (Art. 30 Abs. 1 DSGVO)** — Pflichtinhalte (a) bis (g): Name und Kontaktdaten des Verantwortlichen, gemeinsam Verantwortlicher und Datenschutzbeauftragten; Verarbeitungszwecke; Beschreibung der Kategorien betroffener Personen und der Kategorien personenbezogener Daten; Kategorien von Empfaengern; Drittland-Uebermittlungen mit Garantien; vorgesehene Loeschfristen; allgemeine Beschreibung der technischen und organisatorischen Massnahmen i.S.v. Art. 32 Abs. 1 DSGVO.
-                    - **Auftragsverarbeiter (Art. 30 Abs. 2 DSGVO)** — Pflichtinhalte (a) bis (d): Name und Kontaktdaten der Auftragsverarbeiter, jedes Verantwortlichen und gegebenenfalls der Vertreter; Kategorien der im Auftrag durchgeführten Verarbeitungen; Drittland-Uebermittlungen; allgemeine Beschreibung der technischen und organisatorischen Massnahmen.
+                    - **Verantwortlicher (Art. 30 Abs. 1 DSGVO)** — Pflichtinhalte (a) bis (g): Name und Kontaktdaten des Verantwortlichen, gemeinsam Verantwortlicher und Datenschutzbeauftragten; Verarbeitungszwecke; Beschreibung der Kategorien betroffener Personen und der Kategorien personenbezogener Daten; Kategorien von Empfängern; Drittland-Übermittlungen mit Garantien; vorgesehene Löschfristen; allgemeine Beschreibung der technischen und organisatorischen Maßnahmen i.S.v. Art. 32 Abs. 1 DSGVO.
+                    - **Auftragsverarbeiter (Art. 30 Abs. 2 DSGVO)** — Pflichtinhalte (a) bis (d): Name und Kontaktdaten der Auftragsverarbeiter, jedes Verantwortlichen und gegebenenfalls der Vertreter; Kategorien der im Auftrag durchgeführten Verarbeitungen; Drittland-Übermittlungen; allgemeine Beschreibung der technischen und organisatorischen Maßnahmen.
 
-                    Die Befreiung des Art. 30 Abs. 5 DSGVO (< 250 Beschaeftigte) wird durch die Organisation **nicht in Anspruch genommen**, da regelmaessig Verarbeitungen mit Risiko für die Rechte und Freiheiten betroffener Personen, regelmaessige Verarbeitung oder besondere Kategorien stattfinden — die Ausnahme greift praktisch nie.
+                    Die Befreiung des Art. 30 Abs. 5 DSGVO (< 250 Beschäftigte) wird durch die Organisation **nicht in Anspruch genommen**, da regelmäßig Verarbeitungen mit Risiko für die Rechte und Freiheiten betroffener Personen, regelmäßige Verarbeitung oder besondere Kategorien stattfinden — die Ausnahme greift praktisch nie.
 
                     ## 3. Trigger für einen RoPA-Eintrag
 
                     Eine neue RoPA-Eintragung ist verpflichtend bei jedem der folgenden Ereignisse:
 
-                    1. Einfuehrung eines neuen IT-Verfahrens, einer neuen Anwendung oder eines neuen Cloud-Dienstes mit personenbezogenen Daten;
+                    1. Einführung eines neuen IT-Verfahrens, einer neuen Anwendung oder eines neuen Cloud-Dienstes mit personenbezogenen Daten;
                     2. Aufnahme eines neuen Auftragsverarbeiters oder Sub-Auftragsverarbeiters (Art. 28 DSGVO);
-                    3. Aenderung des Verarbeitungszwecks oder der Rechtsgrundlage einer bestehenden Verarbeitung;
+                    3. Änderung des Verarbeitungszwecks oder der Rechtsgrundlage einer bestehenden Verarbeitung;
                     4. Erweiterung der Datenkategorien oder Betroffenenkategorien;
-                    5. Einfuehrung einer neuen Marketing-Kampagne, eines neuen HR-Prozesses oder eines neuen Kundenbindungsprogramms;
-                    6. Einfuehrung einer Datenuebermittlung in ein Drittland (Kapitel V DSGVO);
+                    5. Einführung einer neuen Marketing-Kampagne, eines neuen HR-Prozesses oder eines neuen Kundenbindungsprogramms;
+                    6. Einführung einer Datenübermittlung in ein Drittland (Kapitel V DSGVO);
                     7. Wechsel des Auftragsverarbeiters oder Sub-Auftragsverarbeiters;
                     8. Einsatz neuer KI-/automatisierter Entscheidungsfindungs-Verfahren (Art. 22 DSGVO; Schnittstelle zu AI Act).
 
                     ## 4. Rechtsgrundlagen-Sub-Section (Art. 6, 9, 10 DSGVO)
 
-                    Jeder RoPA-Eintrag fuehrt zwingend mindestens eine dokumentierte Rechtsgrundlage. Die Festlegung folgt der Methodik zur Festlegung der Rechtsgrundlage. Folgende Auspraegungen sind zulaessig:
+                    Jeder RoPA-Eintrag führt zwingend mindestens eine dokumentierte Rechtsgrundlage. Die Festlegung folgt der Methodik zur Festlegung der Rechtsgrundlage. Folgende Ausprägungen sind zulässig:
 
-                    - **Art. 6 Abs. 1 lit. a — Einwilligung**: nur wenn keine andere Rechtsgrundlage einschlaegig ist; siehe Sub-Section Consent. Standard-Rechtsgrundlage in der Organisation: {{ gdpr.legal_basis_default }} (Default für neue Verarbeitungen, sofern nicht spezifisch begruendet).
-                    - **Art. 6 Abs. 1 lit. b — Vertragserfuellung / vorvertragliche Massnahmen**.
+                    - **Art. 6 Abs. 1 lit. a — Einwilligung**: nur wenn keine andere Rechtsgrundlage einschlägig ist; siehe Sub-Section Consent. Standard-Rechtsgrundlage in der Organisation: {{ gdpr.legal_basis_default }} (Default für neue Verarbeitungen, sofern nicht spezifisch begründet).
+                    - **Art. 6 Abs. 1 lit. b — Vertragserfüllung / vorvertragliche Maßnahmen**.
                     - **Art. 6 Abs. 1 lit. c — Rechtliche Verpflichtung** (HGB, AO, GWG, SGB, BetrVG etc.); konkrete Norm im Eintrag zu zitieren.
                     - **Art. 6 Abs. 1 lit. d — Lebenswichtige Interessen**: enge Auslegung.
-                    - **Art. 6 Abs. 1 lit. e — Wahrnehmung oeffentlicher Aufgaben**.
-                    - **Art. 6 Abs. 1 lit. f — Berechtigtes Interesse**: nur mit dokumentierter LIA gemaess Erwaegungsgrund 47.
+                    - **Art. 6 Abs. 1 lit. e — Wahrnehmung öffentlicher Aufgaben**.
+                    - **Art. 6 Abs. 1 lit. f — Berechtigtes Interesse**: nur mit dokumentierter LIA gemäß Erwägungsgrund 47.
 
-                    Fuer besondere Kategorien (Art. 9) und strafrechtliche Daten (Art. 10) ist zusätzlich eine Rechtsgrundlage nach Art. 9 Abs. 2 lit. a-j bzw. § 22 BDSG-neu zu dokumentieren. Im Beschaeftigungskontext gilt § 26 BDSG-neu mit Sondervorgaben für den Betriebsrat (§ 26 Abs. 3).
+                    Für besondere Kategorien (Art. 9) und strafrechtliche Daten (Art. 10) ist zusätzlich eine Rechtsgrundlage nach Art. 9 Abs. 2 lit. a-j bzw. § 22 BDSG-neu zu dokumentieren. Im Beschäftigungskontext gilt § 26 BDSG-neu mit Sondervorgaben für den Betriebsrat (§ 26 Abs. 3).
 
                     ## 5. Einwilligungs-Sub-Section (Art. 7 DSGVO)
 
-                    Wird eine Verarbeitung auf Einwilligung gestuetzt, gelten verschaerfte Anforderungen, deren Einhaltung im RoPA-Eintrag durch Verweis auf das Consent-Management-Tool {{ gdpr.consent_management_tool }} dokumentiert wird:
+                    Wird eine Verarbeitung auf Einwilligung gestützt, gelten verschärfte Anforderungen, deren Einhaltung im RoPA-Eintrag durch Verweis auf das Consent-Management-Tool {{ gdpr.consent_management_tool }} dokumentiert wird:
 
-                    1. **Freiwilligkeit** (Art. 7 Abs. 4) — keine Kopplung von Vertragserfuellung an nicht-erforderliche Einwilligung.
-                    2. **Spezifizitaet** — Einwilligung pro Verarbeitungszweck; Granular-Bundling-Verbot.
-                    3. **Informiertheit** — vollstaendige Pflichtinformationen nach Art. 13 / 14 DSGVO vor Einwilligung.
-                    4. **Eindeutige zustimmende Handlung** (Erwaegungsgrund 32) — Opt-in, keine Voreinstellung.
-                    5. **Demonstrability** (Art. 7 Abs. 1 + Erwaegungsgrund 42) — Nachweis durch Logging im Tool {{ gdpr.consent_management_tool }}.
+                    1. **Freiwilligkeit** (Art. 7 Abs. 4) — keine Kopplung von Vertragserfüllung an nicht-erforderliche Einwilligung.
+                    2. **Spezifizität** — Einwilligung pro Verarbeitungszweck; Granular-Bundling-Verbot.
+                    3. **Informiertheit** — vollständige Pflichtinformationen nach Art. 13 / 14 DSGVO vor Einwilligung.
+                    4. **Eindeutige zustimmende Handlung** (Erwägungsgrund 32) — Opt-in, keine Voreinstellung.
+                    5. **Demonstrability** (Art. 7 Abs. 1 + Erwägungsgrund 42) — Nachweis durch Logging im Tool {{ gdpr.consent_management_tool }}.
                     6. **Widerrufbarkeit** (Art. 7 Abs. 3) — "so einfach wie die Erteilung", Widerrufskanal explizit dokumentiert.
 
                     ## 6. Pflichtfelder pro RoPA-Eintrag (Mapping zu Art. 30)
@@ -220,48 +220,48 @@ policy:
                     |---|---|---|
                     | Name der Verarbeitung | (1)(b) Zweck | "Bewerbermanagement" |
                     | Verantwortlicher / DSB | (1)(a) | {{ tenant.legal_name }} / {{ roles.dpo.fullName }} |
-                    | Zweck | (1)(b) | "Pruefung Bewerbungseingaenge" |
+                    | Zweck | (1)(b) | "Prüfung Bewerbungseingänge" |
                     | Rechtsgrundlage | NEU (Best Practice) | Art. 6 Abs. 1 lit. b + § 26 Abs. 1 BDSG |
                     | Kategorien Betroffener | (1)(c) | "Bewerber" |
                     | Kategorien Daten | (1)(c) | "Stammdaten, CV, Zeugnisse" |
-                    | Kategorien Empfaenger | (1)(d) | "HR-Team, IT-Admin (Cloud-ATS)" |
-                    | Drittland-Transfer | (1)(e) | "ja, USA, SCC + ergaenzende Massnahmen" |
-                    | Loeschfrist | (1)(f) | "6 Monate nach Absage; Talent-Pool 24 Monate mit Einwilligung" |
-                    | TOM | (1)(g) | "Verweis auf ISMS-TOM-Erklaerung" |
+                    | Kategorien Empfänger | (1)(d) | "HR-Team, IT-Admin (Cloud-ATS)" |
+                    | Drittland-Transfer | (1)(e) | "ja, USA, SCC + ergänzende Maßnahmen" |
+                    | Löschfrist | (1)(f) | "6 Monate nach Absage; Talent-Pool 24 Monate mit Einwilligung" |
+                    | TOM | (1)(g) | "Verweis auf ISMS-TOM-Erklärung" |
                     | Kategorisches Risiko (DSFA-Indikator) | NEU | hoch / mittel / niedrig |
 
-                    ## 7. Rollen und Zustaendigkeiten
+                    ## 7. Rollen und Zuständigkeiten
 
-                    | Rolle | Zustaendigkeit |
+                    | Rolle | Zuständigkeit |
                     |---|---|
-                    | Fachbereichsleiter (Risk Owner) | Initialer RoPA-Entwurf bei Trigger; jaehrliche Aktualisierung |
-                    | DSB {{ roles.dpo.fullName }} | Pruefung der Rechtsgrundlage; Freigabe; Pflege der Methodik |
+                    | Fachbereichsleiter (Risk Owner) | Initialer RoPA-Entwurf bei Trigger; jährliche Aktualisierung |
+                    | DSB {{ roles.dpo.fullName }} | Prüfung der Rechtsgrundlage; Freigabe; Pflege der Methodik |
                     | CISO {{ roles.ciso.fullName }} | Quervalidierung der TOM-Beschreibung gegen das ISMS |
-                    | Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} | Aufsichtsbehoerde-Disclosure auf Anfrage Art. 30 Abs. 4 |
+                    | Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} | Aufsichtsbehörde-Disclosure auf Anfrage Art. 30 Abs. 4 |
                     | Auftragsverarbeiter | Pflege des eigenen Art.-30-Abs.-2-Verzeichnisses, Bereitstellung an Verantwortlichen |
 
-                    ## 8. Pruefintervall und Re-Assessment-Trigger
+                    ## 8. Prüfintervall und Re-Assessment-Trigger
 
-                    Jeder Eintrag wird mindestens alle 12 Monate durch den Risk Owner und den DSB ueberprueft. Eine ausserplanmaessige Pruefung erfolgt zwingend bei: Wechsel des Auftragsverarbeiters; Aenderung der Rechtsgrundlage; Aenderung der Datenkategorien; aufsichtsbehoerdlicher Anfrage; Datenschutzverletzung mit Bezug zur Verarbeitung; neuen EDSA-Leitlinien zur Verarbeitungskategorie.
+                    Jeder Eintrag wird mindestens alle 12 Monate durch den Risk Owner und den DSB überprüft. Eine ausserplanmäßige Prüfung erfolgt zwingend bei: Wechsel des Auftragsverarbeiters; Änderung der Rechtsgrundlage; Änderung der Datenkategorien; aufsichtsbehördlicher Anfrage; Datenschutzverletzung mit Bezug zur Verarbeitung; neuen EDSA-Leitlinien zur Verarbeitungskategorie.
 
-                    ## 9. Aufbewahrung historischer Eintraege
+                    ## 9. Aufbewahrung historischer Einträge
 
-                    Geloeschte oder ueberholte RoPA-Eintraege werden revisionssicher für 7 Jahre aufbewahrt (Audit-Log gemaess ISO 27001 Cl. 7.5; Beweissicherung gegenueber der Aufsichtsbehoerde gemaess Art. 30 Abs. 4 DSGVO). Loeschung erfolgt erst nach Ablauf der Verjaehrungsfristen und Audit-Bestaetigung.
+                    Gelöschte oder überholte RoPA-Einträge werden revisionssicher für 7 Jahre aufbewahrt (Audit-Log gemäß ISO 27001 Cl. 7.5; Beweissicherung gegenüber der Aufsichtsbehörde gemäß Art. 30 Abs. 4 DSGVO). Löschung erfolgt erst nach Ablauf der Verjährungsfristen und Audit-Bestätigung.
 
-                    ## 10. Format und Aufsichtsbehoerde-Disclosure (Art. 30 Abs. 4)
+                    ## 10. Format und Aufsichtsbehörde-Disclosure (Art. 30 Abs. 4)
 
-                    Das Verzeichnis wird elektronisch gefuehrt (Modul `ProcessingActivity`); ein Export als PDF oder CSV in deutscher Sprache und auf Anfrage in englischer Sprache wird innerhalb von 72 Stunden nach Aufsichtsbehoerden-Anfrage bereitgestellt. Uebermittlung erfolgt verschluesselt ueber den im jeweiligen Aufsichtsbehoerden-Portal vorgegebenen Kanal.
+                    Das Verzeichnis wird elektronisch geführt (Modul `ProcessingActivity`); ein Export als PDF oder CSV in deutscher Sprache und auf Anfrage in englischer Sprache wird innerhalb von 72 Stunden nach Aufsichtsbehörden-Anfrage bereitgestellt. Übermittlung erfolgt verschlüsselt über den im jeweiligen Aufsichtsbehörden-Portal vorgegebenen Kanal.
 
                     ## 11. Cross-References
 
                     - **ISO 27001:2022** A.5.34 (host control, ersetzt durch diese Methodik) und A.5.31 (gesetzliche Anforderungen).
                     - **ISO 27701:2025** Cl. 7.2.8 (Verantwortlicher), Cl. 8.2.6 (Auftragsverarbeiter).
                     - **DSGVO** Art. 30 (Pflichtinhalt), Art. 28 (Auftragsverarbeitung), Art. 26 (gemeinsam Verantwortliche), Art. 32 (TOM), Art. 35 (DSFA-Trigger aus RoPA), Kapitel V (Drittland-Transfer-Doku).
-                    - **BDSG-neu** § 70 (oeffentliche Stellen), § 22 (besondere Kategorien), § 26 (Beschaeftigte).
+                    - **BDSG-neu** § 70 (öffentliche Stellen), § 22 (besondere Kategorien), § 26 (Beschäftigte).
 
                     ---
 
-                    *Genehmigt durch DPO {{ roles.dpo.fullName }} am [Datum] — DSB-Sign-off ist gemaess Art. 38 Abs. 3 DSGVO unabhängig vom CISO-Sign-off.*
+                    *Genehmigt durch DPO {{ roles.dpo.fullName }} am [Datum] — DSB-Sign-off ist gemäß Art. 38 Abs. 3 DSGVO unabhängig vom CISO-Sign-off.*
 
                     *Genehmigungskette: {{ approval.chain }}*
                 section:
@@ -276,7 +276,7 @@ policy:
                     triggers:
                         title: 'Trigger-Ereignisse'
                         body: |-
-                            Neuer Cloud-Dienst, neuer Auftragsverarbeiter, Zweck-/Rechtsgrundlagen-Aenderung, Drittland-Transfer, KI-Einsatz.
+                            Neuer Cloud-Dienst, neuer Auftragsverarbeiter, Zweck-/Rechtsgrundlagen-Änderung, Drittland-Transfer, KI-Einsatz.
                     lawful_basis:
                         title: 'Rechtsgrundlagen-Sub-Section'
                         body: |-
@@ -284,54 +284,54 @@ policy:
                     consent:
                         title: 'Einwilligungs-Sub-Section'
                         body: |-
-                            Art. 7 DSGVO mit Tool {{ gdpr.consent_management_tool }}; Demonstrability, Widerrufbarkeit, Granularitaet.
+                            Art. 7 DSGVO mit Tool {{ gdpr.consent_management_tool }}; Demonstrability, Widerrufbarkeit, Granularität.
                     mandatory_fields:
                         title: 'Pflichtfelder pro Eintrag'
                         body: |-
-                            Vollstaendiges Mapping zu Art. 30 Abs. 1 lit. a-g + Art. 30 Abs. 2 lit. a-d.
+                            Vollständiges Mapping zu Art. 30 Abs. 1 lit. a-g + Art. 30 Abs. 2 lit. a-d.
                     roles:
-                        title: 'Rollen und Zustaendigkeiten'
+                        title: 'Rollen und Zuständigkeiten'
                         body: |-
-                            Risk Owner erstellt und aktualisiert; DSB freigibt; CISO validiert TOM; {{ roles.controller_repr.fullName }} stellt der Aufsichtsbehoerde bereit.
+                            Risk Owner erstellt und aktualisiert; DSB freigibt; CISO validiert TOM; {{ roles.controller_repr.fullName }} stellt der Aufsichtsbehörde bereit.
                     review:
-                        title: 'Pruefintervall'
+                        title: 'Prüfintervall'
                         body: |-
-                            12 Monate je Eintrag; ausserplanmaessig bei Trigger.
+                            12 Monate je Eintrag; ausserplanmäßig bei Trigger.
                     retention:
-                        title: 'Aufbewahrung historischer Eintraege'
+                        title: 'Aufbewahrung historischer Einträge'
                         body: |-
                             7 Jahre revisionssicher in `audit_log`.
                     authority_disclosure:
-                        title: 'Aufsichtsbehoerde-Disclosure'
+                        title: 'Aufsichtsbehörde-Disclosure'
                         body: |-
                             Art. 30 Abs. 4 DSGVO; Bereitstellung in 72 Stunden nach Anfrage.
                 tailoring_field:
                     sector_specific_processing_categories:
                         label: 'Sektor-spezifische Verarbeitungskategorien'
-                        placeholder: 'Beispiel: "Als Krankenhaustraeger fuehren wir zusätzlich zum Standard-Set: Patientenakten i.S.v. § 630f BGB, Forschungsdaten gemaess § 27 BDSG-neu, Telemedizin-Verfahren mit besonderer DSFA-Pflicht, sowie Krebsregister-Meldungen nach KRG."'
+                        placeholder: 'Beispiel: "Als Krankenhausträger führen wir zusätzlich zum Standard-Set: Patientenakten i.S.v. § 630f BGB, Forschungsdaten gemäß § 27 BDSG-neu, Telemedizin-Verfahren mit besonderer DSFA-Pflicht, sowie Krebsregister-Meldungen nach KRG."'
                     ropa_review_interval_months:
-                        label: 'RoPA-Pruefintervall (Monate)'
-                        placeholder: 'Beispiel: "12" (gesetzliches Minimum gemaess Best Practice; verkuerzt auf 6 Monate für Verarbeitungen mit hohem Risiko und auf 3 Monate für Drittland-Transfers ohne Angemessenheitsbeschluss."'
+                        label: 'RoPA-Prüfintervall (Monate)'
+                        placeholder: 'Beispiel: "12" (gesetzliches Minimum gemäß Best Practice; verkürzt auf 6 Monate für Verarbeitungen mit hohem Risiko und auf 3 Monate für Drittland-Transfers ohne Angemessenheitsbeschluss."'
                     authority_disclosure_sla_hours:
-                        label: 'Disclosure-SLA gegenueber Aufsichtsbehoerde'
-                        placeholder: 'Beispiel: "72 Stunden ab elektronischem Eingang einer formellen Anfrage gemaess Art. 30 Abs. 4 DSGVO; Eskalation an die Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} bei Fristdruck."'
+                        label: 'Disclosure-SLA gegenüber Aufsichtsbehörde'
+                        placeholder: 'Beispiel: "72 Stunden ab elektronischem Eingang einer formellen Anfrage gemäß Art. 30 Abs. 4 DSGVO; Eskalation an die Vertretung des Verantwortlichen {{ roles.controller_repr.fullName }} bei Fristdruck."'
         dpia_methodology:
             v1:
-                title: 'DSFA-Methodik (Datenschutz-Folgenabschaetzung)'
+                title: 'DSFA-Methodik (Datenschutz-Folgenabschätzung)'
                 body: |-
                     # DSFA-Methodik der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Methodik | Norm-Anker: DSGVO Art. 35 + Art. 36 / ISO 27701:2025 Cl. 7.2.5 und 8.2.1 / EDSA WP248 rev.01 / BfDI Schwarze Liste | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 24 Monate*
+                    *Dokumentenklasse: Methodik | Norm-Anker: DSGVO Art. 35 + Art. 36 / ISO 27701:2025 Cl. 7.2.5 und 8.2.1 / EDSA WP248 rev.01 / BfDI Schwarze Liste | Prüfintervall: 24 Monate*
 
                     ## 1. Zweck
 
-                    Diese Methodik regelt die Durchfuehrung der Datenschutz-Folgenabschaetzung (DSFA) i.S.v. Art. 35 DSGVO sowie die vorherige Konsultation der federfuehrenden Aufsichtsbehoerde i.S.v. Art. 36 DSGVO. Sie ist der Anwendungsrahmen von ISO 27701:2025 Cl. 7.2.5 (Verantwortlicher) und Cl. 8.2.1 (Auftragsverarbeiter) und nutzt das bestehende Modul `DataProtectionImpactAssessment` als Datenhaltung.
+                    Diese Methodik regelt die Durchführung der Datenschutz-Folgenabschätzung (DSFA) i.S.v. Art. 35 DSGVO sowie die vorherige Konsultation der federführenden Aufsichtsbehörde i.S.v. Art. 36 DSGVO. Sie ist der Anwendungsrahmen von ISO 27701:2025 Cl. 7.2.5 (Verantwortlicher) und Cl. 8.2.1 (Auftragsverarbeiter) und nutzt das bestehende Modul `DataProtectionImpactAssessment` als Datenhaltung.
 
                     ## 2. Geltungsbereich
 
-                    Eine DSFA ist verpflichtend, wenn eine Verarbeitung "voraussichtlich ein hohes Risiko für die Rechte und Freiheiten natuerlicher Personen" hat (Art. 35 Abs. 1 DSGVO). Die Pflicht trifft die Organisation in der Verantwortlichenrolle; Auftragsverarbeiter unterstuetzen den Verantwortlichen gemaess Art. 28 Abs. 3 lit. f DSGVO.
+                    Eine DSFA ist verpflichtend, wenn eine Verarbeitung "voraussichtlich ein hohes Risiko für die Rechte und Freiheiten natürlicher Personen" hat (Art. 35 Abs. 1 DSGVO). Die Pflicht trifft die Organisation in der Verantwortlichenrolle; Auftragsverarbeiter unterstützen den Verantwortlichen gemäß Art. 28 Abs. 3 lit. f DSGVO.
 
-                    ## 3. Schwellwert-Pruefung (Threshold Assessment)
+                    ## 3. Schwellwert-Prüfung (Threshold Assessment)
 
                     Vor jeder neuen Verarbeitung wird ein zweistufiges Verfahren durchlaufen:
 
@@ -339,83 +339,83 @@ policy:
 
                     DSFA ist immer verpflichtend bei:
 
-                    1. systematischer und umfassender Bewertung persoenlicher Aspekte natuerlicher Personen, einschliesslich Profiling, mit rechtlicher oder aehnlich erheblicher Wirkung;
+                    1. systematischer und umfassender Bewertung persönlicher Aspekte natürlicher Personen, einschließlich Profiling, mit rechtlicher oder ähnlich erheblicher Wirkung;
                     2. umfangreicher Verarbeitung besonderer Kategorien personenbezogener Daten (Art. 9) oder strafrechtlicher Daten (Art. 10);
-                    3. systematischer umfangreicher Ueberwachung oeffentlich zugaenglicher Bereiche.
+                    3. systematischer umfangreicher Überwachung öffentlich zugänglicher Bereiche.
 
                     ### 3.2 EDSA-WP248-rev.01-Kriterien (neun Kriterien)
 
-                    Erfuellt eine Verarbeitung **zwei oder mehr** der folgenden Kriterien, ist eine DSFA verpflichtend:
+                    Erfüllt eine Verarbeitung **zwei oder mehr** der folgenden Kriterien, ist eine DSFA verpflichtend:
 
                     1. Bewertung oder Einstufung (Profiling, Scoring);
-                    2. automatisierte Entscheidung mit rechtlicher / aehnlich erheblicher Wirkung;
-                    3. systematische Ueberwachung;
-                    4. besondere Datenkategorien oder hoechstpersoenliche Daten;
+                    2. automatisierte Entscheidung mit rechtlicher / ähnlich erheblicher Wirkung;
+                    3. systematische Überwachung;
+                    4. besondere Datenkategorien oder höchstpersönliche Daten;
                     5. Datenverarbeitung in grossem Umfang;
-                    6. Abgleich oder Zusammenfuehrung von Datensaetzen;
-                    7. Daten von schutzbeduerftigen Betroffenen (Kinder, Beschaeftigte, Patienten);
-                    8. innovative Nutzung oder Anwendung neuer technologischer / organisatorischer Loesungen (z. B. KI, IoT, Biometrie);
+                    6. Abgleich oder Zusammenführung von Datensätzen;
+                    7. Daten von schutzbedürftigen Betroffenen (Kinder, Beschäftigte, Patienten);
+                    8. innovative Nutzung oder Anwendung neuer technologischer / organisatorischer Lösungen (z. B. KI, IoT, Biometrie);
                     9. Verarbeitung verhindert die Wahrnehmung eines Rechts oder den Abschluss eines Vertrags.
 
                     ### 3.3 BfDI Schwarze Liste
 
-                    Zusaetzlich verpflichtend ist eine DSFA für alle in der "Liste von Verarbeitungsvorgaengen, für die eine DSFA durchzufuehren ist" der BfDI gefuehrten Verarbeitungstaetigkeiten (z. B. umfangreiche Verarbeitung biometrischer Daten zur eindeutigen Identifizierung, Forschung mit besonderen Kategorien ohne ausdrueckliche Einwilligung).
+                    Zusätzlich verpflichtend ist eine DSFA für alle in der "Liste von Verarbeitungsvorgängen, für die eine DSFA durchzuführen ist" der BfDI geführten Verarbeitungstätigkeiten (z. B. umfangreiche Verarbeitung biometrischer Daten zur eindeutigen Identifizierung, Forschung mit besonderen Kategorien ohne ausdrückliche Einwilligung).
 
                     ### 3.4 Schwellwert-Score
 
-                    Der organisationsinterne Schwellwert-Score betraegt {{ gdpr.dpia_threshold_score }}. Erreicht eine Verarbeitung in der Vor-Pruefung diesen Score, ist die DSFA auch dann durchzufuehren, wenn keine Pflicht-Trigger zwingend einschlaegig sind ("Vorsorge-DSFA" als Best Practice).
+                    Der organisationsinterne Schwellwert-Score beträgt {{ gdpr.dpia_threshold_score }}. Erreicht eine Verarbeitung in der Vor-Prüfung diesen Score, ist die DSFA auch dann durchzuführen, wenn keine Pflicht-Trigger zwingend einschlägig sind ("Vorsorge-DSFA" als Best Practice).
 
                     ## 4. DSFA-Methodik (Inhalt nach Art. 35 Abs. 7)
 
                     Eine DSFA dokumentiert mindestens:
 
-                    1. **Systematische Beschreibung** der geplanten Verarbeitungsvorgaenge und der Verarbeitungszwecke; ggf. die berechtigten Interessen, die vom Verantwortlichen verfolgt werden (Art. 35 Abs. 7 lit. a).
-                    2. **Bewertung der Notwendigkeit und Verhaeltnismaessigkeit** der Verarbeitungsvorgaenge in Bezug auf den Zweck (Art. 35 Abs. 7 lit. b).
-                    3. **Bewertung der Risiken** für die Rechte und Freiheiten der betroffenen Personen (Art. 35 Abs. 7 lit. c) — qualitative Skala (niedrig / mittel / hoch / sehr hoch) ueber die Achsen Eintrittswahrscheinlichkeit und Schwere; Verzahnung mit der ISO-27005-Risikomethodik des ISMS, jedoch separater Risikoraum (Rechte-und-Freiheiten-Sicht statt CIA-Sicht).
-                    4. **Massnahmen** zur Bewaeltigung der Risiken einschliesslich Garantien, Sicherheitsvorkehrungen und Verfahren, durch die der Schutz personenbezogener Daten sichergestellt und der Nachweis der Einhaltung der DSGVO gefuehrt wird (Art. 35 Abs. 7 lit. d).
+                    1. **Systematische Beschreibung** der geplanten Verarbeitungsvorgänge und der Verarbeitungszwecke; ggf. die berechtigten Interessen, die vom Verantwortlichen verfolgt werden (Art. 35 Abs. 7 lit. a).
+                    2. **Bewertung der Notwendigkeit und Verhältnismäßigkeit** der Verarbeitungsvorgänge in Bezug auf den Zweck (Art. 35 Abs. 7 lit. b).
+                    3. **Bewertung der Risiken** für die Rechte und Freiheiten der betroffenen Personen (Art. 35 Abs. 7 lit. c) — qualitative Skala (niedrig / mittel / hoch / sehr hoch) über die Achsen Eintrittswahrscheinlichkeit und Schwere; Verzahnung mit der ISO-27005-Risikomethodik des ISMS, jedoch separater Risikoraum (Rechte-und-Freiheiten-Sicht statt CIA-Sicht).
+                    4. **Maßnahmen** zur Bewältigung der Risiken einschließlich Garantien, Sicherheitsvorkehrungen und Verfahren, durch die der Schutz personenbezogener Daten sichergestellt und der Nachweis der Einhaltung der DSGVO geführt wird (Art. 35 Abs. 7 lit. d).
 
                     ## 5. Stakeholder-Konsultation (Art. 35 Abs. 9 DSGVO)
 
-                    Der Verantwortliche holt "gegebenenfalls" den Standpunkt der Betroffenen oder ihrer Vertreter ein. Konkrete Auspraegungen in der Organisation:
+                    Der Verantwortliche holt "gegebenenfalls" den Standpunkt der Betroffenen oder ihrer Vertreter ein. Konkrete Ausprägungen in der Organisation:
 
-                    - Im Beschaeftigungskontext (Art. 88 DSGVO + § 26 Abs. 3 BDSG-neu): zwingende Beteiligung des Betriebsrats / Personalrats.
+                    - Im Beschäftigungskontext (Art. 88 DSGVO + § 26 Abs. 3 BDSG-neu): zwingende Beteiligung des Betriebsrats / Personalrats.
                     - Bei Verbraucherprodukten: anonymisierte Nutzerbefragung oder Stakeholder-Workshop.
-                    - Bei Forschung mit Patienten: Beteiligung der Ethikkommission gemaess GCP / EU-Verordnung 536/2014.
+                    - Bei Forschung mit Patienten: Beteiligung der Ethikkommission gemäß GCP / EU-Verordnung 536/2014.
                     - Dokumentation aller Konsultationsergebnisse in der DSFA-Akte (Modul `DataProtectionImpactAssessment`).
 
                     ## 6. Vorabkonsultation (Art. 36 DSGVO)
 
-                    Wenn die DSFA ein "hohes Restrisiko" trotz Bewaeltigungsmassnahmen identifiziert (Stufe hoch oder sehr hoch in der Risikomatrix nach Massnahme), ist die federfuehrende Aufsichtsbehoerde **vor** Beginn der Verarbeitung gemaess Art. 36 Abs. 1 DSGVO zu konsultieren. Die Konsultation erfolgt schriftlich mit den Inhalten nach Art. 36 Abs. 3 lit. a-f. Die Aufsichtsbehoerde hat 8 Wochen Zeit für eine schriftliche Stellungnahme; verlaengerbar um 6 Wochen. Die Verarbeitung wird in dieser Zeit nicht aufgenommen.
+                    Wenn die DSFA ein "hohes Restrisiko" trotz Bewältigungsmassnahmen identifiziert (Stufe hoch oder sehr hoch in der Risikomatrix nach Maßnahme), ist die federführende Aufsichtsbehörde **vor** Beginn der Verarbeitung gemäß Art. 36 Abs. 1 DSGVO zu konsultieren. Die Konsultation erfolgt schriftlich mit den Inhalten nach Art. 36 Abs. 3 lit. a-f. Die Aufsichtsbehörde hat 8 Wochen Zeit für eine schriftliche Stellungnahme; verlängerbar um 6 Wochen. Die Verarbeitung wird in dieser Zeit nicht aufgenommen.
 
                     ## 7. Risiko-Behandlungs-Eskalation
 
-                    Risiken werden gemaess folgender Eskalationsmatrix behandelt:
+                    Risiken werden gemäß folgender Eskalationsmatrix behandelt:
 
                     | Restrisiko | Eskalation | Sign-off |
                     |---|---|---|
-                    | niedrig | Standard-Massnahmen, Dokumentation in DSFA | DSB |
-                    | mittel | zusätzliche Massnahmen (Pseudonymisierung, Zugriffs-Restriktion); 12-Monats-Re-Assessment | DSB + CISO |
-                    | hoch | umfassende Massnahmen + zwingender Vorabkonsultations-Check (Art. 36) | DSB + CISO + oberste Leitung |
-                    | sehr hoch | Vorabkonsultation Art. 36 verpflichtend; Verarbeitung erst nach Behoerden-Stellungnahme | oberste Leitung + Aufsichtsbehoerde |
+                    | niedrig | Standard-Maßnahmen, Dokumentation in DSFA | DSB |
+                    | mittel | zusätzliche Maßnahmen (Pseudonymisierung, Zugriffs-Restriktion); 12-Monats-Re-Assessment | DSB + CISO |
+                    | hoch | umfassende Maßnahmen + zwingender Vorabkonsultations-Check (Art. 36) | DSB + CISO + oberste Leitung |
+                    | sehr hoch | Vorabkonsultation Art. 36 verpflichtend; Verarbeitung erst nach Behörden-Stellungnahme | oberste Leitung + Aufsichtsbehörde |
 
                     ## 8. Stakeholder-Workshops und ISO-27005-Verzahnung
 
                     Die DSFA-Risikobewertung nutzt die ISO-27005-konformen Bewertungsachsen des ISMS (Wahrscheinlichkeit / Schwere) **methodisch wieder**, aber im separaten Bewertungsraum "Rechte und Freiheiten". Doppelpflege wird durch das Modul vermieden: technische Risiken aus dem ISMS-Risikoregister werden referenziert, nicht dupliziert.
 
-                    ## 9. Pruefintervall und Re-Assessment-Trigger
+                    ## 9. Prüfintervall und Re-Assessment-Trigger
 
-                    Jede DSFA wird alle 24 Monate vollstaendig ueberprueft. Eine ausserplanmaessige Pruefung erfolgt zwingend bei: Aenderung des Verarbeitungszwecks; Erweiterung der Datenkategorien oder Betroffenenkreise; aufgetretene Datenschutzverletzung mit Bezug zur Verarbeitung; neue technologische Komponenten (z. B. KI-Modul-Update); aufsichtsbehoerdliche Hinweise oder Sektor-Leitlinien.
+                    Jede DSFA wird alle 24 Monate vollständig überprüft. Eine ausserplanmäßige Prüfung erfolgt zwingend bei: Änderung des Verarbeitungszwecks; Erweiterung der Datenkategorien oder Betroffenenkreise; aufgetretene Datenschutzverletzung mit Bezug zur Verarbeitung; neue technologische Komponenten (z. B. KI-Modul-Update); aufsichtsbehördliche Hinweise oder Sektor-Leitlinien.
 
                     ## 10. Aufbewahrung als Beweismittel
 
-                    DSFAs werden waehrend der gesamten Lebensdauer der Verarbeitung sowie 3 Jahre nach Beendigung revisionssicher aufbewahrt; bei Vorabkonsultation Art. 36: 7 Jahre nach letzter behoerdlicher Stellungnahme.
+                    DSFAs werden während der gesamten Lebensdauer der Verarbeitung sowie 3 Jahre nach Beendigung revisionssicher aufbewahrt; bei Vorabkonsultation Art. 36: 7 Jahre nach letzter behördlicher Stellungnahme.
 
                     ## 11. Cross-References
 
                     - **ISO 27001:2022** A.5.34, A.8.27 (sichere Systemarchitektur).
                     - **ISO 27701:2025** Cl. 7.2.5, 8.2.1.
                     - **DSGVO** Art. 24 (Verantwortliche), Art. 25 (PbD), Art. 32 (TOM).
-                    - **BDSG-neu** § 67 (oeffentliche Stellen).
+                    - **BDSG-neu** § 67 (öffentliche Stellen).
                     - **EDSA WP248 rev.01**, **BfDI Schwarze Liste**.
                     - **AI Act** (Verordnung (EU) 2024/1689) — Hochrisiko-KI-Systeme erfordern parallel zur DSFA eine FRIA (Fundamental Rights Impact Assessment).
 
@@ -428,39 +428,39 @@ policy:
                     purpose:
                         title: 'Zweck der Methodik'
                         body: |-
-                            Verbindliche Methodik zur Durchfuehrung von DSFAs nach Art. 35 DSGVO und Vorabkonsultationen nach Art. 36; Anwendungsrahmen ISO 27701:2025 Cl. 7.2.5 / 8.2.1.
+                            Verbindliche Methodik zur Durchführung von DSFAs nach Art. 35 DSGVO und Vorabkonsultationen nach Art. 36; Anwendungsrahmen ISO 27701:2025 Cl. 7.2.5 / 8.2.1.
                     scope:
                         title: 'Geltungsbereich'
                         body: |-
-                            Verantwortlicher-Rolle; Auftragsverarbeiter unterstuetzen gemaess Art. 28 Abs. 3 lit. f.
+                            Verantwortlicher-Rolle; Auftragsverarbeiter unterstützen gemäß Art. 28 Abs. 3 lit. f.
                     threshold_assessment:
-                        title: 'Schwellwert-Pruefung'
+                        title: 'Schwellwert-Prüfung'
                         body: |-
                             Pflicht-Trigger Art. 35 Abs. 3, EDSA-Neunerliste, BfDI Schwarze Liste, organisationsinterner Schwellwert-Score {{ gdpr.dpia_threshold_score }}.
                     methodology:
                         title: 'DSFA-Inhalt'
                         body: |-
-                            Beschreibung, Notwendigkeit/Verhaeltnismaessigkeit, Risikobewertung, Bewaeltigungsmassnahmen (Art. 35 Abs. 7 lit. a-d).
+                            Beschreibung, Notwendigkeit/Verhältnismäßigkeit, Risikobewertung, Bewältigungsmassnahmen (Art. 35 Abs. 7 lit. a-d).
                     stakeholder_consultation:
                         title: 'Stakeholder-Konsultation'
                         body: |-
-                            Art. 35 Abs. 9 DSGVO; Betriebsrat im Beschaeftigungskontext, Ethikkommission in der Forschung.
+                            Art. 35 Abs. 9 DSGVO; Betriebsrat im Beschäftigungskontext, Ethikkommission in der Forschung.
                     prior_consultation:
                         title: 'Vorabkonsultation'
                         body: |-
-                            Art. 36 DSGVO bei hohem Restrisiko; 8-Wochen-Frist + 6 Wochen Verlaengerung.
+                            Art. 36 DSGVO bei hohem Restrisiko; 8-Wochen-Frist + 6 Wochen Verlängerung.
                     risk_treatment_escalation:
                         title: 'Risiko-Behandlungs-Eskalation'
                         body: |-
-                            Stufenmatrix niedrig / mittel / hoch / sehr hoch mit zugehoerigem Sign-off bis zur Aufsichtsbehoerde.
+                            Stufenmatrix niedrig / mittel / hoch / sehr hoch mit zugehörigem Sign-off bis zur Aufsichtsbehörde.
                     iso27005_alignment:
                         title: 'Verzahnung mit ISO 27005'
                         body: |-
                             Methodische Wiederverwendung der ISMS-Risikoachsen, separater Rechte-und-Freiheiten-Bewertungsraum.
                     review_cadence:
-                        title: 'Pruefintervall'
+                        title: 'Prüfintervall'
                         body: |-
-                            24 Monate, ausserplanmaessig bei Aenderung der Verarbeitung, Verletzung, neuer Technologie.
+                            24 Monate, ausserplanmäßig bei Änderung der Verarbeitung, Verletzung, neuer Technologie.
                     retention:
                         title: 'Aufbewahrung'
                         body: |-
@@ -468,82 +468,82 @@ policy:
                 tailoring_field:
                     organisation_specific_dpia_triggers:
                         label: 'Organisations-spezifische DSFA-Trigger'
-                        placeholder: 'Beispiel: "Zusaetzlich zur EDSA-Neunerliste fuehren wir DSFA durch fuer: Einsatz neuer KI-Module mit Personenbezug, Telemedizin-Verfahren mit Patientendaten, neue Marketing-Tracking-Loesungen ueber Drittanbieter, sowie alle Verfahren mit ueber 100.000 Betroffenen unabhängig von der Datenkategorie."'
+                        placeholder: 'Beispiel: "Zusätzlich zur EDSA-Neunerliste führen wir DSFA durch für: Einsatz neuer KI-Module mit Personenbezug, Telemedizin-Verfahren mit Patientendaten, neue Marketing-Tracking-Lösungen über Drittanbieter, sowie alle Verfahren mit über 100.000 Betroffenen unabhängig von der Datenkategorie."'
                     dpia_review_cadence_months:
-                        label: 'Pruefintervall pro DSFA (Monate)'
-                        placeholder: 'Beispiel: "24" (Standard) bzw. "12" für Verarbeitungen besonderer Kategorien gemaess Art. 9 DSGVO und solche mit Restrisiko hoch nach Bewaeltigung.'
+                        label: 'Prüfintervall pro DSFA (Monate)'
+                        placeholder: 'Beispiel: "24" (Standard) bzw. "12" für Verarbeitungen besonderer Kategorien gemäß Art. 9 DSGVO und solche mit Restrisiko hoch nach Bewältigung.'
                     fria_alignment:
                         label: 'AI-Act-FRIA-Verzahnung (sofern KI-Hochrisiko)'
-                        placeholder: 'Beispiel: "Fuer Hochrisiko-KI-Systeme i.S.v. Art. 6 AI Act fuehren wir DSFA und FRIA gemeinsam in einer Akte; gemeinsamer Workshop, gemeinsame Risikomatrix mit zwei Bewertungsachsen (Datenschutz / Grundrechte breiter); Genehmigung durch DSB + KI-Beauftragten."'
+                        placeholder: 'Beispiel: "Für Hochrisiko-KI-Systeme i.S.v. Art. 6 AI Act führen wir DSFA und FRIA gemeinsam in einer Akte; gemeinsamer Workshop, gemeinsame Risikomatrix mit zwei Bewertungsachsen (Datenschutz / Grundrechte breiter); Genehmigung durch DSB + KI-Beauftragten."'
         dsr_procedure:
             v1:
                 title: 'Verfahren Betroffenenrechte'
                 body: |-
                     # Verfahren Betroffenenrechte der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Verfahren | Norm-Anker: DSGVO Art. 12-22 / ISO 27701:2025 Cl. 7.3.1-7.3.10 und 8.3 / BDSG-neu §§ 32-37 | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 24 Monate*
+                    *Dokumentenklasse: Verfahren | Norm-Anker: DSGVO Art. 12-22 / ISO 27701:2025 Cl. 7.3.1-7.3.10 und 8.3 / BDSG-neu §§ 32-37 | Prüfintervall: 24 Monate*
 
                     ## 1. Zweck
 
-                    Dieses Verfahren regelt die Annahme, Pruefung, Bearbeitung und Beantwortung von Antraegen betroffener Personen (Data Subject Requests, DSR) gemaess Art. 12 bis 22 DSGVO. Antraege werden im bestehenden Modul `DataSubjectRequest` dokumentiert.
+                    Dieses Verfahren regelt die Annahme, Prüfung, Bearbeitung und Beantwortung von Anträgen betroffener Personen (Data Subject Requests, DSR) gemäß Art. 12 bis 22 DSGVO. Anträge werden im bestehenden Modul `DataSubjectRequest` dokumentiert.
 
                     ## 2. Geltungsbereich
 
-                    Erfasst sind alle Rechte natuerlicher Personen aus den Art. 15 bis 22 DSGVO sowie die zugehoerigen Pflichten der Organisation aus Art. 12 DSGVO. Das Verfahren gilt auch für Antraege ueber Auftragsverarbeiter, die gemaess Art. 28 Abs. 3 lit. e DSGVO an die Organisation als Verantwortlichen weiterzuleiten sind.
+                    Erfasst sind alle Rechte natürlicher Personen aus den Art. 15 bis 22 DSGVO sowie die zugehörigen Pflichten der Organisation aus Art. 12 DSGVO. Das Verfahren gilt auch für Anträge über Auftragsverarbeiter, die gemäß Art. 28 Abs. 3 lit. e DSGVO an die Organisation als Verantwortlichen weiterzuleiten sind.
 
                     ## 3. Erfasste Rechte
 
                     | Recht | Inhalt | Frist |
                     |---|---|---|
-                    | Art. 15 — Auskunft | Bestaetigung Verarbeitung Y/N + Kopie der Daten + Pflichtinformationen | {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 16 — Berichtigung | Korrektur unrichtiger / Vervollstaendigung unvollstaendiger Daten | {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 17 — Loeschung | "Recht auf Vergessenwerden" mit den Ausnahmen Abs. 3 (Meinungsfreiheit, Rechtspflichten, oeffentliches Interesse, archivierungs-/forschungs-/statistische Zwecke, Rechtsanspruechen) | {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 18 — Einschraenkung | "Marker"-Status mit eingeschraenkter Verarbeitbarkeit, ausser Speicherung | {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 19 — Mitteilungspflicht | Information aller Empfaenger ueber Berichtigung / Loeschung / Einschraenkung | unverzueglich |
-                    | Art. 20 — Datenuebertragbarkeit | strukturiertes, gaengiges, maschinenlesbares Format (CSV, JSON); Direkt-Uebertragung wenn technisch moeglich | {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 21 — Widerspruch | gegen Verarbeitung auf Grundlage Art. 6 Abs. 1 lit. e oder f sowie immer gegen Direktwerbung | unverzueglich, max. {{ gdpr.dsr_response_deadline_days }} Tage |
-                    | Art. 22 — Automatisierte Entscheidung | Recht auf Nicht-Unterwerfung, Eingreifen einer Person, Anhoerung, Anfechtung | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 15 — Auskunft | Bestätigung Verarbeitung Y/N + Kopie der Daten + Pflichtinformationen | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 16 — Berichtigung | Korrektur unrichtiger / Vervollständigung unvollständiger Daten | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 17 — Löschung | "Recht auf Vergessenwerden" mit den Ausnahmen Abs. 3 (Meinungsfreiheit, Rechtspflichten, öffentliches Interesse, archivierungs-/forschungs-/statistische Zwecke, Rechtsansprüchen) | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 18 — Einschränkung | "Marker"-Status mit eingeschränkter Verarbeitbarkeit, außer Speicherung | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 19 — Mitteilungspflicht | Information aller Empfänger über Berichtigung / Löschung / Einschränkung | unverzüglich |
+                    | Art. 20 — Datenübertragbarkeit | strukturiertes, gängiges, maschinenlesbares Format (CSV, JSON); Direkt-Übertragung wenn technisch möglich | {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 21 — Widerspruch | gegen Verarbeitung auf Grundlage Art. 6 Abs. 1 lit. e oder f sowie immer gegen Direktwerbung | unverzüglich, max. {{ gdpr.dsr_response_deadline_days }} Tage |
+                    | Art. 22 — Automatisierte Entscheidung | Recht auf Nicht-Unterwerfung, Eingreifen einer Person, Anhörung, Anfechtung | {{ gdpr.dsr_response_deadline_days }} Tage |
 
-                    ## 4. Annahmekanaele
+                    ## 4. Annahmekanäle
 
-                    Antraege werden ueber folgende Kanaele angenommen:
+                    Anträge werden über folgende Kanäle angenommen:
 
                     1. dediziertes Web-Formular auf der Organisations-Website (barrierefrei nach BITV 2.0);
                     2. dedizierte E-Mail-Adresse `datenschutz@<tenant-domain>` (DSB-Postfach von {{ roles.dpo.fullName }});
-                    3. postalische Anschrift gemaess Datenschutzhinweis (Art. 37 Abs. 7 DSGVO);
+                    3. postalische Anschrift gemäß Datenschutzhinweis (Art. 37 Abs. 7 DSGVO);
                     4. telefonischer Erstkontakt mit Schriftform-Folgeschritt;
                     5. Antragsweiterleitung von Auftragsverarbeitern (Art. 28 Abs. 3 lit. e).
 
-                    Eingangsbestaetigung erfolgt automatisch binnen 48 Stunden mit Vorgangsnummer.
+                    Eingangsbestätigung erfolgt automatisch binnen 48 Stunden mit Vorgangsnummer.
 
-                    ## 5. Identitaetspruefung (Art. 12 Abs. 6 DSGVO)
+                    ## 5. Identitätsprüfung (Art. 12 Abs. 6 DSGVO)
 
-                    Bei begruendeten Zweifeln an der Identitaet des Antragstellers werden zusätzliche Informationen angefordert. Verfahren:
+                    Bei begründeten Zweifeln an der Identität des Antragstellers werden zusätzliche Informationen angefordert. Verfahren:
 
                     1. **Niedrige Schwelle (Default)** — Abgleich der hinterlegten E-Mail-Adresse / Kundennummer / Versicherungsnummer.
-                    2. **Mittlere Schwelle** — Anforderung einer beidseitigen Kopie eines amtlichen Ausweises mit geschwaerzten nicht-erforderlichen Feldern (Foto, Seriennummer); alternativ Video-Ident-Verfahren.
-                    3. **Hohe Schwelle (besondere Kategorien / Loeschantrag)** — qualifizierte elektronische Signatur i.S.v. eIDAS oder Vor-Ort-Identifikation mit Ausweis.
+                    2. **Mittlere Schwelle** — Anforderung einer beidseitigen Kopie eines amtlichen Ausweises mit geschwärzten nicht-erforderlichen Feldern (Foto, Seriennummer); alternativ Video-Ident-Verfahren.
+                    3. **Hohe Schwelle (besondere Kategorien / Löschantrag)** — qualifizierte elektronische Signatur i.S.v. eIDAS oder Vor-Ort-Identifikation mit Ausweis.
 
-                    Ueberhoehte Anforderungen sind unzulaessig (EDSA-Leitlinie 01/2022); die Identitaetspruefung darf den Antrag nicht faktisch vereiteln.
+                    Überhöhte Anforderungen sind unzulässig (EDSA-Leitlinie 01/2022); die Identitätsprüfung darf den Antrag nicht faktisch vereiteln.
 
                     ## 6. SLA und Fristen (Art. 12 Abs. 3 + 4 DSGVO)
 
-                    Die gesetzliche Standard-Frist betraegt einen Monat ab Eingang ({{ gdpr.dsr_response_deadline_days }} Kalendertage als organisationsinterne Auspraegung). Bei komplexen oder zahlreichen Antraegen kann die Frist um zwei weitere Monate verlaengert werden; die Verlaengerung wird dem Antragsteller binnen des ersten Monats unter Angabe der Gruende mitgeteilt. Wird einem Antrag nicht entsprochen, ist dies binnen eines Monats mit Begruendung sowie Hinweis auf Beschwerderecht bei der Aufsichtsbehoerde und Rechtsbehelf mitzuteilen.
+                    Die gesetzliche Standard-Frist beträgt einen Monat ab Eingang ({{ gdpr.dsr_response_deadline_days }} Kalendertage als organisationsinterne Ausprägung). Bei komplexen oder zahlreichen Anträgen kann die Frist um zwei weitere Monate verlängert werden; die Verlängerung wird dem Antragsteller binnen des ersten Monats unter Angabe der Gründe mitgeteilt. Wird einem Antrag nicht entsprochen, ist dies binnen eines Monats mit Begründung sowie Hinweis auf Beschwerderecht bei der Aufsichtsbehörde und Rechtsbehelf mitzuteilen.
 
-                    ## 7. Ablehnungsgruende
+                    ## 7. Ablehnungsgründe
 
-                    Eine Ablehnung kommt nur in den folgenden Faellen in Betracht:
+                    Eine Ablehnung kommt nur in den folgenden Fällen in Betracht:
 
-                    - **Offenkundig unbegruendet oder uebermaessig** (Art. 12 Abs. 5) — z. B. wiederholte Antraege ohne neue Sachlage; Beweislast bei der Organisation.
-                    - **Beschraenkungen nach BDSG-neu §§ 32-37** — z. B. § 34 Abs. 1 Nr. 2 (Auskunft entfaellt bei unverhaeltnismaessigem Aufwand und Datensicherung-Zwecken); § 35 Abs. 1 (Loeschung entfaellt bei Aufbewahrungspflichten und ist durch Einschraenkung zu ersetzen).
-                    - **Geheimhaltungspflichten** — z. B. § 203 StGB aerztliche Schweigepflicht; Bankgeheimnis.
-                    - **Rechte Dritter** — Daten Dritter sind in Art.-15-Kopien zu schwaerzen.
+                    - **Offenkundig unbegründet oder übermäßig** (Art. 12 Abs. 5) — z. B. wiederholte Anträge ohne neue Sachlage; Beweislast bei der Organisation.
+                    - **Beschränkungen nach BDSG-neu §§ 32-37** — z. B. § 34 Abs. 1 Nr. 2 (Auskunft entfällt bei unverhältnismäßigem Aufwand und Datensicherung-Zwecken); § 35 Abs. 1 (Löschung entfällt bei Aufbewahrungspflichten und ist durch Einschränkung zu ersetzen).
+                    - **Geheimhaltungspflichten** — z. B. § 203 StGB ärztliche Schweigepflicht; Bankgeheimnis.
+                    - **Rechte Dritter** — Daten Dritter sind in Art.-15-Kopien zu schwärzen.
 
-                    Jede Ablehnung wird im Modul `DataSubjectRequest` mit Begruendung dokumentiert; der DSB pruegt die Ablehnungsentscheidung formal mit.
+                    Jede Ablehnung wird im Modul `DataSubjectRequest` mit Begründung dokumentiert; der DSB prüft die Ablehnungsentscheidung formal mit.
 
                     ## 8. Koordination mit operativen Teams
 
-                    Antraege werden zentral durch den DSB {{ roles.dpo.fullName }} angenommen und an die jeweiligen Owner verteilt:
+                    Anträge werden zentral durch den DSB {{ roles.dpo.fullName }} angenommen und an die jeweiligen Owner verteilt:
 
                     | Datenkategorie | Owner |
                     |---|---|
@@ -557,18 +557,18 @@ policy:
 
                     ## 9. Auftragsverarbeiter-Beistand (Art. 28 Abs. 3 lit. e)
 
-                    Auftragsverarbeiter sind im AVV verpflichtet, "den Verantwortlichen mit geeigneten technischen und organisatorischen Massnahmen dabei zu unterstuetzen, seinen Pflichten zur Beantwortung von Antraegen nachzukommen". SLA gegenueber Auftragsverarbeitern: 14 Kalendertage interner Antwortpflicht; Verstoesse fuehren zu vertraglichen Konsequenzen gemaess Lieferanten-Sicherheits-Richtlinie.
+                    Auftragsverarbeiter sind im AVV verpflichtet, "den Verantwortlichen mit geeigneten technischen und organisatorischen Maßnahmen dabei zu unterstützen, seinen Pflichten zur Beantwortung von Anträgen nachzukommen". SLA gegenüber Auftragsverarbeitern: 14 Kalendertage interner Antwortpflicht; Verstöße führen zu vertraglichen Konsequenzen gemäß Lieferanten-Sicherheits-Richtlinie.
 
                     ## 10. Logging und Beweis
 
-                    Jeder Antrag wird vollstaendig im Modul `DataSubjectRequest` dokumentiert: Eingang, Identitaetspruefung, Owner-Zuteilung, Bearbeitungsstand, Antwort, Ablehnungsgruende ggf. mit Beschwerde-Hinweis. Aufbewahrung: 3 Jahre nach Beantwortung als Beweis gegenueber Aufsichtsbehoerde und betroffenen Personen.
+                    Jeder Antrag wird vollständig im Modul `DataSubjectRequest` dokumentiert: Eingang, Identitätsprüfung, Owner-Zuteilung, Bearbeitungsstand, Antwort, Ablehnungsgründe ggf. mit Beschwerde-Hinweis. Aufbewahrung: 3 Jahre nach Beantwortung als Beweis gegenüber Aufsichtsbehörde und betroffenen Personen.
 
                     ## 11. Cross-References
 
                     - **ISO 27001:2022** A.5.34.
                     - **ISO 27701:2025** Cl. 7.3.1-7.3.10 (Verantwortlicher), Cl. 8.3 (Auftragsverarbeiter).
-                    - **DSGVO** Art. 12-22, Art. 23 (Beschraenkungen), Art. 28 Abs. 3 lit. e.
-                    - **BDSG-neu** §§ 32-37 (deutsche Modifikationen, insb. § 34 Auskunft, § 35 Loeschung).
+                    - **DSGVO** Art. 12-22, Art. 23 (Beschränkungen), Art. 28 Abs. 3 lit. e.
+                    - **BDSG-neu** §§ 32-37 (deutsche Modifikationen, insb. § 34 Auskunft, § 35 Löschung).
                     - **EDSA-Leitlinie 01/2022** zu Betroffenenrechten / Auskunftsrecht.
 
                     ---
@@ -580,31 +580,31 @@ policy:
                     purpose:
                         title: 'Zweck des Verfahrens'
                         body: |-
-                            Verbindliches Verfahren zur Bearbeitung aller Betroffenenrechte gemaess Art. 12-22 DSGVO und ISO 27701:2025 Cl. 7.3.1-7.3.10.
+                            Verbindliches Verfahren zur Bearbeitung aller Betroffenenrechte gemäß Art. 12-22 DSGVO und ISO 27701:2025 Cl. 7.3.1-7.3.10.
                     scope:
                         title: 'Geltungsbereich'
                         body: |-
-                            Alle Rechte natuerlicher Personen + Pflichten Art. 12; auch Antraege ueber Auftragsverarbeiter.
+                            Alle Rechte natürlicher Personen + Pflichten Art. 12; auch Anträge über Auftragsverarbeiter.
                     rights_covered:
                         title: 'Erfasste Rechte'
                         body: |-
-                            Art. 15 (Auskunft), 16 (Berichtigung), 17 (Loeschung), 18 (Einschraenkung), 19 (Mitteilung), 20 (Portabilitaet), 21 (Widerspruch), 22 (automatisierte Entscheidung).
+                            Art. 15 (Auskunft), 16 (Berichtigung), 17 (Löschung), 18 (Einschränkung), 19 (Mitteilung), 20 (Portabilität), 21 (Widerspruch), 22 (automatisierte Entscheidung).
                     intake_channels:
-                        title: 'Annahmekanaele'
+                        title: 'Annahmekanäle'
                         body: |-
                             Web-Formular, DSB-E-Mail, Postanschrift, Telefon mit Schriftform-Folge, Auftragsverarbeiter-Weiterleitung.
                     identity_verification:
-                        title: 'Identitaetspruefung'
+                        title: 'Identitätsprüfung'
                         body: |-
-                            Drei-Stufen-Schema (niedrig / mittel / hoch) gemaess Art. 12 Abs. 6 DSGVO; ueberhoehte Anforderungen unzulaessig.
+                            Drei-Stufen-Schema (niedrig / mittel / hoch) gemäß Art. 12 Abs. 6 DSGVO; überhöhte Anforderungen unzulässig.
                     sla:
                         title: 'SLA und Fristen'
                         body: |-
-                            {{ gdpr.dsr_response_deadline_days }} Kalendertage Standard, +2 Monate Verlaengerung bei Komplexitaet (Art. 12 Abs. 3).
+                            {{ gdpr.dsr_response_deadline_days }} Kalendertage Standard, +2 Monate Verlängerung bei Komplexität (Art. 12 Abs. 3).
                     refusal_grounds:
-                        title: 'Ablehnungsgruende'
+                        title: 'Ablehnungsgründe'
                         body: |-
-                            Art. 12 Abs. 5 (offenkundig unbegruendet/uebermaessig), BDSG-neu §§ 34, 35; Schwaerzung von Daten Dritter.
+                            Art. 12 Abs. 5 (offenkundig unbegründet/übermäßig), BDSG-neu §§ 34, 35; Schwärzung von Daten Dritter.
                     operative_coordination:
                         title: 'Koordination mit operativen Teams'
                         body: |-
@@ -616,124 +616,124 @@ policy:
                     logging:
                         title: 'Logging und Beweis'
                         body: |-
-                            Vollstaendige Dokumentation in `DataSubjectRequest`; 3 Jahre Aufbewahrung.
+                            Vollständige Dokumentation in `DataSubjectRequest`; 3 Jahre Aufbewahrung.
                 tailoring_field:
                     response_language_set:
                         label: 'Antwort-Sprachen'
-                        placeholder: 'Beispiel: "Standard Deutsch (DE-Sie-Form, juristisch); Englisch für auslaendische Antragsteller; ergaenzend Tuerkisch und Russisch für ausgewaehlte Standorte gemaess Art. 12 Abs. 1 (klare und einfache Sprache)."'
+                        placeholder: 'Beispiel: "Standard Deutsch (DE-Sie-Form, juristisch); Englisch für ausländische Antragsteller; ergänzend Türkisch und Russisch für ausgewählte Standorte gemäß Art. 12 Abs. 1 (klare und einfache Sprache)."'
                     identity_verification_default:
-                        label: 'Standard-Identitaetspruefungsmethode'
-                        placeholder: 'Beispiel: "Niedrige Schwelle: E-Mail-Verifikation gegen hinterlegte Kundenkennung. Mittlere Schwelle bei sensiblen Antraegen: Video-Ident. Hohe Schwelle bei Loeschantraegen mit besonderen Kategorien: qualifizierte elektronische Signatur (eIDAS)."'
+                        label: 'Standard-Identitätsprüfungsmethode'
+                        placeholder: 'Beispiel: "Niedrige Schwelle: E-Mail-Verifikation gegen hinterlegte Kundenkennung. Mittlere Schwelle bei sensiblen Anträgen: Video-Ident. Hohe Schwelle bei Löschanträgen mit besonderen Kategorien: qualifizierte elektronische Signatur (eIDAS)."'
                     automated_decision_used:
                         label: 'Automatisierte Entscheidungsfindung Y/N'
-                        placeholder: 'Beispiel: "Ja: Bonitaetspruefung im Online-Bestellprozess (Art. 22 Abs. 2 lit. a DSGVO + Vertrag); Anti-Fraud-Scoring (Art. 22 Abs. 2 lit. b + Rechtsvorschrift); Mitarbeitenden-Performance-Scoring NICHT eingesetzt."'
+                        placeholder: 'Beispiel: "Ja: Bonitätsprüfung im Online-Bestellprozess (Art. 22 Abs. 2 lit. a DSGVO + Vertrag); Anti-Fraud-Scoring (Art. 22 Abs. 2 lit. b + Rechtsvorschrift); Mitarbeitenden-Performance-Scoring NICHT eingesetzt."'
         data_breach_notification_procedure:
             v1:
                 title: 'Verfahren zur Meldung von Datenschutzverletzungen'
                 body: |-
                     # Verfahren zur Meldung von Datenschutzverletzungen der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Verfahren | Norm-Anker: DSGVO Art. 33 (72h Aufsichtsbehoerde) + Art. 34 (Benachrichtigung Betroffener) + Art. 4 Nr. 12 / ISO 27701:2025 Cl. 6.13 und 7.2.7 / BDSG-neu § 65 / DORA Art. 19 | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Verfahren | Norm-Anker: DSGVO Art. 33 (72h Aufsichtsbehörde) + Art. 34 (Benachrichtigung Betroffener) + Art. 4 Nr. 12 / ISO 27701:2025 Cl. 6.13 und 7.2.7 / BDSG-neu § 65 / DORA Art. 19 | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
 
-                    Dieses Verfahren regelt die Identifikation, Bewertung, Meldung und Dokumentation von Datenschutzverletzungen ("Personal Data Breaches") gemaess Art. 33 und 34 DSGVO. Es ist eng mit dem Sicherheitsvorfallsmanagement-Verfahren (ISO 27001 A.5.24-A.5.30) und ggf. dem DORA-Major-Incident-Verfahren (Art. 19 Verordnung (EU) 2022/2554) verzahnt; die Datenhaltung erfolgt im bestehenden Modul `DataBreach`.
+                    Dieses Verfahren regelt die Identifikation, Bewertung, Meldung und Dokumentation von Datenschutzverletzungen ("Personal Data Breaches") gemäß Art. 33 und 34 DSGVO. Es ist eng mit dem Sicherheitsvorfallsmanagement-Verfahren (ISO 27001 A.5.24-A.5.30) und ggf. dem DORA-Major-Incident-Verfahren (Art. 19 Verordnung (EU) 2022/2554) verzahnt; die Datenhaltung erfolgt im bestehenden Modul `DataBreach`.
 
                     ## 2. Definition (Art. 4 Nr. 12 DSGVO)
 
-                    Eine Datenschutzverletzung ist "eine Verletzung der Sicherheit, die zur unbeabsichtigten oder unrechtmaessigen Vernichtung, zum Verlust, zur Veraenderung, zur unbefugten Offenlegung von oder zum unbefugten Zugang zu personenbezogenen Daten fuehrt, die uebermittelt, gespeichert oder auf sonstige Weise verarbeitet wurden". Erfasst sind alle drei klassischen Schutzziel-Verletzungen:
+                    Eine Datenschutzverletzung ist "eine Verletzung der Sicherheit, die zur unbeabsichtigten oder unrechtmäßigen Vernichtung, zum Verlust, zur Veränderung, zur unbefugten Offenlegung von oder zum unbefugten Zugang zu personenbezogenen Daten führt, die übermittelt, gespeichert oder auf sonstige Weise verarbeitet wurden". Erfasst sind alle drei klassischen Schutzziel-Verletzungen:
 
                     1. **Vertraulichkeitsverletzung** — unbefugte Offenlegung oder unbefugter Zugang;
-                    2. **Integritaetsverletzung** — unbefugte Aenderung;
-                    3. **Verfuegbarkeitsverletzung** — Verlust oder Vernichtung (auch unbeabsichtigt).
+                    2. **Integritätsverletzung** — unbefugte Änderung;
+                    3. **Verfügbarkeitsverletzung** — Verlust oder Vernichtung (auch unbeabsichtigt).
 
-                    ## 3. Detektionskanaele und interne Meldung
+                    ## 3. Detektionskanäle und interne Meldung
 
-                    Datenschutzverletzungen werden detektiert ueber:
+                    Datenschutzverletzungen werden detektiert über:
 
                     - SIEM-Alerts und Monitoring-Tools (CISO-Bereich);
-                    - Hinweise von Beschaeftigten ueber den dokumentierten Meldekanal gemaess A.6.8;
+                    - Hinweise von Beschäftigten über den dokumentierten Meldekanal gemäß A.6.8;
                     - Hinweise von Auftragsverarbeitern (Art. 33 Abs. 2 DSGVO);
-                    - Hinweise betroffener Personen ueber den DSR-Kanal;
-                    - externe Hinweise (Sicherheitsforscher, Strafverfolgungsbehoerden, Medien).
+                    - Hinweise betroffener Personen über den DSR-Kanal;
+                    - externe Hinweise (Sicherheitsforscher, Strafverfolgungsbehörden, Medien).
 
-                    Interner Meldekanal: `breach@<tenant-domain>` (gemeinsames Postfach von DSB {{ roles.dpo.fullName }} und CISO {{ roles.ciso.fullName }}). Internes SLA: jede vermutete Verletzung wird binnen 24 Stunden nach Bemerken an den DSB gemeldet, um den 72h-Countdown des Art. 33 DSGVO anzulaufen lassen zu koennen.
+                    Interner Meldekanal: `breach@<tenant-domain>` (gemeinsames Postfach von DSB {{ roles.dpo.fullName }} und CISO {{ roles.ciso.fullName }}). Internes SLA: jede vermutete Verletzung wird binnen 24 Stunden nach Bemerken an den DSB gemeldet, um den 72h-Countdown des Art. 33 DSGVO anzulaufen lassen zu können.
 
                     ## 4. Bewertung der Risiken für Rechte und Freiheiten
 
                     Die Bewertung folgt EDSA-Leitlinie 9/2022 ("Notification of personal data breach under Regulation 2016/679"). Bewertungsachsen:
 
-                    1. **Art der Verletzung** (Vertraulichkeit / Integritaet / Verfuegbarkeit);
-                    2. **Art und Sensibilitaet der Daten** (besondere Kategorien Art. 9 / 10 — automatisch hoch);
+                    1. **Art der Verletzung** (Vertraulichkeit / Integrität / Verfügbarkeit);
+                    2. **Art und Sensibilität der Daten** (besondere Kategorien Art. 9 / 10 — automatisch hoch);
                     3. **Volumen** (Anzahl Betroffener);
                     4. **Identifizierbarkeit** der Betroffenen aus den abgeflossenen Daten;
-                    5. **Schwere der Konsequenzen** (Identitaetsdiebstahl, finanzieller Schaden, Diskriminierung, Reputationsschaden, Aufhebung der Pseudonymisierung);
-                    6. **Eigenschaften der Betroffenen** (schutzbeduerftig: Kinder, Patienten, Beschaeftigte);
+                    5. **Schwere der Konsequenzen** (Identitätsdiebstahl, finanzieller Schaden, Diskriminierung, Reputationsschaden, Aufhebung der Pseudonymisierung);
+                    6. **Eigenschaften der Betroffenen** (schutzbedürftig: Kinder, Patienten, Beschäftigte);
                     7. **Anzahl der Betroffenen** und **dauer der Exposition**.
 
-                    Die Bewertung erfolgt durch den `GdprBreachAssessmentService` als Werkzeug-Unterstuetzung; finale Bewertung durch den DSB. Ergebnis: keine Meldepflicht / Meldung Art. 33 / Meldung Art. 33 + Art. 34.
+                    Die Bewertung erfolgt durch den `GdprBreachAssessmentService` als Werkzeug-Unterstützung; finale Bewertung durch den DSB. Ergebnis: keine Meldepflicht / Meldung Art. 33 / Meldung Art. 33 + Art. 34.
 
                     ## 5. 72h-Frist (Art. 33 Abs. 1 DSGVO)
 
-                    Die Frist beginnt mit "Becoming aware" — dem Zeitpunkt, an dem die Organisation eine angemessene Gewissheit ueber die Verletzung erhaelt, nicht der erste Verdachtsmoment (EDSA-Leitlinie 9/2022 Rn. 20-23). Konkrete Meilensteine:
+                    Die Frist beginnt mit "Becoming aware" — dem Zeitpunkt, an dem die Organisation eine angemessene Gewissheit über die Verletzung erhält, nicht der erste Verdachtsmoment (EDSA-Leitlinie 9/2022 Rn. 20-23). Konkrete Meilensteine:
 
                     | Stunde | Aktion |
                     |---|---|
                     | T + 0h | "Becoming aware" — DSB-Trigger; Workflow-Start im Modul `DataBreach` |
-                    | T + 4h | erste Faktensicherung; Eindaemmungsmassnahmen aktiv |
+                    | T + 4h | erste Faktensicherung; Eindämmungsmaßnahmen aktiv |
                     | T + 24h | Risikobewertung erstes Ergebnis; CISO-Tech-Assessment |
                     | T + 48h | Entscheidung Meldepflicht Y/N; Vorbereitung Meldetext |
-                    | T + 72h | Versand der Meldung an die federfuehrende Aufsichtsbehoerde (Art. 33 Abs. 1) |
+                    | T + 72h | Versand der Meldung an die federführende Aufsichtsbehörde (Art. 33 Abs. 1) |
 
-                    Die Frist kann mit Begruendung ueberschritten werden, wenn "Verzoegerung gerechtfertigt" (Art. 33 Abs. 1 Satz 2); jede Verzoegerung wird im Modul `DataBreach` mit Begruendung dokumentiert. "Stop-the-Clock"-Bedingungen nach Art. 33 sind eng auszulegen.
+                    Die Frist kann mit Begründung überschritten werden, wenn "Verzögerung gerechtfertigt" (Art. 33 Abs. 1 Satz 2); jede Verzögerung wird im Modul `DataBreach` mit Begründung dokumentiert. "Stop-the-Clock"-Bedingungen nach Art. 33 sind eng auszulegen.
 
-                    ## 6. Inhalt der Meldung an die Aufsichtsbehoerde (Art. 33 Abs. 3)
+                    ## 6. Inhalt der Meldung an die Aufsichtsbehörde (Art. 33 Abs. 3)
 
-                    Die Meldung enthaelt mindestens:
+                    Die Meldung enthält mindestens:
 
-                    1. Beschreibung der Art der Verletzung, soweit moeglich Kategorien und ungefaehre Anzahl der betroffenen Personen, Kategorien und ungefaehre Anzahl der Datensaetze (lit. a);
+                    1. Beschreibung der Art der Verletzung, soweit möglich Kategorien und ungefähre Anzahl der betroffenen Personen, Kategorien und ungefähre Anzahl der Datensätze (lit. a);
                     2. Name und Kontaktdaten des Datenschutzbeauftragten oder einer anderen Anlaufstelle (lit. b) — {{ roles.dpo.fullName }};
                     3. Beschreibung der wahrscheinlichen Folgen (lit. c);
-                    4. Beschreibung der ergriffenen oder vorgeschlagenen Massnahmen zur Behebung und Schadensbegrenzung (lit. d).
+                    4. Beschreibung der ergriffenen oder vorgeschlagenen Maßnahmen zur Behebung und Schadensbegrenzung (lit. d).
 
-                    Sind nicht alle Informationen verfuegbar, erfolgt eine **erste Meldung** mit den verfuegbaren Daten und einer **Nachreichung** ohne unangemessene Verzoegerung (Art. 33 Abs. 4).
+                    Sind nicht alle Informationen verfügbar, erfolgt eine **erste Meldung** mit den verfügbaren Daten und einer **Nachreichung** ohne unangemessene Verzögerung (Art. 33 Abs. 4).
 
-                    Uebermittlungskanal: das jeweilige Online-Portal der federfuehrenden Aufsichtsbehoerde (z. B. Online-Formular der BfDI, oder zustaendige Landes-DPA), als Backup verschluesselte E-Mail an die offizielle Meldeadresse.
+                    Übermittlungskanal: das jeweilige Online-Portal der federführenden Aufsichtsbehörde (z. B. Online-Formular der BfDI, oder zuständige Landes-DPA), als Backup verschlüsselte E-Mail an die offizielle Meldeadresse.
 
                     ## 7. Benachrichtigung der Betroffenen (Art. 34 DSGVO)
 
-                    Bei "voraussichtlich hohem Risiko für die Rechte und Freiheiten" der Betroffenen ist die zusätzliche Benachrichtigung unverzueglich erforderlich. Inhalt nach Art. 34 Abs. 2:
+                    Bei "voraussichtlich hohem Risiko für die Rechte und Freiheiten" der Betroffenen ist die zusätzliche Benachrichtigung unverzüglich erforderlich. Inhalt nach Art. 34 Abs. 2:
 
                     - klare und einfache Sprache (kein Juristen-Deutsch);
                     - mindestens die Informationen aus Art. 33 Abs. 3 lit. b, c, d;
-                    - praktische Empfehlungen für Selbstschutz (z. B. Passwort-Wechsel, Bonitaets-Monitoring).
+                    - praktische Empfehlungen für Selbstschutz (z. B. Passwort-Wechsel, Bonitäts-Monitoring).
 
-                    Verzicht auf Einzelbenachrichtigung ist nur in den engen Faellen Art. 34 Abs. 3 zulaessig (technische Schutzmassnahmen wie Verschluesselung wirksam vor Vorfall; nachtraegliche Massnahmen senken Risiko; unverhaeltnismaessiger Aufwand → oeffentliche Bekanntmachung als Alternative).
+                    Verzicht auf Einzelbenachrichtigung ist nur in den engen Fällen Art. 34 Abs. 3 zulässig (technische Schutzmaßnahmen wie Verschlüsselung wirksam vor Vorfall; nachträgliche Maßnahmen senken Risiko; unverhältnismäßiger Aufwand → öffentliche Bekanntmachung als Alternative).
 
                     ## 8. Dokumentationspflicht aller Verletzungen (Art. 33 Abs. 5)
 
-                    **Auch nicht-meldepflichtige Datenschutzverletzungen werden dokumentiert** — Art. 33 Abs. 5 verlangt eine vollstaendige interne Dokumentation, die der Aufsichtsbehoerde die Pruefung der Einhaltung des Art. 33 ermoeglicht. Aufbewahrung im Modul `DataBreach` mindestens 7 Jahre.
+                    **Auch nicht-meldepflichtige Datenschutzverletzungen werden dokumentiert** — Art. 33 Abs. 5 verlangt eine vollständige interne Dokumentation, die der Aufsichtsbehörde die Prüfung der Einhaltung des Art. 33 ermöglicht. Aufbewahrung im Modul `DataBreach` mindestens 7 Jahre.
 
                     ## 9. Cross-Regulatorische Meldepflicht-Matrix
 
-                    | Regulatorik | Frist | Empfaenger |
+                    | Regulatorik | Frist | Empfänger |
                     |---|---|---|
-                    | DSGVO Art. 33 | 72h ab Becoming-aware | federfuehrende DPA |
-                    | DSGVO Art. 34 | unverzueglich (sofern Pflicht) | Betroffene |
-                    | DORA Art. 19 (Finanzsektor) | 4h Initial / 72h Zwischen / 1 Monat Final | nationale FI-Behoerde + ESA |
-                    | NIS2 Art. 23 (wesentliche/wichtige Einrichtungen) | 24h Frueh-Warnung / 72h Notifikation / 1 Monat Final | nationale CSIRT |
-                    | TKG § 169 (Telekom-Diensteanbieter) | unverzueglich | BNetzA + Betroffene |
+                    | DSGVO Art. 33 | 72h ab Becoming-aware | federführende DPA |
+                    | DSGVO Art. 34 | unverzüglich (sofern Pflicht) | Betroffene |
+                    | DORA Art. 19 (Finanzsektor) | 4h Initial / 72h Zwischen / 1 Monat Final | nationale FI-Behörde + ESA |
+                    | NIS2 Art. 23 (wesentliche/wichtige Einrichtungen) | 24h Früh-Warnung / 72h Notifikation / 1 Monat Final | nationale CSIRT |
+                    | TKG § 169 (Telekom-Diensteanbieter) | unverzüglich | BNetzA + Betroffene |
                     | sektoral (KRITIS, BaFin, AMG, etc.) | sektorspezifisch | Sektoraufsicht |
 
                     Die Erstellung paralleler Meldungen erfolgt aus der einen `DataBreach`-Akte heraus mit Re-Use der zentralen Felder; Doppelpflege ist verboten. **Cross-Reference zu DORA Art. 19**: Bei Finanzdienstleistern wird der DORA-ICT-Major-Incident-Workflow gleichzeitig getriggert; siehe ICT-Vorfalls-Verfahren.
 
                     ## 10. Gemeinsam-Verantwortliche-Koordination (Art. 26)
 
-                    In Joint-Controllership-Konstellationen (Art. 26 DSGVO) regelt die Joint-Controllership-Vereinbarung, wer die Meldung an die Aufsichtsbehoerde abgibt und wer die Betroffenenbenachrichtigung uebernimmt. Default: federfuehrend ist der gemeinsam Verantwortliche, in dessen Sphaere die Verletzung primaer eintrat. Cross-Reference: Methodik zur gemeinsamen Verantwortlichkeit.
+                    In Joint-Controllership-Konstellationen (Art. 26 DSGVO) regelt die Joint-Controllership-Vereinbarung, wer die Meldung an die Aufsichtsbehörde abgibt und wer die Betroffenenbenachrichtigung übernimmt. Default: federführend ist der gemeinsam Verantwortliche, in dessen Sphäre die Verletzung primär eintrat. Cross-Reference: Methodik zur gemeinsamen Verantwortlichkeit.
 
                     ## 11. Auftragsverarbeiter-Meldekette (Art. 33 Abs. 2)
 
-                    Auftragsverarbeiter melden jede Verletzung "unverzueglich nach Bekanntwerden" an den Verantwortlichen. SLA gegenueber dem Auftragsverarbeiter im AVV: 24 Stunden ab Detektion. Sub-Auftragsverarbeiter melden ueber den Auftragsverarbeiter mit gleicher SLA. Verstoesse gegen die SLA fuehren zu vertraglichen Konsequenzen (siehe Lieferanten-Sicherheits-Richtlinie).
+                    Auftragsverarbeiter melden jede Verletzung "unverzüglich nach Bekanntwerden" an den Verantwortlichen. SLA gegenüber dem Auftragsverarbeiter im AVV: 24 Stunden ab Detektion. Sub-Auftragsverarbeiter melden über den Auftragsverarbeiter mit gleicher SLA. Verstöße gegen die SLA führen zu vertraglichen Konsequenzen (siehe Lieferanten-Sicherheits-Richtlinie).
 
                     ## 12. Schnittstelle zu A.5.24-A.5.30 ISMS-Vorfallsmanagement
 
@@ -741,10 +741,10 @@ policy:
 
                     ## 13. Cross-References
 
-                    - **ISO 27001:2022** A.5.34, A.5.24 (Planung Vorfaelle), A.5.25 (Bewertung), A.5.26 (Reaktion), A.5.27 (Lessons Learned), A.5.28 (Beweissammlung), A.5.29 (Geschaeftskontinuitaet), A.5.30 (IKT-Bereitschaft), A.6.8 (Meldekanal).
+                    - **ISO 27001:2022** A.5.34, A.5.24 (Planung Vorfälle), A.5.25 (Bewertung), A.5.26 (Reaktion), A.5.27 (Lessons Learned), A.5.28 (Beweissammlung), A.5.29 (Geschäftskontinuität), A.5.30 (IKT-Bereitschaft), A.6.8 (Meldekanal).
                     - **ISO 27701:2025** Cl. 6.13 (Personal Data Breach Response), Cl. 7.2.7.
                     - **DSGVO** Art. 33, Art. 34, Art. 4 Nr. 12, Art. 26 (joint), Art. 28 Abs. 3 lit. f (Auftragsverarbeiter-Beistand).
-                    - **BDSG-neu** § 65 (oeffentliche Stellen).
+                    - **BDSG-neu** § 65 (öffentliche Stellen).
                     - **DORA Art. 19** (Verordnung (EU) 2022/2554) — ICT-Major-Incident-Meldepflicht (4h / 72h / 1 Monat).
                     - **NIS2 Art. 23** (Richtlinie (EU) 2022/2555).
                     - **EDSA-Leitlinie 9/2022** zur Meldung personenbezogener Datenschutzverletzungen.
@@ -758,27 +758,27 @@ policy:
                     purpose:
                         title: 'Zweck des Verfahrens'
                         body: |-
-                            Verbindliche Bearbeitung von Datenschutzverletzungen gemaess Art. 33-34 DSGVO und ISO 27701:2025 Cl. 6.13.
+                            Verbindliche Bearbeitung von Datenschutzverletzungen gemäß Art. 33-34 DSGVO und ISO 27701:2025 Cl. 6.13.
                     definition:
                         title: 'Definition'
                         body: |-
-                            Art. 4 Nr. 12 DSGVO; Vertraulichkeits-, Integritaets- und Verfuegbarkeitsverletzungen.
+                            Art. 4 Nr. 12 DSGVO; Vertraulichkeits-, Integritäts- und Verfügbarkeitsverletzungen.
                     detection:
                         title: 'Detektion und interne Meldung'
                         body: |-
-                            SIEM, Hinweise Beschaeftigte/Auftragsverarbeiter/Betroffene/Externe; SLA: 24h interne DSB-Meldung nach Bemerken.
+                            SIEM, Hinweise Beschäftigte/Auftragsverarbeiter/Betroffene/Externe; SLA: 24h interne DSB-Meldung nach Bemerken.
                     risk_assessment:
                         title: 'Risikobewertung'
                         body: |-
-                            EDSA-Leitlinie 9/2022 mit sieben Achsen; finale Bewertung durch DSB ueber `GdprBreachAssessmentService`.
+                            EDSA-Leitlinie 9/2022 mit sieben Achsen; finale Bewertung durch DSB über `GdprBreachAssessmentService`.
                     seventy_two_hour_clock:
                         title: '72h-Frist'
                         body: |-
-                            Beginn ab "Becoming aware" — Meilenstein-Sequenz T+0/4/24/48/72h; Verzoegerung nur mit Begruendung (Art. 33 Abs. 1 Satz 2).
+                            Beginn ab "Becoming aware" — Meilenstein-Sequenz T+0/4/24/48/72h; Verzögerung nur mit Begründung (Art. 33 Abs. 1 Satz 2).
                     authority_notification_content:
-                        title: 'Inhalt der Aufsichtsbehoerde-Meldung'
+                        title: 'Inhalt der Aufsichtsbehörde-Meldung'
                         body: |-
-                            Art. 33 Abs. 3 lit. a-d; erste Meldung + Nachreichung zulaessig (Art. 33 Abs. 4).
+                            Art. 33 Abs. 3 lit. a-d; erste Meldung + Nachreichung zulässig (Art. 33 Abs. 4).
                     subject_notification:
                         title: 'Benachrichtigung Betroffener'
                         body: |-
@@ -786,7 +786,7 @@ policy:
                     documentation_duty:
                         title: 'Dokumentationspflicht aller Verletzungen'
                         body: |-
-                            Art. 33 Abs. 5 — auch nicht-meldepflichtige Vorfaelle; 7 Jahre Aufbewahrung.
+                            Art. 33 Abs. 5 — auch nicht-meldepflichtige Vorfälle; 7 Jahre Aufbewahrung.
                     cross_regulatory_matrix:
                         title: 'Cross-regulatorische Matrix'
                         body: |-
@@ -794,91 +794,91 @@ policy:
                     joint_controller:
                         title: 'Joint-Controller-Koordination'
                         body: |-
-                            Art. 26 DSGVO; federfuehrend ist die Sphaere des Eintritts.
+                            Art. 26 DSGVO; federführend ist die Sphäre des Eintritts.
                     processor_chain:
                         title: 'Auftragsverarbeiter-Meldekette'
                         body: |-
-                            Art. 33 Abs. 2; AVV-SLA 24h; Sub-Auftragsverarbeiter ueber Auftragsverarbeiter.
+                            Art. 33 Abs. 2; AVV-SLA 24h; Sub-Auftragsverarbeiter über Auftragsverarbeiter.
                     isms_incident_link:
                         title: 'Schnittstelle ISMS-Vorfallsmanagement'
                         body: |-
-                            A.5.24-A.5.30; Verknuepfung `DataBreach` und `Incident`; gemeinsame Lessons Learned.
+                            A.5.24-A.5.30; Verknüpfung `DataBreach` und `Incident`; gemeinsame Lessons Learned.
                 tailoring_field:
                     lead_supervisory_authority:
-                        label: 'Federfuehrende Aufsichtsbehoerde'
+                        label: 'Federführende Aufsichtsbehörde'
                         placeholder: 'Beispiel: "Bayerisches Landesamt für Datenschutzaufsicht (BayLDA) Ansbach — Promenade 18, 91522 Ansbach. Online-Portal: www.lda.bayern.de/de/datenpannen.html. Kontakt: poststelle@lda.bayern.de."'
                     secondary_authority_portals:
-                        label: 'Sekundaere Aufsichtsbehoerden bei grenzueberschreitender Verarbeitung'
-                        placeholder: 'Beispiel: "Berliner Beauftragte für Datenschutz (Standort Berlin), Hessischer Beauftragter (Standort Frankfurt), CNIL Frankreich (Niederlassung Paris) — One-Stop-Shop-Mechanismus federfuehrend BayLDA gemaess Art. 56."'
+                        label: 'Sekundäre Aufsichtsbehörden bei grenzüberschreitender Verarbeitung'
+                        placeholder: 'Beispiel: "Berliner Beauftragte für Datenschutz (Standort Berlin), Hessischer Beauftragter (Standort Frankfurt), CNIL Frankreich (Niederlassung Paris) — One-Stop-Shop-Mechanismus federführend BayLDA gemäß Art. 56."'
                     public_communications_approver:
-                        label: 'Genehmiger oeffentlicher Kommunikation bei Art. 34'
-                        placeholder: 'Beispiel: "Co-Genehmigung durch DSB {{ roles.dpo.fullName }}, CISO {{ roles.ciso.fullName }} und Vorstand Kommunikation; bei Konzern-Verletzung zusätzlich Konzern-DSB. Pressemitteilung erst nach Aufsichtsbehoerde-Erstmeldung."'
+                        label: 'Genehmiger öffentlicher Kommunikation bei Art. 34'
+                        placeholder: 'Beispiel: "Co-Genehmigung durch DSB {{ roles.dpo.fullName }}, CISO {{ roles.ciso.fullName }} und Vorstand Kommunikation; bei Konzern-Verletzung zusätzlich Konzern-DSB. Pressemitteilung erst nach Aufsichtsbehörde-Erstmeldung."'
         iso_a534_thin_host:
             v1:
-                title: 'Privatsphaere und Schutz von PII (A.5.34)'
+                title: 'Privatsphäre und Schutz von PII (A.5.34)'
                 body: |-
-                    # Privatsphaere und Schutz von PII (A.5.34) der {{ tenant.legal_name }}
+                    # Privatsphäre und Schutz von PII (A.5.34) der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Verweis-Dokument | Norm-Anker: ISO/IEC 27001:2022 Annex A.5.34 / ISO/IEC 27002:2022 § 5.34 | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 24 Monate*
+                    *Dokumentenklasse: Verweis-Dokument | Norm-Anker: ISO/IEC 27001:2022 Annex A.5.34 / ISO/IEC 27002:2022 § 5.34 | Prüfintervall: 24 Monate*
 
                     ## 1. Zweck
 
-                    Dieses Verweis-Dokument adressiert die ISO/IEC 27001:2022 Massnahme A.5.34 ("Privacy and protection of PII"). Da der Datenschutz in der {{ tenant.legal_name }} ein eigenstaendiges Programm darstellt (Datenschutz-Managementsystem, PIMS, gemaess ISO 27701:2025), enthaelt dieses Dokument bewusst **keinen** eigenstaendigen Datenschutz-Inhalt — es verweist auf die fachlich zustaendigen Datenschutz-Dokumente.
+                    Dieses Verweis-Dokument adressiert die ISO/IEC 27001:2022 Maßnahme A.5.34 ("Privacy and protection of PII"). Da der Datenschutz in der {{ tenant.legal_name }} ein eigenständiges Programm darstellt (Datenschutz-Managementsystem, PIMS, gemäß ISO 27701:2025), enthält dieses Dokument bewusst **keinen** eigenständigen Datenschutz-Inhalt — es verweist auf die fachlich zuständigen Datenschutz-Dokumente.
 
                     ## 2. Geltungsbereich
 
-                    Dieses Dokument dient ausschliesslich als ISO-27001-A.5.34-Erfuellungsverweis und als Cross-Reference für Auditoren. Inhaltliche Vorgaben zum Datenschutz finden sich in den nachgelagerten Dokumenten unter Abschnitt 4.
+                    Dieses Dokument dient ausschließlich als ISO-27001-A.5.34-Erfüllungsverweis und als Cross-Reference für Auditoren. Inhaltliche Vorgaben zum Datenschutz finden sich in den nachgelagerten Dokumenten unter Abschnitt 4.
 
-                    ## 3. Begruendung der Verweis-Architektur
+                    ## 3. Begründung der Verweis-Architektur
 
-                    Der ISO/IEC 27002:2022 Standard formuliert in § 5.34: "The organization shall identify and meet the requirements regarding the preservation of privacy and protection of PII according to applicable laws and regulations and contractual requirements". Dies wird durch das eigenstaendige Datenschutz-Programm der Organisation erfuellt, das auf folgenden Saeulen beruht:
+                    Der ISO/IEC 27002:2022 Standard formuliert in § 5.34: "The organization shall identify and meet the requirements regarding the preservation of privacy and protection of PII according to applicable laws and regulations and contractual requirements". Dies wird durch das eigenständige Datenschutz-Programm der Organisation erfüllt, das auf folgenden Säulen beruht:
 
                     - DSGVO (Verordnung (EU) 2016/679) als zentrale gesetzliche Anforderung;
                     - BDSG-neu als deutsche Konkretisierung;
                     - ISO 27701:2025 als PIMS-Standard, der die ISMS-Klauseln um datenschutzspezifische Anforderungen erweitert;
                     - sektorspezifische Vorgaben (z. B. § 22 BDSG-neu für besondere Kategorien, AI Act, EHDS).
 
-                    Der DSB {{ roles.dpo.fullName }} ist gemaess Art. 37-39 DSGVO bestellt und in seiner Funktion vom CISO {{ roles.ciso.fullName }} **zwingend zu trennen** (BSI-Empfehlung "DSB ungleich ISB"). Die Genehmigung dieses Verweis-Dokuments erfolgt durch den DSB; CISO-Bulk-Approval kann den DSB-Sign-off nicht ueberstimmen (DSB-Veto-Mechanik gemaess ISO 27701:2025 Cl. 5.1).
+                    Der DSB {{ roles.dpo.fullName }} ist gemäß Art. 37-39 DSGVO bestellt und in seiner Funktion vom CISO {{ roles.ciso.fullName }} **zwingend zu trennen** (BSI-Empfehlung "DSB ungleich ISB"). Die Genehmigung dieses Verweis-Dokuments erfolgt durch den DSB; CISO-Bulk-Approval kann den DSB-Sign-off nicht überstimmen (DSB-Veto-Mechanik gemäß ISO 27701:2025 Cl. 5.1).
 
                     ## 4. Verbindliche Verweise
 
-                    Die A.5.34-Anforderungen werden durch folgende Dokumente erfuellt — bitte konsultieren Sie diese für Inhalte und Pflichten:
+                    Die A.5.34-Anforderungen werden durch folgende Dokumente erfüllt — bitte konsultieren Sie diese für Inhalte und Pflichten:
 
                     1. **Datenschutz-Leitlinie** (oberste Datenschutz-Norm, ISO 27701:2025 Cl. 5.2; DSGVO Art. 24).
                     2. **Verfahrensverzeichnis-Methodik** (RoPA, DSGVO Art. 30; ISO 27701:2025 Cl. 7.2.8 / 8.2.6).
-                    3. **DSFA-Methodik** (Datenschutz-Folgenabschaetzung, DSGVO Art. 35-36; ISO 27701:2025 Cl. 7.2.5).
+                    3. **DSFA-Methodik** (Datenschutz-Folgenabschätzung, DSGVO Art. 35-36; ISO 27701:2025 Cl. 7.2.5).
                     4. **Verfahren Betroffenenrechte** (DSGVO Art. 12-22; ISO 27701:2025 Cl. 7.3.x).
                     5. **Verfahren zur Meldung von Datenschutzverletzungen** (DSGVO Art. 33-34; ISO 27701:2025 Cl. 6.13; DORA Art. 19 für Finanzsektor).
                     6. **Methodik zur Festlegung der Rechtsgrundlage** (DSGVO Art. 6, 9, 10; § 22 BDSG-neu).
                     7. **Einwilligungs-Management-Richtlinie** (DSGVO Art. 7, 8).
                     8. **Methodik zur gemeinsamen Verantwortlichkeit** (DSGVO Art. 26).
-                    9. **Richtlinie zur Uebermittlung in Drittlaender** (DSGVO Kapitel V).
-                    10. **Aufbewahrungs- und Loeschrichtlinie** (DSGVO Art. 5 Abs. 1 lit. e, Art. 17).
+                    9. **Richtlinie zur Übermittlung in Drittländer** (DSGVO Kapitel V).
+                    10. **Aufbewahrungs- und Löschrichtlinie** (DSGVO Art. 5 Abs. 1 lit. e, Art. 17).
                     11. **Methodik Privacy by Design und Default** (DSGVO Art. 25).
                     12. **Bestellung und Aufgabenbeschreibung des Datenschutzbeauftragten** (DSGVO Art. 37-39).
-                    13. **Datenschutz-Schulungs- und Awareness-Programm** (Art. 39 Abs. 1 lit. b DSGVO; ISO 27701:2025 Cl. 6.4.2; ergaenzt A.6.3).
-                    14. ggf. **Richtlinie zum Umgang mit Daten Minderjaehriger** (DSGVO Art. 8) — bedingt.
+                    13. **Datenschutz-Schulungs- und Awareness-Programm** (Art. 39 Abs. 1 lit. b DSGVO; ISO 27701:2025 Cl. 6.4.2; ergänzt A.6.3).
+                    14. ggf. **Richtlinie zum Umgang mit Daten Minderjähriger** (DSGVO Art. 8) — bedingt.
                     15. ggf. **Richtlinie für besondere Kategorien personenbezogener Daten** (DSGVO Art. 9, 10; § 22 BDSG-neu) — bedingt.
 
-                    ## 5. Cross-References zu weiteren ISO-27001-Massnahmen
+                    ## 5. Cross-References zu weiteren ISO-27001-Maßnahmen
 
-                    Datenschutz beruehrt zahlreiche andere Annex-A-Massnahmen:
+                    Datenschutz berührt zahlreiche andere Annex-A-Maßnahmen:
 
                     - **A.5.31** Gesetzliche Anforderungen — DSGVO ist zentrale Anforderung.
                     - **A.5.20** Lieferantenvereinbarungen — AVV-Pflicht (DSGVO Art. 28).
                     - **A.5.24-A.5.30** Vorfallsmanagement — verzahnt mit Breach-Verfahren.
                     - **A.5.33** Schutz von Aufzeichnungen — Aufbewahrungsdisziplin.
-                    - **A.6.3** Schulung — ergaenzt durch Datenschutz-Awareness-Programm.
-                    - **A.8.10** Loeschen von Informationen — Umsetzung der Speicherbegrenzung.
-                    - **A.8.11** Datenmaskierung — Pseudonymisierung als TOM gemaess Art. 32.
-                    - **A.8.12** Data Loss Prevention — TOM gemaess Art. 32.
+                    - **A.6.3** Schulung — ergänzt durch Datenschutz-Awareness-Programm.
+                    - **A.8.10** Löschen von Informationen — Umsetzung der Speicherbegrenzung.
+                    - **A.8.11** Datenmaskierung — Pseudonymisierung als TOM gemäß Art. 32.
+                    - **A.8.12** Data Loss Prevention — TOM gemäß Art. 32.
                     - **A.8.13** Backup — auch für Datenschutzdaten geltend.
                     - **A.8.27** Sichere Systemarchitektur — Privacy by Design (Art. 25).
                     - **A.8.28** Sicheres Coding — Privacy by Design.
 
-                    ## 6. Pruef- und Aenderungszyklus
+                    ## 6. Prüf- und Änderungszyklus
 
-                    Dieses Verweis-Dokument wird alle 24 Monate ueberprueft; Aenderungen erfolgen ausschliesslich, wenn neue Datenschutz-Dokumente in das Programm aufgenommen oder bestehende Dokumente entfernt werden. Inhaltliche Datenschutz-Aenderungen werden in den jeweiligen Zieldokumenten vorgenommen, nicht hier.
+                    Dieses Verweis-Dokument wird alle 24 Monate überprüft; Änderungen erfolgen ausschließlich, wenn neue Datenschutz-Dokumente in das Programm aufgenommen oder bestehende Dokumente entfernt werden. Inhaltliche Datenschutz-Änderungen werden in den jeweiligen Zieldokumenten vorgenommen, nicht hier.
 
                     ---
 
@@ -889,15 +889,15 @@ policy:
                     purpose:
                         title: 'Zweck des Verweis-Dokuments'
                         body: |-
-                            Erfuellung des ISO/IEC 27001:2022 A.5.34-Controls durch Verweis auf das eigenstaendige Datenschutz-Programm.
+                            Erfüllung des ISO/IEC 27001:2022 A.5.34-Controls durch Verweis auf das eigenständige Datenschutz-Programm.
                     scope:
                         title: 'Geltungsbereich'
                         body: |-
                             Reines Verweis-Dokument; Inhalte stehen in nachgelagerten Datenschutz-Dokumenten.
                     rationale:
-                        title: 'Begruendung der Architektur'
+                        title: 'Begründung der Architektur'
                         body: |-
-                            DSGVO/BDSG-neu/ISO 27701:2025 erfuellen den A.5.34-Anspruch; DSB unabhängig vom CISO (BSI-Trennung; Art. 38 Abs. 3 DSGVO).
+                            DSGVO/BDSG-neu/ISO 27701:2025 erfüllen den A.5.34-Anspruch; DSB unabhängig vom CISO (BSI-Trennung; Art. 38 Abs. 3 DSGVO).
                     references:
                         title: 'Verbindliche Verweise'
                         body: |-
@@ -907,16 +907,16 @@ policy:
                         body: |-
                             A.5.31, A.5.20, A.5.24-A.5.30, A.5.33, A.6.3, A.8.10-A.8.13, A.8.27-A.8.28.
                     review:
-                        title: 'Pruefintervall'
+                        title: 'Prüfintervall'
                         body: |-
-                            24 Monate; Inhalts-Aenderungen nur ueber Zieldokumente.
+                            24 Monate; Inhalts-Änderungen nur über Zieldokumente.
                 tailoring_field:
                     standalone_documents_listed:
                         label: 'Liste der nachgelagerten Datenschutz-Dokumente'
-                        placeholder: 'Beispiel: "Vollstaendige Liste gemaess Abschnitt 4 wird waehrend des Wizard-Durchlaufs automatisch aus dem aktivierten Datenschutz-Programm der Organisation generiert; konditionale Dokumente (Kinder / Special-Cat) erscheinen nur, wenn die jeweiligen Organisations-Settings gesetzt sind."'
+                        placeholder: 'Beispiel: "Vollständige Liste gemäß Abschnitt 4 wird während des Wizard-Durchlaufs automatisch aus dem aktivierten Datenschutz-Programm der Organisation generiert; konditionale Dokumente (Kinder / Special-Cat) erscheinen nur, wenn die jeweiligen Organisations-Settings gesetzt sind."'
                     iso27701_version_used:
                         label: 'Verwendete ISO-27701-Version'
                         placeholder: 'Beispiel: "ISO/IEC 27701:2025 (Standard); Organisation kann auf :2019 wechseln, falls aktiver Audit-Zyklus dies erfordert; Klausel-Mapping wird automatisch im jeweiligen Tag-Set des Dokuments umgeschaltet."'
                     a534_audit_evidence_pointer:
                         label: 'Audit-Evidence-Pointer für A.5.34'
-                        placeholder: 'Beispiel: "Im SoA-Eintrag A.5.34 wird dieses Verweis-Dokument als zentrales Audit-Evidence-Artefakt genannt; ergaenzend werden im Audit die in Abschnitt 4 verlinkten Dokumente sowie das DSB-Sign-off-Log aus dem `audit_log`-Modul vorgelegt."'
+                        placeholder: 'Beispiel: "Im SoA-Eintrag A.5.34 wird dieses Verweis-Dokument als zentrales Audit-Evidence-Artefakt genannt; ergänzend werden im Audit die in Abschnitt 4 verlinkten Dokumente sowie das DSB-Sign-off-Log aus dem `audit_log`-Modul vorgelegt."'

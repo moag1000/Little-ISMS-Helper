@@ -110,7 +110,7 @@ policy:
                     ## 6. Supply Chain and Sub-Suppliers (A.5.21)
                     Sub-suppliers may only be engaged with prior written approval. Suppliers undertake to manage their own supply chain to equivalent standards. For critical services the supply chain must be mapped at least two tiers deep.
 
-                    ## 7. Ongoing Monitoring (A.5.22)
+                    ## 7. Continuous Monitoring (A.5.22)
                     During the relationship, monitoring is conducted commensurate with criticality: review of service reports and SLAs, annual re-assessments, ad-hoc reviews on incidents, contract changes or regulatory changes. Material deficiencies are escalated formally and entered in the risk register.
 
                     ## 8. Supplier Security Incidents
@@ -123,7 +123,7 @@ policy:
                     Cloud services are additionally evaluated by deployment model (IaaS, PaaS, SaaS) and the shared-responsibility model. Configuration security, tenant isolation, encryption at rest and in transit, key management and data-residency are documented. Where personal data are processed in third countries, appropriate safeguards under GDPR Chapter V (in particular Standard Contractual Clauses, Transfer Impact Assessment) are ensured.
 
                     ## 11. Roles and Responsibilities
-                    {{ roles.ciso.fullName }} (CISO) owns the security aspects of this policy. Procurement owns the contractual process. Contract owners per supplier own ongoing monitoring. {{ roles.dpo.fullName }} owns data-protection aspects. In case of breaches, the compliance committee decides on measures up to and including contract termination. A central supplier database serves as single source of truth.
+                    {{ roles.ciso.fullName }} (CISO) owns the security aspects of this policy. Procurement owns the contractual process. Contract owners per supplier own continuous monitoring. {{ roles.dpo.fullName }} owns data-protection aspects. In case of breaches, the compliance committee decides on measures up to and including contract termination. A central supplier database serves as single source of truth.
 
                     ## 12. Training and Awareness
                     Contract owners and procurement staff receive at least annual training on security requirements, data-processing agreements and DORA obligations. Training is documented and is a precondition for operational responsibility.
@@ -142,7 +142,7 @@ policy:
                         body: 'Register of Information for ICT third parties, concentration-risk analysis, DORA Art. 30 minimum clauses, sub-processor approval requirement.'
                     4:
                         title: 'Monitoring, Incidents and Exit'
-                        body: 'Ongoing monitoring by criticality, defined notification obligations, documented exit strategies for critical services.'
+                        body: 'Continuous monitoring by criticality, defined notification obligations, documented exit strategies for critical services.'
                     5:
                         title: 'Roles and Review'
                         body: 'CISO {{ roles.ciso.fullName }} and DPO {{ roles.dpo.fullName }} steer the policy. Annual review.'

@@ -8,26 +8,26 @@ policy:
             v1:
                 title: 'IKT-Kontinuitäts-Richtlinie'
                 body: |-
-                    # IKT-Kontinuitaets-Richtlinie der {{ tenant.legal_name }}
+                    # IKT-Kontinuitäts-Richtlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.29 (Information security during disruption), A.5.30 (ICT readiness for business continuity), A.8.13 (Backup), A.8.14 (Redundancy of information processing facilities) | ISO/IEC 27002:2022 §§ 5.29, 5.30, 8.13, 8.14 | ISO 22301:2019 (BCMS) | ISO/IEC 27031:2011 (ICT readiness) | BSI 200-4 (BCM) | DSGVO Art. 32 Abs. 1 lit. b und c | DORA Art. 11 (ICT business continuity policy), Art. 12 (Backup and restoration) | NIS2 Art. 21 Abs. 2 lit. c | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.29 (Information security during disruption), A.5.30 (ICT readiness for business continuity), A.8.13 (Backup), A.8.14 (Redundancy of information processing facilities) | ISO/IEC 27002:2022 §§ 5.29, 5.30, 8.13, 8.14 | ISO 22301:2019 (BCMS) | ISO/IEC 27031:2011 (ICT readiness) | BSI 200-4 (BCM) | DSGVO Art. 32 Abs. 1 lit. b und c | DORA Art. 11 (ICT business continuity policy), Art. 12 (Backup and restoration) | NIS2 Art. 21 Abs. 2 lit. c | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich die informationssicherheitsbezogenen Aspekte der Wiederherstellung von Informations- und Kommunikationstechnik (IKT) der {{ tenant.legal_name }} bei Stoerungen, einschliesslich Disaster Recovery, IT-Redundanz und technischem Failover. Sie setzt ISO/IEC 27001:2022 A.5.29/A.5.30/A.8.13/A.8.14 in Verbindung mit ISO 22301, BSI 200-4 und ISO/IEC 27031 verbindlich um und erfuellt die Vorgaben aus DSGVO Art. 32, DORA Art. 11/12 sowie NIS2 Art. 21. Ziel ist die Wiederanlauffaehigkeit IKT-gestuetzter Geschaeftsprozesse innerhalb der von der Business-Impact-Analyse (BIA) abgeleiteten Recovery-Ziele.
+                    Diese Richtlinie regelt verbindlich die informationssicherheitsbezogenen Aspekte der Wiederherstellung von Informations- und Kommunikationstechnik (IKT) der {{ tenant.legal_name }} bei Störungen, einschließlich Disaster Recovery, IT-Redundanz und technischem Failover. Sie setzt ISO/IEC 27001:2022 A.5.29/A.5.30/A.8.13/A.8.14 in Verbindung mit ISO 22301, BSI 200-4 und ISO/IEC 27031 verbindlich um und erfüllt die Vorgaben aus DSGVO Art. 32, DORA Art. 11/12 sowie NIS2 Art. 21. Ziel ist die Wiederanlauffähigkeit IKT-gestützter Geschäftsprozesse innerhalb der von der Business-Impact-Analyse (BIA) abgeleiteten Recovery-Ziele.
 
                     ## 2. Geltungsbereich und Abgrenzung
-                    Geltungsbereich sind alle produktiven IKT-Systeme, Cloud-Services ({{ cloud.providers }}), Netz-Infrastrukturen, unterstuetzende Dienste, kritische Drittparteien sowie zugehoerige Personal- und Standort-Ressourcen, die zur Erbringung der im ISMS-Scope befindlichen Geschaeftsprozesse erforderlich sind ({{ tenant.scope_statement }}).
+                    Geltungsbereich sind alle produktiven IKT-Systeme, Cloud-Services ({{ cloud.providers }}), Netz-Infrastrukturen, unterstützende Dienste, kritische Drittparteien sowie zugehörige Personal- und Standort-Ressourcen, die zur Erbringung der im ISMS-Scope befindlichen Geschäftsprozesse erforderlich sind ({{ tenant.scope_statement }}).
 
-                    Diese Richtlinie deckt ausschliesslich die IKT-Bereitschaft ab. Das vollstaendige BCMS gemaess ISO 22301 (BIA, Krisenstab, nicht-IT-Wiederanlaufplaene, externe Kommunikation) wird in der separaten BCM-Richtlinie geregelt. Bei Konflikten hat die BCM-Richtlinie Vorrang.
+                    Diese Richtlinie deckt ausschließlich die IKT-Bereitschaft ab. Das vollständige BCMS gemäß ISO 22301 (BIA, Krisenstab, nicht-IT-Wiederanlaufpläne, externe Kommunikation) wird in der separaten BCM-Richtlinie geregelt. Bei Konflikten hat die BCM-Richtlinie Vorrang.
 
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die IKT-Kontinuitaetsplanung einbezogen: Extremwetter, Hitzewellen mit Auswirkungen auf Rechenzentrums-Verfuegbarkeit, Wassermangel an RZ-Standorten mit Verdunstungs-Kuehlung, klimabedingte Energie-Knappheiten sowie Stoerungen kritischer Lieferanten und Energie-/Telekommunikations-Infrastruktur sind Bestandteil von Bedrohungsanalyse, Standortwahl und Resilienz-Tests.
+                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die IKT-Kontinuitätsplanung einbezogen: Extremwetter, Hitzewellen mit Auswirkungen auf Rechenzentrums-Verfügbarkeit, Wassermangel an RZ-Standorten mit Verdunstungs-Kühlung, klimabedingte Energie-Knappheiten sowie Störungen kritischer Lieferanten und Energie-/Telekommunikations-Infrastruktur sind Bestandteil von Bedrohungsanalyse, Standortwahl und Resilienz-Tests.
 
-                    ## 3. Grundsaetze
-                    - **BIA-Verankerung:** Recovery-Ziele leiten sich aus der BIA gemaess BCM-Richtlinie ab; eine isolierte IT-Sicht ohne Business-Anker ist unzulaessig.
+                    ## 3. Grundsätze
+                    - **BIA-Verankerung:** Recovery-Ziele leiten sich aus der BIA gemäß BCM-Richtlinie ab; eine isolierte IT-Sicht ohne Business-Anker ist unzulässig.
                     - **Defense in Depth:** Kombination aus geo-redundanter Architektur, Failover-Automatisierung, Backups (A.8.13), Standort-Redundanz (A.8.14) und manuellen Wiederanlauf-Prozeduren.
                     - **Tested Recovery:** Wiederherstellbarkeit ist nachzuweisen, nicht nur zu dokumentieren.
-                    - **Sichere Wiederherstellung:** Vertraulichkeit, Integritaet und Authentizitaet bleiben auch im Notbetrieb gewahrt; keine Sicherheits-Aussetzung ohne explizite Risikoakzeptanz.
-                    - **Lessons Learned:** Jede Auslosung und jede Uebung fuehrt zu nachvollziehbaren Korrektur- und Verbesserungsmassnahmen.
+                    - **Sichere Wiederherstellung:** Vertraulichkeit, Integrität und Authentizität bleiben auch im Notbetrieb gewahrt; keine Sicherheits-Aussetzung ohne explizite Risikoakzeptanz.
+                    - **Lessons Learned:** Jede Auslosung und jede Übung führt zu nachvollziehbaren Korrektur- und Verbesserungsmaßnahmen.
 
                     ## 4. RTO/RPO/MTPD-Klassen
                     Die Recovery-Ziele werden je System aus der BIA abgeleitet. Default-Klassen:
@@ -42,54 +42,54 @@ policy:
                     ## 5. Architektur-Anforderungen
                     - **Standort-Redundanz (A.8.14):** Tier 0/1 in geo-getrennten Standorten ({{ dr.sites }}); Mindest-Distanz nach RZ-Strategie.
                     - **Datenbank-Replikation:** synchron oder asynchron je RPO; Failover automatisiert.
-                    - **Cloud-Resilienz:** Multi-AZ Pflicht für Tier 0/1; Multi-Region für DSGVO-konforme Disaster-Faelle dokumentiert.
-                    - **Netz-Resilienz:** redundante Carrier ueber unterschiedliche Trassen; SD-WAN/Loadbalancing.
-                    - **Sicherheits-Komponenten:** SIEM, EDR, IAM, Backup-System sind selbst Tier-0-faehig auszulegen.
-                    - **Personal-Resilienz:** Stellvertreterregelungen für Schluesselrollen (CISO, ISB, IT-Notfall-Koordination).
+                    - **Cloud-Resilienz:** Multi-AZ Pflicht für Tier 0/1; Multi-Region für DSGVO-konforme Disaster-Fälle dokumentiert.
+                    - **Netz-Resilienz:** redundante Carrier über unterschiedliche Trassen; SD-WAN/Loadbalancing.
+                    - **Sicherheits-Komponenten:** SIEM, EDR, IAM, Backup-System sind selbst Tier-0-fähig auszulegen.
+                    - **Personal-Resilienz:** Stellvertreterregelungen für Schlüsselrollen (CISO, ISB, IT-Notfall-Koordination).
 
                     ## 6. Wiederherstellungs-Verfahren
-                    1. **Erkennung:** Monitoring-Alert oder externe Meldung löst Pruefung aus.
+                    1. **Erkennung:** Monitoring-Alert oder externe Meldung löst Prüfung aus.
                     2. **Bewertung:** Lagebewertung durch IT-Notfallorganisation; Aktivierung der entsprechenden DR-Prozedur.
-                    3. **Eskalation:** Beanspruchung des Krisenstabs gemaess BCM-Richtlinie bei Tier-0-Faellen oder Mehrfachstoerungen.
-                    4. **Failover/Wiederanlauf:** dokumentierte Prozeduren je System, mit Verantwortlichkeiten und Pruefpunkten.
-                    5. **Notbetrieb:** kompensierende Massnahmen (manuelle Verfahren, reduzierter Funktionsumfang) gemaess BC-Plan.
-                    6. **Recovery:** kontrollierte Rueckfuehrung in den Normalbetrieb.
+                    3. **Eskalation:** Beanspruchung des Krisenstabs gemäß BCM-Richtlinie bei Tier-0-Fällen oder Mehrfachstörungen.
+                    4. **Failover/Wiederanlauf:** dokumentierte Prozeduren je System, mit Verantwortlichkeiten und Prüfpunkten.
+                    5. **Notbetrieb:** kompensierende Maßnahmen (manuelle Verfahren, reduzierter Funktionsumfang) gemäß BC-Plan.
+                    6. **Recovery:** kontrollierte Rückführung in den Normalbetrieb.
                     7. **Lessons Learned:** Nachbereitung mit Massnahmenkatalog.
 
                     ## 7. Test-Programm
-                    - **Tabletop-Uebungen:** halbjaehrlich pro Tier-0-System.
+                    - **Tabletop-Übungen:** halbjährlich pro Tier-0-System.
                     - **Komponenten-/Failover-Tests:** quartalsweise.
-                    - **Voll-DR-Tests (Site-Switch):** mindestens jaehrlich.
-                    - **Ransomware-Recovery-Tests:** jaehrlich aus immutable Backup.
+                    - **Voll-DR-Tests (Site-Switch):** mindestens jährlich.
+                    - **Ransomware-Recovery-Tests:** jährlich aus immutable Backup.
                     - **Multi-Standort-Test:** alle 24 Monate (oder anlassbezogen).
 
-                    Akzeptanzkriterien: Erreichen RTO/RPO, vollstaendige Anwendungsfunktion, Datenintegritaet, Sicherheits-Komponenten verfuegbar. Ergebnisse fliessen in Management Review (Klausel 9.3) und in BCM-Uebungs-Bericht.
+                    Akzeptanzkriterien: Erreichen RTO/RPO, vollständige Anwendungsfunktion, Datenintegrität, Sicherheits-Komponenten verfügbar. Ergebnisse fließen in Management Review (Klausel 9.3) und in BCM-Übungs-Bericht.
 
                     ## 8. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | BCM-Officer, IT-Betrieb | Alle |
                     | DR-Architektur | IT-Architektur | CIO | ISB, App-Owner | – |
-                    | DR-Plaene und Tests | IT-Notfallorganisation | CIO | ISB, App-Owner, Internal Audit | Geschaeftsleitung |
-                    | RPO/RTO-Festlegung | Geschaeftsprozess-Owner | Vorstand | BCM-Officer, ISB | IT-Betrieb |
+                    | DR-Pläne und Tests | IT-Notfallorganisation | CIO | ISB, App-Owner, Internal Audit | Geschäftsleitung |
+                    | RPO/RTO-Festlegung | Geschäftsprozess-Owner | Vorstand | BCM-Officer, ISB | IT-Betrieb |
                     | Krisenkommunikation | Krisenstab-Lead | Vorstand | Legal, Communications, DSB {{ roles.dpo.fullName }} | Stakeholder |
-                    | Audit / KPI | Internal Audit | CISO | ISB, BCM | Geschaeftsleitung |
+                    | Audit / KPI | Internal Audit | CISO | ISB, BCM | Geschäftsleitung |
 
                     ## 9. Mess- und Wirksamkeits-Kriterien (KPI)
                     - Anteil Tier-0/1-Systeme mit getesteter Wiederherstellbarkeit pro Quartal (Ziel: 100 Prozent)
                     - Median Recovery-Zeit gemessen vs. RTO (Ziel: kleiner 80 Prozent der RTO)
-                    - Anteil DR-Plaene mit aktualem Pruefdatum (Ziel: groesser 95 Prozent)
-                    - Anzahl ungeplanter Tier-0-Ausfaelle laenger als RTO (Ziel: 0)
+                    - Anteil DR-Pläne mit aktualem Prüfdatum (Ziel: größer 95 Prozent)
+                    - Anzahl ungeplanter Tier-0-Ausfälle länger als RTO (Ziel: 0)
                     - Anzahl im Test entdeckter blocker-grade Befunde (Trend abnehmend)
 
                     ## 10. Eskalation und Vorfallsmanagement
-                    Stoerungen und Verdacht auf gezielte Sabotage oder Ransomware loesen die Vorfalls- und ggf. die BCM-Aktivierung aus. Meldepflichten gemaess NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}; aufsichtliche Meldungen erfolgen ueber den Krisenstab unter Beteiligung von Legal.
+                    Störungen und Verdacht auf gezielte Sabotage oder Ransomware lösen die Vorfalls- und ggf. die BCM-Aktivierung aus. Meldepflichten gemäß NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}; aufsichtliche Meldungen erfolgen über den Krisenstab unter Beteiligung von Legal.
 
                     ## 11. Ausnahmen und Abweichungen
-                    Abweichungen beduerfen einer dokumentierten Risikoakzeptanz durch CISO mit Bezug auf Risikoregister und BIA, befristet auf maximal 12 Monate.
+                    Abweichungen bedürfen einer dokumentierten Risikoakzeptanz durch CISO mit Bezug auf Risikoregister und BIA, befristet auf maximal 12 Monate.
 
-                    ## 12. Pruefung und Genehmigung
-                    Pruefung mindestens jaehrlich sowie anlassbezogen (Architekturwechsel, Lieferantenwechsel, BIA-Aktualisierung, Vorfall, regulatorische Aenderung). Genehmigungskette: {{ approval.chain }}.
+                    ## 12. Prüfung und Genehmigung
+                    Prüfung mindestens jährlich sowie anlassbezogen (Architekturwechsel, Lieferantenwechsel, BIA-Aktualisierung, Vorfall, regulatorische Änderung). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.29, A.5.30, A.7.5, A.7.11, A.7.12, A.8.13, A.8.14; ISO 22301:2019; ISO/IEC 27031:2011; BSI 200-4; CON.3, OPS.1.1.5; DSGVO Art. 32; DORA Art. 11, 12; NIS2 Art. 21 Abs. 2 lit. c.*
@@ -144,7 +144,7 @@ policy:
                             Backups (A.8.13) werden quartalsweise auf Restore-Fähigkeit
                             getestet — ein Backup, das nicht restored wurde, ist kein Backup.
                             Jeder Test produziert einen Testbericht mit Ergebnis, Abweichung
-                            vom Ziel-RTO/RPO und Korrekturmassnahmen. Lessons Learned fliessen
+                            vom Ziel-RTO/RPO und Korrekturmaßnahmen. Lessons Learned fließen
                             innerhalb von 30 Tagen in Runbooks und in die nächste Risikobewertung
                             zurück. Ein nicht durchgeführter Jahrestest ist eine Major
                             Nonconformity.
@@ -181,32 +181,32 @@ policy:
                 body: |-
                     # Threat-Intelligence-Richtlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.7 (Threat intelligence) | ISO/IEC 27002:2022 § 5.7 | BSI DER.1 (Detektion sicherheitsrelevanter Ereignisse) | BSI 200-3 | DSGVO Art. 32 | NIS2 Art. 21 Abs. 2 lit. a, Art. 29 (Information sharing) | DORA Art. 45-49 | TLP-Standard (FIRST.org) | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.7 (Threat intelligence) | ISO/IEC 27002:2022 § 5.7 | BSI DER.1 (Detektion sicherheitsrelevanter Ereignisse) | BSI 200-3 | DSGVO Art. 32 | NIS2 Art. 21 Abs. 2 lit. a, Art. 29 (Information sharing) | DORA Art. 45-49 | TLP-Standard (FIRST.org) | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich Erhebung, Analyse, Bewertung und Verteilung von Bedrohungsinformationen (Threat Intelligence) im Geltungsbereich des ISMS der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.5.7 — den mit der Revision 2022 neu eingefuehrten Control — verbindlich um und ermoeglicht den Wandel von einer reaktiven zu einer praediktiven Sicherheitsorganisation. Sie erfuellt zugleich die Vorgaben aus NIS2 Art. 21/29 (Information Sharing) und DORA Art. 45-49 (Information sharing arrangements).
+                    Diese Richtlinie regelt verbindlich Erhebung, Analyse, Bewertung und Verteilung von Bedrohungsinformationen (Threat Intelligence) im Geltungsbereich des ISMS der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.5.7 — den mit der Revision 2022 neu eingeführten Control — verbindlich um und ermöglicht den Wandel von einer reaktiven zu einer prädiktiven Sicherheitsorganisation. Sie erfüllt zugleich die Vorgaben aus NIS2 Art. 21/29 (Information Sharing) und DORA Art. 45-49 (Information sharing arrangements).
 
                     ## 2. Geltungsbereich
-                    Geltungsbereich ist der gesamte ISMS-Scope ({{ tenant.scope_statement }}). Erfasst sind alle Bedrohungs-Domaenen: Cyber-Bedrohungen, physische Bedrohungen, Insider-Bedrohungen, Supply-Chain-Bedrohungen, geopolitische Bedrohungen sowie hybride Bedrohungen kritischer Infrastruktur.
+                    Geltungsbereich ist der gesamte ISMS-Scope ({{ tenant.scope_statement }}). Erfasst sind alle Bedrohungs-Domänen: Cyber-Bedrohungen, physische Bedrohungen, Insider-Bedrohungen, Supply-Chain-Bedrohungen, geopolitische Bedrohungen sowie hybride Bedrohungen kritischer Infrastruktur.
 
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 werden Klimawandel-bezogene Bedrohungen ausdruecklich als eigene Threat-Domaene erfasst: Hitzewellen mit Auswirkungen auf RZ-Verfuegbarkeit, Extremwetter mit Stoerung kritischer Lieferanten, Wassermangel an RZ-Standorten mit Verdunstungs-Kuehlung, hybride Bedrohungen klimakritischer Infrastruktur (Energienetz, Wasser, Telekommunikation). Diese Threat-Intelligence speist die Risikobeurteilung gemaess Klausel 6.1.2.
+                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 werden Klimawandel-bezogene Bedrohungen ausdrücklich als eigene Threat-Domäne erfasst: Hitzewellen mit Auswirkungen auf RZ-Verfügbarkeit, Extremwetter mit Störung kritischer Lieferanten, Wassermangel an RZ-Standorten mit Verdunstungs-Kühlung, hybride Bedrohungen klimakritischer Infrastruktur (Energienetz, Wasser, Telekommunikation). Diese Threat-Intelligence speist die Risikobeurteilung gemäß Klausel 6.1.2.
 
                     ## 3. Quellen
-                    Mischung aus behoerdlichen, kollaborativen, kommerziellen und open-source Quellen:
+                    Mischung aus behördlichen, kollaborativen, kommerziellen und open-source Quellen:
 
-                    - **Behoerdlich:** BSI WID/CERT-Bund, CERT-EU, ENISA Advisories, BSI-Lageberichte, ggf. CISA KEV.
+                    - **Behördlich:** BSI WID/CERT-Bund, CERT-EU, ENISA Advisories, BSI-Lageberichte, ggf. CISA KEV.
                     - **Sektoral:** branchenrelevante ISAC-Mitgliedschaften ({{ isac.memberships }} — z. B. FS-ISAC für Finanz, Auto-ISAC, Health-ISAC, Allianz für Cyber-Sicherheit-Kreise des BSI).
-                    - **Kommerziell:** lizenzierte Premium-Feeds gemaess Beschaffungsentscheidung der Geschaeftsleitung.
-                    - **Open-Source / OSINT:** MITRE ATT&CK, MISP-Communities, NVD, Vendor-Advisories, Forschungs-Veroeffentlichungen.
+                    - **Kommerziell:** lizenzierte Premium-Feeds gemäß Beschaffungsentscheidung der Geschäftsleitung.
+                    - **Open-Source / OSINT:** MITRE ATT&CK, MISP-Communities, NVD, Vendor-Advisories, Forschungs-Veröffentlichungen.
                     - **Eigentelemetrie:** SIEM, EDR, Honeypots, interne Vorfalls-Lessons-Learned (siehe Logging-Richtlinie A.8.15/A.8.16).
 
                     ## 4. Klassifikation: strategisch, taktisch, operativ
-                    - **Strategisch:** Geopolitik, Akteursprofile, langfristige Trends, Sektor-Risiken. Zielgruppe: Geschaeftsleitung, Aufsichtsrat. Kadenz: monatlich konsolidiert, quartalsweise ins Management Review (Klausel 9.3).
-                    - **Taktisch:** TTPs gemaess MITRE ATT&CK; Akteurs-Kampagnen; Sektor-spezifische Modus-Operandi. Zielgruppe: Architektur, ISB, Secure-Development-Lead. Kadenz: woechentlich.
-                    - **Operativ:** IoCs (Hashes, Domains, IPs, URLs, Mutex-Namen, YARA-Regeln). Zielgruppe: SOC, EDR, Firewall-Operations. Kadenz: taeglich automatisiert.
+                    - **Strategisch:** Geopolitik, Akteursprofile, langfristige Trends, Sektor-Risiken. Zielgruppe: Geschäftsleitung, Aufsichtsrat. Kadenz: monatlich konsolidiert, quartalsweise ins Management Review (Klausel 9.3).
+                    - **Taktisch:** TTPs gemäß MITRE ATT&CK; Akteurs-Kampagnen; Sektor-spezifische Modus-Operandi. Zielgruppe: Architektur, ISB, Secure-Development-Lead. Kadenz: wöchentlich.
+                    - **Operativ:** IoCs (Hashes, Domains, IPs, URLs, Mutex-Namen, YARA-Regeln). Zielgruppe: SOC, EDR, Firewall-Operations. Kadenz: täglich automatisiert.
 
                     ## 5. Verarbeitungs-Pipeline
-                    1. **Collection:** Aufnahme via STIX/TAXII, MISP, Vendor-APIs, behoerdliche Mailing-Listen.
+                    1. **Collection:** Aufnahme via STIX/TAXII, MISP, Vendor-APIs, behördliche Mailing-Listen.
                     2. **Normalisierung:** Vereinheitlichung im internen Threat-Intelligence-Plattform (TIP)-Format.
                     3. **Anreicherung:** Mapping auf eigene Asset-Inventur (A.5.9), Schwachstellen-Inventur, MITRE-ATT&CK-Tagging.
                     4. **Bewertung:** Relevanz-Scoring (sektor-, asset-, technologie-spezifisch).
@@ -215,51 +215,51 @@ policy:
 
                     ## 6. Verteilung an operative Funktionen
                     - **SOC:** Echtzeit-Feeds via SIEM-Integration, automatisierte Detektions-Regeln.
-                    - **Vulnerability Management:** Priorisierung anhand Exploit-Aktivitaet (CISA KEV, EPSS-Score).
-                    - **Incident Response:** fallbezogene Analystenunterstuetzung mit Akteursprofil.
+                    - **Vulnerability Management:** Priorisierung anhand Exploit-Aktivität (CISA KEV, EPSS-Score).
+                    - **Incident Response:** fallbezogene Analystenunterstützung mit Akteursprofil.
                     - **Architektur und Secure Development:** TTP-Briefings mit konkreten Hardening-Empfehlungen.
                     - **Lieferantensteuerung:** Sektor- und Lieferanten-spezifische Bedrohungslagen für A.5.19-A.5.23.
 
-                    Verbindung zu A.5.5 (Behoerden-Kontakt) und A.5.6 (Special-Interest-Groups) ist gegeben.
+                    Verbindung zu A.5.5 (Behörden-Kontakt) und A.5.6 (Special-Interest-Groups) ist gegeben.
 
                     ## 7. Sharing-Verantwortung und TLP
-                    Externer Austausch in Trust-Communities (ISAC, branchenspezifische Arbeitskreise, BSI-CERT-Verbund) ist erwuenscht. Vor jeder Weitergabe ist das Traffic Light Protocol (TLP:CLEAR / GREEN / AMBER / RED) gemaess FIRST-Standard zu beachten:
+                    Externer Austausch in Trust-Communities (ISAC, branchenspezifische Arbeitskreise, BSI-CERT-Verbund) ist erwünscht. Vor jeder Weitergabe ist das Traffic Light Protocol (TLP:CLEAR / GREEN / AMBER / RED) gemäß FIRST-Standard zu beachten:
 
-                    - **TLP:CLEAR** — uneingeschraenkte Weitergabe.
+                    - **TLP:CLEAR** — uneingeschränkte Weitergabe.
                     - **TLP:GREEN** — Community-weite Weitergabe innerhalb relevanter Branche.
                     - **TLP:AMBER** — Weitergabe nur an benannte Stellen.
-                    - **TLP:RED** — verlaesst nicht den ursprunglichen Empfaengerkreis.
+                    - **TLP:RED** — verlässt nicht den ursprunglichen Empfängerkreis.
 
-                    Bei meldepflichtigen Sachverhalten (NIS2 Art. 23, DORA Art. 19): Meldung erfolgt durch CISO {{ roles.ciso.fullName }} oder beauftragte Meldeperson; rechtliche Pruefung durch DSB {{ roles.dpo.fullName }} und Legal.
+                    Bei meldepflichtigen Sachverhalten (NIS2 Art. 23, DORA Art. 19): Meldung erfolgt durch CISO {{ roles.ciso.fullName }} oder beauftragte Meldeperson; rechtliche Prüfung durch DSB {{ roles.dpo.fullName }} und Legal.
 
                     ## 8. Vertraulichkeit erhaltener Informationen
-                    Erhaltene TLP-eingestufte Informationen werden gemaess Klassifizierungs-Richtlinie verarbeitet (TLP:RED groesser/gleich STRENG VERTRAULICH; TLP:AMBER groesser/gleich VERTRAULICH). Weitergabe nur durch autorisierte Personen.
+                    Erhaltene TLP-eingestufte Informationen werden gemäß Klassifizierungs-Richtlinie verarbeitet (TLP:RED größer/gleich STRENG VERTRAULICH; TLP:AMBER größer/gleich VERTRAULICH). Weitergabe nur durch autorisierte Personen.
 
                     ## 9. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | Threat-Intel-Lead, SOC-Lead | Alle |
                     | Quellen-Auswahl | Threat-Intelligence-Lead | CISO | SOC, Vuln-Mgmt | Konsumenten |
-                    | Operative Auswertung (IoC) | SOC | CISO | IT-Betrieb, Vuln-Mgmt | Geschaeftsfuehrung |
+                    | Operative Auswertung (IoC) | SOC | CISO | IT-Betrieb, Vuln-Mgmt | Geschäftsführung |
                     | Taktische Auswertung (TTP) | Threat-Intelligence-Lead | CISO | Architektur, Secure Development | Audit |
-                    | Strategische Auswertung | CISO | Geschaeftsfuehrung | Konzern-Sicherheit | Aufsichtsrat |
-                    | Sharing mit Behoerden / ISAC | CISO | Geschaeftsfuehrung | Legal, DSB {{ roles.dpo.fullName }} | Empfaengerkreis |
+                    | Strategische Auswertung | CISO | Geschäftsführung | Konzern-Sicherheit | Aufsichtsrat |
+                    | Sharing mit Behörden / ISAC | CISO | Geschäftsführung | Legal, DSB {{ roles.dpo.fullName }} | Empfängerkreis |
 
                     ## 10. Mess- und Wirksamkeits-Kriterien (KPI)
                     - Anzahl konsumierter IoCs pro Monat (Trendmonitoring)
-                    - Trefferquote im SIEM (Ziel: groesser 60 Prozent praezise Hits, kleiner 5 Prozent Falsch-Positive)
-                    - Anteil durch Threat-Intelligence verhinderter oder frueh erkannter Vorfaelle (Ziel: jaehrlich steigend)
+                    - Trefferquote im SIEM (Ziel: größer 60 Prozent präzise Hits, kleiner 5 Prozent Falsch-Positive)
+                    - Anteil durch Threat-Intelligence verhinderter oder früh erkannter Vorfälle (Ziel: jährlich steigend)
                     - Median Time-from-Disclosure-to-Detection-Rule (Ziel: kleiner 24 Stunden bei kritischen Schwachstellen)
-                    - Anzahl quartalsweiser Briefings an Geschaeftsleitung (Ziel: 100 Prozent)
+                    - Anzahl quartalsweiser Briefings an Geschäftsleitung (Ziel: 100 Prozent)
 
-                    ## 11. Qualitaetssicherung
-                    Quellen werden jaehrlich auf Relevanz und Treffsicherheit ueberprueft. Niedrig-treffsichere Quellen werden gekuendigt oder umgewichtet. Falsch-Positive werden zentral geloggt und mit Quellen-Kennung versehen, um Quellen-Qualitaet objektiv vergleichen zu koennen.
+                    ## 11. Qualitätssicherung
+                    Quellen werden jährlich auf Relevanz und Treffsicherheit überprüft. Niedrig-treffsichere Quellen werden gekündigt oder umgewichtet. Falsch-Positive werden zentral geloggt und mit Quellen-Kennung versehen, um Quellen-Qualität objektiv vergleichen zu können.
 
                     ## 12. Eskalation
-                    Erkenntnis kritischer Bedrohung gegen die Organisation: sofortige Eskalation an CISO und Geschaeftsfuehrung, Pruefung Aktivierung des Vorfalls-Response-Prozesses (siehe Vorfalls-Richtlinie), Pruefung Kommunikation an Aufsicht und betroffene interessierte Parteien gemaess A.5.5.
+                    Erkenntnis kritischer Bedrohung gegen die Organisation: sofortige Eskalation an CISO und Geschäftsführung, Prüfung Aktivierung des Vorfalls-Response-Prozesses (siehe Vorfalls-Richtlinie), Prüfung Kommunikation an Aufsicht und betroffene interessierte Parteien gemäß A.5.5.
 
-                    ## 13. Pruef- und Aenderungszyklus
-                    Diese Richtlinie wird mindestens jaehrlich sowie anlassbezogen ueberprueft (wesentliche Aenderung der Bedrohungslage, neue geopolitische Konstellation, branchenspezifische Akteursverschiebung, Aenderung verbindlicher Meldepflichten). Frueher genehmigte Versionen bleiben gemaess Klausel 7.5 sieben Jahre archiviert. Genehmigungskette: {{ approval.chain }}.
+                    ## 13. Prüf- und Änderungszyklus
+                    Diese Richtlinie wird mindestens jährlich sowie anlassbezogen überprüft (wesentliche Änderung der Bedrohungslage, neue geopolitische Konstellation, branchenspezifische Akteursverschiebung, Änderung verbindlicher Meldepflichten). Früher genehmigte Versionen bleiben gemäß Klausel 7.5 sieben Jahre archiviert. Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.5, A.5.6, A.5.7, A.5.9, A.5.19-A.5.23, A.5.24-A.5.27, A.8.8, A.8.15-A.8.17; BSI DER.1, DER.2.1, OPS.1.1.4; DSGVO Art. 32; NIS2 Art. 21, 23, 29; DORA Art. 19, 45-49.*
@@ -287,7 +287,7 @@ policy:
                             EDR und Firewall-Blocklisten eingespielt. Taktische Reports werden
                             wöchentlich gesichtet und bewertet (Relevanz für eigene
                             Asset-Landschaft, Mapping auf vorhandene Kontrollen). Strategische
-                            Reports werden monatlich konsolidiert und fliessen quartalsweise in
+                            Reports werden monatlich konsolidiert und fließen quartalsweise in
                             das Management Review als Input "Veränderungen im Bedrohungsumfeld"
                             (Cl. 9.3.2 c). Falsch-Positive werden geloggt; Quellen mit
                             anhaltend niedriger Treffsicherheit werden re-evaluiert.
@@ -320,7 +320,7 @@ policy:
                         body: |
                             Quellen werden jährlich auf Relevanz und Treffsicherheit überprüft.
                             Kennzahlen: Anzahl konsumierter IoCs, Trefferquote im SIEM, Anteil
-                            durch Threat-Intelligence verhinderter oder frühzeitig erkannter
+                            durch Threat-Intelligence verhinderter oder früh erkannter
                             Vorfälle. Die Richtlinie selbst wird jährlich oder bei wesentlicher
                             Änderung der Bedrohungslage (z. B. neue geopolitische Lage,
                             branchenspezifische Akteursverschiebung) durch {{ roles.ciso.fullName }}
@@ -344,79 +344,79 @@ policy:
             v1:
                 title: 'Richtlinie für mobile Geräte und Telearbeit'
                 body: |-
-                    # Richtlinie für mobile Geraete und Telearbeit der {{ tenant.legal_name }}
+                    # Richtlinie für mobile Geräte und Telearbeit der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.6.7 (Remote working), A.7.9 (Security of assets off-premises), A.8.1 (User endpoint devices) | ISO/IEC 27002:2022 §§ 6.7, 7.9, 8.1 | BSI SYS.3.1 (Laptops), SYS.3.2.x (Mobile Devices), INF.8 (Haeuslicher Arbeitsplatz), INF.9 (Mobiler Arbeitsplatz) | DSGVO Art. 32 i. V. m. Art. 5 Abs. 1 lit. f | BetrVG § 87 Abs. 1 Nr. 6 | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 9 | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.6.7 (Remote working), A.7.9 (Security of assets off-premises), A.8.1 (User endpoint devices) | ISO/IEC 27002:2022 §§ 6.7, 7.9, 8.1 | BSI SYS.3.1 (Laptops), SYS.3.2.x (Mobile Devices), INF.8 (Häuslicher Arbeitsplatz), INF.9 (Mobiler Arbeitsplatz) | DSGVO Art. 32 i. V. m. Art. 5 Abs. 1 lit. f | BetrVG § 87 Abs. 1 Nr. 6 | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 9 | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich Bedingungen und Einschraenkungen der Nutzung mobiler Endgeraete (Notebooks, Smartphones, Tablets) sowie ortsungebundener Arbeit (Homeoffice, Telearbeit, mobiles Arbeiten, Workation) im Geltungsbereich der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.6.7 (explizit als topic-specific policy gefordert), A.7.9 und A.8.1 in Verbindung mit den BSI-Bausteinen SYS.3.1, SYS.3.2.x, INF.8 und INF.9 verbindlich um. Sie erfuellt zugleich Vorgaben aus DSGVO Art. 32, BetrVG § 87 Abs. 1 Nr. 6, NIS2 Art. 21 und DORA Art. 9.
+                    Diese Richtlinie regelt verbindlich Bedingungen und Einschränkungen der Nutzung mobiler Endgeräte (Notebooks, Smartphones, Tablets) sowie ortsungebundener Arbeit (Homeoffice, Telearbeit, mobiles Arbeiten, Workation) im Geltungsbereich der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.6.7 (explizit als topic-specific policy gefordert), A.7.9 und A.8.1 in Verbindung mit den BSI-Bausteinen SYS.3.1, SYS.3.2.x, INF.8 und INF.9 verbindlich um. Sie erfüllt zugleich Vorgaben aus DSGVO Art. 32, BetrVG § 87 Abs. 1 Nr. 6, NIS2 Art. 21 und DORA Art. 9.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle dienstlichen mobilen Endgeraete (Bestand: {{ mobile.fleet_size }}), private Endgeraete unter BYOD-Genehmigung sowie alle Mitarbeitenden, Auftragnehmer und Praktikantinnen/Praktikanten, die ausserhalb der Standorte der {{ tenant.legal_name }} arbeiten. Geltungsbereich ist {{ tenant.scope_statement }}.
+                    Erfasst sind alle dienstlichen mobilen Endgeräte (Bestand: {{ mobile.fleet_size }}), private Endgeräte unter BYOD-Genehmigung sowie alle Mitarbeitenden, Auftragnehmer und Praktikantinnen/Praktikanten, die außerhalb der Standorte der {{ tenant.legal_name }} arbeiten. Geltungsbereich ist {{ tenant.scope_statement }}.
 
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die Telearbeit-Konzeption einbezogen: Hitzewellen koennen Heimarbeitsplaetze beeintraechtigen (Klimatisierung, Stromausfall); Extremwetter koennen Reisen und Workations betreffen. Ausweich-Standorte und Office-Verfuegbarkeit werden in der Notfallplanung beruecksichtigt.
+                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die Telearbeit-Konzeption einbezogen: Hitzewellen können Heimarbeitsplätze beeinträchtigen (Klimatisierung, Stromausfall); Extremwetter können Reisen und Workations betreffen. Ausweich-Standorte und Office-Verfügbarkeit werden in der Notfallplanung berücksichtigt.
 
                     ## 3. Mitbestimmung und Datenschutz
-                    Der Einsatz von Geraete-Monitoring, Standortdaten oder Nutzungs-Analytik unterliegt der Mitbestimmung des Betriebsrats nach BetrVG § 87 Abs. 1 Nr. 6. Eine Betriebsvereinbarung ist herzustellen. Personenbezogene Auswertungen sind zweckgebunden, mit DSB {{ roles.dpo.fullName }} und Betriebsrat abgestimmt; eine DSFA ist erforderlich, sofern personenbezogene Bewegungs- oder Verhaltensdaten verarbeitet werden.
+                    Der Einsatz von Geräte-Monitoring, Standortdaten oder Nutzungs-Analytik unterliegt der Mitbestimmung des Betriebsrats nach BetrVG § 87 Abs. 1 Nr. 6. Eine Betriebsvereinbarung ist herzustellen. Personenbezogene Auswertungen sind zweckgebunden, mit DSB {{ roles.dpo.fullName }} und Betriebsrat abgestimmt; eine DSFA ist erforderlich, sofern personenbezogene Bewegungs- oder Verhaltensdaten verarbeitet werden.
 
                     ## 4. Genehmigte Arbeitsmodi und Standorte
-                    - **Buero:** Standardarbeitsplatz innerhalb gesicherter Standorte.
-                    - **Homeoffice:** dauerhafter Wohnsitz, mit raeumlich abgrenzbarem Arbeitsbereich.
-                    - **Mobiles Arbeiten:** wechselnde Standorte, einschliesslich Reise.
+                    - **Büro:** Standardarbeitsplatz innerhalb gesicherter Standorte.
+                    - **Homeoffice:** dauerhafter Wohnsitz, mit räumlich abgrenzbarem Arbeitsbereich.
+                    - **Mobiles Arbeiten:** wechselnde Standorte, einschließlich Reise.
                     - **Workation:** zeitlich befristetes Arbeiten an wechselnden Urlaubs-Standorten; vorab anzumelden.
 
-                    Datenresidenz: Verarbeitung personenbezogener Daten ausserhalb EU/EWR nur im Rahmen einer gueltigen Uebermittlungsgrundlage nach DSGVO Kap. V (Angemessenheitsbeschluss, SCC, BCR, Art. 49 Ausnahmen). Arbeit aus Hochrisiko-Laendern (Sanktionslisten, erhoehtes Spionagerisiko) ist genehmigungspflichtig durch CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
+                    Datenresidenz: Verarbeitung personenbezogener Daten außerhalb EU/EWR nur im Rahmen einer gültigen Übermittlungsgrundlage nach DSGVO Kap. V (Angemessenheitsbeschluss, SCC, BCR, Art. 49 Ausnahmen). Arbeit aus Hochrisiko-Ländern (Sanktionslisten, erhöhtes Spionagerisiko) ist genehmigungspflichtig durch CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
 
-                    ## 5. Endgeraete-Haertung und MDM
+                    ## 5. Endgeräte-Härtung und MDM
                     - **Mobile Device Management:** Pflichtenrollout via {{ mdm.platform }}; ohne MDM-Enrolment kein Zugang zu dienstlichen Daten.
-                    - **Vollverschluesselung:** BitLocker (Win), FileVault (macOS), LUKS2 (Linux); Mobilgeraete via Plattform-Verschluesselung.
-                    - **Lockscreen, Auto-Lock, Bildschirmsperre:** maximal 5 Minuten Inaktivitaet.
-                    - **Authentifizierung:** Geraete-PIN/Passwort gemaess Krypto-Richtlinie; biometrische Verfahren ergaenzend.
+                    - **Vollverschlüsselung:** BitLocker (Win), FileVault (macOS), LUKS2 (Linux); Mobilgeräte via Plattform-Verschlüsselung.
+                    - **Lockscreen, Auto-Lock, Bildschirmsperre:** maximal 5 Minuten Inaktivität.
+                    - **Authentifizierung:** Geräte-PIN/Passwort gemäß Krypto-Richtlinie; biometrische Verfahren ergänzend.
                     - **App-Steuerung:** App-Store-Restriktion oder Allow-Liste für Tier-0-Profile; Verbot von Sideloading.
                     - **EDR/AV:** verpflichtend (siehe Malware-Richtlinie).
-                    - **Patching:** automatisierte Sicherheits-Updates; Compliance-Pruefung im Conditional Access.
-                    - **Remote-Wipe:** bei Verlust/Diebstahl, ohne Zustimmung des Mitarbeitenden im Containerized-Profil zulaessig (BYOD: nur Container, keine Privat-Daten).
+                    - **Patching:** automatisierte Sicherheits-Updates; Compliance-Prüfung im Conditional Access.
+                    - **Remote-Wipe:** bei Verlust/Diebstahl, ohne Zustimmung des Mitarbeitenden im Containerized-Profil zulässig (BYOD: nur Container, keine Privat-Daten).
                     - **Root/Jailbreak:** verboten; automatische Detection und Blockierung.
 
                     ## 6. BYOD (Bring-Your-Own-Device)
-                    BYOD ist nur für ausgewaehlte Anwendungsfaelle und mit Genehmigung des ISB zulaessig. Voraussetzungen: MDM-Container (Work-Profile), Verschluesselung, Mindest-OS-Version, kein Root/Jailbreak, Trennung dienstlicher und privater Daten, Recht zum Container-Wipe, Schulung.
+                    BYOD ist nur für ausgewählte Anwendungsfälle und mit Genehmigung des ISB zulässig. Voraussetzungen: MDM-Container (Work-Profile), Verschlüsselung, Mindest-OS-Version, kein Root/Jailbreak, Trennung dienstlicher und privater Daten, Recht zum Container-Wipe, Schulung.
 
                     ## 7. Datenklassifikation und mobile Verarbeitung
-                    Streng vertrauliche Daten ({{ data.classification_levels }}) duerfen mobil nur in zugelassenen, MDM-verwalteten Apps verarbeitet werden; Offline-Speicherung minimieren. Sichtschutz-Folie auf Notebooks Pflicht; Vermeidung lautstaendiger Kommunikation in oeffentlichen Raeumen; Sperrbildschirm bei Abwesenheit.
+                    Streng vertrauliche Daten ({{ data.classification_levels }}) dürfen mobil nur in zugelassenen, MDM-verwalteten Apps verarbeitet werden; Offline-Speicherung minimieren. Sichtschutz-Folie auf Notebooks Pflicht; Vermeidung lautständiger Kommunikation in öffentlichen Räumen; Sperrbildschirm bei Abwesenheit.
 
                     ## 8. Netz und Zugang
-                    - Remote-Zugriff via ZTNA oder VPN mit MFA und Geraete-Compliance-Pruefung (siehe Netz-Richtlinie).
-                    - Oeffentliche WLAN nur ueber VPN; bevorzugt Tethering ueber dienstliches Mobilgeraet.
-                    - Drucker/USB im Heimumfeld nur, wenn dienstlich genehmigt; Datenspeicherung auf privaten Geraeten verboten.
+                    - Remote-Zugriff via ZTNA oder VPN mit MFA und Geräte-Compliance-Prüfung (siehe Netz-Richtlinie).
+                    - Öffentliche WLAN nur über VPN; bevorzugt Tethering über dienstliches Mobilgerät.
+                    - Drucker/USB im Heimumfeld nur, wenn dienstlich genehmigt; Datenspeicherung auf privaten Geräten verboten.
 
                     ## 9. Heim-Arbeitsplatz (BSI INF.8)
-                    Anforderungen Heimarbeitsplatz: separater abschliessbarer Arbeitsbereich oder mindestens physische Trennung von Familienmitgliedern; Schutz vor Sichtkontakt durch Dritte; sichere Aufbewahrung dienstlicher Unterlagen (abschliessbarer Schrank); Strom-/Internet-Verfuegbarkeit; Aufzeichnung von Schluesselpersonen-Bereitschaft im DR-Plan. Mitarbeitende bestaetigen jaehrlich die Anforderungen per Self-Attestation.
+                    Anforderungen Heimarbeitsplatz: separater abschliessbarer Arbeitsbereich oder mindestens physische Trennung von Familienmitgliedern; Schutz vor Sichtkontakt durch Dritte; sichere Aufbewahrung dienstlicher Unterlagen (abschliessbarer Schrank); Strom-/Internet-Verfügbarkeit; Aufzeichnung von Schlüsselpersonen-Bereitschaft im DR-Plan. Mitarbeitende bestätigen jährlich die Anforderungen per Self-Attestation.
 
                     ## 10. Verlust, Diebstahl, Schaden
-                    Verlust oder Diebstahl ist sofort an IT-Service-Desk und ISB zu melden. Sofortmassnahmen: Konten-Sperrung, Geraete-Sperrung, Remote-Wipe, Pruefung Datenschutz-Vorfall (DSGVO Art. 33/34) durch DSB {{ roles.dpo.fullName }}. Verlust streng vertraulicher Daten ist meldepflichtig.
+                    Verlust oder Diebstahl ist sofort an IT-Service-Desk und ISB zu melden. Sofortmaßnahmen: Konten-Sperrung, Geräte-Sperrung, Remote-Wipe, Prüfung Datenschutz-Vorfall (DSGVO Art. 33/34) durch DSB {{ roles.dpo.fullName }}. Verlust streng vertraulicher Daten ist meldepflichtig.
 
                     ## 11. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | HR, DSB, Betriebsrat | Alle |
                     | MDM-Betrieb | IT-Betrieb | CIO | ISB | – |
                     | Genehmigung Hochrisiko-Standorte | CISO | Vorstand | DSB, Legal | Antragsteller |
                     | Awareness | HR | CISO | ISB | Alle |
-                    | Audit / KPI | Internal Audit | CISO | ISB | Geschaeftsleitung |
+                    | Audit / KPI | Internal Audit | CISO | ISB | Geschäftsleitung |
 
                     ## 12. Mess- und Wirksamkeits-Kriterien (KPI)
-                    - Anteil Endgeraete im MDM (Ziel: 100 Prozent)
-                    - Anteil Endgeraete mit aktuellem Patch-Stand (Ziel: groesser 98 Prozent)
-                    - Anteil verschluesselter Endgeraete (Ziel: 100 Prozent)
+                    - Anteil Endgeräte im MDM (Ziel: 100 Prozent)
+                    - Anteil Endgeräte mit aktuellem Patch-Stand (Ziel: größer 98 Prozent)
+                    - Anteil verschlüsselter Endgeräte (Ziel: 100 Prozent)
                     - Mittlere Time-to-Wipe nach Verlustmeldung (Ziel: kleiner 4 Stunden)
-                    - Anteil Mitarbeitender mit aktualer Telearbeit-Schulung (Ziel: groesser 95 Prozent)
-                    - Anzahl Datenschutz-Vorfaelle aus mobiler Verarbeitung (Trend abnehmend)
+                    - Anteil Mitarbeitender mit aktualer Telearbeit-Schulung (Ziel: größer 95 Prozent)
+                    - Anzahl Datenschutz-Vorfälle aus mobiler Verarbeitung (Trend abnehmend)
 
                     ## 13. Eskalation und Vorfallsmanagement
-                    Verstoesse oder Vorfaelle eskalieren ueber den ISB an CISO. Meldepflichten gemaess NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
+                    Verstöße oder Vorfälle eskalieren über den ISB an CISO. Meldepflichten gemäß NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
 
-                    ## 14. Ausnahmen und Pruefung
-                    Abweichungen beduerfen einer dokumentierten Risikoakzeptanz durch CISO. Pruefung mindestens jaehrlich sowie anlassbezogen (neuer Plattform-/Geraetetyp, neue Bedrohungslage, regulatorische Aenderung). Genehmigungskette: {{ approval.chain }}.
+                    ## 14. Ausnahmen und Prüfung
+                    Abweichungen bedürfen einer dokumentierten Risikoakzeptanz durch CISO. Prüfung mindestens jährlich sowie anlassbezogen (neuer Plattform-/Gerätetyp, neue Bedrohungslage, regulatorische Änderung). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.10, A.5.14, A.6.5, A.6.7, A.7.5, A.7.7, A.7.9, A.8.1, A.8.7, A.8.8, A.8.20-A.8.23, A.8.24; BSI SYS.3.1, SYS.3.2.x, INF.8, INF.9, ORP.4; DSGVO Art. 5, 32, 33-35, 44-49; BetrVG § 87 Abs. 1 Nr. 6; NIS2 Art. 21; DORA Art. 9.*
@@ -428,8 +428,8 @@ policy:
                             {{ tenant.legal_name }} unterscheidet drei Arbeitsmodi: **Büro**
                             (Standardarbeitsplatz innerhalb gesicherter Standorte), **Homeoffice**
                             (vom dauerhaften Wohnsitz aus, mit räumlich abgrenzbarem Arbeitsbereich)
-                            und **mobiles Arbeiten** (wechselnde Standorte, einschliesslich Reise).
-                            Datenresidenz: Die Verarbeitung personenbezogener Daten ausserhalb der
+                            und **mobiles Arbeiten** (wechselnde Standorte, einschließlich Reise).
+                            Datenresidenz: Die Verarbeitung personenbezogener Daten außerhalb der
                             EU/EWR ist nur im Rahmen einer gültigen Übermittlungsgrundlage nach
                             DSGVO Kap. V zulässig. Arbeit aus Hochrisiko-Ländern (Sanktionslisten,
                             Spionagerisiko) ist genehmigungspflichtig durch {{ roles.ciso.fullName }}
@@ -463,7 +463,7 @@ policy:
                     4:
                         title: 'Netzwerk-, VPN- und Public-Wi-Fi-Anforderungen'
                         body: |
-                            Der Zugriff auf Unternehmenssysteme von ausserhalb gesicherter Standorte
+                            Der Zugriff auf Unternehmenssysteme von außerhalb gesicherter Standorte
                             erfolgt ausnahmslos über VPN oder Zero-Trust Network Access (ZTNA) mit
                             mehrstufiger Authentifizierung (MFA, A.8.5). Direkte Verbindungen zu
                             internen Diensten ohne VPN/ZTNA sind unzulässig. Öffentliche WLAN-Netze
@@ -505,73 +505,73 @@ policy:
                 body: |-
                     # Asset-Management-Richtlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.9 (Inventory of information and other associated assets), A.5.10 (Acceptable use), A.5.11 (Return of assets), A.5.12 (Classification) | ISO/IEC 27002:2022 §§ 5.9-5.12 | BSI ORP.1 (Organisation), ISMS.1 (IS-Management) | DSGVO Art. 30, 32 | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 8 (Identification) | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.5.9 (Inventory of information and other associated assets), A.5.10 (Acceptable use), A.5.11 (Return of assets), A.5.12 (Classification) | ISO/IEC 27002:2022 §§ 5.9-5.12 | BSI ORP.1 (Organisation), ISMS.1 (IS-Management) | DSGVO Art. 30, 32 | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 8 (Identification) | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich Identifizierung, Verzeichnung, Eigentumszuweisung, Klassifizierung, akzeptable Nutzung und geordnete Aussonderung von Informations- und IT-Vermoegenswerten ("Assets") der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.5.9-A.5.12 in Verbindung mit BSI ORP.1 verbindlich um und schafft die unverzichtbare Datenbasis für Risikobeurteilung (Klausel 6.1.2), Schutzbedarfsfeststellung, Lieferantensteuerung und Vorfallsanalyse. Erfuellt zugleich Anforderungen aus DSGVO Art. 30/32, DORA Art. 8 und NIS2 Art. 21.
+                    Diese Richtlinie regelt verbindlich Identifizierung, Verzeichnung, Eigentumszuweisung, Klassifizierung, akzeptable Nutzung und geordnete Aussonderung von Informations- und IT-Vermögenswerten ("Assets") der {{ tenant.legal_name }}. Sie setzt ISO/IEC 27001:2022 A.5.9-A.5.12 in Verbindung mit BSI ORP.1 verbindlich um und schafft die unverzichtbare Datenbasis für Risikobeurteilung (Klausel 6.1.2), Schutzbedarfsfeststellung, Lieferantensteuerung und Vorfallsanalyse. Erfüllt zugleich Anforderungen aus DSGVO Art. 30/32, DORA Art. 8 und NIS2 Art. 21.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Asset-Klassen im ISMS-Scope ({{ tenant.scope_statement }}): Informationen/Daten, Hardware, Software/Lizenzen, Cloud- und SaaS-Dienste, Netzkomponenten, OT/ICS, unterstuetzende Dienste (Strom, Kuehlung, Konnektivitaet), kritische Personen-Rollen, sowie immaterielle Vermoegenswerte (Marken, Vertraege, Verfahren). Geltungsbereich umfasst alle Mitarbeitenden, Auftragnehmer, Praktikantinnen/Praktikanten und Drittparteien (Auftragsverarbeiter im Sinne DSGVO Art. 28).
+                    Erfasst sind alle Asset-Klassen im ISMS-Scope ({{ tenant.scope_statement }}): Informationen/Daten, Hardware, Software/Lizenzen, Cloud- und SaaS-Dienste, Netzkomponenten, OT/ICS, unterstützende Dienste (Strom, Kühlung, Konnektivität), kritische Personen-Rollen, sowie immaterielle Vermögenswerte (Marken, Verträge, Verfahren). Geltungsbereich umfasst alle Mitarbeitenden, Auftragnehmer, Praktikantinnen/Praktikanten und Drittparteien (Auftragsverarbeiter im Sinne DSGVO Art. 28).
 
                     Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die Asset-Bewertung einbezogen: Standort-Risiken (Hochwasser, Hitzewelle), Versorgungsrisiken (Energie, Wasser), Lieferanten-Resilienz und Lebenszyklus-Aspekte (Energieverbrauch, Wiederverwendung, fachgerechtes Recycling) sind im Asset-Inventar zu pflegen.
 
-                    ## 3. Grundsaetze
-                    - **Vollstaendigkeit:** kein Asset ohne Eintrag im fuehrenden Inventar.
+                    ## 3. Grundsätze
+                    - **Vollständigkeit:** kein Asset ohne Eintrag im führenden Inventar.
                     - **Eindeutige Identifikation:** ID, Name, Typ, Standort, technische Merkmale.
                     - **Eigentum:** jedes Asset hat einen benannten Asset-Owner und einen Asset-Custodian (technischer Verantwortlicher).
-                    - **Klassifizierung:** Schutzbedarf je Asset und Datentyp gemaess Klassifizierungs-Richtlinie ({{ data.classification_levels }}).
-                    - **Lebenszyklus:** Beschaffung, Inbetriebnahme, Aenderung, Aussonderung — vollstaendig dokumentiert.
-                    - **Synchronizitaet:** automatischer Abgleich CMDB ↔ Discovery-Tools mindestens taeglich.
+                    - **Klassifizierung:** Schutzbedarf je Asset und Datentyp gemäß Klassifizierungs-Richtlinie ({{ data.classification_levels }}).
+                    - **Lebenszyklus:** Beschaffung, Inbetriebnahme, Änderung, Aussonderung — vollständig dokumentiert.
+                    - **Synchronizität:** automatischer Abgleich CMDB ↔ Discovery-Tools mindestens täglich.
 
                     ## 4. Asset-Kategorien und Mindest-Attribute
                     | Kategorie | Mindest-Attribute |
                     |---|---|
-                    | Informationen / Daten | Eigentuemer, Klassifizierung, Speicherort(e), Aufbewahrung, gesetzliche Pflichten |
+                    | Informationen / Daten | Eigentümer, Klassifizierung, Speicherort(e), Aufbewahrung, gesetzliche Pflichten |
                     | Hardware | Hersteller, Modell, Seriennummer, Standort, Owner, Custodian, Garantie |
                     | Software / Lizenzen | Hersteller, Version, Lizenztyp, Anzahl, Vertragspartner, EoL |
-                    | Cloud-/SaaS-Service | Provider, Region, Tenant-ID, Datenklassen, Vertrag (AVV), Schluessel-Hoheit |
+                    | Cloud-/SaaS-Service | Provider, Region, Tenant-ID, Datenklassen, Vertrag (AVV), Schlüssel-Hoheit |
                     | Netzkomponente | Hersteller, OS/Firmware, Standort, Zone, Owner |
                     | OT/ICS | Hersteller, Modell, Patch-Status, Hersteller-Support, Wartungsfenster |
                     | Personen-Rolle | Funktion, Stellvertreter, Berechtigungsprofil |
-                    | Unterstuetzender Dienst | Anbieter, SLA, Redundanz, Lieferant |
+                    | Unterstützender Dienst | Anbieter, SLA, Redundanz, Lieferant |
 
                     ## 5. Klassifizierung und Handhabung (A.5.12-A.5.13)
-                    Klassifizierungsstufen ({{ data.classification_levels }}) je Asset und Datentyp. Handhabungs-Regeln (Speicherung, Uebertragung, Druck, Vernichtung) sind je Stufe definiert (siehe Klassifizierungs-Richtlinie).
+                    Klassifizierungsstufen ({{ data.classification_levels }}) je Asset und Datentyp. Handhabungs-Regeln (Speicherung, Übertragung, Druck, Vernichtung) sind je Stufe definiert (siehe Klassifizierungs-Richtlinie).
 
                     ## 6. Akzeptable Nutzung (A.5.10)
-                    Acceptable-Use-Policy ist Pflichtbestandteil der Mitarbeitenden-Bestimmungen (siehe HR-Richtlinie A.6.2). Verbote: private Vermarktung, illegale Inhalte, Kompromittierung Dritter. Privat-Nutzung dienstlicher Geraete: gemaess Betriebsvereinbarung (Mitbestimmung BetrVG § 87).
+                    Acceptable-Use-Policy ist Pflichtbestandteil der Mitarbeitenden-Bestimmungen (siehe HR-Richtlinie A.6.2). Verbote: private Vermarktung, illegale Inhalte, Kompromittierung Dritter. Privat-Nutzung dienstlicher Geräte: gemäß Betriebsvereinbarung (Mitbestimmung BetrVG § 87).
 
-                    ## 7. Rueckgabe von Vermoegenswerten (A.5.11)
-                    Rueckgabeprozess bei Personalwechsel oder Vertragsende: Geraete, Datentraeger, Schluessel, Token, Ausweise, Software-Lizenzen. Off-/On-Boarding-Checkliste in HR und IT-Service-Desk; Bestaetigung dokumentiert. Beendigung der Berechtigungen am letzten Arbeitstag (Just-in-Time-Sperre).
+                    ## 7. Rückgabe von Vermögenswerten (A.5.11)
+                    Rückgabeprozess bei Personalwechsel oder Vertragsende: Geräte, Datenträger, Schlüssel, Token, Ausweise, Software-Lizenzen. Off-/On-Boarding-Checkliste in HR und IT-Service-Desk; Bestätigung dokumentiert. Beendigung der Berechtigungen am letzten Arbeitstag (Just-in-Time-Sperre).
 
                     ## 8. Aussonderung und Wiederverwertung
-                    Sichere Loeschung gemaess NIST SP 800-88 oder physische Vernichtung gemaess DIN 66399 (Schutzklasse mindestens 3, je nach Schutzbedarf hoeher). Entsorgungs- und Vernichtungsnachweise mindestens 3 Jahre archivieren. Klimaschutz: priorisierte Wiederverwendung gegenueber Vernichtung, sofern sicherheitsvertraeglich.
+                    Sichere Löschung gemäß NIST SP 800-88 oder physische Vernichtung gemäß DIN 66399 (Schutzklasse mindestens 3, je nach Schutzbedarf höher). Entsorgungs- und Vernichtungsnachweise mindestens 3 Jahre archivieren. Klimaschutz: priorisierte Wiederverwendung gegenüber Vernichtung, sofern sicherheitsverträglich.
 
-                    ## 9. Verzeichnis von Verarbeitungstaetigkeiten (DSGVO Art. 30)
-                    Personenbezogene Daten-Assets fliessen in das Verzeichnis von Verarbeitungstaetigkeiten ein; Querverweise sind zu pflegen. DSB {{ roles.dpo.fullName }} erhaelt Schreib-/Leserecht. AVV-Vertraege sind je betroffenem Auftragsverarbeiter referenziert.
+                    ## 9. Verzeichnis von Verarbeitungstätigkeiten (DSGVO Art. 30)
+                    Personenbezogene Daten-Assets fließen in das Verzeichnis von Verarbeitungstätigkeiten ein; Querverweise sind zu pflegen. DSB {{ roles.dpo.fullName }} erhält Schreib-/Leserecht. AVV-Verträge sind je betroffenem Auftragsverarbeiter referenziert.
 
                     ## 10. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | IT-Betrieb, DSB | Alle |
                     | Pflege CMDB / Inventar | IT-Betrieb / Asset-Manager | CIO | Asset-Owner, App-Owner | Audit |
                     | Asset-Klassifizierung | Asset-Owner | Vorstand | ISB, DSB | Internal Audit |
                     | Beschaffung / Aussonderung | Einkauf, IT-Betrieb | CIO | ISB, DSB, Legal | – |
-                    | Audit / KPI | Internal Audit | CISO | ISB | Geschaeftsleitung |
+                    | Audit / KPI | Internal Audit | CISO | ISB | Geschäftsleitung |
 
                     ## 11. Mess- und Wirksamkeits-Kriterien (KPI)
                     - Anteil Assets mit benanntem Owner (Ziel: 100 Prozent)
                     - Anteil Assets mit Klassifizierung (Ziel: 100 Prozent)
-                    - Discovery-Drift (CMDB-Pflege-Quote, Ziel: groesser 98 Prozent in 7 Tagen)
+                    - Discovery-Drift (CMDB-Pflege-Quote, Ziel: größer 98 Prozent in 7 Tagen)
                     - Anzahl Audit-Findings "Asset ohne Owner" (Ziel: 0)
-                    - Anteil Aussonderungs-Nachweise vollstaendig (Ziel: 100 Prozent)
+                    - Anteil Aussonderungs-Nachweise vollständig (Ziel: 100 Prozent)
                     - Anteil personenbezogener Assets mit Eintrag im DSGVO-Art-30-Verzeichnis (Ziel: 100 Prozent)
 
                     ## 12. Eskalation und Vorfallsmanagement
-                    Inventar-Luecken oder fehlende Owner werden quartalsweise an ISMS-Lenkungskreis eskaliert. Verlust/Diebstahl wird gemaess Mobile-Richtlinie und Vorfalls-Richtlinie behandelt. Meldepflichten gemaess NIS2 Art. 23, DORA Art. 19, DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
+                    Inventar-Lücken oder fehlende Owner werden quartalsweise an ISMS-Lenkungskreis eskaliert. Verlust/Diebstahl wird gemäß Mobile-Richtlinie und Vorfalls-Richtlinie behandelt. Meldepflichten gemäß NIS2 Art. 23, DORA Art. 19, DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
 
-                    ## 13. Pruefung und Genehmigung
-                    Pruefung mindestens jaehrlich sowie anlassbezogen (Re-Organisation, Lieferantenwechsel, neuer Standort, regulatorische Aenderung). Genehmigungskette: {{ approval.chain }}.
+                    ## 13. Prüfung und Genehmigung
+                    Prüfung mindestens jährlich sowie anlassbezogen (Re-Organisation, Lieferantenwechsel, neuer Standort, regulatorische Änderung). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.9-A.5.13, A.5.19-A.5.23, A.7.9, A.7.14, A.8.1, A.8.7, A.8.10-A.8.12, A.8.32; BSI ORP.1, ISMS.1, CON.1, CON.2; DSGVO Art. 28, 30, 32; NIS2 Art. 21 Abs. 2 lit. e; DORA Art. 8.*
@@ -594,7 +594,7 @@ policy:
                         title: 'Eigentumszuweisung und Verantwortlichkeiten'
                         body: |
                             Jedes Asset hat **genau einen** benannten Asset-Eigentümer (Asset Owner).
-                            Der Eigentümer ist verantwortlich für: Klassifizierung gemäss
+                            Der Eigentümer ist verantwortlich für: Klassifizierung gemäß
                             Schutzbedarfsskala ({{ asset.classification_levels }}), Zugriffsrechte-
                             Reviews (mindestens jährlich, A.5.18), Lebenszyklus-Entscheidungen
                             (Beschaffung, Änderung, Aussonderung) und Sicherstellung der Einhaltung
@@ -607,12 +607,12 @@ policy:
                         body: |
                             Es gilt das organisationsweite Klassifizierungsschema mit den Stufen
                             {{ asset.classification_levels }} (typisch: öffentlich / intern /
-                            vertraulich / streng vertraulich). Jedes Asset wird gemäss Schutzbedarf
+                            vertraulich / streng vertraulich). Jedes Asset wird gemäß Schutzbedarf
                             (Vertraulichkeit, Integrität, Verfügbarkeit — VIV) klassifiziert.
                             Vererbung: zusammengesetzte Assets erben die höchste Klassifizierung
                             ihrer Bestandteile (Maximumprinzip). Die Kennzeichnung erfolgt
                             elektronisch (Metadaten, Wasserzeichen) und/oder physisch (Etikett,
-                            Asset-Tag) gemäss separater Klassifizierungs-Richtlinie.
+                            Asset-Tag) gemäß separater Klassifizierungs-Richtlinie.
                     4:
                         title: 'Akzeptable Nutzung'
                         body: |
@@ -621,13 +621,13 @@ policy:
                             dienstlicher Daten in nicht freigegebenen Cloud-Diensten ("Schatten-IT"),
                             Verbot der Weitergabe von Authentifizierungsinformationen, Pflicht zur
                             Sperrung unbeaufsichtigter Bildschirme (Clear Screen — A.7.7),
-                            Aufräumpflicht für klassifizierte Dokumente (Clear Desk). Verstösse
+                            Aufräumpflicht für klassifizierte Dokumente (Clear Desk). Verstöße
                             werden im disziplinarischen Verfahren (A.6.4) geahndet.
                     5:
                         title: 'Lebenszyklus, Rückgabe und sichere Entsorgung'
                         body: |
                             Jedes Asset durchläuft einen definierten Lebenszyklus: Beschaffung →
-                            Inbetriebnahme → produktive Nutzung → Änderung → Ausserbetriebnahme →
+                            Inbetriebnahme → produktive Nutzung → Änderung → Außerbetriebnahme →
                             sichere Entsorgung oder Wiederverwendung. Bei Beendigung des
                             Arbeitsverhältnisses oder Funktionswechsels werden alle Assets
                             zurückgegeben (§5.11). Die sichere Entsorgung erfolgt nach §7.14
@@ -658,66 +658,66 @@ policy:
                 body: |-
                     # Personalsicherheits-Richtlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.6.1 (Screening), A.6.2 (Terms and conditions of employment), A.6.3 (Information security awareness, education and training), A.6.4 (Disciplinary process), A.6.5 (Responsibilities after termination or change of employment), A.6.6 (Confidentiality or non-disclosure agreements), A.6.7 (Remote working) | ISO/IEC 27002:2022 §§ 6.1-6.7 | BSI ORP.2 (Personal), ORP.3 (Sensibilisierung und Schulung) | DSGVO Art. 5, 32, 88; BDSG § 26 | BetrVG §§ 87 Abs. 1 Nr. 6, 75 | NIS2 Art. 21 Abs. 2 lit. g | DORA Art. 13 (Awareness) | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.6.1 (Screening), A.6.2 (Terms and conditions of employment), A.6.3 (Information security awareness, education and training), A.6.4 (Disciplinary process), A.6.5 (Responsibilities after termination or change of employment), A.6.6 (Confidentiality or non-disclosure agreements), A.6.7 (Remote working) | ISO/IEC 27002:2022 §§ 6.1-6.7 | BSI ORP.2 (Personal), ORP.3 (Sensibilisierung und Schulung) | DSGVO Art. 5, 32, 88; BDSG § 26 | BetrVG §§ 87 Abs. 1 Nr. 6, 75 | NIS2 Art. 21 Abs. 2 lit. g | DORA Art. 13 (Awareness) | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich die informationssicherheits-relevanten Aspekte des Personalwesens entlang des Mitarbeitenden-Lebenszyklus (Vor-Anstellung, waehrend der Beschaeftigung, bei Beendigung oder Funktionswechsel). Sie setzt ISO/IEC 27001:2022 A.6.1-A.6.7 in Verbindung mit BSI ORP.2/ORP.3 verbindlich um und beachtet zugleich BDSG § 26, DSGVO Art. 88, BetrVG §§ 75/87 sowie NIS2/DORA-Anforderungen.
+                    Diese Richtlinie regelt verbindlich die informationssicherheits-relevanten Aspekte des Personalwesens entlang des Mitarbeitenden-Lebenszyklus (Vor-Anstellung, während der Beschäftigung, bei Beendigung oder Funktionswechsel). Sie setzt ISO/IEC 27001:2022 A.6.1-A.6.7 in Verbindung mit BSI ORP.2/ORP.3 verbindlich um und beachtet zugleich BDSG § 26, DSGVO Art. 88, BetrVG §§ 75/87 sowie NIS2/DORA-Anforderungen.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Beschaeftigten unabhängig vom Beschaeftigungsverhaeltnis (Festanstellung, Befristung, Werkstudierende, Praktikantinnen und Praktikanten, Leiharbeit, Freelancer mit Zugriff auf Informations-Assets), sowie Auftragnehmer im ISMS-Scope ({{ tenant.scope_statement }}). Verbund-Tochtergesellschaften gemaess Konzernvereinbarung.
+                    Erfasst sind alle Beschäftigten unabhängig vom Beschäftigungsverhältnis (Festanstellung, Befristung, Werkstudierende, Praktikantinnen und Praktikanten, Leiharbeit, Freelancer mit Zugriff auf Informations-Assets), sowie Auftragnehmer im ISMS-Scope ({{ tenant.scope_statement }}). Verbund-Tochtergesellschaften gemäß Konzernvereinbarung.
 
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor betrachtet: Aenderungen in Reise- und Praesenz-Mustern (z. B. Ausfall von Verkehrstraegern bei Extremwetter), gesundheitliche Belastungen (Hitze) und psychische Resilienz von Schluesselpersonal sind in Personalplanung und BCP einzubeziehen.
+                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor betrachtet: Änderungen in Reise- und Präsenz-Mustern (z. B. Ausfall von Verkehrsträgern bei Extremwetter), gesundheitliche Belastungen (Hitze) und psychische Resilienz von Schlüsselpersonal sind in Personalplanung und BCP einzubeziehen.
 
                     ## 3. Mitbestimmung und Datenschutz
-                    Massnahmen, die zur Verhaltens- oder Leistungskontrolle geeignet sind (Awareness-Plattformen mit Tracking, Phishing-Simulationen mit Personenbezug, Endpoint-/Geraete-Monitoring), unterliegen Mitbestimmung nach BetrVG § 87 Abs. 1 Nr. 6 und sind in einer Betriebsvereinbarung zu regeln. Personenbezogene Verarbeitungen erfuellen DSGVO Art. 5 (Datenminimierung, Zweckbindung) und sind im Verzeichnis von Verarbeitungstaetigkeiten gefuehrt; DSB {{ roles.dpo.fullName }} wird einbezogen. Disziplinarmassnahmen folgen den arbeitsrechtlichen Grundsaetzen (Anhoerung, Verhaeltnismaessigkeit).
+                    Maßnahmen, die zur Verhaltens- oder Leistungskontrolle geeignet sind (Awareness-Plattformen mit Tracking, Phishing-Simulationen mit Personenbezug, Endpoint-/Geräte-Monitoring), unterliegen Mitbestimmung nach BetrVG § 87 Abs. 1 Nr. 6 und sind in einer Betriebsvereinbarung zu regeln. Personenbezogene Verarbeitungen erfüllen DSGVO Art. 5 (Datenminimierung, Zweckbindung) und sind im Verzeichnis von Verarbeitungstätigkeiten geführt; DSB {{ roles.dpo.fullName }} wird einbezogen. Disziplinarmassnahmen folgen den arbeitsrechtlichen Grundsätzen (Anhörung, Verhältnismäßigkeit).
 
                     ## 4. Vor-Anstellung (A.6.1, A.6.2, A.6.6)
-                    - **Screening:** risikobasiert; Identitaetspruefung, Plausibilisierung, Referenzen. Fuer sicherheitskritische Rollen zusätzlich Fuehrungszeugnis nach BZRG § 30, ggf. erweiterte Sicherheitsueberpruefung gemaess SUeG (sofern anwendbar).
-                    - **Vertraege:** Arbeitsvertrag enthaelt Sicherheits- und Vertraulichkeitsklauseln; NDA für hoch schutzbeduerftige Funktionen sowie für Externe.
-                    - **Datenschutz:** Bewerber-Daten gemaess BDSG § 26 / DSGVO Art. 88 verarbeitet; Loeschung gemaess Aufbewahrungs-Konzept.
+                    - **Screening:** risikobasiert; Identitätsprüfung, Plausibilisierung, Referenzen. Für sicherheitskritische Rollen zusätzlich Führungszeugnis nach BZRG § 30, ggf. erweiterte Sicherheitsüberprüfung gemäß SÜG (sofern anwendbar).
+                    - **Verträge:** Arbeitsvertrag enthält Sicherheits- und Vertraulichkeitsklauseln; NDA für hoch schutzbedürftige Funktionen sowie für Externe.
+                    - **Datenschutz:** Bewerber-Daten gemäß BDSG § 26 / DSGVO Art. 88 verarbeitet; Löschung gemäß Aufbewahrungs-Konzept.
 
-                    ## 5. Waehrend der Beschaeftigung (A.6.3, A.6.4)
+                    ## 5. Während der Beschäftigung (A.6.3, A.6.4)
                     - **Onboarding-Schulung:** Pflicht innerhalb der ersten {{ training.onboarding_days }} Tage. Inhalte: ISMS-Grundlagen, Klassifizierung, Passwort/MFA, Phishing, Datenschutz, Vorfallsmeldung.
-                    - **Jaehrliche Awareness:** Pflicht-Refresher; Themen rotierend (Phishing, Mobile, Cloud, Insider-Risiken, Krise).
-                    - **Rollenbasierte Vertiefung:** zusätzliche Schulung für Risiko-Gruppen (Geschaeftsfuehrung, HR, Finance, Admins, Entwicklung).
-                    - **Phishing-Simulationen:** halbjaehrlich; Auswertung anonymisiert/pseudonymisiert; Nachschulungen bei Auffaelligkeiten.
-                    - **Disziplinarverfahren:** dokumentierter Prozess bei Verstoessen, abgestuft (Belehrung, Abmahnung, Aenderungs-/Beendigungs-Kuendigung) im Rahmen arbeitsrechtlicher Grundsaetze; Beteiligung Betriebsrat.
+                    - **Jährliche Awareness:** Pflicht-Refresher; Themen rotierend (Phishing, Mobile, Cloud, Insider-Risiken, Krise).
+                    - **Rollenbasierte Vertiefung:** zusätzliche Schulung für Risiko-Gruppen (Geschäftsführung, HR, Finance, Admins, Entwicklung).
+                    - **Phishing-Simulationen:** halbjährlich; Auswertung anonymisiert/pseudonymisiert; Nachschulungen bei Auffälligkeiten.
+                    - **Disziplinarverfahren:** dokumentierter Prozess bei Verstößen, abgestuft (Belehrung, Abmahnung, Änderungs-/Beendigungs-Kündigung) im Rahmen arbeitsrechtlicher Grundsätze; Beteiligung Betriebsrat.
 
                     ## 6. Funktionswechsel und Beendigung (A.6.5, A.5.11)
-                    Off-/On-Boarding-Checkliste in HR und IT-Service-Desk: Sperrung Zugaenge am letzten Arbeitstag (Just-in-Time-Sperre), Rueckgabe Geraete/Token/Schluessel/Ausweise (siehe Asset-Richtlinie A.5.11), Daten-Uebergabe. NDA-Pflichten ueberdauern das Beschaeftigungsverhaeltnis. Lessons-Learned-Gespraech bei Schluesselpositionen. Wechsel-Reviews für Berechtigungen alle 6 Monate (Tier 0/1).
+                    Off-/On-Boarding-Checkliste in HR und IT-Service-Desk: Sperrung Zugänge am letzten Arbeitstag (Just-in-Time-Sperre), Rückgabe Geräte/Token/Schlüssel/Ausweise (siehe Asset-Richtlinie A.5.11), Daten-Übergabe. NDA-Pflichten überdauern das Beschäftigungsverhältnis. Lessons-Learned-Gespräch bei Schlüsselpositionen. Wechsel-Reviews für Berechtigungen alle 6 Monate (Tier 0/1).
 
-                    ## 7. Schluesselrollen, Stellvertretung, Vier-Augen
-                    Kritische Funktionen (CISO, ISB, DSB, Krypto-Verantwortlicher, Backup-Operator, IT-Notfall-Koordination) haben benannte Stellvertreter (siehe BCM-Richtlinie). Vier-Augen bei Vergabe administrativer Rechte und bei sicherheitskritischen Aenderungen.
+                    ## 7. Schlüsselrollen, Stellvertretung, Vier-Augen
+                    Kritische Funktionen (CISO, ISB, DSB, Krypto-Verantwortlicher, Backup-Operator, IT-Notfall-Koordination) haben benannte Stellvertreter (siehe BCM-Richtlinie). Vier-Augen bei Vergabe administrativer Rechte und bei sicherheitskritischen Änderungen.
 
                     ## 8. Awareness-Programm
                     - Inhalte abgeglichen mit BSI Empfehlungen, ENISA-Material, Branchen-Best-Practice.
-                    - Gamified Elemente und realitaetsnahe Szenarien.
+                    - Gamified Elemente und realitätsnahe Szenarien.
                     - Erfolgsmessung: Wissens-Tests, Phish-Klickquoten, Reporting-Quoten.
-                    - Sonder-Schulungen anlassbezogen (Vorfall, neue Bedrohungslage, regulatorische Aenderung).
+                    - Sonder-Schulungen anlassbezogen (Vorfall, neue Bedrohungslage, regulatorische Änderung).
                     - Externe Zielgruppen: Auftragsverarbeiter und Lieferanten erhalten zielgerichtete Awareness-Materialien (siehe Lieferanten-Richtlinie).
 
                     ## 9. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | HR-Leitung, DSB {{ roles.dpo.fullName }}, Betriebsrat | Alle |
                     | Screening / Onboarding | HR | CHRO | ISB, DSB, Legal | Fachbereich |
                     | Awareness | HR / ISB | CISO | DSB, Betriebsrat | Alle |
                     | Disziplinarmassnahmen | HR / Fachbereich | CHRO | Legal, ISB, Betriebsrat | Betroffene |
                     | Off-/Onboarding IT | IT-Service-Desk | CIO | HR, ISB, App-Owner | Fachbereich |
-                    | Audit / KPI | Internal Audit | CISO | ISB, HR | Geschaeftsleitung |
+                    | Audit / KPI | Internal Audit | CISO | ISB, HR | Geschäftsleitung |
 
                     ## 10. Mess- und Wirksamkeits-Kriterien (KPI)
                     - Anteil neuer Mitarbeitender mit Onboarding-Schulung in Frist (Ziel: 100 Prozent)
-                    - Jaehrliche Awareness-Quote (Ziel: groesser 95 Prozent)
-                    - Phish-Klick-Quote (Ziel: kleiner 5 Prozent), Phish-Report-Quote (Ziel: groesser 30 Prozent)
-                    - Anteil zeitgerechter Off-Boardings (Just-in-Time-Sperre, Ziel: 100 Prozent)
-                    - Anzahl HR-bezogener Sicherheitsvorfaelle (Trend abnehmend)
+                    - Jährliche Awareness-Quote (Ziel: größer 95 Prozent)
+                    - Phish-Klick-Quote (Ziel: kleiner 5 Prozent), Phish-Report-Quote (Ziel: größer 30 Prozent)
+                    - Anteil fristgerechter Off-Boardings (Just-in-Time-Sperre, Ziel: 100 Prozent)
+                    - Anzahl HR-bezogener Sicherheitsvorfälle (Trend abnehmend)
 
                     ## 11. Eskalation und Vorfallsmanagement
-                    Verstoesse oder Vorfaelle (Insider-Vorfall, Verlust von Daten/Geraet, Vertraulichkeitsverletzung) loesen die Vorfalls-Richtlinie aus. Meldepflichten gemaess NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
+                    Verstöße oder Vorfälle (Insider-Vorfall, Verlust von Daten/Gerät, Vertraulichkeitsverletzung) lösen die Vorfalls-Richtlinie aus. Meldepflichten gemäß NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
 
-                    ## 12. Ausnahmen und Pruefung
-                    Abweichungen beduerfen einer dokumentierten Risikoakzeptanz durch CISO; befristet auf maximal 12 Monate. Pruefung mindestens jaehrlich sowie anlassbezogen (Reorganisation, regulatorische Aenderung, Vorfall). Genehmigungskette: {{ approval.chain }}.
+                    ## 12. Ausnahmen und Prüfung
+                    Abweichungen bedürfen einer dokumentierten Risikoakzeptanz durch CISO; befristet auf maximal 12 Monate. Prüfung mindestens jährlich sowie anlassbezogen (Reorganisation, regulatorische Änderung, Vorfall). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.10, A.5.11, A.5.16, A.5.18, A.5.24-A.5.27, A.6.1-A.6.7, A.7.4, A.7.7, A.8.1; BSI ORP.2, ORP.3, ORP.4; DSGVO Art. 5, 32, 88; BDSG § 26; BetrVG §§ 75, 87; NIS2 Art. 21 Abs. 2 lit. g; DORA Art. 13.*
@@ -728,7 +728,7 @@ policy:
                         body: |
                             Vor Aufnahme der Beschäftigung wird ein risikobasiertes Screening
                             durchgeführt. Tiefe und Umfang richten sich nach Rolle, Datenzugriff
-                            und gesetzlicher Vorgabe. Standardmässig: Identitätsprüfung,
+                            und gesetzlicher Vorgabe. Standardmäßig: Identitätsprüfung,
                             Lebenslauf-Plausibilisierung, Referenzen. Für sicherheitskritische
                             Rollen (z. B. Administratoren, Personen mit Zugriff auf Tier-1-Daten)
                             zusätzlich Führungszeugnis nach § 30 BZRG sowie ggf. erweiterte
@@ -741,7 +741,7 @@ policy:
 
                             Mit Vertragsunterschrift werden Sicherheitsklauseln Bestandteil des
                             Arbeitsvertrags: Verpflichtung zur Geheimhaltung (§6.6), Anerkennung
-                            der ISMS-Richtlinien, Disziplinarklausel bei Verstoss, Datenschutz-
+                            der ISMS-Richtlinien, Disziplinarklausel bei Verstoß, Datenschutz-
                             Verpflichtung nach Art. 28/29 DSGVO bei Auftragsverarbeitung-Bezug.
                     2:
                         title: 'Awareness, Schulung und rollenbasiertes Training'
@@ -761,12 +761,12 @@ policy:
                             personenbezogen nachgewiesen (Cl. 7.2 Evidenz). Auswertungen
                             unterliegen der Mitbestimmung nach § 87 Abs. 1 Nr. 6 BetrVG.
                     3:
-                        title: 'Disziplinarverfahren bei Verstössen'
+                        title: 'Disziplinarverfahren bei Verstößen'
                         body: |
                             §6.4 verlangt einen formalen Disziplinarprozess. {{ tenant.legal_name }}
-                            verfolgt einen abgestuften Ansatz: bei leichten Verstössen mündliche
+                            verfolgt einen abgestuften Ansatz: bei leichten Verstößen mündliche
                             Ermahnung und gezielte Nachschulung; bei wiederholten oder vorsätzlichen
-                            Verstössen schriftliche Abmahnung; bei groben Verstössen oder bei
+                            Verstößen schriftliche Abmahnung; bei groben Verstößen oder bei
                             Vorsatz / grober Fahrlässigkeit mit signifikantem Schaden Kündigung
                             sowie ggf. zivil- und strafrechtliche Verfolgung. Die Beweissicherung
                             erfolgt rechtskonform unter Beachtung der Mitarbeiterrechte (§ 26 Abs. 1
@@ -778,7 +778,7 @@ policy:
                         body: |
                             §6.6 fordert die Verwendung von Vertraulichkeitsvereinbarungen mit
                             allen Personen, die auf vertrauliche Informationen zugreifen können.
-                            {{ tenant.legal_name }} setzt dies um durch: standardmässig im
+                            {{ tenant.legal_name }} setzt dies um durch: standardmäßig im
                             Arbeitsvertrag enthaltene Verschwiegenheitsklausel; ergänzende
                             Einzel-NDA bei Zugriff auf besonders sensible Projekte (M&A, Forschung,
                             Tier-1-Kundendaten); separate NDAs für Externe (Auftragnehmer,
@@ -820,77 +820,77 @@ policy:
                 body: |-
                     # Physische und umgebungsbezogene Sicherheits-Richtlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.7.1 (Physical security perimeters), A.7.2 (Physical entry), A.7.3 (Securing offices), A.7.4 (Physical security monitoring), A.7.5 (Protecting against physical and environmental threats), A.7.6 (Working in secure areas), A.7.7 (Clear desk and clear screen), A.7.8 (Equipment siting), A.7.9 (Off-premises assets), A.7.10 (Storage media), A.7.11 (Supporting utilities), A.7.12 (Cabling security), A.7.13 (Equipment maintenance), A.7.14 (Secure disposal or re-use) | ISO/IEC 27002:2022 §§ 7.1-7.14 | BSI INF.1 (Allgemeines Gebaeude), INF.2 (Rechenzentrum), INF.7 (Bueroarbeitsplatz), INF.8 (Haeuslicher Arbeitsplatz), INF.9 (Mobiler Arbeitsplatz) | DSGVO Art. 5, 6, 32; BDSG § 4; BetrVG § 87 Abs. 1 Nr. 6 | DIN 66399 (Datentraeger-Vernichtung); NIST SP 800-88 (Media Sanitization) | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 9 | Edition: {{ policy.edition }} | Sprache: Deutsch (Sie-Form, juristisch) | Pruefintervall: 12 Monate*
+                    *Dokumentenklasse: Themenrichtlinie | Norm-Anker: ISO/IEC 27001:2022 A.7.1 (Physical security perimeters), A.7.2 (Physical entry), A.7.3 (Securing offices), A.7.4 (Physical security monitoring), A.7.5 (Protecting against physical and environmental threats), A.7.6 (Working in secure areas), A.7.7 (Clear desk and clear screen), A.7.8 (Equipment siting), A.7.9 (Off-premises assets), A.7.10 (Storage media), A.7.11 (Supporting utilities), A.7.12 (Cabling security), A.7.13 (Equipment maintenance), A.7.14 (Secure disposal or re-use) | ISO/IEC 27002:2022 §§ 7.1-7.14 | BSI INF.1 (Allgemeines Gebäude), INF.2 (Rechenzentrum), INF.7 (Büroarbeitsplatz), INF.8 (Häuslicher Arbeitsplatz), INF.9 (Mobiler Arbeitsplatz) | DSGVO Art. 5, 6, 32; BDSG § 4; BetrVG § 87 Abs. 1 Nr. 6 | DIN 66399 (Datenträger-Vernichtung); NIST SP 800-88 (Media Sanitization) | NIS2 Art. 21 Abs. 2 lit. e | DORA Art. 9 | Prüfintervall: 12 Monate*
 
                     ## 1. Zweck
-                    Diese Richtlinie regelt verbindlich den Schutz von Menschen, Raeumen, Versorgungs-Infrastruktur und informationsverarbeitenden Einrichtungen der {{ tenant.legal_name }} vor unbefugtem physischem Zutritt sowie vor umgebungsbezogenen Gefahren (Feuer, Wasser, Stromausfall, extreme Temperaturen, Erschuetterung, Einbruch, Sabotage). Sie setzt ISO/IEC 27001:2022 A.7.1-A.7.14 in Verbindung mit den BSI-Bausteinen INF.1, INF.2, INF.7-INF.9 verbindlich um. Auch bei rein remote arbeitenden Organisationen mit Cloud-only-Infrastruktur bleibt die Richtlinie anwendbar (Heimbuero gemaess INF.8, mobile Arbeitsplaetze gemaess INF.9, ausgewaehlte Standorte für Hardware-Aussonderung).
+                    Diese Richtlinie regelt verbindlich den Schutz von Menschen, Räumen, Versorgungs-Infrastruktur und informationsverarbeitenden Einrichtungen der {{ tenant.legal_name }} vor unbefugtem physischem Zutritt sowie vor umgebungsbezogenen Gefahren (Feuer, Wasser, Stromausfall, extreme Temperaturen, Erschütterung, Einbruch, Sabotage). Sie setzt ISO/IEC 27001:2022 A.7.1-A.7.14 in Verbindung mit den BSI-Bausteinen INF.1, INF.2, INF.7-INF.9 verbindlich um. Auch bei rein remote arbeitenden Organisationen mit Cloud-only-Infrastruktur bleibt die Richtlinie anwendbar (Heimbüro gemäß INF.8, mobile Arbeitsplätze gemäß INF.9, ausgewählte Standorte für Hardware-Aussonderung).
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle eigenen und angemieteten Standorte ({{ sites.list }}), Co-Location-Standorte, Heimarbeitsplaetze, mobile Arbeitsplaetze, Datentraeger-Aussonderungs-Stellen, Druck- und Postverarbeitungs-Bereiche, Archive, sowie kritische Versorgungs-Infrastruktur (Strom, USV, Notstrom, Klima, Brandschutz). Geltungsbereich ist {{ tenant.scope_statement }}.
+                    Erfasst sind alle eigenen und angemieteten Standorte ({{ sites.list }}), Co-Location-Standorte, Heimarbeitsplätze, mobile Arbeitsplätze, Datenträger-Aussonderungs-Stellen, Druck- und Postverarbeitungs-Bereiche, Archive, sowie kritische Versorgungs-Infrastruktur (Strom, USV, Notstrom, Klima, Brandschutz). Geltungsbereich ist {{ tenant.scope_statement }}.
 
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die Standort- und Umgebungsplanung einbezogen: Hochwasser-Risiko (Standortbewertung, Hebeschutz, Verlegung sensibler Komponenten ueber kritische Hochwasser-Pegel), Hitzewellen (Klima-Resilienz, Doppel-Kuehlung, Lastreduktion), Wassermangel (Verdunstungs-Kuehlung), Sturmrisiko (Dach- und Aussenwand-Standfestigkeit, Antennen, Glas), klimabedingte Stromknappheit (Notstromreserven, Lastenpriorisierung). Diese Faktoren sind in Risikobeurteilung und Notfallplanung dokumentiert.
+                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer Faktor in die Standort- und Umgebungsplanung einbezogen: Hochwasser-Risiko (Standortbewertung, Hebeschutz, Verlegung sensibler Komponenten über kritische Hochwasser-Pegel), Hitzewellen (Klima-Resilienz, Doppel-Kühlung, Lastreduktion), Wassermangel (Verdunstungs-Kühlung), Sturmrisiko (Dach- und Aussenwand-Standfestigkeit, Antennen, Glas), klimabedingte Stromknappheit (Notstromreserven, Lastenpriorisierung). Diese Faktoren sind in Risikobeurteilung und Notfallplanung dokumentiert.
 
                     ## 3. Sicherheitszonen-Modell (A.7.1, A.7.2)
                     | Zone | Beispiel | Zutrittsregel |
                     |---|---|---|
-                    | Oeffentlich | Vorfeld, Zufahrt | frei |
+                    | Öffentlich | Vorfeld, Zufahrt | frei |
                     | Empfang | Eingangsbereich | kontrolliert, Identifikation |
-                    | Buero | Bueroflaechen | Mitarbeiter-Karte |
-                    | Eingeschraenkt | Serverraum, Archiv | Karte + PIN; Vier-Augen bei Tier 0 |
+                    | Büro | Büroflächen | Mitarbeiter-Karte |
+                    | Eingeschränkt | Serverraum, Archiv | Karte + PIN; Vier-Augen bei Tier 0 |
                     | Hochsicherheit / RZ | Tier-1-Rechenzentrum | biometrisch + Karte; Vier-Augen; Mantrap |
 
-                    Besucher werden registriert, identifiziert, mit Besucherausweis ausgestattet und in nicht-oeffentlichen Zonen begleitet. Lieferanten-Zutritt nur nach Anmeldung und in Begleitung; Vor-Ort-Wartungen werden protokolliert.
+                    Besucher werden registriert, identifiziert, mit Besucherausweis ausgestattet und in nicht-öffentlichen Zonen begleitet. Lieferanten-Zutritt nur nach Anmeldung und in Begleitung; Vor-Ort-Wartungen werden protokolliert.
 
-                    ## 4. Ueberwachung und Datenschutz (A.7.4)
-                    CCTV-Massnahmen unterliegen in Deutschland strenger Datenschutzkontrolle: zulaessig nur bei Rechtsgrundlage gemaess DSGVO Art. 6 Abs. 1 lit. f i. V. m. BDSG § 4 (oeffentlich zugaenglich) bzw. BDSG § 26 (Beschaeftigtenbereich); Mitbestimmung gemaess BetrVG § 87 Abs. 1 Nr. 6 ist zwingend. Hinweisschilder Pflicht. Aufzeichnungsdauer auf das Erforderliche begrenzt (typisch 72 Stunden, maximal 10 Werktage). Live-Auswertung Verbot ohne Anlass; ereignisbezogene Auswertung mit DSB {{ roles.dpo.fullName }} und Betriebsrat abgestimmt. Hochsicherheitsbereiche zusätzlich Bewegungsmelder, Glasbruch- und Tuerkontakt-Sensorik mit Anbindung an Sicherheitsleitstand.
+                    ## 4. Überwachung und Datenschutz (A.7.4)
+                    CCTV-Maßnahmen unterliegen in Deutschland strenger Datenschutzkontrolle: zulässig nur bei Rechtsgrundlage gemäß DSGVO Art. 6 Abs. 1 lit. f i. V. m. BDSG § 4 (öffentlich zugänglich) bzw. BDSG § 26 (Beschäftigtenbereich); Mitbestimmung gemäß BetrVG § 87 Abs. 1 Nr. 6 ist zwingend. Hinweisschilder Pflicht. Aufzeichnungsdauer auf das Erforderliche begrenzt (typisch 72 Stunden, maximal 10 Werktage). Live-Auswertung Verbot ohne Anlass; ereignisbezogene Auswertung mit DSB {{ roles.dpo.fullName }} und Betriebsrat abgestimmt. Hochsicherheitsbereiche zusätzlich Bewegungsmelder, Glasbruch- und Türkontakt-Sensorik mit Anbindung an Sicherheitsleitstand.
 
                     ## 5. Umweltschutz und Versorgung (A.7.5, A.7.11, A.7.12)
-                    - **Brandschutz:** Brandfrueherkennung in allen Technikraeumen; Gas-/Inert-Loeschanlage oder gleichwertige Alternative im RZ; mindestens jaehrlich Wartungs- und Pruefnachweis.
-                    - **Wasserdetektion:** unter Doppelboden, in Bereichen unterhalb wasserfuehrender Leitungen.
-                    - **Klimatisierung:** redundante Auslegung im RZ (N+1 mindestens), Temperatur- und Feuchte-Ueberwachung.
-                    - **Stromversorgung:** USV mit Mindestlaufzeit zur geordneten Abschaltung; Notstrom-Aggregat für Tier 0/1; Pruefung Volllast jaehrlich.
-                    - **Versorgungs-Trassen:** Strom- und Datenkabel getrennt, Verteiler zutrittsgeschuetzt; Beschriftung; Schutz gegen Beschaedigung.
+                    - **Brandschutz:** Brandfrüherkennung in allen Technikräumen; Gas-/Inert-Löschanlage oder gleichwertige Alternative im RZ; mindestens jährlich Wartungs- und Prüfnachweis.
+                    - **Wasserdetektion:** unter Doppelboden, in Bereichen unterhalb wasserführender Leitungen.
+                    - **Klimatisierung:** redundante Auslegung im RZ (N+1 mindestens), Temperatur- und Feuchte-Überwachung.
+                    - **Stromversorgung:** USV mit Mindestlaufzeit zur geordneten Abschaltung; Notstrom-Aggregat für Tier 0/1; Prüfung Volllast jährlich.
+                    - **Versorgungs-Trassen:** Strom- und Datenkabel getrennt, Verteiler zutrittsgeschützt; Beschriftung; Schutz gegen Beschädigung.
 
-                    ## 6. Buero, Clear-Desk und Heimbuero (A.7.7, A.7.9, INF.7-INF.9)
+                    ## 6. Büro, Clear-Desk und Heimbüro (A.7.7, A.7.9, INF.7-INF.9)
                     - **Clear Desk / Clear Screen:** klassifizierte Dokumente bei Verlassen des Arbeitsplatzes weggeschlossen; Bildschirme bei Abwesenheit gesperrt (Screen-Lock max. 5 Minuten).
-                    - **Off-premises Assets (A.7.9):** Sichtschutz, Diebstahlschutz, sichere Lagerung; Kabelschloesser bei Notebooks ausserhalb gesicherter Standorte.
-                    - **Heimbuero (INF.8):** abgrenzbarer Arbeitsbereich; Sichtschutz; Vermeidung lautstarker Telefonate mit vertraulichem Inhalt; sichere Aufbewahrung dienstlicher Unterlagen.
-                    - **Mobiler Arbeitsplatz (INF.9):** Hochrisiko-Standorte gemaess Mobile-Richtlinie genehmigungspflichtig.
+                    - **Off-premises Assets (A.7.9):** Sichtschutz, Diebstahlschutz, sichere Lagerung; Kabelschlösser bei Notebooks außerhalb gesicherter Standorte.
+                    - **Heimbüro (INF.8):** abgrenzbarer Arbeitsbereich; Sichtschutz; Vermeidung lautstarker Telefonate mit vertraulichem Inhalt; sichere Aufbewahrung dienstlicher Unterlagen.
+                    - **Mobiler Arbeitsplatz (INF.9):** Hochrisiko-Standorte gemäß Mobile-Richtlinie genehmigungspflichtig.
 
-                    ## 7. Geraete-Standort, Wartung und Aussonderung (A.7.8, A.7.13, A.7.14)
-                    - **Geraete-Standort:** geschuetzt vor Stoss, Vibration, Sonnenlicht; Kabel-Management; redundante Auslegung kritischer Komponenten.
+                    ## 7. Geräte-Standort, Wartung und Aussonderung (A.7.8, A.7.13, A.7.14)
+                    - **Geräte-Standort:** geschützt vor Stoss, Vibration, Sonnenlicht; Kabel-Management; redundante Auslegung kritischer Komponenten.
                     - **Wartung:** durch autorisiertes Personal mit dokumentiertem Auftrag; Hersteller-Techniker werden begleitet; Sitzungs-Aufzeichnung wo angemessen.
-                    - **Aussonderung und Wiederverwertung:** zertifizierte Datentraeger-Bereinigung gemaess NIST SP 800-88, oder physische Vernichtung gemaess DIN 66399 (Schutzklasse mindestens 3, je nach Schutzbedarf hoeher). Entsorgungsnachweise mindestens 3 Jahre archivieren. Wiederverwertung gegenueber Vernichtung priorisiert (Klima- und Ressourcenschutz), sofern sicherheitsvertraeglich.
+                    - **Aussonderung und Wiederverwertung:** zertifizierte Datenträger-Bereinigung gemäß NIST SP 800-88, oder physische Vernichtung gemäß DIN 66399 (Schutzklasse mindestens 3, je nach Schutzbedarf höher). Entsorgungsnachweise mindestens 3 Jahre archivieren. Wiederverwertung gegenüber Vernichtung priorisiert (Klima- und Ressourcenschutz), sofern sicherheitsverträglich.
 
-                    ## 8. Datentraeger und Druck (A.7.10)
-                    - Wechseldatentraeger nur, wenn dienstlich erforderlich; verschluesselt gemaess Krypto-Richtlinie.
+                    ## 8. Datenträger und Druck (A.7.10)
+                    - Wechseldatenträger nur, wenn dienstlich erforderlich; verschlüsselt gemäß Krypto-Richtlinie.
                     - Verlust ist binnen 1 Stunde an IT-Service-Desk und ISB zu melden.
-                    - Vertrauliche Druckauftraege via Pull-Print mit Authentifizierung; Standard-Druck mit Klassifikation Open auf gemeinsamen Druckern zulaessig.
-                    - Postverarbeitung von vertraulichen Sendungen in dedizierten Bereichen; Aussendungen mit Versand-Sicherung gemaess Klassifizierung.
+                    - Vertrauliche Druckaufträge via Pull-Print mit Authentifizierung; Standard-Druck mit Klassifikation Open auf gemeinsamen Druckern zulässig.
+                    - Postverarbeitung von vertraulichen Sendungen in dedizierten Bereichen; Aussendungen mit Versand-Sicherung gemäß Klassifizierung.
 
                     ## 9. Verantwortlichkeiten (RACI)
-                    | Aktivitaet | R | A | C | I |
+                    | Aktivität | R | A | C | I |
                     |---|---|---|---|---|
                     | Pflege dieser Richtlinie | ISB {{ roles.isb.fullName }} | CISO {{ roles.ciso.fullName }} | Facility-Management, DSB, HR | Alle |
                     | Zutritts- und Schliess-Konzept | Facility-Management | COO | ISB, HR, Betriebsrat | Standorte |
                     | RZ-Betrieb | IT-Betrieb | CIO | ISB, Facility | – |
-                    | CCTV-/Sensorik-Betrieb | Facility / Sicherheitsdienst | COO | DSB {{ roles.dpo.fullName }}, Betriebsrat | Beschaeftigte |
-                    | Datentraeger-Vernichtung | IT-Betrieb / Asset-Management | CIO | ISB, DSB, Lieferant | Audit |
-                    | Audit / KPI | Internal Audit | CISO | ISB, Facility | Geschaeftsleitung |
+                    | CCTV-/Sensorik-Betrieb | Facility / Sicherheitsdienst | COO | DSB {{ roles.dpo.fullName }}, Betriebsrat | Beschäftigte |
+                    | Datenträger-Vernichtung | IT-Betrieb / Asset-Management | CIO | ISB, DSB, Lieferant | Audit |
+                    | Audit / KPI | Internal Audit | CISO | ISB, Facility | Geschäftsleitung |
 
                     ## 10. Mess- und Wirksamkeits-Kriterien (KPI)
                     - Anteil aktualer Zutrittsberechtigungen (Ziel: 100 Prozent in Quartals-Review)
                     - Zutritts-Inkonsistenzen pro Quartal (Ziel: 0)
                     - Anteil RZ-Komponenten mit redundanter Versorgung (Ziel: 100 Prozent Tier 0)
                     - Anzahl unautorisierter Zutritts-Versuche pro Standort (Trend abnehmend, Investigation 100 Prozent)
-                    - Anzahl Datentraeger-Aussonderungen mit Nachweis (Ziel: 100 Prozent)
-                    - Anteil Mitarbeitender mit Clear-Desk-Schulung (Ziel: groesser 95 Prozent)
+                    - Anzahl Datenträger-Aussonderungen mit Nachweis (Ziel: 100 Prozent)
+                    - Anteil Mitarbeitender mit Clear-Desk-Schulung (Ziel: größer 95 Prozent)
 
                     ## 11. Eskalation und Vorfallsmanagement
-                    Verstoesse oder Verdacht auf Einbruch, Sabotage oder Diebstahl loesen die Vorfalls-Richtlinie aus; im Bedarfsfall Anzeige bei zustaendiger Strafverfolgungsbehoerde unter Beteiligung Legal. Meldepflichten gemaess NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
+                    Verstöße oder Verdacht auf Einbruch, Sabotage oder Diebstahl lösen die Vorfalls-Richtlinie aus; im Bedarfsfall Anzeige bei zuständiger Strafverfolgungsbehörde unter Beteiligung Legal. Meldepflichten gemäß NIS2 Art. 23, DORA Art. 19 und DSGVO Art. 33/34 koordinieren CISO {{ roles.ciso.fullName }} und DSB {{ roles.dpo.fullName }}.
 
-                    ## 12. Ausnahmen und Pruefung
-                    Abweichungen beduerfen einer dokumentierten Risikoakzeptanz durch CISO mit kompensierenden Massnahmen, befristet auf maximal 12 Monate. Pruefung mindestens jaehrlich sowie anlassbezogen (Standortwechsel, Umbau, neue Bedrohungslage, Vorfall, regulatorische Aenderung). Genehmigungskette: {{ approval.chain }}.
+                    ## 12. Ausnahmen und Prüfung
+                    Abweichungen bedürfen einer dokumentierten Risikoakzeptanz durch CISO mit kompensierenden Maßnahmen, befristet auf maximal 12 Monate. Prüfung mindestens jährlich sowie anlassbezogen (Standortwechsel, Umbau, neue Bedrohungslage, Vorfall, regulatorische Änderung). Genehmigungskette: {{ approval.chain }}.
 
                     ---
                     *Cross-Refs: ISO/IEC 27001:2022 A.5.10, A.5.11, A.5.30, A.6.7, A.7.1-A.7.14, A.8.1, A.8.10-A.8.14; BSI INF.1, INF.2, INF.7-INF.9, ORP.1, ORP.4; DSGVO Art. 5, 6, 32; BDSG §§ 4, 26; BetrVG § 87 Abs. 1 Nr. 6; DIN 66399; NIST SP 800-88; NIS2 Art. 21 Abs. 2 lit. e; DORA Art. 9.*
@@ -912,7 +912,7 @@ policy:
                         title: 'Physische Überwachung und Datenschutz (CCTV)'
                         body: |
                             §7.4 verlangt Überwachung physischer Zutrittsbereiche; in Deutschland
-                            stehen CCTV-Massnahmen unter strenger Datenschutzkontrolle. Der Einsatz
+                            stehen CCTV-Maßnahmen unter strenger Datenschutzkontrolle. Der Einsatz
                             ist nur zulässig, wenn er auf Art. 6 Abs. 1 lit. f DSGVO i. V. m. § 4
                             BDSG (Videoüberwachung öffentlich zugänglicher Räume) oder § 26 BDSG-neu
                             gestützt werden kann; Mitbestimmung nach § 87 Abs. 1 Nr. 6 BetrVG ist
@@ -935,7 +935,7 @@ policy:
                             umgesetzt: klassifizierte Dokumente werden bei Verlassen des
                             Arbeitsplatzes weggeschlossen, Bildschirme werden bei
                             Abwesenheit gesperrt. §7.9 (Off-premise assets) verpflichtet alle
-                            Beschäftigten zum sorgfältigen Umgang mit Geräten ausserhalb der
+                            Beschäftigten zum sorgfältigen Umgang mit Geräten außerhalb der
                             Standorte (Sichtschutz, Diebstahlschutz, sichere Lagerung). Im
                             Heimbüro gelten dieselben Grundsätze: separater abschliessbarer
                             Arbeitsbereich oder zumindest physische Trennung von Familienmitgliedern,
@@ -948,7 +948,7 @@ policy:
                             dokumentiertem Auftrag; Hersteller-Techniker werden begleitet.
                             Aussonderung und Wiederverwendung (§7.14) erfolgen erst nach
                             zertifizierter Datenträger-Bereinigung (NIST SP 800-88) oder
-                            physischer Zerstörung gemäss DIN 66399 Schutzklasse mindestens 3.
+                            physischer Zerstörung gemäß DIN 66399 Schutzklasse mindestens 3.
                             Entsorgungsnachweise werden für mindestens 3 Jahre aufbewahrt.
 
                 tailoring_field:

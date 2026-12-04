@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Data Protection Policy of {{ tenant.legal_name }}
 
-                    *Document class: Top-level Privacy Policy | Standards anchor: GDPR Art. 5 / Art. 24 / ISO 27701:2025 Cl. 5.1 and 5.2 / BDSG-neu § 1 | Language: English (formal British/EU register) | Review cycle: 12 months | Approval: {{ approval.chain }}*
+                    *Document class: Top-level Privacy Policy | Standards anchor: GDPR Art. 5 / Art. 24 / ISO 27701:2025 Cl. 5.1 and 5.2 / BDSG-neu § 1 | Review cycle: 12 months | Approval: {{ approval.chain }}*
 
                     ## 1. Purpose and Commitment (ISO 27701 Cl. 5.2)
 
@@ -162,7 +162,7 @@ policy:
                 body: |-
                     # RoPA Methodology of {{ tenant.legal_name }}
 
-                    *Document class: Methodology | Standards anchor: GDPR Art. 30 / ISO 27701:2025 Cl. 7.2.8 and 8.2.6 / BDSG-neu § 70 | Language: English (formal British/EU register) | Review cycle: 24 months*
+                    *Document class: Methodology | Standards anchor: GDPR Art. 30 / ISO 27701:2025 Cl. 7.2.8 and 8.2.6 / BDSG-neu § 70 | Review cycle: 24 months*
 
                     ## 1. Purpose
 
@@ -321,7 +321,7 @@ policy:
                 body: |-
                     # DPIA Methodology of {{ tenant.legal_name }}
 
-                    *Document class: Methodology | Standards anchor: GDPR Art. 35 + Art. 36 / ISO 27701:2025 Cl. 7.2.5 and 8.2.1 / EDPB WP248 rev.01 / BfDI Black-List | Language: English (formal British/EU register) | Review cycle: 24 months*
+                    *Document class: Methodology | Standards anchor: GDPR Art. 35 + Art. 36 / ISO 27701:2025 Cl. 7.2.5 and 8.2.1 / EDPB WP248 rev.01 / BfDI Black-List | Review cycle: 24 months*
 
                     ## 1. Purpose
 
@@ -481,7 +481,7 @@ policy:
                 body: |-
                     # Data Subject Rights Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Standards anchor: GDPR Art. 12-22 / ISO 27701:2025 Cl. 7.3.1-7.3.10 and 8.3 / BDSG-neu §§ 32-37 | Language: English (formal British/EU register) | Review cycle: 24 months*
+                    *Document class: Procedure | Standards anchor: GDPR Art. 12-22 / ISO 27701:2025 Cl. 7.3.1-7.3.10 and 8.3 / BDSG-neu §§ 32-37 | Review cycle: 24 months*
 
                     ## 1. Purpose
 
@@ -633,7 +633,7 @@ policy:
                 body: |-
                     # Personal Data Breach Notification Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Standards anchor: GDPR Art. 33 (72h supervisory authority) + Art. 34 (notification of data subjects) + Art. 4(12) / ISO 27701:2025 Cl. 6.13 and 7.2.7 / BDSG-neu § 65 / DORA Art. 19 | Language: English (formal British/EU register) | Review cycle: 12 months*
+                    *Document class: Procedure | Standards anchor: GDPR Art. 33 (72h supervisory authority) + Art. 34 (notification of data subjects) + Art. 4(12) / ISO 27701:2025 Cl. 6.13 and 7.2.7 / BDSG-neu § 65 / DORA Art. 19 | Review cycle: 12 months*
 
                     ## 1. Purpose
 
@@ -819,7 +819,7 @@ policy:
                 body: |-
                     # Privacy and Protection of PII (A.5.34) of {{ tenant.legal_name }}
 
-                    *Document class: Cross-reference document | Standards anchor: ISO/IEC 27001:2022 Annex A.5.34 / ISO/IEC 27002:2022 § 5.34 | Language: English (formal British/EU register) | Review cycle: 24 months*
+                    *Document class: Cross-reference document | Standards anchor: ISO/IEC 27001:2022 Annex A.5.34 / ISO/IEC 27002:2022 § 5.34 | Review cycle: 24 months*
 
                     ## 1. Purpose
 

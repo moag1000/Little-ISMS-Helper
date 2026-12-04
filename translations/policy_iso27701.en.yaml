@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # PIMS Policy of {{ tenant.legal_name }}
 
-                    *Document class: Top-level policy (privacy management system) | Norm anchors: ISO 27701:2025 Cl. 5.2 + 6.1.1, ISO 27001:2022 Cl. 5.2 (prerequisite), GDPR Art. 5 + Art. 24, German BDSG § 1 | Language: English | Review interval: 12 months | Approval: {{ approval.chain }}*
+                    *Document class: Top-level policy (privacy management system) | Norm anchors: ISO 27701:2025 Cl. 5.2 + 6.1.1, ISO 27001:2022 Cl. 5.2 (prerequisite), GDPR Art. 5 + Art. 24, German BDSG § 1 | Review interval: 12 months | Approval: {{ approval.chain }}*
 
                     ## 1. Purpose and PIMS commitment (ISO 27701:2025 Cl. 5.2)
 
@@ -98,7 +98,7 @@ policy:
                 body: |-
                     # Controller Responsibilities of {{ tenant.legal_name }}
 
-                    *Document class: Policy (controller role) | Norm anchors: ISO 27701:2025 Cl. 7.2 + Annex A, ISO 27001:2022 A.5.34 (prerequisite), GDPR Art. 4(7), Art. 24, Art. 26 + Chapter IV | Language: English | Review interval: 12 months*
+                    *Document class: Policy (controller role) | Norm anchors: ISO 27701:2025 Cl. 7.2 + Annex A, ISO 27001:2022 A.5.34 (prerequisite), GDPR Art. 4(7), Art. 24, Art. 26 + Chapter IV | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -197,7 +197,7 @@ policy:
                 body: |-
                     # Processor Responsibilities of {{ tenant.legal_name }}
 
-                    *Document class: Policy (processor role) | Norm anchors: ISO 27701:2025 Cl. 8.2 + Annex B, ISO 27001:2022 A.5.34 (prerequisite), GDPR Art. 4(8), Art. 28 + Chapter IV | Language: English | Review interval: 12 months*
+                    *Document class: Policy (processor role) | Norm anchors: ISO 27701:2025 Cl. 8.2 + Annex B, ISO 27001:2022 A.5.34 (prerequisite), GDPR Art. 4(8), Art. 28 + Chapter IV | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -235,7 +235,7 @@ policy:
                     Technical-organisational measures are implemented per the ISMS (ISO 27001:2022 Annex A) and documented in the DPA annex. At minimum:
 
                     - Pseudonymisation and encryption;
-                    - Ensuring ongoing confidentiality, integrity, availability, and resilience;
+                    - Ensuring the ongoing confidentiality, integrity, availability, and resilience;
                     - Recoverability after incident;
                     - Process for regular testing, assessing, and evaluating effectiveness of TOMs.
 
@@ -291,7 +291,7 @@ policy:
                 body: |-
                     # PII Inventory and Records of Processing Activities of {{ tenant.legal_name }}
 
-                    *Document class: Methodology | Norm anchors: ISO 27701:2025 Cl. 7.2.1 + 7.2.8 + 8.2.1 + 8.2.6, GDPR Art. 30, BDSG § 70 | Language: English | Review interval: 12 months*
+                    *Document class: Methodology | Norm anchors: ISO 27701:2025 Cl. 7.2.1 + 7.2.8 + 8.2.1 + 8.2.6, GDPR Art. 30, BDSG § 70 | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -394,7 +394,7 @@ policy:
                 body: |-
                     # Consent and Lawful Basis of {{ tenant.legal_name }}
 
-                    *Document class: Policy + methodology | Norm anchors: ISO 27701:2025 Cl. 7.2.2-7.2.5, GDPR Art. 6 + 7 + 8 + 9 + 10, BDSG §§ 22, 24, 26 | Language: English | Review interval: 12 months*
+                    *Document class: Policy + methodology | Norm anchors: ISO 27701:2025 Cl. 7.2.2-7.2.5, GDPR Art. 6 + 7 + 8 + 9 + 10, BDSG §§ 22, 24, 26 | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -466,7 +466,7 @@ policy:
                     Withdrawal process:
 
                     1. **Reception channels**: email to {{ gdpr.dpo_email }}, self-service in account area, reply to marketing-mail footer ("unsubscribe link").
-                    2. **Processing time**: without undue delay, latest within 7 calendar days.
+                    2. **Processing time**: at the latest within 7 calendar days.
                     3. **Effect**: termination of consent-based processing; deletion of consent-collected data (where no other lawful basis applies).
                     4. **Audit trail**: storage in `Consent` module with withdrawal timestamp, withdrawal channel.
 
@@ -483,7 +483,7 @@ policy:
                 body: |-
                     # Data-Subject Rights Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Norm anchors: ISO 27701:2025 Cl. 7.3.1-7.3.10, GDPR Art. 12-22, BDSG §§ 32-37 | Language: English | Review interval: 12 months*
+                    *Document class: Procedure | Norm anchors: ISO 27701:2025 Cl. 7.3.1-7.3.10, GDPR Art. 12-22, BDSG §§ 32-37 | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -590,7 +590,7 @@ policy:
                 body: |-
                     # PIA / DPIA Methodology of {{ tenant.legal_name }}
 
-                    *Document class: Methodology | Norm anchors: ISO 27701:2025 Cl. 6.2 + 7.2.5, GDPR Art. 35 + 36, EDPB Guidelines WP248 + WP250 | Language: English | Review interval: 12 months*
+                    *Document class: Methodology | Norm anchors: ISO 27701:2025 Cl. 6.2 + 7.2.5, GDPR Art. 35 + 36, EDPB Guidelines WP248 + WP250 | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -676,7 +676,7 @@ policy:
                 body: |-
                     # PII Breach Notification Procedure of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Norm anchors: ISO 27701:2025 Cl. 6.13 (formerly 6.13.1.5 in 2019), GDPR Art. 33 + 34, BDSG §§ 65, 66 | Language: English | Review interval: 12 months*
+                    *Document class: Procedure | Norm anchors: ISO 27701:2025 Cl. 6.13 (formerly 6.13.1.5 in 2019), GDPR Art. 33 + 34, BDSG §§ 65, 66 | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -795,7 +795,7 @@ policy:
                 body: |-
                     # Third-Country Transfer Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Norm anchors: ISO 27701:2025 Cl. 7.5 + 8.5, GDPR Chapter V (Art. 44-49), Schrems II judgment (ECJ C-311/18), EDPB Recommendations 01/2020 (TIA) + 02/2020 (supplementary measures) | Language: English | Review interval: 12 months*
+                    *Document class: Policy | Norm anchors: ISO 27701:2025 Cl. 7.5 + 8.5, GDPR Chapter V (Art. 44-49), Schrems II judgment (ECJ C-311/18), EDPB Recommendations 01/2020 (TIA) + 02/2020 (supplementary measures) | Review interval: 12 months*
 
                     ## 1. Purpose
 
@@ -821,7 +821,7 @@ policy:
 
                     1. **Adequacy decision** (Art. 45) — preferred;
                     2. **Appropriate safeguards** (Art. 46): SCC, BCR, CoC, certification;
-                    3. **Derogations** (Art. 49) — narrow construction, not for ongoing processing.
+                    3. **Derogations** (Art. 49) — narrow construction, not for continuous processing.
 
                     ## 5. Adequacy decision (Art. 45)
 
@@ -878,7 +878,7 @@ policy:
                     - **Art. 49(1)(e) — Legal-claim defence**;
                     - **Art. 49(1)(f) — Vital interests**.
 
-                    Derogations are **not** suitable for ongoing or structural transfers (EDPB Guidelines 2/2018).
+                    Derogations are **not** suitable for continuous or structural transfers (EDPB Guidelines 2/2018).
 
                     ## 9. Mandatory check per new processing operation
 
@@ -904,7 +904,7 @@ policy:
 
                     ## 12. USA special case
 
-                    Even with DPF certification: ongoing observation of legal developments (Trump-DPF stress 2025+, possibly new Schrems III case before ECJ). Recommendation: SCC 2021/914 + TIA as backup strategy even with DPF recipients; for cloud providers, EU-region data localisation + Customer-Managed Keys (CMK) in EU KMS.
+                    Even with DPF certification: continuous observation of legal developments (Trump-DPF stress 2025+, possibly new Schrems III case before ECJ). Recommendation: SCC 2021/914 + TIA as backup strategy even with DPF recipients; for cloud providers, EU-region data localisation + Customer-Managed Keys (CMK) in EU KMS.
 
                     ## 13. Privacy notices (Art. 13(1)(f) + Art. 14(1)(f))
 
@@ -919,7 +919,7 @@ policy:
                 body: |-
                     # Retention and Disposal Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy + methodology | Norm anchors: ISO 27701:2025 Cl. 7.4 + 8.4, GDPR Art. 5(1)(e) + Art. 17, BDSG §§ 35, 75; HGB §§ 238, 257, 261; AO § 147; GoBD; TMG §§ 13, 15; TTDSG | Language: English | Review interval: 24 months*
+                    *Document class: Policy + methodology | Norm anchors: ISO 27701:2025 Cl. 7.4 + 8.4, GDPR Art. 5(1)(e) + Art. 17, BDSG §§ 35, 75; HGB §§ 238, 257, 261; AO § 147; GoBD; TMG §§ 13, 15; TTDSG | Review interval: 24 months*
 
                     ## 1. Purpose
 
@@ -995,7 +995,7 @@ policy:
 
                     ### 4.1 Triggers
 
-                    - **Periodic trigger**: cron job daily checks retention deadlines of all data;
+                    - **Scheduled trigger**: cron job daily checks retention deadlines of all data;
                     - **Ad-hoc trigger**: DSR erasure request (Art. 17);
                     - **Contract-end trigger**: for processor processing (Art. 28(3)(g));
                     - **Purpose-cessation trigger**: on processing-purpose change;
@@ -1103,8 +1103,8 @@ policy:
                         entry is justified by a lawful basis under GDPR Art. 6 (and Art. 9 for special categories):
                         contract, legitimate interests, legal obligation or consent.
                         Clause A.7.2.5 "Provide mechanism to modify or withdraw consent" requires technical and
-                        organisational procedures for promptly fulfilling DSR requests (GDPR Art. 15-22): access,
-                        rectification, erasure, restriction, objection. Access permissions must be revoked promptly
+                        organisational procedures for without undue delay fulfilling DSR requests (GDPR Art. 15-22): access,
+                        rectification, erasure, restriction, objection. Access permissions must be revoked without undue delay
                         upon withdrawal or objection.
                         DPO approves the lawful-basis framework; CISO implements the technical revocation mechanisms.
                         Evidence: lawful-basis register, DSR procedure, access log with revocation records.
@@ -1119,7 +1119,7 @@ policy:
                         (GDPR Art. 33, 72-hour deadline from awareness). The internal escalation procedure must
                         immediately involve the DPO.
                         Clause B.8.4.2 "Notification of PII breach to customer" (processor obligation): personal
-                        data breaches must be reported promptly (target: 24h) to the controller so that the
+                        data breaches must be reported without undue delay (target: 24h) to the controller so that the
                         72-hour deadline can be met (GDPR Art. 33(2)).
                         DPO coordinates breach assessment and authority notification; CISO ensures technical detection.
                         Evidence: breach register, authority notification records, processor notification protocol.
