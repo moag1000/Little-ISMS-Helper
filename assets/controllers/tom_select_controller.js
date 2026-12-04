@@ -61,6 +61,13 @@ export default class extends Controller {
 
         this.tomSelect = new TomSelect(this.element, opts)
 
+        // Tom Select moves the label's `for` to its own input and leaves the original <select> in the accessibility
+        // tree (ts-hidden-accessible) without a name (axe select-name, WCAG 4.1.2): name it by the same label.
+        const label = this.element.id ? document.getElementById(`${this.element.id}-ts-label`) : null
+        if (label && !this.element.hasAttribute('aria-labelledby') && !this.element.hasAttribute('aria-label')) {
+            this.element.setAttribute('aria-labelledby', label.id)
+        }
+
         // Re-initialise after Turbo frame swaps so the enhanced control is not
         // left orphaned from a cached frame.
         this.boundReinit = () => {

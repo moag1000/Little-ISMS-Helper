@@ -1,6 +1,6 @@
 {# Asset Schutzbedarf raised → DPIA-Bedarf-Check. #}
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app.locale|default('de') }}">
 <head>
     <meta charset="UTF-8">
     <title>{{ 'emails.asset.schutzbedarf_dpia_check.subject'|trans({}, 'emails')|default('Asset Schutzbedarf raised — DPIA-Bedarf-Check') }}</title>

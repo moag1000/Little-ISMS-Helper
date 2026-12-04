@@ -165,3 +165,4 @@ Python-Gates (G1b, Tests in `scripts/quality/tests/test_g1b_gate_mutations.py`).
 | G156 | 103 check_a11y_static.py | `<button class="btn">{{ icon_macro('trash') }}</button>` (reiner Icon-Button mit Twig-Ausgabe) | **rot** — `test_g156…` (Icon-Makro-Ausgabe zählt nicht als Name) |
 | G157 | 103 check_a11y_static.py | `<div data-action="click:once->foo#bar">` (Stimulus-Option am Event) | **rot** — `test_g157…` (`click:option->` wird erkannt) |
 | G158 | 103 check_a11y_static.py | `<canvas role="img" aria-label=" ">` (leeres Label aus Leerzeichen) | **rot** — `test_g158…` (Label aus Leerzeichen zählt nicht) |
+| G158a | 103 check_a11y_static.py | `<span aria-label="Seite 2">2</span>` (Name an rollenlosem Element, axe `aria-prohibited-attr`, Pager #1281) | **rot** — `test_label_on_generic_element_needs_role` (W15) |

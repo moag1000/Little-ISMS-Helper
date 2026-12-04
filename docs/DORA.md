@@ -47,26 +47,36 @@ Datei: `src/Command/LoadDoraRtsItsFullCommand.php`
 
 ### 3.1 Identifier-Schema
 
-| Praefx | Regelwerk | Quelle |
-|---|---|---|
-| `RTS-ICT-RMF-Art.X` | RTS ICT Risk Management Framework | JC 2023/86 |
-| `RTS-ICT-RMF-SIMPL-Art.X` | RTS vereinfachtes ICT-RMF (Art. 16 DORA) | JC 2023/86 |
-| `RTS-INC-CLASS-Art.X` | RTS Klassifizierung Hauptvorfaelle | CDR 2024/1772 |
-| `RTS-INC-REPORT-Art.X` | RTS Meldeinhalte/Templates | CDR 2024/1774 |
-| `ITS-INC-REPORT-Art.X` | ITS Meldetemplates | CIR (EU) 2024/2955 |
-| `ITS-Register-B.XX.YY` | ITS Register of Information Templates | CIR (EU) 2024/2956 |
-| `RTS-Subcontracting-Art.X` | RTS Subcontracting | CDR 2025/532 |
-| `RTS-TLPT-Art.X` | RTS Threat-Led Penetration Testing | JC 2024 |
-| `RTS-Oversight-Art.X` | RTS Oversight-Harmonisierung | JC 2024 |
+Die Zahl hinter `Art.` ist der Artikel des Rechtsakts selbst (gegen EUR-Lex gelesen, 2026-12-04). Verbindliche Tabelle der
+Rechtsaktnummern: `config/dora_level2_acts.yaml`, geprüft von `DoraLevel2CatalogueConsistencyTest`.
+
+| Praefx | Regelwerk | Quelle | Artikel geprüft |
+|---|---|---|---|
+| `RTS-ICT-RMF-Art.X` | RTS ICT-Risikomanagement (Art. 15 DORA) | CDR (EU) 2024/1774 | nein, nur Art. 1–3 |
+| `RTS-ICT-RMF-SIMPL-Art.X` | vereinfachtes ICT-RMF (Art. 16 DORA) | CDR (EU) 2024/1774 | nein |
+| `RTS-INC-CLASS-Art.X` | Klassifizierung von Vorfällen, Schwellen | CDR (EU) 2024/1772 | ja |
+| `RTS-INC-REPORT-Art.X` | Meldeinhalt, Fristen, freiwillige Meldung | CDR (EU) 2025/301 | ja |
+| `ITS-INC-REPORT-Art.X` | Meldeformulare und -vorlagen | CIR (EU) 2025/302 | ja |
+| `ITS-Register-RT.XX.YY` | Register-Vorlagen (der Rechtsakt nennt sie `B_XX.YY`) | CIR (EU) 2024/2956 | nein |
+| `RTS-Subcontracting-Art.X` | Unterauftragsvergabe (Art. 30 Abs. 5) | CDR (EU) 2025/532 | ja |
+| `RTS-TLPT-Art.X` | Threat-Led Penetration Testing (Art. 26 Abs. 11) | CDR (EU) 2025/1190 | nein |
+| `RTS-Oversight-Art.X` | Bedingungen der Überwachung (Art. 41) | CDR (EU) 2025/295 | ja |
+| `RTS-TPP-Policy-Art.X` | Vertragspolitik IKT-Drittdienste (Art. 28 Abs. 10) | CDR (EU) 2024/1773 | ja |
+| `RTS-CTPP-Crit-Art.X` | Kriterien kritische Drittdienstleister (Art. 31) | CDR (EU) 2024/1502 | nein |
+| `CDR-Oversight-Fees-Art.X` | Überwachungsgebühren (Art. 43 Abs. 2) | CDR (EU) 2024/1505 | ja |
+
+Zeilen mit „nein“ tragen den Validierungs-Hinweis; ihre Nummern vor Zitaten am Rechtsakt prüfen. Frühere Nummern
+(erfundene oder aus Entwürfen übernommene Artikel) setzt die Migration `Version20261204010000_DoraLevel2ArticleNumbers`
+in place um; Einzelheiten und Betreiberhinweise in `UPGRADE.md`.
 
 ### 3.2 Wichtige Quellen
 
-- JC 2023/86 — Final Report RTS ICT Risk Management Framework (EBA/EIOPA/ESMA)
-- CIR (EU) 2024/1772 — RTS Klassifizierung ICT-Hauptvorfaelle (Art. 18 DORA)
-- CIR (EU) 2024/1774 — RTS Meldeinhalt ICT-Vorfaelle (Art. 20 DORA)
-- CIR (EU) 2024/2955 — ITS Meldetemplates (Art. 20 DORA)
+- CDR (EU) 2024/1774 — RTS ICT-Risikomanagement-Tools, -Methoden, -Prozesse, -Richtlinien (Art. 15, 16 Abs. 3 DORA)
+- CDR (EU) 2024/1772 — RTS Klassifizierung ICT-bezogener Vorfälle (Art. 18 Abs. 4 DORA)
+- CDR (EU) 2025/301 — RTS Inhalt und Fristen der Vorfallmeldungen (Art. 20 Buchst. a DORA)
+- CIR (EU) 2025/302 — ITS Meldeformulare und -templates (Art. 20 Buchst. b DORA)
 - CIR (EU) 2024/2956 — ITS Register of Information (Art. 28 Abs. 9 DORA)
-- CDR (EU) 2025/532 — RTS Subcontracting (Art. 30 Abs. 5 DORA)
+- CDR (EU) 2025/532 — RTS Unterauftragsvergabe (Art. 30 Abs. 5 DORA)
 
 ---
 

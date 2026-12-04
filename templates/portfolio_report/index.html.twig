@@ -295,7 +295,7 @@
                                                         <i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ cell.gaps }}
                                                     </span>
                                                 {% endif %}
-                                                <span class="ms-2 {{ trend_class }}"
+                                                <span role="img" class="ms-2 {{ trend_class }}"
                                                       aria-label="{{ ('portfolio_report.trend.' ~ trend_key)|trans({'%delta%': delta_val ?? 0}, 'portfolio_report') }}"
                                                       title="{{ ('portfolio_report.trend.' ~ trend_key)|trans({'%delta%': delta_val ?? 0}, 'portfolio_report') }}">
                                                     {{ trend_icon }}{% if delta_val is not null and delta_val != 0 %} {{ delta_val > 0 ? '+' : '' }}{{ delta_val }}{% endif %}

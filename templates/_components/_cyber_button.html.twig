@@ -33,7 +33,7 @@ fa-cyber-btn fa-cyber-btn--{{ variant|default('primary') }} fa-cyber-btn--{{ siz
     <span class="fa-cyber-btn__label">{{ label }}</span>
     {% if icon and iconAfter %}<i class="fa-icon fa-icon--{{ _iconName }}" aria-hidden="true"></i>{% endif %}
     {% if props.loading|default(false) %}
-        <span class="fa-cyber-btn__dots" aria-live="polite" aria-label="{{ 'common.loading'|trans({}, 'messages') }}">
+        <span role="status" class="fa-cyber-btn__dots" aria-live="polite" aria-label="{{ 'common.loading'|trans({}, 'messages') }}">
             <span></span><span></span><span></span>
         </span>
     {% endif %}

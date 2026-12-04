@@ -24,7 +24,7 @@
         <div class="mb-3">
             <label for="ir-{{ log.id }}-comment" class="form-label">
                 {{ 'compliance_inheritance.panel.comment_label'|trans({}, 'compliance_inheritance') }}
-                <span class="text-danger" aria-label="{{ 'common.required'|trans({}, 'messages') }}">*</span>
+                <span role="img" class="text-danger" aria-label="{{ 'common.required'|trans({}, 'messages') }}">*</span>
             </label>
             <textarea id="ir-{{ log.id }}-comment"
                       name="comment"

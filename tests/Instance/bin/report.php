@@ -20,7 +20,7 @@ $load = static function (string $dir, string $name): ?array {
 
 $probes = [
     'rest' => 'REST', 'mcp' => 'MCP', 'write' => 'Schreibpfade (erlaubt, mit Rücklesen)', 'runtime' => 'Laufzeit (Restore, Import, Scheduler, Mail, MFA)',
-    'browser' => 'Browser (axe, Abfragen)', 'ux' => 'UX-Nachtbericht',
+    'browser' => 'Browser (axe, Reflow 320 px, Abfragen)', 'modals' => 'Dialoge (Tastatur)', 'ux' => 'UX-Nachtbericht',
 ];
 $md = ["# Testinstanz — Nachtlauf\n"];
 $summary = ['probes' => [], 'ok' => true];

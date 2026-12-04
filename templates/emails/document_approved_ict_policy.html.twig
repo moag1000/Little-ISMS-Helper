@@ -1,6 +1,6 @@
 {# CSIRT notify for approved ICT-Policy documents. #}
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app.locale|default('de') }}">
 <head>
     <meta charset="UTF-8">
     <title>{{ 'emails.document.ict_policy.subject'|trans({}, 'emails')|default('Approved ICT-Policy ready for review') }}</title>

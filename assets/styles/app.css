@@ -4877,6 +4877,7 @@ table.table-borderless td {
 
 .bg-gradient-danger {
     background: var(--danger);
+    color: var(--on-danger);
 }
 
 .bg-gradient-warning {

@@ -9,7 +9,7 @@
  # polling for server-persisted NotificationDelivery rows.
  #}
 {% if is_granted('ROLE_USER') %}
-<div class="notification-bell"
+<div role="group" class="notification-bell"
      data-controller="notification-bell"
      data-notification-bell-poll-url-value="{{ path('app_notification_bell') }}"
      data-notification-bell-center-url-value="{{ path('app_notification_center') }}"
