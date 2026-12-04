@@ -414,7 +414,7 @@ AssetMapper is Symfony's modern, no-build asset system. It serves assets directl
 ```
 assets/
 ├── app.js              # Main entry point
-├── bootstrap.js        # Stimulus application setup
+├── stimulus_bootstrap.js  # Stimulus application setup
 ├── controllers/        # Stimulus controllers (53 total)
 │   ├── hello_controller.js
 │   ├── modal_controller.js
@@ -898,7 +898,7 @@ This skill can be extended with:
 ### Symfony Assets
 - `importmap.php` - JavaScript dependency definitions
 - `assets/app.js` - Main JavaScript entry point
-- `assets/bootstrap.js` - Stimulus application setup
+- `assets/stimulus_bootstrap.js` - Stimulus application setup
 - `assets/controllers/` - Stimulus controllers (53 total)
 - `assets/styles/app.css` - Main stylesheet
 - `assets/styles/fairy-aurora.css` - Design tokens incl. dark theme

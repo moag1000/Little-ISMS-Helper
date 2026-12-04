@@ -31,7 +31,7 @@ IT Risk Management expert combining **ISO 27005:2022**, **ISO 31000:2018**, and 
 |---|---|---|
 | `Risk` | `src/Entity/Risk.php` | Risiko mit inherent/residual + treatmentStrategy + threat/vulnerability + ManyToMany zu Assets/Controls/Incidents |
 | `RiskTreatmentPlan` | `src/Entity/RiskTreatmentPlan.php` | Treatment-Maßnahmen mit Approval-Workflow |
-| `RiskAcceptance` | `src/Entity/RiskAcceptance.php` | Formale Acceptance mit `acceptedBy`, `expiryDate`, compensating controls |
+| Risikoakzeptanz | `Risk` (`acceptanceApprovedBy`/`acceptanceApprovedAt`/`acceptanceJustification`, Ablaufdatum) + `Service/Risk/RiskAcceptanceRequest` | Keine eigene Entity: Antrag über `RiskAcceptanceRequestController`, Freigabe nur Leitung/CISO über `RiskAcceptanceWorkflowService`; die Felder schreibt der Schritt (`#[ApiReadOnlyEvidence]`) |
 | `RiskAppetite` | `src/Entity/RiskAppetite.php` | Schwellenwerte: `maxAcceptableRisk` (1-25) + `reviewBufferMultiplier` (1.0-3.0) |
 
 **Risk-Felder (Auszug):** `name`, `description`, `category`, `inherentImpact`/`inherentLikelihood`/`inherentRisk` (1-25), `residual*`, `status`, `treatmentStrategy` (Avoid/Reduce/Transfer/Accept), `riskOwner`, `threatSource`, `vulnerability`, `impactDescription`, `likelihoodJustification`, `financialImpact`, `requiresDpia`. Volle Liste: `src/Entity/Risk.php`.

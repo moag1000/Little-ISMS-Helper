@@ -96,9 +96,8 @@ _pagination.html.twig    - Pagination controls
 **Reference Documentation**:
 - `templates/_components/_CARD_GUIDE.md` - Card component usage
 - `templates/_components/_BADGE_GUIDE.md` - Badge patterns
-- `docs/BUTTON_GROUP_GUIDE.md` - Button group patterns
 - `docs/STYLE_GUIDE.md` - General styling guidelines
-- `docs/ARIA_ANALYSIS.md` - Accessibility patterns
+- Barrierefreiheit: Gate 103 (`check_a11y_static.py`, `check_token_contrast.py`), `templates/_components/_FORM_ACCESSIBILITY_GUIDE.md`, `_table_accessibility_guide.md`
 
 **CSS Architecture (FairyAurora v3.0)**:
 
@@ -236,7 +235,7 @@ font-family: var(--font-mono);  /* JetBrains Mono for codes, IDs, metrics, secti
 - Form labels properly associated
 - Focus styles defined
 
-**Areas for Improvement** (from `docs/ARIA_ANALYSIS.md`):
+**Areas for Improvement** (historisch, vor Gate 103; `docs/ARIA_ANALYSIS.md` existiert nicht mehr):
 - Inconsistent ARIA labels across tables
 - Missing `aria-live` regions for dynamic updates
 - Some modals lack proper focus trapping
@@ -330,7 +329,7 @@ See `templates/_components/_CARD_GUIDE.md` for variants (`default`, `kpi`, `stat
 - ❌ `bg-primary text-white` on an outer `.card` — silently overridden by Aurora's `.card { background: var(--surface) }` (load-order precedence). Dev intends blue hero tile, users see neutral gray.
 - ❌ `bg-<color>-subtle` / `bg-<color> text-white` on `.card-header` — same problem, Aurora's `.card > .card-header` wins.
 - ✅ For KPI/hero tiles use `variant: 'kpi', borderColor: '<color>'` + `.kpi-card-value` / `.kpi-card-label` inside + `text-<color>` on the icon. Aurora renders a neutral card with a colored left-border + colored icon — works in both themes.
-- ✅ Bootstrap utilities on **smaller elements** still work fine: `.badge bg-<color>`, `.progress-bar bg-<color>`, `.btn btn-<color>`, `.alert alert-<color>`, spacing/flex utilities. Only the outer `.card` / `.card-header` is the trap.
+- ❌ **Veraltet (Stand 2026-12-04):** Bootstrap-Komponentenmarkup `btn btn-*`, `badge bg-*`, `alert alert-*`, `.progress-bar` und Bootstrap-Modals sind durch Gate 62 (`check_aurora_legacy_markup.py`, Baseline leer) gesperrt. Neu: Pills/Buttons/Alerts/Progress/Modals aus den `_fa_*`-Komponenten (`fa-modal`, `fa-progress`, Status-Pills über `StatusVocabulary`). Erlaubt bleiben Bootstrap-Utilities (Abstand, Flex, Sichtbarkeit). Die Code-Beispiele weiter unten zeigen teils noch das alte Markup — als Struktur lesen, nicht abschreiben.
 
 ### Aurora v4 Component Library (prefer these for new UI)
 
@@ -1587,8 +1586,7 @@ When you see keywords like these, activate UX Specialist mode:
 
 **Internal References**:
 - `docs/STYLE_GUIDE.md` - General styling guidelines
-- `docs/BUTTON_GROUP_GUIDE.md` - Button group patterns
-- `docs/ARIA_ANALYSIS.md` - Accessibility audit results
+- Barrierefreiheit: Gate 103 (`check_a11y_static.py`, `check_token_contrast.py`)
 - `templates/_components/_CARD_GUIDE.md` - Card component usage
 - `templates/_components/_BADGE_GUIDE.md` - Badge patterns
 

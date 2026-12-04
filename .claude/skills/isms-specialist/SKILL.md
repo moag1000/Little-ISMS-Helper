@@ -54,215 +54,26 @@ Automatically engage when the user mentions:
 
 ## Application Architecture Knowledge
 
-### Core ISMS Entities
+### Core ISMS Entities (Stand 2026-12-04, gegen `src/Entity/` geprüft)
 
-**Control** (`src/Entity/Control.php`)
-- **Purpose**: ISO 27001:2022 Annex A controls (93 controls across 4 domains)
-- **Key Fields**:
-  - `identifier`: A.5.1, A.5.2, ... A.8.34 (93 controls)
-  - `title`: Control name
-  - `domain`: organizational (A.5), people (A.6), physical (A.7), technological (A.8)
-  - `description`: Full ISO 27001 control description
-  - `implementationGuidance`: How to implement
-  - `verificationMethod`: How to verify implementation
-  - `doraMapping` (JSON): DORA Article mappings (e.g., {"articles": ["Art. 6", "Art. 9"]})
-  - `nis2Mapping` (JSON): NIS2 Article mappings
-  - `bafinMapping` (JSON): BaFin requirement mappings (BAIT, VAIT, MaRisk) —
-    legacy field; VAIT/KAIT/ZAIT entries describe repealed circulars, treat
-    them as historical crosswalk data, not as current obligations
-- **Relationships**:
-  - ComplianceFrameworks (Many-to-Many)
-  - Assets (Many-to-Many via control_asset pivot)
-  - Documents (Many-to-Many)
-  - Risks (Many-to-Many)
+Der frühere Feldkatalog an dieser Stelle (ControlImplementation, ComplianceFulfillment, Repository-Methodenlisten) war veraltet und ist entfernt. Felder, Relationen und
+Methoden immer im Code nachlesen; maßgeblich sind `CLAUDE.md` und die Entity selbst.
 
-**ControlImplementation** (`src/Entity/ControlImplementation.php`)
-- **Purpose**: Tenant-specific control implementation status (SoA data)
-- **Key Fields**:
-  - `control`: Link to Control entity
-  - `applicability`: applicable, not_applicable, not_determined
-  - `justification`: Why applicable/not applicable (SoA documentation)
-  - `implementationStatus`: not_started, planned, in_progress, implemented, verified
-  - `implementationDescription`: How control is implemented
-  - `implementationDate`: When implemented
-  - `responsiblePerson`: Who is responsible (User reference)
-  - `verificationDate`: Last verification
-  - `verificationMethod`: How verification was done
-  - `verificationResult`: passed, failed, partial
-  - `evidenceDocuments` (JSON): Links to evidence
-  - `completenessPercentage`: 0-100% implementation progress
-  - `effectiveness`: not_assessed, ineffective, partially_effective, effective, highly_effective
-- **Methods**:
-  - `isFullyImplemented()`: Check if status = implemented + effectiveness ≥ effective
-  - `needsAttention()`: Check if overdue verification or ineffective
-  - `getImplementationScore()`: Calculate weighted score
-- **Relationships**:
-  - Tenant (required for multi-tenancy)
-  - Control (required)
-  - Documents (Many-to-Many)
-  - Assets (Many-to-Many)
-  - Risks (Many-to-Many)
-
-**ComplianceFramework** (`src/Entity/ComplianceFramework.php`)
-- **Purpose**: Multi-framework support (ISO 27001, TISAX, DORA, NIS2, etc.)
-- **Key Fields**:
-  - `name`: Framework name
-  - `version`: Version string
-  - `type`: iso27001, tisax, dora, nis2, bsi_grundschutz, custom
-  - `description`: Framework description
-  - `isActive`: Enable/disable framework
-  - `requirementCount`: Total requirements
-  - `controlMapping` (JSON): Mapping to ISO 27001 controls
-- **Relationships**:
-  - ComplianceRequirements (One-to-Many)
-  - Controls (Many-to-Many)
-
-**ComplianceRequirement** (`src/Entity/ComplianceRequirement.php`)
-- **Purpose**: Framework-specific requirements (e.g., DORA Articles, NIS2 measures)
-- **Key Fields**:
-  - `framework`: Link to ComplianceFramework
-  - `identifier`: Requirement ID (e.g., "DORA Art. 6", "NIS2 Art. 21(2)")
-  - `title`: Requirement title
-  - `description`: Full requirement text
-  - `category`: Organizational category
-  - `mandatory`: Is requirement mandatory?
-  - `controlMappings` (JSON): Links to ISO 27001 controls
-- **Relationships**:
-  - ComplianceFramework (required)
-  - ComplianceFulfillments (One-to-Many per tenant)
-
-**ComplianceFulfillment** (`src/Entity/ComplianceFulfillment.php`)
-- **Purpose**: Tenant-specific compliance requirement fulfillment
-- **Key Fields**:
-  - `requirement`: Link to ComplianceRequirement
-  - `applicable`: Is requirement applicable to tenant?
-  - `justification`: Why applicable/not applicable
-  - `fulfillmentStatus`: not_started, in_progress, fulfilled, not_applicable
-  - `evidenceDescription`: How requirement is fulfilled
-  - `completenessPercentage`: 0-100%
-  - `lastReviewDate`: Last assessment
-  - `nextReviewDate`: Scheduled review
-- **Relationships**:
-  - Tenant (required)
-  - ComplianceRequirement (required)
-  - ControlImplementations (Many-to-Many via data reuse)
-  - Documents (Many-to-Many)
-
-**Asset** (`src/Entity/Asset.php`)
-- **Purpose**: Information assets requiring protection
-- **Key Fields**:
-  - `name`, `description`, `assetType`
-  - `classification`: public, internal, confidential, strictly_confidential
-  - `owner`: Asset owner (User reference)
-  - `custodian`: Technical custodian
-  - `confidentiality`, `integrity`, `availability`: CIA values (1-5 scale)
-  - `dataProcessingPurpose`: GDPR processing purpose
-  - `legalBasis`: GDPR legal basis (Art. 6)
-  - `retentionPeriod`: Data retention (days)
-- **ISMS-relevant Methods**:
-  - `getCIAScore()`: Aggregated protection needs
-  - `requiresEncryption()`: Check if confidentiality ≥ 4
-  - `requiresAccessControl()`: Check protection needs
-  - `getSecurityLevel()`: Calculate overall security level
-- **Relationships**:
-  - Controls (Many-to-Many)
-  - ControlImplementations (Many-to-Many)
-  - BusinessProcesses (Many-to-Many)
-  - Risks (Many-to-Many)
-
-**Document** (`src/Entity/Document.php`)
-- **Purpose**: ISMS documentation (policies, procedures, evidence)
-- **Key Fields**:
-  - `name`, `description`, `documentType`
-  - `classification`: Document sensitivity
-  - `version`: Version control
-  - `author`, `approver`: Document lifecycle
-  - `approvalDate`, `expirationDate`: Validity tracking
-  - `tags` (JSON): Categorization
-- **ISMS Document Types**:
-  - Policy, Procedure, Guideline, Record, Evidence, Contract, Report
-- **Relationships**:
-  - Controls (Many-to-Many)
-  - ControlImplementations (Many-to-Many)
-  - ComplianceFulfillments (Many-to-Many)
-  - Assets (Many-to-Many)
-
-### Controllers & Routes
-
-**ComplianceController** (`/compliance`)
-- Framework Dashboard: `GET /{locale}/compliance/framework/{id}`
-- Cross-Framework Analysis: `GET /{locale}/compliance/cross-framework`
-- Gap Analysis: `GET /{locale}/compliance/gap-analysis`
-- Data Reuse Insights: `GET /{locale}/compliance/data-reuse-insights`
-- Framework Comparison: `GET /{locale}/compliance/compare`
-
-**SoaController** (`/soa`)
-- Statement of Applicability: `GET /{locale}/soa/`
-- Control Category View: `GET /{locale}/soa/category/{domain}`
-- Control Detail: `GET /{locale}/soa/{id}`
-- Bulk Edit: `POST /{locale}/soa/bulk-update`
-- Export: `GET /{locale}/soa/export/{format}` (PDF, Excel, JSON)
-
-**ControlController** (`/control`)
-- Control Library: `GET /{locale}/control/`
-- Control Detail: `GET /{locale}/control/{id}`
-- Implementation Status: Embedded in SoA views
-
-**AssetController** (`/asset`)
-- Asset Register: `GET /{locale}/asset/`
-- Asset Detail: `GET /{locale}/asset/{id}`
-- CIA Assessment: Integrated in asset views
-
-### Services
-
-**ComplianceAssessmentService** (`src/Service/ComplianceAssessmentService.php`)
-- **Purpose**: Cross-framework compliance calculation and data reuse
-- **Key Methods**:
-  - `assessFrameworkCompliance(ComplianceFramework, Tenant)`: Calculate framework compliance %
-  - `getGapAnalysis(ComplianceFramework, Tenant)`: Identify unfulfilled requirements
-  - `getCrossMappingInsights(array $frameworks, Tenant)`: Multi-framework analysis
-  - `getDataReuseOpportunities(Tenant)`: Identify reusable data
-  - `calculateControlCoverage(Control, Tenant)`: How many frameworks control covers
-  - `getTransitiveCompliance(Tenant)`: Calculate indirect compliance via controls
-
-**ControlService** (`src/Service/ControlService.php`)
-- **Purpose**: Control implementation management
-- **Key Methods**:
-  - `getImplementationForTenant(Control, Tenant)`: Get/create ControlImplementation
-  - `bulkUpdateControls(array $data, Tenant)`: Batch update for efficiency
-  - `calculateSoACompleteness(Tenant)`: Overall SoA progress
-  - `getControlsNeedingAttention(Tenant)`: Overdue verifications, ineffective controls
-  - `suggestImplementationGuidance(Control, Tenant)`: AI-assisted guidance
-
-**DataReuseService** (planned/custom)
-- **Purpose**: Maximize data reuse across ISMS processes
-- **Potential Methods**:
-  - `propagateAssetClassification()`: Auto-classify based on processing
-  - `suggestControlFromAsset(Asset)`: Recommend controls for assets
-  - `linkEvidenceAcrossFrameworks()`: Share evidence documents
-  - `identifyRedundantDocumentation()`: Eliminate duplicates
-
-### Repositories
-
-**ControlRepository** (`src/Repository/ControlRepository.php`)
-- `findByDomain(string $domain)`: Get controls by Annex A domain
-- `findApplicableForTenant(Tenant)`: Get applicable controls
-- `findByFramework(ComplianceFramework)`: Framework-specific controls
-- `findWithDORAMapping()`: Controls relevant to DORA
-- `findWithNIS2Mapping()`: Controls relevant to NIS2
-- `findWithBaFinMapping()`: Controls relevant to BaFin
-
-**ComplianceRequirementRepository**
-- `findByFramework(ComplianceFramework)`: Get all requirements
-- `findUnfulfilled(Tenant)`: Gap analysis
-- `findByCategory(string $category, Tenant)`: Categorized view
-- `getFrameworkStatisticsForTenant(ComplianceFramework, Tenant)`: Compliance stats
-
-**ControlImplementationRepository**
-- `findByTenant(Tenant)`: All implementations for tenant
-- `findIneffective(Tenant)`: Implementations needing attention
-- `findOverdueVerification(Tenant)`: Controls needing re-verification
-- `getCompletionStatistics(Tenant)`: SoA progress metrics
+- **Control** (`src/Entity/Control.php`): mandantenbezogen (`tenant`), enthält die SoA-Daten selbst — `controlId` (z. B. `A.5.1`), `name`, `category`
+  (organizational/people/physical/technological), `applicable` + `justification`, `implementationStatus`, `implementationPercentage`, `effectiveness`,
+  `targetDate`, `lastReviewDate`/`nextReviewDate`. Eine Entity `ControlImplementation` gibt es nicht. Der Control-Katalog wird je Mandant angelegt
+  (`AnnexAControlsBootstrapService`).
+- **ComplianceFramework / ComplianceRequirement**: globale Kataloge (kein Mandant). Eine Anforderung liest nie `getEvidenceDocuments()`/`getMappedControls()` direkt,
+  sondern über `RequirementEvidence` (siehe `CLAUDE.md`).
+- **ComplianceRequirementFulfillment** (Entity heißt so, nicht `ComplianceFulfillment`): Erfüllung je Mandant und Anforderung (`applicable`, `fulfillmentPercentage`,
+  `status`, `derivedPercentage`/`derivationKind`/`derivationBasis`, Override mit Grund). **Einziger Schreiber:** `Compliance\Fulfillment\FulfillmentDerivationService`;
+  nie `setFulfillmentPercentage()` direkt.
+- **Asset, Risk, Document, Incident** u. a.: Felder in der jeweiligen Entity; Status über Symfony Workflow (`LifecycleService`), Verantwortliche über
+  `ResponsibilityResolver`.
+- **Services:** `ComplianceAssessmentService`, `ComplianceMappingService`, `ComplianceFrameworkActivationService`, `ComplianceInheritanceService`,
+  `Compliance\Fulfillment\*`; Kennzahlen nur über `Kpi\KpiCatalog`. Mit `ls src/Service src/Controller` die aktuellen Namen prüfen, bevor Methoden zitiert werden.
+- **Repositories:** `ControlRepository`, `ComplianceRequirementRepository`, `ComplianceRequirementFulfillmentRepository`; Methodennamen aus der Datei lesen
+  (viele früher genannte wie `findByDomain` oder `findUnfulfilled` existieren nicht).
 
 ## ISO 27001:2022 Knowledge
 
@@ -354,7 +165,7 @@ Automatically engage when the user mentions:
 - A.8.16: Monitoring activities
 - A.8.19: Installation of software on operational systems
 - A.8.23: Web filtering
-- A.8.24: Use of cryptography (Kryptoinventar-Register im Tool; PQC-Migration und TR-02102-Fristen: `bsi-specialist/references/BSI_KRYPTO_PQC.md`, Fristen dort noch unbestätigt)
+- A.8.24: Use of cryptography (Kryptoinventar-Register im Tool; PQC-Migration und TR-02102-Fristen: `bsi-specialist/references/BSI_KRYPTO_PQC.md`, EU-Fristen 2030/2035 belegt, TR-02102-Jahreszahlen dort noch unbestätigt)
 - A.8.28: Secure coding
 
 ## BaFin Requirements Knowledge

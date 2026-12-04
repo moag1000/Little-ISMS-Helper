@@ -175,7 +175,7 @@ Automatically engage when the user mentions:
 **BC Plans**: `business_continuity_plan/index|show|new|edit.html.twig`
 **BC Exercises**: `bc_exercise/index|show|new|edit.html.twig`
 **Crisis Teams**: `crisis_team/index|show|new|edit.html.twig`
-**BCM Dashboard**: `bcm/index|data_reuse_insights|critical.html.twig`
+**BCM**: `bcm/data_reuse_insights.html.twig`, `bcm/exercise_log/`; Dashboard/Persona über `PersonaResolver` (`/dashboards/bcm_officer`)
 **Incident BCM**: `incident/bcm_impact.html.twig`
 
 ## ISO Standards Knowledge
@@ -483,7 +483,7 @@ BSI Standard 200-4 provides the German Federal Office for Information Security's
 **Code Locations**:
 - Entity: `src/Entity/BusinessProcess.php`
 - Controller: `src/Controller/BCMController.php` (methods: index, critical)
-- Templates: `templates/bcm/index.html.twig`, `templates/business_process/bia.html.twig`
+- Templates: `templates/business_process/bia.html.twig`
 
 ### 2. BC Plan Development
 **When user asks**: "How do I create a BC plan?" or "Need help with business continuity planning"

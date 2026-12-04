@@ -33,7 +33,7 @@ Datenschutzbeauftragter (DPO) mit vertiefter Kenntnis von **EU DSGVO (GDPR)**, *
 | `DataSubjectRequest` | `src/Entity/DataSubjectRequest.php` | DSR (Art. 15-22) — Auskunft/Löschung/Berichtigung/Portabilität |
 | `Consent` | `src/Entity/Consent.php` | Einwilligungen (Art. 6, 7, 9) — versioniert mit Widerruf |
 | `DataCategory`, `DataSubjectCategory` | `src/Entity/...` | Klassifikation für PII / besondere Kategorien (Art. 9) |
-| `LegalBasis` | `src/Entity/LegalBasis.php` | Rechtsgrundlagen-Katalog (Art. 6, 9, 10) |
+| Rechtsgrundlage | Feld `legalBasis` (+ `legalBasisSpecialCategories`, `criminalDataLegalBasis`) an `ProcessingActivity` | Keine Katalog-Entity `LegalBasis`; Prüfung über `LegalBasisValidator` und die Alva-Regel `PurposeLegalBasisMismatchRule` |
 
 **Multi-Tenancy:** `tenant_id` auf allen Entities. `TenantFilter` greift automatisch.
 
