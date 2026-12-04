@@ -336,6 +336,13 @@ html[data-theme="dark"] .fa-admin-hub-card__count { background: rgba(255,255,255
     border: 1px solid rgba(var(--tone-purple-rgb), 0.28);
 }
 
+@media (max-width: 640px) {
+    /* W15 reflow (WCAG 1.4.10): the 7-column desktop grid above won over the phone rule of the components sheet */
+    .fa-audit-row { grid-template-columns: 14px minmax(0, 1fr) auto; row-gap: 4px; }
+    .fa-audit-row > :first-child { grid-column: 1 / -1; }
+    .fa-audit-row > * { min-width: 0; overflow-wrap: anywhere; }
+    .fa-audit-row__hash { grid-column: 2 / -1; }
+}
 .fa-audit-row--sealed {
     border-left-color: var(--tone-purple);
     background: linear-gradient(90deg, rgba(var(--tone-purple-rgb), .04) 0%, transparent 40%);

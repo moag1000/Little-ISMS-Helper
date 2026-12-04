@@ -46,6 +46,13 @@ class A11yMarkupGateTest(unittest.TestCase):
         self.assertEqual(rules('<button {% if a > b %}disabled{% endif %}><i class="fa-icon"></i></button>'),
                          ["icon-only"])
 
+    def test_label_on_generic_element_needs_role(self):
+        self.assertEqual(rules('<span class="x" aria-label="Seite 2">2</span>'), ["label-role"])
+        self.assertEqual(rules('<div aria-labelledby="h">x</div>'), ["label-role"])
+        self.assertEqual(rules('<span aria-label="Seite 2" role="img">2</span>'), [])
+        self.assertEqual(rules('<span aria-label=" ">2</span>'), [])
+        self.assertEqual(rules('<nav aria-label="Seiten">x</nav>'), [])
+
     def test_banner_only_in_base(self):
         self.assertEqual(rules('<header role="banner">x</header>'), ["banner"])
         self.assertEqual(rules('<header role="banner">x</header>', "base.html.twig"), [])

@@ -14,7 +14,7 @@
    javascripts     — extend for page-level JS (calls parent())
 #}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app.request.locale|default('de') }}">
 <head>
     <meta charset="UTF-8">
     {# CSP nonce for Turbo (assets/js/csp-nonce.js) — inline scripts use csp_nonce() #}

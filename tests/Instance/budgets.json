@@ -1,21 +1,12 @@
 {
-    "_comment": "Ratchet like gate 25: values may only go down, known axe findings only be removed (all removed 2026-12-03: transition artefact fixed in the probe, danger-on-tint, .link-primary and the disabled pager item fixed in the components). Measured 2026-12-03 on a small instance (scale 0.05, every organisation fully seeded). W12 (My Day, Alva tier 1 only, bundled people/decision/framework queries, probe): my-day 166-326 -> 104-113 at scale 0.05, but 140-152 on the CI instance at scale 1 (first nightly run after the merge, 2026-12-03), ceiling 160; compliance 519, dashboard 1114 measured locally (dashboard and compliance ceilings stay as on main until the first nightly run on the fixed instance; the dashboard needs its own rebuild, see UPGRADE/PR W12); the nightly run on the full-size instance shows the real numbers. W12 part 2 (bulk reads instead of per-framework/per-requirement queries, RequestMemo): on an instance with a real catalogue (2,300 requirements) dashboard 3,500 -> 480, compliance 5,320 -> 30; ceilings 600/100 until the first CI run with catalogue. write: floor of what the write probe must reach (ratchet: raise, never lower) and the number of resources it may fail to build a payload for (ratchet: lower). Measured 2026-12-03 locally: 15 of 18 resources created, 3 unbuildable (BusinessContinuityPlan: businessProcess not writable; ProcessingActivity: tenant validated before it is stamped; Control: Postgres-only aborted transaction). axeKnown (2026-12-03, W14): the wider page list (detail, form, admin, English pages) found these eight page:rule pairs on the first local run (contrast of form/detail/admin pages in light or dark, a scrollable queue table without keyboard access); W15 removes them, never adds.",
+    "_comment": "Ratchet like gate 25: values may only go down, known axe findings only be removed (all removed 2026-12-03: transition artefact fixed in the probe, danger-on-tint, .link-primary and the disabled pager item fixed in the components). Measured 2026-12-03 on a small instance (scale 0.05, every organisation fully seeded). W12 (My Day, Alva tier 1 only, bundled people/decision/framework queries, probe): my-day 166-326 -> 104-113 at scale 0.05, but 140-152 on the CI instance at scale 1 (first nightly run after the merge, 2026-12-03), ceiling 160; compliance 519, dashboard 1114 measured locally (dashboard and compliance ceilings stay as on main until the first nightly run on the fixed instance; the dashboard needs its own rebuild, see UPGRADE/PR W12); the nightly run on the full-size instance shows the real numbers. W12 part 2 (bulk reads instead of per-framework/per-requirement queries, RequestMemo): on an instance with a real catalogue (2,300 requirements) dashboard 3,500 -> 480, compliance 5,320 -> 30; ceilings 600/100 until the first CI run with catalogue. write: floor of what the write probe must reach (ratchet: raise, never lower) and the number of resources it may fail to build a payload for (ratchet: lower). Measured 2026-12-03 locally: 15 of 18 resources created, 3 unbuildable (BusinessContinuityPlan: businessProcess not writable; ProcessingActivity: tenant validated before it is stamped; Control: Postgres-only aborted transaction). axeKnown and reflowKnown (W15, 2026-12-03): both empty — the eight page:rule pairs of W14 and the seven pages that scrolled sideways at 320 px were fixed in the product (token --bs-secondary-color/--bs-code-color, disabled-field hint, risk heatmap, queue <pre> focusable, Tom Select name, My Day title fallback; audit rows, urgent-task alert, framework status rows, flyout, long button labels); a new finding is red, an entry is only ever removed.",
     "statementsPerPage": {
         "default": 250,
         "my-day": 150,
         "dashboard": 660,
         "compliance": 40
     },
-    "axeKnown": [
-        "admin-queue:scrollable-region-focusable",
-        "admin-sso:color-contrast",
-        "asset-detail:color-contrast",
-        "compliance:color-contrast",
-        "dashboard:color-contrast",
-        "en-dashboard:color-contrast",
-        "incident-new:color-contrast",
-        "risk-new:color-contrast"
-    ],
+    "axeKnown": [],
     "write": {
         "resourcesCreatedMin": 12,
         "createdCellsMin": 120,
@@ -24,6 +15,7 @@
         "unbuildableMax": 6
     },
     "runtime": {
-        "mailsWithoutLangKnown": 2
-    }
+        "mailsWithoutLangKnown": 0
+    },
+    "reflowKnown": []
 }

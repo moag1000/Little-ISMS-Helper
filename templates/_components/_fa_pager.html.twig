@@ -28,7 +28,7 @@
                 {% if p is null %}
                     <span class="fa-pager__ellipsis" aria-hidden="true">…</span>
                 {% elseif p == page.page %}
-                    <span class="fa-pager__btn is-active" aria-current="page" aria-label="{{ 'ui.pager.page'|trans({'%page%': p}, 'ui') }}">{{ p }}</span>
+                    <span class="fa-pager__btn is-active" aria-current="page"><span aria-hidden="true">{{ p }}</span><span class="visually-hidden">{{ 'ui.pager.page'|trans({'%page%': p}, 'ui') }}</span></span>
                 {% else %}
                     <a class="fa-pager__btn" href="{{ path(_route, _params|merge({page: p})) }}" aria-label="{{ 'ui.pager.page'|trans({'%page%': p}, 'ui') }}">{{ p }}</a>
                 {% endif %}

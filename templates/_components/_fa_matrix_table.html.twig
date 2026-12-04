@@ -224,7 +224,7 @@
 
         {%- if showLegend %}
             {% if isRag %}
-                <div class="fa-matrix-table__legend isms-risk-legend" id="{{ legendId }}" aria-label="{{ 'ui.component.matrix_legend.rag'|trans({}, 'ui') }}">
+                <div role="group" class="fa-matrix-table__legend isms-risk-legend" id="{{ legendId }}" aria-label="{{ 'ui.component.matrix_legend.rag'|trans({}, 'ui') }}">
                     <span class="fa-matrix-table__legend-chip fa-matrix-table__legend-chip--low">
                         <span class="fa-matrix-table__legend-swatch" aria-hidden="true"></span>
                         {{ 'ui.component.matrix_legend.green'|trans({}, 'ui') }}
@@ -239,7 +239,7 @@
                     </span>
                 </div>
             {% else %}
-                <div class="fa-matrix-table__legend isms-risk-legend" id="{{ legendId }}" aria-label="{{ 'ui.component.matrix_legend.severity'|trans({}, 'ui') }}">
+                <div role="group" class="fa-matrix-table__legend isms-risk-legend" id="{{ legendId }}" aria-label="{{ 'ui.component.matrix_legend.severity'|trans({}, 'ui') }}">
                     <span class="fa-matrix-table__legend-chip fa-matrix-table__legend-chip--low">
                         <span class="fa-matrix-table__legend-swatch" aria-hidden="true"></span>
                         {{ 'ui.component.matrix_legend.low'|trans({'%range%': risk_threshold('low', scaleTenant)}, 'ui') }}

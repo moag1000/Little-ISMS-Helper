@@ -1,7 +1,7 @@
 {# Auto-DPIA-Suggestion notification to ROLE_DPO.
    ISO 27001 Cl. 7.4 (Communication) + GDPR Art. 35. #}
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app.locale|default('de') }}">
 <head>
     <meta charset="UTF-8">
     <title>{{ 'emails.auto_reaction.dpia.subject'|trans({}, 'emails')|default('Auto-DPIA suggested') }}</title>
