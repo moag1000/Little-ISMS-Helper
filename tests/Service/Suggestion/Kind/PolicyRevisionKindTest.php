@@ -28,6 +28,7 @@ final class PolicyRevisionKindTest extends KernelTestCase
     private EntityManagerInterface $em;
     private Tenant $tenant;
     private User $user;
+    private ?\App\Entity\PolicyTemplate $createdTemplate = null;
 
     protected function setUp(): void
     {
@@ -52,6 +53,7 @@ final class PolicyRevisionKindTest extends KernelTestCase
         $this->user->setIsActive(true);
         $this->em->persist($this->user);
         $this->em->flush();
+        $this->createdTemplate = \App\Tests\Support\IsoAccessPolicyTemplate::ensure($this->em);
     }
 
     protected function tearDown(): void
@@ -66,9 +68,13 @@ final class PolicyRevisionKindTest extends KernelTestCase
                 $this->em->remove($this->user);
                 $this->em->remove($this->tenant);
                 $this->em->flush();
+
             } catch (\Throwable) {
                 // tolerated like the other database tests
             }
+        }
+        if (isset($this->em)) {
+            \App\Tests\Support\IsoAccessPolicyTemplate::remove($this->em, $this->createdTemplate);
         }
         parent::tearDown();
     }

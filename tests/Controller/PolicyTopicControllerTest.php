@@ -25,6 +25,7 @@ final class PolicyTopicControllerTest extends WebTestCase
     private Tenant $tenant;
     /** @var list<User> */
     private array $users = [];
+    private ?\App\Entity\PolicyTemplate $createdTemplate = null;
 
     protected function setUp(): void
     {
@@ -46,6 +47,7 @@ final class PolicyTopicControllerTest extends WebTestCase
         $this->tenant->setLegalName('Muster Maschinenbau GmbH');
         $this->em->persist($this->tenant);
         $this->em->flush();
+        $this->createdTemplate = \App\Tests\Support\IsoAccessPolicyTemplate::ensure($this->em);
     }
 
     protected function tearDown(): void
@@ -69,9 +71,13 @@ final class PolicyTopicControllerTest extends WebTestCase
                     $this->em->remove($tenant);
                 }
                 $this->em->flush();
+
             } catch (\Throwable) {
                 // other tests' cleanup tolerates leftovers the same way
             }
+        }
+        if (isset($this->em)) {
+            \App\Tests\Support\IsoAccessPolicyTemplate::remove($this->em, $this->createdTemplate);
         }
         parent::tearDown();
     }
