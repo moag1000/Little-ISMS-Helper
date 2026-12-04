@@ -1333,3 +1333,10 @@ cd scripts/deployment && chmod +x deployment-check.sh && ./deployment-check.sh
 ## Skill: Norm-Abdeckung bewerten
 
 `.claude/skills/norm-abdeckung-bewerten/SKILL.md` beschreibt das Verfahren der Restlücken-Bewertung nach jeder Welle (Sweeps, ISO/NIS-2/DORA-Zahlen, Wizard-„manual“, Mutations-Gegenprobe, Paketliste mit Gate-Reservierungen). Wirkt in jedem Thread automatisch.
+
+## DORA-Katalog Stufe 2: Mutationsgegenprobe (Katalogkorrektur 2026-12)
+
+`tests/Service/Compliance/DoraLevel2CatalogueConsistencyTest` (Rechtsaktnummern gegen `config/dora_level2_acts.yaml`,
+Mapping-Quellen gegen den Katalog, Umschlüsselungsziele) und `DoraLevel2ArticleNumbersMigrationTest` (Erfüllung bleibt an
+der Zeile). Gegenprobe: `RTS-INC-CLASS-Art.2` in `DoraLevel2Rekey::MAP` auf `null` setzen → Migrationstest rot (Zeile wird
+`LEGACY-…`, Erfüllung hängt nicht mehr an Art. 1); in einem Mapping „2024/2955“ eintragen → Konsistenztest rot.

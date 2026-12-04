@@ -14,9 +14,9 @@
     "refutation_summary": "adversarial refutation folded into states (refuted ki_validiert downgraded to needs_review/reject)",
     "completeness": "124 panel_discovered candidates — see completeness_candidates file (logged for human review, NOT auto-applied)",
     "verdict_counts": {
-      "total": 133,
-      "ki_validiert": 96,
-      "needs_review": 26,
+      "total": 116,
+      "ki_validiert": 81,
+      "needs_review": 24,
       "reject": 11
     }
   },
@@ -326,22 +326,22 @@
       "dora": "RTS-INC-CLASS-Art.1",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 55,
+      "mappingPercentage": 45,
       "realVotes": 4
     },
     {
       "dora": "RTS-INC-CLASS-Art.2",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 45,
+      "mappingPercentage": 50,
       "realVotes": 4
     },
     {
       "dora": "RTS-INC-CLASS-Art.3",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 50,
-      "realVotes": 4
+      "mappingPercentage": 45,
+      "realVotes": 3
     },
     {
       "dora": "RTS-INC-CLASS-Art.4",
@@ -354,32 +354,25 @@
       "dora": "RTS-INC-CLASS-Art.5",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 45,
-      "realVotes": 3
+      "mappingPercentage": 40,
+      "realVotes": 4
     },
     {
       "dora": "RTS-INC-CLASS-Art.6",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 40,
+      "mappingPercentage": 45,
       "realVotes": 4
     },
     {
       "dora": "RTS-INC-CLASS-Art.7",
       "iso": "A.5.25",
       "state": "ki_validiert",
-      "mappingPercentage": 45,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-INC-CLASS-Art.8",
-      "iso": "A.5.25",
-      "state": "ki_validiert",
       "mappingPercentage": 40,
       "realVotes": 4
     },
     {
-      "dora": "RTS-INC-CLASS-Art.9",
+      "dora": "RTS-INC-CLASS-Art.8",
       "iso": "A.5.25",
       "state": "needs_review",
       "mappingPercentage": 40,
@@ -387,76 +380,48 @@
     },
     {
       "dora": "RTS-INC-CLASS-Art.10",
-      "iso": "A.5.25",
-      "state": "needs_review",
-      "mappingPercentage": 45,
-      "realVotes": 2
-    },
-    {
-      "dora": "RTS-INC-CLASS-Art.11",
       "iso": "A.5.7",
       "state": "ki_validiert",
       "mappingPercentage": 55,
-      "realVotes": 3
-    },
-    {
-      "dora": "RTS-INC-REPORT-Art.1",
-      "iso": "A.5.26",
-      "state": "ki_validiert",
-      "mappingPercentage": 45,
       "realVotes": 3
     },
     {
       "dora": "RTS-INC-REPORT-Art.2",
       "iso": "A.5.26",
       "state": "ki_validiert",
-      "mappingPercentage": 40,
+      "mappingPercentage": 45,
       "realVotes": 3
     },
     {
       "dora": "RTS-INC-REPORT-Art.3",
+      "iso": "A.5.26",
+      "state": "ki_validiert",
+      "mappingPercentage": 40,
+      "realVotes": 3
+    },
+    {
+      "dora": "RTS-INC-REPORT-Art.4",
       "iso": "A.5.27",
       "state": "ki_validiert",
       "mappingPercentage": 55,
       "realVotes": 3
     },
     {
-      "dora": "RTS-INC-REPORT-Art.4",
+      "dora": "RTS-INC-REPORT-Art.6",
       "iso": "A.5.7",
       "state": "reject",
       "mappingPercentage": 0,
       "realVotes": 0
     },
     {
-      "dora": "RTS-INC-REPORT-Art.5",
-      "iso": "A.5.25",
-      "state": "ki_validiert",
-      "mappingPercentage": 50,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-INC-REPORT-Art.7",
+      "dora": "ITS-INC-REPORT-Art.6",
       "iso": "A.5.22",
       "state": "reject",
       "mappingPercentage": 0,
       "realVotes": 0
     },
     {
-      "dora": "RTS-INC-REPORT-Art.9",
-      "iso": "A.5.5",
-      "state": "ki_validiert",
-      "mappingPercentage": 60,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.1",
-      "iso": "A.5.19",
-      "state": "ki_validiert",
-      "mappingPercentage": 55,
-      "realVotes": 3
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.2",
+      "dora": "RTS-Subcontracting-Art.4",
       "iso": "A.5.19",
       "state": "ki_validiert",
       "mappingPercentage": 55,
@@ -470,38 +435,17 @@
       "realVotes": 4
     },
     {
-      "dora": "RTS-Subcontracting-Art.4",
+      "dora": "RTS-Subcontracting-Art.5",
       "iso": "A.5.22",
       "state": "ki_validiert",
       "mappingPercentage": 65,
       "realVotes": 3
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.5",
-      "iso": "A.5.21",
-      "state": "ki_validiert",
-      "mappingPercentage": 65,
-      "realVotes": 4
     },
     {
       "dora": "RTS-Subcontracting-Art.6",
-      "iso": "A.5.22",
-      "state": "ki_validiert",
-      "mappingPercentage": 65,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.7",
       "iso": "A.5.20",
       "state": "ki_validiert",
       "mappingPercentage": 68,
-      "realVotes": 3
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.8",
-      "iso": "A.5.20",
-      "state": "ki_validiert",
-      "mappingPercentage": 62,
       "realVotes": 3
     },
     {
@@ -589,59 +533,38 @@
       "realVotes": 3
     },
     {
-      "dora": "RTS-TPP-Policy-Art.1",
-      "iso": "A.5.19",
-      "state": "ki_validiert",
-      "mappingPercentage": 70,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-TPP-Policy-Art.2",
+      "dora": "RTS-TPP-Policy-Art.3",
       "iso": "A.5.19",
       "state": "ki_validiert",
       "mappingPercentage": 60,
       "realVotes": 4
     },
     {
-      "dora": "RTS-TPP-Policy-Art.3",
+      "dora": "RTS-TPP-Policy-Art.5",
       "iso": "A.5.19",
       "state": "ki_validiert",
       "mappingPercentage": 58,
       "realVotes": 4
     },
     {
-      "dora": "RTS-TPP-Policy-Art.4",
+      "dora": "RTS-TPP-Policy-Art.8",
       "iso": "A.5.20",
       "state": "ki_validiert",
       "mappingPercentage": 68,
       "realVotes": 4
     },
     {
-      "dora": "RTS-TPP-Policy-Art.5",
+      "dora": "RTS-TPP-Policy-Art.9",
       "iso": "A.5.22",
       "state": "ki_validiert",
       "mappingPercentage": 60,
       "realVotes": 4
     },
     {
-      "dora": "RTS-TPP-Policy-Art.6",
-      "iso": "A.5.19",
-      "state": "ki_validiert",
-      "mappingPercentage": 55,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-TPP-Policy-Art.7",
+      "dora": "RTS-TPP-Policy-Art.10",
       "iso": "A.5.20",
       "state": "ki_validiert",
       "mappingPercentage": 65,
-      "realVotes": 4
-    },
-    {
-      "dora": "RTS-TPP-Policy-Art.8",
-      "iso": "A.5.21",
-      "state": "ki_validiert",
-      "mappingPercentage": 72,
       "realVotes": 4
     },
     {
@@ -652,14 +575,7 @@
       "realVotes": 0
     },
     {
-      "dora": "RTS-Oversight-Art.3",
-      "iso": "A.5.21",
-      "state": "needs_review",
-      "mappingPercentage": 25,
-      "realVotes": 3
-    },
-    {
-      "dora": "RTS-Oversight-Art.8",
+      "dora": "RTS-Oversight-Art.6",
       "iso": "A.5.22",
       "state": "needs_review",
       "mappingPercentage": 22,
@@ -866,7 +782,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "dora": "RTS-INC-REPORT-Art.1",
+      "dora": "RTS-INC-REPORT-Art.2",
       "iso": "A.5.5",
       "state": "ki_validiert",
       "mappingPercentage": 75,
@@ -874,7 +790,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "dora": "RTS-INC-REPORT-Art.2",
+      "dora": "RTS-INC-REPORT-Art.3",
       "iso": "A.5.5",
       "state": "ki_validiert",
       "mappingPercentage": 65,
@@ -882,15 +798,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "dora": "RTS-INC-REPORT-Art.5",
-      "iso": "A.5.27",
-      "state": "ki_validiert",
-      "mappingPercentage": 80,
-      "realVotes": 2,
-      "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
-    },
-    {
-      "dora": "RTS-INC-REPORT-Art.7",
+      "dora": "ITS-INC-REPORT-Art.3",
       "iso": "A.5.25",
       "state": "ki_validiert",
       "mappingPercentage": 60,
@@ -898,15 +806,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "dora": "RTS-Subcontracting-Art.1",
-      "iso": "A.5.20",
-      "state": "ki_validiert",
-      "mappingPercentage": 80,
-      "realVotes": 2,
-      "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.2",
+      "dora": "RTS-Subcontracting-Art.4",
       "iso": "A.5.22",
       "state": "ki_validiert",
       "mappingPercentage": 65,
@@ -914,15 +814,7 @@
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     },
     {
-      "dora": "RTS-Subcontracting-Art.3",
-      "iso": "A.5.22",
-      "state": "ki_validiert",
-      "mappingPercentage": 80,
-      "realVotes": 2,
-      "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
-    },
-    {
-      "dora": "RTS-Subcontracting-Art.3",
+      "dora": "RTS-Subcontracting-Art.5",
       "iso": "A.5.20",
       "state": "ki_validiert",
       "mappingPercentage": 55,
@@ -974,22 +866,6 @@
       "iso": "A.5.19",
       "state": "ki_validiert",
       "mappingPercentage": 55,
-      "realVotes": 2,
-      "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
-    },
-    {
-      "dora": "RTS-TPP-Policy-Art.1",
-      "iso": "A.5.2",
-      "state": "ki_validiert",
-      "mappingPercentage": 55,
-      "realVotes": 2,
-      "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
-    },
-    {
-      "dora": "RTS-TPP-Policy-Art.6",
-      "iso": "A.5.21",
-      "state": "ki_validiert",
-      "mappingPercentage": 80,
       "realVotes": 2,
       "method": "depth-round-2 (1 AI-judge + survived 1 adversarial refuter)"
     }

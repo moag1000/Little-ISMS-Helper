@@ -1,0 +1,18 @@
+# Binding table of the DORA Level-2 acts the catalogue may cite (checked against EUR-Lex, 2026-12).
+# Every act number written in DoraRtsItsCatalogueLoader, the DORA mapping files and the Level-2
+# migration must appear here (tests/Service/Compliance/DoraLevel2CatalogueConsistencyTest). The human
+# table is .claude/skills/isms-specialist/DORA_REFERENCE.md. Add an act only after reading its
+# EUR-Lex page; `articles_checked: false` = title and legal basis read, article numbers not.
+acts:
+    '2024/1502': { kind: CDR, topic: 'Criteria for designating critical ICT third-party providers (Art. 31(6))', articles_checked: false }
+    '2024/1505': { kind: CDR, topic: 'Oversight fees for critical ICT third-party providers (Art. 43(2))', articles_checked: true }
+    '2024/1772': { kind: CDR, topic: 'Classification of ICT-related incidents and cyber threats (Art. 18(4))', articles_checked: true }
+    '2024/1773': { kind: CDR, topic: 'Policy on contractual arrangements for ICT services supporting critical or important functions (Art. 28(10))', articles_checked: true }
+    '2024/1774': { kind: CDR, topic: 'ICT risk management tools, methods, processes and policies, simplified framework (Art. 15, 16(3))', articles_checked: false }
+    '2024/2956': { kind: CIR, topic: 'Standard templates for the register of information (Art. 28(9))', articles_checked: false }
+    '2025/295': { kind: CDR, topic: 'Harmonised conditions for oversight activities (Art. 41(2))', articles_checked: true }
+    '2025/301': { kind: CDR, topic: 'Content and deadlines of incident reports (Art. 20(a))', articles_checked: true }
+    '2025/302': { kind: CIR, topic: 'Forms, templates and procedures for incident reports (Art. 20(b))', articles_checked: true }
+    '2025/420': { kind: CDR, topic: 'Joint examination team composition (Art. 41)', articles_checked: false }
+    '2025/532': { kind: CDR, topic: 'Subcontracting of ICT services supporting critical or important functions (Art. 30(5))', articles_checked: true }
+    '2025/1190': { kind: CDR, topic: 'Threat-led penetration testing (Art. 26(11))', articles_checked: false }

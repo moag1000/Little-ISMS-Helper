@@ -1499,7 +1499,7 @@ mappings:
     audit_evidence_hint: 'Backup-Architektur mit Immutable-Tier, Restoration-Test-Berichte, Air-Gap-Doku.'
 
   # ----- RTS Inc-Class — quantitative thresholds vs NIS2 23.1 -----
-  - source: 'RTS-INC-CLASS-Art.2'
+  - source: 'RTS-INC-CLASS-Art.1'
     target: 'Art.23.1'
     relationship: 'partial_overlap'
     confidence: 'medium'
@@ -1515,10 +1515,10 @@ mappings:
       DORA-major-incident ist meist auch NIS2-significant, aber
       umgekehrt nicht zwingend. Doppelmeldung-Pflicht (Art. 4(2) NIS2)
       bleibt bestehen, jeweils mit der eigenen Klassifizierungs-Logik.
-    cross_refs: ['RTS-INC-CLASS-Art.9', 'Art.18']
+    cross_refs: ['RTS-INC-CLASS-Art.8', 'Art.18']
     audit_evidence_hint: 'Klassifizierungs-Matrix mit DORA- und NIS2-Schwellen separat, kombinierter Trigger-Test pro Incident.'
 
-  - source: 'RTS-INC-CLASS-Art.4'
+  - source: 'RTS-INC-CLASS-Art.3'
     target: 'Art.23.1'
     relationship: 'partial_overlap'
     confidence: 'medium'
@@ -1534,7 +1534,7 @@ mappings:
     cross_refs: ['Art.18']
     audit_evidence_hint: 'Service-Downtime-Tracking, automatisierte Trigger-Logik in IR-Tooling, Audit-Trail Klassifizierung.'
 
-  - source: 'RTS-INC-CLASS-Art.6'
+  - source: 'RTS-INC-CLASS-Art.5'
     target: 'Art.23.1'
     relationship: 'partial_overlap'
     confidence: 'medium'
@@ -1546,7 +1546,7 @@ mappings:
     audit_evidence_hint: 'Data-Loss-Klassifizierungs-Matrix, Sensitivitaets-Tagging, DLP-Integration.'
 
   # ----- RTS Inc-Report — content templates vs NIS2 23.2/3/4 -----
-  - source: 'RTS-INC-REPORT-Art.1'
+  - source: 'RTS-INC-REPORT-Art.2'
     target: 'Art.23.2'
     relationship: 'superset'
     confidence: 'high'
@@ -1558,7 +1558,7 @@ mappings:
     cross_refs: ['Art.19']
     audit_evidence_hint: 'Initial-Meldungs-Template (RTS-konform) parallel zu CSIRT-Fruehwarnung, Zeitstempel-Audit.'
 
-  - source: 'RTS-INC-REPORT-Art.2'
+  - source: 'RTS-INC-REPORT-Art.3'
     target: 'Art.23.3'
     relationship: 'equivalent'
     confidence: 'high'
@@ -1570,7 +1570,7 @@ mappings:
     cross_refs: ['Art.19']
     audit_evidence_hint: 'Intermediate-Report-Template (RTS-konform), parallele CSIRT-Meldung mit Field-Mapping.'
 
-  - source: 'RTS-INC-REPORT-Art.3'
+  - source: 'RTS-INC-REPORT-Art.4'
     target: 'Art.23.4'
     relationship: 'equivalent'
     confidence: 'high'
@@ -1621,7 +1621,7 @@ mappings:
     audit_evidence_hint: 'Sub-Contractor-Chain-Doku im RoI, Material-Sub-Contractor-Risk-Assessment.'
 
   # ----- RTS Subcontracting -> NIS2 21.2.d -----
-  - source: 'RTS-Subcontracting-Art.2'
+  - source: 'RTS-Subcontracting-Art.4'
     target: 'Art.21.2.d'
     relationship: 'superset'
     confidence: 'high'
@@ -1632,20 +1632,6 @@ mappings:
       Sicherheit als DORA Level-1 Art. 30.
     cross_refs: ['Art.30']
     audit_evidence_hint: 'Subcontractor-Due-Diligence-Reports, Chain-of-Custody-Doku, Contract-Inheritance-Klauseln.'
-
-  - source: 'RTS-Subcontracting-Art.5'
-    target: 'Art.21.2.d'
-    relationship: 'superset'
-    confidence: 'medium'
-    rationale: |
-      CDR 2025/532 Art. 5 setzt Limits fuer Sub-Outsourcing-Chain-
-      Tiefe und -Geographie. NIS2 21(2)(d) hat keine expliziten
-      Limit-Vorgaben — DORA strenger.
-    gap_warning: |
-      DORA-Limit-Regeln sind fuer DORA-Scope-Entities verpflichtend;
-      NIS2-Entities ohne DORA-Pflicht haben hier keinen Aequivalent.
-    cross_refs: ['Art.30']
-    audit_evidence_hint: 'Sub-Outsourcing-Chain-Limits-Policy, Geo-Restrictions-Compliance-Reports.'
 
   # ----- RTS TLPT -> NIS2 21.2.f (Wirksamkeit) -----
   - source: 'RTS-TLPT-Art.4'
@@ -1676,24 +1662,9 @@ mappings:
     audit_evidence_hint: 'Tester-Zertifikate, Unabhaengigkeitserklaerungen, Track-Record-Doku.'
 
   # ----- RTS Oversight -> NIS2 21.2.d (Lieferkette / kritische TPPs) -----
-  - source: 'RTS-Oversight-Art.3'
-    target: 'Art.21.2.d'
-    relationship: 'superset'
-    confidence: 'medium'
-    rationale: |
-      JC 2024 RTS Oversight Art. 3 spezifiziert Kriterien zur
-      Critical-ICT-TPP-Designation (CTPP). NIS2 21(2)(d) erwartet
-      Lieferketten-Sicherheit; DORA-CTPP-Designation ist regulatorischer
-      Mehrwert ueber NIS2 hinaus.
-    gap_warning: |
-      RTS Oversight gilt fuer ESA-designierte CTPPs; KEIN NIS2-Pendant.
-      Nur fuer DORA-Scope-Entities relevant; NIS2-Compliance daraus
-      nicht ableitbar.
-    cross_refs: ['Art.31', 'Art.32']
-    audit_evidence_hint: 'CTPP-Liste der ESAs, Korrespondenz mit Lead-Overseer, Empfehlungs-Tracking.'
 
   # ----- RTS TPP-Policy CDR 2024/1773 -> NIS2 21.2.d -----
-  - source: 'RTS-TPP-Policy-Art.4'
+  - source: 'RTS-TPP-Policy-Art.8'
     target: 'Art.21.2.d'
     relationship: 'superset'
     confidence: 'high'
@@ -1705,7 +1676,7 @@ mappings:
     cross_refs: ['Art.30']
     audit_evidence_hint: 'TPP-Vertrags-Template mit RTS-Mindestklauseln, Compliance-Mapping pro Vertrag.'
 
-  - source: 'RTS-TPP-Policy-Art.7'
+  - source: 'RTS-TPP-Policy-Art.10'
     target: 'Art.21.2.c'
     relationship: 'superset'
     confidence: 'medium'
@@ -1715,18 +1686,6 @@ mappings:
       bei TPP-Wechsel (Resilience-against-Vendor-Lock-in).
     cross_refs: ['Art.30']
     audit_evidence_hint: 'Exit-Plaene fuer kritische TPPs, Datenrueckgabe-Klauseln, Replatforming-Test-Doku.'
-
-  - source: 'RTS-TPP-Policy-Art.8'
-    target: 'Art.21.2.d'
-    relationship: 'superset'
-    confidence: 'medium'
-    rationale: |
-      CDR 2024/1773 Art. 8 verlangt quantitatives Konzentrations-Risk-
-      Monitoring mit Reporting an Mgmt-Body. Konkretere Erfuellung
-      von NIS2 Art. 21(2)(d) Lieferketten-Sicherheit als DORA Level-1
-      Art. 29.
-    cross_refs: ['Art.29']
-    audit_evidence_hint: 'Konzentrationsrisiko-Dashboard, Mgmt-Body-Reports, Diversifikations-Strategie.'
 
   # === DACH Phase-3 long-tail: panel-graded promotions (1 AI-judge + 1 survived refuter) ===
   - source: 'DORA-6.2'
@@ -1779,22 +1738,22 @@ mappings:
     relationship: 'related'
     confidence: 'high'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 90%). RTS access control (least privilege, SoD, PAM) maps near-exactly to NIS2 21.2(i) ''access control policies and asset management''. Strong, dedicated correspondence beyond the MFA-only 21.2(j).'
-  - source: 'RTS-INC-CLASS-Art.2'
+  - source: 'RTS-INC-CLASS-Art.1'
     target: 'Art.23.3'
     relationship: 'related'
     confidence: 'high'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Quantitative thresholds on clients/transactions affected are materiality criteria, matching NIS2 23.3 significance criteria (users/recipients affected) far better than the bare 23.1 notify obligation.'
-  - source: 'RTS-INC-CLASS-Art.4'
+  - source: 'RTS-INC-CLASS-Art.3'
     target: 'Art.23.3'
     relationship: 'related'
     confidence: 'high'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 85%). Duration/service-downtime thresholds for major-incident classification map directly to NIS2 23.3 significance criteria (duration, extent of operational disruption). Clear correspondence.'
-  - source: 'RTS-INC-REPORT-Art.2'
+  - source: 'RTS-INC-REPORT-Art.3'
     target: 'Art.23.5'
     relationship: 'related'
     confidence: 'medium'
     rationale: 'Panel-graded depth-round correspondence (1 AI-judge + survived 1 adversarial refuter, 55%). DORA 72h intermediate/status report corresponds to NIS2 23.5 progress report while incident ongoing — the interim-status-update mechanism. Defensible addition.'
-  - source: 'RTS-TPP-Policy-Art.7'
+  - source: 'RTS-TPP-Policy-Art.10'
     target: 'Art.21.2.d'
     relationship: 'related'
     confidence: 'medium'
