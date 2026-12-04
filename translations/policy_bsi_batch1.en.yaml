@@ -325,7 +325,7 @@ policy:
                     ## 3. General Workplace Rules
                     1. **Clean desk:** When leaving the workplace – even briefly – confidential documents are to be locked away, screens locked and portable devices (laptops, smartphones) secured against unauthorised access.
                     2. **Screen lock:** Screens lock automatically after a maximum of 10 minutes of inactivity; manual locking before leaving is mandatory.
-                    3. **Key management:** Keys and authorisation tokens are kept securely; loss is to be reported to the service desk without delay.
+                    3. **Key management:** Keys and authorisation tokens are kept securely; loss is to be reported to the service desk immediately.
 
                     ## 4. Deputisation (ORP.1.A4)
                     Each security-relevant function has a designated deputy. Deputies are documented in role descriptions and equipped with the necessary authorisations (cross-reference ORP.4). Deputisation is exercised at least annually.
@@ -341,7 +341,7 @@ policy:
                     Public administrations may use the classified-information scheme (VS-NfD, VS-V, secret, top secret) per the German classified-information handling rules.
 
                     ## 6. Reporting Duties
-                    Security events, suspected incidents and data-protection incidents must be reported without delay to the ISB {{ roles.isb.fullName }} or via the documented reporting channel (cross-reference DER.2.1, GDPR Art. 33). Reporting must not be omitted or delayed for fear of consequences.
+                    Security events, suspected incidents and data-protection incidents must be reported immediately to the ISB {{ roles.isb.fullName }} or via the documented reporting channel (cross-reference DER.2.1, GDPR Art. 33). Reporting must not be omitted or delayed for fear of consequences.
 
                     ## 7. Sanctions
                     Violations of this directive are sanctioned per the Personnel Directive (ORP.2). Sanctions range from instruction via formal warning to termination; intentional acts may have civil or criminal consequences. Co-determination rights of the works/personnel council are preserved.

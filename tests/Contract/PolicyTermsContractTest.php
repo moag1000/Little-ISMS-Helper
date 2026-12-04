@@ -19,7 +19,8 @@ use Symfony\Component\Yaml\Yaml;
  *   security profile; no other policy carries a term value;
  * - no break: a sentence that pairs a term with a longer period than the term's default ("unverzüglich, spätestens
  *   72 Stunden") reads as a second, looser definition. Counted per policy domain (term_looser) beside the synonyms
- *   texts still use (synonym); both counts sit in Fixtures/policy_term_findings.json and may only go down — the
+ *   texts still use (synonym), and sentences in which staff or suppliers report a security event only
+ *   "unverzüglich" (report_chain: the legal clock starts with their awareness, so they report "sofort"); the counts sit in Fixtures/policy_term_findings.json and may only go down — the
  *   rework of each topic (N4) brings them to zero. `UPDATE_POLICY_TERM_BASELINE=1` rewrites the file.
  */
 final class PolicyTermsContractTest extends TestCase
@@ -147,6 +148,49 @@ final class PolicyTermsContractTest extends TestCase
         self::assertSame(0, self::looser($terms, 'de', 'Das Protokoll wird 72 Stunden aufbewahrt.'));
     }
 
+    #[Test]
+    public function the_report_chain_rule_sees_what_it_is_meant_to_see(): void
+    {
+        $terms = self::terms();
+        self::assertSame(1, self::slowReport($terms, 'de', 'Mitarbeitende melden vermutete Sicherheitsereignisse unverzüglich.'));
+        self::assertSame(1, self::slowReport($terms, 'en', 'Suppliers report security incidents without undue delay.'));
+        self::assertSame(0, self::slowReport($terms, 'de', 'Mitarbeitende melden vermutete Sicherheitsereignisse sofort.'));
+        // The legal duty towards the authority keeps the law's words.
+        self::assertSame(0, self::slowReport($terms, 'de', 'Die Frühwarnung an das BSI erfolgt unverzüglich, spätestens nach 24 Stunden.'));
+    }
+
+    /**
+     * Sentences in which someone inside the reporting chain (staff, supplier) reports a security event "unverzüglich":
+     * the legal deadlines run from their awareness, so a day of internal slack can use them up (DelVO (EU) 2025/301
+     * Art. 5(1)(a), NIS-2 Art. 23(4)(a)). The Leitlinie says "sofort" for this; sentences about the report to an
+     * authority are left out, they keep the law's wording.
+     */
+    private static function slowReport(PolicyTerms $terms, string $locale, string $text): int
+    {
+        $report = $locale === 'de' ? '/\bmeld\p{L}*/iu' : '/\breport\p{L}*/iu';
+        $event = $locale === 'de'
+            ? '/(sicherheitsereignis|sicherheitsvorf|vorf(ä|ae)ll|ereignis|verlust|diebstahl|schwachstelle)/iu'
+            : '/\b(security events?|security incidents?|incidents?|events?|loss|theft|vulnerabilit\p{L}*)\b/iu';
+        $authority = $locale === 'de'
+            ? '/\b(Behörde|Behoerde|BSI|BaFin|Aufsicht|CSIRT|zuständige|zustaendige|Frühwarnung|Fruehwarnung)\p{L}*/iu'
+            : '/\b(authorit|BSI|BaFin|supervis|CSIRT|competent|early warning)\p{L}*/iu';
+        $slow = array_filter($terms->words($locale), static fn (array $e): bool => $e['term'] === 'term_without_delay');
+        $count = 0;
+        foreach (preg_split('/(?<=[.;!?])\s+|\n+/u', $text) ?: [] as $sentence) {
+            if (preg_match($report, $sentence) !== 1 || preg_match($event, $sentence) !== 1 || preg_match($authority, $sentence) === 1) {
+                continue;
+            }
+            foreach ($slow as $entry) {
+                if (preg_match(PolicyTerms::pattern($entry['word'], $locale), $sentence) === 1) {
+                    ++$count;
+                    break;
+                }
+            }
+        }
+
+        return $count;
+    }
+
     /** @return array<string, int> "rule|locale|domain" => count */
     private function findings(): array
     {
@@ -168,6 +212,10 @@ final class PolicyTermsContractTest extends TestCase
                 $looser = self::looser($terms, $locale, $text);
                 if ($looser > 0) {
                     $found["term_looser|{$locale}|{$domain}"] = $looser;
+                }
+                $chain = self::slowReport($terms, $locale, $text);
+                if ($chain > 0) {
+                    $found["report_chain|{$locale}|{$domain}"] = $chain;
                 }
             }
         }

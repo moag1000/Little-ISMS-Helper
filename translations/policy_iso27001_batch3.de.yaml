@@ -120,7 +120,7 @@ policy:
                     Während der Geschäftsbeziehung erfolgt ein kontinuierliches Monitoring abhängig von der Kritikalität: Auswertung von Service-Berichten und SLAs, jährliche Re-Assessments, anlassbezogene Reviews bei Vorfällen, Vertragsänderungen oder regulatorischen Änderungen. Wesentliche Mängel werden formal eskaliert und in das Risikoregister überführt.
 
                     ## 8. Sicherheitsvorfälle bei Lieferanten
-                    Lieferanten melden Sicherheitsvorfälle, die {{ tenant.legal_name }} betreffen können, unverzüglich — bei kritischen Vorfällen innerhalb der vertraglich vereinbarten Frist. Eingehende Meldungen werden gemäß Incident-Management-Richtlinie behandelt; Datenschutzvorfälle werden zusätzlich an {{ roles.dpo.fullName }} eskaliert.
+                    Lieferanten melden Sicherheitsvorfälle, die {{ tenant.legal_name }} betreffen können, sofort; der Vertrag verpflichtet sie dazu. Eingehende Meldungen werden gemäß Incident-Management-Richtlinie behandelt; Datenschutzvorfälle werden zusätzlich an {{ roles.dpo.fullName }} eskaliert.
 
                     ## 9. Exit und Beendigung
                     Für kritische Lieferanten existieren dokumentierte Exit-Strategien mit Migrationsplan, Datenrückgabe- und Löschvereinbarungen, Wissensübergabe und Notfall-Rückzugsoptionen. Exit-Strategien werden mindestens jährlich getestet oder plausibilisiert. Bei DORA-pflichtigen Diensten ist die Exit-Strategie so zu gestalten, dass eine geordnete Migration ohne Unterbrechung kritischer Geschäftsfunktionen möglich ist (DORA Art. 28 Abs. 8).
@@ -349,7 +349,7 @@ policy:
                     {{ tenant.legal_name }} unterhält ein eingespieltes Incident-Response-Team unter Leitung von {{ roles.ciso.fullName }} (CISO). Das Team besteht aus Vertretern Sicherheit, IT-Betrieb, Recht/Compliance, Datenschutz, Kommunikation und Geschäftsführung. Run-Books für relevante Vorfallsmuster (Ransomware, Datenabfluss, DDoS, Phishing-Welle, Cloud-Konto-Übernahme, Zero-Day) sind dokumentiert und werden regelmäßig geübt. 24/7-Erreichbarkeit ist über eine On-Call-Rota sichergestellt.
 
                     ## 4. Erkennung und Meldung (A.6.8)
-                    Mitarbeitende sind verpflichtet, vermutete Sicherheitsereignisse unverzüglich über die etablierten Kanäle (Helpdesk, Sicherheits-Hotline, Meldeformular) zu melden. Anonymes Melden ist möglich. Auch externe Meldungen (Lieferanten, Kunden, Behörden, Sicherheitsforscher) werden angenommen und bearbeitet. SIEM- und Monitoring-Systeme erzeugen automatisierte Alarme.
+                    Mitarbeitende sind verpflichtet, vermutete Sicherheitsereignisse sofort über die etablierten Kanäle (Helpdesk, Sicherheits-Hotline, Meldeformular) zu melden. Anonymes Melden ist möglich. Auch externe Meldungen (Lieferanten, Kunden, Behörden, Sicherheitsforscher) werden angenommen und bearbeitet. SIEM- und Monitoring-Systeme erzeugen automatisierte Alarme.
 
                     ## 5. Bewertung und Entscheidung (A.5.25)
                     Eingehende Ereignisse werden vom Sicherheitsteam triagiert, klassifiziert und entweder als Vorfall eskaliert oder als Falschalarm dokumentiert. Bewertungskriterien sind dokumentiert; die Triage erfolgt nach festgelegten Reaktions-Service-Levels. Kritische Vorfälle werden innerhalb von {{ incident.sla_critical_hours }} Stunden nach Erkennung initial bewertet.

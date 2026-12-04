@@ -95,7 +95,7 @@ policy:
                     - **angemessen**: dem Ergebnis der Risikobeurteilung und dem Stand der Technik entsprechend; die Begründung steht beim Risiko oder in der Anwendbarkeitserklärung.
 
                     ### Zeitbegriffe
-                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Eine Richtlinie darf für ihren Bereich eine kürzere Frist festlegen und nennt dann den Grund, eine längere nie. Gesetzliche Fristen bleiben unberührt: Sie sind Obergrenzen, die interne Festlegung gilt zusätzlich.
+                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Eine Richtlinie darf für ihren Bereich eine kürzere Frist festlegen und nennt dann den Grund, eine längere nie. Gesetzliche Fristen bleiben unberührt: Sie sind Obergrenzen, die interne Festlegung gilt zusätzlich. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort, nicht unverzüglich: Gesetzliche Meldefristen (etwa 24 h für die Frühwarnung) laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
 
                     | Begriff | Bedeutung |
                     |---|---|
@@ -232,7 +232,7 @@ policy:
                     Bei Beendigung des Beschaeftigungsverhaeltnisses oder bei Aenderung der Taetigkeit sind alle ueberlassenen Assets vollstaendig und unbeschaedigt zurueckzugeben (A.5.11 *Return of assets*). Dies umfasst Hardware, Wechselmedien, Schluessel, Ausweise, Tokens und alle in Papierform gehaltenen dienstlichen Informationen.
 
                     ## 11. Meldung von Sicherheitsereignissen
-                    Beschaeftigte sind verpflichtet, vermutete oder festgestellte Sicherheitsereignisse unverzueglich ueber den dokumentierten Meldekanal (Service-Desk / security@{{ tenant.legal_name }}) zu melden (A.6.8 *Information security event reporting*). Die Bearbeitung erfolgt gemaess Richtlinie zum Sicherheitsvorfallsmanagement.
+                    Beschaeftigte sind verpflichtet, vermutete oder festgestellte Sicherheitsereignisse sofort ueber den dokumentierten Meldekanal (Service-Desk / security@{{ tenant.legal_name }}) zu melden (A.6.8 *Information security event reporting*). Die Bearbeitung erfolgt gemaess Richtlinie zum Sicherheitsvorfallsmanagement.
 
                     ## 12. Sanktionen
                     Verstoesse gegen diese Richtlinie werden gemaess Personalsicherheits-Richtlinie und A.6.4 ("Disciplinary process") sanktioniert. Bei schwerwiegenden Verstoessen koennen arbeitsrechtliche, zivilrechtliche oder strafrechtliche Konsequenzen folgen. Drittparteien drohen vertragliche Konsequenzen gemaess A.5.20. Die Bewertung von Einzelfaellen erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }} unter Hinzuziehung des Datenschutzbeauftragten {{ roles.dpo.fullName }} bei datenschutzrelevanten Sachverhalten.

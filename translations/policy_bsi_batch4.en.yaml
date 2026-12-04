@@ -1986,7 +1986,7 @@ policy:
                     Additional rules apply for travel abroad: country risk assessment (e.g. crypto restrictions), third-country transfer review (Schrems II), reduced data carry (travel notebook), mandatory VPN for all connections, possibly waiver of highly sensitive data.
 
                     ## 8. Incident Reporting
-                    Security incidents (loss, theft, malware suspicion, third-party access) must be reported without delay, at the latest within 1 hour (Cross-Ref DER.2.1). On suspicion of personal data breach, escalation to the DPO within 1 hour.
+                    Security incidents (loss, theft, malware suspicion, third-party access) must be reported immediately (Cross-Ref DER.2.1). On suspicion of personal data breach, escalation to the DPO within 1 hour.
 
                     ## 9. Metrics
                     - Share of teleworkers with current training (target: ≥ 95%)

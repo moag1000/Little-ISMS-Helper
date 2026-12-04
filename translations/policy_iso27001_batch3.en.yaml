@@ -114,7 +114,7 @@ policy:
                     During the relationship, monitoring is conducted commensurate with criticality: review of service reports and SLAs, annual re-assessments, ad-hoc reviews on incidents, contract changes or regulatory changes. Material deficiencies are escalated formally and entered in the risk register.
 
                     ## 8. Supplier Security Incidents
-                    Suppliers report security incidents that may affect {{ tenant.legal_name }} without undue delay — for critical incidents within the contractually agreed deadline. Incoming reports are handled under the Incident Management Policy; data-protection incidents are additionally escalated to {{ roles.dpo.fullName }}.
+                    Suppliers report security incidents that may affect {{ tenant.legal_name }} immediately; the contract obliges them to do so. Incoming reports are handled under the Incident Management Policy; data-protection incidents are additionally escalated to {{ roles.dpo.fullName }}.
 
                     ## 9. Exit and Termination
                     For critical suppliers documented exit strategies exist with migration plan, data-return and deletion arrangements, knowledge transfer and emergency exit options. Exit strategies are tested or plausibility-checked at least annually. For DORA-scope services the exit strategy must enable orderly migration without disruption to critical business functions (DORA Art. 28(8)).
@@ -325,7 +325,7 @@ policy:
                     {{ tenant.legal_name }} maintains a trained Incident Response Team led by {{ roles.ciso.fullName }} (CISO). The team comprises representatives from security, IT operations, legal/compliance, data protection, communications and executive management. Run-books for relevant incident patterns (ransomware, data exfiltration, DDoS, phishing wave, cloud-account take-over, zero-day) are documented and exercised regularly. 24/7 reachability is ensured through an on-call rota.
 
                     ## 4. Detection and Reporting (A.6.8)
-                    Personnel are obliged to report suspected security events without undue delay through the established channels (helpdesk, security hotline, reporting form). Anonymous reporting is possible. External reports (suppliers, customers, authorities, security researchers) are also accepted and processed. SIEM and monitoring systems generate automated alerts.
+                    Personnel are obliged to report suspected security events immediately through the established channels (helpdesk, security hotline, reporting form). Anonymous reporting is possible. External reports (suppliers, customers, authorities, security researchers) are also accepted and processed. SIEM and monitoring systems generate automated alerts.
 
                     ## 5. Assessment and Decision (A.5.25)
                     Inbound events are triaged, classified and either escalated as incidents or documented as false alarms by the security team. Assessment criteria are documented; triage follows defined response service levels. Critical incidents are initially assessed within {{ incident.sla_critical_hours }} hours of detection.

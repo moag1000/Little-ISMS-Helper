@@ -95,7 +95,7 @@ policy:
                     - **appropriate**: in line with the result of the risk assessment and the state of the art; the justification is recorded with the risk or in the statement of applicability.
 
                     ### Time terms
-                    These definitions apply to every policy of the ISMS; the policies do not repeat them. A policy may set a shorter period for its area and then states the reason, never a longer one. Legal deadlines remain unaffected: they are upper limits, and the internal definition applies in addition.
+                    These definitions apply to every policy of the ISMS; the policies do not repeat them. A policy may set a shorter period for its area and then states the reason, never a longer one. Legal deadlines remain unaffected: they are upper limits, and the internal definition applies in addition. Staff and service providers report security events immediately, not merely without undue delay: legal reporting deadlines (such as 24 h for the early warning) run from the organisation's awareness, which begins with theirs.
 
                     | Term | Meaning |
                     |---|---|
@@ -232,7 +232,7 @@ policy:
                     On termination of employment or change of role, all assets provided by the organisation shall be returned promptly and undamaged (A.5.11 *Return of assets*). This includes hardware, removable media, keys, badges, tokens and all paper-form business information.
 
                     ## 11. Reporting of Security Events
-                    Personnel are obliged to report suspected or confirmed security events without delay through the documented channel (Service Desk / security@{{ tenant.legal_name }}) under A.6.8 *Information security event reporting*. Handling follows the Information Security Incident Management Policy.
+                    Personnel are obliged to report suspected or confirmed security events immediately through the documented channel (Service Desk / security@{{ tenant.legal_name }}) under A.6.8 *Information security event reporting*. Handling follows the Information Security Incident Management Policy.
 
                     ## 12. Sanctions
                     Breaches of this policy are addressed pursuant to the Human Resources Security Policy and A.6.4 ("Disciplinary process"). Serious breaches may result in employment-law, civil-law or criminal-law consequences. Third parties face contractual consequences under A.5.20. Individual cases are assessed under the four-eyes principle by HR leadership and the CISO {{ roles.ciso.fullName }}, with the Data Protection Officer {{ roles.dpo.fullName }} consulted on matters concerning personal data.
@@ -590,7 +590,7 @@ policy:
                     ## 3. General Requirements
                     1. Authentication information is strictly confidential.
                     2. Personal authentication information shall not be shared, written down (except in approved password managers) or stored in unauthorised tools.
-                    3. Loss or suspected compromise shall be reported without delay to security@{{ tenant.legal_name }}.
+                    3. Loss or suspected compromise shall be reported immediately to security@{{ tenant.legal_name }}.
 
                     ## 4. Password Requirements
                     {{ tenant.legal_name }} aligns with current guidance (NIST SP 800-63B Rev. 4 and BSI TR-02102):
