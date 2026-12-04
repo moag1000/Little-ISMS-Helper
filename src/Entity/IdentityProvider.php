@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Doctrine\SharedTenantRowsInterface;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\IdentityProviderRepository;
+use App\Validator\Constraint\IdentityProviderSlugAvailable;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use App\Validator\Constraint\IdentityProviderSlugAvailable;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: IdentityProviderRepository::class)]
@@ -21,6 +22,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[IdentityProviderSlugAvailable]
 class IdentityProvider implements SharedTenantRowsInterface
 {
+    use VersionedTrait;
+
     public const TYPE_OIDC = 'oidc';
     public const TYPE_OAUTH2 = 'oauth2_generic';
 

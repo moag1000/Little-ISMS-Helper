@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\IncidentSlaConfigRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -30,6 +31,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_incident_sla_tenant', columns: ['tenant_id'])]
 class IncidentSlaConfig
 {
+    use VersionedTrait;
+
     public const string SEVERITY_LOW = 'low';
     public const string SEVERITY_MEDIUM = 'medium';
     public const string SEVERITY_HIGH = 'high';

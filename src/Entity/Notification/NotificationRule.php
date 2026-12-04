@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity\Notification;
 
 use App\Entity\Tenant;
+use App\Entity\Trait\VersionedTrait;
 use App\Entity\User;
 use App\Repository\Notification\NotificationRuleRepository;
 use DateTimeImmutable;
@@ -22,6 +23,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class NotificationRule
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

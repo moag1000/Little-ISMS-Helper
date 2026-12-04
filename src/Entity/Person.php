@@ -4,27 +4,28 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Attribute\PersonalDataResource;
-use DateTimeInterface;
-use DateTimeImmutable;
-use DateTime;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use ApiPlatform\Metadata\Delete;
+use App\Attribute\ManagerOrResponsibleField;
+use App\Attribute\PersonalDataResource;
 use App\Attribute\RequiresModule;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\PersonRepository;
 use App\State\TenantAwareStateProcessor;
 use App\Validator\Constraint\SameTenantOwner;
+use DateTime;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
-use App\Attribute\ManagerOrResponsibleField;
 
 /**
  * Person Entity
@@ -56,6 +57,8 @@ use App\Attribute\ManagerOrResponsibleField;
 )]
 class Person
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

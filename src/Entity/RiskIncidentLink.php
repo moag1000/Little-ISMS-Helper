@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\RiskIncidentLinkRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -33,6 +34,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_tenant_link_type', columns: ['tenant_id', 'link_type'])]
 class RiskIncidentLink
 {
+    use VersionedTrait;
+
     public const string TYPE_MATERIALIZED = 'materialized';
     public const string TYPE_MITIGATION_FAILED = 'mitigation_failed';
 

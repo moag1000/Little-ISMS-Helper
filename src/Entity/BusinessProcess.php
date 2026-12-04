@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use DateTimeInterface;
-use DateTimeImmutable;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
@@ -15,17 +13,20 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
-use App\State\TenantAwareStateProcessor;
-use Symfony\Component\Serializer\Attribute\Groups;
-use App\Entity\Trait\IsmsScopeTrait;
+use App\Attribute\RequiresModule;
 use App\Entity\Trait\BusinessProcessOwnerTrait;
+use App\Entity\Trait\IsmsScopeTrait;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\BusinessProcessRepository;
 use App\Risk\RiskMatrixThresholds;
+use App\State\TenantAwareStateProcessor;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
-use App\Attribute\RequiresModule;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
@@ -66,6 +67,8 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 #[ORM\Entity(repositoryClass: BusinessProcessRepository::class)]
 class BusinessProcess
 {
+    use VersionedTrait;
+
     use BusinessProcessOwnerTrait;
     use IsmsScopeTrait;
 

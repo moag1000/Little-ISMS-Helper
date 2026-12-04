@@ -4,18 +4,19 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use DateTimeImmutable;
+use App\Attribute\ManagerOrResponsibleField;
 use App\Entity\Person;
 use App\Entity\Tenant;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\CrisisTeamRepository;
 use App\Service\OwnerResolver;
 use App\Validator\Constraint\SameTenantOwner;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
-use App\Attribute\ManagerOrResponsibleField;
 
 /**
  * Crisis Team Entity for BSI IT-Grundschutz 200-4 Compliance (Kapitel 4.3)
@@ -27,6 +28,8 @@ use App\Attribute\ManagerOrResponsibleField;
 #[ORM\Index(name: 'idx_crisis_team_active', columns: ['is_active'])]
 class CrisisTeam
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

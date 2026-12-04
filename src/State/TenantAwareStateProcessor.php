@@ -53,6 +53,20 @@ final readonly class TenantAwareStateProcessor implements ProcessorInterface
             }
         }
 
+        // Parallel editing: a client that sends `If-Match: "<version>"` (the ETag of its GET) on
+        // PUT/PATCH is refused with 409 when somebody saved the record in between. Without the
+        // header the write goes through; a real race still ends in 409 (OptimisticLockException).
+        if (($operation instanceof \ApiPlatform\Metadata\Put || $operation instanceof \ApiPlatform\Metadata\Patch)
+            && is_object($data) && method_exists($data, 'getLockVersion')) {
+            $ifMatch = ($context['request'] ?? null)?->headers->get('If-Match');
+            if (is_string($ifMatch) && preg_match('/^(?:W\/)?"?(\d+)"?$/', trim($ifMatch), $m) === 1
+                && (int) $m[1] !== $data->getLockVersion()) {
+                throw new \Symfony\Component\HttpKernel\Exception\ConflictHttpException(
+                    'The record was changed in the meantime (current version ' . $data->getLockVersion() . ').',
+                );
+            }
+        }
+
         // Delegate to appropriate inner processor
         if ($operation instanceof \ApiPlatform\Metadata\Delete) {
             // Same rule as the form and the bulk action (S29: evidence is archived, not deleted).

@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use DateTimeInterface;
-use DateTimeImmutable;
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\RiskAppetiteRepository;
 use App\Validator\Constraint\SameTenantOwner;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -28,6 +29,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_risk_appetite_tenant', columns: ['tenant_id'])]
 class RiskAppetite
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

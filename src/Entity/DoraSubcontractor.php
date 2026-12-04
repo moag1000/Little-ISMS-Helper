@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\DoraSubcontractorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -33,6 +34,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_dora_subcontractor_criticality', columns: ['criticality'])]
 class DoraSubcontractor
 {
+    use VersionedTrait;
+
     public const array CRITICALITY_CHOICES = ['critical', 'important', 'standard'];
     public const array SUBSTITUTABILITY_CHOICES = ['high', 'medium', 'low'];
 

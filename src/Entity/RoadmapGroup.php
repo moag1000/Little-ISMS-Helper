@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\RoadmapGroupRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -19,6 +20,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_roadmap_group_tenant', columns: ['tenant_id'])]
 class RoadmapGroup
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

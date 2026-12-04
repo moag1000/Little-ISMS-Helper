@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Security\RoleNames;
+use App\Entity\Trait\VersionedTrait;
 use App\Enum\MenuDensity;
+use App\Repository\UserRepository;
+use App\Security\RoleNames;
 use DateTimeImmutable;
 use Deprecated;
-use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -24,6 +25,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[UniqueEntity(fields: ['email'], message: 'user.validation.email_unique')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    use VersionedTrait;
+
     // -------------------------------------------------------------------------
     // Holding-Rollen (Konzern-Strukturen)
     // -------------------------------------------------------------------------

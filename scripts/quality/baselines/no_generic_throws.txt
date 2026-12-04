@@ -6,7 +6,7 @@ src/Controller/ManagementReportController.php:906
 src/Entity/AccessReviewCampaign.php:152
 src/Entity/AccessReviewCampaign.php:182
 src/Entity/AccessReviewItem.php:174
-src/Entity/ComplianceRequirement.php:557
+src/Entity/ComplianceRequirement.php:560
 src/Repository/ComplianceMappingRepository.php:68
 src/Service/AccessReviewCampaignService.php:174
 src/Service/Audit/Generator/AccessReviewWorkbookGenerator.php:63

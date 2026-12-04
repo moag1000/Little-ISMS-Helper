@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\KpiThresholdConfigRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -24,6 +25,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_kpi_threshold_tenant', columns: ['tenant_id'])]
 class KpiThresholdConfig
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

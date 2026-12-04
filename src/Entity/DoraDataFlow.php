@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\DoraDataFlowRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -41,6 +42,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class DoraDataFlow
 {
+    use VersionedTrait;
+
     public const string DIRECTION_INBOUND = 'inbound';
     public const string DIRECTION_OUTBOUND = 'outbound';
     public const string DIRECTION_BIDIRECTIONAL = 'bidirectional';

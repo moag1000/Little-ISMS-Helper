@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use DateTimeInterface;
-use DateTimeImmutable;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\ScheduledReportRepository;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -26,6 +27,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class ScheduledReport
 {
+    use VersionedTrait;
+
     public const TYPE_EXECUTIVE = 'executive';
     public const TYPE_RISK = 'risk';
     public const TYPE_BCM = 'bcm';

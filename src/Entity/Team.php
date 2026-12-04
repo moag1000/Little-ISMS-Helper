@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\TeamRepository;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
@@ -35,6 +36,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_team_tenant', columns: ['tenant_id'])]
 class Team
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
