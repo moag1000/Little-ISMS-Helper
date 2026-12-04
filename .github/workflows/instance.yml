@@ -32,7 +32,8 @@ jobs:
   instance:
     name: Instance probes
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Since W15 the page walk runs for all 16 roles (about 60 min alone); 90 cut the job off before the upload.
+    timeout-minutes: 150
     services:
       mariadb:
         image: mariadb:11
