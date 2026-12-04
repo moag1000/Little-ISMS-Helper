@@ -92,22 +92,22 @@ policy:
                     - **muss** und Aussagen im Indikativ („wird protokolliert“): verbindlich; Abweichungen nur nach Abschnitt 8.
                     - **soll**: verbindlich im Regelfall. Eine Abweichung ist zulässig, wenn sie begründet, nach Abschnitt 8 genehmigt und im Ausnahme-Register geführt ist.
                     - **kann**, **darf**: erlaubt, nicht vorgeschrieben.
-                    - **angemessen**: dem Ergebnis der Risikobeurteilung und dem Stand der Technik entsprechend; die Begründung steht beim Risiko oder in der Anwendbarkeitserklärung.
-
+                    - **angemessen** (Rechtsbegriff): was angemessen ist, bestimmt sich nach Risiko, Stand der Technik und Aufwand. Die Organisation begründet ihre Festlegung beim Risiko oder in der Anwendbarkeitserklärung; die Begründung macht sie prüfbar, ersetzt aber nicht die rechtliche Bewertung im Einzelfall.
+                    
                     ### Zeitbegriffe
-                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Eine Richtlinie darf für ihren Bereich eine kürzere Frist festlegen und nennt dann den Grund, eine längere nie. Gesetzliche Fristen bleiben unberührt: Sie sind Obergrenzen, die interne Festlegung gilt zusätzlich. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort, nicht unverzüglich: Gesetzliche Meldefristen (etwa 24 h für die Frühwarnung) laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
-
-                    | Begriff | Bedeutung |
-                    |---|---|
-                    | sofort (auch: unmittelbar) | ohne Aufschub, spätestens {{ isms.term.immediately }} h nach Kenntnis |
-                    | unverzüglich (auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern, spätestens {{ isms.term.without_delay }} h nach Kenntnis |
-                    | zeitnah (auch: kurzfristig, zügig) | spätestens {{ isms.term.timely }} Arbeitstage nach Kenntnis |
-                    | rechtzeitig (auch: frühzeitig) | mindestens {{ isms.term.in_good_time }} Arbeitstage vor dem Termin oder der Änderung |
-                    | regelmäßig (auch: periodisch, turnusmäßig, wiederkehrend) | in festen Abständen von höchstens {{ isms.term.regularly }} Monaten, sofern eine Richtlinie oder der Pflichtenkalender keinen kürzeren Turnus festlegt |
-                    | laufend (auch: kontinuierlich, fortlaufend, ständig) | ohne Unterbrechung, wo möglich automatisiert |
-                    | fristgerecht (auch: zeitgerecht, fristgemäß) | innerhalb der Frist, die eine Richtlinie, der Pflichtenkalender oder das Gesetz festlegt |
-                    | anlassbezogen (auch: ad hoc) | zusätzlich zum Turnus, sobald ein Anlass eintritt: wesentliche Änderung, Sicherheitsvorfall, Auditfeststellung oder neue rechtliche Anforderung |
-
+                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Rechtsbegriffe behalten ihre rechtliche Bedeutung. Der interne Wert daneben ist eine Obergrenze für den Regelfall: Er konkretisiert die Pflicht, ersetzt sie nicht, und wer ihn einhält, hat die Rechtspflicht damit nicht schon erfüllt. Verbindet ein Gesetz „unverzüglich“ mit einer Höchstfrist, ist die Höchstfrist die äußerste Grenze; gehandelt wird ohne schuldhaftes Zögern, also in der Regel früher. Eine Richtlinie darf für ihren Bereich einen kürzeren internen Wert festlegen und nennt dann den Grund, einen längeren nie. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort: Gesetzliche Meldefristen laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
+                    
+                    | Begriff | Bedeutung | Interner Wert |
+                    |---|---|---|
+                    | unverzüglich (Rechtsbegriff; auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern (§ 121 Abs. 1 Satz 1 BGB) | in der Regel spätestens {{ isms.term.without_delay }} h nach Kenntnis |
+                    | sofort (auch: unmittelbar) | ohne Aufschub, vor anderen Aufgaben | spätestens {{ isms.term.immediately }} h nach Kenntnis |
+                    | zeitnah (auch: kurzfristig, zügig) | so bald, wie es der Arbeitsablauf zulässt | spätestens {{ isms.term.timely }} Arbeitstage nach Kenntnis |
+                    | rechtzeitig (auch: frühzeitig) | so früh, dass sich die Betroffenen vorbereiten können | mindestens {{ isms.term.in_good_time }} Arbeitstage vor dem Termin oder der Änderung |
+                    | regelmäßig (auch: periodisch, turnusmäßig, wiederkehrend) | in festen Abständen | höchstens alle {{ isms.term.regularly }} Monate, sofern eine Richtlinie oder der Pflichtenkalender keinen kürzeren Turnus festlegt |
+                    | laufend (auch: kontinuierlich, fortlaufend, ständig) | ohne Unterbrechung, wo möglich automatisiert | – |
+                    | fristgerecht (auch: zeitgerecht, fristgemäß) | innerhalb der Frist, die eine Richtlinie, der Pflichtenkalender, ein Vertrag oder das Gesetz festlegt | – |
+                    | anlassbezogen (auch: ad hoc) | zusätzlich zum Turnus, sobald ein Anlass eintritt: wesentliche Änderung, Sicherheitsvorfall, Auditfeststellung oder neue rechtliche Anforderung | – |
+                    
                     ## 12. Verstoesse
                     Verstoesse gegen diese Leitlinie koennen zu disziplinarischen Massnahmen gemaess Personalsicherheits-Richtlinie (A.6.4), zivilrechtlichen Konsequenzen oder strafrechtlicher Verfolgung fuehren. Drittparteien werden vertragliche Konsequenzen gemaess A.5.20 angedroht.
 

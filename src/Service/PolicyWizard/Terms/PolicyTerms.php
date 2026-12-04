@@ -19,7 +19,7 @@ final class PolicyTerms
      * Words with a fixed meaning, defined in the Leitlinie without a number. Same shape as a term: canonical word and
      * synonyms per language.
      *
-     * @var array<string, array{words: array<string, string>, synonyms: array<string, list<string>>}>
+     * @var array<string, array{words: array<string, string>, synonyms: array<string, list<string>>, legal_term?: bool}>
      */
     public const array MEANINGS = [
         'continuously' => [
@@ -37,6 +37,7 @@ final class PolicyTerms
         'appropriate' => [
             'words' => ['de' => 'angemessen', 'en' => 'appropriate'],
             'synonyms' => ['de' => [], 'en' => []],
+            'legal_term' => true,
         ],
     ];
 
@@ -82,6 +83,19 @@ final class PolicyTerms
         }
 
         return $out;
+    }
+
+    /**
+     * Legal terms ("unverzüglich", "angemessen") keep their legal meaning; a value beside them is an internal upper limit.
+     *
+     * @return list<string> term keys
+     */
+    public function legalTerms(): array
+    {
+        return array_keys(array_filter(
+            $this->all() + self::MEANINGS,
+            static fn (array $definition): bool => ($definition['legal_term'] ?? false) === true,
+        ));
     }
 
     /**

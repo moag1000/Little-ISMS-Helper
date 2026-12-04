@@ -44,18 +44,10 @@
     "synonym|en|policy_privacy_sections": 2,
     "synonym|en|policy_soc2": 14,
     "synonym|en|policy_tisax": 16,
-    "term_looser|de|policy_bcm_batch1": 1,
-    "term_looser|de|policy_bcm_batch2": 7,
-    "term_looser|de|policy_bsi_batch3": 1,
-    "term_looser|de|policy_bsi_batch4": 2,
-    "term_looser|de|policy_iso27701": 2,
-    "term_looser|de|policy_privacy_batch1": 1,
+    "term_looser|de|policy_bcm_batch2": 6,
+    "term_looser|de|policy_bsi_batch4": 1,
+    "term_looser|de|policy_iso27701": 1,
     "term_looser|de|policy_soc2": 1,
-    "term_looser|en|policy_bcm_batch1": 1,
-    "term_looser|en|policy_bcm_batch2": 1,
-    "term_looser|en|policy_bsi_batch3": 1,
-    "term_looser|en|policy_bsi_batch4": 3,
-    "term_looser|en|policy_iso27001_batch5": 1,
-    "term_looser|en|policy_iso27701": 1,
-    "term_looser|en|policy_privacy_batch1": 1
+    "term_looser|en|policy_bsi_batch4": 2,
+    "term_looser|en|policy_iso27001_batch5": 1
 }

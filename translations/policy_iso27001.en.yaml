@@ -92,22 +92,22 @@ policy:
                     - **must**, **shall** and statements in the indicative ("is logged"): binding; deviations only under section 8.
                     - **should**: binding as the rule. A deviation is allowed when it is justified, approved under section 8 and recorded in the exception register.
                     - **may**, **can**: allowed, not required.
-                    - **appropriate**: in line with the result of the risk assessment and the state of the art; the justification is recorded with the risk or in the statement of applicability.
-
+                    - **appropriate** (legal term): what is appropriate depends on risk, state of the art and effort. The organisation records the reasons for its choice with the risk or in the statement of applicability; the reasons make the choice verifiable but do not replace the legal assessment of the individual case.
+                    
                     ### Time terms
-                    These definitions apply to every policy of the ISMS; the policies do not repeat them. A policy may set a shorter period for its area and then states the reason, never a longer one. Legal deadlines remain unaffected: they are upper limits, and the internal definition applies in addition. Staff and service providers report security events immediately, not merely without undue delay: legal reporting deadlines (such as 24 h for the early warning) run from the organisation's awareness, which begins with theirs.
-
-                    | Term | Meaning |
-                    |---|---|
-                    | immediately | without postponement, at the latest {{ isms.term.immediately }} h after becoming aware |
-                    | without undue delay (also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable hesitation, at the latest {{ isms.term.without_delay }} h after becoming aware |
-                    | in a timely manner (also: timely) | at the latest {{ isms.term.timely }} working days after becoming aware |
-                    | in good time | at least {{ isms.term.in_good_time }} working days before the date or change |
-                    | regularly (also: periodically, periodic, regular, recurring) | at fixed intervals of at most {{ isms.term.regularly }} months, unless a policy or the duty calendar sets a shorter cycle |
-                    | continuously (also: continuous, ongoing, continual) | without interruption, automated where possible |
-                    | on time | within the period set by a policy, the duty calendar or the law |
-                    | event-driven (also: ad hoc) | in addition to the cycle, as soon as an occasion arises: significant change, security incident, audit finding or new legal requirement |
-
+                    These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning. The internal value next to them is an upper limit for the normal case: it makes the duty concrete, it does not replace it, and meeting the value does not by itself fulfil the legal duty. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events immediately: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
+                    
+                    | Term | Meaning | Internal value |
+                    |---|---|---|
+                    | without undue delay (legal term; also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable delay | as a rule at the latest {{ isms.term.without_delay }} h after becoming aware |
+                    | immediately | without postponement, before other tasks | at the latest {{ isms.term.immediately }} h after becoming aware |
+                    | in a timely manner (also: timely) | as soon as the workflow allows | at the latest {{ isms.term.timely }} working days after becoming aware |
+                    | in good time | early enough for those affected to prepare | at least {{ isms.term.in_good_time }} working days before the date or change |
+                    | regularly (also: periodically, periodic, regular, recurring) | at fixed intervals | at most every {{ isms.term.regularly }} months, unless a policy or the duty calendar sets a shorter cycle |
+                    | continuously (also: continuous, ongoing, continual) | without interruption, automated where possible | – |
+                    | on time | within the period set by a policy, the duty calendar, a contract or the law | – |
+                    | event-driven (also: ad hoc) | in addition to the cycle, as soon as an occasion arises: significant change, security incident, audit finding or new legal requirement | – |
+                    
                     ## 12. Breaches
                     Breaches of this policy may result in disciplinary action under the Human Resources Security Policy (A.6.4), civil consequences or criminal prosecution. Third parties face contractual consequences under A.5.20.
 

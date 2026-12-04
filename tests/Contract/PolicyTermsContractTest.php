@@ -52,6 +52,12 @@ final class PolicyTermsContractTest extends TestCase
         ],
     ];
 
+    /** A sentence about the report to an authority: it keeps the law's words ("unverzüglich, in jedem Fall innerhalb von 72 Stunden"). */
+    private const array AUTHORITY = [
+        'de' => '/\b(Behörde|Behoerde|BSI|BaFin|Aufsicht|CSIRT|zuständige|zustaendige|Frühwarnung|Fruehwarnung)\p{L}*/iu',
+        'en' => '/\b(authorit|BSI|BaFin|supervis|CSIRT|competent|early warning)\p{L}*/iu',
+    ];
+
     private const string PERIOD = '/(\d+)\s*(Stunden|Std\.|h|hours|Arbeitstagen|Arbeitstage|Werktagen|Werktage|working days|business days|Kalendertagen|Tagen|Tage|days)\b/iu';
 
     #[Test]
@@ -82,6 +88,12 @@ final class PolicyTermsContractTest extends TestCase
             self::assertNotSame('', $leitlinie);
             foreach ($terms->words($locale) as $entry) {
                 self::assertMatchesRegularExpression(PolicyTerms::pattern($entry['word'], $locale), $leitlinie, "{$locale}: the Leitlinie does not define „{$entry['word']}“");
+            }
+            // A legal term keeps its legal meaning: its row says so, the value beside it is only an internal limit.
+            foreach ($terms->legalTerms() as $key) {
+                $word = ($terms->all() + PolicyTerms::MEANINGS)[$key]['words'][$locale];
+                $marker = $locale === 'de' ? 'Rechtsbegriff' : 'legal term';
+                self::assertMatchesRegularExpression('/(\|\s*|\*\*)' . preg_quote($word, '/') . '(\*\*)? \(' . $marker . '/u', $leitlinie, "{$locale}: „{$word}“ is not marked as a legal term");
             }
             foreach ($terms->all() as $key => $definition) {
                 $variable = $definition['template_slot']['interpolate'];
@@ -142,7 +154,8 @@ final class PolicyTermsContractTest extends TestCase
     public function the_looser_rule_sees_what_it_is_meant_to_see(): void
     {
         $terms = self::terms();
-        self::assertSame(1, self::looser($terms, 'de', 'Die Behörde wird unverzüglich, spätestens innerhalb von 72 Stunden informiert.'));
+        self::assertSame(1, self::looser($terms, 'de', 'Das Team wird unverzüglich, spätestens innerhalb von 72 Stunden informiert.'));
+        self::assertSame(0, self::looser($terms, 'de', 'Die Behörde wird unverzüglich, in jedem Fall innerhalb von 72 Stunden informiert.'));
         self::assertSame(0, self::looser($terms, 'de', 'Die Leitung wird unverzüglich informiert, spätestens nach 4 Stunden.'));
         self::assertSame(1, self::looser($terms, 'en', 'Report promptly and within 5 business days.'));
         self::assertSame(0, self::looser($terms, 'de', 'Das Protokoll wird 72 Stunden aufbewahrt.'));
@@ -171,9 +184,7 @@ final class PolicyTermsContractTest extends TestCase
         $event = $locale === 'de'
             ? '/(sicherheitsereignis|sicherheitsvorf|vorf(ä|ae)ll|ereignis|verlust|diebstahl|schwachstelle)/iu'
             : '/\b(security events?|security incidents?|incidents?|events?|loss|theft|vulnerabilit\p{L}*)\b/iu';
-        $authority = $locale === 'de'
-            ? '/\b(Behörde|Behoerde|BSI|BaFin|Aufsicht|CSIRT|zuständige|zustaendige|Frühwarnung|Fruehwarnung)\p{L}*/iu'
-            : '/\b(authorit|BSI|BaFin|supervis|CSIRT|competent|early warning)\p{L}*/iu';
+        $authority = self::AUTHORITY[$locale];
         $slow = array_filter($terms->words($locale), static fn (array $e): bool => $e['term'] === 'term_without_delay');
         $count = 0;
         foreach (preg_split('/(?<=[.;!?])\s+|\n+/u', $text) ?: [] as $sentence) {
@@ -241,7 +252,9 @@ final class PolicyTermsContractTest extends TestCase
                     $limit = $limit === null ? $hours : min($limit, $hours);
                 }
             }
-            if ($limit === null || preg_match_all(self::PERIOD, $sentence, $m, PREG_SET_ORDER) === 0) {
+            // The law's own pair of legal term and maximum period is no second definition: the term keeps its legal meaning.
+            if ($limit === null || preg_match(self::AUTHORITY[$locale], $sentence) === 1
+                || preg_match_all(self::PERIOD, $sentence, $m, PREG_SET_ORDER) === 0) {
                 continue;
             }
             foreach ($m as [, $number, $unit]) {

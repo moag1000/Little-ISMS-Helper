@@ -11,6 +11,9 @@
 #                    nothing is undefined, the contract test counts them per policy (N4 replaces them)
 #   stricter_than:   a term whose value this one must not exceed, compared in hours (hours, working_days × 8)
 #   unit:            hours | working_days | months — what the number counts
+#   legal_term:      the word is a legal term ("unverzüglich" = ohne schuldhaftes Zögern, § 121 BGB): it keeps its legal
+#                    meaning, the value is only an internal upper limit for the normal case and never stands for having
+#                    met the legal duty; the Leitlinie row says so (PolicyTermsContractTest)
 #
 # Legal deadlines (GDPR 72 h, NIS-2 24 h/72 h, DORA reporting times) are not terms: they stay as fixed numbers where
 # the law states them, and they are upper limits — the organisation's term applies in addition, it never extends them.
@@ -42,7 +45,8 @@ term_without_delay:
   template_slot: { interpolate: isms.term.without_delay }
   wizard_step: none
   stricter_than: term_timely
-  labels: { de: "„unverzüglich“ (Stunden)", en: "“without undue delay” (hours)" }
+  legal_term: true
+  labels: { de: "„unverzüglich“: interne Obergrenze (Stunden)", en: "“without undue delay”: internal upper limit (hours)" }
   words: { de: unverzüglich, en: without undue delay }
   synonyms:
     de: [umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich]

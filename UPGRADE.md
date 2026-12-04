@@ -321,8 +321,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   betroffenen Satz, und die angehängten Abschnitte „Ergänzung …“ samt Norm-Anker-Zeile entfallen für dieses Thema
   (`config/policy_norm_map.yaml`). Die übrigen Richtlinien folgen. Betreiber: Zugriffsrichtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
-  „kann“ und „angemessen“ bedeuten und welche Frist „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
-  „regelmäßig“ haben (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Die Werte stellt
+  „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
+  „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
+  („unverzüglich“ = ohne schuldhaftes Zögern, „angemessen“) behalten ihre rechtliche Bedeutung; der Wert ist nur eine
+  interne Obergrenze für den Regelfall und gilt nicht als Erfüllung der Rechtspflicht. Beschäftigte und Dienstleister
+  melden Sicherheitsereignisse „sofort“. Die Werte stellt
   die Organisation im Sicherheitsprofil ein (`config/policy_parameters/terms.yaml`); eine Änderung kommt als
   Überarbeitungsvorschlag zur Leitlinie. Das Profil speichert nicht, wenn „sofort“ länger wäre als „unverzüglich“ oder
   „unverzüglich“ länger als „zeitnah“. Andere Richtlinien nennen nur die Wörter, im Anhang „Festgelegte Werte“ mit
