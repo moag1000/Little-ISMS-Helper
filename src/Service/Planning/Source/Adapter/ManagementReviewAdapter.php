@@ -32,7 +32,8 @@ final class ManagementReviewAdapter implements SourceAdapter, ProbesExistence
     private const string COMPLETED = ManagementReviewStatus::Completed->value;
     public function __construct(
         private readonly ManagementReviewRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

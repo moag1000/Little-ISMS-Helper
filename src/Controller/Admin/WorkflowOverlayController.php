@@ -37,7 +37,8 @@ final class WorkflowOverlayController extends AbstractController
     public function __construct(
         private readonly TenantContext $tenantContext,
         private readonly RegulatoryWorkflowLoader $workflowLoader,
-    ) {}
+    ) {
+    }
 
     /**
      * List all known workflows (lifecycle + regulatory) with their step counts.

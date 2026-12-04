@@ -68,32 +68,95 @@ class IdentityProviderUserMapping
     #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
     private int $successfulLoginCount = 0;
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $t): self { $this->tenant = $t; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $t): self
+    {
+        $this->tenant = $t;
+        return $this;
+    }
 
-    public function getIdentityProvider(): ?IdentityProvider { return $this->identityProvider; }
-    public function setIdentityProvider(?IdentityProvider $idp): self { $this->identityProvider = $idp; return $this; }
+    public function getIdentityProvider(): ?IdentityProvider
+    {
+        return $this->identityProvider;
+    }
+    public function setIdentityProvider(?IdentityProvider $idp): self
+    {
+        $this->identityProvider = $idp;
+        return $this;
+    }
 
-    public function getUser(): ?User { return $this->user; }
-    public function setUser(?User $u): self { $this->user = $u; return $this; }
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+    public function setUser(?User $u): self
+    {
+        $this->user = $u;
+        return $this;
+    }
 
-    public function getIdpUserId(): string { return $this->idpUserId; }
-    public function setIdpUserId(string $v): self { $this->idpUserId = $v; return $this; }
+    public function getIdpUserId(): string
+    {
+        return $this->idpUserId;
+    }
+    public function setIdpUserId(string $v): self
+    {
+        $this->idpUserId = $v;
+        return $this;
+    }
 
     /** @return array<string,mixed>|null */
-    public function getIdpClaimsSnapshot(): ?array { return $this->idpClaimsSnapshot; }
+    public function getIdpClaimsSnapshot(): ?array
+    {
+        return $this->idpClaimsSnapshot;
+    }
     /** @param array<string,mixed>|null $snapshot */
-    public function setIdpClaimsSnapshot(?array $snapshot): self { $this->idpClaimsSnapshot = $snapshot; return $this; }
+    public function setIdpClaimsSnapshot(?array $snapshot): self
+    {
+        $this->idpClaimsSnapshot = $snapshot;
+        return $this;
+    }
 
-    public function getLastSyncedAt(): ?DateTimeImmutable { return $this->lastSyncedAt; }
-    public function setLastSyncedAt(?DateTimeImmutable $v): self { $this->lastSyncedAt = $v; return $this; }
+    public function getLastSyncedAt(): ?DateTimeImmutable
+    {
+        return $this->lastSyncedAt;
+    }
+    public function setLastSyncedAt(?DateTimeImmutable $v): self
+    {
+        $this->lastSyncedAt = $v;
+        return $this;
+    }
 
-    public function getFirstLoggedInAt(): ?DateTimeImmutable { return $this->firstLoggedInAt; }
-    public function setFirstLoggedInAt(?DateTimeImmutable $v): self { $this->firstLoggedInAt = $v; return $this; }
+    public function getFirstLoggedInAt(): ?DateTimeImmutable
+    {
+        return $this->firstLoggedInAt;
+    }
+    public function setFirstLoggedInAt(?DateTimeImmutable $v): self
+    {
+        $this->firstLoggedInAt = $v;
+        return $this;
+    }
 
-    public function getSuccessfulLoginCount(): int { return $this->successfulLoginCount; }
-    public function incrementSuccessfulLoginCount(): self { ++$this->successfulLoginCount; return $this; }
-    public function setSuccessfulLoginCount(int $v): self { $this->successfulLoginCount = $v; return $this; }
+    public function getSuccessfulLoginCount(): int
+    {
+        return $this->successfulLoginCount;
+    }
+    public function incrementSuccessfulLoginCount(): self
+    {
+        ++$this->successfulLoginCount;
+        return $this;
+    }
+    public function setSuccessfulLoginCount(int $v): self
+    {
+        $this->successfulLoginCount = $v;
+        return $this;
+    }
 }

@@ -56,7 +56,8 @@ class WizardReportCommand extends Command
             ->addOption('sessions', 's', InputOption::VALUE_NONE, 'Show completed wizard sessions')
             ->addOption('session-id', null, InputOption::VALUE_REQUIRED, 'Export specific session by ID')
             ->addOption('all', 'a', InputOption::VALUE_NONE, 'Run assessment for all available wizards')
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
                 The <info>%command.name%</info> command generates compliance wizard assessment reports.
 
                 <info>Run an assessment:</info>
@@ -428,8 +429,13 @@ class WizardReportCommand extends Command
 
         $io->writeln([
             '',
-            sprintf('  <fg=white;bg=%s> %s </> Score: <fg=%s;options=bold>%d%%</>',
-                $statusColor, strtoupper($status), $statusColor, $score),
+            sprintf(
+                '  <fg=white;bg=%s> %s </> Score: <fg=%s;options=bold>%d%%</>',
+                $statusColor,
+                strtoupper($status),
+                $statusColor,
+                $score
+            ),
             '',
         ]);
 

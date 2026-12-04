@@ -81,26 +81,78 @@ class AlvaHintDismissal
         $this->dismissedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getUser(): ?User { return $this->user; }
-    public function setUser(?User $user): self { $this->user = $user; return $this; }
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
+        return $this;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): self { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): self
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getHintKey(): ?string { return $this->hintKey; }
-    public function setHintKey(?string $hintKey): self { $this->hintKey = $hintKey; return $this; }
+    public function getHintKey(): ?string
+    {
+        return $this->hintKey;
+    }
+    public function setHintKey(?string $hintKey): self
+    {
+        $this->hintKey = $hintKey;
+        return $this;
+    }
 
-    public function getEntityType(): string { return $this->entityType; }
-    public function setEntityType(string $entityType): self { $this->entityType = $entityType; return $this; }
+    public function getEntityType(): string
+    {
+        return $this->entityType;
+    }
+    public function setEntityType(string $entityType): self
+    {
+        $this->entityType = $entityType;
+        return $this;
+    }
 
-    public function getEntityId(): int { return $this->entityId; }
-    public function setEntityId(int $entityId): self { $this->entityId = $entityId; return $this; }
+    public function getEntityId(): int
+    {
+        return $this->entityId;
+    }
+    public function setEntityId(int $entityId): self
+    {
+        $this->entityId = $entityId;
+        return $this;
+    }
 
-    public function getDismissedAt(): ?DateTimeInterface { return $this->dismissedAt; }
-    public function setDismissedAt(?DateTimeInterface $dismissedAt): self { $this->dismissedAt = $dismissedAt; return $this; }
+    public function getDismissedAt(): ?DateTimeInterface
+    {
+        return $this->dismissedAt;
+    }
+    public function setDismissedAt(?DateTimeInterface $dismissedAt): self
+    {
+        $this->dismissedAt = $dismissedAt;
+        return $this;
+    }
 
-    public function getDismissedUntil(): ?DateTimeInterface { return $this->dismissedUntil; }
-    public function setDismissedUntil(?DateTimeInterface $dismissedUntil): self { $this->dismissedUntil = $dismissedUntil; return $this; }
+    public function getDismissedUntil(): ?DateTimeInterface
+    {
+        return $this->dismissedUntil;
+    }
+    public function setDismissedUntil(?DateTimeInterface $dismissedUntil): self
+    {
+        $this->dismissedUntil = $dismissedUntil;
+        return $this;
+    }
 }

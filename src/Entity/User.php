@@ -658,7 +658,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->completedTours = array_values(array_filter(
             $this->completedTours,
-            static fn(string $t): bool => $t !== $tourId,
+            static fn (string $t): bool => $t !== $tourId,
         ));
         return $this;
     }

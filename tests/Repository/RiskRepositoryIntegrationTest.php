@@ -60,7 +60,7 @@ class RiskRepositoryIntegrationTest extends KernelTestCase
 
         $results = $this->repository->findHighRisks($tenant);
 
-        $ids = array_map(fn(Risk $r): int => $r->getId(), $results);
+        $ids = array_map(fn (Risk $r): int => $r->getId(), $results);
         $this->assertContains($highRisk->getId(), $ids);
         $this->assertCount(1, $results);
     }
@@ -79,7 +79,7 @@ class RiskRepositoryIntegrationTest extends KernelTestCase
 
         $results = $this->repository->findHighRisks($tenant);
 
-        $ids = array_map(fn(Risk $r): int => $r->getId(), $results);
+        $ids = array_map(fn (Risk $r): int => $r->getId(), $results);
         $this->assertContains($atThreshold->getId(), $ids);
         $this->assertCount(1, $results);
     }

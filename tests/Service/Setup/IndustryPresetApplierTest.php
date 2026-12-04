@@ -111,7 +111,7 @@ final class IndustryPresetApplierTest extends KernelTestCase
         $documents = $this->em->getRepository(Document::class)->findBy(['tenant' => $tenant]);
         self::assertCount(count($config['initial_documents']), $documents);
 
-        $titles = array_map(static fn(Document $d): ?string => $d->getOriginalFilename(), $documents);
+        $titles = array_map(static fn (Document $d): ?string => $d->getOriginalFilename(), $documents);
         foreach ($config['initial_documents'] as $ddef) {
             self::assertContains($ddef['title'], $titles);
         }

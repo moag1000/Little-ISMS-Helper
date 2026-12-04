@@ -43,7 +43,8 @@ class PatchController extends AbstractController
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
 
     #[Route('/patch', name: 'app_patch_index', methods: ['GET'])]
     public function index(Request $request): Response

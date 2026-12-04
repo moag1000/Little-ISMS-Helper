@@ -149,7 +149,8 @@ final class LoadPciDss401FullCommand extends Command implements FrameworkLoaderI
             $this->em->flush();
         }
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::REQUIREMENTS as $reqId => $title) {
             $reqId = (string) $reqId;
             $isTopLevel = !str_contains($reqId, '.');

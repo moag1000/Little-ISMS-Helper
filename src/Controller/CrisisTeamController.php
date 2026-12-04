@@ -36,7 +36,8 @@ class CrisisTeamController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -51,7 +52,9 @@ class CrisisTeamController extends AbstractController
     #[Route('/crisis-team', name: 'app_crisis_team_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $user = $this->security->getUser();
         $tenant = $user instanceof UserInterface ? $user->getTenant() : null;
@@ -70,7 +73,9 @@ class CrisisTeamController extends AbstractController
     #[Route('/crisis-team/new', name: 'app_crisis_team_new', methods: ['GET', 'POST'])]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $crisisTeam = new CrisisTeam();
 
@@ -115,7 +120,9 @@ class CrisisTeamController extends AbstractController
     #[Route('/crisis-team/{id}', name: 'app_crisis_team_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Request $request, CrisisTeam $crisisTeam): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isTurboFrameRequest($request)) {
             return $this->render('crisis_team/_detail_modal.html.twig', [
@@ -131,7 +138,9 @@ class CrisisTeamController extends AbstractController
     #[Route('/crisis-team/{id}/edit', name: 'app_crisis_team_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, CrisisTeam $crisisTeam): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(CrisisTeamType::class, $crisisTeam);
         $form->handleRequest($request);
@@ -168,7 +177,9 @@ class CrisisTeamController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, CrisisTeam $crisisTeam): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$crisisTeam->getId(), $request->request->get('_token'))) {
             $this->entityManager->remove($crisisTeam);
@@ -184,7 +195,9 @@ class CrisisTeamController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function activate(Request $request, CrisisTeam $crisisTeam): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('activate'.$crisisTeam->getId(), $request->request->get('_token'))) {
             $crisisTeam->setLastActivatedAt(new DateTimeImmutable());

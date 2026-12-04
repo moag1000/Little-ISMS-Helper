@@ -207,11 +207,21 @@ final class FieldCompletionAutoTransitionTest extends TestCase
                 private readonly ?string $severity,
                 private readonly ?int $count,
                 private readonly ?array $categories,
-            ) {}
+            ) {
+            }
 
-            public function getSeverity(): ?string { return $this->severity; }
-            public function getAffectedDataSubjectsCount(): ?int { return $this->count; }
-            public function getDataCategories(): ?array { return $this->categories; }
+            public function getSeverity(): ?string
+            {
+                return $this->severity;
+            }
+            public function getAffectedDataSubjectsCount(): ?int
+            {
+                return $this->count;
+            }
+            public function getDataCategories(): ?array
+            {
+                return $this->categories;
+            }
         };
     }
 

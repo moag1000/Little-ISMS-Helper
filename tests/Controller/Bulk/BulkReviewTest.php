@@ -195,8 +195,14 @@ final class BulkReviewTest extends WebTestCase
         $this->em->flush();
         $this->client->loginUser($this->manager);
 
-        $this->client->request('POST', '/en/risk/bulk-review', [], [], ['CONTENT_TYPE' => 'application/json'],
-            (string) json_encode(['ids' => [$risk->getId()]]));
+        $this->client->request(
+            'POST',
+            '/en/risk/bulk-review',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            (string) json_encode(['ids' => [$risk->getId()]])
+        );
 
         self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
@@ -231,8 +237,14 @@ final class BulkReviewTest extends WebTestCase
         $session->set('_csrf/bulk_action', $token);
         $session->save();
 
-        $this->client->request('POST', '/en/' . $type . '/bulk-review', [], [], ['CONTENT_TYPE' => 'application/json'],
-            (string) json_encode(['ids' => $ids, '_token' => $token]));
+        $this->client->request(
+            'POST',
+            '/en/' . $type . '/bulk-review',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            (string) json_encode(['ids' => $ids, '_token' => $token])
+        );
 
         return (array) json_decode((string) $this->client->getResponse()->getContent(), true);
     }

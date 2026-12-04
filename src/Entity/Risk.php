@@ -896,8 +896,7 @@ class Risk
             // Medium risk
             return $criticalIncidents === 0;
             // Should NOT have critical incidents
-        }
-        else { // Low risk
+        } else { // Low risk
             return $criticalIncidents === 0; // Low risk should NOT have critical incidents
         }
     }

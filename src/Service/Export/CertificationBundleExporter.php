@@ -417,7 +417,7 @@ final class CertificationBundleExporter
             $rootId = $holdingTenant->getId();
             $allTenants = array_values(array_filter(
                 $allTenants,
-                static fn(Tenant $t): bool => $t->getId() === $rootId
+                static fn (Tenant $t): bool => $t->getId() === $rootId
                     || in_array($t->getId(), $includeOnly, true),
             ));
         }
@@ -471,8 +471,10 @@ final class CertificationBundleExporter
                 }
 
                 // Subsidiary pinned as context: tenant filter and SoA report would read the holding.
-                $subResult = $this->holdingScope->asTenant($subTenant, fn (): array => $this->export($subTenant,
-                    $frameworks));
+                $subResult = $this->holdingScope->asTenant($subTenant, fn (): array => $this->export(
+                    $subTenant,
+                    $frameworks
+                ));
                 $tempPerTenantZips[] = $subResult['path'];
                 $totalDocumentCount += (int) ($subResult['document_count'] ?? 0);
 
@@ -703,7 +705,7 @@ final class CertificationBundleExporter
                     if ($row === [null] || $row === false) {
                         continue;
                     }
-                    $rows[] = array_map(static fn($v): string => (string) $v, $row);
+                    $rows[] = array_map(static fn ($v): string => (string) $v, $row);
                 }
                 fclose($handle);
                 break; // only one root INDEX.csv per bundle
@@ -946,7 +948,7 @@ final class CertificationBundleExporter
         $treatmentPlans = $this->treatmentPlanRepository->findActiveForTenant($tenant);
 
         // Sort risks by score descending
-        usort($risks, fn($a, $b) => $b->getRiskScore() - $a->getRiskScore());
+        usort($risks, fn ($a, $b) => $b->getRiskScore() - $a->getRiskScore());
 
         return $this->pdfExportService->generatePdf(
             'pdf/certification_bundle/risk_treatment_plan.html.twig',

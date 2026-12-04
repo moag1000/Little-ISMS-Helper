@@ -118,38 +118,104 @@ class RiskApprovalConfig
         }
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getThresholdAutomatic(): int { return $this->thresholdAutomatic; }
-    public function setThresholdAutomatic(int $v): static { $this->thresholdAutomatic = $v; return $this; }
+    public function getThresholdAutomatic(): int
+    {
+        return $this->thresholdAutomatic;
+    }
+    public function setThresholdAutomatic(int $v): static
+    {
+        $this->thresholdAutomatic = $v;
+        return $this;
+    }
 
-    public function getThresholdManager(): int { return $this->thresholdManager; }
-    public function setThresholdManager(int $v): static { $this->thresholdManager = $v; return $this; }
+    public function getThresholdManager(): int
+    {
+        return $this->thresholdManager;
+    }
+    public function setThresholdManager(int $v): static
+    {
+        $this->thresholdManager = $v;
+        return $this;
+    }
 
-    public function getThresholdExecutive(): int { return $this->thresholdExecutive; }
-    public function setThresholdExecutive(int $v): static { $this->thresholdExecutive = $v; return $this; }
+    public function getThresholdExecutive(): int
+    {
+        return $this->thresholdExecutive;
+    }
+    public function setThresholdExecutive(int $v): static
+    {
+        $this->thresholdExecutive = $v;
+        return $this;
+    }
 
-    public function getBandCriticalMin(): int { return $this->bandCriticalMin; }
-    public function setBandCriticalMin(int $v): static { $this->bandCriticalMin = $v; return $this; }
+    public function getBandCriticalMin(): int
+    {
+        return $this->bandCriticalMin;
+    }
+    public function setBandCriticalMin(int $v): static
+    {
+        $this->bandCriticalMin = $v;
+        return $this;
+    }
 
-    public function getBandHighMin(): int { return $this->bandHighMin; }
-    public function setBandHighMin(int $v): static { $this->bandHighMin = $v; return $this; }
+    public function getBandHighMin(): int
+    {
+        return $this->bandHighMin;
+    }
+    public function setBandHighMin(int $v): static
+    {
+        $this->bandHighMin = $v;
+        return $this;
+    }
 
-    public function getBandMediumMin(): int { return $this->bandMediumMin; }
-    public function setBandMediumMin(int $v): static { $this->bandMediumMin = $v; return $this; }
+    public function getBandMediumMin(): int
+    {
+        return $this->bandMediumMin;
+    }
+    public function setBandMediumMin(int $v): static
+    {
+        $this->bandMediumMin = $v;
+        return $this;
+    }
 
     /** @return array<int, string>|null */
-    public function getProbabilityCriteria(): ?array { return $this->probabilityCriteria; }
+    public function getProbabilityCriteria(): ?array
+    {
+        return $this->probabilityCriteria;
+    }
     /** @param array<int, string>|null $v */
-    public function setProbabilityCriteria(?array $v): static { $this->probabilityCriteria = self::cleanCriteria($v); return $this; }
+    public function setProbabilityCriteria(?array $v): static
+    {
+        $this->probabilityCriteria = self::cleanCriteria($v);
+        return $this;
+    }
 
     /** @return array<int, string>|null */
-    public function getImpactCriteria(): ?array { return $this->impactCriteria; }
+    public function getImpactCriteria(): ?array
+    {
+        return $this->impactCriteria;
+    }
     /** @param array<int, string>|null $v */
-    public function setImpactCriteria(?array $v): static { $this->impactCriteria = self::cleanCriteria($v); return $this; }
+    public function setImpactCriteria(?array $v): static
+    {
+        $this->impactCriteria = self::cleanCriteria($v);
+        return $this;
+    }
 
     /**
      * Levels 1–5 only, trimmed, empty ones dropped; null when nothing is left.
@@ -170,14 +236,38 @@ class RiskApprovalConfig
         return $clean === [] ? null : $clean;
     }
 
-    public function getUpdatedBy(): ?User { return $this->updatedBy; }
-    public function setUpdatedBy(?User $user): static { $this->updatedBy = $user; return $this; }
+    public function getUpdatedBy(): ?User
+    {
+        return $this->updatedBy;
+    }
+    public function setUpdatedBy(?User $user): static
+    {
+        $this->updatedBy = $user;
+        return $this;
+    }
 
-    public function getUpdatedAt(): ?DateTimeInterface { return $this->updatedAt; }
-    public function setUpdatedAt(?DateTimeInterface $at): static { $this->updatedAt = $at; return $this; }
+    public function getUpdatedAt(): ?DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+    public function setUpdatedAt(?DateTimeInterface $at): static
+    {
+        $this->updatedAt = $at;
+        return $this;
+    }
 
-    public function getCreatedAt(): DateTimeInterface { return $this->createdAt; }
+    public function getCreatedAt(): DateTimeInterface
+    {
+        return $this->createdAt;
+    }
 
-    public function getNote(): ?string { return $this->note; }
-    public function setNote(?string $note): static { $this->note = $note; return $this; }
+    public function getNote(): ?string
+    {
+        return $this->note;
+    }
+    public function setNote(?string $note): static
+    {
+        $this->note = $note;
+        return $this;
+    }
 }

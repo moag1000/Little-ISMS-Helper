@@ -43,7 +43,8 @@ class EvidenceCascadeInvalidationService
         private readonly ComplianceRequirementFulfillmentRepository $complianceRequirementFulfillmentRepository,
         private readonly EvidenceReverificationTaskRepository $evidenceReverificationTaskRepository,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     /**
      * Invalidate all controls and compliance fulfillments linked to the given

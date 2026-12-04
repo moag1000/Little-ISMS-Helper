@@ -120,8 +120,12 @@ final class MfaBypassRegressionTest extends WebTestCase
         self::assertStringNotContainsString('/mfa-challenge', $this->location());
         self::assertStringNotContainsString('/login', $this->location());
 
-        $this->client->request('POST', '/de/reauth/password', server: ['CONTENT_TYPE' => 'application/json'],
-            content: (string) json_encode(['password' => self::PASSWORD, 'return_to' => '/de/dashboard']));
+        $this->client->request(
+            'POST',
+            '/de/reauth/password',
+            server: ['CONTENT_TYPE' => 'application/json'],
+            content: (string) json_encode(['password' => self::PASSWORD, 'return_to' => '/de/dashboard'])
+        );
         $body = json_decode((string) $this->client->getResponse()->getContent(), true);
         self::assertTrue($body['mfa_required'] ?? false, 'The password alone does not finish a re-authentication.');
         self::assertStringContainsString('/mfa-challenge', (string) ($body['return_to'] ?? ''));

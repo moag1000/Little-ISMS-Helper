@@ -81,8 +81,12 @@ class MappingLibraryLoaderTest extends TestCase
         $fwRepo->method('findOneBy')->willReturnCallback(
             function (array $criteria) use ($sourceFw, $targetFw): ?ComplianceFramework {
                 $code = $criteria['code'] ?? $criteria['name'] ?? null;
-                if ($code === 'ISO27001') return $sourceFw;
-                if ($code === 'NIS2') return $targetFw;
+                if ($code === 'ISO27001') {
+                    return $sourceFw;
+                }
+                if ($code === 'NIS2') {
+                    return $targetFw;
+                }
                 return null;
             }
         );
@@ -313,10 +317,14 @@ YAML;
         $validator = $this->createStub(MappingValidatorService::class);
         $validator->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
         $validator->method('resolveFramework')->willReturnCallback(
-            fn(string $code) => match ($code) { 'ISO27001' => $sourceFw, 'NIS2' => $targetFw, default => null },
+            fn (string $code) => match ($code) {
+                'ISO27001' => $sourceFw, 'NIS2' => $targetFw, default => null
+            },
         );
         $validator->method('resolveRequirement')->willReturnCallback(
-            fn(ComplianceFramework $fw, string $id) => match ($id) { 'A.5.7' => $sourceReq, '21.2.f' => $targetReq, default => null },
+            fn (ComplianceFramework $fw, string $id) => match ($id) {
+                'A.5.7' => $sourceReq, '21.2.f' => $targetReq, default => null
+            },
         );
 
         $mqs = $this->createStub(MappingQualityScoreService::class);
@@ -324,7 +332,9 @@ YAML;
 
         $fwRepo = $this->createStub(ComplianceFrameworkRepository::class);
         $fwRepo->method('findOneBy')->willReturnCallback(
-            fn(array $c) => match ($c['code'] ?? null) { 'ISO27001' => $sourceFw, 'NIS2' => $targetFw, default => null },
+            fn (array $c) => match ($c['code'] ?? null) {
+                'ISO27001' => $sourceFw, 'NIS2' => $targetFw, default => null
+            },
         );
 
 
@@ -334,7 +344,7 @@ YAML;
         $loader = new MappingLibraryLoader($em, $validator, $mqs, $fwRepo, $mappingRepo, $this->tmpDir);
         $loader->load($path);
 
-        $mappings = array_filter($persisted, static fn($e) => $e instanceof ComplianceMapping);
+        $mappings = array_filter($persisted, static fn ($e) => $e instanceof ComplianceMapping);
         $this->assertNotEmpty($mappings);
         $first = array_values($mappings)[0];
         $this->assertSame(100, $first->getMappingPercentage(), 'equivalent should translate to 100%');

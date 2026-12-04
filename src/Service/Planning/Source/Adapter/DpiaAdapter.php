@@ -33,7 +33,8 @@ final class DpiaAdapter implements SourceAdapter, PreloadsPeople, ProbesExistenc
 {
     public function __construct(
         private readonly DataProtectionImpactAssessmentRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

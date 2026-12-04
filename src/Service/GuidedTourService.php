@@ -191,7 +191,7 @@ final class GuidedTourService
         if ($this->moduleConfig !== null) {
             $base = array_values(array_filter(
                 $base,
-                fn(array $step): bool =>
+                fn (array $step): bool =>
                     !isset($step['module']) || $this->moduleConfig->isModuleActive($step['module'])
             ));
         }

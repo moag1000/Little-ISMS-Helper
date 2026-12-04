@@ -90,7 +90,7 @@ class AzureSamlAuthenticator extends AbstractAuthenticator
             }
 
             return new SelfValidatingPassport(
-                new UserBadge($email, function() use ($email, $nameId, $firstName, $lastName, $objectId, $tenantId, $jobTitle, $department, $attributes) {
+                new UserBadge($email, function () use ($email, $nameId, $firstName, $lastName, $objectId, $tenantId, $jobTitle, $department, $attributes) {
                     // Find or create user
                     $user = null;
 

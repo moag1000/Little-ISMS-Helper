@@ -454,7 +454,10 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     }
 
     // Getters and Setters
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
     public function getTenant(): ?Tenant
     {
@@ -467,14 +470,42 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return $this;
     }
 
-    public function getFilename(): ?string { return $this->filename; }
-    public function setFilename(?string $filename): static { $this->filename = $filename; return $this; }
-    public function getOriginalFilename(): ?string { return $this->originalFilename; }
-    public function setOriginalFilename(?string $originalFilename): static { $this->originalFilename = $originalFilename; return $this; }
-    public function getMimeType(): ?string { return $this->mimeType; }
-    public function setMimeType(?string $mimeType): static { $this->mimeType = $mimeType; return $this; }
-    public function getFileSize(): ?int { return $this->fileSize; }
-    public function setFileSize(?int $fileSize): static { $this->fileSize = $fileSize; return $this; }
+    public function getFilename(): ?string
+    {
+        return $this->filename;
+    }
+    public function setFilename(?string $filename): static
+    {
+        $this->filename = $filename;
+        return $this;
+    }
+    public function getOriginalFilename(): ?string
+    {
+        return $this->originalFilename;
+    }
+    public function setOriginalFilename(?string $originalFilename): static
+    {
+        $this->originalFilename = $originalFilename;
+        return $this;
+    }
+    public function getMimeType(): ?string
+    {
+        return $this->mimeType;
+    }
+    public function setMimeType(?string $mimeType): static
+    {
+        $this->mimeType = $mimeType;
+        return $this;
+    }
+    public function getFileSize(): ?int
+    {
+        return $this->fileSize;
+    }
+    public function setFileSize(?int $fileSize): static
+    {
+        $this->fileSize = $fileSize;
+        return $this;
+    }
 
     public function getFileSizeFormatted(): string
     {
@@ -488,21 +519,70 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return round($size, 2) . ' ' . $units[$unit];
     }
 
-    public function getFilePath(): ?string { return $this->filePath; }
-    public function setFilePath(?string $filePath): static { $this->filePath = $filePath; return $this; }
-    public function getCategory(): ?string { return $this->category; }
-    public function setCategory(?string $category): static { $this->category = $category; return $this; }
-    public function getDescription(): ?string { return $this->description; }
-    public function setDescription(?string $description): static { $this->description = $description; return $this; }
-    public function getEntityType(): ?string { return $this->entityType; }
-    public function setEntityType(?string $entityType): static { $this->entityType = $entityType; return $this; }
-    public function getEntityId(): ?int { return $this->entityId; }
-    public function setEntityId(?int $entityId): static { $this->entityId = $entityId; return $this; }
-    public function getUploadedBy(): ?User { return $this->uploadedBy; }
-    public function setUploadedBy(?User $user): static { $this->uploadedBy = $user; return $this; }
+    public function getFilePath(): ?string
+    {
+        return $this->filePath;
+    }
+    public function setFilePath(?string $filePath): static
+    {
+        $this->filePath = $filePath;
+        return $this;
+    }
+    public function getCategory(): ?string
+    {
+        return $this->category;
+    }
+    public function setCategory(?string $category): static
+    {
+        $this->category = $category;
+        return $this;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+        return $this;
+    }
+    public function getEntityType(): ?string
+    {
+        return $this->entityType;
+    }
+    public function setEntityType(?string $entityType): static
+    {
+        $this->entityType = $entityType;
+        return $this;
+    }
+    public function getEntityId(): ?int
+    {
+        return $this->entityId;
+    }
+    public function setEntityId(?int $entityId): static
+    {
+        $this->entityId = $entityId;
+        return $this;
+    }
+    public function getUploadedBy(): ?User
+    {
+        return $this->uploadedBy;
+    }
+    public function setUploadedBy(?User $user): static
+    {
+        $this->uploadedBy = $user;
+        return $this;
+    }
 
-    public function getOwnerPerson(): ?Person { return $this->ownerPerson; }
-    public function setOwnerPerson(?Person $ownerPerson): static { $this->ownerPerson = $ownerPerson; return $this; }
+    public function getOwnerPerson(): ?Person
+    {
+        return $this->ownerPerson;
+    }
+    public function setOwnerPerson(?Person $ownerPerson): static
+    {
+        $this->ownerPerson = $ownerPerson;
+        return $this;
+    }
 
     /**
      * Effective owner display: prefer `ownerPerson.fullName`, fall back to
@@ -514,15 +594,46 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return $this->ownerPerson?->getFullName()
             ?? $this->uploadedBy?->getFullName();
     }
-    public function getUploadedAt(): ?DateTimeInterface { return $this->uploadedAt; }
-    public function setUploadedAt(?DateTimeInterface $uploadedAt): static { $this->uploadedAt = $uploadedAt; return $this; }
-    public function getUpdatedAt(): ?DateTimeInterface { return $this->updatedAt; }
-    public function setUpdatedAt(?DateTimeInterface $updatedAt): static { $this->updatedAt = $updatedAt; return $this; }
-    public function getSha256Hash(): ?string { return $this->sha256Hash; }
-    public function setSha256Hash(?string $sha256Hash): static { $this->sha256Hash = $sha256Hash; return $this; }
-    public function isArchived(): bool { return $this->isArchived; }
-    public function setIsArchived(bool $isArchived): static { $this->isArchived = $isArchived; return $this; }
-    public function getStatus(): string { return $this->status; }
+    public function getUploadedAt(): ?DateTimeInterface
+    {
+        return $this->uploadedAt;
+    }
+    public function setUploadedAt(?DateTimeInterface $uploadedAt): static
+    {
+        $this->uploadedAt = $uploadedAt;
+        return $this;
+    }
+    public function getUpdatedAt(): ?DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+    public function setUpdatedAt(?DateTimeInterface $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+        return $this;
+    }
+    public function getSha256Hash(): ?string
+    {
+        return $this->sha256Hash;
+    }
+    public function setSha256Hash(?string $sha256Hash): static
+    {
+        $this->sha256Hash = $sha256Hash;
+        return $this;
+    }
+    public function isArchived(): bool
+    {
+        return $this->isArchived;
+    }
+    public function setIsArchived(bool $isArchived): static
+    {
+        $this->isArchived = $isArchived;
+        return $this;
+    }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
     #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(DocumentStatus|string $status): static
     {
@@ -555,14 +666,35 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return !in_array($this->status, ['deleted', 'archived'], true);
     }
 
-    public function getTisaxInformationClassification(): ?string { return $this->tisaxInformationClassification; }
-    public function setTisaxInformationClassification(?string $value): static { $this->tisaxInformationClassification = $value; return $this; }
+    public function getTisaxInformationClassification(): ?string
+    {
+        return $this->tisaxInformationClassification;
+    }
+    public function setTisaxInformationClassification(?string $value): static
+    {
+        $this->tisaxInformationClassification = $value;
+        return $this;
+    }
 
-    public function isInheritable(): bool { return $this->inheritable; }
-    public function setInheritable(bool $value): static { $this->inheritable = $value; return $this; }
+    public function isInheritable(): bool
+    {
+        return $this->inheritable;
+    }
+    public function setInheritable(bool $value): static
+    {
+        $this->inheritable = $value;
+        return $this;
+    }
 
-    public function isOverrideAllowed(): bool { return $this->overrideAllowed; }
-    public function setOverrideAllowed(bool $value): static { $this->overrideAllowed = $value; return $this; }
+    public function isOverrideAllowed(): bool
+    {
+        return $this->overrideAllowed;
+    }
+    public function setOverrideAllowed(bool $value): static
+    {
+        $this->overrideAllowed = $value;
+        return $this;
+    }
 
     public function getFileExtension(): string
     {

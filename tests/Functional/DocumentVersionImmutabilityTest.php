@@ -27,7 +27,6 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 class DocumentVersionImmutabilityTest extends TestCase
 {
-
     #[Test]
     public function testDeleteIsAlwaysDeniedByVoter(): void
     {

@@ -392,7 +392,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadata($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadata($c, ['id']));
         $this->entityManager->method('getConnection')->willReturn($connection);
 
         $backup = $this->service->createBackup(false, false, false);
@@ -402,12 +402,12 @@ class BackupServiceTest extends TestCase
             $backup['metadata']['version'],
             'metadata.version must equal BACKUP_FORMAT_VERSION constant'
         );
-        $this->assertArrayHasKey('app_version',     $backup['metadata'], 'metadata must contain app_version');
-        $this->assertArrayHasKey('schema_version',  $backup['metadata'], 'metadata must contain schema_version');
-        $this->assertArrayHasKey('php_version',     $backup['metadata'], 'metadata must contain php_version');
+        $this->assertArrayHasKey('app_version', $backup['metadata'], 'metadata must contain app_version');
+        $this->assertArrayHasKey('schema_version', $backup['metadata'], 'metadata must contain schema_version');
+        $this->assertArrayHasKey('php_version', $backup['metadata'], 'metadata must contain php_version');
         $this->assertArrayHasKey('symfony_version', $backup['metadata'], 'metadata must contain symfony_version');
-        $this->assertArrayHasKey('files_included',  $backup['metadata'], 'metadata must contain files_included');
-        $this->assertArrayHasKey('file_count',      $backup['metadata'], 'metadata must contain file_count');
+        $this->assertArrayHasKey('files_included', $backup['metadata'], 'metadata must contain files_included');
+        $this->assertArrayHasKey('file_count', $backup['metadata'], 'metadata must contain file_count');
     }
 
     #[Test]
@@ -421,7 +421,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadata($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadata($c, ['id']));
         $this->entityManager->method('getConnection')->willReturn($connection);
 
         // With includeFiles=true but no actual files on disk → should fall back to JSON
@@ -584,7 +584,7 @@ class BackupServiceTest extends TestCase
         $tenantMetadata->method('getFieldNames')->willReturn(['id', 'tlpDefault']);
         $tenantMetadata->method('getAssociationNames')->willReturn([]);
         $tenantMetadata->method('getFieldValue')->willReturnCallback(
-            fn($entity, string $field): mixed => $field === 'id' ? 7 : 'red'
+            fn ($entity, string $field): mixed => $field === 'id' ? 7 : 'red'
         );
 
         $globalMetadata = $this->createMock(ClassMetadata::class);
@@ -602,7 +602,7 @@ class BackupServiceTest extends TestCase
             }
         );
         $this->entityManager->method('getClassMetadata')->willReturnCallback(
-            fn(string $class) => in_array($class, [Tenant::class, $tenant::class], true) ? $tenantMetadata : $globalMetadata
+            fn (string $class) => in_array($class, [Tenant::class, $tenant::class], true) ? $tenantMetadata : $globalMetadata
         );
 
         $backup = $this->service->createBackup(false, false, false, $tenant);
@@ -659,7 +659,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadataWithTenantAssoc($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadataWithTenantAssoc($c, ['id']));
 
         $backup = $this->service->createBackup(false, false, false, $holdingTenant);
 
@@ -684,7 +684,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadata($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadata($c, ['id']));
         $this->entityManager->method('getConnection')->willReturn($connection);
 
         $backup = $this->service->createBackup(false, false, false, null);
@@ -704,7 +704,7 @@ class BackupServiceTest extends TestCase
         $metadata->method('getFieldNames')->willReturn($fieldNames);
         $metadata->method('getAssociationNames')->willReturn(['tenant']);
         $metadata->method('isSingleValuedAssociation')->willReturnCallback(
-            fn(string $name): bool => $name === 'tenant'
+            fn (string $name): bool => $name === 'tenant'
         );
         $metadata->method('getFieldValue')->willReturnCallback(function ($entity, $field) {
             if ($field === 'id' && method_exists($entity, 'getId')) {
@@ -769,7 +769,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadata($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadata($c, ['id']));
         $this->entityManager->method('getConnection')->willReturn($connection);
 
         $backup = $this->service->createBackup(false, false, false);
@@ -790,7 +790,7 @@ class BackupServiceTest extends TestCase
 
         $this->entityManager->method('getRepository')->willReturn($repo);
         $this->entityManager->method('getClassMetadata')
-            ->willReturnCallback(fn($c) => $this->createMockMetadata($c, ['id']));
+            ->willReturnCallback(fn ($c) => $this->createMockMetadata($c, ['id']));
         $this->entityManager->method('getConnection')->willReturn($connection);
 
         $backup = $this->service->createBackup(false, false, false);
@@ -971,7 +971,7 @@ class BackupServiceTest extends TestCase
     {
         $backupDir = $this->projectDir . '/var/backups';
         mkdir($backupDir, 0755, true);
-        $write = static fn(string $n, array $meta) => file_put_contents(
+        $write = static fn (string $n, array $meta) => file_put_contents(
             $backupDir . '/' . $n,
             (string) json_encode(['metadata' => $meta, 'data' => []])
         );
@@ -1128,4 +1128,3 @@ class BackupServiceTest extends TestCase
         }
     }
 }
-

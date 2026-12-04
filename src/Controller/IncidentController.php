@@ -83,7 +83,8 @@ class IncidentController extends AbstractController
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly ?CommentRepository $commentRepository = null,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
     #[Route('/incident', name: 'app_incident_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
@@ -154,35 +155,35 @@ class IncidentController extends AbstractController
         // Apply filters
         $allIncidents = LocationScope::filter($allIncidents, $request->query->getInt('location')); // drill-down from the location map
         if ($severity) {
-            $allIncidents = array_filter($allIncidents, fn(Incident $incident): bool => $incident->getSeverity()?->value === $severity);
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): bool => $incident->getSeverity()?->value === $severity);
         }
 
         if ($category) {
-            $allIncidents = array_filter($allIncidents, fn(Incident $incident): bool => $incident->getCategory() === $category);
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): bool => $incident->getCategory() === $category);
         }
 
         if ($status) {
-            $allIncidents = array_filter($allIncidents, fn(Incident $incident): bool => $incident->getStatus()?->value === $status);
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): bool => $incident->getStatus()?->value === $status);
         }
 
         if ($dataBreachOnly === '1') {
-            $allIncidents = array_filter($allIncidents, fn(Incident $incident): ?bool => $incident->isDataBreachOccurred());
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): ?bool => $incident->isDataBreachOccurred());
         }
 
         if ($nis2Only === '1') {
-            $allIncidents = array_filter($allIncidents, fn(Incident $incident): bool => $incident->requiresNis2Reporting());
+            $allIncidents = array_filter($allIncidents, fn (Incident $incident): bool => $incident->requiresNis2Reporting());
         }
 
         // Alva-hint deep-link: pre-filter to EXACTLY the privacy-SLA early-warning
         // set OpenIncidentOhneSlaRule counts (shared repository finder).
         if ($focus === 'privacy_sla' && $tenant) {
             $slaIds = array_map(
-                static fn(Incident $i): ?int => $i->getId(),
+                static fn (Incident $i): ?int => $i->getId(),
                 $this->incidentRepository->findOpenPrivacyWithoutSla($tenant),
             );
             $allIncidents = array_filter(
                 $allIncidents,
-                static fn(Incident $i): bool => in_array($i->getId(), $slaIds, true),
+                static fn (Incident $i): bool => in_array($i->getId(), $slaIds, true),
             );
         }
 
@@ -190,16 +191,16 @@ class IncidentController extends AbstractController
         $allIncidents = array_values($allIncidents);
 
         // Summary chips count the list as shown (view + filters + focus applied).
-        $criticalCount = count(array_filter($allIncidents, static fn(Incident $i): bool => $i->getSeverity() === IncidentSeverity::Critical));
-        $openCount = count(array_filter($allIncidents, static fn(Incident $i): bool => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true)));
-        $dataBreachCount = count(array_filter($allIncidents, static fn(Incident $i): bool => $i->isDataBreachOccurred() === true));
-        $nis2Count = count(array_filter($allIncidents, static fn(Incident $i): bool => $i->requiresNis2Reporting()));
+        $criticalCount = count(array_filter($allIncidents, static fn (Incident $i): bool => $i->getSeverity() === IncidentSeverity::Critical));
+        $openCount = count(array_filter($allIncidents, static fn (Incident $i): bool => in_array($i->getStatus(), [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution], true)));
+        $dataBreachCount = count(array_filter($allIncidents, static fn (Incident $i): bool => $i->isDataBreachOccurred() === true));
+        $nis2Count = count(array_filter($allIncidents, static fn (Incident $i): bool => $i->requiresNis2Reporting()));
 
         return $this->render('incident/index.html.twig', [
             'page' => ListPage::fromRequest(
                 $allIncidents,
                 $request,
-                static fn(Incident $i): array => [
+                static fn (Incident $i): array => [
                     $i->getTitle(),
                     $i->getIncidentNumber(),
                     $i->getCategory(),
@@ -242,7 +243,8 @@ class IncidentController extends AbstractController
                 $incident->setDescription(
                     (string) $sourceRisk->getDescription()
                     . "\n\n"
-                    . $this->translator->trans('incident.prefill.note_from_risk',
+                    . $this->translator->trans(
+                        'incident.prefill.note_from_risk',
                         ['%id%' => (string) $sourceRisk->getId()],
                         'incident'
                     )
@@ -743,7 +745,8 @@ class IncidentController extends AbstractController
 
         $pdf = $this->pdfExportService->generatePdf('incident/bcm_impact_report_pdf.html.twig', $reportData);
 
-        $filename = sprintf('BCM_Impact_Analysis_%s_%s.pdf',
+        $filename = sprintf(
+            'BCM_Impact_Analysis_%s_%s.pdf',
             $incident->getIncidentNumber(),
             date('Y-m-d')
         );
@@ -796,7 +799,7 @@ class IncidentController extends AbstractController
             'escalation_level' => $preview['escalation_level'],
             'workflow_name' => $preview['workflow_name'],
             'notified_roles' => $preview['notified_roles'],
-            'notified_users' => array_map(fn(User $user): array => [
+            'notified_users' => array_map(fn (User $user): array => [
                 'id' => $user->getId(),
                 'name' => $user->getFirstName() . ' ' . $user->getLastName(),
             ], $preview['notified_users']),

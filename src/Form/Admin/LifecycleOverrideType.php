@@ -30,7 +30,8 @@ final class LifecycleOverrideType extends AbstractType
 {
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfiguration,
-    ) {}
+    ) {
+    }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

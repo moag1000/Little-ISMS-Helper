@@ -68,7 +68,8 @@ final class LoadBsiGrundschutzVariantsCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $totalCreated = 0; $totalUpdated = 0;
+        $totalCreated = 0;
+        $totalUpdated = 0;
 
         foreach (self::STEPS as $code => $steps) {
             $framework = $this->frameworkRepository->findOneBy(['code' => $code]);
@@ -76,7 +77,8 @@ final class LoadBsiGrundschutzVariantsCommand extends Command
                 $io->warning("Framework {$code} not in DB — skipping.");
                 continue;
             }
-            $created = 0; $updated = 0;
+            $created = 0;
+            $updated = 0;
             foreach ($steps as $reqId => $title) {
                 $req = $reqRepo->findOneBy(['framework' => $framework, 'requirementId' => $reqId]);
                 if ($req === null) {

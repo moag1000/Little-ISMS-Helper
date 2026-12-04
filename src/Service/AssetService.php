@@ -20,7 +20,8 @@ final class AssetService
         private readonly AssetRepository $assetRepository,
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?CorporateGovernanceRepository $corporateGovernanceRepository = null
-    ) {}
+    ) {
+    }
 
     /**
      * Get all assets visible to a tenant (own + inherited based on governance)

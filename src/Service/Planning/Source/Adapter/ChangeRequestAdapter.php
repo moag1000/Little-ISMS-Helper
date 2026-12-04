@@ -35,7 +35,8 @@ final class ChangeRequestAdapter implements SourceAdapter, ProbesExistence
     private const array COMPLETED = [ChangeRequestStatus::Closed, ChangeRequestStatus::Cancelled, ChangeRequestStatus::Rejected];
     public function __construct(
         private readonly ChangeRequestRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

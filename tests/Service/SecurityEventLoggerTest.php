@@ -68,7 +68,7 @@ class SecurityEventLoggerTest extends TestCase
                 'Authentication',
                 1,
                 null,
-                $this->callback(fn($v) => $v['username'] === 'admin@example.com'),
+                $this->callback(fn ($v) => $v['username'] === 'admin@example.com'),
                 'User logged in successfully'
             );
 
@@ -129,7 +129,7 @@ class SecurityEventLoggerTest extends TestCase
                 'Authentication',
                 null,
                 null,
-                $this->callback(fn($v) => $v['username'] === 'hacker@example.com'),
+                $this->callback(fn ($v) => $v['username'] === 'hacker@example.com'),
                 'Failed login attempt',
                 'hacker@example.com'
             );
@@ -146,7 +146,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('warning')
             ->with(
                 $this->stringContains('LOGIN_FAILURE'),
-                $this->callback(fn($ctx) => $ctx['details']['reason'] === 'Account locked')
+                $this->callback(fn ($ctx) => $ctx['details']['reason'] === 'Account locked')
             );
 
         $this->securityLogger->logLoginFailure('locked@example.com', 'Account locked');
@@ -205,7 +205,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('warning')
             ->with(
                 $this->stringContains('ACCESS_DENIED'),
-                $this->callback(fn($ctx) => $ctx['details']['username'] === null)
+                $this->callback(fn ($ctx) => $ctx['details']['username'] === null)
             );
 
         $this->securityLogger->logAccessDenied('/api/protected', 'access');
@@ -240,7 +240,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('warning')
             ->with(
                 $this->stringContains('FILE_UPLOAD_FAILURE'),
-                $this->callback(fn($ctx) => $ctx['details']['error'] === 'File too large')
+                $this->callback(fn ($ctx) => $ctx['details']['error'] === 'File too large')
             );
 
         $this->securityLogger->logFileUpload('large.zip', 'application/zip', 999999999, false, 'File too large');
@@ -286,7 +286,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('info')
             ->with(
                 $this->stringContains('DATA_CHANGE'),
-                $this->callback(fn($ctx) => $ctx['details']['changes'] === null)
+                $this->callback(fn ($ctx) => $ctx['details']['changes'] === null)
             );
 
         $this->securityLogger->logDataChange('Document', 10, 'DELETE');
@@ -301,7 +301,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('warning')
             ->with(
                 $this->stringContains('RATE_LIMIT_HIT'),
-                $this->callback(fn($ctx) => $ctx['details']['limiter'] === 'api_requests')
+                $this->callback(fn ($ctx) => $ctx['details']['limiter'] === 'api_requests')
             );
 
         $this->securityLogger->logRateLimitHit('api_requests');
@@ -336,7 +336,7 @@ class SecurityEventLoggerTest extends TestCase
             ->method('warning')
             ->with(
                 $this->stringContains('PASSWORD_CHANGE'),
-                $this->callback(fn($ctx) => $ctx['details']['success'] === false)
+                $this->callback(fn ($ctx) => $ctx['details']['success'] === false)
             );
 
         $this->securityLogger->logPasswordChange($user, false);

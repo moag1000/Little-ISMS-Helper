@@ -229,7 +229,7 @@ class LoadStarterPackJobTest extends KernelTestCase
     {
         $moduleConfig = $this->createStub(ModuleConfigurationService::class);
         $moduleConfig->method('isModuleActive')->willReturnCallback(
-            static fn(string $key): bool => $key === 'privacy' ? $privacyActive : false,
+            static fn (string $key): bool => $key === 'privacy' ? $privacyActive : false,
         );
 
         return $moduleConfig;

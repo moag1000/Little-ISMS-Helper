@@ -42,16 +42,28 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_en_official.xlsx'));
 
-        self::assertSame('Information Security', $result->sheetName,
-            'Sheet resolved to wrong name — expected "Information Security"');
-        self::assertSame(2, $result->headerRowIndex,
-            'Header row should be row 2 (row 1 is merged title banner)');
+        self::assertSame(
+            'Information Security',
+            $result->sheetName,
+            'Sheet resolved to wrong name — expected "Information Security"'
+        );
+        self::assertSame(
+            2,
+            $result->headerRowIndex,
+            'Header row should be row 2 (row 1 is merged title banner)'
+        );
         self::assertArrayHasKey('controlId', $result->detectedColumnMap);
         self::assertArrayHasKey('titleEn', $result->detectedColumnMap);
-        self::assertSame(2, $result->detectedColumnMap['controlId'],
-            'controlId should be col C (index 2) = "Control number"');
-        self::assertSame(7, $result->detectedColumnMap['titleEn'],
-            'titleEn should be col H (index 7) = "Control question"');
+        self::assertSame(
+            2,
+            $result->detectedColumnMap['controlId'],
+            'controlId should be col C (index 2) = "Control number"'
+        );
+        self::assertSame(
+            7,
+            $result->detectedColumnMap['titleEn'],
+            'titleEn should be col H (index 7) = "Control question"'
+        );
     }
 
     #[Test]
@@ -61,8 +73,11 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_en_official.xlsx'));
 
-        self::assertGreaterThanOrEqual(40, $result->getControlCount(),
-            'ENX ISA 6 EN "Information Security" sheet should yield at least 40 controls');
+        self::assertGreaterThanOrEqual(
+            40,
+            $result->getControlCount(),
+            'ENX ISA 6 EN "Information Security" sheet should yield at least 40 controls'
+        );
     }
 
     #[Test]
@@ -114,8 +129,11 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_en_official.xlsx'));
 
-        self::assertSame('1.1.1', $result->controls[0]->controlId,
-            'First leaf control in "Information Security" sheet should be 1.1.1');
+        self::assertSame(
+            '1.1.1',
+            $result->controls[0]->controlId,
+            'First leaf control in "Information Security" sheet should be 1.1.1'
+        );
     }
 
     #[Test]
@@ -125,14 +143,23 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_en_official.xlsx'));
 
-        self::assertArrayHasKey('iso27001Ref', $result->detectedColumnMap,
-            'ISO 27001 reference column should be detected');
-        self::assertSame(15, $result->detectedColumnMap['iso27001Ref'],
-            'iso27001Ref should be col P (index 15) = "Reference to other standards"');
+        self::assertArrayHasKey(
+            'iso27001Ref',
+            $result->detectedColumnMap,
+            'ISO 27001 reference column should be detected'
+        );
+        self::assertSame(
+            15,
+            $result->detectedColumnMap['iso27001Ref'],
+            'iso27001Ref should be col P (index 15) = "Reference to other standards"'
+        );
 
         $withIso = array_filter($result->controls, static fn ($c) => $c->iso27001Ref !== null);
-        self::assertGreaterThan(30, count($withIso),
-            'At least 30 controls should have an ISO 27001 reference');
+        self::assertGreaterThan(
+            30,
+            count($withIso),
+            'At least 30 controls should have an ISO 27001 reference'
+        );
     }
 
     #[Test]
@@ -143,12 +170,18 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_en_official.xlsx'));
 
         self::assertArrayHasKey('mustLevel', $result->detectedColumnMap);
-        self::assertSame(9, $result->detectedColumnMap['mustLevel'],
-            'mustLevel should be col J (index 9) = "Requirements (must)"');
+        self::assertSame(
+            9,
+            $result->detectedColumnMap['mustLevel'],
+            'mustLevel should be col J (index 9) = "Requirements (must)"'
+        );
 
         $withMust = array_filter($result->controls, static fn ($c) => $c->mustLevel !== null);
-        self::assertGreaterThan(30, count($withMust),
-            'At least 30 controls should have must-level requirements');
+        self::assertGreaterThan(
+            30,
+            count($withMust),
+            'At least 30 controls should have must-level requirements'
+        );
     }
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -162,16 +195,28 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_de_official.xlsx'));
 
-        self::assertSame('Informationssicherheit', $result->sheetName,
-            'Sheet resolved to wrong name — expected "Informationssicherheit"');
-        self::assertSame(2, $result->headerRowIndex,
-            'Header row should be row 2');
+        self::assertSame(
+            'Informationssicherheit',
+            $result->sheetName,
+            'Sheet resolved to wrong name — expected "Informationssicherheit"'
+        );
+        self::assertSame(
+            2,
+            $result->headerRowIndex,
+            'Header row should be row 2'
+        );
         self::assertArrayHasKey('controlId', $result->detectedColumnMap);
         self::assertArrayHasKey('titleDe', $result->detectedColumnMap);
-        self::assertSame(2, $result->detectedColumnMap['controlId'],
-            'controlId should be col C (index 2) = "Kontrollnummer"');
-        self::assertSame(7, $result->detectedColumnMap['titleDe'],
-            'titleDe should be col H (index 7) = "Kontrollfrage"');
+        self::assertSame(
+            2,
+            $result->detectedColumnMap['controlId'],
+            'controlId should be col C (index 2) = "Kontrollnummer"'
+        );
+        self::assertSame(
+            7,
+            $result->detectedColumnMap['titleDe'],
+            'titleDe should be col H (index 7) = "Kontrollfrage"'
+        );
     }
 
     #[Test]
@@ -181,8 +226,11 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_de_official.xlsx'));
 
-        self::assertGreaterThanOrEqual(40, $result->getControlCount(),
-            'ENX ISA 6 DE "Informationssicherheit" sheet should yield at least 40 controls');
+        self::assertGreaterThanOrEqual(
+            40,
+            $result->getControlCount(),
+            'ENX ISA 6 DE "Informationssicherheit" sheet should yield at least 40 controls'
+        );
     }
 
     #[Test]
@@ -212,14 +260,23 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
 
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_de_official.xlsx'));
 
-        self::assertArrayHasKey('iso27001Ref', $result->detectedColumnMap,
-            'ISO 27001 reference column should be detected for DE workbook');
-        self::assertSame(15, $result->detectedColumnMap['iso27001Ref'],
-            'iso27001Ref should be col P (index 15) = "Verweisung auf andere Normen"');
+        self::assertArrayHasKey(
+            'iso27001Ref',
+            $result->detectedColumnMap,
+            'ISO 27001 reference column should be detected for DE workbook'
+        );
+        self::assertSame(
+            15,
+            $result->detectedColumnMap['iso27001Ref'],
+            'iso27001Ref should be col P (index 15) = "Verweisung auf andere Normen"'
+        );
 
         $withIso = array_filter($result->controls, static fn ($c) => $c->iso27001Ref !== null);
-        self::assertGreaterThan(30, count($withIso),
-            'At least 30 DE controls should have an ISO 27001/norm reference');
+        self::assertGreaterThan(
+            30,
+            count($withIso),
+            'At least 30 DE controls should have an ISO 27001/norm reference'
+        );
     }
 
     #[Test]
@@ -230,8 +287,11 @@ class VdaIsaWorkbookParserRealFileTest extends TestCase
         $result = $this->parser->parse($this->fixturePath('vda_isa_6_de_official.xlsx'));
 
         self::assertArrayHasKey('mustLevel', $result->detectedColumnMap);
-        self::assertSame(9, $result->detectedColumnMap['mustLevel'],
-            'mustLevel should be col J (index 9) = "Anforderungen (muss)"');
+        self::assertSame(
+            9,
+            $result->detectedColumnMap['mustLevel'],
+            'mustLevel should be col J (index 9) = "Anforderungen (muss)"'
+        );
     }
 
     // ──────────────────────────────────────────────────────────────────────────

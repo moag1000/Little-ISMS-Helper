@@ -96,15 +96,35 @@ class NotificationRule
         $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getName(): string { return $this->name; }
-    public function setName(string $name): static { $this->name = $name; return $this; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+        return $this;
+    }
 
-    public function getEventType(): string { return $this->eventType; }
+    public function getEventType(): string
+    {
+        return $this->eventType;
+    }
 
     /** Event-type prefix => module the event belongs to (S32: no notification outlives its module). */
     public const EVENT_MODULES = [
@@ -125,13 +145,24 @@ class NotificationRule
 
         return null;
     }
-    public function setEventType(string $eventType): static { $this->eventType = $eventType; return $this; }
+    public function setEventType(string $eventType): static
+    {
+        $this->eventType = $eventType;
+        return $this;
+    }
 
     /** @return array<int, array<string, mixed>> */
-    public function getConditions(): array { return $this->conditions; }
+    public function getConditions(): array
+    {
+        return $this->conditions;
+    }
 
     /** @param array<int, array<string, mixed>> $conditions */
-    public function setConditions(array $conditions): static { $this->conditions = $conditions; return $this; }
+    public function setConditions(array $conditions): static
+    {
+        $this->conditions = $conditions;
+        return $this;
+    }
 
     /**
      * The condition rows without the optional `{"_logic": "or"}` directive —
@@ -179,27 +210,75 @@ class NotificationRule
         return $this;
     }
 
-    public function getSeverityFilter(): ?string { return $this->severityFilter; }
-    public function setSeverityFilter(?string $severityFilter): static { $this->severityFilter = $severityFilter; return $this; }
+    public function getSeverityFilter(): ?string
+    {
+        return $this->severityFilter;
+    }
+    public function setSeverityFilter(?string $severityFilter): static
+    {
+        $this->severityFilter = $severityFilter;
+        return $this;
+    }
 
-    public function isActive(): bool { return $this->isActive; }
-    public function setIsActive(bool $isActive): static { $this->isActive = $isActive; return $this; }
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
 
-    public function getEvaluationCount(): int { return $this->evaluationCount; }
-    public function setEvaluationCount(int $evaluationCount): static { $this->evaluationCount = $evaluationCount; return $this; }
-    public function incrementEvaluationCount(): static { $this->evaluationCount++; return $this; }
+    public function getEvaluationCount(): int
+    {
+        return $this->evaluationCount;
+    }
+    public function setEvaluationCount(int $evaluationCount): static
+    {
+        $this->evaluationCount = $evaluationCount;
+        return $this;
+    }
+    public function incrementEvaluationCount(): static
+    {
+        $this->evaluationCount++;
+        return $this;
+    }
 
-    public function getLastEvaluatedAt(): ?DateTimeImmutable { return $this->lastEvaluatedAt; }
-    public function setLastEvaluatedAt(?DateTimeImmutable $lastEvaluatedAt): static { $this->lastEvaluatedAt = $lastEvaluatedAt; return $this; }
+    public function getLastEvaluatedAt(): ?DateTimeImmutable
+    {
+        return $this->lastEvaluatedAt;
+    }
+    public function setLastEvaluatedAt(?DateTimeImmutable $lastEvaluatedAt): static
+    {
+        $this->lastEvaluatedAt = $lastEvaluatedAt;
+        return $this;
+    }
 
-    public function getCreatedBy(): ?User { return $this->createdBy; }
-    public function setCreatedBy(?User $createdBy): static { $this->createdBy = $createdBy; return $this; }
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
+        return $this;
+    }
 
-    public function getCreatedAt(): ?DateTimeImmutable { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeImmutable { return $this->updatedAt; }
+    public function getCreatedAt(): ?DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
 
     /** @return Collection<int, NotificationChannel> */
-    public function getChannels(): Collection { return $this->channels; }
+    public function getChannels(): Collection
+    {
+        return $this->channels;
+    }
 
     public function addChannel(NotificationChannel $channel): static
     {

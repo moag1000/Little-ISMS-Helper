@@ -74,25 +74,25 @@ final class ExportRisksJob implements AsyncJobInterface
         if (is_string($level) && $level !== '') {
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => RiskMatrixThresholds::classify($risk->getRiskScore(), $risk->getTenant()) === $level,
+                static fn (Risk $risk): bool => RiskMatrixThresholds::classify($risk->getRiskScore(), $risk->getTenant()) === $level,
             );
         }
         if (is_string($statusFilter) && $statusFilter !== '') {
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => $risk->getStatus()?->value === $statusFilter,
+                static fn (Risk $risk): bool => $risk->getStatus()?->value === $statusFilter,
             );
         }
         if (is_string($treatment) && $treatment !== '') {
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => $risk->getTreatmentStrategy()?->value === $treatment,
+                static fn (Risk $risk): bool => $risk->getTreatmentStrategy()?->value === $treatment,
             );
         }
         if (is_string($owner) && $owner !== '') {
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => $risk->getRiskOwner() instanceof User
+                static fn (Risk $risk): bool => $risk->getRiskOwner() instanceof User
                     && stripos($risk->getRiskOwner()->getFullName(), $owner) !== false,
             );
         }

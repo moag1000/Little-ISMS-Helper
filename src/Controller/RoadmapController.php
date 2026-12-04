@@ -53,7 +53,9 @@ final class RoadmapController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
         $settings = $tenant instanceof Tenant ? $this->settingsRepository->findForTenant($tenant) : null;
@@ -146,7 +148,9 @@ final class RoadmapController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function save(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if (!$this->isCsrfTokenValid('roadmap_save', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');

@@ -35,7 +35,8 @@ final class DocumentReviewAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly DocumentRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

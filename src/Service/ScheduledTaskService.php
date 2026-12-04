@@ -23,7 +23,8 @@ final class ScheduledTaskService
         private readonly EntityManagerInterface $em,
         private readonly TenantContext $tenantContext,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new scheduled task

@@ -426,7 +426,7 @@ class IncidentBCMImpactServiceTest extends TestCase
     /** Returns the message id, so assertions check which text was chosen. */
     private function keyTranslator(): TranslatorInterface
     {
-        return new class implements TranslatorInterface {
+        return new class () implements TranslatorInterface {
             public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
             {
                 return $id;

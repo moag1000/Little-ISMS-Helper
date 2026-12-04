@@ -339,8 +339,15 @@ class Tenant
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private bool $ssoEnforced = false;
 
-    public function isSsoEnforced(): bool { return $this->ssoEnforced; }
-    public function setSsoEnforced(bool $v): static { $this->ssoEnforced = $v; return $this; }
+    public function isSsoEnforced(): bool
+    {
+        return $this->ssoEnforced;
+    }
+    public function setSsoEnforced(bool $v): static
+    {
+        $this->ssoEnforced = $v;
+        return $this;
+    }
 
     public function getBsiPhase(): ?string
     {
@@ -647,17 +654,45 @@ class Tenant
     }
 
     // E-Mail-Branding Getter/Setter
-    public function getEmailFromName(): ?string { return $this->emailFromName; }
-    public function setEmailFromName(?string $v): static { $this->emailFromName = $v; return $this; }
+    public function getEmailFromName(): ?string
+    {
+        return $this->emailFromName;
+    }
+    public function setEmailFromName(?string $v): static
+    {
+        $this->emailFromName = $v;
+        return $this;
+    }
 
-    public function getEmailFromAddress(): ?string { return $this->emailFromAddress; }
-    public function setEmailFromAddress(?string $v): static { $this->emailFromAddress = $v; return $this; }
+    public function getEmailFromAddress(): ?string
+    {
+        return $this->emailFromAddress;
+    }
+    public function setEmailFromAddress(?string $v): static
+    {
+        $this->emailFromAddress = $v;
+        return $this;
+    }
 
-    public function getEmailFooterText(): ?string { return $this->emailFooterText; }
-    public function setEmailFooterText(?string $v): static { $this->emailFooterText = $v; return $this; }
+    public function getEmailFooterText(): ?string
+    {
+        return $this->emailFooterText;
+    }
+    public function setEmailFooterText(?string $v): static
+    {
+        $this->emailFooterText = $v;
+        return $this;
+    }
 
-    public function getEmailSupportAddress(): ?string { return $this->emailSupportAddress; }
-    public function setEmailSupportAddress(?string $v): static { $this->emailSupportAddress = $v; return $this; }
+    public function getEmailSupportAddress(): ?string
+    {
+        return $this->emailSupportAddress;
+    }
+    public function setEmailSupportAddress(?string $v): static
+    {
+        $this->emailSupportAddress = $v;
+        return $this;
+    }
 
     public function getLogoPath(): ?string
     {
@@ -884,91 +919,280 @@ class Tenant
 
     // Tier-1 Compliance Settings — getters/setters
 
-    public function getLocale(): ?string { return $this->locale; }
-    public function setLocale(?string $locale): static { $this->locale = $locale; return $this; }
+    public function getLocale(): ?string
+    {
+        return $this->locale;
+    }
+    public function setLocale(?string $locale): static
+    {
+        $this->locale = $locale;
+        return $this;
+    }
 
-    public function getTimezone(): ?string { return $this->timezone; }
-    public function setTimezone(?string $timezone): static { $this->timezone = $timezone; return $this; }
+    public function getTimezone(): ?string
+    {
+        return $this->timezone;
+    }
+    public function setTimezone(?string $timezone): static
+    {
+        $this->timezone = $timezone;
+        return $this;
+    }
 
-    public function getFinancialYearStartMonth(): ?int { return $this->financialYearStartMonth; }
-    public function setFinancialYearStartMonth(?int $month): static { $this->financialYearStartMonth = $month; return $this; }
+    public function getFinancialYearStartMonth(): ?int
+    {
+        return $this->financialYearStartMonth;
+    }
+    public function setFinancialYearStartMonth(?int $month): static
+    {
+        $this->financialYearStartMonth = $month;
+        return $this;
+    }
 
-    public function getTlpDefault(): ?string { return $this->tlpDefault; }
-    public function setTlpDefault(?string $tlp): static { $this->tlpDefault = $tlp; return $this; }
+    public function getTlpDefault(): ?string
+    {
+        return $this->tlpDefault;
+    }
+    public function setTlpDefault(?string $tlp): static
+    {
+        $this->tlpDefault = $tlp;
+        return $this;
+    }
 
-    public function getDpoContactName(): ?string { return $this->dpoContactName; }
-    public function setDpoContactName(?string $name): static { $this->dpoContactName = $name; return $this; }
+    public function getDpoContactName(): ?string
+    {
+        return $this->dpoContactName;
+    }
+    public function setDpoContactName(?string $name): static
+    {
+        $this->dpoContactName = $name;
+        return $this;
+    }
 
-    public function getDpoContactEmail(): ?string { return $this->dpoContactEmail; }
-    public function setDpoContactEmail(?string $email): static { $this->dpoContactEmail = $email; return $this; }
+    public function getDpoContactEmail(): ?string
+    {
+        return $this->dpoContactEmail;
+    }
+    public function setDpoContactEmail(?string $email): static
+    {
+        $this->dpoContactEmail = $email;
+        return $this;
+    }
 
-    public function getAddressStreet(): ?string { return $this->addressStreet; }
-    public function setAddressStreet(?string $v): static { $this->addressStreet = $v; return $this; }
-    public function getAddressPostalCode(): ?string { return $this->addressPostalCode; }
-    public function setAddressPostalCode(?string $v): static { $this->addressPostalCode = $v; return $this; }
-    public function getAddressCity(): ?string { return $this->addressCity; }
-    public function setAddressCity(?string $v): static { $this->addressCity = $v; return $this; }
-    public function getAddressCountry(): ?string { return $this->addressCountry; }
-    public function setAddressCountry(?string $v): static { $this->addressCountry = $v; return $this; }
-    public function getControllerEmail(): ?string { return $this->controllerEmail; }
-    public function setControllerEmail(?string $v): static { $this->controllerEmail = $v; return $this; }
-    public function getControllerPhone(): ?string { return $this->controllerPhone; }
-    public function setControllerPhone(?string $v): static { $this->controllerPhone = $v; return $this; }
-    public function getLegalRepresentative(): ?string { return $this->legalRepresentative; }
-    public function setLegalRepresentative(?string $v): static { $this->legalRepresentative = $v; return $this; }
-    public function getRepresentativeName(): ?string { return $this->representativeName; }
-    public function setRepresentativeName(?string $v): static { $this->representativeName = $v; return $this; }
-    public function getRepresentativeContact(): ?string { return $this->representativeContact; }
-    public function setRepresentativeContact(?string $v): static { $this->representativeContact = $v; return $this; }
+    public function getAddressStreet(): ?string
+    {
+        return $this->addressStreet;
+    }
+    public function setAddressStreet(?string $v): static
+    {
+        $this->addressStreet = $v;
+        return $this;
+    }
+    public function getAddressPostalCode(): ?string
+    {
+        return $this->addressPostalCode;
+    }
+    public function setAddressPostalCode(?string $v): static
+    {
+        $this->addressPostalCode = $v;
+        return $this;
+    }
+    public function getAddressCity(): ?string
+    {
+        return $this->addressCity;
+    }
+    public function setAddressCity(?string $v): static
+    {
+        $this->addressCity = $v;
+        return $this;
+    }
+    public function getAddressCountry(): ?string
+    {
+        return $this->addressCountry;
+    }
+    public function setAddressCountry(?string $v): static
+    {
+        $this->addressCountry = $v;
+        return $this;
+    }
+    public function getControllerEmail(): ?string
+    {
+        return $this->controllerEmail;
+    }
+    public function setControllerEmail(?string $v): static
+    {
+        $this->controllerEmail = $v;
+        return $this;
+    }
+    public function getControllerPhone(): ?string
+    {
+        return $this->controllerPhone;
+    }
+    public function setControllerPhone(?string $v): static
+    {
+        $this->controllerPhone = $v;
+        return $this;
+    }
+    public function getLegalRepresentative(): ?string
+    {
+        return $this->legalRepresentative;
+    }
+    public function setLegalRepresentative(?string $v): static
+    {
+        $this->legalRepresentative = $v;
+        return $this;
+    }
+    public function getRepresentativeName(): ?string
+    {
+        return $this->representativeName;
+    }
+    public function setRepresentativeName(?string $v): static
+    {
+        $this->representativeName = $v;
+        return $this;
+    }
+    public function getRepresentativeContact(): ?string
+    {
+        return $this->representativeContact;
+    }
+    public function setRepresentativeContact(?string $v): static
+    {
+        $this->representativeContact = $v;
+        return $this;
+    }
 
-    public function getDpoAppointmentDate(): ?\DateTimeImmutable { return $this->dpoAppointmentDate; }
-    public function setDpoAppointmentDate(?\DateTimeImmutable $v): static { $this->dpoAppointmentDate = $v; return $this; }
-    public function isDpoExternal(): bool { return $this->dpoIsExternal; }
-    public function setDpoIsExternal(bool $v): static { $this->dpoIsExternal = $v; return $this; }
-    public function getDpoAuthorityNotifiedAt(): ?\DateTimeImmutable { return $this->dpoAuthorityNotifiedAt; }
-    public function setDpoAuthorityNotifiedAt(?\DateTimeImmutable $v): static { $this->dpoAuthorityNotifiedAt = $v; return $this; }
-    public function getDpoDeputyName(): ?string { return $this->dpoDeputyName; }
-    public function setDpoDeputyName(?string $v): static { $this->dpoDeputyName = $v; return $this; }
+    public function getDpoAppointmentDate(): ?\DateTimeImmutable
+    {
+        return $this->dpoAppointmentDate;
+    }
+    public function setDpoAppointmentDate(?\DateTimeImmutable $v): static
+    {
+        $this->dpoAppointmentDate = $v;
+        return $this;
+    }
+    public function isDpoExternal(): bool
+    {
+        return $this->dpoIsExternal;
+    }
+    public function setDpoIsExternal(bool $v): static
+    {
+        $this->dpoIsExternal = $v;
+        return $this;
+    }
+    public function getDpoAuthorityNotifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->dpoAuthorityNotifiedAt;
+    }
+    public function setDpoAuthorityNotifiedAt(?\DateTimeImmutable $v): static
+    {
+        $this->dpoAuthorityNotifiedAt = $v;
+        return $this;
+    }
+    public function getDpoDeputyName(): ?string
+    {
+        return $this->dpoDeputyName;
+    }
+    public function setDpoDeputyName(?string $v): static
+    {
+        $this->dpoDeputyName = $v;
+        return $this;
+    }
 
     /** @return array<string, array{name: string, email: string, phone?: string, scope?: string}>|null */
-    public function getSupervisoryAuthorities(): ?array { return $this->supervisoryAuthorities; }
+    public function getSupervisoryAuthorities(): ?array
+    {
+        return $this->supervisoryAuthorities;
+    }
 
     /** @param array<string, array{name: string, email: string, phone?: string, scope?: string}>|null $authorities */
-    public function setSupervisoryAuthorities(?array $authorities): static { $this->supervisoryAuthorities = $authorities; return $this; }
+    public function setSupervisoryAuthorities(?array $authorities): static
+    {
+        $this->supervisoryAuthorities = $authorities;
+        return $this;
+    }
 
     /** @return array<string, array{retention_days: int, auto_delete: bool}>|null */
-    public function getDataRetentionPolicies(): ?array { return $this->dataRetentionPolicies; }
+    public function getDataRetentionPolicies(): ?array
+    {
+        return $this->dataRetentionPolicies;
+    }
 
     /** @param array<string, array{retention_days: int, auto_delete: bool}>|null $policies */
-    public function setDataRetentionPolicies(?array $policies): static { $this->dataRetentionPolicies = $policies; return $this; }
+    public function setDataRetentionPolicies(?array $policies): static
+    {
+        $this->dataRetentionPolicies = $policies;
+        return $this;
+    }
 
-    public function getRiskMethodology(): ?string { return $this->riskMethodology; }
-    public function setRiskMethodology(?string $m): static { $this->riskMethodology = $m; return $this; }
+    public function getRiskMethodology(): ?string
+    {
+        return $this->riskMethodology;
+    }
+    public function setRiskMethodology(?string $m): static
+    {
+        $this->riskMethodology = $m;
+        return $this;
+    }
 
 
-    public function getWizardMaturityTarget(): ?string { return $this->wizardMaturityTarget; }
-    public function setWizardMaturityTarget(?string $target): static { $this->wizardMaturityTarget = $target; return $this; }
+    public function getWizardMaturityTarget(): ?string
+    {
+        return $this->wizardMaturityTarget;
+    }
+    public function setWizardMaturityTarget(?string $target): static
+    {
+        $this->wizardMaturityTarget = $target;
+        return $this;
+    }
 
     /** @return array<string, array{email?: bool, slack?: bool, teams?: bool, hour?: int}>|null */
-    public function getNotificationPreferences(): ?array { return $this->notificationPreferences; }
+    public function getNotificationPreferences(): ?array
+    {
+        return $this->notificationPreferences;
+    }
 
     /** @param array<string, array{email?: bool, slack?: bool, teams?: bool, hour?: int}>|null $prefs */
-    public function setNotificationPreferences(?array $prefs): static { $this->notificationPreferences = $prefs; return $this; }
+    public function setNotificationPreferences(?array $prefs): static
+    {
+        $this->notificationPreferences = $prefs;
+        return $this;
+    }
 
     /** @return array<string, array{url?: string, contact?: string, auth_type?: string}>|null */
-    public function getCsirtEndpoints(): ?array { return $this->csirtEndpoints; }
+    public function getCsirtEndpoints(): ?array
+    {
+        return $this->csirtEndpoints;
+    }
 
     /** @param array<string, array{url?: string, contact?: string, auth_type?: string}>|null $endpoints */
-    public function setCsirtEndpoints(?array $endpoints): static { $this->csirtEndpoints = $endpoints; return $this; }
+    public function setCsirtEndpoints(?array $endpoints): static
+    {
+        $this->csirtEndpoints = $endpoints;
+        return $this;
+    }
 
     /** @return array<int, array{date: string, primary?: string, deputy?: string}>|null */
-    public function getCrisisTeamOnCall(): ?array { return $this->crisisTeamOnCall; }
+    public function getCrisisTeamOnCall(): ?array
+    {
+        return $this->crisisTeamOnCall;
+    }
 
     /** @param array<int, array{date: string, primary?: string, deputy?: string}>|null $rotation */
-    public function setCrisisTeamOnCall(?array $rotation): static { $this->crisisTeamOnCall = $rotation; return $this; }
+    public function setCrisisTeamOnCall(?array $rotation): static
+    {
+        $this->crisisTeamOnCall = $rotation;
+        return $this;
+    }
 
-    public function getApiRateLimitPerMinute(): ?int { return $this->apiRateLimitPerMinute; }
-    public function setApiRateLimitPerMinute(?int $limit): static { $this->apiRateLimitPerMinute = $limit; return $this; }
+    public function getApiRateLimitPerMinute(): ?int
+    {
+        return $this->apiRateLimitPerMinute;
+    }
+    public function setApiRateLimitPerMinute(?int $limit): static
+    {
+        $this->apiRateLimitPerMinute = $limit;
+        return $this;
+    }
 
     /**
      * @return list<string>|null NULL = inherit the instance default

@@ -34,7 +34,8 @@ class LocationController extends AbstractController
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
         private readonly LocationMapView $mapView,
-    ) {}
+    ) {
+    }
     #[Route('/location', name: 'app_location_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response

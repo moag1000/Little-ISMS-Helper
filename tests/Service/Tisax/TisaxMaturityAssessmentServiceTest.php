@@ -27,8 +27,11 @@ class TisaxMaturityAssessmentServiceTest extends TestCase
         self::assertCount(6, TisaxMaturityAssessmentService::LEVEL_MAP);
 
         foreach (TisaxMaturityAssessmentService::REIFEGRAD_LEVELS as $level) {
-            self::assertArrayHasKey($level, TisaxMaturityAssessmentService::LEVEL_MAP,
-                sprintf('Level %d missing from LEVEL_MAP', $level));
+            self::assertArrayHasKey(
+                $level,
+                TisaxMaturityAssessmentService::LEVEL_MAP,
+                sprintf('Level %d missing from LEVEL_MAP', $level)
+            );
         }
     }
 
@@ -308,8 +311,11 @@ class TisaxMaturityAssessmentServiceTest extends TestCase
         $updated = $service->bulkSetReifegrad([1 => 3], $user, $tenant);
 
         self::assertSame(1, $updated, 'bulkSetReifegrad must accept Reifegrad 3 for any tier');
-        self::assertSame('established', $req->getMaturityCurrent(),
-            'All tiers (IS, PP, DP) must store maturity string "established" for level 3');
+        self::assertSame(
+            'established',
+            $req->getMaturityCurrent(),
+            'All tiers (IS, PP, DP) must store maturity string "established" for level 3'
+        );
     }
 
     #[Test]

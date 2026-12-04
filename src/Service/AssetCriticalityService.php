@@ -79,14 +79,14 @@ final class AssetCriticalityService
             ];
         }
 
-        usort($profiles, fn($a, $b) => $b['risk_score'] <=> $a['risk_score']);
+        usort($profiles, fn ($a, $b) => $b['risk_score'] <=> $a['risk_score']);
 
         return [
             'profiles' => $profiles,
-            'high_risk_assets' => array_slice(array_filter($profiles, fn($p) => $p['risk_score'] >= 10), 0, 10),
+            'high_risk_assets' => array_slice(array_filter($profiles, fn ($p) => $p['risk_score'] >= 10), 0, 10),
             'summary' => [
                 'total_assets' => count($profiles),
-                'high_risk_count' => count(array_filter($profiles, fn($p) => $p['risk_score'] >= 10)),
+                'high_risk_count' => count(array_filter($profiles, fn ($p) => $p['risk_score'] >= 10)),
                 'average_probability' => count($profiles) > 0
                     ? round(array_sum(array_column($profiles, 'incident_probability')) / count($profiles), 1)
                     : 0,
@@ -137,7 +137,7 @@ final class AssetCriticalityService
             'matrix' => $matrix,
             'summary' => [
                 'total_assets' => count($matrix),
-                'assets_with_risks' => count(array_filter($matrix, fn($m) => $m['y'] > 0)),
+                'assets_with_risks' => count(array_filter($matrix, fn ($m) => $m['y'] > 0)),
                 'average_criticality' => count($matrix) > 0
                     ? round(array_sum(array_column($matrix, 'x')) / count($matrix), 1)
                     : 0,
@@ -195,7 +195,7 @@ final class AssetCriticalityService
             ];
         }
 
-        usort($result, fn($a, $b) => $b['average_criticality'] <=> $a['average_criticality']);
+        usort($result, fn ($a, $b) => $b['average_criticality'] <=> $a['average_criticality']);
 
         return $result;
     }
@@ -210,7 +210,9 @@ final class AssetCriticalityService
         $assets = $this->assetRepository->findAll();
 
         // Filter supplier-related assets
-        $supplierAssets = array_filter($assets, fn(Asset $a) =>
+        $supplierAssets = array_filter(
+            $assets,
+            fn (Asset $a) =>
             in_array($a->getAssetType(), ['supplier', 'cloud_service', 'third_party', 'external_service'], true)
         );
 
@@ -227,7 +229,7 @@ final class AssetCriticalityService
             ];
         }
 
-        usort($profiles, fn($a, $b) => $b['criticality'] <=> $a['criticality']);
+        usort($profiles, fn ($a, $b) => $b['criticality'] <=> $a['criticality']);
 
         // Concentration analysis
         $byOwner = [];
@@ -246,7 +248,7 @@ final class AssetCriticalityService
             'concentration' => array_slice($byOwner, 0, 10, true),
             'summary' => [
                 'total_suppliers' => count($profiles),
-                'critical_suppliers' => count(array_filter($profiles, fn($p) => $p['criticality_level'] === 'critical')),
+                'critical_suppliers' => count(array_filter($profiles, fn ($p) => $p['criticality_level'] === 'critical')),
                 'unique_owners' => count($byOwner),
             ],
         ];
@@ -293,7 +295,7 @@ final class AssetCriticalityService
             ];
         }
 
-        usort($profiles, fn($a, $b) => $b['risk_score'] <=> $a['risk_score']);
+        usort($profiles, fn ($a, $b) => $b['risk_score'] <=> $a['risk_score']);
 
         return $profiles;
     }
@@ -342,8 +344,8 @@ final class AssetCriticalityService
         // Factor 4: Recent incident recency (0-10 points)
         if (!empty($incidents)) {
             $timestamps = array_filter(
-                array_map(fn($i) => $i->getOccurredAt()?->getTimestamp(), $incidents),
-                fn($ts) => $ts !== null
+                array_map(fn ($i) => $i->getOccurredAt()?->getTimestamp(), $incidents),
+                fn ($ts) => $ts !== null
             );
             if (!empty($timestamps)) {
                 $latestIncident = max($timestamps);
@@ -364,7 +366,7 @@ final class AssetCriticalityService
     private function getHighRiskAssets(array $profiles): array
     {
         return array_slice(
-            array_filter($profiles, fn($p) => $p['risk_score'] >= 10),
+            array_filter($profiles, fn ($p) => $p['risk_score'] >= 10),
             0,
             10
         );
@@ -415,15 +417,15 @@ final class AssetCriticalityService
 
         return [
             'total_assets' => $totalAssets,
-            'high_risk_count' => count(array_filter($profiles, fn($p) => $p['risk_score'] >= 10)),
-            'critical_count' => count(array_filter($profiles, fn($p) => $p['criticality_level'] === 'critical')),
+            'high_risk_count' => count(array_filter($profiles, fn ($p) => $p['risk_score'] >= 10)),
+            'critical_count' => count(array_filter($profiles, fn ($p) => $p['criticality_level'] === 'critical')),
             'average_criticality' => $totalAssets > 0
                 ? round(array_sum(array_column($profiles, 'criticality')) / $totalAssets, 1)
                 : 0,
             'average_probability' => $totalAssets > 0
                 ? round(array_sum(array_column($profiles, 'incident_probability')) / $totalAssets, 1)
                 : 0,
-            'with_incidents' => count(array_filter($profiles, fn($p) => $p['historical_incidents'] > 0)),
+            'with_incidents' => count(array_filter($profiles, fn ($p) => $p['historical_incidents'] > 0)),
         ];
     }
 }

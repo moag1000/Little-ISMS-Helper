@@ -79,8 +79,11 @@ final class IsoToBsiGrundschutzOfficialCrtTest extends TestCase
     public function methodology_type_is_official_published_crosswalk(): void
     {
         $type = self::$data['library']['methodology']['type'] ?? null;
-        self::assertSame('official_published_crosswalk', $type,
-            'methodology.type must be official_published_crosswalk for amtlich data');
+        self::assertSame(
+            'official_published_crosswalk',
+            $type,
+            'methodology.type must be official_published_crosswalk for amtlich data'
+        );
     }
 
     #[Test]
@@ -90,10 +93,10 @@ final class IsoToBsiGrundschutzOfficialCrtTest extends TestCase
 
         // All 93 Annex A controls (A.5.1-A.5.37, A.6.1-A.6.8, A.7.1-A.7.14, A.8.1-A.8.34)
         $expectedAnnexA = array_merge(
-            array_map(fn(int $n): string => "A.5.{$n}", range(1, 37)),
-            array_map(fn(int $n): string => "A.6.{$n}", range(1, 8)),
-            array_map(fn(int $n): string => "A.7.{$n}", range(1, 14)),
-            array_map(fn(int $n): string => "A.8.{$n}", range(1, 34)),
+            array_map(fn (int $n): string => "A.5.{$n}", range(1, 37)),
+            array_map(fn (int $n): string => "A.6.{$n}", range(1, 8)),
+            array_map(fn (int $n): string => "A.7.{$n}", range(1, 14)),
+            array_map(fn (int $n): string => "A.8.{$n}", range(1, 34)),
         );
 
         foreach ($expectedAnnexA as $control) {

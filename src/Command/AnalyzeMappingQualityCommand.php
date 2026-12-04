@@ -30,11 +30,11 @@ class AnalyzeMappingQualityCommand
     }
 
     public function __invoke(#[Option(name: 'limit', shortcut: 'l', description: 'Limit number of mappings to analyze')]
-    ?int $limit, #[Option(name: 'reanalyze', shortcut: 'r', description: 'Re-analyze all mappings (including already analyzed)')]
-    bool $reanalyze = false, #[Option(name: 'framework', shortcut: 'f', description: 'Analyze only mappings for specific framework code')]
-    $framework = null, #[Option(name: 'low-quality', description: 'Only analyze mappings with current low quality scores')]
-    bool $lowQuality = false, #[Option(name: 'dry-run', description: 'Run analysis without saving results')]
-    bool $dryRun = false, ?OutputInterface $output = null, ?SymfonyStyle $symfonyStyle = null): int
+        ?int $limit, #[Option(name: 'reanalyze', shortcut: 'r', description: 'Re-analyze all mappings (including already analyzed)')]
+        bool $reanalyze = false, #[Option(name: 'framework', shortcut: 'f', description: 'Analyze only mappings for specific framework code')]
+        $framework = null, #[Option(name: 'low-quality', description: 'Only analyze mappings with current low quality scores')]
+        bool $lowQuality = false, #[Option(name: 'dry-run', description: 'Run analysis without saving results')]
+        bool $dryRun = false, ?OutputInterface $output = null, ?SymfonyStyle $symfonyStyle = null): int
     {
         $symfonyStyle->title('Compliance Mapping Quality Analysis');
         $frameworkCode = $framework;
@@ -239,25 +239,30 @@ class AnalyzeMappingQualityCommand
 
         $rows = [
             ['Total Analyzed', $statistics['analyzed']],
-            ['Mappings with Gaps', sprintf('%d (%.1f%%)',
+            ['Mappings with Gaps', sprintf(
+                '%d (%.1f%%)',
                 $statistics['gaps_identified'],
                 $statistics['analyzed'] > 0 ? ($statistics['gaps_identified'] / $statistics['analyzed'] * 100) : 0
             )],
             ['Total Gap Items Created', $statistics['total_gap_items']],
             ['', ''],
-            ['High Confidence (≥80)', sprintf('%d (%.1f%%)',
+            ['High Confidence (≥80)', sprintf(
+                '%d (%.1f%%)',
                 $statistics['high_confidence'],
                 $statistics['analyzed'] > 0 ? ($statistics['high_confidence'] / $statistics['analyzed'] * 100) : 0
             )],
-            ['Medium Confidence (60-79)', sprintf('%d (%.1f%%)',
+            ['Medium Confidence (60-79)', sprintf(
+                '%d (%.1f%%)',
                 $statistics['medium_confidence'],
                 $statistics['analyzed'] > 0 ? ($statistics['medium_confidence'] / $statistics['analyzed'] * 100) : 0
             )],
-            ['Low Confidence (<60)', sprintf('%d (%.1f%%)',
+            ['Low Confidence (<60)', sprintf(
+                '%d (%.1f%%)',
                 $statistics['low_confidence'],
                 $statistics['analyzed'] > 0 ? ($statistics['low_confidence'] / $statistics['analyzed'] * 100) : 0
             )],
-            ['Requires Manual Review', sprintf('%d (%.1f%%)',
+            ['Requires Manual Review', sprintf(
+                '%d (%.1f%%)',
                 $statistics['requires_review'],
                 $statistics['analyzed'] > 0 ? ($statistics['requires_review'] / $statistics['analyzed'] * 100) : 0
             )],

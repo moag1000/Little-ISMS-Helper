@@ -116,9 +116,12 @@ final class DeltaCalculatorTest extends TestCase
         $row = ['name' => 'Server A'];
 
         // A simple entity stub with getId() returning 10
-        $existingEntity = new class {
+        $existingEntity = new class () {
             public string $name = 'Server A';
-            public function getId(): int { return 10; }
+            public function getId(): int
+            {
+                return 10;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
@@ -140,9 +143,12 @@ final class DeltaCalculatorTest extends TestCase
     {
         $row = ['name' => 'Server A-renamed'];
 
-        $existingEntity = new class {
+        $existingEntity = new class () {
             public string $name = 'Server A';
-            public function getId(): int { return 5; }
+            public function getId(): int
+            {
+                return 5;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
@@ -162,10 +168,13 @@ final class DeltaCalculatorTest extends TestCase
     {
         $row = ['name' => 'New Name', 'type' => 'Hardware'];
 
-        $existingEntity = new class {
+        $existingEntity = new class () {
             public string $name = 'Old Name';
             public string $type = 'Hardware';
-            public function getId(): int { return 1; }
+            public function getId(): int
+            {
+                return 1;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
@@ -187,11 +196,14 @@ final class DeltaCalculatorTest extends TestCase
     #[Test]
     public function testValueThatFillsAnEmptyFieldIsAnUpdate(): void
     {
-        $existingEntity = new class {
+        $existingEntity = new class () {
             public string $name = 'Server A';
             public ?string $location = null;
             public ?string $note = null;
-            public function getId(): int { return 7; }
+            public function getId(): int
+            {
+                return 7;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
@@ -209,10 +221,13 @@ final class DeltaCalculatorTest extends TestCase
     {
         $row = ['name' => 'Server A', 'updatedAt' => '2026-01-02T00:00:00+00:00'];
 
-        $existingEntity = new class {
+        $existingEntity = new class () {
             public string $name      = 'Server A';
             public string $updatedAt = '2026-01-01T00:00:00+00:00';
-            public function getId(): int { return 3; }
+            public function getId(): int
+            {
+                return 3;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);
@@ -336,18 +351,27 @@ final class DeltaCalculatorTest extends TestCase
             ['name' => 'Server B'],
         ];
 
-        $entityA = new class {
+        $entityA = new class () {
             public string $name = 'Server A';
-            public function getId(): int { return 10; }
+            public function getId(): int
+            {
+                return 10;
+            }
         };
-        $entityB = new class {
+        $entityB = new class () {
             public string $name = 'Server B';
-            public function getId(): int { return 20; }
+            public function getId(): int
+            {
+                return 20;
+            }
         };
         // A third entity in DB not in sheet — ID 30
-        $entityC = new class {
+        $entityC = new class () {
             public string $name = 'Server C';
-            public function getId(): int { return 30; }
+            public function getId(): int
+            {
+                return 30;
+            }
         };
 
         $this->mapper->method('validate')->willReturn(['errors' => [], 'warnings' => []]);

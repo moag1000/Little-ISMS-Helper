@@ -55,9 +55,9 @@ final class NotificationChannelTest extends TestCase
     #[Test]
     public function testValidTypeConstants(): void
     {
-        self::assertSame('email',   NotificationChannel::TYPE_EMAIL);
+        self::assertSame('email', NotificationChannel::TYPE_EMAIL);
         self::assertSame('webhook', NotificationChannel::TYPE_WEBHOOK);
-        self::assertSame('in_app',  NotificationChannel::TYPE_IN_APP);
+        self::assertSame('in_app', NotificationChannel::TYPE_IN_APP);
         self::assertCount(3, NotificationChannel::VALID_TYPES);
     }
 }

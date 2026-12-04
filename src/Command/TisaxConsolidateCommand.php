@@ -671,7 +671,9 @@ final class TisaxConsolidateCommand extends Command
         $cat = $this->normaliseCanonicalCatalogue($canonical);
         $io->writeln(sprintf(
             'Catalogue normalised: <info>%d</info> leaf→dimension, %d sections, %d legacy parked.',
-            $cat['leaf'], $cat['section'], $cat['parked'],
+            $cat['leaf'],
+            $cat['section'],
+            $cat['parked'],
         ));
 
         // 2. Delete seed junk (system stubs, no assessment).

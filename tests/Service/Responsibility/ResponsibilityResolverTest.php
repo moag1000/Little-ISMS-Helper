@@ -210,22 +210,58 @@ final class ResponsibilityResolverTest extends TestCase
 
     private function sourceFor(object $record, Responsibility $responsibility, string $slug = 'test'): DeadlineSource
     {
-        return new class($record, $responsibility, $slug) implements DeadlineSource {
+        return new class ($record, $responsibility, $slug) implements DeadlineSource {
             public function __construct(private object $record, private Responsibility $responsibility, private string $slug)
             {
             }
-            public function slug(): string { return $this->slug; }
-            public function label(): string { return 'Test'; }
-            public function requiredModule(): ?string { return null; }
-            public function findOpen(Tenant $tenant): iterable { return [$this->record]; }
-            public function dueDateOf(object $item): ?\DateTimeInterface { return null; }
-            public function titleOf(object $item): string { return 'Test'; }
-            public function isCompleted(object $item): bool { return false; }
-            public function refId(object $item): int { return 1; }
-            public function supports(object $item): bool { return $item === $this->record; }
-            public function responsibleOf(object $item): Responsibility { return $this->responsibility; }
-            public function linkOf(object $item): ?RecordLink { return null; }
-            public function profile(): DeadlineProfile { return new DeadlineProfile('test'); }
+            public function slug(): string
+            {
+                return $this->slug;
+            }
+            public function label(): string
+            {
+                return 'Test';
+            }
+            public function requiredModule(): ?string
+            {
+                return null;
+            }
+            public function findOpen(Tenant $tenant): iterable
+            {
+                return [$this->record];
+            }
+            public function dueDateOf(object $item): ?\DateTimeInterface
+            {
+                return null;
+            }
+            public function titleOf(object $item): string
+            {
+                return 'Test';
+            }
+            public function isCompleted(object $item): bool
+            {
+                return false;
+            }
+            public function refId(object $item): int
+            {
+                return 1;
+            }
+            public function supports(object $item): bool
+            {
+                return $item === $this->record;
+            }
+            public function responsibleOf(object $item): Responsibility
+            {
+                return $this->responsibility;
+            }
+            public function linkOf(object $item): ?RecordLink
+            {
+                return null;
+            }
+            public function profile(): DeadlineProfile
+            {
+                return new DeadlineProfile('test');
+            }
         };
     }
 }

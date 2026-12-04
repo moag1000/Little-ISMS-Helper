@@ -76,7 +76,7 @@ class ComplianceManagerDashboardControllerTest extends TestCase
         $this->twig = $this->createMock(Environment::class);
 
         $self = $this;
-        $this->container->method('has')->willReturnCallback(static fn(string $id) => in_array($id, ['twig'], true));
+        $this->container->method('has')->willReturnCallback(static fn (string $id) => in_array($id, ['twig'], true));
         $this->container->method('get')->willReturnCallback(static function (string $id) use ($self) {
             return match ($id) {
                 'twig' => $self->twig,

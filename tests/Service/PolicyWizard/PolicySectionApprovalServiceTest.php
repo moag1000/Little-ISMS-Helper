@@ -360,7 +360,9 @@ class PolicySectionApprovalServiceTest extends TestCase
         // Production LifecycleService runs FourEyesValidator on the host
         // transition; mirror its refusal here.
         $lifecycle = new class ($inner) implements LifecycleTransitionInterface {
-            public function __construct(public readonly YamlWorkflowLifecycle $inner) {}
+            public function __construct(public readonly YamlWorkflowLifecycle $inner)
+            {
+            }
 
             public function transition(
                 object $entity,

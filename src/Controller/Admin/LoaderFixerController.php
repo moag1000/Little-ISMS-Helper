@@ -83,7 +83,7 @@ final class LoaderFixerController extends AbstractController
         }
 
         $results = $this->fixer->fixAll($this->actorDescription());
-        $totalAdded = array_sum(array_map(fn(array $r): int => $r['added'], $results));
+        $totalAdded = array_sum(array_map(fn (array $r): int => $r['added'], $results));
 
         $this->addFlash(
             $totalAdded > 0 ? 'success' : 'info',

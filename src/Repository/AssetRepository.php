@@ -222,7 +222,7 @@ class AssetRepository extends ServiceEntityRepository
     public function findOrphaned(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('a')
+            fn () => $this->createQueryBuilder('a')
                 ->where('a.tenant IS NULL')
                 ->orderBy('a.name', \SortDirection::Ascending)
                 ->getQuery()
@@ -242,7 +242,7 @@ class AssetRepository extends ServiceEntityRepository
     public function findAllAcrossTenants(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('a')
+            fn () => $this->createQueryBuilder('a')
                 ->orderBy('a.name', \SortDirection::Ascending)
                 ->getQuery()
                 ->getResult()

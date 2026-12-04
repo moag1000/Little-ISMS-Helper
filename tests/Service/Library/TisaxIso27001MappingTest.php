@@ -44,15 +44,21 @@ final class TisaxIso27001MappingTest extends TestCase
     public function library_metadata_has_authoritative_confidence(): void
     {
         $provenance = self::$data['library']['provenance'] ?? [];
-        self::assertSame('authoritative_enx_source', $provenance['confidence'] ?? null,
-            'confidence must be authoritative_enx_source (upgraded from derived_best_effort)');
+        self::assertSame(
+            'authoritative_enx_source',
+            $provenance['confidence'] ?? null,
+            'confidence must be authoritative_enx_source (upgraded from derived_best_effort)'
+        );
     }
 
     #[Test]
     public function mapping_covers_at_least_50_controls(): void
     {
-        self::assertGreaterThanOrEqual(50, count(self::$data['mappings'] ?? []),
-            'Authoritative workbook data must cover ≥50 VDA-ISA controls');
+        self::assertGreaterThanOrEqual(
+            50,
+            count(self::$data['mappings'] ?? []),
+            'Authoritative workbook data must cover ≥50 VDA-ISA controls'
+        );
     }
 
     #[Test]
@@ -107,42 +113,52 @@ final class TisaxIso27001MappingTest extends TestCase
     {
         $validCategories = ['information_security', 'prototype_protection', 'data_protection'];
         foreach (self::$data['mappings'] as $entry) {
-            self::assertContains($entry['category'], $validCategories,
-                "Invalid category '{$entry['category']}' for {$entry['source']}");
+            self::assertContains(
+                $entry['category'],
+                $validCategories,
+                "Invalid category '{$entry['category']}' for {$entry['source']}"
+            );
         }
     }
 
     #[Test]
     public function is_controls_have_iso_anchors(): void
     {
-        $isControls = array_filter(self::$data['mappings'], fn($e) => $e['category'] === 'information_security');
-        $withAnchors = array_filter($isControls, fn($e) => !empty($e['targets']));
+        $isControls = array_filter(self::$data['mappings'], fn ($e) => $e['category'] === 'information_security');
+        $withAnchors = array_filter($isControls, fn ($e) => !empty($e['targets']));
 
-        self::assertGreaterThan(30, count($withAnchors),
-            'IS controls should have >30 entries with ISO 27001:2022 anchors from authoritative workbook');
+        self::assertGreaterThan(
+            30,
+            count($withAnchors),
+            'IS controls should have >30 entries with ISO 27001:2022 anchors from authoritative workbook'
+        );
     }
 
     #[Test]
     public function pp_controls_have_no_iso_anchors(): void
     {
-        $ppControls = array_filter(self::$data['mappings'], fn($e) => $e['category'] === 'prototype_protection');
+        $ppControls = array_filter(self::$data['mappings'], fn ($e) => $e['category'] === 'prototype_protection');
         self::assertNotEmpty($ppControls, 'PP controls (ISA 8.x) must be present');
 
         foreach ($ppControls as $entry) {
-            self::assertEmpty($entry['targets'],
-                "PP control {$entry['source']} should have no ISO 27001:2022 targets by design");
+            self::assertEmpty(
+                $entry['targets'],
+                "PP control {$entry['source']} should have no ISO 27001:2022 targets by design"
+            );
         }
     }
 
     #[Test]
     public function dp_controls_have_no_iso_anchors(): void
     {
-        $dpControls = array_filter(self::$data['mappings'], fn($e) => $e['category'] === 'data_protection');
+        $dpControls = array_filter(self::$data['mappings'], fn ($e) => $e['category'] === 'data_protection');
         self::assertNotEmpty($dpControls, 'DP controls (ISA 9.x) must be present');
 
         foreach ($dpControls as $entry) {
-            self::assertEmpty($entry['targets'],
-                "DP control {$entry['source']} should have no ISO 27001:2022 targets by design");
+            self::assertEmpty(
+                $entry['targets'],
+                "DP control {$entry['source']} should have no ISO 27001:2022 targets by design"
+            );
         }
     }
 
@@ -153,14 +169,23 @@ final class TisaxIso27001MappingTest extends TestCase
         $mappings = self::$data['mappings'] ?? [];
 
         $total        = count($mappings);
-        $withTargets  = count(array_filter($mappings, fn($e) => !empty($e['targets'])));
+        $withTargets  = count(array_filter($mappings, fn ($e) => !empty($e['targets'])));
         $withoutTargets = $total - $withTargets;
 
-        self::assertSame($stats['total_vda_isa_controls'] ?? null, $total,
-            'stats.total_vda_isa_controls must equal actual mapping count');
-        self::assertSame($stats['controls_with_iso27001_anchors'] ?? null, $withTargets,
-            'stats.controls_with_iso27001_anchors must equal actual count');
-        self::assertSame($stats['controls_without_iso27001_anchors'] ?? null, $withoutTargets,
-            'stats.controls_without_iso27001_anchors must equal actual count');
+        self::assertSame(
+            $stats['total_vda_isa_controls'] ?? null,
+            $total,
+            'stats.total_vda_isa_controls must equal actual mapping count'
+        );
+        self::assertSame(
+            $stats['controls_with_iso27001_anchors'] ?? null,
+            $withTargets,
+            'stats.controls_with_iso27001_anchors must equal actual count'
+        );
+        self::assertSame(
+            $stats['controls_without_iso27001_anchors'] ?? null,
+            $withoutTargets,
+            'stats.controls_without_iso27001_anchors must equal actual count'
+        );
     }
 }

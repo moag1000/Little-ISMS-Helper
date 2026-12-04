@@ -21,7 +21,8 @@ final class AuditLogListener
 {
     public function __construct(
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     public function onCompleted(CompletedEvent $event): void
     {

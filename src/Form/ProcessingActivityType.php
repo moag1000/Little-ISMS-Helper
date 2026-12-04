@@ -306,7 +306,7 @@ final class ProcessingActivityType extends AbstractType implements SectionMapInt
                 'label' => 'processing_activity.form.implemented_controls',
                 'help' => 'processing_activity.help.implemented_controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
+                'choice_label' => fn (Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
                 'multiple' => true,
                 'required' => false,
                 'attr' => ['data-controller' => 'tom-select'],

@@ -233,7 +233,7 @@ trait BulkActionTrait
                 entityType: $entityType,
                 batchData: ['format' => 'csv', 'columns' => $headers, 'count' => count($ids)],
                 perEntityData: array_map(
-                    static fn($id): array => ['action' => 'export', 'entity_id' => $id, 'new_values' => ['exported' => true]],
+                    static fn ($id): array => ['action' => 'export', 'entity_id' => $id, 'new_values' => ['exported' => true]],
                     $ids,
                 ),
                 description: sprintf('CSV bulk export of %d %s records', count($ids), $entityType),

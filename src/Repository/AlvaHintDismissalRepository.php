@@ -50,7 +50,7 @@ class AlvaHintDismissalRepository extends ServiceEntityRepository
         $rows = $qb->getQuery()->getArrayResult();
 
         return array_map(
-            static fn(array $row): string => sprintf('%s|%s|%d', $row['hintKey'], $row['entityType'], $row['entityId']),
+            static fn (array $row): string => sprintf('%s|%s|%d', $row['hintKey'], $row['entityType'], $row['entityId']),
             $rows,
         );
     }
@@ -110,7 +110,7 @@ class AlvaHintDismissalRepository extends ServiceEntityRepository
         $rows = $qb->getQuery()->getArrayResult();
 
         return array_map(
-            static fn(array $row): array => [
+            static fn (array $row): array => [
                 'hintKey' => (string) $row['hintKey'],
                 'total' => (int) $row['total'],
                 'snoozed' => (int) $row['snoozed'],

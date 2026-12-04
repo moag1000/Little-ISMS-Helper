@@ -260,8 +260,8 @@ final class OidcAuthenticationFlow
     {
         $provider = $approval->getProvider();
         if (!$provider instanceof IdentityProvider) {
-                    // @intentional-assertion: SSO approval invariant — Doctrine mapping ensures provider is set before flow runs
-throw new \App\Exception\BusinessRule\BusinessRuleException('Approval has no provider attached.', 'no_provider');
+            // @intentional-assertion: SSO approval invariant — Doctrine mapping ensures provider is set before flow runs
+            throw new \App\Exception\BusinessRule\BusinessRuleException('Approval has no provider attached.', 'no_provider');
         }
         $user = $this->createUser($provider, (string) $approval->getEmail(), (string) $approval->getExternalId(), $approval->getClaims());
         $this->em->persist($user);

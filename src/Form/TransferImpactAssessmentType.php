@@ -98,7 +98,7 @@ final class TransferImpactAssessmentType extends AbstractType implements Section
             // ── Section: review ──────────────────────────────────────────────
             ->add('owner', OwnerUserType::class, [
                 'label'        => 'tia.field.owner',
-                'choice_label' => fn(User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
+                'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
                 'required'     => false,
                 'placeholder'  => 'tia.placeholder.owner',
                 'attr'         => ['data-controller' => 'tom-select'],

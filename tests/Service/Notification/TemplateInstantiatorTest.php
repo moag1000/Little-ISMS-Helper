@@ -75,7 +75,9 @@ final class TemplateInstantiatorTest extends TestCase
 
         $persistedEntities = [];
         $this->em->method('persist')->willReturnCallback(
-            function ($entity) use (&$persistedEntities): void { $persistedEntities[] = $entity; }
+            function ($entity) use (&$persistedEntities): void {
+                $persistedEntities[] = $entity;
+            }
         );
 
         $rule = $this->instantiator->instantiate($template, $tenant);
@@ -85,7 +87,7 @@ final class TemplateInstantiatorTest extends TestCase
         self::assertSame($existingChannel, $rule->getChannels()->first());
 
         // Only the rule itself should be persisted (not a new channel)
-        $newChannels = array_filter($persistedEntities, fn($e) => $e instanceof NotificationChannel);
+        $newChannels = array_filter($persistedEntities, fn ($e) => $e instanceof NotificationChannel);
         self::assertCount(0, array_values($newChannels));
     }
 
@@ -99,13 +101,15 @@ final class TemplateInstantiatorTest extends TestCase
 
         $persistedEntities = [];
         $this->em->method('persist')->willReturnCallback(
-            function ($entity) use (&$persistedEntities): void { $persistedEntities[] = $entity; }
+            function ($entity) use (&$persistedEntities): void {
+                $persistedEntities[] = $entity;
+            }
         );
 
         $rule = $this->instantiator->instantiate($template, $tenant);
 
         // One channel should have been auto-created
-        $newChannels = array_filter($persistedEntities, fn($e) => $e instanceof NotificationChannel);
+        $newChannels = array_filter($persistedEntities, fn ($e) => $e instanceof NotificationChannel);
         self::assertCount(1, array_values($newChannels));
 
         $autoChannel = array_values($newChannels)[0];

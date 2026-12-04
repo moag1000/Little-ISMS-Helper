@@ -37,7 +37,8 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
                 if ($threat) {
                     $this->entityManager->remove($threat);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testUser) {
@@ -46,7 +47,8 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
                 if ($user) {
                     $this->entityManager->remove($user);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         if ($this->testTenant) {
@@ -55,12 +57,14 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
                 if ($tenant) {
                     $this->entityManager->remove($tenant);
                 }
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+            }
         }
 
         try {
             $this->entityManager->flush();
-        } catch (\Exception $e) {}
+        } catch (\Exception $e) {
+        }
 
         parent::tearDown();
     }
@@ -111,7 +115,9 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/threat-intelligence/' . $this->testThreat->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -128,7 +134,9 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/threat-intelligence/' . $this->testThreat->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -159,7 +167,9 @@ final class ThreatIntelligenceControllerTest extends WebTestCase
         $crawler = $this->client->request(
             'GET',
             '/en/threat-intelligence/' . $this->testThreat->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-form-modal'],
         );
         $form = $crawler->filter('form')->first()->form();
         $values = $form->getPhpValues();

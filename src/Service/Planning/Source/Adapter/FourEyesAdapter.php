@@ -32,7 +32,8 @@ final class FourEyesAdapter implements SourceAdapter, PreloadsPeople, ProbesExis
 {
     public function __construct(
         private readonly FourEyesApprovalRequestRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

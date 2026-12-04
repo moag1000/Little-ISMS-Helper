@@ -125,7 +125,8 @@ final class LoadNis2UmsuCGFullCommand extends Command implements FrameworkLoader
             $this->em->flush();
         }
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::PARAGRAPHS as $reqId => $title) {
             $num = (int) ltrim($reqId, '§');
             $teil = match (true) {

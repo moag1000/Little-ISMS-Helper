@@ -23,7 +23,8 @@ class ComplianceFrameworkLoaderService
         private readonly ComplianceFrameworkRepository $complianceFrameworkRepository,
         private readonly FrameworkLoaderRegistry $frameworkLoaderRegistry,
         private readonly \App\Service\Tisax\TisaxCatalogueProvider $tisaxCatalogue,
-    ) {}
+    ) {
+    }
 
     /**
      * Get list of all available frameworks with their metadata and load status
@@ -31,7 +32,7 @@ class ComplianceFrameworkLoaderService
     public function getAvailableFrameworks(): array
     {
         $loadedFrameworks = $this->complianceFrameworkRepository->findAll();
-        $loadedCodes = array_map(fn(ComplianceFramework $f): ?string => $f->getCode(), $loadedFrameworks);
+        $loadedCodes = array_map(fn (ComplianceFramework $f): ?string => $f->getCode(), $loadedFrameworks);
 
         // Single metadata source: name/version/description come from the YAML via
         // the catalogue provider (no hardcoded drift).
@@ -609,9 +610,9 @@ class ComplianceFrameworkLoaderService
     public function getFrameworkStatistics(): array
     {
         $available = $this->getAvailableFrameworks();
-        $loaded = array_filter($available, fn(array $f) => $f['loaded']);
-        $mandatory = array_filter($available, fn(array $f) => $f['mandatory']);
-        $mandatoryLoaded = array_filter($mandatory, fn(array $f) => $f['loaded']);
+        $loaded = array_filter($available, fn (array $f) => $f['loaded']);
+        $mandatory = array_filter($available, fn (array $f) => $f['mandatory']);
+        $mandatoryLoaded = array_filter($mandatory, fn (array $f) => $f['loaded']);
 
         return [
             'total_available' => count($available),

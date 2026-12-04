@@ -115,7 +115,7 @@ class MappingQualitySanityCheckCommand
 
         // Show available frameworks
         $frameworks = $this->complianceFrameworkRepository->findAll();
-        $frameworkCodes = array_map(fn(ComplianceFramework $f): ?string => $f->getCode(), $frameworks);
+        $frameworkCodes = array_map(fn (ComplianceFramework $f): ?string => $f->getCode(), $frameworks);
         $symfonyStyle->text('  Available: ' . implode(', ', array_slice($frameworkCodes, 0, 10)));
 
         if (count($frameworkCodes) > 10) {

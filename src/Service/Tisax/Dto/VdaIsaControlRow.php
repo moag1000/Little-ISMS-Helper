@@ -90,7 +90,8 @@ final readonly class VdaIsaControlRow
          * protection-need tiers; applies to the simplified group-audit scope.
          */
         public ?string $sgaLevel = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Derive a numeric domain prefix from the control ID (e.g. "1.1.1" → "1").

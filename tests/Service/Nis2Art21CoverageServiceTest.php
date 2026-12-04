@@ -54,8 +54,11 @@ class Nis2Art21CoverageServiceTest extends TestCase
         $map = $this->extractLetterKeyMap();
 
         $this->assertArrayHasKey($controlId, $map, "$controlId must be present in LETTER_KEY_MAP");
-        $this->assertSame($expectedLetterKey, $map[$controlId],
-            "$controlId should map to $expectedLetterKey (directive-correct), got '$map[$controlId]' instead");
+        $this->assertSame(
+            $expectedLetterKey,
+            $map[$controlId],
+            "$controlId should map to $expectedLetterKey (directive-correct), got '$map[$controlId]' instead"
+        );
     }
 
     #[Test]
@@ -72,8 +75,11 @@ class Nis2Art21CoverageServiceTest extends TestCase
         $map = $this->extractLetterKeyMap();
 
         foreach ($map as $controlId => $letterKey) {
-            $this->assertNotSame('21.2.k', $letterKey,
-                "21.2.k does not exist in the NIS2 Directive — found as value for $controlId");
+            $this->assertNotSame(
+                '21.2.k',
+                $letterKey,
+                "21.2.k does not exist in the NIS2 Directive — found as value for $controlId"
+            );
         }
     }
 
@@ -123,8 +129,10 @@ class Nis2Art21CoverageServiceTest extends TestCase
         // Every item should have a non-null metric since Nis2ComplianceService
         // now returns all 10 directive-correct letters
         foreach ($rollup as $item) {
-            $this->assertNotNull($item['metric'],
-                "getCoverageRollup() item {$item['controlId']} has null metric — LETTER_KEY_MAP entry missing or wrong key");
+            $this->assertNotNull(
+                $item['metric'],
+                "getCoverageRollup() item {$item['controlId']} has null metric — LETTER_KEY_MAP entry missing or wrong key"
+            );
         }
     }
 

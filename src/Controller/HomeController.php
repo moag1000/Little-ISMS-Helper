@@ -63,7 +63,8 @@ class HomeController extends AbstractController
         private readonly ?GuidedTourService $guidedTourService = null,
         private readonly ?ImplementationJourneyService $journeyService = null,
         private readonly ?WorkflowService $workflowService = null,
-    ) {}
+    ) {
+    }
 
     // @no-methods-required: verb-agnostic redirect, unchanged from the former config/routes.yaml entry
     #[Route('/', name: 'app_home')]
@@ -460,7 +461,7 @@ class HomeController extends AbstractController
         }
 
         // Sort by priority (lower = more urgent)
-        usort($tasks, fn(array $a, array $b): int => $a['priority'] <=> $b['priority']);
+        usort($tasks, fn (array $a, array $b): int => $a['priority'] <=> $b['priority']);
 
         return $tasks;
     }

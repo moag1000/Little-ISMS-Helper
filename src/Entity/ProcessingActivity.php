@@ -1299,7 +1299,7 @@ class ProcessingActivity
         }
 
         $activeConsents = $this->consents->filter(
-            fn(Consent $c) => $c->getStatus() === 'active'
+            fn (Consent $c) => $c->getStatus() === 'active'
                 && $c->isVerifiedByDpo()
                 && !$c->isRevoked()
         );
@@ -1313,7 +1313,7 @@ class ProcessingActivity
     public function getActiveConsentCount(): int
     {
         return $this->consents->filter(
-            fn(Consent $c) => $c->getStatus() === 'active'
+            fn (Consent $c) => $c->getStatus() === 'active'
                 && $c->isVerifiedByDpo()
                 && !$c->isRevoked()
         )->count();

@@ -172,7 +172,8 @@ final class DocumentEditPolicyBodyTest extends TestCase
                 'Document',
                 101,
                 $this->callback(static fn (?array $old): bool => isset($old['policy_body_chars']) && $old['policy_body_chars'] === strlen('# Wizard baseline')),
-                $this->callback(static fn (?array $new): bool =>
+                $this->callback(
+                    static fn (?array $new): bool =>
                     isset($new['policy_body_chars'], $new['chars_delta'], $new['cleared'])
                     && $new['cleared'] === false
                     && $new['chars_delta'] > 0

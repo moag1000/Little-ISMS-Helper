@@ -25,7 +25,7 @@ final class ComplianceMappingType extends AbstractType implements SectionMapInte
             ->add('sourceRequirement', EntityType::class, [
                 'label' => 'compliance_mapping.field.source_requirement',
                 'class' => ComplianceRequirement::class,
-                'choice_label' => fn(ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
+                'choice_label' => fn (ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
                                 'constraints' => [
                     new Assert\NotBlank(message: 'compliance_mapping.validation.source_requirement_required')
                 ],
@@ -34,7 +34,7 @@ final class ComplianceMappingType extends AbstractType implements SectionMapInte
             ->add('targetRequirement', EntityType::class, [
                 'label' => 'compliance_mapping.field.target_requirement',
                 'class' => ComplianceRequirement::class,
-                'choice_label' => fn(ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
+                'choice_label' => fn (ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getFramework()->getCode() . ' - ' . $complianceRequirement->getRequirementId() . ': ' . $complianceRequirement->getTitle(),
                                 'constraints' => [
                     new Assert\NotBlank(message: 'compliance_mapping.validation.target_requirement_required')
                 ],

@@ -53,7 +53,7 @@ final class PreviewConfirmTypeTest extends TypeTestCase
 
         self::assertTrue($form->isSynchronized());
         self::assertTrue($form->isValid(), implode('; ', array_map(
-            static fn($e) => $e->getMessage(),
+            static fn ($e) => $e->getMessage(),
             iterator_to_array($form->getErrors(true)),
         )));
     }

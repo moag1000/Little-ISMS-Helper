@@ -150,21 +150,21 @@ final class DoraRegisterOfInformationImporter
     private function applyRow(Supplier $supplier, array $data): void
     {
         $map = [
-            'ict_third_party_service_provider_lei'  => fn($v) => $v !== '' ? $supplier->setLeiCode($v) : null,
-            'ict_third_party_service_provider_name' => fn($v) => $v !== '' ? $supplier->setName($v) : null,
-            'nace_code'                             => fn($v) => $supplier->setNaceCode($v !== '' ? $v : null),
-            'country_of_head_office'                => fn($v) => $supplier->setCountryOfHeadOffice($v !== '' ? strtoupper($v) : null),
-            'ict_function_type'                     => fn($v) => $supplier->setIctFunctionType($v !== '' ? $v : null),
-            'ict_criticality'                       => fn($v) => $supplier->setIctCriticality($v !== '' ? $v : null),
-            'substitutability'                      => fn($v) => $supplier->setSubstitutability($v !== '' ? $v : null),
-            'data_processing_locations'             => fn($v) => $supplier->setProcessingLocations($this->splitPipe($v)),
-            'has_subcontractors'                    => fn($v) => $supplier->setHasSubcontractors($this->parseYn($v)),
-            'has_exit_strategy'                     => fn($v) => $supplier->setHasExitStrategy($this->parseYn($v)),
-            'last_dora_audit_date'                  => fn($v) => $supplier->setLastDoraAuditDate($this->parseDate($v)),
-            'gdpr_processor_status'                 => fn($v) => $supplier->setGdprProcessorStatus($v !== '' ? $v : null),
-            'gdpr_transfer_mechanism'               => fn($v) => $supplier->setGdprTransferMechanism($v !== '' ? $v : null),
-            'gdpr_av_contract_signed'               => fn($v) => $supplier->setGdprAvContractSigned($this->parseYn($v)),
-            'gdpr_av_contract_date'                 => fn($v) => $supplier->setGdprAvContractDate($this->parseDate($v)),
+            'ict_third_party_service_provider_lei'  => fn ($v) => $v !== '' ? $supplier->setLeiCode($v) : null,
+            'ict_third_party_service_provider_name' => fn ($v) => $v !== '' ? $supplier->setName($v) : null,
+            'nace_code'                             => fn ($v) => $supplier->setNaceCode($v !== '' ? $v : null),
+            'country_of_head_office'                => fn ($v) => $supplier->setCountryOfHeadOffice($v !== '' ? strtoupper($v) : null),
+            'ict_function_type'                     => fn ($v) => $supplier->setIctFunctionType($v !== '' ? $v : null),
+            'ict_criticality'                       => fn ($v) => $supplier->setIctCriticality($v !== '' ? $v : null),
+            'substitutability'                      => fn ($v) => $supplier->setSubstitutability($v !== '' ? $v : null),
+            'data_processing_locations'             => fn ($v) => $supplier->setProcessingLocations($this->splitPipe($v)),
+            'has_subcontractors'                    => fn ($v) => $supplier->setHasSubcontractors($this->parseYn($v)),
+            'has_exit_strategy'                     => fn ($v) => $supplier->setHasExitStrategy($this->parseYn($v)),
+            'last_dora_audit_date'                  => fn ($v) => $supplier->setLastDoraAuditDate($this->parseDate($v)),
+            'gdpr_processor_status'                 => fn ($v) => $supplier->setGdprProcessorStatus($v !== '' ? $v : null),
+            'gdpr_transfer_mechanism'               => fn ($v) => $supplier->setGdprTransferMechanism($v !== '' ? $v : null),
+            'gdpr_av_contract_signed'               => fn ($v) => $supplier->setGdprAvContractSigned($this->parseYn($v)),
+            'gdpr_av_contract_date'                 => fn ($v) => $supplier->setGdprAvContractDate($this->parseDate($v)),
         ];
 
         foreach ($map as $col => $fn) {
@@ -217,7 +217,7 @@ final class DoraRegisterOfInformationImporter
                 continue;
             }
             $rows[] = array_map(
-                static fn(mixed $v): string => is_string($v) ? $v : (string) $v,
+                static fn (mixed $v): string => is_string($v) ? $v : (string) $v,
                 $row
             );
         }
@@ -271,7 +271,7 @@ final class DoraRegisterOfInformationImporter
         }
         return array_values(array_filter(
             array_map('trim', explode('|', $v)),
-            static fn(string $x): bool => $x !== ''
+            static fn (string $x): bool => $x !== ''
         ));
     }
 

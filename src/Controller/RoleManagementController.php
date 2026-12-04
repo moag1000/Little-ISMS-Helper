@@ -41,10 +41,10 @@ class RoleManagementController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: global role catalogue
                 $roles,
                 $request,
-                static fn(Role $r): array => [$r->getName(), $r->getDescription()],
+                static fn (Role $r): array => [$r->getName(), $r->getDescription()],
             ),
             'visible_holder_counts' => $visibleHolderCounts,
-            'system_count' => count(array_filter($roles, static fn(Role $r): bool => $r->isSystemRole())),
+            'system_count' => count(array_filter($roles, static fn (Role $r): bool => $r->isSystemRole())),
             'role_count' => count($roles),
         ]);
     }

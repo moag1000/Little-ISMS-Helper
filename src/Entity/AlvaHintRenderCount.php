@@ -41,11 +41,35 @@ class AlvaHintRenderCount
     #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
     private int $renderCount = 0;
 
-    public function getId(): ?int { return $this->id; }
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): self { $this->tenant = $tenant; return $this; }
-    public function getHintKey(): ?string { return $this->hintKey; }
-    public function setHintKey(?string $hintKey): self { $this->hintKey = $hintKey; return $this; }
-    public function getRenderCount(): int { return $this->renderCount; }
-    public function setRenderCount(int $renderCount): self { $this->renderCount = $renderCount; return $this; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): self
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
+    public function getHintKey(): ?string
+    {
+        return $this->hintKey;
+    }
+    public function setHintKey(?string $hintKey): self
+    {
+        $this->hintKey = $hintKey;
+        return $this;
+    }
+    public function getRenderCount(): int
+    {
+        return $this->renderCount;
+    }
+    public function setRenderCount(int $renderCount): self
+    {
+        $this->renderCount = $renderCount;
+        return $this;
+    }
 }

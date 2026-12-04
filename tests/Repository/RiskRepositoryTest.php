@@ -423,8 +423,11 @@ class RiskRepositoryTest extends TestCase
             $docComment = $method->getDocComment();
 
             $this->assertNotFalse($docComment, "Method {$methodName} should have documentation");
-            $this->assertStringContainsString('tenant', strtolower($docComment),
-                "Method {$methodName} documentation should mention tenant");
+            $this->assertStringContainsString(
+                'tenant',
+                strtolower($docComment),
+                "Method {$methodName} documentation should mention tenant"
+            );
         }
     }
 
@@ -476,8 +479,11 @@ class RiskRepositoryTest extends TestCase
         // Both default to null = the organisation's band „hoch“ (RiskMatrixThresholds::highMin())
         $this->assertNull($threshold1);
         $this->assertNull($threshold2);
-        $this->assertEquals($threshold1, $threshold2,
-            'High risk threshold should be consistent across methods');
+        $this->assertEquals(
+            $threshold1,
+            $threshold2,
+            'High risk threshold should be consistent across methods'
+        );
     }
 
     /**
@@ -493,13 +499,19 @@ class RiskRepositoryTest extends TestCase
 
         foreach ($validStrategies as $strategy) {
             // Each strategy should be one of the documented values
-            $this->assertContains($strategy, $validStrategies,
-                "Strategy '{$strategy}' should be a valid treatment strategy");
+            $this->assertContains(
+                $strategy,
+                $validStrategies,
+                "Strategy '{$strategy}' should be a valid treatment strategy"
+            );
         }
 
         // Verify we have exactly 4 strategies (ISO 27005 standard)
-        $this->assertCount(4, $validStrategies,
-            'There should be exactly 4 treatment strategies per ISO 27005');
+        $this->assertCount(
+            4,
+            $validStrategies,
+            'There should be exactly 4 treatment strategies per ISO 27005'
+        );
     }
 
     /**

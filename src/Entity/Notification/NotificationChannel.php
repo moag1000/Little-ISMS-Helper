@@ -97,37 +97,98 @@ class NotificationChannel
         $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getName(): string { return $this->name; }
-    public function setName(string $name): static { $this->name = $name; return $this; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+        return $this;
+    }
 
-    public function getType(): string { return $this->type; }
-    public function setType(string $type): static { $this->type = $type; return $this; }
+    public function getType(): string
+    {
+        return $this->type;
+    }
+    public function setType(string $type): static
+    {
+        $this->type = $type;
+        return $this;
+    }
 
     /** @return array<string, mixed> */
-    public function getConfig(): array { return $this->config; }
+    public function getConfig(): array
+    {
+        return $this->config;
+    }
 
     /** @param array<string, mixed> $config */
-    public function setConfig(array $config): static { $this->config = $config; return $this; }
+    public function setConfig(array $config): static
+    {
+        $this->config = $config;
+        return $this;
+    }
 
-    public function getSecretEncrypted(): ?string { return $this->secretEncrypted; }
-    public function setSecretEncrypted(?string $secretEncrypted): static { $this->secretEncrypted = $secretEncrypted; return $this; }
+    public function getSecretEncrypted(): ?string
+    {
+        return $this->secretEncrypted;
+    }
+    public function setSecretEncrypted(?string $secretEncrypted): static
+    {
+        $this->secretEncrypted = $secretEncrypted;
+        return $this;
+    }
 
-    public function isActive(): bool { return $this->isActive; }
-    public function setIsActive(bool $isActive): static { $this->isActive = $isActive; return $this; }
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
 
-    public function getVerifiedAt(): ?DateTimeImmutable { return $this->verifiedAt; }
-    public function setVerifiedAt(?DateTimeImmutable $verifiedAt): static { $this->verifiedAt = $verifiedAt; return $this; }
+    public function getVerifiedAt(): ?DateTimeImmutable
+    {
+        return $this->verifiedAt;
+    }
+    public function setVerifiedAt(?DateTimeImmutable $verifiedAt): static
+    {
+        $this->verifiedAt = $verifiedAt;
+        return $this;
+    }
 
-    public function getCreatedAt(): ?DateTimeImmutable { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeImmutable { return $this->updatedAt; }
+    public function getCreatedAt(): ?DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
 
     /** @return Collection<int, NotificationRule> */
-    public function getRules(): Collection { return $this->rules; }
+    public function getRules(): Collection
+    {
+        return $this->rules;
+    }
 
     /**
      * Digest mode — reads `delivery_mode` from the JSON config.

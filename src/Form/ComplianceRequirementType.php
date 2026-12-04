@@ -100,7 +100,7 @@ final class ComplianceRequirementType extends AbstractType implements SectionMap
             ->add('parentRequirement', EntityType::class, [
                 'label' => 'compliance_requirement.field.parent_requirement',
                 'class' => ComplianceRequirement::class,
-                'choice_label' => fn(ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getRequirementId() . ' - ' . $complianceRequirement->getTitle(),
+                'choice_label' => fn (ComplianceRequirement $complianceRequirement): string => $complianceRequirement->getRequirementId() . ' - ' . $complianceRequirement->getTitle(),
                 'required' => false,
                                 'help' => 'compliance_requirement.help.parent_requirement'
             ])

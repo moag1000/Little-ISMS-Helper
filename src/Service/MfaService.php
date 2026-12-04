@@ -405,7 +405,7 @@ final class MfaService
         $options = $this->passwordHashOptions;
 
         return array_map(
-            fn($code): string => password_hash((string) $code, PASSWORD_ARGON2ID, $options),
+            fn ($code): string => password_hash((string) $code, PASSWORD_ARGON2ID, $options),
             $codes,
         );
     }

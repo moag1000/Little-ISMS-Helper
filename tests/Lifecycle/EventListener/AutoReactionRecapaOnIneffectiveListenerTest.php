@@ -159,7 +159,7 @@ class AutoReactionRecapaOnIneffectiveListenerTest extends TestCase
 
         $followUps = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof CorrectiveAction,
+            static fn ($e) => $e instanceof CorrectiveAction,
         ));
         $this->assertCount(1, $followUps, 'A single follow-up CAPA should be persisted.');
 

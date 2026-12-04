@@ -66,7 +66,8 @@ final class LoadC52020FullCatalogueCommand extends Command implements FrameworkL
 
         $inventory = json_decode((string) file_get_contents($jsonPath), true, 512, JSON_THROW_ON_ERROR);
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach ($inventory as $reqId => $row) {
             $title = is_array($row) ? ($row['title'] ?? $reqId) : $reqId;
             $area = is_array($row) ? ($row['area'] ?? null) : null;

@@ -30,7 +30,8 @@ final readonly class UserBulkActionService
         private InitialAdminService $initialAdminService,
         private UserAdministrationGuard $userAdministrationGuard,
         private UserErasure $userErasure,
-    ) {}
+    ) {
+    }
 
     /**
      * @param iterable<User> $users

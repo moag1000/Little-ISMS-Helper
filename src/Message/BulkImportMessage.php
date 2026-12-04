@@ -10,7 +10,9 @@ namespace App\Message;
  * Carries only the integer PK so the MessageHandler can re-fetch the batch
  * from the database — avoids serialising the full entity graph.
  */
-readonly final class BulkImportMessage
+final readonly class BulkImportMessage
 {
-    public function __construct(public int $batchId) {}
+    public function __construct(public int $batchId)
+    {
+    }
 }

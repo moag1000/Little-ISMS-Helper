@@ -37,7 +37,7 @@ final class ModuleGatingTest extends TestCase
     public function moduleAwareFormTraitProvidesAddModuleGatedFieldHelper(): void
     {
         $traitMethods = (new ReflectionClass(ModuleAwareFormTrait::class))->getMethods();
-        $names = array_map(static fn(ReflectionMethod $m): string => $m->getName(), $traitMethods);
+        $names = array_map(static fn (ReflectionMethod $m): string => $m->getName(), $traitMethods);
 
         self::assertContains('isModuleActive', $names, 'Trait must expose isModuleActive()');
         self::assertContains('isAnyModuleActive', $names, 'Trait must expose isAnyModuleActive()');
@@ -201,11 +201,15 @@ final class ModuleGatingTest extends TestCase
         };
 
         self::assertTrue(
-            (function () { return $this->isModuleActive('privacy'); })->call($host),
+            (function () {
+                return $this->isModuleActive('privacy');
+            })->call($host),
             'isModuleActive(privacy) must reflect mock service'
         );
         self::assertFalse(
-            (function () { return $this->isModuleActive('nis2_dora'); })->call($host),
+            (function () {
+                return $this->isModuleActive('nis2_dora');
+            })->call($host),
             'isModuleActive(nis2_dora) must reflect mock service'
         );
     }

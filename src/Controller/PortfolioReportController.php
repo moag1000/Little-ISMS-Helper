@@ -73,7 +73,9 @@ class PortfolioReportController extends AbstractController
     #[Route('', name: 'app_management_reports_portfolio', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('portfolio_reports')) return $redirect;
+        if ($redirect = $this->checkModuleActive('portfolio_reports')) {
+            return $redirect;
+        }
         $tenant = $this->tenantContext->getCurrentTenant();
 
         if ($tenant === null) {
@@ -119,7 +121,9 @@ class PortfolioReportController extends AbstractController
     #[Route('/pdf', name: 'app_management_reports_portfolio_pdf', methods: ['GET'])]
     public function pdf(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('portfolio_reports')) return $redirect;
+        if ($redirect = $this->checkModuleActive('portfolio_reports')) {
+            return $redirect;
+        }
         $tenant = $this->tenantContext->getCurrentTenant();
 
         if ($tenant === null) {
@@ -149,7 +153,9 @@ class PortfolioReportController extends AbstractController
     #[Route('/excel', name: 'app_management_reports_portfolio_excel', methods: ['GET'])]
     public function excel(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('portfolio_reports')) return $redirect;
+        if ($redirect = $this->checkModuleActive('portfolio_reports')) {
+            return $redirect;
+        }
         $tenant = $this->tenantContext->getCurrentTenant();
         if ($tenant === null) {
             $this->addFlash('warning', 'portfolio_report.flash.no_tenant');
@@ -274,7 +280,9 @@ class PortfolioReportController extends AbstractController
     )]
     public function drill(Request $request, string $frameworkCode, string $category): Response
     {
-        if ($redirect = $this->checkModuleActive('portfolio_reports')) return $redirect;
+        if ($redirect = $this->checkModuleActive('portfolio_reports')) {
+            return $redirect;
+        }
         $tenant = $this->tenantContext->getCurrentTenant();
         if ($tenant === null) {
             $this->addFlash('warning', 'portfolio_report.flash.no_tenant');

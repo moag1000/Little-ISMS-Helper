@@ -32,7 +32,8 @@ class RiskAppetitePrioritizationService
         private readonly RiskRepository $riskRepository,
         private readonly RiskAppetiteRepository $riskAppetiteRepository,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Get applicable risk appetite for a given risk
@@ -187,7 +188,7 @@ class RiskAppetitePrioritizationService
         }
 
         // Sort by exceedance (highest first)
-        usort($exceedingRisks, fn(array $a, array $b): int => $b['exceedance'] <=> $a['exceedance']);
+        usort($exceedingRisks, fn (array $a, array $b): int => $b['exceedance'] <=> $a['exceedance']);
 
         $this->logger->info('Found risks exceeding appetite', [
             'count' => count($exceedingRisks),
@@ -283,7 +284,7 @@ class RiskAppetitePrioritizationService
         }
 
         // Sort by priority score (highest first)
-        usort($prioritized, fn(array $a, array $b): int => $b['score'] <=> $a['score']);
+        usort($prioritized, fn (array $a, array $b): int => $b['score'] <=> $a['score']);
 
         return array_slice($prioritized, 0, $limit);
     }

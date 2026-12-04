@@ -60,7 +60,7 @@ final class ControlImplementationWorkbookGeneratorTest extends TestCase
         $generator = new ControlImplementationWorkbookGenerator($repo);
         $spreadsheet = $generator->generate($this->buildTenantStub());
 
-        $names = array_map(fn($s): string => $s->getTitle(), $spreadsheet->getAllSheets());
+        $names = array_map(fn ($s): string => $s->getTitle(), $spreadsheet->getAllSheets());
 
         self::assertContains('Cover', $names);
         self::assertContains('Implementations', $names);

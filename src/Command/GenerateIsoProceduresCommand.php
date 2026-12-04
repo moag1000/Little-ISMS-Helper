@@ -28,8 +28,7 @@ class GenerateIsoProceduresCommand
         #[Option(name: 'format', shortcut: 'f', description: 'Output format (markdown, html)')]
         string $format = 'markdown',
         ?SymfonyStyle $symfonyStyle = null
-    ): int
-    {
+    ): int {
         $symfonyStyle->title('ISO 27001 Procedure Templates Generator');
         $symfonyStyle->text('Generating comprehensive ISMS procedure templates...');
         // Create output directory
@@ -61,7 +60,7 @@ class GenerateIsoProceduresCommand
         $symfonyStyle->success("Successfully generated $generatedCount procedure templates in: $outputDir");
         $symfonyStyle->table(
             ['Category', 'Procedures'],
-            array_map(fn($cat, $procs): array => [$cat, count($procs)], array_keys($procedures), $procedures)
+            array_map(fn ($cat, $procs): array => [$cat, count($procs)], array_keys($procedures), $procedures)
         );
         return Command::SUCCESS;
     }
@@ -766,31 +765,106 @@ MD;
 
     // Additional simplified templates for remaining procedures
 
-    private function getAssetClassificationTemplate(): string { return $this->getGenericTemplate('Asset Classification', 'Klassifizierung von Assets nach Schutzbedarf'); }
-    private function getMediaHandlingTemplate(): string { return $this->getGenericTemplate('Media Handling', 'Umgang mit Speichermedien'); }
-    private function getUserAccessManagementTemplate(): string { return $this->getGenericTemplate('User Access Management', 'Verwaltung von Benutzerzugriffen'); }
-    private function getPasswordManagementTemplate(): string { return $this->getGenericTemplate('Password Management', 'Passwortrichtlinien und -verwaltung'); }
-    private function getPrivilegedAccessTemplate(): string { return $this->getGenericTemplate('Privileged Access Management', 'Verwaltung privilegierter Zugriffe'); }
-    private function getCryptographicControlsTemplate(): string { return $this->getGenericTemplate('Cryptographic Controls', 'Verschlüsselungsmaßnahmen'); }
-    private function getKeyManagementTemplate(): string { return $this->getGenericTemplate('Key Management', 'Verwaltung kryptographischer Schlüssel'); }
-    private function getPhysicalSecurityTemplate(): string { return $this->getGenericTemplate('Physical Security', 'Physische Sicherheitsmaßnahmen'); }
-    private function getSecureAreasTemplate(): string { return $this->getGenericTemplate('Secure Areas', 'Sicherheitsbereiche'); }
-    private function getEquipmentSecurityTemplate(): string { return $this->getGenericTemplate('Equipment Security', 'Gerätesicherheit'); }
-    private function getChangeManagementTemplate(): string { return $this->getGenericTemplate('Change Management', 'Änderungsmanagement'); }
-    private function getCapacityManagementTemplate(): string { return $this->getGenericTemplate('Capacity Management', 'Kapazitätsmanagement'); }
-    private function getMalwareProtectionTemplate(): string { return $this->getGenericTemplate('Malware Protection', 'Schutz vor Schadsoftware'); }
-    private function getBackupProcedureTemplate(): string { return $this->getGenericTemplate('Backup Procedure', 'Datensicherung'); }
-    private function getLoggingMonitoringTemplate(): string { return $this->getGenericTemplate('Logging and Monitoring', 'Protokollierung und Überwachung'); }
-    private function getNetworkSecurityTemplate(): string { return $this->getGenericTemplate('Network Security', 'Netzwerksicherheit'); }
-    private function getInfoTransferTemplate(): string { return $this->getGenericTemplate('Information Transfer', 'Informationsübertragung'); }
-    private function getSecureSDLCTemplate(): string { return $this->getGenericTemplate('Secure SDLC', 'Sicherer Entwicklungslebenszyklus'); }
-    private function getSecDevTemplate(): string { return $this->getGenericTemplate('Security in Development', 'Sicherheit in der Entwicklung'); }
-    private function getTestDataTemplate(): string { return $this->getGenericTemplate('Test Data Management', 'Verwaltung von Testdaten'); }
-    private function getSupplierSecurityTemplate(): string { return $this->getGenericTemplate('Supplier Security', 'Lieferantensicherheit'); }
-    private function getServiceDeliveryTemplate(): string { return $this->getGenericTemplate('Service Delivery Management', 'Service-Delivery-Management'); }
-    private function getEvidenceCollectionTemplate(): string { return $this->getGenericTemplate('Evidence Collection', 'Beweissicherung'); }
-    private function getICTReadinessTemplate(): string { return $this->getGenericTemplate('ICT Readiness', 'ICT-Notfallvorsorge'); }
-    private function getLegalComplianceTemplate(): string { return $this->getGenericTemplate('Legal Compliance', 'Rechtliche Compliance'); }
+    private function getAssetClassificationTemplate(): string
+    {
+        return $this->getGenericTemplate('Asset Classification', 'Klassifizierung von Assets nach Schutzbedarf');
+    }
+    private function getMediaHandlingTemplate(): string
+    {
+        return $this->getGenericTemplate('Media Handling', 'Umgang mit Speichermedien');
+    }
+    private function getUserAccessManagementTemplate(): string
+    {
+        return $this->getGenericTemplate('User Access Management', 'Verwaltung von Benutzerzugriffen');
+    }
+    private function getPasswordManagementTemplate(): string
+    {
+        return $this->getGenericTemplate('Password Management', 'Passwortrichtlinien und -verwaltung');
+    }
+    private function getPrivilegedAccessTemplate(): string
+    {
+        return $this->getGenericTemplate('Privileged Access Management', 'Verwaltung privilegierter Zugriffe');
+    }
+    private function getCryptographicControlsTemplate(): string
+    {
+        return $this->getGenericTemplate('Cryptographic Controls', 'Verschlüsselungsmaßnahmen');
+    }
+    private function getKeyManagementTemplate(): string
+    {
+        return $this->getGenericTemplate('Key Management', 'Verwaltung kryptographischer Schlüssel');
+    }
+    private function getPhysicalSecurityTemplate(): string
+    {
+        return $this->getGenericTemplate('Physical Security', 'Physische Sicherheitsmaßnahmen');
+    }
+    private function getSecureAreasTemplate(): string
+    {
+        return $this->getGenericTemplate('Secure Areas', 'Sicherheitsbereiche');
+    }
+    private function getEquipmentSecurityTemplate(): string
+    {
+        return $this->getGenericTemplate('Equipment Security', 'Gerätesicherheit');
+    }
+    private function getChangeManagementTemplate(): string
+    {
+        return $this->getGenericTemplate('Change Management', 'Änderungsmanagement');
+    }
+    private function getCapacityManagementTemplate(): string
+    {
+        return $this->getGenericTemplate('Capacity Management', 'Kapazitätsmanagement');
+    }
+    private function getMalwareProtectionTemplate(): string
+    {
+        return $this->getGenericTemplate('Malware Protection', 'Schutz vor Schadsoftware');
+    }
+    private function getBackupProcedureTemplate(): string
+    {
+        return $this->getGenericTemplate('Backup Procedure', 'Datensicherung');
+    }
+    private function getLoggingMonitoringTemplate(): string
+    {
+        return $this->getGenericTemplate('Logging and Monitoring', 'Protokollierung und Überwachung');
+    }
+    private function getNetworkSecurityTemplate(): string
+    {
+        return $this->getGenericTemplate('Network Security', 'Netzwerksicherheit');
+    }
+    private function getInfoTransferTemplate(): string
+    {
+        return $this->getGenericTemplate('Information Transfer', 'Informationsübertragung');
+    }
+    private function getSecureSDLCTemplate(): string
+    {
+        return $this->getGenericTemplate('Secure SDLC', 'Sicherer Entwicklungslebenszyklus');
+    }
+    private function getSecDevTemplate(): string
+    {
+        return $this->getGenericTemplate('Security in Development', 'Sicherheit in der Entwicklung');
+    }
+    private function getTestDataTemplate(): string
+    {
+        return $this->getGenericTemplate('Test Data Management', 'Verwaltung von Testdaten');
+    }
+    private function getSupplierSecurityTemplate(): string
+    {
+        return $this->getGenericTemplate('Supplier Security', 'Lieferantensicherheit');
+    }
+    private function getServiceDeliveryTemplate(): string
+    {
+        return $this->getGenericTemplate('Service Delivery Management', 'Service-Delivery-Management');
+    }
+    private function getEvidenceCollectionTemplate(): string
+    {
+        return $this->getGenericTemplate('Evidence Collection', 'Beweissicherung');
+    }
+    private function getICTReadinessTemplate(): string
+    {
+        return $this->getGenericTemplate('ICT Readiness', 'ICT-Notfallvorsorge');
+    }
+    private function getLegalComplianceTemplate(): string
+    {
+        return $this->getGenericTemplate('Legal Compliance', 'Rechtliche Compliance');
+    }
 
     private function getGenericTemplate(string $title, string $description): string
     {
@@ -827,7 +901,7 @@ MD;
         $html = preg_replace('/^## (.+)$/m', '<h2>$1</h2>', (string) $html);
         $html = preg_replace('/^### (.+)$/m', '<h3>$1</h3>', (string) $html);
         $html = preg_replace('/^\- (.+)$/m', '<li>$1</li>', (string) $html);
-        $html = preg_replace('/\*\*(.+?)\*\*/','<strong>$1</strong>', (string) $html);
+        $html = preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', (string) $html);
 
         return "<!DOCTYPE html>\n<html>\n<head>\n<meta charset='UTF-8'>\n<title>ISO 27001 Procedure</title>\n</head>\n<body>\n$html\n</body>\n</html>";
     }

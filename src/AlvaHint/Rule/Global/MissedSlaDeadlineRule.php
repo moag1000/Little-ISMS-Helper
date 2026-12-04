@@ -25,7 +25,8 @@ final class MissedSlaDeadlineRule extends AbstractGlobalAlvaHintRule
 {
     public function __construct(
         private readonly SlaDeadlineMonitorRepository $monitorRepository,
-    ) {}
+    ) {
+    }
 
     public function key(): string
     {

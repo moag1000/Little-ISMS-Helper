@@ -65,21 +65,55 @@ class Comment
         $this->createdAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getEntityType(): string { return $this->entityType; }
-    public function setEntityType(string $entityType): static { $this->entityType = $entityType; return $this; }
+    public function getEntityType(): string
+    {
+        return $this->entityType;
+    }
+    public function setEntityType(string $entityType): static
+    {
+        $this->entityType = $entityType;
+        return $this;
+    }
 
-    public function getEntityId(): int { return $this->entityId; }
-    public function setEntityId(int $entityId): static { $this->entityId = $entityId; return $this; }
+    public function getEntityId(): int
+    {
+        return $this->entityId;
+    }
+    public function setEntityId(int $entityId): static
+    {
+        $this->entityId = $entityId;
+        return $this;
+    }
 
-    public function getAuthor(): ?User { return $this->author; }
-    public function setAuthor(User $author): static { $this->author = $author; return $this; }
+    public function getAuthor(): ?User
+    {
+        return $this->author;
+    }
+    public function setAuthor(User $author): static
+    {
+        $this->author = $author;
+        return $this;
+    }
 
-    public function getBody(): string { return $this->body; }
+    public function getBody(): string
+    {
+        return $this->body;
+    }
     public function setBody(string $body): static
     {
         $this->body = $body;
@@ -87,6 +121,12 @@ class Comment
         return $this;
     }
 
-    public function getCreatedAt(): DateTimeInterface { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeInterface { return $this->updatedAt; }
+    public function getCreatedAt(): DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
 }

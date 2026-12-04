@@ -171,8 +171,14 @@ final class BulkAssignTest extends WebTestCase
         $session->set('_csrf/bulk_action', $token);
         $session->save();
 
-        $this->client->request('POST', '/en/risk/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            (string) json_encode($payload + ['_token' => $token]));
+        $this->client->request(
+            'POST',
+            '/en/risk/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            (string) json_encode($payload + ['_token' => $token])
+        );
     }
 
     /** @param list<string> $roles */

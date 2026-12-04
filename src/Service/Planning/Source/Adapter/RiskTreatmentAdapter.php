@@ -30,7 +30,8 @@ final class RiskTreatmentAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly RiskRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

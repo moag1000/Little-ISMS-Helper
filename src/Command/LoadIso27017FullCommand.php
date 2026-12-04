@@ -177,7 +177,8 @@ final class LoadIso27017FullCommand extends Command implements FrameworkLoaderIn
         }
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
 
         $combined = self::CLD_CONTROLS + self::REFERENCED_27002;
         foreach ($combined as $reqId => $title) {
@@ -207,8 +208,13 @@ final class LoadIso27017FullCommand extends Command implements FrameworkLoaderIn
         }
         $this->em->flush();
 
-        $io?->success(sprintf('ISO/IEC 27017:2015: %d created, %d updated. Total: %d (7 CLD + %d 27002 refs).',
-            $created, $updated, count($combined), count(self::REFERENCED_27002)));
+        $io?->success(sprintf(
+            'ISO/IEC 27017:2015: %d created, %d updated. Total: %d (7 CLD + %d 27002 refs).',
+            $created,
+            $updated,
+            count($combined),
+            count(self::REFERENCED_27002)
+        ));
         return Command::SUCCESS;
     }
 

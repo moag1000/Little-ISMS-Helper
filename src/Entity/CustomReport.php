@@ -276,7 +276,7 @@ class CustomReport
     {
         $this->widgets = array_filter(
             $this->widgets,
-            fn(array $w): bool => ($w['id'] ?? '') !== $widgetId
+            fn (array $w): bool => ($w['id'] ?? '') !== $widgetId
         );
         return $this;
     }
@@ -464,7 +464,7 @@ class CustomReport
     {
         $this->sharedWith = array_filter(
             $this->sharedWith,
-            fn(int $id): bool => $id !== $userId
+            fn (int $id): bool => $id !== $userId
         );
         return $this;
     }

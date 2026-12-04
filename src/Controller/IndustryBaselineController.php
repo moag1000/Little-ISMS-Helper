@@ -60,7 +60,7 @@ final class IndustryBaselineController extends AbstractController
     {
         $tenant = $this->tenantContext->getCurrentTenant();
         $applied = $tenant !== null ? $this->appliedRepository->findByTenant($tenant) : [];
-        $appliedCodes = array_map(static fn($a) => $a->getBaselineCode(), $applied);
+        $appliedCodes = array_map(static fn ($a) => $a->getBaselineCode(), $applied);
         $inherited = $tenant !== null ? $this->appliedRepository->findInheritedByTenant($tenant) : [];
 
         return $this->render('industry_baseline/index.html.twig', [

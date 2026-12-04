@@ -25,7 +25,8 @@ final class ParsedSpreadsheet
         public readonly array $warnings,
         public readonly string $sheetName,
         public readonly int $totalRowCount,
-    ) {}
+    ) {
+    }
 
     /**
      * Returns true when no data rows were found (only headers or empty file).

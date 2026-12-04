@@ -118,7 +118,8 @@ final class LoadIso27018FullCommand extends Command implements FrameworkLoaderIn
         }
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
 
         $combined = self::ANNEX_A + self::REFERENCED_27002;
         foreach ($combined as $reqId => $title) {
@@ -148,8 +149,14 @@ final class LoadIso27018FullCommand extends Command implements FrameworkLoaderIn
         }
         $this->em->flush();
 
-        $io?->success(sprintf('ISO/IEC 27018:2019: %d created, %d updated. Total: %d (%d Annex A + %d 27002 refs).',
-            $created, $updated, count($combined), count(self::ANNEX_A), count(self::REFERENCED_27002)));
+        $io?->success(sprintf(
+            'ISO/IEC 27018:2019: %d created, %d updated. Total: %d (%d Annex A + %d 27002 refs).',
+            $created,
+            $updated,
+            count($combined),
+            count(self::ANNEX_A),
+            count(self::REFERENCED_27002)
+        ));
         return Command::SUCCESS;
     }
 

@@ -53,8 +53,7 @@ final class RiskRegisterExporterTest extends TestCase
         ?PdfExportService $pdf = null,
         ?string $methodology = null,
         bool $german = false,
-    ): RiskRegisterExporter
-    {
+    ): RiskRegisterExporter {
         $test = $this;
         $tenantContext = $this->createStub(TenantContext::class);
         $tenantContext->method('getCurrentTenant')
@@ -112,7 +111,7 @@ final class RiskRegisterExporterTest extends TestCase
 
         self::assertStringStartsWith("\xEF\xBB\xBF", $csv);
         $lines = array_map(
-            static fn(string $l): array => str_getcsv($l, ';', '"', '\\'),
+            static fn (string $l): array => str_getcsv($l, ';', '"', '\\'),
             explode("\n", trim(substr($csv, 3))),
         );
         self::assertCount(3, $lines);

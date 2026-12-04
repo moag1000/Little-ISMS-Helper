@@ -107,7 +107,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
             ->add('scopedAssets', EntityType::class, [
                 'label' => 'audit.field.scoped_assets',
                 'class' => Asset::class,
-                'choice_label' => fn(Asset $a): string => $a->getName() ?? '',
+                'choice_label' => fn (Asset $a): string => $a->getName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,
@@ -148,11 +148,11 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
                 'label' => 'audit.field.status',
                 'help' => 'audit.help.status_readonly',
                 'class' => InternalAuditStatus::class,
-                'choice_label' => fn(InternalAuditStatus $s): string => 'audit.status.' . $s->value,
+                'choice_label' => fn (InternalAuditStatus $s): string => 'audit.status.' . $s->value,
                 // Status is stored as VARCHAR (?string) on the entity; accept either
                 // an enum case OR its raw string value so EnumType can resolve the
                 // currently-selected option from both Doctrine hydration paths.
-                'choice_value' => fn(InternalAuditStatus|string|null $c): ?string =>
+                'choice_value' => fn (InternalAuditStatus|string|null $c): ?string =>
                     $c instanceof InternalAuditStatus ? $c->value : $c,
                 'required' => false,
                 'disabled' => true,
@@ -164,7 +164,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
             // Lead auditor: User or Person.
             ->add('leadAuditorUser', OwnerUserType::class, [
                 'label' => 'audit.field.lead_auditor_user',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'placeholder' => 'audit.placeholder.lead_auditor_user',
                 'required' => false,
                 'help' => 'audit.help.lead_auditor_user',
@@ -172,7 +172,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
             ->add('leadAuditorPerson', EntityType::class, [
                 'label' => 'audit.field.lead_auditor_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'audit.placeholder.lead_auditor_person',
                 'required' => false,
                 'help' => 'audit.help.lead_auditor_person',
@@ -180,7 +180,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
             ->add('auditTeamMembers', EntityType::class, [
                 'label' => 'audit.field.audit_team_members',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,
@@ -223,7 +223,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
                 'choice_label' => 'name',
                 'multiple' => true,
                 'required' => false,
-                'query_builder' => fn(TenantRepository $tenantRepository): QueryBuilder => $tenantRepository->createQueryBuilder('t')
+                'query_builder' => fn (TenantRepository $tenantRepository): QueryBuilder => $tenantRepository->createQueryBuilder('t')
                     ->where('t.parent IS NOT NULL')
                     ->orderBy('t.name', \SortDirection::Ascending),
                 'attr' => [

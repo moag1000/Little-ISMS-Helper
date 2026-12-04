@@ -321,7 +321,11 @@ final class DataIntegrityService
             'duplicates_count' => $totalDuplicates,
             'inconsistent_count' => $totalInconsistent,
             'health_score' => $this->entityCountAggregator?->calculateHealthScore(
-                $totalOrphaned, $totalMissing, count($broken), $totalDuplicates, $totalInconsistent
+                $totalOrphaned,
+                $totalMissing,
+                count($broken),
+                $totalDuplicates,
+                $totalInconsistent
             ) ?? 100,
         ];
     }

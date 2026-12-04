@@ -6,7 +6,6 @@ namespace App\Controller;
 
 use App\Security\SafeRedirectTarget;
 use Symfony\Contracts\Translation\TranslatorInterface;
-
 use App\Entity\FourEyesApprovalRequest;
 use App\Entity\User;
 use App\Form\FourEyesApprovalRequestType;

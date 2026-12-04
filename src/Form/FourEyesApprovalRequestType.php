@@ -30,7 +30,7 @@ final class FourEyesApprovalRequestType extends AbstractType
             // Tri-State approver fields
             ->add('requestedApprover', OwnerUserType::class, [
                 'label' => 'four_eyes.field.requested_approver_user',
-                'choice_label' => fn(User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
+                'choice_label' => fn (User $u): string => $u->getFullName() . ' (' . $u->getEmail() . ')',
                 'required' => false,
                 'placeholder' => 'four_eyes.placeholder.requested_approver_user',
                 'help' => 'four_eyes.help.requested_approver_user',
@@ -38,7 +38,7 @@ final class FourEyesApprovalRequestType extends AbstractType
             ->add('requestedApproverPerson', EntityType::class, [
                 'label' => 'four_eyes.field.requested_approver_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'four_eyes.placeholder.requested_approver_person',
                 'help' => 'four_eyes.help.requested_approver_person',
@@ -46,7 +46,7 @@ final class FourEyesApprovalRequestType extends AbstractType
             ->add('requestedApproverDeputyPersons', EntityType::class, [
                 'label' => 'four_eyes.field.requested_approver_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

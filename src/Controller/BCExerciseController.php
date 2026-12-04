@@ -48,12 +48,15 @@ class BCExerciseController extends AbstractController
         private readonly RecordPrefill $recordPrefill,
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?BCExerciseCloner $bcExerciseCloner = null,
-    ) {}
+    ) {
+    }
     #[Route('/bc-exercise', name: 'app_bc_exercise_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $currentTenant = $this->tenantContext->getCurrentTenant();
         $allTenants = $currentTenant === null && $this->isGranted('ROLE_SUPER_ADMIN');
@@ -77,7 +80,9 @@ class BCExerciseController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $bcExercise = new BCExercise();
         $bcExercise->setTenant($this->tenantContext->getCurrentTenant());
@@ -118,7 +123,9 @@ class BCExerciseController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function show(Request $request, BCExercise $bcExercise): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isTurboFrameRequest($request)) {
             return $this->render('bc_exercise/_detail_modal.html.twig', [
@@ -139,7 +146,9 @@ class BCExerciseController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function clone(Request $request, BCExercise $bcExercise): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
         if (!$this->isCsrfTokenValid('clone_bc_exercise_' . $bcExercise->getId(), (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -169,7 +178,9 @@ class BCExerciseController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function edit(Request $request, BCExercise $bcExercise): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(BCExerciseType::class, $bcExercise);
         $form->handleRequest($request);
@@ -215,7 +226,9 @@ class BCExerciseController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, BCExercise $bcExercise): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$bcExercise->getId(), $request->request->get('_token'))) {
             $this->entityManager->remove($bcExercise);

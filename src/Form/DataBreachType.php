@@ -71,7 +71,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ->add('incident', EntityType::class, [
                 'label' => 'data_breach.form.incident',
                 'class' => Incident::class,
-                'choice_label' => fn(Incident $incident): string => sprintf('%s - %s', $incident->getIncidentNumber(), $incident->getTitle()),
+                'choice_label' => fn (Incident $incident): string => sprintf('%s - %s', $incident->getIncidentNumber(), $incident->getTitle()),
                 'placeholder' => 'data_breach.placeholder.incident',
                 'required' => false,
                 'attr' => ['data-controller' => 'tom-select'],
@@ -299,7 +299,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             // ================================================================
             ->add('dataProtectionOfficer', OwnerUserType::class, [
                 'label' => 'data_breach.form.data_protection_officer',
-                'choice_label' => fn(User $user): string => sprintf('%s %s (%s)', $user->getFirstName(), $user->getLastName(), $user->getEmail()),
+                'choice_label' => fn (User $user): string => sprintf('%s %s (%s)', $user->getFirstName(), $user->getLastName(), $user->getEmail()),
                 'placeholder' => 'data_breach.placeholder.data_protection_officer',
                 'required' => false,
                 'attr' => ['data-controller' => 'tom-select'],
@@ -308,7 +308,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ->add('dataProtectionOfficerPerson', EntityType::class, [
                 'label' => 'data_breach.form.data_protection_officer_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'data_breach.placeholder.data_protection_officer_person',
                 'required' => false,
                 'help' => 'data_breach.help.data_protection_officer_person',
@@ -316,7 +316,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ->add('dataProtectionOfficerDeputyPersons', EntityType::class, [
                 'label' => 'data_breach.form.data_protection_officer_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -332,7 +332,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ->add('assessorPerson', EntityType::class, [
                 'label' => 'data_breach.form.assessor_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'data_breach.placeholder.assessor_person',
                 'required' => false,
                 'help' => 'data_breach.help.assessor_person',
@@ -340,7 +340,7 @@ final class DataBreachType extends AbstractType implements SectionMapInterface
             ->add('assessorDeputyPersons', EntityType::class, [
                 'label' => 'data_breach.form.assessor_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

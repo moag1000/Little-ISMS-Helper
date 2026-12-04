@@ -156,7 +156,8 @@ class BusinessProcess
      * @var Collection<int, BusinessProcess>
      */
     #[ORM\ManyToMany(targetEntity: self::class)]
-    #[ORM\JoinTable(name: 'business_process_dependencies_upstream',
+    #[ORM\JoinTable(
+        name: 'business_process_dependencies_upstream',
         joinColumns: [new ORM\JoinColumn(name: 'process_id', referencedColumnName: 'id', onDelete: 'CASCADE')],
         inverseJoinColumns: [new ORM\JoinColumn(name: 'upstream_process_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     )]
@@ -170,7 +171,8 @@ class BusinessProcess
      * @var Collection<int, BusinessProcess>
      */
     #[ORM\ManyToMany(targetEntity: self::class)]
-    #[ORM\JoinTable(name: 'business_process_dependencies_downstream',
+    #[ORM\JoinTable(
+        name: 'business_process_dependencies_downstream',
         joinColumns: [new ORM\JoinColumn(name: 'process_id', referencedColumnName: 'id', onDelete: 'CASCADE')],
         inverseJoinColumns: [new ORM\JoinColumn(name: 'downstream_process_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     )]
@@ -217,7 +219,8 @@ class BusinessProcess
      * @var Collection<int, BusinessProcess>
      */
     #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'dependentProcesses')]
-    #[ORM\JoinTable(name: 'business_process_dependencies',
+    #[ORM\JoinTable(
+        name: 'business_process_dependencies',
         joinColumns: [new ORM\JoinColumn(name: 'process_id', onDelete: 'CASCADE')],
         inverseJoinColumns: [new ORM\JoinColumn(name: 'depends_on_id', onDelete: 'CASCADE')]
     )]
@@ -512,7 +515,7 @@ class BusinessProcess
     {
         $rated = array_filter(
             [$this->reputationalImpact, $this->regulatoryImpact, $this->operationalImpact],
-            static fn($v): bool => $v !== null,
+            static fn ($v): bool => $v !== null,
         );
         if ($rated === []) {
             return 0;
@@ -659,7 +662,7 @@ class BusinessProcess
      */
     public function getActiveRiskCount(): int
     {
-        return $this->identifiedRisks->filter(fn(Risk $r): bool => $r->getStatus()?->isHandled() !== true)->count();
+        return $this->identifiedRisks->filter(fn (Risk $r): bool => $r->getStatus()?->isHandled() !== true)->count();
     }
 
     /**
@@ -735,7 +738,7 @@ class BusinessProcess
         $cutoffDate = new DateTimeImmutable("-{$days} days");
 
         return $this->incidents->filter(
-            fn($incident): bool => $incident->getDetectedAt() >= $cutoffDate
+            fn ($incident): bool => $incident->getDetectedAt() >= $cutoffDate
         )->count();
     }
 
@@ -796,7 +799,7 @@ class BusinessProcess
     public function getActualAverageRecoveryTime(): ?int
     {
         $resolvedIncidents = $this->incidents->filter(
-            fn($incident): bool => $incident->getResolvedAt() instanceof DateTimeInterface
+            fn ($incident): bool => $incident->getResolvedAt() instanceof DateTimeInterface
         );
 
         if ($resolvedIncidents->isEmpty()) {
@@ -829,7 +832,7 @@ class BusinessProcess
         }
 
         $incidents = $this->incidents->toArray();
-        usort($incidents, fn($a, $b): int => $b->getDetectedAt() <=> $a->getDetectedAt());
+        usort($incidents, fn ($a, $b): int => $b->getDetectedAt() <=> $a->getDetectedAt());
 
         return $incidents[0];
     }

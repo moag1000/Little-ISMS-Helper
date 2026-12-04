@@ -14,7 +14,8 @@ final readonly class ExecuteScheduledTaskMessage
     public function __construct(
         private readonly int $taskId,
         private readonly DateTimeImmutable $scheduledAt = new DateTimeImmutable()
-    ) {}
+    ) {
+    }
 
     public function getTaskId(): int
     {

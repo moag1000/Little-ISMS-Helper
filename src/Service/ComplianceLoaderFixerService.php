@@ -60,7 +60,8 @@ final class ComplianceLoaderFixerService
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
         private readonly FrameworkLoaderRegistry $loaderRegistry,
-    ) {}
+    ) {
+    }
 
     /**
      * @return list<array{code:string, label:string, loaded_count:int, framework_id:?int, exists:bool}>

@@ -148,7 +148,7 @@ class ProcessCertificateOcrJobTest extends KernelTestCase
         // hermetically: a ModuleConfigurationService subclass forces the module
         // state, and the $binaryResolver closure forces binary presence/absence.
         // No YAML file writes, no dependency on the host's real binaries.
-        $modules = new class($projectDir, $ocrAvailable) extends ModuleConfigurationService {
+        $modules = new class ($projectDir, $ocrAvailable) extends ModuleConfigurationService {
             public function __construct(string $projectDir, private readonly bool $active)
             {
                 parent::__construct($projectDir);
@@ -164,11 +164,11 @@ class ProcessCertificateOcrJobTest extends KernelTestCase
             }
         };
 
-        $resolver = static fn(string $bin): ?string => $ocrAvailable ? '/usr/bin/' . $bin : null;
+        $resolver = static fn (string $bin): ?string => $ocrAvailable ? '/usr/bin/' . $bin : null;
 
         $detector = new OcrCapabilityDetector($modules, 'pdftotext', 'tesseract', $resolver);
 
-        $pdfExtractor = new class($pdfText) extends PdfTextExtractor {
+        $pdfExtractor = new class ($pdfText) extends PdfTextExtractor {
             public function __construct(private readonly string $text)
             {
                 parent::__construct();

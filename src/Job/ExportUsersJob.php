@@ -67,7 +67,7 @@ final class ExportUsersJob implements AsyncJobInterface
             ], escape: '\\');
 
             foreach ($users as $i => $user) {
-                $roles = array_map(static fn(Role $role): ?string => $role->getName(), $user->getCustomRoles()->toArray());
+                $roles = array_map(static fn (Role $role): ?string => $role->getName(), $user->getCustomRoles()->toArray());
 
                 $row = [
                     $user->getId(),

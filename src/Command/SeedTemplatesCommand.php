@@ -50,18 +50,38 @@ final class SeedTemplatesCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('registry', 'r', InputOption::VALUE_REQUIRED,
+            ->addOption(
+                'registry',
+                'r',
+                InputOption::VALUE_REQUIRED,
                 'Glob-style key filter (e.g. `vvt.*`, `risk.bsi.*`). Default: all.',
-                '*')
-            ->addOption('tenant', 't', InputOption::VALUE_REQUIRED,
-                'Tenant slug / name to apply templates to.')
-            ->addOption('tenant-id', null, InputOption::VALUE_REQUIRED,
-                'Tenant ID (alternative to --tenant).')
-            ->addOption('language', 'l', InputOption::VALUE_REQUIRED,
+                '*'
+            )
+            ->addOption(
+                'tenant',
+                't',
+                InputOption::VALUE_REQUIRED,
+                'Tenant slug / name to apply templates to.'
+            )
+            ->addOption(
+                'tenant-id',
+                null,
+                InputOption::VALUE_REQUIRED,
+                'Tenant ID (alternative to --tenant).'
+            )
+            ->addOption(
+                'language',
+                'l',
+                InputOption::VALUE_REQUIRED,
                 'Filter by template language (`de` or `en`). Default: de.',
-                'de')
-            ->addOption('dry-run', null, InputOption::VALUE_NONE,
-                'Preview only — do not persist any entities.');
+                'de'
+            )
+            ->addOption(
+                'dry-run',
+                null,
+                InputOption::VALUE_NONE,
+                'Preview only — do not persist any entities.'
+            );
     }
 
     #[\Override]

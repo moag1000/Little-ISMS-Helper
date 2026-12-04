@@ -27,7 +27,8 @@ final class DataSubjectRequestAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly DataSubjectRequestRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

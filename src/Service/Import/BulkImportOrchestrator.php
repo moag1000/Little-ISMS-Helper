@@ -65,7 +65,8 @@ class BulkImportOrchestrator
         private readonly ?EntityManagerRecovery $emRecovery = null,
         private readonly ?ImportEntityWriter $writer = null,
         private readonly ?ProtectedUploads $protectedUploads = null,
-    ) {}
+    ) {
+    }
 
     // -------------------------------------------------------------------------
     // Step 1: upload

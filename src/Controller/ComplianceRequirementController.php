@@ -57,7 +57,8 @@ class ComplianceRequirementController extends AbstractController
         private readonly PersonRepository $personRepository,
         private readonly TranslatorInterface $translator,
         private readonly RequirementEvidence $requirementEvidence,
-    ) {}
+    ) {
+    }
 
     /** A requirement uploaded by another tenant does not exist for this tenant (SUPER_ADMIN sees all). */
     private function assertRequirementVisible(ComplianceRequirement $requirement): void

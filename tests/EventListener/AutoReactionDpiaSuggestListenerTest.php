@@ -144,11 +144,15 @@ class AutoReactionDpiaSuggestListenerTest extends TestCase
         $em->method('getRepository')->willReturn($repo);
         $em->method('isOpen')->willReturn(true);
         $em->method('contains')->willReturn(true);
-        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) { $persisted[] = $e; });
+        $em->method('persist')->willReturnCallback(static function ($e) use (&$persisted) {
+            $persisted[] = $e;
+        });
         $em->expects($this->once())->method('flush');
 
         $loggedWarning = false;
-        $this->logger->method('warning')->willReturnCallback(static function () use (&$loggedWarning) { $loggedWarning = true; });
+        $this->logger->method('warning')->willReturnCallback(static function () use (&$loggedWarning) {
+            $loggedWarning = true;
+        });
 
         $args = new PostPersistEventArgs($activity, $em);
         $this->listener->postPersist($activity, $args);
@@ -157,7 +161,7 @@ class AutoReactionDpiaSuggestListenerTest extends TestCase
 
         $dpiaInstances = array_values(array_filter(
             $persisted,
-            static fn($e) => $e instanceof DataProtectionImpactAssessment,
+            static fn ($e) => $e instanceof DataProtectionImpactAssessment,
         ));
         $this->assertCount(1, $dpiaInstances, 'High-risk activity must persist DPIA skeleton');
         $this->assertFalse($loggedWarning, 'No warning expected on success path');

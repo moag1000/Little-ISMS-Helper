@@ -94,7 +94,7 @@ final class PreviewInheritanceCommand extends Command
                 'created' => $result['created'],
                 'skipped' => $result['skipped'],
                 'suggestions' => array_map(
-                    fn(array $r): array => [
+                    fn (array $r): array => [
                         'target' => $r[0],
                         'source' => $r[1],
                         'source_framework' => $r[2],

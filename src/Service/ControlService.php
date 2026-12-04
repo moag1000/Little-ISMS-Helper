@@ -20,7 +20,8 @@ final class ControlService
         private readonly ControlRepository $controlRepository,
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?CorporateGovernanceRepository $corporateGovernanceRepository = null
-    ) {}
+    ) {
+    }
 
     /**
      * Get all controls visible to a tenant (own + inherited based on governance)

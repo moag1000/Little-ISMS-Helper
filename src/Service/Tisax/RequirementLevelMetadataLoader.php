@@ -35,7 +35,8 @@ final class RequirementLevelMetadataLoader
     public function __construct(
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
-    ) {}
+    ) {
+    }
 
     /**
      * Return the level-metadata record for a given VDA-ISA control ID.

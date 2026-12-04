@@ -59,7 +59,7 @@ class AssetRepositoryIntegrationTest extends KernelTestCase
         $results = $this->repository->findActiveAssets($tenant);
 
         $this->assertCount(2, $results);
-        $ids = array_map(fn(Asset $a): int => $a->getId(), $results);
+        $ids = array_map(fn (Asset $a): int => $a->getId(), $results);
         $this->assertContains($active1->getId(), $ids);
         $this->assertContains($active2->getId(), $ids);
     }

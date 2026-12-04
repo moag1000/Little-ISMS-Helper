@@ -55,7 +55,7 @@ final class ImportSchemaRegistry
     /** @return list<string> entity types backed by a schema */
     public function supportedEntityTypes(): array
     {
-        return array_map(static fn(ImportSchemaProviderInterface $p): string => $p->getSchema()->entityType, $this->providers);
+        return array_map(static fn (ImportSchemaProviderInterface $p): string => $p->getSchema()->entityType, $this->providers);
     }
 
     private function findProvider(string $entityType): ?ImportSchemaProviderInterface

@@ -40,19 +40,71 @@ class LifecycleConfig
     #[ORM\JoinColumn(name: 'updated_by_user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     private ?User $updatedByUser = null;
 
-    public function getId(): ?int { return $this->id; }
-    public function getTenant(): Tenant { return $this->tenant; }
-    public function setTenant(Tenant $t): self { $this->tenant = $t; return $this; }
-    public function getWorkflowName(): string { return $this->workflowName; }
-    public function setWorkflowName(string $n): self { $this->workflowName = $n; return $this; }
-    public function getTransitionName(): string { return $this->transitionName; }
-    public function setTransitionName(string $n): self { $this->transitionName = $n; return $this; }
-    public function getConfigKey(): string { return $this->configKey; }
-    public function setConfigKey(string $k): self { $this->configKey = $k; return $this; }
-    public function getConfigValue(): mixed { return $this->configValue; }
-    public function setConfigValue(mixed $v): self { $this->configValue = $v; return $this; }
-    public function getUpdatedAt(): \DateTimeImmutable { return $this->updatedAt; }
-    public function setUpdatedAt(\DateTimeImmutable $d): self { $this->updatedAt = $d; return $this; }
-    public function getUpdatedByUser(): ?User { return $this->updatedByUser; }
-    public function setUpdatedByUser(?User $u): self { $this->updatedByUser = $u; return $this; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getTenant(): Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(Tenant $t): self
+    {
+        $this->tenant = $t;
+        return $this;
+    }
+    public function getWorkflowName(): string
+    {
+        return $this->workflowName;
+    }
+    public function setWorkflowName(string $n): self
+    {
+        $this->workflowName = $n;
+        return $this;
+    }
+    public function getTransitionName(): string
+    {
+        return $this->transitionName;
+    }
+    public function setTransitionName(string $n): self
+    {
+        $this->transitionName = $n;
+        return $this;
+    }
+    public function getConfigKey(): string
+    {
+        return $this->configKey;
+    }
+    public function setConfigKey(string $k): self
+    {
+        $this->configKey = $k;
+        return $this;
+    }
+    public function getConfigValue(): mixed
+    {
+        return $this->configValue;
+    }
+    public function setConfigValue(mixed $v): self
+    {
+        $this->configValue = $v;
+        return $this;
+    }
+    public function getUpdatedAt(): \DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+    public function setUpdatedAt(\DateTimeImmutable $d): self
+    {
+        $this->updatedAt = $d;
+        return $this;
+    }
+    public function getUpdatedByUser(): ?User
+    {
+        return $this->updatedByUser;
+    }
+    public function setUpdatedByUser(?User $u): self
+    {
+        $this->updatedByUser = $u;
+        return $this;
+    }
 }

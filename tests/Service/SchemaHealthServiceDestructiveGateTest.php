@@ -39,14 +39,20 @@ class SchemaHealthServiceDestructiveGateTest extends TestCase
         $df = $this->createMock(DependencyFactory::class);
         $audit = $this->createMock(AuditLogger::class);
 
-        return new class($em, $audit, $df, $stubSql) extends SchemaHealthService {
+        return new class ($em, $audit, $df, $stubSql) extends SchemaHealthService {
             /** @param list<string> $stub */
             public function __construct($em, $audit, $df, private array $stub)
             {
                 parent::__construct($em, $audit, $df);
             }
-            protected function pendingMigrationVersions(): array { return []; }
-            protected function computeUpdateSql(): array { return $this->stub; }
+            protected function pendingMigrationVersions(): array
+            {
+                return [];
+            }
+            protected function computeUpdateSql(): array
+            {
+                return $this->stub;
+            }
         };
     }
 

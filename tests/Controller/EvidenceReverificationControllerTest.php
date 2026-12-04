@@ -62,14 +62,14 @@ class EvidenceReverificationControllerTest extends TestCase
 
         $this->container = $this->createMock(ContainerInterface::class);
         $this->container->method('has')->willReturnCallback(
-            static fn(string $id): bool => in_array($id, [
+            static fn (string $id): bool => in_array($id, [
                 'security.csrf.token_manager',
                 'security.token_storage',
                 'security.authorization_checker',
             ], true),
         );
         $this->container->method('get')->willReturnCallback(
-            fn(string $id): object => match ($id) {
+            fn (string $id): object => match ($id) {
                 'security.csrf.token_manager' => $this->csrfTokenManager,
                 'security.token_storage' => $tokenStorage,
                 'security.authorization_checker' => $authChecker,

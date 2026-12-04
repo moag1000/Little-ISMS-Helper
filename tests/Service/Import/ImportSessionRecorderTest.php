@@ -121,19 +121,37 @@ final class ImportSessionRecorderTest extends KernelTestCase
 
         // 3 rows: 1 import, 1 skip, 1 error (matches plan assertion).
         $this->recorder->recordRow(
-            $session, 1, ImportRowEvent::DECISION_IMPORT,
-            'ComplianceMapping', 42,
-            null, ['mapping_percentage' => 80], ['row' => 1], null,
+            $session,
+            1,
+            ImportRowEvent::DECISION_IMPORT,
+            'ComplianceMapping',
+            42,
+            null,
+            ['mapping_percentage' => 80],
+            ['row' => 1],
+            null,
         );
         $this->recorder->recordRow(
-            $session, 2, ImportRowEvent::DECISION_SKIP,
-            null, null,
-            null, null, ['row' => 2], 'column count mismatch',
+            $session,
+            2,
+            ImportRowEvent::DECISION_SKIP,
+            null,
+            null,
+            null,
+            null,
+            ['row' => 2],
+            'column count mismatch',
         );
         $this->recorder->recordRow(
-            $session, 3, ImportRowEvent::DECISION_ERROR,
-            null, null,
-            null, null, ['row' => 3], 'framework not found',
+            $session,
+            3,
+            ImportRowEvent::DECISION_ERROR,
+            null,
+            null,
+            null,
+            null,
+            ['row' => 3],
+            'framework not found',
         );
 
         $this->recorder->closeSession($session, ImportSession::STATUS_COMMITTED);
@@ -167,9 +185,15 @@ final class ImportSessionRecorderTest extends KernelTestCase
         // Build a payload that serialises well beyond 4 KB.
         $giant = ['blob' => str_repeat('x', 10_000)];
         $event = $this->recorder->recordRow(
-            $session, 1, ImportRowEvent::DECISION_IMPORT,
-            'ComplianceMapping', 1,
-            null, $giant, $giant, null,
+            $session,
+            1,
+            ImportRowEvent::DECISION_IMPORT,
+            'ComplianceMapping',
+            1,
+            null,
+            $giant,
+            $giant,
+            null,
         );
 
         // Force flush so the string is what will be persisted.

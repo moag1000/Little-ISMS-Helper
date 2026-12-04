@@ -94,7 +94,7 @@ final class MappingQualityReportCommandTest extends TestCase
 
         $this->frameworkRepository
             ->method('findOneBy')
-            ->willReturnCallback(fn(array $c) => match ($c['code']) {
+            ->willReturnCallback(fn (array $c) => match ($c['code']) {
                 'NIS2'           => $this->nis2,
                 'BSI_GRUNDSCHUTZ' => $this->bsi,
                 default          => null,
@@ -128,7 +128,7 @@ final class MappingQualityReportCommandTest extends TestCase
 
         $this->frameworkRepository
             ->method('findOneBy')
-            ->willReturnCallback(fn(array $c) => match ($c['code']) {
+            ->willReturnCallback(fn (array $c) => match ($c['code']) {
                 'NIS2'           => $this->nis2,
                 'BSI_GRUNDSCHUTZ' => $this->bsi,
                 default          => null,
@@ -153,7 +153,7 @@ final class MappingQualityReportCommandTest extends TestCase
 
         $this->frameworkRepository
             ->method('findOneBy')
-            ->willReturnCallback(fn(array $c) => match ($c['code']) {
+            ->willReturnCallback(fn (array $c) => match ($c['code']) {
                 'NIS2'           => $this->nis2,
                 'BSI_GRUNDSCHUTZ' => $this->bsi,
                 default          => null,
@@ -177,7 +177,7 @@ final class MappingQualityReportCommandTest extends TestCase
 
         $this->frameworkRepository
             ->method('findOneBy')
-            ->willReturnCallback(fn(array $c) => match ($c['code']) {
+            ->willReturnCallback(fn (array $c) => match ($c['code']) {
                 'NIS2'           => $this->nis2,
                 'BSI_GRUNDSCHUTZ' => $this->bsi,
                 default          => null,

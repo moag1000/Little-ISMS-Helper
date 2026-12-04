@@ -72,7 +72,8 @@ final class BusinessContinuityPlanCloner implements EntityClonerInterface
         }
 
         $baseName = (string) $source->getName();
-        $clone->setName($titleOverride !== null && $titleOverride !== ''
+        $clone->setName(
+            $titleOverride !== null && $titleOverride !== ''
             ? $titleOverride
             : ($baseName !== '' ? $baseName . ' (Kopie)' : 'Kopie')
         );

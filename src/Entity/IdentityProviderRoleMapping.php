@@ -70,36 +70,102 @@ class IdentityProviderRoleMapping
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $auditDescription = null;
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): self { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): self
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getIdentityProvider(): ?IdentityProvider { return $this->identityProvider; }
-    public function setIdentityProvider(?IdentityProvider $idp): self { $this->identityProvider = $idp; return $this; }
+    public function getIdentityProvider(): ?IdentityProvider
+    {
+        return $this->identityProvider;
+    }
+    public function setIdentityProvider(?IdentityProvider $idp): self
+    {
+        $this->identityProvider = $idp;
+        return $this;
+    }
 
-    public function getClaimKey(): string { return $this->claimKey; }
-    public function setClaimKey(string $v): self { $this->claimKey = $v; return $this; }
+    public function getClaimKey(): string
+    {
+        return $this->claimKey;
+    }
+    public function setClaimKey(string $v): self
+    {
+        $this->claimKey = $v;
+        return $this;
+    }
 
-    public function getClaimValueExpression(): string { return $this->claimValueExpression; }
-    public function setClaimValueExpression(string $v): self { $this->claimValueExpression = $v; return $this; }
+    public function getClaimValueExpression(): string
+    {
+        return $this->claimValueExpression;
+    }
+    public function setClaimValueExpression(string $v): self
+    {
+        $this->claimValueExpression = $v;
+        return $this;
+    }
 
-    public function getAssignedRole(): string { return $this->assignedRole; }
-    public function setAssignedRole(string $v): self { $this->assignedRole = $v; return $this; }
+    public function getAssignedRole(): string
+    {
+        return $this->assignedRole;
+    }
+    public function setAssignedRole(string $v): self
+    {
+        $this->assignedRole = $v;
+        return $this;
+    }
 
     /** @return list<string> */
-    public function getAssignedPermissions(): array { return $this->assignedPermissions; }
+    public function getAssignedPermissions(): array
+    {
+        return $this->assignedPermissions;
+    }
     /** @param array<array-key, string> $perms reindexed to a list */
-    public function setAssignedPermissions(array $perms): self { $this->assignedPermissions = array_values($perms); return $this; }
+    public function setAssignedPermissions(array $perms): self
+    {
+        $this->assignedPermissions = array_values($perms);
+        return $this;
+    }
 
-    public function getPriority(): int { return $this->priority; }
-    public function setPriority(int $v): self { $this->priority = $v; return $this; }
+    public function getPriority(): int
+    {
+        return $this->priority;
+    }
+    public function setPriority(int $v): self
+    {
+        $this->priority = $v;
+        return $this;
+    }
 
-    public function isActive(): bool { return $this->isActive; }
-    public function setIsActive(bool $v): self { $this->isActive = $v; return $this; }
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+    public function setIsActive(bool $v): self
+    {
+        $this->isActive = $v;
+        return $this;
+    }
 
-    public function getAuditDescription(): ?string { return $this->auditDescription; }
-    public function setAuditDescription(?string $v): self { $this->auditDescription = $v; return $this; }
+    public function getAuditDescription(): ?string
+    {
+        return $this->auditDescription;
+    }
+    public function setAuditDescription(?string $v): self
+    {
+        $this->auditDescription = $v;
+        return $this;
+    }
 
     /**
      * Evaluate whether $claimValue matches this mapping's expression.

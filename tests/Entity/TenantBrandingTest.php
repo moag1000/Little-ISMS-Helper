@@ -49,8 +49,11 @@ class TenantBrandingTest extends TestCase
         $b = new Tenant();
         $b->setName('Tochter GmbH');
         $branding->setTenant($b);
-        $this->assertSame($b, $branding->getTenant(),
-            '1:1 tenant relation is overwritable in-memory; uniqueness enforced at DB');
+        $this->assertSame(
+            $b,
+            $branding->getTenant(),
+            '1:1 tenant relation is overwritable in-memory; uniqueness enforced at DB'
+        );
     }
 
     #[Test]
@@ -58,12 +61,21 @@ class TenantBrandingTest extends TestCase
     {
         $branding = new TenantBranding();
 
-        $this->assertSame('#0d6efd', $branding->getPrimaryColor(),
-            'primary color defaults to Bootstrap blue');
-        $this->assertSame('#6c757d', $branding->getSecondaryColor(),
-            'secondary color defaults to Bootstrap secondary grey');
-        $this->assertSame('Inter', $branding->getFontFamily(),
-            'font family defaults to Inter');
+        $this->assertSame(
+            '#0d6efd',
+            $branding->getPrimaryColor(),
+            'primary color defaults to Bootstrap blue'
+        );
+        $this->assertSame(
+            '#6c757d',
+            $branding->getSecondaryColor(),
+            'secondary color defaults to Bootstrap secondary grey'
+        );
+        $this->assertSame(
+            'Inter',
+            $branding->getFontFamily(),
+            'font family defaults to Inter'
+        );
         $this->assertNull($branding->getLogoPath());
         $this->assertNull($branding->getHeaderHtml());
         $this->assertNull($branding->getFooterHtml());

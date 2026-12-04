@@ -48,22 +48,63 @@ class SampleDataImport
         $this->importedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getSampleKey(): string { return $this->sampleKey; }
-    public function setSampleKey(string $key): static { $this->sampleKey = $key; return $this; }
+    public function getSampleKey(): string
+    {
+        return $this->sampleKey;
+    }
+    public function setSampleKey(string $key): static
+    {
+        $this->sampleKey = $key;
+        return $this;
+    }
 
-    public function getEntityClass(): string { return $this->entityClass; }
-    public function setEntityClass(string $class): static { $this->entityClass = $class; return $this; }
+    public function getEntityClass(): string
+    {
+        return $this->entityClass;
+    }
+    public function setEntityClass(string $class): static
+    {
+        $this->entityClass = $class;
+        return $this;
+    }
 
-    public function getEntityId(): int { return $this->entityId; }
-    public function setEntityId(int $id): static { $this->entityId = $id; return $this; }
+    public function getEntityId(): int
+    {
+        return $this->entityId;
+    }
+    public function setEntityId(int $id): static
+    {
+        $this->entityId = $id;
+        return $this;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getImportedAt(): DateTimeImmutable { return $this->importedAt; }
+    public function getImportedAt(): DateTimeImmutable
+    {
+        return $this->importedAt;
+    }
 
-    public function getImportedBy(): ?User { return $this->importedBy; }
-    public function setImportedBy(?User $user): static { $this->importedBy = $user; return $this; }
+    public function getImportedBy(): ?User
+    {
+        return $this->importedBy;
+    }
+    public function setImportedBy(?User $user): static
+    {
+        $this->importedBy = $user;
+        return $this;
+    }
 }

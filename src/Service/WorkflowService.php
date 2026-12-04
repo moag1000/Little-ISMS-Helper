@@ -513,8 +513,7 @@ class WorkflowService
         ?string $reason = null,
         ?WorkflowStep $authorizedForStep = null,
         bool $automatic = false,
-    ): ?WorkflowStep
-    {
+    ): ?WorkflowStep {
         $workflow = $workflowInstance->getWorkflow();
         $currentStep = $workflowInstance->getCurrentStep();
 
@@ -683,7 +682,7 @@ class WorkflowService
             // Verify at least one of the assigned users exists in this tenant and is active
             $activeAssigned = array_filter(
                 $this->userRepository->findByIdsInTenant($approverUsers, $tenant),
-                static fn(User $user): bool => $user->isActive(),
+                static fn (User $user): bool => $user->isActive(),
             );
             if ($activeAssigned !== []) {
                 return true;
@@ -909,7 +908,7 @@ class WorkflowService
             'status' => ['pending', 'in_progress']
         ]);
 
-        return array_filter($instances, fn(WorkflowInstance $workflowInstance): bool => $workflowInstance->isOverdue());
+        return array_filter($instances, fn (WorkflowInstance $workflowInstance): bool => $workflowInstance->isOverdue());
     }
 
     /**

@@ -29,7 +29,8 @@ final class LifecycleChoiceType extends AbstractType
 {
     public function __construct(
         private readonly LifecycleRegistry $registry,
-    ) {}
+    ) {
+    }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

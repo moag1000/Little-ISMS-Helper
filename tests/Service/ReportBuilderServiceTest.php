@@ -70,7 +70,7 @@ class ReportBuilderServiceTest extends TestCase
 
         // Setup translator mock to return the key as translation
         $this->translator->method('trans')
-            ->willReturnCallback(fn(string $key) => $key);
+            ->willReturnCallback(fn (string $key) => $key);
 
         $modules = $this->createStub(ModuleConfigurationService::class);
         $modules->method('isModuleActive')->willReturn(true);

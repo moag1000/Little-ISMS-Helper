@@ -41,7 +41,8 @@ class ComplianceMappingAdminController extends AbstractController
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         private readonly EntityManagerInterface $em,
         private readonly ?TranslatorInterface $translator = null,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {

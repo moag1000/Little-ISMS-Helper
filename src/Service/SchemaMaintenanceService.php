@@ -303,7 +303,7 @@ class SchemaMaintenanceService
                         count($autoMarked),
                         count($autoMarkFailed),
                         implode(' | ', array_slice(array_map(
-                            fn($v, $e) => "$v: $e",
+                            fn ($v, $e) => "$v: $e",
                             array_keys($autoMarkFailed),
                             array_values($autoMarkFailed),
                         ), 0, 3)),

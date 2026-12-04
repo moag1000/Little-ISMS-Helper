@@ -63,7 +63,8 @@ class ComplianceController extends AbstractController
         private readonly MappingOnboardingService $mappingOnboarding,
         private readonly \App\Service\Compliance\MappingStatistics $mappingStatistics,
         private readonly \App\Repository\ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -336,7 +337,7 @@ class ComplianceController extends AbstractController
                         $coveredRequirements[$targetReqId] = $pct;
                     }
                 }
-                $totalCoveragePct = array_sum(array_map(static fn(int $c): int => min(100, $c), $coveredRequirements));
+                $totalCoveragePct = array_sum(array_map(static fn (int $c): int => min(100, $c), $coveredRequirements));
                 $avgCoverage = $targetRequirements > 0 ? round($totalCoveragePct / $targetRequirements, 2) : 0;
 
                 $coverage = [
@@ -345,9 +346,9 @@ class ComplianceController extends AbstractController
                     'total_target_requirements' => $targetRequirements,
                     'covered_requirements'   => count($coveredRequirements),
                     'coverage_percentage'    => $avgCoverage,
-                    'strong_mappings'        => count(array_filter($coveredRequirements, fn(int $c): bool => $c >= 100)),
-                    'partial_mappings'       => count(array_filter($coveredRequirements, fn(int $c): bool => $c >= 50 && $c < 100)),
-                    'weak_mappings'          => count(array_filter($coveredRequirements, fn(int $c): bool => $c < 50)),
+                    'strong_mappings'        => count(array_filter($coveredRequirements, fn (int $c): bool => $c >= 100)),
+                    'partial_mappings'       => count(array_filter($coveredRequirements, fn (int $c): bool => $c >= 50 && $c < 100)),
+                    'weak_mappings'          => count(array_filter($coveredRequirements, fn (int $c): bool => $c < 50)),
                 ];
 
                 $mappingMatrix[$framework->id][$targetFramework->id] = [
@@ -447,12 +448,12 @@ class ComplianceController extends AbstractController
                 // Get unique categories from each framework
                 $framework1Categories = array_unique(
                     array_filter(
-                        array_map(fn(ComplianceRequirement $req): ?string => $req->getCategory(), $selectedFramework1->requirements->toArray())
+                        array_map(fn (ComplianceRequirement $req): ?string => $req->getCategory(), $selectedFramework1->requirements->toArray())
                     )
                 );
                 $framework2Categories = array_unique(
                     array_filter(
-                        array_map(fn(ComplianceRequirement $req): ?string => $req->getCategory(), $selectedFramework2->requirements->toArray())
+                        array_map(fn (ComplianceRequirement $req): ?string => $req->getCategory(), $selectedFramework2->requirements->toArray())
                     )
                 );
 
@@ -461,7 +462,7 @@ class ComplianceController extends AbstractController
                 $mappedCount = 0;
 
                 // Two bulk queries instead of two per requirement (N+1).
-                $mapQb = fn(string $near, string $far) => $this->complianceMappingRepository->createQueryBuilder('cm')
+                $mapQb = fn (string $near, string $far) => $this->complianceMappingRepository->createQueryBuilder('cm')
                     ->select('cm', 'nr', 'fr')
                     ->join(sprintf('cm.%sRequirement', $near), 'nr')
                     ->join(sprintf('cm.%sRequirement', $far), 'fr')

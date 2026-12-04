@@ -94,7 +94,7 @@ final readonly class EntityDataExporter
             ];
         }
 
-        usort($entities, static fn(array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($entities, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
 
         return $entities;
     }
@@ -119,7 +119,7 @@ final readonly class EntityDataExporter
     {
         $classNames = array_values(array_filter(
             is_array($classNames) ? $classNames : iterator_to_array($classNames, false),
-            static fn(mixed $c): bool => is_string($c),
+            static fn (mixed $c): bool => is_string($c),
         ));
         $total = count($classNames);
         $exportData = [];
@@ -136,7 +136,7 @@ final readonly class EntityDataExporter
             }
 
             $exportData[$shortName] = array_map(
-                fn(object $entity): array => $this->entityToArray($meta, $entity),
+                fn (object $entity): array => $this->entityToArray($meta, $entity),
                 $this->loadRows($meta, $scope),
             );
         }

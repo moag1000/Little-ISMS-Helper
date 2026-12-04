@@ -30,8 +30,11 @@ final class Iso27005ThreatCatalogProviderTest extends TestCase
             $this->assertSame(Risk::class, $template->entityClass);
             $this->assertSame('risks', $template->module);
             $this->assertNotNull($template->items, sprintf('Template %s must be bulk-mode', $template->key));
-            $this->assertGreaterThanOrEqual(28, count($template->items),
-                'ISO 27005 catalog should ship ~30 threats');
+            $this->assertGreaterThanOrEqual(
+                28,
+                count($template->items),
+                'ISO 27005 catalog should ship ~30 threats'
+            );
         }
     }
 
@@ -42,8 +45,11 @@ final class Iso27005ThreatCatalogProviderTest extends TestCase
         foreach ($provider->provide() as $template) {
             foreach ($template->items as $i => $item) {
                 foreach (['title', 'category', 'threat', 'description'] as $field) {
-                    $this->assertArrayHasKey($field, $item,
-                        sprintf('%s item %d missing field %s', $template->key, $i, $field));
+                    $this->assertArrayHasKey(
+                        $field,
+                        $item,
+                        sprintf('%s item %d missing field %s', $template->key, $i, $field)
+                    );
                     $this->assertNotEmpty($item[$field]);
                 }
             }

@@ -11,7 +11,6 @@ use App\Repository\DocumentRepository;
 use App\Repository\EntityTagRepository;
 use App\Repository\TagRepository;
 use DateTimeImmutable;
-
 // Imported for the MATCHER_SAMMELPOLITIK constant — the inventory service
 // reads matcher suggestions to decide split_to_topics vs replace defaults.
 use App\Service\PolicyWizard\ExistingDocumentMatcher;

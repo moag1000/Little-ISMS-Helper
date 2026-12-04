@@ -25,8 +25,11 @@ final class JsTranslationsExtensionTest extends KernelTestCase
         self::assertSame('Abbrechen', $de['cancel'] ?? null);
         self::assertSame('Cancel', $en['cancel'] ?? null);
         self::assertArrayNotHasKey('ui.js.cancel', $de);
-        self::assertSame([], array_values(array_filter(array_keys($de), static fn (string $k): bool => str_starts_with($k, 'json_builder'))),
-            'only ui.js.* is shipped, not the rest of the ui domain');
+        self::assertSame(
+            [],
+            array_values(array_filter(array_keys($de), static fn (string $k): bool => str_starts_with($k, 'json_builder'))),
+            'only ui.js.* is shipped, not the rest of the ui domain'
+        );
     }
 
     #[Test]

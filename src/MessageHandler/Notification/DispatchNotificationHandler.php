@@ -32,7 +32,8 @@ class DispatchNotificationHandler
         private readonly WebhookChannel $webhookChannel,
         private readonly InAppChannel $inAppChannel,
         private readonly EntityManagerInterface $entityManager,
-    ) {}
+    ) {
+    }
 
     public function __invoke(DispatchNotificationMessage $message): void
     {

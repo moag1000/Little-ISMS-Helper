@@ -36,7 +36,9 @@ class ThreatIntelligenceBulkActionTest extends WebTestCase
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $lock = static::getContainer()->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         $uid = uniqid('bulk_ti_', true);
         $this->tenant = (new Tenant())->setName('Tenant ' . $uid)->setCode('thi_' . substr($uid, -7));
@@ -47,9 +49,28 @@ class ThreatIntelligenceBulkActionTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        if ($this->userRole) { try { $x = $this->em->find(User::class, $this->userRole->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
-        if ($this->tenant) { try { $x = $this->em->find(Tenant::class, $this->tenant->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
-        try { $this->em->flush(); } catch (\Exception) {}
+        if ($this->userRole) {
+            try {
+                $x = $this->em->find(User::class, $this->userRole->getId());
+                if ($x) {
+                    $this->em->remove($x);
+                }
+            } catch (\Exception) {
+            }
+        }
+        if ($this->tenant) {
+            try {
+                $x = $this->em->find(Tenant::class, $this->tenant->getId());
+                if ($x) {
+                    $this->em->remove($x);
+                }
+            } catch (\Exception) {
+            }
+        }
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -64,8 +85,14 @@ class ThreatIntelligenceBulkActionTest extends WebTestCase
     #[Test]
     public function exportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/threat-intelligence/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [99999], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/threat-intelligence/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [99999], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -73,8 +100,14 @@ class ThreatIntelligenceBulkActionTest extends WebTestCase
     public function exportReturns400ForEmptyIds(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/threat-intelligence/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/threat-intelligence/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_BAD_REQUEST);
     }
 
@@ -83,8 +116,14 @@ class ThreatIntelligenceBulkActionTest extends WebTestCase
     {
         $this->client->loginUser($this->userRole);
         // Non-existent ID — endpoint should return 404 since no exportable items found
-        $this->client->request('POST', '/en/threat-intelligence/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [99999998], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/threat-intelligence/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [99999998], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

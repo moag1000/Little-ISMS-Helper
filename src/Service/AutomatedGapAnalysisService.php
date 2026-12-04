@@ -285,7 +285,8 @@ final class AutomatedGapAnalysisService
     /**
      * Create evidence gap
      */
-    private function createEvidenceGap(ComplianceMapping $complianceMapping): MappingGapItem {
+    private function createEvidenceGap(ComplianceMapping $complianceMapping): MappingGapItem
+    {
         $mappingGapItem = new MappingGapItem();
         $mappingGapItem->setMapping($complianceMapping);
         $mappingGapItem->setGapType('evidence_gap');

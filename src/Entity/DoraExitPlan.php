@@ -150,40 +150,119 @@ class DoraExitPlan
         $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): static { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): static
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getSupplier(): ?Supplier { return $this->supplier; }
-    public function setSupplier(?Supplier $supplier): static { $this->supplier = $supplier; return $this; }
+    public function getSupplier(): ?Supplier
+    {
+        return $this->supplier;
+    }
+    public function setSupplier(?Supplier $supplier): static
+    {
+        $this->supplier = $supplier;
+        return $this;
+    }
 
-    public function getExitTrigger(): ?string { return $this->exitTrigger; }
-    public function setExitTrigger(?string $exitTrigger): static { $this->exitTrigger = $exitTrigger; return $this; }
+    public function getExitTrigger(): ?string
+    {
+        return $this->exitTrigger;
+    }
+    public function setExitTrigger(?string $exitTrigger): static
+    {
+        $this->exitTrigger = $exitTrigger;
+        return $this;
+    }
 
-    public function getDataReturnFormat(): ?string { return $this->dataReturnFormat; }
-    public function setDataReturnFormat(?string $dataReturnFormat): static { $this->dataReturnFormat = $dataReturnFormat; return $this; }
+    public function getDataReturnFormat(): ?string
+    {
+        return $this->dataReturnFormat;
+    }
+    public function setDataReturnFormat(?string $dataReturnFormat): static
+    {
+        $this->dataReturnFormat = $dataReturnFormat;
+        return $this;
+    }
 
-    public function isDataDeletionConfirmation(): bool { return $this->dataDeletionConfirmation; }
-    public function setDataDeletionConfirmation(bool $dataDeletionConfirmation): static { $this->dataDeletionConfirmation = $dataDeletionConfirmation; return $this; }
+    public function isDataDeletionConfirmation(): bool
+    {
+        return $this->dataDeletionConfirmation;
+    }
+    public function setDataDeletionConfirmation(bool $dataDeletionConfirmation): static
+    {
+        $this->dataDeletionConfirmation = $dataDeletionConfirmation;
+        return $this;
+    }
 
-    public function getDeletionCertificateDoc(): ?Document { return $this->deletionCertificateDoc; }
-    public function setDeletionCertificateDoc(?Document $deletionCertificateDoc): static { $this->deletionCertificateDoc = $deletionCertificateDoc; return $this; }
+    public function getDeletionCertificateDoc(): ?Document
+    {
+        return $this->deletionCertificateDoc;
+    }
+    public function setDeletionCertificateDoc(?Document $deletionCertificateDoc): static
+    {
+        $this->deletionCertificateDoc = $deletionCertificateDoc;
+        return $this;
+    }
 
-    public function getMigrationPath(): ?string { return $this->migrationPath; }
-    public function setMigrationPath(?string $migrationPath): static { $this->migrationPath = $migrationPath; return $this; }
+    public function getMigrationPath(): ?string
+    {
+        return $this->migrationPath;
+    }
+    public function setMigrationPath(?string $migrationPath): static
+    {
+        $this->migrationPath = $migrationPath;
+        return $this;
+    }
 
-    public function getTestedAt(): ?DateTimeImmutable { return $this->testedAt; }
-    public function setTestedAt(?DateTimeImmutable $testedAt): static { $this->testedAt = $testedAt; return $this; }
+    public function getTestedAt(): ?DateTimeImmutable
+    {
+        return $this->testedAt;
+    }
+    public function setTestedAt(?DateTimeImmutable $testedAt): static
+    {
+        $this->testedAt = $testedAt;
+        return $this;
+    }
 
-    public function getEstimatedDurationDays(): ?int { return $this->estimatedDurationDays; }
-    public function setEstimatedDurationDays(?int $estimatedDurationDays): static { $this->estimatedDurationDays = $estimatedDurationDays; return $this; }
+    public function getEstimatedDurationDays(): ?int
+    {
+        return $this->estimatedDurationDays;
+    }
+    public function setEstimatedDurationDays(?int $estimatedDurationDays): static
+    {
+        $this->estimatedDurationDays = $estimatedDurationDays;
+        return $this;
+    }
 
-    public function getEstimatedCost(): ?string { return $this->estimatedCost; }
-    public function setEstimatedCost(?string $estimatedCost): static { $this->estimatedCost = $estimatedCost; return $this; }
+    public function getEstimatedCost(): ?string
+    {
+        return $this->estimatedCost;
+    }
+    public function setEstimatedCost(?string $estimatedCost): static
+    {
+        $this->estimatedCost = $estimatedCost;
+        return $this;
+    }
 
-    public function getCreatedAt(): ?DateTimeImmutable { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeImmutable { return $this->updatedAt; }
+    public function getCreatedAt(): ?DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
 
     /**
      * True when the last rehearsal is older than 12 months (or never tested).

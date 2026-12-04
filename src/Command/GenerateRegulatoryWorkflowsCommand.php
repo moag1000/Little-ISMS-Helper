@@ -57,7 +57,8 @@ class GenerateRegulatoryWorkflowsCommand extends Command
             ->addOption('overwrite', null, InputOption::VALUE_NONE, 'Kept for old scripts; rows are always updated in place')
             ->addOption('workflow', null, InputOption::VALUE_REQUIRED, 'Only this chain (YAML name, e.g. gdpr_data_breach)')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Only list what differs')
-            ->setHelp(<<<'HELP'
+            ->setHelp(
+                <<<'HELP'
 Aligns the database rows of the regulatory approval chains with config/workflows/regulatory/*.yaml.
 Operators use the Quick-Fix page (/quick-fix → "Workflow-Definitionen abgleichen") instead.
 

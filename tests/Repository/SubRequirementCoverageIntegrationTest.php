@@ -72,7 +72,7 @@ class SubRequirementCoverageIntegrationTest extends KernelTestCase
         $this->em->flush();
 
         $topLevel = $this->requirementRepository->findTopLevelByFramework($framework);
-        $ids = array_map(static fn(ComplianceRequirement $r): ?int => $r->getId(), $topLevel);
+        $ids = array_map(static fn (ComplianceRequirement $r): ?int => $r->getId(), $topLevel);
 
         self::assertCount(2, $topLevel, 'Only core + detailed requirements are top-level');
         self::assertContains($core->getId(), $ids);

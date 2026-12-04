@@ -46,7 +46,7 @@ final class CompliancePolicyController extends AbstractController
             CompliancePolicyService::KEY_PORTFOLIO_YELLOW              => ['label' => 'Portfolio Badge gelb ab (%)',                  'type' => 'int',  'min' => 0, 'max' => 100, 'group' => 'portfolio'],
             CompliancePolicyService::KEY_REUSE_DAYS_PER_REQUIREMENT    => ['label' => 'FTE-Tage-pro-Requirement (WS-8 Heuristik)',     'type' => 'float','min' => 0, 'max' => 10, 'step' => 0.05, 'group' => 'setup'],
             CompliancePolicyService::KEY_IMPORT_MAX_UPLOAD_MB          => ['label' => 'Import-Upload-Limit (MB)',                     'type' => 'int',  'min' => 1, 'max' => 500, 'group' => 'import'],
-            CompliancePolicyService::KEY_IMPORT_FOUR_EYES_ROW_THRESHOLD=> ['label' => 'Import 4-Augen-Pflicht ab Zeilen',             'type' => 'int',  'min' => 0, 'max' => 10000,'group' => 'import'],
+            CompliancePolicyService::KEY_IMPORT_FOUR_EYES_ROW_THRESHOLD => ['label' => 'Import 4-Augen-Pflicht ab Zeilen',             'type' => 'int',  'min' => 0, 'max' => 10000,'group' => 'import'],
             CompliancePolicyService::KEY_INHERITANCE_BADGE_POLL        => ['label' => 'Navigations-Badge-Polling (Sekunden)',          'type' => 'int',  'min' => 10, 'max' => 3600, 'group' => 'ui'],
             CompliancePolicyService::KEY_QUICK_WIN_EFFORT_PERCENTILE   => ['label' => 'Quick-Win-Aufwands-Perzentil (%)',              'type' => 'int',  'min' => 1, 'max' => 100, 'group' => 'gap_report'],
             CompliancePolicyService::KEY_QUICK_WIN_MIN_GAP_PERCENT     => ['label' => 'Quick-Win minimaler Gap (%)',                   'type' => 'int',  'min' => 0, 'max' => 100, 'group' => 'gap_report'],

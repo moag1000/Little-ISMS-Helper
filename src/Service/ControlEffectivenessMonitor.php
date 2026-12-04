@@ -99,7 +99,9 @@ class ControlEffectivenessMonitor
             }
         }
 
-        usort($upcoming, static fn(array $a, array $b): int =>
+        usort(
+            $upcoming,
+            static fn (array $a, array $b): int =>
             $a['daysUntilDue'] <=> $b['daysUntilDue']
         );
 
@@ -133,7 +135,9 @@ class ControlEffectivenessMonitor
             }
         }
 
-        usort($recent, static fn(array $a, array $b): int =>
+        usort(
+            $recent,
+            static fn (array $a, array $b): int =>
             $b['lastChecked'] <=> $a['lastChecked']
         );
 
@@ -159,7 +163,7 @@ class ControlEffectivenessMonitor
     {
         $all = $this->controlRepository->findByTenant($tenant);
 
-        $applicable = array_filter($all, static fn(Control $c): bool => (bool) $c->isApplicable());
+        $applicable = array_filter($all, static fn (Control $c): bool => (bool) $c->isApplicable());
         $total = count($applicable);
 
         if ($total === 0) {
@@ -181,7 +185,7 @@ class ControlEffectivenessMonitor
         $recentList    = $this->findRecentlyChecked($tenant);
         $neverChecked  = count(array_filter(
             $applicable,
-            static fn(Control $c): bool => $c->getLastEffectivenessTest() === null
+            static fn (Control $c): bool => $c->getLastEffectivenessTest() === null
         ));
 
         $overdue  = count($overdueList);

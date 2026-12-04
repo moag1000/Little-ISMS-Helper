@@ -73,7 +73,8 @@ class DPIAController extends AbstractController
         private readonly ?RoleDashboardService $roleDashboardService = null,
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?SectoralDpiaPreFiller $sectoralDpiaPreFiller = null,
-    ) {}
+    ) {
+    }
 
     #[Route('/dpia', name: 'app_dpia_index', methods: ['GET'])]
     public function index(Request $request): Response
@@ -95,7 +96,7 @@ class DPIAController extends AbstractController
         };
 
         return $this->render('dpia/index.html.twig', [
-            'page' => ListPage::fromRequest($dpias, $request, static fn(DataProtectionImpactAssessment $d): array => [$d->getReferenceNumber(), $d->getTitle()]),
+            'page' => ListPage::fromRequest($dpias, $request, static fn (DataProtectionImpactAssessment $d): array => [$d->getReferenceNumber(), $d->getTitle()]),
             'dpias' => $dpias,
             'statistics' => $this->dataProtectionImpactAssessmentService->getDashboardStatistics(),
             'compliance_score' => $this->dataProtectionImpactAssessmentService->calculateComplianceScore(),

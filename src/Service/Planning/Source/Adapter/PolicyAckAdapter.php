@@ -30,7 +30,8 @@ final class PolicyAckAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly PolicyAcknowledgementRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

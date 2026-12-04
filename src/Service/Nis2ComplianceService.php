@@ -138,8 +138,10 @@ final class Nis2ComplianceService
         $applicable = $this->controlsApplicableInCategory('Organizational controls');
         $ratio = $applicable > 0 ? round(($controls / $applicable) * 100, 1) : null;
         return $this->metric(
-            '21.2.a', 'Risk management policies',
-            $ratio, $ratio === null ? '' : '%',
+            '21.2.a',
+            'Risk management policies',
+            $ratio,
+            $ratio === null ? '' : '%',
             $this->status($ratio, 80.0, 50.0),
             ['implemented' => $controls, 'applicable' => $applicable]
         );
@@ -156,8 +158,10 @@ final class Nis2ComplianceService
         $total = $this->incidentRepository->count([]);
         if ($total === 0) {
             return $this->metric(
-                '21.2.b', 'Incident handling',
-                null, '',
+                '21.2.b',
+                'Incident handling',
+                null,
+                '',
                 'info',
                 ['total_incidents' => 0, 'resolved' => 0]
             );
@@ -167,8 +171,10 @@ final class Nis2ComplianceService
         $handledCount = $resolved + $closed;
         $rate = round(($handledCount / $total) * 100, 1);
         return $this->metric(
-            '21.2.b', 'Incident handling',
-            $rate, '%',
+            '21.2.b',
+            'Incident handling',
+            $rate,
+            '%',
             $this->status($rate, 80.0, 50.0),
             ['total_incidents' => $total, 'resolved' => $resolved, 'closed' => $closed]
         );
@@ -184,8 +190,10 @@ final class Nis2ComplianceService
         $allPlans = $this->bcPlanRepository->count([]);
         $rate = $allPlans > 0 ? round(($activePlans / $allPlans) * 100, 1) : null;
         return $this->metric(
-            '21.2.c', 'Business continuity / crisis management',
-            $rate, $rate === null ? '' : '%',
+            '21.2.c',
+            'Business continuity / crisis management',
+            $rate,
+            $rate === null ? '' : '%',
             $rate === null ? 'na' : $this->status($rate, 80.0, 50.0),
             ['plans_total' => $allPlans, 'plans_active' => $activePlans]
         );
@@ -206,8 +214,10 @@ final class Nis2ComplianceService
         }
         $rate = count($critical) > 0 ? round(($assessed / count($critical)) * 100, 1) : null;
         return $this->metric(
-            '21.2.d', 'Supply chain security',
-            $rate, $rate === null ? '' : '%',
+            '21.2.d',
+            'Supply chain security',
+            $rate,
+            $rate === null ? '' : '%',
             $rate === null ? 'na' : $this->status($rate, 90.0, 60.0),
             ['critical_suppliers' => count($critical), 'assessed' => $assessed]
         );
@@ -226,8 +236,10 @@ final class Nis2ComplianceService
         $applicable = $this->controlsApplicableMatching($controls);
         $ratio = $applicable > 0 ? round(($implemented / $applicable) * 100, 1) : null;
         return $this->metric(
-            '21.2.e', 'Security in development & acquisition',
-            $ratio, $ratio === null ? '' : '%',
+            '21.2.e',
+            'Security in development & acquisition',
+            $ratio,
+            $ratio === null ? '' : '%',
             $this->status($ratio, 80.0, 50.0),
             ['implemented' => $implemented, 'applicable' => $applicable]
         );
@@ -247,8 +259,10 @@ final class Nis2ComplianceService
         $total = $this->managementReviewRepository->count([]);
         if ($total === 0) {
             return $this->metric(
-                '21.2.f', 'Effectiveness assessment',
-                null, '',
+                '21.2.f',
+                'Effectiveness assessment',
+                null,
+                '',
                 'info',
                 ['total_reviews' => 0, 'completed' => 0]
             );
@@ -256,8 +270,10 @@ final class Nis2ComplianceService
         $completed = $this->managementReviewRepository->count(['status' => ManagementReviewStatus::Completed->value]);
         $rate = round(($completed / $total) * 100, 1);
         return $this->metric(
-            '21.2.f', 'Effectiveness assessment',
-            $rate, '%',
+            '21.2.f',
+            'Effectiveness assessment',
+            $rate,
+            '%',
             $this->status($rate, 80.0, 50.0),
             ['total_reviews' => $total, 'completed' => $completed]
         );
@@ -281,8 +297,10 @@ final class Nis2ComplianceService
         }
         $rate = count($allTrainings) > 0 ? round(($completed / count($allTrainings)) * 100, 1) : null;
         return $this->metric(
-            '21.2.g', 'Cyber hygiene & training',
-            $rate, $rate === null ? '' : '%',
+            '21.2.g',
+            'Cyber hygiene & training',
+            $rate,
+            $rate === null ? '' : '%',
             $rate === null ? 'na' : $this->status($rate, 85.0, 60.0),
             ['trainings_total' => count($allTrainings), 'completed' => $completed]
         );
@@ -298,8 +316,10 @@ final class Nis2ComplianceService
         $applicable = $this->controlsApplicableMatching(['8.24']);
         $ratio = $applicable > 0 ? round(($implemented / $applicable) * 100, 1) : null;
         return $this->metric(
-            '21.2.h', 'Cryptographic controls policy',
-            $ratio, $ratio === null ? '' : '%',
+            '21.2.h',
+            'Cryptographic controls policy',
+            $ratio,
+            $ratio === null ? '' : '%',
             $this->status($ratio, 80.0, 50.0),
             ['implemented' => $implemented, 'applicable' => $applicable]
         );
@@ -349,8 +369,10 @@ final class Nis2ComplianceService
             $combined = null;
         }
         return $this->metric(
-            '21.2.i', 'HR security / access control / asset management',
-            $combined, $combined === null ? '' : '%',
+            '21.2.i',
+            'HR security / access control / asset management',
+            $combined,
+            $combined === null ? '' : '%',
             $combined === null ? 'na' : $this->status($combined, 80.0, 50.0),
             [
                 'users_active' => $totalActive,
@@ -395,8 +417,10 @@ final class Nis2ComplianceService
         ['total' => $total, 'with_mfa' => $withMfa] = $this->mfaAdoptionCounts();
         $rate = $total > 0 ? round(((int) $withMfa / $total) * 100, 1) : null;
         return $this->metric(
-            '21.2.j', 'MFA / secured communications',
-            $rate, $rate === null ? '' : '%',
+            '21.2.j',
+            'MFA / secured communications',
+            $rate,
+            $rate === null ? '' : '%',
             $this->status($rate, 90.0, 60.0),
             ['users_total' => $total, 'users_with_mfa' => (int) $withMfa]
         );

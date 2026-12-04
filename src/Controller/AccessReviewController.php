@@ -52,7 +52,8 @@ class AccessReviewController extends AbstractController
         private readonly ModuleConfigurationService     $moduleService,
         private readonly TranslatorInterface            $translator,
         private readonly AuditWorkbookGenerator         $workbookGenerator,
-    ) {}
+    ) {
+    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // Campaign list
@@ -207,7 +208,9 @@ class AccessReviewController extends AbstractController
     // Per-item decision — POST only, CSRF-protected
     // ─────────────────────────────────────────────────────────────────────────
 
-    #[Route('/{campaignId}/item/{itemId}/decide', name: 'item_decide',
+    #[Route(
+        '/{campaignId}/item/{itemId}/decide',
+        name: 'item_decide',
         methods: ['POST'],
         requirements: ['campaignId' => '\d+', 'itemId' => '\d+'],
     )]
@@ -316,7 +319,9 @@ class AccessReviewController extends AbstractController
      * (controller appends '/bulk-status-change' to the endpoint value).
      * Delegates to bulkDecide() which contains all the logic.
      */
-    #[Route('/{id}/bulk-status-change', name: 'bulk_status_change',
+    #[Route(
+        '/{id}/bulk-status-change',
+        name: 'bulk_status_change',
         methods: ['POST'],
         requirements: ['id' => '\d+'],
     )]
@@ -332,7 +337,9 @@ class AccessReviewController extends AbstractController
      * CSRF token validated from JSON body field `_token`
      * (compatible with Stimulus bulk_actions_controller.js which sends `_token`).
      */
-    #[Route('/{id}/bulk-decide', name: 'bulk_decide',
+    #[Route(
+        '/{id}/bulk-decide',
+        name: 'bulk_decide',
         methods: ['POST'],
         requirements: ['id' => '\d+'],
     )]
@@ -395,7 +402,7 @@ class AccessReviewController extends AbstractController
         // Guard: all items must belong to this specific campaign
         $items = array_values(array_filter(
             $items,
-            fn(AccessReviewItem $it): bool => $it->getCampaign()?->getId() === $campaign->getId(),
+            fn (AccessReviewItem $it): bool => $it->getCampaign()?->getId() === $campaign->getId(),
         ));
 
         $result = $this->campaignService->bulkDecide(
@@ -408,7 +415,7 @@ class AccessReviewController extends AbstractController
         if ($mappedDecision === AccessReviewItem::DECISION_ESCALATED && $result['decided'] > 0) {
             $justEscalated = array_values(array_filter(
                 $items,
-                fn(AccessReviewItem $it): bool => $it->getDecision() === AccessReviewItem::DECISION_ESCALATED,
+                fn (AccessReviewItem $it): bool => $it->getDecision() === AccessReviewItem::DECISION_ESCALATED,
             ));
             $this->campaignService->notifyEscalation($justEscalated, $campaign, $this->currentUser());
         }
@@ -446,7 +453,9 @@ class AccessReviewController extends AbstractController
     // Export — GET, streams XLSX, requires ROLE_AUDITOR
     // ─────────────────────────────────────────────────────────────────────────
 
-    #[Route('/{id}/export.xlsx', name: 'export',
+    #[Route(
+        '/{id}/export.xlsx',
+        name: 'export',
         methods: ['GET'],
         requirements: ['id' => '\d+'],
     )]

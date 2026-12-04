@@ -59,7 +59,8 @@ class NotificationChannelController extends AbstractController
         private readonly ModuleConfigurationService $moduleService,
         private readonly TranslatorInterface $translator,
         private readonly SecretEncryptionInterface $encryption,
-    ) {}
+    ) {
+    }
 
     #[Route('', name: 'index', methods: ['GET'])]
     public function index(
@@ -81,10 +82,10 @@ class NotificationChannelController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $channels,
                 $request,
-                static fn(NotificationChannel $c): array => [$c->getName(), $c->getType()],
+                static fn (NotificationChannel $c): array => [$c->getName(), $c->getType()],
             ),
-            'active_count' => count(array_filter($channels, static fn(NotificationChannel $c): bool => $c->isActive())),
-            'unverified_count' => count(array_filter($channels, static fn(NotificationChannel $c): bool => $c->getVerifiedAt() === null)),
+            'active_count' => count(array_filter($channels, static fn (NotificationChannel $c): bool => $c->isActive())),
+            'unverified_count' => count(array_filter($channels, static fn (NotificationChannel $c): bool => $c->getVerifiedAt() === null)),
         ]);
     }
 

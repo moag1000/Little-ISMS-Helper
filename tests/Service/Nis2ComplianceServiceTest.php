@@ -112,8 +112,11 @@ class Nis2ComplianceServiceTest extends TestCase
             $this->assertArrayHasKey('status', $metric, "Missing 'status' key in $key");
             $this->assertArrayHasKey('details', $metric, "Missing 'details' key in $key");
             $this->assertSame($key, $metric['letter'], "Letter field must match array key for $key");
-            $this->assertContains($metric['status'], ['good', 'warning', 'danger', 'info', 'na'],
-                "Status value '$metric[status]' not in allowed set for $key");
+            $this->assertContains(
+                $metric['status'],
+                ['good', 'warning', 'danger', 'info', 'na'],
+                "Status value '$metric[status]' not in allowed set for $key"
+            );
         }
     }
 
@@ -123,8 +126,11 @@ class Nis2ComplianceServiceTest extends TestCase
         $payload = $this->service->getDashboardPayload();
 
         $b = $payload['letters']['21.2.b'];
-        $this->assertStringContainsStringIgnoringCase('incident', $b['title'],
-            '21.2.b must be incident handling (directive b), not MFA');
+        $this->assertStringContainsStringIgnoringCase(
+            'incident',
+            $b['title'],
+            '21.2.b must be incident handling (directive b), not MFA'
+        );
     }
 
     #[Test]
@@ -133,8 +139,11 @@ class Nis2ComplianceServiceTest extends TestCase
         $payload = $this->service->getDashboardPayload();
 
         $j = $payload['letters']['21.2.j'];
-        $this->assertStringContainsStringIgnoringCase('mfa', $j['title'],
-            '21.2.j must be MFA/secure comms (directive j), not incident handling');
+        $this->assertStringContainsStringIgnoringCase(
+            'mfa',
+            $j['title'],
+            '21.2.j must be MFA/secure comms (directive j), not incident handling'
+        );
     }
 
     #[Test]
@@ -143,8 +152,11 @@ class Nis2ComplianceServiceTest extends TestCase
         $payload = $this->service->getDashboardPayload();
 
         $c = $payload['letters']['21.2.c'];
-        $this->assertStringContainsStringIgnoringCase('continuity', $c['title'],
-            '21.2.c must be business continuity (directive c), not encryption');
+        $this->assertStringContainsStringIgnoringCase(
+            'continuity',
+            $c['title'],
+            '21.2.c must be business continuity (directive c), not encryption'
+        );
     }
 
     #[Test]
@@ -153,8 +165,11 @@ class Nis2ComplianceServiceTest extends TestCase
         $payload = $this->service->getDashboardPayload();
 
         $h = $payload['letters']['21.2.h'];
-        $this->assertStringContainsStringIgnoringCase('crypt', $h['title'],
-            '21.2.h must be cryptography (directive h), not access control');
+        $this->assertStringContainsStringIgnoringCase(
+            'crypt',
+            $h['title'],
+            '21.2.h must be cryptography (directive h), not access control'
+        );
     }
 
     #[Test]

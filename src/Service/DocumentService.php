@@ -23,7 +23,8 @@ class DocumentService
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?CorporateGovernanceRepository $corporateGovernanceRepository = null,
         private readonly ?LifecycleTransitionInterface $lifecycle = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Soft-delete via the X.6 `soft_delete` lifecycle transition: terminal

@@ -27,7 +27,8 @@ class NotificationDispatcher
         private readonly MessageBusInterface $messageBus,
         private readonly PostResponseQueue $postResponse,
         private readonly RequestStack $requestStack,
-    ) {}
+    ) {
+    }
 
     /**
      * Dispatch notification for every channel attached to the rule.

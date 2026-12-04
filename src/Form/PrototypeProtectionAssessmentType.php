@@ -33,8 +33,8 @@ final class PrototypeProtectionAssessmentType extends AbstractType implements Se
     {
         return [
             'overview'     => ['title', 'scope', 'status', 'tisaxLevel', 'requiredLabels'],
-            'classification'=> ['supplier', 'location'],
-            'audit_metadata'=> ['assessor', 'assessorPerson', 'assessorDeputyPersons', 'assessmentDate', 'nextAssessmentDue'],
+            'classification' => ['supplier', 'location'],
+            'audit_metadata' => ['assessor', 'assessorPerson', 'assessorDeputyPersons', 'assessmentDate', 'nextAssessmentDue'],
             'physical'     => ['physicalResult', 'physicalNotes'],
             'organisation' => ['organisationResult', 'organisationNotes'],
             'handling'     => ['handlingResult', 'handlingNotes'],
@@ -124,14 +124,14 @@ final class PrototypeProtectionAssessmentType extends AbstractType implements Se
             ])
             ->add('assessor', OwnerUserType::class, [
                 'label' => 'prototype_protection.field.assessor',
-                'choice_label' => fn(User $u): string => (string) ($u->getFullName() ?: $u->getEmail()),
+                'choice_label' => fn (User $u): string => (string) ($u->getFullName() ?: $u->getEmail()),
                 'required' => false,
                 'placeholder' => 'prototype_protection.value.na',
             ])
             ->add('assessorPerson', EntityType::class, [
                 'label' => 'prototype_protection.field.assessor_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'prototype_protection.placeholder.assessor_person',
                 'required' => false,
                 'help' => 'prototype_protection.help.assessor_person',
@@ -139,7 +139,7 @@ final class PrototypeProtectionAssessmentType extends AbstractType implements Se
             ->add('assessorDeputyPersons', EntityType::class, [
                 'label' => 'prototype_protection.field.assessor_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

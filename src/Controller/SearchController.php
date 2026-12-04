@@ -16,7 +16,8 @@ class SearchController extends AbstractController
 {
     public function __construct(
         private readonly SearchService $searchService,
-    ) {}
+    ) {
+    }
 
     /**
      * Global search endpoint — searches all entities, navigation targets, and admin pages.

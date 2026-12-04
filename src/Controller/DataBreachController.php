@@ -97,7 +97,7 @@ class DataBreachController extends AbstractController
         });
 
         return $this->render('data_breach/index.html.twig', [
-            'page' => ListPage::fromRequest($breaches, $request, static fn(DataBreach $b): array => [$b->getReferenceNumber(), $b->getTitle()]),
+            'page' => ListPage::fromRequest($breaches, $request, static fn (DataBreach $b): array => [$b->getReferenceNumber(), $b->getTitle()]),
             'breaches' => $breaches,
             'current_filter' => $filter,
             'statistics' => $this->dataBreachService->getDashboardStatistics(),
@@ -113,7 +113,7 @@ class DataBreachController extends AbstractController
             $this->dataBreachService->getActionItems(),
             'breach_id',
             $this->dataBreachService->findAll(...),
-            static fn(DataBreach $b): ?int => $b->getId(),
+            static fn (DataBreach $b): ?int => $b->getId(),
         );
 
         return $this->render('data_breach/dashboard.html.twig', [

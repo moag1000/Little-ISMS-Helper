@@ -40,7 +40,8 @@ final class AccessReviewWorkbookGenerator implements AuditWorkbookGeneratorInter
     public function __construct(
         private readonly AccessReviewCampaignRepository $campaignRepository,
         private readonly AccessReviewItemRepository     $itemRepository,
-    ) {}
+    ) {
+    }
 
     public function supportsExportType(string $exportType): bool
     {

@@ -51,7 +51,8 @@ final class SecurityEventSubscriber
 {
     public function __construct(
         private readonly SecurityEventLogger $securityEventLogger
-    ) {}
+    ) {
+    }
 
     /**
      * Security: Log successful login

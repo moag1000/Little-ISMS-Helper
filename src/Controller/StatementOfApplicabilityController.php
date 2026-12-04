@@ -51,7 +51,8 @@ class StatementOfApplicabilityController extends AbstractController
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?InverseCoverageService $inverseCoverageService = null,
         private readonly ?CommentRepository $commentRepository = null,
-    ) {}
+    ) {
+    }
     #[Route('/soa', name: 'app_soa_index', methods: ['GET'])]
     public function index(Request $request, ?\App\Service\Review\PeriodicReviewService $reviews = null): Response
     {
@@ -123,16 +124,16 @@ class StatementOfApplicabilityController extends AbstractController
         }
 
         if ($category) {
-            $controls = array_filter($controls, fn(Control $c): bool => $c->getCategory() === $category);
+            $controls = array_filter($controls, fn (Control $c): bool => $c->getCategory() === $category);
         }
         if ($status) {
-            $controls = array_filter($controls, fn(Control $c): bool => $c->getImplementationStatus() === $status);
+            $controls = array_filter($controls, fn (Control $c): bool => $c->getImplementationStatus() === $status);
         }
         if (is_string($mris) && $mris !== '') {
-            $controls = array_filter($controls, fn(Control $c): bool => $c->getMythosResilience() === $mris);
+            $controls = array_filter($controls, fn (Control $c): bool => $c->getMythosResilience() === $mris);
         }
         if ($essential === '1') {
-            $controls = array_filter($controls, fn(Control $c): bool => $c->isEssentialForSmallBusiness());
+            $controls = array_filter($controls, fn (Control $c): bool => $c->isEssentialForSmallBusiness());
         }
         if ($q !== '') {
             $needle = mb_strtolower($q);

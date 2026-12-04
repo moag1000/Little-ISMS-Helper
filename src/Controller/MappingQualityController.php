@@ -45,7 +45,8 @@ class MappingQualityController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly MappingAccessGuard $accessGuard,
         private readonly MappingStatistics $statistics,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {

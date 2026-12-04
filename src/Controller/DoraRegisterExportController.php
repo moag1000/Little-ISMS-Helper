@@ -35,7 +35,8 @@ class DoraRegisterExportController extends AbstractController
         private readonly DoraRegisterOfInformationExporter $exporter,
         private readonly TenantContext $tenantContext,
         private readonly AuditLogger $auditLogger,
-    ) {}
+    ) {
+    }
 
     #[Route(
         path: '/dora-compliance/register-export.csv',

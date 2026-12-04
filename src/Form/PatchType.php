@@ -56,7 +56,7 @@ final class PatchType extends AbstractType implements SectionMapInterface
             ->add('vulnerability', EntityType::class, [
                 'label' => 'patch.field.vulnerability',
                 'class' => Vulnerability::class,
-                'choice_label' => fn(Vulnerability $vulnerability): string => ($vulnerability->getCveId() ?? 'N/A') . ' - ' . $vulnerability->getTitle(),
+                'choice_label' => fn (Vulnerability $vulnerability): string => ($vulnerability->getCveId() ?? 'N/A') . ' - ' . $vulnerability->getTitle(),
                 'placeholder' => 'patch.placeholder.vulnerability',
                 'required' => false,
                 'help' => 'patch.help.vulnerability',

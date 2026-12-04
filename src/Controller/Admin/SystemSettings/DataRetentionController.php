@@ -33,7 +33,7 @@ class DataRetentionController extends AbstractController
         'risk'               => 0,
         'incident'           => 3650,  // 10 years
         'document'           => 3650,  // 10 years (HR/legal)
-        'processing_activity'=> 3650,
+        'processing_activity' => 3650,
         'audit_finding'      => 3650,
         'workflow_instance'  => 1825,  // 5 years
     ];
@@ -44,7 +44,7 @@ class DataRetentionController extends AbstractController
         'risk'               => 1095,
         'incident'           => 1825,
         'document'           => 2190,
-        'processing_activity'=> 1825,
+        'processing_activity' => 1825,
         'audit_finding'      => 1825,
         'workflow_instance'  => 1095,
     ];

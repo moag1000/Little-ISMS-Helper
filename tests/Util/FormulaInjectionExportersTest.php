@@ -18,7 +18,7 @@ final class FormulaInjectionExportersTest extends TestCase
     #[Test]
     public function bulkCsvExportPrefixesFormulaCellsWithAQuote(): void
     {
-        $exporter = new class {
+        $exporter = new class () {
             use BulkActionTrait;
 
             public function run(): string

@@ -65,7 +65,7 @@ final class SoaWorkbookGeneratorTest extends TestCase
         $spreadsheet = $generator->generate($this->buildTenantStub());
 
         $sheetNames = array_map(
-            fn($s): string => $s->getTitle(),
+            fn ($s): string => $s->getTitle(),
             $spreadsheet->getAllSheets()
         );
 

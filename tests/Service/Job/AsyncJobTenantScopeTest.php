@@ -38,7 +38,7 @@ final class AsyncJobTenantScopeTest extends KernelTestCase
         $tenantContext = $container->get(TenantContext::class);
         $jobStatusService = $container->get(JobStatusService::class);
 
-        $job = new class implements AsyncJobInterface {
+        $job = new class () implements AsyncJobInterface {
             public ?string $seenTenantParameter = null;
             public ?EntityManagerInterface $em = null;
 
@@ -107,7 +107,7 @@ final class AsyncJobTenantScopeTest extends KernelTestCase
 
         $jobStatusService = $container->get(JobStatusService::class);
 
-        $job = new class implements AsyncJobInterface {
+        $job = new class () implements AsyncJobInterface {
             public bool $ran = false;
 
             public function run(JobContext $ctx): void
@@ -210,7 +210,7 @@ final class AsyncJobTenantScopeTest extends KernelTestCase
         $container = static::getContainer();
         $jobStatusService = $container->get(JobStatusService::class);
 
-        $job = new class implements AsyncJobInterface {
+        $job = new class () implements AsyncJobInterface {
             public ?string $seenTenantParameter = null;
             public ?EntityManagerInterface $em = null;
 

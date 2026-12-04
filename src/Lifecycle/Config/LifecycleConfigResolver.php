@@ -34,7 +34,8 @@ final class LifecycleConfigResolver implements LifecycleConfigResolverInterface
         private readonly TenantContext $tenantContext,
         // S28 (F-05): an override role must narrow the YAML circle through the hierarchy.
         private readonly ?RoleHierarchyInterface $roleHierarchy = null,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array<string, mixed>  Effective metadata for the given transition,

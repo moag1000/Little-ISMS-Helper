@@ -61,10 +61,10 @@ final class DocumentTypeTest extends TestCase
         );
 
         $values = array_map(
-            static fn(DocumentStatus $s): string => $s->value,
+            static fn (DocumentStatus $s): string => $s->value,
             array_values(array_filter(
                 DocumentStatus::cases(),
-                static fn(DocumentStatus $s): bool => $s !== DocumentStatus::Deleted,
+                static fn (DocumentStatus $s): bool => $s !== DocumentStatus::Deleted,
             )),
         );
 

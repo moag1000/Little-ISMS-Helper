@@ -45,8 +45,10 @@ class TenantPolicySettingChangeAttemptTest extends TestCase
         $attempt->setTenant($tenant);
 
         $this->assertSame($tenant, $attempt->getTenant());
-        $this->assertNull($attempt->getTenantId(),
-            'in-memory tenant has null id; getTenantId proxies safely');
+        $this->assertNull(
+            $attempt->getTenantId(),
+            'in-memory tenant has null id; getTenantId proxies safely'
+        );
     }
 
     #[Test]
@@ -58,8 +60,10 @@ class TenantPolicySettingChangeAttemptTest extends TestCase
         // HierarchyOverrideValidator emits.
         $attempt = new TenantPolicySettingChangeAttempt();
 
-        $this->assertNull($attempt->getBlockedReason(),
-            'unset before write — represents pre-validator state');
+        $this->assertNull(
+            $attempt->getBlockedReason(),
+            'unset before write — represents pre-validator state'
+        );
 
         $attempt->setBlockedReason('forbidden_to_change_at_parent');
         $this->assertSame('forbidden_to_change_at_parent', $attempt->getBlockedReason());

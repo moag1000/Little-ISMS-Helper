@@ -125,9 +125,9 @@ final class RestoreSecretsHandlerTest extends TestCase
 
         $result = $this->handler->decryptSystemSettingsValues($rows);
 
-        self::assertSame($plain1,      $result[0]['value']);
+        self::assertSame($plain1, $result[0]['value']);
         self::assertSame('plain-text', $result[1]['value']);
-        self::assertSame($plain2,      $result[2]['value']);
+        self::assertSame($plain2, $result[2]['value']);
     }
 
     // ────────────────────────────────────────────────────────────────────────

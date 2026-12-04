@@ -113,8 +113,7 @@ class LifecycleConfigResolverTest extends TestCase
         array $overrides,
         ?Tenant $currentTenant = new Tenant(),
         array &$seenTenants = [],
-    ): LifecycleConfigResolver
-    {
+    ): LifecycleConfigResolver {
         $transition = new Transition('approve', ['in_review'], ['approved']);
 
         $transitionsMeta = new \SplObjectStorage();
@@ -125,8 +124,11 @@ class LifecycleConfigResolverTest extends TestCase
         $workflow = new Workflow($definition, name: 'document_lifecycle');
 
         $registry = new Registry();
-        $strategy = new class implements WorkflowSupportStrategyInterface {
-            public function supports(WorkflowInterface $workflow, object $subject): bool { return true; }
+        $strategy = new class () implements WorkflowSupportStrategyInterface {
+            public function supports(WorkflowInterface $workflow, object $subject): bool
+            {
+                return true;
+            }
         };
         $registry->addWorkflow($workflow, $strategy);
 

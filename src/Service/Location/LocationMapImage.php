@@ -158,7 +158,10 @@ class LocationMapImage
         if (($site['type'] ?? null) === 'region') {
             $out .= sprintf(
                 '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="1.2" stroke-dasharray="3 2"/>',
-                self::n($x), self::n($y), self::n($r * 2.6), $colour,
+                self::n($x),
+                self::n($y),
+                self::n($r * 2.6),
+                $colour,
             );
         }
         $attrs = sprintf('fill="%s" fill-opacity="0.85" stroke="%s" stroke-width="1.4"', $colour, self::SEA);
@@ -167,11 +170,25 @@ class LocationMapImage
             0 => sprintf('<circle cx="%s" cy="%s" r="%s" %s/>', self::n($x), self::n($y), self::n($r), $attrs),
             1 => sprintf(
                 '<path d="M%s %sL%s %sL%s %sZ" %s/>',
-                self::n($x), self::n($y - $r * 1.25), self::n($x + $r * 1.15), self::n($y + $r * 0.8), self::n($x - $r * 1.15), self::n($y + $r * 0.8), $attrs,
+                self::n($x),
+                self::n($y - $r * 1.25),
+                self::n($x + $r * 1.15),
+                self::n($y + $r * 0.8),
+                self::n($x - $r * 1.15),
+                self::n($y + $r * 0.8),
+                $attrs,
             ),
             default => sprintf(
                 '<path d="M%s %sL%s %sL%s %sL%s %sZ" %s/>',
-                self::n($x), self::n($y - $r * 1.3), self::n($x + $r * 1.3), self::n($y), self::n($x), self::n($y + $r * 1.3), self::n($x - $r * 1.3), self::n($y), $attrs,
+                self::n($x),
+                self::n($y - $r * 1.3),
+                self::n($x + $r * 1.3),
+                self::n($y),
+                self::n($x),
+                self::n($y + $r * 1.3),
+                self::n($x - $r * 1.3),
+                self::n($y),
+                $attrs,
             ),
         };
     }

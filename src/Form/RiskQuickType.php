@@ -71,7 +71,7 @@ final class RiskQuickType extends AbstractType implements SectionMapInterface
             ])
             ->add('riskOwner', OwnerUserType::class, [
                 'label' => 'risk.field.risk_owner',
-                'choice_label' => fn(User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
+                'choice_label' => fn (User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
                 'placeholder' => 'risk.placeholder.risk_owner',
                 'required' => true,
                             ])

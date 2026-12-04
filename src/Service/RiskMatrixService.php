@@ -33,7 +33,8 @@ final class RiskMatrixService
     public function __construct(
         private readonly RiskRepository $riskRepository,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /** @return array<int, string> */
     private function getLikelihoodLabels(): array

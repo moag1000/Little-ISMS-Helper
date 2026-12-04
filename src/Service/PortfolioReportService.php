@@ -189,7 +189,7 @@ final class PortfolioReportService
         // (same rule as CoverageCheckService), never counted as 100 %.
         $matching = array_values(array_filter(
             $fulfillments,
-            fn(ComplianceRequirementFulfillment $f): bool =>
+            fn (ComplianceRequirementFulfillment $f): bool =>
                 $f->getRequirement() instanceof ComplianceRequirement
                 && $f->isApplicable()
                 && $this->mapRequirementToCategory($f->getRequirement()) === $category
@@ -262,7 +262,7 @@ final class PortfolioReportService
         }
         usort(
             $matched,
-            static fn(ComplianceRequirement $a, ComplianceRequirement $b): int => strnatcasecmp(
+            static fn (ComplianceRequirement $a, ComplianceRequirement $b): int => strnatcasecmp(
                 (string) $a->getRequirementId(),
                 (string) $b->getRequirementId(),
             )

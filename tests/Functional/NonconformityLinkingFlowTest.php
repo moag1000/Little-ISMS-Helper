@@ -50,7 +50,8 @@ final class NonconformityLinkingFlowTest extends TestCase
         $this->em->method('persist')->willReturnCallback(static function ($e) use (&$persisted): void {
             $persisted[] = $e;
         });
-        $this->em->method('flush')->willReturnCallback(static function (): void {});
+        $this->em->method('flush')->willReturnCallback(static function (): void {
+        });
 
         $creator = new AutoTaskCreator($this->em, $this->auditLogger);
         $tasks = $creator->createTasksForLinkedRequirements($finding);
@@ -109,8 +110,10 @@ final class NonconformityLinkingFlowTest extends TestCase
         $req = $this->buildRequirement('ISO-8.24', 'Use of Cryptography');
         $finding->addLinkedRequirement($req);
 
-        $this->em->method('persist')->willReturnCallback(static function (): void {});
-        $this->em->method('flush')->willReturnCallback(static function (): void {});
+        $this->em->method('persist')->willReturnCallback(static function (): void {
+        });
+        $this->em->method('flush')->willReturnCallback(static function (): void {
+        });
 
         $creator = new AutoTaskCreator($this->em, $this->auditLogger);
         $tasks = $creator->createTasksForLinkedRequirements($finding);

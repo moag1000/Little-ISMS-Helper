@@ -384,7 +384,9 @@ class LocationControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/location/' . $this->testLocation->getId(),
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-drawer'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-drawer'],
         );
 
         $this->assertResponseIsSuccessful();
@@ -418,7 +420,9 @@ class LocationControllerTest extends WebTestCase
         $this->client->request(
             'GET',
             '/en/location/' . $this->testLocation->getId() . '/edit',
-            [], [], ['HTTP_TURBO_FRAME' => 'fa-drawer'],
+            [],
+            [],
+            ['HTTP_TURBO_FRAME' => 'fa-drawer'],
         );
 
         $html = (string) $this->client->getResponse()->getContent();

@@ -42,7 +42,9 @@ final class SourceConversionController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function index(): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         $tenant = $this->security->getUser()?->getTenant();
         $configs = $tenant instanceof Tenant
@@ -70,7 +72,9 @@ final class SourceConversionController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function save(Request $request, string $slug): Response
     {
-        if ($redirect = $this->checkModuleActive('resource_planning')) return $redirect;
+        if ($redirect = $this->checkModuleActive('resource_planning')) {
+            return $redirect;
+        }
 
         if (!$this->registry->has($slug)) {
             throw $this->createNotFoundException();

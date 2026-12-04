@@ -138,8 +138,14 @@ final class ComplianceMappingBulkLifecycleTest extends WebTestCase
 
         $this->client->loginUser($this->user);
         $token = $this->bulkToken();
-        $this->client->request('POST', '/en/compliance/mapping/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            (string) json_encode(['ids' => [$mapping->getId()], 'newStatus' => 'review', '_token' => $token]));
+        $this->client->request(
+            'POST',
+            '/en/compliance/mapping/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            (string) json_encode(['ids' => [$mapping->getId()], 'newStatus' => 'review', '_token' => $token])
+        );
 
         self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
         self::assertSame('draft', $this->reload($mapping)->getLifecycleState());
@@ -162,8 +168,14 @@ final class ComplianceMappingBulkLifecycleTest extends WebTestCase
     {
         $this->client->loginUser($as);
         $token = $this->bulkToken();
-        $this->client->request('POST', '/en/compliance/mapping/bulk-status-change', [], [], ['CONTENT_TYPE' => 'application/json'],
-            (string) json_encode(['ids' => $ids, 'newStatus' => $newStatus, '_token' => $token]));
+        $this->client->request(
+            'POST',
+            '/en/compliance/mapping/bulk-status-change',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            (string) json_encode(['ids' => $ids, 'newStatus' => $newStatus, '_token' => $token])
+        );
         self::assertResponseIsSuccessful();
 
         return json_decode((string) $this->client->getResponse()->getContent(), true);

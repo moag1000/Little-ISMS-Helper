@@ -87,7 +87,7 @@ class PruneBackupsCommandTest extends TestCase
         $this->assertSame(0, $this->tester->getStatusCode());
 
         // Sort by mtime descending to identify the two newest
-        usort($files, static fn($a, $b) => filemtime($b) <=> filemtime($a));
+        usort($files, static fn ($a, $b) => filemtime($b) <=> filemtime($a));
 
         // files[0] and files[1] are newest — should exist (may already be deleted)
         // files[2] is oldest — should be gone

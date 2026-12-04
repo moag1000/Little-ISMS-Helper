@@ -140,7 +140,8 @@ final class LoadIso27001AnnexAFullCommand extends Command
         }
 
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::ANNEX_A as $reqId => $title) {
             $section = explode('.', $reqId)[1] ?? null; // 5/6/7/8
             $category = match ($section) {

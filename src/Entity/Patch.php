@@ -259,7 +259,7 @@ class Patch
     #[ORM\JoinColumn(nullable: true)]
     private ?Tenant $tenant = null;
 
-public function __construct()
+    public function __construct()
     {
         $this->responsibleDeputyPersons = new ArrayCollection();
         $this->affectedAssets = new ArrayCollection();

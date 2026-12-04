@@ -27,7 +27,8 @@ class NavigationSearch
         private readonly AuthorizationCheckerInterface $authChecker,
         private readonly ModuleConfigurationService $moduleConfig,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Search navigation targets (settings, admin pages, dashboards).

@@ -459,12 +459,12 @@ class RoleDashboardService
 
         $criticalRisks = array_filter(
             $risks,
-            fn($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::criticalMin($r->getTenant())
+            fn ($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::criticalMin($r->getTenant())
         );
 
-        usort($criticalRisks, fn($a, $b) => $b->getInherentRiskLevel() <=> $a->getInherentRiskLevel());
+        usort($criticalRisks, fn ($a, $b) => $b->getInherentRiskLevel() <=> $a->getInherentRiskLevel());
 
-        return array_map(fn($r) => [
+        return array_map(fn ($r) => [
             'id' => $r->getId(),
             'title' => $r->getTitle(),
             'level' => $r->getInherentRiskLevel(),
@@ -490,7 +490,7 @@ class RoleDashboardService
 
         $pending = $this->workflowInstanceRepository->findPendingForUser($user);
 
-        return array_map(fn($w) => [
+        return array_map(fn ($w) => [
             'id' => $w->getId(),
             'title' => $w->getWorkflow()?->getName() ?? 'Unknown',
             'entity_type' => $w->getEntityType(),
@@ -562,9 +562,9 @@ class RoleDashboardService
     {
         $incidents = $this->tenantRecords->all($this->incidentRepository, null);
 
-        usort($incidents, fn($a, $b) => ($b->getDetectedAt() ?? new \DateTime('1970-01-01')) <=> ($a->getDetectedAt() ?? new \DateTime('1970-01-01')));
+        usort($incidents, fn ($a, $b) => ($b->getDetectedAt() ?? new \DateTime('1970-01-01')) <=> ($a->getDetectedAt() ?? new \DateTime('1970-01-01')));
 
-        return array_map(fn($i) => [
+        return array_map(fn ($i) => [
             'id' => $i->getId(),
             'title' => $i->getTitle(),
             'severity' => $i->getSeverity()?->value,
@@ -625,7 +625,7 @@ class RoleDashboardService
     private function countHighCriticalRisks(): int
     {
         $risks = $this->tenantRecords->all($this->riskRepository, null);
-        return count(array_filter($risks, fn($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::highMin($r->getTenant())));
+        return count(array_filter($risks, fn ($r) => $r->getInherentRiskLevel() >= RiskMatrixThresholds::highMin($r->getTenant())));
     }
 
     private function getOverdueTreatmentPlans(): array
@@ -635,11 +635,13 @@ class RoleDashboardService
         }
         $plans = $this->tenantRecords->all($this->treatmentPlanRepository, null);
         $now = new \DateTime();
-        $overdue = array_filter($plans, fn($p) => $p->getTargetCompletionDate() !== null
+        $overdue = array_filter(
+            $plans,
+            fn ($p) => $p->getTargetCompletionDate() !== null
             && $p->getTargetCompletionDate() < $now
             && $p->getStatus() !== RiskTreatmentPlanStatus::Completed->value
         );
-        return array_map(fn($p) => [
+        return array_map(fn ($p) => [
             'id' => $p->getId(),
             'risk_title' => $p->getRisk()?->getTitle() ?? 'Unknown',
             'target_date' => $p->getTargetCompletionDate(),
@@ -651,11 +653,11 @@ class RoleDashboardService
     {
         $risks = $this->tenantRecords->all($this->riskRepository, null);
 
-        $untreated = array_filter($risks, fn($r) => $r->getTreatmentStrategy() === null);
+        $untreated = array_filter($risks, fn ($r) => $r->getTreatmentStrategy() === null);
 
-        usort($untreated, fn($a, $b) => $b->getInherentRiskLevel() <=> $a->getInherentRiskLevel());
+        usort($untreated, fn ($a, $b) => $b->getInherentRiskLevel() <=> $a->getInherentRiskLevel());
 
-        return array_map(fn($r) => [
+        return array_map(fn ($r) => [
             'id' => $r->getId(),
             'title' => $r->getTitle(),
             'level' => $r->getInherentRiskLevel(),
@@ -680,17 +682,19 @@ class RoleDashboardService
 
         $completedThisYear = \App\Service\Audit\AuditProgramFigures::completedInYear($audits, $now);
 
-        $upcoming = array_filter($audits, fn($a) => $a->getPlannedDate() !== null
+        $upcoming = array_filter(
+            $audits,
+            fn ($a) => $a->getPlannedDate() !== null
             && $a->getPlannedDate() > $now
             && $a->getStatus() !== 'completed'
         );
 
-        usort($upcoming, fn($a, $b) => $a->getPlannedDate() <=> $b->getPlannedDate());
+        usort($upcoming, fn ($a, $b) => $a->getPlannedDate() <=> $b->getPlannedDate());
 
         return [
             'completed_this_year' => $completedThisYear,
             'upcoming_count' => count($upcoming),
-            'upcoming' => array_map(fn($a) => [
+            'upcoming' => array_map(fn ($a) => [
                 'id' => $a->getId(),
                 'title' => $a->getTitle(),
                 'planned_date' => $a->getPlannedDate(),
@@ -724,7 +728,7 @@ class RoleDashboardService
         }
         // Open incidents
         $incidents = $this->getRecentIncidents(1);
-        $openIncidents = array_filter($incidents, fn($i) => in_array($i['status'], ['reported', 'in_investigation', 'in_resolution'], true));
+        $openIncidents = array_filter($incidents, fn ($i) => in_array($i['status'], ['reported', 'in_investigation', 'in_resolution'], true));
         if (!empty($openIncidents)) {
             $incident = reset($openIncidents);
             $items[] = [

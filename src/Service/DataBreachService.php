@@ -149,7 +149,7 @@ final class DataBreachService
         if ($breach->getAffectedDataSubjects() === null) {
             $breach->setAffectedDataSubjects($incident->getAffectedUsersCount());
         }
-        $filled = static fn(?string $text): bool => $text !== null && trim($text) !== '';
+        $filled = static fn (?string $text): bool => $text !== null && trim($text) !== '';
         if (!$filled($breach->getBreachNature()) && $filled($incident->getDescription())) {
             $breach->setBreachNature($incident->getDescription());
         }
@@ -886,7 +886,7 @@ final class DataBreachService
         // HIGH: Pending authority notifications (within 72h)
         $pendingAuthority = $this->dataBreachRepository->findRequiringAuthorityNotification($tenant);
         foreach ($pendingAuthority as $breach) {
-            if (!in_array($breach->getId(), array_map(fn(DataBreach $b): ?int => $b->getId(), $overdueBreaches), true)) {
+            if (!in_array($breach->getId(), array_map(fn (DataBreach $b): ?int => $b->getId(), $overdueBreaches), true)) {
                 $hoursRemaining = $breach->getHoursUntilAuthorityDeadline();
                 $items[] = [
                     'priority' => $hoursRemaining < 24 ? 'high' : 'medium',
@@ -932,7 +932,7 @@ final class DataBreachService
 
         // Sort by priority: critical → high → medium → low
         $priorityOrder = ['critical' => 1, 'high' => 2, 'medium' => 3, 'low' => 4];
-        usort($items, fn(array $a, array $b): int => $priorityOrder[$a['priority']] <=> $priorityOrder[$b['priority']]);
+        usort($items, fn (array $a, array $b): int => $priorityOrder[$a['priority']] <=> $priorityOrder[$b['priority']]);
 
         return $items;
     }

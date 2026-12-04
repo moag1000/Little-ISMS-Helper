@@ -50,5 +50,6 @@ final readonly class DpiaTemplateDto
         public readonly string $residualRiskLevel,
         /** Optional: whether Art. 36 prior supervisory consultation is recommended */
         public readonly bool   $requiresSupervisoryConsultation = false,
-    ) {}
+    ) {
+    }
 }

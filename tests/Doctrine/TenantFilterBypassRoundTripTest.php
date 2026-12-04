@@ -40,18 +40,18 @@ final class TenantFilterBypassRoundTripTest extends KernelTestCase
      */
     public static function bypassingCalls(): iterable
     {
-        yield 'orphan finder' => [static fn(ContainerInterface $c) => $c->get(OrphanFinder::class)
+        yield 'orphan finder' => [static fn (ContainerInterface $c) => $c->get(OrphanFinder::class)
             ->findAllOrphanedEntities()];
-        yield 'health score' => [static fn(ContainerInterface $c) => $c->get(EntityCountAggregator::class)
+        yield 'health score' => [static fn (ContainerInterface $c) => $c->get(EntityCountAggregator::class)
             ->calculateHealthScore(0, 0, 0, 0, 0)];
-        yield 'orphaned risks' => [static fn(ContainerInterface $c) => $c->get(RiskRepository::class)->findOrphaned()];
-        yield 'orphaned assets' => [static fn(ContainerInterface $c) => $c->get(AssetRepository::class)->findOrphaned()];
-        yield 'orphaned incidents' => [static fn(ContainerInterface $c) => $c->get(IncidentRepository::class)
+        yield 'orphaned risks' => [static fn (ContainerInterface $c) => $c->get(RiskRepository::class)->findOrphaned()];
+        yield 'orphaned assets' => [static fn (ContainerInterface $c) => $c->get(AssetRepository::class)->findOrphaned()];
+        yield 'orphaned incidents' => [static fn (ContainerInterface $c) => $c->get(IncidentRepository::class)
             ->findOrphaned()];
         yield 'data repair controller' => [static function (ContainerInterface $c): mixed {
             $method = new \ReflectionMethod(DataRepairController::class, 'withoutTenantFilter');
 
-            return $method->invoke($c->get(DataRepairController::class), static fn(): int => 1);
+            return $method->invoke($c->get(DataRepairController::class), static fn (): int => 1);
         }];
     }
 

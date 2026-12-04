@@ -56,7 +56,8 @@ final class SlaDeadlineWatcher
         private readonly EntityManagerInterface $entityManager,
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
-    ) {}
+    ) {
+    }
 
     /**
      * Main entry point — iterate all tenants, tick approaching + missed monitors.

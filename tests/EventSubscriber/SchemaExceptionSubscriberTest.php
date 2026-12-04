@@ -460,7 +460,7 @@ class SchemaExceptionSubscriberTest extends TestCase
         $maintenance->method('executePendingMigrations')
             ->willReturn(['success' => true, 'executed' => 0, 'error' => null]);
 
-        $logCapture = new class extends AbstractLogger {
+        $logCapture = new class () extends AbstractLogger {
             /** @var list<array{level: string, message: string, context: array<string, mixed>}> */
             public array $records = [];
 
@@ -502,8 +502,11 @@ class SchemaExceptionSubscriberTest extends TestCase
 
     private function driverException(string $message): DriverExceptionInterface
     {
-        return new class($message) extends \RuntimeException implements DriverExceptionInterface {
-            public function getSQLState(): ?string { return null; }
+        return new class ($message) extends \RuntimeException implements DriverExceptionInterface {
+            public function getSQLState(): ?string
+            {
+                return null;
+            }
         };
     }
 }

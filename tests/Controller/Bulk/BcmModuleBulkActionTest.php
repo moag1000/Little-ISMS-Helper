@@ -43,7 +43,9 @@ class BcmModuleBulkActionTest extends WebTestCase
         $this->em = $container->get(EntityManagerInterface::class);
 
         $lock = $container->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         // Mock all modules active (including bcm)
         $moduleService = $this->createMock(ModuleConfigurationService::class);
@@ -72,14 +74,41 @@ class BcmModuleBulkActionTest extends WebTestCase
         foreach ([BCExercise::class => [$this->exercise, $this->otherExercise],
                   BusinessContinuityPlan::class => [$this->plan, $this->otherPlan]] as $class => $entities) {
             foreach ($entities as $e) {
-                if ($e) { try { $x = $this->em->find($class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+                if ($e) {
+                    try {
+                        $x = $this->em->find($class, $e->getId());
+                        if ($x) {
+                            $this->em->remove($x);
+                        }
+                    } catch (\Exception) {
+                    }
+                }
             }
         }
-        if ($this->userRole) { try { $x = $this->em->find(User::class, $this->userRole->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
-        foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+        if ($this->userRole) {
+            try {
+                $x = $this->em->find(User::class, $this->userRole->getId());
+                if ($x) {
+                    $this->em->remove($x);
+                }
+            } catch (\Exception) {
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        foreach ([$this->tenant, $this->otherTenant] as $t) {
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
+        }
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -96,8 +125,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     #[Test]
     public function bcPlanExportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/business-continuity-plan/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->plan->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/business-continuity-plan/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->plan->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -105,8 +140,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     public function bcPlanExportReturnsCsv(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/business-continuity-plan/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->plan->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/business-continuity-plan/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->plan->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -115,8 +156,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     public function bcPlanExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/business-continuity-plan/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherPlan->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/business-continuity-plan/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherPlan->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -133,8 +180,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     #[Test]
     public function bcExerciseExportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/bc-exercise/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->exercise->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/bc-exercise/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->exercise->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -142,8 +195,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     public function bcExerciseExportReturnsCsv(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/bc-exercise/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->exercise->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/bc-exercise/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->exercise->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -152,8 +211,14 @@ class BcmModuleBulkActionTest extends WebTestCase
     public function bcExerciseExportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/bc-exercise/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherExercise->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/bc-exercise/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherExercise->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 

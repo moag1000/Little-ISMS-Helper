@@ -49,7 +49,7 @@ final class IndustryBaselineApplierTest extends KernelTestCase
     {
         ['em' => $em] = $this->bootServices();
         $repo = $em->getRepository(IndustryBaseline::class);
-        $codes = array_map(static fn(IndustryBaseline $b) => $b->getCode(), $repo->findAll());
+        $codes = array_map(static fn (IndustryBaseline $b) => $b->getCode(), $repo->findAll());
 
         self::assertContains('BL-GENERIC-v1', $codes, 'Generic starter baseline should be seeded');
         self::assertContains('BL-PRODUCTION-v1', $codes, 'Production baseline should be seeded');

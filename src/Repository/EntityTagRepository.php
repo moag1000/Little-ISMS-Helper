@@ -90,6 +90,6 @@ class EntityTagRepository extends ServiceEntityRepository
             ->getQuery()
             ->getArrayResult();
 
-        return array_map(static fn(array $r): int => (int) $r['entityId'], $rows);
+        return array_map(static fn (array $r): int => (int) $r['entityId'], $rows);
     }
 }

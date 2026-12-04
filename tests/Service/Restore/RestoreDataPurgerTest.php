@@ -172,7 +172,9 @@ final class RestoreDataPurgerTest extends TestCase
         $child = $this->createTenantWithId(6);
         $root = $this->createTenantWithSubsidiaries(5, [$child]);
         $this->entityManager->method('find')->willReturnCallback(
-            static fn (string $class, mixed $id): ?Tenant => match ((int) $id) { 5 => $root, 6 => $child, 7, 8 => new Tenant(), default => null },
+            static fn (string $class, mixed $id): ?Tenant => match ((int) $id) {
+                5 => $root, 6 => $child, 7, 8 => new Tenant(), default => null
+            },
         );
 
         // A hand-edited file claims two unrelated organisations (7, 8) next to its own tree.

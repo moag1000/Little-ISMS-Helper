@@ -112,7 +112,7 @@ class ProcessingActivityRepository extends ServiceEntityRepository
     {
         $all = $this->findByTenant($tenant);
 
-        return array_filter($all, fn(ProcessingActivity $processingActivity): bool => !$processingActivity->isComplete());
+        return array_filter($all, fn (ProcessingActivity $processingActivity): bool => !$processingActivity->isComplete());
     }
 
     /**

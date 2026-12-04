@@ -30,7 +30,7 @@ final class SchemaDrivenMapperTest extends TestCase
     {
         $this->moduleConfig = $this->createMock(ModuleConfigurationService::class);
         $this->moduleConfig->method('isModuleActive')->willReturnCallback(
-            static fn(string $m): bool => $m === 'nis2_dora' ? $doraActive : true,
+            static fn (string $m): bool => $m === 'nis2_dora' ? $doraActive : true,
         );
 
         $schema = new EntityImportSchema('Demo', \stdClass::class, [
@@ -56,10 +56,10 @@ final class SchemaDrivenMapperTest extends TestCase
     #[Test]
     public function moduleGatedFieldIsHiddenWhenModuleInactive(): void
     {
-        $names = array_map(fn($f) => $f->name, $this->mapper(doraActive: false)->activeFields());
+        $names = array_map(fn ($f) => $f->name, $this->mapper(doraActive: false)->activeFields());
         self::assertNotContains('doraFlag', $names);
 
-        $names = array_map(fn($f) => $f->name, $this->mapper(doraActive: true)->activeFields());
+        $names = array_map(fn ($f) => $f->name, $this->mapper(doraActive: true)->activeFields());
         self::assertContains('doraFlag', $names);
     }
 

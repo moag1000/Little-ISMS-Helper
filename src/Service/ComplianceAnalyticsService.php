@@ -69,7 +69,7 @@ class ComplianceAnalyticsService
         }
 
         // Sort by compliance percentage descending
-        usort($comparison, fn($a, $b) => $b['compliance_percentage'] <=> $a['compliance_percentage']);
+        usort($comparison, fn ($a, $b) => $b['compliance_percentage'] <=> $a['compliance_percentage']);
 
         return [
             'frameworks' => $comparison,
@@ -117,7 +117,7 @@ class ComplianceAnalyticsService
         }
 
         // Sort by coverage count descending
-        uasort($controlCoverage, fn($a, $b) => $b['coverage_count'] <=> $a['coverage_count']);
+        uasort($controlCoverage, fn ($a, $b) => $b['coverage_count'] <=> $a['coverage_count']);
 
         // Create matrix for visualization
         foreach ($frameworks as $framework) {
@@ -138,7 +138,7 @@ class ComplianceAnalyticsService
             'matrix' => $matrix,
             'controls' => array_values(array_slice($controlCoverage, 0, 50)), // Top 50 multi-framework controls
             'total_controls' => $this->controlRepository->count([]),
-            'multi_framework_controls' => count(array_filter($controlCoverage, fn($c) => $c['coverage_count'] > 1)),
+            'multi_framework_controls' => count(array_filter($controlCoverage, fn ($c) => $c['coverage_count'] > 1)),
         ];
     }
 
@@ -175,11 +175,11 @@ class ComplianceAnalyticsService
         }
 
         // Sort by overlap percentage descending
-        usort($overlaps, fn($a, $b) => $b['overlap_percentage'] <=> $a['overlap_percentage']);
+        usort($overlaps, fn ($a, $b) => $b['overlap_percentage'] <=> $a['overlap_percentage']);
 
         return [
             'overlaps' => $overlaps,
-            'frameworks' => array_map(fn($f) => [
+            'frameworks' => array_map(fn ($f) => [
                 'code' => $f->getCode(),
                 'name' => $f->getName(),
                 'requirement_count' => $this->requirementRepository->countTopLevelByFramework($f),
@@ -306,7 +306,7 @@ class ComplianceAnalyticsService
 
         // Sort each priority group by gap size descending
         foreach ($byPriority as &$gaps) {
-            usort($gaps, fn($a, $b) => $b['gap_size'] <=> $a['gap_size']);
+            usort($gaps, fn ($a, $b) => $b['gap_size'] <=> $a['gap_size']);
         }
 
         return [
@@ -384,7 +384,7 @@ class ComplianceAnalyticsService
         }
 
         // Sort by transitive value descending
-        usort($transitiveData, fn($a, $b) => $b['transitive_value'] <=> $a['transitive_value']);
+        usort($transitiveData, fn ($a, $b) => $b['transitive_value'] <=> $a['transitive_value']);
 
         // Calculate total transitive compliance value
         $totalTransitiveRequirements = 0;
@@ -451,9 +451,9 @@ class ComplianceAnalyticsService
         return [
             'roadmap' => $roadmap,
             'summary' => [
-                'frameworks_compliant' => count(array_filter($roadmap, fn($r) => $r['current_compliance'] >= 100)),
-                'frameworks_in_progress' => count(array_filter($roadmap, fn($r) => $r['current_compliance'] > 0 && $r['current_compliance'] < 100)),
-                'frameworks_not_started' => count(array_filter($roadmap, fn($r) => $r['current_compliance'] === 0.0)),
+                'frameworks_compliant' => count(array_filter($roadmap, fn ($r) => $r['current_compliance'] >= 100)),
+                'frameworks_in_progress' => count(array_filter($roadmap, fn ($r) => $r['current_compliance'] > 0 && $r['current_compliance'] < 100)),
+                'frameworks_not_started' => count(array_filter($roadmap, fn ($r) => $r['current_compliance'] === 0.0)),
                 'average_compliance' => count($roadmap) > 0
                     ? round(array_sum(array_column($roadmap, 'current_compliance')) / count($roadmap), 1)
                     : 0,
@@ -517,7 +517,7 @@ class ComplianceAnalyticsService
             ];
         }
 
-        $mandatoryFrameworks = array_filter($comparison, fn($f) => $f['mandatory']);
+        $mandatoryFrameworks = array_filter($comparison, fn ($f) => $f['mandatory']);
         $mandatoryCompliance = count($mandatoryFrameworks) > 0
             ? round(array_sum(array_column($mandatoryFrameworks, 'compliance_percentage')) / count($mandatoryFrameworks), 1)
             : 0;
@@ -527,14 +527,14 @@ class ComplianceAnalyticsService
         // KPI tile shows non-zero values.
         $atRisk = count(array_filter(
             $comparison,
-            static fn($f) => ($f['mandatory'] ?? false) && ($f['compliance_percentage'] ?? 0) < 80,
+            static fn ($f) => ($f['mandatory'] ?? false) && ($f['compliance_percentage'] ?? 0) < 80,
         ));
 
         // Cross-framework mapping coverage = % of frameworks with
         // at least one fulfilled requirement (rough but stable proxy).
         $withFulfilled = count(array_filter(
             $comparison,
-            static fn($f) => ($f['fulfilled'] ?? 0) > 0,
+            static fn ($f) => ($f['fulfilled'] ?? 0) > 0,
         ));
         $crossMappingCoverage = count($comparison) > 0
             ? (int) round(($withFulfilled / count($comparison)) * 100)
@@ -571,8 +571,8 @@ class ComplianceAnalyticsService
             'mandatory_compliance' => $comparison['summary']['mandatory_compliance'],
             'frameworks' => [
                 'total' => $comparison['summary']['total_frameworks'],
-                'compliant' => count(array_filter($comparison['frameworks'], fn($f) => $f['compliance_percentage'] >= 100)),
-                'at_risk' => count(array_filter($comparison['frameworks'], fn($f) => $f['mandatory'] && $f['compliance_percentage'] < 80)),
+                'compliant' => count(array_filter($comparison['frameworks'], fn ($f) => $f['compliance_percentage'] >= 100)),
+                'at_risk' => count(array_filter($comparison['frameworks'], fn ($f) => $f['mandatory'] && $f['compliance_percentage'] < 80)),
             ],
             'gaps' => [
                 'total' => $gapAnalysis['summary']['total_gaps'],

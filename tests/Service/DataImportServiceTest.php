@@ -334,7 +334,7 @@ class DataImportServiceTest extends TestCase
 
         // Mock repositories to return empty arrays
         $this->entityManager->method('getRepository')
-            ->willReturnCallback(function() {
+            ->willReturnCallback(function () {
                 $repo = $this->createMock(\Doctrine\ORM\EntityRepository::class);
                 $repo->method('findAll')->willReturn([]);
                 return $repo;

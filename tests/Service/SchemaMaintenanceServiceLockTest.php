@@ -48,7 +48,10 @@ class SchemaMaintenanceServiceLockTest extends TestCase
         $conn->method('fetchOne')->willReturn(1);   // GET_LOCK acquired
         $conn->method('quote')->willReturn("'quickfix_schema'");
         $released = false;
-        $conn->method('executeStatement')->willReturnCallback(function () use (&$released): int { $released = true; return 0; });
+        $conn->method('executeStatement')->willReturnCallback(function () use (&$released): int {
+            $released = true;
+            return 0;
+        });
 
         $service = $this->makeServiceWithConnection($conn);
         $ref = new \ReflectionMethod($service, 'withSchemaLock');

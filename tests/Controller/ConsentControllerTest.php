@@ -42,7 +42,7 @@ class ConsentControllerTest extends WebTestCase
 
         $moduleService = $this->createMock(\App\Service\ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturnCallback(
-            fn(string $key) => in_array($key, [
+            fn (string $key) => in_array($key, [
                 'core', 'authentication', 'assets', 'risks', 'controls',
                 'incidents', 'audits', 'training', 'reviews', 'bcm',
                 'compliance', 'audit_logging', 'privacy', 'nis2_dora',

@@ -50,12 +50,21 @@ final class AutoFormLayoutTest extends KernelTestCase
             // no layout key → defaults to 'flat'
         ]);
 
-        self::assertStringNotContainsString('fa-form-layout', $output,
-            'flat layout must NOT emit .fa-form-layout wrapper');
-        self::assertStringContainsString('<fieldset', $output,
-            'flat layout must emit <fieldset> per section');
-        self::assertStringContainsString('Details', $output,
-            'flat layout must show section label');
+        self::assertStringNotContainsString(
+            'fa-form-layout',
+            $output,
+            'flat layout must NOT emit .fa-form-layout wrapper'
+        );
+        self::assertStringContainsString(
+            '<fieldset',
+            $output,
+            'flat layout must emit <fieldset> per section'
+        );
+        self::assertStringContainsString(
+            'Details',
+            $output,
+            'flat layout must show section label'
+        );
     }
 
     #[Test]
@@ -96,12 +105,18 @@ final class AutoFormLayoutTest extends KernelTestCase
             ],
         ]);
 
-        self::assertStringContainsString('fa-form-layout', $output,
-            'outline-rail must emit .fa-form-layout wrapper');
+        self::assertStringContainsString(
+            'fa-form-layout',
+            $output,
+            'outline-rail must emit .fa-form-layout wrapper'
+        );
         // form-validation controller is composed alongside form-layout so the
         // collapsed-section-reveal pattern works on validation errors (PR #718).
-        self::assertStringContainsString('data-controller="form-layout form-validation"', $output,
-            'outline-rail must emit Stimulus form-layout + form-validation controller attributes');
+        self::assertStringContainsString(
+            'data-controller="form-layout form-validation"',
+            $output,
+            'outline-rail must emit Stimulus form-layout + form-validation controller attributes'
+        );
     }
 
     #[Test]
@@ -119,8 +134,11 @@ final class AutoFormLayoutTest extends KernelTestCase
 
         $sectionCount = substr_count($output, 'fa-form-section');
         // Each section appears at least twice (section card + outline item)
-        self::assertGreaterThanOrEqual(2, $sectionCount,
-            'outline-rail must emit .fa-form-section for each section');
+        self::assertGreaterThanOrEqual(
+            2,
+            $sectionCount,
+            'outline-rail must emit .fa-form-section for each section'
+        );
         self::assertStringContainsString('Personal', $output);
         self::assertStringContainsString('Location', $output);
     }
@@ -139,12 +157,21 @@ final class AutoFormLayoutTest extends KernelTestCase
             ],
         ]);
 
-        self::assertStringContainsString('GDPR Art. 35', $output,
-            'eyebrow must appear in outline-rail header');
-        self::assertStringContainsString('DPIA Assessment', $output,
-            'title must appear in outline-rail header');
-        self::assertStringContainsString('HR-Server 04', $output,
-            'subtitle must appear in outline-rail header');
+        self::assertStringContainsString(
+            'GDPR Art. 35',
+            $output,
+            'eyebrow must appear in outline-rail header'
+        );
+        self::assertStringContainsString(
+            'DPIA Assessment',
+            $output,
+            'title must appear in outline-rail header'
+        );
+        self::assertStringContainsString(
+            'HR-Server 04',
+            $output,
+            'subtitle must appear in outline-rail header'
+        );
     }
 
     #[Test]
@@ -160,8 +187,11 @@ final class AutoFormLayoutTest extends KernelTestCase
             ],
         ]);
 
-        self::assertStringContainsString('fa-form-layout__progress', $output,
-            'outline-rail must render progress bar');
+        self::assertStringContainsString(
+            'fa-form-layout__progress',
+            $output,
+            'outline-rail must render progress bar'
+        );
     }
 
     #[Test]
@@ -175,8 +205,11 @@ final class AutoFormLayoutTest extends KernelTestCase
             'sections' => [],
         ]);
 
-        self::assertStringContainsString('fa-form-layout', $output,
-            'outline-rail with no sections must still emit wrapper without exception');
+        self::assertStringContainsString(
+            'fa-form-layout',
+            $output,
+            'outline-rail with no sections must still emit wrapper without exception'
+        );
     }
 
     #[Test]
@@ -244,16 +277,22 @@ final class AutoFormLayoutTest extends KernelTestCase
             'outline-rail must render a catch-all section labelled with the default other_section_label',
         );
         // The unmapped field must be rendered inside the section cards, not by form_rest
-        self::assertStringContainsString('LastName', $output,
-            'unmapped field label must appear via the catch-all section');
+        self::assertStringContainsString(
+            'LastName',
+            $output,
+            'unmapped field label must appear via the catch-all section'
+        );
         // Sanity-check: the catch-all section must appear AFTER the explicit
         // section in the markup (so unmapped fields trail mapped ones).
         $corePos    = strpos($output, 'Core fields');
         $catchPos   = strpos($output, 'Weitere Felder');
         self::assertNotFalse($corePos);
         self::assertNotFalse($catchPos);
-        self::assertLessThan($catchPos, $corePos,
-            'catch-all section must render after the explicit sections');
+        self::assertLessThan(
+            $catchPos,
+            $corePos,
+            'catch-all section must render after the explicit sections'
+        );
     }
 
     #[Test]
@@ -270,8 +309,11 @@ final class AutoFormLayoutTest extends KernelTestCase
         ]);
 
         // No catch-all section header when skip_other=true
-        self::assertStringNotContainsString('Weitere Felder', $output,
-            'skip_other=true must suppress the outline-rail catch-all');
+        self::assertStringNotContainsString(
+            'Weitere Felder',
+            $output,
+            'skip_other=true must suppress the outline-rail catch-all'
+        );
         // The unmapped field is also not rendered inside any section
         // (this is the legacy behaviour — caller is expected to handle it
         // outside _auto_form when skip_other is opted-in).
@@ -294,10 +336,16 @@ final class AutoFormLayoutTest extends KernelTestCase
         ]);
 
         // Extras must be rendered (raw) inside the layout
-        self::assertStringContainsString('my-test-extras', $output,
-            'extras_before_actions HTML must be emitted inside the layout');
-        self::assertStringContainsString('In-form CTA', $output,
-            'extras_before_actions content must be visible');
+        self::assertStringContainsString(
+            'my-test-extras',
+            $output,
+            'extras_before_actions HTML must be emitted inside the layout'
+        );
+        self::assertStringContainsString(
+            'In-form CTA',
+            $output,
+            'extras_before_actions content must be visible'
+        );
 
         // Extras must appear BEFORE the footer action-bar in the markup
         $extrasPos = strpos($output, 'my-test-extras');
@@ -351,8 +399,11 @@ final class AutoFormLayoutTest extends KernelTestCase
         ]);
 
         // Must still render the outline-rail wrapper
-        self::assertStringContainsString('fa-form-layout', $output,
-            'strict_whitelist must not suppress the outline-rail layout itself');
+        self::assertStringContainsString(
+            'fa-form-layout',
+            $output,
+            'strict_whitelist must not suppress the outline-rail layout itself'
+        );
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────

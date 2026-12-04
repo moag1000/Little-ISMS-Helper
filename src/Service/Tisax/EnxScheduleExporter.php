@@ -79,7 +79,8 @@ final class EnxScheduleExporter
         private readonly ExcelExportService $excelService,
         private readonly TisaxMaturityAssessmentService $maturityService,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Build and stream the ENX schedule XLSX as a download response.

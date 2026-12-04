@@ -98,31 +98,93 @@ class IncidentSlaConfig
         $this->createdAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $t): static { $this->tenant = $t; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $t): static
+    {
+        $this->tenant = $t;
+        return $this;
+    }
 
-    public function getSeverity(): ?string { return $this->severity; }
-    public function setSeverity(?string $s): static { $this->severity = $s; return $this; }
+    public function getSeverity(): ?string
+    {
+        return $this->severity;
+    }
+    public function setSeverity(?string $s): static
+    {
+        $this->severity = $s;
+        return $this;
+    }
 
-    public function getResponseHours(): int { return $this->responseHours; }
-    public function setResponseHours(int $h): static { $this->responseHours = $h; return $this; }
+    public function getResponseHours(): int
+    {
+        return $this->responseHours;
+    }
+    public function setResponseHours(int $h): static
+    {
+        $this->responseHours = $h;
+        return $this;
+    }
 
-    public function getEscalationHours(): ?int { return $this->escalationHours; }
-    public function setEscalationHours(?int $h): static { $this->escalationHours = $h; return $this; }
+    public function getEscalationHours(): ?int
+    {
+        return $this->escalationHours;
+    }
+    public function setEscalationHours(?int $h): static
+    {
+        $this->escalationHours = $h;
+        return $this;
+    }
 
-    public function getResolutionHours(): ?int { return $this->resolutionHours; }
-    public function setResolutionHours(?int $h): static { $this->resolutionHours = $h; return $this; }
+    public function getResolutionHours(): ?int
+    {
+        return $this->resolutionHours;
+    }
+    public function setResolutionHours(?int $h): static
+    {
+        $this->resolutionHours = $h;
+        return $this;
+    }
 
-    public function getUpdatedBy(): ?User { return $this->updatedBy; }
-    public function setUpdatedBy(?User $u): static { $this->updatedBy = $u; return $this; }
+    public function getUpdatedBy(): ?User
+    {
+        return $this->updatedBy;
+    }
+    public function setUpdatedBy(?User $u): static
+    {
+        $this->updatedBy = $u;
+        return $this;
+    }
 
-    public function getUpdatedAt(): ?DateTimeInterface { return $this->updatedAt; }
-    public function setUpdatedAt(?DateTimeInterface $at): static { $this->updatedAt = $at; return $this; }
+    public function getUpdatedAt(): ?DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+    public function setUpdatedAt(?DateTimeInterface $at): static
+    {
+        $this->updatedAt = $at;
+        return $this;
+    }
 
-    public function getCreatedAt(): DateTimeInterface { return $this->createdAt; }
+    public function getCreatedAt(): DateTimeInterface
+    {
+        return $this->createdAt;
+    }
 
-    public function getNote(): ?string { return $this->note; }
-    public function setNote(?string $n): static { $this->note = $n; return $this; }
+    public function getNote(): ?string
+    {
+        return $this->note;
+    }
+    public function setNote(?string $n): static
+    {
+        $this->note = $n;
+        return $this;
+    }
 }

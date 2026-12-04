@@ -41,7 +41,8 @@ class ReportController extends AbstractController
         private readonly ManagementReviewRepository $managementReviewRepository,
         private readonly ISMSObjectiveRepository $ismsObjectiveRepository,
         private readonly TenantRecords $tenantRecords,
-    ) {}
+    ) {
+    }
 
     #[Route('/reports', name: 'app_reports_index', methods: ['GET'])]
     public function index(): Response
@@ -394,11 +395,11 @@ class ReportController extends AbstractController
         // One organisation only (TenantRecords rule): no tenant, no figures.
         $tenant = $this->tenantRecords->resolve(null);
         $risks = $this->tenantRecords->all($this->riskRepository, $tenant);
-        $highRisks = array_filter($risks, fn(Risk $risk): bool => $risk->getRiskScore() >= RiskMatrixThresholds::highMin($risk->getTenant()));
+        $highRisks = array_filter($risks, fn (Risk $risk): bool => $risk->getRiskScore() >= RiskMatrixThresholds::highMin($risk->getTenant()));
 
         $controls = $this->tenantRecords->all($this->controlRepository, $tenant);
-        $implementedControls = array_filter($controls, fn(Control $control): bool => $control->getImplementationStatus() === 'implemented');
-        $applicableControls = array_filter($controls, fn(Control $control): bool => $control->isApplicable());
+        $implementedControls = array_filter($controls, fn (Control $control): bool => $control->getImplementationStatus() === 'implemented');
+        $applicableControls = array_filter($controls, fn (Control $control): bool => $control->isApplicable());
         $openIncidentStatuses = [IncidentStatus::Reported, IncidentStatus::InInvestigation, IncidentStatus::InResolution];
 
         return [

@@ -100,7 +100,7 @@ final class AlvaHintFormController extends AbstractController
         return $this->json([
             'ok' => true,
             'hints' => array_map(
-                fn(AlvaFormHint $h): array => $this->serializeHint($h),
+                fn (AlvaFormHint $h): array => $this->serializeHint($h),
                 $hints,
             ),
         ]);

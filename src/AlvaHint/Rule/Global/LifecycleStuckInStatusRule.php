@@ -28,7 +28,8 @@ final class LifecycleStuckInStatusRule extends AbstractGlobalAlvaHintRule
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
-    ) {}
+    ) {
+    }
 
     public function key(): string
     {

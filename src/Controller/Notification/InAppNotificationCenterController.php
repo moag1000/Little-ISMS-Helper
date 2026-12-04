@@ -47,7 +47,8 @@ class InAppNotificationCenterController extends AbstractController
         private readonly ObligationNoticeRepository $notices,
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly TenantContext $tenantContext,
-    ) {}
+    ) {
+    }
 
     /**
      * Route alias: /notifications/center → /notifications (permanent 301).

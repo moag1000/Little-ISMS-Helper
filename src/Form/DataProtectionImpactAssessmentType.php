@@ -232,7 +232,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             ->add('implementedControls', EntityType::class, [
                 'label' => 'dpia.form.implemented_controls',
                 'class' => Control::class,
-                'choice_label' => fn(Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
+                'choice_label' => fn (Control $control): string => $control->getControlId() . ' - ' . $control->getName(),
                 'multiple' => true,
                 'required' => false,
                 'attr' => ['data-controller' => 'tom-select'],
@@ -276,7 +276,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             // ============================================================================
             ->add('dataProtectionOfficer', OwnerUserType::class, [
                 'label' => 'dpia.form.data_protection_officer',
-                'choice_label' => fn(User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
+                'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
                 'required' => false,
                 'placeholder' => 'dpia.placeholder.data_protection_officer',
                 'attr' => ['data-controller' => 'tom-select'],
@@ -285,7 +285,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'label' => 'dpia.form.data_protection_officer_person',
                 'help' => 'dpia.help.data_protection_officer_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'dpia.placeholder.data_protection_officer_person',
             ])
@@ -293,7 +293,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'label' => 'dpia.form.data_protection_officer_deputies',
                 'help' => 'dpia.help.data_protection_officer_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -364,7 +364,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             ->add('conductor', OwnerUserType::class, [
                 'label' => 'dpia.form.conductor',
                 'help' => 'dpia.help.conductor',
-                'choice_label' => fn(User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
+                'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
                 'required' => false,
                 'placeholder' => 'dpia.placeholder.conductor',
                 'attr' => ['data-controller' => 'tom-select'],
@@ -373,7 +373,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'label' => 'dpia.form.conductor_person',
                 'help' => 'dpia.help.conductor_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'dpia.placeholder.conductor_person',
             ])
@@ -381,7 +381,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'label' => 'dpia.form.conductor_deputies',
                 'help' => 'dpia.help.conductor_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -393,14 +393,14 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'label' => 'dpia.form.approver_person',
                 'help' => 'dpia.help.approver_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'placeholder' => 'dpia.placeholder.approver_person',
             ])
             ->add('approverDeputyPersons', EntityType::class, [
                 'label' => 'dpia.form.approver_deputies',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,

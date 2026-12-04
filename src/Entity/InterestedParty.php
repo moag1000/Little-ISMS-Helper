@@ -15,7 +15,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Delete;
-
 use App\Attribute\RequiresModule;
 use App\Repository\InterestedPartyRepository;
 use App\State\TenantAwareStateProcessor;

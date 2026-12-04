@@ -29,7 +29,8 @@ final class CrossFrameworkLookupService
 
     public function __construct(
         private readonly ComplianceMappingRepository $mappingRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Forward lookup: find all mappings where $source is the source requirement.
@@ -205,7 +206,9 @@ final class CrossFrameworkLookupService
 
         // Sort within each framework by percentage DESC
         foreach ($grouped as $code => $entries) {
-            usort($grouped[$code], static fn (array $a, array $b): int =>
+            usort(
+                $grouped[$code],
+                static fn (array $a, array $b): int =>
                 $b['mapping']->getFinalPercentage() <=> $a['mapping']->getFinalPercentage()
             );
         }

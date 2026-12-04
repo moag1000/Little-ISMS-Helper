@@ -81,8 +81,10 @@ final class AutoTaskCreatorTest extends TestCase
         $req = $this->buildRequirement('ISO-9.2', 'Internal Audit');
         $finding->addLinkedRequirement($req);
 
-        $this->em->method('persist')->willReturnCallback(static function (): void {});
-        $this->em->method('flush')->willReturnCallback(static function (): void {});
+        $this->em->method('persist')->willReturnCallback(static function (): void {
+        });
+        $this->em->method('flush')->willReturnCallback(static function (): void {
+        });
 
         $creator = new AutoTaskCreator($this->em, $this->auditLogger);
         $result = $creator->createTasksForLinkedRequirements($finding);

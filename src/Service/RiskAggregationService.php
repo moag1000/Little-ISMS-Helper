@@ -30,7 +30,8 @@ final class RiskAggregationService
         private readonly AssetRepository $assetRepository,
         private readonly TenantContext $tenantContext,
         private readonly RiskMatrixService $riskMatrixService,
-    ) {}
+    ) {
+    }
 
     /**
      * Get aggregated risk portfolio view per ISO 31000 Section 6.4.4

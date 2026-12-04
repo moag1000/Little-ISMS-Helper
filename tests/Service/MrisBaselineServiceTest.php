@@ -39,14 +39,14 @@ final class MrisBaselineServiceTest extends TestCase
 
         $reqRepo = $this->createStub(ComplianceRequirementRepository::class);
         $reqRepo->method('findOneBy')->willReturnCallback(
-            static fn(array $criteria): ?ComplianceRequirement
+            static fn (array $criteria): ?ComplianceRequirement
                 => $requirements[$criteria['requirementId'] ?? ''] ?? null,
         );
 
         $audit = $this->createStub(AuditLogger::class);
         $fulfillmentRepo = $this->createStub(ComplianceRequirementFulfillmentRepository::class);
         $fulfillmentRepo->method('findOrCreateForTenantAndRequirement')->willReturnCallback(
-            static fn(Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
+            static fn (Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
                 => (new ComplianceRequirementFulfillment())->setTenant($t)->setRequirement($r),
         );
         $maturity = new MrisMaturityService($em, $audit, new RequirementMaturity($fulfillmentRepo, $em));

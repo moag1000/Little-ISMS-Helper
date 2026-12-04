@@ -333,8 +333,11 @@ final class ComplianceReuseJourneyTest extends KernelTestCase
             $tenantReloaded,
         );
         $recorder->recordRow(
-            $importSession, 1, ImportRowEvent::DECISION_IMPORT,
-            'ComplianceMapping', $sampleMapping->getId(),
+            $importSession,
+            1,
+            ImportRowEvent::DECISION_IMPORT,
+            'ComplianceMapping',
+            $sampleMapping->getId(),
             null,
             ['mapping_percentage' => $sampleMapping->getMappingPercentage()],
             ['source_framework' => 'ISO27001'],

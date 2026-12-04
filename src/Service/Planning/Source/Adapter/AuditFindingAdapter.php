@@ -31,7 +31,8 @@ final class AuditFindingAdapter implements SourceAdapter, ProbesExistence
 
     public function __construct(
         private readonly AuditFindingRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

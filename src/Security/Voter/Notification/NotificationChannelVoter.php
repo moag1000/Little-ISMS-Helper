@@ -31,7 +31,8 @@ final class NotificationChannelVoter extends Voter
     public function __construct(
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly RoleHierarchyInterface $roleHierarchy,
-    ) {}
+    ) {
+    }
 
     protected function getRoleHierarchy(): RoleHierarchyInterface
     {

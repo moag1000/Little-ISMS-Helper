@@ -69,7 +69,7 @@ class IncidentRepositoryIntegrationTest extends KernelTestCase
         $results = $this->repository->findOpenIncidents($tenant);
 
         $this->assertCount(3, $results);
-        $ids = array_map(fn(Incident $i): int => $i->getId(), $results);
+        $ids = array_map(fn (Incident $i): int => $i->getId(), $results);
         $this->assertContains($openIncident->getId(), $ids);
         $this->assertContains($investigatingIncident->getId(), $ids);
         $this->assertContains($inProgressIncident->getId(), $ids);

@@ -73,15 +73,15 @@ class MappingQualityController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: global framework catalogue; the list result is capped at 200 rows
                 $mappings,
                 $request,
-                static fn(ComplianceMapping $m): array => [
+                static fn (ComplianceMapping $m): array => [
                     $m->getSourceRequirement()?->getRequirementId(),
                     $m->getTargetRequirement()?->getRequirementId(),
                     $m->getSourceRequirement()?->getFramework()?->getName(),
                     $m->getTargetRequirement()?->getFramework()?->getName(),
                 ],
             ),
-            'low_score_count' => count(array_filter($mappings, static fn(ComplianceMapping $m): bool => ($m->getQualityScore() ?? 0) < 60)),
-            'published_count' => count(array_filter($mappings, static fn(ComplianceMapping $m): bool => $m->getLifecycleState() === 'published')),
+            'low_score_count' => count(array_filter($mappings, static fn (ComplianceMapping $m): bool => ($m->getQualityScore() ?? 0) < 60)),
+            'published_count' => count(array_filter($mappings, static fn (ComplianceMapping $m): bool => $m->getLifecycleState() === 'published')),
             'filterState' => $stateFilter,
             'filterMinScore' => $minScore,
             'lifecycleStates' => ['draft', 'review', 'approved', 'published', 'deprecated'],

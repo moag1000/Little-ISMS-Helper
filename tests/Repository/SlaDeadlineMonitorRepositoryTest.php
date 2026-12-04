@@ -117,7 +117,7 @@ final class SlaDeadlineMonitorRepositoryTest extends TestCase
 
         self::assertCount(3, $params);
         self::assertSame('entityType', $params[0]->getName());
-        self::assertSame('entityId',   $params[1]->getName());
-        self::assertSame('tenant',     $params[2]->getName());
+        self::assertSame('entityId', $params[1]->getName());
+        self::assertSame('tenant', $params[2]->getName());
     }
 }

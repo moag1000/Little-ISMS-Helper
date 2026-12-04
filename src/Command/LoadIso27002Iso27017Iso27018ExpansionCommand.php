@@ -165,7 +165,8 @@ final class LoadIso27002Iso27017Iso27018ExpansionCommand extends Command
                 $io->warning("Framework {$code} not in DB — skipping.");
                 continue;
             }
-            $created = 0; $updated = 0;
+            $created = 0;
+            $updated = 0;
             $hint = $code === 'ISO27017' ? 'cloud-specific' : 'PII-specific';
             foreach (self::ISO_27002_2013 as $reqId => $title) {
                 $req = $reqRepo->findOneBy(['framework' => $framework, 'requirementId' => $reqId]);
@@ -180,8 +181,13 @@ final class LoadIso27002Iso27017Iso27018ExpansionCommand extends Command
                     $updated++;
                 }
                 $req->setTitle(sprintf('%s (%s implementation guidance)', $title, $hint));
-                $req->setDescription(sprintf('ISO/IEC 27002:2013 %s — %s. ISO/IEC %s layers %s implementation guidance on this control.',
-                    $reqId, $title, $code === 'ISO27017' ? '27017:2015' : '27018:2019', $hint));
+                $req->setDescription(sprintf(
+                    'ISO/IEC 27002:2013 %s — %s. ISO/IEC %s layers %s implementation guidance on this control.',
+                    $reqId,
+                    $title,
+                    $code === 'ISO27017' ? '27017:2015' : '27018:2019',
+                    $hint
+                ));
                 $req->setCategory(sprintf('ISO-27002-with-%s-guidance', $hint));
                 $this->em->persist($req);
             }

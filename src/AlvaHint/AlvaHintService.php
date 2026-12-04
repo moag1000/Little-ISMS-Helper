@@ -91,7 +91,7 @@ class AlvaHintService
 
         usort(
             $candidates,
-            static fn(array $a, array $b): int => $a[0] <=> $b[0],
+            static fn (array $a, array $b): int => $a[0] <=> $b[0],
         );
 
         $dismissedSet = $this->getDismissedTokens($user, $tenant);
@@ -171,7 +171,7 @@ class AlvaHintService
 
         usort(
             $candidates,
-            static fn(array $a, array $b): int => $a[0] <=> $b[0],
+            static fn (array $a, array $b): int => $a[0] <=> $b[0],
         );
 
         $results = [];
@@ -253,7 +253,7 @@ class AlvaHintService
 
         usort(
             $candidates,
-            static fn(array $a, array $b): int => $a[0] <=> $b[0],
+            static fn (array $a, array $b): int => $a[0] <=> $b[0],
         );
 
         $results = [];

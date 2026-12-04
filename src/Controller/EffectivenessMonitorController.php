@@ -84,7 +84,7 @@ class EffectivenessMonitorController extends AbstractController
         if ($categoryFilter !== null && $categoryFilter !== '') {
             $overdueControls = array_filter(
                 $overdueControls,
-                static fn(array $row): bool => str_starts_with(
+                static fn (array $row): bool => str_starts_with(
                     $row['control']->getCategory() ?? '',
                     $categoryFilter
                 )

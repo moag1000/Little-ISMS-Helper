@@ -162,7 +162,7 @@ final class UploadStepTypeTest extends TypeTestCase
         ]);
 
         $choices = $form->get('entityType')->createView()->vars['choices'];
-        $labels = array_map(static fn($c) => $c->label, $choices);
+        $labels = array_map(static fn ($c) => $c->label, $choices);
 
         self::assertContains('import.entity_type.processing_activity', $labels);
         self::assertContains('import.entity_type.business_process', $labels);

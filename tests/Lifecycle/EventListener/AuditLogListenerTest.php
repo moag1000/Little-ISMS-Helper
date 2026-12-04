@@ -30,7 +30,8 @@ class AuditLogListenerTest extends TestCase
                 $this->equalTo('Document'),
                 $this->equalTo(42),
                 $this->isNull(),
-                $this->callback(fn ($newValues) => $newValues['status'] === 'in_review'
+                $this->callback(
+                    fn ($newValues) => $newValues['status'] === 'in_review'
                     && $newValues['transition'] === 'submit_for_review'
                     && $newValues['reason'] === 'first review'
                 ),

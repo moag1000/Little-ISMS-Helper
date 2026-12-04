@@ -151,7 +151,7 @@ class CertificationBundleController extends AbstractController
         $locale = $this->resolvePdfLocale($request);
         $result = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->exporter->export($tenant, $selectedCodes, $asOfDate)
+            fn () => $this->exporter->export($tenant, $selectedCodes, $asOfDate)
         );
 
         $response = new BinaryFileResponse($result['path']);
@@ -417,7 +417,7 @@ class CertificationBundleController extends AbstractController
         try {
             $result = $this->localeSwitcher->runWithLocale(
                 $locale,
-                fn() => $this->exporter->exportKonzern($tenant, $selectedCodes, $asOfDate, $includeOnly),
+                fn () => $this->exporter->exportKonzern($tenant, $selectedCodes, $asOfDate, $includeOnly),
             );
         } catch (\InvalidArgumentException $e) {
             // The exporter raises the i18n key `not_a_holding` so the

@@ -114,7 +114,7 @@ final class MrisAuditReportController extends AbstractController
 
         $pdf = $this->localeSwitcher->runWithLocale(
             $locale,
-            fn() => $this->pdfExportService->generatePdf(
+            fn () => $this->pdfExportService->generatePdf(
                 'mris/audit_report_pdf.html.twig',
                 $data,
                 ['orientation' => 'portrait', 'paper' => 'A4']
@@ -190,7 +190,7 @@ final class MrisAuditReportController extends AbstractController
                 'flanking' => $control->getMythosFlankingMhcs() ?? [],
             ];
         }
-        usort($rows, static fn(array $a, array $b): int => strcmp($a['control_id'], $b['control_id']));
+        usort($rows, static fn (array $a, array $b): int => strcmp($a['control_id'], $b['control_id']));
         return $rows;
     }
 
@@ -218,7 +218,7 @@ final class MrisAuditReportController extends AbstractController
                 'gap_status' => $this->maturityService->gapStatus($req, $tenant),
             ];
         }
-        usort($rows, static fn(array $a, array $b): int => strnatcmp($a['mhc'], $b['mhc']));
+        usort($rows, static fn (array $a, array $b): int => strnatcmp($a['mhc'], $b['mhc']));
         return $rows;
     }
 

@@ -45,7 +45,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ComplianceMappingRepository extends ServiceEntityRepository
 {
-    use GapRootCauseRecommendationsTrait, \App\Repository\Trait\ComplianceMappingBulkReads;
+    use GapRootCauseRecommendationsTrait;
+    use \App\Repository\Trait\ComplianceMappingBulkReads;
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -330,7 +331,7 @@ class ComplianceMappingRepository extends ServiceEntityRepository
             return [];
         }
 
-        $frameworkIds = array_map(static fn(array $r): int => (int) $r['framework_id'], $rows);
+        $frameworkIds = array_map(static fn (array $r): int => (int) $r['framework_id'], $rows);
         $frameworks = $this->getEntityManager()
             ->getRepository(ComplianceFramework::class)
             ->createQueryBuilder('f')
@@ -512,7 +513,7 @@ class ComplianceMappingRepository extends ServiceEntityRepository
             $mappings,
             $this->tenantPercentages(
                 $tenant,
-                array_filter(array_map(static fn(ComplianceMapping $m): ?ComplianceRequirement => $m->getSourceRequirement(), $mappings)),
+                array_filter(array_map(static fn (ComplianceMapping $m): ?ComplianceRequirement => $m->getSourceRequirement(), $mappings)),
             ),
             $this->requirementRepository()->countTopLevelByFramework($targetFramework),
         );
@@ -618,7 +619,7 @@ class ComplianceMappingRepository extends ServiceEntityRepository
         }
 
         // Sort by coverage (lowest first to highlight problem areas)
-        uasort($categoryStats, fn($a, $b): int => $a['coverage'] <=> $b['coverage']);
+        uasort($categoryStats, fn ($a, $b): int => $a['coverage'] <=> $b['coverage']);
 
         return $categoryStats;
     }
@@ -1075,7 +1076,7 @@ class ComplianceMappingRepository extends ServiceEntityRepository
         }
 
         // Sort categories by gap count (most problematic first)
-        uasort($categoryPatterns, fn($a, $b): int => $b['count'] <=> $a['count']);
+        uasort($categoryPatterns, fn ($a, $b): int => $b['count'] <=> $a['count']);
 
         // Generate targeted recommendations based on root causes
         $recommendations = $this->generateRootCauseRecommendations($rootCauses, $categoryPatterns);

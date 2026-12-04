@@ -241,7 +241,7 @@ class ScheduledReport
 
     public function removeRecipient(string $email): static
     {
-        $this->recipients = array_filter($this->recipients, fn($r) => $r !== $email);
+        $this->recipients = array_filter($this->recipients, fn ($r) => $r !== $email);
         return $this;
     }
 

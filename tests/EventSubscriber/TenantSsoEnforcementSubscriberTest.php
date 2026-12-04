@@ -55,8 +55,14 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         // account, so the password login must stay available.
         $provider = (new IdentityProvider())->setSlug('acme-entra')->setEnabled(true)->setAllowEmailLinking(false);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$provider], userLinked: false);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$provider],
+            userLinked: false
+        );
 
         self::assertNull($event->getResponse());
     }
@@ -66,8 +72,14 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
     {
         $provider = (new IdentityProvider())->setSlug('acme-entra')->setEnabled(true)->setAllowEmailLinking(true);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$provider], userLinked: false);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$provider],
+            userLinked: false
+        );
 
         self::assertInstanceOf(RedirectResponse::class, $event->getResponse());
     }
@@ -77,8 +89,14 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
     {
         $provider = (new IdentityProvider())->setSlug('acme-entra')->setEnabled(true)->setAllowEmailLinking(false);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$provider], userLinked: true);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$provider],
+            userLinked: true
+        );
 
         self::assertInstanceOf(RedirectResponse::class, $event->getResponse());
     }
@@ -91,8 +109,15 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $enforced = (new IdentityProvider())->setSlug('primary')->setEnabled(true)->setAllowEmailLinking(false);
         $other = (new IdentityProvider())->setSlug('legacy-idp')->setEnabled(true);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$enforced], userLinked: false, boundTo: $other);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$enforced],
+            userLinked: false,
+            boundTo: $other
+        );
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response);
@@ -108,9 +133,16 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $operator = (new IdentityProvider())->setSlug('operator-entra')->setEnabled(true)->setAllowEmailLinking(false);
         $tenantOwn = (new IdentityProvider())->setSlug('tenant-own')->setEnabled(true)->setAllowEmailLinking(true);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$operator], userLinked: false, boundTo: $tenantOwn,
-            globalProviders: true);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$operator],
+            userLinked: false,
+            boundTo: $tenantOwn,
+            globalProviders: true
+        );
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response, 'password login must not be reachable');
@@ -125,8 +157,15 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $enforced = (new IdentityProvider())->setSlug('primary')->setEnabled(true)->setAllowEmailLinking(true);
         $disabled = (new IdentityProvider())->setSlug('legacy-idp')->setEnabled(false);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$enforced], userLinked: false, boundTo: $disabled);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$enforced],
+            userLinked: false,
+            boundTo: $disabled
+        );
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response);
@@ -141,8 +180,15 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $enforced = (new IdentityProvider())->setSlug('primary')->setEnabled(true)->setAllowEmailLinking(false);
         $disabled = (new IdentityProvider())->setSlug('legacy-idp')->setEnabled(false);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$enforced], userLinked: false, boundTo: $disabled);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$enforced],
+            userLinked: false,
+            boundTo: $disabled
+        );
 
         self::assertNull($event->getResponse());
     }
@@ -155,9 +201,16 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $operator = (new IdentityProvider())->setSlug('operator-entra')->setEnabled(true)->setAllowEmailLinking(true);
         $tenantOwn = (new IdentityProvider())->setSlug('tenant-own')->setEnabled(false)->setAllowEmailLinking(true);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$operator], userLinked: false, boundTo: $tenantOwn,
-            globalProviders: true);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$operator],
+            userLinked: false,
+            boundTo: $tenantOwn,
+            globalProviders: true
+        );
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response, 'password login must not be reachable');
@@ -173,9 +226,16 @@ final class TenantSsoEnforcementSubscriberTest extends TestCase
         $oldOrg = (new Tenant())->setName('Old')->setCode('old');
         $oldOrgProvider = (new IdentityProvider())->setSlug('old-org')->setEnabled(true)->setTenant($oldOrg);
 
-        $event = $this->dispatch('/de/login', 'POST', ['_username' => 'bob@acme.de'],
-            tenantEnforced: true, tenantProviders: [$operator], userLinked: false, boundTo: $oldOrgProvider,
-            globalProviders: true);
+        $event = $this->dispatch(
+            '/de/login',
+            'POST',
+            ['_username' => 'bob@acme.de'],
+            tenantEnforced: true,
+            tenantProviders: [$operator],
+            userLinked: false,
+            boundTo: $oldOrgProvider,
+            globalProviders: true
+        );
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response, 'password login must not be reachable');

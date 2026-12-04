@@ -37,11 +37,11 @@ class PermissionController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: global permission catalogue
                 $permissions,
                 $request,
-                static fn(Permission $p): array => [$p->getName(), $p->getDescription(), $p->getCategory()],
+                static fn (Permission $p): array => [$p->getName(), $p->getDescription(), $p->getCategory()],
             ),
             'categories' => $permissionRepository->getCategories(),
-            'system_count' => count(array_filter($permissions, static fn(Permission $p): bool => $p->isSystemPermission())),
-            'custom_count' => count(array_filter($permissions, static fn(Permission $p): bool => !$p->isSystemPermission())),
+            'system_count' => count(array_filter($permissions, static fn (Permission $p): bool => $p->isSystemPermission())),
+            'custom_count' => count(array_filter($permissions, static fn (Permission $p): bool => !$p->isSystemPermission())),
         ]);
     }
     #[Route('/admin/permissions/{id}', name: 'permission_show', requirements: ['id' => '\d+'], methods: ['GET'])]

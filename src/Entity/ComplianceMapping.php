@@ -745,18 +745,35 @@ class ComplianceMapping
      */
     public const OPERATIONAL_STATES = ['approved', 'published'];
 
-    public function getLifecycleState(): string { return $this->lifecycleState; }
-    public function setLifecycleState(string $state): static { $this->lifecycleState = $state; return $this; }
+    public function getLifecycleState(): string
+    {
+        return $this->lifecycleState;
+    }
+    public function setLifecycleState(string $state): static
+    {
+        $this->lifecycleState = $state;
+        return $this;
+    }
 
     /**
      * Marking-store accessors for `compliance_mapping_lifecycle` (alias of
      * lifecycleState) so LifecycleService can drive the mapping. Status
      * changes from controllers go through LifecycleService::transition().
      */
-    public function getStatus(): string { return $this->lifecycleState; }
-    public function setStatus(string $state): static { $this->lifecycleState = $state; return $this; }
+    public function getStatus(): string
+    {
+        return $this->lifecycleState;
+    }
+    public function setStatus(string $state): static
+    {
+        $this->lifecycleState = $state;
+        return $this;
+    }
 
-    public function getLockVersion(): int { return $this->lockVersion; }
+    public function getLockVersion(): int
+    {
+        return $this->lockVersion;
+    }
 
     /**
      * True when this mapping is in an operational lifecycle state and may
@@ -767,29 +784,84 @@ class ComplianceMapping
         return in_array($this->lifecycleState, self::OPERATIONAL_STATES, true);
     }
 
-    public function getProvenanceSource(): ?string { return $this->provenanceSource; }
-    public function setProvenanceSource(?string $v): static { $this->provenanceSource = $v; return $this; }
+    public function getProvenanceSource(): ?string
+    {
+        return $this->provenanceSource;
+    }
+    public function setProvenanceSource(?string $v): static
+    {
+        $this->provenanceSource = $v;
+        return $this;
+    }
 
-    public function getProvenanceUrl(): ?string { return $this->provenanceUrl; }
-    public function setProvenanceUrl(?string $v): static { $this->provenanceUrl = $v; return $this; }
+    public function getProvenanceUrl(): ?string
+    {
+        return $this->provenanceUrl;
+    }
+    public function setProvenanceUrl(?string $v): static
+    {
+        $this->provenanceUrl = $v;
+        return $this;
+    }
 
-    public function getMethodologyType(): ?string { return $this->methodologyType; }
-    public function setMethodologyType(?string $v): static { $this->methodologyType = $v; return $this; }
+    public function getMethodologyType(): ?string
+    {
+        return $this->methodologyType;
+    }
+    public function setMethodologyType(?string $v): static
+    {
+        $this->methodologyType = $v;
+        return $this;
+    }
 
-    public function getMethodologyDescription(): ?string { return $this->methodologyDescription; }
-    public function setMethodologyDescription(?string $v): static { $this->methodologyDescription = $v; return $this; }
+    public function getMethodologyDescription(): ?string
+    {
+        return $this->methodologyDescription;
+    }
+    public function setMethodologyDescription(?string $v): static
+    {
+        $this->methodologyDescription = $v;
+        return $this;
+    }
 
-    public function getRelationship(): ?string { return $this->relationship; }
-    public function setRelationship(?string $v): static { $this->relationship = $v; return $this; }
+    public function getRelationship(): ?string
+    {
+        return $this->relationship;
+    }
+    public function setRelationship(?string $v): static
+    {
+        $this->relationship = $v;
+        return $this;
+    }
 
-    public function getGapWarning(): ?string { return $this->gapWarning; }
-    public function setGapWarning(?string $v): static { $this->gapWarning = $v; return $this; }
+    public function getGapWarning(): ?string
+    {
+        return $this->gapWarning;
+    }
+    public function setGapWarning(?string $v): static
+    {
+        $this->gapWarning = $v;
+        return $this;
+    }
 
-    public function getAuditEvidenceHint(): ?string { return $this->auditEvidenceHint; }
-    public function setAuditEvidenceHint(?string $v): static { $this->auditEvidenceHint = $v; return $this; }
+    public function getAuditEvidenceHint(): ?string
+    {
+        return $this->auditEvidenceHint;
+    }
+    public function setAuditEvidenceHint(?string $v): static
+    {
+        $this->auditEvidenceHint = $v;
+        return $this;
+    }
 
-    public function getMqsBreakdown(): ?array { return $this->mqsBreakdown; }
-    public function setMqsBreakdown(?array $breakdown): static { $this->mqsBreakdown = $breakdown; return $this; }
+    public function getMqsBreakdown(): ?array
+    {
+        return $this->mqsBreakdown;
+    }
+    public function setMqsBreakdown(?array $breakdown): static
+    {
+        $this->mqsBreakdown = $breakdown;
+        return $this;
+    }
 
 }
-

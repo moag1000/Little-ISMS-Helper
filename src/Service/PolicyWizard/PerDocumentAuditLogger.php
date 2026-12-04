@@ -68,7 +68,7 @@ final class PerDocumentAuditLogger
                 'batch_id'      => $batchId,
                 'document_count' => count($documents),
                 'document_ids'  => array_map(
-                    static fn(Document $d): ?int => $d->getId(),
+                    static fn (Document $d): ?int => $d->getId(),
                     $documents,
                 ),
                 'approver_id'   => $approver->getId(),

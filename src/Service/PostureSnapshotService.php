@@ -39,7 +39,8 @@ final class PostureSnapshotService
         private readonly ComplianceRequirementRepository $requirementRepository,
         private readonly KpiSnapshotRepository $kpiSnapshotRepository,
         private readonly InternalAuditRepository $auditRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Build a safe, read-only posture DTO for the given tenant.

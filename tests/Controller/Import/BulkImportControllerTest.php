@@ -48,7 +48,7 @@ class BulkImportControllerTest extends WebTestCase
         // Mock ModuleConfigurationService — all modules active
         $moduleService = $this->createMock(\App\Service\ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturnCallback(
-            static fn(string $key): bool => in_array($key, [
+            static fn (string $key): bool => in_array($key, [
                 'core', 'authentication', 'assets', 'risks', 'controls',
                 'incidents', 'audits', 'training', 'reviews', 'bcm',
                 'compliance', 'audit_logging', 'privacy', 'nis2_dora',

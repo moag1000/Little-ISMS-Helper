@@ -45,13 +45,13 @@ final class TabsMacroTest extends KernelTestCase
 
         // Three nav buttons with correct data-tab-id
         self::assertStringContainsString('data-tab-id="alpha"', $output);
-        self::assertStringContainsString('data-tab-id="beta"',  $output);
+        self::assertStringContainsString('data-tab-id="beta"', $output);
         self::assertStringContainsString('data-tab-id="gamma"', $output);
 
         // Three panels with correct ids
         self::assertStringContainsString('role="tabpanel"', $output);
         self::assertStringContainsString('id="test-tabs-panel-alpha"', $output);
-        self::assertStringContainsString('id="test-tabs-panel-beta"',  $output);
+        self::assertStringContainsString('id="test-tabs-panel-beta"', $output);
         self::assertStringContainsString('id="test-tabs-panel-gamma"', $output);
 
         // First tab is active — aria-selected="true" on alpha nav button
@@ -176,8 +176,11 @@ final class TabsMacroTest extends KernelTestCase
         foreach ($matches[1] as $attrs) {
             if (str_contains($attrs, 'data-tab-id="disabled"')) {
                 $foundDisabled = true;
-                self::assertStringNotContainsString('data-action', $attrs,
-                    'Disabled tab button should not have a data-action attribute');
+                self::assertStringNotContainsString(
+                    'data-action',
+                    $attrs,
+                    'Disabled tab button should not have a data-action attribute'
+                );
                 break;
             }
         }

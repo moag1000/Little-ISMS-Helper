@@ -41,7 +41,8 @@ class ISMSObjectiveController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
         private readonly Security $security,
-    ) {}
+    ) {
+    }
     #[Route('/objective', name: 'app_objective_index', methods: ['GET'])]
     public function index(Request $request): Response
     {

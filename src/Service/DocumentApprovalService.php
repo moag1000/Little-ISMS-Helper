@@ -52,7 +52,8 @@ class DocumentApprovalService
         // Public address (DEFAULT_URI), never the request's Host header — App\Http\PublicUrlGenerator.
         #[Autowire(service: PublicUrlGenerator::class)]
         private readonly ?UrlGeneratorInterface $urlGenerator = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Request approval for a document
@@ -145,7 +146,8 @@ class DocumentApprovalService
                     'category' => $document->getCategory(),
                     'is_new_document' => $isNewDocument,
                 ], // newValues
-                sprintf('Approval requested for %s document (level: %s, file: %s)',
+                sprintf(
+                    'Approval requested for %s document (level: %s, file: %s)',
                     $document->getCategory(),
                     $approvalLevel,
                     $document->getOriginalFilename()
@@ -253,7 +255,7 @@ class DocumentApprovalService
                 'approval_level'   => $approvalLevel,
                 'is_new_document'  => $isNewDocument,
                 'category'         => $document->getCategory(),
-                'workflow_instance'=> $workflowInstance,
+                'workflow_instance' => $workflowInstance,
                 'what_is_it'       => $this->extractWhatIsIt($document),
             ];
 

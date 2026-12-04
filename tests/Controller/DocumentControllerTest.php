@@ -807,7 +807,7 @@ class DocumentControllerTest extends TestCase
             ->method('render')
             ->with(
                 'document/by_type.html.twig',
-                $this->callback(fn($params) => $params['type'] === 'application/pdf')
+                $this->callback(fn ($params) => $params['type'] === 'application/pdf')
             )
             ->willReturn('rendered');
 

@@ -71,7 +71,7 @@ class UserManagementController extends AbstractController
             'page' => ListPage::fromRequest(
                 $users,
                 $request,
-                static fn(User $u): array => [$u->getFirstName(), $u->getLastName(), $u->getEmail()],
+                static fn (User $u): array => [$u->getFirstName(), $u->getLastName(), $u->getEmail()],
             ),
             'statistics' => $statistics,
         ]);
@@ -243,7 +243,9 @@ class UserManagementController extends AbstractController
             $handle = fopen('php://output', 'w');
 
             // CSV Header
-            fputcsv($handle, [
+            fputcsv(
+                $handle,
+                [
                 'ID',
                 'Email',
                 'First Name',
@@ -256,11 +258,12 @@ class UserManagementController extends AbstractController
                 'Created At',
                 'Last Login',
             ],
-            escape: '\\');
+                escape: '\\'
+            );
 
             // CSV Rows
             foreach ($users as $user) {
-                $roles = array_map(fn(Role $role): ?string => $role->getName(), $user->getCustomRoles()->toArray());
+                $roles = array_map(fn (Role $role): ?string => $role->getName(), $user->getCustomRoles()->toArray());
 
                 $row = [
                     $user->getId(),
@@ -660,7 +663,8 @@ class UserManagementController extends AbstractController
                 $user->getId(),
                 ['is_active' => $previousStatus],
                 ['is_active' => $user->isActive()],
-                sprintf('User "%s %s" (%s) %s',
+                sprintf(
+                    'User "%s %s" (%s) %s',
                     $user->getFirstName(),
                     $user->getLastName(),
                     $user->getEmail(),
@@ -722,7 +726,7 @@ class UserManagementController extends AbstractController
         $mfaTokens = $mfaTokenRepository->findBy(['user' => $user], ['createdAt' => 'DESC']);
 
         // Calculate MFA statistics
-        $activeTokens = array_filter($mfaTokens, fn(MfaToken $mfaToken): bool => $mfaToken->isActive());
+        $activeTokens = array_filter($mfaTokens, fn (MfaToken $mfaToken): bool => $mfaToken->isActive());
         $tokensByType = [];
         foreach ($mfaTokens as $mfaToken) {
             $type = $mfaToken->getTokenType();

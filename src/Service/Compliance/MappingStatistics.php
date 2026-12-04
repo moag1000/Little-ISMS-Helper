@@ -28,7 +28,7 @@ class MappingStatistics
     /** @return array{total_mappings: int, full_mappings: int, exceeds_mappings: int, partial_mappings: int, bidirectional_mappings: int} */
     public function getMappingStatistics(bool $global = false): array
     {
-        $type = fn(string $t): int => $this->count('cm.mappingType = :t', ['t' => $t], $global);
+        $type = fn (string $t): int => $this->count('cm.mappingType = :t', ['t' => $t], $global);
 
         return [
             'total_mappings' => $this->count(null, [], $global),
@@ -52,7 +52,7 @@ class MappingStatistics
             ->join('cm.gapItems', 'gi')
             ->where('gi.status NOT IN (:resolved)')
             ->setParameter('resolved', self::RESOLVED), $global)->getQuery()->getSingleScalarResult();
-        $avg = fn(string $f): float => round((float) $this->scope($this->mappings->createQueryBuilder('cm')
+        $avg = fn (string $f): float => round((float) $this->scope($this->mappings->createQueryBuilder('cm')
             ->select('AVG(cm.' . $f . ')')->where('cm.' . $f . ' IS NOT NULL'), $global)
             ->getQuery()->getSingleScalarResult(), 1);
 
@@ -130,7 +130,7 @@ class MappingStatistics
     /** @return array<string, mixed> */
     public function calculateTotalRemediationEffort(bool $global = false): array
     {
-        $sum = fn(string $select): mixed => $this->gapQuery($global)->select($select)->getQuery()->getSingleScalarResult();
+        $sum = fn (string $select): mixed => $this->gapQuery($global)->select($select)->getQuery()->getSingleScalarResult();
         $byPriority = $this->gapQuery($global)
             ->select('g.priority, COUNT(g.id) as count, SUM(g.estimatedEffort) as effort')
             ->groupBy('g.priority')->getQuery()->getResult();

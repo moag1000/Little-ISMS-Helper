@@ -32,7 +32,7 @@ final class MrisMaturityServiceTest extends TestCase
         $repo->method('findOneBy')->willReturn(null);
         $repo->method('findBy')->willReturn([]);
         $repo->method('findOrCreateForTenantAndRequirement')->willReturnCallback(
-            static fn(Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
+            static fn (Tenant $t, ComplianceRequirement $r): ComplianceRequirementFulfillment
                 => (new ComplianceRequirementFulfillment())->setTenant($t)->setRequirement($r),
         );
 

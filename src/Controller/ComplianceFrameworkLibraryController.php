@@ -41,7 +41,8 @@ class ComplianceFrameworkLibraryController extends AbstractController
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         private readonly ModuleConfigurationService $moduleConfigurationService,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Framework Library — catalogue of available frameworks with Load buttons.

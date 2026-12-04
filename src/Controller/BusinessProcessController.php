@@ -36,7 +36,8 @@ class BusinessProcessController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleService,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -50,7 +51,9 @@ class BusinessProcessController extends AbstractController
     #[Route('/bcm/business-process', name: 'app_business_process_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         // Get current user's tenant
         $user = $this->security->getUser();
@@ -104,7 +107,9 @@ class BusinessProcessController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $businessProcess = new BusinessProcess();
 
@@ -153,7 +158,9 @@ class BusinessProcessController extends AbstractController
     #[Route('/bcm/business-process/{id}', name: 'app_business_process_show', methods: ['GET'])]
     public function show(Request $request, BusinessProcess $businessProcess): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         // In-modal → condensed read-only detail; direct URL → full page (fallback).
         if ($this->isTurboFrameRequest($request)) {
@@ -182,7 +189,9 @@ class BusinessProcessController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function edit(Request $request, BusinessProcess $businessProcess, EntityManagerInterface $entityManager, TranslatorInterface $translator): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         $form = $this->createForm(BusinessProcessType::class, $businessProcess);
         $form->handleRequest($request);
@@ -218,7 +227,9 @@ class BusinessProcessController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, BusinessProcess $businessProcess, EntityManagerInterface $entityManager, TranslatorInterface $translator): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         if ($this->isCsrfTokenValid('delete'.$businessProcess->getId(), $request->request->get('_token'))) {
             $entityManager->remove($businessProcess);
@@ -232,7 +243,9 @@ class BusinessProcessController extends AbstractController
     #[Route('/bcm/business-process/{id}/bia', name: 'app_business_process_bia', methods: ['GET'])]
     public function bia(BusinessProcess $businessProcess): Response
     {
-        if ($redirect = $this->checkModuleActive('bcm')) return $redirect;
+        if ($redirect = $this->checkModuleActive('bcm')) {
+            return $redirect;
+        }
 
         // Business Impact Analysis view
         $biaData = [

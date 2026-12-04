@@ -24,7 +24,7 @@ class CreateCrossFrameworkMappingsCommand
     }
 
     public function __invoke(#[Option(name: 'clear', description: 'Clear all existing mappings before creating new ones')]
-    bool $clear = false, ?SymfonyStyle $symfonyStyle = null): int
+        bool $clear = false, ?SymfonyStyle $symfonyStyle = null): int
     {
         $symfonyStyle->title('Creating Comprehensive Cross-Framework Compliance Mappings');
 
@@ -36,7 +36,7 @@ class CreateCrossFrameworkMappingsCommand
 
         // Get all frameworks
         $frameworks = $this->entityManager->getRepository(ComplianceFramework::class)->findAll();
-        $iso27001Framework = array_find($frameworks, fn($framework): bool => $framework->getCode() === 'ISO27001');
+        $iso27001Framework = array_find($frameworks, fn ($framework): bool => $framework->getCode() === 'ISO27001');
 
         if (!$iso27001Framework) {
             $symfonyStyle->error('ISO 27001 framework not found! Please run app:load-iso27001-requirements first.');
@@ -284,8 +284,8 @@ class CreateCrossFrameworkMappingsCommand
 
                         // Find common ISO controls
                         $commonControls = array_intersect(
-                            array_map(fn($c): string|array => str_replace('A.', '', $c), $sourceIsoControls),
-                            array_map(fn($c): string|array => str_replace('A.', '', $c), $targetIsoControls)
+                            array_map(fn ($c): string|array => str_replace('A.', '', $c), $sourceIsoControls),
+                            array_map(fn ($c): string|array => str_replace('A.', '', $c), $targetIsoControls)
                         );
 
                         if ($commonControls !== []) {
@@ -311,7 +311,7 @@ class CreateCrossFrameworkMappingsCommand
                                     ->setConfidence('medium')
                                     ->setMappingRationale(sprintf(
                                         'Transitive mapping via shared ISO 27001 controls: %s',
-                                        implode(', ', array_map(fn($c): string => 'A.' . $c, $commonControls))
+                                        implode(', ', array_map(fn ($c): string => 'A.' . $c, $commonControls))
                                     ));
 
                                 $this->entityManager->persist($mapping);

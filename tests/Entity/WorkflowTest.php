@@ -138,7 +138,7 @@ class WorkflowTest extends TestCase
         // Steps should be ordered by stepOrder
         // Note: OrderBy annotation only works when loading from DB, so we sort manually for testing
         $steps = $workflow->getSteps()->toArray();
-        usort($steps, fn($a, $b) => $a->getStepOrder() <=> $b->getStepOrder());
+        usort($steps, fn ($a, $b) => $a->getStepOrder() <=> $b->getStepOrder());
 
         $this->assertEquals('First', $steps[0]->getName());
         $this->assertEquals('Second', $steps[1]->getName());

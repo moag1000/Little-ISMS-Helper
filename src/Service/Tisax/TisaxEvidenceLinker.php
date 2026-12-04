@@ -42,7 +42,8 @@ final class TisaxEvidenceLinker
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Link evidence for a single requirement.

@@ -92,7 +92,7 @@ final class DatabaseProvisioner
                     : [];
                 $existingAppTables = array_filter(
                     $existingTables,
-                    fn(string $t): bool => $t !== 'doctrine_migration_versions'
+                    fn (string $t): bool => $t !== 'doctrine_migration_versions'
                 );
 
                 if ($existingAppTables !== []) {
@@ -145,7 +145,7 @@ final class DatabaseProvisioner
                     : [];
                 $existingAppTables = array_filter(
                     $existingTables,
-                    fn(string $t): bool => $t !== 'doctrine_migration_versions'
+                    fn (string $t): bool => $t !== 'doctrine_migration_versions'
                 );
                 if ($existingAppTables !== []) {
                     $dropSql = '';

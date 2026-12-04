@@ -48,20 +48,20 @@ class RiskRegisterExporter
             // SSoT — App\Risk\RiskMatrixThresholds (ISO 27001 Cl. 6.1.2 b).
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => RiskMatrixThresholds::classify($risk->getRiskScore(), $risk->getTenant()) === $level,
+                static fn (Risk $risk): bool => RiskMatrixThresholds::classify($risk->getRiskScore(), $risk->getTenant()) === $level,
             );
         }
         if ($status) {
-            $risks = array_filter($risks, static fn(Risk $risk): bool => $risk->getStatus()?->value === $status);
+            $risks = array_filter($risks, static fn (Risk $risk): bool => $risk->getStatus()?->value === $status);
         }
         if ($treatment) {
             $risks = array_filter(
                 $risks,
-                static fn(Risk $risk): bool => $risk->getTreatmentStrategy()?->value === $treatment,
+                static fn (Risk $risk): bool => $risk->getTreatmentStrategy()?->value === $treatment,
             );
         }
         if ($owner) {
-            $risks = array_filter($risks, static fn(Risk $risk): bool => $risk->getRiskOwner() instanceof User
+            $risks = array_filter($risks, static fn (Risk $risk): bool => $risk->getRiskOwner() instanceof User
                 && stripos($risk->getRiskOwner()->getFullName(), (string) $owner) !== false);
         }
 
@@ -126,9 +126,9 @@ class RiskRegisterExporter
      */
     public function buildCsv(array $risks): string
     {
-        $t = fn(string $key): string => $this->translator->trans('risk.export.' . $key, [], 'risk');
+        $t = fn (string $key): string => $this->translator->trans('risk.export.' . $key, [], 'risk');
         // Band edges are the risk's organisation's (Risikokriterien), see RiskMatrixThresholds.
-        $level = static fn(int $score, Risk $risk): string => $t('level.' . RiskMatrixThresholds::classify($score, $risk->getTenant()));
+        $level = static fn (int $score, Risk $risk): string => $t('level.' . RiskMatrixThresholds::classify($score, $risk->getTenant()));
 
         $rows = [array_map($t, [
             'header.id', 'header.title', 'header.description', 'header.threat', 'header.vulnerability',
@@ -185,7 +185,7 @@ class RiskRegisterExporter
     {
         $excel = $this->excelExportService;
         $counts = $this->levelCounts($risks);
-        $t = fn(string $key): string => $this->translator->trans('risk.export.' . $key, [], 'risk');
+        $t = fn (string $key): string => $this->translator->trans('risk.export.' . $key, [], 'risk');
         $spreadsheet = $excel->createSpreadsheet($t('excel.workbook_title'));
 
         // === TAB 1: Summary ===
@@ -212,7 +212,7 @@ class RiskRegisterExporter
         ] as $case) {
             $statusMetrics[$t('status.' . $case->value)] = count(array_filter(
                 $risks,
-                static fn(Risk $r): bool => $r->getStatus() === $case,
+                static fn (Risk $r): bool => $r->getStatus() === $case,
             ));
         }
         $excel->addSummarySection($worksheet, $statusMetrics, $nextRow, $t('excel.status_title'));
@@ -235,7 +235,7 @@ class RiskRegisterExporter
         $conditionalFormatting = [6 => $levelColors, 10 => $levelColors];
 
         $sheets = [$t('excel.all_sheet') => $risks];
-        $criticalHigh = array_filter($risks, static fn(Risk $r): bool => $r->getRiskScore() >= RiskMatrixThresholds::highMin($r->getTenant()));
+        $criticalHigh = array_filter($risks, static fn (Risk $r): bool => $r->getRiskScore() >= RiskMatrixThresholds::highMin($r->getTenant()));
         if ($criticalHigh !== []) {
             $sheets[$t('excel.critical_high_sheet')] = $criticalHigh;
         }
@@ -275,7 +275,7 @@ class RiskRegisterExporter
             'accepted' => RiskStatus::Accepted,
             'open' => RiskStatus::Open,
         ] as $key => $case) {
-            $count = count(array_filter($risks, static fn(Risk $r): bool => $r->getStatus() === $case));
+            $count = count(array_filter($risks, static fn (Risk $r): bool => $r->getStatus() === $case));
             if ($count > 0) {
                 $statusBreakdown[$key] = $count;
             }
@@ -315,7 +315,7 @@ class RiskRegisterExporter
      */
     private function excelRow(Risk $risk): array
     {
-        $level = fn(int $score): string => $this->translator->trans(
+        $level = fn (int $score): string => $this->translator->trans(
             'risk.export.level.' . RiskMatrixThresholds::classify($score, $risk->getTenant()),
             [],
             'risk',

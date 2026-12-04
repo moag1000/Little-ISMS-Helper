@@ -72,7 +72,7 @@ final class FrameworkApplicabilityService
         $isNis2Sector = (bool) array_intersect($industries, self::NIS2_SECTORS);
         $isKritisSector = (bool) array_intersect($industries, self::KRITIS_SECTORS);
 
-        $has = fn(string $code): bool => in_array($code, $industries, true);
+        $has = fn (string $code): bool => in_array($code, $industries, true);
 
         $result = [];
 

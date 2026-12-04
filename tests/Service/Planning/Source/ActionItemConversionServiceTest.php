@@ -24,27 +24,69 @@ final class ActionItemConversionServiceTest extends TestCase
 {
     private function adapter(string $slug, object $item, bool $completed = false): SourceAdapter
     {
-        return new class($slug, $item, $completed) implements SourceAdapter {
+        return new class ($slug, $item, $completed) implements SourceAdapter {
             public function __construct(
                 private string $slug,
                 private object $item,
                 private bool $completed,
             ) {
             }
-            public function slug(): string { return $this->slug; }
-            public function label(): string { return 'Test'; }
-            public function requiredModule(): ?string { return null; }
-            public function findConvertible(Tenant $tenant): iterable { return [$this->item]; }
-            public function dueDateOf(object $item): ?\DateTimeInterface { return new \DateTimeImmutable('2026-02-01'); }
-            public function titleOf(object $item): string { return 'Converted item'; }
-            public function isCompleted(object $item): bool { return $this->completed; }
-            public function ownsRecurrence(): bool { return false; }
-            public function refId(object $item): int { return 99; }
-            public function findOpen(Tenant $tenant): iterable { return [$this->item]; }
-            public function supports(object $item): bool { return $item === $this->item; }
-            public function responsibleOf(object $item): Responsibility { return Responsibility::nobody(); }
-            public function linkOf(object $item): ?RecordLink { return null; }
-            public function profile(): DeadlineProfile { return new DeadlineProfile('test'); }
+            public function slug(): string
+            {
+                return $this->slug;
+            }
+            public function label(): string
+            {
+                return 'Test';
+            }
+            public function requiredModule(): ?string
+            {
+                return null;
+            }
+            public function findConvertible(Tenant $tenant): iterable
+            {
+                return [$this->item];
+            }
+            public function dueDateOf(object $item): ?\DateTimeInterface
+            {
+                return new \DateTimeImmutable('2026-02-01');
+            }
+            public function titleOf(object $item): string
+            {
+                return 'Converted item';
+            }
+            public function isCompleted(object $item): bool
+            {
+                return $this->completed;
+            }
+            public function ownsRecurrence(): bool
+            {
+                return false;
+            }
+            public function refId(object $item): int
+            {
+                return 99;
+            }
+            public function findOpen(Tenant $tenant): iterable
+            {
+                return [$this->item];
+            }
+            public function supports(object $item): bool
+            {
+                return $item === $this->item;
+            }
+            public function responsibleOf(object $item): Responsibility
+            {
+                return Responsibility::nobody();
+            }
+            public function linkOf(object $item): ?RecordLink
+            {
+                return null;
+            }
+            public function profile(): DeadlineProfile
+            {
+                return new DeadlineProfile('test');
+            }
         };
     }
 

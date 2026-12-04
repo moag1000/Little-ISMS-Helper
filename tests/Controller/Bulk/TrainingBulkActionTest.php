@@ -34,7 +34,9 @@ class TrainingBulkActionTest extends WebTestCase
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $lock = static::getContainer()->getParameter('kernel.project_dir') . '/config/setup_complete.lock';
-        if (!file_exists($lock)) { @file_put_contents($lock, date('c')); }
+        if (!file_exists($lock)) {
+            @file_put_contents($lock, date('c'));
+        }
 
         $uid = uniqid('bulk_trn_', true);
         $this->tenant = (new Tenant())->setName('Tenant ' . $uid)->setCode('tt_' . substr($uid, -8));
@@ -54,15 +56,42 @@ class TrainingBulkActionTest extends WebTestCase
     protected function tearDown(): void
     {
         foreach ([$this->training, $this->otherTraining] as $e) {
-            if ($e) { try { $x = $this->em->find(Training::class, $e->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($e) {
+                try {
+                    $x = $this->em->find(Training::class, $e->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->userRole, $this->managerRole] as $u) {
-            if ($u) { try { $x = $this->em->find(User::class, $u->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($u) {
+                try {
+                    $x = $this->em->find(User::class, $u->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
         foreach ([$this->tenant, $this->otherTenant] as $t) {
-            if ($t) { try { $x = $this->em->find(Tenant::class, $t->getId()); if ($x) $this->em->remove($x); } catch (\Exception) {} }
+            if ($t) {
+                try {
+                    $x = $this->em->find(Tenant::class, $t->getId());
+                    if ($x) {
+                        $this->em->remove($x);
+                    }
+                } catch (\Exception) {
+                }
+            }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 
@@ -79,8 +108,14 @@ class TrainingBulkActionTest extends WebTestCase
     #[Test]
     public function exportRequiresAuth(): void
     {
-        $this->client->request('POST', '/en/training/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->training->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->training->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseRedirects();
     }
 
@@ -88,8 +123,14 @@ class TrainingBulkActionTest extends WebTestCase
     public function exportReturnsCsv(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/training/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->training->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->training->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $this->assertStringContainsString('text/csv', $this->client->getResponse()->headers->get('Content-Type') ?? '');
     }
@@ -98,8 +139,14 @@ class TrainingBulkActionTest extends WebTestCase
     public function exportSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/training/bulk-export', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherTraining->getId()], '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-export',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherTraining->getId()], '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
 
@@ -117,8 +164,14 @@ class TrainingBulkActionTest extends WebTestCase
     public function assignRequiresManagerRole(): void
     {
         $this->client->loginUser($this->userRole);
-        $this->client->request('POST', '/en/training/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->training->getId()], 'assignee_id' => $this->userRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->training->getId()], 'assignee_id' => $this->userRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
 
@@ -126,8 +179,14 @@ class TrainingBulkActionTest extends WebTestCase
     public function assignUpdatesTrainerUser(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/training/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->training->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->training->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertTrue($body['ok'] ?? false);
@@ -138,8 +197,14 @@ class TrainingBulkActionTest extends WebTestCase
     public function assignSkipsCrossTenant(): void
     {
         $this->client->loginUser($this->managerRole);
-        $this->client->request('POST', '/en/training/bulk-assign', [], [], ['CONTENT_TYPE' => 'application/json'],
-            json_encode(['ids' => [$this->otherTraining->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()]));
+        $this->client->request(
+            'POST',
+            '/en/training/bulk-assign',
+            [],
+            [],
+            ['CONTENT_TYPE' => 'application/json'],
+            json_encode(['ids' => [$this->otherTraining->getId()], 'assignee_id' => $this->managerRole->getId(), '_token' => $this->getBulkCsrfToken()])
+        );
         $this->assertResponseIsSuccessful();
         $body = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertSame(0, $body['changed'] ?? -1);

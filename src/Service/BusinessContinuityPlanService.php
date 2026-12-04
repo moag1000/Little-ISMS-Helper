@@ -19,7 +19,8 @@ final class BusinessContinuityPlanService
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ?AuditLogger $auditLogger = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Persist a new BC-Plan and flush.

@@ -203,7 +203,7 @@ class ISMSObjective
     #[Groups(['isms_objective:read'])]
     private ?DateTimeInterface $updatedAt = null;
 
-    
+
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: true)]
     private ?Tenant $tenant = null;
@@ -216,7 +216,7 @@ class ISMSObjective
     #[ORM\Column(name: 'lock_version', type: 'integer', options: ['default' => 0])]
     private int $lockVersion = 0;
 
-public function __construct()
+    public function __construct()
     {
         $this->responsibleDeputyPersons = new ArrayCollection();
         $this->createdAt = new DateTimeImmutable();

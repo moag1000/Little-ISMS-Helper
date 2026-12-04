@@ -33,7 +33,7 @@ final class LifecycleServiceTest extends TestCase
     #[Test]
     public function testTransitionDelegatesToWorkflowApply(): void
     {
-        $entity = new class {
+        $entity = new class () {
             public string $status = 'draft';
 
             public function getStatus(): string
@@ -65,7 +65,7 @@ final class LifecycleServiceTest extends TestCase
     #[Test]
     public function testThrowsInvalidTransitionExceptionOnNotEnabled(): void
     {
-        $entity = new class {
+        $entity = new class () {
             public string $status = 'draft';
 
             public function getStatus(): string
@@ -130,7 +130,7 @@ final class LifecycleServiceTest extends TestCase
         // AuditLogger has been removed from LifecycleService entirely.
         // Audit is wired exclusively via the AuditLogListener on workflow.completed (Task 11).
         // Verify the service is constructable with only Registry + EntityManagerInterface.
-        $entity = new class {
+        $entity = new class () {
             public string $status = 'draft';
 
             public function getStatus(): string

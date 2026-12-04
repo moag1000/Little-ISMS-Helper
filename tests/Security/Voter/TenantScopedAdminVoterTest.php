@@ -62,7 +62,7 @@ final class TenantScopedAdminVoterTest extends TestCase
         $security = $this->createMock(Security::class);
         $security->method('getUser')->willReturn($user);
         $security->method('isGranted')->willReturnCallback(
-            fn(mixed $attribute): bool =>
+            fn (mixed $attribute): bool =>
                 is_string($attribute) && in_array($attribute, $effectiveRoles, true)
         );
         return $security;
@@ -73,7 +73,7 @@ final class TenantScopedAdminVoterTest extends TestCase
         $tenant = $this->createMock(Tenant::class);
         $tenant->method('getId')->willReturn($id);
         $tenant->method('isChildOf')->willReturnCallback(
-            fn(Tenant $candidate): bool =>
+            fn (Tenant $candidate): bool =>
                 $parent !== null
                 && $candidate->getId() !== null
                 && $candidate->getId() === $parent->getId()
@@ -107,7 +107,7 @@ final class TenantScopedAdminVoterTest extends TestCase
     {
         $repo = $this->createMock(TenantRepository::class);
         $repo->method('find')->willReturnCallback(
-            fn(mixed $id): ?Tenant => is_int($id) ? ($byId[$id] ?? null) : null
+            fn (mixed $id): ?Tenant => is_int($id) ? ($byId[$id] ?? null) : null
         );
         return $repo;
     }
@@ -227,14 +227,22 @@ final class TenantScopedAdminVoterTest extends TestCase
         );
         $token = $this->createToken($user);
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, $foreign, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, 99, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, $foreign, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, 99, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -250,14 +258,22 @@ final class TenantScopedAdminVoterTest extends TestCase
         );
         $token = $this->createToken($user);
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, 1, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, '1', [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, 1, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, '1', [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -274,10 +290,14 @@ final class TenantScopedAdminVoterTest extends TestCase
         );
         $token = $this->createToken($user);
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, $child, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($token, 2, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, $child, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($token, 2, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -294,10 +314,14 @@ final class TenantScopedAdminVoterTest extends TestCase
         );
         $token = $this->createToken($user);
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($token, $foreign, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($token, 99, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($token, $foreign, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($token, 99, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -310,8 +334,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     /**
@@ -341,10 +367,14 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     // --- ADMIN_ANY_TENANT + ADMIN_GLOBAL_OP -------------------------------
@@ -369,8 +399,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     #[Test]
@@ -384,8 +416,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     #[Test]
@@ -399,8 +433,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     // --- ADMIN_HOLDING_READ ----------------------------------------------
@@ -418,10 +454,14 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own, 99 => $foreign]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     /**
@@ -446,12 +486,18 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), 1, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), 1, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     #[Test]
@@ -468,8 +514,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $parent, 2 => $child]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), $child, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), $child, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     #[Test]
@@ -486,10 +534,14 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own, 99 => $foreign]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), 99, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), 99, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     #[Test]
@@ -508,8 +560,10 @@ final class TenantScopedAdminVoterTest extends TestCase
         // a holding reader. (SUPER_ADMIN gets it because role-hierarchy
         // grants holding roles — but here our flat security mock does NOT
         // include them, so ROLE_ADMIN alone is denied.)
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     #[Test]
@@ -524,8 +578,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), $own, [TenantScopedAdminVoter::ADMIN_HOLDING_READ])
+        );
     }
 
     // --- Persona attributes ----------------------------------------------
@@ -568,8 +624,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame($granted ? VoterInterface::ACCESS_GRANTED : VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            $granted ? VoterInterface::ACCESS_GRANTED : VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     #[Test]
@@ -591,10 +649,14 @@ final class TenantScopedAdminVoterTest extends TestCase
             $stack,
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::PERSONA_ISB]));
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::PERSONA_BCM]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::PERSONA_ISB])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [TenantScopedAdminVoter::PERSONA_BCM])
+        );
     }
 
     #[Test]
@@ -608,8 +670,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     #[Test]
@@ -624,8 +688,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository(),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), null, [$attribute]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), null, [$attribute])
+        );
     }
 
     #[Test]
@@ -641,10 +707,14 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $this->createTenant(1), 99 => $foreign]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::PERSONA_DPO]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), 'global', [TenantScopedAdminVoter::PERSONA_DPO]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), $foreign, [TenantScopedAdminVoter::PERSONA_DPO])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), 'global', [TenantScopedAdminVoter::PERSONA_DPO])
+        );
     }
 
     // --- Edge cases -------------------------------------------------------
@@ -661,8 +731,10 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), 42, [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), 42, [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -679,10 +751,14 @@ final class TenantScopedAdminVoterTest extends TestCase
         // For a ROLE_ADMIN with active tenant context, 'global' subject
         // means "no specific tenant" → falls through to canAccessTenant
         // gate which is satisfied by the active context.
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), 'global', [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), '', [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), 'global', [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), '', [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 
     #[Test]
@@ -697,9 +773,13 @@ final class TenantScopedAdminVoterTest extends TestCase
             $this->createTenantRepository([1 => $own, 99 => $foreign]),
         );
 
-        $this->assertSame(VoterInterface::ACCESS_GRANTED,
-            $voter->vote($this->createToken($user), '1', [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
-        $this->assertSame(VoterInterface::ACCESS_DENIED,
-            $voter->vote($this->createToken($user), '99', [TenantScopedAdminVoter::ADMIN_OWN_TENANT]));
+        $this->assertSame(
+            VoterInterface::ACCESS_GRANTED,
+            $voter->vote($this->createToken($user), '1', [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
+        $this->assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote($this->createToken($user), '99', [TenantScopedAdminVoter::ADMIN_OWN_TENANT])
+        );
     }
 }

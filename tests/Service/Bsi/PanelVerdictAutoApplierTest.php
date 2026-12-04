@@ -184,7 +184,7 @@ final class PanelVerdictAutoApplierTest extends TestCase
         $this->writeFixture('a_to_b_panel_v1.json', ['library' => ['source_framework' => 'ISO27001', 'target_framework' => 'NIS2'], 'verdicts' => []]);
 
         $this->frameworkRepository->method('findOneBy')->willReturnCallback(
-            fn(array $c): ComplianceFramework => $this->makeFramework((string) ($c['code'] ?? 'X'))
+            fn (array $c): ComplianceFramework => $this->makeFramework((string) ($c['code'] ?? 'X'))
         );
 
         $this->applier->method('apply')->willReturn([
@@ -213,7 +213,7 @@ final class PanelVerdictAutoApplierTest extends TestCase
         $this->writeFixture('boom_to_nis2_panel_v1.json', ['library' => ['source_framework' => 'ISO27001', 'target_framework' => 'NIS2'], 'verdicts' => []]);
 
         $this->frameworkRepository->method('findOneBy')->willReturnCallback(
-            fn(array $c): ComplianceFramework => $this->makeFramework((string) ($c['code'] ?? 'X'))
+            fn (array $c): ComplianceFramework => $this->makeFramework((string) ($c['code'] ?? 'X'))
         );
 
         $this->applier->method('apply')->willThrowException(new \RuntimeException('boom'));
@@ -265,7 +265,7 @@ final class PanelVerdictAutoApplierTest extends TestCase
         $realApplier = new PanelVerdictApplier($mappingRepository, $entityManager, $this->tempDir);
 
         $this->frameworkRepository->method('findOneBy')->willReturnCallback(
-            fn(array $c): ?ComplianceFramework => match ($c['code'] ?? null) {
+            fn (array $c): ?ComplianceFramework => match ($c['code'] ?? null) {
                 'ISO27001'        => $iso,
                 'BSI_GRUNDSCHUTZ' => $bsi,
                 default           => null,

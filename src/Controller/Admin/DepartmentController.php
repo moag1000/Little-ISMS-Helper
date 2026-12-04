@@ -48,7 +48,7 @@ final class DepartmentController extends AbstractController
             'page' => ListPage::fromRequest( // @bounded-load: per-organisation configuration list, a handful of rows
                 $departments,
                 $request,
-                static fn(Department $d): array => [$d->getName(), $d->getCode(), $d->getDescription()],
+                static fn (Department $d): array => [$d->getName(), $d->getCode(), $d->getDescription()],
             ),
         ]);
     }

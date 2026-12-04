@@ -72,7 +72,7 @@ class RestoreValidator
                 );
             }
 
-            $backupScopeIds = array_map(static fn($v): int => (int) $v, $backupScopeIds);
+            $backupScopeIds = array_map(static fn ($v): int => (int) $v, $backupScopeIds);
 
             if ($backupScopeIds === []) {
                 throw new AccessDeniedException(

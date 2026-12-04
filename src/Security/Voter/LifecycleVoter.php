@@ -39,7 +39,8 @@ final class LifecycleVoter extends Voter
         private readonly AccessDecisionManagerInterface $accessDecisionManager,
         private readonly LifecycleConfigResolverInterface $resolver,
         private readonly ?ExplicitRole $explicitRole = null,
-    ) {}
+    ) {
+    }
 
     protected function supports(string $attribute, mixed $subject): bool
     {

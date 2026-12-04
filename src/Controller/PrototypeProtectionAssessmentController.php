@@ -55,7 +55,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $tenant = $this->tenantContext->getCurrentTenant();
         $list = ListQuery::of(
@@ -82,7 +84,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $assessment = new PrototypeProtectionAssessment();
         $assessment->setTenant($this->tenantContext->getCurrentTenant());
@@ -124,7 +128,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'assessment')]
     public function show(Request $request, PrototypeProtectionAssessment $assessment): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $this->assertAccess($assessment);
 
@@ -144,7 +150,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'assessment')]
     public function edit(Request $request, PrototypeProtectionAssessment $assessment): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $this->assertAccess($assessment);
 
@@ -184,7 +192,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'assessment')]
     public function pdf(PrototypeProtectionAssessment $assessment): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $this->assertAccess($assessment);
         if ($this->pdfExportService === null) {
@@ -217,7 +227,9 @@ class PrototypeProtectionAssessmentController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, PrototypeProtectionAssessment $assessment): Response
     {
-        if ($redirect = $this->checkModuleActive('tisax')) return $redirect;
+        if ($redirect = $this->checkModuleActive('tisax')) {
+            return $redirect;
+        }
 
         $this->assertAccess($assessment);
 

@@ -58,7 +58,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
     {
         return array_values(array_filter(
             $this->schema->fields,
-            fn(ImportFieldSpec $f): bool => $f->module === null || $this->moduleConfiguration->isModuleActive($f->module),
+            fn (ImportFieldSpec $f): bool => $f->module === null || $this->moduleConfiguration->isModuleActive($f->module),
         ));
     }
 
@@ -211,7 +211,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
 
     public function findExisting(array $row, Tenant $tenant, ?array $columnMapping = null): ?object
     {
-        $uniqueFields = array_filter($this->activeFields(), fn(ImportFieldSpec $f): bool => $f->unique);
+        $uniqueFields = array_filter($this->activeFields(), fn (ImportFieldSpec $f): bool => $f->unique);
         if ($uniqueFields === []) {
             return null;
         }
@@ -232,7 +232,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
     public function duplicateKey(array $row, ?array $columnMapping = null): ?string
     {
         $parts = [];
-        foreach (array_filter($this->activeFields(), fn(ImportFieldSpec $f): bool => $f->unique) as $field) {
+        foreach (array_filter($this->activeFields(), fn (ImportFieldSpec $f): bool => $f->unique) as $field) {
             $raw = $this->resolveField($row, $field->name, $columnMapping);
             if ($raw === null || $raw === '') {
                 return null;
@@ -271,7 +271,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
             return $field->enumValues;
         }
 
-        return array_map(static fn(\BackedEnum $case): string => (string) $case->value, $field->enumClass::cases());
+        return array_map(static fn (\BackedEnum $case): string => (string) $case->value, $field->enumClass::cases());
     }
 
     /**
@@ -300,7 +300,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
     {
         $parts = preg_split('/[;,]/', (string) $raw) ?: [];
 
-        return array_values(array_filter(array_map('trim', $parts), static fn(string $s): bool => $s !== ''));
+        return array_values(array_filter(array_map('trim', $parts), static fn (string $s): bool => $s !== ''));
     }
 
     /**

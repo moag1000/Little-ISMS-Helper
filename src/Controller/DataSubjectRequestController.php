@@ -77,7 +77,9 @@ class DataSubjectRequestController extends AbstractController
     #[Route('', name: 'index', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $filterStatus = $request->query->get('status');
         $filterStatus = is_string($filterStatus) && $filterStatus !== '' ? $filterStatus : null;
@@ -96,7 +98,7 @@ class DataSubjectRequestController extends AbstractController
         if ($filterType !== null) {
             $requests = array_values(array_filter(
                 $requests,
-                fn(DataSubjectRequest $r): bool => $r->getRequestType() === $filterType
+                fn (DataSubjectRequest $r): bool => $r->getRequestType() === $filterType
             ));
         }
 
@@ -110,9 +112,9 @@ class DataSubjectRequestController extends AbstractController
             'page' => ListPage::fromRequest(
                 $requests,
                 $request,
-                static fn(DataSubjectRequest $r): array => [(string) $r->getId(), $r->getDataSubjectName(), $r->getDataSubjectEmail()],
+                static fn (DataSubjectRequest $r): array => [(string) $r->getId(), $r->getDataSubjectName(), $r->getDataSubjectEmail()],
             ),
-            'open_count' => count(array_filter($requests, static fn(DataSubjectRequest $r): bool => in_array($r->getStatus(), $openStatuses, true))),
+            'open_count' => count(array_filter($requests, static fn (DataSubjectRequest $r): bool => in_array($r->getStatus(), $openStatuses, true))),
             'overdue_count' => $statistics['overdue_count'],
             'avg_response_time' => $statistics['avg_response_time'],
             'current_status' => $filterStatus,
@@ -127,7 +129,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $dsr = new DataSubjectRequest();
 
@@ -168,7 +172,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(PersonalDataRecordVoter::VIEW, subject: 'dsr')]
     public function show(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         // GDPR Art. 5(2) accountability: who opened which request (no content logged).
         $this->auditLogger?->logView('DataSubjectRequest', $dsr->getId());
@@ -200,7 +206,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
     public function edit(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         if (in_array($dsr->getStatus(), [DataSubjectRequestStatus::Completed->value, DataSubjectRequestStatus::Rejected->value], true)) {
             $this->flashError('dsr.flash.cannot_edit_terminal');
@@ -254,7 +262,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
     public function complete(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $token = $request->request->get('_token');
         if (!$this->isCsrfTokenValid('complete' . $dsr->getId(), $token)) {
@@ -289,7 +299,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
     public function exportPersonalData(DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         if (!$dsr->isIdentityVerified()) {
             $this->flashError('dsr.flash.identity_required_for_export');
@@ -322,7 +334,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
     public function reject(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $token = $request->request->get('_token');
         if (!$this->isCsrfTokenValid('reject' . $dsr->getId(), $token)) {
@@ -353,7 +367,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
     public function extend(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $token = $request->request->get('_token');
         if (!$this->isCsrfTokenValid('extend' . $dsr->getId(), $token)) {
@@ -384,7 +400,9 @@ class DataSubjectRequestController extends AbstractController
     #[IsGranted('ROLE_MANAGER')]
     public function delete(Request $request, DataSubjectRequest $dsr): Response
     {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
 
         $token = $request->request->get('_token');
         if (!$this->isCsrfTokenValid('delete' . $dsr->getId(), $token)) {

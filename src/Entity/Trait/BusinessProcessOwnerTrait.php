@@ -40,7 +40,7 @@ trait BusinessProcessOwnerTrait
     /**
      * Person-based primary owner: when the process owner has no system login
      * (external stakeholder, shared mailbox, contractor), use this slot
-     * instead of `processOwnerUser`. 
+     * instead of `processOwnerUser`.
      */
     #[ORM\ManyToOne(targetEntity: Person::class)]
     #[ORM\JoinColumn(name: 'process_owner_person_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]

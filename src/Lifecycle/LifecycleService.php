@@ -29,7 +29,8 @@ final class LifecycleService implements LifecycleTransitionInterface
         private readonly Registry $workflowRegistry,
         private readonly EntityManagerInterface $entityManager,
         private readonly TransitionAccess $access,
-    ) {}
+    ) {
+    }
 
     /**
      * @throws InvalidTransitionException

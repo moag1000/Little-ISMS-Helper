@@ -57,7 +57,7 @@ final class JobTenantScopeTest extends TestCase
         $security = $this->createStub(Security::class);
         $security->method('getUser')->willReturn($user);
         $security->method('isGranted')->willReturnCallback(
-            static fn(string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN' && $superAdmin,
+            static fn (string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN' && $superAdmin,
         );
 
         return new JobTenantScope($security, $this->createStub(TenantRepository::class));

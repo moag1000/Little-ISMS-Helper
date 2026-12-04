@@ -200,8 +200,13 @@ class MappingLibrarySmokeTestCommand extends Command
             $io->table(['Library-ID', 'Lifecycle', 'Pairs', 'Ø MQS'], $tableRows);
         }
 
-        $io->writeln(sprintf('Total: imported %d, updated %d, skipped %d, errors %d',
-            $totalImported, $totalUpdated, $totalSkipped, $errors));
+        $io->writeln(sprintf(
+            'Total: imported %d, updated %d, skipped %d, errors %d',
+            $totalImported,
+            $totalUpdated,
+            $totalSkipped,
+            $errors
+        ));
 
         return $errors > 0 ? Command::FAILURE : Command::SUCCESS;
     }

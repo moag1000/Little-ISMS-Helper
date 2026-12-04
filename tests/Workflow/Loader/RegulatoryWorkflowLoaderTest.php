@@ -113,7 +113,7 @@ final class RegulatoryWorkflowLoaderTest extends TestCase
     public static function workflowRequiredFieldsProvider(): array
     {
         return array_map(
-            static fn($name) => [$name],
+            static fn ($name) => [$name],
             [
                 'gdpr_data_breach', 'incident_high_severity', 'incident_low_severity',
                 'risk_treatment', 'dpia', 'dsr', 'capa', 'change_request',

@@ -88,9 +88,12 @@ final class VdaIsaIsoMappingExtractionTest extends TestCase
         sort($extractedSources);
         sort($committedSources);
 
-        self::assertSame($committedSources, $extractedSources,
+        self::assertSame(
+            $committedSources,
+            $extractedSources,
             'Committed mapping sources must match what the extraction script produces from the workbook. ' .
-            'Run the script with --output to regenerate the committed YAML.');
+            'Run the script with --output to regenerate the committed YAML.'
+        );
 
         unlink($tmpOut);
     }
@@ -115,10 +118,13 @@ final class VdaIsaIsoMappingExtractionTest extends TestCase
         exec($cmd, $outputLines, $exitCode);
         $output = implode("\n", $outputLines);
 
-        self::assertSame(0, $exitCode,
+        self::assertSame(
+            0,
+            $exitCode,
             "DE/EN consistency check failed:\n$output\n" .
             'This likely means U+00A0 (non-breaking space) handling broke. ' .
-            'See parseIso22Anchors() in the extraction script.');
+            'See parseIso22Anchors() in the extraction script.'
+        );
         self::assertStringContainsString('PASS', $output);
     }
 }

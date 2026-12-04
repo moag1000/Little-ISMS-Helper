@@ -361,7 +361,7 @@ class RiskRepository extends ServiceEntityRepository
     public function findOrphaned(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('r')
+            fn () => $this->createQueryBuilder('r')
                 ->where('r.tenant IS NULL')
                 ->orderBy('r.createdAt', \SortDirection::Descending)
                 ->getQuery()
@@ -380,7 +380,7 @@ class RiskRepository extends ServiceEntityRepository
     public function findAllAcrossTenants(): array
     {
         return $this->withoutTenantFilter(
-            fn() => $this->createQueryBuilder('r')
+            fn () => $this->createQueryBuilder('r')
                 ->orderBy('r.createdAt', \SortDirection::Descending)
                 ->getQuery()
                 ->getResult()

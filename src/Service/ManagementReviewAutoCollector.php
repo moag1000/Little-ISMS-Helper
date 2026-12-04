@@ -148,14 +148,14 @@ final class ManagementReviewAutoCollector
     private function buildCorrectiveActionsNarrative(Tenant $tenant, string $locale): string
     {
         $all = $this->correctiveActionRepository->findBy(['tenant' => $tenant]);
-        $open = array_filter($all, static fn($ca): bool => in_array(
+        $open = array_filter($all, static fn ($ca): bool => in_array(
             $ca->getStatus(),
             [CorrectiveActionStatus::Planned->value, CorrectiveActionStatus::InProgress->value],
             true,
         ));
         $ineffective = array_filter(
             $all,
-            static fn($ca): bool => $ca->getStatus() === CorrectiveActionStatus::VerifiedIneffective->value,
+            static fn ($ca): bool => $ca->getStatus() === CorrectiveActionStatus::VerifiedIneffective->value,
         );
         $overdue = count($this->correctiveActionRepository->findOverdue($tenant));
 
@@ -244,7 +244,7 @@ final class ManagementReviewAutoCollector
     {
         $treatment = $report['treatment_data'];
         $kpis = $report['kpi_summary'] ?? [];
-        $criticalKpis = array_filter($kpis, fn($k): bool => ($k['status'] ?? '') === 'critical');
+        $criticalKpis = array_filter($kpis, fn ($k): bool => ($k['status'] ?? '') === 'critical');
 
         if ($locale === 'de') {
             $body = "Verbesserungspotenziale (auto-detektiert)\n\n";

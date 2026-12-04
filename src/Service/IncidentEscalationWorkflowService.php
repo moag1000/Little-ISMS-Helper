@@ -79,7 +79,8 @@ class IncidentEscalationWorkflowService
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly IncidentSlaConfigResolver $slaResolver,
         private readonly ?RegulatoryWorkflowLoader $workflowLoader = null,
-    ) {}
+    ) {
+    }
 
     /**
      * SLA aus Tenant-Config für gegebene Severity. Fällt auf

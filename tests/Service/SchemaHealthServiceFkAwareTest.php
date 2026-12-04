@@ -172,12 +172,12 @@ class SchemaHealthServiceFkAwareTest extends TestCase
             if (str_contains($sql, 'MODIFY')) {
                 // first MODIFY attempt throws 1833; the retry (2nd MODIFY) succeeds
                 if (count(array_filter($calls, fn ($s) => str_contains($s, 'MODIFY'))) === 1) {
-                    throw new class('SQLSTATE[HY000]: General error: 1833 Cannot change column \'pid\': used in a foreign key constraint \'fk_child_parent\'') extends \Exception implements \Doctrine\DBAL\Exception {};
+                    throw new class ('SQLSTATE[HY000]: General error: 1833 Cannot change column \'pid\': used in a foreign key constraint \'fk_child_parent\'') extends \Exception implements \Doctrine\DBAL\Exception {};
                 }
                 return 0;
             }
             if (str_contains($sql, 'ADD CONSTRAINT')) {
-                throw new class('re-add failed: referenced table gone') extends \Exception implements \Doctrine\DBAL\Exception {};
+                throw new class ('re-add failed: referenced table gone') extends \Exception implements \Doctrine\DBAL\Exception {};
             }
             return 0; // DROP FOREIGN KEY
         });

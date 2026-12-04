@@ -256,7 +256,8 @@ final class VdaIsaWorkbookParser
     public function __construct(
         private readonly LoggerInterface $logger,
         private readonly SafeSpreadsheetReader $reader = new SafeSpreadsheetReader(),
-    ) {}
+    ) {
+    }
 
     /**
      * Parse the workbook at `$filePath` and return a result DTO.
@@ -544,7 +545,10 @@ final class VdaIsaWorkbookParser
         for ($row = 1; $row <= $scanRows; $row++) {
             $rowData = $worksheet->rangeToArray(
                 'A' . $row . ':' . $highestCol . $row,
-                null, true, false, false,
+                null,
+                true,
+                false,
+                false,
             )[0];
 
             $headerMap = $this->tryBuildHeaderMap($rowData);
@@ -673,7 +677,10 @@ final class VdaIsaWorkbookParser
         for ($row = $headerRowIndex + 1; $row <= $highestRow; $row++) {
             $rowData = $worksheet->rangeToArray(
                 'A' . $row . ':' . $highestCol . $row,
-                null, true, false, false,
+                null,
+                true,
+                false,
+                false,
             )[0];
 
             // Skip empty rows

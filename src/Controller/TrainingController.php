@@ -58,7 +58,8 @@ class TrainingController extends AbstractController
         private readonly ?string $projectDir = null,
         private readonly ?TrainingCloner $trainingCloner = null,
         private readonly ?RecordPrefill $recordPrefill = null,
-    ) {}
+    ) {
+    }
     #[Route('/training', name: 'app_training_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
@@ -423,7 +424,7 @@ class TrainingController extends AbstractController
 
             $userIds = array_filter(
                 (array) $request->request->all('user_ids'),
-                static fn($id): bool => is_string($id) && ctype_digit($id),
+                static fn ($id): bool => is_string($id) && ctype_digit($id),
             );
 
             $created = 0;
@@ -578,7 +579,9 @@ class TrainingController extends AbstractController
 
         $result = $this->applyBulkAssign(
             $trainings,
-            static function (Training $t, User $u): void { $t->setTrainerUser($u); },
+            static function (Training $t, User $u): void {
+                $t->setTrainerUser($u);
+            },
             $assignee,
             'Training',
             $this->auditLogger,

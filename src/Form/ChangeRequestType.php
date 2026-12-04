@@ -120,7 +120,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
             ->add('relatedFinding', EntityType::class, [
                 'label' => 'change_request.field.related_finding',
                 'class' => AuditFinding::class,
-                'choice_label' => fn(AuditFinding $f): string => ($f->getFindingNumber() ?? '#' . $f->getId()) . ' — ' . ($f->getTitle() ?? ''),
+                'choice_label' => fn (AuditFinding $f): string => ($f->getFindingNumber() ?? '#' . $f->getId()) . ' — ' . ($f->getTitle() ?? ''),
                 'placeholder' => 'change_request.placeholder.related_finding',
                 'required' => false,
                 'help' => 'change_request.help.related_finding',
@@ -128,7 +128,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
             ->add('relatedCorrectiveAction', EntityType::class, [
                 'label' => 'change_request.field.related_corrective_action',
                 'class' => CorrectiveAction::class,
-                'choice_label' => fn(CorrectiveAction $c): string => '#' . $c->getId() . ' — ' . ($c->getTitle() ?? ''),
+                'choice_label' => fn (CorrectiveAction $c): string => '#' . $c->getId() . ' — ' . ($c->getTitle() ?? ''),
                 'placeholder' => 'change_request.placeholder.related_corrective_action',
                 'required' => false,
                 'help' => 'change_request.help.related_corrective_action',

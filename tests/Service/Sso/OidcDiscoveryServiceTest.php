@@ -28,23 +28,50 @@ final class OidcDiscoveryServiceTest extends TestCase
         $http = new MockHttpClient($responses);
 
         // Cache: always miss (call through to factory)
-        $cache = new class implements CacheInterface {
+        $cache = new class () implements CacheInterface {
             public function get(string $key, callable $callback, ?float $beta = null, ?array &$metadata = null): mixed
             {
-                $item = new class implements ItemInterface {
-                    public function expiresAfter(int|\DateInterval|null $time): static { return $this; }
-                    public function expiresAt(?\DateTimeInterface $expiration): static { return $this; }
-                    public function getKey(): string { return 'test'; }
-                    public function get(): mixed { return null; }
-                    public function isHit(): bool { return false; }
-                    public function set(mixed $value): static { return $this; }
-                    public function tag(string|iterable $tags): static { return $this; }
-                    public function getMetadata(): array { return []; }
+                $item = new class () implements ItemInterface {
+                    public function expiresAfter(int|\DateInterval|null $time): static
+                    {
+                        return $this;
+                    }
+                    public function expiresAt(?\DateTimeInterface $expiration): static
+                    {
+                        return $this;
+                    }
+                    public function getKey(): string
+                    {
+                        return 'test';
+                    }
+                    public function get(): mixed
+                    {
+                        return null;
+                    }
+                    public function isHit(): bool
+                    {
+                        return false;
+                    }
+                    public function set(mixed $value): static
+                    {
+                        return $this;
+                    }
+                    public function tag(string|iterable $tags): static
+                    {
+                        return $this;
+                    }
+                    public function getMetadata(): array
+                    {
+                        return [];
+                    }
                 };
                 return $callback($item);
             }
 
-            public function delete(string $key): bool { return true; }
+            public function delete(string $key): bool
+            {
+                return true;
+            }
         };
 
         return new OidcDiscoveryService(new \App\Tests\Support\PassThroughUserUrlClient($http), $cache, new NullLogger());

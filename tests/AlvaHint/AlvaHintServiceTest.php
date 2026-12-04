@@ -197,11 +197,26 @@ class AlvaHintServiceTest extends TestCase
             ) {
             }
 
-            public function key(): string { return $this->ruleKey; }
-            public function priorityTier(): int { return $this->tier; }
-            public function requiredModules(): array { return $this->modules; }
-            public function appliesTo(object $entity, User $user): bool { return $this->applies; }
-            public function build(object $entity, User $user): AlvaHint { return $this->hint; }
+            public function key(): string
+            {
+                return $this->ruleKey;
+            }
+            public function priorityTier(): int
+            {
+                return $this->tier;
+            }
+            public function requiredModules(): array
+            {
+                return $this->modules;
+            }
+            public function appliesTo(object $entity, User $user): bool
+            {
+                return $this->applies;
+            }
+            public function build(object $entity, User $user): AlvaHint
+            {
+                return $this->hint;
+            }
         };
     }
 

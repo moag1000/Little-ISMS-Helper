@@ -210,7 +210,7 @@ class AssetCriticalityServiceTest extends TestCase
 
         $result = $this->service->getTypeAnalysis();
 
-        $serverType = array_values(array_filter($result, fn($r) => $r['type'] === 'server'))[0];
+        $serverType = array_values(array_filter($result, fn ($r) => $r['type'] === 'server'))[0];
         $this->assertEquals(2, $serverType['count']);
         $this->assertEquals(13.5, $serverType['average_criticality']); // (15+12)/2
     }

@@ -28,7 +28,8 @@ class ComplianceAssessmentService
         private readonly ComplianceRequirementFulfillmentService $complianceRequirementFulfillmentService,
         private readonly TenantContext $tenantContext,
         private readonly FulfillmentDerivationService $fulfillmentDerivationService,
-    ) {}
+    ) {
+    }
 
     /**
      * Recompute a framework for the current organisation ("Neu berechnen").
@@ -261,7 +262,7 @@ class ComplianceAssessmentService
 
         if (count($gaps) > 0) {
             // Prioritize critical gaps
-            $criticalGaps = array_filter($gaps, fn($gap): bool => $gap->getPriority() === 'critical');
+            $criticalGaps = array_filter($gaps, fn ($gap): bool => $gap->getPriority() === 'critical');
 
             if (count($criticalGaps) > 0) {
                 $recommendations[] = [

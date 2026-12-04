@@ -309,11 +309,11 @@ final class AssetType extends AbstractType implements SectionMapInterface
             ->add('status', EnumType::class, [
                 'label' => 'asset.field.status',
                 'class' => AssetStatus::class,
-                'choice_label' => fn(AssetStatus $s): string => 'asset.status.' . $s->value,
+                'choice_label' => fn (AssetStatus $s): string => 'asset.status.' . $s->value,
                 // Status is stored as VARCHAR (?string) on the entity; accept either
                 // an enum case OR its raw string value so EnumType can resolve the
                 // currently-selected option from both Doctrine hydration paths.
-                'choice_value' => fn(AssetStatus|string|null $c): ?string =>
+                'choice_value' => fn (AssetStatus|string|null $c): ?string =>
                     $c instanceof AssetStatus ? $c->value : $c,
                 'required' => false,
                 'disabled' => true,

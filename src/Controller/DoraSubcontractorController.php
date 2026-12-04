@@ -211,12 +211,12 @@ class DoraSubcontractorController extends AbstractController
         foreach ($bySupplier as $supplierId => $bucket) {
             $roots = array_values(array_filter(
                 $bucket['items'],
-                static fn(DoraSubcontractor $s): bool => $s->getParentSubcontractor() === null,
+                static fn (DoraSubcontractor $s): bool => $s->getParentSubcontractor() === null,
             ));
             $forest[] = [
                 'supplier' => $bucket['supplier'],
                 'roots' => array_map(
-                    fn(DoraSubcontractor $r) => $this->collectChildren($r, $byParentId),
+                    fn (DoraSubcontractor $r) => $this->collectChildren($r, $byParentId),
                     $roots,
                 ),
             ];
@@ -239,7 +239,7 @@ class DoraSubcontractorController extends AbstractController
         return [
             'node' => $node,
             'children' => array_map(
-                fn(DoraSubcontractor $c) => $this->collectChildren($c, $byParentId),
+                fn (DoraSubcontractor $c) => $this->collectChildren($c, $byParentId),
                 $childNodes,
             ),
         ];

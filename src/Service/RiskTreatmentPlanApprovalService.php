@@ -46,7 +46,8 @@ class RiskTreatmentPlanApprovalService
         private readonly UserRepository $userRepository,
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger
-    ) {}
+    ) {
+    }
 
     /**
      * Request approval for a risk treatment plan
@@ -122,7 +123,8 @@ class RiskTreatmentPlanApprovalService
                     'workflow_id' => $workflowInstance->getId(),
                     'budget' => $riskTreatmentPlan->getBudget(),
                 ], // newValues
-                sprintf('Approval requested for treatment plan (level: %s, budget: %s)',
+                sprintf(
+                    'Approval requested for treatment plan (level: %s, budget: %s)',
                     $approvalLevel,
                     $riskTreatmentPlan->getBudget()
                 ) // description

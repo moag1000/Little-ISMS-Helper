@@ -26,8 +26,11 @@ final class BsiGefaehrdungenProviderTest extends TestCase
         $provider = new BsiGefaehrdungenProvider();
         foreach ($provider->provide() as $template) {
             $this->assertSame(Risk::class, $template->entityClass);
-            $this->assertCount(47, $template->items,
-                'BSI elementare Gefährdungen G0.1 - G0.47 must be 47 entries');
+            $this->assertCount(
+                47,
+                $template->items,
+                'BSI elementare Gefährdungen G0.1 - G0.47 must be 47 entries'
+            );
         }
     }
 
@@ -51,8 +54,11 @@ final class BsiGefaehrdungenProviderTest extends TestCase
                 fn ($item) => explode(' ', $item['title'], 2)[0],
                 $template->items,
             );
-            $this->assertCount(count($codes), array_unique($codes),
-                'BSI hazard codes must be unique');
+            $this->assertCount(
+                count($codes),
+                array_unique($codes),
+                'BSI hazard codes must be unique'
+            );
         }
     }
 }

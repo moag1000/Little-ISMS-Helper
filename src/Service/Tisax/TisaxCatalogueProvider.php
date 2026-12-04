@@ -65,7 +65,8 @@ class TisaxCatalogueProvider
         private readonly ComplianceRequirementRepository $requirementRepository,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
-    ) {}
+    ) {
+    }
 
     /**
      * Framework metadata from the YAML — the single source for display/registry.

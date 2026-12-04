@@ -47,7 +47,8 @@ final class SlaDeadlineMonitorSpawner
         private readonly SlaDeadlineMonitorRepository $monitorRepository,
         private readonly LoggerInterface $logger,
         private readonly ?EntityManagerRecovery $entityManagerRecovery = null,
-    ) {}
+    ) {
+    }
 
     public function postPersist(PostPersistEventArgs $args): void
     {

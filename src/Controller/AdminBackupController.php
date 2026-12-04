@@ -637,8 +637,10 @@ class AdminBackupController extends AbstractController
     {
         $response = new JsonResponse($data);
         $response->setEncodingOptions(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        $response->headers->set('Content-Disposition',
-            'attachment; filename="export_' . date('Y-m-d_H-i-s') . '.json"');
+        $response->headers->set(
+            'Content-Disposition',
+            'attachment; filename="export_' . date('Y-m-d_H-i-s') . '.json"'
+        );
 
         return $response;
     }
@@ -648,7 +650,7 @@ class AdminBackupController extends AbstractController
      */
     private function createCsvExportResponse(array $data): StreamedResponse
     {
-        $streamedResponse = new StreamedResponse(function() use ($data): void {
+        $streamedResponse = new StreamedResponse(function () use ($data): void {
             $handle = fopen('php://output', 'w');
 
             foreach ($data as $entityName => $entities) {
@@ -676,8 +678,10 @@ class AdminBackupController extends AbstractController
         });
 
         $streamedResponse->headers->set('Content-Type', 'text/csv');
-        $streamedResponse->headers->set('Content-Disposition',
-            'attachment; filename="export_' . date('Y-m-d_H-i-s') . '.csv"');
+        $streamedResponse->headers->set(
+            'Content-Disposition',
+            'attachment; filename="export_' . date('Y-m-d_H-i-s') . '.csv"'
+        );
 
         return $streamedResponse;
     }

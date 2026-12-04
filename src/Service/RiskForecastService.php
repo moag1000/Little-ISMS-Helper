@@ -69,17 +69,17 @@ class RiskForecastService
             $monthEnd = (clone $date)->modify('last day of this month')->setTime(23, 59, 59);
 
             // Count risks that existed at that point
-            $monthRisks = array_filter($risks, fn(Risk $risk) => $risk->getCreatedAt() <= $monthEnd);
+            $monthRisks = array_filter($risks, fn (Risk $risk) => $risk->getCreatedAt() <= $monthEnd);
 
             // Count by level
-            $low = count(array_filter($monthRisks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'low'));
-            $medium = count(array_filter($monthRisks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'medium'));
-            $high = count(array_filter($monthRisks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'high'));
-            $critical = count(array_filter($monthRisks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'critical'));
+            $low = count(array_filter($monthRisks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'low'));
+            $medium = count(array_filter($monthRisks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'medium'));
+            $high = count(array_filter($monthRisks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'high'));
+            $critical = count(array_filter($monthRisks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'critical'));
 
             // open = not handled, closed = state Closed; handled-but-not-closed is in neither (open+closed ≠ total)
-            $open = count(array_filter($monthRisks, fn(Risk $r) => $r->getStatus()?->isHandled() !== true));
-            $closed = count(array_filter($monthRisks, fn(Risk $r) => $r->getStatus() === RiskStatus::Closed));
+            $open = count(array_filter($monthRisks, fn (Risk $r) => $r->getStatus()?->isHandled() !== true));
+            $closed = count(array_filter($monthRisks, fn (Risk $r) => $r->getStatus() === RiskStatus::Closed));
 
             $data[] = [
                 'month' => $date->format('Y-m'),
@@ -282,8 +282,10 @@ class RiskForecastService
         // Last 30 days
         $thirtyDaysAgo = (clone $now)->modify('-30 days');
 
-        $newRisks = count(array_filter($risks, fn(Risk $r) => $r->getCreatedAt() >= $thirtyDaysAgo));
-        $closedRisks = count(array_filter($risks, fn(Risk $r) =>
+        $newRisks = count(array_filter($risks, fn (Risk $r) => $r->getCreatedAt() >= $thirtyDaysAgo));
+        $closedRisks = count(array_filter(
+            $risks,
+            fn (Risk $r) =>
             $r->getStatus() === RiskStatus::Closed &&
             $r->getUpdatedAt() &&
             $r->getUpdatedAt() >= $thirtyDaysAgo
@@ -293,8 +295,10 @@ class RiskForecastService
 
         // Last 90 days for trend
         $ninetyDaysAgo = (clone $now)->modify('-90 days');
-        $newRisks90 = count(array_filter($risks, fn(Risk $r) => $r->getCreatedAt() >= $ninetyDaysAgo));
-        $closedRisks90 = count(array_filter($risks, fn(Risk $r) =>
+        $newRisks90 = count(array_filter($risks, fn (Risk $r) => $r->getCreatedAt() >= $ninetyDaysAgo));
+        $closedRisks90 = count(array_filter(
+            $risks,
+            fn (Risk $r) =>
             $r->getStatus() === RiskStatus::Closed &&
             $r->getUpdatedAt() &&
             $r->getUpdatedAt() >= $ninetyDaysAgo
@@ -380,14 +384,14 @@ class RiskForecastService
         }
 
         // Sort by risk score descending
-        usort($profiles, fn($a, $b) => $b['risk_score'] <=> $a['risk_score']);
+        usort($profiles, fn ($a, $b) => $b['risk_score'] <=> $a['risk_score']);
 
         return [
             'profiles' => $profiles,
-            'high_risk_assets' => array_slice(array_filter($profiles, fn($p) => $p['risk_score'] >= 10), 0, 10),
+            'high_risk_assets' => array_slice(array_filter($profiles, fn ($p) => $p['risk_score'] >= 10), 0, 10),
             'summary' => [
                 'total_assets' => count($profiles),
-                'high_risk_count' => count(array_filter($profiles, fn($p) => $p['risk_score'] >= 10)),
+                'high_risk_count' => count(array_filter($profiles, fn ($p) => $p['risk_score'] >= 10)),
                 'average_probability' => count($profiles) > 0
                     ? round(array_sum(array_column($profiles, 'incident_probability')) / count($profiles), 1)
                     : 0,
@@ -427,8 +431,8 @@ class RiskForecastService
         // Factor 4: Recent incident recency (0-10 points)
         if (!empty($incidents)) {
             $timestamps = array_filter(
-                array_map(fn($i) => $i->getOccurredAt()?->getTimestamp(), $incidents),
-                fn($ts) => $ts !== null
+                array_map(fn ($i) => $i->getOccurredAt()?->getTimestamp(), $incidents),
+                fn ($ts) => $ts !== null
             );
             if (!empty($timestamps)) {
                 $latestIncident = max($timestamps);
@@ -475,7 +479,9 @@ class RiskForecastService
         }
 
         // Sort by severity
-        usort($anomalies, fn($a, $b) =>
+        usort(
+            $anomalies,
+            fn ($a, $b) =>
             ($b['severity_score'] ?? 0) <=> ($a['severity_score'] ?? 0)
         );
 
@@ -483,9 +489,9 @@ class RiskForecastService
             'anomalies' => $anomalies,
             'total_count' => count($anomalies),
             'by_type' => [
-                'risk_spikes' => count(array_filter($anomalies, fn($a) => $a['type'] === 'risk_spike')),
-                'incident_patterns' => count(array_filter($anomalies, fn($a) => $a['type'] === 'incident_pattern')),
-                'control_drift' => count(array_filter($anomalies, fn($a) => $a['type'] === 'control_drift')),
+                'risk_spikes' => count(array_filter($anomalies, fn ($a) => $a['type'] === 'risk_spike')),
+                'incident_patterns' => count(array_filter($anomalies, fn ($a) => $a['type'] === 'incident_pattern')),
+                'control_drift' => count(array_filter($anomalies, fn ($a) => $a['type'] === 'control_drift')),
             ],
         ];
     }
@@ -516,7 +522,7 @@ class RiskForecastService
         }
 
         $avg = array_sum($values) / count($values);
-        $variance = array_sum(array_map(fn($v) => pow($v - $avg, 2), $values)) / count($values);
+        $variance = array_sum(array_map(fn ($v) => pow($v - $avg, 2), $values)) / count($values);
         $stdDev = sqrt($variance);
 
         // Find weeks with values > 2 standard deviations above average
@@ -590,7 +596,7 @@ class RiskForecastService
         // assessed effectiveness is stale (ISO 27001 9.1 / A.5.36 monitoring).
         $overdue = array_filter(
             $controls,
-            static fn($control): bool => $control->getNextReviewDate() !== null
+            static fn ($control): bool => $control->getNextReviewDate() !== null
                 && $control->getNextReviewDate() < $now,
         );
 
@@ -605,7 +611,7 @@ class RiskForecastService
         // Worst (longest-overdue) control drives the example message.
         usort(
             $overdue,
-            static fn($a, $b) => $a->getNextReviewDate() <=> $b->getNextReviewDate(),
+            static fn ($a, $b) => $a->getNextReviewDate() <=> $b->getNextReviewDate(),
         );
         $worst = $overdue[0];
         $daysOverdue = (int) $now->diff($worst->getNextReviewDate())->days;
@@ -646,10 +652,10 @@ class RiskForecastService
 
         // Count actual risks by level
         $actual = [
-            'low' => count(array_filter($risks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'low')),
-            'medium' => count(array_filter($risks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'medium')),
-            'high' => count(array_filter($risks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'high')),
-            'critical' => count(array_filter($risks, fn(Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'critical')),
+            'low' => count(array_filter($risks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'low')),
+            'medium' => count(array_filter($risks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'medium')),
+            'high' => count(array_filter($risks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'high')),
+            'critical' => count(array_filter($risks, fn (Risk $r) => RiskMatrixThresholds::classify($r->getInherentRiskLevel(), $r->getTenant()) === 'critical')),
         ];
 
         // Check compliance

@@ -132,7 +132,11 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
             $this->em->flush();
             $io->success(sprintf(
                 'BSI Grundschutz catalogue (layer %s): %d Bausteine — %d created, %d updated, %d skipped.',
-                strtoupper($layer), $stats['bausteine'], $stats['created'], $stats['updated'], $stats['skipped'],
+                strtoupper($layer),
+                $stats['bausteine'],
+                $stats['created'],
+                $stats['updated'],
+                $stats['skipped'],
             ));
             return Command::SUCCESS;
         }

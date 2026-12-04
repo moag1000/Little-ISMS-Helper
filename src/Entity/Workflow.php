@@ -64,7 +64,7 @@ class Workflow implements \App\Doctrine\SharedTenantRowsInterface
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $updatedAt = null;
 
-    
+
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $metadata = null;
 
@@ -72,7 +72,7 @@ class Workflow implements \App\Doctrine\SharedTenantRowsInterface
     #[ORM\JoinColumn(nullable: true)]
     private ?Tenant $tenant = null;
 
-public function __construct()
+    public function __construct()
     {
         $this->steps = new ArrayCollection();
         $this->createdAt = new DateTimeImmutable();

@@ -15,7 +15,8 @@ final readonly class CleanupExpiredSessionsMessage
 {
     public function __construct(
         private readonly DateTimeImmutable $scheduledAt = new DateTimeImmutable()
-    ) {}
+    ) {
+    }
 
     public function getScheduledAt(): DateTimeImmutable
     {

@@ -28,7 +28,8 @@ class DashboardLayoutController extends AbstractController
     public function __construct(
         private readonly DashboardLayoutRepository $dashboardLayoutRepository,
         private readonly TenantContext $tenantContext
-    ) {}
+    ) {
+    }
 
     /**
      * Get current user's dashboard layout configuration

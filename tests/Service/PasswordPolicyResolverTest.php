@@ -118,7 +118,7 @@ class PasswordPolicyResolverTest extends TestCase
 
         // Build a generic resolver with a custom in-memory provider mimicking
         // a future world where tenants have own values (W1-A wired up).
-        $provider = new class implements \App\Service\TenantSettingResolver\SettingProviderInterface {
+        $provider = new class () implements \App\Service\TenantSettingResolver\SettingProviderInterface {
             public function getOverrideMode(string $key): OverrideMode
             {
                 return OverrideMode::FloorOnly;

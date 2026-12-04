@@ -48,7 +48,7 @@ final class AssetRiskCalculator
 
         // Risks impact
         // Active = not handled (single source: RiskStatus::isHandled()).
-        $activeRisks = $asset->getRisks()->filter(fn($r): bool => $r->getStatus()?->isHandled() !== true)->count();
+        $activeRisks = $asset->getRisks()->filter(fn ($r): bool => $r->getStatus()?->isHandled() !== true)->count();
         $score += $activeRisks * 5;
 
         // Incidents impact (recent incidents = higher risk)
@@ -88,7 +88,7 @@ final class AssetRiskCalculator
     public function getProtectionStatus(Asset $asset): string
     {
         $controlCount = $asset->getProtectingControls()->count();
-        $riskCount = $asset->getRisks()->filter(fn($r): bool => $r->getStatus()?->isHandled() !== true)->count();
+        $riskCount = $asset->getRisks()->filter(fn ($r): bool => $r->getStatus()?->isHandled() !== true)->count();
         if ($controlCount === 0 && $riskCount > 0) {
             return 'unprotected';
         }
@@ -114,7 +114,7 @@ final class AssetRiskCalculator
     {
         $sixMonthsAgo = new DateTimeImmutable('-6 months');
 
-        return $asset->getIncidents()->filter(function($incident) use ($sixMonthsAgo): bool {
+        return $asset->getIncidents()->filter(function ($incident) use ($sixMonthsAgo): bool {
             $detectedAt = $incident->getDetectedAt();
             return $detectedAt instanceof DateTimeInterface && $detectedAt >= $sixMonthsAgo;
         })->count();

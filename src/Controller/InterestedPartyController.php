@@ -32,7 +32,8 @@ class InterestedPartyController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {

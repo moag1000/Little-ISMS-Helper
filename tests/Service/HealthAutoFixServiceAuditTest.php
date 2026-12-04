@@ -56,7 +56,7 @@ final class HealthAutoFixServiceAuditTest extends TestCase
                 $this->equalTo('HealthAutoFix'),
                 $this->isNull(),
                 $this->isNull(),
-                $this->callback(static fn(array $payload): bool => array_key_exists('success', $payload)),
+                $this->callback(static fn (array $payload): bool => array_key_exists('success', $payload)),
                 $this->isString(),
             );
 
@@ -86,7 +86,7 @@ final class HealthAutoFixServiceAuditTest extends TestCase
                 $this->isNull(),
                 // retention value flows into the audit payload so a custom
                 // (non-default) value is always reviewable.
-                $this->callback(static fn(array $p): bool => ($p['days_to_keep'] ?? null) === 45),
+                $this->callback(static fn (array $p): bool => ($p['days_to_keep'] ?? null) === 45),
                 $this->isString(),
             );
 

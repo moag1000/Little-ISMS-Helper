@@ -110,7 +110,7 @@ class AlvaHintController extends AbstractController
         foreach ($rendered as $hintKey => $renders) {
             $merged[] = $this->buildStatsRow($hintKey, $renders, 0, 0, 0);
         }
-        usort($merged, static fn(array $a, array $b): int => $b['rendered'] <=> $a['rendered']);
+        usort($merged, static fn (array $a, array $b): int => $b['rendered'] <=> $a['rendered']);
 
         return $this->render('admin/alva_hint_stats.html.twig', [
             'stats' => $merged,

@@ -192,7 +192,7 @@ final class ScheduledReportService
         $boardData = $this->roleDashboardService->getBoardDashboard();
         // Top 5 risks sorted by inherent risk level
         $allRisks = $this->riskRepository->findByTenant($tenant);
-        usort($allRisks, fn($a, $b) => $b->getInherentRiskLevel() - $a->getInherentRiskLevel());
+        usort($allRisks, fn ($a, $b) => $b->getInherentRiskLevel() - $a->getInherentRiskLevel());
         $topRiskEntities = array_slice($allRisks, 0, 5);
 
         $topRisks = [];

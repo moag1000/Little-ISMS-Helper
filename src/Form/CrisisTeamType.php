@@ -79,7 +79,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
             ->add('teamLeaderPerson', EntityType::class, [
                 'label' => 'crisis_team.field.team_leader_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'crisis_team.placeholder.team_leader_person',
                 'required' => false,
                 'help' => 'crisis_team.help.team_leader_person',
@@ -87,7 +87,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
             ->add('teamLeaderDeputyPersons', EntityType::class, [
                 'label' => 'crisis_team.field.team_leader_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -106,7 +106,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
             ->add('deputyLeaderPerson', EntityType::class, [
                 'label' => 'crisis_team.field.deputy_leader_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'crisis_team.placeholder.deputy_leader_person',
                 'required' => false,
                 'help' => 'crisis_team.help.deputy_leader_person',
@@ -114,7 +114,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
             ->add('deputyLeaderDeputyPersons', EntityType::class, [
                 'label' => 'crisis_team.field.deputy_leader_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -232,7 +232,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
                 'label' => 'crisis_team.field.person_members',
                 'help' => 'crisis_team.help.person_members',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 // Required for ManyToMany so add/remove methods are used.

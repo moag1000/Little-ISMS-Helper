@@ -90,9 +90,12 @@ RE_CTOR = re.compile(r"public\s+function\s+__construct\s*\(")
 
 def count_loc(path: Path) -> int:
     try:
-        return len(path.read_text(encoding="utf-8", errors="ignore").splitlines())
+        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     except OSError:
         return 0
+    # A line holding only a brace is layout (PSR-12 puts it on its own line), not size: the number must
+    # not move when a formatter changes the brace style.
+    return sum(1 for ln in lines if ln.strip() not in ("{", "}"))
 
 
 def count_ctor_deps(path: Path) -> int:

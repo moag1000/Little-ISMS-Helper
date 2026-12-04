@@ -33,7 +33,8 @@ final class ProcessingActivityService
         private readonly AuditLogger $auditLogger,
         private readonly Art30Register $art30Register,
         private readonly ?LifecycleTransitionInterface $lifecycleService = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a new processing activity
@@ -195,7 +196,7 @@ final class ProcessingActivityService
 
         // Add compliance score
         $all = $this->findAll();
-        $completeCount = count(array_filter($all, fn($pa) => $pa->isComplete()));
+        $completeCount = count(array_filter($all, fn ($pa) => $pa->isComplete()));
         $stats['completeness_rate'] = count($all) > 0 ? round(($completeCount / count($all)) * 100) : 0;
 
         // Add breakdown by legal basis
@@ -409,7 +410,7 @@ final class ProcessingActivityService
                 // Art. 30(1)(g)
                 'technical_organizational_measures' => $processingActivity->getTechnicalOrganizationalMeasures(),
                 'implemented_controls' => array_map(
-                    fn($control): array => [
+                    fn ($control): array => [
                         'id' => $control->getControlId(),
                         'name' => $control->getName(),
                     ],

@@ -36,7 +36,7 @@ final class MappingCoverageMatrix
         }
         $totals = $this->requirementTotals();
 
-        $base = fn() => $this->accessGuard->scopeQuery(
+        $base = fn () => $this->accessGuard->scopeQuery(
             $this->mappingRepository->createQueryBuilder('cm')
                 ->join('cm.sourceRequirement', 'sr')
                 ->join('cm.targetRequirement', 'tr')
@@ -75,7 +75,7 @@ final class MappingCoverageMatrix
                 ];
             }
         }
-        usort($rows, static fn(array $a, array $b): int => $b['coverage_pct'] <=> $a['coverage_pct']);
+        usort($rows, static fn (array $a, array $b): int => $b['coverage_pct'] <=> $a['coverage_pct']);
 
         return $rows;
     }

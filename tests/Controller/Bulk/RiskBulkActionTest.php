@@ -67,27 +67,39 @@ class RiskBulkActionTest extends WebTestCase
             if ($entity) {
                 try {
                     $e = $this->em->find(Risk::class, $entity->getId());
-                    if ($e) { $this->em->remove($e); }
-                } catch (\Exception) {}
+                    if ($e) {
+                        $this->em->remove($e);
+                    }
+                } catch (\Exception) {
+                }
             }
         }
         foreach ([$this->userRole, $this->managerRole, $this->otherUser, $this->subsidiaryUser] as $u) {
             if ($u) {
                 try {
                     $e = $this->em->find(User::class, $u->getId());
-                    if ($e) { $this->em->remove($e); }
-                } catch (\Exception) {}
+                    if ($e) {
+                        $this->em->remove($e);
+                    }
+                } catch (\Exception) {
+                }
             }
         }
         foreach ([$this->subsidiary, $this->tenant, $this->otherTenant] as $t) {
             if ($t) {
                 try {
                     $e = $this->em->find(Tenant::class, $t->getId());
-                    if ($e) { $this->em->remove($e); }
-                } catch (\Exception) {}
+                    if ($e) {
+                        $this->em->remove($e);
+                    }
+                } catch (\Exception) {
+                }
             }
         }
-        try { $this->em->flush(); } catch (\Exception) {}
+        try {
+            $this->em->flush();
+        } catch (\Exception) {
+        }
         parent::tearDown();
     }
 

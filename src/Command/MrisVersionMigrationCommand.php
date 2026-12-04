@@ -68,9 +68,9 @@ final class MrisVersionMigrationCommand extends Command
     {
         $this
             ->addOption('from', null, InputOption::VALUE_REQUIRED, 'Quell-Version (z. B. "v1.5"); ohne Angabe wird die aktuell aktive DB-Version verwendet.')
-            ->addOption('to',   null, InputOption::VALUE_REQUIRED, 'Ziel-Version (z. B. "v1.6"); Pflicht. Datei muss unter fixtures/frameworks/mris-<v>.yaml liegen.')
+            ->addOption('to', null, InputOption::VALUE_REQUIRED, 'Ziel-Version (z. B. "v1.6"); Pflicht. Datei muss unter fixtures/frameworks/mris-<v>.yaml liegen.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Nur Vorschau (Default-Verhalten — auch ohne Flag wird ohne --apply nichts geschrieben).')
-            ->addOption('apply',   null, InputOption::VALUE_NONE, 'Wendet die Migration verbindlich an. Ohne dieses Flag werden keine Daten geschrieben.');
+            ->addOption('apply', null, InputOption::VALUE_NONE, 'Wendet die Migration verbindlich an. Ohne dieses Flag werden keine Daten geschrieben.');
     }
 
     #[\Override]
@@ -340,10 +340,10 @@ final class MrisVersionMigrationCommand extends Command
         $countMat     = count($diff['maturity_changed']);
 
         $rows = [
-            ['MHC added',         $countAdded,   $countAdded   > 0 ? implode(', ', $diff['added'])           : '-'],
-            ['MHC removed',       $countRemoved, $countRemoved > 0 ? implode(', ', $diff['removed'])         : '-'],
-            ['MHC renamed',       $countRenamed, $countRenamed > 0 ? implode(', ', $diff['renamed'])         : '-'],
-            ['Maturity changed',  $countMat,     $countMat     > 0 ? implode(', ', $diff['maturity_changed']): '-'],
+            ['MHC added',         $countAdded,   $countAdded   > 0 ? implode(', ', $diff['added']) : '-'],
+            ['MHC removed',       $countRemoved, $countRemoved > 0 ? implode(', ', $diff['removed']) : '-'],
+            ['MHC renamed',       $countRenamed, $countRenamed > 0 ? implode(', ', $diff['renamed']) : '-'],
+            ['Maturity changed',  $countMat,     $countMat     > 0 ? implode(', ', $diff['maturity_changed']) : '-'],
             ['Mappings updated',  $mappingDiff['updated'], '-'],
             ['Mappings removed',  $mappingDiff['removed'], '-'],
         ];

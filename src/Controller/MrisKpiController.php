@@ -66,7 +66,7 @@ final class MrisKpiController extends AbstractController
         }
 
         $kpis = $this->kpiService->computeAll($tenant);
-        $manualKpis = array_values(array_filter($kpis, static fn(array $k): bool => $k['computable'] === false));
+        $manualKpis = array_values(array_filter($kpis, static fn (array $k): bool => $k['computable'] === false));
 
         // Aggregierter Mythos-Resilience-Indikator (LIH-spezifische Hilfsgroesse).
         $score = $this->scoreService->compute($tenant);

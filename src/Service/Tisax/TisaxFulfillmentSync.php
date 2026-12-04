@@ -45,7 +45,8 @@ final class TisaxFulfillmentSync
         private readonly ComplianceRequirementRepository $requirementRepository,
         private readonly ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
         private readonly FulfillmentDerivationService $derivation,
-    ) {}
+    ) {
+    }
 
     /**
      * Sync fulfilment for every assessed leaf requirement of $framework for $tenant.

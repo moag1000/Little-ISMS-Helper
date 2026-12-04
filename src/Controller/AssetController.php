@@ -75,7 +75,8 @@ class AssetController extends AbstractController
         private readonly ?UserRepository $userRepository = null,
         private readonly ?AssetDependencyRepository $assetDependencyRepository = null,
         private readonly ?AssetCloner $assetCloner = null,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {
@@ -696,7 +697,9 @@ class AssetController extends AbstractController
 
         $result = $this->applyBulkAssign(
             $assets,
-            static function (Asset $a, \App\Entity\User $u): void { $a->setOwnerUser($u); },
+            static function (Asset $a, \App\Entity\User $u): void {
+                $a->setOwnerUser($u);
+            },
             $assignee,
             'Asset',
             $this->auditLogger,

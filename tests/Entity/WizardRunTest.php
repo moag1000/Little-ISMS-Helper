@@ -53,8 +53,11 @@ class WizardRunTest extends TestCase
 
         $run->setTenant($tenant);
 
-        $this->assertSame($tenant, $run->getTenant(),
-            'WizardRun must round-trip the tenant FK');
+        $this->assertSame(
+            $tenant,
+            $run->getTenant(),
+            'WizardRun must round-trip the tenant FK'
+        );
         // tenant_id is exposed via the Tenant relation; the convenience
         // getTenantId() proxies into the relation so a null id (in-memory
         // instance) still round-trips safely.

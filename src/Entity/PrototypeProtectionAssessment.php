@@ -215,18 +215,45 @@ class PrototypeProtectionAssessment
         $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function getId(): ?int { return $this->id; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
-    public function getTenant(): ?Tenant { return $this->tenant; }
-    public function setTenant(?Tenant $tenant): self { $this->tenant = $tenant; return $this; }
+    public function getTenant(): ?Tenant
+    {
+        return $this->tenant;
+    }
+    public function setTenant(?Tenant $tenant): self
+    {
+        $this->tenant = $tenant;
+        return $this;
+    }
 
-    public function getTitle(): ?string { return $this->title; }
-    public function setTitle(?string $title): self { $this->title = $title; return $this; }
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+    public function setTitle(?string $title): self
+    {
+        $this->title = $title;
+        return $this;
+    }
 
-    public function getScope(): ?string { return $this->scope; }
-    public function setScope(?string $scope): self { $this->scope = $scope; return $this; }
+    public function getScope(): ?string
+    {
+        return $this->scope;
+    }
+    public function setScope(?string $scope): self
+    {
+        $this->scope = $scope;
+        return $this;
+    }
 
-    public function getStatus(): string { return $this->status; }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
     #[OnlyCalledFrom(preset: OnlyCalledFrom::LIFECYCLE)]
     public function setStatus(PrototypeProtectionAssessmentStatus|string $status): self
     {
@@ -242,28 +269,73 @@ class PrototypeProtectionAssessment
         return PrototypeProtectionAssessmentStatus::tryFrom($this->status);
     }
 
-    public function getTisaxLevel(): ?string { return $this->tisaxLevel; }
-    public function setTisaxLevel(?string $level): self { $this->tisaxLevel = $level; return $this; }
+    public function getTisaxLevel(): ?string
+    {
+        return $this->tisaxLevel;
+    }
+    public function setTisaxLevel(?string $level): self
+    {
+        $this->tisaxLevel = $level;
+        return $this;
+    }
 
     /** @return list<string>|null */
-    public function getRequiredLabels(): ?array { return $this->requiredLabels; }
+    public function getRequiredLabels(): ?array
+    {
+        return $this->requiredLabels;
+    }
     /** @param list<string>|null $labels */
-    public function setRequiredLabels(?array $labels): self { $this->requiredLabels = $labels; return $this; }
+    public function setRequiredLabels(?array $labels): self
+    {
+        $this->requiredLabels = $labels;
+        return $this;
+    }
 
-    public function getSupplier(): ?Supplier { return $this->supplier; }
-    public function setSupplier(?Supplier $supplier): self { $this->supplier = $supplier; return $this; }
+    public function getSupplier(): ?Supplier
+    {
+        return $this->supplier;
+    }
+    public function setSupplier(?Supplier $supplier): self
+    {
+        $this->supplier = $supplier;
+        return $this;
+    }
 
-    public function getLocation(): ?Location { return $this->location; }
-    public function setLocation(?Location $location): self { $this->location = $location; return $this; }
+    public function getLocation(): ?Location
+    {
+        return $this->location;
+    }
+    public function setLocation(?Location $location): self
+    {
+        $this->location = $location;
+        return $this;
+    }
 
-    public function getAssessor(): ?User { return $this->assessor; }
-    public function setAssessor(?User $assessor): self { $this->assessor = $assessor; return $this; }
+    public function getAssessor(): ?User
+    {
+        return $this->assessor;
+    }
+    public function setAssessor(?User $assessor): self
+    {
+        $this->assessor = $assessor;
+        return $this;
+    }
 
-    public function getAssessorPerson(): ?Person { return $this->assessorPerson; }
-    public function setAssessorPerson(?Person $assessorPerson): self { $this->assessorPerson = $assessorPerson; return $this; }
+    public function getAssessorPerson(): ?Person
+    {
+        return $this->assessorPerson;
+    }
+    public function setAssessorPerson(?Person $assessorPerson): self
+    {
+        $this->assessorPerson = $assessorPerson;
+        return $this;
+    }
 
     /** @return Collection<int, Person> */
-    public function getAssessorDeputyPersons(): Collection { return $this->assessorDeputyPersons; }
+    public function getAssessorDeputyPersons(): Collection
+    {
+        return $this->assessorDeputyPersons;
+    }
 
     public function addAssessorDeputyPerson(Person $person): self
     {
@@ -290,42 +362,136 @@ class PrototypeProtectionAssessment
         return OwnerResolver::resolveAll($this->assessor, $this->assessorPerson, $this->assessorDeputyPersons);
     }
 
-    public function getAssessmentDate(): ?DateTimeInterface { return $this->assessmentDate; }
-    public function setAssessmentDate(?DateTimeInterface $d): self { $this->assessmentDate = $d; return $this; }
+    public function getAssessmentDate(): ?DateTimeInterface
+    {
+        return $this->assessmentDate;
+    }
+    public function setAssessmentDate(?DateTimeInterface $d): self
+    {
+        $this->assessmentDate = $d;
+        return $this;
+    }
 
-    public function getNextAssessmentDue(): ?DateTimeInterface { return $this->nextAssessmentDue; }
-    public function setNextAssessmentDue(?DateTimeInterface $d): self { $this->nextAssessmentDue = $d; return $this; }
+    public function getNextAssessmentDue(): ?DateTimeInterface
+    {
+        return $this->nextAssessmentDue;
+    }
+    public function setNextAssessmentDue(?DateTimeInterface $d): self
+    {
+        $this->nextAssessmentDue = $d;
+        return $this;
+    }
 
-    public function getOverallResult(): ?string { return $this->overallResult; }
-    public function setOverallResult(?string $r): self { $this->overallResult = $r; return $this; }
+    public function getOverallResult(): ?string
+    {
+        return $this->overallResult;
+    }
+    public function setOverallResult(?string $r): self
+    {
+        $this->overallResult = $r;
+        return $this;
+    }
 
-    public function getPhysicalResult(): ?string { return $this->physicalResult; }
-    public function setPhysicalResult(?string $r): self { $this->physicalResult = $r; return $this; }
-    public function getPhysicalNotes(): ?string { return $this->physicalNotes; }
-    public function setPhysicalNotes(?string $n): self { $this->physicalNotes = $n; return $this; }
+    public function getPhysicalResult(): ?string
+    {
+        return $this->physicalResult;
+    }
+    public function setPhysicalResult(?string $r): self
+    {
+        $this->physicalResult = $r;
+        return $this;
+    }
+    public function getPhysicalNotes(): ?string
+    {
+        return $this->physicalNotes;
+    }
+    public function setPhysicalNotes(?string $n): self
+    {
+        $this->physicalNotes = $n;
+        return $this;
+    }
 
-    public function getOrganisationResult(): ?string { return $this->organisationResult; }
-    public function setOrganisationResult(?string $r): self { $this->organisationResult = $r; return $this; }
-    public function getOrganisationNotes(): ?string { return $this->organisationNotes; }
-    public function setOrganisationNotes(?string $n): self { $this->organisationNotes = $n; return $this; }
+    public function getOrganisationResult(): ?string
+    {
+        return $this->organisationResult;
+    }
+    public function setOrganisationResult(?string $r): self
+    {
+        $this->organisationResult = $r;
+        return $this;
+    }
+    public function getOrganisationNotes(): ?string
+    {
+        return $this->organisationNotes;
+    }
+    public function setOrganisationNotes(?string $n): self
+    {
+        $this->organisationNotes = $n;
+        return $this;
+    }
 
-    public function getHandlingResult(): ?string { return $this->handlingResult; }
-    public function setHandlingResult(?string $r): self { $this->handlingResult = $r; return $this; }
-    public function getHandlingNotes(): ?string { return $this->handlingNotes; }
-    public function setHandlingNotes(?string $n): self { $this->handlingNotes = $n; return $this; }
+    public function getHandlingResult(): ?string
+    {
+        return $this->handlingResult;
+    }
+    public function setHandlingResult(?string $r): self
+    {
+        $this->handlingResult = $r;
+        return $this;
+    }
+    public function getHandlingNotes(): ?string
+    {
+        return $this->handlingNotes;
+    }
+    public function setHandlingNotes(?string $n): self
+    {
+        $this->handlingNotes = $n;
+        return $this;
+    }
 
-    public function getTrialOperationResult(): ?string { return $this->trialOperationResult; }
-    public function setTrialOperationResult(?string $r): self { $this->trialOperationResult = $r; return $this; }
-    public function getTrialOperationNotes(): ?string { return $this->trialOperationNotes; }
-    public function setTrialOperationNotes(?string $n): self { $this->trialOperationNotes = $n; return $this; }
+    public function getTrialOperationResult(): ?string
+    {
+        return $this->trialOperationResult;
+    }
+    public function setTrialOperationResult(?string $r): self
+    {
+        $this->trialOperationResult = $r;
+        return $this;
+    }
+    public function getTrialOperationNotes(): ?string
+    {
+        return $this->trialOperationNotes;
+    }
+    public function setTrialOperationNotes(?string $n): self
+    {
+        $this->trialOperationNotes = $n;
+        return $this;
+    }
 
-    public function getEventsResult(): ?string { return $this->eventsResult; }
-    public function setEventsResult(?string $r): self { $this->eventsResult = $r; return $this; }
-    public function getEventsNotes(): ?string { return $this->eventsNotes; }
-    public function setEventsNotes(?string $n): self { $this->eventsNotes = $n; return $this; }
+    public function getEventsResult(): ?string
+    {
+        return $this->eventsResult;
+    }
+    public function setEventsResult(?string $r): self
+    {
+        $this->eventsResult = $r;
+        return $this;
+    }
+    public function getEventsNotes(): ?string
+    {
+        return $this->eventsNotes;
+    }
+    public function setEventsNotes(?string $n): self
+    {
+        $this->eventsNotes = $n;
+        return $this;
+    }
 
     /** @return Collection<int, Document> */
-    public function getEvidenceDocuments(): Collection { return $this->evidenceDocuments; }
+    public function getEvidenceDocuments(): Collection
+    {
+        return $this->evidenceDocuments;
+    }
 
     public function addEvidenceDocument(Document $doc): self
     {
@@ -341,8 +507,14 @@ class PrototypeProtectionAssessment
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface { return $this->createdAt; }
-    public function getUpdatedAt(): ?DateTimeInterface { return $this->updatedAt; }
+    public function getCreatedAt(): ?DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): ?DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
 
     /**
      * Returns section results as a map keyed by short section name.

@@ -119,7 +119,8 @@ final class LoadEuCraFullCommand extends Command implements FrameworkLoaderInter
             $this->em->flush();
         }
         $reqRepo = $this->em->getRepository(ComplianceRequirement::class);
-        $created = 0; $updated = 0;
+        $created = 0;
+        $updated = 0;
         foreach (self::REQUIREMENTS as $reqId => $title) {
             $category = match (true) {
                 str_starts_with($reqId, 'CRA-Annex-I-1.1'), str_starts_with($reqId, 'CRA-Annex-I-1.2'), str_starts_with($reqId, 'CRA-Annex-I-1.3') => 'Annex-I-Part-I-Security',

@@ -112,7 +112,7 @@ final class UploadOrphanChecker
 
         // Cap the response list — typical orphan counts after a few backup
         // restores can reach thousands; the template only needs the top N.
-        usort($orphans, static fn(array $a, array $b): int => $b['size'] <=> $a['size']);
+        usort($orphans, static fn (array $a, array $b): int => $b['size'] <=> $a['size']);
 
         return [
             'files' => array_slice($orphans, 0, 500),

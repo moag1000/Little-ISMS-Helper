@@ -96,9 +96,15 @@ final class ComplianceWizardServicePolicyWizardIntegrationTest extends KernelTes
     {
         $this->requireDatabase();
 
-        $stubCheck = new class implements PolicyWizardCheckInterface {
-            public function getCheckId(): string { return 'policy_top_level_present'; }
-            public function getStandard(): string { return 'iso27001'; }
+        $stubCheck = new class () implements PolicyWizardCheckInterface {
+            public function getCheckId(): string
+            {
+                return 'policy_top_level_present';
+            }
+            public function getStandard(): string
+            {
+                return 'iso27001';
+            }
             public function run(?Tenant $tenant): PolicyWizardCheckResult
             {
                 return new PolicyWizardCheckResult(
@@ -136,10 +142,18 @@ final class ComplianceWizardServicePolicyWizardIntegrationTest extends KernelTes
 
         $invocations = 0;
         $passedTenant = false;
-        $stubCheck = new class($invocations, $passedTenant) implements PolicyWizardCheckInterface {
-            public function __construct(private int &$invocations, private bool &$passedTenant) {}
-            public function getCheckId(): string { return 'policy_acknowledgement_coverage'; }
-            public function getStandard(): string { return 'iso27001'; }
+        $stubCheck = new class ($invocations, $passedTenant) implements PolicyWizardCheckInterface {
+            public function __construct(private int &$invocations, private bool &$passedTenant)
+            {
+            }
+            public function getCheckId(): string
+            {
+                return 'policy_acknowledgement_coverage';
+            }
+            public function getStandard(): string
+            {
+                return 'iso27001';
+            }
             public function run(?Tenant $tenant): PolicyWizardCheckResult
             {
                 $this->invocations++;
@@ -189,9 +203,15 @@ final class ComplianceWizardServicePolicyWizardIntegrationTest extends KernelTes
     {
         $this->requireDatabase();
 
-        $stubCheck = new class implements PolicyWizardCheckInterface {
-            public function getCheckId(): string { return 'policy_review_cadence'; }
-            public function getStandard(): string { return 'iso27001'; }
+        $stubCheck = new class () implements PolicyWizardCheckInterface {
+            public function getCheckId(): string
+            {
+                return 'policy_review_cadence';
+            }
+            public function getStandard(): string
+            {
+                return 'iso27001';
+            }
             public function run(?Tenant $tenant): PolicyWizardCheckResult
             {
                 return new PolicyWizardCheckResult(

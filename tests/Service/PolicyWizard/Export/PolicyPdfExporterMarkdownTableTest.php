@@ -47,7 +47,10 @@ final class PolicyPdfExporterMarkdownTableTest extends TestCase
             public function getRequest(): object
             {
                 return new class () {
-                    public function getLocale(): string { return 'en'; }
+                    public function getLocale(): string
+                    {
+                        return 'en';
+                    }
                 };
             }
         });

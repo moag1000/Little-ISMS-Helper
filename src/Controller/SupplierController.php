@@ -55,12 +55,15 @@ class SupplierController extends AbstractController
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?SupplierCloner $supplierCloner = null,
         private readonly ?ProcessingActivityRepository $processingActivityRepository = null,
-    ) {}
+    ) {
+    }
     #[Route('/supplier', name: 'app_supplier_index', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function index(Request $request, ?\App\Service\Review\PeriodicReviewService $reviews = null): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         // Get current tenant
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
@@ -106,7 +109,7 @@ class SupplierController extends AbstractController
         if (is_string($lksgRiskFilter) && in_array($lksgRiskFilter, ['low', 'medium', 'high', 'critical'], true)) {
             $suppliers = array_values(array_filter(
                 $suppliers,
-                fn(Supplier $s): bool => $s->getLksgRiskCategory() === $lksgRiskFilter,
+                fn (Supplier $s): bool => $s->getLksgRiskCategory() === $lksgRiskFilter,
             ));
         }
 
@@ -116,7 +119,7 @@ class SupplierController extends AbstractController
         $iso27001Filter = (string) $request->query->get('iso27001', '');
         $suppliers = array_values(array_filter(
             $suppliers,
-            static fn(Supplier $s): bool => ($criticality === '' || $s->getCriticality() === $criticality)
+            static fn (Supplier $s): bool => ($criticality === '' || $s->getCriticality() === $criticality)
                 && ($statusFilter === '' || $s->getStatus() === $statusFilter)
                 && ($iso27001Filter === '' || $s->isHasISO27001() === ($iso27001Filter === '1')),
         ));
@@ -125,7 +128,7 @@ class SupplierController extends AbstractController
         if ($request->query->get('dora_relevant') === '1') {
             $suppliers = array_values(array_filter(
                 $suppliers,
-                fn(Supplier $s): bool => $s->isDoraRelevant(),
+                fn (Supplier $s): bool => $s->isDoraRelevant(),
             ));
         }
 
@@ -144,7 +147,7 @@ class SupplierController extends AbstractController
             'page' => ListPage::fromRequest(
                 $suppliers,
                 $request,
-                static fn(Supplier $s): array => [$s->getName(), $s->getServiceProvided()],
+                static fn (Supplier $s): array => [$s->getName(), $s->getServiceProvided()],
             ),
             'nonCompliant' => $nonCompliant,
             'inheritanceInfo' => $inheritanceInfo,
@@ -156,7 +159,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function new(Request $request): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         $supplier = new Supplier();
 
         // Set tenant from current user
@@ -232,7 +237,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function show(Request $request, Supplier $supplier): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
 
@@ -290,7 +297,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function clone(Request $request, Supplier $supplier): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         if (!$this->isCsrfTokenValid('clone_supplier_' . $supplier->getId(), (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Invalid CSRF token.');
         }
@@ -320,7 +329,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function edit(Request $request, Supplier $supplier): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
 
@@ -365,7 +376,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Supplier $supplier): Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         $user = $this->security->getUser();
         $tenant = $user?->getTenant();
 
@@ -401,7 +414,9 @@ class SupplierController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function bulkExport(Request $request, TenantContext $tenantContext): StreamedResponse|Response
     {
-        if ($redirect = $this->checkModuleActive('suppliers')) return $redirect;
+        if ($redirect = $this->checkModuleActive('suppliers')) {
+            return $redirect;
+        }
         $data = json_decode($request->getContent(), true);
         if (!$this->isCsrfTokenValid('bulk_action', (string) ($data['_token'] ?? ''))) {
             return $this->json(['error' => 'Invalid CSRF token'], 403);

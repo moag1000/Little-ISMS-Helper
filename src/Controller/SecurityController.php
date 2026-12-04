@@ -32,7 +32,8 @@ class SecurityController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly LandingRoute $landingRoute,
         private readonly PublicUrlGenerator $publicUrls,
-    ) {}
+    ) {
+    }
 
     // @csrf-exempt: form_login validates the authenticate CSRF token (security.yaml enable_csrf)
     #[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]

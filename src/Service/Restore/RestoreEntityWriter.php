@@ -337,7 +337,10 @@ class RestoreEntityWriter
 
                 // Resolve existing entity + conflict check
                 [$existingEntity, $foundById, $conflictingEntity] = $this->resolveExistingEntity(
-                    $entityRepository, $entityName, $uniqueFields, $data
+                    $entityRepository,
+                    $entityName,
+                    $uniqueFields,
+                    $data
                 );
 
                 $this->logger->debug('Processing entity', [
@@ -406,8 +409,14 @@ class RestoreEntityWriter
 
                 // Hydrate scalar fields
                 $this->hydrateScalarFields(
-                    $entity, $data, $classMetadata, $propertyAccessor,
-                    $entityName, $existingEntity, $options, $warnings
+                    $entity,
+                    $data,
+                    $classMetadata,
+                    $propertyAccessor,
+                    $entityName,
+                    $existingEntity,
+                    $options,
+                    $warnings
                 );
 
                 // Special handling for User entities: newly created users (backups carry no
@@ -423,7 +432,13 @@ class RestoreEntityWriter
 
                 // Restore ManyToOne / OneToOne associations
                 $this->resolveAssociations(
-                    $entity, $data, $classMetadata, $propertyAccessor, $entityName, $scopeIds, $warnings
+                    $entity,
+                    $data,
+                    $classMetadata,
+                    $propertyAccessor,
+                    $entityName,
+                    $scopeIds,
+                    $warnings
                 );
 
                 $this->restoreLegacyOwnerText($entity, $entityName, $data);
@@ -477,7 +492,9 @@ class RestoreEntityWriter
 
                 $warnings[] = sprintf(
                     'Error restoring %s entity at index %d: %s',
-                    $entityName, $index, $e->getMessage()
+                    $entityName,
+                    $index,
+                    $e->getMessage()
                 );
                 $this->logger->error('Error restoring entity', [
                     'entity' => $entityName, 'index' => $index, 'error' => $e->getMessage(),
@@ -584,7 +601,8 @@ class RestoreEntityWriter
                 } else {
                     $warnings[] = sprintf(
                         'Error flushing %s entities (database constraint error): %s',
-                        $entityName, $e->getMessage()
+                        $entityName,
+                        $e->getMessage()
                     );
                     $this->logger->error('Error flushing entities', [
                         'entity' => $entityName, 'error' => $e->getMessage(),
@@ -746,7 +764,11 @@ class RestoreEntityWriter
             }
             $tenantId = $connection->fetchOne('SELECT tenant_id FROM supplier WHERE id = ?', [(int) $data['id']]);
             $inserted += SubcontractorChainRows::insert(
-                $connection, (int) $data['id'], $tenantId !== false && $tenantId !== null ? (int) $tenantId : null, $chain, $now,
+                $connection,
+                (int) $data['id'],
+                $tenantId !== false && $tenantId !== null ? (int) $tenantId : null,
+                $chain,
+                $now,
             );
         }
         if ($inserted > 0) {
@@ -806,17 +828,17 @@ class RestoreEntityWriter
         $this->restoreMergedLists($entityName, $entityClass, $entities, $m2mStats, $warnings, $scopeIds);
 
         foreach ($classMetadata->getAssociationMappings() as $field => $mapping) {
-            $type      = is_array($mapping) ? ($mapping['type'] ?? null)          : ($mapping->type          ?? null);
+            $type      = is_array($mapping) ? ($mapping['type'] ?? null) : ($mapping->type          ?? null);
             $isOwning  = is_array($mapping) ? ($mapping['isOwningSide'] ?? false) : ($mapping->isOwningSide  ?? false);
-            $joinTable = is_array($mapping) ? ($mapping['joinTable'] ?? null)     : ($mapping->joinTable     ?? null);
+            $joinTable = is_array($mapping) ? ($mapping['joinTable'] ?? null) : ($mapping->joinTable     ?? null);
 
             if ($type !== ClassMetadata::MANY_TO_MANY || !$isOwning) {
                 continue;
             }
 
-            $pivotTable  = is_array($joinTable) ? ($joinTable['name'] ?? null)              : ($joinTable->name          ?? null);
-            $joinCols    = is_array($joinTable) ? ($joinTable['joinColumns'] ?? [])         : ($joinTable->joinColumns    ?? []);
-            $invJoinCols = is_array($joinTable) ? ($joinTable['inverseJoinColumns'] ?? [])  : ($joinTable->inverseJoinColumns ?? []);
+            $pivotTable  = is_array($joinTable) ? ($joinTable['name'] ?? null) : ($joinTable->name          ?? null);
+            $joinCols    = is_array($joinTable) ? ($joinTable['joinColumns'] ?? []) : ($joinTable->joinColumns    ?? []);
+            $invJoinCols = is_array($joinTable) ? ($joinTable['inverseJoinColumns'] ?? []) : ($joinTable->inverseJoinColumns ?? []);
 
             if ($pivotTable === null || $joinCols === [] || $invJoinCols === []) {
                 continue;
@@ -895,7 +917,10 @@ class RestoreEntityWriter
                 } catch (\Throwable $e) {
                     $warnings[] = sprintf(
                         'ManyToMany restore failed for %s.%s (pivot=%s): %s',
-                        $entityName, $field, $pivotTable, $e->getMessage()
+                        $entityName,
+                        $field,
+                        $pivotTable,
+                        $e->getMessage()
                     );
                     $this->logger->warning('ManyToMany pivot insert failed', [
                         'entity' => $entityName, 'field' => $field,

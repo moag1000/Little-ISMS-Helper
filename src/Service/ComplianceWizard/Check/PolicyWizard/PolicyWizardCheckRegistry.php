@@ -44,7 +44,7 @@ final class PolicyWizardCheckRegistry
     {
         return array_values(array_filter(
             $this->all(),
-            static fn(PolicyWizardCheckInterface $c): bool => $c->getStandard() === $standard,
+            static fn (PolicyWizardCheckInterface $c): bool => $c->getStandard() === $standard,
         ));
     }
 

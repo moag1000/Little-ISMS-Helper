@@ -31,7 +31,8 @@ final class DataProtectionImpactAssessmentService
         private readonly Security $security,
         private readonly AuditLogger $auditLogger,
         private readonly LifecycleTransitionInterface $lifecycleService,
-    ) {}
+    ) {
+    }
 
     // ============================================================================
     // CRUD Operations
@@ -716,11 +717,11 @@ final class DataProtectionImpactAssessmentService
         }
 
         // Completeness: all DPIAs have all mandatory fields
-        $completeCount = count(array_filter($all, fn($dpia) => $dpia->isComplete()));
+        $completeCount = count(array_filter($all, fn ($dpia) => $dpia->isComplete()));
         $completenessScore = ($completeCount / $totalCount) * 100;
 
         // Approval: approved DPIAs / total DPIAs
-        $approvedCount = count(array_filter($all, fn($dpia): bool => $dpia->getStatus() === DpiaStatus::Approved->value));
+        $approvedCount = count(array_filter($all, fn ($dpia): bool => $dpia->getStatus() === DpiaStatus::Approved->value));
         $approvalScore = ($approvedCount / $totalCount) * 100;
 
         // Review compliance: DPIAs not overdue for review

@@ -20,7 +20,8 @@ class InAppChannel
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $entityState

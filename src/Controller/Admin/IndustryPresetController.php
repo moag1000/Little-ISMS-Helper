@@ -162,7 +162,7 @@ class IndustryPresetController extends AbstractController
                 'description' => (string) ($config['description'] ?? ''),
                 'locale' => (string) ($config['locale'] ?? 'en'),
                 'modules_count' => count($config['modules'] ?? []),
-                'frameworks_count' => count(array_filter($config['frameworks'] ?? [], static fn(array $f) => $f['activate'] ?? false)),
+                'frameworks_count' => count(array_filter($config['frameworks'] ?? [], static fn (array $f) => $f['activate'] ?? false)),
                 'controls_count' => count($config['initial_controls'] ?? []),
                 'documents_count' => count($config['initial_documents'] ?? []),
             ];

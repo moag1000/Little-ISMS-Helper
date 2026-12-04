@@ -104,7 +104,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'label' => 'bc_exercises.field.participant_persons',
                 'help' => 'bc_exercises.help.participant_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,
@@ -119,7 +119,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
             // Facilitator: User or Person.
             ->add('facilitatorUser', OwnerUserType::class, [
                 'label' => 'bc_exercises.field.facilitator_user',
-                'choice_label' => fn(User $u): string => trim(($u->getFirstName() ?? '') . ' ' . ($u->getLastName() ?? '')) ?: ($u->getEmail() ?? ''),
+                'choice_label' => fn (User $u): string => trim(($u->getFirstName() ?? '') . ' ' . ($u->getLastName() ?? '')) ?: ($u->getEmail() ?? ''),
                 'placeholder' => 'bc_exercises.placeholder.facilitator_user',
                 'required' => false,
             ])
@@ -127,14 +127,14 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'label' => 'bc_exercises.field.facilitator_person',
                 'help' => 'bc_exercises.help.facilitator_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'bc_exercises.placeholder.facilitator_person',
                 'required' => false,
             ])
             ->add('exerciseLeaderUser', OwnerUserType::class, [
                 'label' => 'bc_exercises.field.exercise_leader_user',
                 'help' => 'bc_exercises.help.exercise_leader_user',
-                'choice_label' => fn(User $u): string => trim(($u->getFirstName() ?? '') . ' ' . ($u->getLastName() ?? '')) ?: ($u->getEmail() ?? ''),
+                'choice_label' => fn (User $u): string => trim(($u->getFirstName() ?? '') . ' ' . ($u->getLastName() ?? '')) ?: ($u->getEmail() ?? ''),
                 'placeholder' => 'bc_exercises.placeholder.exercise_leader_user',
                 'required' => false,
             ])
@@ -142,7 +142,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'label' => 'bc_exercises.field.exercise_leader_person',
                 'help' => 'bc_exercises.help.exercise_leader_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'bc_exercises.placeholder.exercise_leader_person',
                 'required' => false,
             ])
@@ -151,7 +151,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'label' => 'bc_exercises.field.observer_persons',
                 'help' => 'bc_exercises.help.observer_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 'required' => false,

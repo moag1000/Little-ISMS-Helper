@@ -58,8 +58,11 @@ class VdaIsaWorkbookParserTest extends TestCase
         $result = $this->parser->parse($this->stubFixture);
 
         foreach ($result->controls as $ctrl) {
-            self::assertMatchesRegularExpression('/^\d{1,2}(\.\d{1,2}){1,3}$/', $ctrl->controlId,
-                sprintf('Control ID "%s" does not match dot-notation pattern', $ctrl->controlId));
+            self::assertMatchesRegularExpression(
+                '/^\d{1,2}(\.\d{1,2}){1,3}$/',
+                $ctrl->controlId,
+                sprintf('Control ID "%s" does not match dot-notation pattern', $ctrl->controlId)
+            );
         }
     }
 

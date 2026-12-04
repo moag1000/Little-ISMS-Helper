@@ -232,10 +232,10 @@ final class BCMService
         }
 
         // Sort upcoming by date ascending
-        usort($upcoming, fn($a, $b) => $a->getExerciseDate() <=> $b->getExerciseDate());
+        usort($upcoming, fn ($a, $b) => $a->getExerciseDate() <=> $b->getExerciseDate());
 
         // Sort overdue by date ascending (oldest first)
-        usort($overdue, fn($a, $b) => $a->getExerciseDate() <=> $b->getExerciseDate());
+        usort($overdue, fn ($a, $b) => $a->getExerciseDate() <=> $b->getExerciseDate());
 
         return [
             'upcoming' => $upcoming,

@@ -74,7 +74,7 @@ class RiskForecastServiceTest extends TestCase
         // Real control-drift detection (previously detectControlDrift() always
         // returned [] so this counter was permanently 0).
         self::assertSame(1, $result['by_type']['control_drift']);
-        $drift = array_values(array_filter($result['anomalies'], fn($a) => $a['type'] === 'control_drift'));
+        $drift = array_values(array_filter($result['anomalies'], fn ($a) => $a['type'] === 'control_drift'));
         self::assertCount(1, $drift);
         self::assertSame(1, $drift[0]['count']);
         self::assertStringContainsString('A.8.16', $drift[0]['message']);
@@ -244,7 +244,10 @@ class RiskForecastServiceTest extends TestCase
     {
         // Create a closed risk
         $closedRisk = $this->createRiskWithUpdate(
-            1, 'Closed', 10, 'closed',
+            1,
+            'Closed',
+            10,
+            'closed',
             new \DateTime('-60 days'), // created
             new \DateTime('-5 days')   // updated/closed
         );
@@ -282,7 +285,10 @@ class RiskForecastServiceTest extends TestCase
         $risks = [];
         for ($i = 0; $i < 7; $i++) {
             $risks[] = $this->createRiskWithUpdate(
-                $i, "Risk $i", 10, 'closed',
+                $i,
+                "Risk $i",
+                10,
+                'closed',
                 new \DateTime('-60 days'),
                 new \DateTime('-5 days')
             );
@@ -391,10 +397,10 @@ class RiskForecastServiceTest extends TestCase
         $profiles = $result['profiles'];
 
         // Find each profile by name
-        $criticalProfile = array_values(array_filter($profiles, fn($p) => $p['asset_name'] === 'Critical'))[0];
-        $highProfile = array_values(array_filter($profiles, fn($p) => $p['asset_name'] === 'High'))[0];
-        $mediumProfile = array_values(array_filter($profiles, fn($p) => $p['asset_name'] === 'Medium'))[0];
-        $lowProfile = array_values(array_filter($profiles, fn($p) => $p['asset_name'] === 'Low'))[0];
+        $criticalProfile = array_values(array_filter($profiles, fn ($p) => $p['asset_name'] === 'Critical'))[0];
+        $highProfile = array_values(array_filter($profiles, fn ($p) => $p['asset_name'] === 'High'))[0];
+        $mediumProfile = array_values(array_filter($profiles, fn ($p) => $p['asset_name'] === 'Medium'))[0];
+        $lowProfile = array_values(array_filter($profiles, fn ($p) => $p['asset_name'] === 'Low'))[0];
 
         $this->assertEquals('critical', $criticalProfile['criticality_level']);
         $this->assertEquals('high', $highProfile['criticality_level']);
@@ -444,7 +450,7 @@ class RiskForecastServiceTest extends TestCase
         $result = $this->service->getAnomalyDetection();
 
         // Should detect pattern (> 40% in one category)
-        $incidentPatterns = array_filter($result['anomalies'], fn($a) => $a['type'] === 'incident_pattern');
+        $incidentPatterns = array_filter($result['anomalies'], fn ($a) => $a['type'] === 'incident_pattern');
         $this->assertGreaterThanOrEqual(1, count($incidentPatterns));
     }
 
@@ -541,7 +547,7 @@ class RiskForecastServiceTest extends TestCase
         $this->assertFalse($result['is_compliant']);
         $this->assertNotEmpty($result['breaches']);
 
-        $criticalBreach = array_values(array_filter($result['breaches'], fn($b) => $b['level'] === 'critical'))[0];
+        $criticalBreach = array_values(array_filter($result['breaches'], fn ($b) => $b['level'] === 'critical'))[0];
         $this->assertEquals(5, $criticalBreach['actual']);
         $this->assertEquals(2, $criticalBreach['threshold']);
         $this->assertEquals(3, $criticalBreach['excess']);

@@ -53,7 +53,8 @@ class AuditProgramController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly ModuleConfigurationService $moduleService,
         private readonly LifecycleService $lifecycleService,
-    ) {}
+    ) {
+    }
 
     protected function getFlashDomain(): string
     {

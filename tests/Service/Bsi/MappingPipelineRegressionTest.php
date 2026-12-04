@@ -73,8 +73,8 @@ final class MappingPipelineRegressionTest extends TestCase
 
         $result = $service->corroborate($iso, $bsi, IsoToBsiGapService::PROVENANCE_OFFICIAL_CRT, dryRun: true);
 
-        self::assertSame(1, $result['corroborated'],    'ISO↔BSI: 1 heuristic corroborated by CRT');
-        self::assertSame(1, $result['residual'],        'ISO↔BSI: 1 heuristic residual');
+        self::assertSame(1, $result['corroborated'], 'ISO↔BSI: 1 heuristic corroborated by CRT');
+        self::assertSame(1, $result['residual'], 'ISO↔BSI: 1 heuristic residual');
         self::assertSame(1, $result['already_official'], 'ISO↔BSI: 1 official CRT row');
 
         // Direction matters: the pair only matches source → target
@@ -124,8 +124,8 @@ final class MappingPipelineRegressionTest extends TestCase
 
         $result = $service->corroborate($nis2, $bsi, IsoToBsiGapService::PROVENANCE_OFFICIAL_CRT, dryRun: true);
 
-        self::assertSame(1, $result['corroborated'],    'NIS2↔BSI: 1 heuristic corroborated by CRT');
-        self::assertSame(1, $result['residual'],        'NIS2↔BSI: 1 heuristic residual');
+        self::assertSame(1, $result['corroborated'], 'NIS2↔BSI: 1 heuristic corroborated by CRT');
+        self::assertSame(1, $result['residual'], 'NIS2↔BSI: 1 heuristic residual');
         self::assertSame(1, $result['already_official'], 'NIS2↔BSI: 1 official CRT row');
     }
 
@@ -157,7 +157,7 @@ final class MappingPipelineRegressionTest extends TestCase
         [$iso, $bsi] = $this->makePair(1, 'ISO27001', 2, 'BSI_GRUNDSCHUTZ');
         [$nis2]      = $this->makePair(10, 'NIS2', 2, 'BSI_GRUNDSCHUTZ');
 
-        $isoCrt  = $this->makeBsiMapping($iso,  $bsi, 'A.8.9', 'SYS.1.2.A3', 'SYS.1.2', IsoToBsiGapService::PROVENANCE_OFFICIAL_CRT);
+        $isoCrt  = $this->makeBsiMapping($iso, $bsi, 'A.8.9', 'SYS.1.2.A3', 'SYS.1.2', IsoToBsiGapService::PROVENANCE_OFFICIAL_CRT);
         $nis2Map = $this->makeBsiMapping($nis2, $bsi, 'A.8.9', 'SYS.1.2.A5', 'SYS.1.2', null);
 
         $service = $this->makeCorroborationService([$isoCrt, $nis2Map]);
@@ -166,7 +166,7 @@ final class MappingPipelineRegressionTest extends TestCase
         $result = $service->corroborate($iso, $bsi, IsoToBsiGapService::PROVENANCE_OFFICIAL_CRT, dryRun: true);
 
         self::assertSame(0, $result['corroborated'], 'NIS2 mapping must not be corroborated against ISO CRT');
-        self::assertSame(0, $result['residual'],     'NIS2 mapping must not appear in ISO pair residual');
+        self::assertSame(0, $result['residual'], 'NIS2 mapping must not appear in ISO pair residual');
         self::assertSame(1, $result['already_official'], 'CRT row still counted');
     }
 
@@ -194,8 +194,8 @@ final class MappingPipelineRegressionTest extends TestCase
         $counts = $applier->apply($fixturePath, $iso, $bsi, dryRun: true);
 
         self::assertSame(1, $counts['ki_validiert'], 'ISO↔BSI: ki_validiert verdict matched');
-        self::assertSame(0, $counts['not_matched'],  'ISO↔BSI: no unmatched verdicts');
-        self::assertSame(1, $counts['total'],        'ISO↔BSI: total = 1');
+        self::assertSame(0, $counts['not_matched'], 'ISO↔BSI: no unmatched verdicts');
+        self::assertSame(1, $counts['total'], 'ISO↔BSI: total = 1');
         // Dry-run: mapping must NOT be mutated
         self::assertNull($heuristic->getProvenanceSource());
     }
@@ -224,8 +224,8 @@ final class MappingPipelineRegressionTest extends TestCase
         $counts = $applier->apply($fixturePath, $nis2, $bsi, dryRun: true);
 
         self::assertSame(1, $counts['ki_validiert'], 'NIS2↔BSI: ki_validiert verdict matched');
-        self::assertSame(0, $counts['not_matched'],  'NIS2↔BSI: no unmatched verdicts');
-        self::assertSame(1, $counts['total'],        'NIS2↔BSI: total = 1');
+        self::assertSame(0, $counts['not_matched'], 'NIS2↔BSI: no unmatched verdicts');
+        self::assertSame(1, $counts['total'], 'NIS2↔BSI: total = 1');
         // Dry-run: mapping must NOT be mutated
         self::assertNull($heuristic->getProvenanceSource());
     }
@@ -251,9 +251,9 @@ final class MappingPipelineRegressionTest extends TestCase
 
         $applier->apply($fixturePath, $nis2, $bsi, dryRun: false);
 
-        self::assertSame('panel',    $heuristic->getProvenanceSource());
+        self::assertSame('panel', $heuristic->getProvenanceSource());
         self::assertSame('approved', $heuristic->getLifecycleState());
-        self::assertSame(90,         $heuristic->getAnalysisConfidence());
+        self::assertSame(90, $heuristic->getAnalysisConfidence());
     }
 
     // ── targetKey() strategy ──────────────────────────────────────────────

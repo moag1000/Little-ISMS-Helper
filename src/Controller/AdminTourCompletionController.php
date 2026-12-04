@@ -96,7 +96,7 @@ class AdminTourCompletionController extends AbstractController
             'page' => ListPage::fromRequest(
                 $rows,
                 $request,
-                static fn(array $row): array => [$row['user']->getEmail(), $row['user']->getFullName()],
+                static fn (array $row): array => [$row['user']->getEmail(), $row['user']->getFullName()],
             ),
             'tours' => $tours,
             'role_filter' => $roleFilter,

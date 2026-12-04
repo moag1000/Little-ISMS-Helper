@@ -684,7 +684,7 @@ class SchemaHealthService
             // very action meant to recover from it.
             $executed = [];
         }
-        $executedSet = array_flip(array_map(static fn(string $v): string => (string) $v, $executed));
+        $executedSet = array_flip(array_map(static fn (string $v): string => (string) $v, $executed));
 
         // Derive available versions from Doctrine's own migration repository,
         // NOT from a filesystem glob. A glob keys versions by FILE name, which

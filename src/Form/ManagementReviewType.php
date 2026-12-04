@@ -86,7 +86,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ])
             ->add('reviewedBy', OwnerUserType::class, [
                 'label' => 'management_review.field.reviewed_by',
-                'choice_label' => fn(User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
+                'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
                 'placeholder' => 'common.please_select',
                 'required' => false,
                 'help' => 'management_review.help.reviewed_by',
@@ -94,7 +94,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ->add('reviewedByPerson', EntityType::class, [
                 'label' => 'management_review.field.reviewed_by_person',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'placeholder' => 'management_review.placeholder.reviewed_by_person',
                 'required' => false,
                 'help' => 'management_review.help.reviewed_by_person',
@@ -102,7 +102,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ->add('reviewedByDeputyPersons', EntityType::class, [
                 'label' => 'management_review.field.reviewed_by_deputy_persons',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'required' => false,
                 'multiple' => true,
                 'expanded' => false,
@@ -113,7 +113,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ])
             ->add('participants', OwnerUserType::class, [
                 'label' => 'management_review.field.participants',
-                'choice_label' => fn(User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
+                'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
                 'multiple' => true,
                 // wichtig für ManyToMany-Collections, damit add/remove-Methoden genutzt werden
                 'by_reference' => false,
@@ -126,7 +126,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
                 'label' => 'management_review.field.person_participants',
                 'help' => 'management_review.help.person_participants',
                 'class' => Person::class,
-                'choice_label' => fn(Person $p): string => $p->getFullName() ?? '',
+                'choice_label' => fn (Person $p): string => $p->getFullName() ?? '',
                 'multiple' => true,
                 'expanded' => false,
                 // ManyToMany — by_reference=false uses addPersonParticipant/removePersonParticipant.
@@ -286,7 +286,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ->add('meetingMinutesDocument', EntityType::class, [
                 'label' => 'management_review.field.meeting_minutes_document',
                 'class' => Document::class,
-                'choice_label' => fn(Document $d): string => $d->getOriginalFilename() ?? $d->getFilename() ?? (string) $d->getId(),
+                'choice_label' => fn (Document $d): string => $d->getOriginalFilename() ?? $d->getFilename() ?? (string) $d->getId(),
                 'placeholder' => 'management_review.placeholder.meeting_minutes_document',
                 'required' => false,
                 'help' => 'management_review.help.meeting_minutes_document',

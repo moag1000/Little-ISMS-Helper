@@ -354,10 +354,10 @@ class IsoToBsiGapServiceTest extends TestCase
         $result = $this->service->buildGap($tenant, $iso, $bsi);
 
         $this->assertSame(4, $result->total);
-        $this->assertSame(1, $result->bucketCounts['erledigt'],   'erledigt bucket');
-        $this->assertSame(1, $result->bucketCounts['quick_win'],  'quick_win bucket');
+        $this->assertSame(1, $result->bucketCounts['erledigt'], 'erledigt bucket');
+        $this->assertSame(1, $result->bucketCounts['quick_win'], 'quick_win bucket');
         $this->assertSame(1, $result->bucketCounts['bsi_arbeit'], 'bsi_arbeit bucket');
-        $this->assertSame(1, $result->bucketCounts['pruefen'],    'pruefen bucket');
+        $this->assertSame(1, $result->bucketCounts['pruefen'], 'pruefen bucket');
     }
 
     // ── state-table row 8: fulfillment always via mocked repo (tenant-scoped) ─
@@ -409,7 +409,7 @@ class IsoToBsiGapServiceTest extends TestCase
         $isoReqHigh = $this->makeIsoReq('A.6.3');  // 90 % mapping (winner)
         $bsiReq     = $this->makeBsiReq(30, 'standard', 'ORP.2.A5');
 
-        $mappingLow  = $this->makeMapping($isoReqLow,  $bsiReq, 40, 'manual');
+        $mappingLow  = $this->makeMapping($isoReqLow, $bsiReq, 40, 'manual');
         $mappingHigh = $this->makeMapping($isoReqHigh, $bsiReq, 90, 'official_bsi_crosswalk');
 
         $this->reqRepo->method('findByFrameworkAndTiers')->willReturn([$bsiReq]);
@@ -427,10 +427,10 @@ class IsoToBsiGapServiceTest extends TestCase
 
         $item = $result->items[0];
         // Highest-% mapping (90) drives the classification
-        $this->assertSame('partiell', $item['state'],    'partiell: 90 % < 100 %');
-        $this->assertSame('amtlich',  $item['trust'],    'trust from the winning mapping (official_bsi_crosswalk)');
-        $this->assertSame(10,         $item['delta'],    'delta = 100 - 90');
-        $this->assertSame('A.6.3',    $item['isoControl'], 'winning ISO control');
+        $this->assertSame('partiell', $item['state'], 'partiell: 90 % < 100 %');
+        $this->assertSame('amtlich', $item['trust'], 'trust from the winning mapping (official_bsi_crosswalk)');
+        $this->assertSame(10, $item['delta'], 'delta = 100 - 90');
+        $this->assertSame('A.6.3', $item['isoControl'], 'winning ISO control');
         $this->assertSame(['AuditReport.pdf'], $item['evidence']);
         // partiell → bsi_arbeit bucket
         $this->assertSame(1, $result->bucketCounts['bsi_arbeit']);
@@ -481,15 +481,21 @@ class IsoToBsiGapServiceTest extends TestCase
         $resultA = $this->service->buildGap($tenantA, $iso, $bsi);
         $itemA   = $resultA->items[0];
         $this->assertSame('gedeckt', $itemA['state']);
-        $this->assertSame(['ISMS-Policy.pdf', 'RiskRegister.pdf'], $itemA['evidence'],
-            'Tenant A sees their own evidence documents');
+        $this->assertSame(
+            ['ISMS-Policy.pdf', 'RiskRegister.pdf'],
+            $itemA['evidence'],
+            'Tenant A sees their own evidence documents'
+        );
 
         // Build gap for tenant B — must NOT see tenant A's evidence
         $resultB = $this->service->buildGap($tenantB, $iso, $bsi);
         $itemB   = $resultB->items[0];
         $this->assertSame('gedeckt', $itemB['state']);
-        $this->assertSame([], $itemB['evidence'],
-            'Tenant B must NOT see tenant A\'s evidence titles for the same shared requirement');
+        $this->assertSame(
+            [],
+            $itemB['evidence'],
+            'Tenant B must NOT see tenant A\'s evidence titles for the same shared requirement'
+        );
     }
 
     // ── WS-5b: amtlich_gestuetzt trust tier ──────────────────────────────────
@@ -520,8 +526,11 @@ class IsoToBsiGapServiceTest extends TestCase
 
         $item = $result->items[0];
         $this->assertSame('gedeckt', $item['state']);
-        $this->assertSame('amtlich_gestuetzt', $item['trust'],
-            'crt_corroborated provenance must yield amtlich_gestuetzt trust tier');
+        $this->assertSame(
+            'amtlich_gestuetzt',
+            $item['trust'],
+            'crt_corroborated provenance must yield amtlich_gestuetzt trust tier'
+        );
     }
 
     /**
@@ -551,10 +560,16 @@ class IsoToBsiGapServiceTest extends TestCase
         $item = $result->items[0];
         $this->assertSame('gedeckt', $item['state']);
         $this->assertSame('amtlich_gestuetzt', $item['trust']);
-        $this->assertSame(1, $result->bucketCounts['erledigt'],
-            'amtlich_gestuetzt trust must land in erledigt bucket, not pruefen');
-        $this->assertSame(0, $result->bucketCounts['pruefen'],
-            'pruefen bucket must be 0 — amtlich_gestuetzt is trusted');
+        $this->assertSame(
+            1,
+            $result->bucketCounts['erledigt'],
+            'amtlich_gestuetzt trust must land in erledigt bucket, not pruefen'
+        );
+        $this->assertSame(
+            0,
+            $result->bucketCounts['pruefen'],
+            'pruefen bucket must be 0 — amtlich_gestuetzt is trusted'
+        );
     }
 
     /**
@@ -587,9 +602,15 @@ class IsoToBsiGapServiceTest extends TestCase
 
         $result = $this->service->buildGap($tenant, $iso, $bsi);
 
-        $this->assertSame(1, $result->bucketCounts['erledigt'],
-            'crt_corroborated (amtlich_gestuetzt) must be erledigt');
-        $this->assertSame(1, $result->bucketCounts['pruefen'],
-            'heuristisch trust must still be pruefen');
+        $this->assertSame(
+            1,
+            $result->bucketCounts['erledigt'],
+            'crt_corroborated (amtlich_gestuetzt) must be erledigt'
+        );
+        $this->assertSame(
+            1,
+            $result->bucketCounts['pruefen'],
+            'heuristisch trust must still be pruefen'
+        );
     }
 }

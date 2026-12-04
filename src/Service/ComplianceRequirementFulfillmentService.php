@@ -33,7 +33,8 @@ class ComplianceRequirementFulfillmentService
         private readonly ComplianceRequirementFulfillmentRepository $complianceRequirementFulfillmentRepository,
         private readonly ?CorporateStructureService $corporateStructureService = null,
         private readonly ?CorporateGovernanceRepository $corporateGovernanceRepository = null
-    ) {}
+    ) {
+    }
 
     /**
      * Get all fulfillments visible to a tenant (own + inherited based on governance)
@@ -69,7 +70,7 @@ class ComplianceRequirementFulfillmentService
 
             // Filter by framework if specified
             if ($complianceFramework instanceof ComplianceFramework) {
-                return array_filter($fulfillments, fn(ComplianceRequirementFulfillment $f): bool => $f->getRequirement()->getFramework()->id === $complianceFramework->id);
+                return array_filter($fulfillments, fn (ComplianceRequirementFulfillment $f): bool => $f->getRequirement()->getFramework()->id === $complianceFramework->id);
             }
 
             return $fulfillments;

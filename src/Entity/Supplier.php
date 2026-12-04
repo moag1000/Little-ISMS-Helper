@@ -894,26 +894,75 @@ class Supplier
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $lksgReportingObligation = false;
 
-    public function getLksgHumanRightsRiskScore(): ?int { return $this->lksgHumanRightsRiskScore; }
-    public function setLksgHumanRightsRiskScore(?int $v): self { $this->lksgHumanRightsRiskScore = $v; return $this; }
+    public function getLksgHumanRightsRiskScore(): ?int
+    {
+        return $this->lksgHumanRightsRiskScore;
+    }
+    public function setLksgHumanRightsRiskScore(?int $v): self
+    {
+        $this->lksgHumanRightsRiskScore = $v;
+        return $this;
+    }
 
-    public function getLksgEnvironmentalRiskScore(): ?int { return $this->lksgEnvironmentalRiskScore; }
-    public function setLksgEnvironmentalRiskScore(?int $v): self { $this->lksgEnvironmentalRiskScore = $v; return $this; }
+    public function getLksgEnvironmentalRiskScore(): ?int
+    {
+        return $this->lksgEnvironmentalRiskScore;
+    }
+    public function setLksgEnvironmentalRiskScore(?int $v): self
+    {
+        $this->lksgEnvironmentalRiskScore = $v;
+        return $this;
+    }
 
-    public function getLksgRiskCategory(): ?string { return $this->lksgRiskCategory; }
-    public function setLksgRiskCategory(?string $v): self { $this->lksgRiskCategory = $v; return $this; }
+    public function getLksgRiskCategory(): ?string
+    {
+        return $this->lksgRiskCategory;
+    }
+    public function setLksgRiskCategory(?string $v): self
+    {
+        $this->lksgRiskCategory = $v;
+        return $this;
+    }
 
-    public function getLksgRiskAnalysisDate(): ?\DateTimeInterface { return $this->lksgRiskAnalysisDate; }
-    public function setLksgRiskAnalysisDate(?\DateTimeInterface $v): self { $this->lksgRiskAnalysisDate = $v; return $this; }
+    public function getLksgRiskAnalysisDate(): ?\DateTimeInterface
+    {
+        return $this->lksgRiskAnalysisDate;
+    }
+    public function setLksgRiskAnalysisDate(?\DateTimeInterface $v): self
+    {
+        $this->lksgRiskAnalysisDate = $v;
+        return $this;
+    }
 
-    public function getLksgComplaintMechanism(): ?string { return $this->lksgComplaintMechanism; }
-    public function setLksgComplaintMechanism(?string $v): self { $this->lksgComplaintMechanism = $v; return $this; }
+    public function getLksgComplaintMechanism(): ?string
+    {
+        return $this->lksgComplaintMechanism;
+    }
+    public function setLksgComplaintMechanism(?string $v): self
+    {
+        $this->lksgComplaintMechanism = $v;
+        return $this;
+    }
 
-    public function getLksgPreventionMeasures(): ?string { return $this->lksgPreventionMeasures; }
-    public function setLksgPreventionMeasures(?string $v): self { $this->lksgPreventionMeasures = $v; return $this; }
+    public function getLksgPreventionMeasures(): ?string
+    {
+        return $this->lksgPreventionMeasures;
+    }
+    public function setLksgPreventionMeasures(?string $v): self
+    {
+        $this->lksgPreventionMeasures = $v;
+        return $this;
+    }
 
-    public function isLksgReportingObligation(): bool { return $this->lksgReportingObligation; }
-    public function setLksgReportingObligation(bool $v): self { $this->lksgReportingObligation = $v; return $this; }
+    public function isLksgReportingObligation(): bool
+    {
+        return $this->lksgReportingObligation;
+    }
+    public function setLksgReportingObligation(bool $v): self
+    {
+        $this->lksgReportingObligation = $v;
+        return $this;
+    }
 
     /**
      * Aggregated LkSG severity. Highest of the two component scores when both
@@ -923,81 +972,242 @@ class Supplier
     {
         $scores = array_filter(
             [$this->lksgHumanRightsRiskScore, $this->lksgEnvironmentalRiskScore],
-            static fn(?int $score): bool => $score !== null,
+            static fn (?int $score): bool => $score !== null,
         );
 
         return $scores === [] ? null : max($scores);
     }
 
-    public function getNaceCode(): ?string { return $this->naceCode; }
-    public function setNaceCode(?string $v): self { $this->naceCode = $v; return $this; }
+    public function getNaceCode(): ?string
+    {
+        return $this->naceCode;
+    }
+    public function setNaceCode(?string $v): self
+    {
+        $this->naceCode = $v;
+        return $this;
+    }
 
-    public function getCountryOfHeadOffice(): ?string { return $this->countryOfHeadOffice; }
-    public function setCountryOfHeadOffice(?string $v): self { $this->countryOfHeadOffice = $v; return $this; }
+    public function getCountryOfHeadOffice(): ?string
+    {
+        return $this->countryOfHeadOffice;
+    }
+    public function setCountryOfHeadOffice(?string $v): self
+    {
+        $this->countryOfHeadOffice = $v;
+        return $this;
+    }
 
-    public function hasThirdCountryTransfer(): bool { return $this->thirdCountryTransfer; }
-    public function setThirdCountryTransfer(bool $v): self { $this->thirdCountryTransfer = $v; return $this; }
-    public function getTransferSafeguards(): ?string { return $this->transferSafeguards; }
-    public function setTransferSafeguards(?string $v): self { $this->transferSafeguards = $v; return $this; }
+    public function hasThirdCountryTransfer(): bool
+    {
+        return $this->thirdCountryTransfer;
+    }
+    public function setThirdCountryTransfer(bool $v): self
+    {
+        $this->thirdCountryTransfer = $v;
+        return $this;
+    }
+    public function getTransferSafeguards(): ?string
+    {
+        return $this->transferSafeguards;
+    }
+    public function setTransferSafeguards(?string $v): self
+    {
+        $this->transferSafeguards = $v;
+        return $this;
+    }
 
-    public function getLeiCode(): ?string { return $this->leiCode; }
-    public function setLeiCode(?string $v): self { $this->leiCode = $v; return $this; }
+    public function getLeiCode(): ?string
+    {
+        return $this->leiCode;
+    }
+    public function setLeiCode(?string $v): self
+    {
+        $this->leiCode = $v;
+        return $this;
+    }
 
-    public function getIctCriticality(): ?string { return $this->ictCriticality; }
-    public function setIctCriticality(?string $v): self { $this->ictCriticality = $v; return $this; }
+    public function getIctCriticality(): ?string
+    {
+        return $this->ictCriticality;
+    }
+    public function setIctCriticality(?string $v): self
+    {
+        $this->ictCriticality = $v;
+        return $this;
+    }
 
-    public function getIctFunctionType(): ?string { return $this->ictFunctionType; }
-    public function setIctFunctionType(?string $v): self { $this->ictFunctionType = $v; return $this; }
+    public function getIctFunctionType(): ?string
+    {
+        return $this->ictFunctionType;
+    }
+    public function setIctFunctionType(?string $v): self
+    {
+        $this->ictFunctionType = $v;
+        return $this;
+    }
 
-    public function getSubstitutability(): ?string { return $this->substitutability; }
-    public function setSubstitutability(?string $v): self { $this->substitutability = $v; return $this; }
+    public function getSubstitutability(): ?string
+    {
+        return $this->substitutability;
+    }
+    public function setSubstitutability(?string $v): self
+    {
+        $this->substitutability = $v;
+        return $this;
+    }
 
-    public function hasSubcontractors(): bool { return $this->hasSubcontractors || !$this->subcontractors->isEmpty(); }
-    public function setHasSubcontractors(bool $v): self { $this->hasSubcontractors = $v; return $this; }
+    public function hasSubcontractors(): bool
+    {
+        return $this->hasSubcontractors || !$this->subcontractors->isEmpty();
+    }
+    public function setHasSubcontractors(bool $v): self
+    {
+        $this->hasSubcontractors = $v;
+        return $this;
+    }
 
 
-    public function getProcessingLocations(): ?array { return $this->processingLocations; }
-    public function setProcessingLocations(?array $v): self { $this->processingLocations = $v; return $this; }
+    public function getProcessingLocations(): ?array
+    {
+        return $this->processingLocations;
+    }
+    public function setProcessingLocations(?array $v): self
+    {
+        $this->processingLocations = $v;
+        return $this;
+    }
 
-    public function getLastDoraAuditDate(): ?\DateTimeInterface { return $this->lastDoraAuditDate; }
-    public function setLastDoraAuditDate(?\DateTimeInterface $v): self { $this->lastDoraAuditDate = $v; return $this; }
+    public function getLastDoraAuditDate(): ?\DateTimeInterface
+    {
+        return $this->lastDoraAuditDate;
+    }
+    public function setLastDoraAuditDate(?\DateTimeInterface $v): self
+    {
+        $this->lastDoraAuditDate = $v;
+        return $this;
+    }
 
-    public function isCloudService(): bool { return $this->isCloudService; }
-    public function setIsCloudService(bool $v): self { $this->isCloudService = $v; return $this; }
-    public function hasExitStrategy(): bool { return $this->hasExitStrategy; }
-    public function setHasExitStrategy(bool $v): self { $this->hasExitStrategy = $v; return $this; }
+    public function isCloudService(): bool
+    {
+        return $this->isCloudService;
+    }
+    public function setIsCloudService(bool $v): self
+    {
+        $this->isCloudService = $v;
+        return $this;
+    }
+    public function hasExitStrategy(): bool
+    {
+        return $this->hasExitStrategy;
+    }
+    public function setHasExitStrategy(bool $v): self
+    {
+        $this->hasExitStrategy = $v;
+        return $this;
+    }
 
-    public function getExitStrategyDocument(): ?Document { return $this->exitStrategyDocument; }
-    public function setExitStrategyDocument(?Document $d): self { $this->exitStrategyDocument = $d; return $this; }
+    public function getExitStrategyDocument(): ?Document
+    {
+        return $this->exitStrategyDocument;
+    }
+    public function setExitStrategyDocument(?Document $d): self
+    {
+        $this->exitStrategyDocument = $d;
+        return $this;
+    }
 
-    public function getGdprProcessorStatus(): ?string { return $this->gdprProcessorStatus; }
-    public function setGdprProcessorStatus(?string $v): self { $this->gdprProcessorStatus = $v; return $this; }
+    public function getGdprProcessorStatus(): ?string
+    {
+        return $this->gdprProcessorStatus;
+    }
+    public function setGdprProcessorStatus(?string $v): self
+    {
+        $this->gdprProcessorStatus = $v;
+        return $this;
+    }
 
-    public function getGdprTransferMechanism(): ?string { return $this->gdprTransferMechanism; }
-    public function setGdprTransferMechanism(?string $v): self { $this->gdprTransferMechanism = $v; return $this; }
+    public function getGdprTransferMechanism(): ?string
+    {
+        return $this->gdprTransferMechanism;
+    }
+    public function setGdprTransferMechanism(?string $v): self
+    {
+        $this->gdprTransferMechanism = $v;
+        return $this;
+    }
 
     // P5: the AVV (GDPR Art. 28) is one flag — hasDPA / dpaSignedDate. The DORA RoI keeps its names.
-    public function getGdprAvContractSigned(): bool { return $this->hasDPA; }
-    public function setGdprAvContractSigned(bool $v): self { $this->hasDPA = $v; return $this; }
+    public function getGdprAvContractSigned(): bool
+    {
+        return $this->hasDPA;
+    }
+    public function setGdprAvContractSigned(bool $v): self
+    {
+        $this->hasDPA = $v;
+        return $this;
+    }
 
-    public function getGdprAvContractDate(): ?\DateTimeInterface { return $this->dpaSignedDate; }
-    public function setGdprAvContractDate(?\DateTimeInterface $v): self { $this->dpaSignedDate = $v; return $this; }
+    public function getGdprAvContractDate(): ?\DateTimeInterface
+    {
+        return $this->dpaSignedDate;
+    }
+    public function setGdprAvContractDate(?\DateTimeInterface $v): self
+    {
+        $this->dpaSignedDate = $v;
+        return $this;
+    }
 
     // BCM Supplier Getters/Setters
-    public function getSupplierRto(): ?int { return $this->supplierRto; }
-    public function setSupplierRto(?int $v): static { $this->supplierRto = $v; return $this; }
+    public function getSupplierRto(): ?int
+    {
+        return $this->supplierRto;
+    }
+    public function setSupplierRto(?int $v): static
+    {
+        $this->supplierRto = $v;
+        return $this;
+    }
 
-    public function getSupplierRecoveryCapability(): ?string { return $this->supplierRecoveryCapability; }
-    public function setSupplierRecoveryCapability(?string $v): static { $this->supplierRecoveryCapability = $v; return $this; }
+    public function getSupplierRecoveryCapability(): ?string
+    {
+        return $this->supplierRecoveryCapability;
+    }
+    public function setSupplierRecoveryCapability(?string $v): static
+    {
+        $this->supplierRecoveryCapability = $v;
+        return $this;
+    }
 
-    public function getAlternativeSupplier(): ?string { return $this->alternativeSupplier; }
-    public function setAlternativeSupplier(?string $v): static { $this->alternativeSupplier = $v; return $this; }
+    public function getAlternativeSupplier(): ?string
+    {
+        return $this->alternativeSupplier;
+    }
+    public function setAlternativeSupplier(?string $v): static
+    {
+        $this->alternativeSupplier = $v;
+        return $this;
+    }
 
-    public function getBcmAssessmentDate(): ?\DateTimeImmutable { return $this->bcmAssessmentDate; }
-    public function setBcmAssessmentDate(?\DateTimeImmutable $v): static { $this->bcmAssessmentDate = $v; return $this; }
+    public function getBcmAssessmentDate(): ?\DateTimeImmutable
+    {
+        return $this->bcmAssessmentDate;
+    }
+    public function setBcmAssessmentDate(?\DateTimeImmutable $v): static
+    {
+        $this->bcmAssessmentDate = $v;
+        return $this;
+    }
 
-    public function getBcmAssessmentResult(): ?string { return $this->bcmAssessmentResult; }
-    public function setBcmAssessmentResult(?string $v): static { $this->bcmAssessmentResult = $v; return $this; }
+    public function getBcmAssessmentResult(): ?string
+    {
+        return $this->bcmAssessmentResult;
+    }
+    public function setBcmAssessmentResult(?string $v): static
+    {
+        $this->bcmAssessmentResult = $v;
+        return $this;
+    }
 
     // ── MaRisk outsourcing fields (gated 'marisk' module) ─────────
 

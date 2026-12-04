@@ -261,7 +261,7 @@ class AnalyticsControllerTest extends WebTestCase
         foreach (['exportDataDispatch', 'exportDownload', 'exportData'] as $method) {
             $attributes = (new \ReflectionMethod(\App\Controller\AnalyticsController::class, $method))
                 ->getAttributes(\Symfony\Component\Security\Http\Attribute\IsGranted::class);
-            $roles = array_map(static fn(\ReflectionAttribute $a): mixed => $a->newInstance()->attribute, $attributes);
+            $roles = array_map(static fn (\ReflectionAttribute $a): mixed => $a->newInstance()->attribute, $attributes);
             self::assertContains('ROLE_AUDITOR', $roles, $method . ' must carry #[IsGranted(\'ROLE_AUDITOR\')]');
             self::assertNotContains('ROLE_MANAGER', $roles, $method . ' must not lock auditors out of read-only exports');
         }

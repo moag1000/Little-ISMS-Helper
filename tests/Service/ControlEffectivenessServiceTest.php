@@ -329,7 +329,7 @@ class ControlEffectivenessServiceTest extends TestCase
         $this->assertCount(2, $result); // A.5 and A.6
 
         // Find A.5 category
-        $a5 = array_filter($result, fn($r) => $r['category'] === 'A.5');
+        $a5 = array_filter($result, fn ($r) => $r['category'] === 'A.5');
         $a5 = reset($a5);
 
         $this->assertEquals(2, $a5['total_controls']);

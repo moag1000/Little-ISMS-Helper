@@ -95,7 +95,9 @@ class SeedBcPlanTemplatesCommand
         $this->entityManager->flush();
         $symfonyStyle?->success(sprintf(
             'BC-Plan templates: %d created, %d updated, %d skipped (existing).',
-            $stats['created'], $stats['updated'], $stats['skipped']
+            $stats['created'],
+            $stats['updated'],
+            $stats['skipped']
         ));
         return Command::SUCCESS;
     }

@@ -23,7 +23,7 @@ class PopulatePermissionsCommand
     }
 
     public function __invoke(#[Option(name: 'force', shortcut: 'f', description: 'Force update existing permissions')]
-    bool $force = false, ?SymfonyStyle $symfonyStyle = null): int
+        bool $force = false, ?SymfonyStyle $symfonyStyle = null): int
     {
         $symfonyStyle->title('Populating System Permissions');
 

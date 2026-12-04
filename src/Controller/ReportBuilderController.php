@@ -341,7 +341,8 @@ class ReportBuilderController extends AbstractController
 
         $reportData = $this->reportBuilderService->generateReportData($report);
 
-        $filename = sprintf('%s_%s.pdf',
+        $filename = sprintf(
+            '%s_%s.pdf',
             preg_replace('/[^a-zA-Z0-9_-]/', '_', $report->getName()),
             date('Y-m-d')
         );
@@ -434,7 +435,7 @@ class ReportBuilderController extends AbstractController
 
         // Only colleagues of the report's organisation can be share targets.
         $userIds = array_map(
-            static fn(User $colleague): int => (int) $colleague->getId(),
+            static fn (User $colleague): int => (int) $colleague->getId(),
             $this->userRepository->findByIdsInTenant($requestedIds, $this->tenantContext->getCurrentTenant()),
         );
 

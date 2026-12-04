@@ -78,7 +78,8 @@ final class FieldCompletionAutoTransition implements FieldCompletionAutoTransiti
         private readonly PropertyAccessorInterface $propertyAccessor,
         private readonly array $rules = [],
         private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+    ) {
+    }
 
     public function postUpdate(PostUpdateEventArgs $event): void
     {

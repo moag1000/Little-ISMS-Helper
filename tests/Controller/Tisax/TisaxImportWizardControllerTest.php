@@ -56,19 +56,22 @@ class TisaxImportWizardControllerTest extends WebTestCase
         foreach ($users as $u) {
             try {
                 $this->em->remove($u);
-            } catch (\Exception) {}
+            } catch (\Exception) {
+            }
         }
 
         $tenants = $tenantRepo->findBy(['name' => 'Tisax Test Tenant']);
         foreach ($tenants as $t) {
             try {
                 $this->em->remove($t);
-            } catch (\Exception) {}
+            } catch (\Exception) {
+            }
         }
 
         try {
             $this->em->flush();
-        } catch (\Exception) {}
+        } catch (\Exception) {
+        }
 
         parent::tearDown();
     }

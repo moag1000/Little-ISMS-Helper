@@ -162,7 +162,9 @@ class IsoToBsiGapService
         }
 
         // Use the mapping with the highest coverage percentage
-        usort($maps, static fn(ComplianceMapping $a, ComplianceMapping $b): int =>
+        usort(
+            $maps,
+            static fn (ComplianceMapping $a, ComplianceMapping $b): int =>
             $b->getMappingPercentage() <=> $a->getMappingPercentage()
         );
 

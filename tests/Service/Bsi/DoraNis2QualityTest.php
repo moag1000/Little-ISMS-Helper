@@ -158,7 +158,7 @@ final class DoraNis2QualityTest extends TestCase
         $reject   = array_filter($verdicts, static fn (array $v): bool => $v['state'] === 'reject');
         $review   = array_filter($verdicts, static fn (array $v): bool => $v['state'] === 'needs_review');
 
-        self::assertCount(59, $ki,     'Panel must have exactly 59 ki_validiert verdicts');
+        self::assertCount(59, $ki, 'Panel must have exactly 59 ki_validiert verdicts');
         self::assertCount(27, $reject, 'Panel must have exactly 27 reject verdicts');
         self::assertCount(34, $review, 'Panel must have exactly 34 needs_review verdicts');
         self::assertCount(120, $verdicts, 'Panel must have exactly 120 total verdicts');

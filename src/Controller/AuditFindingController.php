@@ -106,12 +106,12 @@ class AuditFindingController extends AbstractController
             $list->tenants([$tenant]);
         }
         $overdueIds = $tenant instanceof Tenant
-            ? array_map(static fn(AuditFinding $f): ?int => $f->getId(), $this->repository->findOverdue($tenant))
+            ? array_map(static fn (AuditFinding $f): ?int => $f->getId(), $this->repository->findOverdue($tenant))
             : [];
         if ($tenant instanceof Tenant && $focus === 'overdue') {
             $list->in('f.id', $overdueIds);
         } elseif ($tenant instanceof Tenant && $focus === 'nc_unreferenced') {
-            $list->in('f.id', array_map(static fn(AuditFinding $f): ?int => $f->getId(), $this->repository->findOpenWithoutRequirements($tenant)));
+            $list->in('f.id', array_map(static fn (AuditFinding $f): ?int => $f->getId(), $this->repository->findOpenWithoutRequirements($tenant)));
         } else {
             $list->equals('f.status', $status)->equals('f.severity', $severity);
         }

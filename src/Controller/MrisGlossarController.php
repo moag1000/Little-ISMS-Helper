@@ -78,7 +78,7 @@ final class MrisGlossarController extends AbstractController
         // Alphabetisch nach Begriff sortieren (locale-aware).
         usort(
             $entries,
-            static fn(array $a, array $b): int => strcoll(
+            static fn (array $a, array $b): int => strcoll(
                 mb_strtolower($a['term']),
                 mb_strtolower($b['term'])
             )

@@ -45,7 +45,8 @@ final readonly class SlaDeadlineFactory
 
     public function __construct(
         private ReportingPlanner $planner,
-    ) {}
+    ) {
+    }
 
     /**
      * Whether $entity can carry SLA monitors at all — a cheap filter the

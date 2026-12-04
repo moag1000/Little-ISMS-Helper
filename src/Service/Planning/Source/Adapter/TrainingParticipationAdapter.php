@@ -31,7 +31,8 @@ final class TrainingParticipationAdapter implements SourceAdapter, ProbesExisten
 {
     public function __construct(
         private readonly TrainingParticipationRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function slug(): string
     {

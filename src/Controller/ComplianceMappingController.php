@@ -69,7 +69,8 @@ class ComplianceMappingController extends AbstractController
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?KompendiumGsppCoverage $gsppCoverage = null,
         private readonly ?MappingLibraryLoader $mappingLibraryLoader = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Mapping-Hub (Landing-Page).

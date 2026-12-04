@@ -31,7 +31,8 @@ final class OutdatedEvidenceRule extends AbstractGlobalAlvaHintRule
 
     public function __construct(
         private readonly ControlRepository $controlRepository,
-    ) {}
+    ) {
+    }
 
     public function key(): string
     {

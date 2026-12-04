@@ -405,9 +405,8 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      # PSR-12 for src/ and tests/ (.php-cs-fixer.dist.php). Files listed in
-      # scripts/quality/baselines/php_cs_fixer.txt are older style debt and skipped;
-      # fix one with `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <file>`.
+      # PSR-12 for src/ and tests/ (.php-cs-fixer.dist.php), no baseline: fix a file with
+      # `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <file>`.
       - name: PHP CS Fixer (PSR-12, dry-run)
         if: needs.changes.outputs.tier != '0'
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --config=.php-cs-fixer.dist.php
