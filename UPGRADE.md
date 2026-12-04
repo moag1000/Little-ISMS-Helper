@@ -328,7 +328,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „unverzüglich“ länger als „zeitnah“. Andere Richtlinien nennen nur die Wörter, im Anhang „Festgelegte Werte“ mit
   Verweis auf die Leitlinie. Gesetzliche Fristen bleiben feste Zahlen und gelten als Obergrenze.
   DORA-Mindestwert für den MFA-Geltungsbereich ist jetzt „privilegierte Konten und Zugänge von außen“ nach dem gelesenen
-  Text (Delegierte Verordnung (EU) 2024/1774, Art. 21 Buchst. f); „alle Benutzerkonten“ war nicht belegt. Die
+  Text (DORA Art. 9 Abs. 4 Buchst. d, Delegierte Verordnung (EU) 2024/1774 Art. 21 Buchst. f); „alle Benutzerkonten“ mit
+  der Quelle „DORA Art. 9(3)“ war falsch belegt (Abs. 3 regelt Datenschutzziele, nicht die Authentisierung). Die
   Zugriffsrichtlinie verlangt zusätzlich den zweiten Faktor für kritische und öffentlich erreichbare Systeme. Die
   Branchenvorlagen Finanzsektor und KRITIS empfehlen weiter „alle Benutzerkonten“, jetzt als Empfehlung statt Pflicht.
   Betreiber: Leitlinie neu erzeugen.

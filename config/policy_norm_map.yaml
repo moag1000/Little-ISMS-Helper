@@ -26,11 +26,13 @@ access_control:
     nis2:
         'Art. 21(2)(i)': [3, 4, 5, 7]
         'Art. 21(2)(j)': [8]
-    # DORA Art. 9 as the catalogue names it (paragraph not read at primary text); the detailed duties are those of the
-    # RTS on the ICT risk management framework, read 2026-12-04.
+    # Read at primary text (docs/compliance/rechtstexte, 2026-12-04): DORA Art. 9(4)(c) access policies, (d) strong
+    # authentication; RTS (EU) 2024/1774 Art. 21 (a)–(f) access control. Physical access (Art. 21(g)) is the physical
+    # security policy's.
     dora:
-        'Art. 9': [2, 6, 7, 8, 9]
-        'RTS (EU) 2024/1774 Art. 21': [2, 3, 5, 6, 7, 8, 9]
+        'Art. 9(4)(c)': [2, 3, 4, 6, 7, 9]
+        'Art. 9(4)(d)': [8]
+        'RTS (EU) 2024/1774 Art. 21': [3, 4, 5, 6, 7, 8, 9]
     bsi:
         'ORP.4': [4, 5, 6, 7]
     gspp:

@@ -76,7 +76,8 @@ final class WovenAccessPolicyTest extends KernelTestCase
         $body = $this->generate(['iso27001', 'dora', 'nis2']);
 
         self::assertStringContainsString('## Normbezüge', $body);
-        self::assertStringContainsString('| DORA (Verordnung (EU) 2022/2554) | Art. 9 | 2, 6, 7, 8, 9 |', $body);
+        self::assertStringContainsString('| DORA (Verordnung (EU) 2022/2554) | Art. 9(4)(c) | 2, 3, 4, 6, 7, 9 |', $body);
+        self::assertStringContainsString('|  | Art. 9(4)(d) | 8 |', $body);
         self::assertStringContainsString('|  | RTS (EU) 2024/1774 Art. 21 |', $body);
         // Open words refer to the Leitlinie; the number stands there only.
         self::assertStringContainsString('„unverzüglich“', $body);

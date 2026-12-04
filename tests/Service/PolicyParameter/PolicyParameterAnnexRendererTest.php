@@ -69,7 +69,7 @@ final class PolicyParameterAnnexRendererTest extends TestCase
 
         self::assertStringContainsString('## annex.heading', $md);
         self::assertStringContainsString('annex.col.origin', $md);
-        self::assertStringContainsString('| all | annex.origin.profile | annex.authority.regulatory: DORA RTS (EU) 2024/1774 Art. 21(f) |', $md);
+        self::assertStringContainsString('| all | annex.origin.profile | annex.authority.regulatory: DORA Art. 9(4)(d), RTS (EU) 2024/1774 Art. 21(f) |', $md);
         self::assertStringContainsString('recurring_duty.duty.access_review_campaign.title | annex.value.months | annex.origin.duty_default', $md);
         self::assertStringContainsString('annex.row.review_interval | annex.value.months | annex.origin.review', $md);
         // The approval model is set, but this text does not use it: no row.
