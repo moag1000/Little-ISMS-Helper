@@ -65,13 +65,14 @@ const REFLOW_KNOWN = new Set(budgets.reflowKnown ?? []);
 const REFLOW_WIDTH = 320;
 
 type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string };
-const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
+const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; sameStructure: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
     findings: [],
     queries: {},
     problems: [],
     checked: 0,
     axeRuns: 0,
     reflowRuns: 0,
+    sameStructure: 0,
     reflow: [],
 };
 
@@ -108,6 +109,7 @@ function save(): void {
                     pagesChecked: state.checked,
                     axeRuns: state.axeRuns,
                     reflowRuns: state.reflowRuns,
+                    sameStructureSkipped: state.sameStructure,
                     reflowFindings: state.reflow.length,
                     pagesListed: PAGES.length,
                     pagesSkippedNoRecord: EXPECTED.skipped,
@@ -159,6 +161,8 @@ test.describe.configure({ mode: 'serial' });
 // One test per account visits every page of its roles in two themes: minutes, not the default two.
 test.setTimeout(900_000);
 test.afterAll(() => save());
+// Partial results survive a cut-off run: the file is rewritten after every account (the coverage check turns a short run red).
+test.afterEach(() => save());
 
 /**
  * Reflow (WCAG 1.4.10): at 320 px the page must not scroll sideways. Tables and code blocks may scroll inside their own
@@ -204,6 +208,28 @@ async function reflow(page: Page, target: PageSpec, slug: string): Promise<void>
     await page.waitForTimeout(100);
 }
 
+/**
+ * Structure of the rendered page: tag + class + role of every element, hashed. Roles that get the same menu and the same
+ * blocks render the same structure, and axe / reflow answer the same for it (they judge classes, colours and layout, not
+ * the name in the header). Every role still loads every page (status, bounce, statements); axe and reflow run once per
+ * distinct structure of a page, so a role whose page differs is measured, one that shows the same is not measured again.
+ */
+async function fingerprint(page: Page): Promise<string> {
+    return page.evaluate(() => {
+        let h = 2166136261;
+        for (const el of Array.from(document.querySelectorAll('*'))) {
+            const s = `${el.tagName}.${el.getAttribute('class') ?? ''}#${el.getAttribute('role') ?? ''}|`;
+            for (let i = 0; i < s.length; i++) {
+                h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+            }
+        }
+        return `${document.querySelectorAll('*').length}:${(h >>> 0).toString(16)}`;
+    });
+}
+
+/** page key → structures already measured (axe + reflow). */
+const measured = new Map<string, Set<string>>();
+
 async function visit(page: Page, target: PageSpec, path: string, slug: string): Promise<void> {
     const response = await page.goto(path, { waitUntil: 'networkidle' });
     const status = response?.status() ?? 0;
@@ -222,6 +248,14 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
     if (status >= 400 && !target.axeAnyStatus) {
         return;
     }
+    const seen = measured.get(target.key) ?? new Set<string>();
+    measured.set(target.key, seen);
+    const print = await fingerprint(page);
+    if (seen.has(print)) {
+        state.sameStructure += 1;
+        return;
+    }
+    seen.add(print);
     await reflow(page, target, slug);
     for (const theme of ['light', 'dark'] as const) {
         await setTheme(page, theme);
