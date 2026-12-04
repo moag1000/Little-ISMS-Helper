@@ -107,6 +107,10 @@ class Asset
     #[Groups(['asset:read', 'asset:write'])]
     #[Assert\NotBlank(message: 'asset.validation.asset_type_required')]
     #[Assert\Length(max: 100, maxMessage: 'asset.validation.asset_type_max_length')]
+    #[Assert\Choice(choices: [
+        'Information', 'Software', 'Hardware', 'Service', 'Personnel', 'Physical', 'ai_agent', 'information',
+        'software', 'hardware', 'service', 'personnel', 'physical',
+    ])]
     private ?string $assetType = null;
 
     /**

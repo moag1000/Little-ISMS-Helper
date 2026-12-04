@@ -9,6 +9,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Per-tenant branding for PDF export of generated policy documents.
@@ -85,10 +86,12 @@ class TenantBranding
 
     /** "small" | "medium" | "large" */
     #[ORM\Column(length: 16, options: ['default' => 'medium'])]
+    #[Assert\Choice(choices: ['small', 'medium', 'large'])]
     private string $policyDocCoverLogoSize = 'medium';
 
     /** "compact" | "standard" | "wide" */
     #[ORM\Column(length: 16, options: ['default' => 'standard'])]
+    #[Assert\Choice(choices: ['compact', 'standard', 'wide'])]
     private string $policyDocPageMargin = 'standard';
 
     // ------------------------------------------------------------------

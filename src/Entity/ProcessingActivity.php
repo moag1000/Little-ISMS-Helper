@@ -246,7 +246,7 @@ class ProcessingActivity
      * - vital_interests: Art. 49(1)(f)
      */
     #[ORM\Column(length: 50, nullable: true)]
-    #[Groups(['processing_activity:read', 'processing_activity:write'])]
+    #[Groups(['processing_activity:read', 'processing_activity:write']), Assert\Choice(choices: \App\Validator\FixedValues::PROCESSING_ACTIVITY_TRANSFER_SAFEGUARDS)]
     private ?string $transferSafeguards = null;
 
     // ============================================================================
@@ -392,7 +392,7 @@ class ProcessingActivity
      * - research_statistics: Art. 9(2)(j)
      */
     #[ORM\Column(length: 50, nullable: true)]
-    #[Groups(['processing_activity:read', 'processing_activity:write'])]
+    #[Groups(['processing_activity:read', 'processing_activity:write']), Assert\Choice(choices: \App\Validator\FixedValues::PROCESSING_ACTIVITY_LEGAL_BASIS_SPECIAL_CATEGORIES)]
     private ?string $legalBasisSpecialCategories = null;
 
     /**
@@ -402,7 +402,7 @@ class ProcessingActivity
      * Mandatory whenever processesCriminalData = true (validated below), mirroring
      * the Art. 9(2) gate for special categories.
      */
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255, nullable: true), Assert\Length(max: 255)]
     #[Groups(['processing_activity:read', 'processing_activity:write'])]
     private ?string $criminalDataLegalBasis = null;
 

@@ -140,7 +140,7 @@ class Incident
     #[ORM\Column(length: 100)]
     #[Groups(['incident:read', 'incident:write'])]
     #[Assert\NotBlank(message: 'incident.validation.category_required')]
-    #[Assert\Length(max: 100, maxMessage: 'incident.validation.category_max_length')]
+    #[Assert\Length(max: 100, maxMessage: 'incident.validation.category_max_length'), Assert\Choice(choices: \App\Validator\FixedValues::INCIDENT_CATEGORY)]
     private ?string $category = null;
 
     #[ORM\Column(type: 'string', length: 50, nullable: true, enumType: IncidentSeverity::class)]
@@ -1095,7 +1095,7 @@ class Incident
      * Allowed values: 'event' | 'incident'
      */
     #[ORM\Column(length: 50, nullable: true)]
-    #[Groups(['incident:read', 'incident:write']), ManagerOrResponsibleField('reporting duty: NIS-2 Art. 23, GDPR Art. 33, DORA Art. 18/19')]
+    #[Groups(['incident:read', 'incident:write']), ManagerOrResponsibleField('reporting duty: NIS-2 Art. 23, GDPR Art. 33, DORA Art. 18/19'), Assert\Choice(choices: ['event', 'incident'])]
     private ?string $incidentClassification = null;
 
     /**
@@ -1132,7 +1132,7 @@ class Incident
      * Allowed values: 'major_ict_incident' | 'significant_cyber_threat'
      */
     #[ORM\Column(length: 50, nullable: true)]
-    #[Groups(['incident:read', 'incident:write']), ModuleField('nis2_dora'), ManagerOrResponsibleField('reporting duty: NIS-2 Art. 23, GDPR Art. 33, DORA Art. 18/19')]
+    #[Groups(['incident:read', 'incident:write']), ModuleField('nis2_dora'), ManagerOrResponsibleField('reporting duty: NIS-2 Art. 23, GDPR Art. 33, DORA Art. 18/19'), Assert\Choice(choices: \App\Validator\FixedValues::INCIDENT_ICT_INCIDENT_CLASSIFICATION)]
     private ?string $ictIncidentClassification = null;
 
     /**

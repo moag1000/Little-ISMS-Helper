@@ -174,8 +174,9 @@ final class WorkerHealthServiceTest extends TestCase
      * service counted `async` and always saw 0.
      *
      * @param int $staleMails mails older than 15 minutes on top of $queueDepth fresh rows
+     * @param int $failedMails mails in the failure transport
      */
-    private function makeService(int $queueDepth, int $staleMails = 0): WorkerHealthService
+    private function makeService(int $queueDepth, int $staleMails = 0, int $failedMails = 0): WorkerHealthService
     {
         $kernel = $this->createMock(KernelInterface::class);
         $kernel->method('getProjectDir')->willReturn($this->tmpDir);
@@ -200,7 +201,10 @@ final class WorkerHealthServiceTest extends TestCase
         }
         // Never counted: other transports, and a row a worker is handling right now.
         $insert('scheduler', 'Symfony\\Component\\Mailer\\Messenger\\SendEmailMessage', $old);
-        $insert('failed', 'Symfony\\Component\\Mailer\\Messenger\\SendEmailMessage', $old);
+        for ($n = 0; $n < $failedMails; ++$n) {
+            $insert('failed', 'Symfony\\Component\\Mailer\\Messenger\\SendEmailMessage', $old);
+        }
+        $insert('failed', 'App\\Message\\Job\\ExecuteJobMessage', $old);
         $insert('default', 'Symfony\\Component\\Mailer\\Messenger\\SendEmailMessage', $old, $now);
 
         return new WorkerHealthService($kernel, $connection);
@@ -222,6 +226,29 @@ final class WorkerHealthServiceTest extends TestCase
         self::assertSame('mails_stuck', $snapshot['reason']);
         self::assertSame(2, $snapshot['stale_mails']);
         self::assertSame(3, $snapshot['queue_depth']);
+    }
+
+    /** A mail the worker gave up on must not vanish: it turns the light red and is counted. */
+    #[Test]
+    public function mailsInTheFailureTransportAreRedEvenWithAFreshHeartbeat(): void
+    {
+        $this->writeHeartbeat(time() - 5);
+        $snapshot = $this->makeService(queueDepth: 0, failedMails: 2)->snapshot();
+
+        self::assertSame(WorkerHealthService::STATUS_RED, $snapshot['status']);
+        self::assertSame('mails_failed', $snapshot['reason']);
+        self::assertSame(2, $snapshot['failed_mails']);
+        self::assertSame(0, $snapshot['queue_depth'], 'the failure transport is no queue depth');
+    }
+
+    #[Test]
+    public function aFailedJobIsNotAFailedMail(): void
+    {
+        $this->writeHeartbeat(time() - 5);
+        $snapshot = $this->makeService(queueDepth: 0)->snapshot();
+
+        self::assertSame(0, $snapshot['failed_mails']);
+        self::assertSame(WorkerHealthService::STATUS_GREEN, $snapshot['status']);
     }
 
     private function writeHeartbeat(int $mtime): void

@@ -20,6 +20,9 @@ use Symfony\Component\HttpKernel\KernelInterface;
  *  3. Pending job count — `var/jobs/*.json` with status='pending'
  *  4. Mails waiting longer than 15 minutes — nobody consumes the queue, so nothing
  *     reaches anybody (reminders, approvals, incident mails): RED
+ *  5. Mails in the failure transport — three delivery attempts failed (recipient mailbox or
+ *     mail server refuses them); without this signal they vanish silently: RED until an
+ *     instance admin has looked at them (Admin > Queue-Status) and removed them
  *
  * Designed for shared-hosting context (1-minute cron slot). Thresholds:
  *  - GREEN: heartbeat <60s old
@@ -43,7 +46,8 @@ final class WorkerHealthService
     private const RECENT_JOBS_LIMIT = 20;
     private const STALE_MAIL_SECONDS = 900;
     /** Transports of their own; everything else in messenger_messages is the async queue. */
-    private const NON_ASYNC_QUEUES = ['scheduler', 'failed'];
+    private const FAILED_QUEUE = 'failed';
+    private const NON_ASYNC_QUEUES = ['scheduler', self::FAILED_QUEUE];
 
     public function __construct(
         private readonly KernelInterface $kernel,
@@ -61,6 +65,7 @@ final class WorkerHealthService
      *     pending_jobs: int,
      *     failed_jobs_24h: int,
      *     stale_mails: int,
+     *     failed_mails: int,
      *     heartbeat_at: ?int,
      *     heartbeat_age_seconds: ?int,
      *     reason: string,
@@ -74,10 +79,13 @@ final class WorkerHealthService
         $pendingJobs = $this->pendingJobCount();
         $failed24h = $this->failedJobs24h();
         $staleMails = $this->staleMails();
+        $failedMails = $this->failedMails();
 
-        [$status, $reason] = $staleMails > 0
-            ? [self::STATUS_RED, 'mails_stuck']
-            : $this->classify($heartbeatAge, $queueDepth);
+        [$status, $reason] = match (true) {
+            $staleMails > 0 => [self::STATUS_RED, 'mails_stuck'],
+            $failedMails > 0 => [self::STATUS_RED, 'mails_failed'],
+            default => $this->classify($heartbeatAge, $queueDepth),
+        };
 
         return [
             'status' => $status,
@@ -85,6 +93,7 @@ final class WorkerHealthService
             'pending_jobs' => $pendingJobs,
             'failed_jobs_24h' => $failed24h,
             'stale_mails' => $staleMails,
+            'failed_mails' => $failedMails,
             'heartbeat_at' => $heartbeatAt,
             'heartbeat_age_seconds' => $heartbeatAge,
             'reason' => $reason,
@@ -210,6 +219,21 @@ final class WorkerHealthService
                 $sql,
                 ['other' => self::NON_ASYNC_QUEUES, 'cutoff' => $cutoff, 'mail' => '%SendEmailMessage%'],
                 ['other' => ArrayParameterType::STRING],
+            );
+
+            return is_numeric($value) ? (int) $value : 0;
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
+    /** Mails the worker gave up on (every age): they stay in the failure transport until an admin removes them. */
+    private function failedMails(): int
+    {
+        try {
+            $value = $this->connection->fetchOne(
+                'SELECT COUNT(*) FROM messenger_messages WHERE queue_name = :failed AND headers LIKE :mail',
+                ['failed' => self::FAILED_QUEUE, 'mail' => '%SendEmailMessage%'],
             );
 
             return is_numeric($value) ? (int) $value : 0;

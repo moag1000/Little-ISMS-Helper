@@ -236,19 +236,23 @@ class Tenant
     public const DORA_CRITICAL_ICT_THIRD_PARTY = 'critical_ict_third_party';
 
     #[ORM\Column(length: 40, nullable: false, options: ['default' => 'none'])]
+    #[Assert\Choice(choices: ['none', 'financial_entity', 'critical_ict_third_party'])]
     private string $doraEntityCategory = self::DORA_NONE;
 
     // Tier-1 Compliance Settings (locale + audit-window + DPO + TLP + supervisory authorities + retention policies).
     #[ORM\Column(length: 10, nullable: true, options: ['default' => 'de_DE'])]
+    #[Assert\Locale]
     private ?string $locale = 'de_DE';
 
     #[ORM\Column(length: 50, nullable: true, options: ['default' => 'Europe/Berlin'])]
+    #[Assert\Timezone]
     private ?string $timezone = 'Europe/Berlin';
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true, options: ['default' => 1, 'comment' => 'Financial year start month 1-12'])]
     private ?int $financialYearStartMonth = 1;
 
     #[ORM\Column(length: 16, nullable: true, options: ['default' => 'amber', 'comment' => 'TLP default for incident sharing: clear|green|amber|red'])]
+    #[Assert\Choice(choices: ['clear', 'green', 'amber', 'amber+strict', 'red'])]
     private ?string $tlpDefault = 'amber';
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -309,9 +313,11 @@ class Tenant
 
     // Tier-2 Operational Settings (risk methodology, notifications, wizard maturity target, CSIRT endpoints, on-call rotation).
     #[ORM\Column(length: 32, nullable: true, options: ['default' => 'iso_27005', 'comment' => 'iso_27005|nist_800_30|fair|custom'])]
+    #[Assert\Choice(choices: ['iso_27005', 'nist_800_30', 'fair', 'custom'])]
     private ?string $riskMethodology = 'iso_27005';
 
     #[ORM\Column(length: 32, nullable: true, options: ['default' => 'baseline', 'comment' => 'Default maturity target across wizards: baseline|enhanced'])]
+    #[Assert\Choice(choices: ['baseline', 'enhanced'])]
     private ?string $wizardMaturityTarget = 'baseline';
 
     /** @var array<string, array{email?: bool, slack?: bool, teams?: bool, hour?: int}>|null */

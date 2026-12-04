@@ -64,6 +64,7 @@ class ThreatLedPenetrationTest
     private ?string $threatIntelligenceBasis = null;
 
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['external', 'internal'])]
     private string $providerType = self::PROVIDER_EXTERNAL;
 
     #[ORM\Column(length: 255, nullable: true)]

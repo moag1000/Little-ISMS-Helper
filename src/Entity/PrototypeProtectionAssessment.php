@@ -152,6 +152,7 @@ class PrototypeProtectionAssessment
 
     // ── Section 8.1 Physical and environmental security ─────────────────
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['not_applicable', 'not_met', 'partial', 'met', 'exceeded'])]
     private ?string $physicalResult = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -159,6 +160,7 @@ class PrototypeProtectionAssessment
 
     // ── Section 8.2 Organisational requirements ─────────────────────────
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['not_applicable', 'not_met', 'partial', 'met', 'exceeded'])]
     private ?string $organisationResult = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -166,6 +168,7 @@ class PrototypeProtectionAssessment
 
     // ── Section 8.3 Handling and transport ──────────────────────────────
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['not_applicable', 'not_met', 'partial', 'met', 'exceeded'])]
     private ?string $handlingResult = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -173,6 +176,7 @@ class PrototypeProtectionAssessment
 
     // ── Section 8.4 Protection during trial operation ───────────────────
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['not_applicable', 'not_met', 'partial', 'met', 'exceeded'])]
     private ?string $trialOperationResult = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -180,6 +184,7 @@ class PrototypeProtectionAssessment
 
     // ── Section 8.5 Events and shoots ───────────────────────────────────
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['not_applicable', 'not_met', 'partial', 'met', 'exceeded'])]
     private ?string $eventsResult = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

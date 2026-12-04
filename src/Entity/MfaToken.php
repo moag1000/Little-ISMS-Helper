@@ -46,6 +46,7 @@ class MfaToken
      */
     #[ORM\Column(length: 20)]
     #[Assert\NotBlank]
+    #[Assert\Choice(choices: ['totp', 'webauthn', 'sms', 'hardware', 'backup'])]
     private ?string $tokenType = null;
 
     /**

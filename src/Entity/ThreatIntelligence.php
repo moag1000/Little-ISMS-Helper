@@ -179,6 +179,7 @@ class ThreatIntelligence
      */
     #[ORM\Column(length: 20, nullable: true)]
     #[Groups(['threat:read', 'threat:write'])]
+    #[Assert\Choice(choices: ['red', 'amber', 'green', 'white'])]
     private ?string $tlpClassification = null;
 
     /**
@@ -216,6 +217,7 @@ class ThreatIntelligence
      */
     #[ORM\Column(length: 20, nullable: true)]
     #[Groups(['threat:read', 'threat:write'])]
+    #[Assert\Choice(choices: ['low', 'medium', 'high'])]
     private ?string $confidenceLevel = null;
 
     /**

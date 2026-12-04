@@ -40,11 +40,11 @@ class ComplianceRequirement
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $category = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50), Assert\Choice(choices: \App\Validator\FixedValues::COMPLIANCE_REQUIREMENT_PRIORITY)]
     #[Assert\NotBlank]
     private ?string $priority = null; // critical, high, medium, low
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50), Assert\Choice(choices: \App\Validator\FixedValues::COMPLIANCE_REQUIREMENT_REQUIREMENT_TYPE)]
     private string $requirementType = 'core'; // core, detailed, sub_requirement
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'detailedRequirements')]

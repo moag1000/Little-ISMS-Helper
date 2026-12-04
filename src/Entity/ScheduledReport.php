@@ -132,6 +132,7 @@ class ScheduledReport
     private ?int $dayOfMonth = null;
 
     #[ORM\Column(length: 10, nullable: true)]
+    #[Assert\Choice(choices: ['de', 'en'])]
     private ?string $locale = 'de';
 
     #[ORM\ManyToOne(targetEntity: User::class)]

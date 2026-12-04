@@ -49,6 +49,7 @@ class Team
 
     /** Free-form team type (aligned with CrisisTeam.teamType for later migration). */
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Choice(choices: ['operational', 'strategic', 'technical', 'communication', 'other'])]
     private ?string $type = null;
 
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]

@@ -893,6 +893,10 @@ php bin/console assets:install public
 # 5. Cache aufwärmen
 php bin/console cache:warmup --env=prod
 
+# Läuft ein Worker (systemd): VOR Schritt 1 `systemctl stop isms-worker`, nach Schritt 5 `systemctl start isms-worker`.
+# `messenger:stop-workers` nach dem Cache-Neubau kommt zu spät (Absturz „Failed opening required
+# var/cache/prod/Container…“). Ablauf: docs/user-guide/HOSTING_WORKER.md, „Beim Ausrollen“.
+
 # 6. Deployment Wizard aufrufen (nur beim ersten Mal)
 # Öffnen Sie im Browser: https://yourdomain.com/setup
 ```

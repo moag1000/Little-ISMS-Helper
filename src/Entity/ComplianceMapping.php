@@ -54,6 +54,7 @@ class ComplianceMapping
 
     #[ORM\Column(length: 50)]
     #[Assert\NotBlank]
+    #[Assert\Choice(choices: ['weak', 'partial', 'full', 'exceeds'])]
     private ?string $mappingType = null; // weak, partial, full, exceeds
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -69,6 +70,7 @@ class ComplianceMapping
      * Confidence level of this mapping
      */
     #[ORM\Column(length: 20)]
+    #[Assert\Choice(choices: ['low', 'medium', 'high'])]
     private string $confidence = 'medium'; // low, medium, high
 
     #[ORM\Column(length: 100, nullable: true)]
