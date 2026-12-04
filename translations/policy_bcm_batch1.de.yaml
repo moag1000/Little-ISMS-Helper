@@ -1000,7 +1000,7 @@ policy:
                     - innerhalb 15 min — Bestaetigung Erst-Klassifikation, Information NOC-Lead;
                     - innerhalb 30 min — Information Notfallbeauftragter {{ roles.bcm_officer.fullName }} bei Notfall, Krisenstabsleitung {{ roles.crisis_team_lead.fullName }} bei Krise;
                     - innerhalb 60 min — Aktivierung BC-Plan und/oder Krisenstab durch berechtigte Rolle;
-                    - innerhalb 4 h nach Einstufung als schwerwiegend, spaetestens 24 h nach Kenntnis — DORA-Erstmeldung (sofern anwendbar);
+                    - innerhalb 4 h nach Einstufung als schwerwiegend, spätestens 24 h nach Kenntnis — DORA-Erstmeldung (sofern anwendbar);
                     - innerhalb 24 h — NIS2-Frueh-Warnung (sofern anwendbar), DSGVO-Prepare-Notification (sofern Datenschutz-Bezug);
                     - innerhalb 72 h — NIS2 Vorfallmeldung, DSGVO Art. 33 Meldung; DORA-Zwischenmeldung 72 h nach der Erstmeldung;
                     - 1 Monat — DORA Final Report, NIS2 Endbericht, ggf. Korrekturmassnahmen-Berichterstattung.

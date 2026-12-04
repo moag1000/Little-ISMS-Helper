@@ -678,11 +678,11 @@ policy:
 
                         Die Auto-Klassifikations-Logik im Vorfallsmodul evaluiert diese Kriterien automatisch.
 
-                        **Meldekette und Fristen.** Gemaess Delegierter Verordnung (EU) 2025/301 Art. 5 gelten:
+                        **Meldekette und Fristen.** Gemäß Delegierter Verordnung (EU) 2025/301 Art. 5 gelten:
 
-                        - **Initialmeldung:** so schnell wie moeglich, spaetestens 4 Stunden nach Klassifikation als major und 24 Stunden nach Kenntnis; erfolgt die Klassifikation erst nach diesen 24 Stunden, 4 Stunden nach der Klassifikation;
-                        - **Zwischenbericht:** spaetestens 72 Stunden nach Uebermittlung der Initialmeldung; aktualisierte Zwischenberichte unverzueglich, in jedem Fall sobald der regulaere Geschaeftsbetrieb wieder aufgenommen ist;
-                        - **Abschlussbericht:** spaetestens 1 Monat nach dem Zwischenbericht bzw. dem letzten aktualisierten Zwischenbericht, mit vollstaendiger Root-Cause-Analyse, Lessons Learned und Kosten.
+                        - **Initialmeldung:** so schnell wie möglich, spätestens 4 Stunden nach Klassifikation als major und 24 Stunden nach Kenntnis; erfolgt die Klassifikation erst nach diesen 24 Stunden, 4 Stunden nach der Klassifikation;
+                        - **Zwischenbericht:** spätestens 72 Stunden nach Übermittlung der Initialmeldung; aktualisierte Zwischenberichte unverzüglich, in jedem Fall sobald der reguläre Geschäftsbetrieb wieder aufgenommen ist;
+                        - **Abschlussbericht:** spätestens 1 Monat nach dem Zwischenbericht bzw. dem letzten aktualisierten Zwischenbericht, mit vollständiger Root-Cause-Analyse, Lessons Learned und Kosten.
 
                         **Bedeutsame Cyberbedrohung.** Freiwillige Meldung gemaess Art. 19 Abs. 2 DORA und Delegierter Verordnung (EU) 2025/301 Art. 6.
 
