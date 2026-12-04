@@ -251,11 +251,19 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Inhalt prüfen, dem passenden echten Artikel zuordnen und die Altzeile je Organisation als „nicht anwendbar“
   markieren (sie zählt sonst als offen mit). Die Zuordnungs-Bibliothek
   `dora-rts-its_to_iso27001-2022` steht auf Version 3 (Zuordnungen nicht existierender Artikel entfallen, drei
-  neue Artikel sind zugeordnet).
-  **Nicht bestätigt, Nummern unverändert** (Zeilen tragen den Validierungs-Hinweis): 2024/1774 (RMF, nur Art. 1–3
-  gelesen), 2025/1190 (TLPT), 2024/1502, 2025/420 und die Register-Vorlagen von 2024/2956 (der Rechtsakt nennt sie
-  `B_01.01 …`, der Katalog `RT.01.01 …`). Wer eine dieser Nummern in Richtlinien oder Nachweisen
-  zitiert, prüft sie bis zur Bestätigung am Rechtsakt.
+  neue Artikel sind zugeordnet; Version 4 siehe zweite Welle).
+  **Zweite Welle (Migration `Version20261204020000_DoraLevel2ArticleNumbersWave2`):** dasselbe Verfahren für
+  2024/1774 (Art. 1–27 und vereinfachter Rahmen Art. 28–41), 2025/1190 (TLPT, Art. 1–17), 2024/1502 (Art. 1–7) und die
+  Register-Vorlagen von 2024/2956 (Id `ITS-Register-B_01.01 …` statt `RT.01.01 …`). Die RMF-Zeilen waren nach einem
+  Entwurf durchnummeriert (Art. 1–30; die echten Artikel 1–27, z. B. Zugriffssteuerung statt Art. 20 jetzt Art. 21);
+  Zeilen ohne Gegenstück werden entfernt oder bleiben als `LEGACY-…` (z. B. „Gegenstand“, „Backup“ als eigener Artikel,
+  „Schlussbestimmungen“, TLPT „Methodik/TIBER“ und „Blue Team“, Register „Berichtsfrequenz“). Eine Altzeile, deren
+  Zielnummer eine bereits geladene Zeile belegt, wird nicht überschrieben, sondern wie ein Altartikel behandelt. Die
+  Zuordnungs-Bibliothek `dora-rts-its_to_iso27001-2022` steht auf Version 4 (27 Zuordnungen nicht existierender Artikel
+  entfallen); `bafin-bait_to_dora` und `dora_to_bafin-bait` nennen statt der Entwurfsnummern „JC 2024 33/53/54“ die
+  Rechtsakte (2024/1772, 2024/1774, 2025/532). Wer eine RMF-, TLPT-, CTPP- oder Register-Nummer in Richtlinien oder
+  Nachweisen zitiert, prüft sie nach der Migration; `LEGACY-…`-Zeilen je Organisation als „nicht anwendbar“ markieren.
+  Der Rechtsakt 2025/420 (gemeinsames Untersuchungsteam) richtet sich an die Behörden und hat keine Katalogzeilen.
 
 - **Wiederherstellung und Einstellungen (S42):** Eine Organisations-Wiederherstellung übernimmt aus der Sicherungsdatei
   nur noch Organisationsdaten (`mris`, `organisation`, `org`, `nis2_significance`). Die Schalter mit Außenwirkung

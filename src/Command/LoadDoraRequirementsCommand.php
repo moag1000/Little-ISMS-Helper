@@ -96,7 +96,7 @@ class LoadDoraRequirementsCommand extends Command implements FrameworkLoaderInte
         // Level-2 catalogue (RTS / ITS / CIRs / Joint Guidelines). Loaded through
         // the SAME framework instance so the registry path (setup-wizard / admin
         // "load framework" UI) populates the granular 'RTS-ICT-RMF-Art.*',
-        // 'ITS-Register-RT.*', 'RTS-TLPT-Art.*' … requirementIds. Without this the
+        // 'ITS-Register-B_*', 'RTS-TLPT-Art.*' … requirementIds. Without this the
         // dora-rts-its_to_iso27001-2022 mapping had nothing to resolve against and
         // the Level-2 depth was invisible at runtime. Idempotent: when $update is
         // false, pre-existing Level-2 rows are skipped (findOneBy guard).

@@ -405,9 +405,11 @@ Must include:
 **Level-2 acts carried in the application catalogue** (12 acts; machine-readable binding table `config/dora_level2_acts.yaml`,
 checked by `DoraLevel2CatalogueConsistencyTest`): 2024/1502, 2024/1505, 2024/1772, 2024/1773,
 2024/1774, 2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190.
-Article numbers of the catalogue rows were read at EUR-Lex (2026-12-04) for 2024/1505, 1772, 1773, 2025/295, 301, 302, 532.
-**Not yet confirmed at the source** (rows flagged `unverified`, description carries the validation hint): 2024/1774 (only Art. 1–3 read),
-2025/1190, 2024/1502, 2025/420, and the register templates of 2024/2956 (the act names them `B_01.01 … B_99.01`, the catalogue still says `RT.xx.yy`).
+Article numbers of the catalogue rows were read at the primary text (EUR-Lex / Publications Office, 2026-12-04) for all twelve acts. 2025/420 addresses the authorities only
+(joint examination team: Art. 1 tasks, 2 establishment, 3 members, 4 change of membership, 5 working arrangements, 6 entry into force) and has no catalogue rows. 2024/1774 was read up to Art. 41(2)(a); the final provisions behind it were not.
+Article spine, second wave — 2024/1774: Title I Art. 1; Title II Chapter I Art. 2 (general), 3 risk management, 4–5 asset management, 6–7 cryptography, 8–12 operations (10 vulnerabilities/patches, 12 logging), 13–14 network, 15–17 project/acquisition/change, 18 physical, Chapter II Art. 19 HR, 20 identity, 21 access control, Chapter III Art. 22–23 incident detection, Chapter IV Art. 24–26 business continuity, 27 review report; Title III (simplified framework) Art. 28–41.
+2025/1190 (TLPT): Art. 1 definitions, 2 who must test, 3 TCT, 4–6 organisation and risk, 7 providers, 8 pooled tests, 9 preparation (3 + 6 months), 10 threat intelligence, 11 red team (12 weeks active), 12 closure, 13 remediation plan, 14 attestation, 15 internal testers, 16 cooperation, 17 entry into force.
+2024/1502: Art. 1 assessment approach, 2 systemic impact, 3 systemic character, 4 criticality of functions, 5 substitutability, 6 information sources, 7 entry into force. 2024/2956: Art. 1–7 (2 ranking, 3 general requirements, 6 consolidation), Annexes I–IV, templates B_01.01–B_01.03, B_02.01–B_02.03, B_03.01–B_03.03, B_04.01, B_05.01–B_05.02, B_06.01, B_07.01, B_99.01.
 Article spine of the verified acts: 2025/301 — Art. 1 general data, 2 initial, 3 intermediate, 4 final, 5 deadlines (4 h after classification and 24 h after
 awareness; 72 h; 1 month), 6 voluntary cyber-threat notification. 2025/302 — Art. 1 template, 2 combined submission, 3 recurring incidents, 4 channels,
 5 downgrading, 6 outsourced reporting, 7 aggregated reporting by a provider, 8 voluntary template. 2024/1772 — Art. 1–7 criteria, 8 major incident,

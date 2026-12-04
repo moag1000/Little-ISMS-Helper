@@ -12,8 +12,8 @@ library:
     primary_source: 'BaFin Auslegungshinweise zu BAIT (Bankaufsichtliche Anforderungen an die IT) Q4/2024 + EBA RTS Crosswalk-Analyse'
     primary_source_url: 'https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Rundschreiben/2017/rs_1710_ba_BAIT.html'
     secondary_sources:
-      - 'EBA RTS on ICT Risk Management Tools, Methods, Processes and Policies (DORA Art. 15) — JC 2024 53'
-      - 'EBA RTS on Sub-Outsourcing of ICT Services (DORA Art. 30(5)) — JC 2024 54'
+      - 'Commission Delegated Regulation (EU) 2024/1774 — RTS on ICT Risk Management Tools, Methods, Processes and Policies (DORA Art. 15)'
+      - 'Commission Delegated Regulation (EU) 2025/532 — RTS on Subcontracting of ICT Services (DORA Art. 30(5))'
       - 'BaFin-Mitteilung "Anwendung von DORA und Wechselwirkung mit BAIT/MaRisk" 2024-11'
       - 'Eigene Volltext-Analyse durch Compliance-Team mit 4-Augen-Prinzip'
     publisher: 'Little ISMS Helper Maintainers'
@@ -385,8 +385,7 @@ mappings:
       DORA-Klassifikation "major ICT-related incident" mit Schwellwerten
       (Anzahl betroffener Kunden, Datenverlust, Reputationsschaden,
       geografische Verbreitung, wirtschaftlicher Impact) ist in BAIT 8
-      nicht abgebildet — separates Klassifizierungs-Schema gemäß EBA-RTS
-      JC 2024 33 erforderlich.
+      nicht abgebildet — separates Klassifizierungs-Schema gemäß CDR (EU) 2024/1772 erforderlich.
     cross_refs: ['BAIT 4']
     audit_evidence_hint: 'Incident-Response-Plan mit DORA-Klassifizierung, Sample-Reporting "major incident" an BaFin, RCA-Berichte ≤ 12 Monate, MTTR-KPI-Reports.'
   - source: 'DORA-17.2'
@@ -407,8 +406,7 @@ mappings:
       DORA-Klassifikation "major ICT-related incident" mit Schwellwerten
       (Anzahl betroffener Kunden, Datenverlust, Reputationsschaden,
       geografische Verbreitung, wirtschaftlicher Impact) ist in BAIT 8
-      nicht abgebildet — separates Klassifizierungs-Schema gemäß EBA-RTS
-      JC 2024 33 erforderlich.
+      nicht abgebildet — separates Klassifizierungs-Schema gemäß CDR (EU) 2024/1772 erforderlich.
     cross_refs: ['BAIT 4']
     audit_evidence_hint: 'Incident-Response-Plan mit DORA-Klassifizierung, Sample-Reporting "major incident" an BaFin, RCA-Berichte ≤ 12 Monate, MTTR-KPI-Reports.'
   - source: 'DORA-17.3'
@@ -429,8 +427,7 @@ mappings:
       DORA-Klassifikation "major ICT-related incident" mit Schwellwerten
       (Anzahl betroffener Kunden, Datenverlust, Reputationsschaden,
       geografische Verbreitung, wirtschaftlicher Impact) ist in BAIT 8
-      nicht abgebildet — separates Klassifizierungs-Schema gemäß EBA-RTS
-      JC 2024 33 erforderlich.
+      nicht abgebildet — separates Klassifizierungs-Schema gemäß CDR (EU) 2024/1772 erforderlich.
     cross_refs: ['BAIT 4']
     audit_evidence_hint: 'Incident-Response-Plan mit DORA-Klassifizierung, Sample-Reporting "major incident" an BaFin, RCA-Berichte ≤ 12 Monate, MTTR-KPI-Reports.'
   - source: 'DORA-28.1'
@@ -452,7 +449,7 @@ mappings:
       BAIT 9.1 nicht adressiert — DORA-spezifisches Reporting an die
       ESAs sowie das CTPP-Oversight-Framework (Art. 31-44) erfordern
       eigene Prozesse. Sub-Outsourcing-Genehmigungspflichten gemäß
-      EBA-RTS JC 2024 54 separat dokumentieren.
+      CDR (EU) 2025/532 separat dokumentieren.
     cross_refs: ['BAIT 9.5']
     audit_evidence_hint: 'Auslagerungsregister mit DORA-Tagging "kritisch/wichtig", Concentration-Risk-Report Q4, Sub-Outsourcing-Genehmigungen, Exit-Strategie-Templates.'
   - source: 'DORA-28.2'
@@ -474,7 +471,7 @@ mappings:
       BAIT 9.1 nicht adressiert — DORA-spezifisches Reporting an die
       ESAs sowie das CTPP-Oversight-Framework (Art. 31-44) erfordern
       eigene Prozesse. Sub-Outsourcing-Genehmigungspflichten gemäß
-      EBA-RTS JC 2024 54 separat dokumentieren.
+      CDR (EU) 2025/532 separat dokumentieren.
     cross_refs: ['BAIT 9.5']
     audit_evidence_hint: 'Auslagerungsregister mit DORA-Tagging "kritisch/wichtig", Concentration-Risk-Report Q4, Sub-Outsourcing-Genehmigungen, Exit-Strategie-Templates.'
   - source: 'DORA-28.3'
@@ -496,7 +493,7 @@ mappings:
       BAIT 9.1 nicht adressiert — DORA-spezifisches Reporting an die
       ESAs sowie das CTPP-Oversight-Framework (Art. 31-44) erfordern
       eigene Prozesse. Sub-Outsourcing-Genehmigungspflichten gemäß
-      EBA-RTS JC 2024 54 separat dokumentieren.
+      CDR (EU) 2025/532 separat dokumentieren.
     cross_refs: ['BAIT 9.5']
     audit_evidence_hint: 'Auslagerungsregister mit DORA-Tagging "kritisch/wichtig", Concentration-Risk-Report Q4, Sub-Outsourcing-Genehmigungen, Exit-Strategie-Templates.'
   - source: 'DORA-30.1'
@@ -516,7 +513,7 @@ mappings:
       DORA-Pflichtklauseln zu TLPT-Mitwirkung (Art. 26-27), ESA-Direktzugang,
       Cooperation in Concentration-Risk-Reporting und Sub-Outsourcing-
       Genehmigungspflicht sind nicht in BAIT 9.5 enthalten. Bestandsverträge
-      bis 2026 nachverhandeln, EBA-Vertrags-Templates JC 2024 54 verwenden.
+      bis 2026 nachverhandeln, die Anforderungen der CDR (EU) 2024/1773 und 2025/532 zugrunde legen.
     cross_refs: ['BAIT 9.1']
     audit_evidence_hint: 'Vertrags-Compliance-Matrix DORA Art. 30 vs. Bestandsverträge, Nachverhandlungs-Roadmap, Muster-Vertragsklauseln-Bibliothek.'
   - source: 'DORA-26.1'
@@ -598,12 +595,12 @@ mappings:
     rationale: |
       DORA Art. 18 spezifiziert Klassifizierungs-Schwellen für ICT-bezogene
       Vorfälle (kritisch, schwerwiegend, wesentlich) mit harmonisierter
-      EU-Methodik nach RTS JC 2024 33. BAIT 8.5 enthält eigene
+      EU-Methodik nach CDR (EU) 2024/1772. BAIT 8.5 enthält eigene
       Klassifizierungs-Pflicht ohne harmonisierte Schwellen — Banken
       definieren Schweregrad-Matrix selbst.
     gap_warning: |
       Bei Übergang zu DORA müssen Bestands-Klassifizierungs-Matrizen auf
-      RTS JC 2024 33 umgestellt werden — manche BAIT-konforme
+      CDR (EU) 2024/1772 umgestellt werden — manche BAIT-konforme
       Klassifikationen fallen sonst nicht in DORA-Major-Reporting-Pflicht.
     cross_refs: ['BAIT 8']
     audit_evidence_hint: 'Aktualisierte Vorfall-Klassifizierungs-Matrix, Mapping BAIT-Severity → DORA RTS-Schwellen, Reporting-Schwellwerte-Dokument.'

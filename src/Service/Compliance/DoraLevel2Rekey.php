@@ -91,6 +91,105 @@ final class DoraLevel2Rekey
         'CDR-Oversight-Fees-Art.5' => 'CDR-Oversight-Fees-Art.7',
     ];
 
+    /**
+     * Second wave (2024/1774, 2025/1190, 2024/1502, 2024/2956), read at the Publications Office
+     * (Cellar) 2026-12. Same rules as {@see self::MAP}; kept apart because migration
+     * Version20261204020000 applies exactly this table, the earlier migration only MAP.
+     * A target already held by a row that does not move away is treated as `null` (the old row
+     * is retained as LEGACY instead of colliding).
+     *
+     * @var array<string, string|null>
+     */
+    public const MAP_WAVE2 = [
+        // CDR 2024/1774 — ICT risk management framework (draft numbering → real articles 1–27)
+        'RTS-ICT-RMF-Art.1' => null,
+        'RTS-ICT-RMF-Art.2' => 'RTS-ICT-RMF-Art.1',
+        'RTS-ICT-RMF-Art.3' => 'RTS-ICT-RMF-Art.2',
+        'RTS-ICT-RMF-Art.4' => null,
+        'RTS-ICT-RMF-Art.5' => 'RTS-ICT-RMF-Art.4',
+        'RTS-ICT-RMF-Art.6' => 'RTS-ICT-RMF-Art.6',
+        'RTS-ICT-RMF-Art.7' => 'RTS-ICT-RMF-Art.7',
+        'RTS-ICT-RMF-Art.8' => 'RTS-ICT-RMF-Art.8',
+        'RTS-ICT-RMF-Art.9' => 'RTS-ICT-RMF-Art.9',
+        'RTS-ICT-RMF-Art.10' => 'RTS-ICT-RMF-Art.10',
+        'RTS-ICT-RMF-Art.11' => 'RTS-ICT-RMF-Art.11',
+        'RTS-ICT-RMF-Art.12' => 'RTS-ICT-RMF-Art.12',
+        'RTS-ICT-RMF-Art.13' => 'RTS-ICT-RMF-Art.13',
+        'RTS-ICT-RMF-Art.14' => 'RTS-ICT-RMF-Art.14',
+        'RTS-ICT-RMF-Art.15' => 'RTS-ICT-RMF-Art.15',
+        'RTS-ICT-RMF-Art.16' => 'RTS-ICT-RMF-Art.16',
+        'RTS-ICT-RMF-Art.17' => 'RTS-ICT-RMF-Art.18',
+        'RTS-ICT-RMF-Art.18' => 'RTS-ICT-RMF-Art.19',
+        'RTS-ICT-RMF-Art.19' => 'RTS-ICT-RMF-Art.20',
+        'RTS-ICT-RMF-Art.20' => 'RTS-ICT-RMF-Art.21',
+        'RTS-ICT-RMF-Art.21' => 'RTS-ICT-RMF-Art.22',
+        'RTS-ICT-RMF-Art.22' => 'RTS-ICT-RMF-Art.23',
+        'RTS-ICT-RMF-Art.23' => 'RTS-ICT-RMF-Art.24',
+        'RTS-ICT-RMF-Art.24' => null,
+        'RTS-ICT-RMF-Art.25' => 'RTS-ICT-RMF-Art.25',
+        'RTS-ICT-RMF-Art.26' => 'RTS-ICT-RMF-Art.26',
+        'RTS-ICT-RMF-Art.27' => null,
+        'RTS-ICT-RMF-Art.28' => null,
+        'RTS-ICT-RMF-Art.29' => 'RTS-ICT-RMF-Art.27',
+        'RTS-ICT-RMF-Art.30' => null,
+        // CDR 2024/1774 — Title III simplified framework (real articles 28–41)
+        'RTS-ICT-RMF-SIMPL-Art.1' => null,
+        'RTS-ICT-RMF-SIMPL-Art.2' => 'RTS-ICT-RMF-SIMPL-Art.28',
+        'RTS-ICT-RMF-SIMPL-Art.3' => null,
+        'RTS-ICT-RMF-SIMPL-Art.4' => null,
+        'RTS-ICT-RMF-SIMPL-Art.5' => 'RTS-ICT-RMF-SIMPL-Art.30',
+        'RTS-ICT-RMF-SIMPL-Art.6' => null,
+        'RTS-ICT-RMF-SIMPL-Art.7' => 'RTS-ICT-RMF-SIMPL-Art.31',
+        'RTS-ICT-RMF-SIMPL-Art.8' => 'RTS-ICT-RMF-SIMPL-Art.32',
+        'RTS-ICT-RMF-SIMPL-Art.9' => 'RTS-ICT-RMF-SIMPL-Art.33',
+        'RTS-ICT-RMF-SIMPL-Art.10' => 'RTS-ICT-RMF-SIMPL-Art.34',
+        'RTS-ICT-RMF-SIMPL-Art.11' => 'RTS-ICT-RMF-SIMPL-Art.35',
+        'RTS-ICT-RMF-SIMPL-Art.12' => null,
+        'RTS-ICT-RMF-SIMPL-Art.13' => 'RTS-ICT-RMF-SIMPL-Art.39',
+        'RTS-ICT-RMF-SIMPL-Art.14' => 'RTS-ICT-RMF-SIMPL-Art.41',
+        // CDR 2025/1190 — TLPT
+        'RTS-TLPT-Art.1' => 'RTS-TLPT-Art.1',
+        'RTS-TLPT-Art.2' => 'RTS-TLPT-Art.2',
+        'RTS-TLPT-Art.3' => null,
+        'RTS-TLPT-Art.4' => null,
+        'RTS-TLPT-Art.5' => 'RTS-TLPT-Art.9',
+        'RTS-TLPT-Art.6' => 'RTS-TLPT-Art.10',
+        'RTS-TLPT-Art.7' => 'RTS-TLPT-Art.11',
+        'RTS-TLPT-Art.8' => null,
+        'RTS-TLPT-Art.9' => 'RTS-TLPT-Art.12',
+        'RTS-TLPT-Art.10' => 'RTS-TLPT-Art.8',
+        'RTS-TLPT-Art.11' => 'RTS-TLPT-Art.7',
+        'RTS-TLPT-Art.12' => 'RTS-TLPT-Art.16',
+        'RTS-TLPT-Art.13' => 'RTS-TLPT-Art.17',
+        // CDR 2024/1502 — CTPP criteria
+        'RTS-CTPP-Crit-Art.1' => null,
+        'RTS-CTPP-Crit-Art.2' => 'RTS-CTPP-Crit-Art.2',
+        'RTS-CTPP-Crit-Art.3' => 'RTS-CTPP-Crit-Art.3',
+        'RTS-CTPP-Crit-Art.4' => 'RTS-CTPP-Crit-Art.4',
+        'RTS-CTPP-Crit-Art.5' => 'RTS-CTPP-Crit-Art.5',
+        'RTS-CTPP-Crit-Art.6' => null,
+        'RTS-CTPP-Crit-Art.7' => 'RTS-CTPP-Crit-Art.7',
+        // CIR 2024/2956 — register templates (the act names them B_XX.YY)
+        'ITS-Register-RT.01.01' => 'ITS-Register-B_01.01',
+        'ITS-Register-RT.01.02' => 'ITS-Register-B_01.02',
+        'ITS-Register-RT.01.03' => null,
+        'ITS-Register-RT.02.01' => 'ITS-Register-B_02.01',
+        'ITS-Register-RT.02.02' => 'ITS-Register-B_02.02',
+        'ITS-Register-RT.02.03' => 'ITS-Register-B_02.03',
+        'ITS-Register-RT.03.01' => 'ITS-Register-B_05.01',
+        'ITS-Register-RT.03.02' => 'ITS-Register-B_03.02',
+        'ITS-Register-RT.03.03' => null,
+        'ITS-Register-RT.04.01' => null,
+        'ITS-Register-RT.04.02' => null,
+        'ITS-Register-RT.05.01' => null,
+        'ITS-Register-RT.05.02' => 'ITS-Register-B_06.01',
+        'ITS-Register-RT.05.03' => 'ITS-Register-B_07.01',
+        'ITS-Register-RT.06.01' => 'ITS-Register-B_05.02',
+        'ITS-Register-RT.06.02' => 'ITS-Register-Art.2',
+        'ITS-Register-RT.07.01' => null,
+        'ITS-Register-Frequency' => null,
+    ];
+
     public static function legacyId(string $oldId): string
     {
         return self::LEGACY_PREFIX . $oldId;
