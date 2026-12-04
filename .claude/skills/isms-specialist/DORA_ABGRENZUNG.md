@@ -1,11 +1,10 @@
 # DORA im Umfeld: EBA-Leitlinien, NIS-2, KRITIS/CER, BSIG — Stand 2026-12-04
 
-**Quellenlage:** Behördenseiten (BSI, EBA) gelesen; Gesetzestext nur für das KRITIS-Dachgesetz (Abschnitt 3), BSIG und EU-Texte nicht. Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
+**Quellenlage:** Behördenseiten (BSI, EBA) gelesen; Gesetzestext für das KRITIS-Dachgesetz (Abschnitt 3) sowie DORA Art. 1(2) und NIS-2 Art. 4 (Abschnitt 1, PDFs in `docs/compliance/rechtstexte/`); BSIG und übrige EU-Texte nicht. Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
 Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung ersetzt das nicht.
 
 ## 1. DORA ↔ NIS-2 (Lex specialis)
-- DORA ist für Finanzunternehmen die sektorspezifische Regelung (NIS-2 Art. 4, Erwägungsgrund 28; DORA Art. 1(2) — Wortlaut nicht geprüft):
-  Wo DORA gilt, gehen ihre IKT-Risiko-, Melde- und Testpflichten den NIS-2-Pflichten vor. Das Tool bildet das mit `dora_to_nis2_lex-specialis_v2.0`
+- **Belegt am Text (2026-12-04):** DORA Art. 1 Abs. 2: Für Finanzunternehmen, die nach nationalem Recht zur Umsetzung von NIS-2 Art. 3 als wesentlich oder wichtig ermittelt wurden, gilt DORA „für die Zwecke von Artikel 4“ der NIS-2-Richtlinie als sektorspezifischer Rechtsakt. NIS-2 Art. 4 Abs. 1: Sind dessen Anforderungen an Risikomanagement oder Meldung in ihrer Wirkung mindestens gleichwertig, finden die einschlägigen NIS-2-Bestimmungen inklusive Aufsicht und Durchsetzung (Kapitel VII) keine Anwendung; Abs. 2 nennt die Gleichwertigkeitskriterien (Art. 21 Abs. 1–2 bzw. Art. 23 Abs. 1–6). Das Wort „lex specialis“ steht nicht im Text; die Wirkung ist die Nichtanwendung der gleichwertig geregelten NIS-2-Pflichten. Wo DORA gilt, gehen ihre IKT-Risiko-, Melde- und Testpflichten vor. Das Tool bildet das mit `dora_to_nis2_lex-specialis_v2.0`
   und `decomp_nis2_dora_lexspecialis` ab; Doppelerfassung vermeiden: eine Fundstelle, zwei Normbezüge (Datenwiederverwendung).
 - BSI (KRITIS-Seite, 06/2026): Einige KRITIS-Betreiber sind von der Melde- und Nachweispflicht nach BSIG ausgenommen, wenn DORA sie reguliert.
   Der Sektor „Finanzwesen“ wurde aus „Finanz- und Versicherungswesen“ herausgelöst; private Versicherungsdienstleistungen entfallen dort.
