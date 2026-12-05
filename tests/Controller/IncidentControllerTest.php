@@ -95,6 +95,8 @@ class IncidentControllerTest extends TestCase
     protected function setUp(): void
     {
         $this->incidentRepository = $this->createMock(IncidentRepository::class);
+        // the list wraps what it loads in withListAssociations(); a mock must hand the records back
+        $this->incidentRepository->method('withListAssociations')->willReturnArgument(0);
         $this->auditLogRepository = $this->createMock(AuditLogRepository::class);
         $this->complianceFrameworkRepository = $this->createMock(ComplianceFrameworkRepository::class);
         $this->entityManager = $this->createMock(EntityManagerInterface::class);
