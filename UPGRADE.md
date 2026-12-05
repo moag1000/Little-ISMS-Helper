@@ -451,6 +451,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Sicherheitsprofil (`/policy-profile`, Zugangskontrolle): Mindestlänge von Passwörtern (12), Sperre nach
   fehlgeschlagenen Anmeldeversuchen (10), Abmeldung inaktiver Sitzungen (15 Minuten) und, nur für NIS-2,
   Passwortwechsel spätestens nach 12 Monaten. Betreiber: Werte prüfen, beide Richtlinien neu erzeugen.
+  Ebenso die Richtlinie für sichere Entwicklung (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.1, 6.2 und 6.5,
+  RTS 2024/1774 Art. 16): Sicherheitsanforderungen mit Genehmigung, Architektur und Programmierung, Umgebungen und
+  Quellcode, Sicherheitstests, Testdaten, ausgelagerte Entwicklung, Freigabe. Feste Werkzeug- und Standardnamen, eigene
+  Patch-Fristen und Kennzahlen entfallen; Änderungen laufen über die Richtlinie zur sicheren Konfiguration. Betreiber:
+  Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

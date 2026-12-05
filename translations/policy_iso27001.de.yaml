@@ -1131,6 +1131,54 @@ policy:
                         label: 'Form der Sensibilisierung'
                         placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
 
+        secure_development:
+            v1:
+                title: 'Richtlinie für sichere Entwicklung'
+                body: |-
+                    # Richtlinie für sichere Entwicklung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Software und Systeme so entwickelt, beschafft und ändert, dass die Sicherheit von der Anforderung bis zum Betrieb eingebaut ist.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für eigene, gemeinsam mit Partnern betriebene und ausgelagerte Entwicklung, für die Beschaffung von Software und Systemen, für Skripte, Automatisierungen und Anwendungen, die Fachbereiche selbst erstellen, soweit ihr Risiko das verlangt, und für alle, die daran mitwirken.
+
+                    ## 3. Sicherheitsanforderungen
+                    Vor jeder Entwicklung oder Beschaffung werden die Sicherheitsanforderungen in der Spezifikation und im Entwurf ermittelt, dokumentiert und von der fachlich verantwortlichen Stelle und der für den Wert verantwortlichen Person genehmigt. Für neue Systeme und wesentliche Änderungen wird eine Bedrohungsanalyse durchgeführt. Die Anforderungen ergeben sich aus der Klassifizierung der verarbeiteten Informationen, der Risikobewertung und den rechtlichen und vertraglichen Pflichten.{{#nis2}} Bei der Beschaffung von Diensten und Produkten, die für die Sicherheit der Systeme unverzichtbar sind, werden außerdem festgelegt und geprüft: die Versorgung mit Sicherheitsaktualisierungen über die ganze Lebensdauer oder der Ersatz nach Ende der Unterstützung, die Beschreibung der enthaltenen Hard- und Softwarekomponenten, die Sicherheitsfunktionen und die für den sicheren Betrieb nötige Konfiguration, die Zusicherung des Anbieters, dass die Anforderungen erfüllt sind, und die Methode, mit der das geprüft und dokumentiert wird.{{/nis2}}
+
+                    ## 4. Sichere Architektur und Programmierung
+                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Richtlinie für Authentisierungsinformationen verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
+
+                    ## 5. Entwicklungsumgebung und Quellcode
+                    Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
+
+                    ## 6. Sicherheitstests
+                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie zum Schwachstellen- und Patch-Management.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
+
+                    ## 7. Testdaten
+                    Außerhalb der Produktion werden nur anonymisierte, pseudonymisierte oder künstlich erzeugte Daten verwendet. Produktionsdaten dürfen dort nur für einen bestimmten Test, befristet und mit Genehmigung der für den Wert verantwortlichen Person verwendet werden, bei personenbezogenen Daten unter Beteiligung der oder des Datenschutzbeauftragten.{{#dora}} Solche Fälle werden der IKT-Risikomanagementfunktion gemeldet.{{/dora}} Testdaten werden so geschützt wie ihre Herkunft verlangt und nach dem Test gelöscht.
+
+                    ## 8. Ausgelagerte Entwicklung
+                    Für Dienstleister, die für die {{ tenant.legal_name }} entwickeln, gilt die Richtlinie zur Lieferantensicherheit. Der Vertrag legt die Sicherheitsanforderungen und die Regeln dieser Richtlinie fest, sichert Prüfrechte und regelt, wo nötig, die Hinterlegung des Quellcodes. Gelieferte Software wird vor der Abnahme getestet wie eigene.
+
+                    ## 9. Freigabe und Änderungen
+                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie zur sicheren Konfiguration; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
+
+                    ## 10. Verantwortlichkeiten
+                    - **Entwicklungsleitungen:** setzen diese Richtlinie in ihren Teams um und sorgen für Tests und Reviews.
+                    - **Fachlich Verantwortliche und Verantwortliche für Werte:** genehmigen Sicherheitsanforderungen und Inbetriebnahme.
+                    - **Entwicklerinnen und Entwickler:** programmieren nach den Richtlinien und beheben Feststellungen.
+                    - **CISO:** verantwortet diese Richtlinie, stellt Prüfwerkzeuge und Beratung bereit und entscheidet über Ausnahmen.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Entwicklungsweise, der Werkzeuge oder der Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Werkzeuge für Sicherheitstests'
+                        placeholder: 'z. B. statische Codeanalyse und Komponentenprüfung in der Build-Pipeline, Test der laufenden Anwendung vor der Freigabe'
+                    2:
+                        label: 'Rhythmus der Penetrationstests für kritische Anwendungen'
+                        placeholder: 'z. B. jährlich und nach größeren Änderungen'
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

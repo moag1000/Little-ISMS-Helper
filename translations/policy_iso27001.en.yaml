@@ -1131,6 +1131,54 @@ policy:
                         label: 'Form of awareness training'
                         placeholder: 'e.g. e-learning on joining and yearly, classroom training for administrators'
 
+        secure_development:
+            v1:
+                title: 'Secure Development Policy'
+                body: |-
+                    # Secure Development Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} develops, procures and changes software and systems so that security is built in from the requirement to operation.
+
+                    ## 2. Scope
+                    The policy applies to in-house development, development run jointly with partners and outsourced development, to the procurement of software and systems, to scripts, automations and applications that business units build themselves where their risk requires it, and to everyone involved.
+
+                    ## 3. Security requirements
+                    Before any development or procurement, the security requirements are identified in the specification and design, documented and approved by the responsible business function and the person responsible for the asset. A threat analysis is carried out for new systems and significant changes. The requirements follow from the classification of the information processed, the risk assessment and legal and contractual obligations.{{#nis2}} For the procurement of services and products that are essential to the security of the systems, the following are also defined and checked: security updates over the whole lifetime or replacement after the end of support, a description of the hardware and software components included, the security functions and the configuration needed for secure operation, the supplier's assurance that the requirements are met, and the method by which this is validated and documented.{{/nis2}}
+
+                    ## 4. Secure architecture and coding
+                    Systems are built on recognised principles: security from the start, least privilege, several layers of protection, secure defaults and verification of every access instead of trust derived from the network. Code is written to guidelines for the languages and frameworks used. Secrets are not kept in source code; they are managed under the authentication information policy, and encryption follows the cryptography policy. Third-party and open-source components are checked for known vulnerabilities, maintenance and licence before use; each version has a list of the components it contains.
+
+                    ## 5. Development environment and source code
+                    Development, test and production environments are separated, and rights in each environment are limited to what is needed. Tools, source code repositories and delivery pipelines are protected against unauthorised change: every change is attributed to a person, and changes to production branches require a review by a second person. This prevents systems from being changed unintentionally or manipulated during development, maintenance and deployment, including source code delivered by service providers.
+
+                    ## 6. Security testing
+                    Scope, frequency and type of security testing follow the risk assessment and the criticality of the business processes and assets. Testing runs throughout development, checking source code and the components used, and before going live with tests of the running application. Systems reachable from the internet are tested before going live and after significant changes; critical applications should also undergo a penetration test regularly. Type, scope, period and results of the tests are documented with the criticality and the measures for each finding. Critical findings are fixed before going live or decided through risk acceptance; in operation the deadlines of the vulnerability and patch management policy apply.{{#dora}} Source code reviews include static and dynamic testing; vulnerabilities and anomalies found are analysed, an action plan to fix them is set and its implementation is monitored. Software packages are tested at the latest in the integration phase. Proprietary software and, where possible, source code from ICT third-party service providers and open-source projects are analysed and tested before being deployed to production.{{/dora}}
+
+                    ## 7. Test data
+                    Outside production only anonymised, pseudonymised or synthetic data is used. Production data may be used there only for a specific test, for a limited time and with the approval of the person responsible for the asset, and for personal data with the involvement of the data protection officer.{{#dora}} Such cases are reported to the ICT risk management function.{{/dora}} Test data is protected as its origin requires and deleted after the test.
+
+                    ## 8. Outsourced development
+                    Service providers who develop for {{ tenant.legal_name }} are covered by the supplier security policy. The contract sets the security requirements and the rules of this policy, secures audit rights and, where needed, provides for source code escrow. Delivered software is tested before acceptance like in-house software.
+
+                    ## 9. Release and changes
+                    A system goes live only after the tests have been passed and the person responsible for the asset has released it. Changes to systems in operation go through the change management of the secure configuration policy; whoever requests or implements a change does not approve it.
+
+                    ## 10. Responsibilities
+                    - **Development leads:** implement this policy in their teams and ensure testing and reviews.
+                    - **Business owners and asset owners:** approve security requirements and go-live.
+                    - **Developers:** code to the guidelines and fix findings.
+                    - **CISO:** owns this policy, provides testing tools and advice and decides on exceptions.
+
+                    ## 11. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the development approach, tools or risks.
+                tailoring_field:
+                    1:
+                        label: 'Security testing tools in use'
+                        placeholder: 'e.g. static code analysis and component checks in the build pipeline, testing of the running application before release'
+                    2:
+                        label: 'Penetration test rhythm for critical applications'
+                        placeholder: 'e.g. yearly and after major changes'
         information_classification:
             v1:
                 title: 'Information Classification and Handling Policy'
