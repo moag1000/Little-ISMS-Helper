@@ -264,6 +264,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Begründung) bleibt ein bewusster Klick. Im Richtlinien-Assistenten sichert „Als Entwurf sichern“ die Eingaben des
   Schritts ohne Prüfung und ohne Weiterschalten (Migration `Version20261204230000_WizardRunDraft`); die Audit-Checkliste
   zeigt „Ungespeicherte Änderungen / Gespeichert / Nicht gespeichert“, gespeichert wird weiter per Klick.
+- **Assistent (MCP) erkennt veraltete Stände; Benachrichtigungen nur im Tab.** Gelesene und gespeicherte Datensätze
+  tragen `record_version`; gibt der Assistent sie bei `save_record` mit, wird ein inzwischen von anderen geänderter
+  Datensatz nicht überschrieben (Antwort „von anderen geändert, neu lesen“). Ohne Angabe ändert sich nichts. Die
+  Benachrichtigungsliste im Browser liegt nur noch im Tab (`sessionStorage`) statt dauerhaft in `localStorage`; die alte
+  Liste wird beim nächsten Laden entfernt. REST: `ETag` steht jetzt auch in der Antwort auf PUT/PATCH/POST.
 - **DORA-Katalog Stufe 2: Artikelnummern nach EUR-Lex (Migration `Version20261204010000_DoraLevel2ArticleNumbers`).**
   Die Artikel von 2024/1772 (Klassifizierung), 2025/301 (Meldeinhalt, Fristen), 2025/302 (Meldeformulare; die
   Nummer „2024/2955“ gibt es nicht), 2025/532, 2025/295, 2024/1773 und 2024/1505 waren aus Entwürfen übernommen

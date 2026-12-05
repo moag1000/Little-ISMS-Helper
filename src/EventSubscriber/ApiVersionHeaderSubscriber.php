@@ -10,7 +10,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
  * REST side of parallel editing: a single record read from /api carries its version as
- * `ETag: "<n>"`; PUT/PATCH with `If-Match: "<n>"` is refused with 409 when it is stale
+ * `ETag: "<n>"` (a save answers with the new one); PUT/PATCH with `If-Match: "<n>"` is refused with 409 when it is stale
  * (App\State\TenantAwareStateProcessor).
  */
 final class ApiVersionHeaderSubscriber implements EventSubscriberInterface
@@ -23,7 +23,8 @@ final class ApiVersionHeaderSubscriber implements EventSubscriberInterface
     public function onResponse(ResponseEvent $event): void
     {
         $request = $event->getRequest();
-        if (!$event->isMainRequest() || !str_starts_with($request->getPathInfo(), '/api') || !$request->isMethodSafe()) {
+        // Sub-requests count: the MCP gateway reads the version from its /api sub-requests.
+        if (!str_starts_with($request->getPathInfo(), '/api') || $request->isMethod('DELETE')) {
             return;
         }
         $data = $request->attributes->get('data');
