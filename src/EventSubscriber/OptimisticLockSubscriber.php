@@ -52,9 +52,11 @@ final class OptimisticLockSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $referer = (string) $request->headers->get('Referer', '');
-        $own = $request->getSchemeAndHttpHost();
-        $target = str_starts_with($referer, $own . '/') ? $referer : $request->getBaseUrl() . '/';
+        // Back to the page the form came from — only its path and query, never a host from the request.
+        $parts = parse_url((string) $request->headers->get('Referer', ''));
+        $path = \is_array($parts) ? (string) ($parts['path'] ?? '') : '';
+        $query = \is_array($parts) && isset($parts['query']) ? '?' . $parts['query'] : '';
+        $target = str_starts_with($path, '/') && !str_starts_with($path, '//') ? $path . $query : $request->getBaseUrl() . '/';
         $session = $this->requestStack->getSession();
         if (method_exists($session, 'getFlashBag')) {
             $session->getFlashBag()->add('warning', $message);

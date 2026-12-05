@@ -49,12 +49,13 @@ final class OptimisticLockSubscriberTest extends TestCase
         $req = Request::create('http://app.test/risk/1/edit', 'POST', server: ['HTTP_REFERER' => 'http://app.test/risk/1/edit']);
         [$response, $session] = $this->handle($req, OptimisticLockException::lockFailed(new \stdClass()));
         self::assertInstanceOf(RedirectResponse::class, $response);
-        self::assertSame('http://app.test/risk/1/edit', $response->getTargetUrl());
+        self::assertSame('/risk/1/edit', $response->getTargetUrl());
         self::assertSame(['stale'], $session->getFlashBag()->get('warning'));
 
-        $req = Request::create('http://app.test/risk/1/edit', 'POST', server: ['HTTP_REFERER' => 'http://evil.test/x']);
+        $req = Request::create('http://app.test/risk/1/edit', 'POST', server: ['HTTP_REFERER' => '//evil.test/x']);
         [$response] = $this->handle($req, OptimisticLockException::lockFailed(new \stdClass()));
-        self::assertSame('/', $response->getTargetUrl());
+        // Only path and query of the Referer are used: the target stays on this host.
+        self::assertSame('/x', $response->getTargetUrl());
     }
 
     #[Test]
