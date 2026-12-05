@@ -74,9 +74,9 @@ final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredS
         $due = $this->definition->due;
         $records = $due !== null && $this->entityManager->getClassMetadata($this->definition->entity)->hasField($due)
             // a mapped date column: records without a date are no duty, so they are not loaded
-            ? $this->entityManager->createQueryBuilder()
+            ? $this->withReadAssociations($this->entityManager->createQueryBuilder()
                 ->select('e')
-                ->from($this->definition->entity, 'e')
+                ->from($this->definition->entity, 'e'))
                 ->andWhere('e.tenant = :tenant')
                 ->andWhere(sprintf('e.%s IS NOT NULL', $due))
                 ->setParameter('tenant', $tenant)
@@ -107,9 +107,9 @@ final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredS
 
             return;
         }
-        $records = $this->entityManager->createQueryBuilder()
+        $records = $this->withReadAssociations($this->entityManager->createQueryBuilder()
             ->select('e')
-            ->from($this->definition->entity, 'e')
+            ->from($this->definition->entity, 'e'))
             ->andWhere('e.tenant = :tenant')
             ->andWhere(sprintf('e.%s IS NOT NULL', $due))
             ->andWhere(sprintf('e.%s <= :horizon', $due))
@@ -123,6 +123,49 @@ final class ConfiguredDeadlineSource implements DeadlineSource, HorizonFilteredS
                 yield $item;
             }
         }
+    }
+
+    /**
+     * The to-one records the title, the holders and the link read (`item.getRequirement()?.getFramework()`,
+     * `responsiblePerson`) come with the record in one query: each one left as a lazy proxy costs a query per
+     * record on My Day (8 reviews were 16 queries). Only associations the expressions name are joined.
+     */
+    private function withReadAssociations(\Doctrine\ORM\QueryBuilder $qb): \Doctrine\ORM\QueryBuilder
+    {
+        $metadata = $this->entityManager->getClassMetadata($this->definition->entity);
+        $first = [...$this->definition->holders];
+        $second = [];
+        $text = $this->definition->title . ' ' . ($this->definition->routeIdPath ?? '');
+        if (preg_match_all('/(?:item\.|^|\s)(?:get)?([A-Za-z]+)(?:\(\))?\??\.(?:get)?([A-Za-z]+)(?:\(\))?/', $text, $m, PREG_SET_ORDER) > 0) {
+            foreach ($m as $hit) {
+                $first[] = lcfirst($hit[1]);
+                $second[lcfirst($hit[1])][] = lcfirst($hit[2]);
+            }
+        }
+        if (preg_match_all('/item\.(?:get)?([A-Za-z]+)\(/', $text, $m2) > 0) {
+            array_push($first, ...array_map('lcfirst', $m2[1]));
+        }
+        $n = 0;
+        foreach (array_unique($first) as $path) {
+            if (!$metadata->hasAssociation($path) || !$metadata->isSingleValuedAssociation($path)) {
+                continue;
+            }
+            $alias = 'j' . ++$n;
+            $qb->leftJoin(sprintf('e.%s', $path), $alias)->addSelect($alias);
+            $target = $this->entityManager->getClassMetadata($metadata->getAssociationTargetClass($path));
+            if ($target->getName() === Person::class) {
+                // a Person answers through the account linked to them (ResponsibilityResolver::accounts())
+                $qb->leftJoin(sprintf('%s.linkedUser', $alias), 'u' . $n)->addSelect('u' . $n);
+            }
+            foreach (array_unique($second[$path] ?? []) as $next) {
+                if ($target->hasAssociation($next) && $target->isSingleValuedAssociation($next)) {
+                    $alias2 = 'j' . ++$n;
+                    $qb->leftJoin(sprintf('%s.%s', $alias, $next), $alias2)->addSelect($alias2);
+                }
+            }
+        }
+
+        return $qb;
     }
 
     /**

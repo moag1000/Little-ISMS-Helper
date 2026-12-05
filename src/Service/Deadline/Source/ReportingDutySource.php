@@ -11,6 +11,8 @@ use App\Entity\Tenant;
 use App\Enum\SlaDeadlineStatus;
 use App\Repository\Notification\SlaDeadlineMonitorRepository;
 use App\Service\Deadline\DeadlineProfile;
+use App\Service\Deadline\PeopleCollectionPreloader;
+use App\Service\Planning\Source\Adapter\DataBreachAdapter;
 use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use DateTimeInterface;
@@ -44,6 +46,7 @@ final class ReportingDutySource extends EntityDeadlineSource
     public function __construct(
         EntityManagerInterface $entityManager,
         private readonly SlaDeadlineMonitorRepository $monitors,
+        private readonly PeopleCollectionPreloader $preloader,
     ) {
         parent::__construct($entityManager);
     }
@@ -70,7 +73,9 @@ final class ReportingDutySource extends EntityDeadlineSource
 
     public function findOpen(Tenant $tenant): iterable
     {
-        foreach ($this->monitors->findOpenReporting($tenant) as $monitor) {
+        $open = [...$this->monitors->findOpenReporting($tenant)];
+        $this->loadRecords($open);
+        foreach ($open as $monitor) {
             if ($this->recordOf($monitor) !== null) {
                 yield $monitor;
             }
@@ -130,6 +135,29 @@ final class ReportingDutySource extends EntityDeadlineSource
             normReference: 'NIS-2 Art. 23 / DORA Art. 19 / DSGVO Art. 33',
             urgentHours: 72,
         );
+    }
+
+    /**
+     * One query per record class instead of one `find()` per monitor: the records land in the identity map, so
+     * recordOf() answers from memory (26 breaches were 26 queries on My Day).
+     *
+     * @param list<SlaDeadlineMonitor> $monitors
+     */
+    private function loadRecords(array $monitors): void
+    {
+        $ids = [];
+        foreach ($monitors as $monitor) {
+            if (in_array($monitor->getEntityType(), ['Incident', 'DataBreach'], true)) {
+                $ids[$monitor->getEntityType()][] = $monitor->getEntityId();
+            }
+        }
+        foreach ($ids as $type => $list) {
+            $records = $this->entityManager->getRepository($type === 'Incident' ? Incident::class : DataBreach::class)
+                ->findBy(['id' => array_values(array_unique($list))]);
+            if ($type === 'DataBreach') {
+                $this->preloader->preload($records, DataBreachAdapter::PEOPLE);
+            }
+        }
     }
 
     private function recordOf(SlaDeadlineMonitor $monitor): Incident|DataBreach|null

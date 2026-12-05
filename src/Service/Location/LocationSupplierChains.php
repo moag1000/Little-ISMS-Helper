@@ -8,6 +8,7 @@ use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Entity\TransferImpactAssessment;
 use App\Privacy\GdprTransferZones;
+use App\Service\Deadline\PeopleCollectionPreloader;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -62,6 +63,16 @@ class LocationSupplierChains
             ->orderBy('s.name', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
+
+        // The chain walks every supplier's subcontractors and their children: two queries instead of one per node
+        // (149 statements on the dashboard).
+        $preloader = new PeopleCollectionPreloader($this->em);
+        $preloader->preload($suppliers, ['subcontractors']);
+        $nodes = [];
+        foreach ($suppliers as $supplier) {
+            array_push($nodes, ...$supplier->getSubcontractors()->toArray());
+        }
+        $preloader->preload($nodes, ['children']);
 
         $rows = [];
         $unplaced = 0;
