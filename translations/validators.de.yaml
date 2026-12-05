@@ -752,3 +752,6 @@ workflow_instance.validation.entity_id_positive: 'Die Entitäts-ID muss eine pos
 'write_rule.correction_reason.label': 'Begründung der Korrektur'
 'write_rule.correction_reason.help': 'Nur nötig, wenn ein beim Anlegen festgelegter Wert (z. B. Zeitpunkt des Bekanntwerdens) korrigiert wird. Steht mit altem und neuem Wert im Audit-Log.'
 'write_rule.correction_reason.required': 'Ein beim Anlegen festgelegter Wert wird nur mit Begründung korrigiert.'
+form:
+    error:
+        stale_version: 'Der Datensatz wurde inzwischen von jemand anderem geändert. Ihre Eingaben sind erhalten; bitte laden Sie die aktuelle Fassung in einem neuen Tab, gleichen Sie ab und speichern Sie erneut.'

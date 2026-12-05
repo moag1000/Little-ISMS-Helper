@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\DoraExitPlanRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -36,6 +37,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class DoraExitPlan
 {
+    use VersionedTrait;
+
     public const string TRIGGER_PLANNED_RENEWAL    = 'planned-renewal';
     public const string TRIGGER_CONCENTRATION_RISK = 'concentration-risk';
     public const string TRIGGER_FORCE_MAJEURE      = 'force-majeure';

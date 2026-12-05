@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\RiskApprovalConfigRepository;
 use App\Risk\RiskMatrixThresholds;
 use DateTimeImmutable;
@@ -30,6 +31,8 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 #[Assert\Callback('validateThresholdOrder')]
 class RiskApprovalConfig
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

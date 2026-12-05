@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\ActionItemRepository;
 use App\Validator\Constraint\SameTenantOwner;
 use DateTimeImmutable;
@@ -36,6 +37,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_action_item_task', columns: ['roadmap_task_id'])]
 class ActionItem
 {
+    use VersionedTrait;
+
     public const string STATUS_OPEN = 'open';
     public const string STATUS_PLANNED = 'planned';
     public const string STATUS_IN_PROGRESS = 'in_progress';

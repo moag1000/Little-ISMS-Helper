@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use DateTimeImmutable;
 use App\Entity\Person;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\CustomReportRepository;
 use App\Service\OwnerResolver;
 use App\Validator\Constraint\SameTenantOwner;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -30,6 +31,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class CustomReport
 {
+    use VersionedTrait;
+
     // Layout types
     public const LAYOUT_SINGLE = 'single';
     public const LAYOUT_TWO_COLUMN = 'two_column';

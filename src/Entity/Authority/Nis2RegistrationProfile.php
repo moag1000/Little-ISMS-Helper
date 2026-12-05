@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity\Authority;
 
 use App\Entity\Tenant;
+use App\Entity\Trait\VersionedTrait;
 use App\Entity\User;
 use App\Repository\Authority\Nis2RegistrationProfileRepository;
 use App\Validator\Constraint\SameTenantOwner;
@@ -36,6 +37,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class Nis2RegistrationProfile
 {
+    use VersionedTrait;
+
     /** ENISA NIS-2 entity categories */
     public const string CATEGORY_ESSENTIAL = 'essential';
     public const string CATEGORY_IMPORTANT = 'important';

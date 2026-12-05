@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Doctrine\SharedTenantRowsInterface;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\TagRepository;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -32,6 +33,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'uniq_tag_tenant_name', columns: ['tenant_id', 'name'])]
 class Tag implements SharedTenantRowsInterface
 {
+    use VersionedTrait;
+
     public const TYPE_FRAMEWORK = 'framework';
     public const TYPE_CLASSIFICATION = 'classification';
     public const TYPE_CUSTOM = 'custom';

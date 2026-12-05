@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\Bsi2004ExerciseLogRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -27,6 +28,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class Bsi2004ExerciseLog
 {
+    use VersionedTrait;
+
     public const string EXERCISE_TYPE_TABLETOP          = 'tabletop';
     public const string EXERCISE_TYPE_WALKTHROUGH       = 'walkthrough';
     public const string EXERCISE_TYPE_SIMULATION        = 'simulation';

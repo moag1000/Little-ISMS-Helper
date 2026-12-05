@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\AssetSubTypeRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
@@ -34,6 +35,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(name: 'idx_asset_sub_type_top_type', columns: ['top_type'])]
 class AssetSubType
 {
+    use VersionedTrait;
+
     /**
      * Canonical top-level types — ISO 27001 A.5.9 / BSI IT-Grundschutz Zielobjekt-Klassen.
      */

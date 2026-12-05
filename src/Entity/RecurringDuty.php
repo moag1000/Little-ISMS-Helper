@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\RecurringDutyRepository;
 use App\Util\LegalPeriod;
 use App\Validator\Constraint\SameTenantOwner;
@@ -27,6 +28,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'uniq_recurring_duty_tenant_key', columns: ['tenant_id', 'duty_key'])]
 class RecurringDuty
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

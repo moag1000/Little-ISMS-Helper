@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\TenantBrandingRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -21,6 +22,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'uq_tenant_branding_tenant', columns: ['tenant_id'])]
 class TenantBranding
 {
+    use VersionedTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

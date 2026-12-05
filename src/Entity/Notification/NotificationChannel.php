@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity\Notification;
 
 use App\Entity\Tenant;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\Notification\NotificationChannelRepository;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -20,6 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class NotificationChannel
 {
+    use VersionedTrait;
+
     public const TYPE_EMAIL   = 'email';
     public const TYPE_WEBHOOK = 'webhook';
     public const TYPE_IN_APP  = 'in_app';

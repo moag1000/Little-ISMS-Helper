@@ -4,28 +4,29 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Trait\IsmsScopeTrait;
-use DateTimeInterface;
-use DateTimeImmutable;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use ApiPlatform\Metadata\Delete;
+use App\Attribute\ManagerOrResponsibleField;
 use App\Attribute\RequiresModule;
+use App\Entity\Trait\IsmsScopeTrait;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\LocationRepository;
+use App\Service\OwnerResolver;
 use App\State\TenantAwareStateProcessor;
+use App\Validator\Constraint\SameTenantOwner;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;
-use App\Service\OwnerResolver;
-use App\Validator\Constraint\SameTenantOwner;
 use Symfony\Component\Serializer\Attribute\SerializedName;
-use App\Attribute\ManagerOrResponsibleField;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Location Entity
@@ -51,6 +52,8 @@ use App\Attribute\ManagerOrResponsibleField;
 )]
 class Location
 {
+    use VersionedTrait;
+
     use IsmsScopeTrait;
 
     #[ORM\Id]

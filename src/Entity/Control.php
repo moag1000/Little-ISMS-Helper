@@ -4,24 +4,25 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Attribute\ApiReadOnlyEvidence;
-use App\Attribute\ModuleField;
-use DateTimeInterface;
-use DateTimeImmutable;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
-use ApiPlatform\Metadata\Delete;
+use App\Attribute\ApiReadOnlyEvidence;
+use App\Attribute\ModuleField;
 use App\Entity\Trait\ControlResponsiblePersonTrait;
+use App\Entity\Trait\VersionedTrait;
 use App\Repository\ControlRepository;
 use App\State\TenantAwareStateProcessor;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -77,6 +78,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class Control
 {
+    use VersionedTrait;
+
     use ControlResponsiblePersonTrait;
 
     #[ORM\Id]

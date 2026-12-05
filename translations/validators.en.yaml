@@ -747,3 +747,6 @@ workflow_instance.validation.entity_id_positive: 'The entity ID must be a positi
 'write_rule.correction_reason.label': 'Reason for the correction'
 'write_rule.correction_reason.help': 'Only needed when a value fixed at creation (e.g. the time it became known) is corrected. Logged with the old and new value in the audit log.'
 'write_rule.correction_reason.required': 'A value fixed at creation is corrected only with a reason.'
+form:
+    error:
+        stale_version: 'The record has been changed by someone else in the meantime. Your input is kept; open the current version in a new tab, compare and save again.'

@@ -199,6 +199,19 @@ Ein Nachweis bleibt. Was abgeschlossen ist, wird archiviert, nicht gelöscht (IS
 | Einen Kommentar löscht nur ein Admin, nur mit Grund (Audit-Zeile ohne Text); Kommentare eines gelöschten Datensatzes gehen mit | `CommentController::delete`, `DeletionGuard` |
 | Eine Feststellung eines anderen Mandanten sieht nur der Super-Admin; Dokument wiederherstellen braucht vier Augen | `AuditFindingController::denyIfWrongTenant`, `config/workflows/document.yaml` |
 
+## Paralleles Bearbeiten
+
+Ein stilles Überschreiben ist Datenverlust. Jede Entität mit Bearbeiten-Formular trägt `VersionedTrait`; die Formulare
+tragen die geöffnete Version (`OptimisticLockFormExtension`), REST nimmt `If-Match` (`TenantAwareStateProcessor`), und
+eine echte Kollision auf Flush ist 409 statt 500 (`OptimisticLockSubscriber`, API-Platform `exception_to_status`).
+
+| Invariante | Beleg |
+|---|---|
+| Jede Entität hinter dem `data_class` eines FormTypes ist versioniert; Ausnahmen stehen mit Grund in `NOT_VERSIONED` | `VersionedEntitiesExposeVersionTest` |
+| Veraltete Formularfassung = Formularfehler, Eingaben bleiben; fehlendes Feld wird nicht geprüft | `OptimisticLockFormExtensionTest` |
+| Veraltetes `If-Match` an PUT/PATCH = 409 | `TenantAwareStateProcessorIfMatchTest` |
+| Der MCP-Schreibweg läuft als Unteranfrage über /api, also über denselben Prozessor und dieselbe 409-Abbildung; er sendet kein `If-Match` | `TenantAwareStateProcessorIfMatchTest` |
+
 ## Öffentliche Wege (S25)
 
 | Invariante | Beleg |
