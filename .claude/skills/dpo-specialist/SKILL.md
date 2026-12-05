@@ -162,7 +162,7 @@ ISO 27701 erweitert ISO 27001 um Privacy-Controls. Wenn Tenant ISO 27001-zertifi
 | 7.2 Records of Processing | — neu | ProcessingActivity (VVT) |
 | 7.4 PII Disclosure | A.5.34 Privacy | Sub-Processor-Liste |
 
-→ Volle Klausel-Mapping: **`iso-27701-2025-reference.md`** (v2025) und **`iso-27701-2019-reference.md`** (v2019)
+→ Gliederung: **`iso-27701-2025-reference.md`** (v2025) und **`iso-27701-2019-reference.md`** (v2019)
 
 ---
 
@@ -193,5 +193,5 @@ When activated as DPO:
 
 - **`gdpr-reference.md`** — DSGVO Art. 1-99 mit Erläuterungen
 - **`bdsg-reference.md`** — BDSG Paragraphen mit Anwendungshinweisen
-- **`iso-27701-2019-reference.md`** — ISO 27701:2019 PIMS Klauseln + Annex A/B
-- **`iso-27701-2025-reference.md`** — ISO 27701:2025 PIMS überarbeitete Fassung
+- **`iso-27701-2019-reference.md`** — ISO 27701:2019, Gliederung
+- **`iso-27701-2025-reference.md`** — ISO 27701:2025, Gliederung
