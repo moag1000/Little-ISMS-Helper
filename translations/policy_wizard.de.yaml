@@ -1432,6 +1432,7 @@ policy_wizard:
                 iso27701: 'ISO/IEC 27701'
                 soc2: 'SOC 2 (Trust Services Criteria)'
                 tisax: 'TISAX (VDA ISA)'
+                bcm: 'ISO 22301 (Business Continuity)'
         extension_heading: 'Ergänzung %standard%'
         dora_validity: 'DORA gilt seit 17.01.2025'
         climate_amendment: 'ISO/IEC 27001:2022/Amd 1:2024 (Klimawandel) berücksichtigt'

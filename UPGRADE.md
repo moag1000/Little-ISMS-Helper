@@ -357,6 +357,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Vorgaben wie Biometrie, Schleuse, Tier-Stufen und Aufbewahrungsstunden für Videoaufnahmen entfallen. Der
   Datenschutzabschnitt (bei gewählter DSGVO) wird weiter angehängt. Betreiber: Richtlinie zur physischen Sicherheit neu
   erzeugen.
+  Ebenso die Richtlinie zur Lieferantensicherheit (am Primärtext: NIS-2 Art. 21 Abs. 2 lit. d und Abs. 3, NIS-2-DVO
+  2024/2690 Anhang Nr. 5, DORA Art. 28 bis 30): Lieferantenverzeichnis mit Kritikalität, Bewertungstermin am
+  Lieferanten, Unterauftragnehmer am Datensatz, Ausstiegsplan für kritische Lieferanten. Lieferanten melden
+  Sicherheitsvorfälle „sofort“; feste Meldefristen in Stunden, die frühere Nennung der DORA-RTS 2024/1773 und falsche
+  Klauselzahlen entfallen. Betreiber: Richtlinie zur Lieferantensicherheit neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

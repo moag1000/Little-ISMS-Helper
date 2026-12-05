@@ -478,6 +478,71 @@ policy:
                     3:
                         label: 'CCTV scope and retention'
                         placeholder: 'e.g. entrance + server room; 72-hour retention; works-council agreement dated YYYY-MM-DD'
+        supplier_security:
+            v1:
+                title: 'Supplier Security Policy'
+                body: |-
+                    # Supplier Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} manages the security risks that arise from suppliers' products and services, from selection through the contract and monitoring to the end of the relationship.{{#dora}} It governs the risk from providers of information and communication technology services as part of the risk management of that technology; responsibility for outsourced functions always remains with {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all suppliers and service providers that process information of {{ tenant.legal_name }}, access its systems or premises, or deliver products and services for its operations, including cloud services and the subcontractors of these suppliers.{{#nis2}} {{ tenant.legal_name }} determines its own role in the supply chain and communicates it to its direct suppliers.{{/nis2}}
+
+                    ## 3. Supplier register and classification
+                    All suppliers are kept in the tool's supplier register, each with an owner, the services provided, the information processed and a criticality ({{ supplier.criticality_levels }}). Criticality depends on how much protection the information and services need, how strongly business processes depend on them and how easily the supplier can be replaced.{{#dora}} The register is also the register of information on all contracts for the use of information and communication technology services; it distinguishes contracts that support critical or important functions from the others.{{/dora}}
+
+                    ## 4. Selection
+                    Before a contract, the supplier is assessed, the more thoroughly the higher its criticality: security questionnaire, evidence such as certifications or audit reports and, for critical suppliers, an own audit. The risks are assessed and recorded in risk management. A supplier with open material deficiencies is only engaged once the treatment of the risks has been decided.{{#nis2}} Selection criteria also include the supplier's security practices including its development processes, the quality and resilience of its products and services, and the possibility of diversifying sources of supply and limiting dependencies.{{/nis2}}{{#dora}} Before the contract it is also assessed whether it supports a critical or important function, whether the supervisory conditions are met, whether it increases concentration risk, for example because the provider is not easily substitutable, and whether conflicts of interest arise. If the contract supports a critical or important function, the competent authority is informed in a timely manner about the planned contract, as it is when a function has become critical or important.{{/dora}}
+
+                    ## 5. Contracts
+                    Contracts with suppliers that process information or access systems cover at least:
+
+                    - the security requirements according to the protection need and the obligation to remediate vulnerabilities;
+                    - confidentiality and, for personal data, a data processing agreement reviewed beforehand by the data protection officer;
+                    - the obligation to report security incidents that may affect {{ tenant.legal_name }} immediately;
+                    - a right to audit or to audit reports;
+                    - consent to subcontractors, who must meet the same requirements;
+                    - disclosure of information only to the extent the service requires;
+                    - return and deletion of the information when the contract ends.
+                    {{#bcm}}- for suppliers on which time-critical business processes depend, continuity requirements: committed availability, the supplier's own contingency planning and an escalation path; the continuity strategy names alternative suppliers or manual fallback procedures for them.{{/bcm}}
+                    {{#nis2}}- requirements for the training, qualification and background verification of the staff deployed.{{/nis2}}{{#dora}}- the locations where the service is provided and data processed, with prior notice of changes, assistance in incidents at no or at pre-agreed cost, cooperation with the supervisory and resolution authorities, termination rights with minimum notice periods, access to the data also in the provider's insolvency, and its participation in security awareness training.{{/dora}}{{#dora}}- for critical or important functions additionally measurable service levels, reporting obligations, tested contingency plans of the provider, its participation in threat-led penetration testing, unrestricted rights of access, inspection and audit, and a mandatory transition period for exit.{{/dora}}
+
+                    ## 6. Supply chain
+                    A supplier's subcontractors are recorded on the supplier record, for critical suppliers with the whole known chain. Long or hard-to-oversee chains are taken into account in the classification.{{#dora}} For subcontractors in third countries, insolvency law, the recovery of data and the enforceability of data protection are assessed in particular.{{/dora}}
+
+                    ## 7. Monitoring
+                    Each supplier has a date for the next assessment on its record; the intervals depend on criticality, and "My Day" reminds the owner. Service reports, incidents and changed evidence are assessed. An assessment also takes place when something changes materially at the supplier or a significant incident occurs. Material deficiencies are escalated and recorded in risk management.{{#dora}} The frequency and scope of audits are set in advance on a risk basis. A contract can be terminated if the provider significantly breaches law or contract, if weaknesses in its risk management are evidenced, or if supervision is no longer effectively possible. The management body regularly reviews the risks from contracts for critical or important functions.{{/dora}}
+
+                    ## 8. Incidents at suppliers
+                    If a supplier reports a security incident or one becomes known, it is handled under the incident management policy. If it affects personal data, the data protection officer is involved immediately.
+
+                    ## 9. Cloud services
+                    For each cloud service it is recorded which security tasks lie with the provider and which with {{ tenant.legal_name }}, where the data is stored and who manages the keys. The own tasks, such as configuration, permissions and backup, are performed as for own systems. If personal data is processed outside the European Union, the transfer must be legally safeguarded.
+
+                    ## 10. End of the relationship
+                    For critical suppliers there is an exit plan: how services and data are brought back or transferred to another provider without interrupting operations. When the contract ends, access is revoked, information is returned and deletion is confirmed.{{#dora}} For services supporting critical or important functions, the exit plans are comprehensive, documented and tested, and are reviewed at the interval of the duty calendar; alternative solutions and transition plans are identified.{{/dora}}
+
+                    ## 11. Responsibilities
+                    - **Procurement:** carries out selection and contracting according to this policy.
+                    - **Supplier owners:** maintain the record, monitor performance and dates and escalate deficiencies.
+                    - **CISO:** sets the security requirements and assesses critical suppliers.
+                    - **Data protection officer:** reviews data processing agreements and transfers.
+
+                    ## 12. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident at a supplier.
+                tailoring_field:
+                    1:
+                        label: 'Supplier criticality levels used'
+                        placeholder: 'e.g. critical / significant / standard'
+                    2:
+                        label: 'Reporting channel for supplier security incidents'
+                        placeholder: 'e.g. phone number and mailbox of the security team named in the contract'
+                    3:
+                        label: 'Type of exit tests for critical suppliers'
+                        placeholder: 'e.g. tabletop exercise and full test in turn'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

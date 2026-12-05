@@ -478,6 +478,71 @@ policy:
                     3:
                         label: 'CCTV-Geltungsbereich und Aufbewahrungsfrist'
                         placeholder: 'z. B. Eingangsbereich und Serverraum; Aufbewahrung laut Betriebsvereinbarung vom JJJJ-MM-TT'
+        supplier_security:
+            v1:
+                title: 'Richtlinie zur Lieferantensicherheit'
+                body: |-
+                    # Richtlinie zur Lieferantensicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} die Sicherheitsrisiken steuert, die aus Produkten und Dienstleistungen von Lieferanten entstehen, von der Auswahl über den Vertrag und die Überwachung bis zum Ende der Zusammenarbeit.{{#dora}} Sie regelt das Risiko aus Dienstleistern der Informations- und Kommunikationstechnik als Teil des Risikomanagements dieser Technik; die Verantwortung für die ausgelagerten Funktionen bleibt jederzeit bei der {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Lieferanten und Dienstleister, die Informationen der {{ tenant.legal_name }} verarbeiten, auf ihre Systeme oder Räume zugreifen oder Produkte und Dienste für ihren Betrieb liefern, einschließlich Cloud-Diensten und der Unterauftragnehmer dieser Lieferanten.{{#nis2}} Die {{ tenant.legal_name }} legt dabei ihre eigene Rolle in der Lieferkette fest und teilt sie ihren direkten Lieferanten mit.{{/nis2}}
+
+                    ## 3. Lieferantenverzeichnis und Einstufung
+                    Alle Lieferanten stehen im Lieferantenverzeichnis des Tools, jeweils mit Verantwortlichem, erbrachten Leistungen, verarbeiteten Informationen und Kritikalität ({{ supplier.criticality_levels }}). Die Kritikalität richtet sich danach, wie schutzbedürftig die Informationen und Leistungen sind, wie stark Geschäftsprozesse davon abhängen und wie leicht sich der Lieferant ersetzen lässt.{{#dora}} Das Verzeichnis ist zugleich das Informationsregister über alle Verträge zur Nutzung von Dienstleistungen der Informations- und Kommunikationstechnik; es unterscheidet Verträge, die kritische oder wichtige Funktionen unterstützen, von den übrigen.{{/dora}}
+
+                    ## 4. Auswahl
+                    Vor einem Vertrag wird der Lieferant geprüft, und zwar umso gründlicher, je höher seine Kritikalität ist: Sicherheitsfragebogen, Nachweise wie Zertifizierungen oder Prüfberichte und bei kritischen Lieferanten auch ein eigenes Audit. Die Risiken werden bewertet und im Risikomanagement erfasst. Ein Lieferant mit offenen wesentlichen Mängeln wird erst beauftragt, wenn die Behandlung der Risiken entschieden ist.{{#nis2}} Kriterien der Auswahl sind auch die Sicherheitspraxis des Lieferanten einschließlich seiner Entwicklungsprozesse, die Qualität und Widerstandsfähigkeit seiner Produkte und Dienste sowie die Möglichkeit, Bezugsquellen zu streuen und Abhängigkeiten zu begrenzen.{{/nis2}}{{#dora}} Vor dem Vertrag wird außerdem bewertet, ob er eine kritische oder wichtige Funktion unterstützt, ob die aufsichtsrechtlichen Bedingungen erfüllt sind, ob er das Konzentrationsrisiko erhöht, etwa weil der Dienstleister nicht ohne Weiteres ersetzbar ist, und ob Interessenkonflikte entstehen. Unterstützt der Vertrag eine kritische oder wichtige Funktion, wird die zuständige Behörde zeitnah über den geplanten Vertrag unterrichtet, ebenso, wenn eine Funktion kritisch oder wichtig geworden ist.{{/dora}}
+
+                    ## 5. Verträge
+                    Verträge mit Lieferanten, die Informationen verarbeiten oder auf Systeme zugreifen, regeln mindestens:
+
+                    - die Sicherheitsanforderungen nach dem Schutzbedarf und die Pflicht, Schwachstellen zu beheben;
+                    - Vertraulichkeit und, bei personenbezogenen Daten, einen Vertrag zur Auftragsverarbeitung, den die oder der Datenschutzbeauftragte vorher prüft;
+                    - die Pflicht, Sicherheitsvorfälle, die die {{ tenant.legal_name }} betreffen können, sofort zu melden;
+                    - ein Recht auf Prüfung oder auf Prüfberichte;
+                    - die Zustimmung zu Unterauftragnehmern, die dieselben Anforderungen erfüllen müssen;
+                    - die Weitergabe von Informationen nur in dem Umfang, den die Leistung erfordert;
+                    - Rückgabe und Löschung der Informationen bei Vertragsende.
+                    {{#bcm}}- bei Lieferanten, von denen zeitkritische Geschäftsprozesse abhängen, Anforderungen an die Kontinuität: zugesagte Verfügbarkeit, eigene Notfallplanung des Lieferanten und ein Eskalationsweg; die Kontinuitätsstrategie nennt für sie Ausweichlieferanten oder manuelle Ersatzverfahren.{{/bcm}}
+                    {{#nis2}}- Anforderungen an Schulung, Qualifikation und Zuverlässigkeitsüberprüfung der eingesetzten Mitarbeitenden.{{/nis2}}{{#dora}}- die Standorte der Leistungserbringung und der Datenverarbeitung samt vorheriger Mitteilung von Änderungen, die Unterstützung bei Vorfällen ohne oder zu vorab festgelegten Kosten, die Zusammenarbeit mit den Aufsichts- und Abwicklungsbehörden, Kündigungsrechte mit Mindestfristen, den Zugang zu den Daten auch bei Insolvenz des Dienstleisters und seine Teilnahme an Sicherheitsschulungen.{{/dora}}{{#dora}}- bei kritischen oder wichtigen Funktionen zusätzlich messbare Leistungsziele, Berichtspflichten, getestete Notfallpläne des Dienstleisters, seine Mitwirkung an bedrohungsorientierten Penetrationstests, uneingeschränkte Zugangs-, Inspektions- und Auditrechte und einen verbindlichen Übergangszeitraum für den Ausstieg.{{/dora}}
+
+                    ## 6. Lieferkette
+                    Unterauftragnehmer eines Lieferanten werden am Lieferanten-Datensatz erfasst, bei kritischen Lieferanten mit der ganzen bekannten Kette. Lange oder schwer überschaubare Ketten werden bei der Einstufung berücksichtigt.{{#dora}} Bei Unterauftragnehmern in Drittländern werden insbesondere das Insolvenzrecht, die Wiederherstellung der Daten und die Durchsetzbarkeit des Datenschutzes bewertet.{{/dora}}
+
+                    ## 7. Überwachung
+                    Jeder Lieferant hat am Datensatz einen Termin für die nächste Bewertung; die Abstände richten sich nach der Kritikalität, und „Mein Tag“ erinnert die verantwortliche Person. Bewertet werden Leistungsberichte, Vorfälle und geänderte Nachweise. Außerdem wird bewertet, wenn sich beim Lieferanten wesentlich etwas ändert oder ein erheblicher Vorfall eintritt. Wesentliche Mängel werden eskaliert und im Risikomanagement erfasst.{{#dora}} Häufigkeit und Umfang von Audits werden vorab risikobasiert festgelegt. Ein Vertrag kann gekündigt werden, wenn der Dienstleister erheblich gegen Recht oder Vertrag verstößt, wenn Schwächen in seinem Risikomanagement nachgewiesen sind oder wenn die Aufsicht nicht mehr wirksam möglich ist. Das Leitungsorgan überprüft regelmäßig die Risiken aus Verträgen für kritische oder wichtige Funktionen.{{/dora}}
+
+                    ## 8. Vorfälle bei Lieferanten
+                    Meldet ein Lieferant einen Sicherheitsvorfall oder wird einer bekannt, wird er nach der Richtlinie zum Vorfallmanagement behandelt. Betrifft er personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort beteiligt.
+
+                    ## 9. Cloud-Dienste
+                    Für jeden Cloud-Dienst ist festgehalten, welche Sicherheitsaufgaben beim Anbieter und welche bei der {{ tenant.legal_name }} liegen, wo die Daten gespeichert werden und wer die Schlüssel verwaltet. Die eigenen Aufgaben, etwa Konfiguration, Berechtigungen und Sicherung, werden wie bei eigenen Systemen erfüllt. Werden personenbezogene Daten außerhalb der Europäischen Union verarbeitet, muss die Übermittlung rechtlich abgesichert sein.
+
+                    ## 10. Ende der Zusammenarbeit
+                    Für kritische Lieferanten gibt es einen Ausstiegsplan: wie Leistungen und Daten zurückgeholt oder auf einen anderen Anbieter übertragen werden, ohne den Betrieb zu unterbrechen. Bei Vertragsende werden Zugänge entzogen, Informationen zurückgegeben und die Löschung bestätigt.{{#dora}} Für Dienstleistungen, die kritische oder wichtige Funktionen unterstützen, sind die Ausstiegspläne umfassend, dokumentiert, getestet und werden im Turnus des Pflichtenkalenders überprüft; alternative Lösungen und Übergangspläne sind ermittelt.{{/dora}}
+
+                    ## 11. Verantwortlichkeiten
+                    - **Einkauf:** führt Auswahl und Vertragsschluss nach dieser Richtlinie durch.
+                    - **Verantwortliche für den Lieferanten:** pflegen den Datensatz, überwachen Leistung und Termine und eskalieren Mängel.
+                    - **CISO:** legt die Sicherheitsanforderungen fest und bewertet kritische Lieferanten.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Verträge zur Auftragsverarbeitung und Übermittlungen.
+
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Vorfall bei einem Lieferanten.
+                tailoring_field:
+                    1:
+                        label: 'Verwendete Kritikalitätsstufen für Lieferanten'
+                        placeholder: 'z. B. kritisch / wesentlich / standard'
+                    2:
+                        label: 'Meldeweg für Sicherheitsvorfälle von Lieferanten'
+                        placeholder: 'z. B. Rufnummer und Postfach des Sicherheitsteams, die im Vertrag stehen'
+                    3:
+                        label: 'Art der Ausstiegstests für kritische Lieferanten'
+                        placeholder: 'z. B. Planspiel und vollständiger Test im Wechsel'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
