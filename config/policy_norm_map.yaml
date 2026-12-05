@@ -58,3 +58,51 @@ access_control:
     tisax:
         'VDA ISA 4.1.1': [4, 7]
         'VDA ISA 4.1.2': [3]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): RTS (EU) 2024/1774 Art. 6 policy on encryption and
+# cryptographic controls (at rest, in transit, in use, internal and external connections, selection criteria, update
+# for cryptanalysis, remediation recorded), Art. 7 key lifecycle, key replacement, certificate register, renewal;
+# NIS-2 Art. 21(2)(h); NIS-2 implementing regulation (EU) 2024/2690 annex no. 9 (type/strength/quality per asset class,
+# key management incl. logging and activation periods, planned review).
+cryptography:
+    iso27001:
+        'A.8.24': [1, 3, 4, 5, 6, 7, 8, 9, 11, 12]
+        'A.5.14': [5]
+        'A.8.25': [10]
+        'A.8.26': [10]
+    nis2:
+        'Art. 21(2)(h)': [3, 4, 5, 6, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 9': [4, 6, 8, 13]
+    dora:
+        'Art. 9(2)': [1]
+        'RTS (EU) 2024/1774 Art. 6': [1, 3, 4, 5, 8]
+        'RTS (EU) 2024/1774 Art. 7': [6, 7]
+    bsi:
+        'CON.1': [3, 4, 6, 7]
+    gspp:
+        'DEV.1.1': [10]
+        'ASST.4.1': [5]
+        'ASST.4.2': [5]
+        'ASST.4.5': [9]
+        'BER.7.1': [6]
+        'BER.7.6': [6]
+        'BER.7.8': [6]
+        'BER.7.15': [6]
+        'BES.2.1': [9]
+        'BES.4.1': [9]
+        'BES.4.2': [9]
+        'BES.4.3': [9]
+        'BES.4.5': [9]
+        'BES.4.6': [9]
+        'BES.4.5.1': [10]
+        'DEV.2.1': [10]
+        'DEV.6.1': [8]
+        'KONF.2.2': [4]
+        'KONF.10.2': [4, 10]
+        'KONF.14.1': [5]
+    c5:
+        'CRY-01': [4, 6]
+    soc2:
+        'C1.1': [3, 5]
+        'CC6.7': [5]
+    tisax:
+        'VDA ISA 5.1.1': [3, 4, 6, 8]

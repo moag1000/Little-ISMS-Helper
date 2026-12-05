@@ -346,6 +346,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (Norm, Anforderung, Abschnitt der Richtlinie; nur die gewählten Normen), was eine weitere Norm verlangt, steht im
   betroffenen Satz, und die angehängten Abschnitte „Ergänzung …“ samt Norm-Anker-Zeile entfallen für dieses Thema
   (`config/policy_norm_map.yaml`). Die übrigen Richtlinien folgen. Betreiber: Zugriffsrichtlinie neu erzeugen.
+  Die Kryptografie-Richtlinie folgt demselben Muster (am Primärtext: DORA-RTS 2024/1774 Art. 6 und 7, NIS-2-DVO
+  2024/2690 Anhang Nr. 9): Freigabeliste und Zertifikate im Kryptoinventar (Register „Kryptoobjekte“), Schlüsselwechsel
+  und Prüfung der Freigabeliste im Turnus des Pflichtenkalenders, feste Mindestregeln nur für TLS-Versionen und
+  gebrochene Verfahren. Die frühere Pflicht zu Schlüssellängen, Hardware-Sicherheitsmodul und festen Sperrfristen
+  entfällt. Betreiber: Turnus „Schlüsselwechsel“ und „Prüfung der Kryptoagilität“ im Pflichtenkalender prüfen, dann die
+  Kryptografie-Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
