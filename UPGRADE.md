@@ -418,6 +418,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   verwaltete Geräte, private Geräte nur im getrennten Bereich, Verlust, Beteiligung der Arbeitnehmervertretung.
   Produktnamen, feste Sperrzeiten und Kennzahlenziele entfallen (Sperrzeit als Anpassungsfeld). Betreiber: Richtlinie
   neu erzeugen.
+  Ebenso die Richtlinie zum Management von Informationswerten (am Primärtext: DORA Art. 8, RTS 2024/1774 Art. 4 und 5,
+  NIS-2-DVO 2024/2690 Anhang Nr. 12.2 bis 12.5): Inventar im ISMS mit Pflichtangaben, Verantwortung, Wechseldatenträger,
+  Rückgabe, Aussonderung mit Verweis auf die Richtlinie zur physischen Sicherheit. Attributtabellen, Löschnormen,
+  Abgleichsintervalle und Kennzahlenziele entfallen. Betreiber: Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

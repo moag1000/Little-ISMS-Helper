@@ -1036,6 +1036,52 @@ policy:
                         label: 'Device management tool'
                         placeholder: 'e.g. the operating system vendor''s central device management'
 
+        asset_management:
+            v1:
+                title: 'Asset Management Policy'
+                body: |-
+                    # Asset Management Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} records its information and associated assets, appoints owners and protects the assets throughout their life cycle.
+
+                    ## 2. Scope
+                    The policy applies to information, hardware, software, cloud services, networks, storage media and supporting services within the scope of the information security management system, also at external sites and at service providers, and to everyone who uses or manages such assets.
+
+                    ## 3. Inventory
+                    All assets are recorded in the ISMS inventory, with a unique identifier, type, physical or logical location, owner, classification, the business processes and services they support and their dependencies on other assets. Assets that process personal data are linked to the related processing activities. Changes are recorded in a traceable way. The inventory is reviewed regularly and after material changes; it is the basis for risk assessment, vulnerability management, access control and continuity planning.{{#nis2}} The inventory also contains the list of operations and services with their description, and the availability requirements of the assets are aligned with the recovery objectives of the continuity plan.{{/nis2}}{{#dora}} For ICT assets the inventory also records the business continuity requirements with recovery time and recovery point objectives, the accessibility via external networks including the internet, the end of support by the vendor or service provider, the configuration and the processes that depend on ICT third-party service providers. Criticality is assessed by defined criteria: the ICT risk of the functions supported and the impact of a loss of confidentiality, integrity and availability. The classification and documentation are reviewed at least once a year. For ICT legacy systems a specific risk assessment is carried out at least once a year and before and after connecting new technologies, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
+
+                    ## 4. Ownership of assets
+                    Every asset has an owner. The owner sets the protection requirements, decides on access and use and keeps the inventory entry up to date. Technical operation may be delegated to others; the responsibility remains.
+
+                    ## 5. Life cycle and use
+                    Assets are protected according to their classification from acquisition through use, storage and transport to disposal; the rules per level are in the information classification and handling policy. The acceptable use policy governs which use is permitted.
+
+                    ## 6. Removable media
+                    Ports for removable media are technically blocked unless operational reasons for their use are defined. Files on removable media are not executed automatically, and the media are checked for malware before use. Storage, transport, encryption and disposal follow the physical security policy.
+
+                    ## 7. Return
+                    At the end of employment or of the contract, devices, storage media, keys, badges and documents are returned and business data on private devices is deleted; return and deletion are documented. If a return is not possible, the assets concerned are prevented from accessing systems of {{ tenant.legal_name }} any further. Access ends according to the access control policy.
+
+                    ## 8. Disposal
+                    Devices and storage media are erased or destroyed according to the physical security policy before they are disposed of, passed on or reused. The inventory entry is closed with the proof.
+
+                    ## 9. Responsibilities
+                    - **Asset owners:** set the protection requirements, decide on access and keep their entries up to date.
+                    - **IT operations:** maintains the technical data in the inventory, blocks removable media and takes back devices.
+                    - **HR and line managers:** initiate the return when someone leaves.
+                    - **CISO:** owns this policy and checks the inventory for completeness.
+
+                    ## 10. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in assets, processes or risks.
+                tailoring_field:
+                    1:
+                        label: 'Types of assets in the inventory'
+                        placeholder: 'e.g. information, applications, servers, workstations, cloud services, network components'
+                    2:
+                        label: 'Approved removable media'
+                        placeholder: 'e.g. encrypted USB drives issued by IT'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

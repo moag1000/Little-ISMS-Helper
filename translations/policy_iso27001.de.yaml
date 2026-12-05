@@ -1036,6 +1036,52 @@ policy:
                         label: 'Werkzeug der Geräteverwaltung'
                         placeholder: 'z. B. zentrale Geräteverwaltung des Betriebssystemherstellers'
 
+        asset_management:
+            v1:
+                title: 'Richtlinie zum Management von Informationswerten'
+                body: |-
+                    # Richtlinie zum Management von Informationswerten der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informationen und die zugehörigen Werte erfasst, Verantwortliche bestimmt und die Werte über ihren ganzen Lebenszyklus schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für Informationen, Hardware, Software, Cloud-Dienste, Netze, Datenträger und unterstützende Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, auch an externen Standorten und bei Dienstleistern, und für alle, die solche Werte nutzen oder verwalten.
+
+                    ## 3. Inventar
+                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung, und die Verfügbarkeitsanforderungen der Werte sind an die Wiederherstellungsziele des Notfallplans angepasst.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 4. Verantwortung für Werte
+                    Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
+
+                    ## 5. Lebenszyklus und Nutzung
+                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Assets.
+
+                    ## 6. Wechseldatenträger
+                    Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.
+
+                    ## 7. Rückgabe
+                    Bei Ende der Beschäftigung oder des Auftrags werden Geräte, Datenträger, Schlüssel, Ausweise und Unterlagen zurückgegeben und dienstliche Daten auf privaten Geräten gelöscht; Rückgabe und Löschung werden dokumentiert. Ist eine Rückgabe nicht möglich, wird verhindert, dass die betroffenen Werte weiter auf Systeme der {{ tenant.legal_name }} zugreifen. Zugänge enden nach der Zugriffsrichtlinie.
+
+                    ## 8. Aussonderung
+                    Geräte und Datenträger werden nach der Richtlinie zur physischen Sicherheit gelöscht oder vernichtet, bevor sie entsorgt, weitergegeben oder wiederverwendet werden. Der Inventareintrag wird mit dem Nachweis geschlossen.
+
+                    ## 9. Verantwortlichkeiten
+                    - **Verantwortliche für Werte:** legen den Schutzbedarf fest, entscheiden über Zugriff und halten ihre Einträge aktuell.
+                    - **IT-Betrieb:** pflegt die technischen Daten im Inventar, sperrt Wechseldatenträger und nimmt Geräte zurück.
+                    - **Personalabteilung und Führungskräfte:** stoßen die Rückgabe beim Ausscheiden an.
+                    - **CISO:** verantwortet diese Richtlinie und prüft das Inventar auf Vollständigkeit.
+
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Arten von Werten im Inventar'
+                        placeholder: 'z. B. Informationen, Anwendungen, Server, Arbeitsplätze, Cloud-Dienste, Netzkomponenten'
+                    2:
+                        label: 'Zugelassene Wechseldatenträger'
+                        placeholder: 'z. B. verschlüsselte USB-Speicher aus dem IT-Bestand'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
