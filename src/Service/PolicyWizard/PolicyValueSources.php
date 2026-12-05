@@ -21,6 +21,8 @@ final class PolicyValueSources
     public const array DUTY_VARIABLES = [
         'access.review_months' => 'access_review_campaign',
         'access.privileged_review_months' => 'privileged_access_review',
+        'crypto.key_rotation_months' => 'crypto_key_rotation',
+        'crypto.agility_review_months' => 'crypto_agility_review',
     ];
 
     public const string REVIEW_INTERVAL = 'review.interval_months';

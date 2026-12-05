@@ -327,6 +327,85 @@ policy:
                     privileged_access_tooling:
                         label: 'PAM Tool and Privileged Access Strategy'
                         placeholder: 'Example: "PAM solution: CyberArk PAM. Just-in-time entitlements via JIT tokens (8 h validity). Four-eyes approval for all Domain Admin actions. Session recording for all privileged sessions, retained for 12 months."'
+        cryptography:
+            v1:
+                title: 'Cryptography Policy'
+                body: |-
+                    # Cryptography Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy defines when {{ tenant.legal_name }} encrypts or signs information, which methods are approved for it and how keys and certificates are managed.{{#dora}} It is the policy on encryption and cryptographic controls within the information and communication technology security policies.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all systems, applications, cloud services, storage media and data transfers of {{ tenant.legal_name }}, and to all staff and service providers who set up, operate or develop cryptographic methods.
+
+                    ## 3. Principles
+                    - **By protection need:** whether and how strongly information is encrypted follows from its classification and the risk assessment.
+                    - **Recognised methods only:** published, recognised methods and libraries are used. No own cryptographic methods are developed.
+                    - **Replaceable:** methods and key lengths must be changeable without rebuilding the application.
+                    - **Known:** every cryptographic object in use, that is method, key, certificate, protocol or library, is recorded with its owner in the crypto inventory.
+
+                    ## 4. Approved methods
+                    The CISO keeps the list of approved methods, protocols and minimum key lengths in the crypto inventory.{{#bsi}} The list follows the BSI's recommendations on cryptographic methods and key lengths.{{/bsi}}{{#nis2}} For each class of information it sets the type, strength and quality of encryption.{{/nis2}} For all systems:
+
+                    - Data is transferred with TLS 1.2 at least; new connections should use TLS 1.3. SSL and TLS 1.0 and 1.1 are not permitted.
+                    - DES, Triple DES and RC4 are not used, MD5 and SHA-1 not for signatures, certificates or passwords.
+                    - Passwords are stored only with a hash method designed for passwords, with salt.
+
+                    A method that is not on the list is used only once the CISO has added it.{{#dora}} The selection takes account of recognised standards and leading practices and of the classification of the systems concerned.{{/dora}}
+
+                    ## 5. When information is encrypted
+                    - **Transfer:** information classified "internal" or higher is transferred outside the own network only in encrypted form. The information transfer policy covers e-mail and file exchange.{{#dora}} Internal network connections and all transfers with external parties are encrypted as well.{{/dora}}
+                    - **Storage:** the handling matrix of the classification policy sets what is encrypted at rest. Laptops, mobile devices, removable media and backups outside the data centre are always fully encrypted.
+                    {{#dora}}- **Processing:** where necessary, data in use is encrypted as well. Where that is not possible, it is processed in a separate and protected environment.{{/dora}}
+
+                    ## 6. Key management
+                    For every key it is defined how it is generated, distributed, activated, stored, backed up, renewed, revoked, recovered and destroyed. In addition:
+
+                    - Keys are generated with tested random number generators and kept apart from the data they protect.
+                    - Secrets such as keys, passwords and access tokens are not kept in source code, configuration files or container images, but in a tool for managing secrets.
+                    - Only the people and services that need a key for their task have access to it.
+                    - Keys are changed at the interval in the duty calendar, currently every {{ crypto.key_rotation_months }} months, and also as soon as an authorised person who knew the key leaves.
+                    - A compromised or suspected key is revoked and replaced immediately; the case is reported as a security incident.
+                    - Keys without which backed-up data could no longer be read are escrowed so that they can be recovered only under the four-eyes principle.
+                    {{#nis2}}- Every key has a defined validity period after which it is deactivated, and all key management activities are logged.{{/nis2}}
+
+                    ## 7. Certificates
+                    Certificates are recorded with owner and expiry date in the crypto inventory and renewed before they expire. Renewal should be automatic; where it is not, the expiry date is set as the review date in the crypto inventory.{{#dora}} For the systems that support critical or important functions, the register covers all certificates and certificate stores and is kept up to date continuously; certificates are renewed without undue delay before they expire.{{/dora}}
+
+                    ## 8. Updating and quantum computers
+                    The CISO reviews the approved list every {{ crypto.agility_review_months }} months and also when a method in use is considered weakened. A weakened method is handled like a vulnerability: the cryptographic objects concerned are prioritised by protection period and damage and replaced through change management.
+
+                    For the move to methods that are secure against quantum computers as well: information with the longest protection period is migrated first. New systems should support such methods or allow them to be added.{{#dora}} Where a method cannot be replaced in time or a recognised standard cannot be met, remediation and monitoring measures are taken; they are recorded with their justification.{{/dora}}
+
+                    ## 9. Cloud services and service providers
+                    For cloud services it is decided, and recorded in the crypto inventory, who manages the keys. Where the provider manages them, the contract must cover the separation of keys from other customers, their destruction at the end of the contract and a right to audit. For confidential information, {{ tenant.legal_name }} should manage the keys itself. When software and services are procured, it is checked which methods they use and whether these can be replaced.
+
+                    ## 10. Development
+                    In-house applications use only maintained, recognised libraries in their standard configuration for cryptography. Code reviews look for typical errors such as hard-coded keys, reused initialisation vectors and weak random numbers. The secure development policy covers the details.
+
+                    ## 11. Exceptions
+                    A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date; it is recorded in risk management.
+
+                    ## 12. Responsibilities
+                    - **CISO:** keeps the approved list and the crypto inventory, decides on adding and retiring methods.
+                    - **IT operations:** sets up and operates encryption, key management and certificate management.
+                    - **Development:** implements cryptography in in-house applications according to section 10.
+                    - **Owners of cryptographic objects:** keep their entries in the crypto inventory up to date.
+
+                    ## 13. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also when a method in use is considered weakened.
+                tailoring_field:
+                    1:
+                        label: 'Cryptographic baseline source'
+                        placeholder: 'e.g. recommendations of the national cybersecurity authority, key stores on certified hardware.'
+                    2:
+                        label: 'KMS/HSM solution in use'
+                        placeholder: 'e.g. AWS KMS in eu-central-1 for cloud services, dedicated HSM clusters in Frankfurt for on-premises applications.'
+                    3:
+                        label: 'PQC migration window'
+                        placeholder: 'e.g. hybrid TLS pilot from Q3/2026, full PQC readiness by end of 2028 for all externally exposed services.'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'
