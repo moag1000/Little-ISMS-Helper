@@ -14,7 +14,7 @@ import path from 'node:path';
  * fails, and MAX_HOOKS may only go down. New class → write its rule or use an existing variant.
  */
 const ROOT = path.resolve(__dirname, '../../..');
-const MAX_HOOKS = 95;
+const MAX_HOOKS = 57;
 
 function walk(dir, ext, out = []) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

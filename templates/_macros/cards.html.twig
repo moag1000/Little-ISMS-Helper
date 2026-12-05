@@ -24,7 +24,7 @@
   - actions: Optional HTML for action buttons (use {% set %} block)
 #}
 {% macro status_card(title, icon, status, border_color, content, actions) %}
-    <section class="fa-section fa-section--bordered fa-section--{{ border_color|default('neutral') }} h-100">
+    <section class="fa-section fa-section--{{ border_color|default('neutral') }} h-100">
         <div class="fa-section__header">
             <h3 class="fa-section__title">
                 <i class="fa-icon fa-icon--{{ icon }}" aria-hidden="true"></i> {{ title }}

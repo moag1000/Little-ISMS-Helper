@@ -85,8 +85,8 @@
                 {% block table_head %}
                     <tr>
                         <th scope="col" class="fa-table__th">{{ 'planning.report.col.group'|trans({}, 'planning') }}</th>
-                        <th scope="col" class="fa-table__th fa-table__th--numeric">{{ 'planning.report.col.planned_pt'|trans({}, 'planning') }}</th>
-                        <th scope="col" class="fa-table__th fa-table__th--numeric">{{ 'planning.report.col.share_pct'|trans({}, 'planning') }}</th>
+                        <th scope="col" class="fa-table__th fa-table__th--num">{{ 'planning.report.col.planned_pt'|trans({}, 'planning') }}</th>
+                        <th scope="col" class="fa-table__th fa-table__th--num">{{ 'planning.report.col.share_pct'|trans({}, 'planning') }}</th>
                         <th scope="col" class="fa-table__th" style="width:30%">{{ 'planning.report.col.share_bar'|trans({}, 'planning') }}</th>
                     </tr>
                 {% endblock %}
@@ -95,8 +95,8 @@
                     {% for row in byGroup %}
                         <tr class="fa-table__row">
                             <td class="fa-table__cell">{{ row.label }}</td>
-                            <td class="fa-table__cell fa-table__cell--numeric">{{ row.plannedPt }}</td>
-                            <td class="fa-table__cell fa-table__cell--numeric">{{ row.sharePct }}%</td>
+                            <td class="fa-table__cell fa-table__cell--num">{{ row.plannedPt }}</td>
+                            <td class="fa-table__cell fa-table__cell--num">{{ row.sharePct }}%</td>
                             <td class="fa-table__cell">
                                 {{ _fa_progress.render({
                                     value: row.sharePct,
@@ -125,14 +125,14 @@
             {% block table_head %}
                 <tr>
                     <th scope="col" class="fa-table__th">{{ 'planning.report.col.scope'|trans({}, 'planning') }}</th>
-                    <th scope="col" class="fa-table__th fa-table__th--numeric">{{ 'planning.report.col.effort_pt'|trans({}, 'planning') }}</th>
+                    <th scope="col" class="fa-table__th fa-table__th--num">{{ 'planning.report.col.effort_pt'|trans({}, 'planning') }}</th>
                 </tr>
             {% endblock %}
             {% block table_body %}
                 {% for row in byScope %}
                     <tr class="fa-table__row">
                         <td class="fa-table__cell">{{ row.scope }}</td>
-                        <td class="fa-table__cell fa-table__cell--numeric">{{ row.plannedEffortPt }}</td>
+                        <td class="fa-table__cell fa-table__cell--num">{{ row.plannedEffortPt }}</td>
                     </tr>
                 {% endfor %}
             {% endblock %}

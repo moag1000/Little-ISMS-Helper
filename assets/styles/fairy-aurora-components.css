@@ -9954,3 +9954,40 @@ a.fa-tabs__nav-item {
 .fa-diff-cell--unchanged {
     color: var(--text-muted);
 }
+
+/* Breach wizard review step: label/value tiles on surface-2. */
+.fa-modal--wizard__review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-3);
+}
+.fa-modal--wizard__review-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+}
+.fa-modal--wizard__review-label {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.fa-modal--wizard__review-value {
+    color: var(--fg);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* SSO preset cards: sso-wizard toggles .is-selected; the hidden radio precedes the card. */
+.fa-feature-card--selectable { cursor: pointer; }
+.fa-feature-card--selectable.is-selected,
+input:checked + .fa-feature-card--selectable {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+}
+input:focus-visible + .fa-feature-card--selectable {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}

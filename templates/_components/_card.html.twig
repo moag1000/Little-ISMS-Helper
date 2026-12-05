@@ -100,7 +100,7 @@
 {% elseif variant == 'bordered' %}
     {# 'bordered' uses .fa-section + a left-border accent class.
        BC alias card-border-left-{color} kept for current CSS. #}
-    {% set cardClasses = ['fa-section', 'fa-section--bordered', 'fa-section--' ~ faBorderColor, 'card', 'card-border-left-' ~ borderColor] %}
+    {% set cardClasses = ['fa-section', 'fa-section--' ~ faBorderColor, 'card', 'card-border-left-' ~ borderColor] %}
 {% else %}
     {# default — pure Aurora .fa-section as primary, .card as BC-tail #}
     {% set cardClasses = ['fa-section', 'card'] %}

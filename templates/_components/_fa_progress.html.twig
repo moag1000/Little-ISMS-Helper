@@ -35,7 +35,7 @@
     {% set segTotal = 0 %}
     {% for seg in args.segments %}{% set segTotal = segTotal + seg.value|default(0) %}{% endfor %}
     {% set segMax = args.max is defined ? args.max : segTotal %}
-    <div class="progress fa-progress fa-progress--{{ size }} fa-progress--stacked {{ class }}"
+    <div class="progress fa-progress--{{ size }} {{ class }}"
          {% if args.id is defined and args.id %}id="{{ args.id }}"{% endif %}
          {% if label %}role="group" aria-label="{{ label }}"{% endif %}
          {%- for k, v in attrs %} {{ k }}="{{ v }}"{% endfor %}>
@@ -56,7 +56,7 @@
     {% if pct < 0 %}{% set pct = 0 %}{% endif %}
     {% if pct > 100 %}{% set pct = 100 %}{% endif %}
 
-    <div class="progress fa-progress fa-progress--{{ size }} fa-progress--{{ tone }} {{ class }}"
+    <div class="progress fa-progress--{{ size }} fa-progress--{{ tone }} {{ class }}"
          {% if args.id is defined and args.id %}id="{{ args.id }}"{% endif %}
          role="progressbar"
          aria-label="{{ label ?: 'common.progress'|trans({}, 'messages') }}"

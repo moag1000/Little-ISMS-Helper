@@ -21,7 +21,7 @@
     'info':    'ui.system.status.maintenance'
 } %}
 
-<span class="fa-topbar-status"
+<span
       title="{{ (systemLabelKey[systemTone] ?? 'ui.system.status.operational')|trans({}, 'ui')|default('System operational') }}">
     {{ pill.render(
         (systemLabelKey[systemTone] ?? 'ui.system.status.operational')|trans({}, 'ui')|default('Operational'),

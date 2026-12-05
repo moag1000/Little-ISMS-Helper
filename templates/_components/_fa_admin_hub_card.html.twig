@@ -43,7 +43,7 @@
         <p class="fa-admin-hub-card__desc">{{ opts.description }}</p>
         <div class="fa-admin-hub-card__foot">
             {% if comingSoon %}
-                <span class="fa-admin-hub-card__badge fa-admin-hub-card__badge--soon">
+                <span class="fa-admin-hub-card__badge">
                     {{ 'admin.hub.coming_soon'|trans({}, 'admin') }}
                 </span>
             {% elseif opts.count is defined and opts.count is not null %}
