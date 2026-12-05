@@ -1049,7 +1049,7 @@ policy:
                     Die Richtlinie gilt für Informationen, Hardware, Software, Cloud-Dienste, Netze, Datenträger und unterstützende Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, auch an externen Standorten und bei Dienstleistern, und für alle, die solche Werte nutzen oder verwalten.
 
                     ## 3. Inventar
-                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung, und die Verfügbarkeitsanforderungen der Werte sind an die Wiederherstellungsziele des Notfallplans angepasst.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
 
                     ## 4. Verantwortung für Werte
                     Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
@@ -1137,72 +1137,58 @@ policy:
                 body: |-
                     # Richtlinie zur Klassifizierung und Handhabung von Informationen der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.12, A.5.13, A.5.14, ISO/IEC 27002:2022 §§ 5.12–5.14 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie etabliert das Klassifizierungs- und Handhabungs-Schema für Informationen gemäß ISO/IEC 27002:2022 § 5.12: *"Information should be classified … in accordance with the information security needs of the organization …"* sowie § 5.13 zur Kennzeichnung. Sie ist die normative Grundlage für alle nachgelagerten Handhabungsregeln (Speicherung, Übertragung, Löschung) und unterstützt das Datenschutzkonzept gemäß A.5.34 sowie die Anforderungen der DSGVO Art. 32.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen und die zugehörigen Werte nach ihrem Schutzbedarf einstuft, kennzeichnet, handhabt, aufbewahrt und löscht, damit jede Information so geschützt ist, wie es ihre Bedeutung verlangt.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für sämtliche Informationen der {{ tenant.legal_name }} unabhängig vom Medium (digital, Papier, mündlich) und Verarbeitungsstadium (Erstellung, Speicherung, Übertragung, Archivierung, Löschung). Sie gilt ferner für alle Personen, die Informationen erstellen oder verarbeiten.
+                    Die Richtlinie gilt für alle Informationen der {{ tenant.legal_name }} und die ihr anvertrauten Informationen Dritter, unabhängig vom Medium (digital, Papier, mündlich), über ihren ganzen Lebenszyklus von der Erstellung bis zur Löschung, und für alle, die solche Informationen erstellen oder verarbeiten, auch bei Dienstleistern.
 
                     ## 3. Klassifizierungsschema
-                    Die {{ tenant.legal_name }} verwendet ein Schema mit {{ data.classification_levels }} Klassifizierungsstufen. Die Klassifizierung erfolgt nach Schutzbedarf in den Schutzzielen Vertraulichkeit, Integrität und Verfügbarkeit (CIA):
+                    Informationen und Werte werden nach den Anforderungen an Vertraulichkeit, Integrität und Verfügbarkeit{{#nis2}} sowie Authentizität{{/nis2}} eingestuft; die Stufe gibt den Schutz an, den Sensibilität, Kritikalität, Risiko und Geschäftswert verlangen. Für die Vertraulichkeit gilt ein Schema mit {{ data.classification_levels }} Stufen:
 
-                    ### 3.1 Vertraulichkeit
-                    - **Öffentlich** – Informationen, die ohne Einschränkungen veröffentlicht werden dürfen (z. B. Pressemitteilungen, öffentliche Webseite-Inhalte, Marketingmaterial).
-                    - **Intern** – Informationen, die nur für Mitarbeitende und legitimierte Drittparteien bestimmt sind (z. B. interne Prozessbeschreibungen, Projektpläne ohne sensible Details).
-                    - **Vertraulich** – Informationen mit erheblichem Schaden bei unbefugter Offenlegung (z. B. Verträge, Kundenstammdaten, Personalakten, Finanzdaten, sicherheitsrelevante Konfigurationsdaten).
-                    - **Streng vertraulich** *(falls 4-stufig)* – Informationen mit existenzgefährdendem Schaden bei Offenlegung (z. B. Geschäftsgeheimnisse, M&A-Informationen, kritische Infrastrukturdaten, Authentisierungsschlüssel).
+                    - **Öffentlich:** zur Veröffentlichung freigegeben, etwa Pressemitteilungen oder Inhalte der Webseite.
+                    - **Intern:** für Beschäftigte und berechtigte Dritte bestimmt, etwa Prozessbeschreibungen.
+                    - **Vertraulich:** eine unbefugte Offenlegung kann erheblichen Schaden verursachen, etwa bei Verträgen, Kunden- und Personaldaten oder sicherheitsrelevanten Konfigurationen.
+                    - **Streng vertraulich** (nur im vierstufigen Schema): eine unbefugte Offenlegung kann die {{ tenant.legal_name }} existenziell gefährden, etwa bei Geschäftsgeheimnissen oder kryptografischen Schlüsseln.
 
-                    ### 3.2 Integrität
-                    Stufen *Standard*, *Erhöht*, *Hoch* mit Anforderungen an Prüfsummen, digitale Signaturen, Vier-Augen-Prüfung und Versionsverwaltung.
+                    Für Integrität und Verfügbarkeit gelten die Stufen normal, hoch und sehr hoch. Die Verfügbarkeitsanforderungen richten sich nach den Wiederherstellungszielen aus der Business-Impact-Analyse.{{#dora}} Eingestuft werden auch die IKT-gestützten Geschäftsfunktionen mit ihren Rollen und Verantwortlichkeiten und die Informations- und IKT-Werte, die sie unterstützen, mit ihren Abhängigkeiten; ob eine Funktion kritisch oder wichtig ist, ergibt sich aus der Business-Impact-Analyse. Die Einstufung und ihre Dokumentation werden mindestens einmal jährlich überprüft.{{/dora}}
 
-                    ### 3.3 Verfügbarkeit
-                    Stufen *Standard*, *Erhöht*, *Hoch* mit Anforderungen an Backup-Frequenz und RTO/RPO gemäß Backup-Richtlinie und IKT-Kontinuitäts-Richtlinie.
+                    ## 4. Einstufung
+                    Wer eine Information erstellt oder übernimmt, stuft sie ein; verantwortlich für die Einstufung ist die für den Wert verantwortliche Person aus dem Inventar. Werden Informationen zusammengeführt, gilt die höchste Stufe der Bestandteile, und eine Sammlung kann höher einzustufen sein als ihre Teile. Bei Zweifeln wird die höhere Stufe gewählt. Informationen Dritter werden mindestens so eingestuft, wie es die Vereinbarung mit ihnen verlangt.
 
-                    ## 4. Verantwortlichkeiten
-                    - **Information Owner** – Jede Information hat einen benannten Information Owner, der die Klassifizierung festlegt und überprüft. Bei Datenobjekten in Anwendungen ist der Asset Owner gemäß Asset-Management-Richtlinie verantwortlich.
-                    - **Verarbeiter** – Sämtliche Beschäftigte sind verpflichtet, Informationen entsprechend der Klassifizierung zu handhaben.
-                    - **Datenschutzbeauftragter** – {{ roles.dpo.fullName }} bestätigt die Klassifizierung personenbezogener Daten gemäß DSGVO.
+                    ## 5. Kennzeichnung
+                    Informationen ab der Stufe intern werden gekennzeichnet: Dokumente in Kopf- oder Fußzeile, E-Mails im Betreff oder über eine Markierung des Mailsystems, Papier auf jeder Seite, Datenträger mit einem Etikett. Die Kennzeichnung selbst verrät keine vertraulichen Inhalte. Wo Systeme Markierungen unterstützen, werden sie als Metadaten gesetzt, damit Schutzmaßnahmen sie auswerten können. Informationen ohne Kennzeichnung gelten als intern.
 
-                    ## 5. Kennzeichnung (A.5.13)
-                    Klassifizierte Informationen werden eindeutig gekennzeichnet:
+                    ## 6. Handhabung je Stufe
+                    | Stufe | Zugriff und Speicherung | Weitergabe | Vernichtung |
+                    |---|---|---|---|
+                    | Öffentlich | keine Einschränkung | erst nach Freigabe zur Veröffentlichung | normale Entsorgung |
+                    | Intern | nur zugelassene Speicherorte und Systeme | an Externe nur mit Vertraulichkeitsvereinbarung und verschlüsselt | Vernichtung, die eine Rekonstruktion nur mit erheblichem Aufwand erlaubt |
+                    | Vertraulich | Zugriff nur nach Bedarf, gespeichert verschlüsselt | nur an namentlich Berechtigte, verschlüsselt, über zugelassene Wege | sicheres Löschen oder Vernichtung mit Nachweis |
+                    | Streng vertraulich | Zugriff einzeln freigegeben und protokolliert, gespeichert verschlüsselt | nur mit Freigabe der verantwortlichen Person, Ende-zu-Ende-verschlüsselt | Vernichtung, die eine Rekonstruktion ausschließt, mit Nachweis |
 
-                    - **Digitale Dokumente** – Klassifizierungsstempel in der Kopf- oder Fußzeile (z. B. "Vertraulich – Eigentum {{ tenant.legal_name }}"); Metadaten gemäß Dokumentenmanagement-System.
-                    - **E-Mail** – Klassifizierungsangabe im Betreff bei Stufen *vertraulich* und höher (z. B. "[VERTRAULICH] …"); Metadaten via Sensitivity Labels.
-                    - **Papier** – Klassifizierungsstempel oben + unten auf jeder Seite; rote Stempel für *vertraulich*/höher.
-                    - **Wechselmedien** – Beschriftung mit Klassifizierung + verantwortlicher Person.
+                    Verfahren und Schlüssellängen der Verschlüsselung stehen in der Kryptografie-Richtlinie, die Übertragungswege in der Richtlinie zur Informationsübertragung, Lagerung und Transport von Datenträgern in der Richtlinie zur physischen Sicherheit, die Zugriffsrechte in der Zugriffsrichtlinie.{{#dora}} Werden Informations- oder IKT-Werte von einem IKT-Drittdienstleister betrieben, gelten die Anforderungen ihrer Stufe auch dort und werden vertraglich vereinbart.{{/dora}}
 
-                    Informationen ohne Kennzeichnung gelten standardmäßig als *intern*.
+                    ## 7. Aufbewahrung von Aufzeichnungen
+                    Für jede Kategorie von Aufzeichnungen ist eine Aufbewahrungsfrist festgelegt, die sich aus gesetzlichen, behördlichen und vertraglichen Pflichten und dem geschäftlichen Bedarf ergibt; die Pflichten dahinter stehen im Register „Rechtliche und vertragliche Anforderungen“. Aufzeichnungen werden über die ganze Frist vor Verlust, Verfälschung und unbefugtem Zugriff geschützt und bleiben lesbar, auch wenn Formate oder Datenträger wechseln.
 
-                    ## 6. Handhabungsmatrix
-                    | Stufe | Speicherung | Übertragung | Vernichtung |
-                    |-------|-------------|--------------|-------------|
-                    | Öffentlich | unverschlüsselt zulässig | unverschlüsselt zulässig | Standard-Entsorgung |
-                    | Intern | nur auf zugelassenen Speicherorten | innerhalb der Organisation unverschlüsselt; extern verschlüsselt | Aktenvernichtung Sicherheitsstufe P-3 |
-                    | Vertraulich | verschlüsselt at-rest (AES-256) | verschlüsselt in-transit (TLS 1.2+) | P-4 Schreddern; sicheres digitales Löschen |
-                    | Streng vertraulich | verschlüsselt at-rest + Zugriff via PAM | Ende-zu-Ende-Verschlüsselung; keine öffentlichen Cloud-Services | P-5/P-7 Schreddern; kryptografisches Löschen mit Prüfnachweis |
+                    ## 8. Löschung
+                    Informationen werden gelöscht, sobald die Aufbewahrungsfrist abgelaufen ist oder sie nicht mehr benötigt werden, auch Kopien, Datensicherungen und Daten bei Dienstleistern. Das Löschverfahren richtet sich nach der Stufe; Löschungen vertraulicher und streng vertraulicher Informationen werden nachgewiesen.
 
-                    ## 7. Aufbewahrung und Löschung
-                    Aufbewahrungsfristen werden je Informationskategorie auf Basis rechtlicher (z. B. HGB § 257, AO § 147, DSGVO Art. 5 Abs. 1 lit. e), regulatorischer und vertraglicher Anforderungen festgelegt. Nach Ablauf der Aufbewahrungsfrist werden Informationen gemäß A.8.10 sicher gelöscht. Personenbezogene Daten werden gemäß Datenschutz- und PII-Schutz-Richtlinie verarbeitet. Aufbewahrungs-Defaults werden im Anhang *Aufbewahrungsmatrix* je Klassifizierungsstufe und Datenkategorie verbindlich festgelegt; Abweichungen erfordern eine begründete Genehmigung des Information Owner sowie des DSB bei personenbezogenen Daten.
+                    ## 9. Schutz vor Datenabfluss
+                    Auf Systemen, Endgeräten und Übertragungswegen, die vertrauliche oder streng vertrauliche Informationen verarbeiten, sind Maßnahmen gegen unbefugten Abfluss eingerichtet, etwa Sperren für nicht zugelassene Speicherorte und Prüfungen beim Versand nach außen. Die Maßnahmen werten die Kennzeichnung aus. Bei der Überwachung werden die Rechte der Beschäftigten gewahrt.
 
-                    ## 8. Deklassifizierung
-                    Klassifizierungen sind nicht statisch. Wird eine Information voraussichtlich nicht mehr schutzbedürftig (z. B. veröffentlichungsreife Forschungsergebnisse, abgelaufene Vertraulichkeitsfristen), kann der Information Owner eine Deklassifizierung beantragen. Die Deklassifizierung wird im Audit-Log gemäß Klausel 7.5 dokumentiert. Eine versehentliche Deklassifizierung (Auslassen der Kennzeichnung beim Wiederveröffentlichen) ist Verstoß und meldepflichtig gemäß Sicherheitsvorfalls-Richtlinie.
+                    ## 10. Überprüfung der Einstufung
+                    Die verantwortlichen Personen überprüfen die Einstufung ihrer Informationen und Werte regelmäßig und bei wesentlichen Änderungen. Eine Herabstufung entscheidet die verantwortliche Person; sie wird dokumentiert.
 
-                    ## 9. Schutz vor Datenabfluss (A.8.12)
-                    Die Organisation setzt Data-Loss-Prevention-Mechanismen ein, um die unbefugte Übertragung klassifizierter Informationen zu verhindern. DLP-Regeln werden auf E-Mail, Cloud-Storage und Endpunkt-Speicherung angewandt. Die DLP-Regeln werden gemäß Klassifizierungsschema gepflegt; Änderungen unterliegen dem Change-Management gemäß Härtungs- und Konfigurations-Richtlinie. False-Positive-Berichte werden monatlich durch das Security-Operations-Team ausgewertet und an den CISO berichtet.
+                    ## 11. Verantwortlichkeiten
+                    - **Verantwortliche für Werte:** stufen ein, entscheiden über Weitergabe und Herabstufung und überprüfen die Einstufung.
+                    - **Alle Beschäftigten:** kennzeichnen und behandeln Informationen nach ihrer Stufe und melden eine falsche Einstufung sofort der verantwortlichen Person.
+                    - **IT-Betrieb:** richtet Markierungen, Verschlüsselung, Löschverfahren und den Schutz vor Datenabfluss ein.
+                    - **CISO:** verantwortet diese Richtlinie und das Klassifizierungsschema.
 
-                    ## 10. Schulung und Bewusstsein
-                    Sämtliche Beschäftigte werden im Onboarding sowie jährlich verpflichtend zur Klassifizierung und Handhabung von Informationen geschult (A.6.3). Die Schulungsinhalte umfassen das Klassifizierungsschema, die Handhabungsmatrix, die Kennzeichnungsregeln sowie typische Fehlerquellen (z. B. unbeabsichtigte Weitergabe an externe Empfänger, Ablage in nicht zugelassenen Cloud-Diensten). Die Teilnahme wird im Trainingsmodul gemäß Personalsicherheits-Richtlinie nachgewiesen.
-
-                    ## 11. Verstöße
-                    Verstöße führen zu Maßnahmen gemäß Personalsicherheits-Richtlinie sowie ggf. Meldung an Aufsichtsbehörden bei Datenschutzverstößen (DSGVO Art. 33 / 34). Vorsätzliche Falsch-Klassifizierung mit dem Ziel der Umgehung von Schutzmaßnahmen wird arbeitsrechtlich verfolgt. Bei festgestellter Fehl-Klassifizierung löst der Information Owner unverzüglich die Korrektur aus; bestehende Kopien werden gemäß Handhabungsmatrix in den korrekten Schutzmodus überführt.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft. Eine Änderung des Klassifizierungsschemas löst ein Re-Klassifizierungs-Projekt aus, dessen Steuerung beim CISO liegt.
-
-                    ## 13. Verbundene Annex-A-Maßnahmen
-                    A.5.12, A.5.13, A.5.14, A.5.33 (Protection of records), A.7.10 (Storage media), A.8.10 (Information deletion), A.8.12 (Data leakage prevention).
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
                 tailoring_field:
                     classification_scheme:
                         label: 'Klassifizierungsschema und Beispiele'

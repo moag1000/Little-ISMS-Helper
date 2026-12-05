@@ -428,6 +428,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Feste Schulungs- und Simulationsintervalle und Kennzahlenziele entfallen; die Wiederholung folgt dem Begriff
   „regelmäßig“ der Leitlinie. Damit ist die Übersetzungsdomäne `policy_iso27001_batch4` leer und entfällt. Betreiber:
   Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Klassifizierung und Handhabung von Informationen (am Primärtext: NIS-2-DVO 2024/2690
+  Anhang Nr. 12.1 und 12.2, DORA Art. 8 Abs. 1, RTS 2024/1774 Art. 11 Abs. 2): Schema mit drei oder vier Stufen,
+  Einstufung, Kennzeichnung, Handhabung je Stufe, Aufbewahrung, Löschung, Schutz vor Datenabfluss. Feste Algorithmen,
+  Protokollversionen und Vernichtungsstufen entfallen; sie stehen in der Kryptografie-Richtlinie und der Richtlinie zur
+  physischen Sicherheit. Betreiber: Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

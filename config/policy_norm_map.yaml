@@ -799,3 +799,54 @@ hr_security:
     tisax:
         'VDA ISA 2.1.1': [3]
         'VDA ISA 2.1.2': [4]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(i) with implementing regulation
+# (EU) 2024/2690 annex no. 12.1 (classification levels from confidentiality, integrity, authenticity and availability,
+# availability aligned with recovery objectives, regular review) and 12.2 (handling over the life cycle incl. deletion);
+# DORA Art. 8(1) (classify ICT-supported business functions, roles, supporting assets and dependencies, review at least
+# yearly); RTS (EU) 2024/1774 Art. 11(2) (a) access restrictions per level, (g) secure deletion incl. external data,
+# (h) disposal of storage, (i) data loss and leak prevention, (k) third-party-operated assets per classification. The
+# old DORA extension cited "2024/1773 Art. 5" (wrong act) and Art. 8(4) (inventory, asset management policy). The
+# ISO/IEC 27701 extension (A.7.2.1 purpose, A.7.3.4 records of processing) belongs to the privacy texts; special
+# categories of personal data are covered by the GDPR section that is appended to this policy.
+information_classification:
+    iso27001:
+        'A.5.12': [3, 4, 10]
+        'A.5.13': [5, 6]
+        'A.5.14': [6]
+        'A.5.33': [7]
+        'A.7.10': [6]
+        'A.8.10': [8]
+        'A.8.12': [9]
+    nis2:
+        'Art. 21(2)(i)': [3, 6, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.1': [3, 4, 10]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.2': [6, 8]
+    dora:
+        'Art. 8(1)': [3]
+        'RTS (EU) 2024/1774 Art. 11(2)': [6, 8, 9]
+    gspp:
+        'ASST.2.4': [3, 4]
+        'ASST.3.3': [5]
+        'ASST.3.4': [5]
+        'ASST.3.10': [6]
+        'ASST.3.11': [6]
+        'ASST.3.12': [6]
+        'ASST.3.13': [6]
+        'ASST.3.15': [6]
+        'ASST.4.1': [6]
+        'ASST.4.2': [6]
+        'ASST.4.3': [6]
+        'ASST.4.5': [6]
+        'ASST.7.2': [7]
+        'ASST.7.3': [8]
+        'ASST.7.3.2': [8]
+        'ASST.7.5': [6]
+        'BES.6.2': [8]
+        'BES.6.2.1': [8]
+        'BES.6.5': [7]
+        'DET.4.5': [9]
+        'GEB.8.1': [7]
+        'NOT.4.5': [7]
+        'NOT.4.9': [7]
+    tisax:
+        'VDA ISA 1.3.2': [3, 5, 6]

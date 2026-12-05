@@ -1049,7 +1049,7 @@ policy:
                     The policy applies to information, hardware, software, cloud services, networks, storage media and supporting services within the scope of the information security management system, also at external sites and at service providers, and to everyone who uses or manages such assets.
 
                     ## 3. Inventory
-                    All assets are recorded in the ISMS inventory, with a unique identifier, type, physical or logical location, owner, classification, the business processes and services they support and their dependencies on other assets. Assets that process personal data are linked to the related processing activities. Changes are recorded in a traceable way. The inventory is reviewed regularly and after material changes; it is the basis for risk assessment, vulnerability management, access control and continuity planning.{{#nis2}} The inventory also contains the list of operations and services with their description, and the availability requirements of the assets are aligned with the recovery objectives of the continuity plan.{{/nis2}}{{#dora}} For ICT assets the inventory also records the business continuity requirements with recovery time and recovery point objectives, the accessibility via external networks including the internet, the end of support by the vendor or service provider, the configuration and the processes that depend on ICT third-party service providers. Criticality is assessed by defined criteria: the ICT risk of the functions supported and the impact of a loss of confidentiality, integrity and availability. The classification and documentation are reviewed at least once a year. For ICT legacy systems a specific risk assessment is carried out at least once a year and before and after connecting new technologies, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
+                    All assets are recorded in the ISMS inventory, with a unique identifier, type, physical or logical location, owner, classification, the business processes and services they support and their dependencies on other assets. Assets that process personal data are linked to the related processing activities. Changes are recorded in a traceable way. The inventory is reviewed regularly and after material changes; it is the basis for risk assessment, vulnerability management, access control and continuity planning.{{#nis2}} The inventory also contains the list of operations and services with their description.{{/nis2}}{{#dora}} For ICT assets the inventory also records the business continuity requirements with recovery time and recovery point objectives, the accessibility via external networks including the internet, the end of support by the vendor or service provider, the configuration and the processes that depend on ICT third-party service providers. Criticality is assessed by defined criteria: the ICT risk of the functions supported and the impact of a loss of confidentiality, integrity and availability. The classification and documentation are reviewed at least once a year. For ICT legacy systems a specific risk assessment is carried out at least once a year and before and after connecting new technologies, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
 
                     ## 4. Ownership of assets
                     Every asset has an owner. The owner sets the protection requirements, decides on access and use and keeps the inventory entry up to date. Technical operation may be delegated to others; the responsibility remains.
@@ -1133,76 +1133,62 @@ policy:
 
         information_classification:
             v1:
-                title: 'Information Classification & Handling Policy'
+                title: 'Information Classification and Handling Policy'
                 body: |-
-                    # Information Classification & Handling Policy of {{ tenant.legal_name }}
-
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.12, A.5.13, A.5.14; ISO/IEC 27002:2022 §§ 5.12–5.14 | Review interval: {{ review.interval_months }} months*
+                    # Information Classification and Handling Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy establishes the classification and handling scheme for information in accordance with ISO/IEC 27002:2022 § 5.12: *"Information should be classified … in accordance with the information security needs of the organization …"* and § 5.13 on labelling. It is the normative basis for all downstream handling rules (storage, transfer, deletion) and supports the privacy framework under A.5.34 and Article 32 GDPR.
+                    This policy sets out how {{ tenant.legal_name }} classifies, labels, handles, retains and deletes information and the associated assets according to their protection needs, so that every piece of information is protected as its importance requires.
 
                     ## 2. Scope
-                    This policy applies to all information of {{ tenant.legal_name }} regardless of medium (digital, paper, verbal) and processing stage (creation, storage, transfer, archiving, deletion). It applies to all persons creating or processing information.
+                    The policy applies to all information of {{ tenant.legal_name }} and to information entrusted to it by third parties, regardless of medium (digital, paper, spoken), over its whole life cycle from creation to deletion, and to everyone who creates or processes such information, including at service providers.
 
-                    ## 3. Classification Scheme
-                    {{ tenant.legal_name }} uses a scheme with {{ data.classification_levels }} classification levels. Classification is performed by reference to protection requirements across the protection goals of confidentiality, integrity and availability:
+                    ## 3. Classification scheme
+                    Information and assets are classified by their requirements for confidentiality, integrity and availability{{#nis2}} as well as authenticity{{/nis2}}; the level states the protection that sensitivity, criticality, risk and business value require. Confidentiality uses a scheme with {{ data.classification_levels }} levels:
 
-                    ### 3.1 Confidentiality
-                    - **Public** – information that may be released without restriction (for example press releases, public website content, marketing material).
-                    - **Internal** – information intended for personnel and authorised third parties only (for example internal process descriptions, project plans without sensitive details).
-                    - **Confidential** – information that would cause significant damage if disclosed (for example contracts, customer master data, personnel files, financial data, security-relevant configuration data).
-                    - **Strictly confidential** *(if 4-tier)* – information that would cause existential damage if disclosed (for example trade secrets, M&A information, critical infrastructure data, authentication keys).
+                    - **Public:** released for publication, for example press releases or website content.
+                    - **Internal:** intended for staff and authorised third parties, for example process descriptions.
+                    - **Confidential:** unauthorised disclosure can cause considerable damage, for example contracts, customer and personnel data or security-relevant configurations.
+                    - **Strictly confidential** (four-level scheme only): unauthorised disclosure can threaten the existence of {{ tenant.legal_name }}, for example trade secrets or cryptographic keys.
 
-                    ### 3.2 Integrity
-                    Levels *standard*, *elevated*, *high* with requirements for checksums, digital signatures, four-eyes review and version control.
+                    Integrity and availability use the levels normal, high and very high. Availability requirements follow the recovery objectives of the business impact analysis.{{#dora}} The classification also covers the ICT-supported business functions with their roles and responsibilities and the information and ICT assets supporting them, with their dependencies; whether a function is critical or important follows from the business impact analysis. The classification and its documentation are reviewed at least once a year.{{/dora}}
 
-                    ### 3.3 Availability
-                    Levels *standard*, *elevated*, *high* with requirements for backup frequency and RTO/RPO under the Backup Policy and ICT Continuity Policy.
+                    ## 4. Assigning a level
+                    Whoever creates or takes over information classifies it; the person responsible for the asset in the inventory is accountable for the classification. When information is combined, the highest level of its parts applies, and a collection may need a higher level than its parts. In case of doubt the higher level is chosen. Third-party information is classified at least as the agreement with that party requires.
 
-                    ## 4. Responsibilities
-                    - **Information owner** – every information item has a named information owner who sets and reviews the classification. For data objects within applications, the asset owner under the Asset Management Policy is responsible.
-                    - **Processors** – all personnel are obliged to handle information in line with the classification.
-                    - **Data Protection Officer** – {{ roles.dpo.fullName }} confirms the classification of personal data in line with the GDPR.
+                    ## 5. Labelling
+                    Information from the level internal upwards is labelled: documents in the header or footer, e-mails in the subject line or with a label of the mail system, paper on every page, media with a sticker. The label itself reveals no confidential content. Where systems support labels, they are set as metadata so that protective measures can evaluate them. Unlabelled information counts as internal.
 
-                    ## 5. Labelling (A.5.13)
-                    Classified information is clearly labelled:
+                    ## 6. Handling by level
+                    | Level | Access and storage | Sharing | Destruction |
+                    |---|---|---|---|
+                    | Public | no restriction | only after release for publication | normal disposal |
+                    | Internal | approved storage locations and systems only | to external parties only under a confidentiality agreement and encrypted | destruction that allows reconstruction only with considerable effort |
+                    | Confidential | access on a need basis only, stored encrypted | only to named authorised persons, encrypted, over approved channels | secure deletion or destruction with evidence |
+                    | Strictly confidential | access approved individually and logged, stored encrypted | only with approval of the responsible person, end-to-end encrypted | destruction that rules out reconstruction, with evidence |
 
-                    - **Digital documents** – classification stamp in the header or footer (for example "Confidential – Property of {{ tenant.legal_name }}"); metadata in the document management system.
-                    - **E-mail** – classification statement in the subject for *confidential* and above (for example "[CONFIDENTIAL] …"); metadata via sensitivity labels.
-                    - **Paper** – classification stamp on top and bottom of every page; red stamps for *confidential* and above.
-                    - **Removable media** – label with classification and responsible person.
+                    Encryption algorithms and key lengths are set in the cryptography policy, transfer channels in the information transfer policy, storage and transport of media in the physical security policy, access rights in the access control policy.{{#dora}} Where information or ICT assets are operated by an ICT third-party service provider, the requirements of their level apply there as well and are agreed in the contract.{{/dora}}
 
-                    Information without a label is treated as *internal* by default.
+                    ## 7. Retention of records
+                    Each category of records has a retention period derived from legal, regulatory and contractual obligations and business needs; the obligations behind it are recorded in the register "Legal and contractual requirements". Records are protected against loss, falsification and unauthorised access for the whole period and remain readable when formats or media change.
 
-                    ## 6. Handling Matrix
-                    | Level | Storage | Transfer | Destruction |
-                    |-------|---------|----------|-------------|
-                    | Public | unencrypted permitted | unencrypted permitted | standard disposal |
-                    | Internal | only at approved storage locations | unencrypted within the organisation; encrypted externally | shredding security level P-3 |
-                    | Confidential | encrypted at rest (AES-256) | encrypted in transit (TLS 1.2+) | P-4 shredding; secure digital erasure |
-                    | Strictly confidential | encrypted at rest + access via PAM | end-to-end encrypted; no public cloud services | P-5/P-7 shredding; cryptographic erasure with proof of destruction |
+                    ## 8. Deletion
+                    Information is deleted once its retention period has expired or it is no longer needed, including copies, backups and data held by service providers. The deletion method follows the level; deletion of confidential and strictly confidential information is evidenced.
 
-                    ## 7. Retention and Deletion
-                    Retention periods are set per information category on the basis of legal (for example § 257 of the German Commercial Code, § 147 of the German Fiscal Code, Article 5(1)(e) GDPR), regulatory and contractual requirements. After expiry, information is securely deleted in accordance with A.8.10. Personal data are processed in accordance with the Privacy & PII Protection Policy. Retention defaults are mandated in the *Retention Matrix* annex by classification level and data category; deviations require justified approval by the information owner and, for personal data, by the DPO.
+                    ## 9. Data leakage prevention
+                    Systems, endpoints and channels that process confidential or strictly confidential information have measures against unauthorised outflow, for example blocks on unapproved storage locations and checks on outbound sending. The measures evaluate the labels. Monitoring respects the rights of staff.
 
-                    ## 8. Declassification
-                    Classifications are not static. Where information is no longer expected to require protection (for example research results ready for publication, expired confidentiality terms), the information owner may request declassification. The declassification is recorded in the audit log under Clause 7.5. Inadvertent declassification (omitting the label upon republication) is a breach and reportable under the Information Security Incident Management Policy.
+                    ## 10. Reviewing the classification
+                    The responsible persons review the classification of their information and assets regularly and on significant changes. A downgrade is decided by the responsible person and documented.
 
-                    ## 9. Data Loss Prevention (A.8.12)
-                    The organisation operates data loss prevention controls to prevent unauthorised transfer of classified information. DLP rules are applied to e-mail, cloud storage and endpoint storage. DLP rules are maintained in line with the classification scheme; changes follow the change-management process under the Secure Configuration Policy. False-positive reports are reviewed monthly by the security operations team and reported to the CISO.
+                    ## 11. Responsibilities
+                    - **Asset owners:** classify, decide on sharing and downgrading and review the classification.
+                    - **All staff:** label and handle information according to its level and report a wrong classification to the responsible person immediately.
+                    - **IT operations:** set up labels, encryption, deletion methods and data leakage prevention.
+                    - **CISO:** owns this policy and the classification scheme.
 
-                    ## 10. Training and Awareness
-                    All personnel are trained on classification and information handling on onboarding and annually thereafter (A.6.3). Training content covers the classification scheme, the handling matrix, labelling rules, and common pitfalls (for example inadvertent disclosure to external recipients, storage in unauthorised cloud services). Attendance is recorded in the training module under the Human Resources Security Policy.
-
-                    ## 11. Breaches
-                    Breaches result in measures under the Human Resources Security Policy and may trigger regulatory notification under Articles 33/34 GDPR. Wilful misclassification with intent to circumvent protective measures is a matter for employment-law action. Where misclassification is identified, the information owner without undue delay initiates correction; existing copies are migrated to the correct protective regime under the handling matrix.
-
-                    ## 12. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months. A change to the classification scheme triggers a re-classification project under the governance of the CISO.
-
-                    ## 13. Linked Annex A Controls
-                    A.5.12, A.5.13, A.5.14, A.5.33 (Protection of records), A.7.10 (Storage media), A.8.10 (Information deletion), A.8.12 (Data leakage prevention).
+                    ## 12. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in assets, processes or risks.
                 tailoring_field:
                     classification_scheme:
                         label: 'Classification Scheme and Examples'
