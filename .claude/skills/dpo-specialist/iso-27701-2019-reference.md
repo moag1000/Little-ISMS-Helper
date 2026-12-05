@@ -1,6 +1,6 @@
 # ISO 27701:2019 Referenz (Vorgängerversion)
 
-> **ISO-Belegstand 2026-12-05:** Die Gliederung dieser Norm ist nicht am Normtext oder an einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar). Kapitelnummern und Titel nicht zitieren, ohne die Norm zu öffnen; die Angaben zu „Clause 6.x“ (zum Beispiel KI-Controls, Kinderdaten) sind sehr wahrscheinlich keine Gliederung der Norm.
+> **ISO-Belegstand 2026-12-05:** Die Gliederung der Ausgabe 2019 ist an der VDE-Verlagsvorschau (nur Inhaltsverzeichnis) belegt: Kapitel 5 = PIMS-spezifische Anforderungen zu ISO/IEC 27001 (5.1–5.8), 6 = PIMS-spezifische Hinweise zu ISO/IEC 27002 (6.1–6.15, die Kontrollgruppen von 27002:2013), 7 = zusätzliche Hinweise für Verantwortliche (7.2 Bedingungen für Erhebung und Verarbeitung, 7.3 Pflichten gegenüber Betroffenen, 7.4 Privacy by Design und by Default, 7.5 Weitergabe und Übermittlung), 8 = für Auftragsverarbeiter (8.1–8.5); Anhang A = Controls für Verantwortliche, B = für Auftragsverarbeiter, D = Zuordnung zur DSGVO. **Die Tabelle „Clause 6 (2019 vs. 2025)“ mit 6.4 KI und 6.7 Kinderdaten ist keine Gliederung der Norm und unbelegt; Controls der Verantwortlichen stehen in 7, nicht in 6.**
 
 
 **Privacy Information Management System (PIMS) - Predecessor Edition**
