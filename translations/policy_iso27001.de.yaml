@@ -589,6 +589,55 @@ policy:
                         label: 'Systeme mit kurzer Wiederherstellungszeit'
                         placeholder: 'z. B. Auftragsabwicklung, Kundenportal'
 
+        logging:
+            v1:
+                title: 'Richtlinie zur Protokollierung und Überwachung'
+                body: |-
+                    # Richtlinie zur Protokollierung und Überwachung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, welche Ereignisse die {{ tenant.legal_name }} protokolliert, wie sie die Protokolle schützt und auswertet und wie sie ihre Systeme überwacht, damit Sicherheitsvorfälle früh erkannt, eingedämmt und aufgeklärt werden können.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Systeme, Anwendungen, Netzkomponenten und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems und für alle, die Protokolle erzeugen, verwalten oder auswerten.
+
+                    ## 3. Was protokolliert wird
+                    Auf Grundlage der Risikobewertung gibt es eine Liste der Systeme, die protokolliert werden. Protokolliert werden mindestens An- und Abmeldungen einschließlich fehlgeschlagener Versuche, das Anlegen, Ändern und Löschen von Konten und Berechtigungen, privilegierte Tätigkeiten, Zugriffe auf vertrauliche Informationen, Änderungen an sicherheitsrelevanten Konfigurationen und Sicherungen, Meldungen der Sicherheitswerkzeuge sowie das Ein- und Ausschalten der Protokollierung selbst. Jeder Eintrag nennt Zeitpunkt, System, handelnde Person oder Dienstkonto, Aktion und Ergebnis.{{#nis2}} Soweit angemessen, umfassen die Protokolle auch relevanten ein- und ausgehenden Netzverkehr, die Nutzung und Leistung der Systemressourcen, den physischen Zugang zu Betriebsstätten, den Zugang zu Netzwerkgeräten und Ereignisse im Umfeld.{{/nis2}}{{#dora}} Der Detaillierungsgrad richtet sich nach dem Zweck der Aufzeichnung, damit anomale Aktivitäten wirksam erkannt werden. Aufgezeichnet werden Ereignisse zur logischen und physischen Zugangskontrolle und zum Identitätsmanagement, zum Kapazitäts- und Änderungsmanagement, zu IKT-Vorgängen und zum Netzwerkverkehr einschließlich der Leistung der Netzwerke.{{/dora}}
+
+                    ## 4. Schutz und Aufbewahrung
+                    Protokolle werden zentral gesammelt, vor unbefugtem Zugriff, Änderung und Löschung geschützt und {{ policy.logging.retention }} Tage aufbewahrt, sofern ein Gesetz oder ein laufender Vorfall nicht eine andere Dauer verlangt. Danach werden sie gelöscht. Zugriff auf Protokolle haben nur die Personen, die sie für ihre Aufgabe brauchen; dieser Zugriff wird selbst protokolliert.{{#dora}} Die Speicherfrist berücksichtigt die Geschäftsziele und die Ziele der Informationssicherheit, den Grund der Aufzeichnung und die Ergebnisse der IKT-Risikobewertung; der Schutz gilt für gespeicherte, übermittelte und gerade verwendete Aufzeichnungen.{{/dora}}
+
+                    ## 5. Zeitsynchronisation
+                    Alle Systeme beziehen ihre Uhrzeit von einer dokumentierten, zuverlässigen Zeitquelle, damit Protokolle verschiedener Systeme zusammengeführt werden können.
+
+                    ## 6. Überwachung und Auswertung
+                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zum Vorfallmanagement reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
+
+                    ## 7. Datenschutz und Mitbestimmung
+                    Protokolle enthalten personenbezogene Daten. Sie werden nur für die Zwecke dieser Richtlinie ausgewertet, nicht zur Leistungs- oder Verhaltenskontrolle. Eine personenbezogene Auswertung bei konkretem Verdacht erfolgt nur mit Beteiligung der oder des Datenschutzbeauftragten. Wo eine Arbeitnehmervertretung besteht, wird die Einführung oder Änderung von Protokollierungs- und Überwachungswerkzeugen mit ihr vereinbart.
+
+                    ## 8. Cloud-Dienste
+                    Bei Cloud-Diensten werden die Protokollierungsfunktionen des Anbieters genutzt und die Protokolle in die zentrale Sammlung übernommen. Der Vertrag sichert den Zugriff auf die Protokolle für die Aufbewahrungsdauer nach Abschnitt 4.
+
+                    ## 9. Verantwortlichkeiten
+                    - **IT-Betrieb:** richtet Protokollierung, zentrale Sammlung und Zeitsynchronisation ein und überwacht ihre Verfügbarkeit.
+                    - **Verantwortliche für die Überwachung:** pflegen die Erkennungsregeln, bewerten Alarme und eskalieren Vorfälle.
+                    - **CISO:** legt fest, was protokolliert und wie lange aufbewahrt wird, und prüft die Wirksamkeit der Überwachung.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft personenbezogene Auswertungen und die Aufbewahrungsdauer.
+
+                    ## 10. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Liste der protokollierten Systeme werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte zentrale Protokollsammlung und angebundene Quellen'
+                        placeholder: 'z. B. zentrale Protokollplattform mit Servern, Firewalls und den Audit-Protokollen der Cloud-Dienste'
+                    2:
+                        label: 'Vereinbarung mit der Arbeitnehmervertretung'
+                        placeholder: 'z. B. Betriebsvereinbarung zur IT-Protokollierung mit Liste der Auswertungen'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

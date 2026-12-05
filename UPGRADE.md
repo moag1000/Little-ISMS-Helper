@@ -370,6 +370,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Sicherungen testen“, Standard 12 Monate). Die feste Tier-Tabelle mit RPO/RTO-Stunden, die 3-2-1-1-0-Regel als Pflicht,
   feste Aufbewahrungsstufen und die erfundene Nennung der DORA-RTS 2024/1773 Art. 26 bis 28 entfallen. Betreiber: Turnus
   im Pflichtenkalender prüfen, dann die Richtlinie zur Datensicherung neu erzeugen.
+  Ebenso die Richtlinie zur Protokollierung und Überwachung (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 3.2, DORA
+  Art. 10 und RTS 2024/1774 Art. 12): Liste der protokollierten Systeme, Mindestereignisse, zentrale geschützte Sammlung,
+  Zeitquelle, Alarmschwellen. Die Aufbewahrungsdauer ist der Wert „Log-Aufbewahrung (Tage)“ des Sicherheitsprofils
+  (Standard 180) und erscheint im Anhang „Festgelegte Werte“; feste Fristentabellen, Stratum- und Minutenvorgaben und die
+  falsche Nennung der RTS 2024/1773 entfallen. Betreiber: Wert im Sicherheitsprofil prüfen, dann die Richtlinie neu
+  erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

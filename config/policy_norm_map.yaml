@@ -281,3 +281,44 @@ backup:
         'A1.2': [3, 6]
     tisax:
         'VDA ISA 5.2.9': [3, 4, 6]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(b) handling of incidents (detection);
+# implementing regulation (EU) 2024/2690 annex no. 3.2 (monitoring and logging: list of logged assets, contents a–l,
+# alert thresholds, retention, time sync, redundancy, review); RTS (EU) 2024/1774 Art. 12 (logging procedures a–f,
+# retention period criteria). The old DORA extension cited RTS 2024/1773 Art. 12, which is about contract monitoring.
+logging:
+    iso27001:
+        'A.8.15': [3, 4]
+        'A.8.16': [6]
+        'A.8.17': [5]
+        'A.5.28': [4]
+    nis2:
+        'Art. 21(2)(b)': [6]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.2': [3, 4, 5, 6, 11]
+    dora:
+        'Art. 10': [6]
+        'RTS (EU) 2024/1774 Art. 12': [3, 4, 5, 6]
+    bsi:
+        'OPS.1.1.5': [3, 4, 5, 6]
+    gspp:
+        'DET.3.1': [3]
+        'DET.3.2': [8]
+        'DET.3.3': [3]
+        'DET.3.4': [4]
+        'DET.4.1': [6]
+        'DET.4.2': [6]
+        'DET.4.3': [6]
+        'DET.4.6': [6]
+        'DET.4.11': [6]
+        'DET.4.12': [6]
+        'DET.4.13': [6]
+        'DET.4.14': [6]
+        'KONF.4.5': [5]
+        'REA.2.5': [4]
+        'REA.2.5.1': [4]
+        'REA.2.5.2': [7]
+    c5:
+        'OPS-10': [3, 6, 8]
+    soc2:
+        'CC7.2': [3, 6]
+    tisax:
+        'VDA ISA 5.2.4': [3, 4]

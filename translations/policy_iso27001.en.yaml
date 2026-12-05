@@ -589,6 +589,55 @@ policy:
                         label: 'Systems with a short recovery time'
                         placeholder: 'e.g. order processing, customer portal'
 
+        logging:
+            v1:
+                title: 'Logging and Monitoring Policy'
+                body: |-
+                    # Logging and Monitoring Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out which events {{ tenant.legal_name }} logs, how it protects and analyses the logs and how it monitors its systems, so that security incidents can be detected early, contained and investigated.
+
+                    ## 2. Scope
+                    The policy applies to all systems, applications, network components and cloud services within the scope of the information security management system and to everyone who creates, manages or analyses logs.
+
+                    ## 3. What is logged
+                    Based on the risk assessment, there is a list of the systems that are logged. At least the following are logged: logons and logoffs including failed attempts, the creation, change and deletion of accounts and permissions, privileged activities, access to confidential information, changes to security-relevant configurations and backups, alerts from security tools, and switching logging itself on or off. Each entry states the time, the system, the acting person or service account, the action and the result.{{#nis2}} Where appropriate, the logs also cover relevant incoming and outgoing network traffic, the use and performance of system resources, physical access to premises, access to network equipment and environmental events.{{/nis2}}{{#dora}} The level of detail depends on the purpose of the record so that anomalous activities are detected effectively. Events relating to logical and physical access control and identity management, capacity and change management, ICT operations and network traffic including network performance are recorded.{{/dora}}
+
+                    ## 4. Protection and retention
+                    Logs are collected centrally, protected against unauthorised access, change and deletion and kept for {{ policy.logging.retention }} days, unless a law or an incident under investigation requires a different period. They are then deleted. Only the persons who need logs for their task have access to them; this access is itself logged.{{#dora}} The retention period takes into account the business and information security objectives, the reason for recording and the results of the ICT risk assessment; the protection covers records at rest, in transit and in use.{{/dora}}
+
+                    ## 5. Clock synchronisation
+                    All systems take their time from a documented, reliable time source so that logs from different systems can be correlated.
+
+                    ## 6. Monitoring and analysis
+                    Systems, networks and applications are monitored for unusual behaviour, automatically where possible. Important events have alert thresholds; an alert goes to a named function that assesses it and responds under the incident management policy. The rules are tuned to produce as few false alarms and as few missed events as possible, and adjusted when the threat situation changes. A failure of logging or monitoring is detected and reported.{{#nis2}} The availability of the monitoring and logging systems is monitored independently of the systems they monitor; redundant systems are available for them.{{/nis2}}
+
+                    ## 7. Data protection and co-determination
+                    Logs contain personal data. They are analysed only for the purposes of this policy, not for monitoring performance or behaviour. A person-related analysis in case of concrete suspicion takes place only with the involvement of the data protection officer. Where employee representatives exist, the introduction or change of logging and monitoring tools is agreed with them.
+
+                    ## 8. Cloud services
+                    For cloud services, the provider's logging functions are used and the logs are taken into the central collection. The contract secures access to the logs for the retention period under section 4.
+
+                    ## 9. Responsibilities
+                    - **IT operations:** set up logging, central collection and clock synchronisation and monitor their availability.
+                    - **Monitoring staff:** maintain the detection rules, assess alerts and escalate incidents.
+                    - **CISO:** decides what is logged and for how long it is kept, and checks the effectiveness of monitoring.
+                    - **Data protection officer:** reviews person-related analyses and the retention period.
+
+                    ## 10. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 11. Review of this policy
+                    This policy and the list of logged systems are reviewed every {{ review.interval_months }} months, and also after a significant security incident.
+                tailoring_field:
+                    1:
+                        label: 'Central log collection used and connected sources'
+                        placeholder: 'e.g. central log platform with servers, firewalls and the audit logs of the cloud services'
+                    2:
+                        label: 'Agreement with employee representatives'
+                        placeholder: 'e.g. works agreement on IT logging with a list of analyses'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'
