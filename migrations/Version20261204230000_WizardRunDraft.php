@@ -8,7 +8,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
 /** Policy wizard: unvalidated draft of the step forms ("Als Entwurf sichern"), raw JSON per step. */
-final class Version20261204210000_WizardRunDraft extends AbstractMigration
+final class Version20261204230000_WizardRunDraft extends AbstractMigration
 {
     public function getDescription(): string
     {
