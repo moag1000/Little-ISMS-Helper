@@ -36,7 +36,7 @@
                instead of a blank form. Uses the SystemTemplateRegistry. #}
             {% set _audit_program_templates = system_templates('App\\Entity\\InternalAudit') %}
             {% if _audit_program_templates|length > 0 %}
-                <div class="fa-template-cta my-3 p-3 border rounded bg-body-tertiary d-flex flex-wrap align-items-center gap-3">
+                <div class="my-3 p-3 border rounded bg-body-tertiary d-flex flex-wrap align-items-center gap-3">
                     <div class="flex-grow-1">
                         <div class="fw-semibold">
                             <i class="fa-icon fa-icon--nav-collection" aria-hidden="true"></i>

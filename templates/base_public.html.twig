@@ -58,9 +58,9 @@
         {{ importmap(['app'], {'nonce': csp_nonce()}) }}
     {% endblock %}
 </head>
-<body class="fa-public-body {% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% endblock %}">
 
-<header class="fa-public-header" role="banner">
+<header role="banner">
     <div class="container-xl">
         <div class="d-flex align-items-center justify-content-between py-3">
             {% import '_components/_brand.html.twig' as faBrand %}
@@ -77,13 +77,13 @@
     </div>
 </header>
 
-<main class="fa-public-main" role="main">
+<main role="main">
     <div class="container-xl py-4">
         {% block body %}{% endblock %}
     </div>
 </main>
 
-<footer class="fa-public-footer py-4 mt-auto" role="contentinfo">
+<footer class="py-4 mt-auto" role="contentinfo">
     <div class="container-xl">
         <p class="text-center text-muted small mb-0">
             {{ 'app.footer'|trans({}, 'messages') }}

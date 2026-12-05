@@ -38,7 +38,7 @@
     {% endif %}
 {% endfor %}
 
-<div class="fa-table-wrapper" id="permissions-rich-table-wrapper">
+<div id="permissions-rich-table-wrapper">
     {# Search / filter bar #}
     <div class="d-flex align-items-center gap-2 mb-3">
         <div class="input-group input-group-sm" style="max-width: 320px;">
@@ -59,8 +59,8 @@
         </span>
     </div>
 
-    <table class="fa-table fa-table--compact fa-table--striped" id="permissions-rich-table" aria-label="{{ 'role_management.permissions.table_aria'|trans({}, 'role_management') }}">
-        <thead class="fa-table__head fa-table__head--sticky">
+    <table class="fa-table fa-table--compact fa-table--striped fa-table--sticky-head" id="permissions-rich-table" aria-label="{{ 'role_management.permissions.table_aria'|trans({}, 'role_management') }}">
+        <thead class="fa-table__head">
             <tr>
                 <th class="fa-table__th fa-table__th--checkbox" style="width:2.5rem;" scope="col">
                     <input
@@ -81,7 +81,7 @@
         <tbody class="fa-table__body" id="permissions-table-body">
             {% for category, entries in groups %}
                 {# Category header row #}
-                <tr class="fa-table__row fa-table__row--group-header perm-category-row" data-category="{{ category }}">
+                <tr class="fa-table__row perm-category-row" data-category="{{ category }}">
                     <td colspan="6" class="fa-table__td fw-semibold py-2 px-3" style="background: var(--surface-2); border-left: 3px solid var(--primary);">
                         <i class="fa-icon fa-icon--nav-document me-1 text-muted" aria-hidden="true"></i>
                         {{ ('role_management.permissions.category.' ~ category)|trans({}, 'role_management') }}
@@ -105,7 +105,7 @@
                         data-category="{{ category }}"
                         data-module="{{ module_key|default('') }}"
                     >
-                        <td class="fa-table__td fa-table__td--checkbox">
+                        <td class="fa-table__td">
                             {{ form_widget(child, {
                                 'attr': {
                                     'class': 'form-check-input perm-checkbox',

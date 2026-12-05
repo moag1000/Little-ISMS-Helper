@@ -45,7 +45,7 @@
         { title: 'setup.preset.info.title'|trans({}, 'setup'), icon: 'ui-lightbulb', withAlva: true }
     ) }}
 
-    <form method="post" action="{{ path('setup_industry_preset_apply') }}" class="fa-setup-preset-form mt-3"
+    <form method="post" action="{{ path('setup_industry_preset_apply') }}" class="mt-3"
           data-controller="wizard-busy"
           data-wizard-busy-message-value="{{ 'setup.preset.busy'|trans({}, 'setup') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('setup_industry_preset') }}">

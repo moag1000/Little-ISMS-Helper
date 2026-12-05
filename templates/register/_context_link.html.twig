@@ -1,7 +1,7 @@
 {# On the ISMS context page: where the structured register for this topic lives.
    Params: types (list of RegisterType values), legacy (bool: free text still shown below). #}
 {% set _stats = register_stats() %}
-<div class="fa-register-link small mb-3">
+<div class="small mb-3">
     {% for t in types %}
         {% set _n = _stats[t].active ?? 0 %}
         <a href="{{ path('app_register_list', {type: t}) }}" class="me-3" data-turbo-action="advance">

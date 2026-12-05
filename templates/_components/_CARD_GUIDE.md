@@ -20,7 +20,7 @@ class plus eine BC-Tail-Klasse (`.card`, `.card-header`, `.card-body`,
 | `widget`   | `fa-widget-card widget-card card` |
 | `feature`  | `fa-feature-card fa-feature-card--{tone} feature-card card` |
 | `stat`     | `fa-feature-card fa-feature-card--{tone} stat-card card` (deprecated alias for `kpi`) |
-| `bordered` | `fa-section fa-section--bordered fa-section--{tone} card card-border-left-{tone}` |
+| `bordered` | `fa-section fa-section--{tone} card card-border-left-{tone}` |
 
 ### Header/Body/Footer Slot-Output
 

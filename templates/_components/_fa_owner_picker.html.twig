@@ -41,7 +41,7 @@
     {% endif %}
 
         <div class="fa-owner-picker__primary row align-items-end">
-            <div class="col-md-5 fa-owner-picker__slot fa-owner-picker__slot--user">
+            <div class="col-md-5 fa-owner-picker__slot">
                 {{ form_row(props.userField) }}
             </div>
             <div class="col-md-1 fa-owner-picker__sep d-none d-md-flex">
@@ -49,7 +49,7 @@
                     {{ 'common.owner_picker.or'|trans({}, 'messages') }}
                 </span>
             </div>
-            <div class="col-md-6 fa-owner-picker__slot fa-owner-picker__slot--person">
+            <div class="col-md-6 fa-owner-picker__slot">
                 {{ form_row(props.personField) }}
             </div>
         </div>

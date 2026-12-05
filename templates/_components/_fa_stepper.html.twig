@@ -60,7 +60,7 @@
                             {{ _self.step_indicator(idx, step.label, status, step.icon|default(null)) }}
                         </a>
                     {% else %}
-                        <span role="group" class="fa-stepper__link fa-stepper__link--static"
+                        <span role="group" class="fa-stepper__link"
                               aria-label="{{ (status == 'completed' ? 'ui.component.step_completed' : 'ui.component.step')|trans({'%n%': idx + 1, '%label%': step.label}, 'ui') }}">
                             {{ _self.step_indicator(idx, step.label, status, step.icon|default(null)) }}
                         </span>

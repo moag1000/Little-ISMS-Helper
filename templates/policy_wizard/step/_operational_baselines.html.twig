@@ -82,7 +82,7 @@
    purpose / BSI-status / when-can-it-be-un-ticked. Both controls submit
    the same field name; the TomSelect remains the canonical input, the
    decision-aid is read-only documentation. #}
-<div class="fa-form-row mb-2">
+<div class="mb-2">
     <label class="form-label" for="op-crypto-allowlist">
         {{ 'policy_wizard.step.operational_baselines.crypto_allowlist_label'|trans }}
         <i class="fa-icon fa-icon--ui-info text-muted ms-1"
@@ -256,7 +256,7 @@
 
         {# ── Working modes ─────────────────────────────────────── #}
         <div class="col-md-6">
-            <div class="fa-form-row mb-2">
+            <div class="mb-2">
                 <label class="form-label" for="op-working-modes">
                     {{ 'policy_wizard.step.operational_baselines.working_modes_label'|trans }}
                     <i class="fa-icon fa-icon--ui-info text-muted ms-1"
@@ -571,7 +571,7 @@
 {# ── Industry preset bundles (multi-select, one-shot apply) ────────── #}
 {% if preset_bundles_for_step|default([])|length > 0 %}
     {% set preset_body %}
-        <div class="fa-form-row mb-2">
+        <div class="mb-2">
             <label class="form-label" for="op-preset-bundles">
                 {{ 'policy_wizard.step.operational_baselines.preset_bundle_label'|trans }}
             </label>
