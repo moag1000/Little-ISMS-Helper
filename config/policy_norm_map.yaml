@@ -63,7 +63,8 @@ access_control:
 # incident reporting "unverzüglich", review on material change) and 5.2 (register); DORA Art. 28 (principles, register
 # of information, pre-contract assessment, timely notice to the authority, risk-based audits, termination grounds,
 # tested exit plans), Art. 29 (concentration risk, subcontracting, third countries), Art. 30 (2) and (3) contract
-# clauses. RTS (EU) 2024/1773 is not cited: its text could not be read verbatim. Rows of bsi, c5, iso27701, soc2,
+# clauses; RTS (EU) 2024/1773 Art. 3(1) yearly review, 5 ex-ante risks, 6 due diligence, 8 written form/audit methods,
+# 9 monitoring, 10 exit plan per contract (read 2026-12-05 from the Cellar XHTML, quotes per point). Rows of bsi, c5, iso27701, soc2,
 # tisax and bcm take over the references of the extension blocks this text replaces.
 supplier_relationships:
     iso27001:
@@ -80,6 +81,12 @@ supplier_relationships:
         'Art. 28': [1, 3, 4, 7, 10]
         'Art. 29': [4, 6]
         'Art. 30': [5]
+        'RTS (EU) 2024/1773 Art. 3': [12]
+        'RTS (EU) 2024/1773 Art. 5': [4]
+        'RTS (EU) 2024/1773 Art. 6': [4]
+        'RTS (EU) 2024/1773 Art. 8': [5]
+        'RTS (EU) 2024/1773 Art. 9': [7]
+        'RTS (EU) 2024/1773 Art. 10': [10]
     bcm:
         'ISO 22301 Cl. 8.3': [5]
     bsi:
