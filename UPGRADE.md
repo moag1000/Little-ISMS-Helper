@@ -422,6 +422,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   NIS-2-DVO 2024/2690 Anhang Nr. 12.2 bis 12.5): Inventar im ISMS mit Pflichtangaben, Verantwortung, Wechseldatenträger,
   Rückgabe, Aussonderung mit Verweis auf die Richtlinie zur physischen Sicherheit. Attributtabellen, Löschnormen,
   Abgleichsintervalle und Kennzahlenziele entfallen. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Personalsicherheit (am Primärtext: NIS-2 Art. 20 Abs. 2, NIS-2-DVO 2024/2690 Anhang Nr. 8
+  und 10, DORA Art. 5 Abs. 4 und Art. 13 Abs. 6, RTS 2024/1774 Art. 19): Prüfung vor der Einstellung, Vertrag und
+  Vertraulichkeit, Sensibilisierung und Schulung, Verstöße, Wechsel und Ende, Beteiligung der Arbeitnehmervertretung.
+  Feste Schulungs- und Simulationsintervalle und Kennzahlenziele entfallen; die Wiederholung folgt dem Begriff
+  „regelmäßig“ der Leitlinie. Damit ist die Übersetzungsdomäne `policy_iso27001_batch4` leer und entfällt. Betreiber:
+  Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

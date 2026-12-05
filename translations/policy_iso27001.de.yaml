@@ -1082,6 +1082,55 @@ policy:
                         label: 'Zugelassene Wechseldatenträger'
                         placeholder: 'z. B. verschlüsselte USB-Speicher aus dem IT-Bestand'
 
+        hr_security:
+            v1:
+                title: 'Richtlinie zur Personalsicherheit'
+                body: |-
+                    # Richtlinie zur Personalsicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationssicherheit vor, während und nach einer Beschäftigung sicherstellt, damit Beschäftigte ihre Pflichten kennen, dafür geeignet sind und sie einhalten.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Beschäftigten unabhängig von der Form der Beschäftigung, für die Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} erhalten; für Externe gilt sie über die Verträge mit ihren Arbeitgebern.
+
+                    ## 3. Vor der Einstellung
+                    Eignung und Zuverlässigkeit werden vor Beginn der Tätigkeit im gesetzlich zulässigen Rahmen geprüft, mindestens Identität, Qualifikation und Angaben im Lebenslauf. Für festgelegte Rollen mit erhöhtem Risiko, etwa mit privilegiertem Zugriff oder Zugang zu besonders schutzbedürftigen Informationen, wird die Zuverlässigkeit weitergehend geprüft, bevor die Rolle übernommen wird. Welche Rollen das sind und wie geprüft wird, ist festgelegt; die oder der Datenschutzbeauftragte ist beteiligt.
+
+                    ## 4. Vertrag und Vertraulichkeit
+                    Arbeits- und Dienstverträge verpflichten auf die Richtlinien der Informationssicherheit und auf Vertraulichkeit und nennen die Pflichten, die nach dem Ende der Beschäftigung fortbestehen. Mit Externen und, wo es der Schutzbedarf verlangt, auch darüber hinaus werden Vertraulichkeitsvereinbarungen geschlossen; ihre Vorlagen werden regelmäßig auf Aktualität geprüft. Beschäftigte bestätigen die Kenntnis der für sie geltenden Richtlinien.
+
+                    ## 5. Sensibilisierung und Schulung
+                    Neue Beschäftigte werden spätestens mit dem ersten Zugang zu Informationen sensibilisiert; die Sensibilisierung wird regelmäßig wiederholt. Sie behandelt aktuelle Bedrohungen, die geltenden Regeln, die Meldewege und den sicheren Umgang mit Informationen und Geräten. Wer eine Rolle mit Sicherheitsaufgaben hat, etwa in Administration, Entwicklung oder Leitung, wird zusätzlich für diese Rolle geschult, auch beim Wechsel in eine solche Rolle. Die Wirksamkeit wird bewertet, die Teilnahme im ISMS nachgewiesen und das Programm an Bedrohungslage und Regeln angepasst. Lieferanten werden einbezogen, soweit es angemessen ist.{{#nis2}} Die Mitglieder der Leitung nehmen an Schulungen teil, um Risiken und Managementpraktiken der Cybersicherheit und deren Auswirkungen auf die Dienste erkennen und bewerten zu können. Nutzer mit administrativem oder privilegiertem Zugang kennen ihre Rollen, Verantwortlichkeiten und Befugnisse und handeln danach.{{/nis2}}{{#dora}} Die Programme zur Sensibilisierung für IKT-Sicherheit und die Schulungen zur digitalen operationalen Resilienz sind für alle Beschäftigten und die Geschäftsleitung verpflichtend und ihrem Aufgabenbereich angemessen; IKT-Dienstleister werden gegebenenfalls einbezogen. Die Mitglieder des Leitungsorgans halten ihre Kenntnisse über IKT-Risiken mit regelmäßigen speziellen Schulungen aktuell.{{/dora}}
+
+                    ## 6. Verstöße
+                    Für Verstöße gegen Richtlinien der Informationssicherheit gibt es ein festgelegtes und bekanntes Verfahren. Maßnahmen werden nach Schwere abgestuft, im Rahmen des Arbeitsrechts und unter Beteiligung der Arbeitnehmervertretung.
+
+                    ## 7. Wechsel und Ende der Beschäftigung
+                    Bei einem Wechsel werden Rechte nach der Zugriffsrichtlinie angepasst, bei Ende entzogen. Geräte, Datenträger und Unterlagen werden nach der Richtlinie zum Management von Informationswerten zurückgegeben. Wer ausscheidet, wird auf die fortbestehenden Pflichten hingewiesen.
+
+                    ## 8. Rollen und Stellvertretung
+                    Für Schlüsselrollen der Informationssicherheit sind Stellvertretungen benannt. Die Besetzung der Rollen und die dafür vorgesehenen personellen Mittel werden regelmäßig überprüft.
+
+                    ## 9. Datenschutz und Mitbestimmung
+                    Prüfungen vor der Einstellung, Auswertungen von Schulungen und Übungen wie simulierte Phishing-Nachrichten verarbeiten personenbezogene Daten nur zweckgebunden und so wenig wie möglich; Maßnahmen, die Verhalten oder Leistung einzelner Personen erkennen lassen, werden nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten eingeführt.
+
+                    ## 10. Verantwortlichkeiten
+                    - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel und Austritt an.
+                    - **Führungskräfte:** sorgen dafür, dass ihre Beschäftigten geschult sind und die Regeln einhalten.
+                    - **CISO:** verantwortet diese Richtlinie und das Programm für Sensibilisierung und Schulung.
+                    - **Alle Beschäftigten:** nehmen an Schulungen teil, halten die Regeln ein und melden Sicherheitsereignisse sofort.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Änderung der rechtlichen Vorgaben oder einer wesentlichen Änderung der Organisation oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Rollen mit weitergehender Zuverlässigkeitsprüfung'
+                        placeholder: 'z. B. Administration, Finanzbuchhaltung, Zugang zu Kundendaten'
+                    2:
+                        label: 'Form der Sensibilisierung'
+                        placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

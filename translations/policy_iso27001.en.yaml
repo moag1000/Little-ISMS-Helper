@@ -1082,6 +1082,55 @@ policy:
                         label: 'Approved removable media'
                         placeholder: 'e.g. encrypted USB drives issued by IT'
 
+        hr_security:
+            v1:
+                title: 'Human Resources Security Policy'
+                body: |-
+                    # Human Resources Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} ensures information security before, during and after employment so that staff know their duties, are suitable for them and comply with them.
+
+                    ## 2. Scope
+                    The policy applies to all staff regardless of the form of employment, to management and to external persons who are given access to information or systems of {{ tenant.legal_name }}; for external persons it applies through the contracts with their employers.
+
+                    ## 3. Before employment
+                    Suitability and trustworthiness are checked before work begins, within the limits of the law, at least identity, qualifications and the details in the CV. For defined roles with increased risk, such as with privileged access or access to information requiring special protection, trustworthiness is checked further before the role is taken up. Which roles these are and how they are checked is defined; the data protection officer is involved.
+
+                    ## 4. Contract and confidentiality
+                    Employment and service contracts oblige staff to follow the information security policies and to keep information confidential, and name the duties that continue after employment ends. Confidentiality agreements are concluded with external persons and, where the protection requirements demand it, beyond that; their templates are reviewed regularly. Staff confirm that they know the policies that apply to them.
+
+                    ## 5. Awareness and training
+                    New staff receive awareness training no later than with their first access to information; awareness training is repeated regularly. It covers current threats, the applicable rules, the reporting channels and the secure handling of information and devices. Anyone with a role that carries security tasks, for example in administration, development or management, is also trained for that role, including when moving into such a role. Effectiveness is evaluated, participation is recorded in the ISMS and the programme is adapted to the threat landscape and the rules. Suppliers are included where appropriate.{{#nis2}} Members of management take part in training so that they can identify and assess cybersecurity risks and management practices and their impact on the services. Users with administrative or privileged access know their roles, responsibilities and authority and act accordingly.{{/nis2}}{{#dora}} The ICT security awareness programmes and the digital operational resilience training are mandatory for all staff and senior management and are appropriate to their tasks; ICT third-party service providers are included where relevant. Members of the management body keep their knowledge of ICT risks up to date with regular specific training.{{/dora}}
+
+                    ## 6. Violations
+                    There is a defined and communicated procedure for violations of information security policies. Measures are graded by severity, within employment law and with the involvement of the employee representatives.
+
+                    ## 7. Change and end of employment
+                    On a change of role, rights are adjusted according to the access control policy; at the end of employment they are revoked. Devices, storage media and documents are returned according to the asset management policy. Leavers are reminded of the duties that continue.
+
+                    ## 8. Roles and deputies
+                    Deputies are appointed for key information security roles. The staffing of the roles and the human resources provided for them are reviewed regularly.
+
+                    ## 9. Data protection and co-determination
+                    Pre-employment checks and evaluations of training and exercises such as simulated phishing messages process personal data only for a defined purpose and as little as possible; measures that reveal the behaviour or performance of individuals are introduced only after involving the employee representatives and the data protection officer.
+
+                    ## 10. Responsibilities
+                    - **HR:** carries out pre-employment checks, provides contracts and confidentiality agreements and initiates changes and departures.
+                    - **Line managers:** ensure that their staff are trained and follow the rules.
+                    - **CISO:** owns this policy and the awareness and training programme.
+                    - **All staff:** take part in training, follow the rules and report security events immediately.
+
+                    ## 11. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, a change in legal requirements or a material change in the organisation or risks.
+                tailoring_field:
+                    1:
+                        label: 'Roles with extended trustworthiness checks'
+                        placeholder: 'e.g. administration, financial accounting, access to customer data'
+                    2:
+                        label: 'Form of awareness training'
+                        placeholder: 'e.g. e-learning on joining and yearly, classroom training for administrators'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'
