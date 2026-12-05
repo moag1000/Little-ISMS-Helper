@@ -23,6 +23,7 @@ final class PolicyValueSources
         'access.privileged_review_months' => 'privileged_access_review',
         'crypto.key_rotation_months' => 'crypto_key_rotation',
         'crypto.agility_review_months' => 'crypto_agility_review',
+        'backup.restore_test_months' => 'backup_restore_test',
     ];
 
     public const string REVIEW_INTERVAL = 'review.interval_months';

@@ -241,3 +241,43 @@ physical_security:
     tisax:
         'VDA ISA 3.1.1': [3, 4]
         'VDA ISA 3.1.4': [7, 8]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): DORA Art. 12 (1)–(4), (6), (7) backup policy, separated
+# restore systems, regular tests, redundant capacity, integrity checks after incidents; NIS-2 Art. 21(2)(c); implementing
+# regulation (EU) 2024/2690 annex no. 4.2 (backup plans a–f, integrity checks, redundancy, restore tests). The old DORA
+# extension cited RTS 2024/1773 Art. 26–28, which do not exist.
+backup:
+    iso27001:
+        'A.8.13': [3, 4, 5, 6]
+        'A.8.14': [7]
+        'A.5.30': [6, 7]
+    nis2:
+        'Art. 21(2)(c)': [3, 6, 7]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.2': [3, 4, 5, 6, 7]
+    dora:
+        'Art. 12': [1, 3, 4, 6, 7]
+    bcm:
+        'ISO 22301 Cl. 8.3, 8.4': [3, 6]
+    bsi:
+        'CON.3': [3, 4, 6]
+    gspp:
+        'ARCH.8.1': [7]
+        'ARCH.8.2': [7]
+        'ARCH.8.3': [7]
+        'GEB.9.1.3': [7]
+        'GEB.10.1.3': [7]
+        'NOT.1.1.4': [7]
+        'NOT.3.1': [6]
+        'NOT.4.2': [3]
+        'NOT.4.3': [3]
+        'NOT.4.4': [3]
+        'NOT.4.6': [4]
+        'NOT.4.7': [3]
+        'NOT.4.8': [4]
+        'NOT.4.10': [4]
+        'NOT.4.14': [4]
+        'NOT.4.15': [6]
+        'NOT.4.16': [6]
+    soc2:
+        'A1.2': [3, 6]
+    tisax:
+        'VDA ISA 5.2.9': [3, 4, 6]

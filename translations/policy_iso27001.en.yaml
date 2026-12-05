@@ -543,6 +543,52 @@ policy:
                         label: 'Type of exit tests for critical suppliers'
                         placeholder: 'e.g. tabletop exercise and full test in turn'
 
+        backup:
+            v1:
+                title: 'Backup Policy'
+                body: |-
+                    # Backup Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} backs up information, software and systems so that they can be restored within the required time after a failure, an error or an attack.{{#dora}} It is the backup policy and also governs the procedures and methods for restoration and recovery.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all information and systems within the scope of the information security management system, including configurations, source code, directory services, data in cloud services and on business devices, and to everyone who sets up, operates or restores backups.
+
+                    ## 3. What is backed up
+                    Which information and systems are backed up, and how often, depends on their protection need and on the recovery time and tolerable data loss that the business impact analysis in the tool sets for the business processes. For each backed-up system, the scope, frequency, retention period and storage location are recorded in the backup plan. Data in cloud services is backed up by {{ tenant.legal_name }} itself where the provider's backup does not meet these requirements.{{#nis2}} The backup plans are based on the risk assessment and the business continuity plan and ensure that backup copies are complete and accurate, including configuration data and data in cloud services.{{/nis2}}{{#dora}} The scope and minimum frequency of backups depend on the criticality of the information or the confidentiality level of the data; the recovery objectives take into account whether a function is critical or important.{{/dora}}
+
+                    ## 4. Protecting backups
+                    At least one backup copy is kept separate from the network of the backed-up system and far enough away that damage at the main site does not reach it. At least one copy should be immutable or offline so that an attacker with administrator rights cannot delete or encrypt it. Backups are encrypted according to the cryptography policy; the keys are not stored with the backups. Only authorised persons get access to backups and backup systems under the access control policy, in line with the classification of the backed-up information; deleting or changing backups is logged.{{#dora}} Where restoration uses own systems, these are physically and logically separated from the source system and protected against unauthorised access and tampering. Activating the backup systems endangers neither the security of the systems nor the availability, authenticity, integrity or confidentiality of the data.{{/dora}}
+
+                    ## 5. Retention and deletion
+                    Backups are kept as long as business and legal requirements demand and are then deleted. Deletion obligations for personal data also apply to backups; the retention period is chosen so that deleted data disappears when the backups expire.
+
+                    ## 6. Restoration and tests
+                    For each backed-up system it is described how it is restored. Backups are checked regularly for completeness and readability. Restoration is tested every {{ backup.restore_test_months }} months, more often for systems with a short recovery time; the test shows whether the recovery time and the tolerable data loss are met. Results and deviations are documented, and deficiencies are remedied with measures.{{#nis2}} The tests cover all copies, procedures and knowledge needed for an effective restoration and include redundancies.{{/nis2}}{{#dora}} After an incident, it is checked before resuming operations that the restored data is complete and consistent across all systems, including data of external stakeholders.{{/dora}}
+
+                    ## 7. Redundancy
+                    Where the business impact analysis requires it, there are redundant systems, sites, communication channels and deputies so that operations continue during an outage.{{#dora}} The redundant capacities are sufficient to meet business needs.{{/dora}}
+
+                    ## 8. Responsibilities
+                    - **IT operations:** set up and monitor backups, test restoration and document the results.
+                    - **Business process owners:** set the recovery time and tolerable data loss in the business impact analysis.
+                    - **CISO:** reviews test results and escalates deficiencies.
+                    - **Data protection officer:** checks whether the retention of backups complies with deletion obligations.
+
+                    ## 9. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 10. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after an incident in which a restoration was needed or failed.
+                tailoring_field:
+                    1:
+                        label: 'Backup solution and storage locations used'
+                        placeholder: 'e.g. backup platform at the main site, second copy in the remote data centre, immutable copy in an EU cloud region'
+                    2:
+                        label: 'Systems with a short recovery time'
+                        placeholder: 'e.g. order processing, customer portal'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

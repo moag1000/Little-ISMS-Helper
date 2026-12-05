@@ -362,7 +362,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Lieferanten, Unterauftragnehmer am Datensatz, Ausstiegsplan für kritische Lieferanten. Lieferanten melden
   Sicherheitsvorfälle „sofort“; feste Meldefristen in Stunden und falsche Klauselzahlen entfallen. Bei DORA stehen die
   Regeln der RTS 2024/1773 (Risikobewertung vor dem Vertrag, Sorgfaltsprüfung, Schriftform, Überwachung, Ausstiegsplan
-  je Vertrag, jährliche Überprüfung durch das Leitungsorgan) im Satz. Betreiber: Richtlinie zur Lieferantensicherheit neu erzeugen.
+  je Vertrag, jährliche Überprüfung durch das Leitungsorgan) im Satz. Betreiber: Richtlinie zur Lieferantensicherheit
+  neu erzeugen.
+  Ebenso die Richtlinie zur Datensicherung (am Primärtext: DORA Art. 12, NIS-2-DVO 2024/2690 Anhang Nr. 4.2):
+  Umfang und Häufigkeit nach Schutzbedarf und den Wiederherstellungszielen der Business-Impact-Analyse, getrennte und
+  unveränderbare Kopie, Wiederherstellungstest im Turnus des Pflichtenkalenders (neue Pflicht „Wiederherstellung aus
+  Sicherungen testen“, Standard 12 Monate). Die feste Tier-Tabelle mit RPO/RTO-Stunden, die 3-2-1-1-0-Regel als Pflicht,
+  feste Aufbewahrungsstufen und die erfundene Nennung der DORA-RTS 2024/1773 Art. 26 bis 28 entfallen. Betreiber: Turnus
+  im Pflichtenkalender prüfen, dann die Richtlinie zur Datensicherung neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

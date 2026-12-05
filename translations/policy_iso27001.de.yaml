@@ -543,6 +543,52 @@ policy:
                         label: 'Art der Ausstiegstests für kritische Lieferanten'
                         placeholder: 'z. B. Planspiel und vollständiger Test im Wechsel'
 
+        backup:
+            v1:
+                title: 'Richtlinie zur Datensicherung'
+                body: |-
+                    # Richtlinie zur Datensicherung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen, Software und Systeme sichert, damit sie nach einem Ausfall, einem Fehler oder einem Angriff in der vorgegebenen Zeit wiederhergestellt werden können.{{#dora}} Sie ist die Richtlinie für die Datensicherung und regelt zugleich die Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung.{{/dora}}
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Informationen und Systeme im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Konfigurationen, Quellcode, Verzeichnisdiensten, Daten in Cloud-Diensten und auf dienstlichen Endgeräten, sowie für alle, die Sicherungen einrichten, betreiben oder wiederherstellen.
+
+                    ## 3. Was gesichert wird
+                    Welche Informationen und Systeme gesichert werden und wie oft, richtet sich nach ihrem Schutzbedarf und nach der Wiederherstellungszeit und dem tolerierbaren Datenverlust, die die Business-Impact-Analyse im Tool für die Geschäftsprozesse festlegt. Für jedes gesicherte System sind Umfang, Häufigkeit, Aufbewahrungsdauer und Speicherort im Sicherungsplan festgehalten. Daten in Cloud-Diensten werden selbst gesichert, wenn die Sicherung des Anbieters diese Vorgaben nicht erfüllt.{{#nis2}} Die Sicherungspläne beruhen auf der Risikobewertung und dem Betriebskontinuitätsplan und sorgen dafür, dass Sicherungskopien vollständig und genau sind, einschließlich der Konfigurationsdaten und der Daten in Cloud-Diensten.{{/nis2}}{{#dora}} Umfang und Mindesthäufigkeit der Sicherung richten sich nach der Kritikalität der Informationen oder dem Vertraulichkeitsgrad der Daten; bei den Wiederherstellungszielen wird berücksichtigt, ob eine Funktion kritisch oder wichtig ist.{{/dora}}
+
+                    ## 4. Schutz der Sicherungen
+                    Mindestens eine Sicherungskopie liegt getrennt vom Netz des gesicherten Systems und so weit entfernt, dass ein Schaden am Hauptstandort sie nicht erreicht. Mindestens eine Kopie soll unveränderbar oder offline sein, damit ein Angreifer mit Administratorrechten sie nicht löschen oder verschlüsseln kann. Sicherungen werden nach der Kryptografie-Richtlinie verschlüsselt; die Schlüssel liegen nicht bei den Sicherungen. Zugang zu Sicherungen und Sicherungssystemen erhalten nur berechtigte Personen nach der Zugriffsrichtlinie, entsprechend der Klassifizierung der gesicherten Informationen; Löschen oder Ändern von Sicherungen wird protokolliert.{{#dora}} Wird mit eigenen Systemen wiederhergestellt, sind diese vom Quellsystem physisch und logisch getrennt und vor unbefugtem Zugriff und Manipulation geschützt. Die Aktivierung der Sicherungssysteme gefährdet weder die Sicherheit der Systeme noch die Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit der Daten.{{/dora}}
+
+                    ## 5. Aufbewahrung und Löschung
+                    Sicherungen werden so lange aufbewahrt, wie es geschäftliche und gesetzliche Anforderungen verlangen, und danach gelöscht. Löschpflichten für personenbezogene Daten gelten auch für Sicherungen; die Aufbewahrungsdauer ist so gewählt, dass gelöschte Daten mit dem Ablauf der Sicherungen verschwinden.
+
+                    ## 6. Wiederherstellung und Tests
+                    Für jedes gesicherte System ist beschrieben, wie es wiederhergestellt wird. Sicherungen werden regelmäßig auf Vollständigkeit und Lesbarkeit geprüft. Die Wiederherstellung wird alle {{ backup.restore_test_months }} Monate getestet, für Systeme mit kurzer Wiederherstellungszeit häufiger; der Test zeigt, ob die Wiederherstellungszeit und der tolerierbare Datenverlust eingehalten werden. Ergebnisse und Abweichungen werden dokumentiert, Mängel werden mit Maßnahmen behoben.{{#nis2}} Die Tests decken alle Kopien, Verfahren und Kenntnisse ab, die für eine wirksame Wiederherstellung nötig sind, und schließen Redundanzen ein.{{/nis2}}{{#dora}} Nach einem Vorfall wird vor der Wiederaufnahme geprüft, dass die wiederhergestellten Daten vollständig und über alle Systeme hinweg stimmig sind, auch bei Daten externer Beteiligter.{{/dora}}
+
+                    ## 7. Redundanz
+                    Wo die Business-Impact-Analyse es verlangt, gibt es redundante Systeme, Standorte, Kommunikationswege und vertretende Personen, damit der Betrieb bei einem Ausfall weiterläuft.{{#dora}} Die redundanten Kapazitäten reichen aus, um den Geschäftsbedarf zu decken.{{/dora}}
+
+                    ## 8. Verantwortlichkeiten
+                    - **IT-Betrieb:** richtet die Sicherungen ein, überwacht sie, testet die Wiederherstellung und dokumentiert die Ergebnisse.
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse Wiederherstellungszeit und tolerierbaren Datenverlust fest.
+                    - **CISO:** prüft die Testergebnisse und eskaliert Mängel.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft, ob die Aufbewahrung von Sicherungen die Löschpflichten einhält.
+
+                    ## 9. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Vorfall, bei dem eine Wiederherstellung nötig war oder misslang.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Sicherungslösung und Speicherorte'
+                        placeholder: 'z. B. Sicherungsplattform am Hauptstandort, Zweitkopie im entfernten Rechenzentrum, unveränderbare Kopie in einer Cloud-Region der EU'
+                    2:
+                        label: 'Systeme mit kurzer Wiederherstellungszeit'
+                        placeholder: 'z. B. Auftragsabwicklung, Kundenportal'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
