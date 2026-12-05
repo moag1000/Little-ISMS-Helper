@@ -7,3 +7,33 @@ log_retention_days:
   template_slot: { interpolate: policy.logging.retention }
   wizard_step: governance_controls
   labels: { de: "Log-Aufbewahrung (Tage)", en: "Log retention (days)" }
+# Upper limits for remediating a vulnerability by severity (ISO 27001 A.8.8). The deadline itself sits on the
+# vulnerability record (remediationDeadline) and reaches My Day; legal terms such as "unverzüglich" (NIS-2 implementing
+# regulation (EU) 2024/2690 annex no. 6.10.2(c) for vulnerabilities critical to operations) keep their own meaning.
+patch_critical_days:
+  category: resilience
+  type: int
+  default: 3
+  iso_clauses: [A.8.8]
+  framework_constraints: {}
+  template_slot: { interpolate: policy.patch.critical_days }
+  wizard_step: operational_baselines
+  labels: { de: "Behebungsfrist kritische Schwachstellen (Tage, höchstens)", en: "Remediation deadline critical vulnerabilities (days, at most)" }
+patch_high_days:
+  category: resilience
+  type: int
+  default: 14
+  iso_clauses: [A.8.8]
+  framework_constraints: {}
+  template_slot: { interpolate: policy.patch.high_days }
+  wizard_step: operational_baselines
+  labels: { de: "Behebungsfrist hohe Schwachstellen (Tage, höchstens)", en: "Remediation deadline high vulnerabilities (days, at most)" }
+patch_medium_days:
+  category: resilience
+  type: int
+  default: 30
+  iso_clauses: [A.8.8]
+  framework_constraints: {}
+  template_slot: { interpolate: policy.patch.medium_days }
+  wizard_step: operational_baselines
+  labels: { de: "Behebungsfrist mittlere Schwachstellen (Tage, höchstens)", en: "Remediation deadline medium vulnerabilities (days, at most)" }

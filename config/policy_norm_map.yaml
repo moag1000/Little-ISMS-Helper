@@ -63,7 +63,8 @@ access_control:
 # incident reporting "unverzüglich", review on material change) and 5.2 (register); DORA Art. 28 (principles, register
 # of information, pre-contract assessment, timely notice to the authority, risk-based audits, termination grounds,
 # tested exit plans), Art. 29 (concentration risk, subcontracting, third countries), Art. 30 (2) and (3) contract
-# clauses. RTS (EU) 2024/1773 is not cited: its text could not be read verbatim. Rows of bsi, c5, iso27701, soc2,
+# clauses; RTS (EU) 2024/1773 Art. 3(1) yearly review, 5 ex-ante risks, 6 due diligence, 8 written form/audit methods,
+# 9 monitoring, 10 exit plan per contract (read 2026-12-05 from the Cellar XHTML, quotes per point). Rows of bsi, c5, iso27701, soc2,
 # tisax and bcm take over the references of the extension blocks this text replaces.
 supplier_relationships:
     iso27001:
@@ -80,6 +81,12 @@ supplier_relationships:
         'Art. 28': [1, 3, 4, 7, 10]
         'Art. 29': [4, 6]
         'Art. 30': [5]
+        'RTS (EU) 2024/1773 Art. 3': [12]
+        'RTS (EU) 2024/1773 Art. 5': [4]
+        'RTS (EU) 2024/1773 Art. 6': [4]
+        'RTS (EU) 2024/1773 Art. 8': [5]
+        'RTS (EU) 2024/1773 Art. 9': [7]
+        'RTS (EU) 2024/1773 Art. 10': [10]
     bcm:
         'ISO 22301 Cl. 8.3': [5]
     bsi:
@@ -234,3 +241,750 @@ physical_security:
     tisax:
         'VDA ISA 3.1.1': [3, 4]
         'VDA ISA 3.1.4': [7, 8]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): DORA Art. 12 (1)–(4), (6), (7) backup policy, separated
+# restore systems, regular tests, redundant capacity, integrity checks after incidents; NIS-2 Art. 21(2)(c); implementing
+# regulation (EU) 2024/2690 annex no. 4.2 (backup plans a–f, integrity checks, redundancy, restore tests). The old DORA
+# extension cited RTS 2024/1773 Art. 26–28, which do not exist.
+backup:
+    iso27001:
+        'A.8.13': [3, 4, 5, 6]
+        'A.8.14': [7]
+        'A.5.30': [6, 7]
+    nis2:
+        'Art. 21(2)(c)': [3, 6, 7]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.2': [3, 4, 5, 6, 7]
+    dora:
+        'Art. 12': [1, 3, 4, 6, 7]
+    bcm:
+        'ISO 22301 Cl. 8.3, 8.4': [3, 6]
+    bsi:
+        'CON.3': [3, 4, 6]
+    gspp:
+        'ARCH.8.1': [7]
+        'ARCH.8.2': [7]
+        'ARCH.8.3': [7]
+        'GEB.9.1.3': [7]
+        'GEB.10.1.3': [7]
+        'NOT.1.1.4': [7]
+        'NOT.3.1': [6]
+        'NOT.4.2': [3]
+        'NOT.4.3': [3]
+        'NOT.4.4': [3]
+        'NOT.4.6': [4]
+        'NOT.4.7': [3]
+        'NOT.4.8': [4]
+        'NOT.4.10': [4]
+        'NOT.4.14': [4]
+        'NOT.4.15': [6]
+        'NOT.4.16': [6]
+    soc2:
+        'A1.2': [3, 6]
+    tisax:
+        'VDA ISA 5.2.9': [3, 4, 6]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(b) handling of incidents (detection);
+# implementing regulation (EU) 2024/2690 annex no. 3.2 (monitoring and logging: list of logged assets, contents a–l,
+# alert thresholds, retention, time sync, redundancy, review); RTS (EU) 2024/1774 Art. 12 (logging procedures a–f,
+# retention period criteria). The old DORA extension cited RTS 2024/1773 Art. 12, which is about contract monitoring.
+logging:
+    iso27001:
+        'A.8.15': [3, 4]
+        'A.8.16': [6]
+        'A.8.17': [5]
+        'A.5.28': [4]
+    nis2:
+        'Art. 21(2)(b)': [6]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.2': [3, 4, 5, 6, 11]
+    dora:
+        'Art. 10': [6]
+        'RTS (EU) 2024/1774 Art. 12': [3, 4, 5, 6]
+    bsi:
+        'OPS.1.1.5': [3, 4, 5, 6]
+    gspp:
+        'DET.3.1': [3]
+        'DET.3.2': [8]
+        'DET.3.3': [3]
+        'DET.3.4': [4]
+        'DET.4.1': [6]
+        'DET.4.2': [6]
+        'DET.4.3': [6]
+        'DET.4.6': [6]
+        'DET.4.11': [6]
+        'DET.4.12': [6]
+        'DET.4.13': [6]
+        'DET.4.14': [6]
+        'KONF.4.5': [5]
+        'REA.2.5': [4]
+        'REA.2.5.1': [4]
+        'REA.2.5.2': [7]
+    c5:
+        'OPS-10': [3, 6, 8]
+    soc2:
+        'CC7.2': [3, 6]
+    tisax:
+        'VDA ISA 5.2.4': [3, 4]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(e) (acquisition, development,
+# maintenance incl. vulnerability handling and disclosure); implementing regulation (EU) 2024/2690 annex no. 6.6
+# (security patches: deadline, test, trusted source, alternatives, documented waiver) and 6.10 (vulnerability sources,
+# scans, critical ones "unverzüglich", disclosure, review of channels); RTS (EU) 2024/1774 Art. 10 (vulnerability
+# management a–h, weekly scans for critical or important functions, third-party libraries, patch management a–d).
+patch_management:
+    iso27001:
+        'A.8.8': [3, 4, 5, 6, 7, 8]
+        'A.8.9': [3]
+        'A.8.32': [6]
+        'A.5.7': [4]
+    nis2:
+        'Art. 21(2)(e)': [4, 5, 6, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 6.6, 6.10': [4, 5, 6, 7, 8]
+    dora:
+        'Art. 9(2)': [1]
+        'RTS (EU) 2024/1774 Art. 10': [4, 5, 6, 7]
+    bsi:
+        'OPS.1.1.3': [5, 6, 7]
+    gspp:
+        'DET.5.1': [4, 5]
+        'DET.5.2': [4]
+        'DET.5.3': [4]
+        'DET.5.4': [4]
+        'DET.5.8': [6]
+        'DET.5.8.1': [6]
+        'DET.5.9': [7]
+        'DET.5.10': [8]
+        'KONF.2.1': [3]
+        'KONF.2.1.1': [3]
+        'KONF.2.5': [3]
+        'KONF.10.1': [6]
+        'KONF.10.5': [6]
+        'TEST.1.1': [6]
+        'TEST.1.3': [6]
+        'TEST.2.1': [6]
+        'TEST.2.2': [6]
+        'TEST.4.1': [6]
+        'TEST.4.3': [6]
+        'TEST.4.4': [6]
+        'TEST.5.5': [6]
+    c5:
+        'OPS-18': [4, 5, 6]
+    soc2:
+        'CC7.1': [4, 5]
+    tisax:
+        'VDA ISA 5.2.5': [4, 5, 7]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 6.9
+# (malware and unauthorised software, detection and response software updated per risk assessment); RTS (EU)
+# 2024/1774 Art. 11(2)(c), (d) (only approved software, measures against malware). VDA ISA 5.2.3 is malware protection
+# (the old extension said 5.2.5, which is vulnerabilities); SOC 2 CC6.8 is malicious software (old extension: CC7.1).
+malware:
+    iso27001:
+        'A.8.7': [3, 4, 5, 6]
+        'A.6.3': [7]
+        'A.8.32': [5]
+    nis2:
+        'Art. 21(2)(e)': [3, 5]
+        'DVO (EU) 2024/2690 Anhang Nr. 6.9': [3, 4, 5]
+    dora:
+        'RTS (EU) 2024/1774 Art. 11': [3, 5]
+    bsi:
+        'OPS.1.1.4': [3, 6]
+    gspp:
+        'BES.5.7': [5]
+        'KONF.7.1': [3]
+        'KONF.7.2': [3]
+        'KONF.7.3': [3]
+        'KONF.7.4': [4]
+        'KONF.7.6': [5]
+        'PERS.4.1': [7]
+        'PERS.4.2': [7]
+        'SENS.1.1': [6]
+        'SENS.3.1': [6]
+        'TEST.1.1': [3]
+        'TEST.1.3': [3]
+        'TEST.2.1': [3]
+        'TEST.2.2': [3]
+        'TEST.4.1': [3]
+        'TEST.4.3': [3]
+        'TEST.4.4': [3]
+        'TEST.5.5': [3]
+    c5:
+        'OPS-15': [3, 4]
+    soc2:
+        'CC6.8': [3, 5]
+    tisax:
+        'VDA ISA 5.2.3': [3, 4, 5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 6.3
+# (configuration management: define, document, enforce, review) and 6.4 (change management incl. emergency changes);
+# RTS (EU) 2024/1774 Art. 11(2)(b) (secure configuration baseline, regular check of its use) and Art. 17 (ICT change
+# management).
+secure_configuration:
+    iso27001:
+        'A.8.9': [3, 4, 5]
+        'A.8.32': [6]
+        'A.8.8': [3]
+    nis2:
+        'Art. 21(2)(e)': [3, 6]
+        'DVO (EU) 2024/2690 Anhang Nr. 6.3, 6.4': [3, 4, 5, 6, 9]
+    dora:
+        'RTS (EU) 2024/1774 Art. 11': [3, 5]
+        'RTS (EU) 2024/1774 Art. 17': [6]
+    gspp:
+        'DET.5.1': [5]
+        'DET.5.2': [5]
+        'DET.5.3': [5]
+        'DET.5.4': [5]
+        'DET.5.9': [5]
+        'DET.5.10': [5]
+        'KONF.2.1': [3]
+        'KONF.2.1.1': [3]
+        'KONF.2.5': [4]
+        'KONF.10.1': [6]
+        'KONF.10.5': [6]
+        'TEST.1.1': [5]
+        'TEST.1.3': [5]
+        'TEST.2.1': [5]
+        'TEST.2.2': [5]
+        'TEST.4.1': [5]
+        'TEST.4.3': [5]
+        'TEST.4.4': [5]
+        'TEST.5.5': [5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 6.7
+# (network security a–l incl. plans for newest network protocols and modern e-mail standards, DNS/routing) and 6.8
+# (segmentation a–h); RTS (EU) 2024/1774 Art. 13 (network security management a–m, firewall rule review at least every
+# six months for critical or important functions, yearly architecture review) and Art. 14 (information in transit).
+network_security:
+    iso27001:
+        'A.8.20': [3, 5, 6, 9]
+        'A.8.21': [10]
+        'A.8.22': [4]
+        'A.8.23': [8]
+        'A.8.16': [9]
+    nis2:
+        'Art. 21(2)(e)': [3, 4, 5]
+        'DVO (EU) 2024/2690 Anhang Nr. 6.7, 6.8': [3, 4, 5, 6, 7, 13]
+    dora:
+        'RTS (EU) 2024/1774 Art. 13': [3, 4, 5, 6, 9, 10]
+        'RTS (EU) 2024/1774 Art. 14': [7]
+    bsi:
+        'NET.1.1': [3, 4, 5]
+    gspp:
+        'ARCH.2.1': [3]
+        'ARCH.2.2': [3]
+        'ARCH.2.3': [3]
+        'ARCH.4.1': [4]
+        'ARCH.5.1': [4]
+        'ARCH.5.1.10': [4]
+        'ARCH.5.2': [4]
+        'ARCH.6.1': [6]
+        'BES.5.2': [10]
+        'DET.4.1': [9]
+        'DET.4.2': [9]
+        'DET.4.3': [9]
+        'DET.4.6': [9]
+        'DET.4.11': [9]
+        'DET.4.12': [9]
+        'DET.4.13': [9]
+        'DET.4.14': [9]
+        'DLS.3.1.1': [10]
+    soc2:
+        'CC6.6': [4, 6]
+        'CC6.7': [7]
+    tisax:
+        'VDA ISA 5.2.7': [4, 5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(b), Art. 23(1)–(4) (significant
+# incident, 24 h / 72 h / on request / one month, progress report, recipients of the services); implementing regulation
+# (EU) 2024/2690 annex no. 3.1, 3.3–3.6 and Art. 4 (recurring incidents, quarterly check); DORA Art. 13(2) (post-incident
+# review), Art. 17 (process, communication plans, informing management), Art. 18 (classification criteria), Art. 19
+# (major incidents, voluntary threats, informing clients, outsourcing); RTS (EU) 2025/301 Art. 5 (4 h after
+# classification / 24 h after awareness, intermediate 72 h and updates, final one month after the last intermediate,
+# delay notice); RTS (EU) 2024/1774 Art. 22 (incident policy, contacts, evidence, recurring incidents). The old
+# "Kritische Vorfälle binnen {{ incident.sla_critical_hours }} Stunden" read the patch SLA and is gone. Rows of bsi, c5,
+# iso27701, soc2, tisax, bcm and gspp take over the references of the extension blocks this text replaces.
+incident_management:
+    iso27001:
+        'A.5.24': [3, 4, 12]
+        'A.5.25': [3, 6]
+        'A.5.26': [7, 8]
+        'A.5.27': [10]
+        'A.5.28': [9]
+        'A.6.8': [5]
+        'A.5.5': [4, 8]
+        'A.5.6': [4]
+    nis2:
+        'Art. 21(2)(b)': [3, 4, 6, 7, 10]
+        'Art. 23': [3, 8]
+        'DVO (EU) 2024/2690 Art. 4': [3]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.1': [3, 4, 11]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.3': [5]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.4': [3, 6]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.5': [7, 9, 11]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.6': [10]
+    dora:
+        'Art. 13(2)': [10]
+        'Art. 17': [6, 7, 10]
+        'Art. 18': [3]
+        'Art. 19': [8]
+        'RTS (EU) 2025/301 Art. 5': [8]
+        'RTS (EU) 2024/1774 Art. 22': [4, 9, 10]
+    bcm:
+        'ISO 22301 Cl. 8.4': [7]
+    bsi:
+        'DER.2.1': [3, 6, 7, 10]
+        'DER.2.2': [9]
+    gspp:
+        'GC.9.1': [12]
+        'GC.9.1.1': [12]
+        'REA.1.1': [4, 7]
+        'DET.2.1': [5]
+        'DET.6.1': [6]
+        'REA.2.1': [6, 7]
+        'REA.2.5.1': [9]
+        'REA.2.6': [10]
+        'REA.3.1': [10]
+        'SENS.2.8': [5]
+        'REA.1.3': [11]
+        'REA.2.2': [7]
+        'REA.2.5': [9]
+        'REA.2.5.2': [9]
+    c5:
+        'SIM-01': [4, 7, 11]
+    iso27701:
+        'A.7.5.1': [8]
+        'B.8.4.2': [8]
+    soc2:
+        'CC7.3': [3, 6]
+        'CC7.4': [7, 10]
+    tisax:
+        'VDA ISA 1.6.1': [5]
+        'VDA ISA 1.6.2': [3, 7]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(c); implementing regulation
+# (EU) 2024/2690 annex no. 4.1 (continuity plan a–h, business impact analysis, tests) and 4.3 (crisis management);
+# DORA Art. 11 (ICT business continuity policy, BIA, plans, yearly tests, crisis management function, records,
+# review with test results and audit recommendations); RTS (EU) 2024/1774 Art. 24 (policy contents), 25 (tests),
+# 26 (response and recovery plans, scenarios a–i, alternatives, provider failures). The old DORA extension cited
+# "2024/1773 Art. 24 bis 26" (wrong act). The fixed tier table (RPO/RTO/MTPD) is gone: targets come from the BIA
+# records; the test interval is the duty ict_continuity_test. Rows of bsi, c5, soc2, tisax, bcm and gspp take over
+# the references of the extension blocks this text replaces.
+continuity:
+    iso27001:
+        'A.5.29': [7, 8]
+        'A.5.30': [3, 4, 5, 9]
+        'A.8.13': [6]
+        'A.8.14': [6]
+    nis2:
+        'Art. 21(2)(c)': [3, 5, 8, 9]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.1': [3, 5, 9, 12]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.3': [8]
+    dora:
+        'Art. 11': [3, 5, 8, 9, 12]
+        'RTS (EU) 2024/1774 Art. 24': [3, 4, 5]
+        'RTS (EU) 2024/1774 Art. 25': [9]
+        'RTS (EU) 2024/1774 Art. 26': [4, 5, 10]
+    bcm:
+        'ISO 22301 Cl. 8.2': [3]
+        'ISO 22301 Cl. 8.3': [6]
+        'ISO 22301 Cl. 8.4': [5, 8]
+        'ISO 22301 Cl. 8.5': [9]
+    bsi:
+        'DER.4': [5, 8, 9]
+    gspp:
+        'ARCH.8.1': [6]
+        'ARCH.8.2': [6]
+        'ARCH.8.3': [6]
+        'GEB.9.1.3': [6]
+        'GEB.10.1.3': [6]
+        'NOT.1.1.4': [2]
+        'NOT.2.1': [8]
+        'NOT.3.1': [5]
+        'NOT.3.2': [5]
+        'NOT.3.6': [7]
+        'NOT.4.2': [6]
+        'NOT.4.3': [6]
+        'NOT.4.4': [6]
+        'NOT.4.6': [6]
+        'NOT.4.7': [6]
+        'NOT.4.8': [6]
+        'NOT.4.10': [6]
+        'NOT.4.14': [6]
+        'NOT.4.15': [5]
+        'NOT.4.16': [9]
+    c5:
+        'BCM-01': [3]
+    soc2:
+        'A1.3': [9]
+    tisax:
+        'VDA ISA 1.6.3': [8]
+        'VDA ISA 5.2.8': [5, 9]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 29 (voluntary information sharing,
+# informing the competent authority on joining and withdrawing, 29(4)); DORA Art. 13(1) (capacities to gather
+# threat information) and Art. 45 (sharing arrangements, rules of conduct, notifying participation). The old NIS-2
+# extension cited Art. 21(2)(f) (effectiveness assessment) and the TISAX one 1.5.1 (ISMS review) and 5.2.6 (technical
+# audit of IT systems), none about threat intelligence and left out; the old texts' fixed cadences (daily, weekly,
+# monthly), SIEM quotas and seven-year archive are gone. Rows of bsi, c5, soc2 and gspp take over the fitting
+# references of the extension blocks.
+threat_intelligence:
+    iso27001:
+        'A.5.7': [3, 4, 5]
+        'A.5.5': [3, 7]
+        'A.5.6': [3, 7]
+        'A.8.8': [5]
+    nis2:
+        'Art. 21(2)(a)': [5]
+        'Art. 29': [7]
+    dora:
+        'Art. 13(1)': [3, 4]
+        'Art. 45': [7]
+    bsi:
+        'DER.1': [3, 5]
+    gspp:
+        'GC.9.1': [8]
+        'GC.9.1.1': [8]
+        'DET.5.1': [5]
+        'DET.5.8': [4]
+        'DET.5.8.1': [3]
+        'DET.5.9': [3]
+    c5:
+        'OIS-05': [3, 4]
+    soc2:
+        'CC3.2': [5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): RTS (EU) 2024/1774 Art. 11(2)(e), (f) i–iii, (i), (j)
+# (approved media and devices, device management with remote wipe, protection users cannot bypass, portable storage
+# within risk tolerance, data loss prevention, telework and private devices) and Art. 18(2)(c) (assets outside the
+# premises); NIS-2 Art. 21(2)(g) with implementing regulation (EU) 2024/2690 annex no. 8.2.3(a) (training incl. mobile
+# devices). The old DORA extension cited "Art. 9.4.h", which does not exist. Maintenance and disposal (A.7.13, A.7.14)
+# stand in the physical security policy; their rows here and the gspp rows for them point at the sentence that refers to it.
+mobile_device:
+    iso27001:
+        'A.6.7': [3, 4, 7, 9]
+        'A.7.9': [3, 4, 8]
+        'A.8.1': [5, 6, 8]
+        'A.7.13': [5]
+        'A.7.14': [5]
+    nis2:
+        'Art. 21(2)(g)': [10]
+        'DVO (EU) 2024/2690 Anhang Nr. 8.2.3': [10]
+    dora:
+        'RTS (EU) 2024/1774 Art. 11': [5, 6]
+        'RTS (EU) 2024/1774 Art. 18': [3, 4]
+    gspp:
+        'KONF.3.2': [5]
+        'KONF.3.4': [3]
+        'KONF.3.6': [5, 8]
+        'KONF.3.7': [5]
+        'SENS.8.1': [5]
+        'SENS.9.1': [3]
+        'SENS.9.2': [3]
+        'SENS.9.3': [3]
+        'SENS.9.4': [3]
+        'SENS.9.5': [3]
+        'SENS.9.6': [3]
+        'ASST.5.1': [5]
+        'ASST.5.2': [5]
+        'ASST.5.3': [5]
+        'ASST.5.4': [5]
+        'ASST.5.5': [5]
+        'ASST.5.6': [5]
+        'ASST.5.7': [5]
+        'ASST.7.3': [5]
+        'ASST.7.3.2': [5]
+        'ASST.7.6': [5]
+        'ASST.7.7': [5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): DORA Art. 8(1), (4)–(7) (identify and classify,
+# yearly review, configuration and interdependencies, third-party processes, inventories, legacy systems); RTS (EU)
+# 2024/1774 Art. 4 (record fields i–ix, legacy systems) and Art. 5 (criticality criteria); NIS-2 Art. 21(2)(i) with
+# implementing regulation (EU) 2024/2690 annex no. 12.2 (life cycle), 12.3 (removable media), 12.4 (inventory incl.
+# list of operations and services) and 12.5 (return or blocking). The old DORA extension cited "2024/1773 Art. 4"
+# (wrong act). Storage, encryption and disposal of media stand in the physical security policy (A.7.10, A.7.14 rows
+# point at the sentences that refer to it); acceptable use (A.5.10) stands in the acceptable use policy. SENS.8.6
+# (escorting externals) belongs to the physical security policy and is left out.
+asset_management:
+    iso27001:
+        'A.5.9': [3, 4]
+        'A.5.10': [5]
+        'A.5.11': [7]
+        'A.7.10': [6]
+        'A.7.14': [8]
+    nis2:
+        'Art. 21(2)(i)': [3, 5, 7]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.2': [5]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.3': [6]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.4': [3]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.5': [7]
+    dora:
+        'Art. 8': [3, 4]
+        'RTS (EU) 2024/1774 Art. 4': [3, 5]
+        'RTS (EU) 2024/1774 Art. 5': [3]
+    bsi:
+        'ISMS.1': [3, 4]
+    gspp:
+        'ARCH.2.4': [3]
+        'ASST.2.1': [3]
+        'ASST.2.1.1': [4]
+        'ASST.2.2': [3]
+        'ASST.2.3': [3]
+        'ASST.3.1': [5]
+        'ASST.3.3': [5]
+        'ASST.3.13': [6]
+        'ASST.3.15': [5]
+        'ASST.7.3': [8]
+        'ASST.7.3.2': [8]
+        'ASST.7.5': [8]
+        'ASST.7.6': [8]
+        'ASST.7.7': [8]
+        'BES.6.6': [7]
+        'GEB.8.1': [6]
+        'NOT.4.9': [6]
+        'PERS.6.1': [7]
+    c5:
+        'AM-01': [3, 4]
+    soc2:
+        'CC3.2': [3]
+    tisax:
+        'VDA ISA 1.3.1': [3, 4]
+        'VDA ISA 1.3.2': [5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 20(2) (management training, training for
+# staff), Art. 21(2)(g) and (i) with implementing regulation (EU) 2024/2690 annex no. 8.1 (awareness programme),
+# 8.2 (role training), 10.1 (security responsibilities, administrators, management, qualified hiring, yearly review of
+# role assignment), 10.2 (background checks before the role), 10.3 (duties after employment) and 10.4 (disciplinary
+# process); DORA Art. 5(4) (management body training) and Art. 13(6) (mandatory awareness and resilience training);
+# RTS (EU) 2024/1774 Art. 19 (HR policy elements). Rows of bsi, c5, iso27701, soc2, tisax and gspp take over the
+# references of the extension blocks this text replaces; the BER.5.x rows (authentication means) belong to the access
+# control texts and SENS.8.6 (escorting externals) to the physical security policy; both are left out.
+hr_security:
+    iso27001:
+        'A.6.1': [3]
+        'A.6.2': [4]
+        'A.6.3': [5]
+        'A.6.4': [6]
+        'A.6.5': [4, 7]
+        'A.6.6': [4]
+        'A.5.11': [7]
+        'A.5.18': [7]
+    nis2:
+        'Art. 20(2)': [5]
+        'Art. 21(2)(g)': [5]
+        'Art. 21(2)(i)': [3, 4, 7, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 8.1': [5]
+        'DVO (EU) 2024/2690 Anhang Nr. 8.2': [5]
+        'DVO (EU) 2024/2690 Anhang Nr. 10.1': [4, 5, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 10.2': [3]
+        'DVO (EU) 2024/2690 Anhang Nr. 10.3': [4, 7]
+        'DVO (EU) 2024/2690 Anhang Nr. 10.4': [6]
+    dora:
+        'Art. 5(4)': [5]
+        'Art. 13(6)': [5]
+        'RTS (EU) 2024/1774 Art. 19': [4, 7, 10]
+    bsi:
+        'ORP.2': [3, 4, 7]
+    gspp:
+        'SENS.1.1': [5]
+        'BES.6.6': [7]
+        'PERS.3.1': [4]
+        'PERS.3.2': [4]
+        'PERS.3.3': [4]
+        'PERS.3.5': [3]
+        'PERS.3.6': [3]
+        'PERS.3.6.1': [3]
+        'PERS.4.1': [5]
+        'PERS.4.2': [5]
+        'PERS.5.1': [6]
+        'PERS.6.1': [7]
+        'PERS.6.1.1': [7]
+        'PERS.6.1.2': [8]
+        'BES.5.7': [5]
+    c5:
+        'HR-03': [5]
+    iso27701:
+        'A.7.2.3': [9]
+        'A.7.2.4': [9]
+    soc2:
+        'CC1.4': [3, 5]
+    tisax:
+        'VDA ISA 2.1.1': [3]
+        'VDA ISA 2.1.2': [4]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(i) with implementing regulation
+# (EU) 2024/2690 annex no. 12.1 (classification levels from confidentiality, integrity, authenticity and availability,
+# availability aligned with recovery objectives, regular review) and 12.2 (handling over the life cycle incl. deletion);
+# DORA Art. 8(1) (classify ICT-supported business functions, roles, supporting assets and dependencies, review at least
+# yearly); RTS (EU) 2024/1774 Art. 11(2) (a) access restrictions per level, (g) secure deletion incl. external data,
+# (h) disposal of storage, (i) data loss and leak prevention, (k) third-party-operated assets per classification. The
+# old DORA extension cited "2024/1773 Art. 5" (wrong act) and Art. 8(4) (inventory, asset management policy). The
+# ISO/IEC 27701 extension (A.7.2.1 purpose, A.7.3.4 records of processing) belongs to the privacy texts; special
+# categories of personal data are covered by the GDPR section that is appended to this policy.
+information_classification:
+    iso27001:
+        'A.5.12': [3, 4, 10]
+        'A.5.13': [5, 6]
+        'A.5.14': [6]
+        'A.5.33': [7]
+        'A.7.10': [6]
+        'A.8.10': [8]
+        'A.8.12': [9]
+    nis2:
+        'Art. 21(2)(i)': [3, 6, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.1': [3, 4, 10]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.2': [6, 8]
+    dora:
+        'Art. 8(1)': [3]
+        'RTS (EU) 2024/1774 Art. 11(2)': [6, 8, 9]
+    gspp:
+        'ASST.2.4': [3, 4]
+        'ASST.3.3': [5]
+        'ASST.3.4': [5]
+        'ASST.3.10': [6]
+        'ASST.3.11': [6]
+        'ASST.3.12': [6]
+        'ASST.3.13': [6]
+        'ASST.3.15': [6]
+        'ASST.4.1': [6]
+        'ASST.4.2': [6]
+        'ASST.4.3': [6]
+        'ASST.4.5': [6]
+        'ASST.7.2': [7]
+        'ASST.7.3': [8]
+        'ASST.7.3.2': [8]
+        'ASST.7.5': [6]
+        'BES.6.2': [8]
+        'BES.6.2.1': [8]
+        'BES.6.5': [7]
+        'DET.4.5': [9]
+        'GEB.8.1': [7]
+        'NOT.4.5': [7]
+        'NOT.4.9': [7]
+    tisax:
+        'VDA ISA 1.3.2': [3, 5, 6]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(j) (secured voice, video and text
+# communication, secured emergency communication within the entity) and implementing regulation (EU) 2024/2690 annex
+# no. 12.2.2 (c) (secure transfer according to the type of asset); DORA Art. 9(3)(a) (security of the means of data
+# transfer); RTS (EU) 2024/1774 Art. 14 (availability, authenticity, integrity and confidentiality in transit with
+# assessment procedures, data leak prevention and secure transfer with external parties, documented and regularly
+# reviewed confidentiality agreements, design on the approved classification and risk assessment). The old DORA
+# extension cited "Art. 9.4.b" for transit encryption; Art. 9(4)(b) is network management (network security policy).
+# A.8.20–A.8.23 (networks) and A.8.24 (cryptography) point at the sentence that refers to those policies.
+information_transfer:
+    iso27001:
+        'A.5.14': [3, 4, 5, 6, 7]
+        'A.6.6': [7]
+        'A.8.20': [8]
+        'A.8.21': [8]
+        'A.8.22': [8]
+        'A.8.23': [8]
+        'A.8.24': [8]
+    nis2:
+        'Art. 21(2)(j)': [4]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.2': [3, 5]
+    dora:
+        'Art. 9(3)(a)': [4, 8]
+        'RTS (EU) 2024/1774 Art. 14': [7, 8]
+    gspp:
+        'ARCH.2.1': [8]
+        'ARCH.2.2': [8]
+        'ARCH.2.3': [8]
+        'ARCH.4.1': [8]
+        'ARCH.5.1': [8]
+        'ARCH.5.1.10': [8]
+        'ARCH.5.2': [8]
+        'ARCH.6.1': [8]
+        'ASST.4.1': [4]
+        'ASST.4.2': [4, 5]
+        'ASST.4.5': [7]
+        'BER.7.1': [8]
+        'BER.7.6': [8]
+        'BER.7.8': [8]
+        'BER.7.15': [8]
+        'BES.5.2': [7]
+        'DLS.3.1.1': [7]
+        'KONF.2.2': [8]
+        'KONF.10.2': [8]
+        'KONF.14.1': [4, 8]
+        'PERS.3.1': [7]
+        'PERS.3.3': [7]
+    bsi:
+        'CON.9': [3, 4, 5, 6, 7]
+    # The old SOC 2 extension cited CC6.6 (threats from outside the system boundary, network policy); transmission of
+    # information is CC6.7.
+    soc2:
+        'CC6.7': [3, 4, 8]
+    tisax:
+        'VDA ISA 5.1.2': [4, 8]
+        'VDA ISA 6.1.2': [7]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 11.5
+# (unique identifiers linked to one person, monitoring and logging of identities, shared identifiers only with approval
+# and documentation, regular review and deactivation); RTS (EU) 2024/1774 Art. 20 (unique identity per staff member
+# incl. staff of ICT third-party providers, life cycle with temporary deactivation, records kept after restructuring or
+# contract end, automation) and Art. 21(c) (accountability, generic and shared accounts restricted). The old DORA
+# extension cited Art. 9(4) as a whole. Rights on joining, moving and leaving stand in the access control policy (§5).
+# Grundschutz++ rows of the old extension are split between this policy and the authentication information policy by
+# subject.
+identity_management:
+    iso27001:
+        'A.5.16': [3, 4, 5, 6, 7, 8]
+        'A.5.18': [5, 8]
+        'A.8.5': [6]
+    nis2:
+        'Art. 21(2)(i)': [3, 5, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.5': [3, 4, 5, 7, 8]
+    dora:
+        'RTS (EU) 2024/1774 Art. 20': [3, 5]
+        'RTS (EU) 2024/1774 Art. 21': [4]
+    bsi:
+        'ORP.4': [3, 5, 7]
+    gspp:
+        'BER.2.1': [3]
+        'BER.2.5': [5]
+        'BER.3.1': [7]
+        'BER.3.4': [7]
+        'BER.3.19': [4]
+        'GC.9.1': [9]
+        'GC.9.1.1': [9]
+        'PERS.6.1': [5]
+    c5:
+        'IDM-02': [5]
+    soc2:
+        'CC6.1': [3, 7]
+        'CC6.2': [5]
+    tisax:
+        'VDA ISA 4.1.3': [3, 5, 6]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 11.6
+# (strength by classification, confidential issuing with instructions, change at the start, at set intervals and on
+# suspicion, reset and lock after a set number of failed attempts, end of idle sessions, separate credentials for
+# privileged accounts, review of methods at planned intervals) and 11.7 (multi-factor or continuous authentication by
+# classification); NIS-2 Art. 21(2)(j); DORA Art. 9(4)(d) and RTS (EU) 2024/1774 Art. 21(f) (strong authentication; where
+# it applies stands in the access control policy, §8). The numbers are security profile values (password_min_length,
+# login_lockout_attempts, session_idle_minutes; password_max_age_months only in the NIS-2 sentence). Left out of the old
+# extensions: SOC 2 CC6.6 and TISAX 5.2.4 (event logging, logging policy); Grundschutz++ ARCH.8.1, NOT.3.1, NOT.4.2 and
+# NOT.4.3 (redundancy, restart and backup) belong to the network, continuity and backup policies.
+authentication_information:
+    iso27001:
+        'A.5.17': [3, 4, 5, 7, 8]
+        'A.8.5': [3, 5, 6]
+        'A.5.16': [4]
+    nis2:
+        'Art. 21(2)(j)': [6]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.6': [3, 4, 5, 10]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.7': [6]
+    dora:
+        'Art. 9(4)(d)': [6, 7]
+        'RTS (EU) 2024/1774 Art. 21': [3, 6]
+    bsi:
+        'ORP.4': [3, 4, 5]
+    gspp:
+        'BER.3.13': [5]
+        'BER.5.1': [4]
+        'BER.5.2': [4]
+        'BER.5.3': [4]
+        'BER.5.8': [6]
+        'BER.6.1': [3]
+        'BER.6.4': [5]
+        'BER.6.5': [5]
+        'DET.2.1': [3]
+        'DET.6.1': [3]
+        'KONF.5.1': [3]
+        'KONF.11.1': [3]
+        'REA.1.1': [3]
+        'SENS.4.1': [3]
+        'SENS.4.1.4': [3]
+        'SENS.4.1.6': [3]
+    c5:
+        'IDM-09': [3, 4, 5]
+    soc2:
+        'CC6.1': [3, 5]
+    tisax:
+        'VDA ISA 4.1.3': [3, 4, 5]

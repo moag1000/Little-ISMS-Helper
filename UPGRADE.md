@@ -365,8 +365,92 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Ebenso die Richtlinie zur Lieferantensicherheit (am Primärtext: NIS-2 Art. 21 Abs. 2 lit. d und Abs. 3, NIS-2-DVO
   2024/2690 Anhang Nr. 5, DORA Art. 28 bis 30): Lieferantenverzeichnis mit Kritikalität, Bewertungstermin am
   Lieferanten, Unterauftragnehmer am Datensatz, Ausstiegsplan für kritische Lieferanten. Lieferanten melden
-  Sicherheitsvorfälle „sofort“; feste Meldefristen in Stunden, die frühere Nennung der DORA-RTS 2024/1773 und falsche
-  Klauselzahlen entfallen. Betreiber: Richtlinie zur Lieferantensicherheit neu erzeugen.
+  Sicherheitsvorfälle „sofort“; feste Meldefristen in Stunden und falsche Klauselzahlen entfallen. Bei DORA stehen die
+  Regeln der RTS 2024/1773 (Risikobewertung vor dem Vertrag, Sorgfaltsprüfung, Schriftform, Überwachung, Ausstiegsplan
+  je Vertrag, jährliche Überprüfung durch das Leitungsorgan) im Satz. Betreiber: Richtlinie zur Lieferantensicherheit
+  neu erzeugen.
+  Ebenso die Richtlinie zur Datensicherung (am Primärtext: DORA Art. 12, NIS-2-DVO 2024/2690 Anhang Nr. 4.2):
+  Umfang und Häufigkeit nach Schutzbedarf und den Wiederherstellungszielen der Business-Impact-Analyse, getrennte und
+  unveränderbare Kopie, Wiederherstellungstest im Turnus des Pflichtenkalenders (neue Pflicht „Wiederherstellung aus
+  Sicherungen testen“, Standard 12 Monate). Die feste Tier-Tabelle mit RPO/RTO-Stunden, die 3-2-1-1-0-Regel als Pflicht,
+  feste Aufbewahrungsstufen und die erfundene Nennung der DORA-RTS 2024/1773 Art. 26 bis 28 entfallen. Betreiber: Turnus
+  im Pflichtenkalender prüfen, dann die Richtlinie zur Datensicherung neu erzeugen.
+  Ebenso die Richtlinie zur Protokollierung und Überwachung (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 3.2, DORA
+  Art. 10 und RTS 2024/1774 Art. 12): Liste der protokollierten Systeme, Mindestereignisse, zentrale geschützte Sammlung,
+  Zeitquelle, Alarmschwellen. Die Aufbewahrungsdauer ist der Wert „Log-Aufbewahrung (Tage)“ des Sicherheitsprofils
+  (Standard 180) und erscheint im Anhang „Festgelegte Werte“; feste Fristentabellen, Stratum- und Minutenvorgaben und die
+  falsche Nennung der RTS 2024/1773 entfallen. Betreiber: Wert im Sicherheitsprofil prüfen, dann die Richtlinie neu
+  erzeugen.
+  Ebenso die Richtlinie zum Schwachstellen- und Patch-Management (am Primärtext: NIS-2 Art. 21 Abs. 2 lit. e,
+  NIS-2-DVO 2024/2690 Anhang Nr. 6.6 und 6.10, RTS 2024/1774 Art. 10): Inventar als Grundlage, Frist am
+  Schwachstellen-Datensatz („Mein Tag“), Obergrenzen je Schweregrad als neue Werte des Sicherheitsprofils
+  („Behebungsfrist … (Tage, höchstens)“, Standard kritisch 3, hoch 14, mittel 30), Ersatzmaßnahmen und Eskalation. Die
+  feste CVSS-Tabelle mit Stunden, CAB-Pflicht und Quellenliste entfallen. Die Patch-Fristen in Stunden aus Schritt
+  „Betriebliche Basiswerte“ des Assistenten erscheinen nicht im Text; maßgeblich sind die Profilwerte. Betreiber:
+  Profilwerte prüfen, dann die Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zum Schutz vor Schadsoftware (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.9, RTS
+  2024/1774 Art. 11): zentral verwaltete Schutzsoftware, Prüfung der Eingangswege, nur genehmigte Software, Reaktion über
+  das Vorfallmanagement. Feste Scan- und Update-Intervalle, Produktnamen und Kennzahlenziele entfallen. Betreiber:
+  Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur sicheren Konfiguration (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.3 und 6.4, RTS
+  2024/1774 Art. 11 und 17): dokumentierte Grundkonfiguration je Systemart, automatisierte Prüfung, Änderungen über das
+  Änderungsmanagement. Die Pflicht zu bestimmten Benchmark-Stufen und Werkzeugen entfällt. Betreiber: Richtlinie neu
+  erzeugen.
+  Ebenso die Richtlinie zur Netzsicherheit (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.7 und 6.8, RTS 2024/1774
+  Art. 13 und 14): dokumentierte Architektur, Zonen nach Schutzbedarf, Regeln mit Zweck und Verantwortlichem,
+  Fernzugriff, Schutz der Übertragung, Webfilter, Netzdienste Dritter. Damit sind alle Betriebsrichtlinien (Datensicherung,
+  Protokollierung, Schwachstellen und Patches, Schadsoftware, Konfiguration, Netz) im neuen Muster; die Übersetzungsdomäne
+  `policy_iso27001_batch2` entfällt. Betreiber: Richtlinien neu erzeugen.
+  Ebenso die Richtlinie zum Management von Sicherheitsvorfällen (am Primärtext: NIS-2 Art. 23, NIS-2-DVO 2024/2690
+  Art. 4 und Anhang Nr. 3, DORA Art. 13, 17 bis 19, RTS 2025/301 Art. 5, RTS 2024/1774 Art. 22): Einstufung, Melden
+  „sofort“ für Beschäftigte und Lieferanten, Bewertung im Vorfallsregister, Reaktion, Meldepflichten, Beweissicherung,
+  Nachbereitung. Die Meldefristen nach NIS-2 und DORA stehen nur bei übernommener Norm im Satz; die DORA-Abschlussmeldung
+  läuft ab der letzten Zwischenmeldung (auch im Datenschutzabschnitt korrigiert, dort stand „einen Monat nach
+  Klassifizierung“). Der Satz „Kritische Vorfälle binnen … Stunden bewertet“ entfällt, er las die Patch-Frist.
+  Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur IKT-Kontinuität (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 4.1 und 4.3, DORA Art. 11,
+  RTS 2024/1774 Art. 24 bis 26): Ziele aus der Business-Impact-Analyse, Szenarien, Inhalt der Wiederherstellungspläne,
+  Redundanz, Sicherheit im Notbetrieb, Aktivierung, Tests, Dienstleister. Die feste Tier-Tabelle mit RPO/RTO/MTPD,
+  Testkadenzen und Kennzahlenziele entfallen; die Ziele kommen aus der Business-Impact-Analyse. Das Testintervall ist
+  die neue Pflicht „IKT-Wiederherstellungspläne testen“ im Pflichtenkalender (Standard 12 Monate, ISO 27001 A.5.30).
+  Betreiber: Intervall im Pflichtenkalender prüfen, dann die Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Bedrohungsanalyse (am Primärtext: NIS-2 Art. 29, DORA Art. 13 Abs. 1 und Art. 45): Quellen,
+  Auswertung nach Relevanz für die eigenen Werte, Nutzung in Risiko, Maßnahmen, Erkennung und Schwachstellen,
+  Austausch in vertrauenswürdigen Gemeinschaften mit Freigabe und Mitteilung an die Behörde. Feste Kadenzen,
+  Trefferquoten und Produktnamen entfallen. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie für mobile Geräte und mobiles Arbeiten (am Primärtext: RTS 2024/1774 Art. 11 Abs. 2 und
+  Art. 18 Abs. 2, NIS-2-DVO 2024/2690 Anhang Nr. 8.2.3): Verhalten außerhalb der Standorte, Heimarbeitsplatz, zentral
+  verwaltete Geräte, private Geräte nur im getrennten Bereich, Verlust, Beteiligung der Arbeitnehmervertretung.
+  Produktnamen, feste Sperrzeiten und Kennzahlenziele entfallen (Sperrzeit als Anpassungsfeld). Betreiber: Richtlinie
+  neu erzeugen.
+  Ebenso die Richtlinie zum Management von Informationswerten (am Primärtext: DORA Art. 8, RTS 2024/1774 Art. 4 und 5,
+  NIS-2-DVO 2024/2690 Anhang Nr. 12.2 bis 12.5): Inventar im ISMS mit Pflichtangaben, Verantwortung, Wechseldatenträger,
+  Rückgabe, Aussonderung mit Verweis auf die Richtlinie zur physischen Sicherheit. Attributtabellen, Löschnormen,
+  Abgleichsintervalle und Kennzahlenziele entfallen. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Personalsicherheit (am Primärtext: NIS-2 Art. 20 Abs. 2, NIS-2-DVO 2024/2690 Anhang Nr. 8
+  und 10, DORA Art. 5 Abs. 4 und Art. 13 Abs. 6, RTS 2024/1774 Art. 19): Prüfung vor der Einstellung, Vertrag und
+  Vertraulichkeit, Sensibilisierung und Schulung, Verstöße, Wechsel und Ende, Beteiligung der Arbeitnehmervertretung.
+  Feste Schulungs- und Simulationsintervalle und Kennzahlenziele entfallen; die Wiederholung folgt dem Begriff
+  „regelmäßig“ der Leitlinie. Damit ist die Übersetzungsdomäne `policy_iso27001_batch4` leer und entfällt. Betreiber:
+  Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Klassifizierung und Handhabung von Informationen (am Primärtext: NIS-2-DVO 2024/2690
+  Anhang Nr. 12.1 und 12.2, DORA Art. 8 Abs. 1, RTS 2024/1774 Art. 11 Abs. 2): Schema mit drei oder vier Stufen,
+  Einstufung, Kennzeichnung, Handhabung je Stufe, Aufbewahrung, Löschung, Schutz vor Datenabfluss. Feste Algorithmen,
+  Protokollversionen und Vernichtungsstufen entfallen; sie stehen in der Kryptografie-Richtlinie und der Richtlinie zur
+  physischen Sicherheit. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Informationsübertragung (am Primärtext: NIS-2 Art. 21 Abs. 2 Buchst. j, NIS-2-DVO
+  2024/2690 Anhang Nr. 12.2, DORA Art. 9 Abs. 3 Buchst. a, RTS 2024/1774 Art. 14): zugelassene Wege je Stufe,
+  elektronische, physische und mündliche Übertragung, Vereinbarungen mit Dritten, Schutz auf dem Übertragungsweg.
+  Produktnamen, Protokollversionen, Schlüssellängen und ein monatlicher Bericht entfallen. Betreiber: Richtlinie neu
+  erzeugen.
+  Ebenso die Identitätsmanagement-Richtlinie (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 11.5, RTS 2024/1774
+  Art. 20 und 21 Buchst. c) und die Richtlinie für Authentisierungsinformationen (NIS-2-DVO Anhang Nr. 11.6 und 11.7,
+  DORA Art. 9 Abs. 4 Buchst. d): eindeutige Identitäten, gemeinsam genutzte Kennungen nur mit Genehmigung, Lebenszyklus,
+  technische Konten; Vergabe, Passwörter, weitere Faktoren, technische Geheimnisse, Notfallzugänge. Rechte bei Eintritt,
+  Wechsel und Austritt und der Geltungsbereich des zweiten Faktors stehen nur noch in der Zugriffsrichtlinie. Neue Werte im
+  Sicherheitsprofil (`/policy-profile`, Zugangskontrolle): Mindestlänge von Passwörtern (12), Sperre nach
+  fehlgeschlagenen Anmeldeversuchen (10), Abmeldung inaktiver Sitzungen (15 Minuten) und, nur für NIS-2,
+  Passwortwechsel spätestens nach 12 Monaten. Betreiber: Werte prüfen, beide Richtlinien neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

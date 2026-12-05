@@ -60,6 +60,12 @@ recurring_duty:
         crypto_agility_review:
             title: 'Kryptostrategie und Kryptoinventar prüfen'
             body: 'Zulässige Verfahren, Ablösefristen und Migrationsplan prüfen, Kryptoinventar aktualisieren (neue Verfahren, Bedrohungslage, Post-Quanten-Kryptografie).'
+        backup_restore_test:
+            title: 'Wiederherstellung aus Sicherungen testen'
+            body: 'Wiederherstellung je gesichertem System testen, Wiederherstellungszeit und Datenverlust gegen die Business-Impact-Analyse prüfen, Ergebnis und Mängel dokumentieren.'
+        ict_continuity_test:
+            title: 'IKT-Wiederherstellungspläne testen'
+            body: 'Wiederherstellungspläne der IKT-Systeme wichtiger Prozesse mit plausiblen Szenarien testen, Erreichen der Wiederherstellungsziele prüfen, Ergebnis und Mängel dokumentieren.'
         access_review_campaign:
             title: 'Zugriffsrechte rezertifizieren'
             body: 'Eine Zugriffsreview-Kampagne über alle kritischen Systeme starten.'

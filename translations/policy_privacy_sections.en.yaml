@@ -305,7 +305,7 @@ policy:
                             4. **Authority notification under Art. 33 GDPR (T0 + 72 hours)** — Where a likely risk is identified, the competent supervisory authority is notified with the minimum content required by Art. 33(3) GDPR. Late notifications are justified per Art. 33(1) sentence 2 GDPR.
                             5. **DORA intermediate report (initial notification + 72 hours)** — For DORA-scoped tenants, the intermediate report under Art. 19 DORA is filed at the latest 72 hours after submission of the initial notification.
                             6. **Communication to data subjects under Art. 34 GDPR** — Where a likely high risk is determined, data subjects are informed without undue delay in clear and plain language. Art. 34(3) GDPR measures may exclude the obligation.
-                            7. **DORA final report (T0 + 1 month)** — For DORA-scoped tenants, the final report with root-cause analysis and lessons learned is filed no later than one month after classification.
+                            7. **DORA final report (last intermediate report + 1 month)** — For DORA-scoped tenants, the final report with root-cause analysis and lessons learned is filed no later than one month after the intermediate report or the last updated intermediate report (Delegated Regulation (EU) 2025/301 Art. 5(1)(c)).
 
                             ### 3. Minimum notification content
                             A notification under Art. 33(3) GDPR contains at least: nature of the breach with categories and approximate number of data subjects and records; name and contact details of {{ roles.dpo.fullName }}; likely consequences; and remedial and mitigation measures.

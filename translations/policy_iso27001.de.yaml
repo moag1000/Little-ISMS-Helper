@@ -284,7 +284,7 @@ policy:
                     ## 5. Eintritt, Wechsel, Austritt
                     Personalabteilung und IT verantworten den Ablauf gemeinsam.
 
-                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie zu Authentisierungsinformationen eingerichtet.
+                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie für Authentisierungsinformationen eingerichtet.
                     - **Wechsel:** Die Rechte der bisherigen Rolle werden entzogen, die der neuen vergeben. Rechte sammeln sich nicht an.
                     - **Austritt:** Alle Zugänge werden spätestens am letzten Arbeitstag gesperrt, bei einer Trennung durch den Arbeitgeber sofort. Gesperrte Konten werden gelöscht, sobald keine Aufbewahrungspflicht mehr entgegensteht.
 
@@ -298,19 +298,19 @@ policy:
                     Die Führungskräfte prüfen alle {{ access.review_months }} Monate, ob die Berechtigungen ihrer Beschäftigten noch erforderlich sind. Privilegierte Berechtigungen werden alle {{ access.privileged_review_months }} Monate geprüft.{{#dora}} Rechte auf kritischen Systemen werden mindestens alle 6 Monate geprüft und außerdem nach jedem Sicherheitsvorfall, der Zugriffsrechte betrifft.{{/dora}} Nicht mehr benötigte Rechte werden unverzüglich entzogen, die Ergebnisse gehen an den CISO. Die Prüfungen stehen mit Termin und Verantwortlichen im Pflichtenkalender.
 
                     ## 8. Anmeldung
-                    Die Anmeldung folgt der Richtlinie zu Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}}
+                    Die Anmeldung folgt der Richtlinie für Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}}
 
                     ## 9. Fernzugriff und Dritte
-                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie zu mobilen Geräten und Telearbeit. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
+                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie für mobile Geräte und mobiles Arbeiten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
 
                     ## 10. Quellcode
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
 
                     ## 11. Protokollierung
-                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zu Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
+                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
 
                     ## 12. Notfallzugänge
-                    Notfallkonten werden nach der Richtlinie zu Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
+                    Notfallkonten werden nach der Richtlinie für Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
 
                     ## 13. Verstöße
                     Verstöße werden nach der Richtlinie zur Personalsicherheit behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
@@ -494,7 +494,7 @@ policy:
                     Alle Lieferanten stehen im Lieferantenverzeichnis des Tools, jeweils mit Verantwortlichem, erbrachten Leistungen, verarbeiteten Informationen und Kritikalität ({{ supplier.criticality_levels }}). Die Kritikalität richtet sich danach, wie schutzbedürftig die Informationen und Leistungen sind, wie stark Geschäftsprozesse davon abhängen und wie leicht sich der Lieferant ersetzen lässt.{{#dora}} Das Verzeichnis ist zugleich das Informationsregister über alle Verträge zur Nutzung von Dienstleistungen der Informations- und Kommunikationstechnik; es unterscheidet Verträge, die kritische oder wichtige Funktionen unterstützen, von den übrigen.{{/dora}}
 
                     ## 4. Auswahl
-                    Vor einem Vertrag wird der Lieferant geprüft, und zwar umso gründlicher, je höher seine Kritikalität ist: Sicherheitsfragebogen, Nachweise wie Zertifizierungen oder Prüfberichte und bei kritischen Lieferanten auch ein eigenes Audit. Die Risiken werden bewertet und im Risikomanagement erfasst. Ein Lieferant mit offenen wesentlichen Mängeln wird erst beauftragt, wenn die Behandlung der Risiken entschieden ist.{{#nis2}} Kriterien der Auswahl sind auch die Sicherheitspraxis des Lieferanten einschließlich seiner Entwicklungsprozesse, die Qualität und Widerstandsfähigkeit seiner Produkte und Dienste sowie die Möglichkeit, Bezugsquellen zu streuen und Abhängigkeiten zu begrenzen.{{/nis2}}{{#dora}} Vor dem Vertrag wird außerdem bewertet, ob er eine kritische oder wichtige Funktion unterstützt, ob die aufsichtsrechtlichen Bedingungen erfüllt sind, ob er das Konzentrationsrisiko erhöht, etwa weil der Dienstleister nicht ohne Weiteres ersetzbar ist, und ob Interessenkonflikte entstehen. Unterstützt der Vertrag eine kritische oder wichtige Funktion, wird die zuständige Behörde zeitnah über den geplanten Vertrag unterrichtet, ebenso, wenn eine Funktion kritisch oder wichtig geworden ist.{{/dora}}
+                    Vor einem Vertrag wird der Lieferant geprüft, und zwar umso gründlicher, je höher seine Kritikalität ist: Sicherheitsfragebogen, Nachweise wie Zertifizierungen oder Prüfberichte und bei kritischen Lieferanten auch ein eigenes Audit. Die Risiken werden bewertet und im Risikomanagement erfasst. Ein Lieferant mit offenen wesentlichen Mängeln wird erst beauftragt, wenn die Behandlung der Risiken entschieden ist.{{#nis2}} Kriterien der Auswahl sind auch die Sicherheitspraxis des Lieferanten einschließlich seiner Entwicklungsprozesse, die Qualität und Widerstandsfähigkeit seiner Produkte und Dienste sowie die Möglichkeit, Bezugsquellen zu streuen und Abhängigkeiten zu begrenzen.{{/nis2}}{{#dora}} Vor dem Vertrag wird außerdem bewertet, ob er eine kritische oder wichtige Funktion unterstützt, ob die aufsichtsrechtlichen Bedingungen erfüllt sind, ob er das Konzentrationsrisiko erhöht, etwa weil der Dienstleister nicht ohne Weiteres ersetzbar ist, und ob Interessenkonflikte entstehen. Vorher sind der geschäftliche Bedarf festgelegt und die operationellen, rechtlichen, IKT- und Reputationsrisiken bewertet, ebenso die Risiken für vertrauliche und personenbezogene Daten, für ihre Verfügbarkeit, aus den Standorten der Datenverarbeitung und des Dienstleisters und aus Konzentration. Die Sorgfaltsprüfung umfasst Ruf, Fähigkeiten und Ressourcen des Dienstleisters, seine Unterauftragnehmer, Standorte in Drittländern, seine Zustimmung zu wirksamen Prüfungen und ein ethisches und sozial verantwortliches Handeln; Nachweise sind eigene oder beauftragte Prüfungen, unabhängige Prüfberichte und Zertifizierungen. Unterstützt der Vertrag eine kritische oder wichtige Funktion, wird die zuständige Behörde zeitnah über den geplanten Vertrag unterrichtet, ebenso, wenn eine Funktion kritisch oder wichtig geworden ist.{{/dora}}
 
                     ## 5. Verträge
                     Verträge mit Lieferanten, die Informationen verarbeiten oder auf Systeme zugreifen, regeln mindestens:
@@ -507,13 +507,13 @@ policy:
                     - die Weitergabe von Informationen nur in dem Umfang, den die Leistung erfordert;
                     - Rückgabe und Löschung der Informationen bei Vertragsende.
                     {{#bcm}}- bei Lieferanten, von denen zeitkritische Geschäftsprozesse abhängen, Anforderungen an die Kontinuität: zugesagte Verfügbarkeit, eigene Notfallplanung des Lieferanten und ein Eskalationsweg; die Kontinuitätsstrategie nennt für sie Ausweichlieferanten oder manuelle Ersatzverfahren.{{/bcm}}
-                    {{#nis2}}- Anforderungen an Schulung, Qualifikation und Zuverlässigkeitsüberprüfung der eingesetzten Mitarbeitenden.{{/nis2}}{{#dora}}- die Standorte der Leistungserbringung und der Datenverarbeitung samt vorheriger Mitteilung von Änderungen, die Unterstützung bei Vorfällen ohne oder zu vorab festgelegten Kosten, die Zusammenarbeit mit den Aufsichts- und Abwicklungsbehörden, Kündigungsrechte mit Mindestfristen, den Zugang zu den Daten auch bei Insolvenz des Dienstleisters und seine Teilnahme an Sicherheitsschulungen.{{/dora}}{{#dora}}- bei kritischen oder wichtigen Funktionen zusätzlich messbare Leistungsziele, Berichtspflichten, getestete Notfallpläne des Dienstleisters, seine Mitwirkung an bedrohungsorientierten Penetrationstests, uneingeschränkte Zugangs-, Inspektions- und Auditrechte und einen verbindlichen Übergangszeitraum für den Ausstieg.{{/dora}}
+                    {{#nis2}}- Anforderungen an Schulung, Qualifikation und Zuverlässigkeitsüberprüfung der eingesetzten Mitarbeitenden.{{/nis2}}{{#dora}}- die Standorte der Leistungserbringung und der Datenverarbeitung samt vorheriger Mitteilung von Änderungen, die Unterstützung bei Vorfällen ohne oder zu vorab festgelegten Kosten, die Zusammenarbeit mit den Aufsichts- und Abwicklungsbehörden, Kündigungsrechte mit Mindestfristen, den Zugang zu den Daten auch bei Insolvenz des Dienstleisters und seine Teilnahme an Sicherheitsschulungen.{{/dora}}{{#dora}}- bei kritischen oder wichtigen Funktionen zusätzlich die Schriftform, wesentliche Änderungen in einem datierten und von allen Parteien unterzeichneten Dokument, messbare Leistungsziele, Berichtspflichten, getestete Notfallpläne des Dienstleisters, seine Mitwirkung an bedrohungsorientierten Penetrationstests, uneingeschränkte Zugangs-, Inspektions- und Auditrechte und einen verbindlichen Übergangszeitraum für den Ausstieg.{{/dora}}
 
                     ## 6. Lieferkette
                     Unterauftragnehmer eines Lieferanten werden am Lieferanten-Datensatz erfasst, bei kritischen Lieferanten mit der ganzen bekannten Kette. Lange oder schwer überschaubare Ketten werden bei der Einstufung berücksichtigt.{{#dora}} Bei Unterauftragnehmern in Drittländern werden insbesondere das Insolvenzrecht, die Wiederherstellung der Daten und die Durchsetzbarkeit des Datenschutzes bewertet.{{/dora}}
 
                     ## 7. Überwachung
-                    Jeder Lieferant hat am Datensatz einen Termin für die nächste Bewertung; die Abstände richten sich nach der Kritikalität, und „Mein Tag“ erinnert die verantwortliche Person. Bewertet werden Leistungsberichte, Vorfälle und geänderte Nachweise. Außerdem wird bewertet, wenn sich beim Lieferanten wesentlich etwas ändert oder ein erheblicher Vorfall eintritt. Wesentliche Mängel werden eskaliert und im Risikomanagement erfasst.{{#dora}} Häufigkeit und Umfang von Audits werden vorab risikobasiert festgelegt. Ein Vertrag kann gekündigt werden, wenn der Dienstleister erheblich gegen Recht oder Vertrag verstößt, wenn Schwächen in seinem Risikomanagement nachgewiesen sind oder wenn die Aufsicht nicht mehr wirksam möglich ist. Das Leitungsorgan überprüft regelmäßig die Risiken aus Verträgen für kritische oder wichtige Funktionen.{{/dora}}
+                    Jeder Lieferant hat am Datensatz einen Termin für die nächste Bewertung; die Abstände richten sich nach der Kritikalität, und „Mein Tag“ erinnert die verantwortliche Person. Bewertet werden Leistungsberichte, Vorfälle und geänderte Nachweise. Außerdem wird bewertet, wenn sich beim Lieferanten wesentlich etwas ändert oder ein erheblicher Vorfall eintritt. Wesentliche Mängel werden eskaliert und im Risikomanagement erfasst.{{#dora}} Häufigkeit und Umfang von Audits werden vorab risikobasiert festgelegt. Bei Verträgen für kritische oder wichtige Funktionen wird die Leistung mit Kennzahlen überwacht, für verfehlte Leistungsziele sind Maßnahmen festgelegt, und die {{ tenant.legal_name }} verlässt sich auf Dauer nicht allein auf Zertifizierungen und Prüfberichte des Dienstleisters. Die Ergebnisse der Überwachung werden dokumentiert und fließen in die Risikobewertung ein; Maßnahmen gegen festgestellte Mängel werden bis zur Umsetzung verfolgt. Ein Vertrag kann gekündigt werden, wenn der Dienstleister erheblich gegen Recht oder Vertrag verstößt, wenn Schwächen in seinem Risikomanagement nachgewiesen sind oder wenn die Aufsicht nicht mehr wirksam möglich ist. Das Leitungsorgan überprüft regelmäßig die Risiken aus Verträgen für kritische oder wichtige Funktionen.{{/dora}}
 
                     ## 8. Vorfälle bei Lieferanten
                     Meldet ein Lieferant einen Sicherheitsvorfall oder wird einer bekannt, wird er nach der Richtlinie zum Vorfallmanagement behandelt. Betrifft er personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort beteiligt.
@@ -522,7 +522,7 @@ policy:
                     Für jeden Cloud-Dienst ist festgehalten, welche Sicherheitsaufgaben beim Anbieter und welche bei der {{ tenant.legal_name }} liegen, wo die Daten gespeichert werden und wer die Schlüssel verwaltet. Die eigenen Aufgaben, etwa Konfiguration, Berechtigungen und Sicherung, werden wie bei eigenen Systemen erfüllt. Werden personenbezogene Daten außerhalb der Europäischen Union verarbeitet, muss die Übermittlung rechtlich abgesichert sein.
 
                     ## 10. Ende der Zusammenarbeit
-                    Für kritische Lieferanten gibt es einen Ausstiegsplan: wie Leistungen und Daten zurückgeholt oder auf einen anderen Anbieter übertragen werden, ohne den Betrieb zu unterbrechen. Bei Vertragsende werden Zugänge entzogen, Informationen zurückgegeben und die Löschung bestätigt.{{#dora}} Für Dienstleistungen, die kritische oder wichtige Funktionen unterstützen, sind die Ausstiegspläne umfassend, dokumentiert, getestet und werden im Turnus des Pflichtenkalenders überprüft; alternative Lösungen und Übergangspläne sind ermittelt.{{/dora}}
+                    Für kritische Lieferanten gibt es einen Ausstiegsplan: wie Leistungen und Daten zurückgeholt oder auf einen anderen Anbieter übertragen werden, ohne den Betrieb zu unterbrechen. Bei Vertragsende werden Zugänge entzogen, Informationen zurückgegeben und die Löschung bestätigt.{{#dora}} Für Dienstleistungen, die kritische oder wichtige Funktionen unterstützen, sind die Ausstiegspläne umfassend, dokumentiert, getestet und werden im Turnus des Pflichtenkalenders überprüft; alternative Lösungen und Übergangspläne sind ermittelt. Jeder dieser Verträge hat einen eigenen Ausstiegsplan für unerwartete und anhaltende Unterbrechungen, mangelhafte oder ausbleibende Leistung und die unerwartete Beendigung des Vertrags; er beruht auf plausiblen Szenarien und hat einen Zeitplan, der zu den Kündigungsbedingungen passt.{{/dora}}
 
                     ## 11. Verantwortlichkeiten
                     - **Einkauf:** führt Auswahl und Vertragsschluss nach dieser Richtlinie durch.
@@ -531,7 +531,7 @@ policy:
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Verträge zur Auftragsverarbeitung und Übermittlungen.
 
                     ## 12. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Vorfall bei einem Lieferanten.
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Vorfall bei einem Lieferanten.{{#dora}} Das Leitungsorgan überprüft die Regeln dieser Richtlinie für Verträge über kritische oder wichtige Funktionen mindestens einmal im Jahr und aktualisiert sie bei Bedarf.{{/dora}}
                 tailoring_field:
                     1:
                         label: 'Verwendete Kritikalitätsstufen für Lieferanten'
@@ -543,78 +543,652 @@ policy:
                         label: 'Art der Ausstiegstests für kritische Lieferanten'
                         placeholder: 'z. B. Planspiel und vollständiger Test im Wechsel'
 
+        backup:
+            v1:
+                title: 'Richtlinie zur Datensicherung'
+                body: |-
+                    # Richtlinie zur Datensicherung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen, Software und Systeme sichert, damit sie nach einem Ausfall, einem Fehler oder einem Angriff in der vorgegebenen Zeit wiederhergestellt werden können.{{#dora}} Sie ist die Richtlinie für die Datensicherung und regelt zugleich die Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung.{{/dora}}
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Informationen und Systeme im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Konfigurationen, Quellcode, Verzeichnisdiensten, Daten in Cloud-Diensten und auf dienstlichen Endgeräten, sowie für alle, die Sicherungen einrichten, betreiben oder wiederherstellen.
+
+                    ## 3. Was gesichert wird
+                    Welche Informationen und Systeme gesichert werden und wie oft, richtet sich nach ihrem Schutzbedarf und nach der Wiederherstellungszeit und dem tolerierbaren Datenverlust, die die Business-Impact-Analyse im Tool für die Geschäftsprozesse festlegt. Für jedes gesicherte System sind Umfang, Häufigkeit, Aufbewahrungsdauer und Speicherort im Sicherungsplan festgehalten. Daten in Cloud-Diensten werden selbst gesichert, wenn die Sicherung des Anbieters diese Vorgaben nicht erfüllt.{{#nis2}} Die Sicherungspläne beruhen auf der Risikobewertung und dem Betriebskontinuitätsplan und sorgen dafür, dass Sicherungskopien vollständig und genau sind, einschließlich der Konfigurationsdaten und der Daten in Cloud-Diensten.{{/nis2}}{{#dora}} Umfang und Mindesthäufigkeit der Sicherung richten sich nach der Kritikalität der Informationen oder dem Vertraulichkeitsgrad der Daten; bei den Wiederherstellungszielen wird berücksichtigt, ob eine Funktion kritisch oder wichtig ist.{{/dora}}
+
+                    ## 4. Schutz der Sicherungen
+                    Mindestens eine Sicherungskopie liegt getrennt vom Netz des gesicherten Systems und so weit entfernt, dass ein Schaden am Hauptstandort sie nicht erreicht. Mindestens eine Kopie soll unveränderbar oder offline sein, damit ein Angreifer mit Administratorrechten sie nicht löschen oder verschlüsseln kann. Sicherungen werden nach der Kryptografie-Richtlinie verschlüsselt; die Schlüssel liegen nicht bei den Sicherungen. Zugang zu Sicherungen und Sicherungssystemen erhalten nur berechtigte Personen nach der Zugriffsrichtlinie, entsprechend der Klassifizierung der gesicherten Informationen; Löschen oder Ändern von Sicherungen wird protokolliert.{{#dora}} Wird mit eigenen Systemen wiederhergestellt, sind diese vom Quellsystem physisch und logisch getrennt und vor unbefugtem Zugriff und Manipulation geschützt. Die Aktivierung der Sicherungssysteme gefährdet weder die Sicherheit der Systeme noch die Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit der Daten.{{/dora}}
+
+                    ## 5. Aufbewahrung und Löschung
+                    Sicherungen werden so lange aufbewahrt, wie es geschäftliche und gesetzliche Anforderungen verlangen, und danach gelöscht. Löschpflichten für personenbezogene Daten gelten auch für Sicherungen; die Aufbewahrungsdauer ist so gewählt, dass gelöschte Daten mit dem Ablauf der Sicherungen verschwinden.
+
+                    ## 6. Wiederherstellung und Tests
+                    Für jedes gesicherte System ist beschrieben, wie es wiederhergestellt wird. Sicherungen werden regelmäßig auf Vollständigkeit und Lesbarkeit geprüft. Die Wiederherstellung wird alle {{ backup.restore_test_months }} Monate getestet, für Systeme mit kurzer Wiederherstellungszeit häufiger; der Test zeigt, ob die Wiederherstellungszeit und der tolerierbare Datenverlust eingehalten werden. Ergebnisse und Abweichungen werden dokumentiert, Mängel werden mit Maßnahmen behoben.{{#nis2}} Die Tests decken alle Kopien, Verfahren und Kenntnisse ab, die für eine wirksame Wiederherstellung nötig sind, und schließen Redundanzen ein.{{/nis2}}{{#dora}} Nach einem Vorfall wird vor der Wiederaufnahme geprüft, dass die wiederhergestellten Daten vollständig und über alle Systeme hinweg stimmig sind, auch bei Daten externer Beteiligter.{{/dora}}
+
+                    ## 7. Redundanz
+                    Wo die Business-Impact-Analyse es verlangt, gibt es redundante Systeme, Standorte, Kommunikationswege und vertretende Personen, damit der Betrieb bei einem Ausfall weiterläuft.{{#dora}} Die redundanten Kapazitäten reichen aus, um den Geschäftsbedarf zu decken.{{/dora}}
+
+                    ## 8. Verantwortlichkeiten
+                    - **IT-Betrieb:** richtet die Sicherungen ein, überwacht sie, testet die Wiederherstellung und dokumentiert die Ergebnisse.
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse Wiederherstellungszeit und tolerierbaren Datenverlust fest.
+                    - **CISO:** prüft die Testergebnisse und eskaliert Mängel.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft, ob die Aufbewahrung von Sicherungen die Löschpflichten einhält.
+
+                    ## 9. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Vorfall, bei dem eine Wiederherstellung nötig war oder misslang.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Sicherungslösung und Speicherorte'
+                        placeholder: 'z. B. Sicherungsplattform am Hauptstandort, Zweitkopie im entfernten Rechenzentrum, unveränderbare Kopie in einer Cloud-Region der EU'
+                    2:
+                        label: 'Systeme mit kurzer Wiederherstellungszeit'
+                        placeholder: 'z. B. Auftragsabwicklung, Kundenportal'
+
+        logging:
+            v1:
+                title: 'Richtlinie zur Protokollierung und Überwachung'
+                body: |-
+                    # Richtlinie zur Protokollierung und Überwachung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, welche Ereignisse die {{ tenant.legal_name }} protokolliert, wie sie die Protokolle schützt und auswertet und wie sie ihre Systeme überwacht, damit Sicherheitsvorfälle früh erkannt, eingedämmt und aufgeklärt werden können.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Systeme, Anwendungen, Netzkomponenten und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems und für alle, die Protokolle erzeugen, verwalten oder auswerten.
+
+                    ## 3. Was protokolliert wird
+                    Auf Grundlage der Risikobewertung gibt es eine Liste der Systeme, die protokolliert werden. Protokolliert werden mindestens An- und Abmeldungen einschließlich fehlgeschlagener Versuche, das Anlegen, Ändern und Löschen von Konten und Berechtigungen, privilegierte Tätigkeiten, Zugriffe auf vertrauliche Informationen, Änderungen an sicherheitsrelevanten Konfigurationen und Sicherungen, Meldungen der Sicherheitswerkzeuge sowie das Ein- und Ausschalten der Protokollierung selbst. Jeder Eintrag nennt Zeitpunkt, System, handelnde Person oder Dienstkonto, Aktion und Ergebnis.{{#nis2}} Soweit angemessen, umfassen die Protokolle auch relevanten ein- und ausgehenden Netzverkehr, die Nutzung und Leistung der Systemressourcen, den physischen Zugang zu Betriebsstätten, den Zugang zu Netzwerkgeräten und Ereignisse im Umfeld.{{/nis2}}{{#dora}} Der Detaillierungsgrad richtet sich nach dem Zweck der Aufzeichnung, damit anomale Aktivitäten wirksam erkannt werden. Aufgezeichnet werden Ereignisse zur logischen und physischen Zugangskontrolle und zum Identitätsmanagement, zum Kapazitäts- und Änderungsmanagement, zu IKT-Vorgängen und zum Netzwerkverkehr einschließlich der Leistung der Netzwerke.{{/dora}}
+
+                    ## 4. Schutz und Aufbewahrung
+                    Protokolle werden zentral gesammelt, vor unbefugtem Zugriff, Änderung und Löschung geschützt und {{ policy.logging.retention }} Tage aufbewahrt, sofern ein Gesetz oder ein laufender Vorfall nicht eine andere Dauer verlangt. Danach werden sie gelöscht. Zugriff auf Protokolle haben nur die Personen, die sie für ihre Aufgabe brauchen; dieser Zugriff wird selbst protokolliert.{{#dora}} Die Speicherfrist berücksichtigt die Geschäftsziele und die Ziele der Informationssicherheit, den Grund der Aufzeichnung und die Ergebnisse der IKT-Risikobewertung; der Schutz gilt für gespeicherte, übermittelte und gerade verwendete Aufzeichnungen.{{/dora}}
+
+                    ## 5. Zeitsynchronisation
+                    Alle Systeme beziehen ihre Uhrzeit von einer dokumentierten, zuverlässigen Zeitquelle, damit Protokolle verschiedener Systeme zusammengeführt werden können.
+
+                    ## 6. Überwachung und Auswertung
+                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zum Vorfallmanagement reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
+
+                    ## 7. Datenschutz und Mitbestimmung
+                    Protokolle enthalten personenbezogene Daten. Sie werden nur für die Zwecke dieser Richtlinie ausgewertet, nicht zur Leistungs- oder Verhaltenskontrolle. Eine personenbezogene Auswertung bei konkretem Verdacht erfolgt nur mit Beteiligung der oder des Datenschutzbeauftragten. Wo eine Arbeitnehmervertretung besteht, wird die Einführung oder Änderung von Protokollierungs- und Überwachungswerkzeugen mit ihr vereinbart.
+
+                    ## 8. Cloud-Dienste
+                    Bei Cloud-Diensten werden die Protokollierungsfunktionen des Anbieters genutzt und die Protokolle in die zentrale Sammlung übernommen. Der Vertrag sichert den Zugriff auf die Protokolle für die Aufbewahrungsdauer nach Abschnitt 4.
+
+                    ## 9. Verantwortlichkeiten
+                    - **IT-Betrieb:** richtet Protokollierung, zentrale Sammlung und Zeitsynchronisation ein und überwacht ihre Verfügbarkeit.
+                    - **Verantwortliche für die Überwachung:** pflegen die Erkennungsregeln, bewerten Alarme und eskalieren Vorfälle.
+                    - **CISO:** legt fest, was protokolliert und wie lange aufbewahrt wird, und prüft die Wirksamkeit der Überwachung.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft personenbezogene Auswertungen und die Aufbewahrungsdauer.
+
+                    ## 10. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Liste der protokollierten Systeme werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte zentrale Protokollsammlung und angebundene Quellen'
+                        placeholder: 'z. B. zentrale Protokollplattform mit Servern, Firewalls und den Audit-Protokollen der Cloud-Dienste'
+                    2:
+                        label: 'Vereinbarung mit der Arbeitnehmervertretung'
+                        placeholder: 'z. B. Betriebsvereinbarung zur IT-Protokollierung mit Liste der Auswertungen'
+
+        patch_management:
+            v1:
+                title: 'Richtlinie zum Schwachstellen- und Patch-Management'
+                body: |-
+                    # Richtlinie zum Schwachstellen- und Patch-Management der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} technische Schwachstellen erkennt, bewertet und behebt und Sicherheitsupdates einspielt, damit bekannte Schwachstellen nicht ausgenutzt werden können.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Netzkomponenten, Cloud-Diensten, eigener Entwicklungen und eingesetzter Bibliotheken Dritter, und für alle, die diese Systeme betreiben oder entwickeln.
+
+                    ## 3. Grundlage: das Inventar
+                    Schwachstellen lassen sich nur für bekannte Systeme behandeln. Grundlage ist das Inventar der Werte im Tool mit Verantwortlichen, Version und Schutzbedarf. Systeme, die der Hersteller nicht mehr mit Sicherheitsupdates versorgt, sind dort gekennzeichnet.
+
+                    ## 4. Schwachstellen erkennen
+                    Die {{ tenant.legal_name }} verfolgt Sicherheitsmeldungen der Hersteller, der Computer-Notfallteams und der Behörden für die eingesetzten Produkte und prüft ihre Systeme mit Schwachstellenscans, deren Häufigkeit und Umfang sich nach dem Schutzbedarf richten. Hinweise aus Penetrationstests, von Lieferanten und von Dritten werden ebenso aufgenommen. Jede festgestellte Schwachstelle wird im Tool als Schwachstelle erfasst. Die genutzten Informationsquellen werden regelmäßig überprüft.{{#dora}} Systeme, die kritische oder wichtige Funktionen unterstützen, werden mindestens einmal wöchentlich automatisiert auf Schwachstellen gescannt. Die eingesetzten Versionen von Bibliotheken Dritter, einschließlich quelloffener Bibliotheken, werden für diese Systeme nachverfolgt, für die übrigen so weit wie möglich. IKT-Dienstleister werden aufgefordert, Schwachstellen in ihren Leistungen zu untersuchen und zu beheben und zumindest kritische Schwachstellen zeitnah zu melden.{{/dora}}
+
+                    ## 5. Bewerten und Fristen setzen
+                    Jede Schwachstelle wird nach ihrem Schweregrad, ihrer Ausnutzbarkeit, insbesondere bekannter aktiver Ausnutzung, und dem Schutzbedarf der betroffenen Systeme bewertet. Daraus ergibt sich die Frist zur Behebung, die am Datensatz der Schwachstelle steht und an die „Mein Tag“ die verantwortliche Person erinnert. Als Obergrenze gelten:
+
+                    - kritisch: {{ policy.patch.critical_days }} Tage,
+                    - hoch: {{ policy.patch.high_days }} Tage,
+                    - mittel: {{ policy.patch.medium_days }} Tage,
+                    - niedrig: im nächsten regulären Wartungsfenster.
+
+                    {{#nis2}}Schwachstellen, die für den Betrieb kritisch sind, werden unverzüglich behoben; die Obergrenze ändert daran nichts.{{/nis2}}
+
+                    ## 6. Beheben
+                    Sicherheitsupdates stammen aus vertrauenswürdigen Quellen und werden auf ihre Integrität geprüft. Sie werden vor dem Einsatz in Produktivsystemen getestet, soweit die Dringlichkeit es zulässt, und über das Änderungsmanagement eingespielt; für dringende Fälle gibt es ein Notfallverfahren. Nach dem Einspielen wird geprüft, ob die Schwachstelle behoben ist.{{#dora}} Verfügbare Updates werden soweit möglich mit automatisierten Werkzeugen ermittelt und bewertet; die Behebung wird nach der Kritikalität der Schwachstelle, der Klassifizierung und dem Risikoprofil der betroffenen Systeme priorisiert.{{/dora}}
+
+                    ## 7. Wenn kein Update möglich ist
+                    Gibt es kein Update oder kann es nicht rechtzeitig eingespielt werden, werden andere Maßnahmen umgesetzt, etwa die Abschottung des Systems, das Abschalten der betroffenen Funktion oder zusätzliche Überwachung. Das verbleibende Risiko wird im Risikomanagement erfasst und von der verantwortlichen Person akzeptiert. Wird auf ein Update verzichtet, weil seine Nachteile den Sicherheitsgewinn überwiegen, wird das dokumentiert und begründet. Wird eine Frist nicht eingehalten, wird an den CISO eskaliert.
+
+                    ## 8. Offenlegung von Schwachstellen
+                    Wer eine Schwachstelle in Produkten oder Diensten der {{ tenant.legal_name }} findet, kann sie über einen veröffentlichten Kontakt melden. Gemeldete Schwachstellen werden vertraulich behandelt und koordiniert offengelegt.
+
+                    ## 9. Verantwortlichkeiten
+                    - **IT-Betrieb und Entwicklung:** spielen Updates ein, setzen Maßnahmen um und melden die Behebung.
+                    - **Verantwortliche für Systeme:** bewerten Schwachstellen ihrer Systeme und halten die Fristen ein.
+                    - **CISO:** überwacht Fristen und offene Schwachstellen, entscheidet bei Eskalationen und berichtet der Leitung.
+
+                    ## 10. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Sicherheitsvorfall, der auf eine bekannte Schwachstelle zurückging.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Werkzeuge für Schwachstellenscans und Updateverteilung'
+                        placeholder: 'z. B. Schwachstellenscanner für Server und Netz, zentrale Updateverteilung für Endgeräte'
+                    2:
+                        label: 'Reguläre Wartungsfenster'
+                        placeholder: 'z. B. jeden zweiten Dienstag am Abend'
+
+        malware_protection:
+            v1:
+                title: 'Richtlinie zum Schutz vor Schadsoftware'
+                body: |-
+                    # Richtlinie zum Schutz vor Schadsoftware der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Systeme vor Schadsoftware und nicht genehmigter Software schützt, einen Befall erkennt und darauf reagiert.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Endgeräte, Server, mobilen Geräte, E-Mail- und Webzugänge, Dateiablagen und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems und für alle, die sie nutzen oder betreiben.
+
+                    ## 3. Schutzsoftware
+                    Auf allen Endgeräten und Servern, für die es sie gibt, läuft zentral verwaltete Software zur Erkennung und Abwehr von Schadsoftware. Sie aktualisiert sich automatisch, prüft Dateien beim Zugriff und lässt sich von Nutzerinnen und Nutzern nicht abschalten. Geräte ohne aktuellen Schutz werden erkannt und gemeldet. Wo keine Schutzsoftware möglich ist, werden die Systeme auf anderem Weg abgeschottet und überwacht.
+
+                    ## 4. Eingangswege
+                    E-Mails, Anhänge, Downloads und Wechseldatenträger werden auf Schadsoftware geprüft, bevor sie die Nutzerinnen und Nutzer erreichen. Ausführbare Inhalte und Makros aus unbekannten Quellen werden blockiert, soweit der Betrieb es zulässt.
+
+                    ## 5. Nur genehmigte Software
+                    Software wird nur aus genehmigten Quellen und über die IT installiert. Auf Systemen mit hohem Schutzbedarf soll nur ausdrücklich zugelassene Software laufen können.{{#dora}} Es gibt Maßnahmen, die sicherstellen, dass ausschließlich zugelassene Software in IKT-Systemen und auf Endgeräten installiert wird.{{/dora}}
+
+                    ## 6. Erkennen und Reagieren
+                    Meldungen der Schutzsoftware laufen in die zentrale Überwachung nach der Richtlinie zur Protokollierung und Überwachung. Ein bestätigter oder vermuteter Befall wird als Sicherheitsvorfall nach der Richtlinie zum Vorfallmanagement behandelt; betroffene Geräte werden vom Netz getrennt. Wer einen Befall vermutet, meldet ihn sofort.
+
+                    ## 7. Sensibilisierung
+                    Alle Beschäftigten werden geschult, verdächtige E-Mails, Anhänge und Links zu erkennen und zu melden, und regelmäßig daran erinnert. Die Schulungsnachweise stehen im Tool.
+
+                    ## 8. Verantwortlichkeiten
+                    - **IT-Betrieb:** betreibt und aktualisiert die Schutzsoftware und die Prüfung der Eingangswege und überwacht die Abdeckung.
+                    - **Alle Beschäftigten:** nutzen nur genehmigte Software und melden Verdachtsfälle.
+                    - **CISO:** legt die Schutzmaßnahmen fest und bewertet ihre Wirksamkeit.
+
+                    ## 9. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Befall mit Schadsoftware.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Schutzsoftware und Prüfung der Eingangswege'
+                        placeholder: 'z. B. zentral verwaltete Erkennungs- und Abwehrsoftware auf Endgeräten und Servern, E-Mail-Prüfung beim Anbieter'
+
+        secure_configuration:
+            v1:
+                title: 'Richtlinie zur sicheren Konfiguration'
+                body: |-
+                    # Richtlinie zur sicheren Konfiguration der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} sichere Konfigurationen für Hardware, Software, Dienste und Netze festlegt, umsetzt, überwacht und ändert, damit Systeme nur das tun, was sie sollen, und möglichst wenig Angriffsfläche bieten.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Server, Endgeräte, mobilen Geräte, Netzkomponenten, Datenbanken, Anwendungen und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, für neue Systeme ebenso wie für Systeme im Betrieb, und für alle, die sie einrichten oder ändern.
+
+                    ## 3. Sichere Grundkonfiguration
+                    Für jede Art von System gibt es eine dokumentierte sichere Grundkonfiguration. Sie beruht auf anerkannten Härtungsempfehlungen der Hersteller oder unabhängiger Stellen und auf dem Schutzbedarf. Nicht benötigte Dienste, Funktionen, Konten und Schnittstellen sind abgeschaltet, Voreinstellungen wie Standardpasswörter sind geändert, und Systeme melden sich nur bei den nötigen Stellen. Abweichungen von der Grundkonfiguration werden begründet und dokumentiert.
+
+                    ## 4. Umsetzung
+                    Neue Systeme werden mit der Grundkonfiguration in Betrieb genommen. Konfigurationen werden soweit möglich zentral und automatisiert verteilt und versioniert, damit sie nachvollziehbar und wiederherstellbar sind. Das Inventar der Werte im Tool nennt für jedes System die angewandte Grundkonfiguration.
+
+                    ## 5. Überwachung
+                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
+
+                    ## 6. Änderungen
+                    Konfigurationen werden nur über das Änderungsmanagement geändert: Die Änderung wird beschrieben, ihre Sicherheitsauswirkung bewertet, getestet, genehmigt und dokumentiert, und es gibt einen Weg zurück. Für dringende Fälle gibt es ein Notfallverfahren mit nachträglicher Dokumentation.
+
+                    ## 7. Verantwortlichkeiten
+                    - **IT-Betrieb:** pflegt die Grundkonfigurationen, setzt sie um und prüft die Einhaltung.
+                    - **Verantwortliche für Systeme:** beantragen Änderungen und begründen Abweichungen.
+                    - **CISO:** gibt die Grundkonfigurationen frei und genehmigt Ausnahmen.
+
+                    ## 8. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Grundkonfigurationen werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Grundlage der Grundkonfigurationen'
+                        placeholder: 'z. B. Härtungsempfehlungen der Hersteller und unabhängiger Stellen, eigene Ergänzungen für Server und Endgeräte'
+
+        network_security:
+            v1:
+                title: 'Richtlinie zur Netzsicherheit'
+                body: |-
+                    # Richtlinie zur Netzsicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Netze aufbaut, trennt, schützt und überwacht, damit nur erlaubte Verbindungen möglich sind und ein Angriff sich nicht ungehindert ausbreiten kann.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze im Geltungsbereich des Informationssicherheits-Managementsystems, für bezogene Netzdienste und für alle, die Netze planen, betreiben oder nutzen.
+
+                    ## 3. Netzarchitektur
+                    Die Netzarchitektur ist verständlich und aktuell dokumentiert, einschließlich der Verbindungen nach außen und der Datenflüsse zwischen den Zonen. Netzkomponenten werden nach der Richtlinie zur sicheren Konfiguration gehärtet.{{#dora}} Die Dokumentation umfasst alle Netzwerkverbindungen und Datenflüsse; Netzwerkarchitektur und Konzept der Netzwerksicherheit werden einmal jährlich auf Schwachstellen überprüft.{{/dora}}
+
+                    ## 4. Trennung in Zonen
+                    Systeme werden nach Schutzbedarf und Funktion in Zonen getrennt. Systeme, die für den Betrieb oder die Sicherheit unverzichtbar sind, stehen in gesicherten Zonen. Zwischen den Zonen und zum Internet sind nur die Verbindungen erlaubt, die der Betrieb braucht; alles andere ist gesperrt. Dienste aus dem Internet stehen in einer eigenen Zone. Die Verwaltung der Systeme läuft über ein eigenes Netz oder einen eigenen Kanal, und Entwicklungs- und Testumgebungen sind von der Produktion getrennt. Eigene Netze sind von Netzen Dritter getrennt.
+
+                    ## 5. Regeln für Verbindungen
+                    Für Firewall-Regeln und Verbindungsfilter ist festgelegt, wer sie beantragt, genehmigt, umsetzt und überprüft. Jede Regel hat einen Zweck und eine verantwortliche Person; Regeln werden regelmäßig auf Notwendigkeit überprüft. Nicht benötigte Verbindungen und Dienste werden abgeschaltet.{{#dora}} Für Systeme, die kritische oder wichtige Funktionen unterstützen, wird mindestens alle sechs Monate überprüft, ob die bestehenden Firewall-Regeln und Verbindungsfilter angemessen sind.{{/dora}}
+
+                    ## 6. Zugang zum Netz und Fernzugriff
+                    Mit dem internen Netz verbinden sich nur genehmigte Geräte. Fernzugriff erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Zugriffsrichtlinie. Zugänge von Dienstleistern werden nur auf Antrag und für die Dauer der Arbeiten freigeschaltet. Inaktive Sitzungen werden nach einer festgelegten Zeit gesperrt oder beendet.
+
+                    ## 7. Schutz der Übertragung
+                    Verbindungen über fremde oder öffentliche Netze und zwischen Standorten werden nach der Kryptografie-Richtlinie verschlüsselt, ebenso interne Verbindungen, wenn der Schutzbedarf der übertragenen Informationen es verlangt. E-Mail, Namensauflösung und Routing werden nach anerkannten Sicherheitsverfahren abgesichert.{{#nis2}} Für den Übergang zur neuesten Generation der Netzwerkprotokolle und für moderne, interoperable E-Mail-Sicherheitsstandards gibt es jeweils einen Umsetzungsplan.{{/nis2}}
+
+                    ## 8. Webzugang
+                    Der Zugriff auf Webseiten mit Schadsoftware oder unzulässigen Inhalten wird gefiltert. Ausnahmen werden begründet und befristet.
+
+                    ## 9. Überwachung
+                    Netzverkehr an Übergängen und Zugriffe auf Netzkomponenten werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet und auf Auffälligkeiten überwacht. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden.
+
+                    ## 10. Netzdienste von Dritten
+                    Für bezogene Netzdienste, etwa Internetanschluss, Standortvernetzung oder Schutz vor Überlastungsangriffen, legt der Vertrag Sicherheitsanforderungen und Leistungsgüte fest; der Anbieter wird nach der Richtlinie zur Lieferantensicherheit gesteuert.
+
+                    ## 11. Verantwortlichkeiten
+                    - **Netzbetrieb:** dokumentiert die Architektur, setzt Zonen und Regeln um und überwacht die Netze.
+                    - **Verantwortliche für Systeme:** beantragen benötigte Verbindungen und begründen sie.
+                    - **CISO:** gibt Zonenkonzept und wesentliche Regeländerungen frei und genehmigt Ausnahmen.
+
+                    ## 12. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Netzsegmentierung werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Netze oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Zonen des Netzes'
+                        placeholder: 'z. B. Internet-Zone, Büronetz, Servernetz, Verwaltungsnetz, Produktion, Gäste-WLAN'
+                    2:
+                        label: 'Zeit bis zur Sperre inaktiver Sitzungen'
+                        placeholder: 'z. B. 15 Minuten für Fernzugriff'
+
+        incident_management:
+            v1:
+                title: 'Richtlinie zum Management von Sicherheitsvorfällen'
+                body: |-
+                    # Richtlinie zum Management von Sicherheitsvorfällen der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Sicherheitsereignisse meldet und bewertet und Sicherheitsvorfälle behandelt, damit Schäden klein bleiben, Meldepflichten eingehalten werden und aus jedem Vorfall gelernt wird.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Sicherheitsereignisse und Sicherheitsvorfälle, die Informationen, Systeme oder Dienste im Geltungsbereich des Informationssicherheits-Managementsystems betreffen, auch wenn sie bei einem Lieferanten oder Cloud-Anbieter auftreten. Sie gilt für alle Beschäftigten und für Lieferanten, die für die {{ tenant.legal_name }} tätig sind.
+
+                    ## 3. Begriffe und Einstufung
+                    Ein Sicherheitsereignis ist ein Vorgang, der die Vertraulichkeit, Integrität oder Verfügbarkeit von Informationen beeinträchtigen könnte. Ein Sicherheitsvorfall ist ein Ereignis, das diese Schutzziele beeinträchtigt hat oder wahrscheinlich beeinträchtigt. Vorfälle werden nach festgelegten Kriterien in die Stufen niedrig, mittel, hoch und kritisch eingestuft: Auswirkung auf Geschäftsprozesse und Kunden, betroffene Informationen und Systeme, Zahl der Betroffenen, Dauer und rechtliche Folgen. Die Einstufung wird angepasst, sobald neue Informationen vorliegen.{{#nis2}} Ein Sicherheitsvorfall ist erheblich, wenn er schwerwiegende Betriebsstörungen der Dienste oder finanzielle Verluste für die {{ tenant.legal_name }} verursacht hat oder verursachen kann oder andere Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann. Vierteljährlich wird geprüft, ob wiederholte Vorfälle mit derselben Ursache zusammen als erheblich gelten.{{/nis2}}{{#dora}} IKT-bezogene Vorfälle werden nach den aufsichtsrechtlichen Kriterien eingestuft: betroffene Kunden und Gegenparteien, Transaktionen und Reputationsschaden, Dauer und Ausfallzeit, geografische Ausbreitung, Datenverluste, Kritikalität der betroffenen Dienste und wirtschaftliche Auswirkungen; erreicht ein Vorfall die festgelegten Schwellen, ist er schwerwiegend. Erhebliche Cyberbedrohungen werden ebenfalls erfasst und eingestuft.{{/dora}}
+
+                    ## 4. Vorbereitung
+                    Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Notfallplänen abgestimmt.
+
+                    ## 5. Melden von Ereignissen
+                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie zur Protokollierung und Überwachung gehen direkt an das Vorfallsteam.
+
+                    ## 6. Bewertung
+                    Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
+
+                    ## 7. Reaktion
+                    Die Reaktion folgt dokumentierten Verfahren in den Schritten Eindämmung, Beseitigung der Ursache und Wiederherstellung; die Reihenfolge richtet sich nach der Einstufung. Alle Maßnahmen und Entscheidungen werden mit Zeitpunkt im Vorfall festgehalten. Wirkt sich ein Vorfall auf wichtige Geschäftsprozesse aus, wird nach festgelegten Kriterien an das Notfall- und Krisenmanagement übergeben.{{#bcm}} Die Kriterien für die Aktivierung des Krisenstabs und der Geschäftsfortführungspläne sowie die Warnung interner und externer Beteiligter sind in den Notfallplänen festgelegt.{{/bcm}} Nach außen kommunizieren nur die dafür benannten Personen, abgestimmt mit der Leitung und dem CISO.{{#dora}} Für die Kommunikation mit Personal, externen Beteiligten und Medien, für die Benachrichtigung von Kunden, für interne Eskalationen einschließlich Kundenbeschwerden und für Informationen an Finanzunternehmen als Gegenparteien gibt es Kommunikationspläne.{{/dora}}
+
+                    ## 8. Meldepflichten
+                    Bei jedem Vorfall wird sofort geprüft, ob gesetzliche, aufsichtsrechtliche oder vertragliche Meldepflichten bestehen; ihre Fristen laufen ab dem Zeitpunkt, zu dem die {{ tenant.legal_name }} Kenntnis erlangt. Betrifft ein Vorfall personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort eingebunden und prüft die Meldung an die Aufsichtsbehörde und die Benachrichtigung der betroffenen Personen. Jede Meldung wird mit Inhalt und Zeitpunkt im Vorfall dokumentiert.{{#nis2}} Erhebliche Sicherheitsvorfälle werden der zuständigen Behörde ({{ nis2.competent_authority }}) unverzüglich gemeldet: eine Frühwarnung innerhalb von 24 Stunden nach Kenntnisnahme, eine Meldung mit einer ersten Bewertung innerhalb von 72 Stunden nach Kenntnisnahme, auf Ersuchen ein Zwischenbericht und spätestens einen Monat nach der Meldung ein Abschlussbericht; dauert der Vorfall dann noch an, folgen ein Fortschrittsbericht und innerhalb eines Monats nach seiner Behandlung der Abschlussbericht. Die Empfänger der Dienste werden unverzüglich unterrichtet, wenn ein erheblicher Sicherheitsvorfall die Erbringung ihres Dienstes beeinträchtigen könnte, und bei einer erheblichen Cyberbedrohung über Maßnahmen, die sie selbst ergreifen können.{{/nis2}}{{#dora}} Schwerwiegende IKT-bezogene Vorfälle werden der zuständigen Behörde ({{ dora.competent_authority }}) gemeldet: die Erstmeldung so früh wie möglich, spätestens vier Stunden nach der Einstufung als schwerwiegend und spätestens 24 Stunden nach Kenntnis des Vorfalls, bei späterer Einstufung innerhalb von vier Stunden nach der Einstufung; die Zwischenmeldung spätestens 72 Stunden nach der Erstmeldung; aktualisierte Zwischenmeldungen unverzüglich bei einer Statusänderung, in jedem Fall sobald der reguläre Geschäftsbetrieb wiederaufgenommen ist; die Abschlussmeldung spätestens einen Monat nach der Zwischenmeldung oder der letzten aktualisierten Zwischenmeldung. Kann eine Frist nicht eingehalten werden, wird das der Behörde unverzüglich, spätestens innerhalb der Frist, mit den Gründen mitgeteilt. Kunden, deren finanzielle Interessen betroffen sind, werden unverzüglich über den Vorfall und die ergriffenen Maßnahmen unterrichtet. Erhebliche Cyberbedrohungen können der Behörde freiwillig gemeldet werden. Wird das Melden an einen Dienstleister ausgelagert, bleibt die Verantwortung bei der {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 9. Beweissicherung
+                    Spuren und Nachweise werden so gesichert, dass sie unverändert bleiben und in Verfahren verwertbar sind: Integrität geprüft, Zugriff und Weitergabe lückenlos dokumentiert, Zeitstempel aus einer synchronisierten Zeitquelle. Eindämmungsmaßnahmen werden so gewählt, dass benötigte Spuren erhalten bleiben, soweit der Schutz es zulässt. Nachweise werden geschützt aufbewahrt, solange sie benötigt werden.
+
+                    ## 10. Lernen aus Vorfällen
+                    Nach jedem Vorfall ab der Stufe mittel wird nach der Wiederherstellung die Ursache ermittelt und festgehalten, was gelernt wurde. Daraus folgende Maßnahmen werden im ISMS verfolgt und fließen in Risikobewertung, Ablaufpläne und Schulungen ein. Anzahl und Art der Vorfälle, die Zeit bis zur Erkennung und Behebung und die Einhaltung der Meldefristen werden ausgewertet und der Leitung berichtet; dabei wird auch geprüft, ob jeder Vorfall nachbereitet wurde.{{#dora}} Nach Störungen der Haupttätigkeiten durch schwerwiegende Vorfälle prüft die Nachbereitung auch, ob die Verfahren befolgt wurden und wirksam waren, insbesondere die Schnelligkeit von Reaktion und Einstufung, die Qualität forensischer Analysen, die Eskalation und die Kommunikation; die daraus folgenden Änderungen werden der Behörde auf Verlangen mitgeteilt. Wiederholte Vorfälle und Muster werden analysiert.{{/dora}}
+
+                    ## 11. Übungen
+                    Ablaufpläne, Rollen und Meldewege werden regelmäßig geübt und nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe oder Risiken überprüft und angepasst.
+
+                    ## 12. Verantwortlichkeiten
+                    - **CISO:** verantwortet diese Richtlinie, leitet die Behandlung schwerer Vorfälle und sorgt für fristgerechte Meldungen.
+                    - **Vorfallsteam:** bewertet Ereignisse, steuert die Reaktion und dokumentiert sie.
+                    - **IT-Betrieb:** dämmt Vorfälle ein, beseitigt die Ursache und stellt den Betrieb wieder her.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Vorfälle mit personenbezogenen Daten und begleitet Meldungen an die Aufsichtsbehörde.
+                    - **Leitung:** wird über schwere Vorfälle informiert und entscheidet bei kritischen Vorfällen über die Kommunikation nach außen.
+                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse sofort.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe, Risiken oder Meldepflichten.
+                tailoring_field:
+                    1:
+                        label: 'Meldewege für Sicherheitsereignisse'
+                        placeholder: 'z. B. Sicherheits-Hotline, Postfach, Meldeformular im Intranet'
+                    2:
+                        label: 'Übergabe an den Krisenstab ab'
+                        placeholder: 'z. B. Stufe kritisch oder Ausfall eines wichtigen Geschäftsprozesses'
+
+        continuity:
+            v1:
+                title: 'Richtlinie zur IKT-Kontinuität'
+                body: |-
+                    # Richtlinie zur IKT-Kontinuität der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informations- und Kommunikationstechnik auf Störungen vorbereitet, damit die Systeme so schnell wieder verfügbar sind, wie die Geschäftsprozesse es brauchen, und die Informationssicherheit auch während einer Störung gewahrt bleibt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle IKT-Systeme, Dienste, Netze, Standorte und Dienstleister, die Geschäftsprozesse im Geltungsbereich des Informationssicherheits-Managementsystems unterstützen, und für alle, die Wiederherstellungspläne erstellen, testen oder ausführen.{{#bcm}} Die übergreifende Geschäftsfortführung mit Krisenstab und Plänen für nicht IKT-bezogene Ressourcen regelt die Richtlinie zum Business Continuity Management; diese Richtlinie ist ihr IKT-Teil.{{/bcm}}
+
+                    ## 3. Anforderungen aus der Business-Impact-Analyse
+                    Für jeden wichtigen Geschäftsprozess hält die Business-Impact-Analyse im ISMS fest, wie lange er höchstens ausfallen darf, nach welcher Zeit er wieder laufen muss (Wiederanlaufzeit) und welcher Datenverlust tragbar ist (Wiederherstellungspunkt). Daraus folgen die Anforderungen an die unterstützenden IKT-Systeme; Abhängigkeiten zwischen Systemen, Standorten, Personal und Dienstleistern werden berücksichtigt. Die Analyse wird überprüft, wenn sich Prozesse, Systeme oder Risiken wesentlich ändern.{{#dora}} Die Business-Impact-Analyse bewertet die Auswirkungen schwerwiegender Betriebsstörungen nach quantitativen und qualitativen Kriterien, gegebenenfalls mit Szenarioanalysen, und berücksichtigt die Kritikalität der Funktionen, Prozesse, Abhängigkeiten von Dritten und Informationswerte. IKT-Systeme werden so ausgelegt, dass alle kritischen Komponenten in angemessener Weise redundant sind.{{/dora}}
+
+                    ## 4. Szenarien
+                    Die Pläne betrachten mindestens Cyberangriffe einschließlich Verschlüsselung durch Schadsoftware, den Ausfall eines Rechenzentrums oder von Räumlichkeiten, den Ausfall wichtiger IKT-Komponenten oder Kommunikationsverbindungen, den Ausfall eines wichtigen Dienstleisters, das Fehlen von Schlüsselpersonal, Stromausfälle sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.{{#dora}} Zusätzlich werden Angriffe durch Insider, physische Angriffe, Pandemien, die Insolvenz eines IKT-Dienstleisters sowie politische und soziale Instabilität betrachtet, auch im Sitzland des Dienstleisters und am Ort der Datenverarbeitung. Die Szenarien stützen sich auf aktuelle Informationen über Bedrohungen und auf die Lehren aus früheren Störungen.{{/dora}}
+
+                    ## 5. Wiederherstellungspläne
+                    Für die IKT-Systeme wichtiger Geschäftsprozesse gibt es Wiederherstellungspläne. Sie legen fest: Rollen und Verantwortlichkeiten, Kontaktdaten und Kommunikationswege, Bedingungen für die Aktivierung und Deaktivierung, die Reihenfolge der Wiederherstellung, die Schritte je System mit ihren Wiederherstellungszielen, die benötigten Ressourcen einschließlich Sicherungen und Redundanzen sowie die Rückkehr in den Normalbetrieb nach vorübergehenden Maßnahmen. Die Pläne sind den Beteiligten bekannt und im Notfall auch ohne die betroffenen Systeme zugänglich.{{#dora}} Die Pläne sehen kurz- und langfristige Optionen vor, auch die teilweise Wiederherstellung, legen fest, wann ihre Ausführung als erfolgreich gilt, und nennen Alternativen, falls die vorgesehenen Maßnahmen nicht schnell genug durchführbar sind. Für Ausfälle von IKT-Dienstleistern, die kritische oder wichtige Funktionen unterstützen, sind Kontinuitätsmaßnahmen vorgesehen. Die Reaktions- und Wiederherstellungspläne werden von der internen Revision unabhängig geprüft, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist. Aufzeichnungen über die Tätigkeiten vor und während einer Störung sind jederzeit einsehbar.{{/dora}}
+
+                    ## 6. Redundanz und Ressourcen
+                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie zur Datensicherung gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
+
+                    ## 7. Informationssicherheit während einer Störung
+                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
+
+                    ## 8. Aktivierung und Krisenmanagement
+                    Gefährdet eine Störung die Wiederherstellungsziele, aktivieren die dafür benannten Personen die Pläne nach den festgelegten Kriterien. Schwere Störungen werden an den Krisenstab übergeben, der entscheidet und die Kommunikation nach innen und außen steuert. Sicherheitsvorfälle werden nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der Meldepflichten.{{#nis2}} Das Krisenmanagementverfahren legt die Rollen des Personals und, soweit angemessen, der Anbieter fest, regelt die Kommunikation mit den zuständigen Behörden einschließlich Meldungen und Fristen und sorgt dafür, dass die Sicherheit der Systeme auch in Krisen gewahrt bleibt. Informationen von Computer-Notfallteams und Behörden über Vorfälle, Schwachstellen und Bedrohungen werden ausgewertet und genutzt.{{/nis2}}{{#dora}} Die Krisenmanagementfunktion legt klare Verfahren für die interne und externe Krisenkommunikation fest, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 9. Tests
+                    Die Wiederherstellungspläne werden alle {{ continuity.test_months }} Monate getestet, außerdem nach wesentlichen Änderungen an Systemen oder Prozessen. Die Tests verwenden plausible Szenarien, auch das Umschalten auf redundante Systeme und die Wiederherstellung aus Sicherungen, und zeigen, ob die Wiederherstellungsziele erreicht werden. Ergebnisse werden dokumentiert, Mängel als Maßnahmen verfolgt und der Leitung berichtet.{{#dora}} Die Pläne für IKT-Systeme aller Funktionen werden mindestens jährlich getestet, ebenso bei jeder wesentlichen Änderung an Systemen, die kritische oder wichtige Funktionen unterstützen. Die Tests umfassen Cyberangriffe und die Umstellung auf redundante Kapazitäten, Sicherungen und Systeme, gegebenenfalls die Leistungen von IKT-Dienstleistern einschließlich deren Ausfall oder Insolvenz, und stellen die Annahmen der Pläne einschließlich Governance und Krisenkommunikation infrage. Die Krisenkommunikationspläne werden ebenfalls getestet. Festgestellte Schwachstellen werden analysiert, behoben und dem Leitungsorgan zur Kenntnis gebracht.{{/dora}}{{#bcm}} Die Tests sind Teil des Übungsprogramms des Business Continuity Managements.{{/bcm}}
+
+                    ## 10. Dienstleister
+                    Mit Dienstleistern, die wichtige IKT-Dienste erbringen, werden Wiederherstellungsziele, Tests und Nachweise vertraglich vereinbart. Ihre Leistungen werden in die eigenen Pläne und Tests einbezogen; der Ausstieg wird nach der Richtlinie zur Lieferantensicherheit geplant.
+
+                    ## 11. Verantwortlichkeiten
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse die Anforderungen fest.
+                    - **IT-Betrieb:** erstellt und pflegt die Wiederherstellungspläne, sorgt für Redundanz und führt die Tests durch.
+                    - **CISO:** verantwortet diese Richtlinie und genehmigt Abweichungen im Notbetrieb.
+                    - **Krisenstab:** leitet die Bewältigung schwerer Störungen.
+                    - **Leitung:** stellt die nötigen Ressourcen bereit und wird über Testergebnisse und Mängel informiert.
+
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einer Aktivierung der Pläne, einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Prozesse, Systeme oder Risiken.{{#dora}} Dabei werden die Ergebnisse der Tests und die Empfehlungen aus Audits und aufsichtlichen Überprüfungen berücksichtigt.{{/dora}}
+                tailoring_field:
+                    1:
+                        label: 'Ausweichstandort oder Ausweichregion'
+                        placeholder: 'z. B. zweites Rechenzentrum, zweite Cloud-Region, Wiederanlauf beim Dienstleister'
+                    2:
+                        label: 'Aktivierung der Pläne durch'
+                        placeholder: 'z. B. IT-Notfallkoordination, Bereitschaftsleitung IT-Betrieb'
+
+        threat_intelligence:
+            v1:
+                title: 'Richtlinie zur Bedrohungsanalyse'
+                body: |-
+                    # Richtlinie zur Bedrohungsanalyse der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen über Bedrohungen sammelt, auswertet und nutzt, damit Risikobewertung, Schutzmaßnahmen und Erkennung zur aktuellen Bedrohungslage passen.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für Bedrohungen gegen Informationen, Systeme, Standorte und die Lieferkette im Geltungsbereich des Informationssicherheits-Managementsystems: Cyberangriffe, physische Bedrohungen, Bedrohungen durch Insider, Angriffe über Lieferanten, Folgen der geopolitischen Lage sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.
+
+                    ## 3. Quellen
+                    Genutzt werden Warnungen von Behörden und Computer-Notfallteams, Sicherheitshinweise der Hersteller, Fachgruppen und Austauschkreise der Branche, öffentliche Quellen und eigene Erkenntnisse aus Vorfällen, Überwachung und Tests. Welche Quellen genutzt werden, ist festgelegt; ihr Nutzen wird regelmäßig überprüft.{{#dora}} Für das Sammeln von Informationen über Schwachstellen, Cyberbedrohungen und Vorfälle und die Untersuchung ihrer wahrscheinlichen Auswirkungen auf die digitale operationale Resilienz stehen Kapazitäten und Personal bereit.{{/dora}}
+
+                    ## 4. Auswertung
+                    Bedrohungsinformationen werden darauf bewertet, ob sie die eigenen Werte, Systeme und Prozesse betreffen; Grundlage ist das Inventar der Werte. Die Ergebnisse werden für ihre Empfänger aufbereitet: als Lagebild mit Akteuren und Trends für die Leitung, als Vorgehensweisen von Angreifern für Architektur und Sicherheitsverantwortliche und als konkrete Angriffsmerkmale für Überwachung und Betrieb.
+
+                    ## 5. Nutzung
+                    Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie zum Schwachstellen- und Patch-Management, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
+
+                    ## 6. Konkrete Bedrohungen
+                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
+
+                    ## 7. Austausch mit anderen
+                    Informationen über Bedrohungen werden in vertrauenswürdigen Gemeinschaften ausgetauscht, eigene Erkenntnisse nur nach Freigabe durch den CISO. Vor jeder Weitergabe wird geprüft, welche Kennzeichnung nach dem Traffic Light Protocol und welche Klassifizierung gilt; Geschäftsgeheimnisse und personenbezogene Daten werden geschützt, bei personenbezogenen Daten wird die oder der Datenschutzbeauftragte beteiligt. Erhaltene Informationen werden entsprechend ihrer Kennzeichnung behandelt.{{#nis2}} Der zuständigen Behörde wird mitgeteilt, wenn die {{ tenant.legal_name }} einer Vereinbarung über den Austausch von Informationen zur Cybersicherheit beitritt oder von ihr zurücktritt, sobald dies wirksam wird.{{/nis2}}{{#dora}} Der Austausch mit anderen Finanzunternehmen beruht auf Vereinbarungen mit Verhaltensregeln, die Geschäftsgeheimnisse, den Schutz personenbezogener Daten und die Leitlinien der Wettbewerbspolitik wahren. Beginn und Ende der Mitwirkung werden der zuständigen Behörde mitgeteilt.{{/dora}}
+
+                    ## 8. Verantwortlichkeiten
+                    - **CISO:** verantwortet diese Richtlinie, legt die Quellen fest und gibt die Weitergabe eigener Erkenntnisse frei.
+                    - **Sicherheitsverantwortliche:** werten die Informationen aus und verteilen die Ergebnisse.
+                    - **Überwachung und IT-Betrieb:** setzen operative Erkenntnisse in Erkennungsregeln und Schutzmaßnahmen um.
+                    - **Leitung:** erhält das Lagebild und berücksichtigt es in ihren Entscheidungen.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Bedrohungslage.
+                tailoring_field:
+                    1:
+                        label: 'Genutzte Quellen'
+                        placeholder: 'z. B. Warn- und Informationsdienst des BSI, Branchen-Austauschkreis, Herstellerhinweise'
+                    2:
+                        label: 'Empfänger des Lagebilds und Rhythmus'
+                        placeholder: 'z. B. Geschäftsführung quartalsweise, CISO monatlich'
+
+        mobile_teleworking:
+            v1:
+                title: 'Richtlinie für mobile Geräte und mobiles Arbeiten'
+                body: |-
+                    # Richtlinie für mobile Geräte und mobiles Arbeiten der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen auf mobilen Geräten und bei der Arbeit außerhalb ihrer Standorte schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für dienstliche Notebooks, Smartphones und Tablets, für genehmigte private Geräte und für die Arbeit im Homeoffice, unterwegs und auf Reisen. Sie gilt für alle Beschäftigten und für Externe, die mit solchen Geräten auf Informationen der {{ tenant.legal_name }} zugreifen.
+
+                    ## 3. Mobiles Arbeiten
+                    Mobiles Arbeiten ist nach den Regeln dieser Richtlinie und den arbeitsrechtlichen Vereinbarungen zulässig; es darf die Informationssicherheit nicht beeinträchtigen. Arbeit aus dem Ausland wird vorher genehmigt, für Länder mit erhöhtem Risiko vom CISO und bei personenbezogenen Daten zusammen mit der oder dem Datenschutzbeauftragten. Außerhalb der Standorte werden Informationen so behandelt, dass Unbefugte sie weder sehen noch hören: Bildschirm vor Einblick geschützt, keine vertraulichen Gespräche in der Öffentlichkeit, Gerät bei Abwesenheit gesperrt und nicht unbeaufsichtigt gelassen. Papierunterlagen werden nur mitgenommen, wenn es nötig ist, sicher verwahrt und nach der Richtlinie zur Klassifizierung und Handhabung von Informationen entsorgt.
+
+                    ## 4. Heimarbeitsplatz
+                    Am Heimarbeitsplatz haben Dritte keinen Einblick in dienstliche Informationen. Dienstliche Geräte und Unterlagen werden verschlossen aufbewahrt, wenn sie nicht genutzt werden. Das Heimnetz ist mit einem eigenen Passwort geschützt und der Router aktuell. Private Drucker, Speicher und andere Geräte werden nur genutzt, wenn sie freigegeben sind.
+
+                    ## 5. Dienstliche Endgeräte
+                    Nur zentral verwaltete Geräte erhalten Zugriff auf dienstliche Informationen. Die Verwaltung setzt durch: Verschlüsselung des Speichers nach der Kryptografie-Richtlinie, Anmeldung nach der Zugriffsrichtlinie, Bildschirmsperre nach kurzer Inaktivität, automatische Sicherheitsupdates, Schutz vor Schadsoftware, nur freigegebene Anwendungen sowie Sperren und Löschen aus der Ferne. Nutzer können diese Schutzmechanismen nicht abschalten oder umgehen; Geräte, deren Schutzmechanismen entfernt wurden, verlieren den Zugriff. Wechseldatenträger werden nur verwendet, wenn sie freigegeben und verschlüsselt sind. Wartung, Reparatur und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.{{#dora}} Für das Übermitteln und Speichern von Daten werden nur zugelassene Datenträger, Systeme und Endgeräte verwendet; mobile Datenspeicher nur, wenn das verbleibende IKT-Risiko unter der Risikotoleranzschwelle liegt. Auf Endgeräten verhindern Sicherheitsmaßnahmen Datenverlust und Datenabfluss.{{/dora}}
+
+                    ## 6. Private Geräte
+                    Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
+
+                    ## 7. Verbindungen
+                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie zur Netzsicherheit. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
+
+                    ## 8. Verlust und Diebstahl
+                    Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, auch im Hinblick auf personenbezogene Daten.
+
+                    ## 9. Datenschutz und Mitbestimmung
+                    Daten der Geräteverwaltung, etwa Standort oder Nutzung, werden über einzelne Personen nur zweckgebunden ausgewertet und nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
+
+                    ## 10. Schulung
+                    Wer mobil arbeitet, wird vorher in der sicheren Nutzung der Geräte und dem Verhalten außerhalb der Standorte geschult und bestätigt die Regeln dieser Richtlinie.
+
+                    ## 11. Verantwortlichkeiten
+                    - **IT-Betrieb:** verwaltet die Geräte, setzt die Schutzmechanismen durch und sperrt oder löscht verlorene Geräte.
+                    - **Führungskräfte:** genehmigen mobiles Arbeiten und private Geräte in ihrem Bereich.
+                    - **CISO:** verantwortet diese Richtlinie und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko und über Ausnahmen.
+                    - **Alle Beschäftigten:** halten die Regeln ein und melden Verlust und Sicherheitsereignisse sofort.
+
+                    ## 12. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Geräte, Arbeitsformen oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Zeit bis zur Bildschirmsperre'
+                        placeholder: 'z. B. 5 Minuten'
+                    2:
+                        label: 'Werkzeug der Geräteverwaltung'
+                        placeholder: 'z. B. zentrale Geräteverwaltung des Betriebssystemherstellers'
+
+        asset_management:
+            v1:
+                title: 'Richtlinie zum Management von Informationswerten'
+                body: |-
+                    # Richtlinie zum Management von Informationswerten der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informationen und die zugehörigen Werte erfasst, Verantwortliche bestimmt und die Werte über ihren ganzen Lebenszyklus schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für Informationen, Hardware, Software, Cloud-Dienste, Netze, Datenträger und unterstützende Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, auch an externen Standorten und bei Dienstleistern, und für alle, die solche Werte nutzen oder verwalten.
+
+                    ## 3. Inventar
+                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 4. Verantwortung für Werte
+                    Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
+
+                    ## 5. Lebenszyklus und Nutzung
+                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Assets.
+
+                    ## 6. Wechseldatenträger
+                    Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.
+
+                    ## 7. Rückgabe
+                    Bei Ende der Beschäftigung oder des Auftrags werden Geräte, Datenträger, Schlüssel, Ausweise und Unterlagen zurückgegeben und dienstliche Daten auf privaten Geräten gelöscht; Rückgabe und Löschung werden dokumentiert. Ist eine Rückgabe nicht möglich, wird verhindert, dass die betroffenen Werte weiter auf Systeme der {{ tenant.legal_name }} zugreifen. Zugänge enden nach der Zugriffsrichtlinie.
+
+                    ## 8. Aussonderung
+                    Geräte und Datenträger werden nach der Richtlinie zur physischen Sicherheit gelöscht oder vernichtet, bevor sie entsorgt, weitergegeben oder wiederverwendet werden. Der Inventareintrag wird mit dem Nachweis geschlossen.
+
+                    ## 9. Verantwortlichkeiten
+                    - **Verantwortliche für Werte:** legen den Schutzbedarf fest, entscheiden über Zugriff und halten ihre Einträge aktuell.
+                    - **IT-Betrieb:** pflegt die technischen Daten im Inventar, sperrt Wechseldatenträger und nimmt Geräte zurück.
+                    - **Personalabteilung und Führungskräfte:** stoßen die Rückgabe beim Ausscheiden an.
+                    - **CISO:** verantwortet diese Richtlinie und prüft das Inventar auf Vollständigkeit.
+
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Arten von Werten im Inventar'
+                        placeholder: 'z. B. Informationen, Anwendungen, Server, Arbeitsplätze, Cloud-Dienste, Netzkomponenten'
+                    2:
+                        label: 'Zugelassene Wechseldatenträger'
+                        placeholder: 'z. B. verschlüsselte USB-Speicher aus dem IT-Bestand'
+
+        hr_security:
+            v1:
+                title: 'Richtlinie zur Personalsicherheit'
+                body: |-
+                    # Richtlinie zur Personalsicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationssicherheit vor, während und nach einer Beschäftigung sicherstellt, damit Beschäftigte ihre Pflichten kennen, dafür geeignet sind und sie einhalten.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Beschäftigten unabhängig von der Form der Beschäftigung, für die Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} erhalten; für Externe gilt sie über die Verträge mit ihren Arbeitgebern.
+
+                    ## 3. Vor der Einstellung
+                    Eignung und Zuverlässigkeit werden vor Beginn der Tätigkeit im gesetzlich zulässigen Rahmen geprüft, mindestens Identität, Qualifikation und Angaben im Lebenslauf. Für festgelegte Rollen mit erhöhtem Risiko, etwa mit privilegiertem Zugriff oder Zugang zu besonders schutzbedürftigen Informationen, wird die Zuverlässigkeit weitergehend geprüft, bevor die Rolle übernommen wird. Welche Rollen das sind und wie geprüft wird, ist festgelegt; die oder der Datenschutzbeauftragte ist beteiligt.
+
+                    ## 4. Vertrag und Vertraulichkeit
+                    Arbeits- und Dienstverträge verpflichten auf die Richtlinien der Informationssicherheit und auf Vertraulichkeit und nennen die Pflichten, die nach dem Ende der Beschäftigung fortbestehen. Mit Externen und, wo es der Schutzbedarf verlangt, auch darüber hinaus werden Vertraulichkeitsvereinbarungen geschlossen; ihre Vorlagen werden regelmäßig auf Aktualität geprüft. Beschäftigte bestätigen die Kenntnis der für sie geltenden Richtlinien.
+
+                    ## 5. Sensibilisierung und Schulung
+                    Neue Beschäftigte werden spätestens mit dem ersten Zugang zu Informationen sensibilisiert; die Sensibilisierung wird regelmäßig wiederholt. Sie behandelt aktuelle Bedrohungen, die geltenden Regeln, die Meldewege und den sicheren Umgang mit Informationen und Geräten. Wer eine Rolle mit Sicherheitsaufgaben hat, etwa in Administration, Entwicklung oder Leitung, wird zusätzlich für diese Rolle geschult, auch beim Wechsel in eine solche Rolle. Die Wirksamkeit wird bewertet, die Teilnahme im ISMS nachgewiesen und das Programm an Bedrohungslage und Regeln angepasst. Lieferanten werden einbezogen, soweit es angemessen ist.{{#nis2}} Die Mitglieder der Leitung nehmen an Schulungen teil, um Risiken und Managementpraktiken der Cybersicherheit und deren Auswirkungen auf die Dienste erkennen und bewerten zu können. Nutzer mit administrativem oder privilegiertem Zugang kennen ihre Rollen, Verantwortlichkeiten und Befugnisse und handeln danach.{{/nis2}}{{#dora}} Die Programme zur Sensibilisierung für IKT-Sicherheit und die Schulungen zur digitalen operationalen Resilienz sind für alle Beschäftigten und die Geschäftsleitung verpflichtend und ihrem Aufgabenbereich angemessen; IKT-Dienstleister werden gegebenenfalls einbezogen. Die Mitglieder des Leitungsorgans halten ihre Kenntnisse über IKT-Risiken mit regelmäßigen speziellen Schulungen aktuell.{{/dora}}
+
+                    ## 6. Verstöße
+                    Für Verstöße gegen Richtlinien der Informationssicherheit gibt es ein festgelegtes und bekanntes Verfahren. Maßnahmen werden nach Schwere abgestuft, im Rahmen des Arbeitsrechts und unter Beteiligung der Arbeitnehmervertretung.
+
+                    ## 7. Wechsel und Ende der Beschäftigung
+                    Bei einem Wechsel werden Rechte nach der Zugriffsrichtlinie angepasst, bei Ende entzogen. Geräte, Datenträger und Unterlagen werden nach der Richtlinie zum Management von Informationswerten zurückgegeben. Wer ausscheidet, wird auf die fortbestehenden Pflichten hingewiesen.
+
+                    ## 8. Rollen und Stellvertretung
+                    Für Schlüsselrollen der Informationssicherheit sind Stellvertretungen benannt. Die Besetzung der Rollen und die dafür vorgesehenen personellen Mittel werden regelmäßig überprüft.
+
+                    ## 9. Datenschutz und Mitbestimmung
+                    Prüfungen vor der Einstellung, Auswertungen von Schulungen und Übungen wie simulierte Phishing-Nachrichten verarbeiten personenbezogene Daten nur zweckgebunden und so wenig wie möglich; Maßnahmen, die Verhalten oder Leistung einzelner Personen erkennen lassen, werden nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten eingeführt.
+
+                    ## 10. Verantwortlichkeiten
+                    - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel und Austritt an.
+                    - **Führungskräfte:** sorgen dafür, dass ihre Beschäftigten geschult sind und die Regeln einhalten.
+                    - **CISO:** verantwortet diese Richtlinie und das Programm für Sensibilisierung und Schulung.
+                    - **Alle Beschäftigten:** nehmen an Schulungen teil, halten die Regeln ein und melden Sicherheitsereignisse sofort.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Änderung der rechtlichen Vorgaben oder einer wesentlichen Änderung der Organisation oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Rollen mit weitergehender Zuverlässigkeitsprüfung'
+                        placeholder: 'z. B. Administration, Finanzbuchhaltung, Zugang zu Kundendaten'
+                    2:
+                        label: 'Form der Sensibilisierung'
+                        placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
                 body: |-
                     # Richtlinie zur Klassifizierung und Handhabung von Informationen der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.12, A.5.13, A.5.14, ISO/IEC 27002:2022 §§ 5.12–5.14 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie etabliert das Klassifizierungs- und Handhabungs-Schema für Informationen gemäß ISO/IEC 27002:2022 § 5.12: *"Information should be classified … in accordance with the information security needs of the organization …"* sowie § 5.13 zur Kennzeichnung. Sie ist die normative Grundlage für alle nachgelagerten Handhabungsregeln (Speicherung, Übertragung, Löschung) und unterstützt das Datenschutzkonzept gemäß A.5.34 sowie die Anforderungen der DSGVO Art. 32.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen und die zugehörigen Werte nach ihrem Schutzbedarf einstuft, kennzeichnet, handhabt, aufbewahrt und löscht, damit jede Information so geschützt ist, wie es ihre Bedeutung verlangt.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für sämtliche Informationen der {{ tenant.legal_name }} unabhängig vom Medium (digital, Papier, mündlich) und Verarbeitungsstadium (Erstellung, Speicherung, Übertragung, Archivierung, Löschung). Sie gilt ferner für alle Personen, die Informationen erstellen oder verarbeiten.
+                    Die Richtlinie gilt für alle Informationen der {{ tenant.legal_name }} und die ihr anvertrauten Informationen Dritter, unabhängig vom Medium (digital, Papier, mündlich), über ihren ganzen Lebenszyklus von der Erstellung bis zur Löschung, und für alle, die solche Informationen erstellen oder verarbeiten, auch bei Dienstleistern.
 
                     ## 3. Klassifizierungsschema
-                    Die {{ tenant.legal_name }} verwendet ein Schema mit {{ data.classification_levels }} Klassifizierungsstufen. Die Klassifizierung erfolgt nach Schutzbedarf in den Schutzzielen Vertraulichkeit, Integrität und Verfügbarkeit (CIA):
+                    Informationen und Werte werden nach den Anforderungen an Vertraulichkeit, Integrität und Verfügbarkeit{{#nis2}} sowie Authentizität{{/nis2}} eingestuft; die Stufe gibt den Schutz an, den Sensibilität, Kritikalität, Risiko und Geschäftswert verlangen. Für die Vertraulichkeit gilt ein Schema mit {{ data.classification_levels }} Stufen:
 
-                    ### 3.1 Vertraulichkeit
-                    - **Öffentlich** – Informationen, die ohne Einschränkungen veröffentlicht werden dürfen (z. B. Pressemitteilungen, öffentliche Webseite-Inhalte, Marketingmaterial).
-                    - **Intern** – Informationen, die nur für Mitarbeitende und legitimierte Drittparteien bestimmt sind (z. B. interne Prozessbeschreibungen, Projektpläne ohne sensible Details).
-                    - **Vertraulich** – Informationen mit erheblichem Schaden bei unbefugter Offenlegung (z. B. Verträge, Kundenstammdaten, Personalakten, Finanzdaten, sicherheitsrelevante Konfigurationsdaten).
-                    - **Streng vertraulich** *(falls 4-stufig)* – Informationen mit existenzgefährdendem Schaden bei Offenlegung (z. B. Geschäftsgeheimnisse, M&A-Informationen, kritische Infrastrukturdaten, Authentisierungsschlüssel).
+                    - **Öffentlich:** zur Veröffentlichung freigegeben, etwa Pressemitteilungen oder Inhalte der Webseite.
+                    - **Intern:** für Beschäftigte und berechtigte Dritte bestimmt, etwa Prozessbeschreibungen.
+                    - **Vertraulich:** eine unbefugte Offenlegung kann erheblichen Schaden verursachen, etwa bei Verträgen, Kunden- und Personaldaten oder sicherheitsrelevanten Konfigurationen.
+                    - **Streng vertraulich** (nur im vierstufigen Schema): eine unbefugte Offenlegung kann die {{ tenant.legal_name }} existenziell gefährden, etwa bei Geschäftsgeheimnissen oder kryptografischen Schlüsseln.
 
-                    ### 3.2 Integrität
-                    Stufen *Standard*, *Erhöht*, *Hoch* mit Anforderungen an Prüfsummen, digitale Signaturen, Vier-Augen-Prüfung und Versionsverwaltung.
+                    Für Integrität und Verfügbarkeit gelten die Stufen normal, hoch und sehr hoch. Die Verfügbarkeitsanforderungen richten sich nach den Wiederherstellungszielen aus der Business-Impact-Analyse.{{#dora}} Eingestuft werden auch die IKT-gestützten Geschäftsfunktionen mit ihren Rollen und Verantwortlichkeiten und die Informations- und IKT-Werte, die sie unterstützen, mit ihren Abhängigkeiten; ob eine Funktion kritisch oder wichtig ist, ergibt sich aus der Business-Impact-Analyse. Die Einstufung und ihre Dokumentation werden mindestens einmal jährlich überprüft.{{/dora}}
 
-                    ### 3.3 Verfügbarkeit
-                    Stufen *Standard*, *Erhöht*, *Hoch* mit Anforderungen an Backup-Frequenz und RTO/RPO gemäß Backup-Richtlinie und IKT-Kontinuitäts-Richtlinie.
+                    ## 4. Einstufung
+                    Wer eine Information erstellt oder übernimmt, stuft sie ein; verantwortlich für die Einstufung ist die für den Wert verantwortliche Person aus dem Inventar. Werden Informationen zusammengeführt, gilt die höchste Stufe der Bestandteile, und eine Sammlung kann höher einzustufen sein als ihre Teile. Bei Zweifeln wird die höhere Stufe gewählt. Informationen Dritter werden mindestens so eingestuft, wie es die Vereinbarung mit ihnen verlangt.
 
-                    ## 4. Verantwortlichkeiten
-                    - **Information Owner** – Jede Information hat einen benannten Information Owner, der die Klassifizierung festlegt und überprüft. Bei Datenobjekten in Anwendungen ist der Asset Owner gemäß Asset-Management-Richtlinie verantwortlich.
-                    - **Verarbeiter** – Sämtliche Beschäftigte sind verpflichtet, Informationen entsprechend der Klassifizierung zu handhaben.
-                    - **Datenschutzbeauftragter** – {{ roles.dpo.fullName }} bestätigt die Klassifizierung personenbezogener Daten gemäß DSGVO.
+                    ## 5. Kennzeichnung
+                    Informationen ab der Stufe intern werden gekennzeichnet: Dokumente in Kopf- oder Fußzeile, E-Mails im Betreff oder über eine Markierung des Mailsystems, Papier auf jeder Seite, Datenträger mit einem Etikett. Die Kennzeichnung selbst verrät keine vertraulichen Inhalte. Wo Systeme Markierungen unterstützen, werden sie als Metadaten gesetzt, damit Schutzmaßnahmen sie auswerten können. Informationen ohne Kennzeichnung gelten als intern.
 
-                    ## 5. Kennzeichnung (A.5.13)
-                    Klassifizierte Informationen werden eindeutig gekennzeichnet:
+                    ## 6. Handhabung je Stufe
+                    | Stufe | Zugriff und Speicherung | Weitergabe | Vernichtung |
+                    |---|---|---|---|
+                    | Öffentlich | keine Einschränkung | erst nach Freigabe zur Veröffentlichung | normale Entsorgung |
+                    | Intern | nur zugelassene Speicherorte und Systeme | an Externe nur mit Vertraulichkeitsvereinbarung und verschlüsselt | Vernichtung, die eine Rekonstruktion nur mit erheblichem Aufwand erlaubt |
+                    | Vertraulich | Zugriff nur nach Bedarf, gespeichert verschlüsselt | nur an namentlich Berechtigte, verschlüsselt, über zugelassene Wege | sicheres Löschen oder Vernichtung mit Nachweis |
+                    | Streng vertraulich | Zugriff einzeln freigegeben und protokolliert, gespeichert verschlüsselt | nur mit Freigabe der verantwortlichen Person, Ende-zu-Ende-verschlüsselt | Vernichtung, die eine Rekonstruktion ausschließt, mit Nachweis |
 
-                    - **Digitale Dokumente** – Klassifizierungsstempel in der Kopf- oder Fußzeile (z. B. "Vertraulich – Eigentum {{ tenant.legal_name }}"); Metadaten gemäß Dokumentenmanagement-System.
-                    - **E-Mail** – Klassifizierungsangabe im Betreff bei Stufen *vertraulich* und höher (z. B. "[VERTRAULICH] …"); Metadaten via Sensitivity Labels.
-                    - **Papier** – Klassifizierungsstempel oben + unten auf jeder Seite; rote Stempel für *vertraulich*/höher.
-                    - **Wechselmedien** – Beschriftung mit Klassifizierung + verantwortlicher Person.
+                    Verfahren und Schlüssellängen der Verschlüsselung stehen in der Kryptografie-Richtlinie, die Übertragungswege in der Richtlinie zur Informationsübertragung, Lagerung und Transport von Datenträgern in der Richtlinie zur physischen Sicherheit, die Zugriffsrechte in der Zugriffsrichtlinie.{{#dora}} Werden Informations- oder IKT-Werte von einem IKT-Drittdienstleister betrieben, gelten die Anforderungen ihrer Stufe auch dort und werden vertraglich vereinbart.{{/dora}}
 
-                    Informationen ohne Kennzeichnung gelten standardmäßig als *intern*.
+                    ## 7. Aufbewahrung von Aufzeichnungen
+                    Für jede Kategorie von Aufzeichnungen ist eine Aufbewahrungsfrist festgelegt, die sich aus gesetzlichen, behördlichen und vertraglichen Pflichten und dem geschäftlichen Bedarf ergibt; die Pflichten dahinter stehen im Register „Rechtliche und vertragliche Anforderungen“. Aufzeichnungen werden über die ganze Frist vor Verlust, Verfälschung und unbefugtem Zugriff geschützt und bleiben lesbar, auch wenn Formate oder Datenträger wechseln.
 
-                    ## 6. Handhabungsmatrix
-                    | Stufe | Speicherung | Übertragung | Vernichtung |
-                    |-------|-------------|--------------|-------------|
-                    | Öffentlich | unverschlüsselt zulässig | unverschlüsselt zulässig | Standard-Entsorgung |
-                    | Intern | nur auf zugelassenen Speicherorten | innerhalb der Organisation unverschlüsselt; extern verschlüsselt | Aktenvernichtung Sicherheitsstufe P-3 |
-                    | Vertraulich | verschlüsselt at-rest (AES-256) | verschlüsselt in-transit (TLS 1.2+) | P-4 Schreddern; sicheres digitales Löschen |
-                    | Streng vertraulich | verschlüsselt at-rest + Zugriff via PAM | Ende-zu-Ende-Verschlüsselung; keine öffentlichen Cloud-Services | P-5/P-7 Schreddern; kryptografisches Löschen mit Prüfnachweis |
+                    ## 8. Löschung
+                    Informationen werden gelöscht, sobald die Aufbewahrungsfrist abgelaufen ist oder sie nicht mehr benötigt werden, auch Kopien, Datensicherungen und Daten bei Dienstleistern. Das Löschverfahren richtet sich nach der Stufe; Löschungen vertraulicher und streng vertraulicher Informationen werden nachgewiesen.
 
-                    ## 7. Aufbewahrung und Löschung
-                    Aufbewahrungsfristen werden je Informationskategorie auf Basis rechtlicher (z. B. HGB § 257, AO § 147, DSGVO Art. 5 Abs. 1 lit. e), regulatorischer und vertraglicher Anforderungen festgelegt. Nach Ablauf der Aufbewahrungsfrist werden Informationen gemäß A.8.10 sicher gelöscht. Personenbezogene Daten werden gemäß Datenschutz- und PII-Schutz-Richtlinie verarbeitet. Aufbewahrungs-Defaults werden im Anhang *Aufbewahrungsmatrix* je Klassifizierungsstufe und Datenkategorie verbindlich festgelegt; Abweichungen erfordern eine begründete Genehmigung des Information Owner sowie des DSB bei personenbezogenen Daten.
+                    ## 9. Schutz vor Datenabfluss
+                    Auf Systemen, Endgeräten und Übertragungswegen, die vertrauliche oder streng vertrauliche Informationen verarbeiten, sind Maßnahmen gegen unbefugten Abfluss eingerichtet, etwa Sperren für nicht zugelassene Speicherorte und Prüfungen beim Versand nach außen. Die Maßnahmen werten die Kennzeichnung aus. Bei der Überwachung werden die Rechte der Beschäftigten gewahrt.
 
-                    ## 8. Deklassifizierung
-                    Klassifizierungen sind nicht statisch. Wird eine Information voraussichtlich nicht mehr schutzbedürftig (z. B. veröffentlichungsreife Forschungsergebnisse, abgelaufene Vertraulichkeitsfristen), kann der Information Owner eine Deklassifizierung beantragen. Die Deklassifizierung wird im Audit-Log gemäß Klausel 7.5 dokumentiert. Eine versehentliche Deklassifizierung (Auslassen der Kennzeichnung beim Wiederveröffentlichen) ist Verstoß und meldepflichtig gemäß Sicherheitsvorfalls-Richtlinie.
+                    ## 10. Überprüfung der Einstufung
+                    Die verantwortlichen Personen überprüfen die Einstufung ihrer Informationen und Werte regelmäßig und bei wesentlichen Änderungen. Eine Herabstufung entscheidet die verantwortliche Person; sie wird dokumentiert.
 
-                    ## 9. Schutz vor Datenabfluss (A.8.12)
-                    Die Organisation setzt Data-Loss-Prevention-Mechanismen ein, um die unbefugte Übertragung klassifizierter Informationen zu verhindern. DLP-Regeln werden auf E-Mail, Cloud-Storage und Endpunkt-Speicherung angewandt. Die DLP-Regeln werden gemäß Klassifizierungsschema gepflegt; Änderungen unterliegen dem Change-Management gemäß Härtungs- und Konfigurations-Richtlinie. False-Positive-Berichte werden monatlich durch das Security-Operations-Team ausgewertet und an den CISO berichtet.
+                    ## 11. Verantwortlichkeiten
+                    - **Verantwortliche für Werte:** stufen ein, entscheiden über Weitergabe und Herabstufung und überprüfen die Einstufung.
+                    - **Alle Beschäftigten:** kennzeichnen und behandeln Informationen nach ihrer Stufe und melden eine falsche Einstufung sofort der verantwortlichen Person.
+                    - **IT-Betrieb:** richtet Markierungen, Verschlüsselung, Löschverfahren und den Schutz vor Datenabfluss ein.
+                    - **CISO:** verantwortet diese Richtlinie und das Klassifizierungsschema.
 
-                    ## 10. Schulung und Bewusstsein
-                    Sämtliche Beschäftigte werden im Onboarding sowie jährlich verpflichtend zur Klassifizierung und Handhabung von Informationen geschult (A.6.3). Die Schulungsinhalte umfassen das Klassifizierungsschema, die Handhabungsmatrix, die Kennzeichnungsregeln sowie typische Fehlerquellen (z. B. unbeabsichtigte Weitergabe an externe Empfänger, Ablage in nicht zugelassenen Cloud-Diensten). Die Teilnahme wird im Trainingsmodul gemäß Personalsicherheits-Richtlinie nachgewiesen.
-
-                    ## 11. Verstöße
-                    Verstöße führen zu Maßnahmen gemäß Personalsicherheits-Richtlinie sowie ggf. Meldung an Aufsichtsbehörden bei Datenschutzverstößen (DSGVO Art. 33 / 34). Vorsätzliche Falsch-Klassifizierung mit dem Ziel der Umgehung von Schutzmaßnahmen wird arbeitsrechtlich verfolgt. Bei festgestellter Fehl-Klassifizierung löst der Information Owner unverzüglich die Korrektur aus; bestehende Kopien werden gemäß Handhabungsmatrix in den korrekten Schutzmodus überführt.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft. Eine Änderung des Klassifizierungsschemas löst ein Re-Klassifizierungs-Projekt aus, dessen Steuerung beim CISO liegt.
-
-                    ## 13. Verbundene Annex-A-Maßnahmen
-                    A.5.12, A.5.13, A.5.14, A.5.33 (Protection of records), A.7.10 (Storage media), A.8.10 (Information deletion), A.8.12 (Data leakage prevention).
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
                 tailoring_field:
                     classification_scheme:
                         label: 'Klassifizierungsschema und Beispiele'
@@ -631,71 +1205,41 @@ policy:
                 body: |-
                     # Richtlinie zur Informationsübertragung der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.14, ISO/IEC 27002:2022 § 5.14 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt die Übertragung von Informationen innerhalb der {{ tenant.legal_name }} sowie zwischen der Organisation und Dritten gemäß ISO/IEC 27002:2022 § 5.14: *"Information transfer rules, procedures or agreements shall be in place for all types of transfer facilities …"* Sie umfasst elektronische, physische und mündliche Übertragung und ergänzt die Klassifizierungs- und Handhabungs-Richtlinie. Ziel ist die Sicherstellung, dass Informationen während des Übertragungsvorgangs in jedem Medium und gegenüber jedem Empfänger den für ihre Klassifizierung definierten Schutz erhalten.
+                    Diese Richtlinie legt fest, wie Informationen innerhalb der {{ tenant.legal_name }} und mit Dritten übertragen werden, damit sie auf dem Weg so geschützt bleiben, wie es ihre Klassifizierung verlangt.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für alle Beschäftigten, Auftragnehmer und Drittparteien, die Informationen der {{ tenant.legal_name }} übertragen, sowie für alle Übertragungswege: E-Mail, Datei-Austausch (Cloud / SFTP / On-Premise-Filer), Nachrichten-/Chat-Dienste, Telefonie, Videokonferenzen, Post, Kuriere, mobile Datenträger, persönliches Gespräch.
+                    Die Richtlinie gilt für jede Übertragung von Informationen der {{ tenant.legal_name }}: elektronisch (E-Mail, Dateiaustausch, Chat, Telefon, Videokonferenz, Schnittstellen zwischen Systemen), physisch (Post, Kurier, Datenträger) und mündlich, und für alle, die solche Informationen übertragen, auch Dienstleister.
 
-                    ## 3. Allgemeine Grundsätze
-                    1. Die Übertragung folgt der Klassifizierung der Information; Stufen ab *vertraulich* erfordern verschlüsselte Kanäle.
-                    2. Empfängerseite ist vor Übertragung auf Berechtigung und Identität zu prüfen.
-                    3. Bei Übertragung an Drittparteien sind vertragliche Geheimhaltungsverpflichtungen erforderlich (NDA, A.6.6 *Confidentiality or non-disclosure agreements*).
+                    ## 3. Grundsätze
+                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es sofort als Sicherheitsereignis.
 
                     ## 4. Elektronische Übertragung
-                    ### 4.1 E-Mail
-                    - E-Mails der Stufe *intern* werden über das dienstliche E-Mail-System übertragen, das TLS 1.2+ in-transit erzwingt.
-                    - E-Mails der Stufe *vertraulich* und höher werden Ende-zu-Ende verschlüsselt (S/MIME oder OpenPGP) oder über sichere Datei-Austausch-Lösungen geteilt.
-                    - Externe Empfänger erhalten verschlüsselte Anhänge nur, wenn die TLS-Erzwingung für den Empfänger-Server bestätigt ist; andernfalls erfolgt Datei-Austausch über ein zugelassenes Portal.
-
-                    ### 4.2 Datei-Austausch
-                    Zugelassene Dienste für Datei-Austausch sind im Anhang *Genehmigte Datei-Austausch-Kanäle* gelistet. Die Nutzung anderer (privater) Cloud-Dienste für dienstliche Informationen ist untersagt. Externe Freigaben sind zu befristen, auf benannte Empfänger zu beschränken und mit Passwort sowie ggf. MFA zu schützen.
-
-                    ### 4.3 Messaging und Chat
-                    Dienstliche Chat-Dienste (z. B. Microsoft Teams, Slack Enterprise) dürfen für interne Kommunikation bis Stufe *intern* genutzt werden. Inhalte ab Stufe *vertraulich* werden nicht über Chat ausgetauscht. Externe Messenger (z. B. private WhatsApp, Telegram, Signal) sind für dienstliche Inhalte untersagt.
+                    - **E-Mail:** Das Mailsystem verschlüsselt den Transport. Vertrauliche Informationen werden Ende-zu-Ende-verschlüsselt oder über einen zugelassenen Dateiaustausch geteilt; unterstützt die Gegenstelle keine Verschlüsselung, wird ein anderer zugelassener Weg gewählt.
+                    - **Dateiaustausch:** Nur zugelassene Dienste werden genutzt, private Cloud-Dienste nicht. Freigaben an Externe gehen an benannte Empfänger und sind befristet.
+                    - **Chat, Telefon und Videokonferenz:** Nur zugelassene Dienste mit verschlüsselter Übertragung werden genutzt. Vertrauliche Inhalte werden nur über Dienste ausgetauscht, die für diese Stufe freigegeben sind.{{#nis2}} Für Sprach-, Video- und Textkommunikation werden gesicherte Lösungen eingesetzt und, wo nötig, ein gesichertes Notfallkommunikationssystem innerhalb der {{ tenant.legal_name }}, das auch bei Ausfall der üblichen Wege funktioniert.{{/nis2}}
+                    - **Schnittstellen:** Automatisierte Schnittstellen zu Externen werden vor der Inbetriebnahme freigegeben und übertragen verschlüsselt und authentisiert.
 
                     ## 5. Physische Übertragung
-                    - Vertraulicher Postverkehr erfolgt per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung.
-                    - Vertrauliche Dokumente werden in versiegelten Umschlägen mit dem Vermerk "Persönlich / Vertraulich" versendet.
-                    - Wechselmedien werden hardware-verschlüsselt; Schlüssel werden auf separatem Kanal übermittelt.
-                    - Internationale physische Übertragung beachtet Exportkontroll-Vorgaben (z. B. Dual-Use-Verordnung (EU) 2021/821).
+                    Vertrauliche Unterlagen und Datenträger werden per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung versandt, in neutraler, versiegelter Verpackung. Datenträger mit vertraulichen Informationen sind verschlüsselt; der Schlüssel wird über einen anderen Weg übermittelt. Die Übergabe streng vertraulicher Informationen wird dokumentiert.
 
                     ## 6. Mündliche Übertragung
-                    1. Vertrauliche Informationen werden nicht in öffentlichen Bereichen (öffentliche Verkehrsmittel, Cafes, Wartebereiche) besprochen.
-                    2. Die Nutzung von Lautsprechern für Telefonate in Grossraumbüros ist für Stufen ab *vertraulich* untersagt.
-                    3. Vor der Übermittlung wird die Identität der Gegenseite verifiziert (Rückruf an verifizierte Nummer; persönliche Erkennung bei Videokonferenz).
-                    4. Aufzeichnungen von Besprechungen erfordern die ausdrückliche Zustimmung aller Teilnehmenden und werden klassifiziert sowie aufbewahrt gemäß Klassifizierungs-Richtlinie und DSGVO Art. 6.
+                    Vertrauliche Informationen werden nicht dort besprochen, wo Unbefugte mithören können, etwa in öffentlichen Verkehrsmitteln oder offenen Bereichen. Bei unerwarteten Anfragen nach vertraulichen Informationen oder Zahlungen wird die Identität über einen bekannten Rückrufweg geprüft. Gespräche werden nur aufgezeichnet, wenn alle Teilnehmenden vorher informiert sind und zugestimmt haben.
 
-                    ## 7. Drittpartei-Übertragung
-                    Vor regelmäßigen Übertragungen an Dritte sind folgende Maßnahmen erforderlich:
+                    ## 7. Vereinbarungen mit Dritten
+                    Regelmäßige Übertragungen mit Dritten beruhen auf einer Vereinbarung, die den Schutz je Stufe, die Verantwortlichkeiten, die Meldung von Vorfällen und die Nachvollziehbarkeit regelt. Vor der Weitergabe vertraulicher Informationen wird eine Vertraulichkeitsvereinbarung geschlossen. Die Anforderungen an Vertraulichkeitsvereinbarungen mit Beschäftigten und Dritten sind dokumentiert und werden regelmäßig überprüft. Die Sicherheitsanforderungen an Lieferanten stehen in der Richtlinie zur Lieferantensicherheit.
 
-                    - Geheimhaltungsvereinbarung (NDA) gemäß A.6.6 mit der Drittpartei;
-                    - Sicherheits-Klauseln im Vertrag gemäß A.5.20 inkl. Kryptografie-, Sub-Auftragsverarbeiter- und Audit-Right-Klauseln;
-                    - bei Übertragung personenbezogener Daten in Drittländer: Prüfung gemäß DSGVO Art. 44–49 (Standardvertragsklauseln, Angemessenheitsbeschluss, BCR);
-                    - Drittpartei-Sicherheitsprüfung gemäß Lieferanten-Sicherheits-Richtlinie.
+                    ## 8. Schutz auf dem Übertragungsweg
+                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie zur Netzsicherheit. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie zur Protokollierung und Überwachung protokolliert, und die Maßnahmen gegen Datenabfluss aus der Klassifizierungsrichtlinie wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
 
-                    ## 8. Krypto-Anforderungen
-                    Verschlüsselung und Schlüsselmanagement folgen der Kryptografie-Richtlinie. Mindestanforderungen: TLS 1.2+ (bevorzugt 1.3) für in-transit, AES-256 für at-rest, RSA 3072 oder ECDSA P-256 für asymmetrische Verfahren. Bei der Übertragung an externe Empfänger prüfen technische Kontrollen die Verschlüsselungsfähigkeit der Empfänger-Gegenstelle (z. B. MTA-STS, DANE); bei Nicht-Erfüllung wird der Versand auf alternative sichere Kanäle umgeleitet oder vom Sender bewusst zurückgewiesen.
+                    ## 9. Verantwortlichkeiten
+                    - **Alle Beschäftigten:** wählen den Weg nach der Stufe der Information, prüfen den Empfänger und melden Fehlversand sofort.
+                    - **IT-Betrieb:** führt die Liste der zugelassenen Wege, richtet Verschlüsselung und Protokollierung ein und gibt Schnittstellen technisch frei.
+                    - **Einkauf und Rechtsabteilung:** schließen Vereinbarungen und Vertraulichkeitsvereinbarungen mit Dritten.
+                    - **CISO:** verantwortet diese Richtlinie und gibt Übertragungswege für Stufen frei.
 
-                    ## 9. Protokollierung
-                    Externe Übertragungen über zentrale Plattformen (E-Mail-Gateway, Datei-Austausch-Portal) werden protokolliert. Die Protokollierung folgt der Protokollierungs- und Monitoring-Richtlinie und DSGVO Art. 32. Auswertungen erfolgen ausschließlich anlassbezogen und unter Beachtung der einschlägigen Betriebsvereinbarung sowie unter Einbindung des Datenschutzbeauftragten {{ roles.dpo.fullName }}. Reports zu Auffälligkeiten (z. B. ungewöhnliche Datenvolumina an externe Empfänger, Versand vertraulicher Anhänge an unverschlüsselte Empfänger-Gegenstellen) werden monatlich an den CISO {{ roles.ciso.fullName }} berichtet.
-
-                    ## 10. Verstöße
-                    Verstöße werden gemäß Personalsicherheits-Richtlinie sanktioniert. Drittparteien drohen vertragliche Konsequenzen bis hin zur fristlosen Vertragsbeendigung. Bei Datenpannen über Übertragungsfehler greifen zusätzlich die Meldewege gemäß Sicherheitsvorfalls-Richtlinie und DSGVO Art. 33/34. Die Bewertung von Einzelfällen erfolgt im Vier-Augen-Prinzip durch CISO {{ roles.ciso.fullName }} und Datenschutzbeauftragten {{ roles.dpo.fullName }}, bei vermuteten strafrechtlichen Sachverhalten unter Einbindung der Rechtsabteilung.
-
-                    ## 11. Schulung und Bewusstsein
-                    Beschäftigte werden zu sicherer Informationsübertragung im Onboarding sowie im Rahmen der jährlichen Sicherheits-Awareness-Schulung gemäß A.6.3 geschult. Schwerpunkte: Erkennen vertraulicher Inhalte, Wahl des passenden Kanals, Prüfung der Empfänger-Identität, Umgang mit verschlüsselten Anhängen, Vorsichtspflichten in öffentlichen Bereichen.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderung der Werkzeuglandschaft (z. B. Einführung eines neuen Datei-Austausch-Dienstes), bei Änderung der Krypto-Vorgaben oder bei wesentlicher Änderung der regulatorischen Rahmenbedingungen überprüft.
-
-                    ## 13. Anhang: Genehmigte Datei-Austausch-Kanäle (Auszug)
-                    Der vollständige Anhang wird im Dokumentenmanagementsystem als versioniertes Begleitdokument geführt. Mindestbestandteile: Tool-Name, Hersteller, zugelassene Klassifizierungsstufen, Verschlüsselungsangabe, Verantwortliche Fachabteilung, Prüfdatum, Genehmigungsstatus durch CISO und DSB. Änderungen der Liste folgen dem Change-Management gemäß Härtungs- und Konfigurations-Richtlinie.
-
-                    ## 14. Verbundene Annex-A-Maßnahmen
-                    A.5.14, A.6.6 (Confidentiality/NDA), A.8.20–A.8.23 (Network controls), A.8.24 (Cryptography).
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei Einführung neuer Übertragungswege oder bei einer wesentlichen Änderung der Risiken.
                 tailoring_field:
                     approved_channels:
                         label: 'Genehmigte Datei-Austausch-Kanäle'
@@ -712,73 +1256,38 @@ policy:
                 body: |-
                     # Identitätsmanagement-Richtlinie der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.16, ISO/IEC 27002:2022 § 5.16 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt das Management des gesamten Lebenszyklus von Identitäten gemäß ISO/IEC 27002:2022 § 5.16: *"The full lifecycle of identities shall be managed."* Sie ergänzt die Zugriffskontroll-Richtlinie (A.5.15) und die Authentisierungsinformations-Richtlinie (A.5.17) und unterstützt die regulatorischen Anforderungen aus EU-DORA und NIS2. Ziel ist die Sicherstellung, dass jede Identität im IT-Ökosystem der Organisation eindeutig zuordenbar, überprüfbar und im gesamten Lebenszyklus auditierbar geführt wird.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Identitäten von Personen und Systemen vergibt, verwaltet und beendet, damit jede Handlung in ihren Systemen eindeutig einer Person oder einem System zugeordnet werden kann.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Identitäten in Systemen der {{ tenant.legal_name }}: persönliche Konten von Beschäftigten und Auftragnehmern, technische Konten, Service-Konten, Konten für Drittparteien sowie Konten für Endkundinnen und Endkunden.
+                    Die Richtlinie gilt für alle Identitäten in den Systemen der {{ tenant.legal_name }}: persönliche Konten von Beschäftigten, Auftragnehmern und Beschäftigten von Dienstleistern, Administrationskonten, technische Konten und Kennungen von Systemen und Geräten, und, wo vorhanden, Konten von Kundinnen und Kunden.
 
-                    ## 3. Identitätstypen
-                    1. **Persönliche Identität (Beschäftigte / Auftragnehmer)** – einer benannten Person fest zugeordnet; einmalig in der Organisation, eindeutige Naming-Convention (z. B. `vorname.nachname`).
-                    2. **Privilegierte Identität (Admin)** – getrennt von der persönlichen Identität, mit zusätzlichem Präfix (z. B. `adm-vorname.nachname`); MFA verpflichtend; verbunden mit der persönlichen Identität über das IAM.
-                    3. **Service-Identität (technisches Konto)** – für Dienst-zu-Dienst-Kommunikation; jede Service-Identität hat einen menschlichen Owner gemäß Asset-Owner-Prinzip; Authentisierung über Secrets oder Zertifikate gemäß Authentisierungsinformations-Richtlinie.
-                    4. **Drittpartei-Identität** – individuelle benannte Identität (kein Sammelkonto); zeitlich befristet; MFA verpflichtend.
-                    5. **Endkunden-Identität** – sofern relevant; eigene Naming-Convention; Authentisierung gemäß Authentisierungsinformations-Richtlinie.
+                    ## 3. Eindeutige Identitäten
+                    Jede Person, die auf Informationen oder Systeme der {{ tenant.legal_name }} zugreift, erhält eine eigene Identität, die genau ihr zugeordnet ist; das gilt auch für Beschäftigte von Dienstleistern. Systeme und technische Konten haben eindeutige Kennungen und eine verantwortliche Person. Die vergebenen Identitäten werden dokumentiert.{{#dora}} Diese Aufzeichnungen werden auch nach einer Umstrukturierung oder nach dem Ende der Vertragsbeziehung aufbewahrt, soweit keine gesetzliche Löschpflicht entgegensteht.{{/dora}}
 
-                    Sammelkonten ("shared accounts") sind grundsätzlich untersagt und nur in begründeten Ausnahmefällen mit Genehmigung des CISO zulässig (z. B. für gerätegebundene Funktionskonten in Produktionsumgebungen mit kompensierender Kontrolle).
+                    ## 4. Gemeinsam genutzte Kennungen
+                    Kennungen, die mehrere Personen nutzen, sind die Ausnahme. Sie sind nur zulässig, wenn betriebliche Gründe sie erfordern, der CISO sie ausdrücklich genehmigt hat und sie dokumentiert sind. Für jede solche Kennung ist nachvollziehbar, wer sie wann genutzt hat, und sie wird in der Risikobewertung berücksichtigt. Scheidet eine Person aus dem Kreis der Nutzer aus, werden die Authentisierungsinformationen der Kennung geändert.
 
-                    ## 4. Identitäts-Lifecycle
-                    ### 4.1 Erstellung (Onboarding)
-                    Auswertung des HR-Trigger-Ereignisses (Eintritt) löst automatisierten Workflow im IAM aus. Die Identität wird vor dem ersten Arbeitstag bereitgestellt. Initial-Authentisierungsinformationen werden gemäß Authentisierungsinformations-Richtlinie zugewiesen. Der Vorgesetzte bestätigt die korrekte Rollen-Zuordnung.
+                    ## 5. Lebenszyklus
+                    Identitäten werden erstellt, geändert, überprüft, vorübergehend deaktiviert und beendet. Angelegt wird eine Identität erst, wenn die Personalabteilung den Eintritt oder der Einkauf den Auftrag bestätigt hat. Bei längerer Abwesenheit wird sie vorübergehend deaktiviert, und sie wird unverzüglich deaktiviert, wenn sie nicht mehr benötigt wird. Welche Rechte bei Eintritt, Wechsel und Austritt gelten, steht in der Zugriffsrichtlinie. Der Lebenszyklus wird automatisiert, soweit die Systeme das erlauben.
 
-                    ### 4.2 Änderung (Mover)
-                    Bei Rollenwechsel werden alle bisherigen Berechtigungen entzogen und die neue Rolle vergeben. Eine Berechtigungs-Akkumulation über Rollenwechsel hinweg ist unzulässig. Zwischenzeitliche Überlappungen sind auf max. 5 Werktage zu begrenzen.
+                    ## 6. Technische Konten
+                    Jedes technische Konto hat einen dokumentierten Zweck, ein zugeordnetes System und eine verantwortliche Person. Interaktive Anmeldungen mit technischen Konten werden vermieden. Verlässt die verantwortliche Person ihre Aufgabe, wird das Konto einer anderen Person zugeordnet oder beendet. Die Authentisierungsinformationen technischer Konten regelt die Richtlinie für Authentisierungsinformationen.
 
-                    ### 4.3 Suspendierung
-                    Bei Abwesenheiten von über 30 Tagen (Elternzeit, Sabbatical, Langzeiterkrankung) werden Konten suspendiert.
+                    ## 7. Zentrale Verwaltung und Protokollierung
+                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten werden protokolliert, und die Kennungen werden auf Auffälligkeiten überwacht, etwa Konten ohne verantwortliche Person oder unerwartete Neuanlagen.
 
-                    ### 4.4 Löschung (Leaver)
-                    Bei freiwilliger Beendigung: Deaktivierung am letzten Arbeitstag; bei unfreiwilliger Beendigung: sofortige Deaktivierung. Konten verbleiben 30 Tage in deaktiviertem Zustand für Zugriff durch Vorgesetzte (geschäftlicher Datenübergang); danach erfolgt die endgültige Löschung. Für Konten mit personenbezogenen Daten ist die DSGVO-Löschpflicht zu beachten.
+                    ## 8. Überprüfung der Identitäten
+                    Die Identitäten werden mit den Berechtigungen überprüft, alle {{ access.review_months }} Monate und bei wesentlichen Änderungen. Nicht mehr benötigte Identitäten werden unverzüglich deaktiviert. Die Überprüfung steht mit Termin und Verantwortlichen im Pflichtenkalender.
 
-                    ## 5. Naming Convention
-                    Persönliche Identitäten: `vorname.nachname` (lower-case, ASCII). Bei Namensgleichheit: nummerischer Suffix (`max.mueller2`). Privilegierte Identitäten: Präfix `adm-`. Service-Identitäten: Präfix `svc-` + Anwendungs-Code (`svc-erp-prod-01`). Drittpartei-Identitäten: Präfix `ext-` + Firma (`ext-acme-jdoe`). Eindeutigkeit über alle Systeme wird durch das IAM erzwungen.
+                    ## 9. Verantwortlichkeiten
+                    - **Personalabteilung und Einkauf:** melden Eintritt, Wechsel, Abwesenheit und Austritt von Beschäftigten und das Ende von Aufträgen.
+                    - **IT-Betrieb:** verwaltet die Identitäten, bindet Anwendungen an und protokolliert die Ereignisse.
+                    - **Verantwortliche für technische Konten:** halten Zweck und Zuordnung aktuell.
+                    - **CISO:** verantwortet diese Richtlinie und genehmigt gemeinsam genutzte Kennungen.
 
-                    ## 6. Identity Provider
-                    Die {{ tenant.legal_name }} setzt einen zentralen Identity Provider (IdP) ein, an den alle internen und cloudbasierten Anwendungen über SAML 2.0, OAuth 2.0 / OIDC oder SCIM angebunden sind. Föderierte Identitäten außerhalb des IdP sind nur über zugelassene Federation-Partner zulässig (z. B. Eduroam, Trusted Customer-IdP). Eigene Anwendungs-Anmeldungen ohne IdP-Anbindung sind untersagt; Bestandsanwendungen werden migriert oder durch eine Ausnahme-Genehmigung des CISO entkoppelt.
-
-                    ## 7. Service- und technische Identitäten
-                    Jede Service-Identität ist:
-
-                    - im IAM registriert mit menschlichem Owner;
-                    - mit Anwendung, Umgebung und Funktion dokumentiert;
-                    - mit minimalen Rechten ausgestattet (Least Privilege);
-                    - mit Geheimnis-Rotation gemäß Authentisierungsinformations-Richtlinie;
-                    - jährlich rezertifiziert.
-
-                    Verlässt der Owner die Organisation, wird die Service-Identität einem neuen Owner zugewiesen.
-
-                    ## 8. Drittpartei-Identitäten
-                    Drittparteien erhalten benannte Identitäten über das Drittpartei-Onboarding gemäß Lieferanten-Sicherheits-Richtlinie. Befristung: max. 12 Monate; Verlängerung erfordert erneute Prüfung. Bei Vertragsende werden Identitäten unverzüglich am letzten gültigen Vertragstag deaktiviert; eine Verlängerung über das Vertragsende hinaus ist nur mit ausdrücklicher Genehmigung des Vertragsmanagers und des CISO {{ roles.ciso.fullName }} zulässig (z. B. für eine geordnete Datenübergabe).
-
-                    ## 9. Audit und Logging
-                    Identity-Lifecycle-Ereignisse (Anlegen, Aktivieren, Deaktivieren, Änderung der Rolle) werden protokolliert. Auswertungen erfolgen monatlich durch den IAM-Verantwortlichen mit Bericht an den CISO {{ roles.ciso.fullName }}. Auffälligkeiten (Anomalie-Muster wie Massenanlage, ungewöhnliche Aktivierungen außerhalb der Geschäftszeiten, Service-Konten ohne Owner) werden unverzüglich untersucht.
-
-                    ## 10. Föderierte Identitäten und Endkunden-Identitäten
-                    Föderierte Identitäten zugelassener Federation-Partner werden auf den jeweils notwendigen Funktionsumfang beschränkt; ein Federation-Vertrag mit Sicherheitsanforderungen gemäß A.5.20 ist Voraussetzung. Endkunden-Identitäten werden separat in der Customer-Identity-Komponente verwaltet, mit eigenem Risiko- und Authentisierungsmodell, abgestimmt auf den jeweiligen Anwendungsfall (z. B. risikobasierte MFA, Schritt-Up-Authentisierung bei kritischen Aktionen).
-
-                    ## 11. Verstöße
-                    Verstöße, insbesondere die Nutzung gemeinsamer Konten oder Weitergabe von Authentisierungsinformationen, werden gemäß Personalsicherheits-Richtlinie sanktioniert. Vorsätzliche Umgehung des IAM (z. B. Erstellung lokaler Konten ohne IAM-Anbindung, Aktivierung deaktivierter Konten über Backdoor-Mechanismen, Manipulation von Lifecycle-Triggern) gilt als schwerer Verstoß und wird zusätzlich zivil- und strafrechtlich verfolgt. Die Bewertung erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }}.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei IdP-Änderungen überprüft. Wesentliche Erweiterungen (z. B. Einführung eines neuen Federation-Partners, Änderung der Naming-Convention) lösen eine Sonder-Prüfung aus.
-
-                    ## 13. Anhang: Identitäts-Modell und Eindeutigkeitsregeln
-                    Das vollständige Identitäts-Modell mit allen Identitätstypen, Naming-Conventions, Lebenszyklus-Statuswerten und Pflicht-Attributen ist im Dokument *IAM-Modellbeschreibung* geführt. Eindeutigkeitsregeln werden technisch durch das IAM überprüft. Erweiterungen des Modells folgen dem Change-Management.
-
-                    ## 14. Verbundene Annex-A-Maßnahmen
-                    A.5.16, A.5.18 (Access rights), A.8.5 (Secure authentication).
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme der Identitätsverwaltung.
                 tailoring_field:
                     primary_idp:
                         label: 'Primärer Identity Provider'
@@ -795,79 +1304,42 @@ policy:
                 body: |-
                     # Richtlinie für Authentisierungsinformationen der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.17, ISO/IEC 27002:2022 § 5.17 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt die Zuteilung und das Management von Authentisierungsinformationen gemäß ISO/IEC 27002:2022 § 5.17: *"Allocation and management of authentication information shall be controlled by a management process …"* Sie ersetzt die frühere Passwort-Richtlinie und umfasst sämtliche Faktoren von Wissen, Besitz und Inhärenz. Ziel ist die Sicherstellung, dass Authentisierungsinformationen über ihren gesamten Lebenszyklus (Allokation, Verteilung, Nutzung, Rotation, Sperrung) gegen Diebstahl, Phishing und Wiederverwendung geschützt sind.
+                    Diese Richtlinie legt fest, wie Authentisierungsinformationen vergeben, geschützt, geändert und zurückgezogen werden, damit sich nur berechtigte Personen und Systeme anmelden können.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Authentisierungsinformationen aller Identitätstypen gemäß Identitätsmanagement-Richtlinie: Passwörter, PINs, Hardware-Tokens, Software-Tokens, Zertifikate, kryptografische Schlüssel, Biometrie-Templates, API-Schlüssel und sonstige Geheimnisse.
+                    Die Richtlinie gilt für alle Authentisierungsinformationen in den Systemen der {{ tenant.legal_name }}: Passwörter, PINs, Hardware- und Software-Token, private Schlüssel von Zertifikaten, API-Schlüssel und andere technische Geheimnisse, und biometrische Merkmale, und für alle, die sie nutzen oder verwalten.
 
-                    ## 3. Allgemeine Anforderungen
-                    1. Authentisierungsinformationen sind streng vertraulich.
-                    2. Persönliche Authentisierungsinformationen werden nicht weitergegeben, nicht aufgeschrieben (Ausnahme: zugelassene Passwort-Manager) und nicht in unzugelassenen Werkzeugen gespeichert.
-                    3. Der Verlust oder Verdacht der Kompromittierung wird unverzüglich an security@{{ tenant.legal_name }} gemeldet.
+                    ## 3. Grundsätze
+                    Die Stärke der Authentisierung entspricht der Klassifizierung der Werte, auf die zugegriffen wird. Authentisierungsinformationen sind persönlich und vertraulich: Sie werden nicht weitergegeben und nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Für Administrationskonten gelten eigene Authentisierungsinformationen, getrennt von denen des Alltagskontos. Wer vermutet, dass Authentisierungsinformationen anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es sofort als Sicherheitsereignis.
 
-                    ## 4. Passwort-Anforderungen
-                    Die {{ tenant.legal_name }} orientiert sich an aktuellen Empfehlungen (NIST SP 800-63B Rev. 4 und BSI TR-02102):
+                    ## 4. Vergabe und Zurücksetzen
+                    Erstmalige und zurückgesetzte Authentisierungsinformationen sind individuell, werden über einen sicheren Weg übermittelt und bei der ersten Nutzung geändert. Zurückgesetzt wird nur, nachdem die Identität der anfragenden Person geprüft wurde. Voreingestellte Passwörter von Systemen und Geräten werden vor der Inbetriebnahme ersetzt. Beim Austritt oder Ende eines Auftrags werden Token und andere Faktoren zurückgegeben oder gesperrt.
 
-                    - Mindestlänge: 12 Zeichen für persönliche Konten, 16 Zeichen für privilegierte Konten;
-                    - keine erzwungene regelmäßige Änderung sofern keine Kompromittierung vermutet wird (NIST 800-63B);
-                    - Sperrliste für häufig kompromittierte Passwörter (HIBP-Datenbank);
-                    - Nutzung des bereitgestellten Passwort-Managers für alle Konten;
-                    - bei Verdacht auf Kompromittierung: sofortige Änderung;
-                    - Wiederverwendung der letzten 24 Passwörter ist gesperrt;
-                    - Passwort-Hashing serverseitig mit Argon2id, scrypt oder bcrypt mit zeitgemäßen Parametern.
+                    ## 5. Passwörter und Anmeldung
+                    - Passwörter haben mindestens {{ policy.auth.password_min_length }} Zeichen und werden gegen Listen bekannt gewordener Passwörter geprüft.
+                    - Ein Passwort wird geändert, wenn der Verdacht besteht, dass es anderen bekannt geworden ist.{{#nis2}} Außerdem wird es spätestens nach {{ policy.auth.password_max_age_months }} Monaten geändert.{{/nis2}}
+                    - Nach höchstens {{ policy.auth.lockout_attempts }} fehlgeschlagenen Anmeldeversuchen wird das Konto gesperrt oder die Anmeldung verzögert; entsperrt wird nach Prüfung oder Zurücksetzen.
+                    - Inaktive Sitzungen enden nach höchstens {{ policy.auth.session_idle_minutes }} Minuten.
+                    - Systeme speichern Passwörter nur als gesalzene Hashwerte mit Verfahren nach der Kryptografie-Richtlinie.
 
-                    ## 5. Mehr-Faktor-Authentisierung (MFA)
-                    MFA ist verpflichtend für:
+                    ## 6. Weitere Faktoren
+                    Wo ein zweiter Faktor gilt, steht in der Zugriffsrichtlinie. Bevorzugt werden phishingresistente Verfahren wie Sicherheitsschlüssel oder Smartcards; Einmalcodes per SMS dienen nur als Rückfallweg. Biometrische Merkmale werden nur auf dem Gerät des Nutzers geprüft und nicht zentral gespeichert.
 
-                    - alle Beschäftigten beim externen Zugriff (VPN, Cloud);
-                    - alle privilegierten Konten unabhängig vom Standort;
-                    - alle Konten mit Zugriff auf personenbezogene oder vertrauliche Daten;
-                    - alle Drittpartei-Konten.
+                    ## 7. Technische Geheimnisse
+                    API-Schlüssel, Zugangsdaten technischer Konten und private Schlüssel werden in einem zugelassenen Geheimnisspeicher verwaltet, nicht in Quellcode oder Konfigurationsdateien. Sie werden erneuert, wenn die verantwortliche Person wechselt oder der Verdacht besteht, dass sie bekannt geworden sind, im Übrigen nach der Kryptografie-Richtlinie, die auch Zertifikate regelt.
 
-                    Akzeptierte zweite Faktoren: phishing-resistente Verfahren bevorzugt (FIDO2/WebAuthn, Smartcards mit PIN). TOTP-Apps zugelassen. SMS-OTP wird nicht als Primärfaktor empfohlen, ist jedoch als Wiederherstellungs-Faktor zulässig. Push-Notifications nur mit Number-Matching.
+                    ## 8. Notfallzugänge
+                    Für Notfälle gibt es wenige Notfallkonten. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
 
-                    ## 6. Erstvergabe und Wiederherstellung
-                    1. Beim Onboarding wird ein Initialpasswort kommuniziert; eine Änderung wird beim ersten Login erzwungen.
-                    2. Wiederherstellung erfolgt über den Self-Service-Reset (mit MFA-Validierung) oder den Service-Desk nach verifizierter Identitätsprüfung (z. B. Video-Ident, Vorgesetzten-Bestätigung).
-                    3. Notfall-Wiederherstellungs-Codes werden im Tresor verwahrt und nur bei MFA-Verlust verwendet.
+                    ## 9. Verantwortlichkeiten
+                    - **Alle Nutzer:** schützen ihre Authentisierungsinformationen und melden einen Verdacht sofort.
+                    - **IT-Betrieb:** setzt die Anforderungen in den Systemen um, verwaltet Token, Geheimnisspeicher und Notfallkonten und prüft vor dem Zurücksetzen die Identität.
+                    - **Verantwortliche für technische Konten:** erneuern deren Geheimnisse.
+                    - **CISO:** verantwortet diese Richtlinie und überprüft mit ihr die eingesetzten Authentisierungsverfahren.
 
-                    ## 7. Zertifikate
-                    Zertifikate (X.509) werden über die Public-Key-Infrastruktur (PKI) der Organisation oder über freigegebene öffentliche CA ausgestellt. Lebenszyklus: Antrag -> Validierung -> Ausstellung -> Verteilung -> Erneuerung -> Sperrung -> Archivierung. Maximale Gültigkeitsdauer: 12 Monate für Server-Zertifikate (CA/Browser Forum); 24 Monate für Code-Signing. Die rechtzeitige Erneuerung wird durch ein zentrales Zertifikatsmanagement-System überwacht; ablaufende Zertifikate lösen Alarme an die zuständigen Asset Owner und an den CISO {{ roles.ciso.fullName }} aus.
-
-                    ## 8. Geheimnisse, API-Schlüssel, Tokens
-                    Geheimnisse werden ausschließlich im genehmigten Secrets-Management-Werkzeug verwaltet. Hardcoded-Secrets in Quellcode oder Konfigurationsdateien sind untersagt; pre-commit-Hooks und SAST-Scans prüfen darauf gemäß Richtlinie für sichere Entwicklung. Rotation: API-Schlüssel mind. alle 90 Tage; Service-Konto-Geheimnisse mind. alle 180 Tage; Notfall-Rotation bei Verdacht auf Kompromittierung.
-
-                    ## 9. Biometrie
-                    Biometrie wird ausschließlich als zweiter Faktor (z. B. Fingerprint zum Entsperren des MDM-verwalteten Endgeräts) eingesetzt. Biometrie-Templates verbleiben auf dem Endgerät; eine zentrale Biometrie-Datenbank wird nicht geführt. DSGVO Art. 9 (besondere Kategorien personenbezogener Daten) wird beachtet, eine Datenschutz-Folgenabschätzung erfolgt vor Einführung neuer biometrischer Verfahren in Abstimmung mit dem Datenschutzbeauftragten {{ roles.dpo.fullName }}.
-
-                    ## 10. Schutz im Transport und in Ablage
-                    Authentisierungsinformationen werden nur über verschlüsselte Kanäle (TLS 1.2+, bevorzugt 1.3) übertragen. Speicherung ausschließlich in Hashed/Salted-Form (Passwörter), in HSM/KMS (private Schlüssel) oder im zugelassenen Secrets-Manager (Geheimnisse).
-
-                    ## 11. Logging
-                    Erfolgreiche und fehlgeschlagene Authentisierungen werden protokolliert. Brute-Force- und Credential-Stuffing-Versuche lösen Alarme im SIEM aus. Privilegierte Authentisierungen werden zusätzlich vom CISO {{ roles.ciso.fullName }} ausgewertet. Anomalie-Erkennung (Impossible-Travel, ungewöhnliche Geräte, untypische Zeit-Muster) wird über das IAM bzw. den Conditional-Access-Mechanismus konfiguriert.
-
-                    ## 12. Notfall-Zugänge (Break-Glass-Konten)
-                    Für den IT-Notfall werden in begrenzter Zahl Break-Glass-Konten vorgehalten. Diese Konten:
-
-                    - sind benannt (kein Sammelkonto), aber nicht alltäglich genutzt;
-                    - tragen ein langes, in einem Tresor verwahrtes Passwort sowie zwei separate FIDO2-Tokens (verteilt auf verschiedene physische Standorte);
-                    - werden bei jeder Nutzung lückenlos protokolliert und lösen einen automatisierten Alarm an CISO und Geschäftsführung aus;
-                    - werden mind. halbjährlich auf Funktion und Geheimhaltung getestet und dokumentiert.
-
-                    ## 13. Verstöße
-                    Weitergabe von Authentisierungsinformationen wird gemäß Personalsicherheits-Richtlinie sanktioniert. Bei Drittparteien können vertragliche Konsequenzen folgen. Eine vorsätzliche Umgehung der MFA (z. B. dauerhaft aktivierte App-Passwörter ohne Genehmigung, Aushebelung der Conditional-Access-Policies, Manipulation der Sitzungsdauer) ist arbeitsrechtlich verfolgbar und wird unverzüglich an den CISO {{ roles.ciso.fullName }} eskaliert.
-
-                    ## 14. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderung der Authentisierungs-Mechanismen überprüft. Eine Aktualisierung erfolgt insbesondere bei NIST-/BSI-Update der Empfehlungen, bei wesentlichen Threat-Intelligence-Erkenntnissen (z. B. neue Phishing-Kampagnen-Wellen) sowie bei Änderung der MFA-Werkzeuglandschaft.
-
-                    ## 15. Anhang: Akzeptierte Authentisierungsfaktoren (Auszug)
-                    Der vollständige Anhang wird als versioniertes Begleitdokument geführt und umfasst pro Faktor: Verfahren (z. B. FIDO2/WebAuthn, TOTP, Smartcard, biometrisch), Klassifizierung (phishing-resistent / nicht phishing-resistent), zugelassene Anwendungsfälle, Hersteller, Beschaffungsweg, Lebensdauer, Sperrprozess. Aufnahme neuer Faktoren erfolgt durch den CISO {{ roles.ciso.fullName }} nach technischer und datenschutzrechtlicher Bewertung.
-
-                    ## 16. Verbundene Annex-A-Maßnahmen
-                    A.5.17, A.8.5 (Secure authentication), A.5.16.
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die eingesetzten Authentisierungsverfahren werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei neuen Angriffsmethoden gegen die eingesetzten Verfahren oder bei einer wesentlichen Änderung der Systeme.
                 tailoring_field:
                     minimum_password_length:
                         label: 'Mindestpasswortlänge und Komplexität'

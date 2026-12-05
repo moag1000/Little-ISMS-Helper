@@ -60,6 +60,12 @@ recurring_duty:
         crypto_agility_review:
             title: 'Review crypto strategy and crypto inventory'
             body: 'Review permitted algorithms, deprecation deadlines and the migration plan, and update the crypto inventory (new algorithms, threat landscape, post-quantum cryptography).'
+        backup_restore_test:
+            title: 'Test restoration from backups'
+            body: 'Test restoration of each backed-up system, check recovery time and data loss against the business impact analysis, document the result and deficiencies.'
+        ict_continuity_test:
+            title: 'Test ICT recovery plans'
+            body: 'Test the recovery plans of the ICT systems of important processes with plausible scenarios, check that recovery objectives are met, document the result and deficiencies.'
         access_review_campaign:
             title: 'Recertify access rights'
             body: 'Start an access review campaign covering all critical systems.'
