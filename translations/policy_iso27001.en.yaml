@@ -981,6 +981,61 @@ policy:
                         label: 'Recipients of the threat picture and rhythm'
                         placeholder: 'e.g. management quarterly, CISO monthly'
 
+        mobile_teleworking:
+            v1:
+                title: 'Mobile Devices and Remote Working Policy'
+                body: |-
+                    # Mobile Devices and Remote Working Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} protects information on mobile devices and when working outside its sites.
+
+                    ## 2. Scope
+                    The policy applies to company notebooks, smartphones and tablets, to approved private devices and to work from home, on the move and when travelling. It applies to all staff and to external persons who access information of {{ tenant.legal_name }} with such devices.
+
+                    ## 3. Remote working
+                    Remote working is permitted under the rules of this policy and the employment agreements; it must not impair information security. Working from abroad is approved in advance, for countries with increased risk by the CISO and, where personal data is concerned, together with the data protection officer. Outside the sites, information is handled so that unauthorised persons can neither see nor hear it: screen protected from view, no confidential conversations in public, device locked during absence and not left unattended. Paper documents are taken along only when necessary, kept safe and disposed of according to the information classification and handling policy.
+
+                    ## 4. Home workplace
+                    At the home workplace, third parties have no view of business information. Company devices and documents are locked away when not in use. The home network is protected with its own password and the router is up to date. Private printers, storage and other devices are used only if they are approved.
+
+                    ## 5. Company devices
+                    Only centrally managed devices get access to business information. Device management enforces: encryption of storage according to the cryptography policy, sign-in according to the access control policy, screen lock after a short period of inactivity, automatic security updates, malware protection, approved applications only, and remote locking and wiping. Users cannot switch off or bypass these protection mechanisms; devices whose protection mechanisms have been removed lose access. Removable media are used only if they are approved and encrypted. Maintenance, repair and disposal follow the physical security policy.{{#dora}} Only approved data storage media, systems and endpoint devices are used to transfer and store data; portable data storage only if the residual ICT risk is below the risk tolerance threshold. Security measures on endpoint devices prevent data loss and data leakage.{{/dora}}
+
+                    ## 6. Private devices
+                    Private devices are used only with approval and only in a managed area separated from private data. They meet the same requirements as company devices: encrypted, current operating system, unaltered protection mechanisms. {{ tenant.legal_name }} wipes only the business area.
+
+                    ## 7. Connections
+                    Access from outside is only via encrypted connections with strong authentication according to the network security policy. Public wireless networks are used only through this connection.
+
+                    ## 8. Loss and theft
+                    Loss or theft of a device is reported immediately through the known reporting channels. The device is locked and, if necessary, wiped, access is checked, and the case is handled according to the information security incident management policy, also with regard to personal data.
+
+                    ## 9. Data protection and co-determination
+                    Device management data, such as location or usage, is evaluated about individual persons only for a defined purpose and only after involving the employee representatives and the data protection officer.
+
+                    ## 10. Training
+                    Anyone who works remotely is trained beforehand in the secure use of devices and in conduct outside the sites, and confirms the rules of this policy.
+
+                    ## 11. Responsibilities
+                    - **IT operations:** manages the devices, enforces the protection mechanisms and locks or wipes lost devices.
+                    - **Line managers:** approve remote working and private devices in their area.
+                    - **CISO:** owns this policy and decides on work from countries with increased risk and on exceptions.
+                    - **All staff:** follow the rules and report loss and security events immediately.
+
+                    ## 12. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 13. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in devices, working arrangements or risks.
+                tailoring_field:
+                    1:
+                        label: 'Time until screen lock'
+                        placeholder: 'e.g. 5 minutes'
+                    2:
+                        label: 'Device management tool'
+                        placeholder: 'e.g. the operating system vendor''s central device management'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

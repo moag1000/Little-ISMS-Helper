@@ -413,6 +413,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Auswertung nach Relevanz für die eigenen Werte, Nutzung in Risiko, Maßnahmen, Erkennung und Schwachstellen,
   Austausch in vertrauenswürdigen Gemeinschaften mit Freigabe und Mitteilung an die Behörde. Feste Kadenzen,
   Trefferquoten und Produktnamen entfallen. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie für mobile Geräte und mobiles Arbeiten (am Primärtext: RTS 2024/1774 Art. 11 Abs. 2 und
+  Art. 18 Abs. 2, NIS-2-DVO 2024/2690 Anhang Nr. 8.2.3): Verhalten außerhalb der Standorte, Heimarbeitsplatz, zentral
+  verwaltete Geräte, private Geräte nur im getrennten Bereich, Verlust, Beteiligung der Arbeitnehmervertretung.
+  Produktnamen, feste Sperrzeiten und Kennzahlenziele entfallen (Sperrzeit als Anpassungsfeld). Betreiber: Richtlinie
+  neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

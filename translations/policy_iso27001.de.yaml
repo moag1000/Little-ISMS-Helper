@@ -981,6 +981,61 @@ policy:
                         label: 'Empfänger des Lagebilds und Rhythmus'
                         placeholder: 'z. B. Geschäftsführung quartalsweise, CISO monatlich'
 
+        mobile_teleworking:
+            v1:
+                title: 'Richtlinie für mobile Geräte und mobiles Arbeiten'
+                body: |-
+                    # Richtlinie für mobile Geräte und mobiles Arbeiten der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen auf mobilen Geräten und bei der Arbeit außerhalb ihrer Standorte schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für dienstliche Notebooks, Smartphones und Tablets, für genehmigte private Geräte und für die Arbeit im Homeoffice, unterwegs und auf Reisen. Sie gilt für alle Beschäftigten und für Externe, die mit solchen Geräten auf Informationen der {{ tenant.legal_name }} zugreifen.
+
+                    ## 3. Mobiles Arbeiten
+                    Mobiles Arbeiten ist nach den Regeln dieser Richtlinie und den arbeitsrechtlichen Vereinbarungen zulässig; es darf die Informationssicherheit nicht beeinträchtigen. Arbeit aus dem Ausland wird vorher genehmigt, für Länder mit erhöhtem Risiko vom CISO und bei personenbezogenen Daten zusammen mit der oder dem Datenschutzbeauftragten. Außerhalb der Standorte werden Informationen so behandelt, dass Unbefugte sie weder sehen noch hören: Bildschirm vor Einblick geschützt, keine vertraulichen Gespräche in der Öffentlichkeit, Gerät bei Abwesenheit gesperrt und nicht unbeaufsichtigt gelassen. Papierunterlagen werden nur mitgenommen, wenn es nötig ist, sicher verwahrt und nach der Richtlinie zur Klassifizierung und Handhabung von Informationen entsorgt.
+
+                    ## 4. Heimarbeitsplatz
+                    Am Heimarbeitsplatz haben Dritte keinen Einblick in dienstliche Informationen. Dienstliche Geräte und Unterlagen werden verschlossen aufbewahrt, wenn sie nicht genutzt werden. Das Heimnetz ist mit einem eigenen Passwort geschützt und der Router aktuell. Private Drucker, Speicher und andere Geräte werden nur genutzt, wenn sie freigegeben sind.
+
+                    ## 5. Dienstliche Endgeräte
+                    Nur zentral verwaltete Geräte erhalten Zugriff auf dienstliche Informationen. Die Verwaltung setzt durch: Verschlüsselung des Speichers nach der Kryptografie-Richtlinie, Anmeldung nach der Zugriffsrichtlinie, Bildschirmsperre nach kurzer Inaktivität, automatische Sicherheitsupdates, Schutz vor Schadsoftware, nur freigegebene Anwendungen sowie Sperren und Löschen aus der Ferne. Nutzer können diese Schutzmechanismen nicht abschalten oder umgehen; Geräte, deren Schutzmechanismen entfernt wurden, verlieren den Zugriff. Wechseldatenträger werden nur verwendet, wenn sie freigegeben und verschlüsselt sind. Wartung, Reparatur und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.{{#dora}} Für das Übermitteln und Speichern von Daten werden nur zugelassene Datenträger, Systeme und Endgeräte verwendet; mobile Datenspeicher nur, wenn das verbleibende IKT-Risiko unter der Risikotoleranzschwelle liegt. Auf Endgeräten verhindern Sicherheitsmaßnahmen Datenverlust und Datenabfluss.{{/dora}}
+
+                    ## 6. Private Geräte
+                    Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
+
+                    ## 7. Verbindungen
+                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie zur Netzsicherheit. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
+
+                    ## 8. Verlust und Diebstahl
+                    Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, auch im Hinblick auf personenbezogene Daten.
+
+                    ## 9. Datenschutz und Mitbestimmung
+                    Daten der Geräteverwaltung, etwa Standort oder Nutzung, werden über einzelne Personen nur zweckgebunden ausgewertet und nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
+
+                    ## 10. Schulung
+                    Wer mobil arbeitet, wird vorher in der sicheren Nutzung der Geräte und dem Verhalten außerhalb der Standorte geschult und bestätigt die Regeln dieser Richtlinie.
+
+                    ## 11. Verantwortlichkeiten
+                    - **IT-Betrieb:** verwaltet die Geräte, setzt die Schutzmechanismen durch und sperrt oder löscht verlorene Geräte.
+                    - **Führungskräfte:** genehmigen mobiles Arbeiten und private Geräte in ihrem Bereich.
+                    - **CISO:** verantwortet diese Richtlinie und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko und über Ausnahmen.
+                    - **Alle Beschäftigten:** halten die Regeln ein und melden Verlust und Sicherheitsereignisse sofort.
+
+                    ## 12. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Geräte, Arbeitsformen oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Zeit bis zur Bildschirmsperre'
+                        placeholder: 'z. B. 5 Minuten'
+                    2:
+                        label: 'Werkzeug der Geräteverwaltung'
+                        placeholder: 'z. B. zentrale Geräteverwaltung des Betriebssystemherstellers'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
