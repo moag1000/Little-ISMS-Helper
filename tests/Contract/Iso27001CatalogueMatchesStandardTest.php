@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Contract;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -33,10 +34,13 @@ final class Iso27001CatalogueMatchesStandardTest extends TestCase
     }
 
     /** @return array<string, string> number => title as the loader writes it */
-    private static function catalogue(): array
+    private static function catalogue(string $loader = 'LoadIso27001RequirementsCommand'): array
     {
-        $source = (string) file_get_contents(__DIR__ . '/../../src/Command/LoadIso27001RequirementsCommand.php');
-        preg_match_all("/'id' => '(A\\.\\d+\\.\\d+)', 'title' => '([^']*)'/", $source, $matches, \PREG_SET_ORDER);
+        $source = (string) file_get_contents(__DIR__ . '/../../src/Command/' . $loader . '.php');
+        $pattern = $loader === 'LoadIso27001AnnexAFullCommand'
+            ? "/'(A\\.\\d+\\.\\d+)'\\s*=>\\s*'([^']*)'/"
+            : "/'id' => '(A\\.\\d+\\.\\d+)', 'title' => '([^']*)'/";
+        preg_match_all($pattern, $source, $matches, \PREG_SET_ORDER);
         $controls = [];
         foreach ($matches as $match) {
             $controls[$match[1]] = $match[2];
@@ -45,11 +49,19 @@ final class Iso27001CatalogueMatchesStandardTest extends TestCase
         return $controls;
     }
 
+    /** @return iterable<string, array{string}> */
+    public static function loaders(): iterable
+    {
+        yield 'requirements loader' => ['LoadIso27001RequirementsCommand'];
+        yield 'annex A full loader' => ['LoadIso27001AnnexAFullCommand'];
+    }
+
     #[Test]
-    public function catalogueHasExactlyTheNinetyThreeControlsOfTheStandard(): void
+    #[DataProvider('loaders')]
+    public function catalogueHasExactlyTheNinetyThreeControlsOfTheStandard(string $loader): void
     {
         $standard = self::standard();
-        $catalogue = self::catalogue();
+        $catalogue = self::catalogue($loader);
 
         self::assertCount(93, $standard, 'reference list is the 93 controls of Annex A');
         self::assertSame([], array_values(array_diff_key($standard, $catalogue)), 'controls missing in the catalogue');
@@ -57,11 +69,12 @@ final class Iso27001CatalogueMatchesStandardTest extends TestCase
     }
 
     #[Test]
-    public function catalogueTitlesMatchTheStandard(): void
+    #[DataProvider('loaders')]
+    public function catalogueTitlesMatchTheStandard(string $loader): void
     {
         $standard = self::standard();
         $wrong = [];
-        foreach (self::catalogue() as $number => $title) {
+        foreach (self::catalogue($loader) as $number => $title) {
             $expected = $standard[$number] ?? null;
             if ($expected !== null && strcasecmp($title, $expected) !== 0 && (self::ACCEPTED_LONG_FORMS[$number] ?? null) !== $title) {
                 $wrong[$number] = sprintf('catalogue "%s" / standard "%s"', $title, $expected);
