@@ -21,7 +21,7 @@
  *     <div class="fa-drawer-backdrop"
  *          data-help-drawer-target="backdrop"
  *          data-action="click->help-drawer#close"></div>
- *     <aside class="fa-drawer fa-drawer--right"
+ *     <aside class="fa-drawer"
  *            data-help-drawer-target="drawer"
  *            role="dialog" aria-modal="true" aria-hidden="true">
  *       <header class="fa-drawer__header">

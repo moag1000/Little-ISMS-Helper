@@ -37,7 +37,7 @@
                             <span class="fa-status-pill fa-status-pill--neutral ms-auto">{{ breach.severity }}</span>
                         </div>
                         <div class="card-body">
-                            <p class="fa-meta small mb-3">{{ breach.title }}</p>
+                            <p class="text-muted small mb-3">{{ breach.title }}</p>
                             <div class="d-flex flex-column gap-2">
                                 <a href="{{ path('app_authority_notification_breach_pdf', {_locale: app.request.locale, breachId: breach.id, authorityKey: 'bfdi'}) }}"
                                    class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">

@@ -89,7 +89,7 @@
                                         <strong>{{ lib.source_framework_name ?? lib.source_framework }}</strong>
                                         <span class="text-muted">— {{ 'wizard.mapping_library.mapping_count'|trans({'%count%': lib.mapping_count}, 'wizard') }}</span>
                                     </span>
-                                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--info fa-cyber-btn--sm ms-auto">
+                                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--secondary fa-cyber-btn--sm ms-auto">
                                         <i class="fa-icon fa-icon--ui-arrow-right" aria-hidden="true"></i>
                                         {{ 'wizard.mapping_library.import'|trans({}, 'wizard') }}
                                     </button>
@@ -122,7 +122,7 @@
                     <p class="small text-muted mb-2">{{ 'wizard.inheritance.hint'|trans({}, 'wizard') }}</p>
                     <form method="post" action="{{ path('app_compliance_inheritance_activate', {frameworkCode: config.code}) }}" class="d-inline">
                         <input type="hidden" name="_token" value="{{ csrf_token('inherit-' ~ config.code) }}">
-                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--info fa-cyber-btn--sm">
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--secondary fa-cyber-btn--sm">
                             <i class="fa-icon fa-icon--util-arrow-right" aria-hidden="true"></i>
                             {{ 'wizard.inheritance.activate'|trans({}, 'wizard') }}
                         </button>

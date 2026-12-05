@@ -49,7 +49,7 @@
                   class="d-flex flex-wrap align-items-center gap-2 mb-3" data-testid="gspp-supplement-update">
                 <input type="hidden" name="_token" value="{{ csrf_token('gspp_supplement') }}">
                 <span class="small">{{ 'compliance.mapping.hub.gspp.update_pending'|trans({'%count%': pending}, 'compliance') }}</span>
-                <button type="submit" class="fa-cyber-btn fa-cyber-btn--info fa-cyber-btn--sm">
+                <button type="submit" class="fa-cyber-btn fa-cyber-btn--secondary fa-cyber-btn--sm">
                     {{ 'compliance.mapping.hub.gspp.update'|trans({}, 'compliance') }}
                 </button>
             </form>
