@@ -456,6 +456,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Quellcode, Sicherheitstests, Testdaten, ausgelagerte Entwicklung, Freigabe. Feste Werkzeug- und Standardnamen, eigene
   Patch-Fristen und Kennzahlen entfallen; Änderungen laufen über die Richtlinie zur sicheren Konfiguration. Betreiber:
   Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Informationssicherheit im Projektmanagement (am Primärtext: RTS 2024/1774 Art. 15) und
+  die Richtlinie zum Datenschutz und zu rechtlichen Anforderungen (vorher „Datenschutz- und PII-Schutz-Richtlinie“):
+  rechtliche Anforderungen im Register, geistiges Eigentum, Schutz personenbezogener Daten, Pseudonymisierung. Die
+  Übersetzungsdomänen `policy_iso27001_batch3` und `policy_iso27001_batch5` (deren Schlüssel alle schon in
+  `policy_iso27001` standen) entfallen. Betreiber: Richtlinien neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

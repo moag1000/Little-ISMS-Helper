@@ -1179,6 +1179,99 @@ policy:
                     2:
                         label: 'Rhythmus der Penetrationstests für kritische Anwendungen'
                         placeholder: 'z. B. jährlich und nach größeren Änderungen'
+        project_management:
+            v1:
+                title: 'Richtlinie zur Informationssicherheit im Projektmanagement'
+                body: |-
+                    # Richtlinie zur Informationssicherheit im Projektmanagement der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie Informationssicherheit in jedes Projekt der {{ tenant.legal_name }} eingebunden wird, damit Risiken früh erkannt und Sicherheitsanforderungen umgesetzt sind, bevor ein Ergebnis in Betrieb geht.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Projekte, die Informationen, Systeme, Prozesse oder Dienstleister betreffen, unabhängig vom Vorgehensmodell, von der Größe und davon, ob sie intern, extern oder gemeinsam durchgeführt werden.
+
+                    ## 3. Sicherheit im Projektablauf
+                    Die Tiefe der Sicherheitsbetrachtung richtet sich nach Größe und Risiko des Projekts. In jedem Projekt gilt:
+
+                    - **Beginn:** Ziele, Verantwortlichkeiten, Planung und Etappen sind festgelegt; die betroffenen Informationen und Werte werden nach der Klassifizierungsrichtlinie eingestuft, und eine verantwortliche Person für die Sicherheit im Projekt ist benannt.
+                    - **Konzeption:** Die Projektrisiken werden bewertet, die Sicherheitsanforderungen werden abgeleitet und mit den übrigen Anforderungen nachverfolgt. Die Fachbereiche, auf die das Projekt wirkt, bringen ihr Wissen ein.
+                    - **Umsetzung:** Für Entwicklung und Beschaffung gilt die Richtlinie für sichere Entwicklung, Änderungen am Projektumfang laufen über das Änderungsmanagement des Projekts.
+                    - **Abnahme:** Alle Anforderungen, auch die Sicherheitsanforderungen, werden getestet. In Betrieb geht ein Ergebnis erst nach der Freigabe nach der Richtlinie für sichere Entwicklung.
+                    - **Übergabe:** Inventareinträge, Berechtigungen, Betriebsdokumentation und offene Risiken werden an den Betrieb übergeben.{{#dora}} Über den Beginn von IKT-Projekten, die kritische oder wichtige Funktionen betreffen, über ihren Fortschritt und ihre Risiken wird das Leitungsorgan einzeln oder zusammengefasst, je nach Bedeutung und Umfang, regelmäßig und bei besonderen Ereignissen unterrichtet.{{/dora}}
+
+                    ## 4. Risiken
+                    Projektrisiken, die über die Risikoakzeptanzkriterien hinausgehen, werden in das Risikoregister übernommen und einer verantwortlichen Person zugeordnet. Über ihre Behandlung oder Akzeptanz wird nach der Risikomethodik entschieden, bevor das Ergebnis in Betrieb geht.
+
+                    ## 5. Personenbezogene Daten
+                    Verarbeitet ein Projekt personenbezogene Daten, wird die oder der Datenschutzbeauftragte rechtzeitig beteiligt. Ob eine Datenschutz-Folgenabschätzung nötig ist, wird zu Beginn geprüft; sie ist vor der Inbetriebnahme abgeschlossen.
+
+                    ## 6. Externe Mitwirkende
+                    Externe Projektmitarbeitende und Dienstleister werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und verpflichtet und unterzeichnen vor dem Zugang eine Vertraulichkeitsvereinbarung. Zugänge erhalten sie nach der Zugriffsrichtlinie, befristet auf die Projektdauer.
+
+                    ## 7. Dokumentation
+                    Sicherheitsrelevante Entscheidungen, Risikoakzeptanzen, Maßnahmen und offene Punkte werden in der Projektdokumentation nachvollziehbar festgehalten. Der Stand der Sicherheitsanforderungen ist Teil der regulären Projektberichte.
+
+                    ## 8. Verantwortlichkeiten
+                    - **Projektleitungen:** setzen diese Richtlinie im Projekt um.
+                    - **Verantwortliche für die Sicherheit im Projekt:** begleiten Risikobewertung, Anforderungen und Abnahme.
+                    - **Auftraggebende:** entscheiden im Rahmen der Risikomethodik über Projektrisiken.
+                    - **CISO:** verantwortet diese Richtlinie und berät die Projekte.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Projektmethodik oder der Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Projektmethodik'
+                        placeholder: 'z. B. agil mit Sicherheitskriterien in der Definition of Done, klassisch mit Phasenfreigaben'
+                    2:
+                        label: 'Ab wann eine vertiefte Sicherheitsbetrachtung nötig ist'
+                        placeholder: 'z. B. bei hohem Schutzbedarf, bei neuen Dienstleistern oder bei Verarbeitung personenbezogener Daten'
+        privacy:
+            v1:
+                title: 'Richtlinie zum Datenschutz und zu rechtlichen Anforderungen'
+                body: |-
+                    # Richtlinie zum Datenschutz und zu rechtlichen Anforderungen der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} die rechtlichen, behördlichen und vertraglichen Anforderungen an die Informationssicherheit ermittelt und erfüllt, geistiges Eigentum achtet und personenbezogene Daten schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Verarbeitungen personenbezogener Daten, bei denen die {{ tenant.legal_name }} Verantwortliche oder Auftragsverarbeiterin ist, für alle Gesetze, Verordnungen und Verträge mit Bezug zur Informationssicherheit und für alle Beschäftigten und Dienstleister.
+
+                    ## 3. Rechtliche und vertragliche Anforderungen
+                    Die Anforderungen aus Gesetzen, Verordnungen, Aufsicht und Verträgen, die die Informationssicherheit betreffen, werden ermittelt und im Register „Rechtliche und vertragliche Anforderungen“ mit einer verantwortlichen Person geführt. Das Register wird regelmäßig und bei neuen Gesetzen, Verträgen oder Geschäftsfeldern überprüft. Die Anforderungen fließen in die Risikobewertung und in die Richtlinien ein; wo sie strengere Regeln verlangen, gehen diese vor.
+
+                    ## 4. Geistiges Eigentum
+                    Software wird nur mit gültiger Lizenz eingesetzt; Lizenzen und ihre Bedingungen stehen im Inventar. Software, Dokumente und andere Werke Dritter werden nur im Rahmen der Lizenz oder des Gesetzes kopiert, verändert oder weitergegeben.
+
+                    ## 5. Schutz personenbezogener Daten
+                    Personenbezogene Daten werden nur mit Rechtsgrundlage und für festgelegte Zwecke verarbeitet, auf das nötige Maß beschränkt, richtig gehalten und gelöscht, wenn sie nicht mehr gebraucht werden; Löschung und Schutz richten sich nach der Klassifizierungsrichtlinie. Die Verarbeitungen werden in einem Verzeichnis mit Zweck, Datenkategorien, Empfängern, Fristen und Schutzmaßnahmen geführt. Weiter gilt:
+
+                    - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
+                    - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Informationssicherheit im Projektmanagement geprüft.
+                    - Auftragsverarbeiter werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und vertraglich gebunden.
+                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
+
+                    ## 6. Pseudonymisierung und Maskierung
+                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie für sichere Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
+
+                    ## 7. Verantwortlichkeiten
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät, überwacht die Einhaltung und ist Ansprechstelle für Betroffene und Aufsichtsbehörde.
+                    - **Rechts- oder Compliance-Funktion:** führt das Register der rechtlichen und vertraglichen Anforderungen.
+                    - **Verantwortliche für Verarbeitungen:** halten ihre Einträge im Verzeichnis aktuell.
+                    - **Alle Beschäftigten:** verarbeiten personenbezogene Daten nur im Rahmen ihrer Aufgabe und melden Verletzungen sofort.
+                    - **CISO:** verantwortet die technischen und organisatorischen Schutzmaßnahmen und diese Richtlinie gemeinsam mit dem Datenschutz.
+
+                    ## 8. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder bei wesentlichen Änderungen der Rechtslage, der Verträge oder der Verarbeitungen.
+                tailoring_field:
+                    1:
+                        label: 'Zuständige Datenschutz-Aufsichtsbehörde'
+                        placeholder: 'z. B. die Landesdatenschutzbehörde am Sitz der Organisation'
+                    2:
+                        label: 'Wo das Verzeichnis der Verarbeitungen geführt wird'
+                        placeholder: 'z. B. im Modul Datenschutz dieses Werkzeugs'
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

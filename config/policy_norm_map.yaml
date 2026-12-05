@@ -1061,3 +1061,73 @@ secure_development:
         'VDA ISA 5.3.1': [3, 4]
         'VDA ISA 5.2.1': [9]
         'VDA ISA 5.2.2': [5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): RTS (EU) 2024/1774 Art. 15 (ICT project management:
+# objectives, governance with roles, planning and milestones, project risk assessment, change management, testing of all
+# requirements incl. security with approval before production, input of the affected business functions, information of
+# the management body on projects affecting critical or important functions). NIS-2 has no project duty of its own;
+# development and acquisition stand in the secure development policy. The old DORA extension cited "Art. 9.4.f" (patches
+# and updates). Grundschutz++ rows of the old extension on vulnerabilities (DET.5.x) and configuration (KONF.x) belong to
+# the patch management and secure configuration policies and are left out.
+project_management:
+    iso27001:
+        'A.5.8': [3, 4, 5, 7]
+        'A.5.9': [3]
+        'A.6.6': [6]
+    dora:
+        'RTS (EU) 2024/1774 Art. 15': [3, 4, 7]
+    gspp:
+        'GC.9.1.1.1': [3, 8]
+        'GC.10.1.2': [7]
+        'ARCH.2.4': [3]
+        'ASST.2.1': [3]
+        'ASST.2.1.1': [3]
+        'ASST.2.2': [3]
+        'ASST.2.3': [3]
+        'PERS.3.1': [6]
+        'PERS.3.3': [6]
+        'TEST.1.1': [3]
+# A host policy for legal requirements (A.5.31), intellectual property (A.5.32), personal data (A.5.34) and data
+# masking (A.8.11); data leakage prevention (A.8.12) stands in the classification policy (§9), this policy points at
+# it in §6. NIS-2 and DORA have no duty of their own here; the GDPR articles reach the policy through the GDPR section
+# when the privacy module is active. Rows of BSI, ISO/IEC 27701, SOC 2, TISAX and Grundschutz++ take over the references
+# of the extension blocks this text replaces; GC.9.1.1.1 (security officer) and TEST.3.1.3 (integrity tests) are left
+# out, they belong to the guideline and the secure development policy.
+privacy_pii:
+    iso27001:
+        'A.5.31': [3]
+        'A.5.32': [4]
+        'A.5.34': [5]
+        'A.8.11': [6]
+        'A.8.12': [6]
+    bsi:
+        'CON.2': [5]
+    iso27701:
+        'A.7.2.1': [5]
+        'A.7.3.1': [5]
+        'A.7.4.1': [5]
+    gspp:
+        'ASST.2.1': [5]
+        'ASST.3.7': [6]
+        'ASST.3.8': [6]
+        'ASST.3.10': [5]
+        'ASST.3.11': [5]
+        'ASST.3.12': [5]
+        'ASST.4.2': [5]
+        'ASST.4.3': [5]
+        'BES.2.1.5': [4]
+        'BES.2.2': [3]
+        'BES.2.3': [3]
+        'BES.5.8': [4]
+        'DET.4.5': [6]
+        'GC.3.1.3': [3]
+        'GC.7.1.1': [5]
+        'GC.7.1.2': [5]
+        'PERF.2.1': [3]
+    soc2:
+        'P1': [5]
+        'P4': [5]
+    tisax:
+        'VDA ISA 9.1.1': [5]
+        'VDA ISA 9.2.1': [5]
+        'VDA ISA 9.5.1': [5]
+        'VDA ISA 9.7.1': [5]

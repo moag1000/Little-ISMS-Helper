@@ -1179,6 +1179,99 @@ policy:
                     2:
                         label: 'Penetration test rhythm for critical applications'
                         placeholder: 'e.g. yearly and after major changes'
+        project_management:
+            v1:
+                title: 'Information Security in Project Management Policy'
+                body: |-
+                    # Information Security in Project Management Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how information security is built into every project of {{ tenant.legal_name }}, so that risks are recognised early and security requirements are implemented before a result goes live.
+
+                    ## 2. Scope
+                    The policy applies to all projects that affect information, systems, processes or service providers, regardless of the delivery approach, size, and whether they are run internally, externally or jointly.
+
+                    ## 3. Security in the project flow
+                    The depth of the security work follows the size and risk of the project. In every project:
+
+                    - **Start:** Objectives, responsibilities, plan and milestones are set; the information and assets concerned are classified under the classification policy, and a person responsible for security in the project is named.
+                    - **Design:** Project risks are assessed, security requirements are derived and tracked with the other requirements. The business units affected by the project contribute their knowledge.
+                    - **Delivery:** Development and procurement follow the secure development policy, changes to the project scope go through the project's change management.
+                    - **Acceptance:** All requirements, including the security requirements, are tested. A result goes live only after release under the secure development policy.
+                    - **Handover:** Inventory entries, access rights, operating documentation and open risks are handed over to operations.{{#dora}} The management body is informed of the start of ICT projects affecting critical or important functions, their progress and their risks, individually or in aggregate depending on their importance and size, regularly and on particular events.{{/dora}}
+
+                    ## 4. Risks
+                    Project risks that exceed the risk acceptance criteria are entered in the risk register and assigned to a responsible person. Their treatment or acceptance is decided under the risk methodology before the result goes live.
+
+                    ## 5. Personal data
+                    If a project processes personal data, the data protection officer is involved in good time. Whether a data protection impact assessment is needed is checked at the start; it is completed before going live.
+
+                    ## 6. External contributors
+                    External project staff and service providers are selected and bound under the supplier security policy and sign a confidentiality agreement before access. They receive access under the access control policy, limited to the project duration.
+
+                    ## 7. Documentation
+                    Security-relevant decisions, risk acceptances, measures and open items are recorded traceably in the project documentation. The status of the security requirements is part of the regular project reports.
+
+                    ## 8. Responsibilities
+                    - **Project managers:** implement this policy in the project.
+                    - **Persons responsible for security in the project:** support risk assessment, requirements and acceptance.
+                    - **Sponsors:** decide on project risks under the risk methodology.
+                    - **CISO:** owns this policy and advises the projects.
+
+                    ## 9. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the project methodology or risks.
+                tailoring_field:
+                    1:
+                        label: 'Project methodology'
+                        placeholder: 'e.g. agile with security criteria in the definition of done, classic with phase gates'
+                    2:
+                        label: 'When a deeper security review is needed'
+                        placeholder: 'e.g. for high protection needs, new service providers or processing of personal data'
+        privacy:
+            v1:
+                title: 'Data Protection and Legal Requirements Policy'
+                body: |-
+                    # Data Protection and Legal Requirements Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} identifies and meets the legal, regulatory and contractual requirements for information security, respects intellectual property and protects personal data.
+
+                    ## 2. Scope
+                    The policy applies to all processing of personal data for which {{ tenant.legal_name }} is controller or processor, to all laws, regulations and contracts relevant to information security, and to all staff and service providers.
+
+                    ## 3. Legal and contractual requirements
+                    Requirements from laws, regulations, supervision and contracts that concern information security are identified and kept in the register "Legal and contractual requirements" with a responsible person. The register is reviewed regularly and when new laws, contracts or lines of business arise. The requirements feed into the risk assessment and the policies; where they demand stricter rules, those take precedence.
+
+                    ## 4. Intellectual property
+                    Software is used only under a valid licence; licences and their terms are recorded in the inventory. Software, documents and other works of third parties are copied, modified or passed on only within the licence or the law.
+
+                    ## 5. Protection of personal data
+                    Personal data is processed only with a legal basis and for defined purposes, limited to what is necessary, kept accurate and deleted when no longer needed; deletion and protection follow the classification policy. Processing activities are kept in a record with purpose, data categories, recipients, periods and protective measures. In addition:
+
+                    - Requests from data subjects are answered through a defined procedure within the legal deadlines.
+                    - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the information security in project management policy.
+                    - Processors are selected under the supplier security policy and bound by contract.
+                    - Personal data breaches are security incidents; they are reported immediately and handled under the information security incident management policy, including the legal notifications to the supervisory authority and data subjects.
+
+                    ## 6. Pseudonymisation and masking
+                    Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the secure development policy, data leakage prevention by the classification policy.
+
+                    ## 7. Responsibilities
+                    - **Data protection officer, where appointed:** advises, monitors compliance and is the contact for data subjects and the supervisory authority.
+                    - **Legal or compliance function:** keeps the register of legal and contractual requirements.
+                    - **Owners of processing activities:** keep their entries in the record up to date.
+                    - **All staff:** process personal data only within their task and report breaches immediately.
+                    - **CISO:** owns the technical and organisational protective measures and this policy together with data protection.
+
+                    ## 8. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or on significant changes in the law, contracts or processing.
+                tailoring_field:
+                    1:
+                        label: 'Competent data protection supervisory authority'
+                        placeholder: 'e.g. the regional data protection authority at the seat of the organisation'
+                    2:
+                        label: 'Where the record of processing activities is kept'
+                        placeholder: 'e.g. in the data protection module of this tool'
         information_classification:
             v1:
                 title: 'Information Classification and Handling Policy'

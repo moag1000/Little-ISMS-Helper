@@ -17,7 +17,7 @@ final class PolicyTranslationDomains
     /** @var array<string, list<string>> */
     public const array BY_STANDARD = [
         'gdpr'      => ['policy_privacy_batch1', 'policy_privacy_sections'],
-        'iso27001'  => ['policy_iso27001', 'policy_iso27001_batch3', 'policy_iso27001_batch5'],
+        'iso27001'  => ['policy_iso27001'],
         'iso27701'  => ['policy_iso27701'],
         'bsi'       => ['policy_bsi', 'policy_bsi_batch1', 'policy_bsi_batch2', 'policy_bsi_batch3', 'policy_bsi_batch4', 'policy_bsi_batch5'],
         'bcm'       => ['policy_bcm', 'policy_bcm_batch1', 'policy_bcm_batch2'],

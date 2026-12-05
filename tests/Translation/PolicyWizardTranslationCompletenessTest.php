@@ -19,7 +19,6 @@ use Symfony\Component\Yaml\Yaml;
  * Domains covered:
  *   - policy_wizard           (UI chrome, ~520 keys)
  *   - policy_iso27001         (ISO 27001 batch 1)
- *   - policy_iso27001_batch3  (ISO 27001 batch 3)
  *   - policy_bsi_batch1       (BSI Grundschutz batch 1)
  *   - policy_bsi_batch2       (BSI Grundschutz batch 2)
  *   - policy_bsi_batch3       (BSI Grundschutz batch 3)
@@ -46,7 +45,6 @@ final class PolicyWizardTranslationCompletenessTest extends TestCase
     private const POLICY_WIZARD_DOMAINS = [
         'policy_wizard',
         'policy_iso27001',
-        'policy_iso27001_batch3',
         'policy_bsi_batch1',
         'policy_bsi_batch2',
         'policy_bsi_batch3',
@@ -60,7 +58,6 @@ final class PolicyWizardTranslationCompletenessTest extends TestCase
     /** @return list<string> Domains carrying standard-specific content (one batch per standard). */
     private const STANDARD_SPECIFIC_DOMAINS = [
         'policy_iso27001',
-        'policy_iso27001_batch3',
         'policy_bsi_batch1',
         'policy_bsi_batch2',
         'policy_bsi_batch3',
