@@ -1718,8 +1718,8 @@ compliance_check:
     policy_topic_privacy_pii_present:
         title: 'Topic-Policy „Privacy & PII Protection" veröffentlicht'
         description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.5.34 Privacy & PII Protection.'
-        pass_message: 'Datenschutz- und PII-Schutz-Richtlinie ist veröffentlicht.'
-        fail_message: 'Datenschutz- und PII-Schutz-Richtlinie fehlt — Policy-Wizard für dieses Thema starten.'
+        pass_message: 'Richtlinie zum Datenschutz und zu rechtlichen Anforderungen ist veröffentlicht.'
+        fail_message: 'Richtlinie zum Datenschutz und zu rechtlichen Anforderungen fehlt — Policy-Wizard für dieses Thema starten.'
     policy_topic_incident_management_present:
         title: 'Topic-Policy „Incident Management" veröffentlicht'
         description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.5.24–A.5.28 Incident Management.'

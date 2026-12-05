@@ -6,97 +6,85 @@ policy:
                 body: |-
                     # Informationssicherheits-Leitlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Leitlinie | Norm-Anker: ISO/IEC 27001:2022 Klausel 5.2 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Informationssicherheits-Leitlinie wird durch die oberste Leitung der {{ tenant.legal_name }} erlassen und ist die höchste normative Aussage des Informationssicherheits-Managementsystems (ISMS). Sie ist der Geltungsbereich aller untergeordneten themenspezifischen Richtlinien, Verfahrensanweisungen und Arbeitsanweisungen. Diese Leitlinie ist angemessen für den Zweck der Organisation und stellt den Rahmen für die Festlegung von Informationssicherheitszielen bereit (ISO/IEC 27001:2022, 5.2 a + b). Sie verpflichtet die Organisation zur Erfüllung anwendbarer Anforderungen und zur fortlaufenden Verbesserung des ISMS (5.2 c + d).
+                    Diese Leitlinie ist die oberste Vorgabe der {{ tenant.legal_name }} zur Informationssicherheit. Sie passt zum Zweck der Organisation, gibt den Rahmen für die Informationssicherheitsziele vor und verpflichtet dazu, die anwendbaren Anforderungen zu erfüllen und das Informationssicherheits-Managementsystem (ISMS) laufend zu verbessern. Alle themenspezifischen Richtlinien konkretisieren diese Leitlinie und dürfen nur strenger sein, nie lockerer.
 
                     ## 2. Geltungsbereich
-                    Der Geltungsbereich des ISMS umfasst sämtliche Informations-Assets, Geschäftsprozesse, Standorte, Mitarbeitende und Drittparteien, die im ISMS-Anwendungsbereich gemäß Klausel 4.3 ISO/IEC 27001:2022 dokumentiert sind:
+                    Die Leitlinie gilt im Geltungsbereich des ISMS:
 
                     > {{ tenant.scope_statement }}
 
-                    Diese Leitlinie gilt für alle Beschäftigten (unabhängig vom Beschäftigungsverhältnis), Auftragnehmer, Praktikantinnen und Praktikanten, sowie alle Drittparteien, die im Auftrag der Organisation Informationen verarbeiten oder Zugang zu Informations-Assets erhalten.
-
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer und interner Faktor in die Kontextbestimmung gemäß Klauseln 4.1 und 4.2 einbezogen. Klimabezogene Risiken (z. B. Auswirkungen extremer Wetterereignisse auf physische Standorte, Lieferketten, Energieversorgung sowie Verfügbarkeit von Personal) werden in der jährlichen Risikobeurteilung berücksichtigt, sofern sie für die Informationssicherheit der Organisation wesentlich sind.
+                    Sie gilt für alle Beschäftigten, unabhängig von der Art des Beschäftigungsverhältnisses, und für alle Dritten, die im Auftrag der {{ tenant.legal_name }} Informationen verarbeiten oder Zugang zu ihren Werten erhalten. Bei der Bestimmung des Kontexts wird auch der Klimawandel als möglicher Einflussfaktor berücksichtigt, etwa seine Auswirkungen auf Standorte, Lieferketten, Energieversorgung und Personal.
 
                     ## 3. Informationssicherheitsziele
-                    Die Organisation verfolgt die folgenden übergeordneten Informationssicherheitsziele, abgeleitet aus Geschäftszielen, Stakeholder-Anforderungen, Risikobeurteilungen und regulatorischen Vorgaben:
+                    Die {{ tenant.legal_name }} verfolgt diese übergeordneten Ziele:
 
-                    1. **Vertraulichkeit** – Schutz von Informationen vor unbefugter Offenlegung, abgestuft nach {{ data.classification_levels }} Klassifizierungsstufen gemäß Klassifizierungs- und Handhabungs-Richtlinie.
-                    2. **Integrität** – Sicherstellung der Richtigkeit und Vollständigkeit von Informationen sowie der Verarbeitungsmethoden.
-                    3. **Verfügbarkeit** – Bereitstellung von Informationen und zugehöriger Dienste für berechtigte Nutzerinnen und Nutzer zum erforderlichen Zeitpunkt, gestützt durch die Backup- und IKT-Kontinuitäts-Richtlinien.
-                    4. **Compliance** – Einhaltung anwendbarer rechtlicher, regulatorischer und vertraglicher Anforderungen, insbesondere DSGVO (Verordnung (EU) 2016/679), BDSG, sowie sektorspezifischer Vorgaben.
-                    5. **Resilienz** – Aufrechterhaltung kritischer Geschäftsprozesse bei Störungen gemäß A.5.29 und A.5.30.
-                    6. **Kontinuierliche Verbesserung** – Reifung des ISMS durch Managementbewertung (Klausel 9.3), interne Audits (Klausel 9.2) und Korrekturmaßnahmen (Klausel 10.1).
+                    1. **Vertraulichkeit:** Informationen sind vor unbefugter Offenlegung geschützt, abgestuft nach ihrer Klassifizierung.
+                    2. **Integrität:** Informationen und ihre Verarbeitung sind richtig und vollständig.
+                    3. **Verfügbarkeit:** Informationen und Dienste stehen Berechtigten zur Verfügung, wenn sie gebraucht werden, auch bei Störungen.
+                    4. **Einhaltung:** Rechtliche, behördliche und vertragliche Anforderungen sind erfüllt.
+                    5. **Verbesserung:** Das ISMS wird durch Managementbewertung, interne Audits und Korrekturmaßnahmen laufend verbessert.
 
-                    Diese Leitlinie bildet den Rahmen, innerhalb dessen messbare Informationssicherheitsziele jährlich gemäß Klausel 6.2 ISO/IEC 27001:2022 festgelegt, überwacht und überprüft werden. Die aktuellen messbaren Ziele sind im separaten Dokument *Informationssicherheitsziele {{ tenant.legal_name }}* dokumentiert.
+                    Daraus werden messbare Ziele mit Verantwortlichen und Terminen abgeleitet, im Werkzeug als Ziele geführt und mindestens jährlich überprüft.{{#nis2}} Umsetzung und Reifegrad der Sicherheit werden mit Kennzahlen überwacht; die Kennzahlen stehen im Kennzahlenkatalog des Werkzeugs.{{/nis2}}
 
                     ## 4. Verpflichtung der obersten Leitung
-                    Die oberste Leitung der {{ tenant.legal_name }} verpflichtet sich gemäß ISO/IEC 27001:2022 Klausel 5.1 zur:
+                    Die oberste Leitung der {{ tenant.legal_name }} trägt die Verantwortung für die Informationssicherheit. Sie
 
-                    - Bereitstellung der erforderlichen Ressourcen (personell, finanziell, infrastrukturell) zur Etablierung, Umsetzung, Aufrechterhaltung und kontinuierlichen Verbesserung des ISMS;
-                    - Sicherstellung, dass die Informationssicherheitsanforderungen in die Geschäftsprozesse der Organisation integriert sind;
-                    - Förderung der Bedeutung wirksamer Informationssicherheit und der Konformität mit den Anforderungen des ISMS;
-                    - Sicherstellung, dass das ISMS die beabsichtigten Ergebnisse erreicht;
-                    - Anleitung und Unterstützung von Personen, die zur Wirksamkeit des ISMS beitragen;
-                    - Förderung der fortlaufenden Verbesserung des ISMS;
-                    - Unterstützung relevanter Führungsrollen, um deren Verantwortung in den jeweiligen Bereichen wahrzunehmen.
+                    - stellt die nötigen Ressourcen bereit,
+                    - sorgt dafür, dass die Anforderungen des ISMS in die Geschäftsprozesse eingebunden sind,
+                    - vermittelt die Bedeutung wirksamer Informationssicherheit und der Einhaltung des ISMS,
+                    - sorgt dafür, dass das ISMS seine Ergebnisse erreicht,
+                    - leitet und unterstützt die Personen, die zur Wirksamkeit des ISMS beitragen, und die Führungskräfte in ihren Bereichen,
+                    - fördert die laufende Verbesserung.{{#nis2}}
 
-                    Die oberste Leitung delegiert die operative Verantwortung für das ISMS an den Chief Information Security Officer (CISO) {{ roles.ciso.fullName }}, behält jedoch die nicht delegierbare Gesamtverantwortung gemäß Klausel 5.1.
+                    Die Leitungsorgane billigen die Maßnahmen zum Risikomanagement im Bereich der Cybersicherheit, überwachen ihre Umsetzung und können für Verstöße verantwortlich gemacht werden.{{/nis2}}{{#dora}}
 
-                    ## 5. Rollen, Verantwortlichkeiten und Befugnisse
-                    Gemäß Klausel 5.3 ISO/IEC 27001:2022 werden Verantwortlichkeiten zugewiesen:
+                    Das Leitungsorgan definiert, genehmigt, überwacht und verantwortet alle Vorkehrungen des IKT-Risikomanagementrahmens. Es trägt die letztendliche Verantwortung für das Management der IKT-Risiken, legt klare Aufgaben und Verantwortlichkeiten für alle IKT-bezogenen Funktionen fest, legt die Toleranzschwelle für IKT-Risiken fest und weist die nötigen Budgetmittel zu. Der IKT-Risikomanagementrahmen ist Teil des Gesamtrisikomanagements und umfasst eine Strategie für die digitale operationale Resilienz.{{/dora}}
 
-                    - **Oberste Leitung** – Genehmigung der Leitlinie, Bereitstellung der Ressourcen, Durchführung der Managementbewertung gemäß Klausel 9.3.
-                    - **CISO / Informationssicherheitsbeauftragter (ISB)** – {{ roles.ciso.fullName }}: Steuerung des ISMS, Berichterstattung an die oberste Leitung, Genehmigung untergeordneter Richtlinien.
-                    - **Datenschutzbeauftragter (DSB)** – {{ roles.dpo.fullName }}: Prüfung datenschutzrelevanter Abschnitte, Beratung gemäß Art. 39 DSGVO.
-                    - **Compliance-Manager** – Prüfung der Konformität mit anwendbaren Frameworks, Aufrechterhaltung der Anwendbarkeitserklärung (Statement of Applicability, SoA).
-                    - **Risk Owner** – Verantwortung für Risiken im jeweiligen Geschäftsbereich gemäß Klausel 6.1.
-                    - **Asset Owner** – Verantwortung für Informations-Assets gemäß A.5.9.
-                    - **Beschäftigte und Auftragnehmer** – Einhaltung dieser Leitlinie und aller untergeordneten Richtlinien, Meldung von Sicherheitsereignissen über den dokumentierten Meldekanal gemäß A.6.8.
+                    Die operative Steuerung des ISMS überträgt sie an den CISO; die Gesamtverantwortung bleibt bei ihr.
 
-                    Die Genehmigungskette dieser Leitlinie umfasst: {{ approval.chain }}.
+                    ## 5. Rollen und Verantwortlichkeiten
+                    - **Oberste Leitung:** trägt diese Leitlinie, stellt Ressourcen bereit und führt die Managementbewertung durch.
+                    - **CISO:** steuert das ISMS, berichtet an die oberste Leitung und verantwortet die themenspezifischen Richtlinien.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät zu datenschutzrelevanten Inhalten und überwacht ihre Einhaltung.
+                    - **Compliance-Funktion:** prüft die Einhaltung der anwendbaren Normen und pflegt die Anwendbarkeitserklärung.
+                    - **Verantwortliche für Risiken und Werte:** verantworten die Risiken und Werte ihres Bereichs.
+                    - **Alle Beschäftigten und Dritten:** halten diese Leitlinie und die Richtlinien ein und melden Sicherheitsereignisse sofort über den festgelegten Meldeweg.
 
-                    ## 6. Rahmenwerk und anwendbare Frameworks
-                    Die Organisation bekennt sich zu folgenden Frameworks:
+                    Unvereinbare Aufgaben werden getrennt. Wer welche Rolle innehat, steht im Werkzeug bei Rollen und Personen.{{#nis2}} Mindestens eine Person ist gegenüber den Leitungsorganen direkt für die Sicherheit der Netz- und Informationssysteme verantwortlich. Die Leitungsorgane überprüfen Rollen, Verantwortlichkeiten und Befugnisse regelmäßig und nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen.{{/nis2}}{{#dora}} Management und Überwachung des IKT-Risikos liegen bei einer Kontrollfunktion mit angemessener Unabhängigkeit, getrennt von der internen Revision, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
 
-                    - **ISO/IEC 27001:2022** inkl. Amd. 1:2024 – Primäres Zertifizierungs-Framework.
-                    - **ISO/IEC 27002:2022** – Leitfaden zu Annex-A-Maßnahmen.
-                    - **DSGVO (Verordnung (EU) 2016/679)** und **BDSG** – Datenschutzrechtlicher Rahmen.
-                    - Sofern anwendbar: **EU-DORA (Verordnung (EU) 2022/2554)**, **NIS2 (Richtlinie (EU) 2022/2555)**, **BSI IT-Grundschutz**, **ISO/IEC 27701:2025** (PIMS).
-
-                    Die zugehörigen themenspezifischen Richtlinien decken die anwendbaren Annex-A-Maßnahmen ab und sind in der Anwendbarkeitserklärung (SoA) gemäß Klausel 6.1.3 d) dokumentiert.
+                    ## 6. Normen und Anwendbarkeit
+                    Die Normen und Rechtsakte, nach denen das ISMS ausgerichtet ist, stehen in der Tabelle am Anfang dieser Leitlinie. Welche Maßnahmen anwendbar sind und warum, steht in der Anwendbarkeitserklärung.
 
                     ## 7. Risikoappetit
-                    Der Risikoappetit der Organisation wird durch die oberste Leitung in Stufe **{{ risk.appetite_tier }}** festgelegt (Skala 1 = risikoavers bis 5 = risikofreudig). Diese Festlegung steuert die Schwellenwerte für Risikoakzeptanz, Behandlungsoptionen und Eskalationswege gemäß der separaten Risikoappetit-Erklärung und der Risikomanagement-Richtlinie.
+                    Die oberste Leitung legt den Risikoappetit in Stufe **{{ risk.appetite_tier }}** fest (Skala 1 = risikoscheu bis 5 = risikofreudig). Daraus folgen die Risikoakzeptanzkriterien, die Behandlungsoptionen und die Eskalationswege der Risikomethodik.
 
                     ## 8. Ausnahmen
-                    Abweichungen von dieser Leitlinie oder von untergeordneten Richtlinien sind grundsätzlich unzulässig. In begründeten Ausnahmefällen kann eine zeitlich befristete Ausnahme beantragt werden. Anträge erfolgen schriftlich an den CISO {{ roles.ciso.fullName }} und beinhalten: Beschreibung der Abweichung, Begründung, Risikobewertung, kompensierende Maßnahmen, Befristung (max. 12 Monate), Antragsteller und Genehmiger. Genehmigte Ausnahmen werden im Ausnahme-Register geführt und im Rahmen des nächsten internen Audits gemäß Klausel 9.2 geprüft.
+                    Abweichungen von dieser Leitlinie oder von den Richtlinien sind nur als befristete, begründete Ausnahme zulässig. Der Antrag an den CISO beschreibt die Abweichung, ihre Begründung, das Risiko, ausgleichende Maßnahmen und die Befristung, höchstens bis zur nächsten regelmäßigen Überprüfung. Genehmigte Ausnahmen werden im Ausnahme-Register geführt und beim nächsten internen Audit geprüft.
 
-                    ## 9. Prüf- und Änderungszyklus
-                    Diese Leitlinie wird mindestens alle {{ review.interval_months }} Monate sowie bei wesentlichen Änderungen überprüft (z. B. Änderung des Geltungsbereichs, Wechsel der obersten Leitung, schwerwiegender Sicherheitsvorfall, Änderung anwendbarer Regulatorik). Die Prüfung erfolgt durch den CISO und wird der obersten Leitung im Rahmen der Managementbewertung gemäß Klausel 9.3 vorgelegt. Änderungen erfordern eine erneute Genehmigung durch die in Abschnitt 5 genannte Genehmigungskette. Früher genehmigte Versionen bleiben im Audit-Log gemäß Klausel 7.5 für mindestens sieben Jahre revisionssicher abrufbar.
+                    ## 9. Überprüfung und Änderung
+                    Diese Leitlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei wesentlichen Änderungen, etwa des Geltungsbereichs, der obersten Leitung, der Rechtslage oder nach einem erheblichen Sicherheitsvorfall. Das Ergebnis geht in die Managementbewertung ein. Frühere Versionen bleiben mit ihrer Freigabe nachvollziehbar.{{#nis2}} Unabhängig davon überprüfen die Leitungsorgane die Leitlinie mindestens jährlich sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen der Betriebsabläufe oder Risiken und dokumentieren das Ergebnis. Die Leitlinie wird mit dem Datum ihrer förmlichen Genehmigung durch die Leitungsorgane geführt.{{/nis2}}{{#dora}} Der IKT-Risikomanagementrahmen wird mindestens einmal jährlich, nach schwerwiegenden IKT-bezogenen Vorfällen und nach Feststellungen der Aufsicht, aus Tests oder Audits dokumentiert und überprüft, und er wird regelmäßig intern revidiert.{{/dora}}
 
-                    ## 10. Kommunikation und Schulung
-                    Diese Leitlinie wird allen Beschäftigten und relevanten Drittparteien zur Verfügung gestellt (Klausel 5.2 f). Kommunikationskanäle umfassen: Intranet, On-Boarding-Prozess für neue Beschäftigte, jährliche verpflichtende Schulungen gemäß A.6.3, Verträge für Drittparteien gemäß A.5.20. Externe Veröffentlichung erfolgt nur, sofern dies durch die oberste Leitung freigegeben wurde (Klausel 5.2 g).
+                    ## 10. Kommunikation
+                    Diese Leitlinie steht allen Beschäftigten und den betroffenen Dritten zur Verfügung: beim Eintritt, in der Sensibilisierung nach der Richtlinie zur Personalsicherheit und über die Verträge mit Dritten. Beschäftigte bestätigen, dass sie die Leitlinie zur Kenntnis genommen haben. Veröffentlicht wird sie nur, wenn die oberste Leitung das freigibt.
 
                     ## 11. Begriffe und Definitionen
-                    Es gelten die Definitionen gemäß ISO/IEC 27000:2018. Wesentliche Begriffe:
+                    Es gelten die Begriffsbestimmungen der Normen in der Tabelle am Anfang. Wesentliche Begriffe:
 
                     - **Information Security Management System (ISMS)** – Teil des Gesamtmanagementsystems, der auf der Basis eines Geschäftsrisikoansatzes die Etablierung, Umsetzung, den Betrieb, die Überwachung, Überprüfung, Aufrechterhaltung und Verbesserung der Informationssicherheit bewirkt.
-                    - **Asset** – Alles, was einen Wert für die Organisation hat (Information, Hardware, Software, Personal, Standort, Reputation, Drittpartei).
+                    - **Wert** – Alles, was einen Wert für die Organisation hat (Information, Hardware, Software, Personal, Standort, Reputation, Drittpartei).
                     - **Risiko** – Auswirkung von Unsicherheit auf Ziele.
-                    - **Maßnahme** – Mittel zur Modifikation von Risiken (z. B. Annex-A-Controls).
+                    - **Maßnahme** – Mittel zur Modifikation von Risiken (z. B. die Maßnahmen der Anwendbarkeitserklärung).
 
                     ### Verbindlichkeit
                     - **muss** und Aussagen im Indikativ („wird protokolliert“): verbindlich; Abweichungen nur nach Abschnitt 8.
                     - **soll**: verbindlich im Regelfall. Eine Abweichung ist zulässig, wenn sie begründet, nach Abschnitt 8 genehmigt und im Ausnahme-Register geführt ist.
                     - **kann**, **darf**: erlaubt, nicht vorgeschrieben.
                     - **angemessen** (Rechtsbegriff): was angemessen ist, bestimmt sich nach Risiko, Stand der Technik und Aufwand. Die Organisation begründet ihre Festlegung beim Risiko oder in der Anwendbarkeitserklärung; die Begründung macht sie prüfbar, ersetzt aber nicht die rechtliche Bewertung im Einzelfall.
-                    
+
                     ### Zeitbegriffe
                     Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Rechtsbegriffe behalten ihre rechtliche Bedeutung, feststehende Begriffe aus Normen und Gesetzen (etwa „kontinuierliche Verbesserung“ oder „kontinuierliche Authentifizierung“) die Bedeutung ihrer Quelle. Der interne Wert daneben ist eine Obergrenze für den Regelfall: Er konkretisiert die Pflicht, ersetzt sie nicht, und wer ihn einhält, hat die Rechtspflicht damit nicht schon erfüllt. Verbindet ein Gesetz „unverzüglich“ mit einer Höchstfrist, ist die Höchstfrist die äußerste Grenze; gehandelt wird ohne schuldhaftes Zögern, also in der Regel früher. Eine Richtlinie darf für ihren Bereich einen kürzeren internen Wert festlegen und nennt dann den Grund, einen längeren nie. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort: Gesetzliche Meldefristen laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
-                    
+
                     | Begriff | Bedeutung | Interner Wert |
                     |---|---|---|
                     | unverzüglich (Rechtsbegriff; auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern (§ 121 Abs. 1 Satz 1 BGB) | in der Regel spätestens {{ isms.term.without_delay }} h nach Kenntnis |
@@ -107,60 +95,12 @@ policy:
                     | laufend (auch: kontinuierlich, fortlaufend, ständig) | ohne Unterbrechung, wo möglich automatisiert | – |
                     | fristgerecht (auch: zeitgerecht, fristgemäß) | innerhalb der Frist, die eine Richtlinie, der Pflichtenkalender, ein Vertrag oder das Gesetz festlegt | – |
                     | anlassbezogen (auch: ad hoc) | zusätzlich zum Turnus, sobald ein Anlass eintritt: wesentliche Änderung, Sicherheitsvorfall, Auditfeststellung oder neue rechtliche Anforderung | – |
-                    
+
                     ## 12. Verstöße
-                    Verstöße gegen diese Leitlinie können zu disziplinarischen Maßnahmen gemäß Personalsicherheits-Richtlinie (A.6.4), zivilrechtlichen Konsequenzen oder strafrechtlicher Verfolgung führen. Drittparteien werden vertragliche Konsequenzen gemäß A.5.20 angedroht.
+                    Verstöße gegen diese Leitlinie oder die Richtlinien werden nach der Richtlinie zur Personalsicherheit behandelt; bei Dritten gelten die vertraglichen Folgen.
 
-                    ## 13. Verbindliche Verweise auf untergeordnete Richtlinien
-                    Diese Leitlinie wird ergänzt durch themenspezifische Richtlinien gemäß Annex A ISO/IEC 27001:2022, u. a.: Acceptable-Use-Richtlinie, Zugriffskontroll-Richtlinie, Klassifizierungs- und Handhabungs-Richtlinie, Informationsübertragungs-Richtlinie, Identitätsmanagement-Richtlinie, Authentisierungsinformations-Richtlinie, Kryptografie-Richtlinie, Backup-Richtlinie, Protokollierungs- und Monitoring-Richtlinie, Schwachstellen- und Patch-Management-Richtlinie, Schutz-vor-Schadsoftware-Richtlinie, Härtungs- und Konfigurations-Richtlinie, Netzwerk-Sicherheits-Richtlinie, Richtlinie für sichere Entwicklung, Lieferanten-Sicherheits-Richtlinie, Personalsicherheits-Richtlinie, Physische und umgebungsbezogene Sicherheits-Richtlinie, Richtlinie für mobile Geräte und Telearbeit, Asset-Management-Richtlinie, Datenschutz- und PII-Schutz-Richtlinie, Richtlinie zum Sicherheitsvorfallsmanagement, IKT-Kontinuitäts-Richtlinie, Bedrohungsanalyse-Richtlinie.
-
-                    ---
-                    *Diese Leitlinie ist angemessen für den Zweck der Organisation und verpflichtet zur fortlaufenden Verbesserung des ISMS.*
-                section:
-                    purpose:
-                        title: 'Zweck der Leitlinie'
-                        body: |-
-                            Diese Leitlinie etabliert das Informationssicherheits-Managementsystem der {{ tenant.legal_name }} gemäß ISO/IEC 27001:2022 Klausel 5.2 und stellt sicher, dass die Anforderungen der Standards a) bis g) erfüllt sind: angemessen für den Zweck der Organisation, Rahmen für Informationssicherheitsziele, Verpflichtung zur Erfüllung anwendbarer Anforderungen, Verpflichtung zur fortlaufenden Verbesserung, dokumentierte Verfügbarkeit, Kommunikation innerhalb der Organisation und Verfügbarkeit für interessierte Parteien.
-                    scope:
-                        title: 'Geltungsbereich'
-                        body: |-
-                            Der Geltungsbereich des ISMS ist im separaten Dokument *Geltungsbereichs-Erklärung* (Klausel 4.3) verbindlich festgelegt:
-
-                            > {{ tenant.scope_statement }}
-
-                            Gemäß ISO/IEC 27001:2022/Amd. 1:2024 werden klimabezogene Faktoren als externer Kontext berücksichtigt, sofern wesentlich. Diese Leitlinie verpflichtet alle Beschäftigten, Auftragnehmer und Drittparteien innerhalb des Geltungsbereichs.
-                    objectives:
-                        title: 'Informationssicherheitsziele'
-                        body: |-
-                            Die übergeordneten Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit sowie die abgeleiteten Compliance- und Resilienz-Ziele bilden den Rahmen, innerhalb dessen jährliche messbare Informationssicherheitsziele gemäß Klausel 6.2 festgelegt werden. Die aktuellen Ziele sind separat dokumentiert.
-                    commitment:
-                        title: 'Verpflichtung der obersten Leitung'
-                        body: |-
-                            Die oberste Leitung der {{ tenant.legal_name }} verpflichtet sich zur Bereitstellung der Ressourcen, zur Integration der Informationssicherheit in die Geschäftsprozesse und zur fortlaufenden Verbesserung des ISMS gemäß Klausel 5.1 ISO/IEC 27001:2022. Diese Verpflichtung ist nicht delegierbar.
-                    framework:
-                        title: 'Rahmenwerk'
-                        body: |-
-                            Diese Leitlinie ist die höchste normative Aussage des ISMS. Untergeordnete themenspezifische Richtlinien decken die anwendbaren Annex-A-Maßnahmen ab und sind in der Anwendbarkeitserklärung (SoA) gemäß Klausel 6.1.3 d) dokumentiert.
-                    exceptions:
-                        title: 'Ausnahmen'
-                        body: |-
-                            Ausnahmen von dieser Leitlinie sind nur in begründeten Fällen und nur befristet zulässig (max. 12 Monate). Anträge erfolgen an den CISO und werden im Ausnahme-Register geführt.
-                    review:
-                        title: 'Prüf- und Änderungszyklus'
-                        body: |-
-                            Diese Leitlinie wird mindestens alle {{ review.interval_months }} Monate überprüft sowie bei wesentlichen Änderungen. Früher genehmigte Versionen bleiben revisionssicher gemäß Klausel 7.5 für mindestens sieben Jahre archiviert.
-                    applicable_frameworks:
-                        title: 'Anwendbare Frameworks'
-                        body: |-
-                            ISO/IEC 27001:2022 (inkl. Amd. 1:2024), ISO/IEC 27002:2022, DSGVO, BDSG; sofern anwendbar EU-DORA (Verordnung (EU) 2022/2554), NIS2 (Richtlinie (EU) 2022/2555), BSI IT-Grundschutz, ISO/IEC 27701:2025.
-                    communication:
-                        title: 'Kommunikation und Schulung'
-                        body: |-
-                            Diese Leitlinie wird über Intranet, On-Boarding-Prozess und jährliche verpflichtende Schulungen gemäß A.6.3 ISO/IEC 27002:2022 kommuniziert. Drittparteien werden über vertragliche Klauseln gemäß A.5.20 verpflichtet.
-                    definitions:
-                        title: 'Begriffe und Definitionen'
-                        body: |-
-                            Begriffe entsprechen ISO/IEC 27000:2018, insbesondere ISMS, Asset, Risiko und Maßnahme.
+                    ## 13. Themenspezifische Richtlinien
+                    Diese Leitlinie wird durch themenspezifische Richtlinien konkretisiert. Welche gelten, steht mit Version und Freigabe in der Dokumentenlenkung des ISMS.{{#nis2}} Die Liste der geltenden Richtlinien sowie der aufzubewahrenden Dokumente mit ihrer Aufbewahrungsdauer ist Teil des Konzepts für die Sicherheit der Netz- und Informationssysteme.{{/nis2}}
                 tailoring_field:
                     organisation_specific_objectives:
                         label: 'Organisations-spezifische Sicherheitsziele'
@@ -170,7 +110,7 @@ policy:
                         placeholder: 'Beispiel: "Quartalsweise schriftlicher CISO-Report an die Geschäftsführung; jährliche Managementbewertung gemäß Klausel 9.3 im Februar; Ad-hoc-Eskalation bei Vorfällen der Klassifizierung hoch oder kritisch."'
                     sector_specific_threats:
                         label: 'Sektor-spezifische Bedrohungen und Anforderungen'
-                        placeholder: 'Beispiel: "Als Finanzdienstleister unterliegen wir EU-DORA und sind verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
+                        placeholder: 'Beispiel: "Als Finanzdienstleister sind wir verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
         acceptable_use:
             v1:
                 title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Assets'

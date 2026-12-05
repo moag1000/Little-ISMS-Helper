@@ -1715,8 +1715,8 @@ compliance_check:
     policy_topic_privacy_pii_present:
         title: 'Topic policy "Privacy & PII Protection" published'
         description: 'Confirms a published topic-specific policy for A.5.34 Privacy & PII Protection.'
-        pass_message: 'Privacy & PII Protection policy is published.'
-        fail_message: 'Privacy & PII Protection policy missing — run the Policy-Wizard for this topic.'
+        pass_message: 'Data protection and legal requirements policy is published.'
+        fail_message: 'Data protection and legal requirements policy missing — run the Policy-Wizard for this topic.'
     policy_topic_incident_management_present:
         title: 'Topic policy "Incident Management" published'
         description: 'Confirms a published topic-specific policy for A.5.24–A.5.28 Incident Management.'

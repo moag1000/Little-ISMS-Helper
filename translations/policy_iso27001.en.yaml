@@ -6,97 +6,85 @@ policy:
                 body: |-
                     # Information Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Normative anchor: ISO/IEC 27001:2022 Clause 5.2 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This Information Security Policy is issued by the top management of {{ tenant.legal_name }} and constitutes the highest normative statement of the information security management system (ISMS). It governs all subordinate topic-specific policies, procedures and work instructions. This policy is appropriate to the purpose of the organisation and provides the framework for setting information security objectives in accordance with ISO/IEC 27001:2022, Cl. 5.2 a) and b). It commits the organisation to satisfying applicable requirements and to the continual improvement of the ISMS in accordance with Cl. 5.2 c) and d).
+                    This policy is the highest information security requirement of {{ tenant.legal_name }}. It suits the purpose of the organisation, sets the framework for the information security objectives and commits the organisation to meeting the applicable requirements and to continually improving the information security management system (ISMS). All topic-specific policies make this policy concrete and may only be stricter, never looser.
 
                     ## 2. Scope
-                    The scope of the ISMS encompasses all information assets, business processes, sites, personnel and third parties documented in the ISMS scope statement under Clause 4.3 of ISO/IEC 27001:2022:
+                    The policy applies within the scope of the ISMS:
 
                     > {{ tenant.scope_statement }}
 
-                    This policy applies to all employees (regardless of contractual basis), contractors, interns, working students and all third parties processing information on behalf of the organisation or having access to information assets.
+                    It applies to all staff, whatever their type of employment, and to all third parties who process information on behalf of {{ tenant.legal_name }} or receive access to its assets. When determining the context, climate change is also considered as a possible factor, for example its effects on sites, supply chains, energy supply and staff.
 
-                    Pursuant to ISO/IEC 27001:2022/Amd. 1:2024, climate change is taken into account as an external and internal issue when determining the context of the organisation under Clauses 4.1 and 4.2. Climate-related risks (for example impacts of extreme weather events on physical sites, supply chains, energy supply and personnel availability) are addressed in the annual risk assessment where they are material to the information security of the organisation.
+                    ## 3. Information security objectives
+                    {{ tenant.legal_name }} pursues these overarching objectives:
 
-                    ## 3. Information Security Objectives
-                    The organisation pursues the following overarching information security objectives, derived from business goals, stakeholder requirements, risk assessments and regulatory obligations:
+                    1. **Confidentiality:** Information is protected against unauthorised disclosure, graded by its classification.
+                    2. **Integrity:** Information and its processing are correct and complete.
+                    3. **Availability:** Information and services are available to authorised users when needed, including during disruptions.
+                    4. **Compliance:** Legal, regulatory and contractual requirements are met.
+                    5. **Improvement:** The ISMS is continually improved through management review, internal audits and corrective actions.
 
-                    1. **Confidentiality** – protection of information against unauthorised disclosure, applied through {{ data.classification_levels }} classification levels in accordance with the Information Classification & Handling Policy.
-                    2. **Integrity** – assurance of the accuracy and completeness of information and processing methods.
-                    3. **Availability** – provision of information and associated services to authorised users at the time required, supported by the Backup Policy and ICT Continuity Policy.
-                    4. **Compliance** – adherence to applicable legal, regulatory and contractual requirements, in particular the EU General Data Protection Regulation (Regulation (EU) 2016/679), the German Federal Data Protection Act, and sector-specific obligations.
-                    5. **Resilience** – continuity of critical business processes during disruption in accordance with A.5.29 and A.5.30.
-                    6. **Continual Improvement** – maturation of the ISMS through Management Review (Cl. 9.3), internal audit (Cl. 9.2) and corrective action (Cl. 10.1).
+                    Measurable objectives with owners and dates are derived from these, kept as objectives in the tool and reviewed at least once a year.{{#nis2}} Implementation and maturity of security are monitored with indicators; the indicators are in the tool's KPI catalogue.{{/nis2}}
 
-                    This policy provides the framework within which measurable information security objectives are set, monitored and reviewed annually pursuant to ISO/IEC 27001:2022 Clause 6.2. The current measurable objectives are documented in the separate document *Information Security Objectives of {{ tenant.legal_name }}*.
+                    ## 4. Top management commitment
+                    Top management of {{ tenant.legal_name }} is responsible for information security. It
 
-                    ## 4. Top Management Commitment
-                    The top management of {{ tenant.legal_name }} commits, in line with ISO/IEC 27001:2022 Clause 5.1, to:
+                    - provides the necessary resources,
+                    - ensures that the requirements of the ISMS are integrated into the business processes,
+                    - communicates the importance of effective information security and of conforming to the ISMS,
+                    - ensures that the ISMS achieves its intended outcomes,
+                    - directs and supports the persons who contribute to the effectiveness of the ISMS, and the managers in their areas,
+                    - promotes continual improvement.{{#nis2}}
 
-                    - providing the resources required (personnel, financial, infrastructural) for the establishment, implementation, maintenance and continual improvement of the ISMS;
-                    - ensuring that information security requirements are integrated into the business processes of the organisation;
-                    - promoting the importance of effective information security and of conformity with the ISMS requirements;
-                    - ensuring that the ISMS achieves its intended outcomes;
-                    - directing and supporting persons contributing to the effectiveness of the ISMS;
-                    - promoting the continual improvement of the ISMS;
-                    - supporting other relevant management roles to demonstrate their leadership as it applies to their areas.
+                    The management bodies approve the cybersecurity risk-management measures, oversee their implementation and can be held liable for infringements.{{/nis2}}{{#dora}}
 
-                    Top management delegates operational responsibility for the ISMS to the Chief Information Security Officer {{ roles.ciso.fullName }}, while retaining non-delegable overall accountability under Clause 5.1.
+                    The management body defines, approves, oversees and is responsible for all arrangements of the ICT risk management framework. It bears the ultimate responsibility for managing ICT risk, sets clear roles and responsibilities for all ICT-related functions, sets the ICT risk tolerance level and allocates the necessary budget. The ICT risk management framework is part of the overall risk management and includes a digital operational resilience strategy.{{/dora}}
 
-                    ## 5. Roles, Responsibilities and Authorities
-                    Pursuant to Clause 5.3 of ISO/IEC 27001:2022, responsibilities are assigned as follows:
+                    It delegates the operational management of the ISMS to the CISO; overall responsibility stays with top management.
 
-                    - **Top management** – approval of this policy, provision of resources, performance of the Management Review under Clause 9.3.
-                    - **CISO / Information Security Officer** – {{ roles.ciso.fullName }}: governance of the ISMS, reporting to top management, approval of subordinate policies.
-                    - **Data Protection Officer (DPO)** – {{ roles.dpo.fullName }}: review of privacy-relevant sections, advisory under Article 39 GDPR.
-                    - **Compliance Manager** – review of conformity with applicable frameworks, maintenance of the Statement of Applicability (SoA).
-                    - **Risk owners** – accountability for risks within their respective areas of responsibility under Clause 6.1.
-                    - **Asset owners** – accountability for information assets under A.5.9.
-                    - **Employees and contractors** – adherence to this policy and all subordinate policies, reporting of security events through the documented channel pursuant to A.6.8.
+                    ## 5. Roles and responsibilities
+                    - **Top management:** stands behind this policy, provides resources and carries out the management review.
+                    - **CISO:** manages the ISMS, reports to top management and owns the topic-specific policies.
+                    - **Data protection officer, where appointed:** advises on data protection content and monitors compliance with it.
+                    - **Compliance function:** checks conformity with the applicable standards and maintains the statement of applicability.
+                    - **Risk and asset owners:** are responsible for the risks and assets of their area.
+                    - **All staff and third parties:** comply with this policy and the policies and report security events immediately through the defined reporting channel.
 
-                    The approval chain for this policy comprises: {{ approval.chain }}.
+                    Incompatible duties are separated. Who holds which role is recorded in the tool under roles and people.{{#nis2}} At least one person is directly accountable to the management bodies for the security of network and information systems. The management bodies review roles, responsibilities and authorities regularly and after significant incidents or significant changes.{{/nis2}}{{#dora}} Management and monitoring of ICT risk lie with a control function with appropriate independence, separate from internal audit, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
 
-                    ## 6. Framework and Applicable Frameworks
-                    The organisation aligns with the following frameworks:
+                    ## 6. Standards and applicability
+                    The standards and legal acts the ISMS is aligned with are listed in the table at the start of this policy. Which controls apply and why is set out in the statement of applicability.
 
-                    - **ISO/IEC 27001:2022** including Amd. 1:2024 – primary certification framework.
-                    - **ISO/IEC 27002:2022** – guidance for Annex A controls.
-                    - **GDPR (Regulation (EU) 2016/679)** and **German Federal Data Protection Act (BDSG)** – data protection framework.
-                    - Where applicable: **EU Digital Operational Resilience Act, Regulation (EU) 2022/2554**, **NIS2 Directive (EU) 2022/2555**, **BSI IT-Grundschutz**, **ISO/IEC 27701:2025** (Privacy Information Management System).
-
-                    The associated topic-specific policies cover the applicable Annex A controls and are documented in the Statement of Applicability under Cl. 6.1.3 d).
-
-                    ## 7. Risk Appetite
-                    The organisation's risk appetite is set by top management at tier **{{ risk.appetite_tier }}** (scale 1 = risk-averse to 5 = risk-seeking). This setting governs the thresholds for risk acceptance, treatment options and escalation paths in accordance with the separate Risk Appetite Statement and the Risk Management Policy.
+                    ## 7. Risk appetite
+                    Top management sets the risk appetite at level **{{ risk.appetite_tier }}** (scale 1 = risk-averse to 5 = risk-seeking). The risk acceptance criteria, treatment options and escalation paths of the risk methodology follow from it.
 
                     ## 8. Exceptions
-                    Deviations from this policy or its subordinate policies are not permitted as a rule. In justified cases, time-limited exceptions may be requested. Requests are submitted in writing to the CISO {{ roles.ciso.fullName }} and shall include a description of the deviation, justification, risk assessment, compensating controls, time limit (maximum 12 months), requestor and approver. Approved exceptions are entered in the exceptions register and reviewed during the next internal audit under Clause 9.2.
+                    Deviations from this policy or from the policies are allowed only as a time-limited, justified exception. The request to the CISO describes the deviation, its justification, the risk, compensating measures and the time limit, at most until the next regular review. Approved exceptions are kept in the exception register and checked at the next internal audit.
 
-                    ## 9. Review and Change Cycle
-                    This policy is reviewed at least every {{ review.interval_months }} months and upon material change (for example change of scope, change of top management, major security incident, change of applicable regulation). The review is performed by the CISO and presented to top management as part of the Management Review under Clause 9.3. Changes require renewed approval by the chain set out in Section 5. Earlier approved versions remain available in the audit log under Clause 7.5 in tamper-evident form for at least seven years.
+                    ## 9. Review and change
+                    This policy is reviewed every {{ review.interval_months }} months, and also on significant changes, for example to the scope, top management or the law, or after a major security incident. The result feeds into the management review. Earlier versions remain traceable with their approval.{{#nis2}} Regardless of this, the management bodies review the policy at least once a year and after significant incidents or significant changes to operations or risks, and document the result. The policy is kept with the date of its formal approval by the management bodies.{{/nis2}}{{#dora}} The ICT risk management framework is documented and reviewed at least once a year, after major ICT-related incidents and after findings from supervision, tests or audits, and it is audited internally on a regular basis.{{/dora}}
 
-                    ## 10. Communication and Training
-                    This policy is made available to all employees and relevant third parties (Cl. 5.2 f). Communication channels include the intranet, the on-boarding process for new employees, mandatory annual training under A.6.3, and contractual obligations placed on third parties under A.5.20. External publication occurs only where authorised by top management (Cl. 5.2 g).
+                    ## 10. Communication
+                    This policy is available to all staff and the third parties concerned: on joining, in the awareness programme under the human resources security policy and through contracts with third parties. Staff confirm that they have taken note of the policy. It is published only if top management releases it.
 
                     ## 11. Terms and Definitions
-                    The definitions of ISO/IEC 27000:2018 apply. Key terms:
+                    The definitions of the standards in the table at the start apply. Key terms:
 
                     - **Information Security Management System (ISMS)** – part of the overall management system that establishes, implements, operates, monitors, reviews, maintains and improves information security based on a business risk approach.
                     - **Asset** – anything that has value to the organisation (information, hardware, software, personnel, site, reputation, third party).
                     - **Risk** – the effect of uncertainty on objectives.
-                    - **Control** – a measure that modifies risk (for example Annex A controls).
+                    - **Control** – a measure that modifies risk (for example the controls of the statement of applicability).
 
                     ### Binding language
                     - **must**, **shall** and statements in the indicative ("is logged"): binding; deviations only under section 8.
                     - **should**: binding as the rule. A deviation is allowed when it is justified, approved under section 8 and recorded in the exception register.
                     - **may**, **can**: allowed, not required.
                     - **appropriate** (legal term): what is appropriate depends on risk, state of the art and effort. The organisation records the reasons for its choice with the risk or in the statement of applicability; the reasons make the choice verifiable but do not replace the legal assessment of the individual case.
-                    
+
                     ### Time terms
                     These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning, and fixed terms of standards and laws (such as "continual improvement") keep the meaning of their source. The internal value next to them is an upper limit for the normal case: it makes the duty concrete, it does not replace it, and meeting the value does not by itself fulfil the legal duty. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events immediately: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
-                    
+
                     | Term | Meaning | Internal value |
                     |---|---|---|
                     | without undue delay (legal term; also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable delay | as a rule at the latest {{ isms.term.without_delay }} h after becoming aware |
@@ -107,60 +95,12 @@ policy:
                     | continuously (also: continuous, ongoing, continual) | without interruption, automated where possible | – |
                     | on time | within the period set by a policy, the duty calendar, a contract or the law | – |
                     | event-driven (also: ad hoc) | in addition to the cycle, as soon as an occasion arises: significant change, security incident, audit finding or new legal requirement | – |
-                    
+
                     ## 12. Breaches
-                    Breaches of this policy may result in disciplinary action under the Human Resources Security Policy (A.6.4), civil consequences or criminal prosecution. Third parties face contractual consequences under A.5.20.
+                    Breaches of this policy or the policies are handled under the human resources security policy; for third parties the contractual consequences apply.
 
-                    ## 13. Mandatory References to Subordinate Policies
-                    This policy is supplemented by topic-specific policies in line with Annex A of ISO/IEC 27001:2022, including: Acceptable Use Policy, Access Control Policy, Information Classification & Handling Policy, Information Transfer Policy, Identity Management Policy, Authentication Information Policy, Cryptography Policy, Backup Policy, Logging & Monitoring Policy, Vulnerability & Patch Management Policy, Malware Protection Policy, Secure Configuration Policy, Network Security Policy, Secure Development Policy, Supplier Security Policy, Human Resources Security Policy, Physical & Environmental Security Policy, Mobile Device & Remote Working Policy, Asset Management Policy, Privacy & PII Protection Policy, Information Security Incident Management Policy, ICT Continuity Policy, Threat Intelligence Policy.
-
-                    ---
-                    *This policy is appropriate to the purpose of the organisation and commits to the continual improvement of the ISMS.*
-                section:
-                    purpose:
-                        title: 'Purpose of the Policy'
-                        body: |-
-                            This policy establishes the information security management system of {{ tenant.legal_name }} pursuant to ISO/IEC 27001:2022 Clause 5.2 and ensures that requirements a) to g) of the standard are met: appropriate to the purpose of the organisation, framework for information security objectives, commitment to satisfy applicable requirements, commitment to continual improvement, available as documented information, communicated within the organisation and available to interested parties as appropriate.
-                    scope:
-                        title: 'Scope'
-                        body: |-
-                            The scope of the ISMS is defined in the separate *Scope Statement* (Clause 4.3):
-
-                            > {{ tenant.scope_statement }}
-
-                            Pursuant to ISO/IEC 27001:2022/Amd. 1:2024, climate-related issues are taken into account as part of the external context where material. This policy obliges all employees, contractors and third parties acting within the defined scope.
-                    objectives:
-                        title: 'Information Security Objectives'
-                        body: |-
-                            The overarching protection goals of confidentiality, integrity and availability, together with derived compliance and resilience objectives, form the framework within which measurable annual information security objectives are set under Clause 6.2. The current objectives are documented separately.
-                    commitment:
-                        title: 'Top Management Commitment'
-                        body: |-
-                            The top management of {{ tenant.legal_name }} commits to providing the necessary resources, integrating information security into the business processes and continually improving the ISMS in accordance with Clause 5.1 of ISO/IEC 27001:2022. This commitment is non-delegable.
-                    framework:
-                        title: 'Framework'
-                        body: |-
-                            This policy is the highest normative statement of the ISMS. Subordinate topic-specific policies cover the applicable Annex A controls and are documented in the Statement of Applicability under Clause 6.1.3 d).
-                    exceptions:
-                        title: 'Exceptions'
-                        body: |-
-                            Exceptions to this policy are permitted only in justified cases and only on a time-limited basis (maximum 12 months). Requests are submitted to the CISO and recorded in the exceptions register.
-                    review:
-                        title: 'Review and Change Cycle'
-                        body: |-
-                            This policy is reviewed at least every {{ review.interval_months }} months and upon material change. Earlier approved versions are retained in tamper-evident form for at least seven years pursuant to Clause 7.5.
-                    applicable_frameworks:
-                        title: 'Applicable Frameworks'
-                        body: |-
-                            ISO/IEC 27001:2022 (incl. Amd. 1:2024), ISO/IEC 27002:2022, GDPR, BDSG; where applicable EU DORA (Regulation (EU) 2022/2554), NIS2 (Directive (EU) 2022/2555), BSI IT-Grundschutz, ISO/IEC 27701:2025.
-                    communication:
-                        title: 'Communication and Training'
-                        body: |-
-                            This policy is communicated through the intranet, the on-boarding process and mandatory annual training under A.6.3 of ISO/IEC 27002:2022. Third parties are obliged through contractual clauses under A.5.20.
-                    definitions:
-                        title: 'Terms and Definitions'
-                        body: |-
-                            Terms align with ISO/IEC 27000:2018, in particular ISMS, asset, risk and control.
+                    ## 13. Topic-specific policies
+                    This policy is made concrete by topic-specific policies. Which ones apply is recorded with version and approval in the document control of the ISMS.{{#nis2}} The list of applicable policies and of the documents to be kept with their retention period is part of the network and information system security policy.{{/nis2}}
                 tailoring_field:
                     organisation_specific_objectives:
                         label: 'Organisation-specific Security Objectives'
@@ -170,7 +110,7 @@ policy:
                         placeholder: 'Example: "Quarterly written CISO report to the executive board; annual Management Review under Clause 9.3 in February; ad-hoc escalation for incidents classified as high or critical."'
                     sector_specific_threats:
                         label: 'Sector-specific Threats and Requirements'
-                        placeholder: 'Example: "As a financial services firm we are subject to EU DORA and face elevated targeted-phishing and supply-chain compromise threats. Resulting priorities: third-party register, exit strategies for critical providers, regular threat-intelligence review under A.5.7."'
+                        placeholder: 'Example: "As a financial services firm we face elevated targeted-phishing and supply-chain compromise threats. Resulting priorities: third-party register, exit strategies for critical providers, regular threat-intelligence review under A.5.7."'
         acceptable_use:
             v1:
                 title: 'Acceptable Use Policy'
