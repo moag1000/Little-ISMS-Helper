@@ -1205,71 +1205,41 @@ policy:
                 body: |-
                     # Richtlinie zur Informationsübertragung der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.14, ISO/IEC 27002:2022 § 5.14 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt die Übertragung von Informationen innerhalb der {{ tenant.legal_name }} sowie zwischen der Organisation und Dritten gemäß ISO/IEC 27002:2022 § 5.14: *"Information transfer rules, procedures or agreements shall be in place for all types of transfer facilities …"* Sie umfasst elektronische, physische und mündliche Übertragung und ergänzt die Klassifizierungs- und Handhabungs-Richtlinie. Ziel ist die Sicherstellung, dass Informationen während des Übertragungsvorgangs in jedem Medium und gegenüber jedem Empfänger den für ihre Klassifizierung definierten Schutz erhalten.
+                    Diese Richtlinie legt fest, wie Informationen innerhalb der {{ tenant.legal_name }} und mit Dritten übertragen werden, damit sie auf dem Weg so geschützt bleiben, wie es ihre Klassifizierung verlangt.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für alle Beschäftigten, Auftragnehmer und Drittparteien, die Informationen der {{ tenant.legal_name }} übertragen, sowie für alle Übertragungswege: E-Mail, Datei-Austausch (Cloud / SFTP / On-Premise-Filer), Nachrichten-/Chat-Dienste, Telefonie, Videokonferenzen, Post, Kuriere, mobile Datenträger, persönliches Gespräch.
+                    Die Richtlinie gilt für jede Übertragung von Informationen der {{ tenant.legal_name }}: elektronisch (E-Mail, Dateiaustausch, Chat, Telefon, Videokonferenz, Schnittstellen zwischen Systemen), physisch (Post, Kurier, Datenträger) und mündlich, und für alle, die solche Informationen übertragen, auch Dienstleister.
 
-                    ## 3. Allgemeine Grundsätze
-                    1. Die Übertragung folgt der Klassifizierung der Information; Stufen ab *vertraulich* erfordern verschlüsselte Kanäle.
-                    2. Empfängerseite ist vor Übertragung auf Berechtigung und Identität zu prüfen.
-                    3. Bei Übertragung an Drittparteien sind vertragliche Geheimhaltungsverpflichtungen erforderlich (NDA, A.6.6 *Confidentiality or non-disclosure agreements*).
+                    ## 3. Grundsätze
+                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es sofort als Sicherheitsereignis.
 
                     ## 4. Elektronische Übertragung
-                    ### 4.1 E-Mail
-                    - E-Mails der Stufe *intern* werden über das dienstliche E-Mail-System übertragen, das TLS 1.2+ in-transit erzwingt.
-                    - E-Mails der Stufe *vertraulich* und höher werden Ende-zu-Ende verschlüsselt (S/MIME oder OpenPGP) oder über sichere Datei-Austausch-Lösungen geteilt.
-                    - Externe Empfänger erhalten verschlüsselte Anhänge nur, wenn die TLS-Erzwingung für den Empfänger-Server bestätigt ist; andernfalls erfolgt Datei-Austausch über ein zugelassenes Portal.
-
-                    ### 4.2 Datei-Austausch
-                    Zugelassene Dienste für Datei-Austausch sind im Anhang *Genehmigte Datei-Austausch-Kanäle* gelistet. Die Nutzung anderer (privater) Cloud-Dienste für dienstliche Informationen ist untersagt. Externe Freigaben sind zu befristen, auf benannte Empfänger zu beschränken und mit Passwort sowie ggf. MFA zu schützen.
-
-                    ### 4.3 Messaging und Chat
-                    Dienstliche Chat-Dienste (z. B. Microsoft Teams, Slack Enterprise) dürfen für interne Kommunikation bis Stufe *intern* genutzt werden. Inhalte ab Stufe *vertraulich* werden nicht über Chat ausgetauscht. Externe Messenger (z. B. private WhatsApp, Telegram, Signal) sind für dienstliche Inhalte untersagt.
+                    - **E-Mail:** Das Mailsystem verschlüsselt den Transport. Vertrauliche Informationen werden Ende-zu-Ende-verschlüsselt oder über einen zugelassenen Dateiaustausch geteilt; unterstützt die Gegenstelle keine Verschlüsselung, wird ein anderer zugelassener Weg gewählt.
+                    - **Dateiaustausch:** Nur zugelassene Dienste werden genutzt, private Cloud-Dienste nicht. Freigaben an Externe gehen an benannte Empfänger und sind befristet.
+                    - **Chat, Telefon und Videokonferenz:** Nur zugelassene Dienste mit verschlüsselter Übertragung werden genutzt. Vertrauliche Inhalte werden nur über Dienste ausgetauscht, die für diese Stufe freigegeben sind.{{#nis2}} Für Sprach-, Video- und Textkommunikation werden gesicherte Lösungen eingesetzt und, wo nötig, ein gesichertes Notfallkommunikationssystem innerhalb der {{ tenant.legal_name }}, das auch bei Ausfall der üblichen Wege funktioniert.{{/nis2}}
+                    - **Schnittstellen:** Automatisierte Schnittstellen zu Externen werden vor der Inbetriebnahme freigegeben und übertragen verschlüsselt und authentisiert.
 
                     ## 5. Physische Übertragung
-                    - Vertraulicher Postverkehr erfolgt per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung.
-                    - Vertrauliche Dokumente werden in versiegelten Umschlägen mit dem Vermerk "Persönlich / Vertraulich" versendet.
-                    - Wechselmedien werden hardware-verschlüsselt; Schlüssel werden auf separatem Kanal übermittelt.
-                    - Internationale physische Übertragung beachtet Exportkontroll-Vorgaben (z. B. Dual-Use-Verordnung (EU) 2021/821).
+                    Vertrauliche Unterlagen und Datenträger werden per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung versandt, in neutraler, versiegelter Verpackung. Datenträger mit vertraulichen Informationen sind verschlüsselt; der Schlüssel wird über einen anderen Weg übermittelt. Die Übergabe streng vertraulicher Informationen wird dokumentiert.
 
                     ## 6. Mündliche Übertragung
-                    1. Vertrauliche Informationen werden nicht in öffentlichen Bereichen (öffentliche Verkehrsmittel, Cafes, Wartebereiche) besprochen.
-                    2. Die Nutzung von Lautsprechern für Telefonate in Grossraumbüros ist für Stufen ab *vertraulich* untersagt.
-                    3. Vor der Übermittlung wird die Identität der Gegenseite verifiziert (Rückruf an verifizierte Nummer; persönliche Erkennung bei Videokonferenz).
-                    4. Aufzeichnungen von Besprechungen erfordern die ausdrückliche Zustimmung aller Teilnehmenden und werden klassifiziert sowie aufbewahrt gemäß Klassifizierungs-Richtlinie und DSGVO Art. 6.
+                    Vertrauliche Informationen werden nicht dort besprochen, wo Unbefugte mithören können, etwa in öffentlichen Verkehrsmitteln oder offenen Bereichen. Bei unerwarteten Anfragen nach vertraulichen Informationen oder Zahlungen wird die Identität über einen bekannten Rückrufweg geprüft. Gespräche werden nur aufgezeichnet, wenn alle Teilnehmenden vorher informiert sind und zugestimmt haben.
 
-                    ## 7. Drittpartei-Übertragung
-                    Vor regelmäßigen Übertragungen an Dritte sind folgende Maßnahmen erforderlich:
+                    ## 7. Vereinbarungen mit Dritten
+                    Regelmäßige Übertragungen mit Dritten beruhen auf einer Vereinbarung, die den Schutz je Stufe, die Verantwortlichkeiten, die Meldung von Vorfällen und die Nachvollziehbarkeit regelt. Vor der Weitergabe vertraulicher Informationen wird eine Vertraulichkeitsvereinbarung geschlossen. Die Anforderungen an Vertraulichkeitsvereinbarungen mit Beschäftigten und Dritten sind dokumentiert und werden regelmäßig überprüft. Die Sicherheitsanforderungen an Lieferanten stehen in der Richtlinie zur Lieferantensicherheit.
 
-                    - Geheimhaltungsvereinbarung (NDA) gemäß A.6.6 mit der Drittpartei;
-                    - Sicherheits-Klauseln im Vertrag gemäß A.5.20 inkl. Kryptografie-, Sub-Auftragsverarbeiter- und Audit-Right-Klauseln;
-                    - bei Übertragung personenbezogener Daten in Drittländer: Prüfung gemäß DSGVO Art. 44–49 (Standardvertragsklauseln, Angemessenheitsbeschluss, BCR);
-                    - Drittpartei-Sicherheitsprüfung gemäß Lieferanten-Sicherheits-Richtlinie.
+                    ## 8. Schutz auf dem Übertragungsweg
+                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie zur Netzsicherheit. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie zur Protokollierung und Überwachung protokolliert, und die Maßnahmen gegen Datenabfluss aus der Klassifizierungsrichtlinie wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
 
-                    ## 8. Krypto-Anforderungen
-                    Verschlüsselung und Schlüsselmanagement folgen der Kryptografie-Richtlinie. Mindestanforderungen: TLS 1.2+ (bevorzugt 1.3) für in-transit, AES-256 für at-rest, RSA 3072 oder ECDSA P-256 für asymmetrische Verfahren. Bei der Übertragung an externe Empfänger prüfen technische Kontrollen die Verschlüsselungsfähigkeit der Empfänger-Gegenstelle (z. B. MTA-STS, DANE); bei Nicht-Erfüllung wird der Versand auf alternative sichere Kanäle umgeleitet oder vom Sender bewusst zurückgewiesen.
+                    ## 9. Verantwortlichkeiten
+                    - **Alle Beschäftigten:** wählen den Weg nach der Stufe der Information, prüfen den Empfänger und melden Fehlversand sofort.
+                    - **IT-Betrieb:** führt die Liste der zugelassenen Wege, richtet Verschlüsselung und Protokollierung ein und gibt Schnittstellen technisch frei.
+                    - **Einkauf und Rechtsabteilung:** schließen Vereinbarungen und Vertraulichkeitsvereinbarungen mit Dritten.
+                    - **CISO:** verantwortet diese Richtlinie und gibt Übertragungswege für Stufen frei.
 
-                    ## 9. Protokollierung
-                    Externe Übertragungen über zentrale Plattformen (E-Mail-Gateway, Datei-Austausch-Portal) werden protokolliert. Die Protokollierung folgt der Protokollierungs- und Monitoring-Richtlinie und DSGVO Art. 32. Auswertungen erfolgen ausschließlich anlassbezogen und unter Beachtung der einschlägigen Betriebsvereinbarung sowie unter Einbindung des Datenschutzbeauftragten {{ roles.dpo.fullName }}. Reports zu Auffälligkeiten (z. B. ungewöhnliche Datenvolumina an externe Empfänger, Versand vertraulicher Anhänge an unverschlüsselte Empfänger-Gegenstellen) werden monatlich an den CISO {{ roles.ciso.fullName }} berichtet.
-
-                    ## 10. Verstöße
-                    Verstöße werden gemäß Personalsicherheits-Richtlinie sanktioniert. Drittparteien drohen vertragliche Konsequenzen bis hin zur fristlosen Vertragsbeendigung. Bei Datenpannen über Übertragungsfehler greifen zusätzlich die Meldewege gemäß Sicherheitsvorfalls-Richtlinie und DSGVO Art. 33/34. Die Bewertung von Einzelfällen erfolgt im Vier-Augen-Prinzip durch CISO {{ roles.ciso.fullName }} und Datenschutzbeauftragten {{ roles.dpo.fullName }}, bei vermuteten strafrechtlichen Sachverhalten unter Einbindung der Rechtsabteilung.
-
-                    ## 11. Schulung und Bewusstsein
-                    Beschäftigte werden zu sicherer Informationsübertragung im Onboarding sowie im Rahmen der jährlichen Sicherheits-Awareness-Schulung gemäß A.6.3 geschult. Schwerpunkte: Erkennen vertraulicher Inhalte, Wahl des passenden Kanals, Prüfung der Empfänger-Identität, Umgang mit verschlüsselten Anhängen, Vorsichtspflichten in öffentlichen Bereichen.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderung der Werkzeuglandschaft (z. B. Einführung eines neuen Datei-Austausch-Dienstes), bei Änderung der Krypto-Vorgaben oder bei wesentlicher Änderung der regulatorischen Rahmenbedingungen überprüft.
-
-                    ## 13. Anhang: Genehmigte Datei-Austausch-Kanäle (Auszug)
-                    Der vollständige Anhang wird im Dokumentenmanagementsystem als versioniertes Begleitdokument geführt. Mindestbestandteile: Tool-Name, Hersteller, zugelassene Klassifizierungsstufen, Verschlüsselungsangabe, Verantwortliche Fachabteilung, Prüfdatum, Genehmigungsstatus durch CISO und DSB. Änderungen der Liste folgen dem Change-Management gemäß Härtungs- und Konfigurations-Richtlinie.
-
-                    ## 14. Verbundene Annex-A-Maßnahmen
-                    A.5.14, A.6.6 (Confidentiality/NDA), A.8.20–A.8.23 (Network controls), A.8.24 (Cryptography).
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei Einführung neuer Übertragungswege oder bei einer wesentlichen Änderung der Risiken.
                 tailoring_field:
                     approved_channels:
                         label: 'Genehmigte Datei-Austausch-Kanäle'

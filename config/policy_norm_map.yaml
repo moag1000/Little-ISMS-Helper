@@ -850,3 +850,58 @@ information_classification:
         'NOT.4.9': [7]
     tisax:
         'VDA ISA 1.3.2': [3, 5, 6]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(j) (secured voice, video and text
+# communication, secured emergency communication within the entity) and implementing regulation (EU) 2024/2690 annex
+# no. 12.2.2 (c) (secure transfer according to the type of asset); DORA Art. 9(3)(a) (security of the means of data
+# transfer); RTS (EU) 2024/1774 Art. 14 (availability, authenticity, integrity and confidentiality in transit with
+# assessment procedures, data leak prevention and secure transfer with external parties, documented and regularly
+# reviewed confidentiality agreements, design on the approved classification and risk assessment). The old DORA
+# extension cited "Art. 9.4.b" for transit encryption; Art. 9(4)(b) is network management (network security policy).
+# A.8.20–A.8.23 (networks) and A.8.24 (cryptography) point at the sentence that refers to those policies.
+information_transfer:
+    iso27001:
+        'A.5.14': [3, 4, 5, 6, 7]
+        'A.6.6': [7]
+        'A.8.20': [8]
+        'A.8.21': [8]
+        'A.8.22': [8]
+        'A.8.23': [8]
+        'A.8.24': [8]
+    nis2:
+        'Art. 21(2)(j)': [4]
+        'DVO (EU) 2024/2690 Anhang Nr. 12.2': [3, 5]
+    dora:
+        'Art. 9(3)(a)': [4, 8]
+        'RTS (EU) 2024/1774 Art. 14': [7, 8]
+    gspp:
+        'ARCH.2.1': [8]
+        'ARCH.2.2': [8]
+        'ARCH.2.3': [8]
+        'ARCH.4.1': [8]
+        'ARCH.5.1': [8]
+        'ARCH.5.1.10': [8]
+        'ARCH.5.2': [8]
+        'ARCH.6.1': [8]
+        'ASST.4.1': [4]
+        'ASST.4.2': [4, 5]
+        'ASST.4.5': [7]
+        'BER.7.1': [8]
+        'BER.7.6': [8]
+        'BER.7.8': [8]
+        'BER.7.15': [8]
+        'BES.5.2': [7]
+        'DLS.3.1.1': [7]
+        'KONF.2.2': [8]
+        'KONF.10.2': [8]
+        'KONF.14.1': [4, 8]
+        'PERS.3.1': [7]
+        'PERS.3.3': [7]
+    bsi:
+        'CON.9': [3, 4, 5, 6, 7]
+    # The old SOC 2 extension cited CC6.6 (threats from outside the system boundary, network policy); transmission of
+    # information is CC6.7.
+    soc2:
+        'CC6.7': [3, 4, 8]
+    tisax:
+        'VDA ISA 5.1.2': [4, 8]
+        'VDA ISA 6.1.2': [7]

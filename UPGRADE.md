@@ -433,6 +433,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Einstufung, Kennzeichnung, Handhabung je Stufe, Aufbewahrung, Löschung, Schutz vor Datenabfluss. Feste Algorithmen,
   Protokollversionen und Vernichtungsstufen entfallen; sie stehen in der Kryptografie-Richtlinie und der Richtlinie zur
   physischen Sicherheit. Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Informationsübertragung (am Primärtext: NIS-2 Art. 21 Abs. 2 Buchst. j, NIS-2-DVO
+  2024/2690 Anhang Nr. 12.2, DORA Art. 9 Abs. 3 Buchst. a, RTS 2024/1774 Art. 14): zugelassene Wege je Stufe,
+  elektronische, physische und mündliche Übertragung, Vereinbarungen mit Dritten, Schutz auf dem Übertragungsweg.
+  Produktnamen, Protokollversionen, Schlüssellängen und ein monatlicher Bericht entfallen. Betreiber: Richtlinie neu
+  erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

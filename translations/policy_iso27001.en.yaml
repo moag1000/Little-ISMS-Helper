@@ -1205,71 +1205,41 @@ policy:
                 body: |-
                     # Information Transfer Policy of {{ tenant.legal_name }}
 
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.14, ISO/IEC 27002:2022 § 5.14 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This policy governs the transfer of information within {{ tenant.legal_name }} and between the organisation and third parties pursuant to ISO/IEC 27002:2022 § 5.14: *"Information transfer rules, procedures or agreements shall be in place for all types of transfer facilities …"* It covers electronic, physical and verbal transfer and supplements the Information Classification & Handling Policy. The objective is to ensure that information receives the protection appropriate to its classification while in transit, regardless of the medium or recipient.
+                    This policy sets out how information is transferred within {{ tenant.legal_name }} and with third parties, so that it stays protected in transit as its classification requires.
 
                     ## 2. Scope
-                    This policy applies to all employees, contractors and third parties transferring information of {{ tenant.legal_name }} and to all transfer paths: e-mail, file transfer (cloud / SFTP / on-premise file shares), messaging and chat, telephony, video conferencing, postal mail, couriers, removable media and in-person conversation.
+                    The policy applies to every transfer of information of {{ tenant.legal_name }}: electronic (e-mail, file exchange, chat, telephone, video conferencing, interfaces between systems), physical (post, courier, media) and spoken, and to everyone who transfers such information, including service providers.
 
-                    ## 3. General Principles
-                    1. Transfer follows the classification of the information; *confidential* and above require encrypted channels.
-                    2. The recipient side shall be checked for authorisation and identity before transfer.
-                    3. Transfers to third parties require contractual confidentiality obligations (NDA, A.6.6 *Confidentiality or non-disclosure agreements*).
+                    ## 3. Principles
+                    Transfer follows the classification of the information; what applies per level is set out in the information classification and handling policy. Information is transferred only over approved channels; IT operations keeps the list of approved channels with the levels they are approved for. Before transfer it is checked that the recipient is authorised and is who they claim to be. Where integrity or origin matters, the information is signed. Anyone who has sent information to the wrong recipient, or suspects so, reports it immediately as a security event.
 
-                    ## 4. Electronic Transfer
-                    ### 4.1 E-mail
-                    - E-mails of *internal* level are transferred through the corporate e-mail system, which enforces TLS 1.2+ in transit.
-                    - E-mails of *confidential* level and above are end-to-end encrypted (S/MIME or OpenPGP) or shared through secure file-transfer solutions.
-                    - External recipients receive encrypted attachments only where TLS enforcement on the recipient server is confirmed; otherwise file transfer takes place through an approved portal.
+                    ## 4. Electronic transfer
+                    - **E-mail:** The mail system encrypts the transport. Confidential information is end-to-end encrypted or shared over an approved file exchange; if the other side does not support encryption, another approved channel is used.
+                    - **File exchange:** Only approved services are used, never private cloud services. Shares with external parties go to named recipients and expire.
+                    - **Chat, telephone and video conferencing:** Only approved services with encrypted transmission are used. Confidential content is exchanged only over services approved for that level.{{#nis2}} Secured solutions are used for voice, video and text communication and, where needed, a secured emergency communication system within {{ tenant.legal_name }} that works even when the usual channels fail.{{/nis2}}
+                    - **Interfaces:** Automated interfaces with external parties are approved before going live and transfer data encrypted and authenticated.
 
-                    ### 4.2 File Transfer
-                    Approved file-transfer services are listed in the Annex *Approved File-Transfer Channels*. The use of other (private) cloud services for business information is prohibited. External shares shall be time-limited, restricted to named recipients, and protected with a password and where appropriate MFA.
+                    ## 5. Physical transfer
+                    Confidential documents and media are sent by registered mail or an approved courier with proof of receipt, in neutral, sealed packaging. Media holding confidential information are encrypted; the key is sent over a different channel. The handover of strictly confidential information is documented.
 
-                    ### 4.3 Messaging and Chat
-                    Corporate chat services (for example Microsoft Teams, Slack Enterprise) may be used for internal communication up to *internal* level. Content of *confidential* level and above is not exchanged via chat. External messengers (for example private WhatsApp, Telegram, Signal) are prohibited for business content.
+                    ## 6. Spoken transfer
+                    Confidential information is not discussed where unauthorised persons can overhear, for example on public transport or in open areas. Unexpected requests for confidential information or payments are verified over a known call-back channel. Conversations are recorded only if all participants have been informed beforehand and have agreed.
 
-                    ## 5. Physical Transfer
-                    - Confidential mail is dispatched by registered mail or by an approved courier with proof of receipt.
-                    - Confidential documents are sent in sealed envelopes marked "Personal / Confidential".
-                    - Removable media are hardware-encrypted; keys are transmitted on a separate channel.
-                    - International physical transfers comply with export-control rules (for example Dual-Use Regulation (EU) 2021/821).
+                    ## 7. Agreements with third parties
+                    Regular transfers with third parties rest on an agreement that covers protection per level, responsibilities, incident notification and traceability. A confidentiality agreement is concluded before confidential information is shared. The requirements for confidentiality agreements with staff and third parties are documented and reviewed regularly. Security requirements for suppliers are set out in the supplier security policy.
 
-                    ## 6. Verbal Transfer
-                    1. Confidential information is not discussed in public areas (public transport, cafes, waiting areas).
-                    2. The use of speakerphones for telephony in open-plan offices is prohibited for *confidential* and above.
-                    3. Before transfer, the identity of the counterparty is verified (call back to a verified number; in-person identification at video conferences).
-                    4. Recordings of meetings require the explicit consent of all participants and are classified and retained in accordance with the Information Classification & Handling Policy and Article 6 GDPR.
+                    ## 8. Protection in transit
+                    Encryption methods are set in the cryptography policy, the protection of networks and network services in the network security policy. Transfers over central platforms such as the mail gateway and file exchange are logged under the logging and monitoring policy, and the data leakage measures of the classification policy apply here as well.{{#dora}} Availability, authenticity, integrity and confidentiality of data are ensured during transmission over the network too, and there are procedures to assess whether these requirements are met. Data leakage is prevented and detected, including in transfers to external parties. Policies, protocols and tools for protecting transmitted information are based on the approved data classification and the ICT risk assessment.{{/dora}}
 
-                    ## 7. Third-Party Transfer
-                    Before repeated transfers to third parties, the following measures are required:
+                    ## 9. Responsibilities
+                    - **All staff:** choose the channel by the level of the information, check the recipient and report misdirected transfers immediately.
+                    - **IT operations:** keeps the list of approved channels, sets up encryption and logging and enables interfaces technically.
+                    - **Procurement and legal:** conclude agreements and confidentiality agreements with third parties.
+                    - **CISO:** owns this policy and approves transfer channels for levels.
 
-                    - non-disclosure agreement under A.6.6 with the third party;
-                    - security clauses in the contract under A.5.20 including cryptography, sub-processor and audit-right clauses;
-                    - for transfers of personal data to third countries: assessment under Articles 44–49 GDPR (standard contractual clauses, adequacy decision, binding corporate rules);
-                    - third-party security review under the Supplier Security Policy.
-
-                    ## 8. Cryptography Requirements
-                    Encryption and key management follow the Cryptography Policy. Minimum requirements: TLS 1.2+ (preferred 1.3) in transit, AES-256 at rest, RSA 3072 or ECDSA P-256 for asymmetric algorithms. For transfers to external recipients, technical controls verify the encryption capability of the recipient endpoint (for example MTA-STS, DANE); on failure the message is rerouted to alternative secure channels or rejected by the sender.
-
-                    ## 9. Logging
-                    External transfers through central platforms (e-mail gateway, file-transfer portal) are logged. Logging follows the Logging & Monitoring Policy and Article 32 GDPR. Reviews are performed only on cause and in compliance with the relevant works-council agreement, with involvement of the Data Protection Officer {{ roles.dpo.fullName }}. Reports on irregularities (for example unusual data volumes to external recipients, sending of confidential attachments to recipients without TLS enforcement) are escalated monthly to the CISO {{ roles.ciso.fullName }}.
-
-                    ## 10. Breaches
-                    Breaches are addressed under the Human Resources Security Policy. Third parties face contractual consequences up to and including termination for cause. Where transfer errors lead to a personal-data breach, additional notification paths apply under the Information Security Incident Management Policy and Articles 33/34 GDPR. Cases are assessed under the four-eyes principle by the CISO {{ roles.ciso.fullName }} and the Data Protection Officer {{ roles.dpo.fullName }}, and Legal is consulted where criminal exposure is suspected.
-
-                    ## 11. Training and Awareness
-                    Personnel are trained on secure information transfer on onboarding and as part of annual security awareness training under A.6.3. Focus areas: recognising confidential content, choosing the appropriate channel, verifying recipient identity, handling encrypted attachments, and care in public areas.
-
-                    ## 12. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months and upon changes to the tooling landscape (for example introduction of a new file-transfer service), upon changes to cryptography requirements, or upon material changes to the regulatory environment.
-
-                    ## 13. Annex: Approved File-Transfer Channels (Excerpt)
-                    The complete annex is maintained as a versioned companion document in the document management system. Mandatory contents: tool name, vendor, classification levels permitted, encryption details, owning business unit, review date, approval status by CISO and DPO. Changes follow the change-management process under the Secure Configuration Policy.
-
-                    ## 14. Linked Annex A Controls
-                    A.5.14, A.6.6 (Confidentiality/NDA), A.8.20–A.8.23 (Network controls), A.8.24 (Cryptography).
+                    ## 10. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident, when new transfer channels are introduced or on a significant change in risks.
                 tailoring_field:
                     approved_channels:
                         label: 'Approved File-Transfer Channels'
