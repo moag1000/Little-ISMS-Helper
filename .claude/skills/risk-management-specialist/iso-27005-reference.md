@@ -1,4 +1,6 @@
 # ISO 27005:2022 - Information Security Risk Management
+
+> **ISO-Belegstand 2026-12-05:** Die Gliederung von ISO/IEC 27005:2022 (4. Ausgabe) ist an der VDE-Verlagsvorschau belegt: 1 Scope, 2 Normative references, 3 Terms and definitions, 4 Structure of this document, 5 Information security risk management (5.1 Prozess, 5.2 Risikomanagementzyklen), 6 Context establishment (6.1–6.5, 6.4 Risikokriterien), 7 Risk assessment process (7.2 Identifizieren, 7.3 Analysieren, 7.4 Bewerten), 8 Risk treatment process (8.1–8.6; 8.4 Abgleich mit Annex A von 27001:2022, 8.5 SoA, 8.6 Behandlungsplan), 9 Operation, 10 Leveraging related ISMS processes (10.1–10.8), Annex A Techniken. **Die Kapitelstruktur im Rest dieser Datei (6.1 General, 6.2 Context, 6.3 Risk Assessment, 6.4 Risk Treatment) folgt der Ausgabe 2018 und passt nicht zu 2022; Nummern nicht als 2022 zitieren.**
 ## Quick Reference for Risk Management Specialist
 
 ### Standard Overview

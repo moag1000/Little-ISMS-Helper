@@ -1,6 +1,6 @@
 # ISO 27701:2025 - Privacy Information Management System (PIMS)
 
-> **ISO-Belegstand 2026-12-05:** Die Gliederung dieser Norm ist nicht am Normtext oder an einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar). Kapitelnummern und Titel nicht zitieren, ohne die Norm zu öffnen; die Angaben zu „Clause 6.x“ (zum Beispiel KI-Controls, Kinderdaten) sind sehr wahrscheinlich keine Gliederung der Norm.
+> **ISO-Belegstand 2026-12-05:** Die Gliederung ist an der Verlagsvorschau des VDE Verlags (Inhaltsverzeichnis, nur Gliederung) belegt: ISO/IEC 27701:2025 ist ein eigenständiger Managementsystem-Standard mit Kapiteln 4 Kontext, 5 Führung, 6 Planung (6.1 Risiken und Chancen, 6.2 Datenschutzziele, 6.3 Planung von Änderungen), 7 Unterstützung, 8 Betrieb, 9 Bewertung der Leistung, 10 Verbesserung, 11 Weitere Informationen zu den Anhängen; Anhang A = Controls für Verantwortliche und Auftragsverarbeiter, Anhang B = Umsetzungshinweise, Anhang D = Zuordnung zur DSGVO, Anhang F = Zuordnung zur Ausgabe 2019. **Die Angaben zu „Clause 6.x“ (KI-Controls 6.4, Kinderdaten 6.7, Zählungen wie „8 neue Controls“) stehen nicht in dieser Gliederung und sind unbelegt.** Control-Nummern und -Titel in Anhang A sind nicht gelesen (Vorschau zeigt sie nicht).
 
 ## Quick Reference for DPO Specialist
 
