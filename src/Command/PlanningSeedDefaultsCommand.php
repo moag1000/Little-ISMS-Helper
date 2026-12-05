@@ -38,8 +38,8 @@ final class PlanningSeedDefaultsCommand extends Command
      * @var array<string, array{string, string}>
      */
     private const GROUPS = [
-        'Audits & Reviews'   => ['journal-check', 'A.9.2'],
-        'Korrekturmaßnahmen' => ['wrench', 'A.10.1'],
+        'Audits & Reviews'   => ['journal-check', '9.2'],
+        'Korrekturmaßnahmen' => ['wrench', '10.2'],
         'Business Continuity' => ['shield-shaded', 'A.5.29'],
         'Awareness & Training' => ['graduation-cap', 'A.6.3'],
         'Betrieb & Tagesgeschäft' => ['rotate', 'A.5.1'],
@@ -51,9 +51,9 @@ final class PlanningSeedDefaultsCommand extends Command
      * @var array<string, array{string, ?string, bool, bool, ?string}>
      */
     private const TASKS = [
-        'Interne Audits'        => ['Audits & Reviews', '2.0', true, false, 'A.9.2'],
-        'Management-Review'     => ['Audits & Reviews', '1.0', true, false, 'A.9.3'],
-        'Korrekturmaßnahmen'    => ['Korrekturmaßnahmen', null, true, false, 'A.10.1'],
+        'Interne Audits'        => ['Audits & Reviews', '2.0', true, false, '9.2'],
+        'Management-Review'     => ['Audits & Reviews', '1.0', true, false, '9.3'],
+        'Korrekturmaßnahmen'    => ['Korrekturmaßnahmen', null, true, false, '10.2'],
         'BC-Übungen'            => ['Business Continuity', '1.0', true, false, 'A.5.30'],
         'Awareness-Schulungen'  => ['Awareness & Training', '0.5', true, false, 'A.6.3'],
         'Rezertifizierung'      => ['Betrieb & Tagesgeschäft', '1.0', true, false, 'A.5.1'],

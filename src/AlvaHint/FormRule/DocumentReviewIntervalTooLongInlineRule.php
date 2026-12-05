@@ -12,7 +12,7 @@ use App\Entity\User;
  * Form-Step-Inline-Hint — Document form: too-long review interval.
  *
  * Fires when the user sets `reviewIntervalMonths` above 24 months (two
- * years). ISO 27001 A.5.32 ("Independent review of information
+ * years). ISO 27001 A.5.35 ("Independent review of information
  * security") and the published industry baseline are an annual review
  * cadence — extending past 24 months is the threshold where external
  * auditors will start asking for the risk-based justification.

@@ -15,9 +15,9 @@ use Doctrine\ORM\Mapping as ORM;
  * in a corporate structure.
  *
  * This allows different governance models for different areas:
- * - Control A.5.1: Hierarchical (corporate standard)
- * - Control A.8.1: Shared responsibility
- * - Control A.9.1: Independent (subsidiary responsible)
+ * - Hierarchical (corporate standard)
+ * - Shared responsibility
+ * - Independent (subsidiary responsible)
  */
 #[ORM\Entity(repositoryClass: CorporateGovernanceRepository::class)]
 #[ORM\Table(name: 'corporate_governance')]

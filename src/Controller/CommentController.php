@@ -210,7 +210,7 @@ class CommentController extends AbstractController
 
     /**
      * Compliance-trail entry for blocked / suspicious comment-post attempts.
-     * ISO 27001 A.8.15 (logging) + A.5.10 (information access control).
+     * ISO 27001 A.8.15 (logging) + A.5.15 (access control).
      */
     private function auditCommentBlocked(string $entityType, int $entityId, string $reason, User $user): void
     {

@@ -64,7 +64,7 @@ final class CorrectiveActionType extends AbstractType implements SectionMapInter
                 'help' => 'corrective_action.help.root_cause_analysis',
             ])
             // Multi-control linkage.
-            // ISO 27001 Cl. 10.1 + A.8.15/A.8.16: a corrective action
+            // ISO 27001 Cl. 10.2 + A.8.15/A.8.16: a corrective action
             // routinely touches >1 control. Multiple-EntityType keeps
             // the user from silently dropping context.
             ->add('relatedControls', EntityType::class, [
