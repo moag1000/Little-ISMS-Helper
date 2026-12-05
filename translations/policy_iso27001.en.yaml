@@ -828,6 +828,63 @@ policy:
                         label: 'Time until inactive sessions are locked'
                         placeholder: 'e.g. 15 minutes for remote access'
 
+        incident_management:
+            v1:
+                title: 'Information Security Incident Management Policy'
+                body: |-
+                    # Information Security Incident Management Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} reports and assesses information security events and handles information security incidents so that damage stays small, reporting obligations are met and every incident is learned from.
+
+                    ## 2. Scope
+                    The policy applies to all information security events and incidents that affect information, systems or services within the scope of the information security management system, including those that occur at a supplier or cloud provider. It applies to all staff and to suppliers working for {{ tenant.legal_name }}.
+
+                    ## 3. Terms and classification
+                    An information security event is an occurrence that could affect the confidentiality, integrity or availability of information. An information security incident is an event that has affected these objectives or is likely to affect them. Incidents are classified by defined criteria into the levels low, medium, high and critical: impact on business processes and customers, information and systems affected, number of people affected, duration and legal consequences. The classification is adjusted as soon as new information is available.{{#nis2}} An incident is significant if it has caused or is capable of causing severe operational disruption of the services or financial loss for {{ tenant.legal_name }}, or has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage. Every quarter it is checked whether repeated incidents with the same cause are together considered significant.{{/nis2}}{{#dora}} ICT-related incidents are classified by the supervisory criteria: clients and financial counterparts affected, transactions and reputational impact, duration and service downtime, geographical spread, data losses, criticality of the services affected and economic impact; an incident that reaches the defined thresholds is major. Significant cyber threats are also recorded and classified.{{/dora}}
+
+                    ## 4. Preparation
+                    A team with defined roles is appointed to handle incidents and can be reached outside working hours as well. For frequent or severe types of incident, such as malware, data exfiltration, outage of important services or compromised accounts, there are playbooks with escalation paths, contact lists and templates. Contacts with authorities, law enforcement, forensic service providers and special interest groups and warning services are maintained; their warnings feed into detection. The approach is aligned with the continuity plans.
+
+                    ## 5. Reporting events
+                    Staff and suppliers report every observed or suspected information security event immediately through the known reporting channels; they do not investigate an incident themselves. Reports can also be made anonymously, and anyone who reports in good faith suffers no disadvantage. Reports from customers, authorities and security researchers are accepted in the same way. Staff, suppliers and customers know the reporting channels, and staff are trained in using them. Alerts from monitoring under the logging and monitoring policy go directly to the incident team.
+
+                    ## 6. Assessment
+                    Every reported event is recorded in the incident register and assessed by defined criteria: whether it is an incident, how severe it is and which reporting obligations may apply. The related logs are analysed for this. Incidents of the levels high and critical are escalated to the CISO immediately, and management is informed of their impact, the countermeasures and any additional controls needed.
+
+                    ## 7. Response
+                    The response follows documented procedures in the steps containment, eradication of the cause and recovery; the order depends on the classification. All actions and decisions are recorded with their time in the incident. If an incident affects important business processes, it is handed over to emergency and crisis management by defined criteria.{{#bcm}} The criteria for activating the crisis team and the business continuity plans and for warning internal and external parties are set out in the continuity plans.{{/bcm}} Only the persons appointed for it communicate externally, in agreement with management and the CISO.{{#dora}} There are communication plans for staff, external stakeholders and media, for notifying clients, for internal escalation including ICT-related client complaints and for informing financial entities acting as counterparts.{{/dora}}
+
+                    ## 8. Reporting obligations
+                    For every incident it is checked immediately whether statutory, supervisory or contractual reporting obligations apply; their deadlines run from the time {{ tenant.legal_name }} becomes aware. If an incident concerns personal data, the data protection officer is involved immediately and assesses the notification of the supervisory authority and of the data subjects. Every report is documented with its content and time in the incident.{{#nis2}} Significant incidents are reported to the competent authority ({{ nis2.competent_authority }}) without undue delay: an early warning within 24 hours of becoming aware, an incident notification with an initial assessment within 72 hours of becoming aware, an intermediate report upon request and a final report no later than one month after the incident notification; if the incident has not been resolved by then, a progress report follows and the final report within one month of handling the incident. Recipients of the services are informed without undue delay if a significant incident is likely to adversely affect the provision of their service, and in the case of a significant cyber threat of measures they can take themselves.{{/nis2}}{{#dora}} Major ICT-related incidents are reported to the competent authority ({{ dora.competent_authority }}): the initial notification as early as possible, within four hours of classifying the incident as major and no later than 24 hours after becoming aware of it, or within four hours of a later classification; the intermediate report no later than 72 hours after the initial notification; updated intermediate reports without undue delay when the status changes and in any case as soon as regular activities have been recovered; the final report no later than one month after the intermediate report or the last updated intermediate report. If a deadline cannot be met, the authority is informed without undue delay, at the latest within the deadline, with the reasons. Clients whose financial interests are affected are informed without undue delay of the incident and the measures taken. Significant cyber threats may be reported to the authority voluntarily. If reporting is outsourced to a service provider, {{ tenant.legal_name }} remains responsible.{{/dora}}
+
+                    ## 9. Collection of evidence
+                    Traces and evidence are secured so that they remain unchanged and can be used in proceedings: integrity checked, access and handover documented without gaps, time stamps from a synchronised time source. Containment measures are chosen so that the traces needed are preserved, as far as protection allows. Evidence is kept protected for as long as it is needed.
+
+                    ## 10. Learning from incidents
+                    After every incident of level medium or above, the cause is determined after recovery and the lessons learned are recorded. The resulting actions are tracked in the ISMS and feed into the risk assessment, playbooks and training. Number and type of incidents, the time to detection and resolution and compliance with reporting deadlines are evaluated and reported to management; this also checks whether every incident was reviewed.{{#dora}} After disruptions of core activities caused by major incidents, the review also examines whether the procedures were followed and were effective, in particular the speed of response and classification, the quality of forensic analyses, escalation and communication; the resulting changes are communicated to the authority on request. Repeated incidents and patterns are analysed.{{/dora}}
+
+                    ## 11. Exercises
+                    Playbooks, roles and reporting channels are exercised regularly and are reviewed and adjusted after a significant incident or a material change in procedures or risks.
+
+                    ## 12. Responsibilities
+                    - **CISO:** owns this policy, leads the handling of severe incidents and ensures that reports are made on time.
+                    - **Incident team:** assesses events, steers the response and documents it.
+                    - **IT operations:** contains incidents, eradicates the cause and restores operations.
+                    - **Data protection officer:** assesses incidents involving personal data and supports notifications to the supervisory authority.
+                    - **Management:** is informed of severe incidents and decides on external communication for critical incidents.
+                    - **All staff and suppliers:** report information security events immediately.
+
+                    ## 13. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in procedures, risks or reporting obligations.
+                tailoring_field:
+                    1:
+                        label: 'Reporting channels for security events'
+                        placeholder: 'e.g. security hotline, mailbox, reporting form on the intranet'
+                    2:
+                        label: 'Handover to the crisis team from'
+                        placeholder: 'e.g. level critical or outage of an important business process'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

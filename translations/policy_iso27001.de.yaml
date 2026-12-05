@@ -828,6 +828,63 @@ policy:
                         label: 'Zeit bis zur Sperre inaktiver Sitzungen'
                         placeholder: 'z. B. 15 Minuten für Fernzugriff'
 
+        incident_management:
+            v1:
+                title: 'Richtlinie zum Management von Sicherheitsvorfällen'
+                body: |-
+                    # Richtlinie zum Management von Sicherheitsvorfällen der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Sicherheitsereignisse meldet und bewertet und Sicherheitsvorfälle behandelt, damit Schäden klein bleiben, Meldepflichten eingehalten werden und aus jedem Vorfall gelernt wird.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Sicherheitsereignisse und Sicherheitsvorfälle, die Informationen, Systeme oder Dienste im Geltungsbereich des Informationssicherheits-Managementsystems betreffen, auch wenn sie bei einem Lieferanten oder Cloud-Anbieter auftreten. Sie gilt für alle Beschäftigten und für Lieferanten, die für die {{ tenant.legal_name }} tätig sind.
+
+                    ## 3. Begriffe und Einstufung
+                    Ein Sicherheitsereignis ist ein Vorgang, der die Vertraulichkeit, Integrität oder Verfügbarkeit von Informationen beeinträchtigen könnte. Ein Sicherheitsvorfall ist ein Ereignis, das diese Schutzziele beeinträchtigt hat oder wahrscheinlich beeinträchtigt. Vorfälle werden nach festgelegten Kriterien in die Stufen niedrig, mittel, hoch und kritisch eingestuft: Auswirkung auf Geschäftsprozesse und Kunden, betroffene Informationen und Systeme, Zahl der Betroffenen, Dauer und rechtliche Folgen. Die Einstufung wird angepasst, sobald neue Informationen vorliegen.{{#nis2}} Ein Sicherheitsvorfall ist erheblich, wenn er schwerwiegende Betriebsstörungen der Dienste oder finanzielle Verluste für die {{ tenant.legal_name }} verursacht hat oder verursachen kann oder andere Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann. Vierteljährlich wird geprüft, ob wiederholte Vorfälle mit derselben Ursache zusammen als erheblich gelten.{{/nis2}}{{#dora}} IKT-bezogene Vorfälle werden nach den aufsichtsrechtlichen Kriterien eingestuft: betroffene Kunden und Gegenparteien, Transaktionen und Reputationsschaden, Dauer und Ausfallzeit, geografische Ausbreitung, Datenverluste, Kritikalität der betroffenen Dienste und wirtschaftliche Auswirkungen; erreicht ein Vorfall die festgelegten Schwellen, ist er schwerwiegend. Erhebliche Cyberbedrohungen werden ebenfalls erfasst und eingestuft.{{/dora}}
+
+                    ## 4. Vorbereitung
+                    Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Notfallplänen abgestimmt.
+
+                    ## 5. Melden von Ereignissen
+                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie zur Protokollierung und Überwachung gehen direkt an das Vorfallsteam.
+
+                    ## 6. Bewertung
+                    Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
+
+                    ## 7. Reaktion
+                    Die Reaktion folgt dokumentierten Verfahren in den Schritten Eindämmung, Beseitigung der Ursache und Wiederherstellung; die Reihenfolge richtet sich nach der Einstufung. Alle Maßnahmen und Entscheidungen werden mit Zeitpunkt im Vorfall festgehalten. Wirkt sich ein Vorfall auf wichtige Geschäftsprozesse aus, wird nach festgelegten Kriterien an das Notfall- und Krisenmanagement übergeben.{{#bcm}} Die Kriterien für die Aktivierung des Krisenstabs und der Geschäftsfortführungspläne sowie die Warnung interner und externer Beteiligter sind in den Notfallplänen festgelegt.{{/bcm}} Nach außen kommunizieren nur die dafür benannten Personen, abgestimmt mit der Leitung und dem CISO.{{#dora}} Für die Kommunikation mit Personal, externen Beteiligten und Medien, für die Benachrichtigung von Kunden, für interne Eskalationen einschließlich Kundenbeschwerden und für Informationen an Finanzunternehmen als Gegenparteien gibt es Kommunikationspläne.{{/dora}}
+
+                    ## 8. Meldepflichten
+                    Bei jedem Vorfall wird sofort geprüft, ob gesetzliche, aufsichtsrechtliche oder vertragliche Meldepflichten bestehen; ihre Fristen laufen ab dem Zeitpunkt, zu dem die {{ tenant.legal_name }} Kenntnis erlangt. Betrifft ein Vorfall personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort eingebunden und prüft die Meldung an die Aufsichtsbehörde und die Benachrichtigung der betroffenen Personen. Jede Meldung wird mit Inhalt und Zeitpunkt im Vorfall dokumentiert.{{#nis2}} Erhebliche Sicherheitsvorfälle werden der zuständigen Behörde ({{ nis2.competent_authority }}) unverzüglich gemeldet: eine Frühwarnung innerhalb von 24 Stunden nach Kenntnisnahme, eine Meldung mit einer ersten Bewertung innerhalb von 72 Stunden nach Kenntnisnahme, auf Ersuchen ein Zwischenbericht und spätestens einen Monat nach der Meldung ein Abschlussbericht; dauert der Vorfall dann noch an, folgen ein Fortschrittsbericht und innerhalb eines Monats nach seiner Behandlung der Abschlussbericht. Die Empfänger der Dienste werden unverzüglich unterrichtet, wenn ein erheblicher Sicherheitsvorfall die Erbringung ihres Dienstes beeinträchtigen könnte, und bei einer erheblichen Cyberbedrohung über Maßnahmen, die sie selbst ergreifen können.{{/nis2}}{{#dora}} Schwerwiegende IKT-bezogene Vorfälle werden der zuständigen Behörde ({{ dora.competent_authority }}) gemeldet: die Erstmeldung so früh wie möglich, spätestens vier Stunden nach der Einstufung als schwerwiegend und spätestens 24 Stunden nach Kenntnis des Vorfalls, bei späterer Einstufung innerhalb von vier Stunden nach der Einstufung; die Zwischenmeldung spätestens 72 Stunden nach der Erstmeldung; aktualisierte Zwischenmeldungen unverzüglich bei einer Statusänderung, in jedem Fall sobald der reguläre Geschäftsbetrieb wiederaufgenommen ist; die Abschlussmeldung spätestens einen Monat nach der Zwischenmeldung oder der letzten aktualisierten Zwischenmeldung. Kann eine Frist nicht eingehalten werden, wird das der Behörde unverzüglich, spätestens innerhalb der Frist, mit den Gründen mitgeteilt. Kunden, deren finanzielle Interessen betroffen sind, werden unverzüglich über den Vorfall und die ergriffenen Maßnahmen unterrichtet. Erhebliche Cyberbedrohungen können der Behörde freiwillig gemeldet werden. Wird das Melden an einen Dienstleister ausgelagert, bleibt die Verantwortung bei der {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 9. Beweissicherung
+                    Spuren und Nachweise werden so gesichert, dass sie unverändert bleiben und in Verfahren verwertbar sind: Integrität geprüft, Zugriff und Weitergabe lückenlos dokumentiert, Zeitstempel aus einer synchronisierten Zeitquelle. Eindämmungsmaßnahmen werden so gewählt, dass benötigte Spuren erhalten bleiben, soweit der Schutz es zulässt. Nachweise werden geschützt aufbewahrt, solange sie benötigt werden.
+
+                    ## 10. Lernen aus Vorfällen
+                    Nach jedem Vorfall ab der Stufe mittel wird nach der Wiederherstellung die Ursache ermittelt und festgehalten, was gelernt wurde. Daraus folgende Maßnahmen werden im ISMS verfolgt und fließen in Risikobewertung, Ablaufpläne und Schulungen ein. Anzahl und Art der Vorfälle, die Zeit bis zur Erkennung und Behebung und die Einhaltung der Meldefristen werden ausgewertet und der Leitung berichtet; dabei wird auch geprüft, ob jeder Vorfall nachbereitet wurde.{{#dora}} Nach Störungen der Haupttätigkeiten durch schwerwiegende Vorfälle prüft die Nachbereitung auch, ob die Verfahren befolgt wurden und wirksam waren, insbesondere die Schnelligkeit von Reaktion und Einstufung, die Qualität forensischer Analysen, die Eskalation und die Kommunikation; die daraus folgenden Änderungen werden der Behörde auf Verlangen mitgeteilt. Wiederholte Vorfälle und Muster werden analysiert.{{/dora}}
+
+                    ## 11. Übungen
+                    Ablaufpläne, Rollen und Meldewege werden regelmäßig geübt und nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe oder Risiken überprüft und angepasst.
+
+                    ## 12. Verantwortlichkeiten
+                    - **CISO:** verantwortet diese Richtlinie, leitet die Behandlung schwerer Vorfälle und sorgt für fristgerechte Meldungen.
+                    - **Vorfallsteam:** bewertet Ereignisse, steuert die Reaktion und dokumentiert sie.
+                    - **IT-Betrieb:** dämmt Vorfälle ein, beseitigt die Ursache und stellt den Betrieb wieder her.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Vorfälle mit personenbezogenen Daten und begleitet Meldungen an die Aufsichtsbehörde.
+                    - **Leitung:** wird über schwere Vorfälle informiert und entscheidet bei kritischen Vorfällen über die Kommunikation nach außen.
+                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse sofort.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe, Risiken oder Meldepflichten.
+                tailoring_field:
+                    1:
+                        label: 'Meldewege für Sicherheitsereignisse'
+                        placeholder: 'z. B. Sicherheits-Hotline, Postfach, Meldeformular im Intranet'
+                    2:
+                        label: 'Übergabe an den Krisenstab ab'
+                        placeholder: 'z. B. Stufe kritisch oder Ausfall eines wichtigen Geschäftsprozesses'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

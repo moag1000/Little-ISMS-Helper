@@ -305,7 +305,7 @@ policy:
                             4. **Aufsichtsbehörden-Meldung nach Art. 33 DSGVO (T0 + 72 Stunden)** — Bei voraussichtlichem Risiko erfolgt die Meldung mit den Mindestangaben nach Art. 33 Abs. 3 DSGVO. Verspätete Meldungen sind nach Art. 33 Abs. 1 Satz 2 DSGVO zu begründen.
                             5. **DORA-Zwischenmeldung (Erstmeldung + 72 Stunden)** — Für DORA-pflichtige Tenants nach Art. 19 DORA-VO spätestens 72 Stunden nach Übermittlung der Erstmeldung.
                             6. **Benachrichtigung Betroffener nach Art. 34 DSGVO** — Bei voraussichtlich hohem Risiko unverzüglich in klarer und einfacher Sprache. Art. 34 Abs. 3 DSGVO kann die Pflicht entfallen lassen.
-                            7. **DORA-Abschlussmeldung (T0 + 1 Monat)** — Für DORA-pflichtige Tenants mit Ursachenanalyse und Lessons-Learned spätestens einen Monat nach Klassifizierung.
+                            7. **DORA-Abschlussmeldung (letzte Zwischenmeldung + 1 Monat)** — Für DORA-pflichtige Tenants mit Ursachenanalyse und Lessons-Learned spätestens einen Monat nach der Zwischenmeldung oder der letzten aktualisierten Zwischenmeldung (Delegierte Verordnung (EU) 2025/301 Art. 5 Abs. 1 Buchst. c).
 
                             ### 3. Mindestinhalte der Meldung
                             Eine Meldung nach Art. 33 Abs. 3 DSGVO enthält mindestens: Art der Verletzung einschließlich Kategorien und ungefährer Anzahl Betroffener und Datensätze; Name und Kontaktdaten von {{ roles.dpo.fullName }}; wahrscheinliche Folgen; ergriffene oder vorgeschlagene Abhilfe- und Eindämmungsmaßnahmen.

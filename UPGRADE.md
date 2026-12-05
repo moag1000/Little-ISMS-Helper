@@ -396,6 +396,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Fernzugriff, Schutz der Übertragung, Webfilter, Netzdienste Dritter. Damit sind alle Betriebsrichtlinien (Datensicherung,
   Protokollierung, Schwachstellen und Patches, Schadsoftware, Konfiguration, Netz) im neuen Muster; die Übersetzungsdomäne
   `policy_iso27001_batch2` entfällt. Betreiber: Richtlinien neu erzeugen.
+  Ebenso die Richtlinie zum Management von Sicherheitsvorfällen (am Primärtext: NIS-2 Art. 23, NIS-2-DVO 2024/2690
+  Art. 4 und Anhang Nr. 3, DORA Art. 13, 17 bis 19, RTS 2025/301 Art. 5, RTS 2024/1774 Art. 22): Einstufung, Melden
+  „sofort“ für Beschäftigte und Lieferanten, Bewertung im Vorfallsregister, Reaktion, Meldepflichten, Beweissicherung,
+  Nachbereitung. Die Meldefristen nach NIS-2 und DORA stehen nur bei übernommener Norm im Satz; die DORA-Abschlussmeldung
+  läuft ab der letzten Zwischenmeldung (auch im Datenschutzabschnitt korrigiert, dort stand „einen Monat nach
+  Klassifizierung“). Der Satz „Kritische Vorfälle binnen … Stunden bewertet“ entfällt, er las die Patch-Frist.
+  Betreiber: Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
