@@ -10,7 +10,6 @@
     "fixed_period|de|mobile_device": 3,
     "fixed_period|de|privacy_pii": 1,
     "fixed_period|de|secure_development": 3,
-    "fixed_period|de|threat_intelligence": 2,
     "fixed_period|de|top_level": 2,
     "fixed_period|en|acceptable_use": 2,
     "fixed_period|en|access_control": 2,
@@ -23,7 +22,6 @@
     "fixed_period|en|mobile_device": 3,
     "fixed_period|en|privacy_pii": 1,
     "fixed_period|en|secure_development": 3,
-    "fixed_period|en|threat_intelligence": 2,
     "fixed_period|en|top_level": 2,
     "foreign_norm|de|acceptable_use": 2,
     "foreign_norm|de|asset_management": 19,
@@ -36,7 +34,7 @@
     "foreign_norm|de|privacy_pii": 18,
     "foreign_norm|de|project_management": 5,
     "foreign_norm|de|secure_development": 3,
-    "foreign_norm|de|threat_intelligence": 22,
+    "foreign_norm|de|threat_intelligence": 1,
     "foreign_norm|de|top_level": 16,
     "foreign_norm|en|acceptable_use": 2,
     "foreign_norm|en|asset_management": 19,
@@ -49,6 +47,5 @@
     "foreign_norm|en|privacy_pii": 18,
     "foreign_norm|en|project_management": 5,
     "foreign_norm|en|secure_development": 3,
-    "foreign_norm|en|threat_intelligence": 17,
     "foreign_norm|en|top_level": 13
 }

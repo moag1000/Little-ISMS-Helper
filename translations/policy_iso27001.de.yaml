@@ -938,6 +938,49 @@ policy:
                         label: 'Aktivierung der Pläne durch'
                         placeholder: 'z. B. IT-Notfallkoordination, Bereitschaftsleitung IT-Betrieb'
 
+        threat_intelligence:
+            v1:
+                title: 'Richtlinie zur Bedrohungsanalyse'
+                body: |-
+                    # Richtlinie zur Bedrohungsanalyse der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen über Bedrohungen sammelt, auswertet und nutzt, damit Risikobewertung, Schutzmaßnahmen und Erkennung zur aktuellen Bedrohungslage passen.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für Bedrohungen gegen Informationen, Systeme, Standorte und die Lieferkette im Geltungsbereich des Informationssicherheits-Managementsystems: Cyberangriffe, physische Bedrohungen, Bedrohungen durch Insider, Angriffe über Lieferanten, Folgen der geopolitischen Lage sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.
+
+                    ## 3. Quellen
+                    Genutzt werden Warnungen von Behörden und Computer-Notfallteams, Sicherheitshinweise der Hersteller, Fachgruppen und Austauschkreise der Branche, öffentliche Quellen und eigene Erkenntnisse aus Vorfällen, Überwachung und Tests. Welche Quellen genutzt werden, ist festgelegt; ihr Nutzen wird regelmäßig überprüft.{{#dora}} Für das Sammeln von Informationen über Schwachstellen, Cyberbedrohungen und Vorfälle und die Untersuchung ihrer wahrscheinlichen Auswirkungen auf die digitale operationale Resilienz stehen Kapazitäten und Personal bereit.{{/dora}}
+
+                    ## 4. Auswertung
+                    Bedrohungsinformationen werden darauf bewertet, ob sie die eigenen Werte, Systeme und Prozesse betreffen; Grundlage ist das Inventar der Werte. Die Ergebnisse werden für ihre Empfänger aufbereitet: als Lagebild mit Akteuren und Trends für die Leitung, als Vorgehensweisen von Angreifern für Architektur und Sicherheitsverantwortliche und als konkrete Angriffsmerkmale für Überwachung und Betrieb.
+
+                    ## 5. Nutzung
+                    Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie zum Schwachstellen- und Patch-Management, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
+
+                    ## 6. Konkrete Bedrohungen
+                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
+
+                    ## 7. Austausch mit anderen
+                    Informationen über Bedrohungen werden in vertrauenswürdigen Gemeinschaften ausgetauscht, eigene Erkenntnisse nur nach Freigabe durch den CISO. Vor jeder Weitergabe wird geprüft, welche Kennzeichnung nach dem Traffic Light Protocol und welche Klassifizierung gilt; Geschäftsgeheimnisse und personenbezogene Daten werden geschützt, bei personenbezogenen Daten wird die oder der Datenschutzbeauftragte beteiligt. Erhaltene Informationen werden entsprechend ihrer Kennzeichnung behandelt.{{#nis2}} Der zuständigen Behörde wird mitgeteilt, wenn die {{ tenant.legal_name }} einer Vereinbarung über den Austausch von Informationen zur Cybersicherheit beitritt oder von ihr zurücktritt, sobald dies wirksam wird.{{/nis2}}{{#dora}} Der Austausch mit anderen Finanzunternehmen beruht auf Vereinbarungen mit Verhaltensregeln, die Geschäftsgeheimnisse, den Schutz personenbezogener Daten und die Leitlinien der Wettbewerbspolitik wahren. Beginn und Ende der Mitwirkung werden der zuständigen Behörde mitgeteilt.{{/dora}}
+
+                    ## 8. Verantwortlichkeiten
+                    - **CISO:** verantwortet diese Richtlinie, legt die Quellen fest und gibt die Weitergabe eigener Erkenntnisse frei.
+                    - **Sicherheitsverantwortliche:** werten die Informationen aus und verteilen die Ergebnisse.
+                    - **Überwachung und IT-Betrieb:** setzen operative Erkenntnisse in Erkennungsregeln und Schutzmaßnahmen um.
+                    - **Leitung:** erhält das Lagebild und berücksichtigt es in ihren Entscheidungen.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Bedrohungslage.
+                tailoring_field:
+                    1:
+                        label: 'Genutzte Quellen'
+                        placeholder: 'z. B. Warn- und Informationsdienst des BSI, Branchen-Austauschkreis, Herstellerhinweise'
+                    2:
+                        label: 'Empfänger des Lagebilds und Rhythmus'
+                        placeholder: 'z. B. Geschäftsführung quartalsweise, CISO monatlich'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

@@ -612,3 +612,35 @@ continuity:
     tisax:
         'VDA ISA 1.6.3': [8]
         'VDA ISA 5.2.8': [5, 9]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 29 (voluntary information sharing,
+# informing the competent authority on joining and withdrawing, 29(4)); DORA Art. 13(1) (capacities to gather
+# threat information) and Art. 45 (sharing arrangements, rules of conduct, notifying participation). The old NIS-2
+# extension cited Art. 21(2)(f) (effectiveness assessment) and the TISAX one 1.5.1 (ISMS review) and 5.2.6 (technical
+# audit of IT systems), none about threat intelligence and left out; the old texts' fixed cadences (daily, weekly,
+# monthly), SIEM quotas and seven-year archive are gone. Rows of bsi, c5, soc2 and gspp take over the fitting
+# references of the extension blocks.
+threat_intelligence:
+    iso27001:
+        'A.5.7': [3, 4, 5]
+        'A.5.5': [3, 7]
+        'A.5.6': [3, 7]
+        'A.8.8': [5]
+    nis2:
+        'Art. 21(2)(a)': [5]
+        'Art. 29': [7]
+    dora:
+        'Art. 13(1)': [3, 4]
+        'Art. 45': [7]
+    bsi:
+        'DER.1': [3, 5]
+    gspp:
+        'GC.9.1': [8]
+        'GC.9.1.1': [8]
+        'DET.5.1': [5]
+        'DET.5.8': [4]
+        'DET.5.8.1': [3]
+        'DET.5.9': [3]
+    c5:
+        'OIS-05': [3, 4]
+    soc2:
+        'CC3.2': [5]

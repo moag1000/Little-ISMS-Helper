@@ -938,6 +938,49 @@ policy:
                         label: 'Plans activated by'
                         placeholder: 'e.g. IT emergency coordination, IT operations on-call lead'
 
+        threat_intelligence:
+            v1:
+                title: 'Threat Intelligence Policy'
+                body: |-
+                    # Threat Intelligence Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} collects, analyses and uses information about threats so that the risk assessment, security measures and detection match the current threat landscape.
+
+                    ## 2. Scope
+                    The policy applies to threats against information, systems, sites and the supply chain within the scope of the information security management system: cyber attacks, physical threats, insider threats, attacks via suppliers, effects of the geopolitical situation and natural and environmental events including the consequences of climate change.
+
+                    ## 3. Sources
+                    The sources used are warnings from authorities and computer security incident response teams, security advisories from vendors, special interest groups and industry exchange circles, public sources and the organisation's own findings from incidents, monitoring and tests. The sources used are defined; their usefulness is reviewed regularly.{{#dora}} Capacities and staff are available to gather information on vulnerabilities, cyber threats and incidents and to analyse their likely impact on digital operational resilience.{{/dora}}
+
+                    ## 4. Analysis
+                    Threat information is assessed for whether it concerns the organisation's own assets, systems and processes; the asset inventory is the basis. The results are prepared for their recipients: as a picture of the situation with actors and trends for management, as attacker techniques for architecture and security staff, and as concrete attack indicators for monitoring and operations.
+
+                    ## 5. Use
+                    The findings feed into the risk assessment, the selection and adjustment of security measures, the detection rules of monitoring, the prioritisation of vulnerabilities under the vulnerability and patch management policy, the management of suppliers, and training and tests. Material changes in the threat landscape are included in the management review.
+
+                    ## 6. Specific threats
+                    If information indicates a specific threat against {{ tenant.legal_name }}, it is reported to the CISO immediately and handled according to the information security incident management policy.
+
+                    ## 7. Sharing with others
+                    Information about threats is shared in trusted communities, the organisation's own findings only after approval by the CISO. Before any sharing it is checked which Traffic Light Protocol marking and which classification apply; trade secrets and personal data are protected, and the data protection officer is involved where personal data is concerned. Information received is handled according to its marking.{{#nis2}} The competent authority is informed when {{ tenant.legal_name }} joins or withdraws from a cybersecurity information-sharing arrangement, as soon as this takes effect.{{/nis2}}{{#dora}} Sharing with other financial entities is based on arrangements with rules of conduct that respect business confidentiality, the protection of personal data and the guidelines on competition policy. The start and end of participation are notified to the competent authority.{{/dora}}
+
+                    ## 8. Responsibilities
+                    - **CISO:** owns this policy, defines the sources and approves the sharing of the organisation's own findings.
+                    - **Security staff:** analyse the information and distribute the results.
+                    - **Monitoring and IT operations:** turn operational findings into detection rules and security measures.
+                    - **Management:** receives the picture of the situation and takes it into account in its decisions.
+
+                    ## 9. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in the threat landscape.
+                tailoring_field:
+                    1:
+                        label: 'Sources used'
+                        placeholder: 'e.g. national CERT warning service, industry exchange circle, vendor advisories'
+                    2:
+                        label: 'Recipients of the threat picture and rhythm'
+                        placeholder: 'e.g. management quarterly, CISO monthly'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

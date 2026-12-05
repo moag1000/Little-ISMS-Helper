@@ -409,6 +409,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Testkadenzen und Kennzahlenziele entfallen; die Ziele kommen aus der Business-Impact-Analyse. Das Testintervall ist
   die neue Pflicht „IKT-Wiederherstellungspläne testen“ im Pflichtenkalender (Standard 12 Monate, ISO 27001 A.5.30).
   Betreiber: Intervall im Pflichtenkalender prüfen, dann die Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Bedrohungsanalyse (am Primärtext: NIS-2 Art. 29, DORA Art. 13 Abs. 1 und Art. 45): Quellen,
+  Auswertung nach Relevanz für die eigenen Werte, Nutzung in Risiko, Maßnahmen, Erkennung und Schwachstellen,
+  Austausch in vertrauenswürdigen Gemeinschaften mit Freigabe und Mitteilung an die Behörde. Feste Kadenzen,
+  Trefferquoten und Produktnamen entfallen. Betreiber: Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
