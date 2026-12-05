@@ -193,10 +193,13 @@ class ApiResourceGateway
      * Create ($id null) or change one record through the resource's own API
      * operation. Returns the saved record as the API reads it.
      *
+     * `$version` is the "record_version" of the record as get_record returned it: when somebody saved the record
+     * since, the write is refused (REST `If-Match`) instead of overwriting their change.
+     *
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function write(McpSession $session, string $resource, ?int $id, array $data): array
+    public function write(McpSession $session, string $resource, ?int $id, array $data, ?int $version = null): array
     {
         $meta = $this->resolve($session, $resource);
         $operation = $id === null ? $meta['create'] : $meta['update'];
@@ -232,12 +235,16 @@ class ApiResourceGateway
             ));
         }
 
+        if ($version !== null && $id === null) {
+            throw new McpToolException('Argument "record_version" only applies when changing an existing record (with id).');
+        }
+
         $path = $id === null
             ? $this->urlGenerator->generate($operation)
             : $this->urlGenerator->generate($operation, ['id' => $id]);
         $method = $id === null ? 'POST' : (string) $meta['update_method'];
 
-        return $this->answer($meta, $this->send($session, $method, $path, [], $data, $meta['class']), $session);
+        return $this->answer($meta, $this->send($session, $method, $path, [], $data, $meta['class'], $version), $session);
     }
 
     /**
@@ -316,7 +323,7 @@ class ApiResourceGateway
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>
      */
-    private function send(McpSession $session, string $method, string $path, array $query, ?array $body, ?string $class = null): array
+    private function send(McpSession $session, string $method, string $path, array $query, ?array $body, ?string $class = null, ?int $version = null): array
     {
         $main = $this->requestStack->getMainRequest();
         $content = $body === null ? null : (string) json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -326,6 +333,9 @@ class ApiResourceGateway
         $sub->headers->set('Accept', 'application/ld+json');
         if ($body !== null) {
             $sub->headers->set('Content-Type', $method === 'PATCH' ? 'application/merge-patch+json' : 'application/ld+json');
+        }
+        if ($version !== null) {
+            $sub->headers->set('If-Match', '"' . $version . '"');
         }
         if ($main !== null) {
             $sub->headers->set('Authorization', (string) $main->headers->get('Authorization', ''));
@@ -342,6 +352,9 @@ class ApiResourceGateway
         if ($status === 404) {
             throw new McpToolException('Not found in your organisation.');
         }
+        if ($status === 409) {
+            throw new McpToolException('Not saved: the record was changed by somebody else since you read it. Read it again with get_record, check the current values and save again with its new "record_version".');
+        }
         if ($status >= 400) {
             $body = json_decode((string) $response->getContent(), true);
             $violations = is_array($body) && is_array($body['violations'] ?? null) ? $body['violations'] : [];
@@ -356,8 +369,14 @@ class ApiResourceGateway
             throw new McpToolException(sprintf('The API refused the request (%d)%s', $status, $detail !== '' ? ': ' . mb_substr($detail, 0, 300) : '.'));
         }
         $data = json_decode((string) $response->getContent(), true);
+        $data = is_array($data) ? $data : [];
+        // The record's version (REST ETag) travels with the answer; send it back as "record_version" to detect stale writes.
+        $etag = $response->headers->get('ETag');
+        if ($etag !== null && preg_match('/^"?(\d+)"?$/', $etag, $m) === 1 && !isset($data['member'])) {
+            $data['record_version'] = (int) $m[1];
+        }
 
-        return is_array($data) ? $data : [];
+        return $data;
     }
 
     /**

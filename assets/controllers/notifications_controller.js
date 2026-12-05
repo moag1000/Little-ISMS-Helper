@@ -10,7 +10,7 @@ import { escapeHtml, safeUrl } from '../js/fa-escape.js';
  * - Notification history
  * - Mark as read
  * - Clear all
- * - Persist in localStorage
+ * - Persist in sessionStorage (notification text can name people/records: gone with the tab)
  */
 export default class extends Controller {
     static targets = [
@@ -44,7 +44,7 @@ export default class extends Controller {
     }
 
     connect() {
-        // Load notifications from localStorage
+        // Load notifications from sessionStorage
         this.loadNotifications();
 
         // Render notifications
@@ -105,7 +105,10 @@ export default class extends Controller {
     }
 
     loadNotifications() {
-        const saved = localStorage.getItem(this.storageKeyValue);
+        // Earlier versions kept the list in localStorage, where it outlived the session.
+        try { localStorage.removeItem(this.storageKeyValue); } catch (e) { /* storage blocked */ }
+        let saved = null;
+        try { saved = sessionStorage.getItem(this.storageKeyValue); } catch (e) { /* storage blocked */ }
 
         if (saved) {
             try {
@@ -127,7 +130,9 @@ export default class extends Controller {
             this.notifications = this.notifications.slice(0, this.maxNotificationsValue);
         }
 
-        localStorage.setItem(this.storageKeyValue, JSON.stringify(this.notifications));
+        try {
+            sessionStorage.setItem(this.storageKeyValue, JSON.stringify(this.notifications));
+        } catch (e) { /* storage blocked or full */ }
     }
 
     toggle() {
@@ -282,7 +287,7 @@ export default class extends Controller {
         const timeAgo = this.getTimeAgo(notification.timestamp);
         const iconClass = this.getIconClass(notification.type);
         const colorClass = this.getColorClass(notification.type);
-        // Notifications come from localStorage and the server: text is text, never markup (S10).
+        // Notifications come from sessionStorage and the server: text is text, never markup (S10).
         const link = safeUrl(notification.link);
         const id = escapeHtml(notification.id);
 

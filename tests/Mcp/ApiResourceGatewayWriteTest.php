@@ -47,6 +47,8 @@ final class ApiResourceGatewayWriteTest extends TestCase
     /** @var list<Request> */
     private array $sent = [];
 
+    private int $answerStatus = 200;
+
     #[Test]
     public function createAndUpdateRunTheResourcesOwnOperations(): void
     {
@@ -66,6 +68,38 @@ final class ApiResourceGatewayWriteTest extends TestCase
         self::assertSame('PATCH', $this->sent[1]->getMethod());
         self::assertSame('/notes/7', $this->sent[1]->getPathInfo());
         self::assertSame('application/merge-patch+json', $this->sent[1]->headers->get('Content-Type'));
+    }
+
+    /** Parallel editing: the version read travels back as If-Match, a stale one is told apart from a refusal. */
+    #[Test]
+    public function aRecordVersionBecomesIfMatchAndTheNewVersionComesBack(): void
+    {
+        $answer = $this->gateway()->write($this->session(), 'Note', 7, ['body' => 'x'], 4);
+
+        self::assertSame('"4"', $this->sent[0]->headers->get('If-Match'));
+        self::assertSame(5, $answer['record_version']);
+
+        $this->gateway()->write($this->session(), 'Note', 7, ['body' => 'y']);
+        self::assertFalse($this->sent[1]->headers->has('If-Match'), 'without a version the write goes through as before');
+    }
+
+    #[Test]
+    public function aStaleVersionIsReportedAsChangedByOthers(): void
+    {
+        $this->answerStatus = 409;
+        $this->expectException(McpToolException::class);
+        $this->expectExceptionMessage('changed by somebody else');
+
+        $this->gateway()->write($this->session(), 'Note', 7, ['body' => 'x'], 3);
+    }
+
+    #[Test]
+    public function aVersionWithoutAnIdIsRefused(): void
+    {
+        $this->expectException(McpToolException::class);
+        $this->expectExceptionMessage('only applies when changing');
+
+        $this->gateway()->write($this->session(), 'Note', null, ['title' => 'x'], 3);
     }
 
     #[Test]
@@ -182,7 +216,10 @@ final class ApiResourceGatewayWriteTest extends TestCase
         $kernel->method('handle')->willReturnCallback(function (Request $request): JsonResponse {
             $this->sent[] = $request;
 
-            return new JsonResponse(['@context' => '/contexts/Note', 'id' => 7]);
+            $response = new JsonResponse(['@context' => '/contexts/Note', 'id' => 7], $this->answerStatus);
+            $response->headers->set('ETag', '"5"');
+
+            return $response;
         });
 
         $modules = $this->createStub(ModuleConfigurationService::class);

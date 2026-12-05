@@ -39,6 +39,7 @@ final class SaveRecordTool extends AbstractMcpTool
             . '(e.g. "/api/assets/5"). Validation errors come back as "field: message". Status, approvals and acceptance are '
             . 'not writable here (use propose_draft). Call with "data": {} to get the writable fields of a resource with type, required flag and allowed values. '
             . 'Dates are ISO 8601 with offset ("2026-10-31T09:00:00+01:00"); what you get back carries the server\'s offset. '
+            . 'Records you read carry a "record_version": pass it as "record_version" when changing a record, and the save is refused (not overwritten) if somebody changed it in the meantime. '
             . 'Tell the person what you are about to save first.';
     }
 
@@ -66,6 +67,7 @@ final class SaveRecordTool extends AbstractMcpTool
             'properties' => [
                 'resource' => ['type' => 'string', 'enum' => $names],
                 'id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Existing record to change; omit to create.'],
+                'record_version' => ['type' => 'integer', 'minimum' => 0, 'description' => 'The "record_version" of the record from get_record / the last save; with id only. Refuses the save when the record changed since.'],
                 'data' => ['type' => 'object', 'description' => 'Fields to set (API field names).'],
             ],
             'required' => ['resource', 'data'],
@@ -80,6 +82,7 @@ final class SaveRecordTool extends AbstractMcpTool
         }
         $resource = (string) self::string($arguments, 'resource', true, 100);
         $id = self::int($arguments, 'id');
+        $version = self::int($arguments, 'record_version');
         $data = $arguments['data'] ?? null;
         if (!is_array($data) || ($data !== [] && array_is_list($data))) {
             throw new McpToolException('Argument "data" must be an object of field names and values.');
@@ -92,7 +95,7 @@ final class SaveRecordTool extends AbstractMcpTool
             ];
         }
 
-        $record = $this->gateway->write($session, $resource, $id, $data);
+        $record = $this->gateway->write($session, $resource, $id, $data, $version);
         $savedId = is_int($record['id'] ?? null) ? $record['id'] : $id;
 
         return [

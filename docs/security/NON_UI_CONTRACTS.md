@@ -210,7 +210,13 @@ eine echte Kollision auf Flush ist 409 statt 500 (`OptimisticLockSubscriber`, AP
 | Jede Entität hinter dem `data_class` eines FormTypes ist versioniert; Ausnahmen stehen mit Grund in `NOT_VERSIONED` | `VersionedEntitiesExposeVersionTest` |
 | Veraltete Formularfassung = Formularfehler, Eingaben bleiben; fehlendes Feld wird nicht geprüft | `OptimisticLockFormExtensionTest` |
 | Veraltetes `If-Match` an PUT/PATCH = 409 | `TenantAwareStateProcessorIfMatchTest` |
-| Der MCP-Schreibweg läuft als Unteranfrage über /api, also über denselben Prozessor und dieselbe 409-Abbildung; er sendet kein `If-Match` | `TenantAwareStateProcessorIfMatchTest` |
+| Der MCP-Schreibweg läuft als Unteranfrage über /api, also über denselben Prozessor und dieselbe 409-Abbildung. Gelesene und gespeicherte Datensätze tragen `record_version` (der ETag der Unteranfrage); `save_record` nimmt sie optional als `record_version` und sendet sie als `If-Match`. Ohne Angabe schreibt der Assistent wie bisher, eine echte Kollision ist trotzdem 409; veraltet heißt für den Assistenten „von anderen geändert, neu lesen“ | `ApiResourceGatewayWriteTest`, `TenantAwareStateProcessorIfMatchTest` |
+
+Browser-Speicher: Inhalte, die Personen oder Datensätze nennen können (Benachrichtigungsliste, Entwurf der Meldung), liegen nur in
+`sessionStorage`; `localStorage` hält nur Oberflächeneinstellungen (Theme, Dichte, Seitenleiste, Dashboard-Auswahl,
+Einstellungen-Schalter, Fortsetzen einer Tour mit 5 Minuten Frist). Die Abmeldung sendet `Clear-Site-Data: "cache", "storage"`
+(`ClearSiteDataOnLogoutTest`); alte Einträge der Benachrichtigungsliste und des Entwurfs werden beim Laden entfernt
+(`notifications_storage.test.js`, `gdpr_breach_wizard_storage.test.js`).
 
 ## Autosave
 
