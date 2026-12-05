@@ -1,0 +1,100 @@
+# fa-* classes used in templates/ that no stylesheet defines (test: template_classes_have_css.test.js).
+# Format: class # reason. The list may only shrink; a styled or unused class must be deleted from it,
+# MAX_HOOKS in the test goes down with it. "offen" = visible effect intended but missing, to be decided per place
+# (use an existing variant instead of a new rule); "Haken" = structure or selector hook that needs no style.
+
+fa-admin-hub-card__badge--soon # offen: Modifier ohne Regel (keine Wirkung)
+fa-alert__link # Haken: BEM-Element ohne eigenen Stil
+fa-alva__cog # Haken: BEM-Element ohne eigenen Stil
+fa-alva__hand # Haken: BEM-Element ohne eigenen Stil
+fa-alva__sparkle--1 # offen: Modifier ohne Regel (keine Wirkung)
+fa-alva__wingtip--l # offen: Modifier ohne Regel (keine Wirkung)
+fa-alva__zzz--1 # offen: Modifier ohne Regel (keine Wirkung)
+fa-capa-builder # offen: Block ohne Regel (Wirkung unklar)
+fa-capa-builder__corrections # Haken: BEM-Element ohne eigenen Stil
+fa-capa-builder__row # Haken: BEM-Element ohne eigenen Stil
+fa-check-row__body # Haken: BEM-Element ohne eigenen Stil
+fa-cyber-btn--ghost-primary-flex # offen: Modifier ohne Regel (keine Wirkung)
+fa-cyber-input-row # offen: Block ohne Regel (Wirkung unklar)
+fa-cyber-link # offen: Block ohne Regel (Wirkung unklar)
+fa-deadline-counter__display # Haken: BEM-Element ohne eigenen Stil
+fa-deadline-counter__label # Haken: BEM-Element ohne eigenen Stil
+fa-diff-cell__arrow # Haken: BEM-Element ohne eigenen Stil
+fa-diff-row__values # Haken: BEM-Element ohne eigenen Stil
+fa-empty-state__norm-ref # Haken: BEM-Element ohne eigenen Stil
+fa-empty-state__prereq # Haken: BEM-Element ohne eigenen Stil
+fa-escalation-chain # offen: Block ohne Regel (Wirkung unklar)
+fa-feature-card--selectable # offen: Modifier ohne Regel (keine Wirkung)
+fa-feature-card__desc # Haken: BEM-Element ohne eigenen Stil
+fa-feature-card__icon # Haken: BEM-Element ohne eigenen Stil
+fa-feature-card__title # Haken: BEM-Element ohne eigenen Stil
+fa-form-layout__extras # Haken: BEM-Element ohne eigenen Stil
+fa-form-row # offen: Block ohne Regel (Wirkung unklar)
+fa-framework-refs # offen: Block ohne Regel (Wirkung unklar)
+fa-framework-refs__badge # Haken: BEM-Element ohne eigenen Stil
+fa-framework-refs__input-wrap # Haken: BEM-Element ohne eigenen Stil
+fa-framework-refs__label # Haken: BEM-Element ohne eigenen Stil
+fa-framework-refs__row # Haken: BEM-Element ohne eigenen Stil
+fa-hub-tabs # offen: Block ohne Regel (Wirkung unklar)
+fa-json-builder__title # Haken: BEM-Element ohne eigenen Stil
+fa-konzern-rollup__tabs # Haken: BEM-Element ohne eigenen Stil
+fa-kpi-card-tile # offen: Block ohne Regel (Wirkung unklar)
+fa-kpi-card-tile__label # Haken: BEM-Element ohne eigenen Stil
+fa-kpi-card-tile__value # Haken: BEM-Element ohne eigenen Stil
+fa-list-page__card # Haken: BEM-Element ohne eigenen Stil
+fa-list-page__summary # Haken: von Tests als Selektor benutzt
+fa-matrix-table__corner # Haken: BEM-Element ohne eigenen Stil
+fa-matrix-table__y-label # Haken: BEM-Element ohne eigenen Stil
+fa-modal--wizard__review-grid # offen: Modifier ohne Regel (keine Wirkung)
+fa-modal--wizard__review-label # offen: Modifier ohne Regel (keine Wirkung)
+fa-modal--wizard__review-tile # offen: Modifier ohne Regel (keine Wirkung)
+fa-modal--wizard__review-value # offen: Modifier ohne Regel (keine Wirkung)
+fa-owner-picker__deputies # Haken: BEM-Element ohne eigenen Stil
+fa-owner-picker__slot--person # offen: Modifier ohne Regel (keine Wirkung)
+fa-owner-picker__slot--user # offen: Modifier ohne Regel (keine Wirkung)
+fa-person-picker__empty # Haken: von Tests als Selektor benutzt
+fa-progress # offen: Block ohne Regel (Wirkung unklar)
+fa-progress--stacked # offen: Modifier ohne Regel (keine Wirkung)
+fa-public-body # offen: Block ohne Regel (Wirkung unklar)
+fa-public-footer # offen: Block ohne Regel (Wirkung unklar)
+fa-public-header # offen: Block ohne Regel (Wirkung unklar)
+fa-public-header__badge # Haken: BEM-Element ohne eigenen Stil
+fa-public-header__brand # Haken: BEM-Element ohne eigenen Stil
+fa-public-main # offen: Block ohne Regel (Wirkung unklar)
+fa-register-link # offen: Block ohne Regel (Wirkung unklar)
+fa-resource-list # Haken: JS-Selektor oder Klassenwechsel in assets/
+fa-resource-list__empty # Haken: BEM-Element ohne eigenen Stil
+fa-section--accent # offen: Modifier ohne Regel (keine Wirkung)
+fa-section--bordered # offen: Modifier ohne Regel (keine Wirkung)
+fa-section-intro # offen: Block ohne Regel (Wirkung unklar)
+fa-section__desc # Haken: BEM-Element ohne eigenen Stil
+fa-section__subtitle # Haken: BEM-Element ohne eigenen Stil
+fa-section__title--sm # offen: Modifier ohne Regel (keine Wirkung)
+fa-settings-table__col--control # offen: Modifier ohne Regel (keine Wirkung)
+fa-settings-table__head # Haken: von Tests als Selektor benutzt
+fa-settings-table__trailing-cell # Haken: von Tests als Selektor benutzt
+fa-setup-body # offen: Block ohne Regel (Wirkung unklar)
+fa-setup-modules-form # offen: Block ohne Regel (Wirkung unklar)
+fa-setup-preset-form # offen: Block ohne Regel (Wirkung unklar)
+fa-setup-step-header # offen: Block ohne Regel (Wirkung unklar)
+fa-setup-welcome-col # offen: Block ohne Regel (Wirkung unklar)
+fa-status-band__status # Haken: BEM-Element ohne eigenen Stil
+fa-status-pill__label # Haken: BEM-Element ohne eigenen Stil
+fa-stepper__indicator # Haken: BEM-Element ohne eigenen Stil
+fa-stepper__link--static # offen: Modifier ohne Regel (keine Wirkung)
+fa-stepper__list # Haken: BEM-Element ohne eigenen Stil
+fa-stepper__separator # Haken: BEM-Element ohne eigenen Stil
+fa-success-criteria # offen: Block ohne Regel (Wirkung unklar)
+fa-table-wrapper # offen: Block ohne Regel (Wirkung unklar)
+fa-table__body # Haken: JS-Selektor oder Klassenwechsel in assets/
+fa-table__cell--numeric # offen: Modifier ohne Regel (keine Wirkung)
+fa-table__head--sticky # offen: Modifier ohne Regel (keine Wirkung)
+fa-table__row--group-header # offen: Modifier ohne Regel (keine Wirkung)
+fa-table__td # Haken: BEM-Element ohne eigenen Stil
+fa-table__td--checkbox # offen: Modifier ohne Regel (keine Wirkung)
+fa-table__th--numeric # offen: Modifier ohne Regel (keine Wirkung)
+fa-team-role-builder # offen: Block ohne Regel (Wirkung unklar)
+fa-template-cta # offen: Block ohne Regel (Wirkung unklar)
+fa-toggle-card--bucket # offen: Modifier ohne Regel (keine Wirkung)
+fa-topbar-status # offen: Block ohne Regel (Wirkung unklar)
+fa-section__body # Haken: BEM-Element ohne eigenen Stil

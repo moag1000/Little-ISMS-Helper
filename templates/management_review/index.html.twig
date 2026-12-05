@@ -36,7 +36,7 @@
                     </div>
                     <form method="post" action="{{ path('app_management_review_auto_collect') }}" class="d-inline">
                         <input type="hidden" name="_token" value="{{ csrf_token('auto_collect_review') }}">
-                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--info">
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--secondary">
                             <i class="fa-icon fa-icon--ui-magic" aria-hidden="true"></i>
                             {{ 'management_review.auto_collect.cta'|trans({}, 'management_review') }}
                         </button>
