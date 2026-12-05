@@ -774,6 +774,60 @@ policy:
                         label: 'Basis of the baseline configurations'
                         placeholder: 'e.g. hardening recommendations of vendors and independent bodies, own additions for servers and endpoints'
 
+        network_security:
+            v1:
+                title: 'Network Security Policy'
+                body: |-
+                    # Network Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} designs, segments, protects and monitors its networks so that only permitted connections are possible and an attack cannot spread unhindered.
+
+                    ## 2. Scope
+                    The policy applies to all local networks, wireless networks, remote access, connections to third parties and cloud networks within the scope of the information security management system, to network services obtained from others, and to everyone who plans, operates or uses networks.
+
+                    ## 3. Network architecture
+                    The network architecture is documented in an understandable and current form, including connections to the outside and data flows between zones. Network components are hardened according to the secure configuration policy.{{#dora}} The documentation covers all network connections and data flows; the network architecture and the network security design are reviewed once a year for vulnerabilities.{{/dora}}
+
+                    ## 4. Segmentation into zones
+                    Systems are separated into zones by protection need and function. Systems essential for operations or security are placed in secured zones. Between zones and to the internet, only the connections that operations need are allowed; everything else is blocked. Services reachable from the internet are in a zone of their own. Systems are administered over a separate network or channel, and development and test environments are separated from production. Own networks are separated from third-party networks.
+
+                    ## 5. Connection rules
+                    For firewall rules and connection filters, it is defined who requests, approves, implements and reviews them. Each rule has a purpose and an owner; rules are reviewed regularly for need. Connections and services that are not needed are switched off.{{#dora}} For systems supporting critical or important functions, it is reviewed at least every six months whether the existing firewall rules and connection filters are adequate.{{/dora}}
+
+                    ## 6. Network access and remote access
+                    Only approved devices connect to the internal network. Remote access takes place only through encrypted connections with strong authentication under the access control policy. Access for service providers is enabled only on request and for the duration of the work. Inactive sessions are locked or ended after a defined time.
+
+                    ## 7. Protecting transmission
+                    Connections over third-party or public networks and between sites are encrypted according to the cryptography policy, as are internal connections where the protection need of the information transmitted requires it. E-mail, name resolution and routing are secured according to recognised security practices.{{#nis2}} There is an implementation plan each for the transition to the latest generation of network layer protocols and for modern, interoperable e-mail security standards.{{/nis2}}
+
+                    ## 8. Web access
+                    Access to websites with malware or inadmissible content is filtered. Exceptions are justified and time-limited.
+
+                    ## 9. Monitoring
+                    Network traffic at boundaries and access to network components are logged and monitored for anomalies under the logging and monitoring policy. In the event of an attack, network segments and devices can be isolated temporarily.
+
+                    ## 10. Network services from third parties
+                    For network services obtained from others, such as internet access, site interconnection or protection against overload attacks, the contract sets security requirements and service levels; the provider is managed under the supplier security policy.
+
+                    ## 11. Responsibilities
+                    - **Network operations:** document the architecture, implement zones and rules and monitor the networks.
+                    - **System owners:** request the connections they need and justify them.
+                    - **CISO:** approves the zone concept and material rule changes and approves exceptions.
+
+                    ## 12. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 13. Review of this policy
+                    This policy and the network segmentation are reviewed every {{ review.interval_months }} months, and also after a significant security incident or a material change to the networks or risks.
+                tailoring_field:
+                    1:
+                        label: 'Network zones'
+                        placeholder: 'e.g. internet zone, office network, server network, management network, production, guest Wi-Fi'
+                    2:
+                        label: 'Time until inactive sessions are locked'
+                        placeholder: 'e.g. 15 minutes for remote access'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

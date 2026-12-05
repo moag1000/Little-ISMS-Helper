@@ -391,6 +391,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   2024/1774 Art. 11 und 17): dokumentierte Grundkonfiguration je Systemart, automatisierte Prüfung, Änderungen über das
   Änderungsmanagement. Die Pflicht zu bestimmten Benchmark-Stufen und Werkzeugen entfällt. Betreiber: Richtlinie neu
   erzeugen.
+  Ebenso die Richtlinie zur Netzsicherheit (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.7 und 6.8, RTS 2024/1774
+  Art. 13 und 14): dokumentierte Architektur, Zonen nach Schutzbedarf, Regeln mit Zweck und Verantwortlichem,
+  Fernzugriff, Schutz der Übertragung, Webfilter, Netzdienste Dritter. Damit sind alle Betriebsrichtlinien (Datensicherung,
+  Protokollierung, Schwachstellen und Patches, Schadsoftware, Konfiguration, Netz) im neuen Muster; die Übersetzungsdomäne
+  `policy_iso27001_batch2` entfällt. Betreiber: Richtlinien neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

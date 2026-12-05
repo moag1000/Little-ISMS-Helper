@@ -774,6 +774,60 @@ policy:
                         label: 'Grundlage der Grundkonfigurationen'
                         placeholder: 'z. B. Härtungsempfehlungen der Hersteller und unabhängiger Stellen, eigene Ergänzungen für Server und Endgeräte'
 
+        network_security:
+            v1:
+                title: 'Richtlinie zur Netzsicherheit'
+                body: |-
+                    # Richtlinie zur Netzsicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Netze aufbaut, trennt, schützt und überwacht, damit nur erlaubte Verbindungen möglich sind und ein Angriff sich nicht ungehindert ausbreiten kann.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze im Geltungsbereich des Informationssicherheits-Managementsystems, für bezogene Netzdienste und für alle, die Netze planen, betreiben oder nutzen.
+
+                    ## 3. Netzarchitektur
+                    Die Netzarchitektur ist verständlich und aktuell dokumentiert, einschließlich der Verbindungen nach außen und der Datenflüsse zwischen den Zonen. Netzkomponenten werden nach der Richtlinie zur sicheren Konfiguration gehärtet.{{#dora}} Die Dokumentation umfasst alle Netzwerkverbindungen und Datenflüsse; Netzwerkarchitektur und Konzept der Netzwerksicherheit werden einmal jährlich auf Schwachstellen überprüft.{{/dora}}
+
+                    ## 4. Trennung in Zonen
+                    Systeme werden nach Schutzbedarf und Funktion in Zonen getrennt. Systeme, die für den Betrieb oder die Sicherheit unverzichtbar sind, stehen in gesicherten Zonen. Zwischen den Zonen und zum Internet sind nur die Verbindungen erlaubt, die der Betrieb braucht; alles andere ist gesperrt. Dienste aus dem Internet stehen in einer eigenen Zone. Die Verwaltung der Systeme läuft über ein eigenes Netz oder einen eigenen Kanal, und Entwicklungs- und Testumgebungen sind von der Produktion getrennt. Eigene Netze sind von Netzen Dritter getrennt.
+
+                    ## 5. Regeln für Verbindungen
+                    Für Firewall-Regeln und Verbindungsfilter ist festgelegt, wer sie beantragt, genehmigt, umsetzt und überprüft. Jede Regel hat einen Zweck und eine verantwortliche Person; Regeln werden regelmäßig auf Notwendigkeit überprüft. Nicht benötigte Verbindungen und Dienste werden abgeschaltet.{{#dora}} Für Systeme, die kritische oder wichtige Funktionen unterstützen, wird mindestens alle sechs Monate überprüft, ob die bestehenden Firewall-Regeln und Verbindungsfilter angemessen sind.{{/dora}}
+
+                    ## 6. Zugang zum Netz und Fernzugriff
+                    Mit dem internen Netz verbinden sich nur genehmigte Geräte. Fernzugriff erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Zugriffsrichtlinie. Zugänge von Dienstleistern werden nur auf Antrag und für die Dauer der Arbeiten freigeschaltet. Inaktive Sitzungen werden nach einer festgelegten Zeit gesperrt oder beendet.
+
+                    ## 7. Schutz der Übertragung
+                    Verbindungen über fremde oder öffentliche Netze und zwischen Standorten werden nach der Kryptografie-Richtlinie verschlüsselt, ebenso interne Verbindungen, wenn der Schutzbedarf der übertragenen Informationen es verlangt. E-Mail, Namensauflösung und Routing werden nach anerkannten Sicherheitsverfahren abgesichert.{{#nis2}} Für den Übergang zur neuesten Generation der Netzwerkprotokolle und für moderne, interoperable E-Mail-Sicherheitsstandards gibt es jeweils einen Umsetzungsplan.{{/nis2}}
+
+                    ## 8. Webzugang
+                    Der Zugriff auf Webseiten mit Schadsoftware oder unzulässigen Inhalten wird gefiltert. Ausnahmen werden begründet und befristet.
+
+                    ## 9. Überwachung
+                    Netzverkehr an Übergängen und Zugriffe auf Netzkomponenten werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet und auf Auffälligkeiten überwacht. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden.
+
+                    ## 10. Netzdienste von Dritten
+                    Für bezogene Netzdienste, etwa Internetanschluss, Standortvernetzung oder Schutz vor Überlastungsangriffen, legt der Vertrag Sicherheitsanforderungen und Leistungsgüte fest; der Anbieter wird nach der Richtlinie zur Lieferantensicherheit gesteuert.
+
+                    ## 11. Verantwortlichkeiten
+                    - **Netzbetrieb:** dokumentiert die Architektur, setzt Zonen und Regeln um und überwacht die Netze.
+                    - **Verantwortliche für Systeme:** beantragen benötigte Verbindungen und begründen sie.
+                    - **CISO:** gibt Zonenkonzept und wesentliche Regeländerungen frei und genehmigt Ausnahmen.
+
+                    ## 12. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 13. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Netzsegmentierung werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Netze oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Zonen des Netzes'
+                        placeholder: 'z. B. Internet-Zone, Büronetz, Servernetz, Verwaltungsnetz, Produktion, Gäste-WLAN'
+                    2:
+                        label: 'Zeit bis zur Sperre inaktiver Sitzungen'
+                        placeholder: 'z. B. 15 Minuten für Fernzugriff'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

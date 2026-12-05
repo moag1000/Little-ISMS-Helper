@@ -12,14 +12,13 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * Translation completeness checks for the Policy-Wizard module (W7-F).
  *
- * Guards against translation drift across the 13 policy-wizard
+ * Guards against translation drift across the 12 policy-wizard
  * translation files (one DE + one EN per domain). Each test compares
  * the flattened key set between locales and asserts strict parity.
  *
  * Domains covered:
  *   - policy_wizard           (UI chrome, ~520 keys)
  *   - policy_iso27001         (ISO 27001 batch 1)
- *   - policy_iso27001_batch2  (ISO 27001 batch 2)
  *   - policy_iso27001_batch3  (ISO 27001 batch 3)
  *   - policy_iso27001_batch4  (ISO 27001 batch 4)
  *   - policy_bsi_batch1       (BSI Grundschutz batch 1)
@@ -48,7 +47,6 @@ final class PolicyWizardTranslationCompletenessTest extends TestCase
     private const POLICY_WIZARD_DOMAINS = [
         'policy_wizard',
         'policy_iso27001',
-        'policy_iso27001_batch2',
         'policy_iso27001_batch3',
         'policy_iso27001_batch4',
         'policy_bsi_batch1',
@@ -64,7 +62,6 @@ final class PolicyWizardTranslationCompletenessTest extends TestCase
     /** @return list<string> Domains carrying standard-specific content (one batch per standard). */
     private const STANDARD_SPECIFIC_DOMAINS = [
         'policy_iso27001',
-        'policy_iso27001_batch2',
         'policy_iso27001_batch3',
         'policy_iso27001_batch4',
         'policy_bsi_batch1',
