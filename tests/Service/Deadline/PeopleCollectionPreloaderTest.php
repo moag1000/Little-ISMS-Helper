@@ -72,19 +72,20 @@ final class PeopleCollectionPreloaderTest extends KernelTestCase
         self::assertCount(4, $breaches);
 
         $debug = self::getContainer()->get('doctrine.debug_data_holder');
-        $debug->reset();
+        $count = static fn (): int => array_sum(array_map('count', $debug->getData()));
+        $before = $count();
         $this->em->getRepository(DataBreach::class)->find($breaches[0]->getId())->getAssessorDeputyPersons()->count();
-        self::assertGreaterThan(0, array_sum(array_map('count', $debug->getData())), 'the counter sees no query: the test below would prove nothing');
+        self::assertGreaterThan($before, $count(), 'the counter sees no query: the test below would prove nothing');
 
         (new PeopleCollectionPreloader($this->em))->preload($breaches, ['assessorPerson', 'assessorDeputyPersons']);
 
-        $debug->reset();
+        $before = $count();
         $deputies = 0;
         foreach ($breaches as $breach) {
             $breach->getAssessorPerson()?->getFullName();
             $deputies += count($breach->getAssessorDeputyPersons()); // two of the four lists are empty
         }
-        $queries = array_sum(array_map('count', $debug->getData()));
+        $queries = $count() - $before;
 
         self::assertSame(2, $deputies);
         self::assertSame(0, $queries, 'a holder or an empty deputy list still costs a query per record');
