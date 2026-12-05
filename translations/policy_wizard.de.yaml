@@ -1004,7 +1004,11 @@ policy_wizard:
                     example: 'Beispiel: Backup-Policy v3 wird zu v4. v3 ist im Dokument-Modul unter „Archiv" weiterhin sichtbar.'
                     reversibility: 'Bestehende freigegebene Versionen werden ARCHIVIERT, NICHT gelöscht — wiederherstellbar im Dokument-Modul.'
 
+    draft:
+        saved: 'Entwurf gespeichert.'
+        too_large: 'Der Entwurf ist zu groß und wurde nicht gespeichert.'
     action:
+        save_draft: 'Als Entwurf sichern'
         start_full: 'Vollständigen Lauf starten'
         start_targeted: 'Gezielten Re-Run starten'
         start_sandbox: 'Sandbox-Lauf starten'

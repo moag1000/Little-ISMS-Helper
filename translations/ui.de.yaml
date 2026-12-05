@@ -236,6 +236,11 @@ ui:
             settings_imported: 'Dashboard-Einstellungen importiert.'
         error: 'Fehler'
         forbidden: 'Keine Berechtigung'
+        autosave:
+            unsaved: 'Ungespeicherte Änderungen'
+            saving: 'Speichert …'
+            saved: 'Gespeichert'
+            failed: 'Nicht gespeichert'
         unsaved_changes:
             title: 'Änderungen nicht gespeichert'
             message: 'Wenn Sie die Seite verlassen, gehen Ihre Eingaben verloren.'

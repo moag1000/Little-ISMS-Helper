@@ -24,6 +24,8 @@
                 </form>
             {% endif %}
             {% if stats.total > 0 and not locked %}
+            {% import '_components/_autosave_status.html.twig' as _autosave %}
+            {{ _autosave.status('audit-checklist-save') }}
             <button class="fa-cyber-btn fa-cyber-btn--success"
                     type="button"
                     id="saveProgress"

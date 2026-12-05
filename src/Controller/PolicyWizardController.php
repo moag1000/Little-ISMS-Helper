@@ -199,7 +199,7 @@ final class PolicyWizardController extends AbstractController
         return $this->render('policy_wizard/step.html.twig', array_merge([
             'run' => $run,
             'step' => $step,
-            'defaults' => $resume['data']['defaults'] ?? [],
+            'defaults' => array_merge($resume['data']['defaults'] ?? [], $run->getDraftFor($step)),
             'inputs_so_far' => $resume['data']['inputs_so_far'] ?? [],
             'standards' => $resume['data']['standards'] ?? [],
             'is_terminal' => $isTerminal,

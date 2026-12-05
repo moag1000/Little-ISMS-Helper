@@ -38,6 +38,16 @@ describe('wizard-form-guard controller', () => {
         expect(window.faToast).toHaveBeenCalledWith(expect.any(String), 'warning');
     });
 
+    it('lets the "save as draft" button through even with required fields empty', async () => {
+        const { element } = await mount('wizard-form-guard', Controller, FIXTURE.replace('</form>', '<button type="submit" data-draft formnovalidate>Draft</button></form>'));
+        const ev = new Event('submit', { bubbles: true, cancelable: true });
+        ev.submitter = element.querySelector('[data-draft]');
+        element.dispatchEvent(ev);
+
+        expect(ev.defaultPrevented).toBe(false);
+        expect(window.faToast).not.toHaveBeenCalled();
+    });
+
     it('lets submit through when every required field has a value', async () => {
         const { element } = await mount('wizard-form-guard', Controller, FIXTURE);
         element.querySelector('#action-1').value = 'keep';

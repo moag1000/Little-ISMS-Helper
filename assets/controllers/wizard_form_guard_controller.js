@@ -36,6 +36,10 @@ export default class extends Controller {
     // Arrow field (not a method) so the reference is stable + auto-bound for
     // add/removeEventListener — assigning to a private *method* throws.
     #onSubmit = (event) => {
+        // "Als Entwurf sichern" stores unvalidated values on purpose: no check, no block.
+        if (event.submitter?.hasAttribute('data-draft')) {
+            return;
+        }
         // `:invalid` still reflects per-element constraint validation even though
         // the form carries `novalidate` (novalidate only suppresses the form's
         // own silent block). So this catches required-empty AND format errors

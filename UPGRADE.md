@@ -258,12 +258,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   alles wie bisher.
 
 - **Paralleles Bearbeiten (Migration `Version20261204220000_VersionColumnForEditableEntities`).** Bisher gewann beim
-  gleichzeitigen Bearbeiten derselben Zeile der letzte Klick, ohne Hinweis. Jede Entität mit Bearbeiten-Formular trägt
-  jetzt eine Versionsspalte (`lock_version`, Bestandszeilen 0); ein Formular, das vor einer fremden Speicherung
-  geöffnet wurde, zeigt „inzwischen geändert“, die Eingaben bleiben stehen. Ein echtes Gleichzeitig-Speichern endet
-  in 409 statt 500. REST: Eine einzelne Ressource liefert `ETag: "<n>"`; `If-Match: "<n>"` an PUT/PATCH lehnt eine
-  veraltete Fassung mit 409 ab, ohne Header schreibt es wie bisher. Der Entwurf des Datenpannen-Assistenten liegt nur
-  noch im Browser-Tab (`sessionStorage`), nicht mehr in `localStorage`.
+- **Autosave für reine Einstellungen.** Die Karten „Erinnerungen“ und „Alva“ im Profil speichern nach kurzer
+  Verzögerung selbst, sofort beim Verlassen der Seite; der Stand „Speichert / Gespeichert / Nicht gespeichert“ steht
+  neben dem Speichern-Knopf, der Knopf bleibt. Alles mit Nachweiswirkung (Freigaben, Statusschritte, Werte mit
+  Begründung) bleibt ein bewusster Klick. Im Richtlinien-Assistenten sichert „Als Entwurf sichern“ die Eingaben des
+  Schritts ohne Prüfung und ohne Weiterschalten (Migration `Version20261204230000_WizardRunDraft`); die Audit-Checkliste
+  zeigt „Ungespeicherte Änderungen / Gespeichert / Nicht gespeichert“, gespeichert wird weiter per Klick.
 - **DORA-Katalog Stufe 2: Artikelnummern nach EUR-Lex (Migration `Version20261204010000_DoraLevel2ArticleNumbers`).**
   Die Artikel von 2024/1772 (Klassifizierung), 2025/301 (Meldeinhalt, Fristen), 2025/302 (Meldeformulare; die
   Nummer „2024/2955“ gibt es nicht), 2025/532, 2025/295, 2024/1773 und 2024/1505 waren aus Entwürfen übernommen

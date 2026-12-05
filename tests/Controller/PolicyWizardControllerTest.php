@@ -292,6 +292,38 @@ class PolicyWizardControllerTest extends WebTestCase
         $this->assertSame(['iso27001'], $reloaded->getStandardsAdopted());
     }
 
+    #[Test]
+    public function testSaveDraftKeepsRawValuesWithoutAdvancingOrChangingInputs(): void
+    {
+        $this->client->loginUser($this->cisoUser);
+        $this->client->request('POST', '/en/policy-wizard/start', [
+            '_token' => $this->generateCsrfToken('policy_wizard_start'),
+            'mode' => WizardStepKeys::MODE_FULL,
+        ]);
+        $this->client->followRedirect();
+        $run = $this->entityManager->getRepository(WizardRun::class)->findBy(['tenant' => $this->testTenant])[0];
+        $inputsBefore = $run->getInputs();
+
+        // Not a valid step payload (no standards): a draft is saved anyway, nothing advances.
+        $this->client->request('POST', '/en/policy-wizard/run/' . $run->getId() . '/step/welcome/draft', [
+            '_token' => $this->generateCsrfToken('policy_wizard_step'),
+            'free_text' => 'half typed',
+        ]);
+        $this->assertResponseRedirects();
+
+        $reloaded = $this->reloadRun($run->getId());
+        $this->assertSame(WizardStepKeys::STEP_WELCOME, $reloaded->getStep());
+        $this->assertSame($inputsBefore, $reloaded->getInputs());
+        $this->assertSame(['free_text' => 'half typed'], $reloaded->getDraftFor('welcome'));
+
+        // Without a valid CSRF token nothing is stored.
+        $this->client->request('POST', '/en/policy-wizard/run/' . $run->getId() . '/step/welcome/draft', [
+            '_token' => 'bad',
+            'free_text' => 'evil',
+        ]);
+        $this->assertSame(['free_text' => 'half typed'], $this->reloadRun($run->getId())->getDraftFor('welcome'));
+    }
+
     /**
      * Regression: stepSubmit() caught the SPL \InvalidArgumentException, but
      * WizardOrchestrator::processStep() throws
