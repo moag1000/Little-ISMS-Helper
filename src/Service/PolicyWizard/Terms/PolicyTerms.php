@@ -19,12 +19,13 @@ final class PolicyTerms
      * Words with a fixed meaning, defined in the Leitlinie without a number. Same shape as a term: canonical word and
      * synonyms per language.
      *
-     * @var array<string, array{words: array<string, string>, synonyms: array<string, list<string>>, legal_term?: bool}>
+     * @var array<string, array{words: array<string, string>, forms?: array<string, list<string>>, synonyms: array<string, list<string>>, legal_term?: bool}>
      */
     public const array MEANINGS = [
         'continuously' => [
             'words' => ['de' => 'laufend', 'en' => 'continuously'],
-            'synonyms' => ['de' => ['kontinuierlich', 'fortlaufend', 'ständig'], 'en' => ['continuous', 'ongoing', 'continual']],
+            'forms' => ['en' => ['continuous']],
+            'synonyms' => ['de' => ['kontinuierlich', 'fortlaufend', 'ständig'], 'en' => ['ongoing', 'continual']],
         ],
         'on_time' => [
             'words' => ['de' => 'fristgerecht', 'en' => 'on time'],
@@ -38,6 +39,33 @@ final class PolicyTerms
             'words' => ['de' => 'angemessen', 'en' => 'appropriate'],
             'synonyms' => ['de' => [], 'en' => []],
             'legal_term' => true,
+        ],
+    ];
+
+    /**
+     * Fixed terms of a norm or a law that contain an open word but are not a period: "kontinuierliche Verbesserung"
+     * (ISO 27001 clause 10.1, ISO 22301 clause 10.2), "continual improvement", "Personen, die ständig mit der
+     * automatisierten Verarbeitung beschäftigt sind" (BDSG, appointment of the data protection officer),
+     * "kontinuierliche Authentifizierung" and "unmittelbare Anbieter" (NIS-2 Art. 21(2)(j) and (d)), the data protection
+     * officer who "berichtet unmittelbar" to top management. They keep the wording of their source; a policy text may
+     * use them, the synonym count leaves them out.
+     *
+     * @var array<string, list<string>> locale => regex without delimiters
+     */
+    public const array FIXED_PHRASES = [
+        'de' => [
+            '(kontinuierlich|fortlaufend)\\p{L}*\\s+(Verbesserung|verbesser\\p{L}*)',
+            '(kontinuierlich|fortlaufend)\\s+(zu\\s+)?verbessert?\\p{L}*',
+            '(kontinuierlich|fortlaufend)\\p{L}*\\s+Aufrechterhaltung\\s+und\\s+Verbesserung',
+            'ständig\\s+mit\\s+(der\\s+)?automatisierte[nr]?\\s+Verarbeitung',
+            'kontinuierlich\\p{L}*\\s+Authentifizierung\\p{L}*',
+            'unmittelbar\\p{L}*\\s+Anbieter\\p{L}*',
+            'berichtet\\s+unmittelbar',
+        ],
+        'en' => [
+            'continual(ly)?\\s+improv\\p{L}*',
+            'continual\\s+maintenance\\s+and\\s+improvement',
+            'ongoing\\s+confidentiality',
         ],
     ];
 
@@ -77,12 +105,25 @@ final class PolicyTerms
             if (\is_string($word)) {
                 $out[] = ['term' => (string) $term, 'word' => $word, 'canonical' => true];
             }
+            foreach ($definition['forms'][$locale] ?? [] as $form) {
+                $out[] = ['term' => (string) $term, 'word' => (string) $form, 'canonical' => true];
+            }
             foreach ($definition['synonyms'][$locale] ?? [] as $synonym) {
                 $out[] = ['term' => (string) $term, 'word' => (string) $synonym, 'canonical' => false];
             }
         }
 
         return $out;
+    }
+
+    /** The text without the fixed terms of norms and laws ({@see self::FIXED_PHRASES}). */
+    public static function withoutFixedPhrases(string $text, string $locale): string
+    {
+        foreach (self::FIXED_PHRASES[$locale] ?? [] as $phrase) {
+            $text = (string) preg_replace('/\\b' . $phrase . '/iu', ' ', $text);
+        }
+
+        return $text;
     }
 
     /**

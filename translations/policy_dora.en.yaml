@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # ICT Risk Management Framework of {{ tenant.legal_name }}
 
-                    *Document class: framework policy | Regulatory basis: Regulation (EU) 2022/2554 (DORA) Art. 5 in conjunction with Art. 6 and Art. 6.8; Tier 2 basis: Commission Delegated Regulation (EU) 2024/1773 Art. 1 to 3 | Effective from: {{ dora.validity_from }} | Language: formal English (EU style) | Review cadence: annually and ad hoc upon material change pursuant to Art. 6.5 DORA*
+                    *Document class: framework policy | Regulatory basis: Regulation (EU) 2022/2554 (DORA) Art. 5 in conjunction with Art. 6 and Art. 6.8; Tier 2 basis: Commission Delegated Regulation (EU) 2024/1773 Art. 1 to 3 | Effective from: {{ dora.validity_from }} | Review cadence: annually and additionally upon material change pursuant to Art. 6.5 DORA*
 
                     ## 1. Purpose and binding force
                     This policy establishes the ICT Risk Management Framework ("ICT-RMF") of {{ tenant.legal_name }} pursuant to Art. 6 of Regulation (EU) 2022/2554 ("DORA"). It is the highest normative statement on digital operational resilience and complements the information security policy under ISO/IEC 27001:2022 Clause 5.2 with the specific requirements of EU financial supervisory law. The framework is approved by the management body pursuant to Art. 5.2 DORA; ultimate responsibility cannot be delegated (Art. 5.2 sentence 2 DORA).
@@ -22,7 +22,7 @@ policy:
                     Responsibilities:
 
                     - **Management body** – ultimate responsibility under Art. 5.2 DORA; annual approval of the ICT-RMF; mandatory participation in ICT security training pursuant to Art. 5.4 DORA.
-                    - **Chief Information Security Officer (CISO)** – {{ roles.ciso.fullName }}: operational stewardship of the ICT-RMF; periodic reporting to the management body pursuant to Art. 5.3 DORA.
+                    - **Chief Information Security Officer (CISO)** – {{ roles.ciso.fullName }}: operational stewardship of the ICT-RMF; regular reporting to the management body pursuant to Art. 5.3 DORA.
                     - **Data Protection Officer** – {{ roles.dpo.fullName }}: review of data-protection-relevant aspects pursuant to Art. 39 GDPR and Art. 14 DORA (communication with data subjects in case of incidents).
                     - **Internal Audit** – independent review of the ICT-RMF pursuant to Art. 6.6 DORA.
 
@@ -57,10 +57,10 @@ policy:
                     The ICT-RMF is audited by an independent internal audit function with appropriate frequency, but at least annually, pursuant to Art. 6.6 DORA. Findings are reported to the management body and tracked through the documented action plan.
 
                     ## 14. Review and change cycle
-                    This policy is reviewed at least annually and ad hoc upon material change pursuant to Art. 6.5 DORA. Material changes include: scope changes, new regulatory requirements (in particular newly adopted RTS or ITS), material ICT incidents, organisational restructurings and changes to the threat landscape.
+                    This policy is reviewed at least annually and additionally upon material change pursuant to Art. 6.5 DORA. Material changes include: scope changes, new regulatory requirements (in particular newly adopted RTS or ITS), material ICT incidents, organisational restructurings and changes to the threat landscape.
 
                     ## 15. Breaches and sanctions
-                    The competent authority {{ dora.competent_authority }} may impose administrative penalties pursuant to Art. 50 DORA, including periodic penalty payments of up to 1 per cent of the average daily worldwide turnover of the preceding business year per day. This consequence environment underlines the necessity of evidentiary depth.
+                    Under Art. 50 DORA the competent authority {{ dora.competent_authority }} has supervisory, investigatory and sanctioning powers; it may impose the administrative penalties and remedial measures laid down by national law. This consequence environment underlines the necessity of evidentiary depth.
 
                     ---
                     *This policy is binding from {{ dora.validity_from }} pursuant to Regulation (EU) 2022/2554. Approval by the management body: {{ approval.chain }}.*
@@ -104,7 +104,7 @@ policy:
                     review:
                         title: 'Review and change cycle'
                         body: |-
-                            At least annually and ad hoc upon material change pursuant to Art. 6.5 DORA. Versioning and tamper-resistant retention for at least seven years.
+                            At least annually and additionally upon material change pursuant to Art. 6.5 DORA. Versioning and tamper-resistant retention for at least seven years.
                 tailoring_field:
                     entity_classification:
                         label: 'Detailed classification as financial entity'
@@ -153,7 +153,7 @@ policy:
                     Concentration tolerance for ICT third-party providers is set pursuant to Art. 29.1 DORA in conjunction with the separate *Concentration Risk Policy*. Current thresholds: {{ dora.concentration_thresholds }}.
 
                     ## 8. Acceptance and escalation
-                    Risks above the defined tolerance thresholds require explicit four-eyes approval by the management body with participation of the CISO {{ roles.ciso.fullName }}. Risks above the upper threshold are reported to the competent authority {{ dora.competent_authority }} without delay where regulatory reporting obligations require this.
+                    Risks above the defined tolerance thresholds require explicit four-eyes approval by the management body with participation of the CISO {{ roles.ciso.fullName }}. Risks above the upper threshold are reported to the competent authority {{ dora.competent_authority }} without undue delay where regulatory reporting obligations require this.
 
                     ## 9. Linkage to response and recovery
                     The values in section 3 are binding for the design of ICT response and recovery plans pursuant to Art. 11 DORA. Deviations require management body approval and are validated in the annual test.
@@ -228,7 +228,7 @@ policy:
                     3. L3 incident response: activation of response and recovery plans pursuant to Art. 11 DORA.
 
                     ## 6. Linkage to threat intelligence
-                    Detection mechanisms are fed by threat intelligence feeds pursuant to Art. 13.3 DORA (internal, sectoral, governmental). IoCs from sector CERTs and FS-ISAC are integrated into the detection logic within 24 hours of release.
+                    Detection mechanisms are fed by threat intelligence feeds (internal, sectoral, governmental); Art. 13(1) DORA requires the capacity to gather information on cyber threats. IoCs from sector CERTs and FS-ISAC are integrated into the detection logic within 24 hours of release; this period is an internal requirement, DORA sets none.
 
                     ## 7. Recording and retention
                     Alerts and triage decisions are tamper-resistantly retained pursuant to A.5.33 ISO/IEC 27002:2022. Retention periods: security logs at least 12 months; major-incident investigation reports at least 7 years pursuant to regulatory retention requirements.
@@ -257,7 +257,7 @@ policy:
                     threat_intel:
                         title: 'Threat intelligence'
                         body: |-
-                            Integration with internal, sectoral and governmental feeds pursuant to Art. 13.3 DORA. IoCs integrated within 24 hours.
+                            Integration with internal, sectoral and governmental feeds (Art. 13(1) DORA). IoCs integrated within 24 hours (internal requirement).
                     review:
                         title: 'Review and testing'
                         body: |-
@@ -376,7 +376,7 @@ policy:
                     - communication of findings within the organisation and, where appropriate, in trust circles per separate Information Sharing Policy and Art. 45 DORA.
 
                     ## 4. Threat intelligence
-                    {{ tenant.legal_name }} operates continuous threat intelligence pursuant to Art. 13.3 DORA. Sources: internal telemetry, sectoral trust circles (FS-ISAC), governmental feeds (BSI CERT-Bund, Europol), premium commercial feeds. IoCs are integrated into detection mechanisms within 24 hours.
+                    {{ tenant.legal_name }} operates continuous threat intelligence (Art. 13(1) DORA); its findings feed into the ICT risk assessment under Art. 13(3) DORA. Sources: internal telemetry, sectoral trust circles (FS-ISAC), governmental feeds (BSI CERT-Bund, Europol), premium commercial feeds. IoCs are integrated into detection mechanisms within 24 hours as an internal requirement.
 
                     ## 5. Training programme
                     Pursuant to Art. 13.6 DORA, a mandatory ICT security awareness programme is operated:
@@ -406,7 +406,7 @@ policy:
                     threat_intel:
                         title: 'Threat intelligence'
                         body: |-
-                            Sources: internal, sectoral, governmental, commercial. Integration within 24 hours pursuant to Art. 13.3 DORA.
+                            Sources: internal, sectoral, governmental, commercial. Integration within 24 hours (internal requirement; Art. 13(1) DORA requires the gathering, not a period).
                     awareness:
                         title: 'Awareness and training'
                         body: |-
@@ -542,7 +542,7 @@ policy:
 
                         **Responsibilities.** CISO {{ roles.ciso.fullName }} stewards the CIF asset inventory; asset owners report changes within 5 business days. Third-party provider asset data are supplied by the vendor management team.
 
-                        **Review cadence.** Full inventory annually and ad hoc upon material changes pursuant to Art. 6.5 DORA. Effective from: {{ dora.validity_from }}.
+                        **Review cadence.** Full inventory annually and additionally upon material changes pursuant to Art. 6.5 DORA. Effective from: {{ dora.validity_from }}.
         cryptography:
             v1:
                 dora_extension:
@@ -558,7 +558,7 @@ policy:
 
                         **Algorithm selection.** Preferred: AES-256-GCM, ChaCha20-Poly1305 for symmetric; Ed25519, ECDSA P-384, RSA-3072 for signatures; X25519, ECDH P-384 for key exchange. Hash: SHA-384 or SHA-512. Selection aligned with NIST SP 800-131A and BSI TR-02102. Prohibited: MD5, SHA-1, RC4, DES, 3DES, RSA-1024, ECDSA P-192.
 
-                        **Review cadence.** Annually and ad hoc upon NIST or BSI algorithm deprecation or release of new PQC standards. Effective from: {{ dora.validity_from }}.
+                        **Review cadence.** Annually and additionally upon NIST or BSI algorithm deprecation or release of new PQC standards. Effective from: {{ dora.validity_from }}.
         network_security:
             v1:
                 dora_extension:
@@ -578,7 +578,7 @@ policy:
 
                         **Linkage to detection.** Network telemetry is integrated into SOC and SIEM pursuant to the separate detection policy.
 
-                        **Review cadence.** Annually and ad hoc upon material network topology changes. Effective from: {{ dora.validity_from }}.
+                        **Review cadence.** Annually and additionally upon material network topology changes. Effective from: {{ dora.validity_from }}.
         physical_security:
             v1:
                 dora_extension:
@@ -634,7 +634,7 @@ policy:
 
                         **End-of-life management.** Software EOL is planned at least 12 months before its occurrence. The successor solution must be tested before EOL. Residual risks of an extension are approved by the management body. No operation of out-of-support software for CIF.
 
-                        **Review cadence.** Annually and ad hoc upon material methodology changes (e.g. new SDLC standard). Effective from: {{ dora.validity_from }}.
+                        **Review cadence.** Annually and additionally upon material methodology changes (e.g. new SDLC standard). Effective from: {{ dora.validity_from }}.
         backup:
             v1:
                 dora_extension:
@@ -680,7 +680,7 @@ policy:
 
                         **Reporting chain and deadlines.** Pursuant to Delegated Regulation (EU) 2025/301 Art. 5:
 
-                        - **initial notification:** as soon as possible, at the latest 4 hours after classification as major and 24 hours after awareness; where the classification comes only after those 24 hours, 4 hours after the classification;
+                        - **initial notification:** as early as possible, at the latest 4 hours after classification as major and 24 hours after awareness; where the classification comes only after those 24 hours, 4 hours after the classification;
                         - **intermediate report:** at the latest 72 hours after submission of the initial notification; updated intermediate reports as the status changes, and in any case once normal business operations have been restored;
                         - **final report:** at the latest 1 month after the intermediate report or, where applicable, the latest updated intermediate report, with full root-cause analysis, lessons learned and cost.
 
@@ -712,7 +712,7 @@ policy:
 
                         **CTPP designation.** Providers designated as Critical ICT Third-Party Provider pursuant to Commission Delegated Regulation (EU) 2024/1505 are subject to direct ESA oversight. Contractual cooperation clause ensures readiness.
 
-                        **Review cadence.** Annually and ad hoc upon provider changes or new RTS or ITS. Effective from: {{ dora.validity_from }}.
+                        **Review cadence.** Annually and additionally upon provider changes or new RTS or ITS. Effective from: {{ dora.validity_from }}.
         continuity:
             v1:
                 dora_extension:
@@ -786,7 +786,7 @@ policy:
 
                         **Accountability for ICT operations.** Every action performed in CIF environments is traceable to a unique identity. Audit trails connect the action to the executing person or service account and to the task context (change ticket, incident ticket, maintenance window).
 
-                        **Lifecycle.** Identities are created on entry, adjusted on role change and disabled without delay on departure. Privileged identities are returned and re-applied at role change; no automatic carry-over of rights.
+                        **Lifecycle.** Identities are created on entry, adjusted on role change and disabled without undue delay on departure. Privileged identities are returned and re-applied at role change; no automatic carry-over of rights.
 
                         **Machine identities.** Service accounts and API keys are managed in the secrets-management system; regular rotation; manual interim caching prohibited.
 

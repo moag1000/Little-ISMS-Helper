@@ -10,7 +10,7 @@ policy:
                 body: |-
                     # ICT Continuity Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.29 (Information security during disruption), A.5.30 (ICT readiness for business continuity), A.8.13 (Backup), A.8.14 (Redundancy of information processing facilities) | ISO/IEC 27002:2022 §§ 5.29, 5.30, 8.13, 8.14 | ISO 22301:2019 (BCMS) | ISO/IEC 27031:2011 (ICT readiness) | BSI 200-4 (BCM) | GDPR Art. 32(1)(b) and (c) | DORA Art. 11 (ICT business continuity policy), Art. 12 (Backup and restoration) | NIS2 Art. 21(2)(c) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.29 (Information security during disruption), A.5.30 (ICT readiness for business continuity), A.8.13 (Backup), A.8.14 (Redundancy of information processing facilities) | ISO/IEC 27002:2022 §§ 5.29, 5.30, 8.13, 8.14 | ISO 22301:2019 (BCMS) | ISO/IEC 27031:2011 (ICT readiness) | BSI 200-4 (BCM) | GDPR Art. 32(1)(b) and (c) | DORA Art. 11 (ICT business continuity policy), Art. 12 (Backup and restoration) | NIS2 Art. 21(2)(c) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the information-security aspects of recovery for information and communication technology (ICT) of {{ tenant.legal_name }} during and after disruptions, including disaster recovery, IT redundancy and technical failover. It implements ISO/IEC 27001:2022 A.5.29/A.5.30/A.8.13/A.8.14 in conjunction with ISO 22301, BSI 200-4 and ISO/IEC 27031 and fulfils requirements from GDPR Art. 32, DORA Art. 11/12 and NIS2 Art. 21. The objective is the recoverability of ICT-supported business processes within the recovery objectives derived from the Business Impact Analysis (BIA).
@@ -177,7 +177,7 @@ policy:
                 body: |-
                     # Threat Intelligence Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.7 (Threat intelligence) | ISO/IEC 27002:2022 § 5.7 | BSI DER.1 (Detection of security-relevant events) | BSI 200-3 | GDPR Art. 32 | NIS2 Art. 21(2)(a), Art. 29 (information sharing) | DORA Art. 45-49 | TLP standard (FIRST.org) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.7 (Threat intelligence) | ISO/IEC 27002:2022 § 5.7 | BSI DER.1 (Detection of security-relevant events) | BSI 200-3 | GDPR Art. 32 | NIS2 Art. 21(2)(a), Art. 29 (information sharing) | DORA Art. 45-49 | TLP standard (FIRST.org) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the collection, analysis, evaluation and dissemination of threat information within the ISMS scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.5.7 — the new control introduced with the 2022 revision — and enables the shift from a reactive to a predictive security posture. It also fulfils requirements under NIS2 Art. 21/29 (information sharing) and DORA Art. 45-49 (information sharing arrangements).
@@ -338,7 +338,7 @@ policy:
                 body: |-
                     # Mobile Device and Remote Working Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.6.7 (Remote working), A.7.9 (Security of assets off-premises), A.8.1 (User endpoint devices) | ISO/IEC 27002:2022 §§ 6.7, 7.9, 8.1 | BSI SYS.3.1 (Laptops), SYS.3.2.x (Mobile devices), INF.8 (Home office), INF.9 (Mobile workplace) | GDPR Art. 32 in conjunction with Art. 5(1)(f) | BetrVG § 87(1) No. 6 | NIS2 Art. 21(2)(e) | DORA Art. 9 | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.6.7 (Remote working), A.7.9 (Security of assets off-premises), A.8.1 (User endpoint devices) | ISO/IEC 27002:2022 §§ 6.7, 7.9, 8.1 | BSI SYS.3.1 (Laptops), SYS.3.2.x (Mobile devices), INF.8 (Home office), INF.9 (Mobile workplace) | GDPR Art. 32 in conjunction with Art. 5(1)(f) | BetrVG § 87(1) No. 6 | NIS2 Art. 21(2)(e) | DORA Art. 9 | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the conditions and restrictions for the use of mobile end-user devices (laptops, smartphones, tablets) and for location-independent work (home office, telework, mobile work, workation) within the scope of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.6.7 (explicitly required as a topic-specific policy), A.7.9 and A.8.1 in conjunction with the BSI building blocks SYS.3.1, SYS.3.2.x, INF.8 and INF.9. It also fulfils GDPR Art. 32, BetrVG § 87(1) No. 6, NIS2 Art. 21 and DORA Art. 9 requirements.
@@ -467,7 +467,7 @@ policy:
                         title: 'Loss, Return and Secure Disposal'
                         body: |
                             On loss, theft or suspicion of compromise the device is wiped
-                            remotely from the MDM without delay. Upon termination of employment,
+                            remotely from the MDM without undue delay. Upon termination of employment,
                             all business devices are returned by the last day of work at the
                             latest (§A.5.11 — return of assets). Secure disposal or refurbishment
                             follows §A.7.14 (Secure disposal or re-use of equipment) — storage
@@ -494,7 +494,7 @@ policy:
                 body: |-
                     # Asset Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.9 (Inventory of information and other associated assets), A.5.10 (Acceptable use), A.5.11 (Return of assets), A.5.12 (Classification) | ISO/IEC 27002:2022 §§ 5.9-5.12 | BSI ORP.1 (Organisation), ISMS.1 (IS management) | GDPR Art. 30, 32 | NIS2 Art. 21(2)(e) | DORA Art. 8 (Identification) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.5.9 (Inventory of information and other associated assets), A.5.10 (Acceptable use), A.5.11 (Return of assets), A.5.12 (Classification) | ISO/IEC 27002:2022 §§ 5.9-5.12 | BSI ORP.1 (Organisation), ISMS.1 (IS management) | GDPR Art. 30, 32 | NIS2 Art. 21(2)(e) | DORA Art. 8 (Identification) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the identification, inventory, ownership, classification, acceptable use and orderly retirement of information and IT assets ("assets") of {{ tenant.legal_name }}. It implements ISO/IEC 27001:2022 A.5.9-A.5.12 in conjunction with BSI ORP.1 and provides the indispensable data foundation for risk assessment (Clause 6.1.2), protection-need determination, supplier management and incident analysis. It also fulfils GDPR Art. 30/32, DORA Art. 8 and NIS2 Art. 21 requirements.
@@ -645,7 +645,7 @@ policy:
                 body: |-
                     # Human Resources Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.6.1 (Screening), A.6.2 (Terms and conditions of employment), A.6.3 (Information security awareness, education and training), A.6.4 (Disciplinary process), A.6.5 (Responsibilities after termination or change of employment), A.6.6 (Confidentiality or non-disclosure agreements), A.6.7 (Remote working) | ISO/IEC 27002:2022 §§ 6.1-6.7 | BSI ORP.2 (Personnel), ORP.3 (Awareness and training) | GDPR Art. 5, 32, 88; BDSG § 26 | BetrVG §§ 87(1) No. 6, 75 | NIS2 Art. 21(2)(g) | DORA Art. 13 (awareness) | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.6.1 (Screening), A.6.2 (Terms and conditions of employment), A.6.3 (Information security awareness, education and training), A.6.4 (Disciplinary process), A.6.5 (Responsibilities after termination or change of employment), A.6.6 (Confidentiality or non-disclosure agreements), A.6.7 (Remote working) | ISO/IEC 27002:2022 §§ 6.1-6.7 | BSI ORP.2 (Personnel), ORP.3 (Awareness and training) | GDPR Art. 5, 32, 88; BDSG § 26 | BetrVG §§ 87(1) No. 6, 75 | NIS2 Art. 21(2)(g) | DORA Art. 13 (awareness) | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the information-security relevant aspects of human resources across the staff lifecycle (pre-employment, during employment, on termination or role change). It implements ISO/IEC 27001:2022 A.6.1-A.6.7 in conjunction with BSI ORP.2/ORP.3 and observes BDSG § 26, GDPR Art. 88, BetrVG §§ 75/87 and NIS2/DORA requirements.
@@ -809,7 +809,7 @@ policy:
                 body: |-
                     # Physical and Environmental Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.7.1 (Physical security perimeters), A.7.2 (Physical entry), A.7.3 (Securing offices), A.7.4 (Physical security monitoring), A.7.5 (Protecting against physical and environmental threats), A.7.6 (Working in secure areas), A.7.7 (Clear desk and clear screen), A.7.8 (Equipment siting), A.7.9 (Off-premises assets), A.7.10 (Storage media), A.7.11 (Supporting utilities), A.7.12 (Cabling security), A.7.13 (Equipment maintenance), A.7.14 (Secure disposal or re-use) | ISO/IEC 27002:2022 §§ 7.1-7.14 | BSI INF.1 (General building), INF.2 (Data centre), INF.7 (Office workplace), INF.8 (Home office), INF.9 (Mobile workplace) | GDPR Art. 5, 6, 32; BDSG § 4; BetrVG § 87(1) No. 6 | DIN 66399 (media destruction); NIST SP 800-88 (media sanitization) | NIS2 Art. 21(2)(e) | DORA Art. 9 | Edition: {{ policy.edition }} | Language: English | Review interval: 12 months*
+                    *Document class: Topic-specific policy | Normative anchors: ISO/IEC 27001:2022 A.7.1 (Physical security perimeters), A.7.2 (Physical entry), A.7.3 (Securing offices), A.7.4 (Physical security monitoring), A.7.5 (Protecting against physical and environmental threats), A.7.6 (Working in secure areas), A.7.7 (Clear desk and clear screen), A.7.8 (Equipment siting), A.7.9 (Off-premises assets), A.7.10 (Storage media), A.7.11 (Supporting utilities), A.7.12 (Cabling security), A.7.13 (Equipment maintenance), A.7.14 (Secure disposal or re-use) | ISO/IEC 27002:2022 §§ 7.1-7.14 | BSI INF.1 (General building), INF.2 (Data centre), INF.7 (Office workplace), INF.8 (Home office), INF.9 (Mobile workplace) | GDPR Art. 5, 6, 32; BDSG § 4; BetrVG § 87(1) No. 6 | DIN 66399 (media destruction); NIST SP 800-88 (media sanitization) | NIS2 Art. 21(2)(e) | DORA Art. 9 | Review interval: 12 months*
 
                     ## 1. Purpose
                     This policy mandates the protection of people, premises, supporting infrastructure and information-processing facilities of {{ tenant.legal_name }} against unauthorised physical access and against environmental threats (fire, water, power outage, extreme temperatures, vibration, burglary, sabotage). It implements ISO/IEC 27001:2022 A.7.1-A.7.14 in conjunction with the BSI building blocks INF.1, INF.2, INF.7-INF.9. Even for fully remote organisations on cloud-only infrastructure the policy remains applicable (home office per INF.8, mobile workplaces per INF.9, selected sites for hardware retirement).

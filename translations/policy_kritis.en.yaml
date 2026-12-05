@@ -6,13 +6,13 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Energy Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 2 + EnWG § 11 (1b) + BNetzA IT-Security Catalogue Electricity/Gas | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 2 + EnWG § 11 (1b) + BNetzA IT-Security Catalogue Electricity/Gas | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39)*
 
                     ## 1. Scope and Thresholds
-                    This sector profile is binding for facilities of {{ tenant.legal_name }} that qualify as Critical Infrastructure (KRITIS) in the Energy sector pursuant to BSI-KritisV § 2 in conjunction with Annex 1. Covered are electricity generation, transmission, distribution, trading; gas extraction, transport, distribution, storage, trading; mineral oil supply and district heating. Thresholds (number of persons supplied, energy delivered) are conclusively listed in Annex 1 BSI-KritisV; exceeding them triggers obligations under BSIG § 8a (state-of-the-art), § 8b (notification duty), § 8c (cybersecurity strategy), and EnWG § 11 (1b) (security catalogue). The {{ roles.isb.fullName }} (CISO) updates the inventory of in-scope assets annually.
+                    This sector profile is binding for facilities of {{ tenant.legal_name }} that qualify as Critical Infrastructure (KRITIS) in the Energy sector pursuant to BSI-KritisV § 2 in conjunction with Annex 1. Covered are electricity generation, transmission, distribution, trading; gas extraction, transport, distribution, storage, trading; mineral oil supply and district heating. Thresholds (number of persons supplied, energy delivered) are conclusively listed in Annex 1 BSI-KritisV; exceeding them triggers obligations under BSIG §§ 30, 31 (state of the art), § 32 (notification duty), § 8c (cybersecurity strategy), and EnWG § 11 (1b) (security catalogue). The {{ roles.isb.fullName }} (CISO) updates the inventory of in-scope assets annually.
 
                     ## 2. Sectoral Supervisory and Legal Landscape
-                    Beyond the BSI as national cybersecurity authority, the Federal Network Agency (BNetzA) exercises sectoral supervision. Key legal bases: BSIG §§ 8a/8b/8c, BSI-KritisV § 2 + Annex 1, EnWG § 11 (1b) with the BNetzA IT-Security Catalogue Electricity/Gas, KRITIS Umbrella Act (KRITIS-DachG, resilience duties), NIS2 Implementation Act, and ISO/IEC 27019:2017 (energy-supply-specific extension to ISO 27002). Complementary technical norms include IEC 62443 (industrial communication), DIN VDE 0100, FNN guidance, and BNetzA white papers on "Requirements for Secure Control and Telecommunication Systems".
+                    Beyond the BSI as national cybersecurity authority, the Federal Network Agency (BNetzA) exercises sectoral supervision. Key legal bases: BSIG §§ 28, 30–32, BSI-KritisV § 2 + Annex 1, EnWG § 11 (1b) with the BNetzA IT-Security Catalogue Electricity/Gas, KRITIS Umbrella Act (KRITIS-DachG, resilience duties), NIS2 Implementation Act, and ISO/IEC 27019:2017 (energy-supply-specific extension to ISO 27002). Complementary technical norms include IEC 62443 (industrial communication), DIN VDE 0100, FNN guidance, and BNetzA white papers on "Requirements for Secure Control and Telecommunication Systems".
 
                     ## 3. Energy-Specific Protection Goals
                     Beyond classical CIA, energy-sector goals include: supply security (n-1 criterion under EnWG § 11), frequency and voltage stability, blackstart capability, real-time requirements (< 100 ms in protection and control engineering), tamper-resistance of metering and billing data (PTB conformity, MID Directive), protection of Smart Meter Gateways (BSI TR-03109), and cyber resilience under hybrid threat scenarios. Protection-needs assessment routinely qualifies all process-control and substation-control technology with availability "high" or "very high"; this triggers mandatory risk analysis per BSI 200-3 and, in many cases, Core Protection (Kern-Absicherung) for individual target objects.
@@ -21,26 +21,26 @@ policy:
                     The progressive convergence of Operational Technology (OT) and IT — Smart-Grid, Distributed Energy Resources (DER), virtual power plants, sector coupling — demands strict architectural discipline. Office IT, Process IT, and Control technology must be segregated using the Zones-and-Conduits model per IEC 62443, augmented by Demilitarised Zones (DMZ) per BSI IT-Grundschutz building blocks NET.1.1 and NET.3.2. Remote-maintenance access (vendor service, maintenance VPN) is permitted only via jump servers with multi-factor authentication, session recording, and four-eyes approval (cross-ref BSI building block OPS.1.2.5). Smart Meter Gateways must be operated strictly per BSI Protection Profiles BSI-CC-PP-0073 and TR-03109; key material must be protected within the Hardware Security Module (HSM) of the Gateway Administrator (GWA).
 
                     ## 5. Blackstart Recovery and Emergency Management
-                    {{ tenant.legal_name }} maintains a blackstart concept per EnWG § 11 (1) and an aligned IT emergency-management programme per BSI-Standard 200-4 and building block DER.4 (cross-ref Emergency-Management Policy). The concept covers: identification of "island islands" and island-mode capability, restart sequence of ICT systems during blackstart, maintenance of control-technology communications even when public telco fails (back-up radio, public-authority radio BOS), emergency power for control rooms with UPS plus diesel generator and 72 h fuel reserve, and regular blackstart exercises at least every 24 months jointly with the Transmission System Operator. Results are documented in the emergency-exercise report and presented to auditors per BSIG § 8a (3).
+                    {{ tenant.legal_name }} maintains a blackstart concept per EnWG § 11 (1) and an aligned IT emergency-management programme per BSI-Standard 200-4 and building block DER.4 (cross-ref Emergency-Management Policy). The concept covers: identification of "island islands" and island-mode capability, restart sequence of ICT systems during blackstart, maintenance of control-technology communications even when public telco fails (back-up radio, public-authority radio BOS), emergency power for control rooms with UPS plus diesel generator and 72 h fuel reserve, and regular blackstart exercises at least every 24 months jointly with the Transmission System Operator. Results are documented in the emergency-exercise report and presented to auditors per BSIG § 39.
 
                     ## 6. Supply-Chain and Vendor Security
-                    Procurement of security-relevant components is subject to enhanced review per BSIG § 9b (prohibition of critical components) and KRITIS-DachG supply-chain resilience. Manufacturers of protection and substation-control technology, Smart Meter Gateways, telecontrol units, SCADA, and Energy Management Systems (EMS) must be vetted before contract on trustworthy origin, Cyber Resilience Act (CRA) conformity, patch lifecycle (≥ 10 years), and security-update availability. BSIG § 9b vendor declarations must be obtained and recorded in the asset inventory.
+                    Procurement of security-relevant components is subject to enhanced review per BSIG § 41 (prohibition of the use of critical components) and KRITIS-DachG supply-chain resilience. Manufacturers of protection and substation-control technology, Smart Meter Gateways, telecontrol units, SCADA, and Energy Management Systems (EMS) must be vetted before contract on trustworthy origin, Cyber Resilience Act (CRA) conformity, patch lifecycle (≥ 10 years), and security-update availability. Manufacturer statements on trustworthiness must be obtained and recorded in the asset inventory.
 
                     ## 7. Audit, Evidence, and Notification Duties
-                    Evidence of B3S implementation is provided every 24 months to the BSI per § 8a (3) BSIG via an audit per the BSI procedure description "KRITIS proof". Additionally, {{ tenant.legal_name }} provides evidence per EnWG § 11 (1b) (every two years) to BNetzA. Security incidents must be reported without delay to the BSI via the MIRROR portal (BSIG § 8b (4)); additional reporting duties may apply to BNetzA (telco disruption), the energy-network operator, the data-protection authority, and law-enforcement (cross-ref Incident-Response Policy). A supply disruption must be reported within 24 hours.
+                    Evidence of B3S implementation is provided every three years to the BSI per § 39 BSIG via an audit per the BSI procedure description "KRITIS proof". Additionally, {{ tenant.legal_name }} provides evidence per EnWG § 11 (1b) (every two years) to BNetzA. Security incidents must be reported without undue delay to the BSI via the MIRROR portal (BSIG § 32); additional reporting duties may apply to BNetzA (telco disruption), the energy-network operator, the data-protection authority, and law-enforcement (cross-ref Incident-Response Policy). A supply disruption must be reported within 24 hours.
 
                     ## 8. Interfaces to Cross-Cutting Policies
                     This sector profile complements and operationalises — does not replace — the cross-cutting mandatory policies of {{ tenant.legal_name }}: IT Security Policy (ISMS.1.A4), ISMS Concept (ISMS.1.A6), Emergency-Management Policy (DER.4), Detection Policy (DER.1), Incident-Response Policy (DER.2.1), IT-Administration and Remote-Maintenance policies (OPS.1.1.2 / OPS.1.2.5), Outsourcing Policy (OPS.2.3), Crypto Concept (CON.1), and Logging Policy (OPS.1.1.5). Conflicts between this B3S and cross-cutting policies are resolved in favour of the stricter requirement.
 
                     ## 9. Responsibilities
-                    - **Top management:** Overall responsibility, approval, resource provision (BSIG § 8a (3)).
+                    - **Top management:** Overall responsibility, approval, resource provision (BSIG § 38).
                     - **Information Security Officer (CISO):** {{ roles.isb.fullName }} — steers implementation of this sector profile.
                     - **OT Security Officer:** {{ roles.ot_security.fullName }} — technical owner for control and substation technology (mandatory under the IT-Security Catalogue).
                     - **Emergency Officer:** {{ roles.notfallbeauftragter.fullName }} — blackstart concept and recovery.
                     - **KRITIS contact to BSI:** {{ roles.kritis_contact.fullName }} — notifications, requests, audit coordination.
 
                     ## 10. Approval and Review Interval
-                    This sector policy enters into force upon signature. Review interval: 24 months (BSIG § 8a (3)) plus event-driven review on changes to BSI-KritisV thresholds, updates to the BNetzA IT-Security Catalogue, severe incidents, or topology changes. Approval chain: {{ approval.chain }}.
+                    This sector policy enters into force upon signature. Review interval: 36 months (BSIG § 39) plus event-driven review on changes to BSI-KritisV thresholds, updates to the BNetzA IT-Security Catalogue, severe incidents, or topology changes. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -53,13 +53,13 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Water Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 3 + DVGW W 1060 (drinking water) + DVGW W 1100 (IT security) + DWA-M 1060 (wastewater) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 3 + DVGW W 1060 (drinking water) + DVGW W 1100 (IT security) + DWA-M 1060 (wastewater) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39)*
 
                     ## 1. Scope and Thresholds
-                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Water sector that exceed BSI-KritisV § 3 + Annex 2 thresholds (500,000 persons supplied for drinking water; 500,000 connected for wastewater). Covered are drinking-water abstraction, treatment, and distribution as well as wastewater disposal and treatment. The duties of BSIG § 8a (state of the art) and § 8b (notification) plus the supplementary technical rule sets DVGW W 1100 ("IT Security for Water Utilities") and DWA-M 1060 ("IT Security for Wastewater Plants") apply.
+                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Water sector that exceed BSI-KritisV § 3 + Annex 2 thresholds (500,000 persons supplied for drinking water; 500,000 connected for wastewater). Covered are drinking-water abstraction, treatment, and distribution as well as wastewater disposal and treatment. The duties of BSIG §§ 30, 31 (state of the art) and § 32 (notification) plus the supplementary technical rule sets DVGW W 1100 ("IT Security for Water Utilities") and DWA-M 1060 ("IT Security for Wastewater Plants") apply.
 
                     ## 2. Supervision and Legal Landscape
-                    Sectoral expert supervision lies with the public-health offices (Drinking Water Ordinance, Infection Protection Act) and the Land water-management authorities (Water Resources Act, Wastewater Ordinance). Cybersecurity supervision by the BSI. Key legal bases: BSIG §§ 8a/8b, BSI-KritisV § 3 + Annex 2, Drinking Water Ordinance (TrinkwV), Water Resources Act (WHG), KRITIS-DachG, NIS2 Implementation Act. Technical rule sets: DVGW W 1000 (qualification and organisation of water utilities), DVGW W 1060, DVGW W 1100, DWA-M 1060, DIN EN 15975 (security of drinking-water supply).
+                    Sectoral expert supervision lies with the public-health offices (Drinking Water Ordinance, Infection Protection Act) and the Land water-management authorities (Water Resources Act, Wastewater Ordinance). Cybersecurity supervision by the BSI. Key legal bases: BSIG §§ 30–32, BSI-KritisV § 3 + Annex 2, Drinking Water Ordinance (TrinkwV), Water Resources Act (WHG), KRITIS-DachG, NIS2 Implementation Act. Technical rule sets: DVGW W 1000 (qualification and organisation of water utilities), DVGW W 1060, DVGW W 1100, DWA-M 1060, DIN EN 15975 (security of drinking-water supply).
 
                     ## 3. Water-Specific Protection Goals
                     Focus on availability (supply and disposal as constitutional services of general interest under Art. 28 GG), integrity of process control (manipulation of chlorination, filtration, or pressure regulation can directly harm public health), and authenticity of measurement and control data. Protection-needs assessment routinely qualifies control technology (PCS, SCADA) with "high" or "very high" availability and integrity; mandatory risk analysis per BSI 200-3 follows.
@@ -71,16 +71,16 @@ policy:
                     {{ tenant.legal_name }} maintains an emergency concept per BSI 200-4 and DVGW W 1020 ("Securing the Drinking-Water Supply in Crisis Situations"). The concept covers: emergency operating procedures on PCS failure (manual control, on-site level reading), emergency power for pumping stations and elevated tanks (UPS plus diesel generator, ≥ 72 h fuel reserve), redundant communication paths to control rooms, emergency drinking-water supply per WasSG with emergency wells, supply duties to THW and Federal Armed Forces in the V-case, and regular emergency exercises every 24 months. Cross-ref Emergency-Management Policy (DER.4).
 
                     ## 6. Vendor and Supply-Chain Duties
-                    Manufacturers of process-control systems and SCADA (e.g. industrial PLC, distributed control systems) must be contractually bound to: patch lifecycle ≥ 10 years, provision of cryptographically signed firmware updates, cooperation in the KRITIS audit, Cyber Resilience Act conformity, and § 9b BSIG "trustworthy origin" warranty. Software Bills of Materials (SBOM) per NIST SP 800-218 must be requested and stored in the asset inventory.
+                    Manufacturers of process-control systems and SCADA (e.g. industrial PLC, distributed control systems) must be contractually bound to: patch lifecycle ≥ 10 years, provision of cryptographically signed firmware updates, cooperation in the KRITIS audit, Cyber Resilience Act conformity, and statements on trustworthy origin (prohibition of critical components: § 41 BSIG). Software Bills of Materials (SBOM) per NIST SP 800-218 must be requested and stored in the asset inventory.
 
                     ## 7. Notification and Evidence
-                    Disruptions affecting drinking-water supply must be reported without delay to the BSI (MIRROR) and to the competent public-health office (BSIG § 8b (4) + § 16 IfSG). For microbiological or chemical impact, the duty to notify per § 16 TrinkwV applies additionally. Evidence per BSIG § 8a (3) every 24 months to the BSI; alternatively, BSI recognition of this B3S per BSIG § 8a (2) reduces audit scope.
+                    Disruptions affecting drinking-water supply must be reported without undue delay to the BSI (MIRROR) and to the competent public-health office (BSIG § 32 + § 16 IfSG). For microbiological or chemical impact, the duty to notify per § 16 TrinkwV applies additionally. Evidence per BSIG § 39 every three years to the BSI; alternatively, BSI recognition of this B3S per BSIG § 30 reduces audit scope.
 
                     ## 8. Interfaces to Cross-Cutting Policies
                     This sector profile complements: IT Security Policy (ISMS.1.A4), Emergency-Management Policy (DER.4), Backup Concept (CON.3), Detection (DER.1), Incident Response (DER.2.1), Outsourcing (OPS.2.3), Crypto Concept (CON.1). Conflicts resolve in favour of the stricter requirement.
 
                     ## 9. Responsibilities
-                    - **Top management:** Overall responsibility, resource provision (BSIG § 8a (3)).
+                    - **Top management:** Overall responsibility, resource provision (BSIG § 38).
                     - **CISO:** {{ roles.isb.fullName }} — ISMS steering.
                     - **OT Security Officer:** {{ roles.ot_security.fullName }} — PCS/SCADA security.
                     - **Water Protection Officer:** owns hygienic-technical objectives per DVGW.
@@ -100,10 +100,10 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) IT/Telco Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 6 + TKG § 165 + BNetzA Security Requirements Catalogue + ETSI EN 303 645 (devices) + BSI TR-03116 | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 6 + TKG § 165 + BNetzA Security Requirements Catalogue + ETSI EN 303 645 (devices) + BSI TR-03116 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39)*
 
                     ## 1. Scope and Thresholds
-                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the IT/Telco sector that exceed BSI-KritisV § 6 + Annex 6 thresholds (subscribers for voice/data services, switching/transmission capacity, importance as access node/IXP, Domain Registry, DNS Resolver, Trust Service Provider, cloud computing). Duties arise from BSIG §§ 8a/8b plus the German Telecommunications Act (TKG), notably § 165 (security concept), § 167 (incident reporting), and § 168 (BNetzA orders).
+                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the IT/Telco sector that exceed BSI-KritisV § 6 + Annex 6 thresholds (subscribers for voice/data services, switching/transmission capacity, importance as access node/IXP, Domain Registry, DNS Resolver, Trust Service Provider, cloud computing). Duties arise from BSIG §§ 30–32 plus the German Telecommunications Act (TKG), notably § 165 (security concept), § 167 (incident reporting), and § 168 (BNetzA orders).
 
                     ## 2. Dual Supervision: BSI and BNetzA
                     The IT/Telco sector is subject to two parallel supervision regimes: BSI as cybersecurity authority (BSIG) and BNetzA as sectoral regulator (TKG). A security concept per TKG § 165 must be submitted to BNetzA and aligned with the BNetzA Security Requirements Catalogue. Both authorities can audit independently; {{ tenant.legal_name }} maintains a unified evidence corpus that satisfies both. Cross-ref ENISA Threat Landscape Report and EECC (European Electronic Communications Code, Directive (EU) 2018/1972).
@@ -118,7 +118,7 @@ policy:
                     Where {{ tenant.legal_name }} provides cloud-computing services (IaaS, PaaS, SaaS) of a scale falling under BSI-KritisV § 6 (1) No. 5, the following are mandatory: application of the BSI C5 criteria catalogue (Type II audit by chartered auditor), Data Protection Impact Assessment (GDPR Art. 35) for all high-risk processing, EU/EEA data residency per Schrems II case-law, encryption per BSI TR-02102, and binding Standard Contractual Clauses (SCC) for third-country transfers. Trust services (eIDAS) are additionally subject to BNetzA supervision and the Common Criteria regime.
 
                     ## 6. Telco-Specific Notification Duties
-                    Disruptions must be reported multiple ways: to BSI per BSIG § 8b (MIRROR portal); to BNetzA per TKG § 168 (telco-specific format); to the Data Protection Authority per GDPR Art. 33 (within 72 h); and to the Federal Commissioner for Data Protection (BfDI) for federal-related services. Where lawful-intercept or subscriber-data exfiltration is involved, the TKUEV notification chain applies additionally. Notifications are coordinated by the KRITIS contact ({{ roles.kritis_contact.fullName }}) and the DPO ({{ roles.dpo.fullName }}). Cross-ref Incident-Response Policy (DER.2.1).
+                    Disruptions must be reported multiple ways: to BSI per BSIG § 32 (MIRROR portal); to BNetzA per TKG § 168 (telco-specific format); to the Data Protection Authority per GDPR Art. 33 (within 72 h); and to the Federal Commissioner for Data Protection (BfDI) for federal-related services. Where lawful-intercept or subscriber-data exfiltration is involved, the TKUEV notification chain applies additionally. Notifications are coordinated by the KRITIS contact ({{ roles.kritis_contact.fullName }}) and the DPO ({{ roles.dpo.fullName }}). Cross-ref Incident-Response Policy (DER.2.1).
 
                     ## 7. End-Device and IoT Security
                     Where {{ tenant.legal_name }} ships end-customer devices (CPE, mobile modems, cable modems, IoT hubs), ETSI EN 303 645 applies as minimum standard (no default password, update mechanism, vulnerability disclosure policy). With the EU Cyber Resilience Act (CRA) entering into force from 2027, additional CRA requirements apply (Software Bill of Materials, cryptographically signed firmware, automatic security updates).
@@ -127,7 +127,7 @@ policy:
                     This sector profile complements: IT Security Policy (ISMS.1.A4), Crypto Concept (CON.1), IAM Policy (ORP.4), Privacy Policy (CON.2 / GDPR), Outsourcing (OPS.2.3), Cloud-Usage Policy (OPS.2.2), Detection (DER.1), Incident Response (DER.2.1), Emergency-Management Policy (DER.4).
 
                     ## 9. Responsibilities
-                    - **Top management:** Overall responsibility per BSIG § 8a, TKG § 165.
+                    - **Top management:** Overall responsibility per BSIG § 38, TKG § 165.
                     - **CISO:** {{ roles.isb.fullName }} — steers B3S implementation.
                     - **DPO:** {{ roles.dpo.fullName }} — GDPR + § 109 BDSG.
                     - **Telco Security Officer:** owns the TKG § 165 security concept towards BNetzA.
@@ -135,7 +135,7 @@ policy:
                     - **KRITIS contact:** {{ roles.kritis_contact.fullName }} — interface to BSI.
 
                     ## 10. Approval
-                    Review interval: 24 months (BSIG § 8a (3)) plus event-driven on BNetzA Security Requirements Catalogue updates, new ENISA threat landscape, or severe incidents. Approval chain: {{ approval.chain }}.
+                    Review interval: 36 months (BSIG § 39) plus event-driven on BNetzA Security Requirements Catalogue updates, new ENISA threat landscape, or severe incidents. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -148,7 +148,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Finance/Insurance Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3)) plus annual BaFin reporting*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + KWG §§ 25a/b + DORA (EU 2022/2554) + MaRisk AT 11.2 + VAG § 23/26/32 + ZAG | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39) plus annual BaFin reporting*
 
                     ## 1. Scope and Duty Catalogue
                     This sector profile is binding for finance and insurance providers of {{ tenant.legal_name }} that are supervised under BSI-KritisV § 7 or directly as financial entities per Art. 2 DORA. Covered are credit institutions (KWG), investment firms (WpIG), insurers (VAG), pension funds (VAG), payment service providers (ZAG), e-money institutions (ZAG), capital management companies (KAGB), central counterparties (CCP), and central securities depositories (CSDR). Since 17 January 2025, DORA applies as lex specialis and supersedes the national supervisory communications BAIT/VAIT/KAIT/ZAIT. MaRisk AT 11.2 (outsourcing) remains applicable.
@@ -159,7 +159,7 @@ policy:
                     ## 3. DORA Pillar Mapping
                     DORA's duty framework is structured in five pillars addressed in this B3S:
                     1. **ICT Risk Management** (Art. 5-15) — governance, risk inventory, protection objectives, asset classification, crypto lifecycle.
-                    2. **ICT-related Incident Reporting** (Art. 17-23) — four-tier classification, Major-ICT-Incident notification to BaFin/Bundesbank within 4 hours initial notification, 72 h interim report, 1 month final report.
+                    2. **ICT-related Incident Reporting** (Art. 17-23) — classification under Art. 18 DORA; reporting of major ICT-related incidents to BaFin: initial notification within 4 hours of classification as major and at the latest 24 hours after becoming aware, intermediate report at the latest 72 hours after the initial notification, final report at the latest one month after the latest intermediate report (Delegated Regulation (EU) 2025/301 Art. 5).
                     3. **Digital Operational Resilience Testing** (Art. 24-27) — TLPT (Threat-Led Penetration Testing) every 3 years for significant institutions, annual resilience tests for all financial entities.
                     4. **Third-Party Risk** (Art. 28-44) — Register of Information (RoI) for all ICT third-party service providers, critical CTPP under direct ESA oversight (Oversight Framework).
                     5. **Information Sharing** (Art. 45) — voluntary threat-intelligence sharing within GDPR limits.
@@ -168,7 +168,7 @@ policy:
                     Outsourcing arrangements are subject to a three-stage materiality test: (a) materiality per MaRisk AT 9 / KWG § 25b, (b) criticality per DORA Art. 28, (c) classification as cloud-computing outsourcing per the EBA Cloud Outsourcing Guidelines. Contracts must contain: audit rights (BaFin + internal audit + ESAs), sub-outsourcing approval requirement, EU/EEA data residency, exit strategy and emergency handover, technical and organisational measures (TOMs) per DORA RTS Art. 30. Cross-ref Outsourcing/Vendor Policy (OPS.2.3).
 
                     ## 5. ICT Incident Reporting (DORA Art. 17 ff.)
-                    Major ICT incidents must be reported within 4 hours of classification initially to BaFin (MVP portal), with cross-notification to Bundesbank, ESAs, and BSI (BSIG § 8b). Classification criteria per RTS Art. 18: number of customers affected, geographical reach, data criticality, reputational impact, financial loss, duration, system criticality. Significant cyber threats are also notifiable. Cross-ref Incident-Response Policy (DER.2.1).
+                    Major ICT-related incidents are reported to BaFin (MVP portal) within 4 hours of classification as major and at the latest 24 hours after becoming aware (Delegated Regulation (EU) 2025/301 Art. 5); national law decides which further bodies receive the report (Art. 19(1) DORA). Classification criteria under Art. 18(1) DORA: number and relevance of affected clients including reputational impact, duration, geographical spread, data losses, criticality of services, economic impact. Significant cyber threats may be reported voluntarily (Art. 19(2) DORA). Cross-ref Incident-Response Policy (DER.2.1).
 
                     ## 6. Operational Resilience Testing (DORA Art. 24-27)
                     Mandatory test types: vulnerability assessment (annual), network security assessment, source-code review for critical in-house developments, performance testing, end-to-end testing, penetration testing (≥ every 3 years; for significant institutions with TLPT methodology per TIBER-EU). TLPT requirements: White Team in the line, Red Team via external providers with minimum experience, Threat-Intelligence provider, BaFin/Bundesbank participation in scoping and test closure. Evidence is documented in run-books and the DORA Resilience Report.
@@ -188,7 +188,7 @@ policy:
                     - **Compliance Officer:** owns regulatory compliance to BaFin/Bundesbank.
 
                     ## 10. Approval
-                    Review interval: 24 months (BSIG § 8a (3)); annual BaFin/Bundesbank audits (PrPV/MaRisk audit); TLPT every 3 years for significant institutions. Event-driven review on DORA RTS updates, Major Incidents, or business-model change. Approval chain: {{ approval.chain }}.
+                    Review interval: 36 months (BSIG § 39); annual BaFin/Bundesbank audits (PrPV/MaRisk audit); TLPT every 3 years for significant institutions. Event-driven review on DORA RTS updates, Major Incidents, or business-model change. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -201,10 +201,10 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Healthcare Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + GDPR Art. 9 + MDR (EU 2017/745) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (§ 75c SGB V (2) + BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 7 + KHZG + § 75c SGB V + DigiG + GDPR Art. 9 + MDR (EU 2017/745) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (§ 75c SGB V (2) + BSIG § 39)*
 
                     ## 1. Scope and Thresholds
-                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Healthcare sector that exceed BSI-KritisV § 7 + Annex 5 thresholds (hospitals: ≥ 30,000 inpatient cases/year; pharmacies/labs: production/distribution volumes; insurers: insured persons). Duties arise from BSIG § 8a, complemented by § 75c SGB V (independent IT-security duty for all hospitals regardless of KRITIS threshold), KHZG (Hospital Future Act, IT-security funding component), and DigiG. The "B3S Medical Care" of the German Hospital Federation (DKG), recognised by the BSI per BSIG § 8a (2), is the applicable industry standard.
+                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Healthcare sector that exceed BSI-KritisV § 7 + Annex 5 thresholds (hospitals: ≥ 30,000 inpatient cases/year; pharmacies/labs: production/distribution volumes; insurers: insured persons). Duties arise from BSIG §§ 30, 31, complemented by § 75c SGB V (independent IT-security duty for all hospitals regardless of KRITIS threshold), KHZG (Hospital Future Act, IT-security funding component), and DigiG. The "B3S Medical Care" of the German Hospital Federation (DKG), recognised by the BSI per BSIG § 30, is the applicable industry standard.
 
                     ## 2. Sectoral Supervision and Legal Landscape
                     Supervision by the BSI (cybersecurity), the competent hospital supervisory authorities of the Länder (hospital laws), the supervisory boards of the Statutory Health Insurance Physicians Associations (statutory-physician sector), the Federal Institute for Drugs and Medical Devices (BfArM, medical-device safety), and the Land data-protection authorities. Legal bases: BSIG, BSI-KritisV § 7, § 75c SGB V, KHG, KHZG, DigiG, GDPR Art. 9 (health data as special category), § 22 BDSG, § 203 StGB (professional secrecy), MDR (EU 2017/745) for medical devices, IfSG (infection protection). Technical anchors: B3S DKG, ISO/IEC 80001-1 (Medical IT Networks), DIN EN 80001-1.
@@ -236,7 +236,7 @@ policy:
                     - **Emergency/BCM Officer:** {{ roles.bcm.fullName }} — emergency care.
 
                     ## 10. Approval
-                    Review interval: 24 months (BSIG § 8a (3) / § 75c SGB V (2)). Event-driven on MDR/IVDR updates, gematik specification changes, KHZG funding-decision audits, or severe incidents. Approval chain: {{ approval.chain }}.
+                    Review interval: 36 months (BSIG § 39 / § 75c SGB V (2)). Event-driven on MDR/IVDR updates, gematik specification changes, KHZG funding-decision audits, or severe incidents. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -249,7 +249,7 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Transport/Traffic Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 5 + AEG (railway) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 5 + AEG (railway) + LuftSiG + SeeSchG + StVG + GGVSEB + EU 2022/2557 (CER) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39)*
 
                     ## 1. Scope and Sub-Sectors
                     This sector profile is binding for facilities of {{ tenant.legal_name }} in the Transport and Traffic sector that qualify per BSI-KritisV § 5 + Annex 4. Covered are: aviation (air traffic control, airports, airlines), rail (rail-infrastructure operators, railway undertakings, interlocking systems, ZB-MAN), shipping (port facilities, maritime and inland waterway), road traffic (motorway operations, traffic-control centres, logistics hubs), postal services (universal letter service). Thresholds per BSI-KritisV Annex 4.
@@ -275,7 +275,7 @@ policy:
 
                     ## 6. Notification Duties
                     Security incidents are reportable to:
-                    - BSI per BSIG § 8b (cyber incidents).
+                    - BSI per BSIG § 32 (cyber incidents).
                     - Sectoral supervisory authority (LBA/EASA, EBA/ERA, BSH, BNetzA, BAG).
                     - For personal injury, additionally Federal Bureau of Aircraft Accident Investigation (BFU), Federal Bureau of Railway Accident Investigation (BEU), Federal Bureau of Maritime Casualty Investigation (BSU).
                     - Data Protection Authority for personal-data incidents (GDPR Art. 33).
@@ -289,7 +289,7 @@ policy:
                     This sector profile complements: IT Security Policy (ISMS.1.A4), Emergency-Management Policy (DER.4), Detection (DER.1), Incident Response (DER.2.1), Outsourcing Policy (OPS.2.3), Crypto Concept (CON.1), Patch-Management Policy (OPS.1.1.3), IT-Administration Policy (OPS.1.1.2), Remote-Maintenance Policy (OPS.1.2.5).
 
                     ## 9. Responsibilities
-                    - **Top management:** Overall responsibility per BSIG § 8a.
+                    - **Top management:** Overall responsibility per BSIG § 38.
                     - **CISO:** {{ roles.isb.fullName }} — ISMS steering.
                     - **OT Security Officer:** {{ roles.ot_security.fullName }} — securing traffic-control technology.
                     - **Safety Officer (sector-dependent):** Railway Safety Officer / SMS Manager Aviation / DPA Ship (Designated Person Ashore).
@@ -297,7 +297,7 @@ policy:
                     - **KRITIS contact:** {{ roles.kritis_contact.fullName }}.
 
                     ## 10. Approval
-                    Review interval: 24 months (BSIG § 8a (3)). Event-driven on changes to sectoral norms (TS 50701, DO-326A, IMO 2021), major incidents, or topology change. Approval chain: {{ approval.chain }}.
+                    Review interval: 36 months (BSIG § 39). Event-driven on changes to sectoral norms (TS 50701, DO-326A, IMO 2021), major incidents, or topology change. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -310,10 +310,10 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) Food Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8a + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSIG § 8a (3))*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 30, 31 + BSI-KritisV § 4 + LFGB + ErnSiG + IFS Food + ISO 22000 (HACCP) + EU 2022/2557 (CER) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 36 months (BSIG § 39)*
 
                     ## 1. Scope and Thresholds
-                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Food sector that exceed BSI-KritisV § 4 + Annex 3 thresholds (food production, processing, retail with annual minimum throughput; water plants for food production). Covered notably: slaughterhouses (meat ≥ 434,500 t/y), dairy (≥ 350,000 t/y), bakery (≥ 1,733,500 t/y), food retail (logistics and distribution centres). Duties arise from BSIG § 8a + § 8b plus the Food Supply Security Act (ErnSiG) and the Supply Security Act for the V-case.
+                    This sector profile is binding for facilities of {{ tenant.legal_name }} in the Food sector that exceed BSI-KritisV § 4 + Annex 3 thresholds (food production, processing, retail with annual minimum throughput; water plants for food production). Covered notably: slaughterhouses (meat ≥ 434,500 t/y), dairy (≥ 350,000 t/y), bakery (≥ 1,733,500 t/y), food retail (logistics and distribution centres). Duties arise from BSIG §§ 30–32 plus the Food Supply Security Act (ErnSiG) and the Supply Security Act for the V-case.
 
                     ## 2. Supervision and Legal Landscape
                     Sectoral expert supervision by the Federal Ministry of Food and Agriculture (BMEL) and the Federal Office for Agriculture and Food (BLE). Food-safety supervision by the Land food-control authorities. Cybersecurity supervision by the BSI. Legal bases: BSIG, BSI-KritisV § 4, LFGB (Food and Feed Code), Reg. (EC) 178/2002 (Food Basis), Reg. (EC) 852/2004 (food hygiene), ErnSiG, EU 2022/2557 (CER), KRITIS-DachG. Technical rule sets: ISO 22000 (Food Safety Management), HACCP, IFS Food, BRC Global Standard.
@@ -332,7 +332,7 @@ policy:
 
                     ## 7. Notification Duties
                     Security incidents are reportable to:
-                    - BSI per BSIG § 8b (cyber incidents, MIRROR portal).
+                    - BSI per BSIG § 32 (cyber incidents, MIRROR portal).
                     - BLE and, where applicable, Land food-control authorities for food-safety impact.
                     - RASFF on acute health hazard (within 24 h).
                     - Data-protection authorities for personal-data incidents (GDPR Art. 33).
@@ -343,7 +343,7 @@ policy:
                     This sector profile complements: IT Security Policy (ISMS.1.A4), Emergency-Management Policy (DER.4), Outsourcing Policy (OPS.2.3 — logistics outsourcing, contract filling, cold logistics), Detection (DER.1), Incident Response (DER.2.1), Patch Management (OPS.1.1.3 — note: patches on OT plants require HACCP validation), IT Administration (OPS.1.1.2), Backup Concept (CON.3 — recipes, batch logs).
 
                     ## 9. Responsibilities
-                    - **Top management:** Overall responsibility per BSIG § 8a and LFGB.
+                    - **Top management:** Overall responsibility per BSIG § 38 and LFGB.
                     - **CISO:** {{ roles.isb.fullName }} — ISMS steering.
                     - **OT Security Officer:** {{ roles.ot_security.fullName }} — protection of production plants, MES, SCADA.
                     - **HACCP/Food-Safety Officer:** owns the Cyber/Hygiene-CCP interface.
@@ -351,7 +351,7 @@ policy:
                     - **KRITIS contact:** {{ roles.kritis_contact.fullName }}.
 
                     ## 10. Approval
-                    Review interval: 24 months (BSIG § 8a (3)). Event-driven on IFS/BRC re-audits, food-hygiene-regulation updates, change of production plants, or severe incidents. Approval chain: {{ approval.chain }}.
+                    Review interval: 36 months (BSIG § 39). Event-driven on IFS/BRC re-audits, food-hygiene-regulation updates, change of production plants, or severe incidents. Approval chain: {{ approval.chain }}.
 
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
@@ -364,13 +364,13 @@ policy:
                 body: |-
                     # Sector-Specific Security Standard (B3S) State and Public Administration Sector — {{ tenant.legal_name }}
 
-                    *Document class: Sector profile (B3S) | Norm anchor: BSIG § 8 (UP Bund) + Federal IT Consolidation + OZG + Register Modernisation + GDPR + SUEG + VSA | Edition: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Language: English | Review interval: 24 months (BSI guidance UP Bund) plus event-driven*
+                    *Document class: Sector profile (B3S) | Norm anchor: BSIG §§ 43, 44 (UP Bund) + Federal IT Consolidation + OZG + Register Modernisation + GDPR + SUEG + VSA | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review interval: 24 months (BSI guidance UP Bund) plus event-driven*
 
                     ## 1. Scope and Position of the Federal Government
-                    This sector profile is binding for entities of {{ tenant.legal_name }} in the State and Administration sector. The federal administration is generally exempt from KRITIS classification under BSI-KritisV but is subject to direct duties (operationalised via the UP Bund — Federal Implementation Plan) per BSIG § 8 (Minimum Standards) and to BSIG § 8a for KRITIS-classified public-sector entities. Covered are: federal ministries, federal upper authorities, federal institutes, public-law corporations, entities with sovereign tasks (e.g. ITZBund, BSI, BfArM, BLE). At Land level, the Land implementation plans (UP Land/Kommune) and the administrative provisions of the Interior Ministries apply analogously.
+                    This sector profile is binding for entities of {{ tenant.legal_name }} in the State and Administration sector. The federal administration is generally exempt from KRITIS classification under BSI-KritisV but is subject to direct duties (operationalised via the UP Bund — Federal Implementation Plan) per BSIG § 44 (requirements of the BSI) and to BSIG §§ 30, 31 for KRITIS-classified public-sector entities. Covered are: federal ministries, federal upper authorities, federal institutes, public-law corporations, entities with sovereign tasks (e.g. ITZBund, BSI, BfArM, BLE). At Land level, the Land implementation plans (UP Land/Kommune) and the administrative provisions of the Interior Ministries apply analogously.
 
                     ## 2. Supervision and Legal Landscape
-                    Supervision by the BSI as national cybersecurity authority for federal entities (BSIG § 8 (2) + § 13). Federal IT consolidation by ITZBund under the lead of BMI. Data-protection supervision by BfDI for federal entities; by Land Data Protection Officers for Land/municipal entities. Additionally: Security Clearance Act (SUEG, personnel security clearance), Classified Material Directive (VSA, classified-information protection), counter-espionage powers of the BfV. Legal bases: BSIG §§ 8 ff., E-Government Act (EGovG), Online Access Act (OZG, succeeded by the Register Modernisation Act and the OZG amendment), GDPR + BDSG, SUEG, VSA, VS-NfD circular.
+                    Supervision by the BSI as national cybersecurity authority for federal entities (BSIG §§ 13, 44). Federal IT consolidation by ITZBund under the lead of BMI. Data-protection supervision by BfDI for federal entities; by Land Data Protection Officers for Land/municipal entities. Additionally: Security Clearance Act (SUEG, personnel security clearance), Classified Material Directive (VSA, classified-information protection), counter-espionage powers of the BfV. Legal bases: BSIG §§ 43 ff., E-Government Act (EGovG), Online Access Act (OZG, succeeded by the Register Modernisation Act and the OZG amendment), GDPR + BDSG, SUEG, VSA, VS-NfD circular.
 
                     ## 3. Protection Goals and Classified Material
                     Public-administration goals include: confidentiality (legal duties of confidentiality and secrecy, protection of personal administrative data, classified-material protection), integrity (tamper-resistance of decisions, files, registers), authenticity (citizen identification via eID/online ID), availability (continuity of administrative procedures, especially sovereign tasks), tamper-resistance of voting systems and registers. Classified material is classified per VSA into VS-NfD, VS-CONFIDENTIAL, SECRET, TOP SECRET and must be protected physically and cryptographically accordingly.
@@ -391,7 +391,7 @@ policy:
                     Persons with access to classified-material areas or to security-sensitive posts are subject to security clearance per SUEG (levels Ue1, Ue2, Ue3 or Ue3 with extended security measures). Security clearance is conducted by the competent Security Officer ({{ roles.security_clearance_officer.fullName }}) in coordination with BfV. Cross-ref Personnel Policy (ORP.2).
 
                     ## 9. Responsibilities
-                    - **Authority leadership:** Overall responsibility per BSIG § 8 + UP Bund.
+                    - **Authority leadership:** Overall responsibility per BSIG § 43 + UP Bund.
                     - **IT Security Officer (CISO) of the authority:** {{ roles.isb.fullName }} — ISMS steering.
                     - **DPO of the authority:** {{ roles.dpo.fullName }} — GDPR/BDSG.
                     - **Security Officer:** owns classified-material protection, personnel clearance (SUEG/VSA).
@@ -405,4 +405,4 @@ policy:
                     Approved by [Top Management] on [Date] — Signature: ____________________
 
                     ---
-                    *Cross-ref BSIG §§ 8, 13, UP Bund, EGovG, OZG, RegisterModG, GDPR Art. 6/9/35, BDSG, SUEG, VSA, eIDAS Reg. (EU) 910/2014, BSI TR-02102, BSI TR-03127, BSI TR-03116, ITZBund standard framework.*
+                    *Cross-ref BSIG §§ 13, 44, UP Bund, EGovG, OZG, RegisterModG, GDPR Art. 6/9/35, BDSG, SUEG, VSA, eIDAS Reg. (EU) 910/2014, BSI TR-02102, BSI TR-03127, BSI TR-03116, ITZBund standard framework.*

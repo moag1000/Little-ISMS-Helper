@@ -355,6 +355,18 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Zugriffsrichtlinie verlangt zusätzlich den zweiten Faktor für kritische und öffentlich erreichbare Systeme. Die
   Branchenvorlagen Finanzsektor und KRITIS empfehlen weiter „alle Benutzerkonten“, jetzt als Empfehlung statt Pflicht.
   Betreiber: Leitlinie neu erzeugen.
+  Alle Richtlinienvorlagen (alle Normen): Umlaute statt „ae/oe/ue“, ohne Generatorangaben („Sprache: …“, „Edition: …“),
+  und jede offene Zeit- oder Turnusangabe benutzt das Wort aus Abschnitt 11 der Leitlinie („ad hoc“ → „anlassbezogen“,
+  „periodisch“ → „regelmäßig“, „kontinuierlich“ → „laufend“, „umgehend“ → „unverzüglich“ usw.); feste Begriffe aus
+  Normen und Gesetzen („kontinuierliche Verbesserung“, „kontinuierliche Authentifizierung“) bleiben. Korrigiert am
+  Primärtext: DORA verlangt für IoCs keine 24-Stunden-Frist (Art. 13 Abs. 1: Informationen sammeln; die 24 Stunden sind
+  als interne Vorgabe gekennzeichnet), das Zwangsgeld bis 1 % des Tagesumsatzes trifft kritische IKT-Drittdienstleister
+  (Art. 35), nicht Finanzunternehmen nach Art. 50; die KRITIS-Vorlage nennt die DORA-Erstmeldung jetzt „4 Stunden nach
+  Einstufung, spätestens 24 Stunden nach Kenntnis“ (Delegierte Verordnung (EU) 2025/301 Art. 5), die Meldung erheblicher
+  Cyberbedrohungen als freiwillig (Art. 19 Abs. 2). BSIG-Verweise folgen der Nummerierung seit dem NIS2UmsuCG
+  (§ 8a → §§ 30, 31; § 8b → § 32; Nachweis § 39 alle drei Jahre statt 24 Monate; Leitungspflichten § 38; § 9b → § 41,
+  ohne die dort nicht geregelte „Garantieerklärung“; Bundesverwaltung §§ 43, 44). Der KRITIS-Check des Richtlinien-Assistenten
+  erkennt alte und neue Verweise. Betreiber: Richtlinien neu erzeugen.
 - **Barrierefreiheit (Instanz-Sonde):** Gefahr-Schaltflächen auf Warnbannern, `.link-primary`-Links und der deaktivierte Eintrag der Seitenzahlen (`aria-label` ohne Rolle) erfüllen WCAG AA in Hell und Dunkel; die Kontrastfunde der Sonde auf SoA und anderen Seiten waren zum Teil Messartefakte beim Themewechsel (Übergänge), die Sonde misst jetzt nach Abschluss. Betreiber müssen nichts tun.
 - **Freigabekette für Dokumente setzt den Dokumentstatus (Statusbrücke repariert):** Eine abgeschlossene Kette
   (z. B. „Policy Approval“) bringt das Dokument jetzt über den Lebenszyklus auf „freigegeben“ (vorher blieb es

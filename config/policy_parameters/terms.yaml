@@ -7,6 +7,8 @@
 #
 # Keys beside the parameter fields (read by App\Service\PolicyWizard\Terms\PolicyTerms):
 #   words:           the canonical word per language, the one a reworked policy uses
+#   forms:           further forms of the canonical word where the language does not inflect it (English "regular" beside
+#                    "regularly"); they count as the canonical word
 #   synonyms:        words with the same meaning; texts not yet reworked still use them, the Leitlinie lists them so
 #                    nothing is undefined, the contract test counts them per policy (N4 replaces them)
 #   stricter_than:   a term whose value this one must not exceed, compared in hours (hours, working_days × 8)
@@ -62,9 +64,10 @@ term_timely:
   wizard_step: none
   labels: { de: "„zeitnah“ (Arbeitstage)", en: "“in a timely manner” (working days)" }
   words: { de: zeitnah, en: in a timely manner }
+  forms: { en: [timely] }
   synonyms:
     de: [kurzfristig, zügig]
-    en: [timely]
+    en: []
 term_in_good_time:
   category: terms
   type: int
@@ -90,6 +93,7 @@ term_regularly:
   wizard_step: none
   labels: { de: "„regelmäßig“ (höchstens Monate)", en: "“regularly” (at most months)" }
   words: { de: regelmäßig, en: regularly }
+  forms: { en: [regular] }
   synonyms:
     de: [periodisch, turnusmäßig, wiederkehrend]
-    en: [periodically, periodic, regular, recurring]
+    en: [periodically, periodic, recurring]

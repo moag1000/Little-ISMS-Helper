@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Information Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Normative anchor: ISO/IEC 27001:2022 Clause 5.2 | Language: British English | Review interval: {{ review.interval_months }} months*
+                    *Document class: Policy | Normative anchor: ISO/IEC 27001:2022 Clause 5.2 | Review interval: {{ review.interval_months }} months*
 
                     ## 1. Purpose
                     This Information Security Policy is issued by the top management of {{ tenant.legal_name }} and constitutes the highest normative statement of the information security management system (ISMS). It governs all subordinate topic-specific policies, procedures and work instructions. This policy is appropriate to the purpose of the organisation and provides the framework for setting information security objectives in accordance with ISO/IEC 27001:2022, Cl. 5.2 a) and b). It commits the organisation to satisfying applicable requirements and to the continual improvement of the ISMS in accordance with Cl. 5.2 c) and d).
@@ -95,7 +95,7 @@ policy:
                     - **appropriate** (legal term): what is appropriate depends on risk, state of the art and effort. The organisation records the reasons for its choice with the risk or in the statement of applicability; the reasons make the choice verifiable but do not replace the legal assessment of the individual case.
                     
                     ### Time terms
-                    These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning. The internal value next to them is an upper limit for the normal case: it makes the duty concrete, it does not replace it, and meeting the value does not by itself fulfil the legal duty. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events immediately: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
+                    These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning, and fixed terms of standards and laws (such as "continual improvement") keep the meaning of their source. The internal value next to them is an upper limit for the normal case: it makes the duty concrete, it does not replace it, and meeting the value does not by itself fulfil the legal duty. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events immediately: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
                     
                     | Term | Meaning | Internal value |
                     |---|---|---|
@@ -229,7 +229,7 @@ policy:
                     The organisation logs the use of IT systems pursuant to the Logging & Monitoring Policy for the purposes of information security, incident analysis and compliance. Processing complies with Article 6(1)(c) and (f) GDPR, the German BDSG, and the works-council agreements in place. Content monitoring of correspondence does not take place absent specific cause and without involvement of the Data Protection Officer {{ roles.dpo.fullName }}.
 
                     ## 10. Return of Assets
-                    On termination of employment or change of role, all assets provided by the organisation shall be returned promptly and undamaged (A.5.11 *Return of assets*). This includes hardware, removable media, keys, badges, tokens and all paper-form business information.
+                    On termination of employment or change of role, all assets provided by the organisation shall be returned without undue delay and undamaged (A.5.11 *Return of assets*). This includes hardware, removable media, keys, badges, tokens and all paper-form business information.
 
                     ## 11. Reporting of Security Events
                     Personnel are obliged to report suspected or confirmed security events immediately through the documented channel (Service Desk / security@{{ tenant.legal_name }}) under A.6.8 *Information security event reporting*. Handling follows the Information Security Incident Management Policy.
@@ -392,7 +392,7 @@ policy:
                     All personnel are trained on classification and information handling on onboarding and annually thereafter (A.6.3). Training content covers the classification scheme, the handling matrix, labelling rules, and common pitfalls (for example inadvertent disclosure to external recipients, storage in unauthorised cloud services). Attendance is recorded in the training module under the Human Resources Security Policy.
 
                     ## 11. Breaches
-                    Breaches result in measures under the Human Resources Security Policy and may trigger regulatory notification under Articles 33/34 GDPR. Wilful misclassification with intent to circumvent protective measures is a matter for employment-law action. Where misclassification is identified, the information owner promptly initiates correction; existing copies are migrated to the correct protective regime under the handling matrix.
+                    Breaches result in measures under the Human Resources Security Policy and may trigger regulatory notification under Articles 33/34 GDPR. Wilful misclassification with intent to circumvent protective measures is a matter for employment-law action. Where misclassification is identified, the information owner without undue delay initiates correction; existing copies are migrated to the correct protective regime under the handling matrix.
 
                     ## 12. Review Interval
                     This policy is reviewed every {{ review.interval_months }} months. A change to the classification scheme triggers a re-classification project under the governance of the CISO.
@@ -408,7 +408,7 @@ policy:
                         placeholder: 'Example: "Word/PDF: classification in the header (Arial 10, bold, right-aligned). E-mail: Microsoft sensitivity label plus [CONFIDENTIAL] subject prefix. Paper: red stamp top and bottom. Removable media: label with classification and responsible person."'
                     retention_defaults:
                         label: 'Retention Defaults per Classification Level'
-                        placeholder: 'Example: "Public: indefinite where relevant. Internal: 5 years from last edit. Confidential: 7 years (commercial law) or as per contract, then deletion. Strictly confidential: deletion without delay once secrecy purpose ends; keys per Cryptography Policy."'
+                        placeholder: 'Example: "Public: indefinite where relevant. Internal: 5 years from last edit. Confidential: 7 years (commercial law) or as per contract, then deletion. Strictly confidential: deletion without undue delay once secrecy purpose ends; keys per Cryptography Policy."'
         information_transfer:
             v1:
                 title: 'Information Transfer Policy'
@@ -453,7 +453,7 @@ policy:
                     4. Recordings of meetings require the explicit consent of all participants and are classified and retained in accordance with the Information Classification & Handling Policy and Article 6 GDPR.
 
                     ## 7. Third-Party Transfer
-                    Before recurring transfers to third parties, the following measures are required:
+                    Before repeated transfers to third parties, the following measures are required:
 
                     - non-disclosure agreement under A.6.6 with the third party;
                     - security clauses in the contract under A.5.20 including cryptography, sub-processor and audit-right clauses;
@@ -544,10 +544,10 @@ policy:
                     Where the owner leaves the organisation, the service identity is reassigned to a new owner.
 
                     ## 8. Third-Party Identities
-                    Third parties receive named identities through third-party onboarding under the Supplier Security Policy. Maximum term 12 months; renewal requires re-assessment. On contract end, identities are deactivated promptly on the last valid contract day; extension beyond contract end requires explicit approval by the contract manager and the CISO {{ roles.ciso.fullName }} (for example for orderly data handover).
+                    Third parties receive named identities through third-party onboarding under the Supplier Security Policy. Maximum term 12 months; renewal requires re-assessment. On contract end, identities are deactivated without undue delay on the last valid contract day; extension beyond contract end requires explicit approval by the contract manager and the CISO {{ roles.ciso.fullName }} (for example for orderly data handover).
 
                     ## 9. Audit and Logging
-                    Identity-lifecycle events (creation, activation, deactivation, role change) are logged. Reviews are performed monthly by the IAM owner with a report to the CISO {{ roles.ciso.fullName }}. Anomalies (mass-creation patterns, activations outside business hours, owner-less service accounts) are investigated promptly.
+                    Identity-lifecycle events (creation, activation, deactivation, role change) are logged. Reviews are performed monthly by the IAM owner with a report to the CISO {{ roles.ciso.fullName }}. Anomalies (mass-creation patterns, activations outside business hours, owner-less service accounts) are investigated without undue delay.
 
                     ## 10. Federated and End-Customer Identities
                     Federated identities of approved federation partners are limited to the scope strictly necessary; a federation contract with security requirements under A.5.20 is a precondition. End-customer identities are managed in a separate customer-identity component with its own risk and authentication model tailored to the use case (for example risk-based MFA, step-up authentication for sensitive operations).
@@ -596,7 +596,7 @@ policy:
                     {{ tenant.legal_name }} aligns with current guidance (NIST SP 800-63B Rev. 4 and BSI TR-02102):
 
                     - minimum length: 12 characters for personal accounts, 16 characters for privileged accounts;
-                    - no forced periodic rotation absent suspected compromise (NIST 800-63B);
+                    - no forced regular rotation absent suspected compromise (NIST 800-63B);
                     - blocklist of frequently compromised passwords (HIBP database);
                     - mandatory use of the supplied password manager for all accounts;
                     - on suspected compromise: immediate change;
@@ -642,7 +642,7 @@ policy:
                     - are tested at least every six months for function and confidentiality, with results documented.
 
                     ## 13. Breaches
-                    Sharing of authentication information is addressed under the Human Resources Security Policy. Third parties may face contractual consequences. Wilful circumvention of MFA (for example permanent app-password tokens without approval, defeat of conditional-access policies, manipulation of session lifetimes) is a matter for employment-law action and is escalated to the CISO {{ roles.ciso.fullName }} without delay.
+                    Sharing of authentication information is addressed under the Human Resources Security Policy. Third parties may face contractual consequences. Wilful circumvention of MFA (for example permanent app-password tokens without approval, defeat of conditional-access policies, manipulation of session lifetimes) is a matter for employment-law action and is escalated to the CISO {{ roles.ciso.fullName }} without undue delay.
 
                     ## 14. Review Interval
                     This policy is reviewed every {{ review.interval_months }} months and upon changes to the authentication mechanisms. An update is performed in particular upon NIST/BSI guidance updates, upon material threat-intelligence findings (for example new phishing campaign waves), and upon changes to the MFA tooling landscape.

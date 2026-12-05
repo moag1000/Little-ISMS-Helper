@@ -13,7 +13,7 @@ policy:
                 body: |-
                     # Acceptable Use Policy for Information and Associated Assets of {{ tenant.legal_name }}
 
-                    *Norm anchors: ISO/IEC 27001:2022 Annex A.5.10 | ISO/IEC 27002:2022 § 5.10 | Language: English | Classification: internal | Review cycle: 12 months*
+                    *Norm anchors: ISO/IEC 27001:2022 Annex A.5.10 | ISO/IEC 27002:2022 § 5.10 | Classification: internal | Review cycle: 12 months*
 
                     ## 1. Purpose
                     This policy operationalises the Information Security Policy of {{ tenant.legal_name }} and defines mandatory rules for the acceptable use of information and other associated assets (hardware, software, data, services, premises, infrastructure) by employees and third parties. It implements ISO/IEC 27002:2022 § 5.10 ("Rules for the acceptable use of information and other associated assets shall be identified, documented and implemented") and A.5.11 (Return of assets).
@@ -222,7 +222,7 @@ policy:
 
                     - Minimum length 12 characters for standard accounts, 16 characters for privileged accounts.
                     - No complexity rules (per NIST recommendation), but mandatory check against compromised password lists (Have-I-Been-Pwned API or equivalent).
-                    - No periodic forced rotation; only event-driven on suspicion of compromise.
+                    - No regular forced rotation; only event-driven on suspicion of compromise.
                     - No reuse of the last 12 passwords.
                     - Mandatory use of an approved password manager.
 
@@ -508,7 +508,7 @@ policy:
                     - **KPI 4:** Share of active DPAs with contracting parties (target: 100 %).
 
                     ## 12. Escalation
-                    On suspicion of unauthorised transfer: immediate notification to SOC and CISO; notification obligation review per Art. 33/34 GDPR (72h or without delay) by DPO; for NIS2 applicability, early warning review per Art. 23 (24h).
+                    On suspicion of unauthorised transfer: immediate notification to SOC and CISO; the DPO reviews the duty to notify the supervisory authority and data subjects per Art. 33/34 GDPR; for NIS2 applicability, early warning review per Art. 23 (24h).
 
                     ## 13. Review and Change Cycle
                     This policy is reviewed at least annually and on an event-driven basis (e.g. new third country case law, SCC change, introduction of new transfer platforms). Previously approved versions remain archived per Clause 7.5 for seven years.

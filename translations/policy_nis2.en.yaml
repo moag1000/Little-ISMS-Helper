@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Cybersecurity Governance Framework of {{ tenant.legal_name }}
 
-                    *Document class: Top-level policy | Regulatory basis: Directive (EU) 2022/2555 (NIS2 Directive) Art. 20 in conjunction with Art. 21(1), German NIS2UmsuCG (Bundestag adoption 13 Nov 2025), and BSIG §§ 8a/8b | Language: English | Review interval: annually and ad hoc upon material change*
+                    *Document class: Top-level policy | Regulatory basis: Directive (EU) 2022/2555 (NIS2 Directive) Art. 20 in conjunction with Art. 21(1), German NIS2UmsuCG (Bundestag adoption 13 Nov 2025), and BSIG §§ 30–32 | Review interval: annually and additionally upon material change*
 
                     ## 1. Purpose and Binding Nature
                     This policy establishes the cybersecurity governance framework of {{ tenant.legal_name }} pursuant to Art. 20 NIS2 Directive ("Governance"). It is the highest normative statement on cybersecurity within the meaning of Art. 21(1) NIS2 Directive and complements the information-security policy under ISO/IEC 27001:2022 Clause 5.2 with the specific requirements of EU cybersecurity law. The policy is approved by the management body pursuant to Art. 20(1) NIS2 Directive; ultimate accountability is non-delegable per Art. 20(1) sentence 2. Breaches may attract fines under Art. 34 NIS2 Directive and §§ 60-62 NIS2UmsuCG of up to EUR 10 million or 2 percent of worldwide annual turnover (essential entities).
@@ -61,7 +61,7 @@ policy:
                     The competent authority {{ nis2.competent_authority }} may impose supervisory measures pursuant to Art. 32 NIS2 Directive and §§ 64-65 NIS2UmsuCG, including on-site inspections, security audits and instructions. Art. 34(4) NIS2 Directive provides for fines of up to EUR 10 million or 2 percent of worldwide annual turnover for essential entities; up to EUR 7 million or 1.4 percent for important entities (Art. 34(5)).
 
                     ## 11. Review Interval and Change Cycle
-                    This policy is reviewed at least annually and ad hoc upon material change. Material changes include: scope changes, new regulatory requirements (in particular new implementing acts under the NIS2 Directive or amendments to NIS2UmsuCG), significant cybersecurity incidents, organisational restructuring, and threat-landscape shifts.
+                    This policy is reviewed at least annually and additionally upon material change. Material changes include: scope changes, new regulatory requirements (in particular new implementing acts under the NIS2 Directive or amendments to NIS2UmsuCG), significant cybersecurity incidents, organisational restructuring, and threat-landscape shifts.
 
                     ## 12. Cryptographic Minimum Standards (Cross-Reference)
                     Cryptographic requirements follow the separate *NIS2 cryptography policy* using the approved algorithms: {{ crypto.algorithms }}.
@@ -78,7 +78,7 @@ policy:
                 body: |-
                     # NIS2 Risk Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Concept | Regulatory basis: Art. 21(2)(a) NIS2 Directive ("policies on risk analysis and information-system security") | Language: English | Review interval: annually*
+                    *Document class: Concept | Regulatory basis: Art. 21(2)(a) NIS2 Directive ("policies on risk analysis and information-system security") | Review interval: annually*
 
                     ## 1. Purpose
                     This policy regulates the systematic identification, analysis, evaluation, treatment and monitoring of cybersecurity risks at {{ tenant.legal_name }} pursuant to Art. 21(2)(a) NIS2 Directive. It operationalises the risk-based approach anchored in the NIS2 governance framework (Art. 21(1) NIS2 Directive).
@@ -98,7 +98,7 @@ policy:
                     - **Internal Audit** – independent review of the effectiveness of risk management.
 
                     ## 5. Risk Identification
-                    Risk identification is performed at least annually as part of an enterprise-wide risk analysis and ad hoc upon material change (e.g. new IT systems, new providers, new threat landscape, new regulatory requirements, significant incidents). Sources: asset inventory, threat and vulnerability catalogues (BSI IT-Grundschutz threat catalogues, MITRE ATT&CK, threat-intelligence feeds), insights from incidents and audits, supply-chain analyses.
+                    Risk identification is performed at least annually as part of an enterprise-wide risk analysis and additionally upon material change (e.g. new IT systems, new providers, new threat landscape, new regulatory requirements, significant incidents). Sources: asset inventory, threat and vulnerability catalogues (BSI IT-Grundschutz threat catalogues, MITRE ATT&CK, threat-intelligence feeds), insights from incidents and audits, supply-chain analyses.
 
                     ## 6. Risk Treatment
                     For each risk a treatment option is selected. Acceptance above the defined risk tolerance requires four-eyes approval by the management body. Treatment measures are documented in the risk-treatment plan; their implementation is tracked via the action-tracking list.
@@ -113,7 +113,7 @@ policy:
                     NIS2 risk assessment integrates into the enterprise risk taxonomy of {{ tenant.legal_name }} (operational risk, compliance risk, reputational risk). Cross-ref supply-chain risks (Art. 21(2)(d) NIS2 Directive) are consolidated with supplier risk management.
 
                     ## 10. Review Interval
-                    This policy is reviewed at least annually and ad hoc upon material change. Owner: {{ roles.ciso.fullName }} (CISO).
+                    This policy is reviewed at least annually and additionally upon material change. Owner: {{ roles.ciso.fullName }} (CISO).
 
                     ---
                     *Cross-ref ISO/IEC 27001:2022 Annex A 5.1, 5.7, 5.8; ISO/IEC 27005:2022.*
@@ -124,7 +124,7 @@ policy:
                 body: |-
                     # NIS2 Incident Handling Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(b) NIS2 Directive ("incident handling") and Art. 23 NIS2 Directive ("reporting obligations") in conjunction with § 32 NIS2UmsuCG | Language: English | Review interval: annually, after every significant incident*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(b) NIS2 Directive ("incident handling") and Art. 23 NIS2 Directive ("reporting obligations") in conjunction with § 32 NIS2UmsuCG | Review interval: annually, after every significant incident*
 
                     ## 1. Purpose
                     This policy regulates how {{ tenant.legal_name }} detects, assesses, contains, eradicates and follows up cybersecurity incidents and meets the reporting obligations under Art. 23 NIS2 Directive. It operationalises the "incident handling" required by Art. 21(2)(b) NIS2 Directive and complements the ISO/IEC 27001:2022 incident-response procedure with the NIS2-specific reporting deadlines.
@@ -205,7 +205,7 @@ policy:
                 body: |-
                     # NIS2 Business Continuity and Crisis Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(c) NIS2 Directive ("business continuity, such as backup management and disaster recovery, and crisis management") | Language: English | Review interval: annually, tests bi-annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(c) NIS2 Directive ("business continuity, such as backup management and disaster recovery, and crisis management") | Review interval: annually, tests bi-annually*
 
                     ## 1. Purpose
                     This policy governs business continuity management (BCM) and crisis management at {{ tenant.legal_name }} pursuant to Art. 21(2)(c) NIS2 Directive. It safeguards the continuity of critical or important functions and rapid recovery after disruptive events.
@@ -252,10 +252,10 @@ policy:
                 body: |-
                     # NIS2 Supply Chain Security Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(d) NIS2 Directive ("supply-chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers") | Language: English | Review interval: annually, supplier reassessment annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(d) NIS2 Directive ("supply-chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers") | Review interval: annually, supplier reassessment annually*
 
                     ## 1. Purpose
-                    This policy governs the management of cybersecurity risks in the supply chain of {{ tenant.legal_name }} pursuant to Art. 21(2)(d) NIS2 Directive. It covers selection, contractual binding, ongoing monitoring and termination of supplier and service-provider relationships that may impact cybersecurity.
+                    This policy governs the management of cybersecurity risks in the supply chain of {{ tenant.legal_name }} pursuant to Art. 21(2)(d) NIS2 Directive. It covers selection, contractual binding, continuous monitoring and termination of supplier and service-provider relationships that may impact cybersecurity.
 
                     ## 2. Scope
                     Covers all suppliers and service providers with direct or indirect access to network and information systems of {{ tenant.legal_name }} or contributing components to their delivery: {{ tenant.scope_statement }}.
@@ -283,7 +283,7 @@ policy:
 
                     For financial entities, DORA Art. 30 contractual minimum requirements additionally apply.
 
-                    ## 6. Ongoing Monitoring
+                    ## 6. Continuous Monitoring
                     Suppliers are reassessed at least annually (critical: bi-annually). Sources: supplier self-assessment (Standardised Information Gathering Questionnaire), external credit and cyber-rating sources, audit reports, incident history, threat intelligence.
 
                     ## 7. Concentration Risk
@@ -313,7 +313,7 @@ policy:
                 body: |-
                     # Security in Acquisition, Development and Maintenance of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(e) NIS2 Directive ("security in network and information systems acquisition, development and maintenance, including vulnerability handling and disclosure") | Language: English | Review interval: annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(e) NIS2 Directive ("security in network and information systems acquisition, development and maintenance, including vulnerability handling and disclosure") | Review interval: annually*
 
                     ## 1. Purpose
                     This policy ensures that cybersecurity is integrated across the lifecycle of network and information systems ("Security by Design" and "Security by Default") pursuant to Art. 21(2)(e) NIS2 Directive.
@@ -363,7 +363,7 @@ policy:
                 body: |-
                     # Effectiveness Assessment of Cybersecurity Measures of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(f) NIS2 Directive ("policies and procedures to assess the effectiveness of cybersecurity risk-management measures") | Language: English | Review interval: annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(f) NIS2 Directive ("policies and procedures to assess the effectiveness of cybersecurity risk-management measures") | Review interval: annually*
 
                     ## 1. Purpose
                     This policy governs the systematic effectiveness assessment of {{ tenant.legal_name }}'s cybersecurity measures pursuant to Art. 21(2)(f) NIS2 Directive and ensures a closed plan-do-check-act cycle.
@@ -413,10 +413,10 @@ policy:
                 body: |-
                     # Cyber Hygiene and Security Training of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(g) NIS2 Directive ("basic cyber-hygiene practices and cybersecurity training") | Language: English | Review interval: annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(g) NIS2 Directive ("basic cyber-hygiene practices and cybersecurity training") | Review interval: annually*
 
                     ## 1. Purpose
-                    This policy governs the dissemination of basic cyber-hygiene practices and the ongoing cybersecurity training of {{ tenant.legal_name }} employees pursuant to Art. 21(2)(g) NIS2 Directive.
+                    This policy governs the dissemination of basic cyber-hygiene practices and the continuous cybersecurity training of {{ tenant.legal_name }} employees pursuant to Art. 21(2)(g) NIS2 Directive.
 
                     ## 2. Scope
                     This policy applies to all employees (including agency workers and interns) and contractors with access to network and information systems of {{ tenant.legal_name }}: {{ tenant.scope_statement }}.
@@ -467,7 +467,7 @@ policy:
                 body: |-
                     # NIS2 Cryptography and Key Management Policy of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(h) NIS2 Directive ("policies and procedures regarding the use of cryptography and, where appropriate, encryption") | Language: English | Review interval: every 24 months, ad hoc upon BSI recommendation changes*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(h) NIS2 Directive ("policies and procedures regarding the use of cryptography and, where appropriate, encryption") | Review interval: every 24 months, additionally upon BSI recommendation changes*
 
                     ## 1. Purpose
                     This policy governs the use of cryptographic mechanisms and key management at {{ tenant.legal_name }} pursuant to Art. 21(2)(h) NIS2 Directive and ensures fulfilment of confidentiality, integrity and authenticity requirements.
@@ -501,7 +501,7 @@ policy:
                     - **Generation** – cryptographically secure random sources (HSM preferred).
                     - **Distribution** – secure out-of-band distribution; PKI for certificates.
                     - **Storage** – HSM or key vault preferred; keys never in plaintext in source code or config files.
-                    - **Rotation** – periodic and ad hoc upon suspected compromise.
+                    - **Rotation** – regular and additionally upon suspected compromise.
                     - **Destruction** – verifiable, complete deletion at end of life.
                     - **Key backup** – only for keys that require recovery, in HSM-backed four-eyes recovery procedures.
 
@@ -515,7 +515,7 @@ policy:
                     Compliance with this policy is audited annually as part of the internal audit. Additionally, an external TLS configuration check (e.g. Mozilla Observatory, BSI configuration recommendations) is performed at least bi-annually.
 
                     ## 9. Review Interval
-                    This policy is reviewed every 24 months and ad hoc upon changes to BSI TR-02102 or upon disclosure of cryptographic weaknesses. Owner: CISO {{ roles.ciso.fullName }}.
+                    This policy is reviewed every 24 months and additionally upon changes to BSI TR-02102 or upon disclosure of cryptographic weaknesses. Owner: CISO {{ roles.ciso.fullName }}.
 
                     ## 10. Approval
                     Approved by: {{ approval.chain }}.
@@ -529,7 +529,7 @@ policy:
                 body: |-
                     # NIS2 Access Control and Asset Management of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(i) NIS2 Directive ("human-resources security, access-control policies and asset management") | Language: English | Review interval: annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(i) NIS2 Directive ("human-resources security, access-control policies and asset management") | Review interval: annually*
 
                     ## 1. Purpose
                     This policy governs access control and asset management at {{ tenant.legal_name }} pursuant to Art. 21(2)(i) NIS2 Directive and enforces the need-to-know and least-privilege principles.
@@ -553,7 +553,7 @@ policy:
 
                     ## 7. Joiner-Mover-Leaver
                     - **Joiner** – entitlements provisioned via standard profiles upon entry.
-                    - **Mover** – entitlements adjusted promptly on role change (old entitlements revoked).
+                    - **Mover** – entitlements adjusted without undue delay on role change (old entitlements revoked).
                     - **Leaver** – entitlements deactivated by last working day; accounts deleted within 30 days (backup retention per deletion policy).
 
                     ## 8. Privileged Access
@@ -583,7 +583,7 @@ policy:
                 body: |-
                     # NIS2 Multi-Factor Authentication and Secure Communications of {{ tenant.legal_name }}
 
-                    *Document class: Policy | Regulatory basis: Art. 21(2)(j) NIS2 Directive ("the use of multi-factor authentication or continuous-authentication solutions, secured voice, video and text communications and secured emergency-communication systems within the entity, where appropriate") | Language: English | Review interval: annually*
+                    *Document class: Policy | Regulatory basis: Art. 21(2)(j) NIS2 Directive ("the use of multi-factor authentication or continuous-authentication solutions, secured voice, video and text communications and secured emergency-communication systems within the entity, where appropriate") | Review interval: annually*
 
                     ## 1. Purpose
                     This policy governs the mandatory use of multi-factor authentication and secure communications at {{ tenant.legal_name }} pursuant to Art. 21(2)(j) NIS2 Directive.
@@ -634,7 +634,7 @@ policy:
                 body: |-
                     # NIS2 Reporting Procedure to BSI / Supervisor of {{ tenant.legal_name }}
 
-                    *Document class: Procedure | Regulatory basis: Art. 23 NIS2 Directive in conjunction with § 32 NIS2UmsuCG and any sector-specific reporting obligations | Language: English | Review interval: annually, after each reporting case*
+                    *Document class: Procedure | Regulatory basis: Art. 23 NIS2 Directive in conjunction with § 32 NIS2UmsuCG and any sector-specific reporting obligations | Review interval: annually, after each reporting case*
 
                     ## 1. Purpose
                     This procedure operationalises the statutory NIS2 reporting obligations to the Federal Office for Information Security (BSI) or the sector-specific supervisor competent for {{ tenant.legal_name }} pursuant to Art. 23 NIS2 Directive and § 32 NIS2UmsuCG.
@@ -693,7 +693,7 @@ policy:
                     - point of contact (name, phone, email).
 
                     ## 8. Confidentiality of the Report
-                    Reports are treated confidentially against unauthorised third parties. {{ tenant.legal_name }} may request confidential treatment of certain information from the BSI per § 32(5) NIS2UmsuCG (e.g. to protect ongoing law-enforcement or recovery measures).
+                    Reports are treated confidentially against unauthorised third parties. {{ tenant.legal_name }} may request confidential treatment of certain information from the BSI per § 32(5) NIS2UmsuCG (e.g. to protect running law-enforcement or recovery measures).
 
                     ## 9. Voluntary Reports
                     Near-misses and cyber threats may be voluntarily reported per Art. 30 NIS2 Directive to contribute to collective cybersecurity. Decision is taken case by case by the CISO.

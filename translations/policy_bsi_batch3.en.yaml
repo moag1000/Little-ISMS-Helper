@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Teleworking Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.2.4.A1 (teleworking rules), A2 (security requirements), A3 (awareness) | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.2.4.A1 (teleworking rules), A2 (security requirements), A3 (awareness) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This directive governs the security-relevant aspects of teleworking (home office, mobile work outside business premises) at {{ tenant.legal_name }}. It implements the requirements from OPS.1.2.4 and observes co-determination of employee representation.
@@ -101,7 +101,7 @@ policy:
                 body: |-
                     # Remote Maintenance Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.2.5.A1 (planning), A2 (safeguards), A3 (authentication), A4 (logging) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.2.5.A1 (planning), A2 (safeguards), A3 (authentication), A4 (logging) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs secure remote maintenance of internal and outsourced IT systems at {{ tenant.legal_name }}, including in-house and external maintenance and ICS/OT specifics.
@@ -188,7 +188,7 @@ policy:
                 body: |-
                     # Cloud Usage Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 + BSI C5 | Building blocks: OPS.2.2.A1 (cloud-usage strategy), A2 (cloud security policy), A3 (service definition), A4 (responsibility), A5 (transition planning) | C5: 2020 / 2026 (in preparation) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 + BSI C5 | Building blocks: OPS.2.2.A1 (cloud-usage strategy), A2 (cloud security policy), A3 (service definition), A4 (responsibility), A5 (transition planning) | C5: 2020 / 2026 (in preparation) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs the selection, procurement and secure usage of cloud services at {{ tenant.legal_name }}. It integrates the BSI Cloud Computing Compliance Criteria Catalogue (C5) and Schrems-II requirements for third-country transfers (cross-reference CON.2).
@@ -303,7 +303,7 @@ policy:
                 body: |-
                     # Outsourcing Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.2.3.A1-A5 (security requirements, selection, contract, multi-tenancy, joint security concept) | EU-DORA Art. 28-30 (ICT third-party risk for financial services) | Edition: {{ bsi.kompendium_edition }} | Review: annual + on contract change*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.2.3.A1-A5 (security requirements, selection, contract, multi-tenancy, joint security concept) | EU-DORA Art. 28-30 (ICT third-party risk for financial services) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual + on contract change*
 
                     ## 1. Purpose
                     This directive governs security requirements for suppliers and outsourced service providers of {{ tenant.legal_name }}. It integrates DORA third-party risk management for financial-services entities (cross-reference EU-DORA Art. 28-30).
@@ -341,7 +341,7 @@ policy:
                     ## 6. Multi-Tenancy (OPS.2.3.A4)
                     For multi-tenant services the clean separation between tenants is documented and audited; for very high protection needs single tenancy is preferred.
 
-                    ## 7. Ongoing Monitoring
+                    ## 7. Continuous Monitoring
                     - KPI-based monitoring (availability, incidents);
                     - incident-notification channel integrated with the DER.2.1 workflow;
                     - annual security reviews;
@@ -381,7 +381,7 @@ policy:
                         body: |-
                             Separation documented; single tenancy at very high protection needs (OPS.2.3.A4).
                     monitoring:
-                        title: 'Ongoing Monitoring'
+                        title: 'Continuous Monitoring'
                         body: |-
                             KPIs, incident channel, annual reviews, audits.
                     audit_cadence:
@@ -417,7 +417,7 @@ policy:
                 body: |-
                     # Detection Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: DER.1.A1 (detection security policy), A2 (legal conditions), A3 (responsibilities), A4 (log messages) | Standard: A5-A11 (correlation, alerting) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: DER.1.A1 (detection security policy), A2 (legal conditions), A3 (responsibilities), A4 (log messages) | Standard: A5-A11 (correlation, alerting) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive establishes detection of security incidents, anomalies and threat indicators in the IT systems of {{ tenant.legal_name }}. It integrates SIEM, EDR, NDR and where applicable UEBA into a coherent detection strategy.
@@ -518,7 +518,7 @@ policy:
                 body: |-
                     # Incident Response Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.1.A1 (definition), A2 (handling policy), A3 (notification paths), A4 (containment), A5 (recovery), A6 (post-incident) | Standard: A7-A14 (specialised teams, external support) | Regulatory: NIS2 Art. 23 (24h/72h/1m), GDPR Art. 33 (72h), DORA Art. 17-23, BSIG §8b (critical-infrastructure) | Edition: {{ bsi.kompendium_edition }} | Review: annual + after each major incident*
+                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.1.A1 (definition), A2 (handling policy), A3 (notification paths), A4 (containment), A5 (recovery), A6 (post-incident) | Standard: A7-A14 (specialised teams, external support) | Regulatory: NIS2 Art. 23 (24h/72h/1m), GDPR Art. 33 (72h), DORA Art. 17-23, BSIG § 32 (critical-infrastructure) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual + after each major incident*
 
                     ## 1. Purpose
                     This directive governs the handling of security incidents at {{ tenant.legal_name }}. It defines notification paths, response phases, escalations and external notification duties.
@@ -544,7 +544,7 @@ policy:
                       - **GDPR Art. 33:** within 72 hours to supervisory authority (BfDI);
                       - **NIS2 Art. 23:** early warning 24 h, detail report 72 h, final report 1 month;
                       - **DORA Art. 19:** initial notification to supervisory authority (BaFin/ECB);
-                      - **BSIG §8b (critical-infrastructure):** without delay to BSI;
+                      - **BSIG § 32 (critical-infrastructure):** without undue delay to BSI;
                       - **Law enforcement:** ZAC or LKA where criminal offences exist.
 
                     ## 6. Response Phases
@@ -577,7 +577,7 @@ policy:
                     Wizard / ISB maintains a **notification-duties matrix** with concrete recipients, deadlines, templates, escalation. The matrix is updated at least annually.
 
                     ---
-                    *Cross-reference ISO/IEC 27002:2022 § 5.24-5.28 (incident management); EU-NIS2 Art. 23; GDPR Art. 33/34; EU-DORA Art. 17-23; BSIG §8b. Approval per: {{ approval.chain }}.*
+                    *Cross-reference ISO/IEC 27002:2022 § 5.24-5.28 (incident management); EU-NIS2 Art. 23; GDPR Art. 33/34; EU-DORA Art. 17-23; BSIG § 32. Approval per: {{ approval.chain }}.*
                 section:
                     definition:
                         title: 'Definition'
@@ -590,7 +590,7 @@ policy:
                     reporting:
                         title: 'Notification Paths'
                         body: |-
-                            Internal: service desk → SOC/ISB → top management; external: BfDI 72 h, NIS2 24 h/72 h/1 m, BSI without delay, DORA initial notification.
+                            Internal: service desk → SOC/ISB → top management; external: BfDI 72 h, NIS2 24 h/72 h/1 m, BSI without undue delay, DORA initial notification.
                     phases:
                         title: 'Response Phases'
                         body: |-
@@ -622,7 +622,7 @@ policy:
                 tailoring_field:
                     notification_recipients:
                         label: 'Notification Recipients'
-                        placeholder: 'Example: "BSI (critical-infrastructure §8b), BfDI (GDPR 72 h), BaFin (DORA for financial services), sectoral CERT; matrix maintained by ISB."'
+                        placeholder: 'Example: "BSI (critical-infrastructure § 32), BfDI (GDPR 72 h), BaFin (DORA for financial services), sectoral CERT; matrix maintained by ISB."'
                     csirt_provider:
                         label: 'CSIRT Provider'
                         placeholder: 'Example: "Internal CSIRT 8x5 with external retainer Z-CERT GmbH 24/7; activation at severity high or critical; annual rehearsal."'
@@ -636,7 +636,7 @@ policy:
                 body: |-
                     # IT Forensics Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.2.A1 (legal conditions), A2 (evidence-collection guideline), A3 (training) | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Normative anchor: BSI 200-2 | Building blocks: DER.2.2.A1 (legal conditions), A2 (evidence-collection guideline), A3 (training) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This directive governs forensic evidence collection and analysis in the case of security incidents, internal investigations and where applicable criminal complaints.
@@ -731,7 +731,7 @@ policy:
                 body: |-
                     # Emergency Management Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-4 (BCM Final 2023) | Building blocks: DER.4.A1 (emergency-management policy), A2 (objectives/responsibilities), A3 (emergency concept), A4 (emergency organisation) | ISO mapping: ISO 22301:2019 (BCMS) + ISO 27001 Annex A 5.29-5.30 (ICT readiness for business continuity) | Edition: {{ bsi.kompendium_edition }} | Review: annual + after each activated emergency*
+                    *Normative anchor: BSI 200-4 (BCM Final 2023) | Building blocks: DER.4.A1 (emergency-management policy), A2 (objectives/responsibilities), A3 (emergency concept), A4 (emergency organisation) | ISO mapping: ISO 22301:2019 (BCMS) + ISO 27001 Annex A 5.29-5.30 (ICT readiness for business continuity) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual + after each activated emergency*
 
                     ## 1. Purpose
                     This directive governs emergency management at {{ tenant.legal_name }} in accordance with BSI Standard 200-4 and integrates ISO 22301:2019 for business continuity management. It establishes the organisational, procedural and technical foundations for resilience and recovery after disruptions.
@@ -852,7 +852,7 @@ policy:
                 body: |-
                     # Method: Protection-Needs Assessment of {{ tenant.legal_name }}
 
-                    *Document type: **Method** (not a behaviour/rule document) | Normative anchor: BSI Standard 200-2 chapter 6 | Cross-reference: ISO/IEC 27005 (risk management), ISO/IEC 27001 clause 6.1.2 | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Document type: **Method** (not a behaviour/rule document) | Normative anchor: BSI Standard 200-2 chapter 6 | Cross-reference: ISO/IEC 27005 (risk management), ISO/IEC 27001 clause 6.1.2 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This method document describes the procedure for **protection-needs assessment** at {{ tenant.legal_name }} in accordance with BSI Standard 200-2 chapter 6. It is the methodological foundation for classifying the target objects (applications, IT systems, rooms, communication links) of the information network. It is NOT a directive in the sense of a behaviour/rule provision, but a **methodological description**.

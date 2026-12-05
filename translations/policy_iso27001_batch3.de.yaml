@@ -117,7 +117,7 @@ policy:
                     Sub-Lieferanten dürfen nur mit vorheriger schriftlicher Genehmigung eingesetzt werden. Lieferanten verpflichten sich, ihre eigene Lieferkette nach gleichwertigen Standards zu steuern. Bei kritischen Diensten ist die Lieferkette mindestens zwei Stufen tief zu erfassen.
 
                     ## 7. Laufendes Monitoring (A.5.22)
-                    Während der Geschäftsbeziehung erfolgt ein kontinuierliches Monitoring abhängig von der Kritikalität: Auswertung von Service-Berichten und SLAs, jährliche Re-Assessments, anlassbezogene Reviews bei Vorfällen, Vertragsänderungen oder regulatorischen Änderungen. Wesentliche Mängel werden formal eskaliert und in das Risikoregister überführt.
+                    Während der Geschäftsbeziehung erfolgt ein laufendes Monitoring abhängig von der Kritikalität: Auswertung von Service-Berichten und SLAs, jährliche Re-Assessments, anlassbezogene Reviews bei Vorfällen, Vertragsänderungen oder regulatorischen Änderungen. Wesentliche Mängel werden formal eskaliert und in das Risikoregister überführt.
 
                     ## 8. Sicherheitsvorfälle bei Lieferanten
                     Lieferanten melden Sicherheitsvorfälle, die {{ tenant.legal_name }} betreffen können, sofort; der Vertrag verpflichtet sie dazu. Eingehende Meldungen werden gemäß Incident-Management-Richtlinie behandelt; Datenschutzvorfälle werden zusätzlich an {{ roles.dpo.fullName }} eskaliert.
@@ -201,7 +201,7 @@ policy:
                     Bei Projektinitiierung erstellt der Projektleiter zusammen mit dem Sicherheitsverantwortlichen eine strukturierte Sicherheitsanforderungs-Liste auf Basis: Schutzbedarf der betroffenen Informationen (Vertraulichkeit/Integrität/Verfügbarkeit), regulatorischer Anforderungen, Bedrohungslage, betroffener Annex-A-Controls. Diese Liste ist Bestandteil der Projektdokumentation und wird nachverfolgt.
 
                     ## 4. Datenschutz im Projekt
-                    Werden personenbezogene Daten verarbeitet, ist {{ roles.dpo.fullName }} (DPO) frühzeitig einzubeziehen. Der DPO entscheidet über die Notwendigkeit einer Datenschutz-Folgenabschätzung gemäß DSGVO Art. 35. Eine DSFA muss vor Inbetriebnahme abgeschlossen sein.
+                    Werden personenbezogene Daten verarbeitet, ist {{ roles.dpo.fullName }} (DPO) rechtzeitig einzubeziehen. Der DPO entscheidet über die Notwendigkeit einer Datenschutz-Folgenabschätzung gemäß DSGVO Art. 35. Eine DSFA muss vor Inbetriebnahme abgeschlossen sein.
 
                     ## 5. Risikobewertung und Eskalation
                     Identifizierte Risiken oberhalb der Risikoakzeptanzschwelle werden ins zentrale Risikoregister überführt und dem zuständigen Risk Owner zugewiesen. Risiken mit Stufe Hoch oder Sehr Hoch erfordern eine explizite Akzeptanz durch die Geschäftsleitung vor Go-Live.
@@ -247,7 +247,7 @@ policy:
                         body: 'Definierte Sicherheits-Quality-Gates von Initiierung bis Go-Live. Formale Reviews ab Schwelle {{ project.security_review_threshold }}.'
                     3:
                         title: 'Sicherheits- und Datenschutzanforderungen'
-                        body: 'Strukturierte Anforderungserhebung. Frühzeitige DPO-Einbindung {{ roles.dpo.fullName }}, DSFA-Pflichtprüfung gemäß DSGVO Art. 35.'
+                        body: 'Strukturierte Anforderungserhebung. Rechtzeitige DPO-Einbindung {{ roles.dpo.fullName }}, DSFA-Pflichtprüfung gemäß DSGVO Art. 35.'
                     4:
                         title: 'Risiko, Externe und Übergabe'
                         body: 'Risikoeskalation an Risikoregister, Lieferantenpflichten, vollständige Übergabe an Betrieb.'

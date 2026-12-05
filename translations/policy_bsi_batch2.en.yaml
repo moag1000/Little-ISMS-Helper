@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Deletion and Destruction Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 + DIN 66399 | Building blocks: CON.6.A1 (deletion/destruction rules), A2 (proper deletion/destruction), A3 (especially protection-needy assets) | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Normative anchor: BSI 200-2 + DIN 66399 | Building blocks: CON.6.A1 (deletion/destruction rules), A2 (proper deletion/destruction), A3 (especially protection-needy assets) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This directive governs the traceable deletion of electronic data and the secure destruction of data carriers and paper records of {{ tenant.legal_name }}. It concretises building block CON.6 and the GDPR erasure obligations (Art. 17) and follows the security levels of DIN 66399.
@@ -100,7 +100,7 @@ policy:
                 body: |-
                     # Business-Travel Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: CON.7.A1 (travel security policy), A2 (awareness), A3 (regulations), A4 (encryption), A5 (public Wi-Fi), A6 (visual/eavesdropping protection) | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Normative anchor: BSI 200-2 | Building blocks: CON.7.A1 (travel security policy), A2 (awareness), A3 (regulations), A4 (encryption), A5 (public Wi-Fi), A6 (visual/eavesdropping protection) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This directive governs security-relevant aspects of business travel, in particular international travel, for all employees of {{ tenant.legal_name }}.
@@ -191,7 +191,7 @@ policy:
                 body: |-
                     # Software Development Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: CON.8.A1–A6 (basic), A7–A12 (standard), A19–A22 (high) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: CON.8.A1–A6 (basic), A7–A12 (standard), A19–A22 (high) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs the secure development of software at {{ tenant.legal_name }}, both for in-house development and customisation of standard products or contracted development. It covers the full software lifecycle and integrates cross-references to OWASP practices and ISO/IEC 27002:2022 § 8.25–8.31.
@@ -288,7 +288,7 @@ policy:
                 body: |-
                     # Information Exchange Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: CON.9.A1 (permitted recipients), A2 (agreement), A3 (instruction) | Edition: {{ bsi.kompendium_edition }} | Review: 24 months*
+                    *Normative anchor: BSI 200-2 | Building blocks: CON.9.A1 (permitted recipients), A2 (agreement), A3 (instruction) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: 24 months*
 
                     ## 1. Purpose
                     This directive governs the exchange of information with external parties and internal recipients while preserving confidentiality, integrity and authenticity. It concretises building block CON.9 and ISO/IEC 27002:2022 § 5.14.
@@ -372,7 +372,7 @@ policy:
                 body: |-
                     # Web-Application Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: CON.10.A1 (authentication), A2 (access control), A3 (secure configuration), A4 (confidentiality), A5 (logging) | OWASP: Top 10, ASVS L2/L3 | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: CON.10.A1 (authentication), A2 (access control), A3 (secure configuration), A4 (confidentiality), A5 (logging) | OWASP: Top 10, ASVS L2/L3 | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive complements the Software Development Directive with specific requirements for web applications developed or operated by {{ tenant.legal_name }}. It is binding for applications with web frontends, REST/GraphQL APIs and web services.
@@ -461,7 +461,7 @@ policy:
                 body: |-
                     # IT Administration Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.2.A1 (responsibilities), A4 (deputisation), A5 (traceability), A6 (admin protection), A21 (PAM) | Standard: A11 (role change), A14 (training), A15 (no default accounts) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.2.A1 (responsibilities), A4 (deputisation), A5 (traceability), A6 (admin protection), A21 (PAM) | Standard: A11 (role change), A14 (training), A15 (no default accounts) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs secure administration of IT systems at {{ tenant.legal_name }}. It minimises misuse and error risks from privileged accounts and provides traceability.
@@ -490,7 +490,7 @@ policy:
                     Critical administrative operations (e.g. domain-admin actions, database deletion, backup-system changes) require four-eyes or explicit prior approval in PAM.
 
                     ## 8. Logging and Evaluation (OPS.1.1.2.A5)
-                    All administrative actions are logged (cross-reference OPS.1.1.5). Evaluation is automated via the SIEM and periodic manual sampling.
+                    All administrative actions are logged (cross-reference OPS.1.1.5). Evaluation is automated via the SIEM and regular manual sampling.
 
                     ## 9. Emergency Admin Access
                     Emergency admin access (break-glass) is stored in sealed envelope or PAM vault. Each use is logged, reported to the ISB {{ roles.isb.fullName }} and post-reviewed.
@@ -560,7 +560,7 @@ policy:
                 body: |-
                     # Patch and Change Management Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.3.A1 (concept), A2 (responsibilities), A3 (configuration management), A4 (inventory), A5 (synchronisation), A6 (safeguards) | Standard: A8–A14 (test, escalation, backout) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.3.A1 (concept), A2 (responsibilities), A3 (configuration management), A4 (inventory), A5 (synchronisation), A6 (safeguards) | Standard: A8–A14 (test, escalation, backout) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs patch management (remediation of known vulnerabilities) and change management (planned changes) at {{ tenant.legal_name }}. It protects against known attack vectors and ensures orderly, traceable changes.
@@ -603,7 +603,7 @@ policy:
                     Systems approaching EoL are identified early (12-month lead time), migration plans are prepared; systems operated beyond EoL receive compensating measures (network segmentation, restrictive firewall, monitoring) and are entered in the risk register.
 
                     ## 10. Reporting
-                    The ISB receives a monthly patch-status report; critical findings are reported ad hoc. Cross-reference management review.
+                    The ISB receives a monthly patch-status report; critical findings are reported as they arise. Cross-reference management review.
 
                     ## 11. ICS/OT Special Cases
                     For ICS/OT systems (cross-reference IND layer), patches are applied during operationally tolerable maintenance windows; virtual patches (IDS/IPS rules) are used where direct patching is not possible.
@@ -642,7 +642,7 @@ policy:
                     reporting:
                         title: 'Reporting'
                         body: |-
-                            Monthly patch report to ISB; critical findings ad hoc.
+                            Monthly patch report to ISB; critical findings as they arise.
                     ics_ot:
                         title: 'ICS/OT'
                         body: |-
@@ -664,7 +664,7 @@ policy:
                 body: |-
                     # Malware Protection Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.4.A1 (malware concept), A2 (selection), A3 (product), A4 (updates), A5 (system-specific mechanisms), A6 (awareness), A7 (notification) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.4.A1 (malware concept), A2 (selection), A3 (product), A4 (updates), A5 (system-specific mechanisms), A6 (awareness), A7 (notification) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs protection of IT systems of {{ tenant.legal_name }} against malware (ransomware, spyware, cryptominers). It integrates technical, organisational and personnel measures.
@@ -755,7 +755,7 @@ policy:
                 body: |-
                     # Logging Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.5.A1 (concept), A2 (configuration), A3 (retention), A4 (data protection) | Standard: A5–A10 (evaluation, alerting, archiving) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.5.A1 (concept), A2 (configuration), A3 (retention), A4 (data protection) | Standard: A5–A10 (evaluation, alerting, archiving) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs the logging of security-relevant events in IT systems of {{ tenant.legal_name }}. It provides traceability, enables detection and supports forensic analysis.
@@ -865,7 +865,7 @@ policy:
                 body: |-
                     # Software Test and Release Directive of {{ tenant.legal_name }}
 
-                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.6.A1 (test concept), A2 (functional-change tests), A3 (evaluation), A4 (release procedure) | Edition: {{ bsi.kompendium_edition }} | Review: annual*
+                    *Normative anchor: BSI 200-2 | Building blocks: OPS.1.1.6.A1 (test concept), A2 (functional-change tests), A3 (evaluation), A4 (release procedure) | Compendium: IT-Grundschutz Compendium {{ bsi.kompendium_edition }} | Review: annual*
 
                     ## 1. Purpose
                     This directive governs the testing and release of software prior to production deployment at {{ tenant.legal_name }}. It complements the Software Development Directive (cross-reference CON.8) with quality-assurance and release requirements.

@@ -6,7 +6,7 @@ policy:
                 body: |-
                     # Business Continuity Policy of {{ tenant.legal_name }}
 
-                    *Document class: Top-level Policy | Standards: ISO 22301:2019 Clauses 5.1 + 5.2 a-f, BSI 200-4:2023 Section 4.1 + 4.4 | ISO/IEC 27001:2022 A.5.29 + A.5.30 | EU-DORA Article 11 | Language: English (formal British/EU) | Review interval: every {{ bcm.review_interval_months }} months*
+                    *Document class: Top-level Policy | Standards: ISO 22301:2019 Clauses 5.1 + 5.2 a-f, BSI 200-4:2023 Section 4.1 + 4.4 | ISO/IEC 27001:2022 A.5.29 + A.5.30 | EU-DORA Article 11 | Review interval: every {{ bcm.review_interval_months }} months*
 
                     ## 1. Purpose and preamble
                     This Business Continuity Policy is issued by the top management of {{ tenant.legal_name }} and constitutes the highest normative statement of the Business Continuity Management System (BCMS). It satisfies the requirements of ISO 22301:2019 Clause 5.2 a-f and BSI 200-4 (2023) Section 4.1 ("Notfallleitlinie"). The executive board of {{ tenant.legal_name }} hereby commits to maintaining the continuity of business operations during disruptive events, emergencies and crises, and to providing the resources necessary for that purpose. This commitment is non-delegable (ISO 22301 Clause 5.1 "Leadership and commitment"). This policy stands alongside the Information Security Policy and shall be coherent with the Data Protection Policy and the wider management system framework.
@@ -76,7 +76,7 @@ policy:
                     - conducting an annual management review of the BCMS in accordance with Clause 9.3;
                     - regular effectiveness review of the chosen BCM strategies (per the BC Strategy document);
                     - evaluation of external sources (BSI advisories, ENISA Threat Landscape, sector CSIRT warnings) to refine threat understanding;
-                    - regular maintenance of the Crisis Team composition and ongoing training of Crisis Team members.
+                    - regular maintenance of the Crisis Team composition and continuous training of Crisis Team members.
 
                     BCMS effectiveness is measured by quantitative indicators (e.g. RTO attainment rate, number of completed and failed exercises, average activation duration, number of open corrective actions) and qualitative assessments (e.g. maturity self-assessment per BSI 200-4 Section 9.2). Indicators are reported quarterly to the executive board and form the basis for improvement decisions.
 
@@ -602,7 +602,7 @@ policy:
                 body: |-
                     # Business Continuity Strategy and Solutions of {{ tenant.legal_name }}
 
-                    *Document class: Programme document (BCMS-wide) | Standards: ISO 22301:2019 Clause 8.3 incl. 8.3.2 + 8.3.3, BSI 200-4 Section 5.4 | Review interval: every {{ bcm.review_interval_months }} months; ad hoc upon BIA update*
+                    *Document class: Programme document (BCMS-wide) | Standards: ISO 22301:2019 Clause 8.3 incl. 8.3.2 + 8.3.3, BSI 200-4 Section 5.4 | Review interval: every {{ bcm.review_interval_months }} months; additionally upon BIA update*
 
                     ## 1. Purpose of the strategy
                     This document describes the strategic options and the chosen solutions through which {{ tenant.legal_name }} ensures business continuity for in-scope processes. It satisfies ISO 22301:2019 Clause 8.3 ("The organization shall determine and select business continuity strategies and solutions") and is grounded in the results of the BIA (§2.2) and the BCM-RA (§2.3). The strategy is approved by top management; operational implementation is owned by Process Owners and the IT leadership in coordination with the BCM Officer {{ roles.bcm_officer.fullName }}.
@@ -669,7 +669,7 @@ policy:
                     Where assumptions are found invalid in the annual review, the related strategy component is adjusted and the investment roadmap is reviewed.
 
                     ## 9. Group and third-party considerations
-                    In group structures the strategy aligns with group-level BCM directives; local strategies shall not undercut group minimum standards but may exceed them (e.g. tighter RTO targets for regulatorily sensitive subsidiaries). Third-party considerations: critical suppliers and service providers are kept in a dedicated third-party continuity register; strategies address supplier-concentration risks (in particular for cloud providers and outsourced ICT functions). DORA Article 28 (for financial entities) requires explicit exit strategies for critical ICT third-party arrangements with a documented exit path and periodically rehearsed migration capability.
+                    In group structures the strategy aligns with group-level BCM directives; local strategies shall not undercut group minimum standards but may exceed them (e.g. tighter RTO targets for regulatorily sensitive subsidiaries). Third-party considerations: critical suppliers and service providers are kept in a dedicated third-party continuity register; strategies address supplier-concentration risks (in particular for cloud providers and outsourced ICT functions). DORA Article 28 (for financial entities) requires explicit exit strategies for critical ICT third-party arrangements with a documented exit path and regularly rehearsed migration capability.
 
                     ## 10. Investment and budget integration
                     Strategy investments are integrated with business planning: BCM investment needs are identified during the annual budget cycle, consolidated by the BCM Officer, screened by Compliance for regulatory obligations and brought into the next-year investment budget. Multi-year roadmaps (e.g. data-centre consolidation, cloud-failover build-out) are documented in the 3-year BCMS plan. The executive board receives an annual "BCMS investment outlook" report supporting prioritised investment decisions.
@@ -730,7 +730,7 @@ policy:
                     review:
                         title: 'Strategy review'
                         body: |-
-                            Annual; ad hoc on BIA update, architectural change, RTC deviation. Owned by {{ roles.bcm_officer.fullName }}; approved by {{ approval.chain }}.
+                            Annual; additionally on BIA update, architectural change, RTC deviation. Owned by {{ roles.bcm_officer.fullName }}; approved by {{ approval.chain }}.
                 tailoring_field:
                     tier_strategy_assignment:
                         label: 'Tier-strategy assignment (tenant-specific)'
@@ -769,7 +769,7 @@ policy:
                     Clear conditions under which the plan is activated (trigger list). Reference to the Incident Response Procedure (§2.6) — the activation decision is taken by the role identified there (typically the Crisis Team Lead {{ roles.crisis_team_lead.fullName }} or the executive board {{ approval.chain }}).
 
                     ### 3.3 Roles and contact list
-                    Binding list of all roles required for plan execution with name, position, telephone (office, mobile, emergency), email, deputisation. Reference to the Crisis Team (§2.7). Update obligation: review at least semi-annually, ad hoc on personnel changes.
+                    Binding list of all roles required for plan execution with name, position, telephone (office, mobile, emergency), email, deputisation. Reference to the Crisis Team (§2.7). Update obligation: review at least semi-annually, additionally on personnel changes.
 
                     ### 3.4 Sequence of recovery actions
                     Detailed step-by-step instructions for restoring process capability within the RTO. Format: step number, description, accountable person, estimated duration, preconditions, success criterion. Sequence follows the dependency analysis from the BIA (critical dependencies first).
@@ -796,7 +796,7 @@ policy:
                     - **Authoring**: by the BC-Plan Owner in coordination with the Process Owner and the BCM Officer {{ roles.bcm_officer.fullName }}.
                     - **Review**: by an independent reviewer (typically a peer Process Owner or Compliance) for completeness, realism and consistency with the BIA and the strategy.
                     - **Approval**: by the Process Owner and the BCM Officer; for Tier-1 processes additionally by the Crisis Team Lead {{ roles.crisis_team_lead.fullName }}.
-                    - **Review interval**: annually; ad hoc upon process change, reorganisation, change of dependencies.
+                    - **Review interval**: annually; additionally upon process change, reorganisation, change of dependencies.
 
                     ## 6. Linkage with exercises
                     Every Tier-1 BC Plan is exercised at least annually (tabletop or functional). Tier 2 every 18-24 months; Tier 3 at least every 36 months. Exercise frequency: {{ bcm.exercise_frequency }}. Lessons-learned from exercises feed back into the BC Plan; significant deviations are processed via the Corrective Action Procedure (§2.12).

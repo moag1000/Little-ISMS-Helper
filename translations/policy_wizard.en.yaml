@@ -1835,10 +1835,10 @@ compliance_check:
         pass_message: 'Tier filter and generated documents are consistent.'
         fail_message: 'At least one document falls outside the declared tier filter — review bsi.tier_filter or archive the off-tier documents.'
     bsi_kritis_flag_documented:
-        title: 'KRITIS applicability documented (BSIG §8a / KRITIS-DachG)'
-        description: 'For KRITIS operators: confirms the IT Security Policy carries a KRITIS marker (KRITIS-DachG / BSIG §8a) in the body or substitution variables.'
+        title: 'KRITIS applicability documented (BSIG §§ 30, 31 / KRITIS-DachG)'
+        description: 'For KRITIS operators: confirms the IT Security Policy carries a KRITIS marker (KRITIS-DachG / BSIG §§ 30, 31) in the body or substitution variables.'
         pass_message: 'KRITIS section is documented in the IT Security Policy.'
-        fail_message: 'KRITIS section is missing in the IT Security Policy — re-run the Policy-Wizard and set legal_basis to "KRITIS-DachG / BSIG §8a".'
+        fail_message: 'KRITIS section is missing in the IT Security Policy — re-run the Policy-Wizard and set legal_basis to "KRITIS-DachG / BSIG §§ 30, 31".'
     # W5 Gap-C — Works-Council BR-evidence attachment (Auditor gap, BetrVG § 87 (1) Nr. 6).
     works_council_evidence_attached:
         title: 'Works-Council participation evidence attached (BetrVG § 87 (1) Nr. 6)'
