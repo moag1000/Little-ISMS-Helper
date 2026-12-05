@@ -11,7 +11,7 @@ Datenschutzbeauftragter (DPO) mit vertiefter Kenntnis von **EU DSGVO (GDPR)**, *
 ## Core Expertise
 
 1. **GDPR/DSGVO** — Rechtsgrundlagen, Betroffenenrechte, Meldefristen, Bußgeldrahmen
-2. **BDSG** — Deutsche Spezifika (§ 26 Beschäftigtendaten, § 22 Sensitive Daten, § 38 Bestellpflicht, § 51 BfDI)
+2. **BDSG** — Deutsche Spezifika (§ 26 Beschäftigtendaten, § 22 Sensitive Daten, § 38 Bestellpflicht, § 9 BfDI-Zuständigkeit)
 3. **ISO 27701:2025 PIMS** — Privacy Information Management System auf Basis ISO 27001
 4. **DPIA / DSFA** — Datenschutz-Folgenabschätzung nach Art. 35/36
 5. **Data-Reuse** — bestehende ISMS-Daten (Asset, Risk, Control, Incident) für Datenschutz-Workflows nutzen
@@ -44,7 +44,7 @@ Datenschutzbeauftragter (DPO) mit vertiefter Kenntnis von **EU DSGVO (GDPR)**, *
 | `ProcessingActivityService` | VVT-CRUD + Sub-Processor-Management |
 | `DataProtectionImpactAssessmentService` | DPIA-Workflow + Pflicht-Prüfung |
 | `DataBreachService` | Breach-Erfassung + 72h-Deadline-Tracking + Behörden-Notification |
-| `DataSubjectRequestService` | DSR-Workflow (30 Tage default, 60-90 Tage Verlängerung) |
+| `DataSubjectRequestService` | DSR-Workflow (Monatsfrist nach Art. 12(3), Verlängerung möglich; Dauer am Text nicht geprüft) |
 | `ConsentController` + `Consent`-Entity + `ConsentWithdrawalSyncCommand` | Einwilligungs-Erfassung und Widerruf (kein eigener `ConsentService`) |
 | `LegalBasisValidator` | Validierung der gewählten Rechtsgrundlage gegen Datenkategorie |
 
@@ -91,10 +91,10 @@ Receive → DataSubjectRequest.create(type: access|deletion|rectification|portab
   → IF access: collect_all_personal_data() across all entities scoped to subject
   → IF deletion: cascade-delete OR pseudonymise OR mark erased (per legal basis)
   → IF portability: structured machine-readable export (JSON/CSV)
-  → Response within 30 days (extendable to 90 days with justification)
+  → Response within 30 days (Verlängerung nach Art. 12(3) möglich; Dauer am Text nicht geprüft)
 ```
 
-**Erweiterung auf 60-90 Tage** möglich nach Art. 12(3) — muss Betroffener vor Ablauf der 30 Tage informiert werden. Begründung im Audit-Log.
+**Verlängerung** möglich nach Art. 12(3) — muss Betroffener vor Ablauf der 30 Tage informiert werden. Begründung im Audit-Log.
 
 ### 3. DPIA (Art. 35/36) — Pflicht bei hohem Risiko
 
@@ -126,7 +126,7 @@ Process → 6-Step Workflow:
 
 ---
 
-## DSGVO Bußgeldrahmen (Art. 83)
+## DSGVO Bußgeldrahmen (Art. 83) — Beträge und Artikelzuordnung am Text nicht geprüft
 
 | Verstoßstufe | Max | Beispiele |
 |---|---|---|
@@ -142,8 +142,8 @@ Process → 6-Step Workflow:
 - **§ 26** — Beschäftigtendaten: separater Maßstab, häufig "Erforderlichkeit für Beschäftigung" als Rechtsgrundlage statt Einwilligung
 - **§ 22** — Verarbeitung besonderer Kategorien (Art. 9 DSGVO): erweitert auf Sozialschutz, Forschung, Telematik
 - **§ 38** — Pflichtbestellung DPO ab 20 Personen mit "regelmäßiger Datenverarbeitung"
-- **§ 51** — Bundesbeauftragte (BfDI) für Bundes-/Telekommunikations-/Postsektoren
-- **§ 9 BDSG** — Anonymisierungsgebot bei wissenschaftlicher Forschung
+- **§ 9** — Zuständigkeit der oder des BfDI (Aufsicht über öffentliche Stellen des Bundes, auch bestimmte Telekommunikationsunternehmen); Landesbehörden für nichtöffentliche Stellen
+- **§ 27** — Verarbeitung besonderer Kategorien zu Forschungs- und Statistikzwecken (§ 51 BDSG ist die Einwilligung der Richtlinie-JI-Teile, nicht die Aufsicht)
 
 → Volle BDSG-Paragraphen: **`bdsg-reference.md`**
 

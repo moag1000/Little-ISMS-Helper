@@ -2,6 +2,8 @@
 
 **Kompakte Referenz für den DPO Specialist Agent**
 
+> **Belegstand 2026-12-05:** gegen den Gesetzestext (gesetze-im-internet.de, Einzelnormen) gelesen und bestätigt: § 9 (BfDI-Zuständigkeit), § 22 Abs. 1, § 26 Abs. 1–3, § 27 Abs. 1, § 32–34, § 38 Abs. 1–2 (mindestens 20 Personen ständig mit automatisierter Verarbeitung; unabhängig davon bei Datenschutz-Folgenabschätzung oder geschäftsmäßiger Übermittlung/Markt-/Meinungsforschung), § 4 Videoüberwachung. **Widerlegt:** § 51 ist „Einwilligung“ (nicht Aufsichtsbehörden); Videoüberwachung steht in § 4, nicht § 29; Aufsicht des Bundes in §§ 8–16, Zuständigkeit § 9. **Nicht geprüft:** alle übrigen Paragrafen-Überschriften und -Inhalte dieser Datei (insbesondere §§ 23–25, 28–30, 35, 37, 39–43); vor einer Zitierung am Gesetz nachlesen, mehrere Nummern sind sehr wahrscheinlich verschoben.
+
 ## Überblick
 
 Das **Bundesdatenschutzgesetz (BDSG)** ist das deutsche Datenschutzgesetz, das die DSGVO auf nationaler Ebene ergänzt und konkretisiert. Es nutzt die sogenannten **Öffnungsklauseln** der DSGVO, um in bestimmten Bereichen spezifischere oder abweichende Regelungen zu treffen.
@@ -174,7 +176,7 @@ $activity->setPurposes(['Vertragsdurchführung', 'Lohnabrechnung']);
 
 **Beispiel**: Videoüberwachung bei konkretem Diebstahlsverdacht
 
-### § 29 BDSG - Verarbeitung zu Zwecken der Videoüberwachung
+### Videoüberwachung (BDSG § 4, nicht § 29) - Überschrift der Datei war falsch nummeriert
 
 **Erlaubt**: Videoüberwachung öffentlich zugänglicher Räume, wenn:
 1. **Erforderlich** zur:
@@ -328,7 +330,7 @@ $tenant->setDpoPhone('+49 30 12345678');
 
 ## Teil 5: Aufsichtsbehörden (§§ 8-21, 51-57)
 
-### § 51 BDSG - Aufsichtsbehörden
+### Aufsichtsbehörden (BDSG §§ 8–16 für den Bund, § 9 Zuständigkeit; nicht § 51)
 
 **Struktur**: Deutschland hat **17 Datenschutzaufsichtsbehörden**:
 
@@ -534,7 +536,7 @@ $activity->addControl($controlRepository->findOneBy(['identifier' => 'ORG-10']))
 2. **§ 26 BDSG** - Beschäftigtendatenschutz (Erforderlichkeit, Einwilligung problematisch)
 3. **§ 22 BDSG** - Besondere Kategorien im Beschäftigungskontext (Gesundheitsdaten)
 4. **§ 29 BDSG** - Videoüberwachung (Hinweispflicht, Verhältnismäßigkeit)
-5. **§ 51 BDSG** - Aufsichtsbehörden (17 in Deutschland, Zuständigkeit nach Hauptsitz)
+5. **§ 9 BDSG** - Zuständigkeit der oder des BfDI; 17 Aufsichtsbehörden in Deutschland (Zahl nicht am Text geprüft)
 
 ### Faustregel Rechtsgrundlage:
 
