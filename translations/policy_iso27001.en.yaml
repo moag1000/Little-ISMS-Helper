@@ -301,7 +301,7 @@ policy:
                     Sign-in follows the authentication information policy. Second factor at sign-in: {{ policy.access.mfa_value }}.{{#dora}} Strong authentication with a second factor is mandatory for critical systems, for publicly accessible systems, for remote access and for privileged actions.{{/dora}}{{#c5}} Privileged access to the administration of cloud services uses phishing-resistant methods such as FIDO2.{{/c5}}
 
                     ## 9. Remote access and third parties
-                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and teleworking policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
+                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and remote working policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
 
                     ## 10. Source code
                     Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the secure development policy).
@@ -1256,73 +1256,38 @@ policy:
                 body: |-
                     # Identity Management Policy of {{ tenant.legal_name }}
 
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.16, ISO/IEC 27002:2022 § 5.16 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This policy governs the management of the full lifecycle of identities pursuant to ISO/IEC 27002:2022 § 5.16: *"The full lifecycle of identities shall be managed."* It supplements the Access Control Policy (A.5.15) and the Authentication Information Policy (A.5.17) and supports the regulatory requirements of EU DORA and NIS2. The objective is to ensure that every identity in the organisation's IT ecosystem is uniquely attributable, verifiable and auditable across its entire lifecycle.
+                    This policy sets out how {{ tenant.legal_name }} assigns, manages and ends the identities of people and systems, so that every action in its systems can be attributed unambiguously to one person or system.
 
                     ## 2. Scope
-                    The policy covers all identities in systems of {{ tenant.legal_name }}: personal accounts of employees and contractors, technical accounts, service accounts, third-party accounts, and end-customer accounts.
+                    The policy applies to all identities in the systems of {{ tenant.legal_name }}: personal accounts of staff, contractors and staff of service providers, administration accounts, technical accounts and identifiers of systems and devices, and, where they exist, customer accounts.
 
-                    ## 3. Identity Types
-                    1. **Personal identity (employee/contractor)** – uniquely assigned to a named person; unique within the organisation; following a defined naming convention (for example `firstname.lastname`).
-                    2. **Privileged identity (admin)** – separate from the personal identity, with an additional prefix (for example `adm-firstname.lastname`); MFA mandatory; linked to the personal identity in the IAM.
-                    3. **Service identity (technical account)** – for service-to-service communication; each service identity has a human owner under the asset-owner principle; authentication via secrets or certificates per the Authentication Information Policy.
-                    4. **Third-party identity** – named individual identity (no shared accounts); time-limited; MFA mandatory.
-                    5. **End-customer identity** – where applicable; with its own naming convention; authentication per the Authentication Information Policy.
+                    ## 3. Unique identities
+                    Every person who accesses information or systems of {{ tenant.legal_name }} receives an identity of their own that is assigned to them alone; this also applies to staff of service providers. Systems and technical accounts have unique identifiers and a responsible person. The identities assigned are documented.{{#dora}} These records are kept after a restructuring or after the end of the contractual relationship as well, unless a legal deletion obligation stands against it.{{/dora}}
 
-                    Shared accounts are prohibited as a rule and permitted only in justified cases with CISO approval (for example device-bound functional accounts in production environments with compensating controls).
+                    ## 4. Shared identifiers
+                    Identifiers used by several people are the exception. They are allowed only if operational reasons require them, the CISO has approved them explicitly and they are documented. For each such identifier it is traceable who used it and when, and it is considered in the risk assessment. When a person leaves the group of users, the authentication information of the identifier is changed.
 
-                    ## 4. Identity Lifecycle
-                    ### 4.1 Creation (onboarding)
-                    Evaluation of the HR trigger event (joiner) invokes an automated workflow in the IAM. The identity is provisioned before the first working day. Initial authentication information is allocated under the Authentication Information Policy. The line manager confirms the correct role assignment.
+                    ## 5. Life cycle
+                    Identities are created, changed, reviewed, temporarily deactivated and ended. An identity is created only after HR has confirmed the start of employment or procurement the contract. During longer absences it is temporarily deactivated, and it is deactivated without undue delay once it is no longer needed. Which rights apply on joining, moving and leaving is set out in the access control policy. The life cycle is automated as far as the systems allow.
 
-                    ### 4.2 Change (mover)
-                    On role change, all previous permissions are revoked and the new role is granted. Permission accumulation across role changes is not permitted. Transitional overlap shall be limited to a maximum of 5 working days.
+                    ## 6. Technical accounts
+                    Every technical account has a documented purpose, an assigned system and a responsible person. Interactive logins with technical accounts are avoided. When the responsible person leaves the role, the account is assigned to someone else or ended. The authentication information of technical accounts is governed by the authentication information policy.
 
-                    ### 4.3 Suspension
-                    Accounts are suspended for absences over 30 days (parental leave, sabbatical, long-term sickness).
+                    ## 7. Central management and logging
+                    Identities are managed centrally; applications are connected to central management, exceptions are documented. Creating, changing, deactivating and ending identities is logged, and identifiers are monitored for anomalies, for example accounts without a responsible person or unexpected new accounts.
 
-                    ### 4.4 Deletion (leaver)
-                    On voluntary termination: deactivation on the last working day; on involuntary termination: immediate deactivation. Accounts are retained in deactivated state for 30 days to allow line-manager access for business handover; final deletion follows. Where personal data are concerned the GDPR erasure obligations are observed.
+                    ## 8. Reviewing identities
+                    Identities are reviewed together with the access rights, every {{ access.review_months }} months and on significant changes. Identities no longer needed are deactivated without undue delay. The review is in the duty calendar with its date and owner.
 
-                    ## 5. Naming Convention
-                    Personal identities: `firstname.lastname` (lower-case, ASCII). Where names collide: numeric suffix (`max.muller2`). Privileged identities: prefix `adm-`. Service identities: prefix `svc-` plus application code (`svc-erp-prod-01`). Third-party identities: prefix `ext-` plus company (`ext-acme-jdoe`). Uniqueness across all systems is enforced by the IAM.
+                    ## 9. Responsibilities
+                    - **HR and procurement:** report joining, moving, absence and leaving of staff and the end of contracts.
+                    - **IT operations:** manages identities, connects applications and logs the events.
+                    - **Owners of technical accounts:** keep purpose and assignment up to date.
+                    - **CISO:** owns this policy and approves shared identifiers.
 
-                    ## 6. Identity Provider
-                    {{ tenant.legal_name }} operates a central identity provider (IdP) to which all internal and cloud-based applications are connected via SAML 2.0, OAuth 2.0 / OIDC or SCIM. Federated identities outside the IdP are permitted only through approved federation partners (for example eduroam, trusted customer IdP). Application-specific sign-ins outside the IdP are not permitted; legacy applications are migrated or detached through CISO-approved exception.
-
-                    ## 7. Service and Technical Identities
-                    Each service identity is:
-
-                    - registered in the IAM with a human owner;
-                    - documented with application, environment and function;
-                    - provisioned with minimal rights (least privilege);
-                    - subject to secret rotation per the Authentication Information Policy;
-                    - recertified annually.
-
-                    Where the owner leaves the organisation, the service identity is reassigned to a new owner.
-
-                    ## 8. Third-Party Identities
-                    Third parties receive named identities through third-party onboarding under the Supplier Security Policy. Maximum term 12 months; renewal requires re-assessment. On contract end, identities are deactivated without undue delay on the last valid contract day; extension beyond contract end requires explicit approval by the contract manager and the CISO {{ roles.ciso.fullName }} (for example for orderly data handover).
-
-                    ## 9. Audit and Logging
-                    Identity-lifecycle events (creation, activation, deactivation, role change) are logged. Reviews are performed monthly by the IAM owner with a report to the CISO {{ roles.ciso.fullName }}. Anomalies (mass-creation patterns, activations outside business hours, owner-less service accounts) are investigated without undue delay.
-
-                    ## 10. Federated and End-Customer Identities
-                    Federated identities of approved federation partners are limited to the scope strictly necessary; a federation contract with security requirements under A.5.20 is a precondition. End-customer identities are managed in a separate customer-identity component with its own risk and authentication model tailored to the use case (for example risk-based MFA, step-up authentication for sensitive operations).
-
-                    ## 11. Breaches
-                    Breaches, in particular the use of shared accounts or sharing of authentication information, are addressed under the Human Resources Security Policy. Wilful circumvention of the IAM (for example creation of local accounts outside the IAM, activation of deactivated accounts via backdoor mechanisms, manipulation of lifecycle triggers) is treated as a serious breach and may also result in civil or criminal proceedings. Cases are assessed under the four-eyes principle by HR leadership and the CISO {{ roles.ciso.fullName }}.
-
-                    ## 12. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months and upon IdP changes. Material extensions (for example introduction of a new federation partner, change of naming convention) trigger an off-cycle review.
-
-                    ## 13. Annex: Identity Model and Uniqueness Rules
-                    The complete identity model with all identity types, naming conventions, lifecycle status values and mandatory attributes is held in the *IAM Model Description* document. Uniqueness rules are technically enforced by the IAM. Extensions to the model follow the change-management process.
-
-                    ## 14. Linked Annex A Controls
-                    A.5.16, A.5.18 (Access rights), A.8.5 (Secure authentication).
+                    ## 10. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the identity management systems.
                 tailoring_field:
                     primary_idp:
                         label: 'Primary Identity Provider'
@@ -1339,79 +1304,42 @@ policy:
                 body: |-
                     # Authentication Information Policy of {{ tenant.legal_name }}
 
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.17, ISO/IEC 27002:2022 § 5.17 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This policy governs the allocation and management of authentication information pursuant to ISO/IEC 27002:2022 § 5.17: *"Allocation and management of authentication information shall be controlled by a management process …"* It replaces the earlier Password Policy and covers all factors of knowledge, possession and inherence. The objective is to ensure that authentication information is protected against theft, phishing and reuse across its full lifecycle (allocation, distribution, use, rotation, revocation).
+                    This policy sets out how authentication information is issued, protected, changed and withdrawn, so that only authorised people and systems can log in.
 
                     ## 2. Scope
-                    The policy covers all authentication information for all identity types per the Identity Management Policy: passwords, PINs, hardware tokens, software tokens, certificates, cryptographic keys, biometric templates, API keys and other secrets.
+                    The policy applies to all authentication information in the systems of {{ tenant.legal_name }}: passwords, PINs, hardware and software tokens, private keys of certificates, API keys and other technical secrets, and biometric features, and to everyone who uses or manages them.
 
-                    ## 3. General Requirements
-                    1. Authentication information is strictly confidential.
-                    2. Personal authentication information shall not be shared, written down (except in approved password managers) or stored in unauthorised tools.
-                    3. Loss or suspected compromise shall be reported immediately to security@{{ tenant.legal_name }}.
+                    ## 3. Principles
+                    The strength of authentication matches the classification of the assets accessed. Authentication information is personal and confidential: it is not shared and is kept only in approved password managers or secret stores. Administration accounts have authentication information of their own, separate from that of the everyday account. Anyone who suspects that authentication information has become known to others changes or blocks it immediately and reports it immediately as a security event.
 
-                    ## 4. Password Requirements
-                    {{ tenant.legal_name }} aligns with current guidance (NIST SP 800-63B Rev. 4 and BSI TR-02102):
+                    ## 4. Issuing and resetting
+                    Initial and reset authentication information is individual, sent over a secure channel and changed on first use. A reset happens only after the identity of the requester has been verified. Default passwords of systems and devices are replaced before going live. On leaving or at the end of a contract, tokens and other factors are returned or blocked.
 
-                    - minimum length: 12 characters for personal accounts, 16 characters for privileged accounts;
-                    - no forced regular rotation absent suspected compromise (NIST 800-63B);
-                    - blocklist of frequently compromised passwords (HIBP database);
-                    - mandatory use of the supplied password manager for all accounts;
-                    - on suspected compromise: immediate change;
-                    - reuse of the last 24 passwords is blocked;
-                    - server-side password hashing with Argon2id, scrypt or bcrypt with current parameters.
+                    ## 5. Passwords and login
+                    - Passwords have at least {{ policy.auth.password_min_length }} characters and are checked against lists of compromised passwords.
+                    - A password is changed when there is a suspicion that it has become known to others.{{#nis2}} It is also changed at the latest after {{ policy.auth.password_max_age_months }} months.{{/nis2}}
+                    - After at most {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset.
+                    - Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
+                    - Systems store passwords only as salted hashes using methods from the cryptography policy.
 
-                    ## 5. Multi-Factor Authentication (MFA)
-                    MFA is mandatory for:
+                    ## 6. Further factors
+                    Where a second factor applies is set out in the access control policy. Phishing-resistant methods such as security keys or smart cards are preferred; one-time codes by SMS serve only as a fallback. Biometric features are verified only on the user's device and are not stored centrally.
 
-                    - all employees on external access (VPN, cloud);
-                    - all privileged accounts irrespective of location;
-                    - all accounts with access to personal or confidential data;
-                    - all third-party accounts.
+                    ## 7. Technical secrets
+                    API keys, credentials of technical accounts and private keys are managed in an approved secret store, not in source code or configuration files. They are renewed when the responsible person changes or there is a suspicion that they have become known, and otherwise under the cryptography policy, which also governs certificates.
 
-                    Acceptable second factors: phishing-resistant methods preferred (FIDO2/WebAuthn, smartcards with PIN). TOTP apps permitted. SMS OTP shall not be relied on as a primary factor but is acceptable as a recovery factor. Push notifications only with number matching.
+                    ## 8. Emergency access
+                    There are few emergency accounts for emergencies. Their authentication information is stored under seal and split so that no single person can use it alone. Every use is logged, notifies the CISO and is reviewed afterwards; the authentication information is then renewed. The emergency accounts are checked regularly to confirm they work.
 
-                    ## 6. Initial Allocation and Recovery
-                    1. On onboarding an initial password is communicated; a change is enforced on first sign-in.
-                    2. Recovery is performed through the self-service reset (with MFA validation) or through the service desk after verified identity check (for example video identification, line-manager confirmation).
-                    3. Emergency recovery codes are kept in the vault and used only on MFA loss.
+                    ## 9. Responsibilities
+                    - **All users:** protect their authentication information and report a suspicion immediately.
+                    - **IT operations:** implements the requirements in the systems, manages tokens, secret stores and emergency accounts and verifies identity before a reset.
+                    - **Owners of technical accounts:** renew their secrets.
+                    - **CISO:** owns this policy and reviews the authentication methods in use along with it.
 
-                    ## 7. Certificates
-                    Certificates (X.509) are issued through the public-key infrastructure (PKI) of the organisation or through approved public CAs. Lifecycle: request → validation → issuance → distribution → renewal → revocation → archiving. Maximum validity: 12 months for server certificates (per CA/Browser Forum); 24 months for code-signing certificates. Timely renewal is monitored by a central certificate management system; expiring certificates trigger alerts to the responsible asset owners and to the CISO {{ roles.ciso.fullName }}.
-
-                    ## 8. Secrets, API Keys, Tokens
-                    Secrets are managed exclusively in the approved secrets-management tool. Hard-coded secrets in source code or configuration files are prohibited; pre-commit hooks and SAST scans check for them under the Secure Development Policy. Rotation: API keys at least every 90 days; service-account secrets at least every 180 days; emergency rotation on suspected compromise.
-
-                    ## 9. Biometrics
-                    Biometrics are used solely as a second factor (for example fingerprint to unlock the MDM-managed endpoint). Biometric templates remain on the device; no central biometrics database is maintained. Article 9 GDPR (special categories of personal data) is observed; a Data Protection Impact Assessment is performed in consultation with the Data Protection Officer {{ roles.dpo.fullName }} before any new biometric mechanism is introduced.
-
-                    ## 10. Protection in Transport and at Rest
-                    Authentication information is transmitted only through encrypted channels (TLS 1.2+, preferred 1.3). Storage is exclusively in hashed/salted form (passwords), in HSM/KMS (private keys) or in the approved secrets manager (secrets).
-
-                    ## 11. Logging
-                    Successful and failed authentications are logged. Brute-force and credential-stuffing attempts trigger SIEM alerts. Privileged authentications are additionally reviewed by the CISO {{ roles.ciso.fullName }}. Anomaly detection (impossible-travel, unusual devices, atypical time patterns) is configured through the IAM or conditional-access mechanism.
-
-                    ## 12. Emergency Access (Break-Glass Accounts)
-                    A limited number of break-glass accounts are maintained for IT emergencies. These accounts:
-
-                    - are named (no shared accounts) and not used for routine activity;
-                    - carry a long password held in a vault and two separate FIDO2 tokens (held at separate physical sites);
-                    - generate full audit logs and an automated alert to the CISO and executive board on every use;
-                    - are tested at least every six months for function and confidentiality, with results documented.
-
-                    ## 13. Breaches
-                    Sharing of authentication information is addressed under the Human Resources Security Policy. Third parties may face contractual consequences. Wilful circumvention of MFA (for example permanent app-password tokens without approval, defeat of conditional-access policies, manipulation of session lifetimes) is a matter for employment-law action and is escalated to the CISO {{ roles.ciso.fullName }} without undue delay.
-
-                    ## 14. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months and upon changes to the authentication mechanisms. An update is performed in particular upon NIST/BSI guidance updates, upon material threat-intelligence findings (for example new phishing campaign waves), and upon changes to the MFA tooling landscape.
-
-                    ## 15. Annex: Accepted Authentication Factors (Excerpt)
-                    The complete annex is maintained as a versioned companion document and lists per factor: method (for example FIDO2/WebAuthn, TOTP, smartcard, biometric), classification (phishing-resistant / non-phishing-resistant), permitted use cases, vendor, procurement path, lifetime, revocation process. Inclusion of new factors requires CISO {{ roles.ciso.fullName }} approval following technical and data-protection assessment.
-
-                    ## 16. Linked Annex A Controls
-                    A.5.17, A.8.5 (Secure authentication), A.5.16.
+                    ## 10. Review of this policy
+                    This policy and the authentication methods in use are reviewed every {{ review.interval_months }} months, and also after a major security incident, when new attack methods against the methods in use emerge, or on a significant change in the systems.
                 tailoring_field:
                     minimum_password_length:
                         label: 'Minimum Password Length and Complexity'

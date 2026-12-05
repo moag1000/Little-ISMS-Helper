@@ -438,6 +438,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   elektronische, physische und mündliche Übertragung, Vereinbarungen mit Dritten, Schutz auf dem Übertragungsweg.
   Produktnamen, Protokollversionen, Schlüssellängen und ein monatlicher Bericht entfallen. Betreiber: Richtlinie neu
   erzeugen.
+  Ebenso die Identitätsmanagement-Richtlinie (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 11.5, RTS 2024/1774
+  Art. 20 und 21 Buchst. c) und die Richtlinie für Authentisierungsinformationen (NIS-2-DVO Anhang Nr. 11.6 und 11.7,
+  DORA Art. 9 Abs. 4 Buchst. d): eindeutige Identitäten, gemeinsam genutzte Kennungen nur mit Genehmigung, Lebenszyklus,
+  technische Konten; Vergabe, Passwörter, weitere Faktoren, technische Geheimnisse, Notfallzugänge. Rechte bei Eintritt,
+  Wechsel und Austritt und der Geltungsbereich des zweiten Faktors stehen nur noch in der Zugriffsrichtlinie. Neue Werte im
+  Sicherheitsprofil (`/policy-profile`, Zugangskontrolle): Mindestlänge von Passwörtern (12), Sperre nach
+  fehlgeschlagenen Anmeldeversuchen (10), Abmeldung inaktiver Sitzungen (15 Minuten) und, nur für NIS-2,
+  Passwortwechsel spätestens nach 12 Monaten. Betreiber: Werte prüfen, beide Richtlinien neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

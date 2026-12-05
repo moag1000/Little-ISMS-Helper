@@ -284,7 +284,7 @@ policy:
                     ## 5. Eintritt, Wechsel, Austritt
                     Personalabteilung und IT verantworten den Ablauf gemeinsam.
 
-                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie zu Authentisierungsinformationen eingerichtet.
+                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie für Authentisierungsinformationen eingerichtet.
                     - **Wechsel:** Die Rechte der bisherigen Rolle werden entzogen, die der neuen vergeben. Rechte sammeln sich nicht an.
                     - **Austritt:** Alle Zugänge werden spätestens am letzten Arbeitstag gesperrt, bei einer Trennung durch den Arbeitgeber sofort. Gesperrte Konten werden gelöscht, sobald keine Aufbewahrungspflicht mehr entgegensteht.
 
@@ -298,19 +298,19 @@ policy:
                     Die Führungskräfte prüfen alle {{ access.review_months }} Monate, ob die Berechtigungen ihrer Beschäftigten noch erforderlich sind. Privilegierte Berechtigungen werden alle {{ access.privileged_review_months }} Monate geprüft.{{#dora}} Rechte auf kritischen Systemen werden mindestens alle 6 Monate geprüft und außerdem nach jedem Sicherheitsvorfall, der Zugriffsrechte betrifft.{{/dora}} Nicht mehr benötigte Rechte werden unverzüglich entzogen, die Ergebnisse gehen an den CISO. Die Prüfungen stehen mit Termin und Verantwortlichen im Pflichtenkalender.
 
                     ## 8. Anmeldung
-                    Die Anmeldung folgt der Richtlinie zu Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}}
+                    Die Anmeldung folgt der Richtlinie für Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}}
 
                     ## 9. Fernzugriff und Dritte
-                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie zu mobilen Geräten und Telearbeit. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
+                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie für mobile Geräte und mobiles Arbeiten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
 
                     ## 10. Quellcode
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
 
                     ## 11. Protokollierung
-                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zu Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
+                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
 
                     ## 12. Notfallzugänge
-                    Notfallkonten werden nach der Richtlinie zu Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
+                    Notfallkonten werden nach der Richtlinie für Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
 
                     ## 13. Verstöße
                     Verstöße werden nach der Richtlinie zur Personalsicherheit behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
@@ -1256,73 +1256,38 @@ policy:
                 body: |-
                     # Identitätsmanagement-Richtlinie der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.16, ISO/IEC 27002:2022 § 5.16 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt das Management des gesamten Lebenszyklus von Identitäten gemäß ISO/IEC 27002:2022 § 5.16: *"The full lifecycle of identities shall be managed."* Sie ergänzt die Zugriffskontroll-Richtlinie (A.5.15) und die Authentisierungsinformations-Richtlinie (A.5.17) und unterstützt die regulatorischen Anforderungen aus EU-DORA und NIS2. Ziel ist die Sicherstellung, dass jede Identität im IT-Ökosystem der Organisation eindeutig zuordenbar, überprüfbar und im gesamten Lebenszyklus auditierbar geführt wird.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Identitäten von Personen und Systemen vergibt, verwaltet und beendet, damit jede Handlung in ihren Systemen eindeutig einer Person oder einem System zugeordnet werden kann.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Identitäten in Systemen der {{ tenant.legal_name }}: persönliche Konten von Beschäftigten und Auftragnehmern, technische Konten, Service-Konten, Konten für Drittparteien sowie Konten für Endkundinnen und Endkunden.
+                    Die Richtlinie gilt für alle Identitäten in den Systemen der {{ tenant.legal_name }}: persönliche Konten von Beschäftigten, Auftragnehmern und Beschäftigten von Dienstleistern, Administrationskonten, technische Konten und Kennungen von Systemen und Geräten, und, wo vorhanden, Konten von Kundinnen und Kunden.
 
-                    ## 3. Identitätstypen
-                    1. **Persönliche Identität (Beschäftigte / Auftragnehmer)** – einer benannten Person fest zugeordnet; einmalig in der Organisation, eindeutige Naming-Convention (z. B. `vorname.nachname`).
-                    2. **Privilegierte Identität (Admin)** – getrennt von der persönlichen Identität, mit zusätzlichem Präfix (z. B. `adm-vorname.nachname`); MFA verpflichtend; verbunden mit der persönlichen Identität über das IAM.
-                    3. **Service-Identität (technisches Konto)** – für Dienst-zu-Dienst-Kommunikation; jede Service-Identität hat einen menschlichen Owner gemäß Asset-Owner-Prinzip; Authentisierung über Secrets oder Zertifikate gemäß Authentisierungsinformations-Richtlinie.
-                    4. **Drittpartei-Identität** – individuelle benannte Identität (kein Sammelkonto); zeitlich befristet; MFA verpflichtend.
-                    5. **Endkunden-Identität** – sofern relevant; eigene Naming-Convention; Authentisierung gemäß Authentisierungsinformations-Richtlinie.
+                    ## 3. Eindeutige Identitäten
+                    Jede Person, die auf Informationen oder Systeme der {{ tenant.legal_name }} zugreift, erhält eine eigene Identität, die genau ihr zugeordnet ist; das gilt auch für Beschäftigte von Dienstleistern. Systeme und technische Konten haben eindeutige Kennungen und eine verantwortliche Person. Die vergebenen Identitäten werden dokumentiert.{{#dora}} Diese Aufzeichnungen werden auch nach einer Umstrukturierung oder nach dem Ende der Vertragsbeziehung aufbewahrt, soweit keine gesetzliche Löschpflicht entgegensteht.{{/dora}}
 
-                    Sammelkonten ("shared accounts") sind grundsätzlich untersagt und nur in begründeten Ausnahmefällen mit Genehmigung des CISO zulässig (z. B. für gerätegebundene Funktionskonten in Produktionsumgebungen mit kompensierender Kontrolle).
+                    ## 4. Gemeinsam genutzte Kennungen
+                    Kennungen, die mehrere Personen nutzen, sind die Ausnahme. Sie sind nur zulässig, wenn betriebliche Gründe sie erfordern, der CISO sie ausdrücklich genehmigt hat und sie dokumentiert sind. Für jede solche Kennung ist nachvollziehbar, wer sie wann genutzt hat, und sie wird in der Risikobewertung berücksichtigt. Scheidet eine Person aus dem Kreis der Nutzer aus, werden die Authentisierungsinformationen der Kennung geändert.
 
-                    ## 4. Identitäts-Lifecycle
-                    ### 4.1 Erstellung (Onboarding)
-                    Auswertung des HR-Trigger-Ereignisses (Eintritt) löst automatisierten Workflow im IAM aus. Die Identität wird vor dem ersten Arbeitstag bereitgestellt. Initial-Authentisierungsinformationen werden gemäß Authentisierungsinformations-Richtlinie zugewiesen. Der Vorgesetzte bestätigt die korrekte Rollen-Zuordnung.
+                    ## 5. Lebenszyklus
+                    Identitäten werden erstellt, geändert, überprüft, vorübergehend deaktiviert und beendet. Angelegt wird eine Identität erst, wenn die Personalabteilung den Eintritt oder der Einkauf den Auftrag bestätigt hat. Bei längerer Abwesenheit wird sie vorübergehend deaktiviert, und sie wird unverzüglich deaktiviert, wenn sie nicht mehr benötigt wird. Welche Rechte bei Eintritt, Wechsel und Austritt gelten, steht in der Zugriffsrichtlinie. Der Lebenszyklus wird automatisiert, soweit die Systeme das erlauben.
 
-                    ### 4.2 Änderung (Mover)
-                    Bei Rollenwechsel werden alle bisherigen Berechtigungen entzogen und die neue Rolle vergeben. Eine Berechtigungs-Akkumulation über Rollenwechsel hinweg ist unzulässig. Zwischenzeitliche Überlappungen sind auf max. 5 Werktage zu begrenzen.
+                    ## 6. Technische Konten
+                    Jedes technische Konto hat einen dokumentierten Zweck, ein zugeordnetes System und eine verantwortliche Person. Interaktive Anmeldungen mit technischen Konten werden vermieden. Verlässt die verantwortliche Person ihre Aufgabe, wird das Konto einer anderen Person zugeordnet oder beendet. Die Authentisierungsinformationen technischer Konten regelt die Richtlinie für Authentisierungsinformationen.
 
-                    ### 4.3 Suspendierung
-                    Bei Abwesenheiten von über 30 Tagen (Elternzeit, Sabbatical, Langzeiterkrankung) werden Konten suspendiert.
+                    ## 7. Zentrale Verwaltung und Protokollierung
+                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten werden protokolliert, und die Kennungen werden auf Auffälligkeiten überwacht, etwa Konten ohne verantwortliche Person oder unerwartete Neuanlagen.
 
-                    ### 4.4 Löschung (Leaver)
-                    Bei freiwilliger Beendigung: Deaktivierung am letzten Arbeitstag; bei unfreiwilliger Beendigung: sofortige Deaktivierung. Konten verbleiben 30 Tage in deaktiviertem Zustand für Zugriff durch Vorgesetzte (geschäftlicher Datenübergang); danach erfolgt die endgültige Löschung. Für Konten mit personenbezogenen Daten ist die DSGVO-Löschpflicht zu beachten.
+                    ## 8. Überprüfung der Identitäten
+                    Die Identitäten werden mit den Berechtigungen überprüft, alle {{ access.review_months }} Monate und bei wesentlichen Änderungen. Nicht mehr benötigte Identitäten werden unverzüglich deaktiviert. Die Überprüfung steht mit Termin und Verantwortlichen im Pflichtenkalender.
 
-                    ## 5. Naming Convention
-                    Persönliche Identitäten: `vorname.nachname` (lower-case, ASCII). Bei Namensgleichheit: nummerischer Suffix (`max.mueller2`). Privilegierte Identitäten: Präfix `adm-`. Service-Identitäten: Präfix `svc-` + Anwendungs-Code (`svc-erp-prod-01`). Drittpartei-Identitäten: Präfix `ext-` + Firma (`ext-acme-jdoe`). Eindeutigkeit über alle Systeme wird durch das IAM erzwungen.
+                    ## 9. Verantwortlichkeiten
+                    - **Personalabteilung und Einkauf:** melden Eintritt, Wechsel, Abwesenheit und Austritt von Beschäftigten und das Ende von Aufträgen.
+                    - **IT-Betrieb:** verwaltet die Identitäten, bindet Anwendungen an und protokolliert die Ereignisse.
+                    - **Verantwortliche für technische Konten:** halten Zweck und Zuordnung aktuell.
+                    - **CISO:** verantwortet diese Richtlinie und genehmigt gemeinsam genutzte Kennungen.
 
-                    ## 6. Identity Provider
-                    Die {{ tenant.legal_name }} setzt einen zentralen Identity Provider (IdP) ein, an den alle internen und cloudbasierten Anwendungen über SAML 2.0, OAuth 2.0 / OIDC oder SCIM angebunden sind. Föderierte Identitäten außerhalb des IdP sind nur über zugelassene Federation-Partner zulässig (z. B. Eduroam, Trusted Customer-IdP). Eigene Anwendungs-Anmeldungen ohne IdP-Anbindung sind untersagt; Bestandsanwendungen werden migriert oder durch eine Ausnahme-Genehmigung des CISO entkoppelt.
-
-                    ## 7. Service- und technische Identitäten
-                    Jede Service-Identität ist:
-
-                    - im IAM registriert mit menschlichem Owner;
-                    - mit Anwendung, Umgebung und Funktion dokumentiert;
-                    - mit minimalen Rechten ausgestattet (Least Privilege);
-                    - mit Geheimnis-Rotation gemäß Authentisierungsinformations-Richtlinie;
-                    - jährlich rezertifiziert.
-
-                    Verlässt der Owner die Organisation, wird die Service-Identität einem neuen Owner zugewiesen.
-
-                    ## 8. Drittpartei-Identitäten
-                    Drittparteien erhalten benannte Identitäten über das Drittpartei-Onboarding gemäß Lieferanten-Sicherheits-Richtlinie. Befristung: max. 12 Monate; Verlängerung erfordert erneute Prüfung. Bei Vertragsende werden Identitäten unverzüglich am letzten gültigen Vertragstag deaktiviert; eine Verlängerung über das Vertragsende hinaus ist nur mit ausdrücklicher Genehmigung des Vertragsmanagers und des CISO {{ roles.ciso.fullName }} zulässig (z. B. für eine geordnete Datenübergabe).
-
-                    ## 9. Audit und Logging
-                    Identity-Lifecycle-Ereignisse (Anlegen, Aktivieren, Deaktivieren, Änderung der Rolle) werden protokolliert. Auswertungen erfolgen monatlich durch den IAM-Verantwortlichen mit Bericht an den CISO {{ roles.ciso.fullName }}. Auffälligkeiten (Anomalie-Muster wie Massenanlage, ungewöhnliche Aktivierungen außerhalb der Geschäftszeiten, Service-Konten ohne Owner) werden unverzüglich untersucht.
-
-                    ## 10. Föderierte Identitäten und Endkunden-Identitäten
-                    Föderierte Identitäten zugelassener Federation-Partner werden auf den jeweils notwendigen Funktionsumfang beschränkt; ein Federation-Vertrag mit Sicherheitsanforderungen gemäß A.5.20 ist Voraussetzung. Endkunden-Identitäten werden separat in der Customer-Identity-Komponente verwaltet, mit eigenem Risiko- und Authentisierungsmodell, abgestimmt auf den jeweiligen Anwendungsfall (z. B. risikobasierte MFA, Schritt-Up-Authentisierung bei kritischen Aktionen).
-
-                    ## 11. Verstöße
-                    Verstöße, insbesondere die Nutzung gemeinsamer Konten oder Weitergabe von Authentisierungsinformationen, werden gemäß Personalsicherheits-Richtlinie sanktioniert. Vorsätzliche Umgehung des IAM (z. B. Erstellung lokaler Konten ohne IAM-Anbindung, Aktivierung deaktivierter Konten über Backdoor-Mechanismen, Manipulation von Lifecycle-Triggern) gilt als schwerer Verstoß und wird zusätzlich zivil- und strafrechtlich verfolgt. Die Bewertung erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }}.
-
-                    ## 12. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei IdP-Änderungen überprüft. Wesentliche Erweiterungen (z. B. Einführung eines neuen Federation-Partners, Änderung der Naming-Convention) lösen eine Sonder-Prüfung aus.
-
-                    ## 13. Anhang: Identitäts-Modell und Eindeutigkeitsregeln
-                    Das vollständige Identitäts-Modell mit allen Identitätstypen, Naming-Conventions, Lebenszyklus-Statuswerten und Pflicht-Attributen ist im Dokument *IAM-Modellbeschreibung* geführt. Eindeutigkeitsregeln werden technisch durch das IAM überprüft. Erweiterungen des Modells folgen dem Change-Management.
-
-                    ## 14. Verbundene Annex-A-Maßnahmen
-                    A.5.16, A.5.18 (Access rights), A.8.5 (Secure authentication).
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme der Identitätsverwaltung.
                 tailoring_field:
                     primary_idp:
                         label: 'Primärer Identity Provider'
@@ -1339,79 +1304,42 @@ policy:
                 body: |-
                     # Richtlinie für Authentisierungsinformationen der {{ tenant.legal_name }}
 
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.17, ISO/IEC 27002:2022 § 5.17 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Richtlinie regelt die Zuteilung und das Management von Authentisierungsinformationen gemäß ISO/IEC 27002:2022 § 5.17: *"Allocation and management of authentication information shall be controlled by a management process …"* Sie ersetzt die frühere Passwort-Richtlinie und umfasst sämtliche Faktoren von Wissen, Besitz und Inhärenz. Ziel ist die Sicherstellung, dass Authentisierungsinformationen über ihren gesamten Lebenszyklus (Allokation, Verteilung, Nutzung, Rotation, Sperrung) gegen Diebstahl, Phishing und Wiederverwendung geschützt sind.
+                    Diese Richtlinie legt fest, wie Authentisierungsinformationen vergeben, geschützt, geändert und zurückgezogen werden, damit sich nur berechtigte Personen und Systeme anmelden können.
 
                     ## 2. Geltungsbereich
-                    Erfasst sind alle Authentisierungsinformationen aller Identitätstypen gemäß Identitätsmanagement-Richtlinie: Passwörter, PINs, Hardware-Tokens, Software-Tokens, Zertifikate, kryptografische Schlüssel, Biometrie-Templates, API-Schlüssel und sonstige Geheimnisse.
+                    Die Richtlinie gilt für alle Authentisierungsinformationen in den Systemen der {{ tenant.legal_name }}: Passwörter, PINs, Hardware- und Software-Token, private Schlüssel von Zertifikaten, API-Schlüssel und andere technische Geheimnisse, und biometrische Merkmale, und für alle, die sie nutzen oder verwalten.
 
-                    ## 3. Allgemeine Anforderungen
-                    1. Authentisierungsinformationen sind streng vertraulich.
-                    2. Persönliche Authentisierungsinformationen werden nicht weitergegeben, nicht aufgeschrieben (Ausnahme: zugelassene Passwort-Manager) und nicht in unzugelassenen Werkzeugen gespeichert.
-                    3. Der Verlust oder Verdacht der Kompromittierung wird unverzüglich an security@{{ tenant.legal_name }} gemeldet.
+                    ## 3. Grundsätze
+                    Die Stärke der Authentisierung entspricht der Klassifizierung der Werte, auf die zugegriffen wird. Authentisierungsinformationen sind persönlich und vertraulich: Sie werden nicht weitergegeben und nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Für Administrationskonten gelten eigene Authentisierungsinformationen, getrennt von denen des Alltagskontos. Wer vermutet, dass Authentisierungsinformationen anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es sofort als Sicherheitsereignis.
 
-                    ## 4. Passwort-Anforderungen
-                    Die {{ tenant.legal_name }} orientiert sich an aktuellen Empfehlungen (NIST SP 800-63B Rev. 4 und BSI TR-02102):
+                    ## 4. Vergabe und Zurücksetzen
+                    Erstmalige und zurückgesetzte Authentisierungsinformationen sind individuell, werden über einen sicheren Weg übermittelt und bei der ersten Nutzung geändert. Zurückgesetzt wird nur, nachdem die Identität der anfragenden Person geprüft wurde. Voreingestellte Passwörter von Systemen und Geräten werden vor der Inbetriebnahme ersetzt. Beim Austritt oder Ende eines Auftrags werden Token und andere Faktoren zurückgegeben oder gesperrt.
 
-                    - Mindestlänge: 12 Zeichen für persönliche Konten, 16 Zeichen für privilegierte Konten;
-                    - keine erzwungene regelmäßige Änderung sofern keine Kompromittierung vermutet wird (NIST 800-63B);
-                    - Sperrliste für häufig kompromittierte Passwörter (HIBP-Datenbank);
-                    - Nutzung des bereitgestellten Passwort-Managers für alle Konten;
-                    - bei Verdacht auf Kompromittierung: sofortige Änderung;
-                    - Wiederverwendung der letzten 24 Passwörter ist gesperrt;
-                    - Passwort-Hashing serverseitig mit Argon2id, scrypt oder bcrypt mit zeitgemäßen Parametern.
+                    ## 5. Passwörter und Anmeldung
+                    - Passwörter haben mindestens {{ policy.auth.password_min_length }} Zeichen und werden gegen Listen bekannt gewordener Passwörter geprüft.
+                    - Ein Passwort wird geändert, wenn der Verdacht besteht, dass es anderen bekannt geworden ist.{{#nis2}} Außerdem wird es spätestens nach {{ policy.auth.password_max_age_months }} Monaten geändert.{{/nis2}}
+                    - Nach höchstens {{ policy.auth.lockout_attempts }} fehlgeschlagenen Anmeldeversuchen wird das Konto gesperrt oder die Anmeldung verzögert; entsperrt wird nach Prüfung oder Zurücksetzen.
+                    - Inaktive Sitzungen enden nach höchstens {{ policy.auth.session_idle_minutes }} Minuten.
+                    - Systeme speichern Passwörter nur als gesalzene Hashwerte mit Verfahren nach der Kryptografie-Richtlinie.
 
-                    ## 5. Mehr-Faktor-Authentisierung (MFA)
-                    MFA ist verpflichtend für:
+                    ## 6. Weitere Faktoren
+                    Wo ein zweiter Faktor gilt, steht in der Zugriffsrichtlinie. Bevorzugt werden phishingresistente Verfahren wie Sicherheitsschlüssel oder Smartcards; Einmalcodes per SMS dienen nur als Rückfallweg. Biometrische Merkmale werden nur auf dem Gerät des Nutzers geprüft und nicht zentral gespeichert.
 
-                    - alle Beschäftigten beim externen Zugriff (VPN, Cloud);
-                    - alle privilegierten Konten unabhängig vom Standort;
-                    - alle Konten mit Zugriff auf personenbezogene oder vertrauliche Daten;
-                    - alle Drittpartei-Konten.
+                    ## 7. Technische Geheimnisse
+                    API-Schlüssel, Zugangsdaten technischer Konten und private Schlüssel werden in einem zugelassenen Geheimnisspeicher verwaltet, nicht in Quellcode oder Konfigurationsdateien. Sie werden erneuert, wenn die verantwortliche Person wechselt oder der Verdacht besteht, dass sie bekannt geworden sind, im Übrigen nach der Kryptografie-Richtlinie, die auch Zertifikate regelt.
 
-                    Akzeptierte zweite Faktoren: phishing-resistente Verfahren bevorzugt (FIDO2/WebAuthn, Smartcards mit PIN). TOTP-Apps zugelassen. SMS-OTP wird nicht als Primärfaktor empfohlen, ist jedoch als Wiederherstellungs-Faktor zulässig. Push-Notifications nur mit Number-Matching.
+                    ## 8. Notfallzugänge
+                    Für Notfälle gibt es wenige Notfallkonten. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
 
-                    ## 6. Erstvergabe und Wiederherstellung
-                    1. Beim Onboarding wird ein Initialpasswort kommuniziert; eine Änderung wird beim ersten Login erzwungen.
-                    2. Wiederherstellung erfolgt über den Self-Service-Reset (mit MFA-Validierung) oder den Service-Desk nach verifizierter Identitätsprüfung (z. B. Video-Ident, Vorgesetzten-Bestätigung).
-                    3. Notfall-Wiederherstellungs-Codes werden im Tresor verwahrt und nur bei MFA-Verlust verwendet.
+                    ## 9. Verantwortlichkeiten
+                    - **Alle Nutzer:** schützen ihre Authentisierungsinformationen und melden einen Verdacht sofort.
+                    - **IT-Betrieb:** setzt die Anforderungen in den Systemen um, verwaltet Token, Geheimnisspeicher und Notfallkonten und prüft vor dem Zurücksetzen die Identität.
+                    - **Verantwortliche für technische Konten:** erneuern deren Geheimnisse.
+                    - **CISO:** verantwortet diese Richtlinie und überprüft mit ihr die eingesetzten Authentisierungsverfahren.
 
-                    ## 7. Zertifikate
-                    Zertifikate (X.509) werden über die Public-Key-Infrastruktur (PKI) der Organisation oder über freigegebene öffentliche CA ausgestellt. Lebenszyklus: Antrag -> Validierung -> Ausstellung -> Verteilung -> Erneuerung -> Sperrung -> Archivierung. Maximale Gültigkeitsdauer: 12 Monate für Server-Zertifikate (CA/Browser Forum); 24 Monate für Code-Signing. Die rechtzeitige Erneuerung wird durch ein zentrales Zertifikatsmanagement-System überwacht; ablaufende Zertifikate lösen Alarme an die zuständigen Asset Owner und an den CISO {{ roles.ciso.fullName }} aus.
-
-                    ## 8. Geheimnisse, API-Schlüssel, Tokens
-                    Geheimnisse werden ausschließlich im genehmigten Secrets-Management-Werkzeug verwaltet. Hardcoded-Secrets in Quellcode oder Konfigurationsdateien sind untersagt; pre-commit-Hooks und SAST-Scans prüfen darauf gemäß Richtlinie für sichere Entwicklung. Rotation: API-Schlüssel mind. alle 90 Tage; Service-Konto-Geheimnisse mind. alle 180 Tage; Notfall-Rotation bei Verdacht auf Kompromittierung.
-
-                    ## 9. Biometrie
-                    Biometrie wird ausschließlich als zweiter Faktor (z. B. Fingerprint zum Entsperren des MDM-verwalteten Endgeräts) eingesetzt. Biometrie-Templates verbleiben auf dem Endgerät; eine zentrale Biometrie-Datenbank wird nicht geführt. DSGVO Art. 9 (besondere Kategorien personenbezogener Daten) wird beachtet, eine Datenschutz-Folgenabschätzung erfolgt vor Einführung neuer biometrischer Verfahren in Abstimmung mit dem Datenschutzbeauftragten {{ roles.dpo.fullName }}.
-
-                    ## 10. Schutz im Transport und in Ablage
-                    Authentisierungsinformationen werden nur über verschlüsselte Kanäle (TLS 1.2+, bevorzugt 1.3) übertragen. Speicherung ausschließlich in Hashed/Salted-Form (Passwörter), in HSM/KMS (private Schlüssel) oder im zugelassenen Secrets-Manager (Geheimnisse).
-
-                    ## 11. Logging
-                    Erfolgreiche und fehlgeschlagene Authentisierungen werden protokolliert. Brute-Force- und Credential-Stuffing-Versuche lösen Alarme im SIEM aus. Privilegierte Authentisierungen werden zusätzlich vom CISO {{ roles.ciso.fullName }} ausgewertet. Anomalie-Erkennung (Impossible-Travel, ungewöhnliche Geräte, untypische Zeit-Muster) wird über das IAM bzw. den Conditional-Access-Mechanismus konfiguriert.
-
-                    ## 12. Notfall-Zugänge (Break-Glass-Konten)
-                    Für den IT-Notfall werden in begrenzter Zahl Break-Glass-Konten vorgehalten. Diese Konten:
-
-                    - sind benannt (kein Sammelkonto), aber nicht alltäglich genutzt;
-                    - tragen ein langes, in einem Tresor verwahrtes Passwort sowie zwei separate FIDO2-Tokens (verteilt auf verschiedene physische Standorte);
-                    - werden bei jeder Nutzung lückenlos protokolliert und lösen einen automatisierten Alarm an CISO und Geschäftsführung aus;
-                    - werden mind. halbjährlich auf Funktion und Geheimhaltung getestet und dokumentiert.
-
-                    ## 13. Verstöße
-                    Weitergabe von Authentisierungsinformationen wird gemäß Personalsicherheits-Richtlinie sanktioniert. Bei Drittparteien können vertragliche Konsequenzen folgen. Eine vorsätzliche Umgehung der MFA (z. B. dauerhaft aktivierte App-Passwörter ohne Genehmigung, Aushebelung der Conditional-Access-Policies, Manipulation der Sitzungsdauer) ist arbeitsrechtlich verfolgbar und wird unverzüglich an den CISO {{ roles.ciso.fullName }} eskaliert.
-
-                    ## 14. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderung der Authentisierungs-Mechanismen überprüft. Eine Aktualisierung erfolgt insbesondere bei NIST-/BSI-Update der Empfehlungen, bei wesentlichen Threat-Intelligence-Erkenntnissen (z. B. neue Phishing-Kampagnen-Wellen) sowie bei Änderung der MFA-Werkzeuglandschaft.
-
-                    ## 15. Anhang: Akzeptierte Authentisierungsfaktoren (Auszug)
-                    Der vollständige Anhang wird als versioniertes Begleitdokument geführt und umfasst pro Faktor: Verfahren (z. B. FIDO2/WebAuthn, TOTP, Smartcard, biometrisch), Klassifizierung (phishing-resistent / nicht phishing-resistent), zugelassene Anwendungsfälle, Hersteller, Beschaffungsweg, Lebensdauer, Sperrprozess. Aufnahme neuer Faktoren erfolgt durch den CISO {{ roles.ciso.fullName }} nach technischer und datenschutzrechtlicher Bewertung.
-
-                    ## 16. Verbundene Annex-A-Maßnahmen
-                    A.5.17, A.8.5 (Secure authentication), A.5.16.
+                    ## 10. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die eingesetzten Authentisierungsverfahren werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei neuen Angriffsmethoden gegen die eingesetzten Verfahren oder bei einer wesentlichen Änderung der Systeme.
                 tailoring_field:
                     minimum_password_length:
                         label: 'Mindestpasswortlänge und Komplexität'

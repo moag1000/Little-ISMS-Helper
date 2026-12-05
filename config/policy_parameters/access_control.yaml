@@ -16,3 +16,43 @@ mfa_scope:
     section_if: { not: none }
   wizard_step: governance_controls
   labels: { de: "MFA-Geltungsbereich", en: "MFA scope" }
+password_min_length:
+  category: access_control
+  type: int
+  default: 12
+  iso_clauses: [A.5.17]
+  framework_constraints: {}
+  template_slot: { interpolate: policy.auth.password_min_length }
+  wizard_step: governance_controls
+  labels: { de: "Mindestlänge von Passwörtern (Zeichen)", en: "Minimum password length (characters)" }
+login_lockout_attempts:
+  category: access_control
+  type: int
+  default: 10
+  iso_clauses: [A.8.5]
+  # Read at primary text 2026-12-05: implementing regulation (EU) 2024/2690 annex no. 11.6.2 (d) asks for a set number
+  # of failed attempts before reset and blocking, (e) for a set idle time that ends sessions.
+  framework_constraints: {}
+  template_slot: { interpolate: policy.auth.lockout_attempts }
+  wizard_step: governance_controls
+  labels: { de: "Sperre nach fehlgeschlagenen Anmeldeversuchen (Anzahl, höchstens)", en: "Lock after failed login attempts (number, at most)" }
+session_idle_minutes:
+  category: access_control
+  type: int
+  default: 15
+  iso_clauses: [A.8.5]
+  framework_constraints: {}
+  template_slot: { interpolate: policy.auth.session_idle_minutes }
+  wizard_step: governance_controls
+  labels: { de: "Abmeldung inaktiver Sitzungen (Minuten, höchstens)", en: "Inactive sessions end after (minutes, at most)" }
+password_max_age_months:
+  category: access_control
+  type: int
+  default: 12
+  iso_clauses: [A.5.17]
+  # Only the NIS-2 sentence reads it: annex no. 11.6.2 (c) of implementing regulation (EU) 2024/2690 asks for a change
+  # of authentication data at predefined intervals. Without NIS-2 a password changes only on suspected compromise.
+  framework_constraints: {}
+  template_slot: { interpolate: policy.auth.password_max_age_months }
+  wizard_step: governance_controls
+  labels: { de: "Passwortwechsel spätestens nach (Monaten, nur NIS-2)", en: "Password change at the latest after (months, NIS-2 only)" }
