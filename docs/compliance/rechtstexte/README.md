@@ -14,6 +14,8 @@ Publications-Office-Cellar (`http://publications.europa.eu/resource/celex/<CELEX
 | `DORA_DelVO_2025-1190_RTS_TLPT_DE.pdf` | Delegierte Verordnung (EU) 2025/1190 (RTS bedrohungsorientierte Penetrationstests, TLPT) | 32025R1190 | 29 | `b07d6552ce1a9f73c6996d9e188291ab8052e178cdf40d1229b81c49442d3e10` |
 | `DORA_DelVO_2025-301_RTS_Meldeinhalt_Fristen_DE.pdf` | Delegierte Verordnung (EU) 2025/301 (RTS Inhalt und Fristen der Vorfallmeldungen) | 32025R0301 | 5 | `7bdbbc2df61c8bb3f93a6ae23c5b4bd5eda8f7c4572dab8e3b14bcc271e821a3` |
 | `DORA_DVO_2025-302_ITS_Meldeformulare_DE.pdf` | Durchführungsverordnung (EU) 2025/302 (ITS Formulare und Verfahren der Vorfallmeldung) | 32025R0302 | 44 | `137dcf1317685e51fd4148e271bcbfe9c5acb2d8aa67a02102bb7bfbbf950272` |
+| `DSGVO_VO_2016-679_DE.pdf` | Verordnung (EU) 2016/679 (DSGVO), Fassung ABl. L 119 vom 4.5.2016 | 32016R0679 | 88 | `27b720c812be1bdf1462ff468ad6410fe94da80b48f6d10fa7e2269b9e5a1597` |
+| `DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf` | Liste der benannten kritischen IKT-Drittdienstleister nach DORA Art. 31 Abs. 9 (EBA/EIOPA/ESMA, 18.11.2025, englisch) | – | 1 | `51f2abe25b9315ac4f6341d1f2c6ccb0ad169531bdd09656e72c4ea3ea16813e` |
 | `NIS2_RL_2022-2555_DE.pdf` | Richtlinie (EU) 2022/2555 (NIS-2) | 32022L2555 | 73 | `b15fc30be2d1cd6dbc78aa927206d52ac2f44e685106339f942f4932ce82aea3` |
 | `NIS2_DVO_2024-2690_DE.pdf` | Durchführungsverordnung (EU) 2024/2690 (technische und methodische Anforderungen, digitale Anbieter) | 32024R2690 | 34 | `8f760a5f0ba0c112a4c8ec2b6d68154742383378b5374905341ae9b18dbd41a0` |
 
@@ -24,7 +26,30 @@ curl -sL -H "Accept: application/pdf" -H "Accept-Language: deu" \
   -o DORA_VO_2022-2554_DE.pdf http://publications.europa.eu/resource/celex/32022R2554
 ```
 
-Neuere Rechtsakte (2024/2956, 2025/301, 2025/302, 2025/420, 2025/1190) haben im Cellar nur eine PDF/A-Fassung: dort `Accept: application/pdf;type=pdfa2a` verwenden. Alle Dateien wurden am 04.12.2026 byte-genau gegen den Cellar geprüft.
+Neuere Rechtsakte (2024/2956, 2025/301, 2025/302, 2025/420, 2025/1190) haben im Cellar nur eine PDF/A-Fassung: dort `Accept: application/pdf;type=pdfa2a` verwenden; die DSGVO nur als `type=pdfa1a`. Alle Dateien wurden am 04.12.2026 byte-genau gegen den Cellar geprüft.
+
+Die DSGVO-Datei ist die Originalfassung im Amtsblatt. Die Berichtigungen (u. a. ABl. L 127 vom 23.5.2018, ABl. L 074 vom 4.3.2021) sind nicht eingearbeitet. Vor einem Zitat von Art. 33/83 prüfen, ob die Stelle berichtigt wurde.
+Die CTPP-Liste stammt von https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf. Sie wird von den ESAs fortgeschrieben, deshalb vor Verwendung prüfen, ob es eine neuere Fassung gibt.
+
+## Deutsches Recht (gesetze-im-internet.de)
+
+Abgerufen am 05.12.2026 als PDF (`https://www.gesetze-im-internet.de/<kürzel>/<Name>.pdf`). Amtliche Werke nach § 5 Abs. 1 UrhG. Maßgeblich ist das Bundesgesetzblatt. Der Stand steht im Vollzitat auf Seite 1.
+
+| Datei | Gesetz | Stand (Vollzitat) | Seiten | SHA-256 |
+|---|---|---|---|---|
+| `BDSG_DE.pdf` | Bundesdatenschutzgesetz | zuletzt geändert durch Art. 3 G v. 3.7.2026 (BGBl. 2026 I Nr. 199) | 46 | `6c66d4cbe7c18d3d8f3830fd29f1458921bc73467ad51a33b7825c52f8b4cc06` |
+| `BSIG_2025_DE.pdf` | BSI-Gesetz vom 2.12.2025 (NIS-2-Umsetzung) | zuletzt geändert durch Art. 2 G v. 30.11.2026 (BGBl. 2026 I Nr. 364) | 56 | `bd5b67daa3d5fc1f893d2332afab83afe494a0b5732227f7bd607f93bdd2fbe0` |
+| `KRITISDachG_DE.pdf` | KRITIS-Dachgesetz vom 11.3.2026 (BGBl. 2026 I Nr. 66) | geändert durch Art. 8 G v. 21.7.2026 (BGBl. 2026 I Nr. 221); Hinweis der Quelle: „textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet“ | 17 | `317b2541a556c544ee07b7d695198246eb9ea12327512b89ccf1fda249430518` |
+| `BSI-KritisV_DE.pdf` | BSI-Kritisverordnung vom 22.4.2016 | zuletzt geändert durch Art. 3 Abs. 1 G v. 15.5.2026 (BGBl. 2026 I Nr. 148) | 39 | `ddbd7ca6a50ab0e43946809310bb515c5c9d39e12603de50726097f3d92c9728` |
+
+**Rechtsverordnung zum KRITIS-Dachgesetz (KRITIS-Verordnung): noch nicht verkündet** (Stand 05.12.2026, Recherche ohne Fund im BGBl.).
+- Referentenentwurf des BMI vom 26.05.2026 (Lobbyregister, Regelungsvorhaben RV0025087 / RV0025614). Das Original-PDF des Entwurfs war nicht öffentlich auffindbar, nur Stellungnahmen Dritter (DIHK 16.06.2026, AG KRITIS).
+- Laut Entwurf eine gemeinsame Verordnung für KRITISDachG und BSIG, sie soll die BSI-KritisV ablösen.
+- Bis dahin gilt die BSI-KritisV (oben) weiter. Die Registrierungsfrist beginnt nach den Sekundärquellen drei Monate nach Inkrafttreten der neuen Verordnung.
+
+## ISO-Normen
+
+Nicht abgelegt. ISO 27001, 27002, 22301, 27005, 31000 und 27701 sind urheberrechtlich geschützt (ISO/DIN), es liegen keine lizenzierten Exemplare vor, und das Repo ist öffentlich. Fundstellen dazu bleiben als ungeprüft markiert.
 
 Weiterverwendung nach Beschluss 2011/833/EU der Kommission erlaubt (Quelle: © Europäische Union, https://eur-lex.europa.eu).
 Rechtsverbindlich ist nur die im Amtsblatt veröffentlichte Fassung.
