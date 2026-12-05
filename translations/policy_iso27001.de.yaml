@@ -885,6 +885,59 @@ policy:
                         label: 'Übergabe an den Krisenstab ab'
                         placeholder: 'z. B. Stufe kritisch oder Ausfall eines wichtigen Geschäftsprozesses'
 
+        continuity:
+            v1:
+                title: 'Richtlinie zur IKT-Kontinuität'
+                body: |-
+                    # Richtlinie zur IKT-Kontinuität der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informations- und Kommunikationstechnik auf Störungen vorbereitet, damit die Systeme so schnell wieder verfügbar sind, wie die Geschäftsprozesse es brauchen, und die Informationssicherheit auch während einer Störung gewahrt bleibt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle IKT-Systeme, Dienste, Netze, Standorte und Dienstleister, die Geschäftsprozesse im Geltungsbereich des Informationssicherheits-Managementsystems unterstützen, und für alle, die Wiederherstellungspläne erstellen, testen oder ausführen.{{#bcm}} Die übergreifende Geschäftsfortführung mit Krisenstab und Plänen für nicht IKT-bezogene Ressourcen regelt die Richtlinie zum Business Continuity Management; diese Richtlinie ist ihr IKT-Teil.{{/bcm}}
+
+                    ## 3. Anforderungen aus der Business-Impact-Analyse
+                    Für jeden wichtigen Geschäftsprozess hält die Business-Impact-Analyse im ISMS fest, wie lange er höchstens ausfallen darf, nach welcher Zeit er wieder laufen muss (Wiederanlaufzeit) und welcher Datenverlust tragbar ist (Wiederherstellungspunkt). Daraus folgen die Anforderungen an die unterstützenden IKT-Systeme; Abhängigkeiten zwischen Systemen, Standorten, Personal und Dienstleistern werden berücksichtigt. Die Analyse wird überprüft, wenn sich Prozesse, Systeme oder Risiken wesentlich ändern.{{#dora}} Die Business-Impact-Analyse bewertet die Auswirkungen schwerwiegender Betriebsstörungen nach quantitativen und qualitativen Kriterien, gegebenenfalls mit Szenarioanalysen, und berücksichtigt die Kritikalität der Funktionen, Prozesse, Abhängigkeiten von Dritten und Informationswerte. IKT-Systeme werden so ausgelegt, dass alle kritischen Komponenten in angemessener Weise redundant sind.{{/dora}}
+
+                    ## 4. Szenarien
+                    Die Pläne betrachten mindestens Cyberangriffe einschließlich Verschlüsselung durch Schadsoftware, den Ausfall eines Rechenzentrums oder von Räumlichkeiten, den Ausfall wichtiger IKT-Komponenten oder Kommunikationsverbindungen, den Ausfall eines wichtigen Dienstleisters, das Fehlen von Schlüsselpersonal, Stromausfälle sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.{{#dora}} Zusätzlich werden Angriffe durch Insider, physische Angriffe, Pandemien, die Insolvenz eines IKT-Dienstleisters sowie politische und soziale Instabilität betrachtet, auch im Sitzland des Dienstleisters und am Ort der Datenverarbeitung. Die Szenarien stützen sich auf aktuelle Informationen über Bedrohungen und auf die Lehren aus früheren Störungen.{{/dora}}
+
+                    ## 5. Wiederherstellungspläne
+                    Für die IKT-Systeme wichtiger Geschäftsprozesse gibt es Wiederherstellungspläne. Sie legen fest: Rollen und Verantwortlichkeiten, Kontaktdaten und Kommunikationswege, Bedingungen für die Aktivierung und Deaktivierung, die Reihenfolge der Wiederherstellung, die Schritte je System mit ihren Wiederherstellungszielen, die benötigten Ressourcen einschließlich Sicherungen und Redundanzen sowie die Rückkehr in den Normalbetrieb nach vorübergehenden Maßnahmen. Die Pläne sind den Beteiligten bekannt und im Notfall auch ohne die betroffenen Systeme zugänglich.{{#dora}} Die Pläne sehen kurz- und langfristige Optionen vor, auch die teilweise Wiederherstellung, legen fest, wann ihre Ausführung als erfolgreich gilt, und nennen Alternativen, falls die vorgesehenen Maßnahmen nicht schnell genug durchführbar sind. Für Ausfälle von IKT-Dienstleistern, die kritische oder wichtige Funktionen unterstützen, sind Kontinuitätsmaßnahmen vorgesehen. Die Reaktions- und Wiederherstellungspläne werden von der internen Revision unabhängig geprüft, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist. Aufzeichnungen über die Tätigkeiten vor und während einer Störung sind jederzeit einsehbar.{{/dora}}
+
+                    ## 6. Redundanz und Ressourcen
+                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie zur Datensicherung gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
+
+                    ## 7. Informationssicherheit während einer Störung
+                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
+
+                    ## 8. Aktivierung und Krisenmanagement
+                    Gefährdet eine Störung die Wiederherstellungsziele, aktivieren die dafür benannten Personen die Pläne nach den festgelegten Kriterien. Schwere Störungen werden an den Krisenstab übergeben, der entscheidet und die Kommunikation nach innen und außen steuert. Sicherheitsvorfälle werden nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der Meldepflichten.{{#nis2}} Das Krisenmanagementverfahren legt die Rollen des Personals und, soweit angemessen, der Anbieter fest, regelt die Kommunikation mit den zuständigen Behörden einschließlich Meldungen und Fristen und sorgt dafür, dass die Sicherheit der Systeme auch in Krisen gewahrt bleibt. Informationen von Computer-Notfallteams und Behörden über Vorfälle, Schwachstellen und Bedrohungen werden ausgewertet und genutzt.{{/nis2}}{{#dora}} Die Krisenmanagementfunktion legt klare Verfahren für die interne und externe Krisenkommunikation fest, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 9. Tests
+                    Die Wiederherstellungspläne werden alle {{ continuity.test_months }} Monate getestet, außerdem nach wesentlichen Änderungen an Systemen oder Prozessen. Die Tests verwenden plausible Szenarien, auch das Umschalten auf redundante Systeme und die Wiederherstellung aus Sicherungen, und zeigen, ob die Wiederherstellungsziele erreicht werden. Ergebnisse werden dokumentiert, Mängel als Maßnahmen verfolgt und der Leitung berichtet.{{#dora}} Die Pläne für IKT-Systeme aller Funktionen werden mindestens jährlich getestet, ebenso bei jeder wesentlichen Änderung an Systemen, die kritische oder wichtige Funktionen unterstützen. Die Tests umfassen Cyberangriffe und die Umstellung auf redundante Kapazitäten, Sicherungen und Systeme, gegebenenfalls die Leistungen von IKT-Dienstleistern einschließlich deren Ausfall oder Insolvenz, und stellen die Annahmen der Pläne einschließlich Governance und Krisenkommunikation infrage. Die Krisenkommunikationspläne werden ebenfalls getestet. Festgestellte Schwachstellen werden analysiert, behoben und dem Leitungsorgan zur Kenntnis gebracht.{{/dora}}{{#bcm}} Die Tests sind Teil des Übungsprogramms des Business Continuity Managements.{{/bcm}}
+
+                    ## 10. Dienstleister
+                    Mit Dienstleistern, die wichtige IKT-Dienste erbringen, werden Wiederherstellungsziele, Tests und Nachweise vertraglich vereinbart. Ihre Leistungen werden in die eigenen Pläne und Tests einbezogen; der Ausstieg wird nach der Richtlinie zur Lieferantensicherheit geplant.
+
+                    ## 11. Verantwortlichkeiten
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse die Anforderungen fest.
+                    - **IT-Betrieb:** erstellt und pflegt die Wiederherstellungspläne, sorgt für Redundanz und führt die Tests durch.
+                    - **CISO:** verantwortet diese Richtlinie und genehmigt Abweichungen im Notbetrieb.
+                    - **Krisenstab:** leitet die Bewältigung schwerer Störungen.
+                    - **Leitung:** stellt die nötigen Ressourcen bereit und wird über Testergebnisse und Mängel informiert.
+
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einer Aktivierung der Pläne, einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Prozesse, Systeme oder Risiken.{{#dora}} Dabei werden die Ergebnisse der Tests und die Empfehlungen aus Audits und aufsichtlichen Überprüfungen berücksichtigt.{{/dora}}
+                tailoring_field:
+                    1:
+                        label: 'Ausweichstandort oder Ausweichregion'
+                        placeholder: 'z. B. zweites Rechenzentrum, zweite Cloud-Region, Wiederanlauf beim Dienstleister'
+                    2:
+                        label: 'Aktivierung der Pläne durch'
+                        placeholder: 'z. B. IT-Notfallkoordination, Bereitschaftsleitung IT-Betrieb'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

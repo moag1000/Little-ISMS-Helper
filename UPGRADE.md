@@ -403,6 +403,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   läuft ab der letzten Zwischenmeldung (auch im Datenschutzabschnitt korrigiert, dort stand „einen Monat nach
   Klassifizierung“). Der Satz „Kritische Vorfälle binnen … Stunden bewertet“ entfällt, er las die Patch-Frist.
   Betreiber: Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur IKT-Kontinuität (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 4.1 und 4.3, DORA Art. 11,
+  RTS 2024/1774 Art. 24 bis 26): Ziele aus der Business-Impact-Analyse, Szenarien, Inhalt der Wiederherstellungspläne,
+  Redundanz, Sicherheit im Notbetrieb, Aktivierung, Tests, Dienstleister. Die feste Tier-Tabelle mit RPO/RTO/MTPD,
+  Testkadenzen und Kennzahlenziele entfallen; die Ziele kommen aus der Business-Impact-Analyse. Das Testintervall ist
+  die neue Pflicht „IKT-Wiederherstellungspläne testen“ im Pflichtenkalender (Standard 12 Monate, ISO 27001 A.5.30).
+  Betreiber: Intervall im Pflichtenkalender prüfen, dann die Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

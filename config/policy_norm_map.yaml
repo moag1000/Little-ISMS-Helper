@@ -554,3 +554,61 @@ incident_management:
     tisax:
         'VDA ISA 1.6.1': [5]
         'VDA ISA 1.6.2': [3, 7]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(c); implementing regulation
+# (EU) 2024/2690 annex no. 4.1 (continuity plan a–h, business impact analysis, tests) and 4.3 (crisis management);
+# DORA Art. 11 (ICT business continuity policy, BIA, plans, yearly tests, crisis management function, records,
+# review with test results and audit recommendations); RTS (EU) 2024/1774 Art. 24 (policy contents), 25 (tests),
+# 26 (response and recovery plans, scenarios a–i, alternatives, provider failures). The old DORA extension cited
+# "2024/1773 Art. 24 bis 26" (wrong act). The fixed tier table (RPO/RTO/MTPD) is gone: targets come from the BIA
+# records; the test interval is the duty ict_continuity_test. Rows of bsi, c5, soc2, tisax, bcm and gspp take over
+# the references of the extension blocks this text replaces.
+continuity:
+    iso27001:
+        'A.5.29': [7, 8]
+        'A.5.30': [3, 4, 5, 9]
+        'A.8.13': [6]
+        'A.8.14': [6]
+    nis2:
+        'Art. 21(2)(c)': [3, 5, 8, 9]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.1': [3, 5, 9, 12]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.3': [8]
+    dora:
+        'Art. 11': [3, 5, 8, 9, 12]
+        'RTS (EU) 2024/1774 Art. 24': [3, 4, 5]
+        'RTS (EU) 2024/1774 Art. 25': [9]
+        'RTS (EU) 2024/1774 Art. 26': [4, 5, 10]
+    bcm:
+        'ISO 22301 Cl. 8.2': [3]
+        'ISO 22301 Cl. 8.3': [6]
+        'ISO 22301 Cl. 8.4': [5, 8]
+        'ISO 22301 Cl. 8.5': [9]
+    bsi:
+        'DER.4': [5, 8, 9]
+    gspp:
+        'ARCH.8.1': [6]
+        'ARCH.8.2': [6]
+        'ARCH.8.3': [6]
+        'GEB.9.1.3': [6]
+        'GEB.10.1.3': [6]
+        'NOT.1.1.4': [2]
+        'NOT.2.1': [8]
+        'NOT.3.1': [5]
+        'NOT.3.2': [5]
+        'NOT.3.6': [7]
+        'NOT.4.2': [6]
+        'NOT.4.3': [6]
+        'NOT.4.4': [6]
+        'NOT.4.6': [6]
+        'NOT.4.7': [6]
+        'NOT.4.8': [6]
+        'NOT.4.10': [6]
+        'NOT.4.14': [6]
+        'NOT.4.15': [5]
+        'NOT.4.16': [9]
+    c5:
+        'BCM-01': [3]
+    soc2:
+        'A1.3': [9]
+    tisax:
+        'VDA ISA 1.6.3': [8]
+        'VDA ISA 5.2.8': [5, 9]

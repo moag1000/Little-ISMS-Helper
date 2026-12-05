@@ -885,6 +885,59 @@ policy:
                         label: 'Handover to the crisis team from'
                         placeholder: 'e.g. level critical or outage of an important business process'
 
+        continuity:
+            v1:
+                title: 'ICT Continuity Policy'
+                body: |-
+                    # ICT Continuity Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} prepares its information and communication technology for disruptions so that systems are available again as quickly as the business processes need them and information security is maintained during a disruption as well.
+
+                    ## 2. Scope
+                    The policy applies to all ICT systems, services, networks, sites and service providers that support business processes within the scope of the information security management system, and to everyone who prepares, tests or executes recovery plans.{{#bcm}} Overall business continuity with the crisis team and plans for resources other than ICT is governed by the business continuity management policy; this policy is its ICT part.{{/bcm}}
+
+                    ## 3. Requirements from the business impact analysis
+                    For every important business process, the business impact analysis in the ISMS records the longest outage it can tolerate, the time after which it must run again (recovery time objective) and the data loss that is acceptable (recovery point objective). The requirements for the supporting ICT systems follow from this; dependencies between systems, sites, staff and service providers are taken into account. The analysis is reviewed when processes, systems or risks change materially.{{#dora}} The business impact analysis assesses the impact of severe business disruptions by quantitative and qualitative criteria, using scenario analysis where appropriate, and takes into account the criticality of functions, processes, third-party dependencies and information assets. ICT systems are designed so that all critical components are adequately redundant.{{/dora}}
+
+                    ## 4. Scenarios
+                    The plans cover at least cyber attacks including encryption by malware, the loss of a data centre or premises, the failure of important ICT components or communication links, the failure of an important service provider, the absence of key staff, power outages and natural and environmental events including the consequences of climate change.{{#dora}} In addition, insider attacks, physical attacks, pandemics, the insolvency of an ICT service provider and political and social instability are considered, also in the provider's country and at the location of data processing. The scenarios are based on current threat information and on lessons from previous disruptions.{{/dora}}
+
+                    ## 5. Recovery plans
+                    There are recovery plans for the ICT systems of important business processes. They set out: roles and responsibilities, contact details and communication channels, conditions for activation and deactivation, the order of recovery, the steps per system with their recovery objectives, the resources needed including backups and redundancies, and the return to normal operations after interim measures. The plans are known to those involved and accessible in an emergency even without the affected systems.{{#dora}} The plans provide short-term and long-term options, including partial recovery, define when their execution counts as successful and name alternatives in case the intended measures cannot be carried out in the short term. Continuity measures are provided for failures of ICT service providers that support critical or important functions. The response and recovery plans are independently reviewed by internal audit unless {{ tenant.legal_name }} is a microenterprise. Records of activities before and during a disruption can be consulted at any time.{{/dora}}
+
+                    ## 6. Redundancy and resources
+                    Systems, network connections, power supply, air conditioning and sites are made as redundant as the recovery objectives require. Redundant components are checked for their function. Data is backed up according to the backup policy. Deputies are appointed for key roles in an emergency.
+
+                    ## 7. Information security during a disruption
+                    Security measures also apply in emergency operation; fallback solutions reach a comparable level of protection. Where this is not possible, the CISO approves the deviation for a limited time, it is documented and withdrawn after the disruption. Before returning to normal operations it is checked that systems and data are intact and free of malware.
+
+                    ## 8. Activation and crisis management
+                    If a disruption endangers the recovery objectives, the persons appointed for it activate the plans by the defined criteria. Severe disruptions are handed over to the crisis team, which decides and steers internal and external communication. Security incidents are handled according to the information security incident management policy, including reporting obligations.{{#nis2}} The crisis management procedure sets out the roles of staff and, where appropriate, of suppliers, governs communication with the competent authorities including reports and deadlines, and ensures that the security of systems is maintained in crises as well. Information from computer security incident response teams and authorities about incidents, vulnerabilities and threats is evaluated and used.{{/nis2}}{{#dora}} The crisis management function sets out clear procedures for internal and external crisis communication unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
+
+                    ## 9. Tests
+                    The recovery plans are tested every {{ continuity.test_months }} months, and also after material changes to systems or processes. The tests use plausible scenarios, including switching to redundant systems and restoring from backups, and show whether the recovery objectives are met. Results are documented, deficiencies are tracked as actions and reported to management.{{#dora}} The plans for ICT systems supporting all functions are tested at least yearly, and also after any material change to systems supporting critical or important functions. The tests cover cyber attacks and switchovers to redundant capacity, backups and systems, where relevant the services of ICT service providers including their failure or insolvency, and challenge the assumptions of the plans including governance and crisis communication. The crisis communication plans are tested as well. Weaknesses found are analysed, remedied and brought to the attention of the management body.{{/dora}}{{#bcm}} The tests are part of the exercise programme of business continuity management.{{/bcm}}
+
+                    ## 10. Service providers
+                    Recovery objectives, tests and evidence are agreed in the contract with service providers that deliver important ICT services. Their services are included in the organisation's own plans and tests; exit is planned according to the supplier security policy.
+
+                    ## 11. Responsibilities
+                    - **Business process owners:** set the requirements in the business impact analysis.
+                    - **IT operations:** prepares and maintains the recovery plans, provides redundancy and carries out the tests.
+                    - **CISO:** owns this policy and approves deviations in emergency operation.
+                    - **Crisis team:** leads the handling of severe disruptions.
+                    - **Management:** provides the necessary resources and is informed of test results and deficiencies.
+
+                    ## 12. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after an activation of the plans, a significant incident or a material change in processes, systems or risks.{{#dora}} The results of the tests and the recommendations from audits and supervisory reviews are taken into account.{{/dora}}
+                tailoring_field:
+                    1:
+                        label: 'Alternate site or region'
+                        placeholder: 'e.g. second data centre, second cloud region, recovery at the service provider'
+                    2:
+                        label: 'Plans activated by'
+                        placeholder: 'e.g. IT emergency coordination, IT operations on-call lead'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'
