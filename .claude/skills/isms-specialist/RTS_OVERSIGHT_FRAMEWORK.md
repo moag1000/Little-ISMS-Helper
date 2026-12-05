@@ -354,7 +354,7 @@ Financial entities must:
 |--------------------|-------------------|-------|
 | Information requests | A.5.31 (Legal requirements) | CTPP compliance obligation |
 | On-site inspections | Clause 9.2 (Internal audit) | External audit equivalent |
-| Recommendations | Clause 10.1 (Nonconformity) | Corrective actions |
+| Recommendations | Clause 10.2 (Nonconformity and corrective action) | Corrective actions |
 | Incident reporting | A.5.26 (Incident response) | Enhanced for DORA |
 | Annual reporting | Clause 9.3 (Management review) | External reporting |
 

@@ -4,6 +4,9 @@ description: Expert for Information Security Management Systems (ISMS) according
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
+> **ISO-Belegstand 2026-12-05:** Kapitelstruktur von ISO/IEC 27001:2022 (4–10 mit Unterkapiteln) und alle 93 Controls von ISO/IEC 27002:2022 (5.1–8.34, in 27001 als A.5.1–A.8.34) mit Nummer und Titel am Inhaltsverzeichnis der Verlagsvorschau (VDE Verlag, `assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27001{ed3.0}en.pdf`, `…27002…`) geprüft. **Nicht belegt:** jeder Wortlaut der Normen sowie die Gliederung von ISO 22301, 27005, 31000 und 27701 (Online-Vorschau nicht abrufbar); kostenpflichtige Texte nicht ins Repo.
+
+
 # ISMS Specialist Agent
 
 ## Role & Expertise

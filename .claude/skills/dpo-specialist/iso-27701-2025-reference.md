@@ -1,4 +1,7 @@
 # ISO 27701:2025 - Privacy Information Management System (PIMS)
+
+> **ISO-Belegstand 2026-12-05:** Die Gliederung dieser Norm ist nicht am Normtext oder an einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar). Kapitelnummern und Titel nicht zitieren, ohne die Norm zu öffnen; die Angaben zu „Clause 6.x“ (zum Beispiel KI-Controls, Kinderdaten) sind sehr wahrscheinlich keine Gliederung der Norm.
+
 ## Quick Reference for DPO Specialist
 
 ### Standard Overview
