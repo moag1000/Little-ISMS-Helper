@@ -406,6 +406,143 @@ policy:
                         label: 'PQC-Migrationsfenster'
                         placeholder: 'z.B. Hybrid-TLS-Pilot ab Q3/2026, vollständige PQC-Bereitschaft bis Ende 2028 für alle nach außen exponierten Dienste.'
 
+        physical_security:
+            v1:
+                title: 'Richtlinie zur physischen Sicherheit'
+                body: |-
+                    # Richtlinie zur physischen Sicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Räume, Geräte und Informationen vor unbefugtem Zutritt, Diebstahl, Beschädigung und Umweltgefahren wie Feuer, Wasser, Hitze oder Stromausfall schützt.{{#dora}} Sie ist die Richtlinie für die physische Sicherheit und die Sicherheit vor Umweltereignissen.{{/dora}}
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Standorte der {{ tenant.legal_name }}, die im Tool unter Standorte geführt sind, für angemietete Flächen in fremden Rechenzentren, für Heimarbeitsplätze und mobile Arbeit sowie für alle Beschäftigten, Besucher und Dienstleister, die diese Bereiche betreten.
+
+                    ## 3. Sicherheitsbereiche
+                    Jeder Standort wird nach der Risikobeurteilung in Bereiche eingeteilt, die sich durch ihren Schutzbedarf unterscheiden:
+
+                    - **Öffentlicher Bereich:** etwa Empfang und Besprechungsräume für Gäste.
+                    - **Bürobereich:** nur für Beschäftigte und angemeldete Besucher.
+                    - **Sicherheitsbereich:** Räume mit Servern, Netzwerktechnik, Archiven oder besonders schutzbedürftigen Informationen.
+
+                    Sicherheitsbereiche haben feste Grenzen ohne ungesicherte Zugänge, werden nicht ausgeschildert und sind im Standort-Datensatz vermerkt. Die Schutzmaßnahmen richten sich nach der Bedeutung des Bereichs und der Kritikalität der dort betriebenen Systeme.{{#dora}} Das gilt ausdrücklich für Rechenzentren und für die als sensibel festgelegten Bereiche, in denen Systeme für kritische oder wichtige Funktionen stehen.{{/dora}} Sicherheitsbereiche betritt nur, wer dort eine Aufgabe hat; Dienstleister werden dort begleitet.
+
+                    ## 4. Zutritt
+                    - Zutrittsrechte werden nach demselben Ablauf beantragt, genehmigt, überprüft und entzogen wie Berechtigungen nach der Zugriffsrichtlinie.
+                    - Ausweise, Schlüssel und Karten sind persönlich. Ein Verlust wird sofort gemeldet, und das Medium wird gesperrt.
+                    - Zutritte zu Sicherheitsbereichen werden im Zutrittsprotokoll festgehalten.
+                    - Besucher werden angemeldet, erhalten einen sichtbaren Besucherausweis und werden außerhalb des öffentlichen Bereichs begleitet.
+                    - Lieferungen werden im öffentlichen Bereich angenommen.{{#nis2}} Die Zutrittskontrollen werden in geplanten Abständen sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen getestet und angepasst.{{/nis2}}
+
+                    ## 5. Überwachung
+                    Die Zugänge zu Sicherheitsbereichen werden überwacht, etwa durch Alarmanlagen oder Zutrittsprotokolle, und Auffälligkeiten werden ausgewertet.{{#nis2}} Die Räumlichkeiten werden laufend auf unbefugten Zutritt überwacht.{{/nis2}} Videoüberwachung wird nur eingesetzt, wenn eine Rechtsgrundlage besteht, die oder der Datenschutzbeauftragte und, soweit vorhanden, der Betriebsrat beteiligt sind, Hinweisschilder angebracht sind und die Aufzeichnungen nicht länger aufbewahrt werden als nötig.
+
+                    ## 6. Schutz vor Umweltgefahren und Versorgungsausfällen
+                    - Räume mit Servern und Netzwerktechnik haben eine Brandfrüherkennung, Schutz vor Wasser, eine geregelte Kühlung und eine unterbrechungsfreie Stromversorgung, die ein geordnetes Herunterfahren erlaubt. Eine Notstromversorgung und doppelte Versorgungswege soll es dort geben, wo die Kritikalität der Systeme es verlangt.
+                    - Strom- und Datenleitungen sind vor Beschädigung und Abhören geschützt, Verteiler sind verschlossen.
+                    - Bei der Wahl und Bewertung von Standorten werden Naturgefahren wie Hochwasser, Hitze und Sturm berücksichtigt.
+                    - Technische Schutzeinrichtungen werden nach Herstellerangaben gewartet und geprüft.{{#nis2}} Für Temperatur, Feuchtigkeit und Stromversorgung sind Grenzwerte festgelegt; sie werden überwacht, und eine Überschreitung wird den Zuständigen gemeldet. Wo nötig, bestehen Verträge über eine Notversorgung, etwa mit Brennstoff für die Notstromanlage. Die Schutzmaßnahmen werden in geplanten Abständen sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen getestet.{{/nis2}}
+
+                    ## 7. Büro und Arbeitsplatz
+                    - **Aufgeräumter Schreibtisch:** Unterlagen und Datenträger mit Informationen ab der Stufe „vertraulich“ werden beim Verlassen des Arbeitsplatzes eingeschlossen.
+                    - **Gesperrter Bildschirm:** Wer den Arbeitsplatz verlässt, sperrt den Bildschirm; zusätzlich sperrt er sich nach kurzer Inaktivität selbst.
+                    - Ausdrucke werden sofort vom Drucker genommen. Vertrauliche Unterlagen werden in verschlossenen Behältern zur Vernichtung gesammelt.
+                    - Am Heimarbeitsplatz und unterwegs gelten dieselben Regeln. Bildschirme sind vor Einblick geschützt, und vertrauliche Gespräche werden nicht dort geführt, wo Dritte mithören.
+
+                    ## 8. Geräte und Datenträger
+                    - Geräte werden so aufgestellt, dass Unbefugte sie nicht sehen, erreichen oder beschädigen können.
+                    - Wartung erfolgt nur durch berechtigtes Personal mit Auftrag. Externe Techniker werden begleitet, und Geräte mit Daten verlassen das Haus nur nach Löschung oder mit Genehmigung.{{#dora}} Auch die Einrichtungen der Zutrittskontrolle werden regelmäßig gewartet.{{/dora}}
+                    - Geräte und Datenträger außerhalb der Standorte werden nicht unbeaufsichtigt gelassen und nicht sichtbar im Fahrzeug aufbewahrt. Wechseldatenträger sind nach der Kryptografie-Richtlinie verschlüsselt.
+                    - Ein Verlust wird sofort als Sicherheitsereignis gemeldet.
+                    - Vor Entsorgung oder Weitergabe werden Daten nach anerkannten Verfahren gelöscht, oder der Datenträger wird vernichtet. Das Verfahren richtet sich nach der Klassifizierung. Für die Vernichtung wird ein Nachweis aufbewahrt.
+
+                    ## 9. Verantwortlichkeiten
+                    - **Facility-Management:** Sicherheitsbereiche, Schließanlage, Zutrittskontrolle, Brandschutz und Gebäudetechnik.
+                    - **IT-Betrieb:** Technikräume, Geräte, Wartung und Entsorgung von Datenträgern.
+                    - **CISO:** legt Sicherheitsbereiche mit dem Facility-Management fest und wertet Vorfälle aus.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** wird bei Videoüberwachung und Zutrittsprotokollen beteiligt.
+                    - **Alle Beschäftigten:** halten Abschnitt 7 ein und melden Auffälligkeiten sofort.
+
+                    ## 10. Ausnahmen
+                    Eine Abweichung von dieser Richtlinie ist nur als befristete Risikoakzeptanz mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum zulässig. Sie wird im Risikomanagement erfasst.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft. Sie wird außerdem bei Umzug, Umbau oder neuen Standorten überprüft und nach einem Vorfall mit physischem Bezug.
+                tailoring_field:
+                    1:
+                        label: 'Standort-Modus'
+                        placeholder: 'eigene Räume / Co-Working / vollständig remote (Cloud-only)'
+                    2:
+                        label: 'Zutrittskontroll-Mechanismus für eingeschränkte Zonen'
+                        placeholder: 'z. B. Karte + PIN; biometrisch + Karte für Tier-1-RZ'
+                    3:
+                        label: 'CCTV-Geltungsbereich und Aufbewahrungsfrist'
+                        placeholder: 'z. B. Eingangsbereich und Serverraum; Aufbewahrung laut Betriebsvereinbarung vom JJJJ-MM-TT'
+        supplier_security:
+            v1:
+                title: 'Richtlinie zur Lieferantensicherheit'
+                body: |-
+                    # Richtlinie zur Lieferantensicherheit der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} die Sicherheitsrisiken steuert, die aus Produkten und Dienstleistungen von Lieferanten entstehen, von der Auswahl über den Vertrag und die Überwachung bis zum Ende der Zusammenarbeit.{{#dora}} Sie regelt das Risiko aus Dienstleistern der Informations- und Kommunikationstechnik als Teil des Risikomanagements dieser Technik; die Verantwortung für die ausgelagerten Funktionen bleibt jederzeit bei der {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Lieferanten und Dienstleister, die Informationen der {{ tenant.legal_name }} verarbeiten, auf ihre Systeme oder Räume zugreifen oder Produkte und Dienste für ihren Betrieb liefern, einschließlich Cloud-Diensten und der Unterauftragnehmer dieser Lieferanten.{{#nis2}} Die {{ tenant.legal_name }} legt dabei ihre eigene Rolle in der Lieferkette fest und teilt sie ihren direkten Lieferanten mit.{{/nis2}}
+
+                    ## 3. Lieferantenverzeichnis und Einstufung
+                    Alle Lieferanten stehen im Lieferantenverzeichnis des Tools, jeweils mit Verantwortlichem, erbrachten Leistungen, verarbeiteten Informationen und Kritikalität ({{ supplier.criticality_levels }}). Die Kritikalität richtet sich danach, wie schutzbedürftig die Informationen und Leistungen sind, wie stark Geschäftsprozesse davon abhängen und wie leicht sich der Lieferant ersetzen lässt.{{#dora}} Das Verzeichnis ist zugleich das Informationsregister über alle Verträge zur Nutzung von Dienstleistungen der Informations- und Kommunikationstechnik; es unterscheidet Verträge, die kritische oder wichtige Funktionen unterstützen, von den übrigen.{{/dora}}
+
+                    ## 4. Auswahl
+                    Vor einem Vertrag wird der Lieferant geprüft, und zwar umso gründlicher, je höher seine Kritikalität ist: Sicherheitsfragebogen, Nachweise wie Zertifizierungen oder Prüfberichte und bei kritischen Lieferanten auch ein eigenes Audit. Die Risiken werden bewertet und im Risikomanagement erfasst. Ein Lieferant mit offenen wesentlichen Mängeln wird erst beauftragt, wenn die Behandlung der Risiken entschieden ist.{{#nis2}} Kriterien der Auswahl sind auch die Sicherheitspraxis des Lieferanten einschließlich seiner Entwicklungsprozesse, die Qualität und Widerstandsfähigkeit seiner Produkte und Dienste sowie die Möglichkeit, Bezugsquellen zu streuen und Abhängigkeiten zu begrenzen.{{/nis2}}{{#dora}} Vor dem Vertrag wird außerdem bewertet, ob er eine kritische oder wichtige Funktion unterstützt, ob die aufsichtsrechtlichen Bedingungen erfüllt sind, ob er das Konzentrationsrisiko erhöht, etwa weil der Dienstleister nicht ohne Weiteres ersetzbar ist, und ob Interessenkonflikte entstehen. Unterstützt der Vertrag eine kritische oder wichtige Funktion, wird die zuständige Behörde zeitnah über den geplanten Vertrag unterrichtet, ebenso, wenn eine Funktion kritisch oder wichtig geworden ist.{{/dora}}
+
+                    ## 5. Verträge
+                    Verträge mit Lieferanten, die Informationen verarbeiten oder auf Systeme zugreifen, regeln mindestens:
+
+                    - die Sicherheitsanforderungen nach dem Schutzbedarf und die Pflicht, Schwachstellen zu beheben;
+                    - Vertraulichkeit und, bei personenbezogenen Daten, einen Vertrag zur Auftragsverarbeitung, den die oder der Datenschutzbeauftragte vorher prüft;
+                    - die Pflicht, Sicherheitsvorfälle, die die {{ tenant.legal_name }} betreffen können, sofort zu melden;
+                    - ein Recht auf Prüfung oder auf Prüfberichte;
+                    - die Zustimmung zu Unterauftragnehmern, die dieselben Anforderungen erfüllen müssen;
+                    - die Weitergabe von Informationen nur in dem Umfang, den die Leistung erfordert;
+                    - Rückgabe und Löschung der Informationen bei Vertragsende.
+                    {{#bcm}}- bei Lieferanten, von denen zeitkritische Geschäftsprozesse abhängen, Anforderungen an die Kontinuität: zugesagte Verfügbarkeit, eigene Notfallplanung des Lieferanten und ein Eskalationsweg; die Kontinuitätsstrategie nennt für sie Ausweichlieferanten oder manuelle Ersatzverfahren.{{/bcm}}
+                    {{#nis2}}- Anforderungen an Schulung, Qualifikation und Zuverlässigkeitsüberprüfung der eingesetzten Mitarbeitenden.{{/nis2}}{{#dora}}- die Standorte der Leistungserbringung und der Datenverarbeitung samt vorheriger Mitteilung von Änderungen, die Unterstützung bei Vorfällen ohne oder zu vorab festgelegten Kosten, die Zusammenarbeit mit den Aufsichts- und Abwicklungsbehörden, Kündigungsrechte mit Mindestfristen, den Zugang zu den Daten auch bei Insolvenz des Dienstleisters und seine Teilnahme an Sicherheitsschulungen.{{/dora}}{{#dora}}- bei kritischen oder wichtigen Funktionen zusätzlich messbare Leistungsziele, Berichtspflichten, getestete Notfallpläne des Dienstleisters, seine Mitwirkung an bedrohungsorientierten Penetrationstests, uneingeschränkte Zugangs-, Inspektions- und Auditrechte und einen verbindlichen Übergangszeitraum für den Ausstieg.{{/dora}}
+
+                    ## 6. Lieferkette
+                    Unterauftragnehmer eines Lieferanten werden am Lieferanten-Datensatz erfasst, bei kritischen Lieferanten mit der ganzen bekannten Kette. Lange oder schwer überschaubare Ketten werden bei der Einstufung berücksichtigt.{{#dora}} Bei Unterauftragnehmern in Drittländern werden insbesondere das Insolvenzrecht, die Wiederherstellung der Daten und die Durchsetzbarkeit des Datenschutzes bewertet.{{/dora}}
+
+                    ## 7. Überwachung
+                    Jeder Lieferant hat am Datensatz einen Termin für die nächste Bewertung; die Abstände richten sich nach der Kritikalität, und „Mein Tag“ erinnert die verantwortliche Person. Bewertet werden Leistungsberichte, Vorfälle und geänderte Nachweise. Außerdem wird bewertet, wenn sich beim Lieferanten wesentlich etwas ändert oder ein erheblicher Vorfall eintritt. Wesentliche Mängel werden eskaliert und im Risikomanagement erfasst.{{#dora}} Häufigkeit und Umfang von Audits werden vorab risikobasiert festgelegt. Ein Vertrag kann gekündigt werden, wenn der Dienstleister erheblich gegen Recht oder Vertrag verstößt, wenn Schwächen in seinem Risikomanagement nachgewiesen sind oder wenn die Aufsicht nicht mehr wirksam möglich ist. Das Leitungsorgan überprüft regelmäßig die Risiken aus Verträgen für kritische oder wichtige Funktionen.{{/dora}}
+
+                    ## 8. Vorfälle bei Lieferanten
+                    Meldet ein Lieferant einen Sicherheitsvorfall oder wird einer bekannt, wird er nach der Richtlinie zum Vorfallmanagement behandelt. Betrifft er personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort beteiligt.
+
+                    ## 9. Cloud-Dienste
+                    Für jeden Cloud-Dienst ist festgehalten, welche Sicherheitsaufgaben beim Anbieter und welche bei der {{ tenant.legal_name }} liegen, wo die Daten gespeichert werden und wer die Schlüssel verwaltet. Die eigenen Aufgaben, etwa Konfiguration, Berechtigungen und Sicherung, werden wie bei eigenen Systemen erfüllt. Werden personenbezogene Daten außerhalb der Europäischen Union verarbeitet, muss die Übermittlung rechtlich abgesichert sein.
+
+                    ## 10. Ende der Zusammenarbeit
+                    Für kritische Lieferanten gibt es einen Ausstiegsplan: wie Leistungen und Daten zurückgeholt oder auf einen anderen Anbieter übertragen werden, ohne den Betrieb zu unterbrechen. Bei Vertragsende werden Zugänge entzogen, Informationen zurückgegeben und die Löschung bestätigt.{{#dora}} Für Dienstleistungen, die kritische oder wichtige Funktionen unterstützen, sind die Ausstiegspläne umfassend, dokumentiert, getestet und werden im Turnus des Pflichtenkalenders überprüft; alternative Lösungen und Übergangspläne sind ermittelt.{{/dora}}
+
+                    ## 11. Verantwortlichkeiten
+                    - **Einkauf:** führt Auswahl und Vertragsschluss nach dieser Richtlinie durch.
+                    - **Verantwortliche für den Lieferanten:** pflegen den Datensatz, überwachen Leistung und Termine und eskalieren Mängel.
+                    - **CISO:** legt die Sicherheitsanforderungen fest und bewertet kritische Lieferanten.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Verträge zur Auftragsverarbeitung und Übermittlungen.
+
+                    ## 12. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Vorfall bei einem Lieferanten.
+                tailoring_field:
+                    1:
+                        label: 'Verwendete Kritikalitätsstufen für Lieferanten'
+                        placeholder: 'z. B. kritisch / wesentlich / standard'
+                    2:
+                        label: 'Meldeweg für Sicherheitsvorfälle von Lieferanten'
+                        placeholder: 'z. B. Rufnummer und Postfach des Sicherheitsteams, die im Vertrag stehen'
+                    3:
+                        label: 'Art der Ausstiegstests für kritische Lieferanten'
+                        placeholder: 'z. B. Planspiel und vollständiger Test im Wechsel'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

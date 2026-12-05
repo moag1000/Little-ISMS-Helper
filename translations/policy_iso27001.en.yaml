@@ -406,6 +406,143 @@ policy:
                         label: 'PQC migration window'
                         placeholder: 'e.g. hybrid TLS pilot from Q3/2026, full PQC readiness by end of 2028 for all externally exposed services.'
 
+        physical_security:
+            v1:
+                title: 'Physical Security Policy'
+                body: |-
+                    # Physical Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy defines how {{ tenant.legal_name }} protects its premises, equipment and information against unauthorised access, theft, damage and environmental hazards such as fire, water, heat or power failure.{{#dora}} It is the policy on physical and environmental security.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all sites of {{ tenant.legal_name }} recorded under Locations in the tool, to rented space in third-party data centres, to home offices and mobile work, and to all staff, visitors and service providers who enter these areas.
+
+                    ## 3. Security areas
+                    Each site is divided, based on the risk assessment, into areas that differ in their protection need:
+
+                    - **Public area:** for example reception and meeting rooms for guests.
+                    - **Office area:** for staff and registered visitors only.
+                    - **Secure area:** rooms with servers, network equipment, archives or information with a high protection need.
+
+                    Secure areas have fixed boundaries without unsecured entrances, are not signposted and are recorded in the location record. Protective measures follow the importance of the area and the criticality of the systems operated there.{{#dora}} This applies expressly to data centres and to the areas designated as sensitive that house systems for critical or important functions.{{/dora}} Only people with a task there enter secure areas; service providers are accompanied there.
+
+                    ## 4. Physical entry
+                    - Entry rights are requested, approved, reviewed and revoked in the same process as access rights under the access control policy.
+                    - Badges, keys and cards are personal. A loss is reported immediately and the medium is blocked.
+                    - Entries to secure areas are recorded in the physical access log.
+                    - Visitors are registered, receive a visible visitor badge and are accompanied outside the public area.
+                    - Deliveries are accepted in the public area.{{#nis2}} Physical entry controls are tested at planned intervals and after significant security incidents or material changes, and adjusted.{{/nis2}}
+
+                    ## 5. Monitoring
+                    Entrances to secure areas are monitored, for example by alarm systems or access logs, and anomalies are evaluated.{{#nis2}} The premises are monitored continuously for unauthorised entry.{{/nis2}} Video surveillance is used only where there is a legal basis, the data protection officer and, where one exists, the works council are involved, signs are displayed and recordings are kept no longer than necessary.
+
+                    ## 6. Protection against environmental hazards and utility failures
+                    - Rooms with servers and network equipment have early fire detection, protection against water, controlled cooling and an uninterruptible power supply that allows an orderly shutdown. Emergency power and redundant supply paths should exist where the criticality of the systems requires them.
+                    - Power and data cables are protected against damage and interception; distribution points are locked.
+                    - Natural hazards such as flooding, heat and storms are taken into account when choosing and assessing sites.
+                    - Technical protective equipment is maintained and inspected as specified by the manufacturer.{{#nis2}} Limits are set for temperature, humidity and power supply; they are monitored, and an exceedance is reported to those responsible. Where needed, contracts for emergency supply exist, for example fuel for the emergency generator. The protective measures are tested at planned intervals and after significant security incidents or material changes.{{/nis2}}
+
+                    ## 7. Office and workplace
+                    - **Clear desk:** documents and storage media with information classified "confidential" or higher are locked away when the workplace is left.
+                    - **Clear screen:** anyone leaving the workplace locks the screen; it also locks itself after a short period of inactivity.
+                    - Printouts are collected from the printer immediately. Confidential documents are collected for destruction in locked containers.
+                    - The same rules apply in the home office and when travelling. Screens are protected from view, and confidential conversations are not held where others can listen.
+
+                    ## 8. Equipment and storage media
+                    - Equipment is sited so that unauthorised persons cannot see, reach or damage it.
+                    - Maintenance is carried out only by authorised personnel with an order. External technicians are accompanied, and equipment holding data leaves the premises only after erasure or with approval.{{#dora}} The physical access control equipment is maintained regularly as well.{{/dora}}
+                    - Equipment and media outside the sites are not left unattended and not kept visibly in vehicles. Removable media are encrypted according to the cryptography policy.
+                    - A loss is reported immediately as a security event.
+                    - Before disposal or reuse, data is erased using recognised methods, or the medium is destroyed. The method follows the classification. Proof of destruction is kept.
+
+                    ## 9. Responsibilities
+                    - **Facility management:** secure areas, locking system, physical access control, fire protection and building services.
+                    - **IT operations:** technical rooms, equipment, maintenance and disposal of storage media.
+                    - **CISO:** defines secure areas together with facility management and evaluates incidents.
+                    - **Data protection officer:** is involved in video surveillance and physical access logs.
+                    - **All staff:** follow section 7 and report anomalies immediately.
+
+                    ## 10. Exceptions
+                    A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date. It is recorded in risk management.
+
+                    ## 11. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months. It is also reviewed on relocation, refurbishment or new sites, and after an incident with a physical aspect.
+                tailoring_field:
+                    1:
+                        label: 'Site model'
+                        placeholder: 'own premises / co-working / fully remote (cloud-only)'
+                    2:
+                        label: 'Entry-control mechanism for restricted zones'
+                        placeholder: 'e.g. card + PIN; biometric + card for Tier 1 data centre'
+                    3:
+                        label: 'CCTV scope and retention'
+                        placeholder: 'e.g. entrance + server room; 72-hour retention; works-council agreement dated YYYY-MM-DD'
+        supplier_security:
+            v1:
+                title: 'Supplier Security Policy'
+                body: |-
+                    # Supplier Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} manages the security risks that arise from suppliers' products and services, from selection through the contract and monitoring to the end of the relationship.{{#dora}} It governs the risk from providers of information and communication technology services as part of the risk management of that technology; responsibility for outsourced functions always remains with {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all suppliers and service providers that process information of {{ tenant.legal_name }}, access its systems or premises, or deliver products and services for its operations, including cloud services and the subcontractors of these suppliers.{{#nis2}} {{ tenant.legal_name }} determines its own role in the supply chain and communicates it to its direct suppliers.{{/nis2}}
+
+                    ## 3. Supplier register and classification
+                    All suppliers are kept in the tool's supplier register, each with an owner, the services provided, the information processed and a criticality ({{ supplier.criticality_levels }}). Criticality depends on how much protection the information and services need, how strongly business processes depend on them and how easily the supplier can be replaced.{{#dora}} The register is also the register of information on all contracts for the use of information and communication technology services; it distinguishes contracts that support critical or important functions from the others.{{/dora}}
+
+                    ## 4. Selection
+                    Before a contract, the supplier is assessed, the more thoroughly the higher its criticality: security questionnaire, evidence such as certifications or audit reports and, for critical suppliers, an own audit. The risks are assessed and recorded in risk management. A supplier with open material deficiencies is only engaged once the treatment of the risks has been decided.{{#nis2}} Selection criteria also include the supplier's security practices including its development processes, the quality and resilience of its products and services, and the possibility of diversifying sources of supply and limiting dependencies.{{/nis2}}{{#dora}} Before the contract it is also assessed whether it supports a critical or important function, whether the supervisory conditions are met, whether it increases concentration risk, for example because the provider is not easily substitutable, and whether conflicts of interest arise. If the contract supports a critical or important function, the competent authority is informed in a timely manner about the planned contract, as it is when a function has become critical or important.{{/dora}}
+
+                    ## 5. Contracts
+                    Contracts with suppliers that process information or access systems cover at least:
+
+                    - the security requirements according to the protection need and the obligation to remediate vulnerabilities;
+                    - confidentiality and, for personal data, a data processing agreement reviewed beforehand by the data protection officer;
+                    - the obligation to report security incidents that may affect {{ tenant.legal_name }} immediately;
+                    - a right to audit or to audit reports;
+                    - consent to subcontractors, who must meet the same requirements;
+                    - disclosure of information only to the extent the service requires;
+                    - return and deletion of the information when the contract ends.
+                    {{#bcm}}- for suppliers on which time-critical business processes depend, continuity requirements: committed availability, the supplier's own contingency planning and an escalation path; the continuity strategy names alternative suppliers or manual fallback procedures for them.{{/bcm}}
+                    {{#nis2}}- requirements for the training, qualification and background verification of the staff deployed.{{/nis2}}{{#dora}}- the locations where the service is provided and data processed, with prior notice of changes, assistance in incidents at no or at pre-agreed cost, cooperation with the supervisory and resolution authorities, termination rights with minimum notice periods, access to the data also in the provider's insolvency, and its participation in security awareness training.{{/dora}}{{#dora}}- for critical or important functions additionally measurable service levels, reporting obligations, tested contingency plans of the provider, its participation in threat-led penetration testing, unrestricted rights of access, inspection and audit, and a mandatory transition period for exit.{{/dora}}
+
+                    ## 6. Supply chain
+                    A supplier's subcontractors are recorded on the supplier record, for critical suppliers with the whole known chain. Long or hard-to-oversee chains are taken into account in the classification.{{#dora}} For subcontractors in third countries, insolvency law, the recovery of data and the enforceability of data protection are assessed in particular.{{/dora}}
+
+                    ## 7. Monitoring
+                    Each supplier has a date for the next assessment on its record; the intervals depend on criticality, and "My Day" reminds the owner. Service reports, incidents and changed evidence are assessed. An assessment also takes place when something changes materially at the supplier or a significant incident occurs. Material deficiencies are escalated and recorded in risk management.{{#dora}} The frequency and scope of audits are set in advance on a risk basis. A contract can be terminated if the provider significantly breaches law or contract, if weaknesses in its risk management are evidenced, or if supervision is no longer effectively possible. The management body regularly reviews the risks from contracts for critical or important functions.{{/dora}}
+
+                    ## 8. Incidents at suppliers
+                    If a supplier reports a security incident or one becomes known, it is handled under the incident management policy. If it affects personal data, the data protection officer is involved immediately.
+
+                    ## 9. Cloud services
+                    For each cloud service it is recorded which security tasks lie with the provider and which with {{ tenant.legal_name }}, where the data is stored and who manages the keys. The own tasks, such as configuration, permissions and backup, are performed as for own systems. If personal data is processed outside the European Union, the transfer must be legally safeguarded.
+
+                    ## 10. End of the relationship
+                    For critical suppliers there is an exit plan: how services and data are brought back or transferred to another provider without interrupting operations. When the contract ends, access is revoked, information is returned and deletion is confirmed.{{#dora}} For services supporting critical or important functions, the exit plans are comprehensive, documented and tested, and are reviewed at the interval of the duty calendar; alternative solutions and transition plans are identified.{{/dora}}
+
+                    ## 11. Responsibilities
+                    - **Procurement:** carries out selection and contracting according to this policy.
+                    - **Supplier owners:** maintain the record, monitor performance and dates and escalate deficiencies.
+                    - **CISO:** sets the security requirements and assesses critical suppliers.
+                    - **Data protection officer:** reviews data processing agreements and transfers.
+
+                    ## 12. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident at a supplier.
+                tailoring_field:
+                    1:
+                        label: 'Supplier criticality levels used'
+                        placeholder: 'e.g. critical / significant / standard'
+                    2:
+                        label: 'Reporting channel for supplier security incidents'
+                        placeholder: 'e.g. phone number and mailbox of the security team named in the contract'
+                    3:
+                        label: 'Type of exit tests for critical suppliers'
+                        placeholder: 'e.g. tabletop exercise and full test in turn'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

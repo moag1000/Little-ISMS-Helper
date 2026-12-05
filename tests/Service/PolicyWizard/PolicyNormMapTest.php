@@ -31,7 +31,7 @@ final class PolicyNormMapTest extends TestCase
 
         foreach ($map as $topic => $norms) {
             foreach (['de', 'en'] as $locale) {
-                $body = self::body($topic, $locale);
+                $body = self::body($templates[$topic]['translation_topic'] ?? $topic, $locale);
                 preg_match_all('/^## (\d+)\./m', $body, $headings);
                 foreach ($norms as $norm => $references) {
                     foreach ($references as $reference => $sections) {
