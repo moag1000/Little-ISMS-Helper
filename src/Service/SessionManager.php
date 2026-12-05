@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * Gracefully handles missing user_sessions table for backward compatibility.
  *
  * NIS2 Compliance: Art. 21.2.e (Incident detection and response)
- * ISO 27001: A.9.2.5 (Review of user access rights), A.9.4.1 (Access restriction)
+ * ISO 27001:2022 A.5.18 (Access rights), A.8.3 (Information access restriction); 2013: A.9.2.5, A.9.4.1
  */
 class SessionManager
 {

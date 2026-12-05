@@ -23,7 +23,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Usage in templates:
  * {% if is_granted('TENANT_EDIT', tenant) %}
  *
- * ISO 27001: A.9.2.2 (User access provisioning)
+ * ISO 27001:2022 A.5.18 (Access rights; 2013: A.9.2.2)
  */
 final class PermissionVoter extends Voter
 {
