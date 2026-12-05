@@ -376,6 +376,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (Standard 180) und erscheint im Anhang „Festgelegte Werte“; feste Fristentabellen, Stratum- und Minutenvorgaben und die
   falsche Nennung der RTS 2024/1773 entfallen. Betreiber: Wert im Sicherheitsprofil prüfen, dann die Richtlinie neu
   erzeugen.
+  Ebenso die Richtlinie zum Schwachstellen- und Patch-Management (am Primärtext: NIS-2 Art. 21 Abs. 2 lit. e,
+  NIS-2-DVO 2024/2690 Anhang Nr. 6.6 und 6.10, RTS 2024/1774 Art. 10): Inventar als Grundlage, Frist am
+  Schwachstellen-Datensatz („Mein Tag“), Obergrenzen je Schweregrad als neue Werte des Sicherheitsprofils
+  („Behebungsfrist … (Tage, höchstens)“, Standard kritisch 3, hoch 14, mittel 30), Ersatzmaßnahmen und Eskalation. Die
+  feste CVSS-Tabelle mit Stunden, CAB-Pflicht und Quellenliste entfallen. Die Patch-Fristen in Stunden aus Schritt
+  „Betriebliche Basiswerte“ des Assistenten erscheinen nicht im Text; maßgeblich sind die Profilwerte. Betreiber:
+  Profilwerte prüfen, dann die Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

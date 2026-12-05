@@ -638,6 +638,61 @@ policy:
                         label: 'Agreement with employee representatives'
                         placeholder: 'e.g. works agreement on IT logging with a list of analyses'
 
+        patch_management:
+            v1:
+                title: 'Vulnerability and Patch Management Policy'
+                body: |-
+                    # Vulnerability and Patch Management Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} detects, assesses and remediates technical vulnerabilities and applies security updates, so that known vulnerabilities cannot be exploited.
+
+                    ## 2. Scope
+                    The policy applies to all hardware, firmware and software within the scope of the information security management system, including network components, cloud services, own developments and third-party libraries in use, and to everyone who operates or develops these systems.
+
+                    ## 3. Basis: the inventory
+                    Vulnerabilities can only be handled for known systems. The basis is the asset inventory in the tool with owners, version and protection need. Systems that the vendor no longer supplies with security updates are marked there.
+
+                    ## 4. Detecting vulnerabilities
+                    {{ tenant.legal_name }} follows security advisories from vendors, computer emergency response teams and authorities for the products in use and checks its systems with vulnerability scans whose frequency and scope depend on the protection need. Reports from penetration tests, suppliers and third parties are taken in as well. Each identified vulnerability is recorded in the tool as a vulnerability. The information sources used are reviewed regularly.{{#dora}} Systems supporting critical or important functions are scanned automatically for vulnerabilities at least once a week. The versions of third-party libraries in use, including open-source libraries, are tracked for these systems, and for the others as far as possible. ICT service providers are asked to investigate and remediate vulnerabilities in their services and to report at least critical vulnerabilities in a timely manner.{{/dora}}
+
+                    ## 5. Assessing and setting deadlines
+                    Each vulnerability is assessed by its severity, its exploitability, in particular known active exploitation, and the protection need of the affected systems. This results in the remediation deadline, which is recorded on the vulnerability record and of which "My Day" reminds the owner. The upper limits are:
+
+                    - critical: {{ policy.patch.critical_days }} days,
+                    - high: {{ policy.patch.high_days }} days,
+                    - medium: {{ policy.patch.medium_days }} days,
+                    - low: in the next regular maintenance window.
+
+                    {{#nis2}}Vulnerabilities that are critical for operations are remediated without undue delay; the upper limit does not change that.{{/nis2}}
+
+                    ## 6. Remediating
+                    Security updates come from trusted sources and are checked for integrity. They are tested before use in production systems, as far as urgency allows, and applied through change management; there is an emergency procedure for urgent cases. After applying an update, it is checked whether the vulnerability is remediated.{{#dora}} Available updates are identified and assessed with automated tools as far as possible; remediation is prioritised by the criticality of the vulnerability, the classification and the risk profile of the affected systems.{{/dora}}
+
+                    ## 7. When no update is possible
+                    If there is no update or it cannot be applied in time, other measures are implemented, such as isolating the system, switching off the affected function or additional monitoring. The remaining risk is recorded in risk management and accepted by the owner. If an update is not applied because its disadvantages outweigh the security benefit, this is documented and justified. If a deadline is missed, it is escalated to the CISO.
+
+                    ## 8. Vulnerability disclosure
+                    Anyone who finds a vulnerability in products or services of {{ tenant.legal_name }} can report it through a published contact. Reported vulnerabilities are treated confidentially and disclosed in a coordinated way.
+
+                    ## 9. Responsibilities
+                    - **IT operations and development:** apply updates, implement measures and report the remediation.
+                    - **System owners:** assess vulnerabilities of their systems and meet the deadlines.
+                    - **CISO:** monitors deadlines and open vulnerabilities, decides on escalations and reports to management.
+
+                    ## 10. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 11. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a security incident caused by a known vulnerability.
+                tailoring_field:
+                    1:
+                        label: 'Tools used for vulnerability scans and update distribution'
+                        placeholder: 'e.g. vulnerability scanner for servers and network, central update distribution for endpoints'
+                    2:
+                        label: 'Regular maintenance windows'
+                        placeholder: 'e.g. every second Tuesday in the evening'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

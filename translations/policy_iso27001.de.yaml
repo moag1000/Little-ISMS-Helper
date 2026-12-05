@@ -638,6 +638,61 @@ policy:
                         label: 'Vereinbarung mit der Arbeitnehmervertretung'
                         placeholder: 'z. B. Betriebsvereinbarung zur IT-Protokollierung mit Liste der Auswertungen'
 
+        patch_management:
+            v1:
+                title: 'Richtlinie zum Schwachstellen- und Patch-Management'
+                body: |-
+                    # Richtlinie zum Schwachstellen- und Patch-Management der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} technische Schwachstellen erkennt, bewertet und behebt und Sicherheitsupdates einspielt, damit bekannte Schwachstellen nicht ausgenutzt werden können.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Netzkomponenten, Cloud-Diensten, eigener Entwicklungen und eingesetzter Bibliotheken Dritter, und für alle, die diese Systeme betreiben oder entwickeln.
+
+                    ## 3. Grundlage: das Inventar
+                    Schwachstellen lassen sich nur für bekannte Systeme behandeln. Grundlage ist das Inventar der Werte im Tool mit Verantwortlichen, Version und Schutzbedarf. Systeme, die der Hersteller nicht mehr mit Sicherheitsupdates versorgt, sind dort gekennzeichnet.
+
+                    ## 4. Schwachstellen erkennen
+                    Die {{ tenant.legal_name }} verfolgt Sicherheitsmeldungen der Hersteller, der Computer-Notfallteams und der Behörden für die eingesetzten Produkte und prüft ihre Systeme mit Schwachstellenscans, deren Häufigkeit und Umfang sich nach dem Schutzbedarf richten. Hinweise aus Penetrationstests, von Lieferanten und von Dritten werden ebenso aufgenommen. Jede festgestellte Schwachstelle wird im Tool als Schwachstelle erfasst. Die genutzten Informationsquellen werden regelmäßig überprüft.{{#dora}} Systeme, die kritische oder wichtige Funktionen unterstützen, werden mindestens einmal wöchentlich automatisiert auf Schwachstellen gescannt. Die eingesetzten Versionen von Bibliotheken Dritter, einschließlich quelloffener Bibliotheken, werden für diese Systeme nachverfolgt, für die übrigen so weit wie möglich. IKT-Dienstleister werden aufgefordert, Schwachstellen in ihren Leistungen zu untersuchen und zu beheben und zumindest kritische Schwachstellen zeitnah zu melden.{{/dora}}
+
+                    ## 5. Bewerten und Fristen setzen
+                    Jede Schwachstelle wird nach ihrem Schweregrad, ihrer Ausnutzbarkeit, insbesondere bekannter aktiver Ausnutzung, und dem Schutzbedarf der betroffenen Systeme bewertet. Daraus ergibt sich die Frist zur Behebung, die am Datensatz der Schwachstelle steht und an die „Mein Tag“ die verantwortliche Person erinnert. Als Obergrenze gelten:
+
+                    - kritisch: {{ policy.patch.critical_days }} Tage,
+                    - hoch: {{ policy.patch.high_days }} Tage,
+                    - mittel: {{ policy.patch.medium_days }} Tage,
+                    - niedrig: im nächsten regulären Wartungsfenster.
+
+                    {{#nis2}}Schwachstellen, die für den Betrieb kritisch sind, werden unverzüglich behoben; die Obergrenze ändert daran nichts.{{/nis2}}
+
+                    ## 6. Beheben
+                    Sicherheitsupdates stammen aus vertrauenswürdigen Quellen und werden auf ihre Integrität geprüft. Sie werden vor dem Einsatz in Produktivsystemen getestet, soweit die Dringlichkeit es zulässt, und über das Änderungsmanagement eingespielt; für dringende Fälle gibt es ein Notfallverfahren. Nach dem Einspielen wird geprüft, ob die Schwachstelle behoben ist.{{#dora}} Verfügbare Updates werden soweit möglich mit automatisierten Werkzeugen ermittelt und bewertet; die Behebung wird nach der Kritikalität der Schwachstelle, der Klassifizierung und dem Risikoprofil der betroffenen Systeme priorisiert.{{/dora}}
+
+                    ## 7. Wenn kein Update möglich ist
+                    Gibt es kein Update oder kann es nicht rechtzeitig eingespielt werden, werden andere Maßnahmen umgesetzt, etwa die Abschottung des Systems, das Abschalten der betroffenen Funktion oder zusätzliche Überwachung. Das verbleibende Risiko wird im Risikomanagement erfasst und von der verantwortlichen Person akzeptiert. Wird auf ein Update verzichtet, weil seine Nachteile den Sicherheitsgewinn überwiegen, wird das dokumentiert und begründet. Wird eine Frist nicht eingehalten, wird an den CISO eskaliert.
+
+                    ## 8. Offenlegung von Schwachstellen
+                    Wer eine Schwachstelle in Produkten oder Diensten der {{ tenant.legal_name }} findet, kann sie über einen veröffentlichten Kontakt melden. Gemeldete Schwachstellen werden vertraulich behandelt und koordiniert offengelegt.
+
+                    ## 9. Verantwortlichkeiten
+                    - **IT-Betrieb und Entwicklung:** spielen Updates ein, setzen Maßnahmen um und melden die Behebung.
+                    - **Verantwortliche für Systeme:** bewerten Schwachstellen ihrer Systeme und halten die Fristen ein.
+                    - **CISO:** überwacht Fristen und offene Schwachstellen, entscheidet bei Eskalationen und berichtet der Leitung.
+
+                    ## 10. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Sicherheitsvorfall, der auf eine bekannte Schwachstelle zurückging.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Werkzeuge für Schwachstellenscans und Updateverteilung'
+                        placeholder: 'z. B. Schwachstellenscanner für Server und Netz, zentrale Updateverteilung für Endgeräte'
+                    2:
+                        label: 'Reguläre Wartungsfenster'
+                        placeholder: 'z. B. jeden zweiten Dienstag am Abend'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
