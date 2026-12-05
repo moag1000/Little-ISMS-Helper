@@ -693,6 +693,48 @@ policy:
                         label: 'Regular maintenance windows'
                         placeholder: 'e.g. every second Tuesday in the evening'
 
+        malware_protection:
+            v1:
+                title: 'Malware Protection Policy'
+                body: |-
+                    # Malware Protection Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} protects its systems against malware and unauthorised software, detects an infection and responds to it.
+
+                    ## 2. Scope
+                    The policy applies to all endpoints, servers, mobile devices, e-mail and web access, file shares and cloud services within the scope of the information security management system and to everyone who uses or operates them.
+
+                    ## 3. Protection software
+                    Centrally managed software for detecting and blocking malware runs on all endpoints and servers for which it is available. It updates automatically, checks files on access and cannot be switched off by users. Devices without current protection are detected and reported. Where protection software is not possible, the systems are isolated and monitored in another way.
+
+                    ## 4. Entry points
+                    E-mails, attachments, downloads and removable media are checked for malware before they reach users. Executable content and macros from unknown sources are blocked as far as operations allow.
+
+                    ## 5. Approved software only
+                    Software is installed only from approved sources and by IT. On systems with a high protection need, only explicitly approved software should be able to run.{{#dora}} There are measures to ensure that only approved software is installed on ICT systems and endpoints.{{/dora}}
+
+                    ## 6. Detecting and responding
+                    Alerts from the protection software feed into central monitoring under the logging and monitoring policy. A confirmed or suspected infection is handled as a security incident under the incident management policy; affected devices are disconnected from the network. Anyone who suspects an infection reports it immediately.
+
+                    ## 7. Awareness
+                    All staff are trained to recognise and report suspicious e-mails, attachments and links, and are reminded regularly. The training records are kept in the tool.
+
+                    ## 8. Responsibilities
+                    - **IT operations:** operate and update the protection software and the checks of entry points and monitor coverage.
+                    - **All staff:** use only approved software and report suspected cases.
+                    - **CISO:** decides on the protection measures and assesses their effectiveness.
+
+                    ## 9. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 10. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a malware infection.
+                tailoring_field:
+                    1:
+                        label: 'Protection software and entry-point checks used'
+                        placeholder: 'e.g. centrally managed detection and response software on endpoints and servers, e-mail filtering at the provider'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

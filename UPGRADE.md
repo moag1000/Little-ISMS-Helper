@@ -383,6 +383,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   feste CVSS-Tabelle mit Stunden, CAB-Pflicht und Quellenliste entfallen. Die Patch-Fristen in Stunden aus Schritt
   „Betriebliche Basiswerte“ des Assistenten erscheinen nicht im Text; maßgeblich sind die Profilwerte. Betreiber:
   Profilwerte prüfen, dann die Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zum Schutz vor Schadsoftware (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.9, RTS
+  2024/1774 Art. 11): zentral verwaltete Schutzsoftware, Prüfung der Eingangswege, nur genehmigte Software, Reaktion über
+  das Vorfallmanagement. Feste Scan- und Update-Intervalle, Produktnamen und Kennzahlenziele entfallen. Betreiber:
+  Richtlinie neu erzeugen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
