@@ -123,11 +123,17 @@ die Klassifizierung auf „schwerwiegend“ setzt (`DoraMajorClassificationStamp
 Schreibweg); wird die Einstufung zurückgenommen, entfällt er. Lag die Einstufung
 früher als ihr Eintrag, tragen Manager oder Verantwortliche den früheren Zeitpunkt
 unter „DORA-Meldungen“ mit Grund nach (Audit-Log). Ohne Zeitpunkt (Vorfälle von vor
-S44) gilt die Höchstfrist 24 h nach Erkennung. Nicht abgebildet: die Verschiebung auf
-12 Uhr des nächsten Arbeitstags bei Wochenende oder Feiertag (Art. 5 Abs. 4, nicht für
-Kreditinstitute u. a., Abs. 5) — das Tool zeigt die frühere, gesetzliche Grundfrist —
-und aktualisierte Zwischenmeldungen als Anker des Abschlussberichts (Art. 5 Abs. 1 c);
-der Abschlussbericht zählt ab dem ersten Zwischenbericht, also eher zu früh.
+S44) gilt die Höchstfrist 24 h nach Erkennung.
+
+Aktualisierte Zwischenmeldungen (Art. 5 Abs. 1 b) trägt „Aktualisierte Zwischenmeldung
+übermittelt“ unter dem Zwischenbericht ein (wiederholbar, nicht vor dem Zwischenbericht,
+Rückdatierung mit Portal-Referenz wie bei jeder Meldung, Feld `doraIntermediateUpdatedAt`);
+der Abschlussbericht ist einen Monat nach der letzten fällig (Art. 5 Abs. 1 c).
+
+Nicht abgebildet: die Verschiebung auf 12 Uhr des nächsten Arbeitstags bei Wochenende oder
+Feiertag (Art. 5 Abs. 4, nicht für Kreditinstitute, zentrale Gegenparteien, Handelsplätze
+u. a., Abs. 5). Dafür bräuchte das Tool den Feiertagskalender des Mitgliedstaats und die Art
+des Finanzunternehmens; es zeigt die frühere, gesetzliche Grundfrist.
 
 Gegenueber NIS2: DORA Art. 19 Abs. 4 lit. a (4h) ist scharfer als NIS2 Art. 23 (24h).
 Bei Ueberschneidung gilt DORA als lex specialis gemaess Art. 4 Abs. 1 NIS2-RL.

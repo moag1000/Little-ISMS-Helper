@@ -240,6 +240,12 @@ final class TenantType extends AbstractType implements SectionMapInterface
                 'required' => false,
                 'attr' => ['maxlength' => 150],
             ])
+            // @no-module-gate-required: see nis2Classification — reporting deadline (NIS-2 Art. 23 (4)).
+            ->add('nis2TrustServiceProvider', CheckboxType::class, [
+                'label' => 'corporate.field.nis2_trust_service_provider',
+                'help' => 'corporate.field.nis2_trust_service_provider_help',
+                'required' => false,
+            ])
             // @no-module-gate-required: see nis2Classification — driver for module activation.
             ->add('nis2ContactPoint', TextType::class, [
                 'label' => 'corporate.field.nis2_contact_point',
@@ -293,7 +299,7 @@ final class TenantType extends AbstractType implements SectionMapInterface
             'branding'     => ['logoFile'],
             'organisation' => ['legalName', 'legalForm', 'leiCode', 'reportingCurrency', 'naceCode'],
             'relations'    => ['parent', 'isCorporateParent', 'corporateNotes'],
-            'registration' => ['nis2Classification', 'nis2Sector', 'nis2ContactPoint', 'nis2RegisteredAt'],
+            'registration' => ['nis2Classification', 'nis2Sector', 'nis2TrustServiceProvider', 'nis2ContactPoint', 'nis2RegisteredAt'],
             'advanced'     => ['azureTenantId'],
         ];
     }

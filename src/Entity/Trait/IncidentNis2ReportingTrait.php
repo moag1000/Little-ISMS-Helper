@@ -199,7 +199,8 @@ trait IncidentNis2ReportingTrait
     }
 
     /**
-     * Get detailed notification deadline (72 hours from detection)
+     * NIS-2 Art. 23 (4) (b): incident notification 72 hours after awareness; for a trust service provider
+     * (Tenant::isNis2TrustServiceProvider(), Art. 23 (4) subparagraph 2) 24 hours.
      */
     #[Groups(['incident:read'])]
     public function getDetailedNotificationDeadline(): ?DateTimeImmutable
@@ -207,9 +208,9 @@ trait IncidentNis2ReportingTrait
         if (!$this->detectedAt instanceof DateTimeInterface) {
             return null;
         }
-        return $this->detectedAt instanceof DateTimeImmutable
-            ? $this->detectedAt->modify('+72 hours')
-            : DateTimeImmutable::createFromMutable($this->detectedAt)->modify('+72 hours');
+        $hours = $this->tenant?->isNis2TrustServiceProvider() === true ? 24 : 72;
+
+        return DateTimeImmutable::createFromInterface($this->detectedAt)->modify(sprintf('+%d hours', $hours));
     }
 
     /**

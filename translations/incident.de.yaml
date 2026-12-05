@@ -105,7 +105,7 @@ incident:
       definierter Fristen gemeldet werden.
   timeline:
     early_warning: Frühwarnung (24h)
-    detailed_notification: Detaillierte Meldung (72h)
+    detailed_notification: 'Detaillierte Meldung (72 h, Vertrauensdiensteanbieter 24 h)'
     final_report: Abschlussbericht (1 Monat)
     deadline: Frist
     reported: Gemeldet
@@ -560,14 +560,16 @@ incident:
     dora_classified_at_field: Eingestuft am
     dora_classified_at_reason: Grund (z. B. Protokoll der Einstufung)
     dora_classified_at_save: Speichern
+    dora_intermediate_updated: 'Letzte aktualisierte Zwischenmeldung: %at%'
+    dora_intermediate_update_mark: Aktualisierte Zwischenmeldung übermittelt
     duty:
       nis2_24h: NIS-2-Frühwarnung (24 h)
-      nis2_72h: NIS-2-Meldung (72 h)
+      nis2_72h: 'NIS-2-Meldung (72 h, Vertrauensdiensteanbieter 24 h)'
       nis2_1mo: NIS-2-Abschlussbericht (1 Monat)
       nis2_interim: 'NIS-2-Zwischenbericht auf Anforderung (Art. 23 Abs. 4 c)'
       dora_4h: 'Erstmeldung (4 h nach Einstufung als schwerwiegend, spätestens 24 h nach Kenntnis)'
       dora_72h: Zwischenbericht (72 h nach der Erstmeldung)
-      dora_1mo: Abschlussbericht (1 Monat nach dem Zwischenbericht)
+      dora_1mo: 'Abschlussbericht (1 Monat nach der letzten Zwischenmeldung)'
       gdpr_72h: DSGVO-Meldung an die Aufsicht (72 h)
   flash:
     assessed_reportable: Als meldepflichtig bewertet.

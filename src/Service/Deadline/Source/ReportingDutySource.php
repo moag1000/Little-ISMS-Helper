@@ -29,7 +29,7 @@ final class ReportingDutySource extends EntityDeadlineSource
     /** German duty names (the digest and My Day speak German first; titles are data). */
     private const array NAMES = [
         'nis2_24h' => 'NIS-2-Frühwarnung (24 h)',
-        'nis2_72h' => 'NIS-2-Meldung (72 h)',
+        'nis2_72h' => 'NIS-2-Meldung',
         'nis2_1mo' => 'NIS-2-Abschlussbericht (1 Monat)',
         'nis2_interim' => 'NIS-2-Zwischenbericht auf Anforderung',
         'dora_4h' => 'DORA-Erstmeldung',

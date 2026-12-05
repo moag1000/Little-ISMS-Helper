@@ -9,6 +9,7 @@ use App\Attribute\RequiresModule;
 use App\Entity\Incident;
 use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\AuditLogger;
+use App\Enum\SlaDeadlineType;
 use App\Service\Incident\ReportingPlanner;
 use App\Util\InputDate;
 use DateTimeImmutable;
@@ -99,16 +100,26 @@ final class IncidentReportingController extends AbstractController
                 $duty = $candidate;
             }
         }
+        // RTS 2025/301 Art. 5 (1) (b)/(c): updated intermediate reports may follow the intermediate report any
+        // number of times; the latest one anchors the final report.
+        $intermediate = $this->planner->duty($incident, SlaDeadlineType::DoraIntermediate72h)?->reportedAt;
+        $update = $field === 'doraIntermediateUpdatedAt' && $intermediate !== null;
         if ($duty === null) {
-            throw new NotFoundHttpException('No such reporting duty on this incident.');
+            if (!$update) {
+                throw new NotFoundHttpException('No such reporting duty on this incident.');
+            }
+            $open = true;
+        } else {
+            $open = $update || $duty->reportedAt === null;
         }
 
-        if ($duty->reportedAt === null) {
+        if ($open) {
             $now = new DateTimeImmutable();
             $given = InputDate::parse($request->request->get('reported_at'));
             $at = $given !== null ? DateTimeImmutable::createFromMutable($given) : $now;
             $detected = $incident->getDetectedAt();
-            if ($at > $now || ($detected !== null && $at < $detected)) {
+            $earliest = $update ? max($intermediate, $incident->getDoraIntermediateUpdatedAt() ?? $intermediate) : null;
+            if ($at > $now || ($detected !== null && $at < $detected) || ($earliest !== null && $at < $earliest)) {
                 $this->addFlash('danger', 'incident.flash.reported_at_invalid');
 
                 return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'nis2-reporting']);
@@ -132,6 +143,7 @@ final class IncidentReportingController extends AbstractController
                 'intermediateReportSubmittedAt' => $incident->setIntermediateReportSubmittedAt($at),
                 'doraFinalReportSubmittedAt' => $incident->setDoraFinalReportSubmittedAt($at),
                 'nis2InterimReportedAt' => $incident->setNis2InterimReportedAt($at),
+                'doraIntermediateUpdatedAt' => $incident->setDoraIntermediateUpdatedAt($at),
                 default => throw new NotFoundHttpException('No such reporting duty on this incident.'),
             };
             $this->entityManager->flush();

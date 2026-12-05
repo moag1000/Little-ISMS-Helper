@@ -270,6 +270,8 @@ corporate:
         nis2_classification_help: 'Nach BSIG §28 pro Rechtsperson zu bestimmen — NICHT konzernweit konsolidiert.'
         nis2_sector: 'NIS2-Sektor'
         nis2_sector_help: 'BSI-Sektor-Label, z. B. "Digitale Infrastruktur", "Energie", "Gesundheit".'
+        nis2_trust_service_provider: 'Vertrauensdiensteanbieter (eIDAS)'
+        nis2_trust_service_provider_help: 'NIS-2 Art. 23 Abs. 4: Die Meldung erheblicher Sicherheitsvorfälle ist dann 24 statt 72 Stunden nach Kenntnis fällig. Das Tool wendet die Frist auf jeden meldepflichtigen Vorfall der Organisation an.'
         nis2_contact_point: 'BSI-Meldekontakt'
         nis2_contact_point_help: 'Person oder Funktion, die beim BSI als Kontaktstelle registriert ist.'
         nis2_registered_at: 'BSI-Registrierung am'
