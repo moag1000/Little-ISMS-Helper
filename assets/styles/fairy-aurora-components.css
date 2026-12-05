@@ -1152,7 +1152,7 @@ select.fa-cyber-input__field {
 
 .fa-alert__icon   { font-size: 18px; line-height: 1.2; flex-shrink: 0; margin-top: 1px; }
 .fa-alert__alva   { flex-shrink: 0; margin-top: -2px; }
-.fa-alert__body   { flex: 1; min-width: 0; }
+.fa-alert__body   { flex: 1; min-width: 0; overflow-wrap: anywhere; } /* a long unbroken token (entity class, e-mail) must not widen the page at 320 px (W15) */
 .fa-alert__title  { font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--fg); margin-bottom: 2px; }
 .fa-alert__message{ font-family: var(--font-sans); font-size: 13px; line-height: 1.5; color: var(--fg); }
 .fa-alert__actions{ margin-top: 8px; display: flex; gap: 8px; }
