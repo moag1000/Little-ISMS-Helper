@@ -1,6 +1,6 @@
 # DORA im Umfeld: EBA-Leitlinien, NIS-2, KRITIS/CER, BSIG — Stand 2026-12-04
 
-**Quellenlage:** Behördenseiten (BSI, EBA) gelesen; Gesetzestext für das KRITIS-Dachgesetz (Abschnitt 3) sowie DORA Art. 1(2) und NIS-2 Art. 4 (Abschnitt 1, PDFs in `docs/compliance/rechtstexte/`); BSIG und übrige EU-Texte nicht. Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
+**Quellenlage:** Behördenseiten (BSI, EBA) gelesen; Gesetzestexte (PDFs in `docs/compliance/rechtstexte/`, gelesen 2026-12-05): BSIG (Stand: zuletzt geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I Nr. 364), KRITIS-Dachgesetz, BSI-KritisV (Stand Art. 3 G v. 15.05.2026) sowie DORA Art. 1(2) und NIS-2 Art. 4. Die Rechtsverordnungen nach dem KRITIS-Dachgesetz und die Anhänge der BSI-KritisV (Schwellenwerte) sind nicht gelesen. Was unten „unsicher“ oder „zu prüfen“ heißt, vor einer
 Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung ersetzt das nicht.
 
 ## 1. DORA ↔ NIS-2 (Lex specialis)
@@ -8,22 +8,24 @@ Aussage gegenüber Kunden an EUR-Lex bzw. dem BGBl. nachlesen. Rechtsberatung er
   und `decomp_nis2_dora_lexspecialis` ab; Doppelerfassung vermeiden: eine Fundstelle, zwei Normbezüge (Datenwiederverwendung).
 - BSI (KRITIS-Seite, 06/2026): Einige KRITIS-Betreiber sind von der Melde- und Nachweispflicht nach BSIG ausgenommen, wenn DORA sie reguliert.
   Der Sektor „Finanzwesen“ wurde aus „Finanz- und Versicherungswesen“ herausgelöst; private Versicherungsdienstleistungen entfallen dort.
-  Genaue Paragrafen der Ausnahme (§ 28/§ 30 BSIG): unsicher, nicht gelesen. BSI-Infopaket „#nis2know: DORA und NIS-2“ ist die Primärstelle.
+  **Am Gesetzestext belegt:** § 28 Abs. 6 Nr. 1 BSIG: Die §§ 30, 31, 32, 35, 36, 38 und 39 gelten nicht für Finanzunternehmen nach Art. 2 Abs. 2 DORA und Unternehmen, für die DORA aufgrund § 1a Abs. 2 und 2a KWG oder § 293 Abs. 5 VAG gilt; § 28 Abs. 7: § 32 gilt nicht für Betreiber kritischer Anlagen, soweit sie eine Anlage für ein solches Unternehmen betreiben. Registrierung (§ 33) und Unterrichtungspflichten sind nicht ausgenommen.
 - Nicht ausgenommen sind Pflichten, die DORA nicht regelt (Registrierung beim BSI-Portal prüfen lassen, Rechtsberatung).
 
 ## 2. NIS-2 in Deutschland (NIS2UmsuCG / BSIG)
-- Gesetz verkündet BGBl. 2025 I Nr. 301 (Verweis der BSI-Seite; Text nicht gelesen). Registrierung beim BSI-Portal (ELSTER-Organisationszertifikat, dann Portal;
-  § 33 Abs. 6 BSIG): „Die gesetzliche Registrierungsfrist ist bereits abgelaufen“ (BSI, Stand 08/2026; konkretes Datum nicht gelesen).
+- BSIG vom 02.12.2025 (BGBl. 2025 I Nr. 301), Textnachweis ab 06.12.2025. Registrierung (§ 33 Abs. 1, am Text): spätestens drei Monate, nachdem die Einrichtung erstmals oder erneut als besonders wichtige oder wichtige Einrichtung gilt; das Verfahren legt das BSI per öffentlicher Mitteilung fest (§ 33 Abs. 6; BSI-Portal mit ELSTER-Organisationszertifikat laut BSI-Seite). Registrierungsfrist laut BSI-Seite (Stand 08/2026) bereits abgelaufen.
 - Betreiber kritischer Anlagen: seit 06.01.2026 Registrierung als besonders wichtige Einrichtung möglich, spätestens drei Monate nach Feststellung;
-  Nachweiszyklus für kritische Anlagen drei statt zwei Jahre (§ 39 BSIG); KRITIS-Meldepflicht geht in der Einrichtungs-Meldepflicht auf, MIP für
+  Nachweis für Betreiber kritischer Anlagen durch Audits, Prüfungen oder Zertifizierungen zu einem vom BSI festgelegten Zeitpunkt (frühestens drei Jahre nach erstmaliger Geltung) und danach alle drei Jahre (§ 39 Abs. 1 BSIG, am Text); KRITIS-Meldepflicht geht in der Einrichtungs-Meldepflicht auf, MIP für
   KRITIS-Meldungen übergangsweise mindestens bis 31.07.2026, „voraussichtlich bis 31.12.2026“ (Stand heute unklar).
-- BSI-KritisV zuletzt geändert durch Art. 8 des Gesetzes vom 02.12.2025.
-- Meldefristen (BSI-Seite „NIS-2-Meldepflicht“, Stand 06/2026, gelesen): Frühwarnung innerhalb 24 Stunden nach Kenntnis, Folgemeldung 72 Stunden, Abschlussmeldung spätestens nach einem Monat; Einrichtungen, die ab 06.12.2025 betroffen sind, melden vor der Registrierung über ein MIP-Formular. Konkretes Registrierungsdatum und Nachweispflichten bwE/wE: nicht gelesen. Im Tool siehe `NIS2_REFERENCE.md`.
+- BSI-KritisV (am Text): zuletzt geändert durch Art. 3 Abs. 1 des Gesetzes vom 15.05.2026 (BGBl. 2026 I Nr. 148); die Überschrift wurde durch Art. 8 G v. 02.12.2025 mWv 06.12.2025 geändert. Anhänge 1–9 mit Anlagenkategorien und Schwellenwerten je Sektor, nicht im Einzelnen gelesen.
+- **Meldepflichten § 32 BSIG (am Gesetzestext, wesentliche Einrichtungen und wichtige Einrichtungen):** frühe Erstmeldung unverzüglich, spätestens 24 Stunden nach Kenntniserlangung; Meldung mit Erstbewertung unverzüglich, spätestens 72 Stunden nach Kenntniserlangung; auf Ersuchen des BSI Zwischenmeldung; Abschlussmeldung spätestens einen Monat nach der 72-Stunden-Meldung (bei andauerndem Vorfall stattdessen Fortschrittsmeldung, Abschlussmeldung nach Bearbeitung). Betreiber kritischer Anlagen melden zusätzlich Anlagenart, kritische Dienstleistung und Auswirkungen (Abs. 3). Die Pflicht gilt frühestens ab Einrichtung des Meldewegs.
+- **Geschäftsleitung (§ 38 BSIG, am Text):** Umsetzung und Überwachung der Risikomanagementmaßnahmen nach § 30, Haftung nach dem Gesellschaftsrecht (nach dem BSIG nur, wenn dieses keine Regelung enthält), regelmäßige Schulung.
+- **Bußgelder (§ 65 BSIG, am Text):** bis 10 Mio. EUR (besonders wichtige) bzw. 7 Mio. EUR (wichtige Einrichtungen) für Verstöße gegen u. a. § 30 Abs. 1 und § 32; bei Gesamtumsatz über 500 Mio. EUR bis 2 % (besonders wichtige) bzw. 1,4 % (wichtige) des Gesamtumsatzes.
+- Meldefristen laut BSI-Seite „NIS-2-Meldepflicht“ (Stand 06/2026) decken sich mit § 32 BSIG (siehe oben); Einrichtungen, die ab 06.12.2025 betroffen sind, melden vor der Registrierung über ein MIP-Formular. Konkretes Registrierungsdatum und Nachweispflichten bwE/wE: nicht gelesen. Im Tool siehe `NIS2_REFERENCE.md`.
 
 ## 3. KRITIS-Dachgesetz / CER-Richtlinie
-- **Belegt am Gesetzestext (gesetze-im-internet.de, gelesen 2026-12-04):** KRITIS-Dachgesetz vom 11.03.2026 (BGBl. 2026 I Nr. 66), Textnachweis ab 17.03.2026, geändert durch Art. 8 des Gesetzes vom 21.07.2026 (BGBl. 2026 I Nr. 221; Änderungstext nicht gelesen). Inkrafttreten Art. 11 Abs. 1: 17.03.2026; § 14 Abs. 3–5 erst 01.01.2030.
+- **Belegt am Gesetzestext (gesetze-im-internet.de, gelesen 2026-12-04 und 2026-12-05):** KRITIS-Dachgesetz vom 11.03.2026 (BGBl. 2026 I Nr. 66), Textnachweis ab 17.03.2026, geändert durch Art. 8 des Gesetzes vom 21.07.2026 (BGBl. 2026 I Nr. 221; Änderungstext nicht gelesen). Inkrafttreten Art. 11 Abs. 1: 17.03.2026; § 14 Abs. 3–5 erst 01.01.2030.
   Registrierung beim BBK über die gemeinsame Stelle von BSI und BBK innerhalb von drei Monaten nach Geltung als kritische Anlage (§ 8 Abs. 1); Änderungen nach zwei Wochen, Versorgungsgrad jährlich (§ 8 Abs. 6); Pflichten aus § 12 gelten neun Monate, aus §§ 13, 18, 20 zehn Monate nach Registrierung (§ 8 Abs. 7).
-  Risikoanalyse des Betreibers bei Bedarf, mindestens alle vier Jahre (§ 12 Abs. 1); Resilienzplan (§ 13 Abs. 4), BBK-Vorlagen acht Monate nach der Rechtsverordnung (§ 13 Abs. 5); Vorfallmeldung an das BBK unverzüglich, spätestens 24 Stunden nach Kenntnis, Bericht nach einem Monat (§ 18 Abs. 1; Bezugspunkt der Kenntnis im Wortlaut unklar); Nachweis durch Audits (§ 16); Zertifikate aus anderen Pflichten können dienen (§ 17). Die Rechtsverordnungen nach § 4 Abs. 3, § 5 Abs. 1, § 14 Abs. 1 (Schwellenwerte, Vorlagen) sind **nicht gelesen**.
+  Risikoanalyse des Betreibers bei Bedarf, mindestens alle vier Jahre (§ 12 Abs. 1); Resilienzplan (§ 13 Abs. 4), BBK-Vorlagen acht Monate nach der Rechtsverordnung (§ 13 Abs. 5); Vorfallmeldung an das BBK unverzüglich, spätestens 24 Stunden nach Kenntnis, Bericht nach einem Monat (§ 18 Abs. 1 am Text: „unverzüglich, spätestens 24 Stunden nach Kenntnis“, Bericht „spätestens einen Monat nach Kenntnis des Vorfalls“, nicht nach der Erstmeldung; Meldung über die gemeinsame Meldestelle von BSI und BBK); Nachweis durch Audits (§ 16); Zertifikate aus anderen Pflichten können dienen (§ 17). Die Rechtsverordnungen nach § 4 Abs. 3, § 5 Abs. 1, § 14 Abs. 1 (Schwellenwerte, Vorlagen) sind **nicht gelesen**.
 - BSI „KRITIS aktuell“ (gelesen 2026-12-03, Seite Stand 11/2026): Eintrag vom 17.03.2026 „ist in Kraft getreten“ — deckt sich mit dem Gesetzestext. Die BSI-Seite war am 2026-12-04 nicht abrufbar.
 - Grundstruktur (aus CER-Richtlinie 2022/2557, nicht aus deutschen Quellen belegt): CER regelt **physische** und organisatorische Resilienz
   kritischer Einrichtungen, NIS-2 die Cybersicherheit; Pflichten laufen parallel (Risikoanalyse, Resilienzmaßnahmen, Meldung von Störungen).
@@ -41,7 +43,7 @@ BaFin-Bezug: BAIT-Rest bis 31.12.2026, MaRisk 9. Novelle, siehe `SKILL.md` (XAIT
 
 ## 5. Entscheidungshilfe „Welche Pflicht gilt?“
 1. Finanzunternehmen im DORA-Scope? → DORA (IKT-Risiko, Vorfälle, Tests, Drittparteien); NIS-2 nur für DORA-fremde Pflichten.
-2. Betreiber kritischer Anlage nach BSI-KritisV? → BSIG §§ 30/31/39 (3-Jahres-Nachweis), außer DORA-regulierte Sektoren; CER-Pflichten separat prüfen.
+2. Betreiber kritischer Anlage nach BSI-KritisV? → BSIG §§ 30/31/39 (3-Jahres-Nachweis); ausgenommen sind DORA-regulierte Finanzunternehmen (§ 28 Abs. 6 BSIG); CER-Pflichten separat prüfen.
 3. Sonst besonders wichtige/wichtige Einrichtung? → BSIG, Registrierung/Meldung beim BSI.
 4. Nicht-IKT-Dienstleister einer Bank? → EBA-Leitlinien Drittparteien (nach Anwendbarkeit), MaRisk AT 9.
 5. Immer: ISO 27001 als gemeinsame Grundlage, Mapping-Hub für Doppelabdeckung.

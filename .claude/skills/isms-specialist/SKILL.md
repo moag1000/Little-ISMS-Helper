@@ -260,7 +260,7 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 
 **Enforcement Status (Stand 2026-12, Quellen: ESAs/EBA-Pressemeldungen; Sekundärliteratur nicht gegen Primärtexte geprüft):**
 - DORA gilt voll seit 17.01.2025.
-- 18.11.2025: ESAs benennen die ersten kritischen IKT-Drittdienstleister (CTPP, Art. 31), laut Sekundärquelle 19. **Namen nur aus der ESAs-Liste zitieren, nie aus dem Gedächtnis** (die frühere Namensliste hier war unbelegt).
+- 18.11.2025: ESAs benennen die ersten kritischen IKT-Drittdienstleister (CTPP, Art. 31), 19 Anbieter (Liste der ESAs nach Art. 31(9), am Dokument gelesen, `docs/compliance/rechtstexte/DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf`): Accenture plc, Amazon Web Services EMEA Sarl, Bloomberg L.P., Capgemini SE, Colt Technology Services, Deutsche Telekom AG, Equinix (EMEA) B.V., Fidelity National Information Services, Inc., Google Cloud EMEA Limited, International Business Machine Corporation, InterXion HeadQuarters B.V., Kyndryl Inc., LSEG Data and Risk Limited, Microsoft Ireland Operations Limited, NTT DATA Inc., Oracle Nederland B.V., Orange SA, SAP SE, Tata Consultancy Services Limited. Weitere Angaben nur aus der Liste, nicht aus dem Gedächtnis.
 - 2026: erster Aufsichtszyklus der CTPP (Lead Overseer, Joint Examination Teams). Die ESAs-Agenda 2027 nennt Update der CTPP-Liste und zweiten Zyklus.
 - Informationsregister (RoI): jährlicher Zyklus, zweite Erhebung Stichtag 31.12.2025, nationale Meldung an ESAs bis 31.03.2026. Nächster Stichtag 31.12.2026. Hinweis auf eine mögliche ITS-/RTS-Ablehnung durch die Kommission (nur Sekundärquelle, Juli 2026) beobachten, nicht als Tatsache nennen.
 - 03.06.2026: erster ESAs-Bericht zu schweren IKT-Vorfällen (3.383 Meldungen laut Pressemeldung).
@@ -319,7 +319,7 @@ waren nicht am Primärtext geprüft und sind gelöscht; verbindlich sind `DORA_R
 (`DoraRegisterOfInformationExporter`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
 mit abgeschlossenem TLPT erfüllt), Meldefristen 4h/24h/72h/1 Monat, Wizard-Prüfungen `Dora*Check`, Fristquelle in `config/deadline_types.yaml`.
 
-**Abgrenzung und Querbezug (EBA-Leitlinien, NIS-2/BSIG, KRITIS/CER): `DORA_ABGRENZUNG.md`.** Dort steht auch, was nicht belegt ist (KRITIS-Dachgesetz, Meldefristen BSIG) — nicht aus dem Gedächtnis ergänzen.
+**Abgrenzung und Querbezug (EBA-Leitlinien, NIS-2/BSIG, KRITIS/CER): `DORA_ABGRENZUNG.md`.** Dort steht auch, was nicht belegt ist (KRITIS-Rechtsverordnungen, KritisV-Schwellenwerte; BSIG und KRITIS-Dachgesetz sind am Text gelesen) — nicht aus dem Gedächtnis ergänzen.
 
 ### DORA Compliance Strategy
 
