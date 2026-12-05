@@ -114,11 +114,11 @@ class IncidentController extends AbstractController
             switch ($view) {
                 case 'own':
                     // Only own incidents
-                    $allIncidents = $this->incidentRepository->findByTenant($tenant);
+                    $allIncidents = $this->incidentRepository->withListAssociations($this->incidentRepository->findByTenant($tenant));
                     break;
                 case 'subsidiaries':
                     // Own + from all subsidiaries (for parent companies)
-                    $allIncidents = $this->incidentRepository->findByTenantIncludingSubsidiaries($tenant);
+                    $allIncidents = $this->incidentRepository->withListAssociations($this->incidentRepository->findByTenantIncludingSubsidiaries($tenant));
                     break;
                 case 'orphaned':
                     // Tenant-less (orphan) incidents — admin only
@@ -131,7 +131,7 @@ class IncidentController extends AbstractController
                 case 'inherited':
                 default:
                     // Own + inherited from parents (default behavior)
-                    $allIncidents = $this->incidentRepository->findByTenantIncludingParent($tenant);
+                    $allIncidents = $this->incidentRepository->withListAssociations($this->incidentRepository->findByTenantIncludingParent($tenant));
                     break;
             }
 

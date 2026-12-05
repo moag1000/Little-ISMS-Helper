@@ -12,7 +12,7 @@ namespace App\Service\Deadline;
 interface PreloadsPeople
 {
     /**
-     * Collection-valued associations on the record class that responsibleOf() reads.
+     * Associations (collection-valued or to-one holders) on the record class that responsibleOf() reads.
      *
      * @return list<string>
      */

@@ -104,10 +104,16 @@ final class DataBreachAdapter implements SourceAdapter, PreloadsPeople, ProbesEx
         return $item instanceof DataBreach;
     }
 
+    /** What responsibleOf() reads; the reporting-duty source reads the same slots of the same breaches. */
+    public const array PEOPLE = [
+        'assessor', 'assessorPerson', 'dataProtectionOfficer', 'dataProtectionOfficerPerson',
+        'assessorDeputyPersons', 'dataProtectionOfficerDeputyPersons',
+    ];
+
     /** @return list<string> */
     public function peopleCollections(): array
     {
-        return ['assessorDeputyPersons', 'dataProtectionOfficerDeputyPersons'];
+        return self::PEOPLE;
     }
 
     public function responsibleOf(object $item): Responsibility

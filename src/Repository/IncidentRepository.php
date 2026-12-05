@@ -6,6 +6,7 @@ namespace App\Repository;
 
 use App\Entity\Tenant;
 use App\Entity\Incident;
+use App\Service\Deadline\PeopleCollectionPreloader;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -125,6 +126,21 @@ class IncidentRepository extends ServiceEntityRepository
             ->orderBy('i.detectedAt', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
+    }
+
+    /**
+     * The list page reads two collections of EVERY incident (affected assets in the row, business processes in the
+     * NIS-2 pre-check); left lazy that is two queries per incident (258 statements on the incident list).
+     *
+     * @param Incident[] $incidents
+     * @return Incident[]
+     */
+    public function withListAssociations(array $incidents): array
+    {
+        (new PeopleCollectionPreloader($this->getEntityManager()))
+            ->preload($incidents, ['affectedAssets', 'affectedBusinessProcesses']);
+
+        return $incidents;
     }
 
     /**
