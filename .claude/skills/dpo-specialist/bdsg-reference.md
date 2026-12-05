@@ -152,7 +152,6 @@ $activity->setPurposes(['Vertragsdurchführung', 'Lohnabrechnung']);
 
 **Konsequenz**: KI-basierte Bewerbermanagement-Systeme müssen **immer** menschliche Entscheidung beinhalten!
 
-**Verweis auf ISO 27701:2025**: Clause 6.4 (AI Controls) - Human-in-the-loop mandatory!
 
 ---
 

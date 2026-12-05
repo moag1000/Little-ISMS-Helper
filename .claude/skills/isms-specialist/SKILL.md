@@ -312,8 +312,8 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 
 Gegen den Primärtext gelesen: Titel, Rechtsgrundlage und Daten aller Zeilen (2026-12-03); Artikelgliederung samt Inhalt aller zwölf Akte der Tabelle `config/dora_level2_acts.yaml` (2026-12-04, Katalogkorrektur in zwei Wellen; 2025/420 nur Behörden, ohne Zeilen; 2024/1774 gelesen bis Art. 41 Abs. 2 Buchst. a).
 Die Artikelnummern aller zwölf Akte sind bestätigt; 2024/1774 ist seit 2026-12-04 vollständig gelesen (Art. 42 Inkrafttreten am zwanzigsten Tag nach Veröffentlichung). Die PDFs liegen in `docs/compliance/rechtstexte/` (PR #1317).
-„2024/2955“ als Meldeformular-ITS gibt es nicht (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die `RTS_*.md`-Dateien
-tragen eine Korrekturnotiz; ihre Artikelgliederung nicht zitieren, ohne EUR-Lex zu öffnen.
+„2024/2955“ als Meldeformular-ITS gibt es nicht (richtig 2025/302). Die früheren Nummern 2024/1859, 2024/1932, 2024/1689 und „2024/1502 = Meldeformulare“ in diesem Skill waren falsch. Die früheren `RTS_*.md`/`ITS_*.md`-Dateien
+waren nicht am Primärtext geprüft und sind gelöscht; verbindlich sind `DORA_REFERENCE.md` und `config/dora_level2_acts.yaml`.
 
 **Im Tool schon abgedeckt (vor einer „Lücke“ prüfen):** DORA-Katalog Level 1 + Level 2, Mappings DORA↔ISO 27001/NIS-2/BAIT, RoI-Export
 (`DoraRegisterOfInformationExporter`), `DoraSubcontractor`-Kette, `DoraExitPlan`, `DoraDataFlow`, `ThreatLedPenetrationTest` (Lifecycle, Art. 26 nur
@@ -707,24 +707,24 @@ compliance plan around a circular that no longer exists.
    for smaller entities)
    - ISO 27001-based ISMS remains the practical vehicle
    - Navigate to: `/soa/` for control implementation
-   - Detail: `DORA_REFERENCE.md`, `RTS_ICT_RISK_MANAGEMENT.md`
+   - Detail: `DORA_REFERENCE.md` (Abschnitt Level 2: CDR 2024/1774)
 
 3. **ICT incident reporting** → DORA Art. 17–23, with the classification
-   thresholds and templates in `RTS_INCIDENT_REPORTING.md` /
-   `ITS_INCIDENT_TEMPLATES.md`
+   thresholds in CDR 2024/1772, deadlines and content in CDR 2025/301, templates in
+   CIR 2025/302 (table: `DORA_REFERENCE.md`, binding list `config/dora_level2_acts.yaml`)
    - ISO 27001 mapping: A.5.24–A.5.28
 
 4. **ICT third-party risk** → DORA Art. 28–30 + MaRisk AT 9
    - **Critical**: cloud services, core banking systems
    - Due diligence: `/supplier/` entity with risk assessment
-   - Register of information: `ITS_REGISTER_OF_INFORMATION.md` — this is a hard
+   - Register of information: CIR 2024/2956 (`DORA_REFERENCE.md`) — this is a hard
      DORA deliverable, not an optional list
    - Contract requirements: SLAs, audit rights (supervisory access), data
      protection clauses, exit strategy, sub-outsourcing transparency
    - Mapping: ISO 27001 A.5.19–A.5.23
 
 5. **Resilience testing** → DORA Art. 24–27; TLPT only for entities designated
-   for it (`RTS_TLPT.md`)
+   for it (CDR 2025/1190, `DORA_REFERENCE.md`)
 
 6. **Documentation requirements**
    - ICT strategy / digital operational resilience strategy (board-approved)
