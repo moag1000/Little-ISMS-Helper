@@ -314,6 +314,7 @@ Code-Stil: Job „Code Quality“ führt `vendor/bin/php-cs-fixer fix --dry-run`
 rein mechanisch): eine Datei mit `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php <datei>` richten.
 Gate 25 zählt seither keine Zeilen, die nur `{` oder `}` enthalten (die Zahl hängt nicht am Klammerstil); die Baseline
 wurde dabei nur gesenkt.
+`git blame` überspringt den Reformat-Commit über `.git-blame-ignore-revs` (einmalig `git config blame.ignoreRevsFile .git-blame-ignore-revs`).
 
 ### Mutationsgegenprobe der Dauertests (T, Welle 7; T2, Welle 8; T3, Welle 9)
 
