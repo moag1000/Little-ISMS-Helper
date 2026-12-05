@@ -1,0 +1,3 @@
+# Mechanical reformats. Use: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# F1: PSR-12 for src/ and tests/ (#1323)
+f3beab3b6ddfc07e48fdc8beac204d60e39b235f
