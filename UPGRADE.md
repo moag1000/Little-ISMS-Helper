@@ -451,6 +451,28 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Sicherheitsprofil (`/policy-profile`, Zugangskontrolle): Mindestlänge von Passwörtern (12), Sperre nach
   fehlgeschlagenen Anmeldeversuchen (10), Abmeldung inaktiver Sitzungen (15 Minuten) und, nur für NIS-2,
   Passwortwechsel spätestens nach 12 Monaten. Betreiber: Werte prüfen, beide Richtlinien neu erzeugen.
+  Ebenso die Richtlinie für sichere Entwicklung (am Primärtext: NIS-2-DVO 2024/2690 Anhang Nr. 6.1, 6.2 und 6.5,
+  RTS 2024/1774 Art. 16): Sicherheitsanforderungen mit Genehmigung, Architektur und Programmierung, Umgebungen und
+  Quellcode, Sicherheitstests, Testdaten, ausgelagerte Entwicklung, Freigabe. Feste Werkzeug- und Standardnamen, eigene
+  Patch-Fristen und Kennzahlen entfallen; Änderungen laufen über die Richtlinie zur sicheren Konfiguration. Betreiber:
+  Richtlinie neu erzeugen.
+  Ebenso die Richtlinie zur Informationssicherheit im Projektmanagement (am Primärtext: RTS 2024/1774 Art. 15) und
+  die Richtlinie zum Datenschutz und zu rechtlichen Anforderungen (vorher „Datenschutz- und PII-Schutz-Richtlinie“):
+  rechtliche Anforderungen im Register, geistiges Eigentum, Schutz personenbezogener Daten, Pseudonymisierung. Die
+  Übersetzungsdomänen `policy_iso27001_batch3` und `policy_iso27001_batch5` (deren Schlüssel alle schon in
+  `policy_iso27001` standen) entfallen. Betreiber: Richtlinien neu erzeugen.
+  Ebenso die Informationssicherheits-Leitlinie (am Primärtext: NIS-2 Art. 20 Abs. 1, NIS-2-DVO 2024/2690 Anhang Nr. 1.1
+  und 1.2, DORA Art. 5 Abs. 2 und Art. 6): 13 Abschnitte, Abschnitt 11 (Begriffe) unverändert. Sie nennt keine
+  Freigabekette mehr; Ziele, Rollen und Ausnahmen verweisen auf die Einträge im Werkzeug. Mit NIS-2 kommen die
+  Überprüfung durch die Leitungsorgane (mindestens jährlich und nach erheblichen Vorfällen), das Datum der förmlichen
+  Genehmigung durch die Leitungsorgane, Kennzahlen, die Trennung unvereinbarer Aufgaben und die Liste der Richtlinien
+  dazu, mit DORA die jährliche Überprüfung des IKT-Risikomanagementrahmens und die unabhängige Kontrollfunktion.
+  Betreiber: Leitlinie neu erzeugen; unter NIS-2 die Leitlinie von der Leitung genehmigen lassen.
+  Ebenso die Richtlinie zur akzeptablen Nutzung von Informationen und Werten (am Primärtext: NIS-2 Art. 21 Abs. 2
+  Buchst. g, NIS-2-DVO 2024/2690 Anhang Nr. 8.1.1): die Regeln, die jede Person selbst einhält (freigegebene Geräte,
+  Anwendungen und Speicherorte, eigene Kennung, gesperrter Bildschirm, leerer Schreibtisch, E-Mail und Internet,
+  KI-Werkzeuge, Meldung, Bestätigung). Mobiles Arbeiten, Rückgabe und Disziplinarverfahren stehen nur noch in ihren
+  Richtlinien. Betreiber: Richtlinie neu erzeugen und von den Beschäftigten bestätigen lassen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

@@ -6,97 +6,85 @@ policy:
                 body: |-
                     # Informationssicherheits-Leitlinie der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Leitlinie | Norm-Anker: ISO/IEC 27001:2022 Klausel 5.2 | Prüfintervall: {{ review.interval_months }} Monate*
-
                     ## 1. Zweck
-                    Diese Informationssicherheits-Leitlinie wird durch die oberste Leitung der {{ tenant.legal_name }} erlassen und ist die höchste normative Aussage des Informationssicherheits-Managementsystems (ISMS). Sie ist der Geltungsbereich aller untergeordneten themenspezifischen Richtlinien, Verfahrensanweisungen und Arbeitsanweisungen. Diese Leitlinie ist angemessen für den Zweck der Organisation und stellt den Rahmen für die Festlegung von Informationssicherheitszielen bereit (ISO/IEC 27001:2022, 5.2 a + b). Sie verpflichtet die Organisation zur Erfüllung anwendbarer Anforderungen und zur fortlaufenden Verbesserung des ISMS (5.2 c + d).
+                    Diese Leitlinie ist die oberste Vorgabe der {{ tenant.legal_name }} zur Informationssicherheit. Sie passt zum Zweck der Organisation, gibt den Rahmen für die Informationssicherheitsziele vor und verpflichtet dazu, die anwendbaren Anforderungen zu erfüllen und das Informationssicherheits-Managementsystem (ISMS) laufend zu verbessern. Alle themenspezifischen Richtlinien konkretisieren diese Leitlinie und dürfen nur strenger sein, nie lockerer.
 
                     ## 2. Geltungsbereich
-                    Der Geltungsbereich des ISMS umfasst sämtliche Informations-Assets, Geschäftsprozesse, Standorte, Mitarbeitende und Drittparteien, die im ISMS-Anwendungsbereich gemäß Klausel 4.3 ISO/IEC 27001:2022 dokumentiert sind:
+                    Die Leitlinie gilt im Geltungsbereich des ISMS:
 
                     > {{ tenant.scope_statement }}
 
-                    Diese Leitlinie gilt für alle Beschäftigten (unabhängig vom Beschäftigungsverhältnis), Auftragnehmer, Praktikantinnen und Praktikanten, sowie alle Drittparteien, die im Auftrag der Organisation Informationen verarbeiten oder Zugang zu Informations-Assets erhalten.
-
-                    Im Sinne von ISO/IEC 27001:2022/Amd. 1:2024 wird der Klimawandel als externer und interner Faktor in die Kontextbestimmung gemäß Klauseln 4.1 und 4.2 einbezogen. Klimabezogene Risiken (z. B. Auswirkungen extremer Wetterereignisse auf physische Standorte, Lieferketten, Energieversorgung sowie Verfügbarkeit von Personal) werden in der jährlichen Risikobeurteilung berücksichtigt, sofern sie für die Informationssicherheit der Organisation wesentlich sind.
+                    Sie gilt für alle Beschäftigten, unabhängig von der Art des Beschäftigungsverhältnisses, und für alle Dritten, die im Auftrag der {{ tenant.legal_name }} Informationen verarbeiten oder Zugang zu ihren Werten erhalten. Bei der Bestimmung des Kontexts wird auch der Klimawandel als möglicher Einflussfaktor berücksichtigt, etwa seine Auswirkungen auf Standorte, Lieferketten, Energieversorgung und Personal.
 
                     ## 3. Informationssicherheitsziele
-                    Die Organisation verfolgt die folgenden übergeordneten Informationssicherheitsziele, abgeleitet aus Geschäftszielen, Stakeholder-Anforderungen, Risikobeurteilungen und regulatorischen Vorgaben:
+                    Die {{ tenant.legal_name }} verfolgt diese übergeordneten Ziele:
 
-                    1. **Vertraulichkeit** – Schutz von Informationen vor unbefugter Offenlegung, abgestuft nach {{ data.classification_levels }} Klassifizierungsstufen gemäß Klassifizierungs- und Handhabungs-Richtlinie.
-                    2. **Integrität** – Sicherstellung der Richtigkeit und Vollständigkeit von Informationen sowie der Verarbeitungsmethoden.
-                    3. **Verfügbarkeit** – Bereitstellung von Informationen und zugehöriger Dienste für berechtigte Nutzerinnen und Nutzer zum erforderlichen Zeitpunkt, gestützt durch die Backup- und IKT-Kontinuitäts-Richtlinien.
-                    4. **Compliance** – Einhaltung anwendbarer rechtlicher, regulatorischer und vertraglicher Anforderungen, insbesondere DSGVO (Verordnung (EU) 2016/679), BDSG, sowie sektorspezifischer Vorgaben.
-                    5. **Resilienz** – Aufrechterhaltung kritischer Geschäftsprozesse bei Störungen gemäß A.5.29 und A.5.30.
-                    6. **Kontinuierliche Verbesserung** – Reifung des ISMS durch Managementbewertung (Klausel 9.3), interne Audits (Klausel 9.2) und Korrekturmaßnahmen (Klausel 10.1).
+                    1. **Vertraulichkeit:** Informationen sind vor unbefugter Offenlegung geschützt, abgestuft nach ihrer Klassifizierung.
+                    2. **Integrität:** Informationen und ihre Verarbeitung sind richtig und vollständig.
+                    3. **Verfügbarkeit:** Informationen und Dienste stehen Berechtigten zur Verfügung, wenn sie gebraucht werden, auch bei Störungen.
+                    4. **Einhaltung:** Rechtliche, behördliche und vertragliche Anforderungen sind erfüllt.
+                    5. **Verbesserung:** Das ISMS wird durch Managementbewertung, interne Audits und Korrekturmaßnahmen laufend verbessert.
 
-                    Diese Leitlinie bildet den Rahmen, innerhalb dessen messbare Informationssicherheitsziele jährlich gemäß Klausel 6.2 ISO/IEC 27001:2022 festgelegt, überwacht und überprüft werden. Die aktuellen messbaren Ziele sind im separaten Dokument *Informationssicherheitsziele {{ tenant.legal_name }}* dokumentiert.
+                    Daraus werden messbare Ziele mit Verantwortlichen und Terminen abgeleitet, im Werkzeug als Ziele geführt und mindestens jährlich überprüft.{{#nis2}} Umsetzung und Reifegrad der Sicherheit werden mit Kennzahlen überwacht; die Kennzahlen stehen im Kennzahlenkatalog des Werkzeugs.{{/nis2}}
 
                     ## 4. Verpflichtung der obersten Leitung
-                    Die oberste Leitung der {{ tenant.legal_name }} verpflichtet sich gemäß ISO/IEC 27001:2022 Klausel 5.1 zur:
+                    Die oberste Leitung der {{ tenant.legal_name }} trägt die Verantwortung für die Informationssicherheit. Sie
 
-                    - Bereitstellung der erforderlichen Ressourcen (personell, finanziell, infrastrukturell) zur Etablierung, Umsetzung, Aufrechterhaltung und kontinuierlichen Verbesserung des ISMS;
-                    - Sicherstellung, dass die Informationssicherheitsanforderungen in die Geschäftsprozesse der Organisation integriert sind;
-                    - Förderung der Bedeutung wirksamer Informationssicherheit und der Konformität mit den Anforderungen des ISMS;
-                    - Sicherstellung, dass das ISMS die beabsichtigten Ergebnisse erreicht;
-                    - Anleitung und Unterstützung von Personen, die zur Wirksamkeit des ISMS beitragen;
-                    - Förderung der fortlaufenden Verbesserung des ISMS;
-                    - Unterstützung relevanter Führungsrollen, um deren Verantwortung in den jeweiligen Bereichen wahrzunehmen.
+                    - stellt die nötigen Ressourcen bereit,
+                    - sorgt dafür, dass die Anforderungen des ISMS in die Geschäftsprozesse eingebunden sind,
+                    - vermittelt die Bedeutung wirksamer Informationssicherheit und der Einhaltung des ISMS,
+                    - sorgt dafür, dass das ISMS seine Ergebnisse erreicht,
+                    - leitet und unterstützt die Personen, die zur Wirksamkeit des ISMS beitragen, und die Führungskräfte in ihren Bereichen,
+                    - fördert die laufende Verbesserung.{{#nis2}}
 
-                    Die oberste Leitung delegiert die operative Verantwortung für das ISMS an den Chief Information Security Officer (CISO) {{ roles.ciso.fullName }}, behält jedoch die nicht delegierbare Gesamtverantwortung gemäß Klausel 5.1.
+                    Die Leitungsorgane billigen die Maßnahmen zum Risikomanagement im Bereich der Cybersicherheit, überwachen ihre Umsetzung und können für Verstöße verantwortlich gemacht werden.{{/nis2}}{{#dora}}
 
-                    ## 5. Rollen, Verantwortlichkeiten und Befugnisse
-                    Gemäß Klausel 5.3 ISO/IEC 27001:2022 werden Verantwortlichkeiten zugewiesen:
+                    Das Leitungsorgan definiert, genehmigt, überwacht und verantwortet alle Vorkehrungen des IKT-Risikomanagementrahmens. Es trägt die letztendliche Verantwortung für das Management der IKT-Risiken, legt klare Aufgaben und Verantwortlichkeiten für alle IKT-bezogenen Funktionen fest, legt die Toleranzschwelle für IKT-Risiken fest und weist die nötigen Budgetmittel zu. Der IKT-Risikomanagementrahmen ist Teil des Gesamtrisikomanagements und umfasst eine Strategie für die digitale operationale Resilienz.{{/dora}}
 
-                    - **Oberste Leitung** – Genehmigung der Leitlinie, Bereitstellung der Ressourcen, Durchführung der Managementbewertung gemäß Klausel 9.3.
-                    - **CISO / Informationssicherheitsbeauftragter (ISB)** – {{ roles.ciso.fullName }}: Steuerung des ISMS, Berichterstattung an die oberste Leitung, Genehmigung untergeordneter Richtlinien.
-                    - **Datenschutzbeauftragter (DSB)** – {{ roles.dpo.fullName }}: Prüfung datenschutzrelevanter Abschnitte, Beratung gemäß Art. 39 DSGVO.
-                    - **Compliance-Manager** – Prüfung der Konformität mit anwendbaren Frameworks, Aufrechterhaltung der Anwendbarkeitserklärung (Statement of Applicability, SoA).
-                    - **Risk Owner** – Verantwortung für Risiken im jeweiligen Geschäftsbereich gemäß Klausel 6.1.
-                    - **Asset Owner** – Verantwortung für Informations-Assets gemäß A.5.9.
-                    - **Beschäftigte und Auftragnehmer** – Einhaltung dieser Leitlinie und aller untergeordneten Richtlinien, Meldung von Sicherheitsereignissen über den dokumentierten Meldekanal gemäß A.6.8.
+                    Die operative Steuerung des ISMS überträgt sie an den CISO; die Gesamtverantwortung bleibt bei ihr.
 
-                    Die Genehmigungskette dieser Leitlinie umfasst: {{ approval.chain }}.
+                    ## 5. Rollen und Verantwortlichkeiten
+                    - **Oberste Leitung:** trägt diese Leitlinie, stellt Ressourcen bereit und führt die Managementbewertung durch.
+                    - **CISO:** steuert das ISMS, berichtet an die oberste Leitung und verantwortet die themenspezifischen Richtlinien.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät zu datenschutzrelevanten Inhalten und überwacht ihre Einhaltung.
+                    - **Compliance-Funktion:** prüft die Einhaltung der anwendbaren Normen und pflegt die Anwendbarkeitserklärung.
+                    - **Verantwortliche für Risiken und Werte:** verantworten die Risiken und Werte ihres Bereichs.
+                    - **Alle Beschäftigten und Dritten:** halten diese Leitlinie und die Richtlinien ein und melden Sicherheitsereignisse sofort über den festgelegten Meldeweg.
 
-                    ## 6. Rahmenwerk und anwendbare Frameworks
-                    Die Organisation bekennt sich zu folgenden Frameworks:
+                    Unvereinbare Aufgaben werden getrennt. Wer welche Rolle innehat, steht im Werkzeug bei Rollen und Personen.{{#nis2}} Mindestens eine Person ist gegenüber den Leitungsorganen direkt für die Sicherheit der Netz- und Informationssysteme verantwortlich. Die Leitungsorgane überprüfen Rollen, Verantwortlichkeiten und Befugnisse regelmäßig und nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen.{{/nis2}}{{#dora}} Management und Überwachung des IKT-Risikos liegen bei einer Kontrollfunktion mit angemessener Unabhängigkeit, getrennt von der internen Revision, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
 
-                    - **ISO/IEC 27001:2022** inkl. Amd. 1:2024 – Primäres Zertifizierungs-Framework.
-                    - **ISO/IEC 27002:2022** – Leitfaden zu Annex-A-Maßnahmen.
-                    - **DSGVO (Verordnung (EU) 2016/679)** und **BDSG** – Datenschutzrechtlicher Rahmen.
-                    - Sofern anwendbar: **EU-DORA (Verordnung (EU) 2022/2554)**, **NIS2 (Richtlinie (EU) 2022/2555)**, **BSI IT-Grundschutz**, **ISO/IEC 27701:2025** (PIMS).
-
-                    Die zugehörigen themenspezifischen Richtlinien decken die anwendbaren Annex-A-Maßnahmen ab und sind in der Anwendbarkeitserklärung (SoA) gemäß Klausel 6.1.3 d) dokumentiert.
+                    ## 6. Normen und Anwendbarkeit
+                    Die Normen und Rechtsakte, nach denen das ISMS ausgerichtet ist, stehen in der Tabelle am Anfang dieser Leitlinie. Welche Maßnahmen anwendbar sind und warum, steht in der Anwendbarkeitserklärung.
 
                     ## 7. Risikoappetit
-                    Der Risikoappetit der Organisation wird durch die oberste Leitung in Stufe **{{ risk.appetite_tier }}** festgelegt (Skala 1 = risikoavers bis 5 = risikofreudig). Diese Festlegung steuert die Schwellenwerte für Risikoakzeptanz, Behandlungsoptionen und Eskalationswege gemäß der separaten Risikoappetit-Erklärung und der Risikomanagement-Richtlinie.
+                    Die oberste Leitung legt den Risikoappetit in Stufe **{{ risk.appetite_tier }}** fest (Skala 1 = risikoscheu bis 5 = risikofreudig). Daraus folgen die Risikoakzeptanzkriterien, die Behandlungsoptionen und die Eskalationswege der Risikomethodik.
 
                     ## 8. Ausnahmen
-                    Abweichungen von dieser Leitlinie oder von untergeordneten Richtlinien sind grundsätzlich unzulässig. In begründeten Ausnahmefällen kann eine zeitlich befristete Ausnahme beantragt werden. Anträge erfolgen schriftlich an den CISO {{ roles.ciso.fullName }} und beinhalten: Beschreibung der Abweichung, Begründung, Risikobewertung, kompensierende Maßnahmen, Befristung (max. 12 Monate), Antragsteller und Genehmiger. Genehmigte Ausnahmen werden im Ausnahme-Register geführt und im Rahmen des nächsten internen Audits gemäß Klausel 9.2 geprüft.
+                    Abweichungen von dieser Leitlinie oder von den Richtlinien sind nur als befristete, begründete Ausnahme zulässig. Der Antrag an den CISO beschreibt die Abweichung, ihre Begründung, das Risiko, ausgleichende Maßnahmen und die Befristung, höchstens bis zur nächsten regelmäßigen Überprüfung. Genehmigte Ausnahmen werden im Ausnahme-Register geführt und beim nächsten internen Audit geprüft.
 
-                    ## 9. Prüf- und Änderungszyklus
-                    Diese Leitlinie wird mindestens alle {{ review.interval_months }} Monate sowie bei wesentlichen Änderungen überprüft (z. B. Änderung des Geltungsbereichs, Wechsel der obersten Leitung, schwerwiegender Sicherheitsvorfall, Änderung anwendbarer Regulatorik). Die Prüfung erfolgt durch den CISO und wird der obersten Leitung im Rahmen der Managementbewertung gemäß Klausel 9.3 vorgelegt. Änderungen erfordern eine erneute Genehmigung durch die in Abschnitt 5 genannte Genehmigungskette. Früher genehmigte Versionen bleiben im Audit-Log gemäß Klausel 7.5 für mindestens sieben Jahre revisionssicher abrufbar.
+                    ## 9. Überprüfung und Änderung
+                    Diese Leitlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei wesentlichen Änderungen, etwa des Geltungsbereichs, der obersten Leitung, der Rechtslage oder nach einem erheblichen Sicherheitsvorfall. Das Ergebnis geht in die Managementbewertung ein. Frühere Versionen bleiben mit ihrer Freigabe nachvollziehbar.{{#nis2}} Unabhängig davon überprüfen die Leitungsorgane die Leitlinie mindestens jährlich sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen der Betriebsabläufe oder Risiken und dokumentieren das Ergebnis. Die Leitlinie wird mit dem Datum ihrer förmlichen Genehmigung durch die Leitungsorgane geführt.{{/nis2}}{{#dora}} Der IKT-Risikomanagementrahmen wird mindestens einmal jährlich, nach schwerwiegenden IKT-bezogenen Vorfällen und nach Feststellungen der Aufsicht, aus Tests oder Audits dokumentiert und überprüft, und er wird regelmäßig intern revidiert.{{/dora}}
 
-                    ## 10. Kommunikation und Schulung
-                    Diese Leitlinie wird allen Beschäftigten und relevanten Drittparteien zur Verfügung gestellt (Klausel 5.2 f). Kommunikationskanäle umfassen: Intranet, On-Boarding-Prozess für neue Beschäftigte, jährliche verpflichtende Schulungen gemäß A.6.3, Verträge für Drittparteien gemäß A.5.20. Externe Veröffentlichung erfolgt nur, sofern dies durch die oberste Leitung freigegeben wurde (Klausel 5.2 g).
+                    ## 10. Kommunikation
+                    Diese Leitlinie steht allen Beschäftigten und den betroffenen Dritten zur Verfügung: beim Eintritt, in der Sensibilisierung nach der Richtlinie zur Personalsicherheit und über die Verträge mit Dritten. Beschäftigte bestätigen, dass sie die Leitlinie zur Kenntnis genommen haben. Veröffentlicht wird sie nur, wenn die oberste Leitung das freigibt.
 
                     ## 11. Begriffe und Definitionen
-                    Es gelten die Definitionen gemäß ISO/IEC 27000:2018. Wesentliche Begriffe:
+                    Es gelten die Begriffsbestimmungen der Normen in der Tabelle am Anfang. Wesentliche Begriffe:
 
                     - **Information Security Management System (ISMS)** – Teil des Gesamtmanagementsystems, der auf der Basis eines Geschäftsrisikoansatzes die Etablierung, Umsetzung, den Betrieb, die Überwachung, Überprüfung, Aufrechterhaltung und Verbesserung der Informationssicherheit bewirkt.
-                    - **Asset** – Alles, was einen Wert für die Organisation hat (Information, Hardware, Software, Personal, Standort, Reputation, Drittpartei).
+                    - **Wert** – Alles, was einen Wert für die Organisation hat (Information, Hardware, Software, Personal, Standort, Reputation, Drittpartei).
                     - **Risiko** – Auswirkung von Unsicherheit auf Ziele.
-                    - **Maßnahme** – Mittel zur Modifikation von Risiken (z. B. Annex-A-Controls).
+                    - **Maßnahme** – Mittel zur Modifikation von Risiken (z. B. die Maßnahmen der Anwendbarkeitserklärung).
 
                     ### Verbindlichkeit
                     - **muss** und Aussagen im Indikativ („wird protokolliert“): verbindlich; Abweichungen nur nach Abschnitt 8.
                     - **soll**: verbindlich im Regelfall. Eine Abweichung ist zulässig, wenn sie begründet, nach Abschnitt 8 genehmigt und im Ausnahme-Register geführt ist.
                     - **kann**, **darf**: erlaubt, nicht vorgeschrieben.
                     - **angemessen** (Rechtsbegriff): was angemessen ist, bestimmt sich nach Risiko, Stand der Technik und Aufwand. Die Organisation begründet ihre Festlegung beim Risiko oder in der Anwendbarkeitserklärung; die Begründung macht sie prüfbar, ersetzt aber nicht die rechtliche Bewertung im Einzelfall.
-                    
+
                     ### Zeitbegriffe
                     Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Rechtsbegriffe behalten ihre rechtliche Bedeutung, feststehende Begriffe aus Normen und Gesetzen (etwa „kontinuierliche Verbesserung“ oder „kontinuierliche Authentifizierung“) die Bedeutung ihrer Quelle. Der interne Wert daneben ist eine Obergrenze für den Regelfall: Er konkretisiert die Pflicht, ersetzt sie nicht, und wer ihn einhält, hat die Rechtspflicht damit nicht schon erfüllt. Verbindet ein Gesetz „unverzüglich“ mit einer Höchstfrist, ist die Höchstfrist die äußerste Grenze; gehandelt wird ohne schuldhaftes Zögern, also in der Regel früher. Eine Richtlinie darf für ihren Bereich einen kürzeren internen Wert festlegen und nennt dann den Grund, einen längeren nie. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort: Gesetzliche Meldefristen laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
-                    
+
                     | Begriff | Bedeutung | Interner Wert |
                     |---|---|---|
                     | unverzüglich (Rechtsbegriff; auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern (§ 121 Abs. 1 Satz 1 BGB) | in der Regel spätestens {{ isms.term.without_delay }} h nach Kenntnis |
@@ -107,60 +95,12 @@ policy:
                     | laufend (auch: kontinuierlich, fortlaufend, ständig) | ohne Unterbrechung, wo möglich automatisiert | – |
                     | fristgerecht (auch: zeitgerecht, fristgemäß) | innerhalb der Frist, die eine Richtlinie, der Pflichtenkalender, ein Vertrag oder das Gesetz festlegt | – |
                     | anlassbezogen (auch: ad hoc) | zusätzlich zum Turnus, sobald ein Anlass eintritt: wesentliche Änderung, Sicherheitsvorfall, Auditfeststellung oder neue rechtliche Anforderung | – |
-                    
+
                     ## 12. Verstöße
-                    Verstöße gegen diese Leitlinie können zu disziplinarischen Maßnahmen gemäß Personalsicherheits-Richtlinie (A.6.4), zivilrechtlichen Konsequenzen oder strafrechtlicher Verfolgung führen. Drittparteien werden vertragliche Konsequenzen gemäß A.5.20 angedroht.
+                    Verstöße gegen diese Leitlinie oder die Richtlinien werden nach der Richtlinie zur Personalsicherheit behandelt; bei Dritten gelten die vertraglichen Folgen.
 
-                    ## 13. Verbindliche Verweise auf untergeordnete Richtlinien
-                    Diese Leitlinie wird ergänzt durch themenspezifische Richtlinien gemäß Annex A ISO/IEC 27001:2022, u. a.: Acceptable-Use-Richtlinie, Zugriffskontroll-Richtlinie, Klassifizierungs- und Handhabungs-Richtlinie, Informationsübertragungs-Richtlinie, Identitätsmanagement-Richtlinie, Authentisierungsinformations-Richtlinie, Kryptografie-Richtlinie, Backup-Richtlinie, Protokollierungs- und Monitoring-Richtlinie, Schwachstellen- und Patch-Management-Richtlinie, Schutz-vor-Schadsoftware-Richtlinie, Härtungs- und Konfigurations-Richtlinie, Netzwerk-Sicherheits-Richtlinie, Richtlinie für sichere Entwicklung, Lieferanten-Sicherheits-Richtlinie, Personalsicherheits-Richtlinie, Physische und umgebungsbezogene Sicherheits-Richtlinie, Richtlinie für mobile Geräte und Telearbeit, Asset-Management-Richtlinie, Datenschutz- und PII-Schutz-Richtlinie, Richtlinie zum Sicherheitsvorfallsmanagement, IKT-Kontinuitäts-Richtlinie, Bedrohungsanalyse-Richtlinie.
-
-                    ---
-                    *Diese Leitlinie ist angemessen für den Zweck der Organisation und verpflichtet zur fortlaufenden Verbesserung des ISMS.*
-                section:
-                    purpose:
-                        title: 'Zweck der Leitlinie'
-                        body: |-
-                            Diese Leitlinie etabliert das Informationssicherheits-Managementsystem der {{ tenant.legal_name }} gemäß ISO/IEC 27001:2022 Klausel 5.2 und stellt sicher, dass die Anforderungen der Standards a) bis g) erfüllt sind: angemessen für den Zweck der Organisation, Rahmen für Informationssicherheitsziele, Verpflichtung zur Erfüllung anwendbarer Anforderungen, Verpflichtung zur fortlaufenden Verbesserung, dokumentierte Verfügbarkeit, Kommunikation innerhalb der Organisation und Verfügbarkeit für interessierte Parteien.
-                    scope:
-                        title: 'Geltungsbereich'
-                        body: |-
-                            Der Geltungsbereich des ISMS ist im separaten Dokument *Geltungsbereichs-Erklärung* (Klausel 4.3) verbindlich festgelegt:
-
-                            > {{ tenant.scope_statement }}
-
-                            Gemäß ISO/IEC 27001:2022/Amd. 1:2024 werden klimabezogene Faktoren als externer Kontext berücksichtigt, sofern wesentlich. Diese Leitlinie verpflichtet alle Beschäftigten, Auftragnehmer und Drittparteien innerhalb des Geltungsbereichs.
-                    objectives:
-                        title: 'Informationssicherheitsziele'
-                        body: |-
-                            Die übergeordneten Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit sowie die abgeleiteten Compliance- und Resilienz-Ziele bilden den Rahmen, innerhalb dessen jährliche messbare Informationssicherheitsziele gemäß Klausel 6.2 festgelegt werden. Die aktuellen Ziele sind separat dokumentiert.
-                    commitment:
-                        title: 'Verpflichtung der obersten Leitung'
-                        body: |-
-                            Die oberste Leitung der {{ tenant.legal_name }} verpflichtet sich zur Bereitstellung der Ressourcen, zur Integration der Informationssicherheit in die Geschäftsprozesse und zur fortlaufenden Verbesserung des ISMS gemäß Klausel 5.1 ISO/IEC 27001:2022. Diese Verpflichtung ist nicht delegierbar.
-                    framework:
-                        title: 'Rahmenwerk'
-                        body: |-
-                            Diese Leitlinie ist die höchste normative Aussage des ISMS. Untergeordnete themenspezifische Richtlinien decken die anwendbaren Annex-A-Maßnahmen ab und sind in der Anwendbarkeitserklärung (SoA) gemäß Klausel 6.1.3 d) dokumentiert.
-                    exceptions:
-                        title: 'Ausnahmen'
-                        body: |-
-                            Ausnahmen von dieser Leitlinie sind nur in begründeten Fällen und nur befristet zulässig (max. 12 Monate). Anträge erfolgen an den CISO und werden im Ausnahme-Register geführt.
-                    review:
-                        title: 'Prüf- und Änderungszyklus'
-                        body: |-
-                            Diese Leitlinie wird mindestens alle {{ review.interval_months }} Monate überprüft sowie bei wesentlichen Änderungen. Früher genehmigte Versionen bleiben revisionssicher gemäß Klausel 7.5 für mindestens sieben Jahre archiviert.
-                    applicable_frameworks:
-                        title: 'Anwendbare Frameworks'
-                        body: |-
-                            ISO/IEC 27001:2022 (inkl. Amd. 1:2024), ISO/IEC 27002:2022, DSGVO, BDSG; sofern anwendbar EU-DORA (Verordnung (EU) 2022/2554), NIS2 (Richtlinie (EU) 2022/2555), BSI IT-Grundschutz, ISO/IEC 27701:2025.
-                    communication:
-                        title: 'Kommunikation und Schulung'
-                        body: |-
-                            Diese Leitlinie wird über Intranet, On-Boarding-Prozess und jährliche verpflichtende Schulungen gemäß A.6.3 ISO/IEC 27002:2022 kommuniziert. Drittparteien werden über vertragliche Klauseln gemäß A.5.20 verpflichtet.
-                    definitions:
-                        title: 'Begriffe und Definitionen'
-                        body: |-
-                            Begriffe entsprechen ISO/IEC 27000:2018, insbesondere ISMS, Asset, Risiko und Maßnahme.
+                    ## 13. Themenspezifische Richtlinien
+                    Diese Leitlinie wird durch themenspezifische Richtlinien konkretisiert. Welche gelten, steht mit Version und Freigabe in der Dokumentenlenkung des ISMS.{{#nis2}} Die Liste der geltenden Richtlinien sowie der aufzubewahrenden Dokumente mit ihrer Aufbewahrungsdauer ist Teil des Konzepts für die Sicherheit der Netz- und Informationssysteme.{{/nis2}}
                 tailoring_field:
                     organisation_specific_objectives:
                         label: 'Organisations-spezifische Sicherheitsziele'
@@ -170,81 +110,51 @@ policy:
                         placeholder: 'Beispiel: "Quartalsweise schriftlicher CISO-Report an die Geschäftsführung; jährliche Managementbewertung gemäß Klausel 9.3 im Februar; Ad-hoc-Eskalation bei Vorfällen der Klassifizierung hoch oder kritisch."'
                     sector_specific_threats:
                         label: 'Sektor-spezifische Bedrohungen und Anforderungen'
-                        placeholder: 'Beispiel: "Als Finanzdienstleister unterliegen wir EU-DORA und sind verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
+                        placeholder: 'Beispiel: "Als Finanzdienstleister sind wir verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
         acceptable_use:
             v1:
-                title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Assets'
+                title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Werten'
                 body: |-
-                    # Richtlinie zur akzeptablen Nutzung von Informationen und Assets der {{ tenant.legal_name }}
-
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.10, ISO/IEC 27002:2022 § 5.10 | Prüfintervall: {{ review.interval_months }} Monate*
+                    # Richtlinie zur akzeptablen Nutzung von Informationen und Werten der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie definiert die Regeln für die akzeptable Nutzung von Informationen und anderen zugehörigen Assets gemäß ISO/IEC 27002:2022 § 5.10 ("Rules for the acceptable use of information and other associated assets shall be identified, documented and implemented"). Sie schützt die Vertraulichkeit, Integrität und Verfügbarkeit der Informations-Assets der {{ tenant.legal_name }} und konkretisiert die Informationssicherheits-Leitlinie.
+                    Diese Richtlinie legt fest, wie Informationen, Geräte, Anwendungen und Dienste der {{ tenant.legal_name }} genutzt werden dürfen. Sie fasst die Regeln zusammen, die jede Person im Arbeitsalltag selbst einhält; die technischen und organisatorischen Vorgaben stehen in den themenspezifischen Richtlinien, auf die sie verweist.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für alle Beschäftigten (unbefristet, befristet, in Probezeit), Auftragnehmer, Praktikantinnen und Praktikanten, Werkstudierende sowie alle Drittparteien mit Zugang zu Informations-Assets der Organisation. Erfasst sind alle Asset-Kategorien gemäß A.5.9:
+                    Die Richtlinie gilt für alle Beschäftigten, die Mitglieder der Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} haben. Sie gilt für alle Informationen, gleich in welcher Form, und für alle Geräte, Anwendungen und Dienste, die die {{ tenant.legal_name }} bereitstellt oder freigegeben hat.
 
-                    - Hardware: Notebooks, Desktop-PCs, Smartphones, Tablets, Drucker, USB-Speichermedien;
-                    - Software: Betriebssysteme, Geschäftsanwendungen, Cloud-Konten, Kommunikationsdienste;
-                    - Informationen: digitale und physische Dokumente, Datenbanken, Backups, E-Mail-Archive;
-                    - Dienste: VPN, Telefonie, Videokonferenzen, KI-Werkzeuge.
+                    ## 3. Grundsätze
+                    Informationen und Werte der {{ tenant.legal_name }} werden für dienstliche Zwecke genutzt; private Nutzung ist nur in dem Umfang zulässig, den die {{ tenant.legal_name }} schriftlich geregelt hat. Jede Person greift nur auf Informationen zu, die sie für ihre Aufgabe braucht, und behandelt sie nach ihrer Klassifizierung gemäß der Richtlinie zur Klassifizierung und Handhabung von Informationen. Schutzmechanismen werden weder abgeschaltet noch umgangen. Wer nicht sicher ist, ob eine Nutzung zulässig ist, fragt vorher den CISO.{{#nis2}} Die Regeln dieser Richtlinie sind die grundlegenden Verfahren der Cyberhygiene für Nutzer; sie gelten auch für die Mitglieder der Leitungsorgane und, soweit angemessen, für direkte Anbieter und Diensteanbieter.{{/nis2}}
 
-                    ## 3. Allgemeine Grundsätze
-                    1. Informations-Assets werden ausschließlich für dienstliche Zwecke genutzt. Gelegentliche private Nutzung ist nur im Rahmen der separat geregelten Privatnutzungs-Vereinbarung zulässig.
-                    2. Beschäftigte handeln gemäß der Klassifizierungs- und Handhabungs-Richtlinie ({{ data.classification_levels }} Klassifizierungsstufen).
-                    3. Die Nutzung erfolgt unter Beachtung des Need-to-know-Prinzips und der Zugriffskontroll-Richtlinie.
-                    4. Verstöße werden gemäß Personalsicherheits-Richtlinie sanktioniert.
+                    ## 4. Geräte, Anwendungen und Speicherorte
+                    Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie zur sicheren Konfiguration.
 
-                    ## 4. Erlaubte Nutzung
-                    - Verarbeitung dienstlicher Informationen auf von der Organisation genehmigten Geräten und Diensten.
-                    - Speicherung dienstlicher Daten ausschließlich auf zugelassenen Speicherorten (siehe Anlage *Genehmigte Datenspeicher*).
-                    - Nutzung dienstlicher E-Mail-Adressen ausschließlich für dienstliche Korrespondenz.
-                    - Nutzung von KI-Werkzeugen ausschließlich auf der Liste der freigegebenen KI-Tools (siehe Anlage); Eingabe von Informationen ab Klassifizierung *intern* in nicht-freigegebene KI-Tools ist untersagt.
+                    ## 5. Anmeldung, Arbeitsplatz und Bildschirm
+                    Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Richtlinie für Authentisierungsinformationen. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
 
-                    ## 5. Verbotene Nutzung
-                    Folgende Handlungen sind ausdrücklich untersagt:
+                    ## 6. E-Mail, Internet und Zusammenarbeit
+                    Absender, Links und Anhänge werden vor dem Öffnen auf Plausibilität geprüft; verdächtige Nachrichten werden nicht beantwortet, sondern gemeldet. Vertrauliche Informationen werden nur über die Kanäle übertragen, die die Richtlinie zur Informationsübertragung vorsieht; dienstliche E-Mails werden nicht automatisch an private Adressen weitergeleitet. Rechtswidrige Inhalte werden weder abgerufen noch verbreitet. Im Namen der {{ tenant.legal_name }} äußert sich in sozialen Medien und anderen öffentlichen Kanälen nur, wer dafür freigegeben ist.
 
-                    - Weitergabe von Authentisierungsinformationen (Passwörter, Tokens, MFA-Codes) an Dritte oder Kolleginnen und Kollegen.
-                    - Installation nicht freigegebener Software auf dienstlichen Geräten (siehe Härtungs- und Konfigurations-Richtlinie).
-                    - Umgehung von Sicherheitskontrollen (z. B. Deaktivierung der Festplattenverschlüsselung, Umgehung des Web-Filters, Nutzung privater VPN-Dienste).
-                    - Speicherung dienstlicher Informationen auf privaten Cloud-Konten oder privaten USB-Sticks.
-                    - Versand vertraulicher Informationen über unverschlüsselte Kanäle entgegen der Informationsübertragungs-Richtlinie.
-                    - Nutzung dienstlicher Geräte zu rechtswidrigen Zwecken (illegale Downloads, urheberrechtsverletzende Inhalte, Hass-Inhalte).
-                    - Vertretung der Organisation in sozialen Medien ohne ausdrückliche Genehmigung der Kommunikationsabteilung.
-                    - Eingabe personenbezogener Daten oder Geschäftsgeheimnisse in öffentliche KI-Werkzeuge.
+                    ## 7. KI-Werkzeuge
+                    Es werden nur KI-Werkzeuge genutzt, die im Inventar der Werte freigegeben sind, und nur mit Informationen bis zu der Klassifizierungsstufe, für die sie freigegeben sind. Personenbezogene Daten werden nur eingegeben, wenn das Werkzeug dafür freigegeben ist. Ergebnisse werden geprüft, bevor sie verwendet oder weitergegeben werden.
 
-                    ## 6. Mobile Geräte und Wechselmedien
-                    Die Nutzung mobiler dienstlicher Geräte (Notebook, Smartphone, Tablet) folgt der *Richtlinie für mobile Geräte und Telearbeit*. Wechselmedien (USB-Sticks, externe Festplatten) dürfen nur in der durch die IT zugelassenen, hardwareverschlüsselten Form genutzt werden. Private Wechselmedien sind an dienstlichen Geräten untersagt.
+                    ## 8. Arbeit außerhalb der Standorte
+                    Für mobile Geräte, private Geräte und die Arbeit im Homeoffice, unterwegs und auf Reisen gilt die Richtlinie für mobile Geräte und mobiles Arbeiten.
 
-                    ## 7. BYOD und private E-Mail
-                    Die Nutzung privater Geräte (Bring Your Own Device) ist nur zulässig, sofern diese durch die IT in das Mobile-Device-Management eingebunden und durch eine separate BYOD-Vereinbarung freigegeben sind. Die Nutzung privater E-Mail-Adressen für dienstliche Zwecke ist untersagt.
+                    ## 9. Protokollierung und Kontrolle
+                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie zur Protokollierung und Überwachung protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
 
-                    ## 8. Internet, soziale Medien und KI-Werkzeuge
-                    1. Internetnutzung wird gemäß Netzwerk-Sicherheits-Richtlinie protokolliert. Eine missbräuchliche Nutzung wird gemäß Personalsicherheits-Richtlinie verfolgt.
-                    2. Beiträge in sozialen Medien, die als Vertretung der Organisation aufgefasst werden könnten, bedürfen der vorherigen Freigabe der Kommunikationsabteilung.
-                    3. Bei der Nutzung freigegebener KI-Werkzeuge gilt: keine Eingabe vertraulicher oder personenbezogener Daten; Ausgaben sind kritisch zu prüfen und nicht ungeprüft als Entscheidungsgrundlage zu verwenden.
+                    ## 10. Meldung
+                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
 
-                    ## 9. Hinweis zur Protokollierung und Überwachung
-                    Die Organisation protokolliert die Nutzung von IT-Systemen gemäß Protokollierungs- und Monitoring-Richtlinie zu Zwecken der Informationssicherheit, der Störungsanalyse und der Compliance. Die Verarbeitung erfolgt im Einklang mit DSGVO Art. 6 Abs. 1 lit. c und f, BDSG sowie geltenden Betriebsvereinbarungen mit dem Betriebsrat. Eine inhaltliche Überwachung der Korrespondenz erfolgt nicht ohne konkreten Anlass und ohne Einbindung des Datenschutzbeauftragten {{ roles.dpo.fullName }}.
+                    ## 11. Rückgabe
+                    Bei Ende der Beschäftigung oder des Auftrags werden Werte nach der Richtlinie zum Management von Informationswerten zurückgegeben.
 
-                    ## 10. Rückgabe von Assets
-                    Bei Beendigung des Beschäftigungsverhältnisses oder bei Änderung der Tätigkeit sind alle überlassenen Assets vollständig und unbeschädigt zurückzugeben (A.5.11 *Return of assets*). Dies umfasst Hardware, Wechselmedien, Schlüssel, Ausweise, Tokens und alle in Papierform gehaltenen dienstlichen Informationen.
+                    ## 12. Bestätigung und Verstöße
+                    Jede Person bestätigt vor dem ersten Zugang und nach jeder wesentlichen Änderung, dass sie diese Richtlinie zur Kenntnis genommen hat. Verstöße werden nach dem Verfahren der Richtlinie zur Personalsicherheit behandelt; für Externe gelten die vertraglichen Regelungen.
 
-                    ## 11. Meldung von Sicherheitsereignissen
-                    Beschäftigte sind verpflichtet, vermutete oder festgestellte Sicherheitsereignisse sofort über den dokumentierten Meldekanal (Service-Desk / security@{{ tenant.legal_name }}) zu melden (A.6.8 *Information security event reporting*). Die Bearbeitung erfolgt gemäß Richtlinie zum Sicherheitsvorfallsmanagement.
-
-                    ## 12. Sanktionen
-                    Verstöße gegen diese Richtlinie werden gemäß Personalsicherheits-Richtlinie und A.6.4 ("Disciplinary process") sanktioniert. Bei schwerwiegenden Verstößen können arbeitsrechtliche, zivilrechtliche oder strafrechtliche Konsequenzen folgen. Drittparteien drohen vertragliche Konsequenzen gemäß A.5.20. Die Bewertung von Einzelfällen erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }} unter Hinzuziehung des Datenschutzbeauftragten {{ roles.dpo.fullName }} bei datenschutzrelevanten Sachverhalten.
-
-                    ## 13. Schulung und Bestätigung
-                    Sämtliche Beschäftigte bestätigen die Kenntnisnahme dieser Richtlinie im Onboarding sowie bei jeder wesentlichen Aktualisierung. Die Bestätigung erfolgt elektronisch über das Schulungs- und Awareness-Modul gemäß Personalsicherheits-Richtlinie und wird revisionssicher gespeichert. Schulungsinhalte umfassen typische Beispielszenarien (Phishing, Tailgating, Shoulder-Surfing) sowie branchenspezifische Risikolagen gemäß Threat-Intelligence-Auswertung.
-
-                    ## 14. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderungen der Arbeitsweise (z. B. neue BYOD-Programme, Einführung neuer Cloud-Dienste, Änderung der KI-Tool-Strategie, Einführung neuer Kollaborations-Werkzeuge) überprüft. Wesentliche Änderungen werden allen Beschäftigten kommuniziert und erfordern eine erneute Bestätigung gemäß Abschnitt 13.
-
-                    ## 15. Verbundene Annex-A-Maßnahmen
-                    A.5.10, A.5.11 (Return of assets), A.6.7 (Remote working), A.7.9 (Security of off-premises assets), A.8.1 (User endpoint devices).
+                    ## 13. Ausnahmen und Überprüfung
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt. Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Arbeitsweise, der Werkzeuge oder der Risiken.
                 tailoring_field:
                     byod_stance:
                         label: 'Haltung zu BYOD (Bring Your Own Device)'
@@ -1055,7 +965,7 @@ policy:
                     Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
 
                     ## 5. Lebenszyklus und Nutzung
-                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Assets.
+                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Werten.
 
                     ## 6. Wechseldatenträger
                     Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.
@@ -1131,6 +1041,147 @@ policy:
                         label: 'Form der Sensibilisierung'
                         placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
 
+        secure_development:
+            v1:
+                title: 'Richtlinie für sichere Entwicklung'
+                body: |-
+                    # Richtlinie für sichere Entwicklung der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Software und Systeme so entwickelt, beschafft und ändert, dass die Sicherheit von der Anforderung bis zum Betrieb eingebaut ist.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für eigene, gemeinsam mit Partnern betriebene und ausgelagerte Entwicklung, für die Beschaffung von Software und Systemen, für Skripte, Automatisierungen und Anwendungen, die Fachbereiche selbst erstellen, soweit ihr Risiko das verlangt, und für alle, die daran mitwirken.
+
+                    ## 3. Sicherheitsanforderungen
+                    Vor jeder Entwicklung oder Beschaffung werden die Sicherheitsanforderungen in der Spezifikation und im Entwurf ermittelt, dokumentiert und von der fachlich verantwortlichen Stelle und der für den Wert verantwortlichen Person genehmigt. Für neue Systeme und wesentliche Änderungen wird eine Bedrohungsanalyse durchgeführt. Die Anforderungen ergeben sich aus der Klassifizierung der verarbeiteten Informationen, der Risikobewertung und den rechtlichen und vertraglichen Pflichten.{{#nis2}} Bei der Beschaffung von Diensten und Produkten, die für die Sicherheit der Systeme unverzichtbar sind, werden außerdem festgelegt und geprüft: die Versorgung mit Sicherheitsaktualisierungen über die ganze Lebensdauer oder der Ersatz nach Ende der Unterstützung, die Beschreibung der enthaltenen Hard- und Softwarekomponenten, die Sicherheitsfunktionen und die für den sicheren Betrieb nötige Konfiguration, die Zusicherung des Anbieters, dass die Anforderungen erfüllt sind, und die Methode, mit der das geprüft und dokumentiert wird.{{/nis2}}
+
+                    ## 4. Sichere Architektur und Programmierung
+                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Richtlinie für Authentisierungsinformationen verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
+
+                    ## 5. Entwicklungsumgebung und Quellcode
+                    Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
+
+                    ## 6. Sicherheitstests
+                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie zum Schwachstellen- und Patch-Management.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
+
+                    ## 7. Testdaten
+                    Außerhalb der Produktion werden nur anonymisierte, pseudonymisierte oder künstlich erzeugte Daten verwendet. Produktionsdaten dürfen dort nur für einen bestimmten Test, befristet und mit Genehmigung der für den Wert verantwortlichen Person verwendet werden, bei personenbezogenen Daten unter Beteiligung der oder des Datenschutzbeauftragten.{{#dora}} Solche Fälle werden der IKT-Risikomanagementfunktion gemeldet.{{/dora}} Testdaten werden so geschützt wie ihre Herkunft verlangt und nach dem Test gelöscht.
+
+                    ## 8. Ausgelagerte Entwicklung
+                    Für Dienstleister, die für die {{ tenant.legal_name }} entwickeln, gilt die Richtlinie zur Lieferantensicherheit. Der Vertrag legt die Sicherheitsanforderungen und die Regeln dieser Richtlinie fest, sichert Prüfrechte und regelt, wo nötig, die Hinterlegung des Quellcodes. Gelieferte Software wird vor der Abnahme getestet wie eigene.
+
+                    ## 9. Freigabe und Änderungen
+                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie zur sicheren Konfiguration; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
+
+                    ## 10. Verantwortlichkeiten
+                    - **Entwicklungsleitungen:** setzen diese Richtlinie in ihren Teams um und sorgen für Tests und Reviews.
+                    - **Fachlich Verantwortliche und Verantwortliche für Werte:** genehmigen Sicherheitsanforderungen und Inbetriebnahme.
+                    - **Entwicklerinnen und Entwickler:** programmieren nach den Richtlinien und beheben Feststellungen.
+                    - **CISO:** verantwortet diese Richtlinie, stellt Prüfwerkzeuge und Beratung bereit und entscheidet über Ausnahmen.
+
+                    ## 11. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Entwicklungsweise, der Werkzeuge oder der Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Eingesetzte Werkzeuge für Sicherheitstests'
+                        placeholder: 'z. B. statische Codeanalyse und Komponentenprüfung in der Build-Pipeline, Test der laufenden Anwendung vor der Freigabe'
+                    2:
+                        label: 'Rhythmus der Penetrationstests für kritische Anwendungen'
+                        placeholder: 'z. B. jährlich und nach größeren Änderungen'
+        project_management:
+            v1:
+                title: 'Richtlinie zur Informationssicherheit im Projektmanagement'
+                body: |-
+                    # Richtlinie zur Informationssicherheit im Projektmanagement der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie Informationssicherheit in jedes Projekt der {{ tenant.legal_name }} eingebunden wird, damit Risiken früh erkannt und Sicherheitsanforderungen umgesetzt sind, bevor ein Ergebnis in Betrieb geht.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Projekte, die Informationen, Systeme, Prozesse oder Dienstleister betreffen, unabhängig vom Vorgehensmodell, von der Größe und davon, ob sie intern, extern oder gemeinsam durchgeführt werden.
+
+                    ## 3. Sicherheit im Projektablauf
+                    Die Tiefe der Sicherheitsbetrachtung richtet sich nach Größe und Risiko des Projekts. In jedem Projekt gilt:
+
+                    - **Beginn:** Ziele, Verantwortlichkeiten, Planung und Etappen sind festgelegt; die betroffenen Informationen und Werte werden nach der Klassifizierungsrichtlinie eingestuft, und eine verantwortliche Person für die Sicherheit im Projekt ist benannt.
+                    - **Konzeption:** Die Projektrisiken werden bewertet, die Sicherheitsanforderungen werden abgeleitet und mit den übrigen Anforderungen nachverfolgt. Die Fachbereiche, auf die das Projekt wirkt, bringen ihr Wissen ein.
+                    - **Umsetzung:** Für Entwicklung und Beschaffung gilt die Richtlinie für sichere Entwicklung, Änderungen am Projektumfang laufen über das Änderungsmanagement des Projekts.
+                    - **Abnahme:** Alle Anforderungen, auch die Sicherheitsanforderungen, werden getestet. In Betrieb geht ein Ergebnis erst nach der Freigabe nach der Richtlinie für sichere Entwicklung.
+                    - **Übergabe:** Inventareinträge, Berechtigungen, Betriebsdokumentation und offene Risiken werden an den Betrieb übergeben.{{#dora}} Über den Beginn von IKT-Projekten, die kritische oder wichtige Funktionen betreffen, über ihren Fortschritt und ihre Risiken wird das Leitungsorgan einzeln oder zusammengefasst, je nach Bedeutung und Umfang, regelmäßig und bei besonderen Ereignissen unterrichtet.{{/dora}}
+
+                    ## 4. Risiken
+                    Projektrisiken, die über die Risikoakzeptanzkriterien hinausgehen, werden in das Risikoregister übernommen und einer verantwortlichen Person zugeordnet. Über ihre Behandlung oder Akzeptanz wird nach der Risikomethodik entschieden, bevor das Ergebnis in Betrieb geht.
+
+                    ## 5. Personenbezogene Daten
+                    Verarbeitet ein Projekt personenbezogene Daten, wird die oder der Datenschutzbeauftragte rechtzeitig beteiligt. Ob eine Datenschutz-Folgenabschätzung nötig ist, wird zu Beginn geprüft; sie ist vor der Inbetriebnahme abgeschlossen.
+
+                    ## 6. Externe Mitwirkende
+                    Externe Projektmitarbeitende und Dienstleister werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und verpflichtet und unterzeichnen vor dem Zugang eine Vertraulichkeitsvereinbarung. Zugänge erhalten sie nach der Zugriffsrichtlinie, befristet auf die Projektdauer.
+
+                    ## 7. Dokumentation
+                    Sicherheitsrelevante Entscheidungen, Risikoakzeptanzen, Maßnahmen und offene Punkte werden in der Projektdokumentation nachvollziehbar festgehalten. Der Stand der Sicherheitsanforderungen ist Teil der regulären Projektberichte.
+
+                    ## 8. Verantwortlichkeiten
+                    - **Projektleitungen:** setzen diese Richtlinie im Projekt um.
+                    - **Verantwortliche für die Sicherheit im Projekt:** begleiten Risikobewertung, Anforderungen und Abnahme.
+                    - **Auftraggebende:** entscheiden im Rahmen der Risikomethodik über Projektrisiken.
+                    - **CISO:** verantwortet diese Richtlinie und berät die Projekte.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Projektmethodik oder der Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Projektmethodik'
+                        placeholder: 'z. B. agil mit Sicherheitskriterien in der Definition of Done, klassisch mit Phasenfreigaben'
+                    2:
+                        label: 'Ab wann eine vertiefte Sicherheitsbetrachtung nötig ist'
+                        placeholder: 'z. B. bei hohem Schutzbedarf, bei neuen Dienstleistern oder bei Verarbeitung personenbezogener Daten'
+        privacy:
+            v1:
+                title: 'Richtlinie zum Datenschutz und zu rechtlichen Anforderungen'
+                body: |-
+                    # Richtlinie zum Datenschutz und zu rechtlichen Anforderungen der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} die rechtlichen, behördlichen und vertraglichen Anforderungen an die Informationssicherheit ermittelt und erfüllt, geistiges Eigentum achtet und personenbezogene Daten schützt.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Verarbeitungen personenbezogener Daten, bei denen die {{ tenant.legal_name }} Verantwortliche oder Auftragsverarbeiterin ist, für alle Gesetze, Verordnungen und Verträge mit Bezug zur Informationssicherheit und für alle Beschäftigten und Dienstleister.
+
+                    ## 3. Rechtliche und vertragliche Anforderungen
+                    Die Anforderungen aus Gesetzen, Verordnungen, Aufsicht und Verträgen, die die Informationssicherheit betreffen, werden ermittelt und im Register „Rechtliche und vertragliche Anforderungen“ mit einer verantwortlichen Person geführt. Das Register wird regelmäßig und bei neuen Gesetzen, Verträgen oder Geschäftsfeldern überprüft. Die Anforderungen fließen in die Risikobewertung und in die Richtlinien ein; wo sie strengere Regeln verlangen, gehen diese vor.
+
+                    ## 4. Geistiges Eigentum
+                    Software wird nur mit gültiger Lizenz eingesetzt; Lizenzen und ihre Bedingungen stehen im Inventar. Software, Dokumente und andere Werke Dritter werden nur im Rahmen der Lizenz oder des Gesetzes kopiert, verändert oder weitergegeben.
+
+                    ## 5. Schutz personenbezogener Daten
+                    Personenbezogene Daten werden nur mit Rechtsgrundlage und für festgelegte Zwecke verarbeitet, auf das nötige Maß beschränkt, richtig gehalten und gelöscht, wenn sie nicht mehr gebraucht werden; Löschung und Schutz richten sich nach der Klassifizierungsrichtlinie. Die Verarbeitungen werden in einem Verzeichnis mit Zweck, Datenkategorien, Empfängern, Fristen und Schutzmaßnahmen geführt. Weiter gilt:
+
+                    - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
+                    - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Informationssicherheit im Projektmanagement geprüft.
+                    - Auftragsverarbeiter werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und vertraglich gebunden.
+                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
+
+                    ## 6. Pseudonymisierung und Maskierung
+                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie für sichere Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
+
+                    ## 7. Verantwortlichkeiten
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät, überwacht die Einhaltung und ist Ansprechstelle für Betroffene und Aufsichtsbehörde.
+                    - **Rechts- oder Compliance-Funktion:** führt das Register der rechtlichen und vertraglichen Anforderungen.
+                    - **Verantwortliche für Verarbeitungen:** halten ihre Einträge im Verzeichnis aktuell.
+                    - **Alle Beschäftigten:** verarbeiten personenbezogene Daten nur im Rahmen ihrer Aufgabe und melden Verletzungen sofort.
+                    - **CISO:** verantwortet die technischen und organisatorischen Schutzmaßnahmen und diese Richtlinie gemeinsam mit dem Datenschutz.
+
+                    ## 8. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder bei wesentlichen Änderungen der Rechtslage, der Verträge oder der Verarbeitungen.
+                tailoring_field:
+                    1:
+                        label: 'Zuständige Datenschutz-Aufsichtsbehörde'
+                        placeholder: 'z. B. die Landesdatenschutzbehörde am Sitz der Organisation'
+                    2:
+                        label: 'Wo das Verzeichnis der Verarbeitungen geführt wird'
+                        placeholder: 'z. B. im Modul Datenschutz dieses Werkzeugs'
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
