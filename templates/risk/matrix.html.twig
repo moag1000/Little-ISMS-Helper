@@ -62,7 +62,7 @@
                         <span class="isms-risk-legend__chip" data-level="3">{{ 'risk.matrix.level.medium'|trans({}, 'risk') }} ({{ risk_threshold('medium', scaleTenant) }})</span>
                         <span class="isms-risk-legend__chip" data-level="4">{{ 'risk.matrix.level.high'|trans({}, 'risk') }} ({{ risk_threshold('high', scaleTenant) }})</span>
                         <span class="isms-risk-legend__chip" data-level="5">{{ 'risk.matrix.level.critical'|trans({}, 'risk') }} ({{ risk_threshold('critical', scaleTenant) }})</span>
-                        <span class="ms-auto fa-mono fa-text-muted small">{{ risks|length }} {{ 'risk.matrix.risks_total'|trans({}, 'risk') }}</span>
+                        <span class="ms-auto font-mono text-muted small">{{ risks|length }} {{ 'risk.matrix.risks_total'|trans({}, 'risk') }}</span>
                     </div>
 
                     {# ISO 27001 6.1.2 a/b: the organisation's scale (Risikokriterien). #}
@@ -76,7 +76,7 @@
                                         <div class="fw-semibold mb-1">{{ ('risk.matrix.criteria.' ~ axis)|trans({}, 'risk') }}</div>
                                         <dl class="row mb-0">
                                             {% for level, text in criteria %}
-                                                <dt class="col-2 fa-mono">{{ level }}</dt>
+                                                <dt class="col-2 font-mono">{{ level }}</dt>
                                                 <dd class="col-10 mb-1">{{ text }}</dd>
                                             {% endfor %}
                                         </dl>

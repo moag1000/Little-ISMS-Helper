@@ -9935,3 +9935,22 @@ a.fa-tabs__nav-item {
 .fa-suggestion__text {
     white-space: pre-line;
 }
+
+/* Diff cells (fa-diff-row): meaning also by <ins>/<del> decoration, tone only reinforces it (AA on every surface). */
+.fa-diff-cell {
+    padding: 0 0.25rem;
+    border-radius: var(--r-sm);
+}
+.fa-diff-cell--added,
+.fa-diff-cell--new {
+    background: var(--success-tint);
+    color: var(--success-strong);
+}
+.fa-diff-cell--removed,
+.fa-diff-cell--old {
+    background: var(--danger-tint);
+    color: var(--danger-strong);
+}
+.fa-diff-cell--unchanged {
+    color: var(--text-muted);
+}

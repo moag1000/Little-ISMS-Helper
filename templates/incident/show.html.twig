@@ -94,7 +94,7 @@
         <div class="d-flex justify-content-end gap-2 mb-3 flex-wrap">
             {% if is_nis2_active() and incident.requiresNis2Reporting %}
                 <div class="btn-group" role="group" aria-label="{{ 'incident.action.mus_export_group'|trans({}, 'incident') }}">
-                    <button type="button" class="fa-cyber-btn fa-cyber-btn--info dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-turbo="false">
+                    <button type="button" class="fa-cyber-btn fa-cyber-btn--secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-turbo="false">
                         <i class="fa-icon fa-icon--asset-cloud" aria-hidden="true"></i> {{ 'incident.action.mus_export'|trans({}, 'incident') }}
                     </button>
                     <ul class="dropdown-menu">

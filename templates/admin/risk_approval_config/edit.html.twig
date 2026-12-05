@@ -43,7 +43,7 @@
                         <div class="col-md-4">{{ form_row(form.bandHighMin) }}</div>
                         <div class="col-md-4">{{ form_row(form.bandCriticalMin) }}</div>
                     </div>
-                    <p class="small fa-text-muted mb-3">{{ 'risk_approval_config.hint.band_order'|trans({}, 'risk_approval_config') }}</p>
+                    <p class="small text-muted mb-3">{{ 'risk_approval_config.hint.band_order'|trans({}, 'risk_approval_config') }}</p>
                     {{ form_row(form.probabilityCriteria) }}
                     {{ form_row(form.impactCriteria) }}
                 </div>
@@ -61,7 +61,7 @@
                     {{ form_row(form.thresholdManager) }}
                     {{ form_row(form.thresholdExecutive) }}
                     {{ form_row(form.note) }}
-                    <p class="small fa-text-muted mb-3">{{ 'risk_approval_config.hint.order'|trans({}, 'risk_approval_config') }}</p>
+                    <p class="small text-muted mb-3">{{ 'risk_approval_config.hint.order'|trans({}, 'risk_approval_config') }}</p>
                     {{ _fa_alert.render({ variant: 'info', class: 'small mb-3', body: 'risk_approval_config.approval.change_hint'|trans({}, 'risk_approval_config') }) }}
                     <div class="d-flex gap-2">
                         <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
