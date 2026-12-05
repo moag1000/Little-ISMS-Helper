@@ -735,6 +735,45 @@ policy:
                         label: 'Eingesetzte Schutzsoftware und Prüfung der Eingangswege'
                         placeholder: 'z. B. zentral verwaltete Erkennungs- und Abwehrsoftware auf Endgeräten und Servern, E-Mail-Prüfung beim Anbieter'
 
+        secure_configuration:
+            v1:
+                title: 'Richtlinie zur sicheren Konfiguration'
+                body: |-
+                    # Richtlinie zur sicheren Konfiguration der {{ tenant.legal_name }}
+
+                    ## 1. Zweck
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} sichere Konfigurationen für Hardware, Software, Dienste und Netze festlegt, umsetzt, überwacht und ändert, damit Systeme nur das tun, was sie sollen, und möglichst wenig Angriffsfläche bieten.
+
+                    ## 2. Geltungsbereich
+                    Die Richtlinie gilt für alle Server, Endgeräte, mobilen Geräte, Netzkomponenten, Datenbanken, Anwendungen und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, für neue Systeme ebenso wie für Systeme im Betrieb, und für alle, die sie einrichten oder ändern.
+
+                    ## 3. Sichere Grundkonfiguration
+                    Für jede Art von System gibt es eine dokumentierte sichere Grundkonfiguration. Sie beruht auf anerkannten Härtungsempfehlungen der Hersteller oder unabhängiger Stellen und auf dem Schutzbedarf. Nicht benötigte Dienste, Funktionen, Konten und Schnittstellen sind abgeschaltet, Voreinstellungen wie Standardpasswörter sind geändert, und Systeme melden sich nur bei den nötigen Stellen. Abweichungen von der Grundkonfiguration werden begründet und dokumentiert.
+
+                    ## 4. Umsetzung
+                    Neue Systeme werden mit der Grundkonfiguration in Betrieb genommen. Konfigurationen werden soweit möglich zentral und automatisiert verteilt und versioniert, damit sie nachvollziehbar und wiederherstellbar sind. Das Inventar der Werte im Tool nennt für jedes System die angewandte Grundkonfiguration.
+
+                    ## 5. Überwachung
+                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
+
+                    ## 6. Änderungen
+                    Konfigurationen werden nur über das Änderungsmanagement geändert: Die Änderung wird beschrieben, ihre Sicherheitsauswirkung bewertet, getestet, genehmigt und dokumentiert, und es gibt einen Weg zurück. Für dringende Fälle gibt es ein Notfallverfahren mit nachträglicher Dokumentation.
+
+                    ## 7. Verantwortlichkeiten
+                    - **IT-Betrieb:** pflegt die Grundkonfigurationen, setzt sie um und prüft die Einhaltung.
+                    - **Verantwortliche für Systeme:** beantragen Änderungen und begründen Abweichungen.
+                    - **CISO:** gibt die Grundkonfigurationen frei und genehmigt Ausnahmen.
+
+                    ## 8. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 9. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die Grundkonfigurationen werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme oder Risiken.
+                tailoring_field:
+                    1:
+                        label: 'Grundlage der Grundkonfigurationen'
+                        placeholder: 'z. B. Härtungsempfehlungen der Hersteller und unabhängiger Stellen, eigene Ergänzungen für Server und Endgeräte'
+
         information_classification:
             v1:
                 title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'

@@ -735,6 +735,45 @@ policy:
                         label: 'Protection software and entry-point checks used'
                         placeholder: 'e.g. centrally managed detection and response software on endpoints and servers, e-mail filtering at the provider'
 
+        secure_configuration:
+            v1:
+                title: 'Secure Configuration Policy'
+                body: |-
+                    # Secure Configuration Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy sets out how {{ tenant.legal_name }} defines, implements, monitors and changes secure configurations for hardware, software, services and networks, so that systems do only what they are meant to do and offer as little attack surface as possible.
+
+                    ## 2. Scope
+                    The policy applies to all servers, endpoints, mobile devices, network components, databases, applications and cloud services within the scope of the information security management system, to new systems as well as systems in operation, and to everyone who sets them up or changes them.
+
+                    ## 3. Secure baseline configuration
+                    For each type of system there is a documented secure baseline configuration. It is based on recognised hardening recommendations from vendors or independent bodies and on the protection need. Services, functions, accounts and interfaces that are not needed are switched off, defaults such as standard passwords are changed, and systems connect only to the necessary endpoints. Deviations from the baseline are justified and documented.
+
+                    ## 4. Implementation
+                    New systems go into operation with the baseline configuration. Configurations are distributed and versioned centrally and automatically as far as possible, so that they are traceable and can be restored. The asset inventory in the tool states the baseline applied to each system.
+
+                    ## 5. Monitoring
+                    Whether systems match their baseline is checked regularly and automatically as far as possible. Deviations are reported and corrected or approved as an exception.{{#dora}} There are measures to review regularly whether the minimum requirements for secure configuration are applied effectively.{{/dora}}
+
+                    ## 6. Changes
+                    Configurations are changed only through change management: the change is described, its security impact assessed, tested, approved and documented, and there is a way back. There is an emergency procedure with documentation afterwards for urgent cases.
+
+                    ## 7. Responsibilities
+                    - **IT operations:** maintain the baselines, implement them and check compliance.
+                    - **System owners:** request changes and justify deviations.
+                    - **CISO:** approves the baselines and exceptions.
+
+                    ## 8. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 9. Review of this policy
+                    This policy and the baselines are reviewed every {{ review.interval_months }} months, and also after a significant security incident or a material change to the systems or risks.
+                tailoring_field:
+                    1:
+                        label: 'Basis of the baseline configurations'
+                        placeholder: 'e.g. hardening recommendations of vendors and independent bodies, own additions for servers and endpoints'
+
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'

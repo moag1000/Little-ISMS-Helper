@@ -410,3 +410,38 @@ malware:
         'CC6.8': [3, 5]
     tisax:
         'VDA ISA 5.2.3': [3, 4, 5]
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 6.3
+# (configuration management: define, document, enforce, review) and 6.4 (change management incl. emergency changes);
+# RTS (EU) 2024/1774 Art. 11(2)(b) (secure configuration baseline, regular check of its use) and Art. 17 (ICT change
+# management).
+secure_configuration:
+    iso27001:
+        'A.8.9': [3, 4, 5]
+        'A.8.32': [6]
+        'A.8.8': [3]
+    nis2:
+        'Art. 21(2)(e)': [3, 6]
+        'DVO (EU) 2024/2690 Anhang Nr. 6.3, 6.4': [3, 4, 5, 6, 9]
+    dora:
+        'RTS (EU) 2024/1774 Art. 11': [3, 5]
+        'RTS (EU) 2024/1774 Art. 17': [6]
+    gspp:
+        'DET.5.1': [5]
+        'DET.5.2': [5]
+        'DET.5.3': [5]
+        'DET.5.4': [5]
+        'DET.5.9': [5]
+        'DET.5.10': [5]
+        'KONF.2.1': [3]
+        'KONF.2.1.1': [3]
+        'KONF.2.5': [4]
+        'KONF.10.1': [6]
+        'KONF.10.5': [6]
+        'TEST.1.1': [5]
+        'TEST.1.3': [5]
+        'TEST.2.1': [5]
+        'TEST.2.2': [5]
+        'TEST.4.1': [5]
+        'TEST.4.3': [5]
+        'TEST.4.4': [5]
+        'TEST.5.5': [5]
