@@ -17,9 +17,9 @@
 Applies to all financial entities required to report major ICT-related incidents under DORA Article 20.
 
 Provides:
-1. Standard template for **initial notification** (≤4 hours)
+1. Standard template for **initial notification** (4 h nach Einstufung, spätestens 24 h nach Kenntnis; CDR 2025/301 Art. 5)
 2. Standard template for **intermediate report**
-3. Standard template for **final report** (≤1 month)
+3. Standard template for **final report** (einen Monat nach der Zwischenmeldung; CDR 2025/301 Art. 5)
 
 ## Template Structure
 
@@ -64,7 +64,7 @@ Provides:
 4. **Previous Report Reference**
    - Reference to initial notification (for intermediate/final reports)
 
-## Initial Notification Template (≤4 hours)
+## Initial Notification Template (4 h nach Einstufung, spätestens 24 h nach Kenntnis; CDR 2025/301 Art. 5)
 
 ### Section C: Incident Detection
 
@@ -283,7 +283,7 @@ Provides:
    - Control gaps identified
    - Procedural weaknesses
 
-## Final Report Template (≤1 month)
+## Final Report Template (einen Monat nach der Zwischenmeldung; CDR 2025/301 Art. 5)
 
 **Includes all sections from Intermediate Report PLUS:**
 

@@ -175,7 +175,7 @@ Automatically engage when the user mentions:
 **BC Plans**: `business_continuity_plan/index|show|new|edit.html.twig`
 **BC Exercises**: `bc_exercise/index|show|new|edit.html.twig`
 **Crisis Teams**: `crisis_team/index|show|new|edit.html.twig`
-**BCM**: `bcm/data_reuse_insights.html.twig`, `bcm/exercise_log/`; Dashboard/Persona über `PersonaResolver` (`/dashboards/bcm_officer`)
+**BCM**: `bcm/data_reuse_insights.html.twig`, `bcm/exercise_log/`; Dashboard/Persona über `PersonaResolver` (`/dashboards/bcm`)
 **Incident BCM**: `incident/bcm_impact.html.twig`
 
 ## ISO Standards Knowledge

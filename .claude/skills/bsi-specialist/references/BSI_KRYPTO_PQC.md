@@ -1,14 +1,17 @@
 # Kryptografie und Post-Quanten (TR-02102, PQC) — Stand 2026-12
 
-**Quellenlage (2026-12-04):** BSI-Pressetexte und Landingpages gelesen, die PDFs nicht (der Abruf liefert für beide PDF-Links die HTML-Seite).
-Belegt (BSI-Seiten): EU-Roadmap der NIS-Kooperationsgruppe vom 23.06.2025 (BSI-Meldung 11.07.2025): bis Ende 2026 nationale Roadmaps, Pilotprojekte und Krypto-Inventar;
-bis Ende 2030 Umstellung der Hochrisiko-Anwendungen; Jahresende 2035 Umstellung aller Systeme „weitestgehend“ abgeschlossen. Die BSI-Leitlinie „Nationale Umsetzung der
-EU-Roadmap …“ (Presse 12.10.2026) bestätigt diese Zeitpläne: Hochrisiko-Migration „spätestens bis Ende 2030“, bis 2035 „weitgehend“. BSI-Presse 03.12.2026: keine unmittelbare
-großflächige Gefährdung heutiger Verfahren, Hochrisiko-Fälle „so früh wie möglich“ umstellen; bei weiteren KI-Fortschritten müssten Zeitpläne „deutlich verkürzt“ werden;
-Kryptoabhängigkeiten inventarisieren, bewerten, priorisieren. TR-02102-1 „Kryptographische Verfahren: Empfehlungen und Schlüssellängen“ liegt in Version 2026-01 vor (Seitendatum 23.01.2026).
+**Quellenlage (2026-12-04):** am PDF-Text belegt (`docs/compliance/bsi/`): TR-02102-1 Version 2026-01 (23.01.2026, 99 Seiten) und die Leitlinie BMDS/BMI/BSI vom 11.09.2026 (Presse 12.10.2026). Dazu die EU-Roadmap der NIS-Kooperationsgruppe (Juni 2025, laut Leitlinie Version 1.1 vom 11.06.2025).
 
-**Nicht belegt:** die Jahreszahlen, ab wann RSA/ECC nicht mehr allein zulässig sind (Sekundärquelle: Ende 2031, bei höchstem Schutzbedarf Ende 2030; klassische Signaturen allein bis Ende 2035)
-und die Hybridempfehlung stehen nur im PDF der TR-02102-1 bzw. der Leitlinie. Bis dahin nicht als BSI-Aussage nennen. Fehlt für die Prüfung: `BSI-TR-02102.pdf` (TR-02102-1, Version 2026-01) und `Leitlinie-Umstellung-PQC.pdf` (646 KB), von Michel in `/mnt/project-files/uploads/` abgelegt.
+**Belegt (TR-02102-1, 2026-01):**
+- Klassische Schlüsseleinigung (RSA, DH, ECDH, DLIES, ECIES) allein nur noch bis Ende 2031 empfohlen (Abschn. 2.1, 2.3, Tab. 2.2); darüber hinaus nur zusammen mit einem quantensicheren KEM (Kap. 2.4) und Schlüsselableitung (Kap. 2.2). Bei sehr hohem Schutzbedarf Umstellung auf quantensichere Verfahren bereits bis Ende 2030 (gemeinsame Empfehlung von BSI und europäischen Partnerbehörden).
+- Quantensichere Verfahren sollen „hybrid“, also in Kombination mit einem klassischen Verfahren, eingesetzt werden (Abschn. 2.1, 2.4).
+- Klassische Signaturen: Umstellung nach EU-Roadmap bis spätestens 2035; ihr Einsatz wird „voraussichtlich nur bis Ende 2035“ empfohlen (Abschn. 2.4, 5.3.4); die 2031-Grenze der Tab. 2.2 gilt bei RSA nur für den Schlüsselaustausch.
+- RSA-Modullänge mindestens 3000 Bit (Abschn. 2.3.2 / 5.3.1); DSA seit Version 2024-01 ab 2029 nicht mehr empfohlen.
+- Änderungshistorie 2026-01: „Aufnahme von Migrationsfristen“, „Abkündigung alleinige Nutzung klassischer asymmetrischer Verfahren“.
+
+**Belegt (Leitlinie 11.09.2026, Abschn. 3):** risikobasiert, Anwendungsfälle in „hoch“, „mittel“, „niedrig“ eingestuft; hoch bis Ende 2030, mittel bis Ende 2035 quantensicher. Bis Ende 2026 Vorbereitung/Planung, Kryptokataster initial bis Ende 2026, Fristen möglichst verbindlich festlegen; im Verschlusssachenbereich bis 2030. BSI-Presse 03.12.2026: keine unmittelbare großflächige Gefährdung, Hochrisiko-Fälle so früh wie möglich, bei KI-Fortschritten Fristen verkürzen.
+
+**Nicht belegt:** NIST-Einzelheiten und die Stellung von FrodoKEM/Classic McEliece in 2026-01 (nicht gelesen).
 
 ## Weitere Angaben
 - NIST: FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) seit 08/2024 (Kenntnisstand, nicht in dieser Runde geprüft). NIST IR 8547, HQC, FN-DSA: nicht geprüft.

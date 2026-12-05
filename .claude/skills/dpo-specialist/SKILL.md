@@ -42,10 +42,10 @@ Datenschutzbeauftragter (DPO) mit vertiefter Kenntnis von **EU DSGVO (GDPR)**, *
 | Service | Aufgabe |
 |---|---|
 | `ProcessingActivityService` | VVT-CRUD + Sub-Processor-Management |
-| `DPIAService` | DPIA-Workflow + Pflicht-Prüfung |
+| `DataProtectionImpactAssessmentService` | DPIA-Workflow + Pflicht-Prüfung |
 | `DataBreachService` | Breach-Erfassung + 72h-Deadline-Tracking + Behörden-Notification |
 | `DataSubjectRequestService` | DSR-Workflow (30 Tage default, 60-90 Tage Verlängerung) |
-| `ConsentService` | Einwilligungs-Erfassung + Widerruf + Versionierung |
+| `ConsentController` + `Consent`-Entity + `ConsentWithdrawalSyncCommand` | Einwilligungs-Erfassung und Widerruf (kein eigener `ConsentService`) |
 | `LegalBasisValidator` | Validierung der gewählten Rechtsgrundlage gegen Datenkategorie |
 
 ---
@@ -81,7 +81,7 @@ Detection → DataBreach.create()
   → Documentation in DataBreach.notificationLog (audit trail)
 ```
 
-**Auto-Progression:** `WorkflowAutoProgressionService` triggert Workflow-Steps bei Feld-Änderungen. CLAUDE.md beschreibt das Pattern.
+**Auto-Progression:** `FieldCompletionAutoTransition` (Doctrine-Listener) und `WorkflowAutoTriggerService` triggern Workflow-Steps bei Feld-Änderungen. CLAUDE.md beschreibt das Pattern.
 
 ### 2. DSR (Data Subject Request, Art. 15-22) — **30 Tage**
 

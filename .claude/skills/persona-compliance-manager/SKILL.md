@@ -93,7 +93,7 @@ allowed-tools: Read, Grep, Glob
 **Die Idee:** Frameworks, Mappings und Branchen-Profile gehören in **versionierte YAML-Files** statt nur als DB-Daten oder Excel-Imports.
 
 - **Frameworks** (`fixtures/library/frameworks/` (z. B. `bsi-it-grundschutz-2024.yaml`, `nis2-art21_v1.0.yaml`) und `fixtures/library/catalogues/`, …):
-  - Schema-validiertes YAML (JSON-Schema in `docs/library-schema.json` (siehe `fixtures/library/README.md`))
+  - YAML-Bibliothek (`fixtures/library/`, siehe dortige README; die dort genannte `docs/library-schema.json` existiert nicht)
   - Git-versioniert → Diff zwischen ISO 27001:2013 → 2022 ist nachvollziehbar
   - Community-Contribute-fähig: Verbände, Zertifizierungsstellen, Behörden können Bibliotheken pflegen
 - **Mappings** (`fixtures/library/mappings/` (z. B. `bafin-bait_to_dora_v1.0.yaml`), …):

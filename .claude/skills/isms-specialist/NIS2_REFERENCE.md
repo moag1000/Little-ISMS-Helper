@@ -12,7 +12,7 @@
 - **Published**: Official Journal L 333, December 27, 2022
 - **Entry into Force**: January 16, 2023
 - **Transposition Deadline**: October 17, 2024 (Member States)
-- **Application**: October 18, 2024 (entities - with 21-month grace period from transposition)
+- **Application**: ab 18. Oktober 2024 gelten die nationalen Umsetzungsvorschriften (Art. 41 Abs. 1); eine „Schonfrist von 21 Monaten“ steht nicht in der Richtlinie
 - **Official Text**: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
 - **Replaces**: Directive (EU) 2016/1148 (NIS1)
 
@@ -28,9 +28,7 @@
 - **Cabinet Adoption**: July 30, 2025
 - **First Reading**: Autumn 2025
 - **Bundestag Adoption**: November 13, 2025
-- **Entry into Force**: Before end of 2025 (law enters into force day after promulgation)
-- **Impact**: Approximately **29,000 companies** will be obliged to implement cybersecurity measures
-- **No Transition Period**: Obligations apply immediately from law's entry into force
+- **Impact**: ca. 29.500 Einrichtungen (Sekundärangabe, nationales Recht, nicht in 2022/2555)
 - **Competent Authority**: BSI (Bundesamt für Sicherheit in der Informationstechnik)
 - **Sectoral Authorities**: BaFin (finance), BNetzA (energy/telecom), others per sector
 
@@ -45,43 +43,19 @@
 
 ### Entity Categories (Article 3)
 
-**Essential Entities** (Annex I):
-1. Energy (electricity, district heating/cooling, oil, gas, hydrogen)
-2. Transport (air, rail, water, road)
-3. Banking
-4. Financial market infrastructures
-5. Health sector
-6. Drinking water
-7. Waste water
-8. Digital infrastructure
-9. ICT service management (B2B)
-10. Public administration
-11. Space
+**Wesentliche Einrichtungen (Art. 3 Abs. 1):** Einrichtungen nach Anhang I, die die Schwellenwerte für mittlere Unternehmen überschreiten (also große); unabhängig von der Größe qualifizierte Vertrauensdiensteanbieter, TLD-Namenregister und DNS-Diensteanbieter (Buchst. b); weitere Fälle nach Abs. 1 Buchst. c–e.
+**Wichtige Einrichtungen (Art. 3 Abs. 2):** die übrigen Einrichtungen nach Anhang I und II im Anwendungsbereich.
 
-**Important Entities** (Annex II):
-1. Postal and courier services
-2. Waste management
-3. Manufacture, production and distribution of chemicals
-4. Food production, processing and distribution
-5. Manufacturing (medical devices, electronics, machinery, motor vehicles, etc.)
-6. Digital providers (online marketplaces, search engines, social networks)
-7. Research organisations
+Anhang I (Sektoren mit hoher Kritikalität, 11): Energie, Verkehr, Bankwesen, Finanzmarktinfrastrukturen, Gesundheitswesen, Trinkwasser, Abwasser, digitale Infrastruktur, Verwaltung von IKT-Diensten (B2B), öffentliche Verwaltung, Weltraum.
+Anhang II (sonstige kritische Sektoren, 7): Post- und Kurierdienste, Abfallbewirtschaftung, Chemikalien, Lebensmittel, Verarbeitendes Gewerbe/Herstellung von Waren, Anbieter digitaler Dienste (Marktplätze, Suchmaschinen, soziale Netzwerke), Forschung.
 
-### Size Thresholds (Article 2(2))
+### Größenschwellen (Art. 2 Abs. 1)
 
-Entities are in scope if they are:
-- **Medium-sized**: ≥50 employees OR ≥€10 million turnover/balance sheet
-- **Large**: ≥250 employees OR ≥€50 million turnover AND ≥€43 million balance sheet
+Art. 2 Abs. 1 verweist auf mittlere Unternehmen nach Art. 2 des Anhangs der Empfehlung 2003/361/EG (Schwellenwerte dort, nicht in der Richtlinie; üblicherweise ≥ 50 Beschäftigte oder > 10 Mio. EUR Umsatz/Bilanz). Art. 2 Abs. 2–4 nennen größenunabhängige Fälle (z. B. Alleinanbieter in einem Mitgliedstaat, öffentliche Verwaltung, Vertrauensdienste, TLD/DNS), die der Skill nicht aus dem Gedächtnis auflisten soll.
 
-**Exceptions**:
-- Microenterprises and small enterprises generally excluded (Article 2(2))
-- Unless entity is sole provider of service in Member State
-- Unless entity is critical for maintaining critical societal/economic activities
-
-### Out of Scope
-- Armed forces, police, intelligence services
-- Judicial authorities
-- Parliaments, central banks (in specific functions)
+### Ausnahmen
+- Art. 2 Abs. 7: Tätigkeiten in den Bereichen nationale Sicherheit, öffentliche Sicherheit, Verteidigung, Strafverfolgung.
+- Art. 6 Nr. 35: „Einrichtung der öffentlichen Verwaltung“ schließt Justiz, Parlamente und Zentralbanken aus.
 
 ## Key Requirements
 
@@ -119,13 +93,14 @@ All essential and important entities must implement appropriate and proportionat
 - Secure development lifecycle
 - Procurement security requirements
 - Maintenance procedures
-- **ISO 27001 Mapping**: A.8.9 (Configuration management), A.8.25-A.8.34 (Secure development)
+- Management und Offenlegung von Schwachstellen (Wortlaut Buchst. e)
+- **ISO 27001 Mapping**: A.8.8, A.8.9 (Configuration management), A.8.25-A.8.34 (Secure development)
 
 **(f) Policies and Procedures to Assess the Effectiveness of Cybersecurity Risk-Management Measures**
 - Regular assessment
 - Effectiveness evaluation
 - Continuous improvement
-- **ISO 27001 Mapping**: A.5.15-A.5.18, A.8.2-A.8.5 (Access control)
+- **ISO 27001 Mapping**: Clause 9.1, 9.3 (Leistungsbewertung)
 
 **(g) Basic Cyber Hygiene Practices and Cybersecurity Training**
 - Regular training
@@ -141,70 +116,51 @@ All essential and important entities must implement appropriate and proportionat
 
 **(i) Human Resources Security, Access Control Policies and Asset Management**
 - Personnel security
-- Access control
-- Asset inventory
-- Privileged access management
-- Multi-factor authentication
+- Access control policies
+- Asset management
 - **ISO 27001 Mapping**:
   - A.6.1-A.6.8 (People controls)
   - A.8.2-A.8.5 (Access control)
   - A.5.9, A.5.10 (Asset management)
 
 **(j) Use of Multi-Factor Authentication or Continuous Authentication Solutions**
-- MFA implementation
-- Single sign-on solutions
+- Multi-Faktor- oder kontinuierliche Authentifizierung (Maßnahmenkategorie; keine Pflicht „MFA für alle Konten“, siehe `docs/compliance/rechtstexte/README.md`)
 - Secured voice, video and text communications
 - Emergency communication systems
 - **ISO 27001 Mapping**: A.8.5 (Secure authentication)
 
 ### Article 23: Reporting Obligations
 
-**Three-Stage Reporting Process:**
+**Meldeprozess (Art. 23 Abs. 4, Wortlaut geprüft 2026-12-04):**
 
-1. **Early Warning** (Article 23(3))
-   - **Timeline**: Without undue delay, **≤24 hours** after becoming aware
-   - **Content**: Indication of significant incident, assessment of severity
-   - **Recipient**: CSIRT or competent authority
+1. **Frühwarnung** (Abs. 4 Buchst. a): unverzüglich, in jedem Fall **innerhalb von 24 Stunden** nach Kenntnisnahme; gibt gegebenenfalls an, ob der Verdacht auf rechtswidrige oder böswillige Handlungen besteht und ob grenzüberschreitende Auswirkungen möglich sind. Empfänger: CSIRT oder zuständige Behörde.
+2. **Meldung des Vorfalls** (Buchst. b): unverzüglich, in jedem Fall **innerhalb von 72 Stunden**; aktualisiert die Frühwarnung und enthält eine erste Bewertung (Schweregrad, Auswirkungen, Kompromittierungsindikatoren). Für **Vertrauensdiensteanbieter** gilt hier ebenfalls 24 Stunden (Abs. 4 Unterabsatz 2).
+3. **Zwischenbericht** (Buchst. c): nur auf Ersuchen des CSIRT oder der Behörde.
+4. **Abschlussbericht** (Buchst. d): spätestens **einen Monat nach der Meldung nach Buchst. b** (Bezugspunkt ist die 72-h-Meldung, nicht das Bekanntwerden); Inhalt: ausführliche Beschreibung, Art der Bedrohung/Ursache, Abhilfemaßnahmen, ggf. grenzüberschreitende Auswirkungen.
+5. **Andauernder Vorfall** (Buchst. e): Fortschrittsbericht, Abschlussbericht innerhalb eines Monats nach Behandlung des Vorfalls. Eine „Verlängerung auf 2 Monate“ steht nicht im Text.
 
-2. **Incident Notification** (Article 23(4))
-   - **Timeline**: Without undue delay, **≤72 hours** after becoming aware
-   - **Content**:
-     - Initial assessment (severity, impact, indicators of compromise)
-     - Initial incident response measures
-     - Affected Member States (if cross-border)
-   - **Update**: If incident ongoing, intermediate update **≤1 month** after initial notification
+**Erheblicher Sicherheitsvorfall** (Art. 23 Abs. 3): schwerwiegende Betriebsstörungen oder finanzielle Verluste für die Einrichtung verursacht hat oder verursachen kann, bzw. andere Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann.
+Freiwillige Meldungen: Art. 30 (auch Beinahe-Vorfälle, auch durch Einrichtungen außerhalb des Anwendungsbereichs).
+Digitale Anbieter (DNS, TLD, Cloud, Rechenzentrum, CDN, MSP, MSSP, Marktplätze, Suchmaschinen, soziale Netzwerke, Vertrauensdienste): Schwellen und technische Anforderungen nach DVO (EU) 2024/2690, siehe Abschnitt unten.
 
-3. **Final Report** (Article 23(6))
-   - **Timeline**: **≤1 month** after incident notification (may be extended to 2 months for complex cases)
-   - **Content**:
-     - Detailed description
-     - Type of threat/root cause
-     - Applied and ongoing mitigation measures
-     - Cross-border impact (if applicable)
+### Aufsicht (Art. 31–37; Art. 24 ist die Nutzung von Zertifizierungsschemata)
 
-**Significant Incidents Criteria** (Article 23(3)):
-- Caused significant operational disruption
-- Led to financial losses for entity
-- Affected other natural or legal persons by causing material losses
-
-### Article 24: Supervisory and Enforcement Measures
-
-**Powers of Competent Authorities:**
+**Befugnisse (Art. 32 Abs. 2, 4, 5 für wesentliche, Art. 33 für wichtige Einrichtungen):**
 - Conduct on-site and off-site inspections
 - Perform security scans
 - Request information
 - Issue binding instructions
 - Order audits by independent bodies
 
-**Penalties (Article 34):**
+**Geldbußen (Art. 34):**
 
 **Essential Entities:**
-- **Minimum**: €10,000,000 or 2% of total worldwide annual turnover (whichever is higher)
+- Höchstbetrag von **mindestens** 10 Mio. EUR oder 2 % des weltweiten Jahresumsatzes, je nachdem, welcher Betrag höher ist (Art. 34 Abs. 4) — die Mitgliedstaaten müssen diesen Rahmen vorsehen, es ist kein Mindestbußgeld
 
 **Important Entities:**
-- **Minimum**: €7,000,000 or 1.4% of total worldwide annual turnover (whichever is higher)
+- Höchstbetrag von **mindestens** 7 Mio. EUR oder 1,4 % (Art. 34 Abs. 5)
 
-**Aggravating Factors:**
+**Zumessungsfaktoren (Art. 32 Abs. 7):**
 - Duration of infringement
 - Intentional/negligent nature
 - Previous infringements
@@ -218,48 +174,29 @@ All essential and important entities must implement appropriate and proportionat
 
 ## Structure of NIS2 Directive
 
-### Chapter I: General Provisions (Articles 1-3)
-- Article 1: Subject matter and scope
-- Article 2: Minimum harmonisation
-- Article 3: Definitions
+### Kapitel I: Allgemeine Bestimmungen (Art. 1–6)
+Art. 1 Gegenstand · 2 Anwendungsbereich · 3 Wesentliche und wichtige Einrichtungen · 4 Sektorspezifische Rechtsakte · 5 Mindestharmonisierung · 6 Begriffsbestimmungen
 
-### Chapter II: Coordinated Cybersecurity Framework (Articles 4-16)
-- Article 6: National cybersecurity strategies
-- Article 7: National competent authorities
-- Article 8: Single points of contact
-- Article 9: Computer security incident response teams (CSIRTs)
-- Article 10: CSIRT tasks
-- Article 14: Cooperation Group
-- Article 15: CSIRTs network
+### Kapitel II: Koordinierte Cybersicherheitsrahmen (Art. 7–13)
+Art. 7 Nationale Cybersicherheitsstrategie · 8 Zuständige Behörden und zentrale Anlaufstellen · 9 Cyberkrisenmanagement · 10 CSIRTs · 11 Anforderungen an CSIRTs · 12 Koordinierte Offenlegung von Schwachstellen · 13 Zusammenarbeit auf nationaler Ebene
 
-### Chapter III: Governance (Articles 17-20)
-- Article 18: Governance framework
-- Article 19: Competent authorities powers
-- Article 20: Management body accountability
+### Kapitel III: Zusammenarbeit (Art. 14–19)
+Art. 14 Kooperationsgruppe · 15 CSIRTs-Netzwerk · 16 EU-CyCLONe · 17 Internationale Zusammenarbeit · 18 Bericht zum Stand der Cybersicherheit · 19 Peer Reviews
 
-### Chapter IV: Cybersecurity Risk Management and Reporting Obligations (Articles 21-26)
-- Article 21: Cybersecurity risk management measures
-- Article 23: Reporting obligations
-- Article 24: Supervisory and enforcement measures
-- Article 25: Use of standardisation
-- Article 26: Voluntary reporting
+### Kapitel IV: Risikomanagement und Berichtspflichten (Art. 20–25)
+Art. 20 Governance (Billigung, Überwachung, Haftung, Schulung der Leitungsorgane) · 21 Risikomanagementmaßnahmen · 22 Koordinierte Risikobewertungen kritischer Lieferketten · 23 Berichtspflichten · 24 Zertifizierungsschemata · 25 Normung
 
-### Chapter V: Information Sharing (Articles 27-28)
-- Article 27: Information sharing arrangements
-- Article 28: Vulnerability disclosure
+### Kapitel V: Zuständigkeit und Registrierung (Art. 26–28)
+Art. 26 Zuständigkeit und Territorialität · 27 Register der Einrichtungen · 28 Datenbank der Domänennamen-Registrierungsdaten
 
-### Chapter VI: Jurisdiction and Territoriality (Articles 29-30)
+### Kapitel VI: Informationsaustausch (Art. 29–30)
+Art. 29 Vereinbarungen über den Austausch von Informationen · 30 Freiwillige Meldung relevanter Informationen
 
-### Chapter VII: Penalties (Articles 31-34)
-- Article 32: Penalties for essential entities
-- Article 33: Penalties for important entities
-- Article 34: Procedures for penalties
+### Kapitel VII: Aufsicht und Durchsetzung (Art. 31–37)
+Art. 31 Allgemeine Aspekte · 32 Maßnahmen gegenüber wesentlichen Einrichtungen · 33 gegenüber wichtigen Einrichtungen · 34 Geldbußen · 35 Verletzungen des Schutzes personenbezogener Daten · 36 Sanktionen · 37 Amtshilfe
 
-### Chapter VIII: International Cooperation (Articles 35-36)
-
-### Chapter IX: Delegated and Implementing Acts (Articles 37-39)
-
-### Chapter X: Final Provisions (Articles 40-42)
+### Kapitel VIII: Befugnisübertragung (Art. 38–39) · Kapitel IX: Schlussbestimmungen (Art. 40–46)
+Art. 40 Überprüfung · 41 Umsetzung (bis 17.10.2024, Anwendung ab 18.10.2024) · 44 Aufhebung der RL 2016/1148 · 45 Inkrafttreten · 46 Adressaten
 
 ## ISO 27001:2022 Mapping
 
@@ -304,7 +241,7 @@ All essential and important entities must implement appropriate and proportionat
 ### Registration Requirement
 
 **Timeline:**
-- Entities must register within **6 months** after law's entry into force
+- Registrierung beim BSI-Portal; Fristen nationales Recht (NIS2UmsuCG), siehe `DORA_ABGRENZUNG.md` Abschnitt 2 (nicht in 2022/2555 belegbar; Art. 3 Abs. 3–5 der Richtlinie: Mitgliedstaaten erstellen die Liste bis 17.04.2025, Änderungen werden binnen zwei Wochen mitgeteilt)
 - Online portal provided by BSI
 - Self-assessment of applicability
 
@@ -333,15 +270,15 @@ All essential and important entities must implement appropriate and proportionat
 - Request for documentation
 - Security audits (entity bears costs)
 - Binding orders
-- Temporary prohibition of services (in severe cases)
+- Vorübergehende Aussetzung von Zertifizierung/Genehmigung bzw. vorübergehendes Verbot der Wahrnehmung von Leitungsaufgaben (Art. 32 Abs. 5)
 
 ## Key Differences: NIS1 vs. NIS2
 
 | Aspect | NIS1 (2016/1148) | NIS2 (2022/2555) |
 |--------|------------------|------------------|
-| **Scope** | ~1,000 entities (Germany) | ~29,000 entities (Germany) |
+| **Scope** | ~1,000 entities (Germany, Sekundärangabe) | ~29,500 entities (Germany, Sekundärangabe) |
 | **Entity Types** | OESs, DSPs | Essential + Important |
-| **Size Threshold** | Not specified | ≥50 employees OR ≥€10M turnover |
+| **Size Threshold** | Not specified | mittlere Unternehmen nach Empfehlung 2003/361/EG (Art. 2 Abs. 1) |
 | **Reporting Timeline** | Varied by Member State | Harmonised: 24h/72h/1 month |
 | **Penalties** | Up to Member States | Minimum €10M/€7M or 2%/1.4% turnover |
 | **Management Liability** | Not specified | Personal accountability required |
@@ -352,9 +289,9 @@ All essential and important entities must implement appropriate and proportionat
 
 ### Phase 1: Scoping & Assessment (Months 1-2)
 - [ ] Determine if entity is essential or important
-- [ ] Verify size threshold (≥50 employees OR ≥€10M)
+- [ ] Verify size threshold (mittleres Unternehmen nach Empfehlung 2003/361/EG)
 - [ ] Identify applicable sector (Annex I or II)
-- [ ] Register with BSI (within 6 months of law entry)
+- [ ] Register with BSI (Frist und Portalstand: `DORA_ABGRENZUNG.md` Abschnitt 2)
 
 ### Phase 2: Gap Analysis (Months 2-3)
 - [ ] Assess current cybersecurity measures against Article 21(2)
@@ -368,11 +305,11 @@ All essential and important entities must implement appropriate and proportionat
 - [ ] **(c)** Establish business continuity and disaster recovery plans
 - [ ] **(d)** Implement supply chain security measures
 - [ ] **(e)** Secure development and maintenance procedures
-- [ ] **(f)** Define access control policies
+- [ ] **(f)** Wirksamkeit der Maßnahmen bewerten (Konzepte und Verfahren)
 - [ ] **(g)** Conduct basic cyber hygiene training
 - [ ] **(h)** Implement cryptography policies
-- [ ] **(i)** HR security, access control, asset management
-- [ ] **(j)** Deploy multi-factor authentication
+- [ ] **(i)** HR security, access control policies, asset management
+- [ ] **(j)** MFA oder kontinuierliche Authentifizierung, gesicherte Kommunikation (risikobasiert)
 
 ### Phase 4: Governance & Accountability (Months 6-12)
 - [ ] Management body approves cybersecurity risk management measures
@@ -407,7 +344,7 @@ All essential and important entities must implement appropriate and proportionat
 - NIS2 + DORA + MaRisk (Rundschreiben 06/2026)
 - BAIT only for institutions still outside DORA scope (repealed 31 Dec 2026);
   VAIT / KAIT / ZAIT were repealed on 16 Jan 2025
-- DORA takes precedence as *lex specialis* for financial entities' ICT risk
+- DORA geht für Finanzunternehmen vor (DORA Art. 1 Abs. 2, NIS-2 Art. 4 Abs. 1; „lex specialis“ steht nicht im Text)
 - Integrated approach required
 - BaFin as sectoral authority
 
@@ -425,12 +362,9 @@ All essential and important entities must implement appropriate and proportionat
 - TKG (Telekommunikationsgesetz) requirements
 - Network security obligations
 
-## Voluntary Reporting (Article 26)
+## Voluntary Reporting (Article 30)
 
-Entities may voluntarily report:
-- Significant cyber threats (not yet materialised)
-- Near-miss incidents
-- Vulnerabilities
+Art. 30 Abs. 1: Freiwillig melden können wesentliche und wichtige Einrichtungen (sowie andere Einrichtungen) u. a. Sicherheitsvorfälle, Cyberbedrohungen und Beinahe-Vorfälle.
 
 Benefits:
 - Contributes to threat intelligence sharing
@@ -463,10 +397,20 @@ Benefits:
 - **ENISA**: EU Agency for Cybersecurity - NIS2 guidance
 - **BSI**: Implementation guidance (published after law entry)
 
+## Durchführungsverordnung (EU) 2024/2690 (digitale Anbieter)
+
+Am Text geprüft 2026-12-04 (`docs/compliance/rechtstexte/NIS2_DVO_2024-2690_DE.pdf`). Sie konkretisiert Art. 21 Abs. 2 und Art. 23 der Richtlinie für DNS-Diensteanbieter, TLD-Namenregister, Cloud-Computing-Dienstleister, Rechenzentrumsdienste, Inhaltszustellnetze, Anbieter verwalteter Dienste und verwalteter Sicherheitsdienste, Online-Marktplätze, Suchmaschinen, soziale Netzwerke und Vertrauensdiensteanbieter.
+- **Art. 1–2:** Geltungsbereich; der Anhang legt die technischen und methodischen Anforderungen zu Art. 21 Abs. 2 Buchst. a–j fest; Verhältnismäßigkeit, Nichtanwendung einer „soweit angemessen“-Anforderung ist zu begründen und zu dokumentieren.
+- **Art. 3–4:** allgemeine Kriterien für erhebliche Sicherheitsvorfälle (u. a. direkter finanzieller Verlust über 500 000 EUR oder 5 % des Vorjahresumsatzes, je nachdem, welcher Wert niedriger ist; Tod, schwere Gesundheitsschäden); wiederholte Vorfälle: mindestens zweimal innerhalb von sechs Monaten mit gleicher Ursache.
+- **Art. 5–14:** Schwellen je Anbieterart, z. B. DNS/Cloud/CDN/MSP: Totalausfall über 30 Minuten; Cloud, CDN, MSP, Marktplatz, Suchmaschine, soziales Netzwerk: mehr als 5 % der Nutzer in der Union oder mehr als 1 Mio. Nutzer; Vertrauensdienste: Ausfall über 20 Minuten, mehr als 1 % bzw. 200 000 Nutzer. Vor einer Aussage zu einer Anbieterart den Artikel öffnen.
+- **Anhang:** 13 Abschnitte (u. a. 1 Sicherheitskonzept, 2 Risikomanagement, 3 Vorfallbewältigung, 4 Betriebskontinuität, 5 Lieferkette, 6 Erwerb/Entwicklung/Wartung, 7 Wirksamkeit, 8 Cyberhygiene, 9 Kryptografie, 10 Personal, 11 Zugriffskontrolle mit 11.3.2 starker Authentifizierung für privilegierte Konten und 11.7.1 MFA „soweit angemessen“, 12 Anlagenmanagement, 13 physische Sicherheit).
+- **Art. 15–16:** hebt die DVO (EU) 2018/151 auf; Inkrafttreten am zwanzigsten Tag nach Veröffentlichung.
+Im Tool bildet `Incident\Nis2SignificanceCriteria` die allgemeinen Kriterien aus Art. 3 ab (Verlustschwelle 500 000 EUR als anpassbarer Vorgabewert); die Schwellen je Anbieterart (Art. 5–14) sind dort nicht hinterlegt, die DVO ist kein eigener Katalog.
+
 ## FAQs
 
 **Q: When must German companies comply with NIS2?**
-A: Immediately upon entry into force of NIS2UmsuCG (expected before end of 2025). No transition period.
+A: Das NIS2UmsuCG ist seit 06.12.2025 in Kraft (BGBl. 2025 I Nr. 301); Pflichten und Fristen siehe `DORA_ABGRENZUNG.md` Abschnitt 2. Die Richtlinie selbst verlangt Anwendung der Umsetzungsvorschriften ab 18.10.2024.
 
 **Q: How do I know if my company is in scope?**
 A: Check sector (Annex I or II) + size threshold (≥50 employees OR ≥€10M turnover).
@@ -481,7 +425,7 @@ A: Penalties up to €10M or 2% of turnover for essential entities, €7M or 1.4
 A: No, only "significant" incidents as defined in Article 23(3) criteria.
 
 **Q: How does NIS2 relate to DORA?**
-A: DORA is sector-specific (financial) and takes precedence. Financial entities comply with DORA, which is considered lex specialis to NIS2.
+A: DORA gilt für Finanzunternehmen als sektorspezifischer Rechtsakt im Sinne von NIS-2 Art. 4 (DORA Art. 1 Abs. 2); sind dessen Anforderungen gleichwertig, finden die NIS-2-Bestimmungen keine Anwendung (Erwägungsgrund 28).
 
 ## Updates Log
 
