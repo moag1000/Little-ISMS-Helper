@@ -406,6 +406,78 @@ policy:
                         label: 'PQC migration window'
                         placeholder: 'e.g. hybrid TLS pilot from Q3/2026, full PQC readiness by end of 2028 for all externally exposed services.'
 
+        physical_security:
+            v1:
+                title: 'Physical Security Policy'
+                body: |-
+                    # Physical Security Policy of {{ tenant.legal_name }}
+
+                    ## 1. Purpose
+                    This policy defines how {{ tenant.legal_name }} protects its premises, equipment and information against unauthorised access, theft, damage and environmental hazards such as fire, water, heat or power failure.{{#dora}} It is the policy on physical and environmental security.{{/dora}}
+
+                    ## 2. Scope
+                    The policy applies to all sites of {{ tenant.legal_name }} recorded under Locations in the tool, to rented space in third-party data centres, to home offices and mobile work, and to all staff, visitors and service providers who enter these areas.
+
+                    ## 3. Security areas
+                    Each site is divided, based on the risk assessment, into areas that differ in their protection need:
+
+                    - **Public area:** for example reception and meeting rooms for guests.
+                    - **Office area:** for staff and registered visitors only.
+                    - **Secure area:** rooms with servers, network equipment, archives or information with a high protection need.
+
+                    Secure areas have fixed boundaries without unsecured entrances, are not signposted and are recorded in the location record. Protective measures follow the importance of the area and the criticality of the systems operated there.{{#dora}} This applies expressly to data centres and to the areas designated as sensitive that house systems for critical or important functions.{{/dora}} Only people with a task there enter secure areas; service providers are accompanied there.
+
+                    ## 4. Physical entry
+                    - Entry rights are requested, approved, reviewed and revoked in the same process as access rights under the access control policy.
+                    - Badges, keys and cards are personal. A loss is reported immediately and the medium is blocked.
+                    - Entries to secure areas are recorded in the physical access log.
+                    - Visitors are registered, receive a visible visitor badge and are accompanied outside the public area.
+                    - Deliveries are accepted in the public area.{{#nis2}} Physical entry controls are tested at planned intervals and after significant security incidents or material changes, and adjusted.{{/nis2}}
+
+                    ## 5. Monitoring
+                    Entrances to secure areas are monitored, for example by alarm systems or access logs, and anomalies are evaluated.{{#nis2}} The premises are monitored continuously for unauthorised entry.{{/nis2}} Video surveillance is used only where there is a legal basis, the data protection officer and, where one exists, the works council are involved, signs are displayed and recordings are kept no longer than necessary.
+
+                    ## 6. Protection against environmental hazards and utility failures
+                    - Rooms with servers and network equipment have early fire detection, protection against water, controlled cooling and an uninterruptible power supply that allows an orderly shutdown. Emergency power and redundant supply paths should exist where the criticality of the systems requires them.
+                    - Power and data cables are protected against damage and interception; distribution points are locked.
+                    - Natural hazards such as flooding, heat and storms are taken into account when choosing and assessing sites.
+                    - Technical protective equipment is maintained and inspected as specified by the manufacturer.{{#nis2}} Limits are set for temperature, humidity and power supply; they are monitored, and an exceedance is reported to those responsible. Where needed, contracts for emergency supply exist, for example fuel for the emergency generator. The protective measures are tested at planned intervals and after significant security incidents or material changes.{{/nis2}}
+
+                    ## 7. Office and workplace
+                    - **Clear desk:** documents and storage media with information classified "confidential" or higher are locked away when the workplace is left.
+                    - **Clear screen:** anyone leaving the workplace locks the screen; it also locks itself after a short period of inactivity.
+                    - Printouts are collected from the printer immediately. Confidential documents are collected for destruction in locked containers.
+                    - The same rules apply in the home office and when travelling. Screens are protected from view, and confidential conversations are not held where others can listen.
+
+                    ## 8. Equipment and storage media
+                    - Equipment is sited so that unauthorised persons cannot see, reach or damage it.
+                    - Maintenance is carried out only by authorised personnel with an order. External technicians are accompanied, and equipment holding data leaves the premises only after erasure or with approval.{{#dora}} The physical access control equipment is maintained regularly as well.{{/dora}}
+                    - Equipment and media outside the sites are not left unattended and not kept visibly in vehicles. Removable media are encrypted according to the cryptography policy.
+                    - A loss is reported immediately as a security event.
+                    - Before disposal or reuse, data is erased using recognised methods, or the medium is destroyed. The method follows the classification. Proof of destruction is kept.
+
+                    ## 9. Responsibilities
+                    - **Facility management:** secure areas, locking system, physical access control, fire protection and building services.
+                    - **IT operations:** technical rooms, equipment, maintenance and disposal of storage media.
+                    - **CISO:** defines secure areas together with facility management and evaluates incidents.
+                    - **Data protection officer:** is involved in video surveillance and physical access logs.
+                    - **All staff:** follow section 7 and report anomalies immediately.
+
+                    ## 10. Exceptions
+                    A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date. It is recorded in risk management.
+
+                    ## 11. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months. It is also reviewed on relocation, refurbishment or new sites, and after an incident with a physical aspect.
+                tailoring_field:
+                    1:
+                        label: 'Site model'
+                        placeholder: 'own premises / co-working / fully remote (cloud-only)'
+                    2:
+                        label: 'Entry-control mechanism for restricted zones'
+                        placeholder: 'e.g. card + PIN; biometric + card for Tier 1 data centre'
+                    3:
+                        label: 'CCTV scope and retention'
+                        placeholder: 'e.g. entrance + server room; 72-hour retention; works-council agreement dated YYYY-MM-DD'
         information_classification:
             v1:
                 title: 'Information Classification & Handling Policy'
