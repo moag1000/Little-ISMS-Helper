@@ -499,7 +499,7 @@ Sections:
 | Contractual provisions | A.5.21 (Managing IS in supplier relationships) | DORA mandatory clauses |
 | Service monitoring | A.5.22 (Supplier service delivery) | KPIs and incident tracking |
 | Concentration risk | A.8.30 (Outsourcing) | DORA-specific analysis |
-| Exit strategy | A.5.23 (ICT for BC in supplier relationships) | Exit planning and testing |
+| Exit strategy | A.5.23 (Information security for use of cloud services; Exit-Planung eher A.5.30 ICT readiness for business continuity) | Exit planning and testing |
 | Data location | A.5.14 (Information transfer) | Cross-border tracking |
 | Sub-contractor management | A.5.19 (extended) | Multi-layer visibility |
 

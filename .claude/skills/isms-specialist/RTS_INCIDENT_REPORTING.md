@@ -316,8 +316,8 @@ Financial entities may report significant cyber threats that have not yet caused
 | Detection & monitoring | A.8.16 (Monitoring) | Automated detection for 4h timeline |
 | Incident response | A.5.25-A.5.27 | Existing process + DORA reporting |
 | Communication | A.5.26 (Response to incidents) | Add authority notification |
-| Post-incident review | A.5.28 (Lessons learned) | Input to final report |
-| Evidence preservation | A.5.27 (Evidence collection) | For root cause analysis |
+| Post-incident review | A.5.27 (Learning from information security incidents) | Input to final report |
+| Evidence preservation | A.5.28 (Collection of evidence) | For root cause analysis |
 
 **ISO 27001 Gap:**
 - **4-hour reporting**: Not specified in ISO 27001 (requires process enhancement)

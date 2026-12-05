@@ -4,6 +4,9 @@ description: Expert IT Risk Manager with deep knowledge of ISO 27005 (IT risk ma
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
+> **ISO-Belegstand 2026-12-05:** Kapitel- und Unterkapitelnummern sowie Wortlautangaben zu ISO 27005 und ISO 31000 sind nicht am Normtext oder einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar); vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
+
+
 # Risk Management Specialist
 
 IT Risk Management expert combining **ISO 27005:2022**, **ISO 31000:2018**, and **ISO 27001:2022** with the Data-Reuse principle of this tool — leverage Assets, Incidents, Controls, and BusinessProcesses already in the system instead of starting risk assessments from scratch.

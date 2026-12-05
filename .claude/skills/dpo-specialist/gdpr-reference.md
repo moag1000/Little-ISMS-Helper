@@ -1,4 +1,6 @@
 # EU-DSGVO / GDPR - Datenschutz-Grundverordnung
+
+> **Belegstand 2026-12-05:** Artikelangaben dieser Datei und des DSB-Skills (Art. 7, 12(3), 33, 35, 36, 37, 83) sind **nicht** am Verordnungstext geprüft: der Abruf des Textes (EUR-Lex/Cellar) lieferte nur die Erwägungsgründe. Fristen und Bußgeldstufen vor Verwendung gegen Verordnung (EU) 2016/679 prüfen. Zum Belegen fehlt: das amtliche PDF der DSGVO in `docs/compliance/rechtstexte/`.
 ## Schnellreferenz für Datenschutzbeauftragten
 
 ### Überblick

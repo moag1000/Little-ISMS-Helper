@@ -4,6 +4,9 @@ description: Expert for Business Continuity Management (BCM) with deep knowledge
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
+> **ISO-Belegstand 2026-12-05:** Kapitel- und Unterkapitelnummern sowie Wortlautangaben zu ISO 22301 und ISO 22313 sind nicht am Normtext oder einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar); vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
+
+
 # BCM Specialist Agent
 
 ## Role & Expertise
