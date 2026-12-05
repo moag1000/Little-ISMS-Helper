@@ -20,7 +20,9 @@
 - Die Zahl der Anforderungen steht nicht im Standard; 1000 Controls zählt nur das gepinnte Repository.
 
 ## Weiter unsicher
-Querverweise zu NIS-2/TISAX/DORA, WiBA-Checklisten, § 44 BSIG als Erfüllung von § 30, Zahl der Praktiken (19–20 nur Sekundärquelle).
+Querverweise zu NIS-2/TISAX/DORA, WiBA-Checklisten, Zahl der Praktiken (19–20 nur Sekundärquelle).
+
+§ 44 BSIG (am Gesetzestext gelesen, `docs/compliance/rechtstexte/BSIG_2025_DE.pdf`): gilt für Einrichtungen der Bundesverwaltung. Deren Mindestanforderungen ergeben sich aus den BSI-Standards und dem Grundschutzkompendium sowie den Mindeststandards; ihre Umsetzung gewährleistet die Erfüllung von § 30 (Abs. 2), soweit die Kommission keinen weitergehenden Durchführungsrechtsakt nach NIS-2 Art. 21(5) erlässt. Für private Einrichtungen folgt daraus nichts. Das Gesetz sagt, das Bundesamt modernisiere den IT-Grundschutz bis 1. Januar 2026; „Grundschutz++“ steht nicht im Gesetzestext.
 
 ## Im Tool
 Framework `BSI-GSPP` (`app:load-bsi-grundschutz-plusplus`), Mappings Kompendium→GS++ und GS++-Pivot, Gap-Ansicht mit Umschalter,

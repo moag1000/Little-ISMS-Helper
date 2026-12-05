@@ -1,6 +1,6 @@
 # EU-DSGVO / GDPR - Datenschutz-Grundverordnung
 
-> **Belegstand 2026-12-05:** Artikelangaben dieser Datei und des DSB-Skills (Art. 7, 12(3), 33, 35, 36, 37, 83) sind **nicht** am Verordnungstext geprüft: der Abruf des Textes (EUR-Lex/Cellar) lieferte nur die Erwägungsgründe. Fristen und Bußgeldstufen vor Verwendung gegen Verordnung (EU) 2016/679 prüfen. Zum Belegen fehlt: das amtliche PDF der DSGVO in `docs/compliance/rechtstexte/`.
+> **Belegstand 2026-12-05:** Art. 7, 12(3)/(5), 33, 35, 36, 37 und 83 sind am amtlichen Text der Verordnung (EU) 2016/679 (DE, `docs/compliance/rechtstexte/DSGVO_VO_2016-679_DE.pdf`) gelesen und, wo nötig, korrigiert. Alle übrigen Artikelangaben dieser Datei sind weiterhin nicht am Text geprüft.
 ## Schnellreferenz für Datenschutzbeauftragten
 
 ### Überblick
@@ -133,7 +133,7 @@
 - **(1) Nachweis:** Verantwortlicher muss nachweisen können (Beweislast!)
 - **(2) Verständlichkeit:** Klar, leicht zugänglich, verständliche Sprache
 - **(3) Widerruf:** Jederzeit, so einfach wie Erteilung
-- **(4) Kopplungsverbot:** Einwilligung nicht Bedingung für Vertrag (wenn nicht erforderlich)
+- **(4) Freiwilligkeit:** Bei der Beurteilung wird in größtmöglichem Umfang berücksichtigt, ob die Vertragserfüllung von einer nicht erforderlichen Einwilligung abhängt (kein striktes Verbot im Wortlaut)
 
 ### Art. 8 - Einwilligung Kinder (Information Society Services)
 
@@ -178,7 +178,7 @@
 
 **Art. 12 - Transparente Information, Kommunikation, Modalitäten**
 - **(1) Präzise, transparent, verständlich, leicht zugänglich, klare/einfache Sprache**
-- **(3) Frist:** Antwort auf Betroffenenanfragen binnen **1 Monat** (verlängerbar auf 3 Monate bei Komplexität)
+- **(3) Frist:** Maßnahmen auf Anträge nach Art. 15–22 **unverzüglich, in jedem Fall binnen 1 Monat**; um weitere **2 Monate** verlängerbar (Komplexität, Zahl der Anträge), die Person ist binnen 1 Monat mit Gründen zu unterrichten
 - **(5) Unentgeltlich** (erste Anfrage), bei exzessiven Anfragen: angemessenes Entgelt oder Ablehnung
 
 ### Abschnitt 2: Informationspflichten (Art. 13-14)
@@ -385,7 +385,7 @@ Betroffener hat Recht auf:
 
 ### Art. 33 - Meldung von Verletzungen an Aufsichtsbehörde
 
-**Frist: 72 Stunden** nach Bekanntwerden (außer unwahrscheinlich, dass Risiko für Rechte/Freiheiten)
+**Frist: unverzüglich und möglichst binnen 72 Stunden** nach Bekanntwerden (außer die Verletzung führt voraussichtlich nicht zu einem Risiko für Rechte und Freiheiten)
 
 **Inhalt Art. 33(3):**
 - a) **Art der Verletzung** (Kategorien betroffener Personen + Daten, ungefähre Zahl Betroffener + Datensätze)
@@ -423,7 +423,7 @@ Betroffener hat Recht auf:
 - c) **Bewertung Risiken** für Rechte/Freiheiten
 - d) **Abhilfemaßnahmen** (Garantien, Sicherheitsvorkehrungen, Verfahren zum Schutz)
 
-**Art. 35(4) Anhörung DSB:** DSB berät (verpflichtend!)
+**Art. 35(2) Rat des DSB:** bei der Durchführung ist der Rat des Datenschutzbeauftragten einzuholen, sofern einer benannt ist (Art. 35(4)/(5) sind die Listen der Aufsichtsbehörde)
 
 **Art. 35(9) Anhörung Betroffene:** Einholung Standpunkte (wo angebracht)
 
@@ -433,7 +433,7 @@ Betroffener hat Recht auf:
 
 **Pflicht wenn:** DSFA zeigt **hohes Risiko** und Verantwortlicher kann dieses nicht ausreichend eindämmen
 
-**Frist:** Aufsichtsbehörde berät binnen **8 Wochen** (verlängerbar auf 14 Wochen bei Komplexität)
+**Frist (Art. 36(2)):** Aufsichtsbehörde unterbreitet schriftliche Empfehlungen binnen bis zu **8 Wochen**, um 6 Wochen verlängerbar (= 14), Mitteilung der Verlängerung binnen eines Monats; Fristen können ausgesetzt werden, bis angeforderte Informationen vorliegen
 
 ### Art. 37 - Benennung Datenschutzbeauftragter (DSB)
 
@@ -442,7 +442,7 @@ Betroffener hat Recht auf:
 - b) **Kerntätigkeit** erfordert umfangreiche regelmäßige systematische Überwachung
 - c) **Kerntätigkeit** umfangreiche Verarbeitung besonderer Kategorien (Art. 9) oder strafrechtlicher Daten
 
-**Nationale Regelung:** BDSG § 38 - >20 Personen ständig mit automatisierter Verarbeitung
+**Nationale Regelung:** BDSG § 38 - in der Regel mindestens 20 Personen ständig mit automatisierter Verarbeitung (Wortlaut: `bdsg-reference.md`)
 
 ### Art. 38 - Stellung DSB
 - Rechtzeitige Einbindung
@@ -583,26 +583,29 @@ Anforderungen:
 
 **Geldbußen bis zu:**
 - **10 Mio. € oder 2% weltweiten Jahresumsatzes** (je nachdem welcher Betrag höher - Art. 83(4)):
-  - Verstoß gegen Auftragsverarbeiter-Pflichten (Art. 28, 29)
-  - Verstoß gegen Zertifizierungsstelle (Art. 42, 43)
-  - Verstoß gegen Überwachungsstelle (Art. 41(4))
+  - Pflichten von Verantwortlichen und Auftragsverarbeitern nach Art. 8, 11, 25 bis 39, 42 und 43 (u. a. Art. 25, 28, 30, 32, 33, 35, 37)
+  - Pflichten der Zertifizierungsstelle (Art. 42, 43)
+  - Pflichten der Überwachungsstelle (Art. 41(4))
 
 - **20 Mio. € oder 4% weltweiten Jahresumsatzes** (je nachdem welcher Betrag höher - Art. 83(5)):
   - Verstoß gegen Grundprinzipien (Art. 5, 6, 7, 9)
   - Verstoß gegen Betroffenenrechte (Art. 12-22)
   - Verstoß gegen Drittlandübermittlung (Art. 44-49)
-  - Verstoß gegen Anordnungen Aufsichtsbehörde (Art. 58(2))
+  - Pflichten aus mitgliedstaatlichem Recht nach Kapitel IX (z. B. Beschäftigtendatenschutz)
+  - Nichtbefolgung einer Anweisung oder Beschränkung der Aufsichtsbehörde nach Art. 58(2) bzw. Verweigerung des Zugangs nach Art. 58(1) (Art. 83(5) e, 83(6))
 
-**Kriterien Art. 83(2):**
-- Art, Schwere, Dauer
-- Vorsatz/Fahrlässigkeit
-- Abhilfemaßnahmen
-- Technische/organisatorische Maßnahmen (Art. 25, 32)
-- Frühere Verstöße
-- Zusammenarbeit mit Aufsichtsbehörde
-- Kategorien betroffener Daten (Art. 9, 10)
-- Meldung (Art. 33, 34)
-- Zertifizierung (Art. 42, 43)
+**Kriterien Art. 83(2) (a–k):**
+- a) Art, Schwere und Dauer, Zahl der Betroffenen, Schadensausmaß
+- b) Vorsatz oder Fahrlässigkeit
+- c) Maßnahmen zur Minderung des Schadens
+- d) Grad der Verantwortung unter Berücksichtigung der Maßnahmen nach Art. 25 und 32
+- e) frühere Verstöße
+- f) Zusammenarbeit mit der Aufsichtsbehörde
+- g) betroffene Datenkategorien
+- h) Art und Weise, wie der Verstoß bekannt wurde (insbesondere Mitteilung durch den Verantwortlichen)
+- i) Einhaltung früher angeordneter Maßnahmen nach Art. 58(2)
+- j) genehmigte Verhaltensregeln (Art. 40) oder Zertifizierungsverfahren (Art. 42)
+- k) sonstige erschwerende oder mildernde Umstände (z. B. erlangte finanzielle Vorteile)
 
 ---
 

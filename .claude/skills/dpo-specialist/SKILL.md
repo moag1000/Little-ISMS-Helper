@@ -118,7 +118,7 @@ Process → 6-Step Workflow:
 
 - **Granular** — pro Zweck einzeln
 - **Informiert** — Klare Sprache, kein Fachchinesisch
-- **Frei** — Keine Kopplung an Vertragsleistung wenn nicht erforderlich
+- **Freiwillig** — Kopplung an eine nicht erforderliche Vertragsleistung wird bei der Beurteilung stark gewichtet (Art. 7(4))
 - **Widerrufbar** — Widerruf so einfach wie Erteilung
 - **Versioniert** — Bei Zweckänderung neue Einwilligung einholen
 
@@ -126,7 +126,7 @@ Process → 6-Step Workflow:
 
 ---
 
-## DSGVO Bußgeldrahmen (Art. 83) — Beträge und Artikelzuordnung am Text nicht geprüft
+## DSGVO Bußgeldrahmen (Art. 83) — am Verordnungstext geprüft (Art. 83(4)/(5))
 
 | Verstoßstufe | Max | Beispiele |
 |---|---|---|
