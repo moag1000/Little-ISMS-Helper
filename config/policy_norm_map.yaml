@@ -1189,3 +1189,36 @@ top_level:
         'PERF.1.3': [3]
         'STM.1.1': [13]
         'STM.1.2': [13]
+# Acceptable use: the rules every person follows; technical requirements stay in the topic policies it refers to.
+# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(g) basic cyber hygiene; implementing
+# regulation (EU) 2024/2690 annex no. 8.1.1 (staff, members of the management bodies and direct suppliers apply cyber
+# hygiene practices; recital 20 names clean desk and screen, multi-factor authentication, safe e-mail and browsing,
+# phishing and remote work). The awareness programme (8.1.2, 8.1.3) is the human resources security policy's. The old
+# DORA extension cited "Art. 9.4", which has no acceptable-use rule; DORA is left out. Mobile work (A.6.7, A.7.9, A.8.1,
+# SENS.9.x) and return (A.5.11, BES.6.6, PERS.6.1) point at the sentences that refer to their policies; KONF.3.x
+# (device configuration) belong to the mobile devices policy, SENS.8.6 (escorting externals) to the physical security
+# policy, ASST.2.1.1 (information ownership) to the asset management policy, ISO 27701 A.7.3.6 (data subject
+# requests) to the data protection policy.
+acceptable_use:
+    iso27001:
+        'A.5.10': [3, 4, 5, 6, 7]
+        'A.5.11': [11]
+        'A.6.7': [8]
+        'A.7.9': [8]
+        'A.8.1': [4, 8]
+    nis2:
+        'Art. 21(2)(g)': [3, 5, 6]
+        'DVO (EU) 2024/2690 Anhang Nr. 8.1.1': [2, 3]
+    iso27701:
+        'A.7.2.2': [9]
+    gspp:
+        'ASST.3.1': [3, 12]
+        'BES.6.6': [11]
+        'PERS.6.1': [11]
+        'SENS.8.1': [5]
+        'SENS.9.1': [8]
+        'SENS.9.2': [8]
+        'SENS.9.3': [8]
+        'SENS.9.4': [8]
+        'SENS.9.5': [8]
+        'SENS.9.6': [8]

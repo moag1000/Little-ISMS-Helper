@@ -468,6 +468,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Genehmigung durch die Leitungsorgane, Kennzahlen, die Trennung unvereinbarer Aufgaben und die Liste der Richtlinien
   dazu, mit DORA die jährliche Überprüfung des IKT-Risikomanagementrahmens und die unabhängige Kontrollfunktion.
   Betreiber: Leitlinie neu erzeugen; unter NIS-2 die Leitlinie von der Leitung genehmigen lassen.
+  Ebenso die Richtlinie zur akzeptablen Nutzung von Informationen und Werten (am Primärtext: NIS-2 Art. 21 Abs. 2
+  Buchst. g, NIS-2-DVO 2024/2690 Anhang Nr. 8.1.1): die Regeln, die jede Person selbst einhält (freigegebene Geräte,
+  Anwendungen und Speicherorte, eigene Kennung, gesperrter Bildschirm, leerer Schreibtisch, E-Mail und Internet,
+  KI-Werkzeuge, Meldung, Bestätigung). Mobiles Arbeiten, Rückgabe und Disziplinarverfahren stehen nur noch in ihren
+  Richtlinien. Betreiber: Richtlinie neu erzeugen und von den Beschäftigten bestätigen lassen.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

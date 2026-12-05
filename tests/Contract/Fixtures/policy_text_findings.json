@@ -10,7 +10,5 @@
     "fixed_period|en|identity_management": 1,
     "fixed_period|en|information_classification": 3,
     "fixed_period|en|information_transfer": 2,
-    "foreign_norm|de|acceptable_use": 2,
-    "foreign_norm|de|threat_intelligence": 1,
-    "foreign_norm|en|acceptable_use": 2
+    "foreign_norm|de|threat_intelligence": 1
 }

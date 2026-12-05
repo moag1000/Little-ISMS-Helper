@@ -113,78 +113,48 @@ policy:
                         placeholder: 'Beispiel: "Als Finanzdienstleister sind wir verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
         acceptable_use:
             v1:
-                title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Assets'
+                title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Werten'
                 body: |-
-                    # Richtlinie zur akzeptablen Nutzung von Informationen und Assets der {{ tenant.legal_name }}
-
-                    *Norm-Anker: ISO/IEC 27001:2022 Annex A.5.10, ISO/IEC 27002:2022 § 5.10 | Prüfintervall: {{ review.interval_months }} Monate*
+                    # Richtlinie zur akzeptablen Nutzung von Informationen und Werten der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie definiert die Regeln für die akzeptable Nutzung von Informationen und anderen zugehörigen Assets gemäß ISO/IEC 27002:2022 § 5.10 ("Rules for the acceptable use of information and other associated assets shall be identified, documented and implemented"). Sie schützt die Vertraulichkeit, Integrität und Verfügbarkeit der Informations-Assets der {{ tenant.legal_name }} und konkretisiert die Informationssicherheits-Leitlinie.
+                    Diese Richtlinie legt fest, wie Informationen, Geräte, Anwendungen und Dienste der {{ tenant.legal_name }} genutzt werden dürfen. Sie fasst die Regeln zusammen, die jede Person im Arbeitsalltag selbst einhält; die technischen und organisatorischen Vorgaben stehen in den themenspezifischen Richtlinien, auf die sie verweist.
 
                     ## 2. Geltungsbereich
-                    Diese Richtlinie gilt für alle Beschäftigten (unbefristet, befristet, in Probezeit), Auftragnehmer, Praktikantinnen und Praktikanten, Werkstudierende sowie alle Drittparteien mit Zugang zu Informations-Assets der Organisation. Erfasst sind alle Asset-Kategorien gemäß A.5.9:
+                    Die Richtlinie gilt für alle Beschäftigten, die Mitglieder der Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} haben. Sie gilt für alle Informationen, gleich in welcher Form, und für alle Geräte, Anwendungen und Dienste, die die {{ tenant.legal_name }} bereitstellt oder freigegeben hat.
 
-                    - Hardware: Notebooks, Desktop-PCs, Smartphones, Tablets, Drucker, USB-Speichermedien;
-                    - Software: Betriebssysteme, Geschäftsanwendungen, Cloud-Konten, Kommunikationsdienste;
-                    - Informationen: digitale und physische Dokumente, Datenbanken, Backups, E-Mail-Archive;
-                    - Dienste: VPN, Telefonie, Videokonferenzen, KI-Werkzeuge.
+                    ## 3. Grundsätze
+                    Informationen und Werte der {{ tenant.legal_name }} werden für dienstliche Zwecke genutzt; private Nutzung ist nur in dem Umfang zulässig, den die {{ tenant.legal_name }} schriftlich geregelt hat. Jede Person greift nur auf Informationen zu, die sie für ihre Aufgabe braucht, und behandelt sie nach ihrer Klassifizierung gemäß der Richtlinie zur Klassifizierung und Handhabung von Informationen. Schutzmechanismen werden weder abgeschaltet noch umgangen. Wer nicht sicher ist, ob eine Nutzung zulässig ist, fragt vorher den CISO.{{#nis2}} Die Regeln dieser Richtlinie sind die grundlegenden Verfahren der Cyberhygiene für Nutzer; sie gelten auch für die Mitglieder der Leitungsorgane und, soweit angemessen, für direkte Anbieter und Diensteanbieter.{{/nis2}}
 
-                    ## 3. Allgemeine Grundsätze
-                    1. Informations-Assets werden ausschließlich für dienstliche Zwecke genutzt. Gelegentliche private Nutzung ist nur im Rahmen der separat geregelten Privatnutzungs-Vereinbarung zulässig.
-                    2. Beschäftigte handeln gemäß der Klassifizierungs- und Handhabungs-Richtlinie ({{ data.classification_levels }} Klassifizierungsstufen).
-                    3. Die Nutzung erfolgt unter Beachtung des Need-to-know-Prinzips und der Zugriffskontroll-Richtlinie.
-                    4. Verstöße werden gemäß Personalsicherheits-Richtlinie sanktioniert.
+                    ## 4. Geräte, Anwendungen und Speicherorte
+                    Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie zur sicheren Konfiguration.
 
-                    ## 4. Erlaubte Nutzung
-                    - Verarbeitung dienstlicher Informationen auf von der Organisation genehmigten Geräten und Diensten.
-                    - Speicherung dienstlicher Daten ausschließlich auf zugelassenen Speicherorten (siehe Anlage *Genehmigte Datenspeicher*).
-                    - Nutzung dienstlicher E-Mail-Adressen ausschließlich für dienstliche Korrespondenz.
-                    - Nutzung von KI-Werkzeugen ausschließlich auf der Liste der freigegebenen KI-Tools (siehe Anlage); Eingabe von Informationen ab Klassifizierung *intern* in nicht-freigegebene KI-Tools ist untersagt.
+                    ## 5. Anmeldung, Arbeitsplatz und Bildschirm
+                    Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Richtlinie für Authentisierungsinformationen. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
 
-                    ## 5. Verbotene Nutzung
-                    Folgende Handlungen sind ausdrücklich untersagt:
+                    ## 6. E-Mail, Internet und Zusammenarbeit
+                    Absender, Links und Anhänge werden vor dem Öffnen auf Plausibilität geprüft; verdächtige Nachrichten werden nicht beantwortet, sondern gemeldet. Vertrauliche Informationen werden nur über die Kanäle übertragen, die die Richtlinie zur Informationsübertragung vorsieht; dienstliche E-Mails werden nicht automatisch an private Adressen weitergeleitet. Rechtswidrige Inhalte werden weder abgerufen noch verbreitet. Im Namen der {{ tenant.legal_name }} äußert sich in sozialen Medien und anderen öffentlichen Kanälen nur, wer dafür freigegeben ist.
 
-                    - Weitergabe von Authentisierungsinformationen (Passwörter, Tokens, MFA-Codes) an Dritte oder Kolleginnen und Kollegen.
-                    - Installation nicht freigegebener Software auf dienstlichen Geräten (siehe Härtungs- und Konfigurations-Richtlinie).
-                    - Umgehung von Sicherheitskontrollen (z. B. Deaktivierung der Festplattenverschlüsselung, Umgehung des Web-Filters, Nutzung privater VPN-Dienste).
-                    - Speicherung dienstlicher Informationen auf privaten Cloud-Konten oder privaten USB-Sticks.
-                    - Versand vertraulicher Informationen über unverschlüsselte Kanäle entgegen der Informationsübertragungs-Richtlinie.
-                    - Nutzung dienstlicher Geräte zu rechtswidrigen Zwecken (illegale Downloads, urheberrechtsverletzende Inhalte, Hass-Inhalte).
-                    - Vertretung der Organisation in sozialen Medien ohne ausdrückliche Genehmigung der Kommunikationsabteilung.
-                    - Eingabe personenbezogener Daten oder Geschäftsgeheimnisse in öffentliche KI-Werkzeuge.
+                    ## 7. KI-Werkzeuge
+                    Es werden nur KI-Werkzeuge genutzt, die im Inventar der Werte freigegeben sind, und nur mit Informationen bis zu der Klassifizierungsstufe, für die sie freigegeben sind. Personenbezogene Daten werden nur eingegeben, wenn das Werkzeug dafür freigegeben ist. Ergebnisse werden geprüft, bevor sie verwendet oder weitergegeben werden.
 
-                    ## 6. Mobile Geräte und Wechselmedien
-                    Die Nutzung mobiler dienstlicher Geräte (Notebook, Smartphone, Tablet) folgt der *Richtlinie für mobile Geräte und Telearbeit*. Wechselmedien (USB-Sticks, externe Festplatten) dürfen nur in der durch die IT zugelassenen, hardwareverschlüsselten Form genutzt werden. Private Wechselmedien sind an dienstlichen Geräten untersagt.
+                    ## 8. Arbeit außerhalb der Standorte
+                    Für mobile Geräte, private Geräte und die Arbeit im Homeoffice, unterwegs und auf Reisen gilt die Richtlinie für mobile Geräte und mobiles Arbeiten.
 
-                    ## 7. BYOD und private E-Mail
-                    Die Nutzung privater Geräte (Bring Your Own Device) ist nur zulässig, sofern diese durch die IT in das Mobile-Device-Management eingebunden und durch eine separate BYOD-Vereinbarung freigegeben sind. Die Nutzung privater E-Mail-Adressen für dienstliche Zwecke ist untersagt.
+                    ## 9. Protokollierung und Kontrolle
+                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie zur Protokollierung und Überwachung protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
 
-                    ## 8. Internet, soziale Medien und KI-Werkzeuge
-                    1. Internetnutzung wird gemäß Netzwerk-Sicherheits-Richtlinie protokolliert. Eine missbräuchliche Nutzung wird gemäß Personalsicherheits-Richtlinie verfolgt.
-                    2. Beiträge in sozialen Medien, die als Vertretung der Organisation aufgefasst werden könnten, bedürfen der vorherigen Freigabe der Kommunikationsabteilung.
-                    3. Bei der Nutzung freigegebener KI-Werkzeuge gilt: keine Eingabe vertraulicher oder personenbezogener Daten; Ausgaben sind kritisch zu prüfen und nicht ungeprüft als Entscheidungsgrundlage zu verwenden.
+                    ## 10. Meldung
+                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
 
-                    ## 9. Hinweis zur Protokollierung und Überwachung
-                    Die Organisation protokolliert die Nutzung von IT-Systemen gemäß Protokollierungs- und Monitoring-Richtlinie zu Zwecken der Informationssicherheit, der Störungsanalyse und der Compliance. Die Verarbeitung erfolgt im Einklang mit DSGVO Art. 6 Abs. 1 lit. c und f, BDSG sowie geltenden Betriebsvereinbarungen mit dem Betriebsrat. Eine inhaltliche Überwachung der Korrespondenz erfolgt nicht ohne konkreten Anlass und ohne Einbindung des Datenschutzbeauftragten {{ roles.dpo.fullName }}.
+                    ## 11. Rückgabe
+                    Bei Ende der Beschäftigung oder des Auftrags werden Werte nach der Richtlinie zum Management von Informationswerten zurückgegeben.
 
-                    ## 10. Rückgabe von Assets
-                    Bei Beendigung des Beschäftigungsverhältnisses oder bei Änderung der Tätigkeit sind alle überlassenen Assets vollständig und unbeschädigt zurückzugeben (A.5.11 *Return of assets*). Dies umfasst Hardware, Wechselmedien, Schlüssel, Ausweise, Tokens und alle in Papierform gehaltenen dienstlichen Informationen.
+                    ## 12. Bestätigung und Verstöße
+                    Jede Person bestätigt vor dem ersten Zugang und nach jeder wesentlichen Änderung, dass sie diese Richtlinie zur Kenntnis genommen hat. Verstöße werden nach dem Verfahren der Richtlinie zur Personalsicherheit behandelt; für Externe gelten die vertraglichen Regelungen.
 
-                    ## 11. Meldung von Sicherheitsereignissen
-                    Beschäftigte sind verpflichtet, vermutete oder festgestellte Sicherheitsereignisse sofort über den dokumentierten Meldekanal (Service-Desk / security@{{ tenant.legal_name }}) zu melden (A.6.8 *Information security event reporting*). Die Bearbeitung erfolgt gemäß Richtlinie zum Sicherheitsvorfallsmanagement.
-
-                    ## 12. Sanktionen
-                    Verstöße gegen diese Richtlinie werden gemäß Personalsicherheits-Richtlinie und A.6.4 ("Disciplinary process") sanktioniert. Bei schwerwiegenden Verstößen können arbeitsrechtliche, zivilrechtliche oder strafrechtliche Konsequenzen folgen. Drittparteien drohen vertragliche Konsequenzen gemäß A.5.20. Die Bewertung von Einzelfällen erfolgt im Vier-Augen-Prinzip durch HR-Leitung und CISO {{ roles.ciso.fullName }} unter Hinzuziehung des Datenschutzbeauftragten {{ roles.dpo.fullName }} bei datenschutzrelevanten Sachverhalten.
-
-                    ## 13. Schulung und Bestätigung
-                    Sämtliche Beschäftigte bestätigen die Kenntnisnahme dieser Richtlinie im Onboarding sowie bei jeder wesentlichen Aktualisierung. Die Bestätigung erfolgt elektronisch über das Schulungs- und Awareness-Modul gemäß Personalsicherheits-Richtlinie und wird revisionssicher gespeichert. Schulungsinhalte umfassen typische Beispielszenarien (Phishing, Tailgating, Shoulder-Surfing) sowie branchenspezifische Risikolagen gemäß Threat-Intelligence-Auswertung.
-
-                    ## 14. Prüfintervall
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate sowie bei Änderungen der Arbeitsweise (z. B. neue BYOD-Programme, Einführung neuer Cloud-Dienste, Änderung der KI-Tool-Strategie, Einführung neuer Kollaborations-Werkzeuge) überprüft. Wesentliche Änderungen werden allen Beschäftigten kommuniziert und erfordern eine erneute Bestätigung gemäß Abschnitt 13.
-
-                    ## 15. Verbundene Annex-A-Maßnahmen
-                    A.5.10, A.5.11 (Return of assets), A.6.7 (Remote working), A.7.9 (Security of off-premises assets), A.8.1 (User endpoint devices).
+                    ## 13. Ausnahmen und Überprüfung
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt. Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Arbeitsweise, der Werkzeuge oder der Risiken.
                 tailoring_field:
                     byod_stance:
                         label: 'Haltung zu BYOD (Bring Your Own Device)'
@@ -995,7 +965,7 @@ policy:
                     Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
 
                     ## 5. Lebenszyklus und Nutzung
-                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Assets.
+                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Werten.
 
                     ## 6. Wechseldatenträger
                     Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.

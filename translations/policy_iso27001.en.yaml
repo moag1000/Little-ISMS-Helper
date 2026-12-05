@@ -117,74 +117,44 @@ policy:
                 body: |-
                     # Acceptable Use Policy of {{ tenant.legal_name }}
 
-                    *Normative anchor: ISO/IEC 27001:2022 Annex A.5.10, ISO/IEC 27002:2022 § 5.10 | Review interval: {{ review.interval_months }} months*
-
                     ## 1. Purpose
-                    This policy sets out the rules for the acceptable use of information and other associated assets in accordance with ISO/IEC 27002:2022 § 5.10: *"Rules for the acceptable use of information and other associated assets shall be identified, documented and implemented."* It safeguards the confidentiality, integrity and availability of the information assets of {{ tenant.legal_name }} and gives effect to the Information Security Policy.
+                    This policy sets out how information, devices, applications and services of {{ tenant.legal_name }} may be used. It collects the rules that every person follows in daily work; the technical and organisational requirements are in the topic-specific policies it refers to.
 
                     ## 2. Scope
-                    This policy applies to all employees (permanent, fixed-term, on probation), contractors, interns, working students and all third parties with access to information assets of the organisation. The asset categories covered under A.5.9 include:
+                    The policy applies to all staff, the members of management and to external parties with access to information or systems of {{ tenant.legal_name }}. It applies to all information, in whatever form, and to all devices, applications and services that {{ tenant.legal_name }} provides or has approved.
 
-                    - hardware: laptops, desktops, smartphones, tablets, printers, removable storage devices;
-                    - software: operating systems, business applications, cloud accounts, communications services;
-                    - information: digital and physical documents, databases, backups, e-mail archives;
-                    - services: virtual private networks, telephony, video conferencing, AI tools.
+                    ## 3. Principles
+                    Information and assets of {{ tenant.legal_name }} are used for business purposes; private use is permitted only to the extent {{ tenant.legal_name }} has laid down in writing. Every person accesses only the information they need for their task and handles it according to its classification under the information classification and handling policy. Protection mechanisms are neither switched off nor bypassed. Anyone unsure whether a use is permitted asks the CISO beforehand.{{#nis2}} The rules of this policy are the basic cyber hygiene practices for users; they also apply to the members of the management bodies and, where appropriate, to direct suppliers and service providers.{{/nis2}}
 
-                    ## 3. General Principles
-                    1. Information assets are used solely for business purposes. Occasional personal use is permitted only as set out in the separate Personal Use Agreement.
-                    2. Personnel act in accordance with the Information Classification & Handling Policy ({{ data.classification_levels }} classification levels).
-                    3. Use is governed by the need-to-know principle and the Access Control Policy.
-                    4. Breaches are addressed under the Human Resources Security Policy.
+                    ## 4. Devices, applications and storage locations
+                    Business information is processed only on approved devices, with approved applications and in approved storage locations; these are listed in the asset inventory. Private storage, private cloud accounts and private e-mail addresses are not used for business information. Software is installed only from approved sources, under the secure configuration policy.
 
-                    ## 4. Permitted Use
-                    - Processing of business information on devices and services approved by the organisation.
-                    - Storage of business data only at approved locations (see Annex *Approved Data Repositories*).
-                    - Use of corporate e-mail addresses only for business correspondence.
-                    - Use of AI tools only from the approved list (see annex); inputting information of classification *internal* or above into non-approved AI tools is prohibited.
+                    ## 5. Sign-in, workplace and screen
+                    Every person signs in only with their own identifier, does not share their credentials and uses the second factor where it is provided; the details are in the authentication information policy. Anyone leaving the workplace locks the screen. Confidential documents and media are not left out but locked away, and printouts are taken from the printer immediately.
 
-                    ## 5. Prohibited Use
-                    The following acts are expressly prohibited:
+                    ## 6. E-mail, internet and collaboration
+                    Senders, links and attachments are checked for plausibility before opening; suspicious messages are not answered but reported. Confidential information is transferred only through the channels provided by the information transfer policy; business e-mails are not forwarded automatically to private addresses. Unlawful content is neither accessed nor distributed. Only persons authorised to do so speak on behalf of {{ tenant.legal_name }} on social media and other public channels.
 
-                    - sharing of authentication information (passwords, tokens, MFA codes) with third parties or colleagues;
-                    - installation of non-approved software on corporate devices (see Secure Configuration Policy);
-                    - circumvention of security controls (for example disabling disk encryption, bypassing the web filter, using private VPN services);
-                    - storage of business information in private cloud accounts or on private removable media;
-                    - sending of confidential information through unencrypted channels in breach of the Information Transfer Policy;
-                    - use of corporate devices for unlawful purposes (illegal downloads, copyright-infringing content, hate content);
-                    - representing the organisation on social media without explicit authorisation from Communications;
-                    - submitting personal data or trade secrets to public AI tools.
+                    ## 7. AI tools
+                    Only AI tools approved in the asset inventory are used, and only with information up to the classification level for which they are approved. Personal data is entered only if the tool is approved for it. Results are checked before they are used or passed on.
 
-                    ## 6. Mobile Devices and Removable Media
-                    The use of corporate mobile devices (laptop, smartphone, tablet) follows the Mobile Device & Remote Working Policy. Removable media (USB sticks, external hard drives) may only be used in IT-approved hardware-encrypted form. Private removable media are prohibited on corporate devices.
+                    ## 8. Working away from the premises
+                    Mobile devices, private devices and work from home, on the move and when travelling are governed by the mobile devices and remote working policy.
 
-                    ## 7. BYOD and Private E-Mail
-                    The use of private devices (Bring Your Own Device) is permitted only where the device is enrolled in the organisation's mobile device management and a separate BYOD agreement has been signed. The use of private e-mail addresses for business purposes is prohibited.
+                    ## 9. Logging and monitoring
+                    Use of the systems is logged to protect information under the logging and monitoring policy. Communication content is not evaluated without cause. Evaluations about individual persons take place only for a defined purpose, on a legal basis and after involving the employee representatives and the data protection officer.
 
-                    ## 8. Internet, Social Media and AI Tools
-                    1. Internet usage is logged in line with the Network Security Policy. Misuse is addressed under the Human Resources Security Policy.
-                    2. Posts on social media that may be perceived as representing the organisation require prior approval by Communications.
-                    3. When using approved AI tools, no confidential or personal data shall be entered; outputs shall be critically reviewed and shall not be used as a sole basis for decisions without verification.
+                    ## 10. Reporting
+                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the information security incident management policy.
 
-                    ## 9. Notice on Logging and Monitoring
-                    The organisation logs the use of IT systems pursuant to the Logging & Monitoring Policy for the purposes of information security, incident analysis and compliance. Processing complies with Article 6(1)(c) and (f) GDPR, the German BDSG, and the works-council agreements in place. Content monitoring of correspondence does not take place absent specific cause and without involvement of the Data Protection Officer {{ roles.dpo.fullName }}.
+                    ## 11. Return
+                    At the end of employment or of an engagement, assets are returned under the asset management policy.
 
-                    ## 10. Return of Assets
-                    On termination of employment or change of role, all assets provided by the organisation shall be returned without undue delay and undamaged (A.5.11 *Return of assets*). This includes hardware, removable media, keys, badges, tokens and all paper-form business information.
+                    ## 12. Acknowledgement and breaches
+                    Every person confirms before first access and after every significant change that they have taken note of this policy. Breaches are handled under the procedure of the human resources security policy; for external parties the contractual provisions apply.
 
-                    ## 11. Reporting of Security Events
-                    Personnel are obliged to report suspected or confirmed security events immediately through the documented channel (Service Desk / security@{{ tenant.legal_name }}) under A.6.8 *Information security event reporting*. Handling follows the Information Security Incident Management Policy.
-
-                    ## 12. Sanctions
-                    Breaches of this policy are addressed pursuant to the Human Resources Security Policy and A.6.4 ("Disciplinary process"). Serious breaches may result in employment-law, civil-law or criminal-law consequences. Third parties face contractual consequences under A.5.20. Individual cases are assessed under the four-eyes principle by HR leadership and the CISO {{ roles.ciso.fullName }}, with the Data Protection Officer {{ roles.dpo.fullName }} consulted on matters concerning personal data.
-
-                    ## 13. Training and Acknowledgement
-                    All personnel acknowledge this policy on onboarding and on every material update. Acknowledgement is captured electronically through the training and awareness module under the Human Resources Security Policy and is retained in tamper-evident form. Training content includes typical scenarios (phishing, tailgating, shoulder surfing) and sector-specific risk profiles informed by threat intelligence.
-
-                    ## 14. Review Interval
-                    This policy is reviewed every {{ review.interval_months }} months and upon material changes to the working model (for example new BYOD programme, introduction of new cloud services, change to AI-tool strategy, introduction of new collaboration tools). Material changes are communicated to all personnel and require renewed acknowledgement under Section 13.
-
-                    ## 15. Linked Annex A Controls
-                    A.5.10, A.5.11 (Return of assets), A.6.7 (Remote working), A.7.9 (Security of off-premises assets), A.8.1 (User endpoint devices).
+                    ## 13. Exceptions and review
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO. This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a significant change in ways of working, tools or risks.
                 tailoring_field:
                     byod_stance:
                         label: 'BYOD (Bring Your Own Device) Stance'
