@@ -134,6 +134,7 @@ suggestions:
     kind:
         policy:
             revision: Richtlinie überarbeiten
+            merged: Richtlinie zusammengelegt
         record:
             transition: 'Statuswechsel (Assistent)'
         asset:
@@ -184,6 +185,8 @@ suggestions:
         soa:
             justification: SoA-Begründung aus Verknüpfungen
     kind_help:
+        policy:
+            merged: 'Eine Richtlinie ist in einer anderen aufgegangen: erst die aufnehmende Richtlinie neu erzeugen, nach ihrer Freigabe die alte archivieren.'
         record:
             transition: 'Ein Assistent schlägt vor, den Status zu ändern; erst die Annahme führt den Übergang aus.'
         asset:
@@ -251,6 +254,12 @@ suggestions:
             change: '%dimension% %from% → %to% (%reason%)'
             reason_dependency: 'erbt von %asset%'
             reason_bia: 'BIA %process%, RTO %rto% h'
+        policy_merged:
+            generate_title: '%policy% ist in eine andere Richtlinie aufgegangen'
+            generate_rationale: 'Der Inhalt von %policy% steht jetzt in einer anderen Richtlinie. Annehmen erzeugt diese neu als Entwurf; %policy% gilt weiter, bis der Entwurf freigegeben ist.'
+            archive_title: '%policy% archivieren'
+            archive_rationale: '%into% ist freigegeben und enthält den Inhalt von %policy%. Annehmen archiviert %policy%; die Fassung bleibt als Nachweis erhalten.'
+            archive_reason: 'In %into% aufgegangen.'
         policy_revision:
             title: '%policy% überarbeiten'
             rationale: 'Ein Wert, den die Richtlinie nennt, ist geändert: %changes%. Annehmen erzeugt einen neuen Entwurf; die freigegebene Fassung gilt, bis er freigegeben ist.'

@@ -16,11 +16,12 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Policy-Wizard ISO 27001 seed — fills the ISO 27002:2022 24-topic
- * catalogue plus 1 cross-cutting top-level template (ISO 27001 Cl. 5.2)
- * = 25 PolicyTemplate rows for `standard='iso27001'`.
+ * Policy-Wizard ISO 27001 seed — fills the topic policies plus the
+ * cross-cutting top-level template (ISO 27001 Cl. 5.2) as PolicyTemplate
+ * rows for `standard='iso27001'`. Topics merged into another policy are
+ * listed in RETIRED_TOPICS instead.
  *
- * Source of truth for the 24 topic-keys:
+ * Source of truth for the topic-keys:
  *   {@see \App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardTopicCatalogue::ISO27001_TOPICS}
  *
  * Source of truth for Annex-A mapping:
@@ -52,7 +53,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:policy-wizard:seed-iso27001',
-    description: 'Seeds the ISO 27001 top-level policy + 24 ISO 27002:2022 topic policies (25 PolicyTemplate rows).',
+    description: 'Seeds the ISO 27001 top-level policy and the topic policies (PolicyTemplate rows).',
 )]
 final class SeedIsoPolicyTemplatesCommand extends Command
 {
@@ -79,7 +80,20 @@ final class SeedIsoPolicyTemplatesCommand extends Command
     ];
 
     /**
-     * Canonical 25-row catalogue. Each row carries:
+     * Topics merged into another policy: their template rows are retired (inactive, archived) by a migration
+     * that reads this list, and {@see \App\Service\Suggestion\Kind\PolicyMergedKind} proposes for each
+     * organisation to generate the receiving policy and then to archive the merged one. `since` is the day of
+     * the merge: only a receiving policy generated on or after it contains the merged text.
+     *
+     * @var array<string, array{into: string, since: string}>
+     */
+    public const array RETIRED_TOPICS = [
+        'identity_management' => ['into' => 'access_control', 'since' => '2026-12-06'],
+        'authentication_information' => ['into' => 'access_control', 'since' => '2026-12-06'],
+    ];
+
+    /**
+     * Canonical catalogue (the top-level policy plus the topic policies). Each row carries:
      *   • `key`: `iso27001.<catalogue_topic>`
      *   • `topic`: catalogue topic key (matches PolicyWizardTopicCatalogue)
      *   • `translation_topic`: translation-key topic (overrides applied)
@@ -108,7 +122,7 @@ final class SeedIsoPolicyTemplatesCommand extends Command
      */
     public const array TEMPLATES = [
         // 0 — Cross-cutting Informationssicherheits-Leitlinie (Cl. 5.2).
-        // The only top-level template; the other 24 are themenspezifisch.
+        // The only top-level template; the others are themenspezifisch.
         [
             'key' => 'iso27001.top_level',
             'topic' => 'top_level',
@@ -182,38 +196,6 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.5.14', 'A.6.6', 'A.8.20', 'A.8.21', 'A.8.22', 'A.8.23', 'A.8.24'],
             'affected_functions' => ['CISO', 'IT_OPERATIONS'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 5 — Identity Management (A.5.16)
-        [
-            'key' => 'iso27001.identity_management',
-            'topic' => 'identity_management',
-            'translation_topic' => 'identity_management',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.16',
-            'linked_annex_a_controls' => ['A.5.16', 'A.5.18', 'A.8.5'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'HR'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 6 — Authentication Information (A.5.17)
-        [
-            'key' => 'iso27001.authentication_information',
-            'topic' => 'authentication_information',
-            'translation_topic' => 'authentication_information',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.17',
-            'linked_annex_a_controls' => ['A.5.17', 'A.8.5', 'A.5.16'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
             'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
             'requires_works_council_evidence' => false,

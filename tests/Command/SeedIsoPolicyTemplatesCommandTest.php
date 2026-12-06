@@ -21,8 +21,9 @@ use Symfony\Component\Console\Tester\CommandTester;
  * (`app:policy-wizard:seed-iso27001`):
  *   1. Idempotency — re-runs without `--force` are no-ops; `--force`
  *      updates every existing row.
- *   2. Exhaustive coverage — all 25 templates land (1 top_level + 24
- *      catalogue topics from PolicyWizardTopicCatalogue::ISO27001_TOPICS).
+ *   2. Exhaustive coverage — every template lands (top_level + every
+ *      catalogue topic from PolicyWizardTopicCatalogue::ISO27001_TOPICS),
+ *      and no merged topic (RETIRED_TOPICS) is seeded again.
  *   3. Per-row correctness — translation key paths follow the
  *      `policy.iso27001.<translation_topic>.v1.{title,body}` shape, with
  *      the documented 4 catalogue→translation overrides honoured.
@@ -66,10 +67,11 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         $command = $this->makeCommand();
         $tester = new CommandTester($command);
 
-        // First run: 25 created.
+        $count = \count(SeedIsoPolicyTemplatesCommand::TEMPLATES);
+        // First run: every template created.
         $exitCode = $tester->execute([]);
         self::assertSame(0, $exitCode);
-        self::assertCount(25, $this->persisted, 'first invocation creates all 25 ISO 27001 templates');
+        self::assertCount($count, $this->persisted, 'first invocation creates all ISO 27001 templates');
         $createdRows = $this->persisted;
 
         // Pre-populate the repository so the second run finds them.
@@ -80,7 +82,7 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         }
         $this->persisted = [];
 
-        // Second run without --force: 25 skipped, 0 persisted.
+        // Second run without --force: all skipped, 0 persisted.
         $tester->execute([]);
         self::assertCount(
             0,
@@ -88,28 +90,28 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
             'second invocation without --force is a no-op (idempotency)',
         );
         $output = $tester->getDisplay();
-        self::assertStringContainsString('skipped=25', $output);
+        self::assertStringContainsString('skipped=' . $count, $output);
 
         // Third run with --force: every existing row updated in place.
         $tester->execute(['--force' => true]);
-        self::assertCount(25, $this->persisted, '--force triggers update on every existing row');
+        self::assertCount($count, $this->persisted, '--force triggers update on every existing row');
     }
 
     #[Test]
-    public function test25TemplatesCreated(): void
+    public function testEveryTemplateCreated(): void
     {
         $command = $this->makeCommand();
         $tester = new CommandTester($command);
 
         $tester->execute([]);
-        self::assertCount(25, $this->persisted);
+        self::assertCount(\count(SeedIsoPolicyTemplatesCommand::TEMPLATES), $this->persisted);
 
         $keys = array_map(
             static fn (PolicyTemplate $t): ?string => $t->getKey(),
             $this->persisted,
         );
 
-        // 1 cross-cutting top-level + 24 catalogue topics
+        // 1 cross-cutting top-level + the catalogue topics
         $expected = ['iso27001.top_level'];
         foreach (PolicyWizardTopicCatalogue::ISO27001_TOPICS as $topic) {
             $expected[] = 'iso27001.' . $topic;
@@ -118,6 +120,10 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         sort($keys);
         sort($expected);
         self::assertSame($expected, $keys, 'seed must cover top_level + every catalogue topic');
+        foreach (SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS as $topic => $retired) {
+            self::assertNotContains('iso27001.' . $topic, $keys, $topic . ' is merged and must not be seeded again');
+            self::assertContains('iso27001.' . $retired['into'], $keys, $topic . ' must be merged into a seeded topic');
+        }
 
         // Every template carries standard='iso27001', is active, version=1,
         // and a NULL bsi_tier (ISO templates carry no BSI tier semantics).

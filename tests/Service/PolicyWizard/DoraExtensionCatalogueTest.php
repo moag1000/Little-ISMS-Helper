@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Policy-Wizard W4-A — DoraExtensionCatalogue unit tests.
  *
- * Verifies the 19-entry mapping (18 EXTENDS + 1 REPLACES) against the
+ * Verifies the 18-entry mapping (17 EXTENDS + 1 REPLACES; identity management merged into access control) against the
  * §10 cross-mapping in `docs/plans/policy-wizard/03-dora-input.md`.
  */
 final class DoraExtensionCatalogueTest extends TestCase
@@ -21,12 +21,12 @@ final class DoraExtensionCatalogueTest extends TestCase
     {
         $catalogue = new DoraExtensionCatalogue();
 
-        // §10 cross-mapping: 17 EXTENDS + 1 REPLACES (network_security)
-        // = 19 ISO topics that grow a DORA-Erweiterung section.
+        // §10 cross-mapping: 17 EXTENDS + 1 REPLACES (network_security) = 18 ISO topics
+        // (identity_management merged into access_control, 2026-12-06).
         self::assertSame(
-            19,
+            18,
             $catalogue->count(),
-            'catalogue must have exactly 19 ISO topics (18 EXTENDS + 1 REPLACES)',
+            'catalogue must have exactly 18 ISO topics (17 EXTENDS + 1 REPLACES)',
         );
 
         // Every entry must yield a non-empty article-ref list — defends

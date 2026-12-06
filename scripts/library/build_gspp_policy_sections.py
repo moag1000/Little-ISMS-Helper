@@ -104,8 +104,9 @@ def iso_topics() -> dict[str, list[str]]:
         flags=re.S,
     )
     topics = {topic: re.findall(r"'(A\.\d+\.\d+)'", controls) for topic, controls in pairs}
-    if len(topics) != 25:
-        raise SystemExit(f'expected 25 ISO topics in {ISO_SEED.name}, found {len(topics)}')
+    if len(topics) < 10 or 'top_level' not in topics:
+        # A parse failure, not a merge: merged topics leave TEMPLATES (RETIRED_TOPICS).
+        raise SystemExit(f'could not read the ISO topics from {ISO_SEED.name} (found {len(topics)})')
     return topics
 
 

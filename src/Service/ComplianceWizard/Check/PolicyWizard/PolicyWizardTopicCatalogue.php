@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Service\ComplianceWizard\Check\PolicyWizard;
 
 /**
- * Single source of truth for the 24 ISO 27002:2022 topic-keys that the
- * Policy-Wizard generates a topic-specific policy for.
+ * Single source of truth for the ISO 27002:2022 topic-keys that the
+ * Policy-Wizard generates a topic-specific policy for. Identity management
+ * and authentication information are part of access control (merged
+ * 2026-12, SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS).
  *
  * Reference: `docs/plans/policy-wizard/01-iso27001-input.md` §2 (topics 2.1
  * through 2.24). Used both by the {@see PolicyTopicPresentCheck} factory
@@ -16,15 +18,13 @@ namespace App\Service\ComplianceWizard\Check\PolicyWizard;
 final class PolicyWizardTopicCatalogue
 {
     /**
-     * @var list<string> the 24 ISO 27002 topic-keys, in §2.x order.
+     * @var list<string> the ISO 27002 topic-keys, in §2.x order.
      */
     public const ISO27001_TOPICS = [
         'acceptable_use',
         'access_control',
         'information_classification',
         'information_transfer',
-        'identity_management',
-        'authentication_information',
         'cryptography',
         'backup',
         'logging',

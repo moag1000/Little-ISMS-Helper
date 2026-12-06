@@ -473,6 +473,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Anwendungen und Speicherorte, eigene Kennung, gesperrter Bildschirm, leerer Schreibtisch, E-Mail und Internet,
   KI-Werkzeuge, Meldung, Bestätigung). Mobiles Arbeiten, Rückgabe und Disziplinarverfahren stehen nur noch in ihren
   Richtlinien. Betreiber: Richtlinie neu erzeugen und von den Beschäftigten bestätigen lassen.
+  Die Identitätsmanagement-Richtlinie und die Richtlinie für Authentisierungsinformationen sind in der
+  Zugriffsrichtlinie aufgegangen (17 Abschnitte: Identitäten, Eintritt/Wechsel/Austritt, technische Konten und
+  Geheimnisse, Berechtigungen, privilegierte Zugänge, Überprüfung, Anmeldung und Passwörter, Notfallzugänge). Die
+  Migration `Version20261206000000` stellt die beiden Vorlagen auf inaktiv und archiviert; erzeugte Dokumente bleiben
+  unverändert. Der neue Vorschlag „Richtlinie zusammengelegt“ (Vorschläge, CISO/ISB) schlägt je Organisation zuerst vor,
+  die Zugriffsrichtlinie neu zu erzeugen, und nach ihrer Freigabe, die beiden alten Richtlinien zu archivieren; archiviert
+  wird nur, wenn eine Person annimmt. Die Prüfungen „Topic-Policy Identity Management/Authentication Information
+  veröffentlicht“ entfallen. Betreiber: Vorschläge abarbeiten.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

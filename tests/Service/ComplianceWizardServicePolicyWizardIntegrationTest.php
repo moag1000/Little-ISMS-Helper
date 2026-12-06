@@ -18,7 +18,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 /**
  * W3-K integration test: verifies that {@see ComplianceWizardService} routes
  * the new `policy_wizard` check-type through the
- * {@see PolicyWizardCheckRegistry} and exposes the 29 Policy-Wizard rows
+ * {@see PolicyWizardCheckRegistry} and exposes the Policy-Wizard rows
  * inside the ISO 27001 category map.
  *
  * Adapted from god-class decomposition (PR #556):
@@ -276,12 +276,12 @@ final class ComplianceWizardServicePolicyWizardIntegrationTest extends KernelTes
         self::assertSame('policy_wizard', $topLevel['policy_top_level_present']['type']);
         self::assertSame('policy_top_level_present', $topLevel['policy_top_level_present']['check_id']);
 
-        // Topic coverage: 24 topic rows + 4 cross-cutting = 28 rows.
+        // Topic coverage: one row per catalogue topic + 4 cross-cutting.
         $topicChecks = $categories['policies_topic_coverage']['checks'];
         self::assertCount(
             count(PolicyWizardTopicCatalogue::ISO27001_TOPICS) + 4,
             $topicChecks,
-            'Topic-coverage category must list all 24 ISO 27002 topics plus 4 cross-cutting checks',
+            'Topic-coverage category must list every ISO 27002 catalogue topic plus 4 cross-cutting checks',
         );
 
         // Every ISO 27002 topic from the catalogue must be represented.
@@ -304,9 +304,10 @@ final class ComplianceWizardServicePolicyWizardIntegrationTest extends KernelTes
             self::assertSame($crossId, $topicChecks[$crossId]['check_id']);
         }
 
-        // Sanity: 1 + 24 + 4 = 29 total Policy-Wizard rows in ISO 27001.
+        // Sanity: 1 top-level + one row per topic + 4 cross-cutting (merged topics leave the catalogue).
         $totalPolicyRows = count($topLevel) + count($topicChecks);
-        self::assertSame(29, $totalPolicyRows, 'Expected 29 Policy-Wizard rows (1 top-level + 24 topics + 4 cross-cutting)');
+        $expected = 1 + count(PolicyWizardTopicCatalogue::ISO27001_TOPICS) + 4;
+        self::assertSame($expected, $totalPolicyRows, "Expected $expected Policy-Wizard rows (1 top-level + topics + 4 cross-cutting)");
     }
 
     #[Test]

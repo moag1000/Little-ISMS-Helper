@@ -134,6 +134,7 @@ suggestions:
     kind:
         policy:
             revision: Revise policy
+            merged: Policy merged
         record:
             transition: 'Status change (assistant)'
         asset:
@@ -184,6 +185,8 @@ suggestions:
         soa:
             justification: SoA justification from links
     kind_help:
+        policy:
+            merged: 'A policy is now part of another one: first generate the receiving policy, archive the old one once it is approved.'
         record:
             transition: 'An assistant proposes a status change; the transition runs only when a person accepts.'
         asset:
@@ -251,6 +254,12 @@ suggestions:
             change: '%dimension% %from% → %to% (%reason%)'
             reason_dependency: 'inherits from %asset%'
             reason_bia: 'BIA %process%, RTO %rto% h'
+        policy_merged:
+            generate_title: '%policy% is now part of another policy'
+            generate_rationale: 'The content of %policy% now stands in another policy. Accepting generates that policy again as a draft; %policy% stays valid until the draft is approved.'
+            archive_title: 'Archive %policy%'
+            archive_rationale: '%into% is approved and contains the content of %policy%. Accepting archives %policy%; the version is kept as evidence.'
+            archive_reason: 'Merged into %into%.'
         policy_revision:
             title: 'Revise %policy%'
             rationale: 'A value the policy states has changed: %changes%. Accepting creates a new draft; the approved version applies until the draft is approved.'

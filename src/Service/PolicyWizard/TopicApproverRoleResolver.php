@@ -69,8 +69,6 @@ final class TopicApproverRoleResolver
         'access_control' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'information_classification' => ['ROLE_CISO'],
         'information_transfer' => ['ROLE_CISO'],
-        'identity_management' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
-        'authentication_information' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'cryptography' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'crypto_concept' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'backup' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],

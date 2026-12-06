@@ -13,6 +13,7 @@ use App\Entity\User;
 use App\Enum\SuggestionOrigin;
 use App\Repository\DocumentRepository;
 use App\Service\PolicyParameter\PolicyParameterCatalog;
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
 use App\Service\PolicyWizard\PolicyTranslationDomains;
 use App\Service\PolicyWizard\PolicyValueSources;
 use App\Service\PolicyWizard\SingleTopicPolicyRun;
@@ -140,11 +141,12 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
             return [];
         }
         $template = $document->getGeneratedFromTemplate();
-        $body = $template !== null ? (string) PolicyTranslationDomains::translate(
+        // Only the blocks of the norms the run adopted are part of the text.
+        $body = $template !== null ? WovenPolicyText::resolveBlocks((string) PolicyTranslationDomains::translate(
             $this->translator,
             $template->getBodyTranslationKey() ?? '',
             (string) $template->getStandard(),
-        ) : '';
+        ), array_values($run->getStandardsAdopted() ?? [])) : '';
         $current = $this->variables->collectFor($run);
 
         $changes = [];

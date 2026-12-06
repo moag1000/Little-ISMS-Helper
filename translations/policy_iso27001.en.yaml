@@ -130,7 +130,7 @@ policy:
                     Business information is processed only on approved devices, with approved applications and in approved storage locations; these are listed in the asset inventory. Private storage, private cloud accounts and private e-mail addresses are not used for business information. Software is installed only from approved sources, under the secure configuration policy.
 
                     ## 5. Sign-in, workplace and screen
-                    Every person signs in only with their own identifier, does not share their credentials and uses the second factor where it is provided; the details are in the authentication information policy. Anyone leaving the workplace locks the screen. Confidential documents and media are not left out but locked away, and printouts are taken from the printer immediately.
+                    Every person signs in only with their own identifier, does not share their credentials and uses the second factor where it is provided; the details are in the access control policy. Anyone leaving the workplace locks the screen. Confidential documents and media are not left out but locked away, and printouts are taken from the printer immediately.
 
                     ## 6. E-mail, internet and collaboration
                     Senders, links and attachments are checked for plausibility before opening; suspicious messages are not answered but reported. Confidential information is transferred only through the channels provided by the information transfer policy; business e-mails are not forwarded automatically to private addresses. Unlawful content is neither accessed nor distributed. Only persons authorised to do so speak on behalf of {{ tenant.legal_name }} on social media and other public channels.
@@ -172,18 +172,33 @@ policy:
                     # Access Control Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy defines who may access the information, systems and premises of {{ tenant.legal_name }}, and under which conditions.
+                    This policy defines who may access the information, systems and premises of {{ tenant.legal_name }} and under which conditions, how identities are assigned and ended, and how authentication information is protected, so that every action can be attributed unambiguously to one person or system.
 
                     ## 2. Scope
-                    The policy applies to all information systems, applications, databases, networks, cloud services and premises of {{ tenant.legal_name }}, and to all staff and third parties who access them.{{#dora}} Critical systems in this policy are the systems that support critical or important functions; the asset inventory records which they are. The stricter rules of sections 6 to 9 apply to them in addition.{{/dora}}
+                    The policy applies to all information systems, applications, databases, networks, cloud services and premises of {{ tenant.legal_name }}, and to all staff and third parties who access them. It covers all identities, that is personal accounts, administration accounts, technical accounts and identifiers of systems and devices, and all authentication information: passwords, PINs, tokens, private keys, API keys and other technical secrets, and biometric features.{{#dora}} Critical systems in this policy are the systems that support critical or important functions; the asset inventory records which they are. The stricter rules of sections 8 to 11 apply to them in addition.{{/dora}}
 
                     ## 3. Principles
                     - **Least privilege:** each person receives only the rights their task requires.
                     - **Need to know:** access to information exists only where the task requires it.
                     - **Segregation of duties:** conflicting tasks, such as requesting and approving, lie with different people.
                     - **Denied by default:** access exists only where it has been granted explicitly.{{#tisax}} Systems and applications enforce this technically.{{/tisax}}
+                    - **Unambiguous attribution:** every action can be attributed to one person or system.
 
-                    ## 4. Granting access
+                    ## 4. Identities
+                    Every person who accesses information or systems of {{ tenant.legal_name }} receives an identity of their own that is assigned to them alone; this also applies to staff of service providers. The identities assigned are documented.{{#dora}} These records are kept after a restructuring or after the end of the contractual relationship as well, unless a legal deletion obligation stands against it.{{/dora}} Identifiers used by several people are allowed only if operational reasons require them, the CISO has approved them and they are documented. For each such identifier it is traceable who used it and when, it is considered in the risk assessment, and when a person leaves the group of users, its authentication information is changed.
+
+                    ## 5. Joiners, movers, leavers
+                    HR and IT are jointly responsible for the process; it is automated as far as the systems allow.
+
+                    - **Joiners:** an identity is created only after HR has confirmed the start of employment or procurement the contract. The rights of the role are ready on the first working day.
+                    - **Movers:** the rights of the previous role are revoked and those of the new role granted. Rights do not accumulate.
+                    - **Absence:** during longer absences the identity is temporarily deactivated.
+                    - **Leavers:** all access is disabled on the last working day at the latest, and immediately when the employer ends the employment; tokens and other factors are returned or blocked. Disabled accounts are deleted as soon as no retention obligation prevents it.
+
+                    ## 6. Technical accounts and secrets
+                    Every technical account has a documented purpose, an assigned system and a responsible person. Interactive logins with technical accounts are avoided. When the responsible person leaves the role, the account is assigned to someone else or ended. API keys, credentials of technical accounts and private keys are managed in an approved secret store, not in source code or configuration files. They are renewed when the responsible person changes or there is a suspicion that they have become known, and otherwise under the cryptography policy, which also governs certificates.
+
+                    ## 7. Granting access
                     Access rights are granted through roles defined by the business units. Individual rights outside a role are the justified exception.{{#bsi}} Roles and their rights are documented in an authorisation concept that is updated whenever the roles change.{{/bsi}}
 
                     1. The responsible manager requests the access{{#tisax}} in writing, and the owner of the system approves it{{/tisax}}.
@@ -191,42 +206,48 @@ policy:
                     3. Where the access concerns personal data, the data protection officer is involved.{{#iso27701}} The lawful basis of the processing is recorded for every such access right.{{/iso27701}}
                     4. Access is granted only after approval. Every grant and every revocation is logged.
 
-                    ## 5. Joiners, movers, leavers
-                    HR and IT are jointly responsible for the process.
-
-                    - **Joiners:** the rights of the role are ready on the first working day. Sign-in is set up according to the authentication information policy.
-                    - **Movers:** the rights of the previous role are revoked and those of the new role granted. Rights do not accumulate.
-                    - **Leavers:** all access is disabled on the last working day at the latest, and immediately when the employer ends the employment. Disabled accounts are deleted as soon as no retention obligation prevents it.
-
-                    ## 6. Privileged access
-                    - Administration uses separate accounts, apart from the everyday account.
+                    ## 8. Privileged access
+                    - Administration uses separate accounts with their own authentication information, apart from the everyday account.
                     - Privileged rights should apply only for the duration of the task and be granted and logged centrally.
                     - Critical changes, such as granting administrator rights, follow the four-eyes principle.
                     {{#dora}}- On critical systems there are no standing privileged rights: they are granted for a limited time and under the four-eyes principle. Administration there is done from specially hardened workstations, and every session is recorded.{{/dora}}
 
-                    ## 7. Access reviews
-                    Managers check every {{ access.review_months }} months whether the access rights of their staff are still needed. Privileged access is reviewed every {{ access.privileged_review_months }} months.{{#dora}} Rights on critical systems are reviewed at least every 6 months and also after every security incident that affects access rights.{{/dora}} Rights no longer needed are revoked without undue delay, and the results go to the CISO. The reviews are in the duty calendar with due date and owner.
+                    ## 9. Reviewing access rights and identities
+                    Managers check every {{ access.review_months }} months, and on significant changes, whether the identities and access rights of their staff are still needed. Privileged access is reviewed every {{ access.privileged_review_months }} months.{{#dora}} Rights on critical systems are reviewed at least every 6 months and also after every security incident that affects access rights.{{/dora}} Rights no longer needed are revoked without undue delay and identities no longer needed are deactivated without undue delay; the results go to the CISO. The reviews are in the duty calendar with due date and owner.
 
-                    ## 8. Sign-in
-                    Sign-in follows the authentication information policy. Second factor at sign-in: {{ policy.access.mfa_value }}.{{#dora}} Strong authentication with a second factor is mandatory for critical systems, for publicly accessible systems, for remote access and for privileged actions.{{/dora}}{{#c5}} Privileged access to the administration of cloud services uses phishing-resistant methods such as FIDO2.{{/c5}}
+                    ## 10. Sign-in and authentication information
+                    The strength of authentication matches the classification of the assets accessed. Second factor at sign-in: {{ policy.access.mfa_value }}.{{#dora}} Strong authentication with a second factor is mandatory for critical systems, for publicly accessible systems, for remote access and for privileged actions.{{/dora}}{{#c5}} Privileged access to the administration of cloud services uses phishing-resistant methods such as FIDO2.{{/c5}} Phishing-resistant methods such as security keys or smart cards are preferred; one-time codes by SMS serve only as a fallback. Biometric features are verified only on the user's device and are not stored centrally.
 
-                    ## 9. Remote access and third parties
+                    - Authentication information is personal and confidential; it is kept only in approved password managers or secret stores. Anyone who suspects that it has become known to others changes or blocks it immediately and reports it immediately as a security event.
+                    - Initial and reset authentication information is individual, sent over a secure channel and changed on first use. A reset happens only after the identity of the requester has been verified. Default passwords of systems and devices are replaced before going live.
+                    - Passwords have at least {{ policy.auth.password_min_length }} characters and are checked against lists of compromised passwords. A password is changed when there is a suspicion that it has become known to others.{{#nis2}} It is also changed at the latest after {{ policy.auth.password_max_age_months }} months.{{/nis2}}
+                    - After at most {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset. Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
+                    - Systems store passwords only as salted hashes using methods from the cryptography policy.
+
+                    ## 11. Remote access and third parties
                     Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and remote working policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
 
-                    ## 10. Source code
+                    ## 12. Source code
                     Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the secure development policy).
 
-                    ## 11. Logging
-                    Sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the logging and monitoring policy. Anomalies, such as repeated failed sign-ins, are analysed.
+                    ## 13. Central management and logging
+                    Identities are managed centrally; applications are connected to central management, exceptions are documented. Creating, changing, deactivating and ending identities, sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the logging and monitoring policy. Anomalies, such as repeated failed sign-ins, accounts without a responsible person or unexpected new accounts, are analysed.
 
-                    ## 12. Emergency access
-                    Emergency accounts are managed according to the authentication information policy. Only an emergency team named by the CISO uses them; every use is logged and reviewed afterwards.
+                    ## 14. Emergency access
+                    There are few emergency accounts, used only by an emergency team named by the CISO. Their authentication information is stored under seal and split so that no single person can use it alone. Every use is logged, notifies the CISO and is reviewed afterwards; the authentication information is then renewed. The emergency accounts are checked regularly to confirm they work.
 
-                    ## 13. Violations
-                    Violations are handled according to the personnel security policy. Anyone who bypasses access controls, shares credentials or uses another person's account must expect their access to be blocked and consequences under employment law.
+                    ## 15. Responsibilities
+                    - **HR and procurement:** report joining, moving, absence and leaving of staff and the end of contracts.
+                    - **Managers:** request access rights and review them.
+                    - **IT operations:** manages identities, access rights, tokens, secret stores and emergency accounts, implements the requirements in the systems and verifies identity before a reset.
+                    - **Owners of technical accounts:** keep purpose and assignment up to date and renew their secrets.
+                    - **CISO:** owns this policy, approves privileged access and shared identifiers and reviews the authentication methods in use.
 
-                    ## 14. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and whenever the authorisation concept or the tools used to grant access change fundamentally.
+                    ## 16. Violations
+                    Violations are handled according to the human resources security policy. Anyone who bypasses access controls, shares credentials or uses another person's account must expect their access to be blocked and consequences under employment law.
+
+                    ## 17. Review of this policy
+                    This policy and the authentication methods in use are reviewed every {{ review.interval_months }} months, and also after a major security incident, when new attack methods against the methods in use emerge, and when the authorisation concept or the identity management systems change fundamentally.
                 tailoring_field:
                     access_review_cadence:
                         label: 'Recertification Cadence'
@@ -1057,7 +1078,7 @@ policy:
                     Before any development or procurement, the security requirements are identified in the specification and design, documented and approved by the responsible business function and the person responsible for the asset. A threat analysis is carried out for new systems and significant changes. The requirements follow from the classification of the information processed, the risk assessment and legal and contractual obligations.{{#nis2}} For the procurement of services and products that are essential to the security of the systems, the following are also defined and checked: security updates over the whole lifetime or replacement after the end of support, a description of the hardware and software components included, the security functions and the configuration needed for secure operation, the supplier's assurance that the requirements are met, and the method by which this is validated and documented.{{/nis2}}
 
                     ## 4. Secure architecture and coding
-                    Systems are built on recognised principles: security from the start, least privilege, several layers of protection, secure defaults and verification of every access instead of trust derived from the network. Code is written to guidelines for the languages and frameworks used. Secrets are not kept in source code; they are managed under the authentication information policy, and encryption follows the cryptography policy. Third-party and open-source components are checked for known vulnerabilities, maintenance and licence before use; each version has a list of the components it contains.
+                    Systems are built on recognised principles: security from the start, least privilege, several layers of protection, secure defaults and verification of every access instead of trust derived from the network. Code is written to guidelines for the languages and frameworks used. Secrets are not kept in source code; they are managed under the access control policy, and encryption follows the cryptography policy. Third-party and open-source components are checked for known vulnerabilities, maintenance and licence before use; each version has a list of the components it contains.
 
                     ## 5. Development environment and source code
                     Development, test and production environments are separated, and rights in each environment are limited to what is needed. Tools, source code repositories and delivery pipelines are protected against unauthorised change: every change is attributed to a person, and changes to production branches require a review by a second person. This prevents systems from being changed unintentionally or manipulated during development, maintenance and deployment, including source code delivered by service providers.
@@ -1301,103 +1322,3 @@ policy:
                     nda_template_reference:
                         label: 'NDA Template and Owner'
                         placeholder: 'Example: "Standard NDA template version 2025-03 in the contract repository (Compliance/Templates/NDA). Contract owner: Procurement in consultation with Legal. Minimum confidentiality term: 5 years after contract end."'
-        identity_management:
-            v1:
-                title: 'Identity Management Policy'
-                body: |-
-                    # Identity Management Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} assigns, manages and ends the identities of people and systems, so that every action in its systems can be attributed unambiguously to one person or system.
-
-                    ## 2. Scope
-                    The policy applies to all identities in the systems of {{ tenant.legal_name }}: personal accounts of staff, contractors and staff of service providers, administration accounts, technical accounts and identifiers of systems and devices, and, where they exist, customer accounts.
-
-                    ## 3. Unique identities
-                    Every person who accesses information or systems of {{ tenant.legal_name }} receives an identity of their own that is assigned to them alone; this also applies to staff of service providers. Systems and technical accounts have unique identifiers and a responsible person. The identities assigned are documented.{{#dora}} These records are kept after a restructuring or after the end of the contractual relationship as well, unless a legal deletion obligation stands against it.{{/dora}}
-
-                    ## 4. Shared identifiers
-                    Identifiers used by several people are the exception. They are allowed only if operational reasons require them, the CISO has approved them explicitly and they are documented. For each such identifier it is traceable who used it and when, and it is considered in the risk assessment. When a person leaves the group of users, the authentication information of the identifier is changed.
-
-                    ## 5. Life cycle
-                    Identities are created, changed, reviewed, temporarily deactivated and ended. An identity is created only after HR has confirmed the start of employment or procurement the contract. During longer absences it is temporarily deactivated, and it is deactivated without undue delay once it is no longer needed. Which rights apply on joining, moving and leaving is set out in the access control policy. The life cycle is automated as far as the systems allow.
-
-                    ## 6. Technical accounts
-                    Every technical account has a documented purpose, an assigned system and a responsible person. Interactive logins with technical accounts are avoided. When the responsible person leaves the role, the account is assigned to someone else or ended. The authentication information of technical accounts is governed by the authentication information policy.
-
-                    ## 7. Central management and logging
-                    Identities are managed centrally; applications are connected to central management, exceptions are documented. Creating, changing, deactivating and ending identities is logged, and identifiers are monitored for anomalies, for example accounts without a responsible person or unexpected new accounts.
-
-                    ## 8. Reviewing identities
-                    Identities are reviewed together with the access rights, every {{ access.review_months }} months and on significant changes. Identities no longer needed are deactivated without undue delay. The review is in the duty calendar with its date and owner.
-
-                    ## 9. Responsibilities
-                    - **HR and procurement:** report joining, moving, absence and leaving of staff and the end of contracts.
-                    - **IT operations:** manages identities, connects applications and logs the events.
-                    - **Owners of technical accounts:** keep purpose and assignment up to date.
-                    - **CISO:** owns this policy and approves shared identifiers.
-
-                    ## 10. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the identity management systems.
-                tailoring_field:
-                    primary_idp:
-                        label: 'Primary Identity Provider'
-                        placeholder: 'Example: "Microsoft Entra ID Premium P2 as central IdP. SaaS applications federated via SAML 2.0; provisioning via SCIM. On-prem AD via Azure AD Connect. Federation partners: eduroam for research."'
-                    naming_convention:
-                        label: 'Naming Convention and Uniqueness Rules'
-                        placeholder: 'Example: "Personal: firstname.lastname (lower-case, umlauts unfolded ae/oe/ue/ss). Privileged: adm-firstname.lastname. Service: svc-{app}-{env}-{nn}. Where names collide, numeric suffix starting at 2."'
-                    service_account_ownership:
-                        label: 'Service-Account Ownership Rule'
-                        placeholder: 'Example: "Each service identity has exactly one human owner from the responsible business team. On owner change: 30-day transition with co-owner. Owner-less service accounts are deactivated after 30 days."'
-        authentication_information:
-            v1:
-                title: 'Authentication Information Policy'
-                body: |-
-                    # Authentication Information Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how authentication information is issued, protected, changed and withdrawn, so that only authorised people and systems can log in.
-
-                    ## 2. Scope
-                    The policy applies to all authentication information in the systems of {{ tenant.legal_name }}: passwords, PINs, hardware and software tokens, private keys of certificates, API keys and other technical secrets, and biometric features, and to everyone who uses or manages them.
-
-                    ## 3. Principles
-                    The strength of authentication matches the classification of the assets accessed. Authentication information is personal and confidential: it is not shared and is kept only in approved password managers or secret stores. Administration accounts have authentication information of their own, separate from that of the everyday account. Anyone who suspects that authentication information has become known to others changes or blocks it immediately and reports it immediately as a security event.
-
-                    ## 4. Issuing and resetting
-                    Initial and reset authentication information is individual, sent over a secure channel and changed on first use. A reset happens only after the identity of the requester has been verified. Default passwords of systems and devices are replaced before going live. On leaving or at the end of a contract, tokens and other factors are returned or blocked.
-
-                    ## 5. Passwords and login
-                    - Passwords have at least {{ policy.auth.password_min_length }} characters and are checked against lists of compromised passwords.
-                    - A password is changed when there is a suspicion that it has become known to others.{{#nis2}} It is also changed at the latest after {{ policy.auth.password_max_age_months }} months.{{/nis2}}
-                    - After at most {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset.
-                    - Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
-                    - Systems store passwords only as salted hashes using methods from the cryptography policy.
-
-                    ## 6. Further factors
-                    Where a second factor applies is set out in the access control policy. Phishing-resistant methods such as security keys or smart cards are preferred; one-time codes by SMS serve only as a fallback. Biometric features are verified only on the user's device and are not stored centrally.
-
-                    ## 7. Technical secrets
-                    API keys, credentials of technical accounts and private keys are managed in an approved secret store, not in source code or configuration files. They are renewed when the responsible person changes or there is a suspicion that they have become known, and otherwise under the cryptography policy, which also governs certificates.
-
-                    ## 8. Emergency access
-                    There are few emergency accounts for emergencies. Their authentication information is stored under seal and split so that no single person can use it alone. Every use is logged, notifies the CISO and is reviewed afterwards; the authentication information is then renewed. The emergency accounts are checked regularly to confirm they work.
-
-                    ## 9. Responsibilities
-                    - **All users:** protect their authentication information and report a suspicion immediately.
-                    - **IT operations:** implements the requirements in the systems, manages tokens, secret stores and emergency accounts and verifies identity before a reset.
-                    - **Owners of technical accounts:** renew their secrets.
-                    - **CISO:** owns this policy and reviews the authentication methods in use along with it.
-
-                    ## 10. Review of this policy
-                    This policy and the authentication methods in use are reviewed every {{ review.interval_months }} months, and also after a major security incident, when new attack methods against the methods in use emerge, or on a significant change in the systems.
-                tailoring_field:
-                    minimum_password_length:
-                        label: 'Minimum Password Length and Complexity'
-                        placeholder: 'Example: "Personal accounts: 14 characters, no enforced complexity (NIST 800-63B Rev.4). Privileged accounts: 16 characters and passphrase required. Blocklist: HIBP top 1M database, refreshed monthly."'
-                    mfa_scope:
-                        label: 'MFA Scope and Acceptable Factors'
-                        placeholder: 'Example: "MFA mandatory on ALL accounts (also for purely internal access). Phishing-resistant preferred: FIDO2/WebAuthn (YubiKey 5 series), Microsoft Entra Authenticator with number matching. TOTP permitted as transitional. SMS OTP recovery only."'
-                    secrets_management_tool:
-                        label: 'Secrets-Management Tool and Rotation Strategy'
-                        placeholder: 'Example: "HashiCorp Vault Enterprise as central secrets-management. API keys: 90-day rotation, automated. Database credentials: dynamic per-session generation. Hard-coded secrets scanning via Gitleaks in CI."'

@@ -24,9 +24,9 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     }
 
     #[Test]
-    public function countIsExactlyEighteen(): void
+    public function countIsExactlyEighteenAfterTheIdentityMerge(): void
     {
-        self::assertSame(19, $this->catalogue->count());
+        self::assertSame(18, $this->catalogue->count());
     }
 
     #[Test]
