@@ -102,8 +102,8 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function sectionExtensionRefsCountedWhenTemplateHasNoLinkedDoraArticles(): void
     {
-        // 'project_management' topic → DoraExtensionCatalogue::EXTENSIONS['project_management'] = ['Art. 9.4.f']
-        $template = $this->makeTemplate('project_management', null);
+        // 'cryptography' topic → DoraExtensionCatalogue::EXTENSIONS['cryptography'] = ['Art. 9.4.b']
+        $template = $this->makeTemplate('cryptography', null);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -124,9 +124,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
             'covered_requirements for DORA must be > 0 when section-extension refs are present',
         );
         self::assertContains(
-            'Art. 9.4.f',
+            'Art. 9.4.b',
             $coverage['DORA']['covered_refs'],
-            'Art. 9.4.f (from DoraExtensionCatalogue project_management entry) must be in DORA covered_refs',
+            'Art. 9.4.b (from DoraExtensionCatalogue cryptography entry) must be in DORA covered_refs',
         );
     }
 
@@ -137,9 +137,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function sectionExtensionRefsAreNotDoubleCountedWithTemplateLinkedArticles(): void
     {
-        // 'project_management' topic → catalogue contributes ['Art. 9.4.f']
-        // template also has 'Art. 9.4.f' in linkedDoraArticles
-        $template = $this->makeTemplate('project_management', ['Art. 9.4.f']);
+        // 'cryptography' topic → catalogue contributes ['Art. 9.4.b']
+        // template also has 'Art. 9.4.b' in linkedDoraArticles
+        $template = $this->makeTemplate('cryptography', ['Art. 9.4.b']);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -152,12 +152,12 @@ final class CrossCoverageSectionExtensionTest extends TestCase
 
         $doraRefs = $report->coverageByFramework['DORA']['covered_refs'];
 
-        // Count occurrences of 'Art. 9.4.f' — must be exactly 1 (no double-count)
-        $occurrences = array_count_values($doraRefs)['Art. 9.4.f'] ?? 0;
+        // Count occurrences of 'Art. 9.4.b' — must be exactly 1 (no double-count)
+        $occurrences = array_count_values($doraRefs)['Art. 9.4.b'] ?? 0;
         self::assertSame(
             1,
             $occurrences,
-            '"Art. 9.4.f" must appear exactly once in DORA covered_refs (no double-count from template field + section-extension)',
+            '"Art. 9.4.b" must appear exactly once in DORA covered_refs (no double-count from template field + section-extension)',
         );
     }
 
@@ -169,7 +169,7 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function nullRegistryPreservesExistingBehaviour(): void
     {
-        $template = $this->makeTemplate('project_management', ['Art. 9.4.f']);
+        $template = $this->makeTemplate('cryptography', ['Art. 9.4.b']);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -177,9 +177,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
         $report = $calculator->calculateForRun($run);
 
         $doraRefs = $report->coverageByFramework['DORA']['covered_refs'];
-        self::assertContains('Art. 9.4.f', $doraRefs);
+        self::assertContains('Art. 9.4.b', $doraRefs);
         // Exactly 1 occurrence — no duplication via the null path either
-        self::assertSame(1, array_count_values($doraRefs)['Art. 9.4.f'] ?? 0);
+        self::assertSame(1, array_count_values($doraRefs)['Art. 9.4.b'] ?? 0);
     }
 
     /**

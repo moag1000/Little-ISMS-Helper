@@ -331,10 +331,6 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'supplier_relationships'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $projectManagementTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'project_management'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $privacyPiiTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:

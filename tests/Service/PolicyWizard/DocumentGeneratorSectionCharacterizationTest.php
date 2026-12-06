@@ -234,8 +234,8 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
     public function doraExtensionProseAppearsWhenScopeActive(): void
     {
         $tenant = $this->makeTenant();
-        // 'project_management' has DORA Art. 12 extension per DoraExtensionCatalogue
-        $template = $this->makeTemplate('iso27001', 'project_management');
+        // 'cryptography' has a DORA Art. 9.4.b extension per DoraExtensionCatalogue
+        $template = $this->makeTemplate('iso27001', 'cryptography');
         $generator = $this->makeGenerator([$template], withDora: true);
 
         $run = $this->makeRun($tenant, ['iso27001', 'dora']);
@@ -243,11 +243,11 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
         // Verify via the public appendDoraExtensionIfApplicable method that
         // the extension prose WOULD be present in the rendered body.
-        $rawIsoBody = 'ISO body for policy.iso27001.project_management.v1.body';
+        $rawIsoBody = 'ISO body for policy.iso27001.cryptography.v1.body';
         $appended = $generator->appendDoraExtensionIfApplicable($template, $rawIsoBody, $run);
 
         self::assertStringContainsString(
-            '## Title: policy.iso27001.project_management.v1.dora_extension.title',
+            '## Title: policy.iso27001.cryptography.v1.dora_extension.title',
             $appended,
             'DORA extension heading must be present in body when scope is active',
         );
@@ -272,13 +272,13 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
     public function doraExtensionAbsentWhenScopeInactive(): void
     {
         $tenant = $this->makeTenant();
-        $template = $this->makeTemplate('iso27001', 'project_management');
+        $template = $this->makeTemplate('iso27001', 'cryptography');
         $generator = $this->makeGenerator([$template], withDora: true);
 
         $run = $this->makeRun($tenant, ['iso27001']); // no dora
         $generator->generate($run);
 
-        $rawIsoBody = 'ISO body for policy.iso27001.project_management.v1.body';
+        $rawIsoBody = 'ISO body for policy.iso27001.cryptography.v1.body';
         $result = $generator->appendDoraExtensionIfApplicable($template, $rawIsoBody, $run);
 
         self::assertSame(

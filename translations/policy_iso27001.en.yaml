@@ -228,7 +228,7 @@ policy:
                     Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and remote working policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
 
                     ## 12. Source code
-                    Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the secure development policy).
+                    Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the project and development security policy).
 
                     ## 13. Central management and logging
                     Identities are managed centrally; applications are connected to central management, exceptions are documented. Creating, changing, deactivating and ending identities, sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the IT operations security policy. Anomalies, such as repeated failed sign-ins, accounts without a responsible person or unexpected new accounts, are analysed.
@@ -313,7 +313,7 @@ policy:
                     For cloud services it is decided, and recorded in the crypto inventory, who manages the keys. Where the provider manages them, the contract must cover the separation of keys from other customers, their destruction at the end of the contract and a right to audit. For confidential information, {{ tenant.legal_name }} should manage the keys itself. When software and services are procured, it is checked which methods they use and whether these can be replaced.
 
                     ## 10. Development
-                    In-house applications use only maintained, recognised libraries in their standard configuration for cryptography. Code reviews look for typical errors such as hard-coded keys, reused initialisation vectors and weak random numbers. The secure development policy covers the details.
+                    In-house applications use only maintained, recognised libraries in their standard configuration for cryptography. Code reviews look for typical errors such as hard-coded keys, reused initialisation vectors and weak random numbers. The project and development security policy covers the details.
 
                     ## 11. Exceptions
                     A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date; it is recorded in risk management.
@@ -865,100 +865,81 @@ policy:
 
         secure_development:
             v1:
-                title: 'Secure Development Policy'
+                title: 'Project and Development Security Policy'
                 body: |-
-                    # Secure Development Policy of {{ tenant.legal_name }}
+                    # Project and Development Security Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} develops, procures and changes software and systems so that security is built in from the requirement to operation.
+                    This policy sets out how information security is built into every project of {{ tenant.legal_name }} and how software and systems are developed, procured and changed so that risks are recognised early and security is built in from the requirement to operation.
 
                     ## 2. Scope
-                    The policy applies to in-house development, development run jointly with partners and outsourced development, to the procurement of software and systems, to scripts, automations and applications that business units build themselves where their risk requires it, and to everyone involved.
-
-                    ## 3. Security requirements
-                    Before any development or procurement, the security requirements are identified in the specification and design, documented and approved by the responsible business function and the person responsible for the asset. A threat analysis is carried out for new systems and significant changes. The requirements follow from the classification of the information processed, the risk assessment and legal and contractual obligations.{{#nis2}} For the procurement of services and products that are essential to the security of the systems, the following are also defined and checked: security updates over the whole lifetime or replacement after the end of support, a description of the hardware and software components included, the security functions and the configuration needed for secure operation, the supplier's assurance that the requirements are met, and the method by which this is validated and documented.{{/nis2}}
-
-                    ## 4. Secure architecture and coding
-                    Systems are built on recognised principles: security from the start, least privilege, several layers of protection, secure defaults and verification of every access instead of trust derived from the network. Code is written to guidelines for the languages and frameworks used. Secrets are not kept in source code; they are managed under the access control policy, and encryption follows the cryptography policy. Third-party and open-source components are checked for known vulnerabilities, maintenance and licence before use; each version has a list of the components it contains.
-
-                    ## 5. Development environment and source code
-                    Development, test and production environments are separated, and rights in each environment are limited to what is needed. Tools, source code repositories and delivery pipelines are protected against unauthorised change: every change is attributed to a person, and changes to production branches require a review by a second person. This prevents systems from being changed unintentionally or manipulated during development, maintenance and deployment, including source code delivered by service providers.
-
-                    ## 6. Security testing
-                    Scope, frequency and type of security testing follow the risk assessment and the criticality of the business processes and assets. Testing runs throughout development, checking source code and the components used, and before going live with tests of the running application. Systems reachable from the internet are tested before going live and after significant changes; critical applications should also undergo a penetration test regularly. Type, scope, period and results of the tests are documented with the criticality and the measures for each finding. Critical findings are fixed before going live or decided through risk acceptance; in operation the deadlines of the IT operations security policy apply.{{#dora}} Source code reviews include static and dynamic testing; vulnerabilities and anomalies found are analysed, an action plan to fix them is set and its implementation is monitored. Software packages are tested at the latest in the integration phase. Proprietary software and, where possible, source code from ICT third-party service providers and open-source projects are analysed and tested before being deployed to production.{{/dora}}
-
-                    ## 7. Test data
-                    Outside production only anonymised, pseudonymised or synthetic data is used. Production data may be used there only for a specific test, for a limited time and with the approval of the person responsible for the asset, and for personal data with the involvement of the data protection officer.{{#dora}} Such cases are reported to the ICT risk management function.{{/dora}} Test data is protected as its origin requires and deleted after the test.
-
-                    ## 8. Outsourced development
-                    Service providers who develop for {{ tenant.legal_name }} are covered by the supplier security policy. The contract sets the security requirements and the rules of this policy, secures audit rights and, where needed, provides for source code escrow. Delivered software is tested before acceptance like in-house software.
-
-                    ## 9. Release and changes
-                    A system goes live only after the tests have been passed and the person responsible for the asset has released it. Changes to systems in operation go through the change management of the IT operations security policy; whoever requests or implements a change does not approve it.
-
-                    ## 10. Responsibilities
-                    - **Development leads:** implement this policy in their teams and ensure testing and reviews.
-                    - **Business owners and asset owners:** approve security requirements and go-live.
-                    - **Developers:** code to the guidelines and fix findings.
-                    - **CISO:** owns this policy, provides testing tools and advice and decides on exceptions.
-
-                    ## 11. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the development approach, tools or risks.
-                tailoring_field:
-                    1:
-                        label: 'Security testing tools in use'
-                        placeholder: 'e.g. static code analysis and component checks in the build pipeline, testing of the running application before release'
-                    2:
-                        label: 'Penetration test rhythm for critical applications'
-                        placeholder: 'e.g. yearly and after major changes'
-        project_management:
-            v1:
-                title: 'Information Security in Project Management Policy'
-                body: |-
-                    # Information Security in Project Management Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how information security is built into every project of {{ tenant.legal_name }}, so that risks are recognised early and security requirements are implemented before a result goes live.
-
-                    ## 2. Scope
-                    The policy applies to all projects that affect information, systems, processes or service providers, regardless of the delivery approach, size, and whether they are run internally, externally or jointly.
+                    The policy applies to all projects that affect information, systems, processes or service providers, regardless of the delivery approach, size, and whether they are run internally, externally or jointly, to in-house development, development run jointly with partners and outsourced development, to the procurement of software and systems, to scripts, automations and applications that business units build themselves where their risk requires it, and to everyone involved.
 
                     ## 3. Security in the project flow
                     The depth of the security work follows the size and risk of the project. In every project:
 
                     - **Start:** Objectives, responsibilities, plan and milestones are set; the information and assets concerned are classified under the classification policy, and a person responsible for security in the project is named.
                     - **Design:** Project risks are assessed, security requirements are derived and tracked with the other requirements. The business units affected by the project contribute their knowledge.
-                    - **Delivery:** Development and procurement follow the secure development policy, changes to the project scope go through the project's change management.
-                    - **Acceptance:** All requirements, including the security requirements, are tested. A result goes live only after release under the secure development policy.
+                    - **Delivery:** Development and procurement follow sections 6 to 10, changes to the project scope go through the project's change management.
+                    - **Acceptance:** All requirements, including the security requirements, are tested. A result goes live only after release under section 12.
                     - **Handover:** Inventory entries, access rights, operating documentation and open risks are handed over to operations.{{#dora}} The management body is informed of the start of ICT projects affecting critical or important functions, their progress and their risks, individually or in aggregate depending on their importance and size, regularly and on particular events.{{/dora}}
 
-                    ## 4. Risks
+                    ## 4. Project risks
                     Project risks that exceed the risk acceptance criteria are entered in the risk register and assigned to a responsible person. Their treatment or acceptance is decided under the risk methodology before the result goes live.
 
-                    ## 5. Personal data
+                    ## 5. Personal data in projects
                     If a project processes personal data, the data protection officer is involved in good time. Whether a data protection impact assessment is needed is checked at the start; it is completed before going live.
 
-                    ## 6. External contributors
+                    ## 6. Security requirements
+                    Before any development or procurement, the security requirements are identified in the specification and design, documented and approved by the responsible business function and the person responsible for the asset. A threat analysis is carried out for new systems and significant changes. The requirements follow from the classification of the information processed, the risk assessment and legal and contractual obligations.{{#nis2}} For the procurement of services and products that are essential to the security of the systems, the following are also defined and checked: security updates over the whole lifetime or replacement after the end of support, a description of the hardware and software components included, the security functions and the configuration needed for secure operation, the supplier's assurance that the requirements are met, and the method by which this is validated and documented.{{/nis2}}
+
+                    ## 7. Secure architecture and coding
+                    Systems are built on recognised principles: security from the start, least privilege, several layers of protection, secure defaults and verification of every access instead of trust derived from the network. Code is written to guidelines for the languages and frameworks used. Secrets are not kept in source code; they are managed under the access control policy, and encryption follows the cryptography policy. Third-party and open-source components are checked for known vulnerabilities, maintenance and licence before use; each version has a list of the components it contains.
+
+                    ## 8. Development environment and source code
+                    Development, test and production environments are separated, and rights in each environment are limited to what is needed. Tools, source code repositories and delivery pipelines are protected against unauthorised change: every change is attributed to a person, and changes to production branches require a review by a second person. This prevents systems from being changed unintentionally or manipulated during development, maintenance and deployment, including source code delivered by service providers.
+
+                    ## 9. Security testing
+                    Scope, frequency and type of security testing follow the risk assessment and the criticality of the business processes and assets. Testing runs throughout development, checking source code and the components used, and before going live with tests of the running application. Systems reachable from the internet are tested before going live and after significant changes; critical applications should also undergo a penetration test regularly. Type, scope, period and results of the tests are documented with the criticality and the measures for each finding. Critical findings are fixed before going live or decided through risk acceptance; in operation the deadlines of the IT operations security policy apply.{{#dora}} Source code reviews include static and dynamic testing; vulnerabilities and anomalies found are analysed, an action plan to fix them is set and its implementation is monitored. Software packages are tested at the latest in the integration phase. Proprietary software and, where possible, source code from ICT third-party service providers and open-source projects are analysed and tested before being deployed to production.{{/dora}}
+
+                    ## 10. Test data
+                    Outside production only anonymised, pseudonymised or synthetic data is used. Production data may be used there only for a specific test, for a limited time and with the approval of the person responsible for the asset, and for personal data with the involvement of the data protection officer.{{#dora}} Such cases are reported to the ICT risk management function.{{/dora}} Test data is protected as its origin requires and deleted after the test.
+
+                    ## 11. External contributors and outsourced development
                     External project staff and service providers are selected and bound under the supplier security policy and sign a confidentiality agreement before access. They receive access under the access control policy, limited to the project duration.
 
-                    ## 7. Documentation
+                    Service providers who develop for {{ tenant.legal_name }} are covered by the supplier security policy. The contract sets the security requirements and the rules of this policy, secures audit rights and, where needed, provides for source code escrow. Delivered software is tested before acceptance like in-house software.
+
+                    ## 12. Release and changes
+                    A system goes live only after the tests have been passed and the person responsible for the asset has released it. Changes to systems in operation go through the change management of the IT operations security policy; whoever requests or implements a change does not approve it.
+
+                    ## 13. Documentation
                     Security-relevant decisions, risk acceptances, measures and open items are recorded traceably in the project documentation. The status of the security requirements is part of the regular project reports.
 
-                    ## 8. Responsibilities
-                    - **Project managers:** implement this policy in the project.
+                    ## 14. Responsibilities
+                    - **Project managers and development leads:** implement this policy in projects and teams and ensure testing and reviews.
                     - **Persons responsible for security in the project:** support risk assessment, requirements and acceptance.
                     - **Sponsors:** decide on project risks under the risk methodology.
-                    - **CISO:** owns this policy and advises the projects.
+                    - **Business owners and asset owners:** approve security requirements and go-live.
+                    - **Developers:** code to the guidelines and fix findings.
+                    - **CISO:** owns this policy, advises the projects, provides testing tools and decides on exceptions.
 
-                    ## 9. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the project methodology or risks.
+                    ## 15. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the project methodology, the development approach, tools or risks.
                 tailoring_field:
-                    1:
+                    security_test_tools:
+                        label: 'Security testing tools in use'
+                        placeholder: 'e.g. static code analysis and component checks in the build pipeline, testing of the running application before release'
+                    pentest_rhythm:
+                        label: 'Penetration test rhythm for critical applications'
+                        placeholder: 'e.g. yearly and after major changes'
+                    project_methodology:
                         label: 'Project methodology'
                         placeholder: 'e.g. agile with security criteria in the definition of done, classic with phase gates'
-                    2:
+                    deep_review_trigger:
                         label: 'When a deeper security review is needed'
                         placeholder: 'e.g. for high protection needs, new service providers or processing of personal data'
+
         privacy:
             v1:
                 title: 'Data Protection and Legal Requirements Policy'
@@ -981,12 +962,12 @@ policy:
                     Personal data is processed only with a legal basis and for defined purposes, limited to what is necessary, kept accurate and deleted when no longer needed; deletion and protection follow the classification policy. Processing activities are kept in a record with purpose, data categories, recipients, periods and protective measures. In addition:
 
                     - Requests from data subjects are answered through a defined procedure within the legal deadlines.
-                    - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the information security in project management policy.
+                    - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the project and development security policy.
                     - Processors are selected under the supplier security policy and bound by contract.
                     - Personal data breaches are security incidents; they are reported immediately and handled under the security incident and ICT continuity policy, including the legal notifications to the supervisory authority and data subjects.
 
                     ## 6. Pseudonymisation and masking
-                    Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the secure development policy, data leakage prevention by the classification policy.
+                    Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the project and development security policy, data leakage prevention by the classification policy.
 
                     ## 7. Responsibilities
                     - **Data protection officer, where appointed:** advises, monitors compliance and is the contact for data subjects and the supervisory authority.

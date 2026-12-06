@@ -182,6 +182,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on architectural change.
 
 ### 2.14 Secure Development
+- **Since 2026-12:** the project and development security policy: security in projects (2.16) and secure development in one text.
 - **Reference:** A.8.25 *Secure development life cycle* + A.8.26 *Application security requirements* + A.8.27 *Secure system architecture and engineering principles* + A.8.28 *Secure coding* + A.8.29 *Security testing in development and acceptance* + A.8.30 *Outsourced development*
 - **Canonical name:** Secure Development Policy / **DE:** Richtlinie für sichere Entwicklung
 - **Why mandatory:** ISO 27002:2022 §8.25 → "*Rules for the secure development of software and systems shall be established and applied.*" Plus six related controls all marked "shall." Skipping this with N/A is only credible if the organisation does not develop software in-house **and** has no outsourced development — vanishingly rare.
@@ -200,6 +201,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on supplier-portfolio change.
 
 ### 2.16 Information Security in Project Management
+- **Since 2026-12:** part of the project and development security policy (2.14, template `secure_development`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.8 *Information security in project management*
 - **Canonical name:** Information Security in Project Management Policy / **DE:** Informationssicherheit im Projektmanagement
 - **Why mandatory:** ISO 27002:2022 §5.8 → "*Information security shall be integrated into project management.*" "Shall" wording. Often a one-pager with stage-gate checklist; auditors accept compactness here.

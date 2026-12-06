@@ -96,6 +96,7 @@ final class SeedIsoPolicyTemplatesCommand extends Command
         'network_security' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
         'continuity' => ['into' => 'incident_management', 'since' => '2026-12-06'],
         'threat_intelligence' => ['into' => 'incident_management', 'since' => '2026-12-06'],
+        'project_management' => ['into' => 'secure_development', 'since' => '2026-12-06'],
     ];
 
     /**
@@ -245,15 +246,19 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'target_audience' => 'it_operations',
             'climate_change_wording' => false,
         ],
-        // 14 — Secure Development (A.8.25–A.8.30)
+        // 14 — Security in projects and development (A.5.8, A.5.9, A.6.6, A.8.25–A.8.32; project management merged
+        // 2026-12-06, see RETIRED_TOPICS)
         [
             'key' => 'iso27001.secure_development',
             'topic' => 'secure_development',
             'translation_topic' => 'secure_development',
             'document_type' => 'policy',
             'norm_ref' => 'A.8.25',
-            'linked_annex_a_controls' => ['A.8.25', 'A.8.26', 'A.8.27', 'A.8.28', 'A.8.29', 'A.8.30', 'A.8.31', 'A.8.32', 'A.5.20'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
+            'linked_annex_a_controls' => [
+                'A.8.25', 'A.8.26', 'A.8.27', 'A.8.28', 'A.8.29', 'A.8.30', 'A.8.31', 'A.8.32', 'A.5.20', 'A.5.8', 'A.5.9',
+                'A.6.6',
+            ],
+            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'PROJECT_MANAGEMENT'],
             'review_interval_months' => 12,
             'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
@@ -278,22 +283,6 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'requires_works_council_evidence' => false,
             'target_audience' => 'specialists',
             'climate_change_wording' => true,
-        ],
-        // 16 — Project Management Security (A.5.8)
-        [
-            'key' => 'iso27001.project_management',
-            'topic' => 'project_management',
-            'translation_topic' => 'project_management',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.8',
-            'linked_annex_a_controls' => ['A.5.8', 'A.5.9', 'A.6.6'],
-            'affected_functions' => ['CISO', 'PROJECT_MANAGEMENT'],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'specialists',
-            'climate_change_wording' => false,
         ],
         // 17 — Privacy & PII (A.5.34) — translation key = `privacy`,
         // catalogue topic = `privacy_pii`. climate_change=true per

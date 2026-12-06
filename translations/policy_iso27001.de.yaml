@@ -228,7 +228,7 @@ policy:
                     Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie für mobile Geräte und mobiles Arbeiten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
 
                     ## 12. Quellcode
-                    Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
+                    Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur Sicherheit in Projekten und Entwicklung).
 
                     ## 13. Zentrale Verwaltung und Protokollierung
                     Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie für den sicheren IT-Betrieb aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
@@ -313,7 +313,7 @@ policy:
                     Bei Cloud-Diensten wird festgelegt und im Kryptoinventar vermerkt, wer die Schlüssel verwaltet. Verwaltet der Anbieter sie, muss der Vertrag die Trennung der Schlüssel von anderen Kunden, die Vernichtung bei Vertragsende und ein Prüfrecht regeln. Bei vertraulichen Informationen soll die {{ tenant.legal_name }} die Schlüssel selbst verwalten. Bei der Beschaffung von Software und Diensten wird geprüft, welche Verfahren sie einsetzen und ob sie sich austauschen lassen.
 
                     ## 10. Entwicklung
-                    Eigene Anwendungen verwenden für Kryptografie nur gepflegte, anerkannte Bibliotheken in ihrer Standardkonfiguration. Code-Reviews achten auf typische Fehler wie fest eingebaute Schlüssel, wiederverwendete Initialisierungsvektoren und schwache Zufallszahlen. Einzelheiten regelt die Richtlinie zur sicheren Entwicklung.
+                    Eigene Anwendungen verwenden für Kryptografie nur gepflegte, anerkannte Bibliotheken in ihrer Standardkonfiguration. Code-Reviews achten auf typische Fehler wie fest eingebaute Schlüssel, wiederverwendete Initialisierungsvektoren und schwache Zufallszahlen. Einzelheiten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung.
 
                     ## 11. Ausnahmen
                     Eine Abweichung von dieser Richtlinie ist nur als befristete Risikoakzeptanz mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum zulässig; sie wird im Risikomanagement erfasst.
@@ -865,100 +865,81 @@ policy:
 
         secure_development:
             v1:
-                title: 'Richtlinie für sichere Entwicklung'
+                title: 'Richtlinie zur Sicherheit in Projekten und Entwicklung'
                 body: |-
-                    # Richtlinie für sichere Entwicklung der {{ tenant.legal_name }}
+                    # Richtlinie zur Sicherheit in Projekten und Entwicklung der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Software und Systeme so entwickelt, beschafft und ändert, dass die Sicherheit von der Anforderung bis zum Betrieb eingebaut ist.
+                    Diese Richtlinie legt fest, wie Informationssicherheit in jedes Projekt der {{ tenant.legal_name }} eingebunden wird und wie Software und Systeme so entwickelt, beschafft und geändert werden, dass Risiken früh erkannt und die Sicherheit von der Anforderung bis zum Betrieb eingebaut ist.
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für eigene, gemeinsam mit Partnern betriebene und ausgelagerte Entwicklung, für die Beschaffung von Software und Systemen, für Skripte, Automatisierungen und Anwendungen, die Fachbereiche selbst erstellen, soweit ihr Risiko das verlangt, und für alle, die daran mitwirken.
-
-                    ## 3. Sicherheitsanforderungen
-                    Vor jeder Entwicklung oder Beschaffung werden die Sicherheitsanforderungen in der Spezifikation und im Entwurf ermittelt, dokumentiert und von der fachlich verantwortlichen Stelle und der für den Wert verantwortlichen Person genehmigt. Für neue Systeme und wesentliche Änderungen wird eine Bedrohungsanalyse durchgeführt. Die Anforderungen ergeben sich aus der Klassifizierung der verarbeiteten Informationen, der Risikobewertung und den rechtlichen und vertraglichen Pflichten.{{#nis2}} Bei der Beschaffung von Diensten und Produkten, die für die Sicherheit der Systeme unverzichtbar sind, werden außerdem festgelegt und geprüft: die Versorgung mit Sicherheitsaktualisierungen über die ganze Lebensdauer oder der Ersatz nach Ende der Unterstützung, die Beschreibung der enthaltenen Hard- und Softwarekomponenten, die Sicherheitsfunktionen und die für den sicheren Betrieb nötige Konfiguration, die Zusicherung des Anbieters, dass die Anforderungen erfüllt sind, und die Methode, mit der das geprüft und dokumentiert wird.{{/nis2}}
-
-                    ## 4. Sichere Architektur und Programmierung
-                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Zugriffsrichtlinie verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
-
-                    ## 5. Entwicklungsumgebung und Quellcode
-                    Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
-
-                    ## 6. Sicherheitstests
-                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie für den sicheren IT-Betrieb.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
-
-                    ## 7. Testdaten
-                    Außerhalb der Produktion werden nur anonymisierte, pseudonymisierte oder künstlich erzeugte Daten verwendet. Produktionsdaten dürfen dort nur für einen bestimmten Test, befristet und mit Genehmigung der für den Wert verantwortlichen Person verwendet werden, bei personenbezogenen Daten unter Beteiligung der oder des Datenschutzbeauftragten.{{#dora}} Solche Fälle werden der IKT-Risikomanagementfunktion gemeldet.{{/dora}} Testdaten werden so geschützt wie ihre Herkunft verlangt und nach dem Test gelöscht.
-
-                    ## 8. Ausgelagerte Entwicklung
-                    Für Dienstleister, die für die {{ tenant.legal_name }} entwickeln, gilt die Richtlinie zur Lieferantensicherheit. Der Vertrag legt die Sicherheitsanforderungen und die Regeln dieser Richtlinie fest, sichert Prüfrechte und regelt, wo nötig, die Hinterlegung des Quellcodes. Gelieferte Software wird vor der Abnahme getestet wie eigene.
-
-                    ## 9. Freigabe und Änderungen
-                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie für den sicheren IT-Betrieb; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
-
-                    ## 10. Verantwortlichkeiten
-                    - **Entwicklungsleitungen:** setzen diese Richtlinie in ihren Teams um und sorgen für Tests und Reviews.
-                    - **Fachlich Verantwortliche und Verantwortliche für Werte:** genehmigen Sicherheitsanforderungen und Inbetriebnahme.
-                    - **Entwicklerinnen und Entwickler:** programmieren nach den Richtlinien und beheben Feststellungen.
-                    - **CISO:** verantwortet diese Richtlinie, stellt Prüfwerkzeuge und Beratung bereit und entscheidet über Ausnahmen.
-
-                    ## 11. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Entwicklungsweise, der Werkzeuge oder der Risiken.
-                tailoring_field:
-                    1:
-                        label: 'Eingesetzte Werkzeuge für Sicherheitstests'
-                        placeholder: 'z. B. statische Codeanalyse und Komponentenprüfung in der Build-Pipeline, Test der laufenden Anwendung vor der Freigabe'
-                    2:
-                        label: 'Rhythmus der Penetrationstests für kritische Anwendungen'
-                        placeholder: 'z. B. jährlich und nach größeren Änderungen'
-        project_management:
-            v1:
-                title: 'Richtlinie zur Informationssicherheit im Projektmanagement'
-                body: |-
-                    # Richtlinie zur Informationssicherheit im Projektmanagement der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie Informationssicherheit in jedes Projekt der {{ tenant.legal_name }} eingebunden wird, damit Risiken früh erkannt und Sicherheitsanforderungen umgesetzt sind, bevor ein Ergebnis in Betrieb geht.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Projekte, die Informationen, Systeme, Prozesse oder Dienstleister betreffen, unabhängig vom Vorgehensmodell, von der Größe und davon, ob sie intern, extern oder gemeinsam durchgeführt werden.
+                    Die Richtlinie gilt für alle Projekte, die Informationen, Systeme, Prozesse oder Dienstleister betreffen, unabhängig vom Vorgehensmodell, von der Größe und davon, ob sie intern, extern oder gemeinsam durchgeführt werden, für eigene, gemeinsam mit Partnern betriebene und ausgelagerte Entwicklung, für die Beschaffung von Software und Systemen, für Skripte, Automatisierungen und Anwendungen, die Fachbereiche selbst erstellen, soweit ihr Risiko das verlangt, und für alle, die daran mitwirken.
 
                     ## 3. Sicherheit im Projektablauf
                     Die Tiefe der Sicherheitsbetrachtung richtet sich nach Größe und Risiko des Projekts. In jedem Projekt gilt:
 
                     - **Beginn:** Ziele, Verantwortlichkeiten, Planung und Etappen sind festgelegt; die betroffenen Informationen und Werte werden nach der Klassifizierungsrichtlinie eingestuft, und eine verantwortliche Person für die Sicherheit im Projekt ist benannt.
                     - **Konzeption:** Die Projektrisiken werden bewertet, die Sicherheitsanforderungen werden abgeleitet und mit den übrigen Anforderungen nachverfolgt. Die Fachbereiche, auf die das Projekt wirkt, bringen ihr Wissen ein.
-                    - **Umsetzung:** Für Entwicklung und Beschaffung gilt die Richtlinie für sichere Entwicklung, Änderungen am Projektumfang laufen über das Änderungsmanagement des Projekts.
-                    - **Abnahme:** Alle Anforderungen, auch die Sicherheitsanforderungen, werden getestet. In Betrieb geht ein Ergebnis erst nach der Freigabe nach der Richtlinie für sichere Entwicklung.
+                    - **Umsetzung:** Für Entwicklung und Beschaffung gelten die Abschnitte 6 bis 10, Änderungen am Projektumfang laufen über das Änderungsmanagement des Projekts.
+                    - **Abnahme:** Alle Anforderungen, auch die Sicherheitsanforderungen, werden getestet. In Betrieb geht ein Ergebnis erst nach der Freigabe nach Abschnitt 12.
                     - **Übergabe:** Inventareinträge, Berechtigungen, Betriebsdokumentation und offene Risiken werden an den Betrieb übergeben.{{#dora}} Über den Beginn von IKT-Projekten, die kritische oder wichtige Funktionen betreffen, über ihren Fortschritt und ihre Risiken wird das Leitungsorgan einzeln oder zusammengefasst, je nach Bedeutung und Umfang, regelmäßig und bei besonderen Ereignissen unterrichtet.{{/dora}}
 
-                    ## 4. Risiken
+                    ## 4. Projektrisiken
                     Projektrisiken, die über die Risikoakzeptanzkriterien hinausgehen, werden in das Risikoregister übernommen und einer verantwortlichen Person zugeordnet. Über ihre Behandlung oder Akzeptanz wird nach der Risikomethodik entschieden, bevor das Ergebnis in Betrieb geht.
 
-                    ## 5. Personenbezogene Daten
+                    ## 5. Personenbezogene Daten in Projekten
                     Verarbeitet ein Projekt personenbezogene Daten, wird die oder der Datenschutzbeauftragte rechtzeitig beteiligt. Ob eine Datenschutz-Folgenabschätzung nötig ist, wird zu Beginn geprüft; sie ist vor der Inbetriebnahme abgeschlossen.
 
-                    ## 6. Externe Mitwirkende
+                    ## 6. Sicherheitsanforderungen
+                    Vor jeder Entwicklung oder Beschaffung werden die Sicherheitsanforderungen in der Spezifikation und im Entwurf ermittelt, dokumentiert und von der fachlich verantwortlichen Stelle und der für den Wert verantwortlichen Person genehmigt. Für neue Systeme und wesentliche Änderungen wird eine Bedrohungsanalyse durchgeführt. Die Anforderungen ergeben sich aus der Klassifizierung der verarbeiteten Informationen, der Risikobewertung und den rechtlichen und vertraglichen Pflichten.{{#nis2}} Bei der Beschaffung von Diensten und Produkten, die für die Sicherheit der Systeme unverzichtbar sind, werden außerdem festgelegt und geprüft: die Versorgung mit Sicherheitsaktualisierungen über die ganze Lebensdauer oder der Ersatz nach Ende der Unterstützung, die Beschreibung der enthaltenen Hard- und Softwarekomponenten, die Sicherheitsfunktionen und die für den sicheren Betrieb nötige Konfiguration, die Zusicherung des Anbieters, dass die Anforderungen erfüllt sind, und die Methode, mit der das geprüft und dokumentiert wird.{{/nis2}}
+
+                    ## 7. Sichere Architektur und Programmierung
+                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Zugriffsrichtlinie verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
+
+                    ## 8. Entwicklungsumgebung und Quellcode
+                    Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
+
+                    ## 9. Sicherheitstests
+                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie für den sicheren IT-Betrieb.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
+
+                    ## 10. Testdaten
+                    Außerhalb der Produktion werden nur anonymisierte, pseudonymisierte oder künstlich erzeugte Daten verwendet. Produktionsdaten dürfen dort nur für einen bestimmten Test, befristet und mit Genehmigung der für den Wert verantwortlichen Person verwendet werden, bei personenbezogenen Daten unter Beteiligung der oder des Datenschutzbeauftragten.{{#dora}} Solche Fälle werden der IKT-Risikomanagementfunktion gemeldet.{{/dora}} Testdaten werden so geschützt wie ihre Herkunft verlangt und nach dem Test gelöscht.
+
+                    ## 11. Externe Mitwirkende und ausgelagerte Entwicklung
                     Externe Projektmitarbeitende und Dienstleister werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und verpflichtet und unterzeichnen vor dem Zugang eine Vertraulichkeitsvereinbarung. Zugänge erhalten sie nach der Zugriffsrichtlinie, befristet auf die Projektdauer.
 
-                    ## 7. Dokumentation
+                    Für Dienstleister, die für die {{ tenant.legal_name }} entwickeln, gilt die Richtlinie zur Lieferantensicherheit. Der Vertrag legt die Sicherheitsanforderungen und die Regeln dieser Richtlinie fest, sichert Prüfrechte und regelt, wo nötig, die Hinterlegung des Quellcodes. Gelieferte Software wird vor der Abnahme getestet wie eigene.
+
+                    ## 12. Freigabe und Änderungen
+                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie für den sicheren IT-Betrieb; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
+
+                    ## 13. Dokumentation
                     Sicherheitsrelevante Entscheidungen, Risikoakzeptanzen, Maßnahmen und offene Punkte werden in der Projektdokumentation nachvollziehbar festgehalten. Der Stand der Sicherheitsanforderungen ist Teil der regulären Projektberichte.
 
-                    ## 8. Verantwortlichkeiten
-                    - **Projektleitungen:** setzen diese Richtlinie im Projekt um.
+                    ## 14. Verantwortlichkeiten
+                    - **Projektleitungen und Entwicklungsleitungen:** setzen diese Richtlinie in Projekten und Teams um und sorgen für Tests und Reviews.
                     - **Verantwortliche für die Sicherheit im Projekt:** begleiten Risikobewertung, Anforderungen und Abnahme.
                     - **Auftraggebende:** entscheiden im Rahmen der Risikomethodik über Projektrisiken.
-                    - **CISO:** verantwortet diese Richtlinie und berät die Projekte.
+                    - **Fachlich Verantwortliche und Verantwortliche für Werte:** genehmigen Sicherheitsanforderungen und Inbetriebnahme.
+                    - **Entwicklerinnen und Entwickler:** programmieren nach den Richtlinien und beheben Feststellungen.
+                    - **CISO:** verantwortet diese Richtlinie, berät die Projekte, stellt Prüfwerkzeuge bereit und entscheidet über Ausnahmen.
 
-                    ## 9. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Projektmethodik oder der Risiken.
+                    ## 15. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Projektmethodik, der Entwicklungsweise, der Werkzeuge oder der Risiken.
                 tailoring_field:
-                    1:
+                    security_test_tools:
+                        label: 'Eingesetzte Werkzeuge für Sicherheitstests'
+                        placeholder: 'z. B. statische Codeanalyse und Komponentenprüfung in der Build-Pipeline, Test der laufenden Anwendung vor der Freigabe'
+                    pentest_rhythm:
+                        label: 'Rhythmus der Penetrationstests für kritische Anwendungen'
+                        placeholder: 'z. B. jährlich und nach größeren Änderungen'
+                    project_methodology:
                         label: 'Projektmethodik'
                         placeholder: 'z. B. agil mit Sicherheitskriterien in der Definition of Done, klassisch mit Phasenfreigaben'
-                    2:
+                    deep_review_trigger:
                         label: 'Ab wann eine vertiefte Sicherheitsbetrachtung nötig ist'
                         placeholder: 'z. B. bei hohem Schutzbedarf, bei neuen Dienstleistern oder bei Verarbeitung personenbezogener Daten'
+
         privacy:
             v1:
                 title: 'Richtlinie zum Datenschutz und zu rechtlichen Anforderungen'
@@ -981,12 +962,12 @@ policy:
                     Personenbezogene Daten werden nur mit Rechtsgrundlage und für festgelegte Zwecke verarbeitet, auf das nötige Maß beschränkt, richtig gehalten und gelöscht, wenn sie nicht mehr gebraucht werden; Löschung und Schutz richten sich nach der Klassifizierungsrichtlinie. Die Verarbeitungen werden in einem Verzeichnis mit Zweck, Datenkategorien, Empfängern, Fristen und Schutzmaßnahmen geführt. Weiter gilt:
 
                     - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
-                    - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Informationssicherheit im Projektmanagement geprüft.
+                    - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Sicherheit in Projekten und Entwicklung geprüft.
                     - Auftragsverarbeiter werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und vertraglich gebunden.
                     - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
 
                     ## 6. Pseudonymisierung und Maskierung
-                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie für sichere Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
+                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
 
                     ## 7. Verantwortlichkeiten
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät, überwacht die Einhaltung und ist Ansprechstelle für Betroffene und Aufsichtsbehörde.
