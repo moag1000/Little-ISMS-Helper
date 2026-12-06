@@ -32,8 +32,6 @@ final class PolicyWizardTopicCatalogue
         'project_management',
         'privacy_pii',
         'incident_management',
-        'continuity',
-        'threat_intelligence',
         'mobile_device',
         'asset_management',
         'hr_security',

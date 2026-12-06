@@ -62,7 +62,7 @@ final class ExistingDocumentMatcherTest extends TestCase
         $hits = $matcher->match($this->makeDocument('Some Random Title XYZ', 'plan'));
 
         self::assertNotEmpty($hits, 'Fallback to category-based topic must produce a hit.');
-        self::assertSame('continuity', $hits[0]['topic']);
+        self::assertSame('incident_management', $hits[0]['topic']);
         self::assertSame(0.4, $hits[0]['confidence']);
     }
 

@@ -75,7 +75,7 @@ final class TopicApproverRoleResolverTest extends TestCase
     #[Test]
     public function recommendedRolesForBusinessContinuityIncludeBcmOfficer(): void
     {
-        $continuityTopics = ['continuity', 'bcms_top_level', 'bia_methodology', 'crisis_management_plan'];
+        $continuityTopics = ['incident_management', 'bcms_top_level', 'bia_methodology', 'crisis_management_plan'];
         foreach ($continuityTopics as $topic) {
             $roles = $this->resolver->recommendedRolesForTopic($topic);
             self::assertContains('ROLE_BCM_OFFICER', $roles, sprintf(
@@ -205,7 +205,7 @@ final class TopicApproverRoleResolverTest extends TestCase
     {
         $bcm = $this->userWithRoles(['ROLE_USER', 'ROLE_BCM_OFFICER']);
 
-        $result = $this->resolver->validateApproverForTopic($bcm, 'continuity');
+        $result = $this->resolver->validateApproverForTopic($bcm, 'incident_management');
 
         self::assertSame(TopicApproverRoleResolver::MATCH_STRICT, $result->state);
         self::assertContains('ROLE_BCM_OFFICER', $result->matchedRoles);

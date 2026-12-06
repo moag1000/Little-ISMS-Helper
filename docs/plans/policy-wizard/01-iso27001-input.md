@@ -218,6 +218,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on regulatory change. NB: EU AI-Act 2026 phased applicability triggers re-review.
 
 ### 2.18 Information Security Incident Management
+- **Since 2026-12:** the security incident and ICT continuity policy: threat intelligence, incident management and ICT continuity in one text (2.19, 2.20).
 - **Reference:** A.5.24 *Information security incident management planning and preparation* + A.5.25 *Assessment and decision on information security events* + A.5.26 *Response to information security incidents* + A.5.27 *Learning from information security incidents* + A.5.28 *Collection of evidence*
 - **Canonical name:** Information Security Incident Management Policy / **DE:** Richtlinie zum Sicherheitsvorfallsmanagement
 - **Why mandatory:** ISO 27002:2022 §5.24 → "*The organization shall plan and prepare for managing information security incidents by defining, establishing and communicating information security incident management processes, roles and responsibilities.*" "Shall." Plus DORA Art. 17–23 ICT-incident reporting + NIS2 Art. 23 incident notification + GDPR Art. 33/34 data-breach reporting. Multi-regulator overlay.
@@ -227,6 +228,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + after any major incident (lessons-learned mandates re-review).
 
 ### 2.19 Continuity (ICT-readiness for BC)
+- **Since 2026-12:** part of the security incident and ICT continuity policy (2.18, template `incident_management`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.29 *Information security during disruption* + A.5.30 *ICT readiness for business continuity*
 - **Canonical name:** ICT Continuity Policy / **DE:** IKT-Kontinuitäts-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §5.30 → "*ICT readiness shall be planned, implemented, maintained and tested based on business continuity objectives and ICT continuity requirements.*" "Shall." Note: full BCM lives in ISO 22301 — this policy is the **InfoSec slice** linked to the wider BCM. If an ISO 22301 BC-policy already exists, this can be a 1-page link document.
@@ -236,6 +238,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on infrastructure change. After every BC-test, lessons must feed back.
 
 ### 2.20 Threat Intelligence
+- **Since 2026-12:** part of the security incident and ICT continuity policy (2.18, template `incident_management`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.7 *Threat intelligence*
 - **Canonical name:** Threat Intelligence Policy / **DE:** Bedrohungsanalyse-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §5.7 → "*Information relating to information security threats shall be collected and analysed to produce threat intelligence.*" "Shall." NEW in 2022 (was not in 2013). Many organisations are still under-mature here — auditors are forgiving about depth, strict about existence.

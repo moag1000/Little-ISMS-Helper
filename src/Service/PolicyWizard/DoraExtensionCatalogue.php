@@ -34,8 +34,8 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
     /**
      * Static mapping `iso_topic_key` → `dora_article_refs`.
      *
-     * 15 ISO topics (identity management, logging, backup and network security were merged into other
-     * topics in 2026-12; their DORA requirements are woven into the receiving policies' text). The catalogue
+     * 13 ISO topics (identity management, logging, backup, network security, continuity and threat intelligence
+     * were merged into other topics in 2026-12; their DORA requirements are woven into the receiving policies' text). The catalogue
      * intentionally treats REPLACES the same way mechanically (append
      * a `## DORA-Erweiterung` section to the ISO body) because the
      * tenant's SoA still tracks the same Annex A control rows; the
@@ -85,14 +85,8 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
         // Acquisition / development extends A.8.25-A.8.31.
         'secure_development' => ['Art. 9.4.g'],
 
-        // ICT response + recovery extends A.5.29, A.5.30.
-        'continuity' => ['Art. 11'],
-
         // Incident management + reporting extends A.5.24-A.5.28.
         'incident_management' => ['Art. 17', 'Art. 18', 'Art. 19', 'Art. 20', 'Art. 21', 'Art. 22', 'Art. 23'],
-
-        // Information sharing (Art. 45) extends A.5.7.
-        'threat_intelligence' => ['Art. 45'],
 
         // ICT third-party risk incl. exit strategy extends A.5.19-A.5.23.
         'supplier_relationships' => ['Art. 28', 'Art. 29', 'Art. 30'],

@@ -223,10 +223,10 @@ final class DocumentGeneratorBodyExtensionTest extends TestCase
     #[Test]
     public function dora_extension_still_applies_with_the_registry_wired(): void
     {
-        $template = $this->makeTemplate('iso27001', 'continuity');
+        $template = $this->makeTemplate('iso27001', 'project_management');
         $this->makeGenerator([$template])->generate($this->makeRun($this->makeTenant(), ['iso27001', 'dora']));
 
-        self::assertStringContainsString('## Title for policy.iso27001.continuity.v1.dora_extension.title', (string) $this->lastDocument()->getPolicyBody());
+        self::assertStringContainsString('## Title for policy.iso27001.project_management.v1.dora_extension.title', (string) $this->lastDocument()->getPolicyBody());
         self::assertContains('dora-extension:applied', $this->tagNames());
     }
 }

@@ -96,9 +96,11 @@ final class ExistingDocumentMatcher
         'supplier_relationships' => ['supplier', 'lieferant', 'third party', 'drittpartei', 'vendor'],
         'project_management' => ['project management', 'projektmanagement', 'projekt'],
         'privacy_pii' => ['privacy', 'datenschutz', 'pii', 'gdpr', 'dsgvo'],
-        'incident_management' => ['incident', 'vorfall', 'störung', 'csirt'],
-        'continuity' => ['business continuity', 'continuity', 'kontinuität', 'bcm', 'disaster recovery', 'notfallplan'],
-        'threat_intelligence' => ['threat intelligence', 'bedrohungsanalyse', 'threat'],
+        // Security incidents and ICT continuity (merged 2026-12-06): incidents, continuity, threat intelligence.
+        'incident_management' => [
+            'incident', 'vorfall', 'störung', 'csirt', 'business continuity', 'continuity', 'kontinuität', 'bcm',
+            'disaster recovery', 'notfallplan', 'threat intelligence', 'bedrohungsanalyse', 'threat',
+        ],
         'mobile_device' => ['mobile device', 'mobiles endgerät', 'remote work', 'home office', 'byod'],
         'asset_management' => ['asset management', 'assetmanagement', 'inventar', 'inventory'],
         'hr_security' => ['hr security', 'personalsicherheit', 'human resources'],
@@ -118,7 +120,7 @@ final class ExistingDocumentMatcher
     private const TYPE_FALLBACK = [
         'policy' => 'top_level',
         'programme' => 'top_level',
-        'plan' => 'continuity',
+        'plan' => 'incident_management',
         'methodology' => 'risk_classification',
     ];
 

@@ -357,7 +357,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             }
             $fallbackTopic = match ($legacy->getCategory()) {
                 'policy', 'programme' => 'top_level',
-                'plan' => 'continuity',
+                'plan' => 'incident_management',
                 'methodology' => 'risk_classification',
                 default => null,
             };
