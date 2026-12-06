@@ -1,11 +1,7 @@
 {
-    "fixed_period|de|acceptable_use": 2,
+    "fixed_period|de|acceptable_use": 7,
     "fixed_period|de|access_control": 2,
-    "fixed_period|de|information_classification": 3,
-    "fixed_period|de|information_transfer": 2,
-    "fixed_period|en|acceptable_use": 2,
+    "fixed_period|en|acceptable_use": 7,
     "fixed_period|en|access_control": 2,
-    "fixed_period|en|information_classification": 3,
-    "fixed_period|en|information_transfer": 2,
     "foreign_norm|de|incident_management": 1
 }

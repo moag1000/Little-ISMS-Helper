@@ -26,7 +26,7 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     #[Test]
     public function countAfterTheMergesOf2026_12(): void
     {
-        self::assertSame(12, $this->catalogue->count());
+        self::assertSame(8, $this->catalogue->count());
     }
 
     #[Test]

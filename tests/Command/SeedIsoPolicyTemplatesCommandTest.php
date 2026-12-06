@@ -248,22 +248,21 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         );
         self::assertTrue($supplier->isClimateChangeWording());
 
-        // Spot-check 6 — mobile_device: catalogue topic ≠ translation
-        // topic (`mobile_device` vs `mobile_teleworking`). Works-Council
-        // evidence required (BYOD/monitoring overlap).
-        $mobile = $byKey['iso27001.mobile_device'] ?? null;
-        self::assertInstanceOf(PolicyTemplate::class, $mobile);
-        self::assertSame('mobile_device', $mobile->getTopic());
-        self::assertSame(
-            'policy.iso27001.mobile_teleworking.v1.title',
-            $mobile->getTitleTranslationKey(),
-        );
-        self::assertTrue($mobile->isRequiresWorksCouncilEvidence());
+        // Spot-check 6 — acceptable_use: the staff policy (merged 2026-12-06) carries the controls of
+        // classification, transfer, assets, mobile working and HR security, the works-council evidence and the HR
+        // and management approval of the former HR security policy.
+        $staff = $byKey['iso27001.acceptable_use'] ?? null;
+        self::assertInstanceOf(PolicyTemplate::class, $staff);
+        foreach (['A.5.9', 'A.5.12', 'A.5.14', 'A.6.1', 'A.6.7', 'A.7.9', 'A.8.12'] as $control) {
+            self::assertContains($control, $staff->getLinkedAnnexAControls() ?? []);
+        }
+        self::assertSame(['ROLE_CISO', 'ROLE_HR', 'ROLE_TOP_MGMT'], $staff->getApprovalChain());
+        self::assertTrue($staff->isRequiresWorksCouncilEvidence());
+        self::assertArrayNotHasKey('iso27001.mobile_device', $byKey, 'merged into the staff policy');
 
         // Spot-check 7 — translationTopicFor() static helper round-trip.
         self::assertSame('supplier_security', SeedIsoPolicyTemplatesCommand::translationTopicFor('supplier_relationships'));
         self::assertSame('privacy', SeedIsoPolicyTemplatesCommand::translationTopicFor('privacy_pii'));
-        self::assertSame('mobile_teleworking', SeedIsoPolicyTemplatesCommand::translationTopicFor('mobile_device'));
         // identity for non-overridden keys
         self::assertSame('access_control', SeedIsoPolicyTemplatesCommand::translationTopicFor('access_control'));
         self::assertSame('cryptography', SeedIsoPolicyTemplatesCommand::translationTopicFor('cryptography'));

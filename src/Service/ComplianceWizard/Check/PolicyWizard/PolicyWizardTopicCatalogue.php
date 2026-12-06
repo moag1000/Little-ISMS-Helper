@@ -23,17 +23,12 @@ final class PolicyWizardTopicCatalogue
     public const ISO27001_TOPICS = [
         'acceptable_use',
         'access_control',
-        'information_classification',
-        'information_transfer',
         'cryptography',
         'secure_configuration',
         'secure_development',
         'supplier_relationships',
         'privacy_pii',
         'incident_management',
-        'mobile_device',
-        'asset_management',
-        'hr_security',
         'physical_security',
     ];
 

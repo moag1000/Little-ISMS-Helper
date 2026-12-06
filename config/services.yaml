@@ -307,14 +307,6 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'access_control'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $informationClassificationTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'information_classification'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $informationTransferTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'information_transfer'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $cryptographyTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
@@ -339,18 +331,6 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'incident_management'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $mobileDeviceTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'mobile_device'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $assetManagementTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'asset_management'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $hrSecurityTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'hr_security'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $physicalSecurityTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:

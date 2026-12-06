@@ -29,7 +29,7 @@ use App\Service\TenantSettingResolver\PolicySettingProvider;
  *
  * Evidence: the GDPR `gdpr_international_transfers` section
  * (per {@see \App\Service\PolicyWizard\GdprSectionCatalogue}) on the
- * `information_transfer` ISO host carries both phrases in its
+ * `acceptable_use` ISO host (the staff policy, which took over information_transfer in 2026-12) carries both phrases in its
  * description / variables / body text. The scan is intentionally
  * substring-tolerant (case-insensitive) — both "Schrems II",
  * "Schrems-II", and "supplementary measures" / "zusätzliche Maßnahmen"
@@ -44,7 +44,8 @@ final class Iso27701SchremsIIClauseInTransfersCheck implements PolicyWizardCheck
 {
     public const CHECK_ID = 'iso27701_schrems_ii_clause_in_transfers';
     private const STANDARD = 'iso27701';
-    private const ISO_TOPIC_HOST = 'information_transfer';
+    // The transfer rules stand in the staff policy since 2026-12-06 (information_transfer merged into acceptable_use).
+    private const ISO_TOPIC_HOST = 'acceptable_use';
     private const SECTION_KEY = 'gdpr_international_transfers';
 
     /** @var list<string> markers we accept as Schrems II evidence. */

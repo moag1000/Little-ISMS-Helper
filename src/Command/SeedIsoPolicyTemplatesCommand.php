@@ -75,7 +75,6 @@ final class SeedIsoPolicyTemplatesCommand extends Command
     private const array TRANSLATION_KEY_OVERRIDES = [
         'supplier_relationships' => 'supplier_security',
         'privacy_pii' => 'privacy',
-        'mobile_device' => 'mobile_teleworking',
     ];
 
     /**
@@ -97,6 +96,11 @@ final class SeedIsoPolicyTemplatesCommand extends Command
         'continuity' => ['into' => 'incident_management', 'since' => '2026-12-06'],
         'threat_intelligence' => ['into' => 'incident_management', 'since' => '2026-12-06'],
         'project_management' => ['into' => 'secure_development', 'since' => '2026-12-06'],
+        'information_classification' => ['into' => 'acceptable_use', 'since' => '2026-12-06'],
+        'information_transfer' => ['into' => 'acceptable_use', 'since' => '2026-12-06'],
+        'mobile_device' => ['into' => 'acceptable_use', 'since' => '2026-12-06'],
+        'asset_management' => ['into' => 'acceptable_use', 'since' => '2026-12-06'],
+        'hr_security' => ['into' => 'acceptable_use', 'since' => '2026-12-06'],
     ];
 
     /**
@@ -145,17 +149,24 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'target_audience' => 'all_staff',
             'climate_change_wording' => true,
         ],
-        // 1 — Acceptable Use (A.5.10)
+        // Staff policy: acceptable use, information classification and transfer, assets, mobile working and human
+        // resources security (A.5.9–A.5.14, A.5.33, A.6.1–A.6.7, A.7.9, A.7.10, A.7.13, A.7.14, A.8.1, A.8.10, A.8.12;
+        // merged 2026-12-06, see RETIRED_TOPICS)
         [
             'key' => 'iso27001.acceptable_use',
             'topic' => 'acceptable_use',
             'translation_topic' => 'acceptable_use',
             'document_type' => 'policy',
             'norm_ref' => 'A.5.10',
-            'linked_annex_a_controls' => ['A.5.10', 'A.5.11', 'A.6.7', 'A.7.9', 'A.8.1'],
+            'linked_annex_a_controls' => [
+                'A.5.10', 'A.5.11', 'A.6.7', 'A.7.9', 'A.8.1', 'A.5.9', 'A.5.12', 'A.5.13', 'A.5.14', 'A.5.33', 'A.7.10',
+                'A.8.10', 'A.8.12', 'A.6.6', 'A.8.20', 'A.8.21', 'A.8.22', 'A.8.23', 'A.8.24', 'A.7.13', 'A.7.14',
+                'A.6.1', 'A.6.2', 'A.6.3', 'A.6.4', 'A.6.5', 'A.5.18',
+            ],
             'affected_functions' => ['CISO', 'HR', 'IT_OPERATIONS'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
+            // HR security and mobile working: human resources and management approve as before.
+            'approval_chain' => ['ROLE_CISO', 'ROLE_HR', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
             'requires_works_council_evidence' => true,
             'target_audience' => 'all_staff',
@@ -175,38 +186,6 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'dpo_section_required' => false,
             'requires_works_council_evidence' => false,
             'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 3 — Information Classification (A.5.12 + A.5.13)
-        [
-            'key' => 'iso27001.information_classification',
-            'topic' => 'information_classification',
-            'translation_topic' => 'information_classification',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.12',
-            'linked_annex_a_controls' => ['A.5.12', 'A.5.13', 'A.5.14', 'A.5.33', 'A.7.10', 'A.8.10', 'A.8.12'],
-            'affected_functions' => ['CISO', 'HR', 'IT_OPERATIONS'],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => true,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 4 — Information Transfer (A.5.14)
-        [
-            'key' => 'iso27001.information_transfer',
-            'topic' => 'information_transfer',
-            'translation_topic' => 'information_transfer',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.14',
-            'linked_annex_a_controls' => ['A.5.14', 'A.6.6', 'A.8.20', 'A.8.21', 'A.8.22', 'A.8.23', 'A.8.24'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
             'climate_change_wording' => false,
         ],
         // 7 — Cryptography (A.8.24)
@@ -318,55 +297,6 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'review_interval_months' => 12,
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 21 — Mobile & Remote Working (A.6.7) — translation key =
-        // `mobile_teleworking`, catalogue topic = `mobile_device`.
-        [
-            'key' => 'iso27001.mobile_device',
-            'topic' => 'mobile_device',
-            'translation_topic' => 'mobile_teleworking',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.6.7',
-            'linked_annex_a_controls' => ['A.6.7', 'A.7.9', 'A.8.1', 'A.7.13', 'A.7.14'],
-            'affected_functions' => ['CISO', 'HR', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => true,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 22 — Asset Management (A.5.9)
-        [
-            'key' => 'iso27001.asset_management',
-            'topic' => 'asset_management',
-            'translation_topic' => 'asset_management',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.9',
-            'linked_annex_a_controls' => ['A.5.9', 'A.5.10', 'A.5.11', 'A.7.10', 'A.7.14'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 23 — HR Security (A.6.1–A.6.6)
-        [
-            'key' => 'iso27001.hr_security',
-            'topic' => 'hr_security',
-            'translation_topic' => 'hr_security',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.6.1',
-            'linked_annex_a_controls' => ['A.6.1', 'A.6.2', 'A.6.3', 'A.6.4', 'A.6.5', 'A.6.6', 'A.5.11', 'A.5.18'],
-            'affected_functions' => ['HR', 'CISO'],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_HR', 'ROLE_CISO', 'ROLE_TOP_MGMT'],
-            'dpo_section_required' => false,
             'requires_works_council_evidence' => false,
             'target_audience' => 'all_staff',
             'climate_change_wording' => false,

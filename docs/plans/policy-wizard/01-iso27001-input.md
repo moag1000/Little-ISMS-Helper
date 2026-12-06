@@ -57,6 +57,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 > **Note on wording:** ISO 27001:2022 Annex A is **not** a list of mandatory documents — it is a list of controls that "may be implemented." The mandatory aspect comes from Cl. 6.1.3 (Risk Treatment): controls deemed applicable in the SoA become operational obligations, and most A.5/A.8 controls explicitly say "*The organization shall establish, implement, maintain and continually improve a topic-specific policy on …*" inside ISO/IEC 27002:2022. That wording — repeated for ~14 topics — is the legal hook.
 
 ### 2.1 Acceptable Use
+- **Since 2026-12:** the information and asset handling policy (staff policy): acceptable use plus classification and handling, transfer, mobile working, asset management and HR security (2.3, 2.4, 2.21–2.23).
 - **Reference:** A.5.10 *Acceptable use of information and other associated assets*
 - **Canonical name:** Acceptable Use Policy / **DE:** Richtlinie zur akzeptablen Nutzung von Informationen und Assets
 - **Why mandatory:** ISO 27002:2022 §5.10 → "*Rules for the acceptable use … shall be identified, documented and implemented.*" Almost universally applicable; if marked Not-Applicable in SoA, justification is hard.
@@ -75,6 +76,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on RBAC-architecture change.
 
 ### 2.3 Information Classification & Handling
+- **Since 2026-12:** part of the information and asset handling policy, the staff policy (2.1, template `acceptable_use`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.12 *Classification of information* + A.5.13 *Labelling of information* + A.5.14 *Information transfer*
 - **Canonical name:** Information Classification & Handling Policy / **DE:** Richtlinie zur Klassifizierung und Handhabung von Informationen
 - **Why mandatory:** ISO 27002:2022 §5.12 → "*Information should be classified … in accordance with the information security needs of the organization …*" + §5.13 mandates "*an appropriate set of procedures for information labelling shall be developed and implemented*". This is the basis for ALL handling rules.
@@ -84,6 +86,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual; classification scheme change triggers re-classification project (out of scope for wizard).
 
 ### 2.4 Information Transfer
+- **Since 2026-12:** part of the information and asset handling policy, the staff policy (2.1, template `acceptable_use`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.14 *Information transfer*
 - **Canonical name:** Information Transfer Policy / **DE:** Richtlinie zur Informationsübertragung
 - **Why mandatory:** ISO 27002:2022 §5.14 → "*Information transfer rules, procedures or agreements shall be in place for all types of transfer facilities …*" Three variants explicitly named: electronic, physical, verbal. Often merged with Acceptable Use, but auditors prefer it separately if email/cloud-storage volume justifies it.
@@ -250,6 +253,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on geopolitical / threat-landscape change.
 
 ### 2.21 Mobile Device + Teleworking
+- **Since 2026-12:** part of the information and asset handling policy, the staff policy (2.1, template `acceptable_use`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.6.7 *Remote working* + A.7.9 *Security of off-premises assets* + A.8.1 *User endpoint devices*
 - **Canonical name:** Mobile Device & Remote Working Policy / **DE:** Richtlinie für mobile Geräte und Telearbeit
 - **Why mandatory:** ISO 27002:2022 §6.7 → "*A topic-specific policy on remote working shall be established that defines the conditions and restrictions for using remote working.*" Explicit "topic-specific policy" wording. §8.1 also requires endpoint-device rules.
@@ -259,6 +263,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on working-mode change.
 
 ### 2.22 Asset Management
+- **Since 2026-12:** part of the information and asset handling policy, the staff policy (2.1, template `acceptable_use`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.9 *Inventory of information and other associated assets* + A.5.10 *Acceptable use* + A.5.11 *Return of assets*
 - **Canonical name:** Asset Management Policy / **DE:** Asset-Management-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §5.9 → "*An inventory of information and other associated assets, including owners, shall be developed and maintained.*" "Shall." Owner-mandate is the key audit-trigger. Often combined with Acceptable Use, but should be separate when asset count > ~500 or when CMDB integration matters.
@@ -268,6 +273,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on CMDB-tool change.
 
 ### 2.23 HR Security
+- **Since 2026-12:** part of the information and asset handling policy, the staff policy (2.1, template `acceptable_use`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.6.1 *Screening* + A.6.2 *Terms and conditions of employment* + A.6.3 *Information security awareness, education and training* + A.6.4 *Disciplinary process* + A.6.5 *Responsibilities after termination or change of employment* + A.6.6 *Confidentiality or non-disclosure agreements*
 - **Canonical name:** Human Resources Security Policy / **DE:** Personalsicherheits-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §6.3 → "*Personnel of the organization and relevant interested parties shall receive appropriate information security awareness, education and training and regular updates of the organization's topic-specific policies …*" Plus six related controls. Universally applicable. Heavy works-council / Betriebsrat overlap in DE.

@@ -501,6 +501,17 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   auf die aufnehmende Vorlage; bestätigen müssen die Richtlinie jetzt alle Beschäftigten, weil sie jede Projektleitung
   bindet. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und Archivieren; die Prüfung „Topic-Policy
   Information Security in Project Management veröffentlicht“ entfällt. Betreiber: Vorschläge abarbeiten.
+  Akzeptable Nutzung, Klassifizierung und Handhabung, Informationsübertragung, mobile Geräte und mobiles Arbeiten,
+  Management von Werten und Personalsicherheit sind eine Richtlinie für alle Beschäftigten: die „Richtlinie zum Umgang
+  mit Informationen und Werten“ (35 Abschnitte; Vorlage `iso27001.acceptable_use`, Freigabe CISO, Personal und Leitung
+  wie bisher bei der Personalsicherheit, Nachweis der Arbeitnehmervertretung). Die Migration `Version20261206220000`
+  stellt die fünf übrigen Vorlagen auf inaktiv und archiviert und überträgt Controls und Freigabekette auf die
+  aufnehmende Vorlage. Die Datenschutzabschnitte (Art. 9, 37–39, 44–49, 5(1)(c)/(e)) hängen jetzt an dieser Richtlinie,
+  die Prüfung zur Schrems-II-Klausel sucht sie dort. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch
+  Erzeugen und Archivieren; die Prüfungen „Topic-Policy … veröffentlicht“ der fünf Themen entfallen. Damit gibt es zehn
+  ISO-Richtlinien: Leitlinie, Umgang mit Informationen und Werten, Zugriff, IT-Betrieb, Lieferanten, Vorfälle und
+  IKT-Kontinuität, Projekte und Entwicklung, Kryptografie, physische Sicherheit, Datenschutz. Betreiber: Vorschläge
+  abarbeiten.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

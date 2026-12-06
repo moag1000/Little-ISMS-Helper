@@ -88,10 +88,14 @@ final class GdprSectionCatalogueTest extends TestCase
             self::assertSame($expectedRole, $row['approval_role']);
         }
 
-        // Joint-approval row — information_classification.
-        $classification = $catalogue->getSectionsFor('information_classification');
-        self::assertCount(1, $classification);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_JOINT, $classification[0]['approval_role']);
+        // Joint-approval row — special categories (former classification policy, now the staff policy).
+        $special = array_values(array_filter(
+            $catalogue->getSectionsFor('acceptable_use'),
+            static fn (array $row): bool => 'gdpr_special_categories' === $row['section_key'],
+        ));
+        self::assertCount(1, $special);
+        self::assertSame(DocumentSection::APPROVAL_ROLE_JOINT, $special[0]['approval_role']);
+        self::assertSame([], $catalogue->getSectionsFor('information_classification'));
 
         // CISO-owned row — physical_security (Art. 32 premises).
         $physical = $catalogue->getSectionsFor('physical_security');

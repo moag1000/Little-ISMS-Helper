@@ -46,38 +46,28 @@ policy_wizard:
     # Topic-key translations (24 ISO 27002:2022 topics + cross-cutting).
     topic:
         top_level: 'Top-level policy (ISO 27001 Cl. 5.2)'
-        acceptable_use: 'Acceptable use (A.5.10)'
+        acceptable_use: 'Information and asset handling (A.5.9-5.14, A.6.1-6.7)'
         access_control: 'Access control (A.5.15-5.18)'
-        information_classification: 'Information classification (A.5.12-5.13)'
-        information_transfer: 'Information transfer (A.5.14)'
         cryptography: 'Cryptography (A.8.24)'
         secure_configuration: 'IT operations security (A.8.7-8.9, A.8.13-8.17, A.8.20-8.23)'
         secure_development: 'Security in projects and development (A.5.8, A.8.25-8.32)'
         supplier_relationships: 'Supplier relationships (A.5.19-5.23)'
         privacy_pii: 'Privacy / PII (A.5.34)'
         incident_management: 'Security incidents and ICT continuity (A.5.5-5.7, A.5.24-5.30)'
-        mobile_device: 'Mobile device (A.6.7 + A.7.9)'
-        asset_management: 'Asset management (A.5.9-5.11)'
-        hr_security: 'HR security (A.6.1-6.6)'
         physical_security: 'Physical security (A.7.1-7.14)'
 
     # MUST #2 — Junior-ISB tooltips: 1-sentence description per topic for the
     # Bestandsaufnahme topic pickers. Rendered in the topic-help popover.
     topic_description:
         top_level: 'Overarching ISMS policy — mission, scope, top-management responsibility (Cl. 5.2).'
-        acceptable_use: 'What employees may do with IT assets — internet, e-mail, private use, sanctions.'
+        acceptable_use: 'The policy for all staff: inventory, classification and labelling, transfer, devices and remote working, HR security.'
         access_control: 'Who can do what — identities, roles, permissions, joiner-mover-leaver process, sign-in and passwords.'
-        information_classification: 'Confidentiality tiers + labelling (public / internal / confidential / strictly confidential).'
-        information_transfer: 'Secure exchange of information with third parties — e-mail, file transfer, NDAs.'
         cryptography: 'Encryption at-rest + in-transit, key management, allow-list of algorithms.'
         secure_configuration: 'Configuration and hardening, vulnerabilities and patches, malware, networks, logging and monitoring, backup and restoration.'
         secure_development: 'Security in the project flow, security requirements, secure coding, source code, security testing, test data, outsourced development and release.'
         supplier_relationships: 'Supplier security — vendor assessments, contractual InfoSec requirements.'
         privacy_pii: 'Protection of personal data — GDPR requirements, data-subject rights, DPIA duty.'
         incident_management: 'Threat information, reporting and handling security incidents, reporting duties, business impact analysis, recovery plans and exercises.'
-        mobile_device: 'Mobile devices and remote work — MDM, BYOD, home-office rules.'
-        asset_management: 'Inventory all assets — hardware, software, data, owners.'
-        hr_security: 'Personnel security — background checks, training, off-boarding.'
         physical_security: 'Site protection — access control, visitor rules, fire and water hazards.'
 
     landing:
@@ -1613,25 +1603,15 @@ compliance_check:
         pass_message: 'Top-level information security policy is published.'
         fail_message: 'No published top-level information security policy found — run the Policy-Wizard or approve the document.'
     policy_topic_acceptable_use_present:
-        title: 'Topic policy "Acceptable Use" published'
-        description: 'Confirms a published topic-specific policy for A.5.10 Acceptable Use.'
-        pass_message: 'Acceptable-Use policy is published.'
-        fail_message: 'Acceptable-Use policy missing — run the Policy-Wizard for this topic.'
+        title: 'Topic policy "Information and Asset Handling" published'
+        description: 'Confirms a published information and asset handling policy (A.5.9–A.5.14, A.6.1–A.6.7).'
+        pass_message: 'Information and asset handling policy is published.'
+        fail_message: 'Information and asset handling policy missing — run the Policy-Wizard for this topic.'
     policy_topic_access_control_present:
         title: 'Topic policy "Access Control" published'
         description: 'Confirms a published topic-specific policy for A.5.15 Access Control.'
         pass_message: 'Access-Control policy is published.'
         fail_message: 'Access-Control policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_information_classification_present:
-        title: 'Topic policy "Information Classification" published'
-        description: 'Confirms a published topic-specific policy for A.5.12/A.5.13 classification & labelling.'
-        pass_message: 'Information-Classification policy is published.'
-        fail_message: 'Information-Classification policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_information_transfer_present:
-        title: 'Topic policy "Information Transfer" published'
-        description: 'Confirms a published topic-specific policy for A.5.14 Information Transfer.'
-        pass_message: 'Information-Transfer policy is published.'
-        fail_message: 'Information-Transfer policy missing — run the Policy-Wizard for this topic.'
     policy_topic_cryptography_present:
         title: 'Topic policy "Cryptography" published'
         description: 'Confirms a published topic-specific policy for A.8.24 Use of Cryptography.'
@@ -1662,21 +1642,6 @@ compliance_check:
         description: 'Confirms a published security incident and ICT continuity policy (A.5.5–A.5.7, A.5.24–A.5.30).'
         pass_message: 'Security incident and ICT continuity policy is published.'
         fail_message: 'Security incident and ICT continuity policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_mobile_device_present:
-        title: 'Topic policy "Mobile Device & Remote Working" published'
-        description: 'Confirms a published topic-specific policy for A.6.7/A.7.9/A.8.1 Mobile & Remote Working.'
-        pass_message: 'Mobile-Device policy is published.'
-        fail_message: 'Mobile-Device policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_asset_management_present:
-        title: 'Topic policy "Asset Management" published'
-        description: 'Confirms a published topic-specific policy for A.5.9–A.5.11 Asset Management.'
-        pass_message: 'Asset-Management policy is published.'
-        fail_message: 'Asset-Management policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_hr_security_present:
-        title: 'Topic policy "HR Security" published'
-        description: 'Confirms a published topic-specific policy for A.6.1–A.6.6 HR Security.'
-        pass_message: 'HR-Security policy is published.'
-        fail_message: 'HR-Security policy missing — run the Policy-Wizard for this topic.'
     policy_topic_physical_security_present:
         title: 'Topic policy "Physical Security" published'
         description: 'Confirms a published topic-specific policy for A.7.1–A.7.14 Physical Security.'

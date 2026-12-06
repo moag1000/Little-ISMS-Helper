@@ -60,7 +60,7 @@ final class SectionCatalogueAdaptationTest extends TestCase
     {
         $extensions = (new GdprSectionCatalogue())->sectionsForTopic('acceptable_use');
 
-        self::assertCount(1, $extensions);
+        self::assertCount(5, $extensions);
         $ext = $extensions[0];
         self::assertInstanceOf(SectionExtension::class, $ext);
         self::assertSame('gdpr_lawful_basis_workplace', $ext->sectionKey);

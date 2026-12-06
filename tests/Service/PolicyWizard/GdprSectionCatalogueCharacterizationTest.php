@@ -52,9 +52,10 @@ final class GdprSectionCatalogueCharacterizationTest extends TestCase
     #[Test]
     public function getSectionsForAcceptableUseReturnsExactRow(): void
     {
+        // Since 2026-12 the staff policy hosts the former HR, classification, transfer and asset rows too.
         $rows = $this->catalogue->getSectionsFor('acceptable_use');
 
-        self::assertCount(1, $rows);
+        self::assertCount(5, $rows);
         self::assertSame('acceptable_use', $rows[0]['iso_topic']);
         self::assertSame('gdpr_lawful_basis_workplace', $rows[0]['section_key']);
         self::assertSame(['Art. 6', 'Art. 9'], $rows[0]['gdpr_articles']);
