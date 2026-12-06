@@ -139,19 +139,21 @@ final class PolicyMergedKindTest extends KernelTestCase
         $container->get(TenantContext::class)->runAs($this->tenant, fn () => $kind->apply($archive, $this->user, null));
     }
 
-    /** A current identity management policy of this organisation, generated while the topic still had a template. */
+    /**
+     * A current identity management policy of this organisation, as generated while the topic still had a template.
+     * The retired template no longer renders (its text is now the access policy's), so a generated policy is pointed
+     * at it, as the migration leaves existing documents.
+     */
     private function identityPolicy(): Document
     {
         $template = $this->em->getRepository(PolicyTemplate::class)->findOneBy(['key' => 'iso27001.identity_management']);
         self::assertInstanceOf(PolicyTemplate::class, $template);
-        $template->setIsActive(true);
-        $this->em->flush();
-        $ids = self::getContainer()->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'identity_management');
-        $template->setIsActive(false);
-        $this->em->flush();
+        $ids = self::getContainer()->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'access_control');
         self::assertCount(1, $ids);
         $document = $this->em->find(Document::class, $ids[0]);
         self::assertInstanceOf(Document::class, $document);
+        $document->setGeneratedFromTemplate($template);
+        $this->em->flush();
 
         return $document;
     }
