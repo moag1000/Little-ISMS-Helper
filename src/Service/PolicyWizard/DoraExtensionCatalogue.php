@@ -66,10 +66,9 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
         // Identification + classification (Art. 8.1, 8.4) extends A.5.12.
         'information_classification' => ['Art. 8.1', 'Art. 8.4'],
 
-        // Protection + prevention (Art. 9.4) extends the access, identity,
+        // Protection + prevention (Art. 9.4) extends the access,
         // acceptable-use, transfer and mobile-device policies.
         'access_control' => ['Art. 9.4'],
-        'identity_management' => ['Art. 9.4'],
         'acceptable_use' => ['Art. 9.4'],
         'information_transfer' => ['Art. 9.4'],
         'mobile_device' => ['Art. 9.4'],

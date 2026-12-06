@@ -780,7 +780,11 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $annex = $this->policyParameterAnnexRenderer->render(
             $tenant,
             $frameworks,
-            $this->resolvePolicyTranslation($template->getBodyTranslationKey() ?? '', $template->getStandard()),
+            // Only the blocks of adopted norms stay: a value used only in another norm's sentence is not stated.
+            WovenPolicyText::resolveBlocks(
+                $this->resolvePolicyTranslation($template->getBodyTranslationKey() ?? '', $template->getStandard()),
+                $frameworks,
+            ),
             $variables,
             PolicyReviewInterval::chosen($run, $template) !== null,
         );

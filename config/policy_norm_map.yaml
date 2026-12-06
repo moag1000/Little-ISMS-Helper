@@ -13,51 +13,82 @@
 # Consumers: App\Service\PolicyWizard\NormMap\PolicyNormMap; tests/Service/PolicyWizard/PolicyNormMapTest checks that
 # every section exists in the DE and EN text, every ISO control of the template is listed and no woven block names a
 # norm without a row.
+# Access control, identities and authentication information in one policy (merged 2026-12-06). Read at primary text
+# (docs/compliance/rechtstexte): DORA Art. 9(4)(c) access policies, (d) strong authentication; RTS (EU) 2024/1774 Art. 20
+# (unique identity per staff member incl. staff of ICT third-party providers, life cycle with temporary deactivation,
+# records kept after restructuring or contract end, automation) and Art. 21 (a)–(f) access control; NIS-2 Art. 21(2)(i),
+# (j) with implementing regulation (EU) 2024/2690 annex no. 11.5 (unique identifiers, logging, shared identifiers only
+# with approval, review), 11.6 (strength by classification, issuing, change, lockout, idle sessions, separate privileged
+# credentials, review of methods) and 11.7 (multi-factor by classification). Physical access (RTS Art. 21(g)) is the
+# physical security policy's. The numbers are security profile values (password_min_length, login_lockout_attempts,
+# session_idle_minutes; password_max_age_months only in the NIS-2 sentence). Left out of the old extensions: SOC 2 CC6.6
+# and TISAX 5.2.4 (logging policy); Grundschutz++ ARCH.8.1, NOT.3.1, NOT.4.2, NOT.4.3 (network, continuity, backup).
 access_control:
     iso27001:
         'A.5.15': [1, 3]
-        'A.5.16': [5]
-        'A.5.17': [8]
-        'A.5.18': [4, 7]
-        'A.8.2': [6]
+        'A.5.16': [4, 5, 6, 9, 10, 13]
+        'A.5.17': [5, 6, 10, 14]
+        'A.5.18': [5, 7, 9]
+        'A.8.2': [8]
         'A.8.3': [3]
-        'A.8.4': [10]
-        'A.8.5': [8]
+        'A.8.4': [12]
+        'A.8.5': [6, 10]
     nis2:
-        'Art. 21(2)(i)': [3, 4, 5, 7]
-        'Art. 21(2)(j)': [8]
-    # Read at primary text (docs/compliance/rechtstexte, 2026-12-04): DORA Art. 9(4)(c) access policies, (d) strong
-    # authentication; RTS (EU) 2024/1774 Art. 21 (a)–(f) access control. Physical access (Art. 21(g)) is the physical
-    # security policy's.
+        'Art. 21(2)(i)': [3, 4, 5, 7, 9]
+        'Art. 21(2)(j)': [10]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.5': [4, 5, 9, 13]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.6': [10, 17]
+        'DVO (EU) 2024/2690 Anhang Nr. 11.7': [10]
     dora:
-        'Art. 9(4)(c)': [2, 3, 4, 6, 7, 9]
-        'Art. 9(4)(d)': [8]
-        'RTS (EU) 2024/1774 Art. 21': [3, 4, 5, 6, 7, 8, 9]
+        'Art. 9(4)(c)': [2, 3, 7, 8, 9, 11]
+        'Art. 9(4)(d)': [6, 10]
+        'RTS (EU) 2024/1774 Art. 21': [3, 4, 5, 7, 8, 9, 10, 11]
+        'RTS (EU) 2024/1774 Art. 20': [4, 5]
     bsi:
-        'ORP.4': [4, 5, 6, 7]
+        'ORP.4': [4, 5, 7, 8, 9, 10, 13]
     gspp:
-        'ARCH.4.1': [9]
+        'ARCH.4.1': [11]
         'BER.2.5': [5]
-        'BER.3.1': [4]
-        'BER.3.4': [4, 11]
+        'BER.3.1': [7, 13]
+        'BER.3.4': [7, 13]
         'BER.3.5': [5]
-        'BER.4.1.2': [6]
-        'BER.5.8': [8]
-        'DEV.2.4': [10]
+        'BER.4.1.2': [8]
+        'BER.5.8': [10]
+        'DEV.2.4': [12]
         'PERS.6.1': [5]
-        'SENS.10.2': [6]
+        'SENS.10.2': [8]
+        'BER.2.1': [4]
+        'BER.3.19': [4]
+        'GC.9.1': [15]
+        'GC.9.1.1': [15]
+        'BER.3.13': [10]
+        'BER.5.1': [10]
+        'BER.5.2': [10]
+        'BER.5.3': [10]
+        'BER.6.1': [10]
+        'BER.6.4': [10]
+        'BER.6.5': [10]
+        'DET.2.1': [10]
+        'DET.6.1': [10]
+        'KONF.5.1': [10]
+        'KONF.11.1': [10]
+        'REA.1.1': [10]
+        'SENS.4.1': [10]
+        'SENS.4.1.4': [10]
+        'SENS.4.1.6': [10]
     c5:
         'IDM-02': [5]
-        'IDM-09': [8]
+        'IDM-09': [10]
     iso27701:
-        'A.7.2.2': [4]
+        'A.7.2.2': [7]
     soc2:
-        'CC6.1': [3, 4, 8]
+        'CC6.1': [3, 4, 7, 10, 13]
         'CC6.2': [5]
-        'CC6.3': [4, 7]
+        'CC6.3': [7, 9]
     tisax:
-        'VDA ISA 4.1.1': [4, 7]
+        'VDA ISA 4.1.1': [7, 9]
         'VDA ISA 4.1.2': [3]
+        'VDA ISA 4.1.3': [4, 5, 6, 10]
 # Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(d), 21(3); implementing regulation
 # (EU) 2024/2690 annex no. 5.1.1–5.1.7 (role in the chain, selection criteria, contract contents a–h with supplier
 # incident reporting "unverzüglich", review on material change) and 5.2 (register); DORA Art. 28 (principles, register
@@ -905,89 +936,6 @@ information_transfer:
     tisax:
         'VDA ISA 5.1.2': [4, 8]
         'VDA ISA 6.1.2': [7]
-# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 11.5
-# (unique identifiers linked to one person, monitoring and logging of identities, shared identifiers only with approval
-# and documentation, regular review and deactivation); RTS (EU) 2024/1774 Art. 20 (unique identity per staff member
-# incl. staff of ICT third-party providers, life cycle with temporary deactivation, records kept after restructuring or
-# contract end, automation) and Art. 21(c) (accountability, generic and shared accounts restricted). The old DORA
-# extension cited Art. 9(4) as a whole. Rights on joining, moving and leaving stand in the access control policy (§5).
-# Grundschutz++ rows of the old extension are split between this policy and the authentication information policy by
-# subject.
-identity_management:
-    iso27001:
-        'A.5.16': [3, 4, 5, 6, 7, 8]
-        'A.5.18': [5, 8]
-        'A.8.5': [6]
-    nis2:
-        'Art. 21(2)(i)': [3, 5, 8]
-        'DVO (EU) 2024/2690 Anhang Nr. 11.5': [3, 4, 5, 7, 8]
-    dora:
-        'RTS (EU) 2024/1774 Art. 20': [3, 5]
-        'RTS (EU) 2024/1774 Art. 21': [4]
-    bsi:
-        'ORP.4': [3, 5, 7]
-    gspp:
-        'BER.2.1': [3]
-        'BER.2.5': [5]
-        'BER.3.1': [7]
-        'BER.3.4': [7]
-        'BER.3.19': [4]
-        'GC.9.1': [9]
-        'GC.9.1.1': [9]
-        'PERS.6.1': [5]
-    c5:
-        'IDM-02': [5]
-    soc2:
-        'CC6.1': [3, 7]
-        'CC6.2': [5]
-    tisax:
-        'VDA ISA 4.1.3': [3, 5, 6]
-# Read at primary text (docs/compliance/rechtstexte, 2026-12-05): implementing regulation (EU) 2024/2690 annex no. 11.6
-# (strength by classification, confidential issuing with instructions, change at the start, at set intervals and on
-# suspicion, reset and lock after a set number of failed attempts, end of idle sessions, separate credentials for
-# privileged accounts, review of methods at planned intervals) and 11.7 (multi-factor or continuous authentication by
-# classification); NIS-2 Art. 21(2)(j); DORA Art. 9(4)(d) and RTS (EU) 2024/1774 Art. 21(f) (strong authentication; where
-# it applies stands in the access control policy, §8). The numbers are security profile values (password_min_length,
-# login_lockout_attempts, session_idle_minutes; password_max_age_months only in the NIS-2 sentence). Left out of the old
-# extensions: SOC 2 CC6.6 and TISAX 5.2.4 (event logging, logging policy); Grundschutz++ ARCH.8.1, NOT.3.1, NOT.4.2 and
-# NOT.4.3 (redundancy, restart and backup) belong to the network, continuity and backup policies.
-authentication_information:
-    iso27001:
-        'A.5.17': [3, 4, 5, 7, 8]
-        'A.8.5': [3, 5, 6]
-        'A.5.16': [4]
-    nis2:
-        'Art. 21(2)(j)': [6]
-        'DVO (EU) 2024/2690 Anhang Nr. 11.6': [3, 4, 5, 10]
-        'DVO (EU) 2024/2690 Anhang Nr. 11.7': [6]
-    dora:
-        'Art. 9(4)(d)': [6, 7]
-        'RTS (EU) 2024/1774 Art. 21': [3, 6]
-    bsi:
-        'ORP.4': [3, 4, 5]
-    gspp:
-        'BER.3.13': [5]
-        'BER.5.1': [4]
-        'BER.5.2': [4]
-        'BER.5.3': [4]
-        'BER.5.8': [6]
-        'BER.6.1': [3]
-        'BER.6.4': [5]
-        'BER.6.5': [5]
-        'DET.2.1': [3]
-        'DET.6.1': [3]
-        'KONF.5.1': [3]
-        'KONF.11.1': [3]
-        'REA.1.1': [3]
-        'SENS.4.1': [3]
-        'SENS.4.1.4': [3]
-        'SENS.4.1.6': [3]
-    c5:
-        'IDM-09': [3, 4, 5]
-    soc2:
-        'CC6.1': [3, 5]
-    tisax:
-        'VDA ISA 4.1.3': [3, 4, 5]
 # Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(e) with implementing regulation
 # (EU) 2024/2690 annex no. 6.1 (security in the acquisition of ICT services and products), 6.2 (secure development life
 # cycle: requirements analysis, secure design and coding principles, development environments, security testing, test

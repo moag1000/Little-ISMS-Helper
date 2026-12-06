@@ -295,7 +295,7 @@ services:
             $checks: !tagged_iterator policy_wizard.compliance_check
 
     # Policy-Wizard — one PolicyTopicPresentCheck instance per ISO 27002
-    # topic from PolicyWizardTopicCatalogue::ISO27001_TOPICS. Listing 24
+    # topic from PolicyWizardTopicCatalogue::ISO27001_TOPICS. Listing
     # explicit aliases (rather than a generic factory) keeps the service
     # graph statically inspectable for `lint:container` and lets autoconfig
     # tag every instance via the parent _instanceof rule.
@@ -315,14 +315,6 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'information_transfer'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $identityManagementTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'identity_management'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $authenticationInformationTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'authentication_information'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $cryptographyTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:

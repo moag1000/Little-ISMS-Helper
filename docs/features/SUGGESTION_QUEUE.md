@@ -72,6 +72,15 @@ tenant overrides unchanged; a record whose status changed meanwhile makes the su
 from-status, so a later, different situation can be proposed again. Deleting stays out: end-state records are archived
 (this kind), a mistaken record is deleted in the app (`DeletionPolicy`).
 
+## Policies
+
+`policy.revision` proposes to generate a policy again when a value it states changed where it is set (duty calendar,
+security profile). `policy.merged` handles a topic merged into another policy
+(`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`, e.g. identity management and authentication information into access
+control): first "generate the receiving policy" (one suggestion per receiving policy), then, once a version generated
+after the merge is approved, "archive the merged policy" (`archive_on_supersession`, reason = the receiving policy,
+lifecycle roles of the accepting person). While the receiving policy waits for approval nothing is proposed.
+
 ## Drafts on request (P6)
 
 `_fa_entity_links.html.twig` shows one button per kind from `draft_kinds(entity)`

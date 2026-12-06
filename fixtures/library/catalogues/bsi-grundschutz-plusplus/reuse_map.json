@@ -70,23 +70,6 @@
       "ASST.7.5",
       "SENS.8.6"
     ],
-    "authentication_information": [
-      "BER.2.1",
-      "BER.2.5",
-      "BER.3.1",
-      "BER.3.4",
-      "BER.3.13",
-      "BER.3.19",
-      "BER.6.1",
-      "BER.6.4",
-      "BER.6.5",
-      "KONF.5.1",
-      "KONF.11.1",
-      "PERS.6.1",
-      "SENS.4.1",
-      "SENS.4.1.4",
-      "SENS.4.1.6"
-    ],
     "backup": [
       "ARCH.8.1",
       "NOT.3.1",
@@ -171,22 +154,6 @@
       "BES.5.7",
       "PERS.3.6.1",
       "SENS.8.6"
-    ],
-    "identity_management": [
-      "BER.2.1",
-      "BER.2.5",
-      "BER.3.1",
-      "BER.3.4",
-      "BER.3.13",
-      "BER.5.1",
-      "BER.5.2",
-      "BER.5.3",
-      "BER.5.8",
-      "BER.6.4",
-      "BER.6.5",
-      "KONF.5.1",
-      "KONF.11.1",
-      "PERS.6.1"
     ],
     "incident_management": [
       "GC.9.1",

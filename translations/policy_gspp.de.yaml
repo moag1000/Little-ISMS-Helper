@@ -100,33 +100,6 @@ policy:
                         | SENS.8.6 | Begleitung Externer | Hoch (KANN) |
 
                         *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        authentication_information:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Ergänzung Grundschutz++ (BSI-Standard 300-1)
-
-                        Diese Richtlinie setzt zusätzlich die folgenden Anforderungen des Anwenderkatalogs Grundschutz++ um. Basis-Anforderungen (MUSS) gelten immer. Standard-Anforderungen gelten auf dem Sicherheitsniveau „normal (Stand der Technik)“, Anforderungen der Stufe Hoch bei erhöhtem Schutzbedarf. Welche Anforderungen für ein Zielobjekt gelten, legt das Anforderungspaket der Strukturmodellierung (STM.2) fest; Abweichungen werden im Ausnahmemanagement (UMS.5) begründet und genehmigt.
-
-                        | Anforderung | Titel | Stufe |
-                        |---|---|---|
-                        | BER.2.1 | Person-Identität | Standard (SOLLTE) |
-                        | BER.2.5 | Deaktivierung bei Weggang | Standard (SOLLTE) |
-                        | BER.3.1 | Zentrales Management | Standard (SOLLTE) |
-                        | BER.3.4 | Protokollierung von Änderungen | Standard (SOLLTE) |
-                        | BER.3.13 | Sperre der Anwendung bei Inaktivität | Standard (SOLLTE) |
-                        | BER.3.19 | Gruppenkonten - Passwortwechsel bei Weggang | Standard (SOLLTE) |
-                        | BER.6.1 | Passwortmanager | Standard (SOLLTE) |
-                        | BER.6.4 | Kriterien für die Qualität von Passwörtern | Standard (SOLLTE) |
-                        | BER.6.5 | Anlassbezogene Passwortwechsel | Standard (SOLLTE) |
-                        | KONF.5.1 | Authentifizierung am System | Standard (SOLLTE) |
-                        | KONF.11.1 | Authentifizierung vor dem Zugriff | Standard (SOLLTE) |
-                        | PERS.6.1 | Vorgehensweise für den Weggang | Standard (SOLLTE) |
-                        | SENS.4.1 | Personengebundene Authentisierungsmittel | Standard (SOLLTE) |
-                        | SENS.4.1.4 | Passwörter nur im Passwortmanager | Standard (SOLLTE) |
-                        | SENS.4.1.6 | Keine Weitergabe personengebundener Authentisierungsmittel | Standard (SOLLTE) |
-
-                        *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
         backup:
             v1:
                 gspp_extension:
@@ -250,32 +223,6 @@ policy:
                         | BES.5.7 | Schulung | Hoch (KANN) |
                         | PERS.3.6.1 | Sicherheitsüberprüfung (intern) | Hoch (KANN) |
                         | SENS.8.6 | Begleitung Externer | Hoch (KANN) |
-
-                        *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        identity_management:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Ergänzung Grundschutz++ (BSI-Standard 300-1)
-
-                        Diese Richtlinie setzt zusätzlich die folgenden Anforderungen des Anwenderkatalogs Grundschutz++ um. Basis-Anforderungen (MUSS) gelten immer. Standard-Anforderungen gelten auf dem Sicherheitsniveau „normal (Stand der Technik)“, Anforderungen der Stufe Hoch bei erhöhtem Schutzbedarf. Welche Anforderungen für ein Zielobjekt gelten, legt das Anforderungspaket der Strukturmodellierung (STM.2) fest; Abweichungen werden im Ausnahmemanagement (UMS.5) begründet und genehmigt.
-
-                        | Anforderung | Titel | Stufe |
-                        |---|---|---|
-                        | BER.2.1 | Person-Identität | Standard (SOLLTE) |
-                        | BER.2.5 | Deaktivierung bei Weggang | Standard (SOLLTE) |
-                        | BER.3.1 | Zentrales Management | Standard (SOLLTE) |
-                        | BER.3.4 | Protokollierung von Änderungen | Standard (SOLLTE) |
-                        | BER.3.13 | Sperre der Anwendung bei Inaktivität | Standard (SOLLTE) |
-                        | BER.5.1 | Ausgabe, Registrierung und Zuordnung | Standard (SOLLTE) |
-                        | BER.5.2 | Zurücksetzung und Ersetzung von Authentifizierungsmitteln | Standard (SOLLTE) |
-                        | BER.5.3 | Vorgehensweise zum Widerruf | Standard (SOLLTE) |
-                        | BER.5.8 | Mehr-Faktor-Authentisierung am Perimeter | Standard (SOLLTE) |
-                        | BER.6.4 | Kriterien für die Qualität von Passwörtern | Standard (SOLLTE) |
-                        | BER.6.5 | Anlassbezogene Passwortwechsel | Standard (SOLLTE) |
-                        | KONF.5.1 | Authentifizierung am System | Standard (SOLLTE) |
-                        | KONF.11.1 | Authentifizierung vor dem Zugriff | Standard (SOLLTE) |
-                        | PERS.6.1 | Vorgehensweise für den Weggang | Standard (SOLLTE) |
 
                         *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
         incident_management:

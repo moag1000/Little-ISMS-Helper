@@ -79,8 +79,10 @@ final class ExistingDocumentMatcher
      * @var array<string, list<string>>
      */
     private const TOPIC_KEYWORDS = [
-        'access_control' => ['access control', 'zugriffskontrolle', 'zugangskontrolle', 'identity management', 'identitätsmanagement'],
-        'authentication_information' => ['authentication', 'passwort', 'password', 'mfa', 'authenticator'],
+        'access_control' => [
+            'access control', 'zugriffskontrolle', 'zugangskontrolle', 'zugriffsrichtlinie', 'identity management',
+            'identitätsmanagement', 'authentication', 'authentisierung', 'passwort', 'password', 'mfa', 'authenticator',
+        ],
         'cryptography' => ['cryptography', 'kryptographie', 'kryptografie', 'verschlüsselung', 'encryption', 'pki'],
         'backup' => ['backup', 'sicherung', 'datensicherung', 'recovery'],
         'logging' => ['logging', 'monitoring', 'protokollierung', 'event log', 'siem'],

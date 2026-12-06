@@ -130,7 +130,7 @@ policy:
                     Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie zur sicheren Konfiguration.
 
                     ## 5. Anmeldung, Arbeitsplatz und Bildschirm
-                    Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Richtlinie für Authentisierungsinformationen. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
+                    Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Zugriffsrichtlinie. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
 
                     ## 6. E-Mail, Internet und Zusammenarbeit
                     Absender, Links und Anhänge werden vor dem Öffnen auf Plausibilität geprüft; verdächtige Nachrichten werden nicht beantwortet, sondern gemeldet. Vertrauliche Informationen werden nur über die Kanäle übertragen, die die Richtlinie zur Informationsübertragung vorsieht; dienstliche E-Mails werden nicht automatisch an private Adressen weitergeleitet. Rechtswidrige Inhalte werden weder abgerufen noch verbreitet. Im Namen der {{ tenant.legal_name }} äußert sich in sozialen Medien und anderen öffentlichen Kanälen nur, wer dafür freigegeben ist.
@@ -172,18 +172,33 @@ policy:
                     # Zugriffsrichtlinie der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie legt fest, wer unter welchen Bedingungen auf Informationen, Systeme und Räume der {{ tenant.legal_name }} zugreifen darf.
+                    Diese Richtlinie legt fest, wer unter welchen Bedingungen auf Informationen, Systeme und Räume der {{ tenant.legal_name }} zugreifen darf, wie Identitäten vergeben und beendet werden und wie Authentisierungsinformationen geschützt werden, damit jede Handlung eindeutig einer Person oder einem System zugeordnet werden kann.
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Informationssysteme, Anwendungen, Datenbanken, Netzwerke, Cloud-Dienste und Räume der {{ tenant.legal_name }} und für alle Beschäftigten und Dritten, die darauf zugreifen.{{#dora}} Kritische Systeme im Sinne dieser Richtlinie sind die Systeme, die kritische oder wichtige Funktionen unterstützen; welche das sind, steht in der Asset-Inventarisierung. Für sie gelten zusätzlich die strengeren Regeln der Abschnitte 6 bis 9.{{/dora}}
+                    Die Richtlinie gilt für alle Informationssysteme, Anwendungen, Datenbanken, Netzwerke, Cloud-Dienste und Räume der {{ tenant.legal_name }} und für alle Beschäftigten und Dritten, die darauf zugreifen. Sie umfasst alle Identitäten, also persönliche Konten, Administrationskonten, technische Konten und Kennungen von Systemen und Geräten, und alle Authentisierungsinformationen: Passwörter, PINs, Token, private Schlüssel, API-Schlüssel und andere technische Geheimnisse sowie biometrische Merkmale.{{#dora}} Kritische Systeme im Sinne dieser Richtlinie sind die Systeme, die kritische oder wichtige Funktionen unterstützen; welche das sind, steht in der Asset-Inventarisierung. Für sie gelten zusätzlich die strengeren Regeln der Abschnitte 8 bis 11.{{/dora}}
 
                     ## 3. Grundsätze
                     - **Geringste Rechte:** Jede Person erhält nur die Rechte, die ihre Aufgabe erfordert.
                     - **Kenntnis nur, wenn nötig:** Zugriff auf Informationen besteht nur, wenn die Aufgabe ihn verlangt.
                     - **Funktionstrennung:** Unvereinbare Aufgaben, etwa Beantragen und Genehmigen, liegen bei verschiedenen Personen.
                     - **Standardmäßig gesperrt:** Zugriff besteht nur, wenn er ausdrücklich gewährt wurde.{{#tisax}} Systeme und Anwendungen setzen das technisch durch.{{/tisax}}
+                    - **Eindeutige Zuordnung:** Jede Handlung lässt sich einer Person oder einem System zuordnen.
 
-                    ## 4. Vergabe von Berechtigungen
+                    ## 4. Identitäten
+                    Jede Person, die auf Informationen oder Systeme der {{ tenant.legal_name }} zugreift, erhält eine eigene Identität, die genau ihr zugeordnet ist; das gilt auch für Beschäftigte von Dienstleistern. Die vergebenen Identitäten werden dokumentiert.{{#dora}} Diese Aufzeichnungen werden auch nach einer Umstrukturierung oder nach dem Ende der Vertragsbeziehung aufbewahrt, soweit keine gesetzliche Löschpflicht entgegensteht.{{/dora}} Kennungen, die mehrere Personen nutzen, sind nur zulässig, wenn betriebliche Gründe sie erfordern, der CISO sie genehmigt hat und sie dokumentiert sind. Für jede solche Kennung ist nachvollziehbar, wer sie wann genutzt hat, sie wird in der Risikobewertung berücksichtigt, und scheidet eine Person aus dem Kreis der Nutzer aus, werden ihre Authentisierungsinformationen geändert.
+
+                    ## 5. Eintritt, Wechsel, Austritt
+                    Personalabteilung und IT verantworten den Ablauf gemeinsam; der Ablauf wird automatisiert, soweit die Systeme das erlauben.
+
+                    - **Eintritt:** Eine Identität wird erst angelegt, wenn die Personalabteilung den Eintritt oder der Einkauf den Auftrag bestätigt hat. Die Rechte der Rolle stehen zum ersten Arbeitstag bereit.
+                    - **Wechsel:** Die Rechte der bisherigen Rolle werden entzogen, die der neuen vergeben. Rechte sammeln sich nicht an.
+                    - **Abwesenheit:** Bei längerer Abwesenheit wird die Identität vorübergehend deaktiviert.
+                    - **Austritt:** Alle Zugänge werden spätestens am letzten Arbeitstag gesperrt, bei einer Trennung durch den Arbeitgeber sofort, Token und andere Faktoren werden zurückgegeben oder gesperrt. Gesperrte Konten werden gelöscht, sobald keine Aufbewahrungspflicht mehr entgegensteht.
+
+                    ## 6. Technische Konten und Geheimnisse
+                    Jedes technische Konto hat einen dokumentierten Zweck, ein zugeordnetes System und eine verantwortliche Person. Interaktive Anmeldungen mit technischen Konten werden vermieden. Verlässt die verantwortliche Person ihre Aufgabe, wird das Konto einer anderen Person zugeordnet oder beendet. API-Schlüssel, Zugangsdaten technischer Konten und private Schlüssel werden in einem zugelassenen Geheimnisspeicher verwaltet, nicht in Quellcode oder Konfigurationsdateien. Sie werden erneuert, wenn die verantwortliche Person wechselt oder der Verdacht besteht, dass sie bekannt geworden sind, im Übrigen nach der Kryptografie-Richtlinie, die auch Zertifikate regelt.
+
+                    ## 7. Vergabe von Berechtigungen
                     Berechtigungen werden über Rollen vergeben, die die Fachbereiche festlegen. Einzelrechte ohne Rolle sind die begründete Ausnahme.{{#bsi}} Rollen und ihre Rechte sind in einem Berechtigungskonzept dokumentiert, das bei jeder Änderung der Rollen nachgeführt wird.{{/bsi}}
 
                     1. Die zuständige Führungskraft beantragt die Berechtigung{{#tisax}} schriftlich, die oder der Verantwortliche des Systems genehmigt sie{{/tisax}}.
@@ -191,42 +206,48 @@ policy:
                     3. Betrifft der Zugriff personenbezogene Daten, wird die oder der Datenschutzbeauftragte beteiligt.{{#iso27701}} Zu jeder solchen Berechtigung ist die Rechtsgrundlage der Verarbeitung festgehalten.{{/iso27701}}
                     4. Vergeben wird erst nach der Genehmigung. Jede Vergabe und jeder Entzug wird protokolliert.
 
-                    ## 5. Eintritt, Wechsel, Austritt
-                    Personalabteilung und IT verantworten den Ablauf gemeinsam.
-
-                    - **Eintritt:** Die Rechte der Rolle stehen zum ersten Arbeitstag bereit. Die Anmeldung wird nach der Richtlinie für Authentisierungsinformationen eingerichtet.
-                    - **Wechsel:** Die Rechte der bisherigen Rolle werden entzogen, die der neuen vergeben. Rechte sammeln sich nicht an.
-                    - **Austritt:** Alle Zugänge werden spätestens am letzten Arbeitstag gesperrt, bei einer Trennung durch den Arbeitgeber sofort. Gesperrte Konten werden gelöscht, sobald keine Aufbewahrungspflicht mehr entgegensteht.
-
-                    ## 6. Privilegierte Zugänge
-                    - Für die Administration gibt es eigene Konten, getrennt vom Alltagskonto.
+                    ## 8. Privilegierte Zugänge
+                    - Für die Administration gibt es eigene Konten mit eigenen Authentisierungsinformationen, getrennt vom Alltagskonto.
                     - Privilegierte Rechte sollen nur für die Dauer der Aufgabe gelten und zentral vergeben und protokolliert werden.
                     - Kritische Änderungen, etwa die Vergabe von Administratorrechten, erfolgen im Vier-Augen-Prinzip.
                     {{#dora}}- Auf kritischen Systemen gibt es keine dauerhaften privilegierten Rechte: Sie werden befristet und im Vier-Augen-Prinzip vergeben. Administriert wird dort von besonders gehärteten Arbeitsplätzen aus, und jede Sitzung wird aufgezeichnet.{{/dora}}
 
-                    ## 7. Überprüfung der Berechtigungen
-                    Die Führungskräfte prüfen alle {{ access.review_months }} Monate, ob die Berechtigungen ihrer Beschäftigten noch erforderlich sind. Privilegierte Berechtigungen werden alle {{ access.privileged_review_months }} Monate geprüft.{{#dora}} Rechte auf kritischen Systemen werden mindestens alle 6 Monate geprüft und außerdem nach jedem Sicherheitsvorfall, der Zugriffsrechte betrifft.{{/dora}} Nicht mehr benötigte Rechte werden unverzüglich entzogen, die Ergebnisse gehen an den CISO. Die Prüfungen stehen mit Termin und Verantwortlichen im Pflichtenkalender.
+                    ## 9. Überprüfung von Berechtigungen und Identitäten
+                    Die Führungskräfte prüfen alle {{ access.review_months }} Monate, ob die Identitäten und Berechtigungen ihrer Beschäftigten noch erforderlich sind, außerdem bei wesentlichen Änderungen. Privilegierte Berechtigungen werden alle {{ access.privileged_review_months }} Monate geprüft.{{#dora}} Rechte auf kritischen Systemen werden mindestens alle 6 Monate geprüft und außerdem nach jedem Sicherheitsvorfall, der Zugriffsrechte betrifft.{{/dora}} Nicht mehr benötigte Rechte werden unverzüglich entzogen und nicht mehr benötigte Identitäten unverzüglich deaktiviert, die Ergebnisse gehen an den CISO. Die Prüfungen stehen mit Termin und Verantwortlichen im Pflichtenkalender.
 
-                    ## 8. Anmeldung
-                    Die Anmeldung folgt der Richtlinie für Authentisierungsinformationen. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}}
+                    ## 10. Anmeldung und Authentisierungsinformationen
+                    Die Stärke der Authentisierung entspricht der Klassifizierung der Werte, auf die zugegriffen wird. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}} Bevorzugt werden phishingresistente Verfahren wie Sicherheitsschlüssel oder Smartcards; Einmalcodes per SMS dienen nur als Rückfallweg. Biometrische Merkmale werden nur auf dem Gerät des Nutzers geprüft und nicht zentral gespeichert.
 
-                    ## 9. Fernzugriff und Dritte
+                    - Authentisierungsinformationen sind persönlich und vertraulich; sie werden nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Wer vermutet, dass sie anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es sofort als Sicherheitsereignis.
+                    - Erstmalige und zurückgesetzte Authentisierungsinformationen sind individuell, werden über einen sicheren Weg übermittelt und bei der ersten Nutzung geändert. Zurückgesetzt wird nur, nachdem die Identität der anfragenden Person geprüft wurde. Voreingestellte Passwörter von Systemen und Geräten werden vor der Inbetriebnahme ersetzt.
+                    - Passwörter haben mindestens {{ policy.auth.password_min_length }} Zeichen und werden gegen Listen bekannt gewordener Passwörter geprüft. Ein Passwort wird geändert, wenn der Verdacht besteht, dass es anderen bekannt geworden ist.{{#nis2}} Außerdem wird es spätestens nach {{ policy.auth.password_max_age_months }} Monaten geändert.{{/nis2}}
+                    - Nach höchstens {{ policy.auth.lockout_attempts }} fehlgeschlagenen Anmeldeversuchen wird das Konto gesperrt oder die Anmeldung verzögert; entsperrt wird nach Prüfung oder Zurücksetzen. Inaktive Sitzungen enden nach höchstens {{ policy.auth.session_idle_minutes }} Minuten.
+                    - Systeme speichern Passwörter nur als gesalzene Hashwerte mit Verfahren nach der Kryptografie-Richtlinie.
+
+                    ## 11. Fernzugriff und Dritte
                     Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie für mobile Geräte und mobiles Arbeiten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
 
-                    ## 10. Quellcode
+                    ## 12. Quellcode
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
 
-                    ## 11. Protokollierung
-                    Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, werden ausgewertet.
+                    ## 13. Zentrale Verwaltung und Protokollierung
+                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
 
-                    ## 12. Notfallzugänge
-                    Notfallkonten werden nach der Richtlinie für Authentisierungsinformationen verwaltet. Nur ein vom CISO benanntes Notfallteam nutzt sie; jede Nutzung wird protokolliert und nachträglich geprüft.
+                    ## 14. Notfallzugänge
+                    Für Notfälle gibt es wenige Notfallkonten, die nur ein vom CISO benanntes Notfallteam nutzt. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
 
-                    ## 13. Verstöße
+                    ## 15. Verantwortlichkeiten
+                    - **Personalabteilung und Einkauf:** melden Eintritt, Wechsel, Abwesenheit und Austritt von Beschäftigten und das Ende von Aufträgen.
+                    - **Führungskräfte:** beantragen Berechtigungen und prüfen sie.
+                    - **IT-Betrieb:** verwaltet Identitäten, Berechtigungen, Token, Geheimnisspeicher und Notfallkonten, setzt die Anforderungen in den Systemen um und prüft vor dem Zurücksetzen die Identität.
+                    - **Verantwortliche für technische Konten:** halten Zweck und Zuordnung aktuell und erneuern deren Geheimnisse.
+                    - **CISO:** verantwortet diese Richtlinie, genehmigt privilegierte Berechtigungen und gemeinsam genutzte Kennungen und überprüft die eingesetzten Authentisierungsverfahren.
+
+                    ## 16. Verstöße
                     Verstöße werden nach der Richtlinie zur Personalsicherheit behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
 
-                    ## 14. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei grundlegenden Änderungen am Berechtigungskonzept oder an den Werkzeugen der Rechtevergabe.
+                    ## 17. Überprüfung dieser Richtlinie
+                    Diese Richtlinie und die eingesetzten Authentisierungsverfahren werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei neuen Angriffsmethoden gegen die eingesetzten Verfahren und bei grundlegenden Änderungen am Berechtigungskonzept oder an den Systemen der Identitätsverwaltung.
                 tailoring_field:
                     access_review_cadence:
                         label: 'Rezertifizierungs-Turnus'
@@ -1057,7 +1078,7 @@ policy:
                     Vor jeder Entwicklung oder Beschaffung werden die Sicherheitsanforderungen in der Spezifikation und im Entwurf ermittelt, dokumentiert und von der fachlich verantwortlichen Stelle und der für den Wert verantwortlichen Person genehmigt. Für neue Systeme und wesentliche Änderungen wird eine Bedrohungsanalyse durchgeführt. Die Anforderungen ergeben sich aus der Klassifizierung der verarbeiteten Informationen, der Risikobewertung und den rechtlichen und vertraglichen Pflichten.{{#nis2}} Bei der Beschaffung von Diensten und Produkten, die für die Sicherheit der Systeme unverzichtbar sind, werden außerdem festgelegt und geprüft: die Versorgung mit Sicherheitsaktualisierungen über die ganze Lebensdauer oder der Ersatz nach Ende der Unterstützung, die Beschreibung der enthaltenen Hard- und Softwarekomponenten, die Sicherheitsfunktionen und die für den sicheren Betrieb nötige Konfiguration, die Zusicherung des Anbieters, dass die Anforderungen erfüllt sind, und die Methode, mit der das geprüft und dokumentiert wird.{{/nis2}}
 
                     ## 4. Sichere Architektur und Programmierung
-                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Richtlinie für Authentisierungsinformationen verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
+                    Systeme werden nach anerkannten Grundsätzen gebaut: Sicherheit von Anfang an, geringste Rechte, mehrere Schutzschichten, sichere Voreinstellungen und Prüfung jedes Zugriffs, statt Vertrauen aus dem Netz abzuleiten. Programmiert wird nach Richtlinien für die eingesetzten Sprachen und Frameworks. Geheimnisse stehen nicht im Quellcode; sie werden nach der Zugriffsrichtlinie verwaltet, Verschlüsselung folgt der Kryptografie-Richtlinie. Fremde und quelloffene Komponenten werden vor dem Einsatz auf bekannte Schwachstellen, Pflege und Lizenz geprüft; je Version gibt es eine Liste der enthaltenen Komponenten.
 
                     ## 5. Entwicklungsumgebung und Quellcode
                     Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
@@ -1301,103 +1322,3 @@ policy:
                     nda_template_reference:
                         label: 'NDA-Vorlage und Verantwortlich'
                         placeholder: 'Beispiel: "Standard-NDA-Vorlage Version 2025-03 im Vertrags-Repository (Compliance/Templates/NDA). Verantwortlich für Vertragsabschluss: Einkauf in Abstimmung mit Rechtsabteilung. Mind. Geheimhaltungsdauer: 5 Jahre nach Vertragsende."'
-        identity_management:
-            v1:
-                title: 'Identitätsmanagement-Richtlinie'
-                body: |-
-                    # Identitätsmanagement-Richtlinie der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Identitäten von Personen und Systemen vergibt, verwaltet und beendet, damit jede Handlung in ihren Systemen eindeutig einer Person oder einem System zugeordnet werden kann.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Identitäten in den Systemen der {{ tenant.legal_name }}: persönliche Konten von Beschäftigten, Auftragnehmern und Beschäftigten von Dienstleistern, Administrationskonten, technische Konten und Kennungen von Systemen und Geräten, und, wo vorhanden, Konten von Kundinnen und Kunden.
-
-                    ## 3. Eindeutige Identitäten
-                    Jede Person, die auf Informationen oder Systeme der {{ tenant.legal_name }} zugreift, erhält eine eigene Identität, die genau ihr zugeordnet ist; das gilt auch für Beschäftigte von Dienstleistern. Systeme und technische Konten haben eindeutige Kennungen und eine verantwortliche Person. Die vergebenen Identitäten werden dokumentiert.{{#dora}} Diese Aufzeichnungen werden auch nach einer Umstrukturierung oder nach dem Ende der Vertragsbeziehung aufbewahrt, soweit keine gesetzliche Löschpflicht entgegensteht.{{/dora}}
-
-                    ## 4. Gemeinsam genutzte Kennungen
-                    Kennungen, die mehrere Personen nutzen, sind die Ausnahme. Sie sind nur zulässig, wenn betriebliche Gründe sie erfordern, der CISO sie ausdrücklich genehmigt hat und sie dokumentiert sind. Für jede solche Kennung ist nachvollziehbar, wer sie wann genutzt hat, und sie wird in der Risikobewertung berücksichtigt. Scheidet eine Person aus dem Kreis der Nutzer aus, werden die Authentisierungsinformationen der Kennung geändert.
-
-                    ## 5. Lebenszyklus
-                    Identitäten werden erstellt, geändert, überprüft, vorübergehend deaktiviert und beendet. Angelegt wird eine Identität erst, wenn die Personalabteilung den Eintritt oder der Einkauf den Auftrag bestätigt hat. Bei längerer Abwesenheit wird sie vorübergehend deaktiviert, und sie wird unverzüglich deaktiviert, wenn sie nicht mehr benötigt wird. Welche Rechte bei Eintritt, Wechsel und Austritt gelten, steht in der Zugriffsrichtlinie. Der Lebenszyklus wird automatisiert, soweit die Systeme das erlauben.
-
-                    ## 6. Technische Konten
-                    Jedes technische Konto hat einen dokumentierten Zweck, ein zugeordnetes System und eine verantwortliche Person. Interaktive Anmeldungen mit technischen Konten werden vermieden. Verlässt die verantwortliche Person ihre Aufgabe, wird das Konto einer anderen Person zugeordnet oder beendet. Die Authentisierungsinformationen technischer Konten regelt die Richtlinie für Authentisierungsinformationen.
-
-                    ## 7. Zentrale Verwaltung und Protokollierung
-                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten werden protokolliert, und die Kennungen werden auf Auffälligkeiten überwacht, etwa Konten ohne verantwortliche Person oder unerwartete Neuanlagen.
-
-                    ## 8. Überprüfung der Identitäten
-                    Die Identitäten werden mit den Berechtigungen überprüft, alle {{ access.review_months }} Monate und bei wesentlichen Änderungen. Nicht mehr benötigte Identitäten werden unverzüglich deaktiviert. Die Überprüfung steht mit Termin und Verantwortlichen im Pflichtenkalender.
-
-                    ## 9. Verantwortlichkeiten
-                    - **Personalabteilung und Einkauf:** melden Eintritt, Wechsel, Abwesenheit und Austritt von Beschäftigten und das Ende von Aufträgen.
-                    - **IT-Betrieb:** verwaltet die Identitäten, bindet Anwendungen an und protokolliert die Ereignisse.
-                    - **Verantwortliche für technische Konten:** halten Zweck und Zuordnung aktuell.
-                    - **CISO:** verantwortet diese Richtlinie und genehmigt gemeinsam genutzte Kennungen.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme der Identitätsverwaltung.
-                tailoring_field:
-                    primary_idp:
-                        label: 'Primärer Identity Provider'
-                        placeholder: 'Beispiel: "Microsoft Entra ID Premium P2 als zentraler IdP. Anbindung aller SaaS-Anwendungen via SAML 2.0; Provisionierung via SCIM. On-Prem AD via Azure AD Connect. Federation-Partner: Eduroam für Forschung."'
-                    naming_convention:
-                        label: 'Naming-Convention und Eindeutigkeitsregeln'
-                        placeholder: 'Beispiel: "Persönlich: vorname.nachname (lower-case, Umlaute aufgelöst ae/oe/ue/ss). Privilegiert: adm-vorname.nachname. Service: svc-{app}-{env}-{nn}. Bei Namensgleichheit numerischer Suffix beginnend bei 2."'
-                    service_account_ownership:
-                        label: 'Service-Konto-Ownership-Regel'
-                        placeholder: 'Beispiel: "Jede Service-Identität hat genau einen menschlichen Owner aus dem fachlich zuständigen Team. Bei Wechsel: 30 Tage Übergangsfrist mit Co-Owner. Owner-lose Service-Konten werden nach 30 Tagen deaktiviert."'
-        authentication_information:
-            v1:
-                title: 'Richtlinie für Authentisierungsinformationen'
-                body: |-
-                    # Richtlinie für Authentisierungsinformationen der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie Authentisierungsinformationen vergeben, geschützt, geändert und zurückgezogen werden, damit sich nur berechtigte Personen und Systeme anmelden können.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Authentisierungsinformationen in den Systemen der {{ tenant.legal_name }}: Passwörter, PINs, Hardware- und Software-Token, private Schlüssel von Zertifikaten, API-Schlüssel und andere technische Geheimnisse, und biometrische Merkmale, und für alle, die sie nutzen oder verwalten.
-
-                    ## 3. Grundsätze
-                    Die Stärke der Authentisierung entspricht der Klassifizierung der Werte, auf die zugegriffen wird. Authentisierungsinformationen sind persönlich und vertraulich: Sie werden nicht weitergegeben und nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Für Administrationskonten gelten eigene Authentisierungsinformationen, getrennt von denen des Alltagskontos. Wer vermutet, dass Authentisierungsinformationen anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es sofort als Sicherheitsereignis.
-
-                    ## 4. Vergabe und Zurücksetzen
-                    Erstmalige und zurückgesetzte Authentisierungsinformationen sind individuell, werden über einen sicheren Weg übermittelt und bei der ersten Nutzung geändert. Zurückgesetzt wird nur, nachdem die Identität der anfragenden Person geprüft wurde. Voreingestellte Passwörter von Systemen und Geräten werden vor der Inbetriebnahme ersetzt. Beim Austritt oder Ende eines Auftrags werden Token und andere Faktoren zurückgegeben oder gesperrt.
-
-                    ## 5. Passwörter und Anmeldung
-                    - Passwörter haben mindestens {{ policy.auth.password_min_length }} Zeichen und werden gegen Listen bekannt gewordener Passwörter geprüft.
-                    - Ein Passwort wird geändert, wenn der Verdacht besteht, dass es anderen bekannt geworden ist.{{#nis2}} Außerdem wird es spätestens nach {{ policy.auth.password_max_age_months }} Monaten geändert.{{/nis2}}
-                    - Nach höchstens {{ policy.auth.lockout_attempts }} fehlgeschlagenen Anmeldeversuchen wird das Konto gesperrt oder die Anmeldung verzögert; entsperrt wird nach Prüfung oder Zurücksetzen.
-                    - Inaktive Sitzungen enden nach höchstens {{ policy.auth.session_idle_minutes }} Minuten.
-                    - Systeme speichern Passwörter nur als gesalzene Hashwerte mit Verfahren nach der Kryptografie-Richtlinie.
-
-                    ## 6. Weitere Faktoren
-                    Wo ein zweiter Faktor gilt, steht in der Zugriffsrichtlinie. Bevorzugt werden phishingresistente Verfahren wie Sicherheitsschlüssel oder Smartcards; Einmalcodes per SMS dienen nur als Rückfallweg. Biometrische Merkmale werden nur auf dem Gerät des Nutzers geprüft und nicht zentral gespeichert.
-
-                    ## 7. Technische Geheimnisse
-                    API-Schlüssel, Zugangsdaten technischer Konten und private Schlüssel werden in einem zugelassenen Geheimnisspeicher verwaltet, nicht in Quellcode oder Konfigurationsdateien. Sie werden erneuert, wenn die verantwortliche Person wechselt oder der Verdacht besteht, dass sie bekannt geworden sind, im Übrigen nach der Kryptografie-Richtlinie, die auch Zertifikate regelt.
-
-                    ## 8. Notfallzugänge
-                    Für Notfälle gibt es wenige Notfallkonten. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
-
-                    ## 9. Verantwortlichkeiten
-                    - **Alle Nutzer:** schützen ihre Authentisierungsinformationen und melden einen Verdacht sofort.
-                    - **IT-Betrieb:** setzt die Anforderungen in den Systemen um, verwaltet Token, Geheimnisspeicher und Notfallkonten und prüft vor dem Zurücksetzen die Identität.
-                    - **Verantwortliche für technische Konten:** erneuern deren Geheimnisse.
-                    - **CISO:** verantwortet diese Richtlinie und überprüft mit ihr die eingesetzten Authentisierungsverfahren.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie und die eingesetzten Authentisierungsverfahren werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei neuen Angriffsmethoden gegen die eingesetzten Verfahren oder bei einer wesentlichen Änderung der Systeme.
-                tailoring_field:
-                    minimum_password_length:
-                        label: 'Mindestpasswortlänge und Komplexität'
-                        placeholder: 'Beispiel: "Persönliche Konten: 14 Zeichen, kein Komplexitätszwang (NIST 800-63B Rev.4). Privilegierte Konten: 16 Zeichen + zwingend Passphrase. Sperrliste: HIBP-Top-1M-Datenbank, monatlich aktualisiert."'
-                    mfa_scope:
-                        label: 'MFA-Geltungsbereich und akzeptierte Faktoren'
-                        placeholder: 'Beispiel: "MFA verpflichtend für ALLE Konten (auch interne ohne externen Zugriff). Phishing-resistent bevorzugt: FIDO2/WebAuthn (YubiKey 5 Series), Microsoft Entra Authenticator mit Number-Matching. Übergangsweise TOTP zugelassen. SMS-OTP nur als Recovery."'
-                    secrets_management_tool:
-                        label: 'Secrets-Management-Werkzeug und Rotations-Strategie'
-                        placeholder: 'Beispiel: "HashiCorp Vault Enterprise als zentrales Secrets-Management. API-Schlüssel: 90 Tage Rotation, automatisiert. Datenbank-Credentials: dynamische Generierung pro Session. Hardcoded-Secrets-Scanning via Gitleaks im CI."'

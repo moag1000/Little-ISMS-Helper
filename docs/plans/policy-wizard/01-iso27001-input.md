@@ -93,6 +93,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on tooling change (e.g. introducing a new file-share tool).
 
 ### 2.5 Identity Management
+- **Since 2026-12:** part of the access control policy (2.2); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.16 *Identity management*
 - **Canonical name:** Identity Management Policy / **DE:** Identitätsmanagement-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §5.16 → "*The full lifecycle of identities shall be managed.*" Lifecycle wording = mandatory. Often combined with Access Control but should be separate when SSO/IdP/Federated-Identity scope is material.
@@ -102,6 +103,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on IdP change.
 
 ### 2.6 Authentication Information
+- **Since 2026-12:** part of the access control policy (2.2); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.5.17 *Authentication information*
 - **Canonical name:** Authentication Information Policy / **DE:** Richtlinie für Authentisierungsinformationen
 - **Why mandatory:** ISO 27002:2022 §5.17 → "*Allocation and management of authentication information shall be controlled by a management process …*" Replaces the old "Password Policy" with broader scope (passwords, tokens, certificates, biometrics, secrets).

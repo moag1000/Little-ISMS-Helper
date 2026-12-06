@@ -50,8 +50,6 @@ policy_wizard:
         access_control: 'Access control (A.5.15-5.18)'
         information_classification: 'Information classification (A.5.12-5.13)'
         information_transfer: 'Information transfer (A.5.14)'
-        identity_management: 'Identity management (A.5.16)'
-        authentication_information: 'Authentication information (A.5.17)'
         cryptography: 'Cryptography (A.8.24)'
         backup: 'Backup (A.8.13)'
         logging: 'Logging (A.8.15-8.17)'
@@ -76,11 +74,9 @@ policy_wizard:
     topic_description:
         top_level: 'Overarching ISMS policy — mission, scope, top-management responsibility (Cl. 5.2).'
         acceptable_use: 'What employees may do with IT assets — internet, e-mail, private use, sanctions.'
-        access_control: 'Who can do what — users/roles/permissions, joiner-mover-leaver process.'
+        access_control: 'Who can do what — identities, roles, permissions, joiner-mover-leaver process, sign-in and passwords.'
         information_classification: 'Confidentiality tiers + labelling (public / internal / confidential / strictly confidential).'
         information_transfer: 'Secure exchange of information with third parties — e-mail, file transfer, NDAs.'
-        identity_management: 'Lifecycle of digital identities — provisioning, deprovisioning, service accounts.'
-        authentication_information: 'Password and MFA requirements — complexity, rotation, credential storage.'
         cryptography: 'Encryption at-rest + in-transit, key management, allow-list of algorithms.'
         backup: 'Backup strategy — frequency, retention, restore tests, RPO.'
         logging: 'What to log — system events, login audits, SIEM ingest, retention.'
@@ -1652,16 +1648,6 @@ compliance_check:
         description: 'Confirms a published topic-specific policy for A.5.14 Information Transfer.'
         pass_message: 'Information-Transfer policy is published.'
         fail_message: 'Information-Transfer policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_identity_management_present:
-        title: 'Topic policy "Identity Management" published'
-        description: 'Confirms a published topic-specific policy for A.5.16 Identity Management.'
-        pass_message: 'Identity-Management policy is published.'
-        fail_message: 'Identity-Management policy missing — run the Policy-Wizard for this topic.'
-    policy_topic_authentication_information_present:
-        title: 'Topic policy "Authentication Information" published'
-        description: 'Confirms a published topic-specific policy for A.5.17 Authentication Information.'
-        pass_message: 'Authentication-Information policy is published.'
-        fail_message: 'Authentication-Information policy missing — run the Policy-Wizard for this topic.'
     policy_topic_cryptography_present:
         title: 'Topic policy "Cryptography" published'
         description: 'Confirms a published topic-specific policy for A.8.24 Use of Cryptography.'

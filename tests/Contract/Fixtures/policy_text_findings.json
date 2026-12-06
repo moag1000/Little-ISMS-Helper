@@ -1,13 +1,10 @@
 {
     "fixed_period|de|acceptable_use": 2,
     "fixed_period|de|access_control": 2,
-    "fixed_period|de|authentication_information": 1,
-    "fixed_period|de|identity_management": 2,
     "fixed_period|de|information_classification": 3,
     "fixed_period|de|information_transfer": 2,
     "fixed_period|en|acceptable_use": 2,
     "fixed_period|en|access_control": 2,
-    "fixed_period|en|identity_management": 1,
     "fixed_period|en|information_classification": 3,
     "fixed_period|en|information_transfer": 2,
     "foreign_norm|de|threat_intelligence": 1

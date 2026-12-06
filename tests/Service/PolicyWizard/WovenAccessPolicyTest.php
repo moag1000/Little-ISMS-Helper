@@ -76,14 +76,14 @@ final class WovenAccessPolicyTest extends KernelTestCase
         $body = $this->generate(['iso27001', 'dora', 'nis2']);
 
         self::assertStringContainsString('## Normbezüge', $body);
-        self::assertStringContainsString('| DORA (Verordnung (EU) 2022/2554) | Art. 9(4)(c) | 2, 3, 4, 6, 7, 9 |', $body);
-        self::assertStringContainsString('|  | Art. 9(4)(d) | 8 |', $body);
+        self::assertStringContainsString('| DORA (Verordnung (EU) 2022/2554) | Art. 9(4)(c) | 2, 3, 7, 8, 9, 11 |', $body);
+        self::assertStringContainsString('|  | Art. 9(4)(d) | 6, 10 |', $body);
         self::assertStringContainsString('|  | RTS (EU) 2024/1774 Art. 21 |', $body);
         // Open words refer to the Leitlinie; the number stands there only.
         self::assertStringContainsString('„unverzüglich“', $body);
         self::assertStringNotContainsString('umgehend', $body);
         self::assertStringContainsString('| NIS-2 (Richtlinie (EU) 2022/2555) | Art. 21(2)(i) |', $body);
-        self::assertStringContainsString('keine dauerhaften privilegierten Rechte', $body, 'the DORA rule sits in section 6');
+        self::assertStringContainsString('keine dauerhaften privilegierten Rechte', $body, 'the DORA rule sits in section 8');
         self::assertStringNotContainsString('Ergänzung', $body);
         self::assertStringNotContainsString('Norm-Anker', $body);
         self::assertStringNotContainsString('{{', $body);

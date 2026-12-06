@@ -53,8 +53,6 @@ policy_wizard:
         access_control: 'Zugangskontrolle (A.5.15-5.18)'
         information_classification: 'Informationsklassifizierung (A.5.12-5.13)'
         information_transfer: 'Informationsuebertragung (A.5.14)'
-        identity_management: 'Identitaetsmanagement (A.5.16)'
-        authentication_information: 'Authentifizierungsinformation (A.5.17)'
         cryptography: 'Kryptografie (A.8.24)'
         backup: 'Datensicherung (A.8.13)'
         logging: 'Protokollierung (A.8.15-8.17)'
@@ -80,11 +78,9 @@ policy_wizard:
     topic_description:
         top_level: 'Übergeordnete ISMS-Leitlinie — Mission, Geltung, Verantwortung des Top-Managements (Cl. 5.2).'
         acceptable_use: 'Was Mitarbeitende mit IT-Mitteln tun dürfen — Internet, E-Mail, Privatnutzung, Sanktionen.'
-        access_control: 'Wer darf was — User/Rollen/Berechtigungen, Joiner-Mover-Leaver-Prozess.'
+        access_control: 'Wer darf was — Identitäten, Rollen, Berechtigungen, Eintritt/Wechsel/Austritt, Anmeldung und Passwörter.'
         information_classification: 'Vertraulichkeitsstufen + Kennzeichnung (öffentlich / intern / vertraulich / streng vertraulich).'
         information_transfer: 'Sicherer Austausch von Informationen mit Dritten — E-Mail, Filetransfer, NDAs.'
-        identity_management: 'Lebenszyklus digitaler Identitäten — User-Provisionierung, Deprovisionierung, Service-Accounts.'
-        authentication_information: 'Passwort- und MFA-Vorgaben — Komplexität, Wechsel, Speicherung von Credentials.'
         cryptography: 'Verschlüsselung at-rest + in-transit, Schlüsselmanagement, Algorithmen-Allowlist.'
         backup: 'Datensicherungs-Strategie — Frequenz, Aufbewahrung, Restore-Tests, RPO.'
         logging: 'Was wird protokolliert — Systemereignisse, Login-Audits, SIEM-Ingest, Aufbewahrung.'
@@ -1655,16 +1651,6 @@ compliance_check:
         description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.5.14 Information Transfer.'
         pass_message: 'Information-Transfer-Richtlinie ist veröffentlicht.'
         fail_message: 'Information-Transfer-Richtlinie fehlt — Policy-Wizard für dieses Thema starten.'
-    policy_topic_identity_management_present:
-        title: 'Topic-Policy „Identity Management" veröffentlicht'
-        description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.5.16 Identity Management.'
-        pass_message: 'Identity-Management-Richtlinie ist veröffentlicht.'
-        fail_message: 'Identity-Management-Richtlinie fehlt — Policy-Wizard für dieses Thema starten.'
-    policy_topic_authentication_information_present:
-        title: 'Topic-Policy „Authentication Information" veröffentlicht'
-        description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.5.17 Authentication Information.'
-        pass_message: 'Authentication-Information-Richtlinie ist veröffentlicht.'
-        fail_message: 'Authentication-Information-Richtlinie fehlt — Policy-Wizard für dieses Thema starten.'
     policy_topic_cryptography_present:
         title: 'Topic-Policy „Cryptography" veröffentlicht'
         description: 'Bestätigt eine veröffentlichte topic-spezifische Richtlinie für A.8.24 Use of Cryptography.'
