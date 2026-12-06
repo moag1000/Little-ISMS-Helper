@@ -26,14 +26,14 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     #[Test]
     public function countAfterTheMergesOf2026_12(): void
     {
-        self::assertSame(13, $this->catalogue->count());
+        self::assertSame(12, $this->catalogue->count());
     }
 
     #[Test]
     public function allContainsExpectedTopicKeys(): void
     {
         $all = $this->catalogue->all();
-        self::assertArrayHasKey('project_management', $all);
+        self::assertArrayHasKey('secure_development', $all);
         self::assertArrayHasKey('incident_management', $all);
         self::assertArrayHasKey('supplier_relationships', $all);
         self::assertArrayHasKey('cryptography', $all);
@@ -41,11 +41,11 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     }
 
     #[Test]
-    public function getExtensionForProjectManagementReturnsExactArticles(): void
+    public function getExtensionForCryptographyReturnsExactArticles(): void
     {
-        $articles = $this->catalogue->getExtensionFor('project_management');
+        $articles = $this->catalogue->getExtensionFor('cryptography');
 
-        self::assertSame(['Art. 9.4.f'], $articles);
+        self::assertSame(['Art. 9.4.b'], $articles);
     }
 
     #[Test]

@@ -495,6 +495,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   `continuity` und `threat_intelligence` auf inaktiv und archiviert und überträgt Controls und Freigabekette auf die
   aufnehmende Vorlage. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und Archivieren; die
   Prüfungen „Topic-Policy ICT Continuity/Threat Intelligence veröffentlicht“ entfallen. Betreiber: Vorschläge abarbeiten.
+  Informationssicherheit in Projekten und sichere Entwicklung sind eine Richtlinie: die „Richtlinie zur Sicherheit in
+  Projekten und Entwicklung“ (15 Abschnitte; Vorlage `iso27001.secure_development`, Freigabe CISO). Die Migration
+  `Version20261206200000` stellt die Vorlage `project_management` auf inaktiv und archiviert und überträgt die Controls
+  auf die aufnehmende Vorlage; bestätigen müssen die Richtlinie jetzt alle Beschäftigten, weil sie jede Projektleitung
+  bindet. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und Archivieren; die Prüfung „Topic-Policy
+  Information Security in Project Management veröffentlicht“ entfällt. Betreiber: Vorschläge abarbeiten.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

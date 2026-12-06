@@ -92,9 +92,12 @@ final class ExistingDocumentMatcher
             'logging', 'monitoring', 'protokollierung', 'event log', 'siem', 'backup', 'sicherung',
             'datensicherung', 'recovery',
         ],
-        'secure_development' => ['secure development', 'sichere entwicklung', 'sdlc', 'devsecops'],
+        // Projects and development (merged 2026-12-06).
+        'secure_development' => [
+            'secure development', 'sichere entwicklung', 'sdlc', 'devsecops', 'project management', 'projektmanagement',
+            'projekt',
+        ],
         'supplier_relationships' => ['supplier', 'lieferant', 'third party', 'drittpartei', 'vendor'],
-        'project_management' => ['project management', 'projektmanagement', 'projekt'],
         'privacy_pii' => ['privacy', 'datenschutz', 'pii', 'gdpr', 'dsgvo'],
         // Security incidents and ICT continuity (merged 2026-12-06): incidents, continuity, threat intelligence.
         'incident_management' => [

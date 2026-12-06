@@ -79,7 +79,6 @@ final class TopicApproverRoleResolver
         'secure_development' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'software_development_policy' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'software_test_release_policy' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
-        'project_management' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
         'asset_management' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'mobile_device' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'teleworking_policy' => ['ROLE_CISO', 'ROLE_HR_LEAD'],

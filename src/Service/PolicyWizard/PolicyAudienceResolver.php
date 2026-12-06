@@ -53,9 +53,9 @@ final class PolicyAudienceResolver
         // Narrow audiences — only role-holders need to acknowledge.
         'cryptography'              => ['ROLE_ADMIN'],
         'secure_configuration'      => ['ROLE_ADMIN'], // IT operations policy (incl. logging, backup, networks)
-        'secure_development'        => ['ROLE_ADMIN'],
         // Everything else (acceptable_use, hr_security, information_classification,
-        // information_transfer, supplier_relationships, project_management,
+        // information_transfer, supplier_relationships, secure_development (incl. project management, which binds
+        // every project lead, merged 2026-12-06),
         // incident_management, mobile_device,
         // asset_management, physical_security, privacy_pii, top_level …) → all active users.
     ];

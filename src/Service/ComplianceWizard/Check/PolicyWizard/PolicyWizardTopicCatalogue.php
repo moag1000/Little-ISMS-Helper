@@ -29,7 +29,6 @@ final class PolicyWizardTopicCatalogue
         'secure_configuration',
         'secure_development',
         'supplier_relationships',
-        'project_management',
         'privacy_pii',
         'incident_management',
         'mobile_device',

@@ -227,6 +227,15 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         self::assertSame(['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'], $incidents->getApprovalChain());
         self::assertArrayNotHasKey('iso27001.continuity', $byKey, 'merged into the incident policy');
 
+        // Spot-check 4c — secure_development: the project and development policy (merged 2026-12-06) carries the
+        // project management controls.
+        $development = $byKey['iso27001.secure_development'] ?? null;
+        self::assertInstanceOf(PolicyTemplate::class, $development);
+        foreach (['A.5.8', 'A.5.9', 'A.6.6', 'A.8.25', 'A.8.32'] as $control) {
+            self::assertContains($control, $development->getLinkedAnnexAControls() ?? []);
+        }
+        self::assertArrayNotHasKey('iso27001.project_management', $byKey, 'merged into the development policy');
+
         // Spot-check 5 — supplier_relationships: catalogue topic ≠
         // translation topic (`supplier_relationships` vs `supplier_security`).
         // climate_change_wording=true per architecture §6 Step 2.

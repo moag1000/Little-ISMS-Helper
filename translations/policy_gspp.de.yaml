@@ -391,27 +391,6 @@ policy:
                         | DET.4.5 | Unerwünschte Datenabflüsse | Hoch (KANN) |
 
                         *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        project_management:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Ergänzung Grundschutz++ (BSI-Standard 300-1)
-
-                        Diese Richtlinie setzt zusätzlich die folgenden Anforderungen des Anwenderkatalogs Grundschutz++ um. Basis-Anforderungen (MUSS) gelten immer. Standard-Anforderungen gelten auf dem Sicherheitsniveau „normal (Stand der Technik)“, Anforderungen der Stufe Hoch bei erhöhtem Schutzbedarf. Welche Anforderungen für ein Zielobjekt gelten, legt das Anforderungspaket der Strukturmodellierung (STM.2) fest; Abweichungen werden im Ausnahmemanagement (UMS.5) begründet und genehmigt.
-
-                        | Anforderung | Titel | Stufe |
-                        |---|---|---|
-                        | GC.9.1.1.1 | Informationssicherheitsbeauftragter | Basis (MUSS) |
-                        | GC.10.1.2 | Kommunikation im Projektmanagement | Basis (MUSS) |
-                        | ARCH.2.4 | Inventar der Netze | Standard (SOLLTE) |
-                        | ASST.2.1 | Inventar der Informationen | Standard (SOLLTE) |
-                        | ASST.2.1.1 | Informationsverantwortung | Standard (SOLLTE) |
-                        | ASST.2.2 | Inventar der Systeme | Standard (SOLLTE) |
-                        | ASST.2.3 | Inventar der Anwendungen | Standard (SOLLTE) |
-                        | PERS.3.1 | Dienst- oder Arbeitsvertrag | Standard (SOLLTE) |
-                        | PERS.3.3 | Betriebs- und Geschäftsgeheimnisse | Standard (SOLLTE) |
-
-                        *Quelle: BSI, Anwenderkatalog Grundschutz++ (CC BY-SA 4.0). Zuordnung über das amtliche BSI-Mapping ISO/IEC 27001:2022 → Grundschutz++.*
         secure_configuration:
             v1:
                 gspp_extension:
@@ -509,9 +488,16 @@ policy:
                         | Anforderung | Titel | Stufe |
                         |---|---|---|
                         | DEV.1.1 | Verfahren und Regelungen | Basis (MUSS) |
+                        | GC.9.1.1.1 | Informationssicherheitsbeauftragter | Basis (MUSS) |
+                        | GC.10.1.2 | Kommunikation im Projektmanagement | Basis (MUSS) |
                         | TEST.1.1 | Verfahren und Regelungen | Basis (MUSS) |
                         | ARCH.2.2.8 | Segmentierung von Test und Betrieb | Standard (SOLLTE) |
+                        | ARCH.2.4 | Inventar der Netze | Standard (SOLLTE) |
                         | ARCH.7.3 | Entwicklungs- und Testumgebungen | Standard (SOLLTE) |
+                        | ASST.2.1 | Inventar der Informationen | Standard (SOLLTE) |
+                        | ASST.2.1.1 | Informationsverantwortung | Standard (SOLLTE) |
+                        | ASST.2.2 | Inventar der Systeme | Standard (SOLLTE) |
+                        | ASST.2.3 | Inventar der Anwendungen | Standard (SOLLTE) |
                         | BES.2.1 | Erfassung des Bedarfes | Standard (SOLLTE) |
                         | BES.4.1 | Klassifizierung von Beschaffungsvorhaben | Standard (SOLLTE) |
                         | BES.4.2 | Dokumentation der Beschaffungskriterien | Standard (SOLLTE) |
@@ -535,6 +521,8 @@ policy:
                         | DEV.3.4 | Passwort-Hashing | Standard (SOLLTE) |
                         | DEV.4.11 | Test bei Änderungen am Quellcode | Standard (SOLLTE) |
                         | DEV.6.1 | Freigabe nach Änderungen und Tests | Standard (SOLLTE) |
+                        | PERS.3.1 | Dienst- oder Arbeitsvertrag | Standard (SOLLTE) |
+                        | PERS.3.3 | Betriebs- und Geschäftsgeheimnisse | Standard (SOLLTE) |
                         | TEST.1.3 | Einschränkung von Änderungen | Standard (SOLLTE) |
                         | TEST.2.1 | Versionshistorie | Standard (SOLLTE) |
                         | TEST.2.2 | Folgenabschätzung | Standard (SOLLTE) |
