@@ -145,7 +145,7 @@ policy:
                     Use of the systems is logged to protect information under the IT operations security policy. Communication content is not evaluated without cause. Evaluations about individual persons take place only for a defined purpose, on a legal basis and after involving the employee representatives and the data protection officer.
 
                     ## 10. Reporting
-                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the information security incident management policy.
+                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the security incident and ICT continuity policy.
 
                     ## 11. Return
                     At the end of employment or of an engagement, assets are returned under the asset management policy.
@@ -447,7 +447,7 @@ policy:
                     Each supplier has a date for the next assessment on its record; the intervals depend on criticality, and "My Day" reminds the owner. Service reports, incidents and changed evidence are assessed. An assessment also takes place when something changes materially at the supplier or a significant incident occurs. Material deficiencies are escalated and recorded in risk management.{{#dora}} The frequency and scope of audits are set in advance on a risk basis. For contracts supporting critical or important functions, performance is monitored with indicators, measures for missed service levels are defined, and {{ tenant.legal_name }} does not rely solely on the provider's certifications and audit reports over time. The monitoring results are documented and feed into the risk assessment; measures against identified shortcomings are tracked until implemented. A contract can be terminated if the provider significantly breaches law or contract, if weaknesses in its risk management are evidenced, or if supervision is no longer effectively possible. The management body regularly reviews the risks from contracts for critical or important functions.{{/dora}}
 
                     ## 8. Incidents at suppliers
-                    If a supplier reports a security incident or one becomes known, it is handled under the incident management policy. If it affects personal data, the data protection officer is involved immediately.
+                    If a supplier reports a security incident or one becomes known, it is handled under the security incident and ICT continuity policy. If it affects personal data, the data protection officer is involved immediately.
 
                     ## 9. Cloud services
                     For each cloud service it is recorded which security tasks lie with the provider and which with {{ tenant.legal_name }}, where the data is stored and who manages the keys. The own tasks, such as configuration, permissions and backup, are performed as for own systems. If personal data is processed outside the European Union, the transfer must be legally safeguarded.
@@ -547,7 +547,7 @@ policy:
                     All systems take their time from a documented, reliable time source so that logs from different systems can be correlated.
 
                     ## 14. Monitoring and detection
-                    Systems, networks and applications are monitored for unusual behaviour, automatically where possible, including network traffic at boundaries, access to network components and alerts from the protection software. Important events have alert thresholds; an alert goes to a named function that assesses it and responds under the information security incident management policy. The rules are tuned to produce as few false alarms and as few missed events as possible, and adjusted when the threat situation changes. A failure of logging or monitoring is detected and reported.{{#nis2}} The availability of the monitoring and logging systems is monitored independently of the systems they monitor; redundant systems are available for them.{{/nis2}}
+                    Systems, networks and applications are monitored for unusual behaviour, automatically where possible, including network traffic at boundaries, access to network components and alerts from the protection software. Important events have alert thresholds; an alert goes to a named function that assesses it and responds under the security incident and ICT continuity policy. The rules are tuned to produce as few false alarms and as few missed events as possible, and adjusted when the threat situation changes. A failure of logging or monitoring is detected and reported.{{#nis2}} The availability of the monitoring and logging systems is monitored independently of the systems they monitor; redundant systems are available for them.{{/nis2}}
 
                     A confirmed or suspected malware infection is handled as a security incident; affected devices are disconnected from the network. In the event of an attack, network segments and devices can be isolated temporarily. Anyone who suspects an infection reports it immediately.
 
@@ -608,154 +608,108 @@ policy:
 
         incident_management:
             v1:
-                title: 'Information Security Incident Management Policy'
+                title: 'Security Incident and ICT Continuity Policy'
                 body: |-
-                    # Information Security Incident Management Policy of {{ tenant.legal_name }}
+                    # Security Incident and ICT Continuity Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} reports and assesses information security events and handles information security incidents so that damage stays small, reporting obligations are met and every incident is learned from.
+                    This policy sets out how {{ tenant.legal_name }} uses information about threats, reports and assesses information security events, handles information security incidents and prepares its information and communication technology for disruptions, so that damage stays small, reporting obligations are met, systems are available again as quickly as the business processes need them, information security is maintained during a disruption as well, and every incident is learned from.
 
                     ## 2. Scope
-                    The policy applies to all information security events and incidents that affect information, systems or services within the scope of the information security management system, including those that occur at a supplier or cloud provider. It applies to all staff and to suppliers working for {{ tenant.legal_name }}.
+                    The policy applies to all information security events and incidents that affect information, systems or services within the scope of the information security management system, including those that occur at a supplier or cloud provider, to threats against information, systems, sites and the supply chain (cyber attacks, physical threats, insider threats, attacks via suppliers, effects of the geopolitical situation and natural and environmental events including the consequences of climate change) and to all ICT systems, services, networks, sites and service providers that support business processes. It applies to all staff, to suppliers working for {{ tenant.legal_name }} and to everyone who prepares, tests or executes recovery plans.{{#bcm}} Overall business continuity with the crisis team and plans for resources other than ICT is governed by the business continuity management policy; sections 13 to 20 are its ICT part.{{/bcm}}
 
-                    ## 3. Terms and classification
-                    An information security event is an occurrence that could affect the confidentiality, integrity or availability of information. An information security incident is an event that has affected these objectives or is likely to affect them. Incidents are classified by defined criteria into the levels low, medium, high and critical: impact on business processes and customers, information and systems affected, number of people affected, duration and legal consequences. The classification is adjusted as soon as new information is available.{{#nis2}} An incident is significant if it has caused or is capable of causing severe operational disruption of the services or financial loss for {{ tenant.legal_name }}, or has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage. Every quarter it is checked whether repeated incidents with the same cause are together considered significant.{{/nis2}}{{#dora}} ICT-related incidents are classified by the supervisory criteria: clients and financial counterparts affected, transactions and reputational impact, duration and service downtime, geographical spread, data losses, criticality of the services affected and economic impact; an incident that reaches the defined thresholds is major. Significant cyber threats are also recorded and classified.{{/dora}}
-
-                    ## 4. Preparation
-                    A team with defined roles is appointed to handle incidents and can be reached outside working hours as well. For frequent or severe types of incident, such as malware, data exfiltration, outage of important services or compromised accounts, there are playbooks with escalation paths, contact lists and templates. Contacts with authorities, law enforcement, forensic service providers and special interest groups and warning services are maintained; their warnings feed into detection. The approach is aligned with the continuity plans.
-
-                    ## 5. Reporting events
-                    Staff and suppliers report every observed or suspected information security event immediately through the known reporting channels; they do not investigate an incident themselves. Reports can also be made anonymously, and anyone who reports in good faith suffers no disadvantage. Reports from customers, authorities and security researchers are accepted in the same way. Staff, suppliers and customers know the reporting channels, and staff are trained in using them. Alerts from monitoring under the IT operations security policy go directly to the incident team.
-
-                    ## 6. Assessment
-                    Every reported event is recorded in the incident register and assessed by defined criteria: whether it is an incident, how severe it is and which reporting obligations may apply. The related logs are analysed for this. Incidents of the levels high and critical are escalated to the CISO immediately, and management is informed of their impact, the countermeasures and any additional controls needed.
-
-                    ## 7. Response
-                    The response follows documented procedures in the steps containment, eradication of the cause and recovery; the order depends on the classification. All actions and decisions are recorded with their time in the incident. If an incident affects important business processes, it is handed over to emergency and crisis management by defined criteria.{{#bcm}} The criteria for activating the crisis team and the business continuity plans and for warning internal and external parties are set out in the continuity plans.{{/bcm}} Only the persons appointed for it communicate externally, in agreement with management and the CISO.{{#dora}} There are communication plans for staff, external stakeholders and media, for notifying clients, for internal escalation including ICT-related client complaints and for informing financial entities acting as counterparts.{{/dora}}
-
-                    ## 8. Reporting obligations
-                    For every incident it is checked immediately whether statutory, supervisory or contractual reporting obligations apply; their deadlines run from the time {{ tenant.legal_name }} becomes aware. If an incident concerns personal data, the data protection officer is involved immediately and assesses the notification of the supervisory authority and of the data subjects. Every report is documented with its content and time in the incident.{{#nis2}} Significant incidents are reported to the competent authority ({{ nis2.competent_authority }}) without undue delay: an early warning within 24 hours of becoming aware, an incident notification with an initial assessment within 72 hours of becoming aware, an intermediate report upon request and a final report no later than one month after the incident notification; if the incident has not been resolved by then, a progress report follows and the final report within one month of handling the incident. Recipients of the services are informed without undue delay if a significant incident is likely to adversely affect the provision of their service, and in the case of a significant cyber threat of measures they can take themselves.{{/nis2}}{{#dora}} Major ICT-related incidents are reported to the competent authority ({{ dora.competent_authority }}): the initial notification as early as possible, within four hours of classifying the incident as major and no later than 24 hours after becoming aware of it, or within four hours of a later classification; the intermediate report no later than 72 hours after the initial notification; updated intermediate reports without undue delay when the status changes and in any case as soon as regular activities have been recovered; the final report no later than one month after the intermediate report or the last updated intermediate report. If a deadline cannot be met, the authority is informed without undue delay, at the latest within the deadline, with the reasons. Clients whose financial interests are affected are informed without undue delay of the incident and the measures taken. Significant cyber threats may be reported to the authority voluntarily. If reporting is outsourced to a service provider, {{ tenant.legal_name }} remains responsible.{{/dora}}
-
-                    ## 9. Collection of evidence
-                    Traces and evidence are secured so that they remain unchanged and can be used in proceedings: integrity checked, access and handover documented without gaps, time stamps from a synchronised time source. Containment measures are chosen so that the traces needed are preserved, as far as protection allows. Evidence is kept protected for as long as it is needed.
-
-                    ## 10. Learning from incidents
-                    After every incident of level medium or above, the cause is determined after recovery and the lessons learned are recorded. The resulting actions are tracked in the ISMS and feed into the risk assessment, playbooks and training. Number and type of incidents, the time to detection and resolution and compliance with reporting deadlines are evaluated and reported to management; this also checks whether every incident was reviewed.{{#dora}} After disruptions of core activities caused by major incidents, the review also examines whether the procedures were followed and were effective, in particular the speed of response and classification, the quality of forensic analyses, escalation and communication; the resulting changes are communicated to the authority on request. Repeated incidents and patterns are analysed.{{/dora}}
-
-                    ## 11. Exercises
-                    Playbooks, roles and reporting channels are exercised regularly and are reviewed and adjusted after a significant incident or a material change in procedures or risks.
-
-                    ## 12. Responsibilities
-                    - **CISO:** owns this policy, leads the handling of severe incidents and ensures that reports are made on time.
-                    - **Incident team:** assesses events, steers the response and documents it.
-                    - **IT operations:** contains incidents, eradicates the cause and restores operations.
-                    - **Data protection officer:** assesses incidents involving personal data and supports notifications to the supervisory authority.
-                    - **Management:** is informed of severe incidents and decides on external communication for critical incidents.
-                    - **All staff and suppliers:** report information security events immediately.
-
-                    ## 13. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in procedures, risks or reporting obligations.
-                tailoring_field:
-                    1:
-                        label: 'Reporting channels for security events'
-                        placeholder: 'e.g. security hotline, mailbox, reporting form on the intranet'
-                    2:
-                        label: 'Handover to the crisis team from'
-                        placeholder: 'e.g. level critical or outage of an important business process'
-
-        continuity:
-            v1:
-                title: 'ICT Continuity Policy'
-                body: |-
-                    # ICT Continuity Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} prepares its information and communication technology for disruptions so that systems are available again as quickly as the business processes need them and information security is maintained during a disruption as well.
-
-                    ## 2. Scope
-                    The policy applies to all ICT systems, services, networks, sites and service providers that support business processes within the scope of the information security management system, and to everyone who prepares, tests or executes recovery plans.{{#bcm}} Overall business continuity with the crisis team and plans for resources other than ICT is governed by the business continuity management policy; this policy is its ICT part.{{/bcm}}
-
-                    ## 3. Requirements from the business impact analysis
-                    For every important business process, the business impact analysis in the ISMS records the longest outage it can tolerate, the time after which it must run again (recovery time objective) and the data loss that is acceptable (recovery point objective). The requirements for the supporting ICT systems follow from this; dependencies between systems, sites, staff and service providers are taken into account. The analysis is reviewed when processes, systems or risks change materially.{{#dora}} The business impact analysis assesses the impact of severe business disruptions by quantitative and qualitative criteria, using scenario analysis where appropriate, and takes into account the criticality of functions, processes, third-party dependencies and information assets. ICT systems are designed so that all critical components are adequately redundant.{{/dora}}
-
-                    ## 4. Scenarios
-                    The plans cover at least cyber attacks including encryption by malware, the loss of a data centre or premises, the failure of important ICT components or communication links, the failure of an important service provider, the absence of key staff, power outages and natural and environmental events including the consequences of climate change.{{#dora}} In addition, insider attacks, physical attacks, pandemics, the insolvency of an ICT service provider and political and social instability are considered, also in the provider's country and at the location of data processing. The scenarios are based on current threat information and on lessons from previous disruptions.{{/dora}}
-
-                    ## 5. Recovery plans
-                    There are recovery plans for the ICT systems of important business processes. They set out: roles and responsibilities, contact details and communication channels, conditions for activation and deactivation, the order of recovery, the steps per system with their recovery objectives, the resources needed including backups and redundancies, and the return to normal operations after interim measures. The plans are known to those involved and accessible in an emergency even without the affected systems.{{#dora}} The plans provide short-term and long-term options, including partial recovery, define when their execution counts as successful and name alternatives in case the intended measures cannot be carried out in the short term. Continuity measures are provided for failures of ICT service providers that support critical or important functions. The response and recovery plans are independently reviewed by internal audit unless {{ tenant.legal_name }} is a microenterprise. Records of activities before and during a disruption can be consulted at any time.{{/dora}}
-
-                    ## 6. Redundancy and resources
-                    Systems, network connections, power supply, air conditioning and sites are made as redundant as the recovery objectives require. Redundant components are checked for their function. Data is backed up according to the IT operations security policy. Deputies are appointed for key roles in an emergency.
-
-                    ## 7. Information security during a disruption
-                    Security measures also apply in emergency operation; fallback solutions reach a comparable level of protection. Where this is not possible, the CISO approves the deviation for a limited time, it is documented and withdrawn after the disruption. Before returning to normal operations it is checked that systems and data are intact and free of malware.
-
-                    ## 8. Activation and crisis management
-                    If a disruption endangers the recovery objectives, the persons appointed for it activate the plans by the defined criteria. Severe disruptions are handed over to the crisis team, which decides and steers internal and external communication. Security incidents are handled according to the information security incident management policy, including reporting obligations.{{#nis2}} The crisis management procedure sets out the roles of staff and, where appropriate, of suppliers, governs communication with the competent authorities including reports and deadlines, and ensures that the security of systems is maintained in crises as well. Information from computer security incident response teams and authorities about incidents, vulnerabilities and threats is evaluated and used.{{/nis2}}{{#dora}} The crisis management function sets out clear procedures for internal and external crisis communication unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
-
-                    ## 9. Tests
-                    The recovery plans are tested every {{ continuity.test_months }} months, and also after material changes to systems or processes. The tests use plausible scenarios, including switching to redundant systems and restoring from backups, and show whether the recovery objectives are met. Results are documented, deficiencies are tracked as actions and reported to management.{{#dora}} The plans for ICT systems supporting all functions are tested at least yearly, and also after any material change to systems supporting critical or important functions. The tests cover cyber attacks and switchovers to redundant capacity, backups and systems, where relevant the services of ICT service providers including their failure or insolvency, and challenge the assumptions of the plans including governance and crisis communication. The crisis communication plans are tested as well. Weaknesses found are analysed, remedied and brought to the attention of the management body.{{/dora}}{{#bcm}} The tests are part of the exercise programme of business continuity management.{{/bcm}}
-
-                    ## 10. Service providers
-                    Recovery objectives, tests and evidence are agreed in the contract with service providers that deliver important ICT services. Their services are included in the organisation's own plans and tests; exit is planned according to the supplier security policy.
-
-                    ## 11. Responsibilities
-                    - **Business process owners:** set the requirements in the business impact analysis.
-                    - **IT operations:** prepares and maintains the recovery plans, provides redundancy and carries out the tests.
-                    - **CISO:** owns this policy and approves deviations in emergency operation.
-                    - **Crisis team:** leads the handling of severe disruptions.
-                    - **Management:** provides the necessary resources and is informed of test results and deficiencies.
-
-                    ## 12. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after an activation of the plans, a significant incident or a material change in processes, systems or risks.{{#dora}} The results of the tests and the recommendations from audits and supervisory reviews are taken into account.{{/dora}}
-                tailoring_field:
-                    1:
-                        label: 'Alternate site or region'
-                        placeholder: 'e.g. second data centre, second cloud region, recovery at the service provider'
-                    2:
-                        label: 'Plans activated by'
-                        placeholder: 'e.g. IT emergency coordination, IT operations on-call lead'
-
-        threat_intelligence:
-            v1:
-                title: 'Threat Intelligence Policy'
-                body: |-
-                    # Threat Intelligence Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} collects, analyses and uses information about threats so that the risk assessment, security measures and detection match the current threat landscape.
-
-                    ## 2. Scope
-                    The policy applies to threats against information, systems, sites and the supply chain within the scope of the information security management system: cyber attacks, physical threats, insider threats, attacks via suppliers, effects of the geopolitical situation and natural and environmental events including the consequences of climate change.
-
-                    ## 3. Sources
+                    ## 3. Threat intelligence
                     The sources used are warnings from authorities and computer security incident response teams, security advisories from vendors, special interest groups and industry exchange circles, public sources and the organisation's own findings from incidents, monitoring and tests. The sources used are defined; their usefulness is reviewed regularly.{{#dora}} Capacities and staff are available to gather information on vulnerabilities, cyber threats and incidents and to analyse their likely impact on digital operational resilience.{{/dora}}
 
-                    ## 4. Analysis
                     Threat information is assessed for whether it concerns the organisation's own assets, systems and processes; the asset inventory is the basis. The results are prepared for their recipients: as a picture of the situation with actors and trends for management, as attacker techniques for architecture and security staff, and as concrete attack indicators for monitoring and operations.
 
-                    ## 5. Use
                     The findings feed into the risk assessment, the selection and adjustment of security measures, the detection rules of monitoring, the prioritisation of vulnerabilities under the IT operations security policy, the management of suppliers, and training and tests. Material changes in the threat landscape are included in the management review.
 
-                    ## 6. Specific threats
-                    If information indicates a specific threat against {{ tenant.legal_name }}, it is reported to the CISO immediately and handled according to the information security incident management policy.
+                    If information indicates a specific threat against {{ tenant.legal_name }}, it is reported to the CISO immediately and handled as a reported event under section 8.
 
-                    ## 7. Sharing with others
+                    ## 4. Sharing threat information
                     Information about threats is shared in trusted communities, the organisation's own findings only after approval by the CISO. Before any sharing it is checked which Traffic Light Protocol marking and which classification apply; trade secrets and personal data are protected, and the data protection officer is involved where personal data is concerned. Information received is handled according to its marking.{{#nis2}} The competent authority is informed when {{ tenant.legal_name }} joins or withdraws from a cybersecurity information-sharing arrangement, as soon as this takes effect.{{/nis2}}{{#dora}} Sharing with other financial entities is based on arrangements with rules of conduct that respect business confidentiality, the protection of personal data and the guidelines on competition policy. The start and end of participation are notified to the competent authority.{{/dora}}
 
-                    ## 8. Responsibilities
-                    - **CISO:** owns this policy, defines the sources and approves the sharing of the organisation's own findings.
-                    - **Security staff:** analyse the information and distribute the results.
-                    - **Monitoring and IT operations:** turn operational findings into detection rules and security measures.
-                    - **Management:** receives the picture of the situation and takes it into account in its decisions.
+                    ## 5. Terms and classification
+                    An information security event is an occurrence that could affect the confidentiality, integrity or availability of information. An information security incident is an event that has affected these objectives or is likely to affect them. Incidents are classified by defined criteria into the levels low, medium, high and critical: impact on business processes and customers, information and systems affected, number of people affected, duration and legal consequences. The classification is adjusted as soon as new information is available.{{#nis2}} An incident is significant if it has caused or is capable of causing severe operational disruption of the services or financial loss for {{ tenant.legal_name }}, or has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage. Every quarter it is checked whether repeated incidents with the same cause are together considered significant.{{/nis2}}{{#dora}} ICT-related incidents are classified by the supervisory criteria: clients and financial counterparts affected, transactions and reputational impact, duration and service downtime, geographical spread, data losses, criticality of the services affected and economic impact; an incident that reaches the defined thresholds is major. Significant cyber threats are also recorded and classified.{{/dora}}
 
-                    ## 9. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in the threat landscape.
+                    ## 6. Preparation
+                    A team with defined roles is appointed to handle incidents and can be reached outside working hours as well. For frequent or severe types of incident, such as malware, data exfiltration, outage of important services or compromised accounts, there are playbooks with escalation paths, contact lists and templates. Contacts with authorities, law enforcement, forensic service providers and special interest groups and warning services are maintained; their warnings feed into detection. The approach is aligned with the recovery plans under section 15.
+
+                    ## 7. Reporting events
+                    Staff and suppliers report every observed or suspected information security event immediately through the known reporting channels; they do not investigate an incident themselves. Reports can also be made anonymously, and anyone who reports in good faith suffers no disadvantage. Reports from customers, authorities and security researchers are accepted in the same way. Staff, suppliers and customers know the reporting channels, and staff are trained in using them. Alerts from monitoring under the IT operations security policy go directly to the incident team.
+
+                    ## 8. Assessment
+                    Every reported event is recorded in the incident register and assessed by defined criteria: whether it is an incident, how severe it is and which reporting obligations may apply. The related logs are analysed for this. Incidents of the levels high and critical are escalated to the CISO immediately, and management is informed of their impact, the countermeasures and any additional controls needed.
+
+                    ## 9. Response
+                    The response follows documented procedures in the steps containment, eradication of the cause and recovery; the order depends on the classification. All actions and decisions are recorded with their time in the incident. If an incident affects important business processes, it is handed over to crisis management under section 18 by defined criteria.{{#bcm}} The criteria for activating the crisis team and the business continuity plans and for warning internal and external parties are set out in the continuity plans.{{/bcm}} Only the persons appointed for it communicate externally, in agreement with management and the CISO.{{#dora}} There are communication plans for staff, external stakeholders and media, for notifying clients, for internal escalation including ICT-related client complaints and for informing financial entities acting as counterparts.{{/dora}}
+
+                    ## 10. Reporting obligations
+                    For every incident it is checked immediately whether statutory, supervisory or contractual reporting obligations apply; their deadlines run from the time {{ tenant.legal_name }} becomes aware. If an incident concerns personal data, the data protection officer is involved immediately and assesses the notification of the supervisory authority and of the data subjects. Every report is documented with its content and time in the incident.{{#nis2}} Significant incidents are reported to the competent authority ({{ nis2.competent_authority }}) without undue delay: an early warning within 24 hours of becoming aware, an incident notification with an initial assessment within 72 hours of becoming aware, an intermediate report upon request and a final report no later than one month after the incident notification; if the incident has not been resolved by then, a progress report follows and the final report within one month of handling the incident. Recipients of the services are informed without undue delay if a significant incident is likely to adversely affect the provision of their service, and in the case of a significant cyber threat of measures they can take themselves.{{/nis2}}{{#dora}} Major ICT-related incidents are reported to the competent authority ({{ dora.competent_authority }}): the initial notification as early as possible, within four hours of classifying the incident as major and no later than 24 hours after becoming aware of it, or within four hours of a later classification; the intermediate report no later than 72 hours after the initial notification; updated intermediate reports without undue delay when the status changes and in any case as soon as regular activities have been recovered; the final report no later than one month after the intermediate report or the last updated intermediate report. If a deadline cannot be met, the authority is informed without undue delay, at the latest within the deadline, with the reasons. Clients whose financial interests are affected are informed without undue delay of the incident and the measures taken. Significant cyber threats may be reported to the authority voluntarily. If reporting is outsourced to a service provider, {{ tenant.legal_name }} remains responsible.{{/dora}}
+
+                    ## 11. Collection of evidence
+                    Traces and evidence are secured so that they remain unchanged and can be used in proceedings: integrity checked, access and handover documented without gaps, time stamps from a synchronised time source. Containment measures are chosen so that the traces needed are preserved, as far as protection allows. Evidence is kept protected for as long as it is needed.
+
+                    ## 12. Learning from incidents
+                    After every incident of level medium or above, the cause is determined after recovery and the lessons learned are recorded. The resulting actions are tracked in the ISMS and feed into the risk assessment, playbooks and training. Number and type of incidents, the time to detection and resolution and compliance with reporting deadlines are evaluated and reported to management; this also checks whether every incident was reviewed.{{#dora}} After disruptions of core activities caused by major incidents, the review also examines whether the procedures were followed and were effective, in particular the speed of response and classification, the quality of forensic analyses, escalation and communication; the resulting changes are communicated to the authority on request. Repeated incidents and patterns are analysed.{{/dora}}
+
+                    ## 13. Requirements from the business impact analysis
+                    For every important business process, the business impact analysis in the ISMS records the longest outage it can tolerate, the time after which it must run again (recovery time objective) and the data loss that is acceptable (recovery point objective). The requirements for the supporting ICT systems follow from this; dependencies between systems, sites, staff and service providers are taken into account. The analysis is reviewed when processes, systems or risks change materially.{{#dora}} The business impact analysis assesses the impact of severe business disruptions by quantitative and qualitative criteria, using scenario analysis where appropriate, and takes into account the criticality of functions, processes, third-party dependencies and information assets. ICT systems are designed so that all critical components are adequately redundant.{{/dora}}
+
+                    ## 14. Scenarios
+                    The plans cover at least cyber attacks including encryption by malware, the loss of a data centre or premises, the failure of important ICT components or communication links, the failure of an important service provider, the absence of key staff, power outages and natural and environmental events including the consequences of climate change.{{#dora}} In addition, insider attacks, physical attacks, pandemics, the insolvency of an ICT service provider and political and social instability are considered, also in the provider's country and at the location of data processing. The scenarios are based on current threat information and on lessons from previous disruptions.{{/dora}}
+
+                    ## 15. Recovery plans
+                    There are recovery plans for the ICT systems of important business processes. They set out: roles and responsibilities, contact details and communication channels, conditions for activation and deactivation, the order of recovery, the steps per system with their recovery objectives, the resources needed including backups and redundancies, and the return to normal operations after interim measures. The plans are known to those involved and accessible in an emergency even without the affected systems.{{#dora}} The plans provide short-term and long-term options, including partial recovery, define when their execution counts as successful and name alternatives in case the intended measures cannot be carried out in the short term. Continuity measures are provided for failures of ICT service providers that support critical or important functions. The response and recovery plans are independently reviewed by internal audit unless {{ tenant.legal_name }} is a microenterprise. Records of activities before and during a disruption can be consulted at any time.{{/dora}}
+
+                    ## 16. Redundancy and resources
+                    Systems, network connections, power supply, air conditioning and sites are made as redundant as the recovery objectives require. Redundant components are checked for their function. Data is backed up according to the IT operations security policy. Deputies are appointed for key roles in an emergency.
+
+                    ## 17. Information security during a disruption
+                    Security measures also apply in emergency operation; fallback solutions reach a comparable level of protection. Where this is not possible, the CISO approves the deviation for a limited time, it is documented and withdrawn after the disruption. Before returning to normal operations it is checked that systems and data are intact and free of malware.
+
+                    ## 18. Activation and crisis management
+                    If a disruption endangers the recovery objectives, the persons appointed for it activate the plans by the defined criteria. Severe disruptions are handed over to the crisis team, which decides and steers internal and external communication. Security incidents are handled under sections 7 to 12, including reporting obligations.{{#nis2}} The crisis management procedure sets out the roles of staff and, where appropriate, of suppliers, governs communication with the competent authorities including reports and deadlines, and ensures that the security of systems is maintained in crises as well. Information from computer security incident response teams and authorities about incidents, vulnerabilities and threats is evaluated and used.{{/nis2}}{{#dora}} The crisis management function sets out clear procedures for internal and external crisis communication unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
+
+                    ## 19. Exercises and tests
+                    Playbooks, roles and reporting channels are exercised regularly and are reviewed and adjusted after a significant incident or a material change in procedures or risks.
+
+                    The recovery plans are tested every {{ continuity.test_months }} months, and also after material changes to systems or processes. The tests use plausible scenarios, including switching to redundant systems and restoring from backups, and show whether the recovery objectives are met. Results are documented, deficiencies are tracked as actions and reported to management.{{#dora}} The plans for ICT systems supporting all functions are tested at least yearly, and also after any material change to systems supporting critical or important functions. The tests cover cyber attacks and switchovers to redundant capacity, backups and systems, where relevant the services of ICT service providers including their failure or insolvency, and challenge the assumptions of the plans including governance and crisis communication. The crisis communication plans are tested as well. Weaknesses found are analysed, remedied and brought to the attention of the management body.{{/dora}}{{#bcm}} The tests are part of the exercise programme of business continuity management.{{/bcm}}
+
+                    ## 20. Service providers
+                    Recovery objectives, tests and evidence are agreed in the contract with service providers that deliver important ICT services. Their services are included in the organisation's own plans and tests; exit is planned according to the supplier security policy.
+
+                    ## 21. Responsibilities
+                    - **CISO:** owns this policy, defines the sources of threat intelligence and approves the sharing of the organisation's own findings, leads the handling of severe incidents, ensures that reports are made on time and approves deviations in emergency operation.
+                    - **Security staff:** analyse threat information and distribute the results.
+                    - **Incident team:** assesses events, steers the response and documents it.
+                    - **IT operations and monitoring:** turn operational findings into detection rules and protective measures, contain incidents, remove the cause, restore operations, prepare and maintain the recovery plans, provide redundancy and carry out the tests.
+                    - **Business process owners:** set the requirements in the business impact analysis.
+                    - **Data protection officer:** reviews incidents involving personal data and accompanies notifications to the supervisory authority.
+                    - **Crisis team:** leads the handling of severe disruptions.
+                    - **Management:** receives the threat picture, is informed about severe incidents, test results and deficiencies, decides on external communication for critical incidents and provides the necessary resources.
+                    - **All staff and suppliers:** report information security events immediately.
+
+                    ## 22. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, an activation of the recovery plans or a material change in procedures, processes, systems, risks, the threat landscape or reporting obligations.{{#dora}} The results of the tests and the recommendations from audits and supervisory reviews are taken into account.{{/dora}}
                 tailoring_field:
-                    1:
+                    reporting_channels:
+                        label: 'Reporting channels for security events'
+                        placeholder: 'e.g. security hotline, mailbox, reporting form on the intranet'
+                    crisis_handover:
+                        label: 'Handover to the crisis team from'
+                        placeholder: 'e.g. level critical or outage of an important business process'
+                    fallback_site:
+                        label: 'Alternate site or region'
+                        placeholder: 'e.g. second data centre, second cloud region, recovery at the service provider'
+                    plan_activation:
+                        label: 'Plans activated by'
+                        placeholder: 'e.g. IT emergency coordination, IT operations on-call lead'
+                    threat_sources:
                         label: 'Sources used'
                         placeholder: 'e.g. national CERT warning service, industry exchange circle, vendor advisories'
-                    2:
+                    threat_picture_recipients:
                         label: 'Recipients of the threat picture and rhythm'
                         placeholder: 'e.g. management quarterly, CISO monthly'
 
@@ -787,7 +741,7 @@ policy:
                     Access from outside is only via encrypted connections with strong authentication according to the IT operations security policy. Public wireless networks are used only through this connection.
 
                     ## 8. Loss and theft
-                    Loss or theft of a device is reported immediately through the known reporting channels. The device is locked and, if necessary, wiped, access is checked, and the case is handled according to the information security incident management policy, also with regard to personal data.
+                    Loss or theft of a device is reported immediately through the known reporting channels. The device is locked and, if necessary, wiped, access is checked, and the case is handled according to the security incident and ICT continuity policy, also with regard to personal data.
 
                     ## 9. Data protection and co-determination
                     Device management data, such as location or usage, is evaluated about individual persons only for a defined purpose and only after involving the employee representatives and the data protection officer.
@@ -1029,7 +983,7 @@ policy:
                     - Requests from data subjects are answered through a defined procedure within the legal deadlines.
                     - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the information security in project management policy.
                     - Processors are selected under the supplier security policy and bound by contract.
-                    - Personal data breaches are security incidents; they are reported immediately and handled under the information security incident management policy, including the legal notifications to the supervisory authority and data subjects.
+                    - Personal data breaches are security incidents; they are reported immediately and handled under the security incident and ICT continuity policy, including the legal notifications to the supervisory authority and data subjects.
 
                     ## 6. Pseudonymisation and masking
                     Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the secure development policy, data leakage prevention by the classification policy.

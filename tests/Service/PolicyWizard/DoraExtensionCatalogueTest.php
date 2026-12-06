@@ -11,7 +11,8 @@ use PHPUnit\Framework\TestCase;
 /**
  * Policy-Wizard W4-A — DoraExtensionCatalogue unit tests.
  *
- * Verifies the 15-entry mapping (identity management merged into access control; backup, logging and network security into the IT operations policy) against the
+ * Verifies the 13-entry mapping (identity management merged into access control; backup, logging and network
+ * security into the IT operations policy; continuity and threat intelligence into the incident policy) against the
  * §10 cross-mapping in `docs/plans/policy-wizard/03-dora-input.md`.
  */
 final class DoraExtensionCatalogueTest extends TestCase
@@ -21,8 +22,8 @@ final class DoraExtensionCatalogueTest extends TestCase
     {
         $catalogue = new DoraExtensionCatalogue();
 
-        // §10 cross-mapping after the merges of 2026-12-06: 15 ISO topics.
-        self::assertSame(15, $catalogue->count(), 'catalogue must have exactly 15 ISO topics');
+        // §10 cross-mapping after the merges of 2026-12-06: 13 ISO topics.
+        self::assertSame(13, $catalogue->count(), 'catalogue must have exactly 13 ISO topics');
 
         // Every entry must yield a non-empty article-ref list — defends
         // against accidental `=> []` regressions.
@@ -44,8 +45,8 @@ final class DoraExtensionCatalogueTest extends TestCase
     {
         $catalogue = new DoraExtensionCatalogue();
 
-        // continuity → Art. 11 (ICT response and recovery)
-        self::assertSame(['Art. 11'], $catalogue->getExtensionFor('continuity'));
+        // project_management → Art. 9.4.f (ICT project management)
+        self::assertSame(['Art. 9.4.f'], $catalogue->getExtensionFor('project_management'));
 
         // cryptography → Art. 9.4.b (DORA §2.7 vs ISO A.8.24)
         $crypto = $catalogue->getExtensionFor('cryptography');

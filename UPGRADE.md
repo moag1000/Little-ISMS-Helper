@@ -489,6 +489,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Richtlinien zeigen auf den neuen Titel. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und
   Archivieren; die Prüfungen „Topic-Policy Backup/Logging/Patch/Malware/Network Security veröffentlicht“ entfallen.
   Betreiber: Vorschläge abarbeiten.
+  Bedrohungsinformationen, Vorfallmanagement und IKT-Kontinuität sind eine Richtlinie: die „Richtlinie zu
+  Sicherheitsvorfällen und IKT-Kontinuität“ (22 Abschnitte; Vorlage `iso27001.incident_management`, Freigabe CISO,
+  BCM-Beauftragte und Leitung wie bisher bei der Kontinuität). Die Migration `Version20261206180000` stellt die Vorlagen
+  `continuity` und `threat_intelligence` auf inaktiv und archiviert und überträgt Controls und Freigabekette auf die
+  aufnehmende Vorlage. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und Archivieren; die
+  Prüfungen „Topic-Policy ICT Continuity/Threat Intelligence veröffentlicht“ entfallen. Betreiber: Vorschläge abarbeiten.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

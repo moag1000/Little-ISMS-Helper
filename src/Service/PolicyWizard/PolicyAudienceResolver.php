@@ -56,7 +56,7 @@ final class PolicyAudienceResolver
         'secure_development'        => ['ROLE_ADMIN'],
         // Everything else (acceptable_use, hr_security, information_classification,
         // information_transfer, supplier_relationships, project_management,
-        // incident_management, continuity, threat_intelligence, mobile_device,
+        // incident_management, mobile_device,
         // asset_management, physical_security, privacy_pii, top_level …) → all active users.
     ];
 

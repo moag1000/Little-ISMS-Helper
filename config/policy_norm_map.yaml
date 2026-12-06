@@ -447,63 +447,7 @@ secure_configuration:
 # delay notice); RTS (EU) 2024/1774 Art. 22 (incident policy, contacts, evidence, recurring incidents). The old
 # "Kritische Vorfälle binnen {{ incident.sla_critical_hours }} Stunden" read the patch SLA and is gone. Rows of bsi, c5,
 # iso27701, soc2, tisax, bcm and gspp take over the references of the extension blocks this text replaces.
-incident_management:
-    iso27001:
-        'A.5.24': [3, 4, 12]
-        'A.5.25': [3, 6]
-        'A.5.26': [7, 8]
-        'A.5.27': [10]
-        'A.5.28': [9]
-        'A.6.8': [5]
-        'A.5.5': [4, 8]
-        'A.5.6': [4]
-    nis2:
-        'Art. 21(2)(b)': [3, 4, 6, 7, 10]
-        'Art. 23': [3, 8]
-        'DVO (EU) 2024/2690 Art. 4': [3]
-        'DVO (EU) 2024/2690 Anhang Nr. 3.1': [3, 4, 11]
-        'DVO (EU) 2024/2690 Anhang Nr. 3.3': [5]
-        'DVO (EU) 2024/2690 Anhang Nr. 3.4': [3, 6]
-        'DVO (EU) 2024/2690 Anhang Nr. 3.5': [7, 9, 11]
-        'DVO (EU) 2024/2690 Anhang Nr. 3.6': [10]
-    dora:
-        'Art. 13(2)': [10]
-        'Art. 17': [6, 7, 10]
-        'Art. 18': [3]
-        'Art. 19': [8]
-        'RTS (EU) 2025/301 Art. 5': [8]
-        'RTS (EU) 2024/1774 Art. 22': [4, 9, 10]
-    bcm:
-        'ISO 22301 Cl. 8.4': [7]
-    bsi:
-        'DER.2.1': [3, 6, 7, 10]
-        'DER.2.2': [9]
-    gspp:
-        'GC.9.1': [12]
-        'GC.9.1.1': [12]
-        'REA.1.1': [4, 7]
-        'DET.2.1': [5]
-        'DET.6.1': [6]
-        'REA.2.1': [6, 7]
-        'REA.2.5.1': [9]
-        'REA.2.6': [10]
-        'REA.3.1': [10]
-        'SENS.2.8': [5]
-        'REA.1.3': [11]
-        'REA.2.2': [7]
-        'REA.2.5': [9]
-        'REA.2.5.2': [9]
-    c5:
-        'SIM-01': [4, 7, 11]
-    iso27701:
-        'A.7.5.1': [8]
-        'B.8.4.2': [8]
-    soc2:
-        'CC7.3': [3, 6]
-        'CC7.4': [7, 10]
-    tisax:
-        'VDA ISA 1.6.1': [5]
-        'VDA ISA 1.6.2': [3, 7]
+# Merged 2026-12-06: continuity (sections 13–20) and threat intelligence (sections 3, 4) now stand in this policy.
 # Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 21(2)(c); implementing regulation
 # (EU) 2024/2690 annex no. 4.1 (continuity plan a–h, business impact analysis, tests) and 4.3 (crisis management);
 # DORA Art. 11 (ICT business continuity policy, BIA, plans, yearly tests, crisis management function, records,
@@ -512,56 +456,6 @@ incident_management:
 # "2024/1773 Art. 24 bis 26" (wrong act). The fixed tier table (RPO/RTO/MTPD) is gone: targets come from the BIA
 # records; the test interval is the duty ict_continuity_test. Rows of bsi, c5, soc2, tisax, bcm and gspp take over
 # the references of the extension blocks this text replaces.
-continuity:
-    iso27001:
-        'A.5.29': [7, 8]
-        'A.5.30': [3, 4, 5, 9]
-        'A.8.13': [6]
-        'A.8.14': [6]
-    nis2:
-        'Art. 21(2)(c)': [3, 5, 8, 9]
-        'DVO (EU) 2024/2690 Anhang Nr. 4.1': [3, 5, 9, 12]
-        'DVO (EU) 2024/2690 Anhang Nr. 4.3': [8]
-    dora:
-        'Art. 11': [3, 5, 8, 9, 12]
-        'RTS (EU) 2024/1774 Art. 24': [3, 4, 5]
-        'RTS (EU) 2024/1774 Art. 25': [9]
-        'RTS (EU) 2024/1774 Art. 26': [4, 5, 10]
-    bcm:
-        'ISO 22301 Cl. 8.2': [3]
-        'ISO 22301 Cl. 8.3': [6]
-        'ISO 22301 Cl. 8.4': [5, 8]
-        'ISO 22301 Cl. 8.5': [9]
-    bsi:
-        'DER.4': [5, 8, 9]
-    gspp:
-        'ARCH.8.1': [6]
-        'ARCH.8.2': [6]
-        'ARCH.8.3': [6]
-        'GEB.9.1.3': [6]
-        'GEB.10.1.3': [6]
-        'NOT.1.1.4': [2]
-        'NOT.2.1': [8]
-        'NOT.3.1': [5]
-        'NOT.3.2': [5]
-        'NOT.3.6': [7]
-        'NOT.4.2': [6]
-        'NOT.4.3': [6]
-        'NOT.4.4': [6]
-        'NOT.4.6': [6]
-        'NOT.4.7': [6]
-        'NOT.4.8': [6]
-        'NOT.4.10': [6]
-        'NOT.4.14': [6]
-        'NOT.4.15': [5]
-        'NOT.4.16': [9]
-    c5:
-        'BCM-01': [3]
-    soc2:
-        'A1.3': [9]
-    tisax:
-        'VDA ISA 1.6.3': [8]
-        'VDA ISA 5.2.8': [5, 9]
 # Read at primary text (docs/compliance/rechtstexte, 2026-12-05): NIS-2 Art. 29 (voluntary information sharing,
 # informing the competent authority on joining and withdrawing, 29(4)); DORA Art. 13(1) (capacities to gather
 # threat information) and Art. 45 (sharing arrangements, rules of conduct, notifying participation). The old NIS-2
@@ -569,31 +463,115 @@ continuity:
 # audit of IT systems), none about threat intelligence and left out; the old texts' fixed cadences (daily, weekly,
 # monthly), SIEM quotas and seven-year archive are gone. Rows of bsi, c5, soc2 and gspp take over the fitting
 # references of the extension blocks.
-threat_intelligence:
+incident_management:
     iso27001:
-        'A.5.7': [3, 4, 5]
-        'A.5.5': [3, 7]
-        'A.5.6': [3, 7]
-        'A.8.8': [5]
+        'A.5.5': [3, 4, 6, 10]
+        'A.5.6': [3, 4, 6]
+        'A.5.7': [3]
+        'A.5.24': [5, 6, 21]
+        'A.5.25': [5, 8]
+        'A.5.26': [9, 10]
+        'A.5.27': [12]
+        'A.5.28': [11]
+        'A.5.29': [17, 18]
+        'A.5.30': [13, 14, 15, 19]
+        'A.6.8': [7]
+        'A.8.8': [3]
+        'A.8.13': [16]
+        'A.8.14': [16]
     nis2:
-        'Art. 21(2)(a)': [5]
-        'Art. 29': [7]
+        'Art. 21(2)(a)': [3]
+        'Art. 21(2)(b)': [5, 6, 8, 9, 12]
+        'Art. 21(2)(c)': [13, 15, 18, 19]
+        'Art. 23': [5, 10]
+        'Art. 29': [4]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.1': [5, 6, 19]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.3': [7]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.4': [5, 8]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.5': [9, 11, 19]
+        'DVO (EU) 2024/2690 Anhang Nr. 3.6': [12]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.1': [13, 15, 19, 22]
+        'DVO (EU) 2024/2690 Anhang Nr. 4.3': [18]
+        'DVO (EU) 2024/2690 Art. 4': [5]
     dora:
-        'Art. 13(1)': [3, 4]
-        'Art. 45': [7]
+        'Art. 11': [13, 15, 18, 19, 22]
+        'Art. 13(1)': [3]
+        'Art. 13(2)': [12]
+        'Art. 17': [8, 9, 12]
+        'Art. 18': [5]
+        'Art. 19': [10]
+        'Art. 45': [4]
+        'RTS (EU) 2024/1774 Art. 22': [6, 11, 12]
+        'RTS (EU) 2024/1774 Art. 24': [13, 14, 15]
+        'RTS (EU) 2024/1774 Art. 25': [19]
+        'RTS (EU) 2024/1774 Art. 26': [14, 15, 20]
+        'RTS (EU) 2025/301 Art. 5': [10]
+    bcm:
+        'ISO 22301 Cl. 8.4': [9, 15, 18]
+        'ISO 22301 Cl. 8.2': [13]
+        'ISO 22301 Cl. 8.3': [16]
+        'ISO 22301 Cl. 8.5': [19]
     bsi:
-        'DER.1': [3, 5]
+        'DER.2.1': [5, 8, 9, 12]
+        'DER.2.2': [11]
+        'DER.4': [15, 18, 19]
+        'DER.1': [3]
     gspp:
-        'GC.9.1': [8]
-        'GC.9.1.1': [8]
-        'DET.5.1': [5]
-        'DET.5.8': [4]
+        'ARCH.8.1': [16]
+        'ARCH.8.2': [16]
+        'ARCH.8.3': [16]
+        'DET.2.1': [7]
+        'DET.5.1': [3]
+        'DET.5.8': [3]
         'DET.5.8.1': [3]
         'DET.5.9': [3]
+        'DET.6.1': [8]
+        'GC.9.1': [21]
+        'GC.9.1.1': [21]
+        'GEB.9.1.3': [16]
+        'GEB.10.1.3': [16]
+        'NOT.1.1.4': [2]
+        'NOT.2.1': [18]
+        'NOT.3.1': [15]
+        'NOT.3.2': [15]
+        'NOT.3.6': [17]
+        'NOT.4.2': [16]
+        'NOT.4.3': [16]
+        'NOT.4.4': [16]
+        'NOT.4.6': [16]
+        'NOT.4.7': [16]
+        'NOT.4.8': [16]
+        'NOT.4.10': [16]
+        'NOT.4.14': [16]
+        'NOT.4.15': [15]
+        'NOT.4.16': [19]
+        'REA.1.1': [6, 9]
+        'REA.1.3': [19]
+        'REA.2.1': [8, 9]
+        'REA.2.2': [9]
+        'REA.2.5': [11]
+        'REA.2.5.1': [11]
+        'REA.2.5.2': [11]
+        'REA.2.6': [12]
+        'REA.3.1': [12]
+        'SENS.2.8': [7]
     c5:
-        'OIS-05': [3, 4]
+        'SIM-01': [6, 9, 19]
+        'BCM-01': [13]
+        'OIS-05': [3]
+    iso27701:
+        'A.7.5.1': [10]
+        'B.8.4.2': [10]
     soc2:
-        'CC3.2': [5]
+        'CC7.3': [5, 8]
+        'CC7.4': [9, 12]
+        'A1.3': [19]
+        'CC3.2': [3]
+    tisax:
+        'VDA ISA 1.6.1': [7]
+        'VDA ISA 1.6.2': [5, 9]
+        'VDA ISA 1.6.3': [18]
+        'VDA ISA 5.2.8': [15, 19]
 # Read at primary text (docs/compliance/rechtstexte, 2026-12-05): RTS (EU) 2024/1774 Art. 11(2)(e), (f) i–iii, (i), (j)
 # (approved media and devices, device management with remote wipe, protection users cannot bypass, portable storage
 # within risk tolerance, data loss prevention, telework and private devices) and Art. 18(2)(c) (assets outside the

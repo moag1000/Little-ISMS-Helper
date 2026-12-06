@@ -104,13 +104,12 @@ final class TopicApproverRoleResolver
         'physical_security' => ['ROLE_FACILITIES_LEAD', 'ROLE_CISO'],
 
         // ── Incident & Forensics ──────────────────────────────────
-        'incident_management' => ['ROLE_CISO'],
+        'incident_management' => ['ROLE_CISO', 'ROLE_BCM_OFFICER'], // incl. ICT continuity (merged 2026-12-06)
         'incident_response' => ['ROLE_CISO'],
         'incident_response_communication' => ['ROLE_CISO', 'ROLE_BCM_OFFICER'],
         'it_forensics' => ['ROLE_CISO'],
 
         // ── Business Continuity (BCM / ISO 22301) ─────────────────
-        'continuity' => ['ROLE_BCM_OFFICER', 'ROLE_CISO'],
         'emergency_management' => ['ROLE_BCM_OFFICER', 'ROLE_CISO'],
         'bcms_top_level' => ['ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
         'bcms_scope_statement' => ['ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
@@ -133,9 +132,6 @@ final class TopicApproverRoleResolver
         'data_protection' => ['ROLE_DPO'],
         'dpia' => ['ROLE_DPO'],
         'deletion_policy' => ['ROLE_DPO', 'ROLE_CISO'],
-
-        // ── Threat Intelligence ───────────────────────────────────
-        'threat_intelligence' => ['ROLE_CISO'],
 
         // ── BSI building blocks (top-level) ───────────────────────
         'it_security_policy' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],

@@ -94,6 +94,8 @@ final class SeedIsoPolicyTemplatesCommand extends Command
         'patch_management' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
         'malware' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
         'network_security' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
+        'continuity' => ['into' => 'incident_management', 'since' => '2026-12-06'],
+        'threat_intelligence' => ['into' => 'incident_management', 'since' => '2026-12-06'],
     ];
 
     /**
@@ -311,52 +313,24 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'target_audience' => 'all_staff',
             'climate_change_wording' => true,
         ],
-        // 18 — Incident Management (A.5.24–A.5.28)
+        // 18 — Security incidents and ICT continuity: threat intelligence, incident management, continuity
+        // (A.5.5–A.5.7, A.5.24–A.5.30, A.6.8, A.8.13, A.8.14; merged 2026-12-06, see RETIRED_TOPICS)
         [
             'key' => 'iso27001.incident_management',
             'topic' => 'incident_management',
             'translation_topic' => 'incident_management',
             'document_type' => 'policy',
             'norm_ref' => 'A.5.24',
-            'linked_annex_a_controls' => ['A.5.24', 'A.5.25', 'A.5.26', 'A.5.27', 'A.5.28', 'A.6.8', 'A.5.5', 'A.5.6'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'CRISIS_TEAM', 'DPO'],
+            'linked_annex_a_controls' => [
+                'A.5.24', 'A.5.25', 'A.5.26', 'A.5.27', 'A.5.28', 'A.6.8', 'A.5.5', 'A.5.6', 'A.5.7', 'A.8.8',
+                'A.5.29', 'A.5.30', 'A.8.13', 'A.8.14',
+            ],
+            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'CRISIS_TEAM', 'DPO', 'BCM'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
             'requires_works_council_evidence' => false,
             'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 19 — ICT Continuity (A.5.29 + A.5.30)
-        [
-            'key' => 'iso27001.continuity',
-            'topic' => 'continuity',
-            'translation_topic' => 'continuity',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.29',
-            'linked_annex_a_controls' => ['A.5.29', 'A.5.30', 'A.8.13', 'A.8.14'],
-            'affected_functions' => ['CISO', 'BCM', 'IT_OPERATIONS', 'CRISIS_TEAM'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'specialists',
-            'climate_change_wording' => false,
-        ],
-        // 20 — Threat Intelligence (A.5.7)
-        [
-            'key' => 'iso27001.threat_intelligence',
-            'topic' => 'threat_intelligence',
-            'translation_topic' => 'threat_intelligence',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.7',
-            'linked_annex_a_controls' => ['A.5.7', 'A.8.8', 'A.5.6', 'A.5.5'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'specialists',
             'climate_change_wording' => false,
         ],
         // 21 — Mobile & Remote Working (A.6.7) — translation key =

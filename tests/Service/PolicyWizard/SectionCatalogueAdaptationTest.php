@@ -123,16 +123,16 @@ final class SectionCatalogueAdaptationTest extends TestCase
     #[Test]
     public function doraSectionsForTopicReturnsCorrectDtoForContinuity(): void
     {
-        $extensions = (new DoraExtensionCatalogue())->sectionsForTopic('continuity');
+        $extensions = (new DoraExtensionCatalogue())->sectionsForTopic('project_management');
 
         self::assertCount(1, $extensions);
         $ext = $extensions[0];
         self::assertInstanceOf(SectionExtension::class, $ext);
         self::assertSame('dora_extension', $ext->sectionKey);
         self::assertSame('dora', $ext->standard);
-        self::assertSame(['Art. 11'], $ext->controlRefs);
+        self::assertSame(['Art. 9.4.f'], $ext->controlRefs);
         self::assertSame('ciso', $ext->approvalRole);
-        self::assertSame('policy.iso27001.continuity.v1.dora_extension.body', $ext->bodyTranslationKey);
+        self::assertSame('policy.iso27001.project_management.v1.dora_extension.body', $ext->bodyTranslationKey);
         self::assertSame('body_extension', $ext->renderMode);
     }
 

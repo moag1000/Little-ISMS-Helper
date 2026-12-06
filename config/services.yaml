@@ -343,14 +343,6 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'incident_management'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $continuityTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'continuity'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $threatIntelligenceTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'threat_intelligence'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $mobileDeviceTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:

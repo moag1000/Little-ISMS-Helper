@@ -145,7 +145,7 @@ policy:
                     Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie für den sicheren IT-Betrieb protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
 
                     ## 10. Meldung
-                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
+                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt.
 
                     ## 11. Rückgabe
                     Bei Ende der Beschäftigung oder des Auftrags werden Werte nach der Richtlinie zum Management von Informationswerten zurückgegeben.
@@ -447,7 +447,7 @@ policy:
                     Jeder Lieferant hat am Datensatz einen Termin für die nächste Bewertung; die Abstände richten sich nach der Kritikalität, und „Mein Tag“ erinnert die verantwortliche Person. Bewertet werden Leistungsberichte, Vorfälle und geänderte Nachweise. Außerdem wird bewertet, wenn sich beim Lieferanten wesentlich etwas ändert oder ein erheblicher Vorfall eintritt. Wesentliche Mängel werden eskaliert und im Risikomanagement erfasst.{{#dora}} Häufigkeit und Umfang von Audits werden vorab risikobasiert festgelegt. Bei Verträgen für kritische oder wichtige Funktionen wird die Leistung mit Kennzahlen überwacht, für verfehlte Leistungsziele sind Maßnahmen festgelegt, und die {{ tenant.legal_name }} verlässt sich auf Dauer nicht allein auf Zertifizierungen und Prüfberichte des Dienstleisters. Die Ergebnisse der Überwachung werden dokumentiert und fließen in die Risikobewertung ein; Maßnahmen gegen festgestellte Mängel werden bis zur Umsetzung verfolgt. Ein Vertrag kann gekündigt werden, wenn der Dienstleister erheblich gegen Recht oder Vertrag verstößt, wenn Schwächen in seinem Risikomanagement nachgewiesen sind oder wenn die Aufsicht nicht mehr wirksam möglich ist. Das Leitungsorgan überprüft regelmäßig die Risiken aus Verträgen für kritische oder wichtige Funktionen.{{/dora}}
 
                     ## 8. Vorfälle bei Lieferanten
-                    Meldet ein Lieferant einen Sicherheitsvorfall oder wird einer bekannt, wird er nach der Richtlinie zum Vorfallmanagement behandelt. Betrifft er personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort beteiligt.
+                    Meldet ein Lieferant einen Sicherheitsvorfall oder wird einer bekannt, wird er nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt. Betrifft er personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort beteiligt.
 
                     ## 9. Cloud-Dienste
                     Für jeden Cloud-Dienst ist festgehalten, welche Sicherheitsaufgaben beim Anbieter und welche bei der {{ tenant.legal_name }} liegen, wo die Daten gespeichert werden und wer die Schlüssel verwaltet. Die eigenen Aufgaben, etwa Konfiguration, Berechtigungen und Sicherung, werden wie bei eigenen Systemen erfüllt. Werden personenbezogene Daten außerhalb der Europäischen Union verarbeitet, muss die Übermittlung rechtlich abgesichert sein.
@@ -547,7 +547,7 @@ policy:
                     Alle Systeme beziehen ihre Uhrzeit von einer dokumentierten, zuverlässigen Zeitquelle, damit Protokolle verschiedener Systeme zusammengeführt werden können.
 
                     ## 14. Überwachung und Erkennung
-                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht, einschließlich des Netzverkehrs an Übergängen, der Zugriffe auf Netzkomponenten und der Meldungen der Schutzsoftware. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zum Management von Sicherheitsvorfällen reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
+                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht, einschließlich des Netzverkehrs an Übergängen, der Zugriffe auf Netzkomponenten und der Meldungen der Schutzsoftware. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
 
                     Ein bestätigter oder vermuteter Befall mit Schadsoftware wird als Sicherheitsvorfall behandelt; betroffene Geräte werden vom Netz getrennt. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden. Wer einen Befall vermutet, meldet ihn sofort.
 
@@ -608,154 +608,108 @@ policy:
 
         incident_management:
             v1:
-                title: 'Richtlinie zum Management von Sicherheitsvorfällen'
+                title: 'Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität'
                 body: |-
-                    # Richtlinie zum Management von Sicherheitsvorfällen der {{ tenant.legal_name }}
+                    # Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Sicherheitsereignisse meldet und bewertet und Sicherheitsvorfälle behandelt, damit Schäden klein bleiben, Meldepflichten eingehalten werden und aus jedem Vorfall gelernt wird.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen über Bedrohungen nutzt, Sicherheitsereignisse meldet und bewertet, Sicherheitsvorfälle behandelt und ihre Informations- und Kommunikationstechnik auf Störungen vorbereitet, damit Schäden klein bleiben, Meldepflichten eingehalten werden, die Systeme so schnell wieder verfügbar sind, wie die Geschäftsprozesse es brauchen, die Informationssicherheit auch während einer Störung gewahrt bleibt und aus jedem Vorfall gelernt wird.
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Sicherheitsereignisse und Sicherheitsvorfälle, die Informationen, Systeme oder Dienste im Geltungsbereich des Informationssicherheits-Managementsystems betreffen, auch wenn sie bei einem Lieferanten oder Cloud-Anbieter auftreten. Sie gilt für alle Beschäftigten und für Lieferanten, die für die {{ tenant.legal_name }} tätig sind.
+                    Die Richtlinie gilt für alle Sicherheitsereignisse und Sicherheitsvorfälle, die Informationen, Systeme oder Dienste im Geltungsbereich des Informationssicherheits-Managementsystems betreffen, auch wenn sie bei einem Lieferanten oder Cloud-Anbieter auftreten, für Bedrohungen gegen Informationen, Systeme, Standorte und die Lieferkette (Cyberangriffe, physische Bedrohungen, Bedrohungen durch Insider, Angriffe über Lieferanten, Folgen der geopolitischen Lage sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels) und für alle IKT-Systeme, Dienste, Netze, Standorte und Dienstleister, die Geschäftsprozesse unterstützen. Sie gilt für alle Beschäftigten, für Lieferanten, die für die {{ tenant.legal_name }} tätig sind, und für alle, die Wiederherstellungspläne erstellen, testen oder ausführen.{{#bcm}} Die übergreifende Geschäftsfortführung mit Krisenstab und Plänen für nicht IKT-bezogene Ressourcen regelt die Richtlinie zum Business Continuity Management; die Abschnitte 13 bis 20 sind ihr IKT-Teil.{{/bcm}}
 
-                    ## 3. Begriffe und Einstufung
-                    Ein Sicherheitsereignis ist ein Vorgang, der die Vertraulichkeit, Integrität oder Verfügbarkeit von Informationen beeinträchtigen könnte. Ein Sicherheitsvorfall ist ein Ereignis, das diese Schutzziele beeinträchtigt hat oder wahrscheinlich beeinträchtigt. Vorfälle werden nach festgelegten Kriterien in die Stufen niedrig, mittel, hoch und kritisch eingestuft: Auswirkung auf Geschäftsprozesse und Kunden, betroffene Informationen und Systeme, Zahl der Betroffenen, Dauer und rechtliche Folgen. Die Einstufung wird angepasst, sobald neue Informationen vorliegen.{{#nis2}} Ein Sicherheitsvorfall ist erheblich, wenn er schwerwiegende Betriebsstörungen der Dienste oder finanzielle Verluste für die {{ tenant.legal_name }} verursacht hat oder verursachen kann oder andere Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann. Vierteljährlich wird geprüft, ob wiederholte Vorfälle mit derselben Ursache zusammen als erheblich gelten.{{/nis2}}{{#dora}} IKT-bezogene Vorfälle werden nach den aufsichtsrechtlichen Kriterien eingestuft: betroffene Kunden und Gegenparteien, Transaktionen und Reputationsschaden, Dauer und Ausfallzeit, geografische Ausbreitung, Datenverluste, Kritikalität der betroffenen Dienste und wirtschaftliche Auswirkungen; erreicht ein Vorfall die festgelegten Schwellen, ist er schwerwiegend. Erhebliche Cyberbedrohungen werden ebenfalls erfasst und eingestuft.{{/dora}}
-
-                    ## 4. Vorbereitung
-                    Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Notfallplänen abgestimmt.
-
-                    ## 5. Melden von Ereignissen
-                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie für den sicheren IT-Betrieb gehen direkt an das Vorfallsteam.
-
-                    ## 6. Bewertung
-                    Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
-
-                    ## 7. Reaktion
-                    Die Reaktion folgt dokumentierten Verfahren in den Schritten Eindämmung, Beseitigung der Ursache und Wiederherstellung; die Reihenfolge richtet sich nach der Einstufung. Alle Maßnahmen und Entscheidungen werden mit Zeitpunkt im Vorfall festgehalten. Wirkt sich ein Vorfall auf wichtige Geschäftsprozesse aus, wird nach festgelegten Kriterien an das Notfall- und Krisenmanagement übergeben.{{#bcm}} Die Kriterien für die Aktivierung des Krisenstabs und der Geschäftsfortführungspläne sowie die Warnung interner und externer Beteiligter sind in den Notfallplänen festgelegt.{{/bcm}} Nach außen kommunizieren nur die dafür benannten Personen, abgestimmt mit der Leitung und dem CISO.{{#dora}} Für die Kommunikation mit Personal, externen Beteiligten und Medien, für die Benachrichtigung von Kunden, für interne Eskalationen einschließlich Kundenbeschwerden und für Informationen an Finanzunternehmen als Gegenparteien gibt es Kommunikationspläne.{{/dora}}
-
-                    ## 8. Meldepflichten
-                    Bei jedem Vorfall wird sofort geprüft, ob gesetzliche, aufsichtsrechtliche oder vertragliche Meldepflichten bestehen; ihre Fristen laufen ab dem Zeitpunkt, zu dem die {{ tenant.legal_name }} Kenntnis erlangt. Betrifft ein Vorfall personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort eingebunden und prüft die Meldung an die Aufsichtsbehörde und die Benachrichtigung der betroffenen Personen. Jede Meldung wird mit Inhalt und Zeitpunkt im Vorfall dokumentiert.{{#nis2}} Erhebliche Sicherheitsvorfälle werden der zuständigen Behörde ({{ nis2.competent_authority }}) unverzüglich gemeldet: eine Frühwarnung innerhalb von 24 Stunden nach Kenntnisnahme, eine Meldung mit einer ersten Bewertung innerhalb von 72 Stunden nach Kenntnisnahme, auf Ersuchen ein Zwischenbericht und spätestens einen Monat nach der Meldung ein Abschlussbericht; dauert der Vorfall dann noch an, folgen ein Fortschrittsbericht und innerhalb eines Monats nach seiner Behandlung der Abschlussbericht. Die Empfänger der Dienste werden unverzüglich unterrichtet, wenn ein erheblicher Sicherheitsvorfall die Erbringung ihres Dienstes beeinträchtigen könnte, und bei einer erheblichen Cyberbedrohung über Maßnahmen, die sie selbst ergreifen können.{{/nis2}}{{#dora}} Schwerwiegende IKT-bezogene Vorfälle werden der zuständigen Behörde ({{ dora.competent_authority }}) gemeldet: die Erstmeldung so früh wie möglich, spätestens vier Stunden nach der Einstufung als schwerwiegend und spätestens 24 Stunden nach Kenntnis des Vorfalls, bei späterer Einstufung innerhalb von vier Stunden nach der Einstufung; die Zwischenmeldung spätestens 72 Stunden nach der Erstmeldung; aktualisierte Zwischenmeldungen unverzüglich bei einer Statusänderung, in jedem Fall sobald der reguläre Geschäftsbetrieb wiederaufgenommen ist; die Abschlussmeldung spätestens einen Monat nach der Zwischenmeldung oder der letzten aktualisierten Zwischenmeldung. Kann eine Frist nicht eingehalten werden, wird das der Behörde unverzüglich, spätestens innerhalb der Frist, mit den Gründen mitgeteilt. Kunden, deren finanzielle Interessen betroffen sind, werden unverzüglich über den Vorfall und die ergriffenen Maßnahmen unterrichtet. Erhebliche Cyberbedrohungen können der Behörde freiwillig gemeldet werden. Wird das Melden an einen Dienstleister ausgelagert, bleibt die Verantwortung bei der {{ tenant.legal_name }}.{{/dora}}
-
-                    ## 9. Beweissicherung
-                    Spuren und Nachweise werden so gesichert, dass sie unverändert bleiben und in Verfahren verwertbar sind: Integrität geprüft, Zugriff und Weitergabe lückenlos dokumentiert, Zeitstempel aus einer synchronisierten Zeitquelle. Eindämmungsmaßnahmen werden so gewählt, dass benötigte Spuren erhalten bleiben, soweit der Schutz es zulässt. Nachweise werden geschützt aufbewahrt, solange sie benötigt werden.
-
-                    ## 10. Lernen aus Vorfällen
-                    Nach jedem Vorfall ab der Stufe mittel wird nach der Wiederherstellung die Ursache ermittelt und festgehalten, was gelernt wurde. Daraus folgende Maßnahmen werden im ISMS verfolgt und fließen in Risikobewertung, Ablaufpläne und Schulungen ein. Anzahl und Art der Vorfälle, die Zeit bis zur Erkennung und Behebung und die Einhaltung der Meldefristen werden ausgewertet und der Leitung berichtet; dabei wird auch geprüft, ob jeder Vorfall nachbereitet wurde.{{#dora}} Nach Störungen der Haupttätigkeiten durch schwerwiegende Vorfälle prüft die Nachbereitung auch, ob die Verfahren befolgt wurden und wirksam waren, insbesondere die Schnelligkeit von Reaktion und Einstufung, die Qualität forensischer Analysen, die Eskalation und die Kommunikation; die daraus folgenden Änderungen werden der Behörde auf Verlangen mitgeteilt. Wiederholte Vorfälle und Muster werden analysiert.{{/dora}}
-
-                    ## 11. Übungen
-                    Ablaufpläne, Rollen und Meldewege werden regelmäßig geübt und nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe oder Risiken überprüft und angepasst.
-
-                    ## 12. Verantwortlichkeiten
-                    - **CISO:** verantwortet diese Richtlinie, leitet die Behandlung schwerer Vorfälle und sorgt für fristgerechte Meldungen.
-                    - **Vorfallsteam:** bewertet Ereignisse, steuert die Reaktion und dokumentiert sie.
-                    - **IT-Betrieb:** dämmt Vorfälle ein, beseitigt die Ursache und stellt den Betrieb wieder her.
-                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Vorfälle mit personenbezogenen Daten und begleitet Meldungen an die Aufsichtsbehörde.
-                    - **Leitung:** wird über schwere Vorfälle informiert und entscheidet bei kritischen Vorfällen über die Kommunikation nach außen.
-                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse sofort.
-
-                    ## 13. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe, Risiken oder Meldepflichten.
-                tailoring_field:
-                    1:
-                        label: 'Meldewege für Sicherheitsereignisse'
-                        placeholder: 'z. B. Sicherheits-Hotline, Postfach, Meldeformular im Intranet'
-                    2:
-                        label: 'Übergabe an den Krisenstab ab'
-                        placeholder: 'z. B. Stufe kritisch oder Ausfall eines wichtigen Geschäftsprozesses'
-
-        continuity:
-            v1:
-                title: 'Richtlinie zur IKT-Kontinuität'
-                body: |-
-                    # Richtlinie zur IKT-Kontinuität der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informations- und Kommunikationstechnik auf Störungen vorbereitet, damit die Systeme so schnell wieder verfügbar sind, wie die Geschäftsprozesse es brauchen, und die Informationssicherheit auch während einer Störung gewahrt bleibt.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle IKT-Systeme, Dienste, Netze, Standorte und Dienstleister, die Geschäftsprozesse im Geltungsbereich des Informationssicherheits-Managementsystems unterstützen, und für alle, die Wiederherstellungspläne erstellen, testen oder ausführen.{{#bcm}} Die übergreifende Geschäftsfortführung mit Krisenstab und Plänen für nicht IKT-bezogene Ressourcen regelt die Richtlinie zum Business Continuity Management; diese Richtlinie ist ihr IKT-Teil.{{/bcm}}
-
-                    ## 3. Anforderungen aus der Business-Impact-Analyse
-                    Für jeden wichtigen Geschäftsprozess hält die Business-Impact-Analyse im ISMS fest, wie lange er höchstens ausfallen darf, nach welcher Zeit er wieder laufen muss (Wiederanlaufzeit) und welcher Datenverlust tragbar ist (Wiederherstellungspunkt). Daraus folgen die Anforderungen an die unterstützenden IKT-Systeme; Abhängigkeiten zwischen Systemen, Standorten, Personal und Dienstleistern werden berücksichtigt. Die Analyse wird überprüft, wenn sich Prozesse, Systeme oder Risiken wesentlich ändern.{{#dora}} Die Business-Impact-Analyse bewertet die Auswirkungen schwerwiegender Betriebsstörungen nach quantitativen und qualitativen Kriterien, gegebenenfalls mit Szenarioanalysen, und berücksichtigt die Kritikalität der Funktionen, Prozesse, Abhängigkeiten von Dritten und Informationswerte. IKT-Systeme werden so ausgelegt, dass alle kritischen Komponenten in angemessener Weise redundant sind.{{/dora}}
-
-                    ## 4. Szenarien
-                    Die Pläne betrachten mindestens Cyberangriffe einschließlich Verschlüsselung durch Schadsoftware, den Ausfall eines Rechenzentrums oder von Räumlichkeiten, den Ausfall wichtiger IKT-Komponenten oder Kommunikationsverbindungen, den Ausfall eines wichtigen Dienstleisters, das Fehlen von Schlüsselpersonal, Stromausfälle sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.{{#dora}} Zusätzlich werden Angriffe durch Insider, physische Angriffe, Pandemien, die Insolvenz eines IKT-Dienstleisters sowie politische und soziale Instabilität betrachtet, auch im Sitzland des Dienstleisters und am Ort der Datenverarbeitung. Die Szenarien stützen sich auf aktuelle Informationen über Bedrohungen und auf die Lehren aus früheren Störungen.{{/dora}}
-
-                    ## 5. Wiederherstellungspläne
-                    Für die IKT-Systeme wichtiger Geschäftsprozesse gibt es Wiederherstellungspläne. Sie legen fest: Rollen und Verantwortlichkeiten, Kontaktdaten und Kommunikationswege, Bedingungen für die Aktivierung und Deaktivierung, die Reihenfolge der Wiederherstellung, die Schritte je System mit ihren Wiederherstellungszielen, die benötigten Ressourcen einschließlich Sicherungen und Redundanzen sowie die Rückkehr in den Normalbetrieb nach vorübergehenden Maßnahmen. Die Pläne sind den Beteiligten bekannt und im Notfall auch ohne die betroffenen Systeme zugänglich.{{#dora}} Die Pläne sehen kurz- und langfristige Optionen vor, auch die teilweise Wiederherstellung, legen fest, wann ihre Ausführung als erfolgreich gilt, und nennen Alternativen, falls die vorgesehenen Maßnahmen nicht schnell genug durchführbar sind. Für Ausfälle von IKT-Dienstleistern, die kritische oder wichtige Funktionen unterstützen, sind Kontinuitätsmaßnahmen vorgesehen. Die Reaktions- und Wiederherstellungspläne werden von der internen Revision unabhängig geprüft, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist. Aufzeichnungen über die Tätigkeiten vor und während einer Störung sind jederzeit einsehbar.{{/dora}}
-
-                    ## 6. Redundanz und Ressourcen
-                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie für den sicheren IT-Betrieb gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
-
-                    ## 7. Informationssicherheit während einer Störung
-                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
-
-                    ## 8. Aktivierung und Krisenmanagement
-                    Gefährdet eine Störung die Wiederherstellungsziele, aktivieren die dafür benannten Personen die Pläne nach den festgelegten Kriterien. Schwere Störungen werden an den Krisenstab übergeben, der entscheidet und die Kommunikation nach innen und außen steuert. Sicherheitsvorfälle werden nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der Meldepflichten.{{#nis2}} Das Krisenmanagementverfahren legt die Rollen des Personals und, soweit angemessen, der Anbieter fest, regelt die Kommunikation mit den zuständigen Behörden einschließlich Meldungen und Fristen und sorgt dafür, dass die Sicherheit der Systeme auch in Krisen gewahrt bleibt. Informationen von Computer-Notfallteams und Behörden über Vorfälle, Schwachstellen und Bedrohungen werden ausgewertet und genutzt.{{/nis2}}{{#dora}} Die Krisenmanagementfunktion legt klare Verfahren für die interne und externe Krisenkommunikation fest, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
-
-                    ## 9. Tests
-                    Die Wiederherstellungspläne werden alle {{ continuity.test_months }} Monate getestet, außerdem nach wesentlichen Änderungen an Systemen oder Prozessen. Die Tests verwenden plausible Szenarien, auch das Umschalten auf redundante Systeme und die Wiederherstellung aus Sicherungen, und zeigen, ob die Wiederherstellungsziele erreicht werden. Ergebnisse werden dokumentiert, Mängel als Maßnahmen verfolgt und der Leitung berichtet.{{#dora}} Die Pläne für IKT-Systeme aller Funktionen werden mindestens jährlich getestet, ebenso bei jeder wesentlichen Änderung an Systemen, die kritische oder wichtige Funktionen unterstützen. Die Tests umfassen Cyberangriffe und die Umstellung auf redundante Kapazitäten, Sicherungen und Systeme, gegebenenfalls die Leistungen von IKT-Dienstleistern einschließlich deren Ausfall oder Insolvenz, und stellen die Annahmen der Pläne einschließlich Governance und Krisenkommunikation infrage. Die Krisenkommunikationspläne werden ebenfalls getestet. Festgestellte Schwachstellen werden analysiert, behoben und dem Leitungsorgan zur Kenntnis gebracht.{{/dora}}{{#bcm}} Die Tests sind Teil des Übungsprogramms des Business Continuity Managements.{{/bcm}}
-
-                    ## 10. Dienstleister
-                    Mit Dienstleistern, die wichtige IKT-Dienste erbringen, werden Wiederherstellungsziele, Tests und Nachweise vertraglich vereinbart. Ihre Leistungen werden in die eigenen Pläne und Tests einbezogen; der Ausstieg wird nach der Richtlinie zur Lieferantensicherheit geplant.
-
-                    ## 11. Verantwortlichkeiten
-                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse die Anforderungen fest.
-                    - **IT-Betrieb:** erstellt und pflegt die Wiederherstellungspläne, sorgt für Redundanz und führt die Tests durch.
-                    - **CISO:** verantwortet diese Richtlinie und genehmigt Abweichungen im Notbetrieb.
-                    - **Krisenstab:** leitet die Bewältigung schwerer Störungen.
-                    - **Leitung:** stellt die nötigen Ressourcen bereit und wird über Testergebnisse und Mängel informiert.
-
-                    ## 12. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einer Aktivierung der Pläne, einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Prozesse, Systeme oder Risiken.{{#dora}} Dabei werden die Ergebnisse der Tests und die Empfehlungen aus Audits und aufsichtlichen Überprüfungen berücksichtigt.{{/dora}}
-                tailoring_field:
-                    1:
-                        label: 'Ausweichstandort oder Ausweichregion'
-                        placeholder: 'z. B. zweites Rechenzentrum, zweite Cloud-Region, Wiederanlauf beim Dienstleister'
-                    2:
-                        label: 'Aktivierung der Pläne durch'
-                        placeholder: 'z. B. IT-Notfallkoordination, Bereitschaftsleitung IT-Betrieb'
-
-        threat_intelligence:
-            v1:
-                title: 'Richtlinie zur Bedrohungsanalyse'
-                body: |-
-                    # Richtlinie zur Bedrohungsanalyse der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen über Bedrohungen sammelt, auswertet und nutzt, damit Risikobewertung, Schutzmaßnahmen und Erkennung zur aktuellen Bedrohungslage passen.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für Bedrohungen gegen Informationen, Systeme, Standorte und die Lieferkette im Geltungsbereich des Informationssicherheits-Managementsystems: Cyberangriffe, physische Bedrohungen, Bedrohungen durch Insider, Angriffe über Lieferanten, Folgen der geopolitischen Lage sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.
-
-                    ## 3. Quellen
+                    ## 3. Bedrohungsinformationen
                     Genutzt werden Warnungen von Behörden und Computer-Notfallteams, Sicherheitshinweise der Hersteller, Fachgruppen und Austauschkreise der Branche, öffentliche Quellen und eigene Erkenntnisse aus Vorfällen, Überwachung und Tests. Welche Quellen genutzt werden, ist festgelegt; ihr Nutzen wird regelmäßig überprüft.{{#dora}} Für das Sammeln von Informationen über Schwachstellen, Cyberbedrohungen und Vorfälle und die Untersuchung ihrer wahrscheinlichen Auswirkungen auf die digitale operationale Resilienz stehen Kapazitäten und Personal bereit.{{/dora}}
 
-                    ## 4. Auswertung
                     Bedrohungsinformationen werden darauf bewertet, ob sie die eigenen Werte, Systeme und Prozesse betreffen; Grundlage ist das Inventar der Werte. Die Ergebnisse werden für ihre Empfänger aufbereitet: als Lagebild mit Akteuren und Trends für die Leitung, als Vorgehensweisen von Angreifern für Architektur und Sicherheitsverantwortliche und als konkrete Angriffsmerkmale für Überwachung und Betrieb.
 
-                    ## 5. Nutzung
                     Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie für den sicheren IT-Betrieb, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
 
-                    ## 6. Konkrete Bedrohungen
-                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
+                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und wie ein gemeldetes Ereignis nach Abschnitt 8 behandelt.
 
-                    ## 7. Austausch mit anderen
+                    ## 4. Austausch von Bedrohungsinformationen
                     Informationen über Bedrohungen werden in vertrauenswürdigen Gemeinschaften ausgetauscht, eigene Erkenntnisse nur nach Freigabe durch den CISO. Vor jeder Weitergabe wird geprüft, welche Kennzeichnung nach dem Traffic Light Protocol und welche Klassifizierung gilt; Geschäftsgeheimnisse und personenbezogene Daten werden geschützt, bei personenbezogenen Daten wird die oder der Datenschutzbeauftragte beteiligt. Erhaltene Informationen werden entsprechend ihrer Kennzeichnung behandelt.{{#nis2}} Der zuständigen Behörde wird mitgeteilt, wenn die {{ tenant.legal_name }} einer Vereinbarung über den Austausch von Informationen zur Cybersicherheit beitritt oder von ihr zurücktritt, sobald dies wirksam wird.{{/nis2}}{{#dora}} Der Austausch mit anderen Finanzunternehmen beruht auf Vereinbarungen mit Verhaltensregeln, die Geschäftsgeheimnisse, den Schutz personenbezogener Daten und die Leitlinien der Wettbewerbspolitik wahren. Beginn und Ende der Mitwirkung werden der zuständigen Behörde mitgeteilt.{{/dora}}
 
-                    ## 8. Verantwortlichkeiten
-                    - **CISO:** verantwortet diese Richtlinie, legt die Quellen fest und gibt die Weitergabe eigener Erkenntnisse frei.
-                    - **Sicherheitsverantwortliche:** werten die Informationen aus und verteilen die Ergebnisse.
-                    - **Überwachung und IT-Betrieb:** setzen operative Erkenntnisse in Erkennungsregeln und Schutzmaßnahmen um.
-                    - **Leitung:** erhält das Lagebild und berücksichtigt es in ihren Entscheidungen.
+                    ## 5. Begriffe und Einstufung
+                    Ein Sicherheitsereignis ist ein Vorgang, der die Vertraulichkeit, Integrität oder Verfügbarkeit von Informationen beeinträchtigen könnte. Ein Sicherheitsvorfall ist ein Ereignis, das diese Schutzziele beeinträchtigt hat oder wahrscheinlich beeinträchtigt. Vorfälle werden nach festgelegten Kriterien in die Stufen niedrig, mittel, hoch und kritisch eingestuft: Auswirkung auf Geschäftsprozesse und Kunden, betroffene Informationen und Systeme, Zahl der Betroffenen, Dauer und rechtliche Folgen. Die Einstufung wird angepasst, sobald neue Informationen vorliegen.{{#nis2}} Ein Sicherheitsvorfall ist erheblich, wenn er schwerwiegende Betriebsstörungen der Dienste oder finanzielle Verluste für die {{ tenant.legal_name }} verursacht hat oder verursachen kann oder andere Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann. Vierteljährlich wird geprüft, ob wiederholte Vorfälle mit derselben Ursache zusammen als erheblich gelten.{{/nis2}}{{#dora}} IKT-bezogene Vorfälle werden nach den aufsichtsrechtlichen Kriterien eingestuft: betroffene Kunden und Gegenparteien, Transaktionen und Reputationsschaden, Dauer und Ausfallzeit, geografische Ausbreitung, Datenverluste, Kritikalität der betroffenen Dienste und wirtschaftliche Auswirkungen; erreicht ein Vorfall die festgelegten Schwellen, ist er schwerwiegend. Erhebliche Cyberbedrohungen werden ebenfalls erfasst und eingestuft.{{/dora}}
 
-                    ## 9. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Bedrohungslage.
+                    ## 6. Vorbereitung
+                    Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Wiederherstellungsplänen nach Abschnitt 15 abgestimmt.
+
+                    ## 7. Melden von Ereignissen
+                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie für den sicheren IT-Betrieb gehen direkt an das Vorfallsteam.
+
+                    ## 8. Bewertung
+                    Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
+
+                    ## 9. Reaktion
+                    Die Reaktion folgt dokumentierten Verfahren in den Schritten Eindämmung, Beseitigung der Ursache und Wiederherstellung; die Reihenfolge richtet sich nach der Einstufung. Alle Maßnahmen und Entscheidungen werden mit Zeitpunkt im Vorfall festgehalten. Wirkt sich ein Vorfall auf wichtige Geschäftsprozesse aus, wird nach festgelegten Kriterien an das Krisenmanagement nach Abschnitt 18 übergeben.{{#bcm}} Die Kriterien für die Aktivierung des Krisenstabs und der Geschäftsfortführungspläne sowie die Warnung interner und externer Beteiligter sind in den Notfallplänen festgelegt.{{/bcm}} Nach außen kommunizieren nur die dafür benannten Personen, abgestimmt mit der Leitung und dem CISO.{{#dora}} Für die Kommunikation mit Personal, externen Beteiligten und Medien, für die Benachrichtigung von Kunden, für interne Eskalationen einschließlich Kundenbeschwerden und für Informationen an Finanzunternehmen als Gegenparteien gibt es Kommunikationspläne.{{/dora}}
+
+                    ## 10. Meldepflichten
+                    Bei jedem Vorfall wird sofort geprüft, ob gesetzliche, aufsichtsrechtliche oder vertragliche Meldepflichten bestehen; ihre Fristen laufen ab dem Zeitpunkt, zu dem die {{ tenant.legal_name }} Kenntnis erlangt. Betrifft ein Vorfall personenbezogene Daten, wird die oder der Datenschutzbeauftragte sofort eingebunden und prüft die Meldung an die Aufsichtsbehörde und die Benachrichtigung der betroffenen Personen. Jede Meldung wird mit Inhalt und Zeitpunkt im Vorfall dokumentiert.{{#nis2}} Erhebliche Sicherheitsvorfälle werden der zuständigen Behörde ({{ nis2.competent_authority }}) unverzüglich gemeldet: eine Frühwarnung innerhalb von 24 Stunden nach Kenntnisnahme, eine Meldung mit einer ersten Bewertung innerhalb von 72 Stunden nach Kenntnisnahme, auf Ersuchen ein Zwischenbericht und spätestens einen Monat nach der Meldung ein Abschlussbericht; dauert der Vorfall dann noch an, folgen ein Fortschrittsbericht und innerhalb eines Monats nach seiner Behandlung der Abschlussbericht. Die Empfänger der Dienste werden unverzüglich unterrichtet, wenn ein erheblicher Sicherheitsvorfall die Erbringung ihres Dienstes beeinträchtigen könnte, und bei einer erheblichen Cyberbedrohung über Maßnahmen, die sie selbst ergreifen können.{{/nis2}}{{#dora}} Schwerwiegende IKT-bezogene Vorfälle werden der zuständigen Behörde ({{ dora.competent_authority }}) gemeldet: die Erstmeldung so früh wie möglich, spätestens vier Stunden nach der Einstufung als schwerwiegend und spätestens 24 Stunden nach Kenntnis des Vorfalls, bei späterer Einstufung innerhalb von vier Stunden nach der Einstufung; die Zwischenmeldung spätestens 72 Stunden nach der Erstmeldung; aktualisierte Zwischenmeldungen unverzüglich bei einer Statusänderung, in jedem Fall sobald der reguläre Geschäftsbetrieb wiederaufgenommen ist; die Abschlussmeldung spätestens einen Monat nach der Zwischenmeldung oder der letzten aktualisierten Zwischenmeldung. Kann eine Frist nicht eingehalten werden, wird das der Behörde unverzüglich, spätestens innerhalb der Frist, mit den Gründen mitgeteilt. Kunden, deren finanzielle Interessen betroffen sind, werden unverzüglich über den Vorfall und die ergriffenen Maßnahmen unterrichtet. Erhebliche Cyberbedrohungen können der Behörde freiwillig gemeldet werden. Wird das Melden an einen Dienstleister ausgelagert, bleibt die Verantwortung bei der {{ tenant.legal_name }}.{{/dora}}
+
+                    ## 11. Beweissicherung
+                    Spuren und Nachweise werden so gesichert, dass sie unverändert bleiben und in Verfahren verwertbar sind: Integrität geprüft, Zugriff und Weitergabe lückenlos dokumentiert, Zeitstempel aus einer synchronisierten Zeitquelle. Eindämmungsmaßnahmen werden so gewählt, dass benötigte Spuren erhalten bleiben, soweit der Schutz es zulässt. Nachweise werden geschützt aufbewahrt, solange sie benötigt werden.
+
+                    ## 12. Lernen aus Vorfällen
+                    Nach jedem Vorfall ab der Stufe mittel wird nach der Wiederherstellung die Ursache ermittelt und festgehalten, was gelernt wurde. Daraus folgende Maßnahmen werden im ISMS verfolgt und fließen in Risikobewertung, Ablaufpläne und Schulungen ein. Anzahl und Art der Vorfälle, die Zeit bis zur Erkennung und Behebung und die Einhaltung der Meldefristen werden ausgewertet und der Leitung berichtet; dabei wird auch geprüft, ob jeder Vorfall nachbereitet wurde.{{#dora}} Nach Störungen der Haupttätigkeiten durch schwerwiegende Vorfälle prüft die Nachbereitung auch, ob die Verfahren befolgt wurden und wirksam waren, insbesondere die Schnelligkeit von Reaktion und Einstufung, die Qualität forensischer Analysen, die Eskalation und die Kommunikation; die daraus folgenden Änderungen werden der Behörde auf Verlangen mitgeteilt. Wiederholte Vorfälle und Muster werden analysiert.{{/dora}}
+
+                    ## 13. Anforderungen aus der Business-Impact-Analyse
+                    Für jeden wichtigen Geschäftsprozess hält die Business-Impact-Analyse im ISMS fest, wie lange er höchstens ausfallen darf, nach welcher Zeit er wieder laufen muss (Wiederanlaufzeit) und welcher Datenverlust tragbar ist (Wiederherstellungspunkt). Daraus folgen die Anforderungen an die unterstützenden IKT-Systeme; Abhängigkeiten zwischen Systemen, Standorten, Personal und Dienstleistern werden berücksichtigt. Die Analyse wird überprüft, wenn sich Prozesse, Systeme oder Risiken wesentlich ändern.{{#dora}} Die Business-Impact-Analyse bewertet die Auswirkungen schwerwiegender Betriebsstörungen nach quantitativen und qualitativen Kriterien, gegebenenfalls mit Szenarioanalysen, und berücksichtigt die Kritikalität der Funktionen, Prozesse, Abhängigkeiten von Dritten und Informationswerte. IKT-Systeme werden so ausgelegt, dass alle kritischen Komponenten in angemessener Weise redundant sind.{{/dora}}
+
+                    ## 14. Szenarien
+                    Die Pläne betrachten mindestens Cyberangriffe einschließlich Verschlüsselung durch Schadsoftware, den Ausfall eines Rechenzentrums oder von Räumlichkeiten, den Ausfall wichtiger IKT-Komponenten oder Kommunikationsverbindungen, den Ausfall eines wichtigen Dienstleisters, das Fehlen von Schlüsselpersonal, Stromausfälle sowie Natur- und Umweltereignisse einschließlich der Folgen des Klimawandels.{{#dora}} Zusätzlich werden Angriffe durch Insider, physische Angriffe, Pandemien, die Insolvenz eines IKT-Dienstleisters sowie politische und soziale Instabilität betrachtet, auch im Sitzland des Dienstleisters und am Ort der Datenverarbeitung. Die Szenarien stützen sich auf aktuelle Informationen über Bedrohungen und auf die Lehren aus früheren Störungen.{{/dora}}
+
+                    ## 15. Wiederherstellungspläne
+                    Für die IKT-Systeme wichtiger Geschäftsprozesse gibt es Wiederherstellungspläne. Sie legen fest: Rollen und Verantwortlichkeiten, Kontaktdaten und Kommunikationswege, Bedingungen für die Aktivierung und Deaktivierung, die Reihenfolge der Wiederherstellung, die Schritte je System mit ihren Wiederherstellungszielen, die benötigten Ressourcen einschließlich Sicherungen und Redundanzen sowie die Rückkehr in den Normalbetrieb nach vorübergehenden Maßnahmen. Die Pläne sind den Beteiligten bekannt und im Notfall auch ohne die betroffenen Systeme zugänglich.{{#dora}} Die Pläne sehen kurz- und langfristige Optionen vor, auch die teilweise Wiederherstellung, legen fest, wann ihre Ausführung als erfolgreich gilt, und nennen Alternativen, falls die vorgesehenen Maßnahmen nicht schnell genug durchführbar sind. Für Ausfälle von IKT-Dienstleistern, die kritische oder wichtige Funktionen unterstützen, sind Kontinuitätsmaßnahmen vorgesehen. Die Reaktions- und Wiederherstellungspläne werden von der internen Revision unabhängig geprüft, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist. Aufzeichnungen über die Tätigkeiten vor und während einer Störung sind jederzeit einsehbar.{{/dora}}
+
+                    ## 16. Redundanz und Ressourcen
+                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie für den sicheren IT-Betrieb gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
+
+                    ## 17. Informationssicherheit während einer Störung
+                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
+
+                    ## 18. Aktivierung und Krisenmanagement
+                    Gefährdet eine Störung die Wiederherstellungsziele, aktivieren die dafür benannten Personen die Pläne nach den festgelegten Kriterien. Schwere Störungen werden an den Krisenstab übergeben, der entscheidet und die Kommunikation nach innen und außen steuert. Sicherheitsvorfälle werden nach den Abschnitten 7 bis 12 behandelt, einschließlich der Meldepflichten.{{#nis2}} Das Krisenmanagementverfahren legt die Rollen des Personals und, soweit angemessen, der Anbieter fest, regelt die Kommunikation mit den zuständigen Behörden einschließlich Meldungen und Fristen und sorgt dafür, dass die Sicherheit der Systeme auch in Krisen gewahrt bleibt. Informationen von Computer-Notfallteams und Behörden über Vorfälle, Schwachstellen und Bedrohungen werden ausgewertet und genutzt.{{/nis2}}{{#dora}} Die Krisenmanagementfunktion legt klare Verfahren für die interne und externe Krisenkommunikation fest, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 19. Übungen und Tests
+                    Ablaufpläne, Rollen und Meldewege werden regelmäßig geübt und nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Abläufe oder Risiken überprüft und angepasst.
+
+                    Die Wiederherstellungspläne werden alle {{ continuity.test_months }} Monate getestet, außerdem nach wesentlichen Änderungen an Systemen oder Prozessen. Die Tests verwenden plausible Szenarien, auch das Umschalten auf redundante Systeme und die Wiederherstellung aus Sicherungen, und zeigen, ob die Wiederherstellungsziele erreicht werden. Ergebnisse werden dokumentiert, Mängel als Maßnahmen verfolgt und der Leitung berichtet.{{#dora}} Die Pläne für IKT-Systeme aller Funktionen werden mindestens jährlich getestet, ebenso bei jeder wesentlichen Änderung an Systemen, die kritische oder wichtige Funktionen unterstützen. Die Tests umfassen Cyberangriffe und die Umstellung auf redundante Kapazitäten, Sicherungen und Systeme, gegebenenfalls die Leistungen von IKT-Dienstleistern einschließlich deren Ausfall oder Insolvenz, und stellen die Annahmen der Pläne einschließlich Governance und Krisenkommunikation infrage. Die Krisenkommunikationspläne werden ebenfalls getestet. Festgestellte Schwachstellen werden analysiert, behoben und dem Leitungsorgan zur Kenntnis gebracht.{{/dora}}{{#bcm}} Die Tests sind Teil des Übungsprogramms des Business Continuity Managements.{{/bcm}}
+
+                    ## 20. Dienstleister
+                    Mit Dienstleistern, die wichtige IKT-Dienste erbringen, werden Wiederherstellungsziele, Tests und Nachweise vertraglich vereinbart. Ihre Leistungen werden in die eigenen Pläne und Tests einbezogen; der Ausstieg wird nach der Richtlinie zur Lieferantensicherheit geplant.
+
+                    ## 21. Verantwortlichkeiten
+                    - **CISO:** verantwortet diese Richtlinie, legt die Quellen für Bedrohungsinformationen fest und gibt die Weitergabe eigener Erkenntnisse frei, leitet die Behandlung schwerer Vorfälle, sorgt für fristgerechte Meldungen und genehmigt Abweichungen im Notbetrieb.
+                    - **Sicherheitsverantwortliche:** werten Bedrohungsinformationen aus und verteilen die Ergebnisse.
+                    - **Vorfallsteam:** bewertet Ereignisse, steuert die Reaktion und dokumentiert sie.
+                    - **IT-Betrieb und Überwachung:** setzen operative Erkenntnisse in Erkennungsregeln und Schutzmaßnahmen um, dämmen Vorfälle ein, beseitigen die Ursache, stellen den Betrieb wieder her, erstellen und pflegen die Wiederherstellungspläne, sorgen für Redundanz und führen die Tests durch.
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse die Anforderungen fest.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Vorfälle mit personenbezogenen Daten und begleitet Meldungen an die Aufsichtsbehörde.
+                    - **Krisenstab:** leitet die Bewältigung schwerer Störungen.
+                    - **Leitung:** erhält das Lagebild, wird über schwere Vorfälle, Testergebnisse und Mängel informiert, entscheidet bei kritischen Vorfällen über die Kommunikation nach außen und stellt die nötigen Ressourcen bereit.
+                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse sofort.
+
+                    ## 22. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Aktivierung der Wiederherstellungspläne oder einer wesentlichen Änderung der Abläufe, Prozesse, Systeme, Risiken, Bedrohungslage oder Meldepflichten.{{#dora}} Dabei werden die Ergebnisse der Tests und die Empfehlungen aus Audits und aufsichtlichen Überprüfungen berücksichtigt.{{/dora}}
                 tailoring_field:
-                    1:
+                    reporting_channels:
+                        label: 'Meldewege für Sicherheitsereignisse'
+                        placeholder: 'z. B. Sicherheits-Hotline, Postfach, Meldeformular im Intranet'
+                    crisis_handover:
+                        label: 'Übergabe an den Krisenstab ab'
+                        placeholder: 'z. B. Stufe kritisch oder Ausfall eines wichtigen Geschäftsprozesses'
+                    fallback_site:
+                        label: 'Ausweichstandort oder Ausweichregion'
+                        placeholder: 'z. B. zweites Rechenzentrum, zweite Cloud-Region, Wiederanlauf beim Dienstleister'
+                    plan_activation:
+                        label: 'Aktivierung der Pläne durch'
+                        placeholder: 'z. B. IT-Notfallkoordination, Bereitschaftsleitung IT-Betrieb'
+                    threat_sources:
                         label: 'Genutzte Quellen'
                         placeholder: 'z. B. Warn- und Informationsdienst des BSI, Branchen-Austauschkreis, Herstellerhinweise'
-                    2:
+                    threat_picture_recipients:
                         label: 'Empfänger des Lagebilds und Rhythmus'
                         placeholder: 'z. B. Geschäftsführung quartalsweise, CISO monatlich'
 
@@ -787,7 +741,7 @@ policy:
                     Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie für den sicheren IT-Betrieb. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
 
                     ## 8. Verlust und Diebstahl
-                    Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, auch im Hinblick auf personenbezogene Daten.
+                    Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, auch im Hinblick auf personenbezogene Daten.
 
                     ## 9. Datenschutz und Mitbestimmung
                     Daten der Geräteverwaltung, etwa Standort oder Nutzung, werden über einzelne Personen nur zweckgebunden ausgewertet und nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
@@ -1029,7 +983,7 @@ policy:
                     - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
                     - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Informationssicherheit im Projektmanagement geprüft.
                     - Auftragsverarbeiter werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und vertraglich gebunden.
-                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
+                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
 
                     ## 6. Pseudonymisierung und Maskierung
                     Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie für sichere Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
