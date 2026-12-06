@@ -102,8 +102,8 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function sectionExtensionRefsCountedWhenTemplateHasNoLinkedDoraArticles(): void
     {
-        // 'backup' topic → DoraExtensionCatalogue::EXTENSIONS['backup'] = ['Art. 12']
-        $template = $this->makeTemplate('backup', null);
+        // 'continuity' topic → DoraExtensionCatalogue::EXTENSIONS['continuity'] = ['Art. 11']
+        $template = $this->makeTemplate('continuity', null);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -124,9 +124,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
             'covered_requirements for DORA must be > 0 when section-extension refs are present',
         );
         self::assertContains(
-            'Art. 12',
+            'Art. 11',
             $coverage['DORA']['covered_refs'],
-            'Art. 12 (from DoraExtensionCatalogue backup entry) must be in DORA covered_refs',
+            'Art. 11 (from DoraExtensionCatalogue continuity entry) must be in DORA covered_refs',
         );
     }
 
@@ -137,9 +137,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function sectionExtensionRefsAreNotDoubleCountedWithTemplateLinkedArticles(): void
     {
-        // 'backup' topic → catalogue contributes ['Art. 12']
-        // template also has 'Art. 12' in linkedDoraArticles
-        $template = $this->makeTemplate('backup', ['Art. 12']);
+        // 'continuity' topic → catalogue contributes ['Art. 11']
+        // template also has 'Art. 11' in linkedDoraArticles
+        $template = $this->makeTemplate('continuity', ['Art. 11']);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -152,12 +152,12 @@ final class CrossCoverageSectionExtensionTest extends TestCase
 
         $doraRefs = $report->coverageByFramework['DORA']['covered_refs'];
 
-        // Count occurrences of 'Art. 12' — must be exactly 1 (no double-count)
-        $occurrences = array_count_values($doraRefs)['Art. 12'] ?? 0;
+        // Count occurrences of 'Art. 11' — must be exactly 1 (no double-count)
+        $occurrences = array_count_values($doraRefs)['Art. 11'] ?? 0;
         self::assertSame(
             1,
             $occurrences,
-            '"Art. 12" must appear exactly once in DORA covered_refs (no double-count from template field + section-extension)',
+            '"Art. 11" must appear exactly once in DORA covered_refs (no double-count from template field + section-extension)',
         );
     }
 
@@ -169,7 +169,7 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     #[Test]
     public function nullRegistryPreservesExistingBehaviour(): void
     {
-        $template = $this->makeTemplate('backup', ['Art. 12']);
+        $template = $this->makeTemplate('continuity', ['Art. 11']);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -177,9 +177,9 @@ final class CrossCoverageSectionExtensionTest extends TestCase
         $report = $calculator->calculateForRun($run);
 
         $doraRefs = $report->coverageByFramework['DORA']['covered_refs'];
-        self::assertContains('Art. 12', $doraRefs);
+        self::assertContains('Art. 11', $doraRefs);
         // Exactly 1 occurrence — no duplication via the null path either
-        self::assertSame(1, array_count_values($doraRefs)['Art. 12'] ?? 0);
+        self::assertSame(1, array_count_values($doraRefs)['Art. 11'] ?? 0);
     }
 
     /**
@@ -190,7 +190,7 @@ final class CrossCoverageSectionExtensionTest extends TestCase
     public function standardWithNoCatalogueIsSkippedGracefully(): void
     {
         // Only DoraExtensionCatalogue registered; run adopts 'iso27001' + 'dora'
-        $template = $this->makeTemplate('logging', null);
+        $template = $this->makeTemplate('threat_intelligence', null);
         $document = $this->makeDocument($template);
         $run = $this->makeRun(['iso27001', 'dora'], [999]);
 
@@ -199,8 +199,8 @@ final class CrossCoverageSectionExtensionTest extends TestCase
         $calculator = $this->makeCalculator([$document], $registry);
         $report = $calculator->calculateForRun($run);
 
-        // 'logging' → ['Art. 10'] per DoraExtensionCatalogue
-        self::assertContains('Art. 10', $report->coverageByFramework['DORA']['covered_refs']);
+        // 'threat_intelligence' → ['Art. 45'] per DoraExtensionCatalogue
+        self::assertContains('Art. 45', $report->coverageByFramework['DORA']['covered_refs']);
         // No error for iso27001 standard having no catalogue
         self::assertArrayHasKey('ISO27001', $report->coverageByFramework);
     }

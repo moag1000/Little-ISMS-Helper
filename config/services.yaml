@@ -319,30 +319,10 @@ services:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'cryptography'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $backupTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'backup'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $loggingTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'logging'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $patchManagementTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'patch_management'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $malwareTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'malware'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $secureConfigurationTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:
             $topic: 'secure_configuration'
-    App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $networkSecurityTopicCheck:
-        class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
-        arguments:
-            $topic: 'network_security'
     App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck $secureDevelopmentTopicCheck:
         class: App\Service\ComplianceWizard\Check\PolicyWizard\PolicyTopicPresentCheck
         arguments:

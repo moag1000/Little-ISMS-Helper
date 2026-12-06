@@ -24,17 +24,16 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     }
 
     #[Test]
-    public function countIsExactlyEighteenAfterTheIdentityMerge(): void
+    public function countAfterTheMergesOf2026_12(): void
     {
-        self::assertSame(18, $this->catalogue->count());
+        self::assertSame(15, $this->catalogue->count());
     }
 
     #[Test]
     public function allContainsExpectedTopicKeys(): void
     {
         $all = $this->catalogue->all();
-        self::assertArrayHasKey('backup', $all);
-        self::assertArrayHasKey('network_security', $all);
+        self::assertArrayHasKey('continuity', $all);
         self::assertArrayHasKey('incident_management', $all);
         self::assertArrayHasKey('supplier_relationships', $all);
         self::assertArrayHasKey('cryptography', $all);
@@ -42,11 +41,11 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     }
 
     #[Test]
-    public function getExtensionForBackupReturnsExactArticles(): void
+    public function getExtensionForContinuityReturnsExactArticles(): void
     {
-        $articles = $this->catalogue->getExtensionFor('backup');
+        $articles = $this->catalogue->getExtensionFor('continuity');
 
-        self::assertSame(['Art. 12'], $articles);
+        self::assertSame(['Art. 11'], $articles);
     }
 
     #[Test]
@@ -66,11 +65,11 @@ final class DoraExtensionCatalogueCharacterizationTest extends TestCase
     }
 
     #[Test]
-    public function getExtensionForNetworkSecurityReturnsSingleArticle(): void
+    public function mergedTopicsHaveNoEntryOfTheirOwn(): void
     {
-        $articles = $this->catalogue->getExtensionFor('network_security');
-
-        self::assertSame(['Art. 9.4'], $articles);
+        self::assertNull($this->catalogue->getExtensionFor('network_security'));
+        self::assertNull($this->catalogue->getExtensionFor('logging'));
+        self::assertNull($this->catalogue->getExtensionFor('backup'));
     }
 
     #[Test]

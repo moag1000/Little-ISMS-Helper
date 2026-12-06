@@ -122,6 +122,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on algorithm-deprecation event (e.g. NIST PQC standards finalisation).
 
 ### 2.8 Backup
+- **Since 2026-12:** part of the IT operations security policy (2.12, template `secure_configuration`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.8.13 *Information backup*
 - **Canonical name:** Backup Policy / **DE:** Backup-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.13 → "*Backup copies of information, software and systems shall be maintained and regularly tested in accordance with the agreed topic-specific policy on backup.*" Explicit "topic-specific policy" mention — this is one of the few that names the policy directly.
@@ -131,6 +132,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on infrastructure change.
 
 ### 2.9 Logging
+- **Since 2026-12:** part of the IT operations security policy (2.12, template `secure_configuration`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.8.15 *Logging* (+ A.8.16 *Monitoring activities* + A.8.17 *Clock synchronization* tightly coupled)
 - **Canonical name:** Logging & Monitoring Policy / **DE:** Protokollierungs- und Monitoring-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.15 → "*Logs that record activities, exceptions, faults and other relevant events shall be produced, stored, protected and analysed.*" Plus DORA Art. 16 + NIS2 Art. 21 demand logs explicitly.
@@ -140,6 +142,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on SIEM-tool change. Works-council re-consultation on monitoring change is a hard requirement in DE.
 
 ### 2.10 Patch / Vulnerability Management
+- **Since 2026-12:** part of the IT operations security policy (2.12, template `secure_configuration`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.8.8 *Management of technical vulnerabilities*
 - **Canonical name:** Vulnerability & Patch Management Policy / **DE:** Schwachstellen- und Patch-Management-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.8 → "*Information about technical vulnerabilities of information systems in use shall be obtained, the organization's exposure to such vulnerabilities evaluated and appropriate measures taken.*" "Shall" wording.
@@ -149,6 +152,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on tooling change. SLAs may need shortening if threat-landscape changes (e.g. CVE-2024-x publicly exploited within hours).
 
 ### 2.11 Malware
+- **Since 2026-12:** part of the IT operations security policy (2.12, template `secure_configuration`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.8.7 *Protection against malware*
 - **Canonical name:** Malware Protection Policy / **DE:** Schutz vor Schadsoftware-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.7 → "*Protection against malware shall be implemented and supported by appropriate user awareness.*" "Shall" wording.
@@ -158,6 +162,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on tooling change.
 
 ### 2.12 Secure Configuration
+- **Since 2026-12:** the IT operations security policy: secure configuration plus backup, logging and monitoring, vulnerability and patch management, malware and network security (2.8–2.11, 2.13).
 - **Reference:** A.8.9 *Configuration management*
 - **Canonical name:** Secure Configuration Policy / **DE:** Härtungs- und Konfigurations-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.9 → "*Configurations, including security configurations, of hardware, software, services and networks shall be established, documented, implemented, monitored and reviewed.*" "Shall" wording.
@@ -167,6 +172,7 @@ The standard is unusually prescriptive here. The policy **shall**:
 - **Review cadence:** Annual + on baseline-source update (e.g. CIS Benchmark v3 release).
 
 ### 2.13 Network Security
+- **Since 2026-12:** part of the IT operations security policy (2.12, template `secure_configuration`); the separate template is retired (`SeedIsoPolicyTemplatesCommand::RETIRED_TOPICS`).
 - **Reference:** A.8.20 *Networks security* + A.8.21 *Security of network services* + A.8.22 *Segregation of networks* + A.8.23 *Web filtering*
 - **Canonical name:** Network Security Policy / **DE:** Netzwerk-Sicherheits-Richtlinie
 - **Why mandatory:** ISO 27002:2022 §8.20 → "*Networks and network devices shall be secured, managed and controlled to protect information in systems and applications.*" Plus §8.22: "*Groups of information services, users and information systems shall be segregated in the organization's networks.*" "Shall" wording in both.

@@ -100,35 +100,6 @@ policy:
                         | SENS.8.6 | Begleitung Externer | High (KANN) |
 
                         *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        backup:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Grundschutz++ supplement (BSI Standard 300-1)
-
-                        This policy additionally implements the following requirements of the BSI Grundschutz++ user catalogue. Basic requirements (MUSS) always apply. Standard requirements apply at the security level "normal (state of the art)", requirements of the High tier apply to raised protection needs. The requirement package of the structure model (STM.2) defines which requirements apply to a target object; deviations are justified and approved in exception management (UMS.5). Requirement titles are quoted from the German original.
-
-                        | Requirement | Title | Tier |
-                        |---|---|---|
-                        | ARCH.8.1 | Redundanz im Kernnetz | Standard (SOLLTE) |
-                        | NOT.3.1 | Wiederanlaufplan | Standard (SOLLTE) |
-                        | NOT.4.2 | Sicherung des Systems | Standard (SOLLTE) |
-                        | NOT.4.3 | Sicherung der Anwendung | Standard (SOLLTE) |
-                        | NOT.4.4 | Automatische Datensicherung | Standard (SOLLTE) |
-                        | NOT.4.6 | Geschützte Aufbewahrung | Standard (SOLLTE) |
-                        | NOT.4.7 | Versionierte Datensicherung | Standard (SOLLTE) |
-                        | NOT.4.8 | Verschlüsselte Datensicherung | Standard (SOLLTE) |
-                        | NOT.4.10 | Getrennte Aufbewahrung | Standard (SOLLTE) |
-                        | NOT.4.14 | Offline-Kopie | Standard (SOLLTE) |
-                        | NOT.4.15 | Vorgehen zur Wiederherstellung | Standard (SOLLTE) |
-                        | NOT.4.16 | Test der Datensicherung | Standard (SOLLTE) |
-                        | ARCH.8.2 | Redundante TK-Anbindung | High (KANN) |
-                        | ARCH.8.3 | Redundante Server | High (KANN) |
-                        | GEB.9.1.3 | Redundante Stromversorgung | High (KANN) |
-                        | GEB.10.1.3 | Redundante Klimatisierung | High (KANN) |
-                        | NOT.1.1.4 | Business Continuity Management System | High (KANN) |
-
-                        *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
         continuity:
             v1:
                 gspp_extension:
@@ -320,64 +291,6 @@ policy:
                         | ASST.4.1 | Autorisierung von Schnittstellen | High (KANN) |
 
                         *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        logging:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Grundschutz++ supplement (BSI Standard 300-1)
-
-                        This policy additionally implements the following requirements of the BSI Grundschutz++ user catalogue. Basic requirements (MUSS) always apply. Standard requirements apply at the security level "normal (state of the art)", requirements of the High tier apply to raised protection needs. The requirement package of the structure model (STM.2) defines which requirements apply to a target object; deviations are justified and approved in exception management (UMS.5). Requirement titles are quoted from the German original.
-
-                        | Requirement | Title | Tier |
-                        |---|---|---|
-                        | DET.3.1 | Protokollierung sicherheitsrelevanter Ereignisse | Standard (SOLLTE) |
-                        | DET.3.4 | Speicherkapazität | Standard (SOLLTE) |
-                        | DET.4.1 | Überwachung der Protokollierung | Standard (SOLLTE) |
-                        | DET.4.2 | Automatische Angriffserkennung | Standard (SOLLTE) |
-                        | DET.4.3 | Überwachung der Angriffserkennung | Standard (SOLLTE) |
-                        | DET.4.11 | Anomalien in Netzen und am Perimeter | Standard (SOLLTE) |
-                        | DET.4.12 | Monitoring der Netzverfügbarkeit | Standard (SOLLTE) |
-                        | DET.4.13 | Verfügbarkeit des Hostsystems | Standard (SOLLTE) |
-                        | DET.4.14 | Verfügbarkeit der Anwendung | Standard (SOLLTE) |
-                        | KONF.4.5 | Zeitquellen | Standard (SOLLTE) |
-                        | REA.2.5.1 | Rechtssichere Beweissicherung | Standard (SOLLTE) |
-                        | DET.3.2 | Integration von Cloud-Diensten | High (KANN) |
-                        | DET.3.3 | Filterung nicht benötigter Inhalte | High (KANN) |
-                        | DET.4.6 | Anomale Nutzung der Anwendung | High (KANN) |
-                        | REA.2.5 | IT-Forensik | High (SOLLTE) |
-                        | REA.2.5.2 | Vier-Augen-Prinzip | High (KANN) |
-
-                        *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        malware:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Grundschutz++ supplement (BSI Standard 300-1)
-
-                        This policy additionally implements the following requirements of the BSI Grundschutz++ user catalogue. Basic requirements (MUSS) always apply. Standard requirements apply at the security level "normal (state of the art)", requirements of the High tier apply to raised protection needs. The requirement package of the structure model (STM.2) defines which requirements apply to a target object; deviations are justified and approved in exception management (UMS.5). Requirement titles are quoted from the German original.
-
-                        | Requirement | Title | Tier |
-                        |---|---|---|
-                        | SENS.1.1 | Verfahren und Regelungen | Basic (MUSS) |
-                        | TEST.1.1 | Verfahren und Regelungen | Basic (MUSS) |
-                        | KONF.7.1 | Echtzeitscanner | Standard (SOLLTE) |
-                        | KONF.7.2 | Regelmäßige Scans | Standard (SOLLTE) |
-                        | KONF.7.6 | Automatische Updates | Standard (SOLLTE) |
-                        | PERS.4.1 | Qualifikationsbedarf | Standard (SOLLTE) |
-                        | PERS.4.2 | Rollenspezifische Schulungen und Sensibilisierungen | Standard (SOLLTE) |
-                        | SENS.3.1 | Schadprogramme | Standard (SOLLTE) |
-                        | TEST.1.3 | Einschränkung von Änderungen | Standard (SOLLTE) |
-                        | TEST.2.1 | Versionshistorie | Standard (SOLLTE) |
-                        | TEST.2.2 | Folgenabschätzung | Standard (SOLLTE) |
-                        | TEST.4.1 | Autorisierung von Änderungen | Standard (SOLLTE) |
-                        | TEST.4.3 | Rückfallösung | Standard (SOLLTE) |
-                        | TEST.4.4 | Geregelte Notfalländerungen | Standard (SOLLTE) |
-                        | TEST.5.5 | Rückblick | Standard (SOLLTE) |
-                        | BES.5.7 | Schulung | High (KANN) |
-                        | KONF.7.3 | Host-basierte Angriffserkennung | High (KANN) |
-                        | KONF.7.4 | Angriffserkennung anhand von Netzverkehr | High (KANN) |
-
-                        *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
         mobile_device:
             v1:
                 gspp_extension:
@@ -410,69 +323,6 @@ policy:
                         | KONF.3.4 | Physischer Diebstahlschutz | High (KANN) |
                         | KONF.3.6 | Fernlöschung oder -sperre | High (KANN) |
                         | SENS.9.6 | Mitnahme ins Ausland | High (KANN) |
-
-                        *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        network_security:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Grundschutz++ supplement (BSI Standard 300-1)
-
-                        This policy additionally implements the following requirements of the BSI Grundschutz++ user catalogue. Basic requirements (MUSS) always apply. Standard requirements apply at the security level "normal (state of the art)", requirements of the High tier apply to raised protection needs. The requirement package of the structure model (STM.2) defines which requirements apply to a target object; deviations are justified and approved in exception management (UMS.5). Requirement titles are quoted from the German original.
-
-                        | Requirement | Title | Tier |
-                        |---|---|---|
-                        | ARCH.2.1 | Netzsegmente | Standard (SOLLTE) |
-                        | ARCH.2.2 | Einschränkung von Verbindungen zwischen Segmenten | Standard (SOLLTE) |
-                        | ARCH.4.1 | Netzzugangskontrolle | Standard (SOLLTE) |
-                        | ARCH.5.1 | Einschränkung und Inspektion von Verbindungen | Standard (SOLLTE) |
-                        | ARCH.5.1.10 | Webfilterung | Standard (SOLLTE) |
-                        | ARCH.5.2 | Blockieren direkter öffentlicher Verbindungen | Standard (SOLLTE) |
-                        | BES.5.2 | Service Level Agreement | Standard (SOLLTE) |
-                        | DET.4.1 | Überwachung der Protokollierung | Standard (SOLLTE) |
-                        | DET.4.2 | Automatische Angriffserkennung | Standard (SOLLTE) |
-                        | DET.4.3 | Überwachung der Angriffserkennung | Standard (SOLLTE) |
-                        | DET.4.11 | Anomalien in Netzen und am Perimeter | Standard (SOLLTE) |
-                        | DET.4.12 | Monitoring der Netzverfügbarkeit | Standard (SOLLTE) |
-                        | DET.4.13 | Verfügbarkeit des Hostsystems | Standard (SOLLTE) |
-                        | DET.4.14 | Verfügbarkeit der Anwendung | Standard (SOLLTE) |
-                        | DLS.3.1.1 | Audit oder Zertifikat | Standard (SOLLTE) |
-                        | ARCH.2.3 | Mikrosegmentierung | High (KANN) |
-                        | ARCH.6.1 | Kontrollierte Verbindungsführung | High (KANN) |
-                        | DET.4.6 | Anomale Nutzung der Anwendung | High (KANN) |
-
-                        *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
-        patch_management:
-            v1:
-                gspp_extension:
-                    body: |-
-                        ## Grundschutz++ supplement (BSI Standard 300-1)
-
-                        This policy additionally implements the following requirements of the BSI Grundschutz++ user catalogue. Basic requirements (MUSS) always apply. Standard requirements apply at the security level "normal (state of the art)", requirements of the High tier apply to raised protection needs. The requirement package of the structure model (STM.2) defines which requirements apply to a target object; deviations are justified and approved in exception management (UMS.5). Requirement titles are quoted from the German original.
-
-                        | Requirement | Title | Tier |
-                        |---|---|---|
-                        | TEST.1.1 | Verfahren und Regelungen | Basic (MUSS) |
-                        | DET.5.1 | Zeitnahes Schwachstellenmanagement | Standard (SOLLTE) |
-                        | DET.5.2 | Schwachstellenregister | Standard (SOLLTE) |
-                        | DET.5.3 | Schwachstellenscans | Standard (SOLLTE) |
-                        | DET.5.8 | Bedrohungsanalyse | Standard (SOLLTE) |
-                        | DET.5.9 | Externe Schwachstellenmeldungen | Standard (SOLLTE) |
-                        | DET.5.10 | Zeitnahes Patchmanagement | Standard (SOLLTE) |
-                        | KONF.2.1 | Grundkonfiguration für Systeme | Standard (SOLLTE) |
-                        | KONF.2.1.1 | Versionierung der Systemkonfiguration | Standard (SOLLTE) |
-                        | KONF.2.5 | Überprüfung der Konfiguration | Standard (SOLLTE) |
-                        | KONF.10.1 | Grundkonfiguration für Anwendungen | Standard (SOLLTE) |
-                        | KONF.10.5 | Überprüfung der Konfiguration | Standard (SOLLTE) |
-                        | TEST.1.3 | Einschränkung von Änderungen | Standard (SOLLTE) |
-                        | TEST.2.1 | Versionshistorie | Standard (SOLLTE) |
-                        | TEST.2.2 | Folgenabschätzung | Standard (SOLLTE) |
-                        | TEST.4.1 | Autorisierung von Änderungen | Standard (SOLLTE) |
-                        | TEST.4.3 | Rückfallösung | Standard (SOLLTE) |
-                        | TEST.4.4 | Geregelte Notfalländerungen | Standard (SOLLTE) |
-                        | TEST.5.5 | Rückblick | Standard (SOLLTE) |
-                        | DET.5.4 | Regelmäßige Penetrationstests | High (KANN) |
-                        | DET.5.8.1 | Auswertung öffentlicher Quellen | High (KANN) |
 
                         *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
         physical_security:
@@ -576,17 +426,56 @@ policy:
 
                         | Requirement | Title | Tier |
                         |---|---|---|
+                        | SENS.1.1 | Verfahren und Regelungen | Basic (MUSS) |
                         | TEST.1.1 | Verfahren und Regelungen | Basic (MUSS) |
+                        | ARCH.2.1 | Netzsegmente | Standard (SOLLTE) |
+                        | ARCH.2.2 | Einschränkung von Verbindungen zwischen Segmenten | Standard (SOLLTE) |
+                        | ARCH.4.1 | Netzzugangskontrolle | Standard (SOLLTE) |
+                        | ARCH.5.1 | Einschränkung und Inspektion von Verbindungen | Standard (SOLLTE) |
+                        | ARCH.5.1.10 | Webfilterung | Standard (SOLLTE) |
+                        | ARCH.5.2 | Blockieren direkter öffentlicher Verbindungen | Standard (SOLLTE) |
+                        | ARCH.8.1 | Redundanz im Kernnetz | Standard (SOLLTE) |
+                        | BES.5.2 | Service Level Agreement | Standard (SOLLTE) |
+                        | DET.3.1 | Protokollierung sicherheitsrelevanter Ereignisse | Standard (SOLLTE) |
+                        | DET.3.4 | Speicherkapazität | Standard (SOLLTE) |
+                        | DET.4.1 | Überwachung der Protokollierung | Standard (SOLLTE) |
+                        | DET.4.2 | Automatische Angriffserkennung | Standard (SOLLTE) |
+                        | DET.4.3 | Überwachung der Angriffserkennung | Standard (SOLLTE) |
+                        | DET.4.11 | Anomalien in Netzen und am Perimeter | Standard (SOLLTE) |
+                        | DET.4.12 | Monitoring der Netzverfügbarkeit | Standard (SOLLTE) |
+                        | DET.4.13 | Verfügbarkeit des Hostsystems | Standard (SOLLTE) |
+                        | DET.4.14 | Verfügbarkeit der Anwendung | Standard (SOLLTE) |
                         | DET.5.1 | Zeitnahes Schwachstellenmanagement | Standard (SOLLTE) |
                         | DET.5.2 | Schwachstellenregister | Standard (SOLLTE) |
                         | DET.5.3 | Schwachstellenscans | Standard (SOLLTE) |
+                        | DET.5.8 | Bedrohungsanalyse | Standard (SOLLTE) |
                         | DET.5.9 | Externe Schwachstellenmeldungen | Standard (SOLLTE) |
                         | DET.5.10 | Zeitnahes Patchmanagement | Standard (SOLLTE) |
+                        | DLS.3.1.1 | Audit oder Zertifikat | Standard (SOLLTE) |
                         | KONF.2.1 | Grundkonfiguration für Systeme | Standard (SOLLTE) |
                         | KONF.2.1.1 | Versionierung der Systemkonfiguration | Standard (SOLLTE) |
                         | KONF.2.5 | Überprüfung der Konfiguration | Standard (SOLLTE) |
+                        | KONF.4.5 | Zeitquellen | Standard (SOLLTE) |
+                        | KONF.7.1 | Echtzeitscanner | Standard (SOLLTE) |
+                        | KONF.7.2 | Regelmäßige Scans | Standard (SOLLTE) |
+                        | KONF.7.6 | Automatische Updates | Standard (SOLLTE) |
                         | KONF.10.1 | Grundkonfiguration für Anwendungen | Standard (SOLLTE) |
                         | KONF.10.5 | Überprüfung der Konfiguration | Standard (SOLLTE) |
+                        | NOT.3.1 | Wiederanlaufplan | Standard (SOLLTE) |
+                        | NOT.4.2 | Sicherung des Systems | Standard (SOLLTE) |
+                        | NOT.4.3 | Sicherung der Anwendung | Standard (SOLLTE) |
+                        | NOT.4.4 | Automatische Datensicherung | Standard (SOLLTE) |
+                        | NOT.4.6 | Geschützte Aufbewahrung | Standard (SOLLTE) |
+                        | NOT.4.7 | Versionierte Datensicherung | Standard (SOLLTE) |
+                        | NOT.4.8 | Verschlüsselte Datensicherung | Standard (SOLLTE) |
+                        | NOT.4.10 | Getrennte Aufbewahrung | Standard (SOLLTE) |
+                        | NOT.4.14 | Offline-Kopie | Standard (SOLLTE) |
+                        | NOT.4.15 | Vorgehen zur Wiederherstellung | Standard (SOLLTE) |
+                        | NOT.4.16 | Test der Datensicherung | Standard (SOLLTE) |
+                        | PERS.4.1 | Qualifikationsbedarf | Standard (SOLLTE) |
+                        | PERS.4.2 | Rollenspezifische Schulungen und Sensibilisierungen | Standard (SOLLTE) |
+                        | REA.2.5.1 | Rechtssichere Beweissicherung | Standard (SOLLTE) |
+                        | SENS.3.1 | Schadprogramme | Standard (SOLLTE) |
                         | TEST.1.3 | Einschränkung von Änderungen | Standard (SOLLTE) |
                         | TEST.2.1 | Versionshistorie | Standard (SOLLTE) |
                         | TEST.2.2 | Folgenabschätzung | Standard (SOLLTE) |
@@ -594,7 +483,23 @@ policy:
                         | TEST.4.3 | Rückfallösung | Standard (SOLLTE) |
                         | TEST.4.4 | Geregelte Notfalländerungen | Standard (SOLLTE) |
                         | TEST.5.5 | Rückblick | Standard (SOLLTE) |
+                        | ARCH.2.3 | Mikrosegmentierung | High (KANN) |
+                        | ARCH.6.1 | Kontrollierte Verbindungsführung | High (KANN) |
+                        | ARCH.8.2 | Redundante TK-Anbindung | High (KANN) |
+                        | ARCH.8.3 | Redundante Server | High (KANN) |
+                        | BES.5.7 | Schulung | High (KANN) |
+                        | DET.3.2 | Integration von Cloud-Diensten | High (KANN) |
+                        | DET.3.3 | Filterung nicht benötigter Inhalte | High (KANN) |
+                        | DET.4.6 | Anomale Nutzung der Anwendung | High (KANN) |
                         | DET.5.4 | Regelmäßige Penetrationstests | High (KANN) |
+                        | DET.5.8.1 | Auswertung öffentlicher Quellen | High (KANN) |
+                        | GEB.9.1.3 | Redundante Stromversorgung | High (KANN) |
+                        | GEB.10.1.3 | Redundante Klimatisierung | High (KANN) |
+                        | KONF.7.3 | Host-basierte Angriffserkennung | High (KANN) |
+                        | KONF.7.4 | Angriffserkennung anhand von Netzverkehr | High (KANN) |
+                        | NOT.1.1.4 | Business Continuity Management System | High (KANN) |
+                        | REA.2.5 | IT-Forensik | High (SOLLTE) |
+                        | REA.2.5.2 | Vier-Augen-Prinzip | High (KANN) |
 
                         *Source: BSI, Grundschutz++ user catalogue (CC BY-SA 4.0). Assignment via the official BSI mapping ISO/IEC 27001:2022 → Grundschutz++.*
         secure_development:

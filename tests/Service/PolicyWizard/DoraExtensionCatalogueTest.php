@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Policy-Wizard W4-A — DoraExtensionCatalogue unit tests.
  *
- * Verifies the 18-entry mapping (17 EXTENDS + 1 REPLACES; identity management merged into access control) against the
+ * Verifies the 15-entry mapping (identity management merged into access control; backup, logging and network security into the IT operations policy) against the
  * §10 cross-mapping in `docs/plans/policy-wizard/03-dora-input.md`.
  */
 final class DoraExtensionCatalogueTest extends TestCase
@@ -21,13 +21,8 @@ final class DoraExtensionCatalogueTest extends TestCase
     {
         $catalogue = new DoraExtensionCatalogue();
 
-        // §10 cross-mapping: 17 EXTENDS + 1 REPLACES (network_security) = 18 ISO topics
-        // (identity_management merged into access_control, 2026-12-06).
-        self::assertSame(
-            18,
-            $catalogue->count(),
-            'catalogue must have exactly 18 ISO topics (17 EXTENDS + 1 REPLACES)',
-        );
+        // §10 cross-mapping after the merges of 2026-12-06: 15 ISO topics.
+        self::assertSame(15, $catalogue->count(), 'catalogue must have exactly 15 ISO topics');
 
         // Every entry must yield a non-empty article-ref list — defends
         // against accidental `=> []` regressions.
@@ -40,12 +35,8 @@ final class DoraExtensionCatalogueTest extends TestCase
             }
         }
 
-        // Network Security must be present — it is the single REPLACES.
-        self::assertArrayHasKey(
-            'network_security',
-            $catalogue->all(),
-            'network_security is the single REPLACES entry (DORA Art. 9.4 stricter than A.8.20-A.8.23)',
-        );
+        // Network security's REPLACES is woven into the IT operations policy, no extension entry.
+        self::assertArrayNotHasKey('network_security', $catalogue->all());
     }
 
     #[Test]
@@ -53,9 +44,8 @@ final class DoraExtensionCatalogueTest extends TestCase
     {
         $catalogue = new DoraExtensionCatalogue();
 
-        // backup → Art. 12 (DORA §2.13 vs ISO A.8.13)
-        $backup = $catalogue->getExtensionFor('backup');
-        self::assertSame(['Art. 12'], $backup);
+        // continuity → Art. 11 (ICT response and recovery)
+        self::assertSame(['Art. 11'], $catalogue->getExtensionFor('continuity'));
 
         // cryptography → Art. 9.4.b (DORA §2.7 vs ISO A.8.24)
         $crypto = $catalogue->getExtensionFor('cryptography');
@@ -68,9 +58,9 @@ final class DoraExtensionCatalogueTest extends TestCase
         self::assertSame('Art. 17', $incidents[0]);
         self::assertSame('Art. 23', $incidents[6]);
 
-        // network_security → Art. 9.4 (REPLACES — single article ref)
-        $network = $catalogue->getExtensionFor('network_security');
-        self::assertSame(['Art. 9.4'], $network);
+        // merged topics have no entry of their own
+        self::assertNull($catalogue->getExtensionFor('network_security'));
+        self::assertNull($catalogue->getExtensionFor('backup'));
     }
 
     #[Test]

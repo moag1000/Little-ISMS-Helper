@@ -127,7 +127,7 @@ policy:
                     Informationen und Werte der {{ tenant.legal_name }} werden für dienstliche Zwecke genutzt; private Nutzung ist nur in dem Umfang zulässig, den die {{ tenant.legal_name }} schriftlich geregelt hat. Jede Person greift nur auf Informationen zu, die sie für ihre Aufgabe braucht, und behandelt sie nach ihrer Klassifizierung gemäß der Richtlinie zur Klassifizierung und Handhabung von Informationen. Schutzmechanismen werden weder abgeschaltet noch umgangen. Wer nicht sicher ist, ob eine Nutzung zulässig ist, fragt vorher den CISO.{{#nis2}} Die Regeln dieser Richtlinie sind die grundlegenden Verfahren der Cyberhygiene für Nutzer; sie gelten auch für die Mitglieder der Leitungsorgane und, soweit angemessen, für direkte Anbieter und Diensteanbieter.{{/nis2}}
 
                     ## 4. Geräte, Anwendungen und Speicherorte
-                    Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie zur sicheren Konfiguration.
+                    Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie für den sicheren IT-Betrieb.
 
                     ## 5. Anmeldung, Arbeitsplatz und Bildschirm
                     Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Zugriffsrichtlinie. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
@@ -142,7 +142,7 @@ policy:
                     Für mobile Geräte, private Geräte und die Arbeit im Homeoffice, unterwegs und auf Reisen gilt die Richtlinie für mobile Geräte und mobiles Arbeiten.
 
                     ## 9. Protokollierung und Kontrolle
-                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie zur Protokollierung und Überwachung protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
+                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie für den sicheren IT-Betrieb protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
 
                     ## 10. Meldung
                     Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
@@ -231,7 +231,7 @@ policy:
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur sicheren Entwicklung).
 
                     ## 13. Zentrale Verwaltung und Protokollierung
-                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
+                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie für den sicheren IT-Betrieb aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
 
                     ## 14. Notfallzugänge
                     Für Notfälle gibt es wenige Notfallkonten, die nur ein vom CISO benanntes Notfallteam nutzt. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
@@ -474,120 +474,32 @@ policy:
                         label: 'Art der Ausstiegstests für kritische Lieferanten'
                         placeholder: 'z. B. Planspiel und vollständiger Test im Wechsel'
 
-        backup:
+        secure_configuration:
             v1:
-                title: 'Richtlinie zur Datensicherung'
+                title: 'Richtlinie für den sicheren IT-Betrieb'
                 body: |-
-                    # Richtlinie zur Datensicherung der {{ tenant.legal_name }}
+                    # Richtlinie für den sicheren IT-Betrieb der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen, Software und Systeme sichert, damit sie nach einem Ausfall, einem Fehler oder einem Angriff in der vorgegebenen Zeit wiederhergestellt werden können.{{#dora}} Sie ist die Richtlinie für die Datensicherung und regelt zugleich die Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung.{{/dora}}
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Systeme sicher konfiguriert, Schwachstellen behebt, sich vor Schadsoftware schützt, ihre Netze aufbaut und schützt, Ereignisse protokolliert und überwacht und ihre Daten sichert, damit Systeme nur das tun, was sie sollen, Angriffe früh erkannt und eingedämmt werden und der Betrieb nach einem Ausfall, einem Fehler oder einem Angriff in der vorgegebenen Zeit wiederhergestellt werden kann.{{#dora}} Sie ist zugleich die Richtlinie für die Datensicherung und regelt die Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung.{{/dora}}
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Informationen und Systeme im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Konfigurationen, Quellcode, Verzeichnisdiensten, Daten in Cloud-Diensten und auf dienstlichen Endgeräten, sowie für alle, die Sicherungen einrichten, betreiben oder wiederherstellen.
+                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems: Server, Endgeräte, mobile Geräte, Netzkomponenten, Datenbanken, Anwendungen, eigene Entwicklungen und eingesetzte Bibliotheken Dritter, Cloud-Dienste und bezogene Netzdienste, alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze, E-Mail- und Webzugänge, Dateiablagen sowie alle Informationen einschließlich Konfigurationen, Quellcode und Verzeichnisdiensten. Sie gilt für neue Systeme ebenso wie für Systeme im Betrieb und für alle, die diese Systeme planen, einrichten, betreiben, ändern, sichern oder auswerten. Was alle Beschäftigten im Umgang mit Geräten und Software beachten, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Werten.
 
-                    ## 3. Was gesichert wird
-                    Welche Informationen und Systeme gesichert werden und wie oft, richtet sich nach ihrem Schutzbedarf und nach der Wiederherstellungszeit und dem tolerierbaren Datenverlust, die die Business-Impact-Analyse im Tool für die Geschäftsprozesse festlegt. Für jedes gesicherte System sind Umfang, Häufigkeit, Aufbewahrungsdauer und Speicherort im Sicherungsplan festgehalten. Daten in Cloud-Diensten werden selbst gesichert, wenn die Sicherung des Anbieters diese Vorgaben nicht erfüllt.{{#nis2}} Die Sicherungspläne beruhen auf der Risikobewertung und dem Betriebskontinuitätsplan und sorgen dafür, dass Sicherungskopien vollständig und genau sind, einschließlich der Konfigurationsdaten und der Daten in Cloud-Diensten.{{/nis2}}{{#dora}} Umfang und Mindesthäufigkeit der Sicherung richten sich nach der Kritikalität der Informationen oder dem Vertraulichkeitsgrad der Daten; bei den Wiederherstellungszielen wird berücksichtigt, ob eine Funktion kritisch oder wichtig ist.{{/dora}}
+                    ## 3. Inventar und sichere Grundkonfiguration
+                    Grundlage ist das Inventar der Werte im Tool mit Verantwortlichen, Version, Schutzbedarf und der angewandten Grundkonfiguration. Systeme, die der Hersteller nicht mehr mit Sicherheitsupdates versorgt, sind dort gekennzeichnet.
 
-                    ## 4. Schutz der Sicherungen
-                    Mindestens eine Sicherungskopie liegt getrennt vom Netz des gesicherten Systems und so weit entfernt, dass ein Schaden am Hauptstandort sie nicht erreicht. Mindestens eine Kopie soll unveränderbar oder offline sein, damit ein Angreifer mit Administratorrechten sie nicht löschen oder verschlüsseln kann. Sicherungen werden nach der Kryptografie-Richtlinie verschlüsselt; die Schlüssel liegen nicht bei den Sicherungen. Zugang zu Sicherungen und Sicherungssystemen erhalten nur berechtigte Personen nach der Zugriffsrichtlinie, entsprechend der Klassifizierung der gesicherten Informationen; Löschen oder Ändern von Sicherungen wird protokolliert.{{#dora}} Wird mit eigenen Systemen wiederhergestellt, sind diese vom Quellsystem physisch und logisch getrennt und vor unbefugtem Zugriff und Manipulation geschützt. Die Aktivierung der Sicherungssysteme gefährdet weder die Sicherheit der Systeme noch die Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit der Daten.{{/dora}}
+                    Für jede Art von System gibt es eine dokumentierte sichere Grundkonfiguration. Sie beruht auf anerkannten Härtungsempfehlungen der Hersteller oder unabhängiger Stellen und auf dem Schutzbedarf. Nicht benötigte Dienste, Funktionen, Konten und Schnittstellen sind abgeschaltet, Voreinstellungen wie Standardpasswörter sind geändert, und Systeme melden sich nur bei den nötigen Stellen. Neue Systeme werden mit der Grundkonfiguration in Betrieb genommen. Konfigurationen werden soweit möglich zentral und automatisiert verteilt und versioniert, damit sie nachvollziehbar und wiederherstellbar sind. Abweichungen von der Grundkonfiguration werden begründet und dokumentiert.
 
-                    ## 5. Aufbewahrung und Löschung
-                    Sicherungen werden so lange aufbewahrt, wie es geschäftliche und gesetzliche Anforderungen verlangen, und danach gelöscht. Löschpflichten für personenbezogene Daten gelten auch für Sicherungen; die Aufbewahrungsdauer ist so gewählt, dass gelöschte Daten mit dem Ablauf der Sicherungen verschwinden.
+                    ## 4. Konfiguration überwachen und ändern
+                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
 
-                    ## 6. Wiederherstellung und Tests
-                    Für jedes gesicherte System ist beschrieben, wie es wiederhergestellt wird. Sicherungen werden regelmäßig auf Vollständigkeit und Lesbarkeit geprüft. Die Wiederherstellung wird alle {{ backup.restore_test_months }} Monate getestet, für Systeme mit kurzer Wiederherstellungszeit häufiger; der Test zeigt, ob die Wiederherstellungszeit und der tolerierbare Datenverlust eingehalten werden. Ergebnisse und Abweichungen werden dokumentiert, Mängel werden mit Maßnahmen behoben.{{#nis2}} Die Tests decken alle Kopien, Verfahren und Kenntnisse ab, die für eine wirksame Wiederherstellung nötig sind, und schließen Redundanzen ein.{{/nis2}}{{#dora}} Nach einem Vorfall wird vor der Wiederaufnahme geprüft, dass die wiederhergestellten Daten vollständig und über alle Systeme hinweg stimmig sind, auch bei Daten externer Beteiligter.{{/dora}}
+                    Konfigurationen werden nur über das Änderungsmanagement geändert: Die Änderung wird beschrieben, ihre Sicherheitsauswirkung bewertet, getestet, genehmigt und dokumentiert, und es gibt einen Weg zurück. Für dringende Fälle gibt es ein Notfallverfahren mit nachträglicher Dokumentation.
 
-                    ## 7. Redundanz
-                    Wo die Business-Impact-Analyse es verlangt, gibt es redundante Systeme, Standorte, Kommunikationswege und vertretende Personen, damit der Betrieb bei einem Ausfall weiterläuft.{{#dora}} Die redundanten Kapazitäten reichen aus, um den Geschäftsbedarf zu decken.{{/dora}}
-
-                    ## 8. Verantwortlichkeiten
-                    - **IT-Betrieb:** richtet die Sicherungen ein, überwacht sie, testet die Wiederherstellung und dokumentiert die Ergebnisse.
-                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse Wiederherstellungszeit und tolerierbaren Datenverlust fest.
-                    - **CISO:** prüft die Testergebnisse und eskaliert Mängel.
-                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft, ob die Aufbewahrung von Sicherungen die Löschpflichten einhält.
-
-                    ## 9. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Vorfall, bei dem eine Wiederherstellung nötig war oder misslang.
-                tailoring_field:
-                    1:
-                        label: 'Eingesetzte Sicherungslösung und Speicherorte'
-                        placeholder: 'z. B. Sicherungsplattform am Hauptstandort, Zweitkopie im entfernten Rechenzentrum, unveränderbare Kopie in einer Cloud-Region der EU'
-                    2:
-                        label: 'Systeme mit kurzer Wiederherstellungszeit'
-                        placeholder: 'z. B. Auftragsabwicklung, Kundenportal'
-
-        logging:
-            v1:
-                title: 'Richtlinie zur Protokollierung und Überwachung'
-                body: |-
-                    # Richtlinie zur Protokollierung und Überwachung der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, welche Ereignisse die {{ tenant.legal_name }} protokolliert, wie sie die Protokolle schützt und auswertet und wie sie ihre Systeme überwacht, damit Sicherheitsvorfälle früh erkannt, eingedämmt und aufgeklärt werden können.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Systeme, Anwendungen, Netzkomponenten und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems und für alle, die Protokolle erzeugen, verwalten oder auswerten.
-
-                    ## 3. Was protokolliert wird
-                    Auf Grundlage der Risikobewertung gibt es eine Liste der Systeme, die protokolliert werden. Protokolliert werden mindestens An- und Abmeldungen einschließlich fehlgeschlagener Versuche, das Anlegen, Ändern und Löschen von Konten und Berechtigungen, privilegierte Tätigkeiten, Zugriffe auf vertrauliche Informationen, Änderungen an sicherheitsrelevanten Konfigurationen und Sicherungen, Meldungen der Sicherheitswerkzeuge sowie das Ein- und Ausschalten der Protokollierung selbst. Jeder Eintrag nennt Zeitpunkt, System, handelnde Person oder Dienstkonto, Aktion und Ergebnis.{{#nis2}} Soweit angemessen, umfassen die Protokolle auch relevanten ein- und ausgehenden Netzverkehr, die Nutzung und Leistung der Systemressourcen, den physischen Zugang zu Betriebsstätten, den Zugang zu Netzwerkgeräten und Ereignisse im Umfeld.{{/nis2}}{{#dora}} Der Detaillierungsgrad richtet sich nach dem Zweck der Aufzeichnung, damit anomale Aktivitäten wirksam erkannt werden. Aufgezeichnet werden Ereignisse zur logischen und physischen Zugangskontrolle und zum Identitätsmanagement, zum Kapazitäts- und Änderungsmanagement, zu IKT-Vorgängen und zum Netzwerkverkehr einschließlich der Leistung der Netzwerke.{{/dora}}
-
-                    ## 4. Schutz und Aufbewahrung
-                    Protokolle werden zentral gesammelt, vor unbefugtem Zugriff, Änderung und Löschung geschützt und {{ policy.logging.retention }} Tage aufbewahrt, sofern ein Gesetz oder ein laufender Vorfall nicht eine andere Dauer verlangt. Danach werden sie gelöscht. Zugriff auf Protokolle haben nur die Personen, die sie für ihre Aufgabe brauchen; dieser Zugriff wird selbst protokolliert.{{#dora}} Die Speicherfrist berücksichtigt die Geschäftsziele und die Ziele der Informationssicherheit, den Grund der Aufzeichnung und die Ergebnisse der IKT-Risikobewertung; der Schutz gilt für gespeicherte, übermittelte und gerade verwendete Aufzeichnungen.{{/dora}}
-
-                    ## 5. Zeitsynchronisation
-                    Alle Systeme beziehen ihre Uhrzeit von einer dokumentierten, zuverlässigen Zeitquelle, damit Protokolle verschiedener Systeme zusammengeführt werden können.
-
-                    ## 6. Überwachung und Auswertung
-                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zum Vorfallmanagement reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
-
-                    ## 7. Datenschutz und Mitbestimmung
-                    Protokolle enthalten personenbezogene Daten. Sie werden nur für die Zwecke dieser Richtlinie ausgewertet, nicht zur Leistungs- oder Verhaltenskontrolle. Eine personenbezogene Auswertung bei konkretem Verdacht erfolgt nur mit Beteiligung der oder des Datenschutzbeauftragten. Wo eine Arbeitnehmervertretung besteht, wird die Einführung oder Änderung von Protokollierungs- und Überwachungswerkzeugen mit ihr vereinbart.
-
-                    ## 8. Cloud-Dienste
-                    Bei Cloud-Diensten werden die Protokollierungsfunktionen des Anbieters genutzt und die Protokolle in die zentrale Sammlung übernommen. Der Vertrag sichert den Zugriff auf die Protokolle für die Aufbewahrungsdauer nach Abschnitt 4.
-
-                    ## 9. Verantwortlichkeiten
-                    - **IT-Betrieb:** richtet Protokollierung, zentrale Sammlung und Zeitsynchronisation ein und überwacht ihre Verfügbarkeit.
-                    - **Verantwortliche für die Überwachung:** pflegen die Erkennungsregeln, bewerten Alarme und eskalieren Vorfälle.
-                    - **CISO:** legt fest, was protokolliert und wie lange aufbewahrt wird, und prüft die Wirksamkeit der Überwachung.
-                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft personenbezogene Auswertungen und die Aufbewahrungsdauer.
-
-                    ## 10. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 11. Überprüfung dieser Richtlinie
-                    Diese Richtlinie und die Liste der protokollierten Systeme werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall.
-                tailoring_field:
-                    1:
-                        label: 'Eingesetzte zentrale Protokollsammlung und angebundene Quellen'
-                        placeholder: 'z. B. zentrale Protokollplattform mit Servern, Firewalls und den Audit-Protokollen der Cloud-Dienste'
-                    2:
-                        label: 'Vereinbarung mit der Arbeitnehmervertretung'
-                        placeholder: 'z. B. Betriebsvereinbarung zur IT-Protokollierung mit Liste der Auswertungen'
-
-        patch_management:
-            v1:
-                title: 'Richtlinie zum Schwachstellen- und Patch-Management'
-                body: |-
-                    # Richtlinie zum Schwachstellen- und Patch-Management der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} technische Schwachstellen erkennt, bewertet und behebt und Sicherheitsupdates einspielt, damit bekannte Schwachstellen nicht ausgenutzt werden können.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems, einschließlich Netzkomponenten, Cloud-Diensten, eigener Entwicklungen und eingesetzter Bibliotheken Dritter, und für alle, die diese Systeme betreiben oder entwickeln.
-
-                    ## 3. Grundlage: das Inventar
-                    Schwachstellen lassen sich nur für bekannte Systeme behandeln. Grundlage ist das Inventar der Werte im Tool mit Verantwortlichen, Version und Schutzbedarf. Systeme, die der Hersteller nicht mehr mit Sicherheitsupdates versorgt, sind dort gekennzeichnet.
-
-                    ## 4. Schwachstellen erkennen
+                    ## 5. Schwachstellen erkennen
                     Die {{ tenant.legal_name }} verfolgt Sicherheitsmeldungen der Hersteller, der Computer-Notfallteams und der Behörden für die eingesetzten Produkte und prüft ihre Systeme mit Schwachstellenscans, deren Häufigkeit und Umfang sich nach dem Schutzbedarf richten. Hinweise aus Penetrationstests, von Lieferanten und von Dritten werden ebenso aufgenommen. Jede festgestellte Schwachstelle wird im Tool als Schwachstelle erfasst. Die genutzten Informationsquellen werden regelmäßig überprüft.{{#dora}} Systeme, die kritische oder wichtige Funktionen unterstützen, werden mindestens einmal wöchentlich automatisiert auf Schwachstellen gescannt. Die eingesetzten Versionen von Bibliotheken Dritter, einschließlich quelloffener Bibliotheken, werden für diese Systeme nachverfolgt, für die übrigen so weit wie möglich. IKT-Dienstleister werden aufgefordert, Schwachstellen in ihren Leistungen zu untersuchen und zu beheben und zumindest kritische Schwachstellen zeitnah zu melden.{{/dora}}
 
-                    ## 5. Bewerten und Fristen setzen
+                    ## 6. Schwachstellen bewerten und Fristen setzen
                     Jede Schwachstelle wird nach ihrem Schweregrad, ihrer Ausnutzbarkeit, insbesondere bekannter aktiver Ausnutzung, und dem Schutzbedarf der betroffenen Systeme bewertet. Daraus ergibt sich die Frist zur Behebung, die am Datensatz der Schwachstelle steht und an die „Mein Tag“ die verantwortliche Person erinnert. Als Obergrenze gelten:
 
                     - kritisch: {{ policy.patch.critical_days }} Tage,
@@ -597,167 +509,102 @@ policy:
 
                     {{#nis2}}Schwachstellen, die für den Betrieb kritisch sind, werden unverzüglich behoben; die Obergrenze ändert daran nichts.{{/nis2}}
 
-                    ## 6. Beheben
-                    Sicherheitsupdates stammen aus vertrauenswürdigen Quellen und werden auf ihre Integrität geprüft. Sie werden vor dem Einsatz in Produktivsystemen getestet, soweit die Dringlichkeit es zulässt, und über das Änderungsmanagement eingespielt; für dringende Fälle gibt es ein Notfallverfahren. Nach dem Einspielen wird geprüft, ob die Schwachstelle behoben ist.{{#dora}} Verfügbare Updates werden soweit möglich mit automatisierten Werkzeugen ermittelt und bewertet; die Behebung wird nach der Kritikalität der Schwachstelle, der Klassifizierung und dem Risikoprofil der betroffenen Systeme priorisiert.{{/dora}}
+                    ## 7. Updates einspielen
+                    Sicherheitsupdates stammen aus vertrauenswürdigen Quellen und werden auf ihre Integrität geprüft. Sie werden vor dem Einsatz in Produktivsystemen getestet, soweit die Dringlichkeit es zulässt, und über das Änderungsmanagement nach Abschnitt 4 eingespielt, in dringenden Fällen über dessen Notfallverfahren. Nach dem Einspielen wird geprüft, ob die Schwachstelle behoben ist.{{#dora}} Verfügbare Updates werden soweit möglich mit automatisierten Werkzeugen ermittelt und bewertet; die Behebung wird nach der Kritikalität der Schwachstelle, der Klassifizierung und dem Risikoprofil der betroffenen Systeme priorisiert.{{/dora}}
 
-                    ## 7. Wenn kein Update möglich ist
                     Gibt es kein Update oder kann es nicht rechtzeitig eingespielt werden, werden andere Maßnahmen umgesetzt, etwa die Abschottung des Systems, das Abschalten der betroffenen Funktion oder zusätzliche Überwachung. Das verbleibende Risiko wird im Risikomanagement erfasst und von der verantwortlichen Person akzeptiert. Wird auf ein Update verzichtet, weil seine Nachteile den Sicherheitsgewinn überwiegen, wird das dokumentiert und begründet. Wird eine Frist nicht eingehalten, wird an den CISO eskaliert.
 
                     ## 8. Offenlegung von Schwachstellen
                     Wer eine Schwachstelle in Produkten oder Diensten der {{ tenant.legal_name }} findet, kann sie über einen veröffentlichten Kontakt melden. Gemeldete Schwachstellen werden vertraulich behandelt und koordiniert offengelegt.
 
-                    ## 9. Verantwortlichkeiten
-                    - **IT-Betrieb und Entwicklung:** spielen Updates ein, setzen Maßnahmen um und melden die Behebung.
-                    - **Verantwortliche für Systeme:** bewerten Schwachstellen ihrer Systeme und halten die Fristen ein.
-                    - **CISO:** überwacht Fristen und offene Schwachstellen, entscheidet bei Eskalationen und berichtet der Leitung.
-
-                    ## 10. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 11. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Sicherheitsvorfall, der auf eine bekannte Schwachstelle zurückging.
-                tailoring_field:
-                    1:
-                        label: 'Eingesetzte Werkzeuge für Schwachstellenscans und Updateverteilung'
-                        placeholder: 'z. B. Schwachstellenscanner für Server und Netz, zentrale Updateverteilung für Endgeräte'
-                    2:
-                        label: 'Reguläre Wartungsfenster'
-                        placeholder: 'z. B. jeden zweiten Dienstag am Abend'
-
-        malware_protection:
-            v1:
-                title: 'Richtlinie zum Schutz vor Schadsoftware'
-                body: |-
-                    # Richtlinie zum Schutz vor Schadsoftware der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Systeme vor Schadsoftware und nicht genehmigter Software schützt, einen Befall erkennt und darauf reagiert.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Endgeräte, Server, mobilen Geräte, E-Mail- und Webzugänge, Dateiablagen und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems und für alle, die sie nutzen oder betreiben.
-
-                    ## 3. Schutzsoftware
+                    ## 9. Schutz vor Schadsoftware
                     Auf allen Endgeräten und Servern, für die es sie gibt, läuft zentral verwaltete Software zur Erkennung und Abwehr von Schadsoftware. Sie aktualisiert sich automatisch, prüft Dateien beim Zugriff und lässt sich von Nutzerinnen und Nutzern nicht abschalten. Geräte ohne aktuellen Schutz werden erkannt und gemeldet. Wo keine Schutzsoftware möglich ist, werden die Systeme auf anderem Weg abgeschottet und überwacht.
 
-                    ## 4. Eingangswege
-                    E-Mails, Anhänge, Downloads und Wechseldatenträger werden auf Schadsoftware geprüft, bevor sie die Nutzerinnen und Nutzer erreichen. Ausführbare Inhalte und Makros aus unbekannten Quellen werden blockiert, soweit der Betrieb es zulässt.
+                    E-Mails, Anhänge, Downloads und Wechseldatenträger werden auf Schadsoftware geprüft, bevor sie die Nutzerinnen und Nutzer erreichen. Ausführbare Inhalte und Makros aus unbekannten Quellen werden blockiert, soweit der Betrieb es zulässt. Software wird nur aus genehmigten Quellen und über die IT installiert. Auf Systemen mit hohem Schutzbedarf soll nur ausdrücklich zugelassene Software laufen können.{{#dora}} Es gibt Maßnahmen, die sicherstellen, dass ausschließlich zugelassene Software in IKT-Systemen und auf Endgeräten installiert wird.{{/dora}} Alle Beschäftigten werden geschult, verdächtige E-Mails, Anhänge und Links zu erkennen und zu melden, und regelmäßig daran erinnert; die Schulungsnachweise stehen im Tool.
 
-                    ## 5. Nur genehmigte Software
-                    Software wird nur aus genehmigten Quellen und über die IT installiert. Auf Systemen mit hohem Schutzbedarf soll nur ausdrücklich zugelassene Software laufen können.{{#dora}} Es gibt Maßnahmen, die sicherstellen, dass ausschließlich zugelassene Software in IKT-Systemen und auf Endgeräten installiert wird.{{/dora}}
+                    ## 10. Netzarchitektur und Zonen
+                    Die Netzarchitektur ist verständlich und aktuell dokumentiert, einschließlich der Verbindungen nach außen und der Datenflüsse zwischen den Zonen. Netzkomponenten werden nach Abschnitt 3 gehärtet.{{#dora}} Die Dokumentation umfasst alle Netzwerkverbindungen und Datenflüsse; Netzwerkarchitektur und Konzept der Netzwerksicherheit werden einmal jährlich auf Schwachstellen überprüft.{{/dora}}
 
-                    ## 6. Erkennen und Reagieren
-                    Meldungen der Schutzsoftware laufen in die zentrale Überwachung nach der Richtlinie zur Protokollierung und Überwachung. Ein bestätigter oder vermuteter Befall wird als Sicherheitsvorfall nach der Richtlinie zum Vorfallmanagement behandelt; betroffene Geräte werden vom Netz getrennt. Wer einen Befall vermutet, meldet ihn sofort.
-
-                    ## 7. Sensibilisierung
-                    Alle Beschäftigten werden geschult, verdächtige E-Mails, Anhänge und Links zu erkennen und zu melden, und regelmäßig daran erinnert. Die Schulungsnachweise stehen im Tool.
-
-                    ## 8. Verantwortlichkeiten
-                    - **IT-Betrieb:** betreibt und aktualisiert die Schutzsoftware und die Prüfung der Eingangswege und überwacht die Abdeckung.
-                    - **Alle Beschäftigten:** nutzen nur genehmigte Software und melden Verdachtsfälle.
-                    - **CISO:** legt die Schutzmaßnahmen fest und bewertet ihre Wirksamkeit.
-
-                    ## 9. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem Befall mit Schadsoftware.
-                tailoring_field:
-                    1:
-                        label: 'Eingesetzte Schutzsoftware und Prüfung der Eingangswege'
-                        placeholder: 'z. B. zentral verwaltete Erkennungs- und Abwehrsoftware auf Endgeräten und Servern, E-Mail-Prüfung beim Anbieter'
-
-        secure_configuration:
-            v1:
-                title: 'Richtlinie zur sicheren Konfiguration'
-                body: |-
-                    # Richtlinie zur sicheren Konfiguration der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} sichere Konfigurationen für Hardware, Software, Dienste und Netze festlegt, umsetzt, überwacht und ändert, damit Systeme nur das tun, was sie sollen, und möglichst wenig Angriffsfläche bieten.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Server, Endgeräte, mobilen Geräte, Netzkomponenten, Datenbanken, Anwendungen und Cloud-Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, für neue Systeme ebenso wie für Systeme im Betrieb, und für alle, die sie einrichten oder ändern.
-
-                    ## 3. Sichere Grundkonfiguration
-                    Für jede Art von System gibt es eine dokumentierte sichere Grundkonfiguration. Sie beruht auf anerkannten Härtungsempfehlungen der Hersteller oder unabhängiger Stellen und auf dem Schutzbedarf. Nicht benötigte Dienste, Funktionen, Konten und Schnittstellen sind abgeschaltet, Voreinstellungen wie Standardpasswörter sind geändert, und Systeme melden sich nur bei den nötigen Stellen. Abweichungen von der Grundkonfiguration werden begründet und dokumentiert.
-
-                    ## 4. Umsetzung
-                    Neue Systeme werden mit der Grundkonfiguration in Betrieb genommen. Konfigurationen werden soweit möglich zentral und automatisiert verteilt und versioniert, damit sie nachvollziehbar und wiederherstellbar sind. Das Inventar der Werte im Tool nennt für jedes System die angewandte Grundkonfiguration.
-
-                    ## 5. Überwachung
-                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
-
-                    ## 6. Änderungen
-                    Konfigurationen werden nur über das Änderungsmanagement geändert: Die Änderung wird beschrieben, ihre Sicherheitsauswirkung bewertet, getestet, genehmigt und dokumentiert, und es gibt einen Weg zurück. Für dringende Fälle gibt es ein Notfallverfahren mit nachträglicher Dokumentation.
-
-                    ## 7. Verantwortlichkeiten
-                    - **IT-Betrieb:** pflegt die Grundkonfigurationen, setzt sie um und prüft die Einhaltung.
-                    - **Verantwortliche für Systeme:** beantragen Änderungen und begründen Abweichungen.
-                    - **CISO:** gibt die Grundkonfigurationen frei und genehmigt Ausnahmen.
-
-                    ## 8. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 9. Überprüfung dieser Richtlinie
-                    Diese Richtlinie und die Grundkonfigurationen werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Systeme oder Risiken.
-                tailoring_field:
-                    1:
-                        label: 'Grundlage der Grundkonfigurationen'
-                        placeholder: 'z. B. Härtungsempfehlungen der Hersteller und unabhängiger Stellen, eigene Ergänzungen für Server und Endgeräte'
-
-        network_security:
-            v1:
-                title: 'Richtlinie zur Netzsicherheit'
-                body: |-
-                    # Richtlinie zur Netzsicherheit der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Netze aufbaut, trennt, schützt und überwacht, damit nur erlaubte Verbindungen möglich sind und ein Angriff sich nicht ungehindert ausbreiten kann.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze im Geltungsbereich des Informationssicherheits-Managementsystems, für bezogene Netzdienste und für alle, die Netze planen, betreiben oder nutzen.
-
-                    ## 3. Netzarchitektur
-                    Die Netzarchitektur ist verständlich und aktuell dokumentiert, einschließlich der Verbindungen nach außen und der Datenflüsse zwischen den Zonen. Netzkomponenten werden nach der Richtlinie zur sicheren Konfiguration gehärtet.{{#dora}} Die Dokumentation umfasst alle Netzwerkverbindungen und Datenflüsse; Netzwerkarchitektur und Konzept der Netzwerksicherheit werden einmal jährlich auf Schwachstellen überprüft.{{/dora}}
-
-                    ## 4. Trennung in Zonen
                     Systeme werden nach Schutzbedarf und Funktion in Zonen getrennt. Systeme, die für den Betrieb oder die Sicherheit unverzichtbar sind, stehen in gesicherten Zonen. Zwischen den Zonen und zum Internet sind nur die Verbindungen erlaubt, die der Betrieb braucht; alles andere ist gesperrt. Dienste aus dem Internet stehen in einer eigenen Zone. Die Verwaltung der Systeme läuft über ein eigenes Netz oder einen eigenen Kanal, und Entwicklungs- und Testumgebungen sind von der Produktion getrennt. Eigene Netze sind von Netzen Dritter getrennt.
 
-                    ## 5. Regeln für Verbindungen
+                    ## 11. Verbindungen und Netzzugang
                     Für Firewall-Regeln und Verbindungsfilter ist festgelegt, wer sie beantragt, genehmigt, umsetzt und überprüft. Jede Regel hat einen Zweck und eine verantwortliche Person; Regeln werden regelmäßig auf Notwendigkeit überprüft. Nicht benötigte Verbindungen und Dienste werden abgeschaltet.{{#dora}} Für Systeme, die kritische oder wichtige Funktionen unterstützen, wird mindestens alle sechs Monate überprüft, ob die bestehenden Firewall-Regeln und Verbindungsfilter angemessen sind.{{/dora}}
 
-                    ## 6. Zugang zum Netz und Fernzugriff
-                    Mit dem internen Netz verbinden sich nur genehmigte Geräte. Fernzugriff erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Zugriffsrichtlinie. Zugänge von Dienstleistern werden nur auf Antrag und für die Dauer der Arbeiten freigeschaltet. Inaktive Sitzungen werden nach einer festgelegten Zeit gesperrt oder beendet.
+                    Mit dem internen Netz verbinden sich nur genehmigte Geräte. Fernzugriff erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Zugriffsrichtlinie; Zugänge von Dienstleistern werden nur auf Antrag und für die Dauer der Arbeiten freigeschaltet.
 
-                    ## 7. Schutz der Übertragung
+                    ## 12. Übertragung, Webzugang und Netzdienste Dritter
                     Verbindungen über fremde oder öffentliche Netze und zwischen Standorten werden nach der Kryptografie-Richtlinie verschlüsselt, ebenso interne Verbindungen, wenn der Schutzbedarf der übertragenen Informationen es verlangt. E-Mail, Namensauflösung und Routing werden nach anerkannten Sicherheitsverfahren abgesichert.{{#nis2}} Für den Übergang zur neuesten Generation der Netzwerkprotokolle und für moderne, interoperable E-Mail-Sicherheitsstandards gibt es jeweils einen Umsetzungsplan.{{/nis2}}
 
-                    ## 8. Webzugang
                     Der Zugriff auf Webseiten mit Schadsoftware oder unzulässigen Inhalten wird gefiltert. Ausnahmen werden begründet und befristet.
 
-                    ## 9. Überwachung
-                    Netzverkehr an Übergängen und Zugriffe auf Netzkomponenten werden nach der Richtlinie zur Protokollierung und Überwachung aufgezeichnet und auf Auffälligkeiten überwacht. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden.
-
-                    ## 10. Netzdienste von Dritten
                     Für bezogene Netzdienste, etwa Internetanschluss, Standortvernetzung oder Schutz vor Überlastungsangriffen, legt der Vertrag Sicherheitsanforderungen und Leistungsgüte fest; der Anbieter wird nach der Richtlinie zur Lieferantensicherheit gesteuert.
 
-                    ## 11. Verantwortlichkeiten
-                    - **Netzbetrieb:** dokumentiert die Architektur, setzt Zonen und Regeln um und überwacht die Netze.
-                    - **Verantwortliche für Systeme:** beantragen benötigte Verbindungen und begründen sie.
-                    - **CISO:** gibt Zonenkonzept und wesentliche Regeländerungen frei und genehmigt Ausnahmen.
+                    ## 13. Protokollierung
+                    Auf Grundlage der Risikobewertung gibt es eine Liste der Systeme, die protokolliert werden. Protokolliert werden mindestens An- und Abmeldungen einschließlich fehlgeschlagener Versuche, das Anlegen, Ändern und Löschen von Konten und Berechtigungen, privilegierte Tätigkeiten, Zugriffe auf vertrauliche Informationen, Änderungen an sicherheitsrelevanten Konfigurationen und Sicherungen, Meldungen der Sicherheitswerkzeuge sowie das Ein- und Ausschalten der Protokollierung selbst. Jeder Eintrag nennt Zeitpunkt, System, handelnde Person oder Dienstkonto, Aktion und Ergebnis.{{#nis2}} Soweit angemessen, umfassen die Protokolle auch relevanten ein- und ausgehenden Netzverkehr, die Nutzung und Leistung der Systemressourcen, den physischen Zugang zu Betriebsstätten, den Zugang zu Netzwerkgeräten und Ereignisse im Umfeld.{{/nis2}}{{#dora}} Der Detaillierungsgrad richtet sich nach dem Zweck der Aufzeichnung, damit anomale Aktivitäten wirksam erkannt werden. Aufgezeichnet werden Ereignisse zur logischen und physischen Zugangskontrolle und zum Identitätsmanagement, zum Kapazitäts- und Änderungsmanagement, zu IKT-Vorgängen und zum Netzwerkverkehr einschließlich der Leistung der Netzwerke.{{/dora}}
 
-                    ## 12. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+                    Protokolle werden zentral gesammelt, vor unbefugtem Zugriff, Änderung und Löschung geschützt und {{ policy.logging.retention }} Tage aufbewahrt, sofern ein Gesetz oder ein laufender Vorfall nicht eine andere Dauer verlangt. Danach werden sie gelöscht. Zugriff auf Protokolle haben nur die Personen, die sie für ihre Aufgabe brauchen; dieser Zugriff wird selbst protokolliert.{{#dora}} Die Speicherfrist berücksichtigt die Geschäftsziele und die Ziele der Informationssicherheit, den Grund der Aufzeichnung und die Ergebnisse der IKT-Risikobewertung; der Schutz gilt für gespeicherte, übermittelte und gerade verwendete Aufzeichnungen.{{/dora}} Bei Cloud-Diensten werden die Protokollierungsfunktionen des Anbieters genutzt und die Protokolle in die zentrale Sammlung übernommen; der Vertrag sichert den Zugriff auf die Protokolle für die Aufbewahrungsdauer.
 
-                    ## 13. Überprüfung dieser Richtlinie
-                    Diese Richtlinie und die Netzsegmentierung werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Netze oder Risiken.
+                    Alle Systeme beziehen ihre Uhrzeit von einer dokumentierten, zuverlässigen Zeitquelle, damit Protokolle verschiedener Systeme zusammengeführt werden können.
+
+                    ## 14. Überwachung und Erkennung
+                    Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht, einschließlich des Netzverkehrs an Übergängen, der Zugriffe auf Netzkomponenten und der Meldungen der Schutzsoftware. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zum Management von Sicherheitsvorfällen reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
+
+                    Ein bestätigter oder vermuteter Befall mit Schadsoftware wird als Sicherheitsvorfall behandelt; betroffene Geräte werden vom Netz getrennt. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden. Wer einen Befall vermutet, meldet ihn sofort.
+
+                    ## 15. Datenschutz und Mitbestimmung
+                    Protokolle enthalten personenbezogene Daten. Sie werden nur für die Zwecke dieser Richtlinie ausgewertet, nicht zur Leistungs- oder Verhaltenskontrolle. Eine personenbezogene Auswertung bei konkretem Verdacht erfolgt nur mit Beteiligung der oder des Datenschutzbeauftragten. Wo eine Arbeitnehmervertretung besteht, wird die Einführung oder Änderung von Protokollierungs- und Überwachungswerkzeugen mit ihr vereinbart.
+
+                    ## 16. Datensicherung
+                    Welche Informationen und Systeme gesichert werden und wie oft, richtet sich nach ihrem Schutzbedarf und nach der Wiederherstellungszeit und dem tolerierbaren Datenverlust, die die Business-Impact-Analyse im Tool für die Geschäftsprozesse festlegt. Für jedes gesicherte System sind Umfang, Häufigkeit, Aufbewahrungsdauer und Speicherort im Sicherungsplan festgehalten. Daten in Cloud-Diensten werden selbst gesichert, wenn die Sicherung des Anbieters diese Vorgaben nicht erfüllt.{{#nis2}} Die Sicherungspläne beruhen auf der Risikobewertung und dem Betriebskontinuitätsplan und sorgen dafür, dass Sicherungskopien vollständig und genau sind, einschließlich der Konfigurationsdaten und der Daten in Cloud-Diensten.{{/nis2}}{{#dora}} Umfang und Mindesthäufigkeit der Sicherung richten sich nach der Kritikalität der Informationen oder dem Vertraulichkeitsgrad der Daten; bei den Wiederherstellungszielen wird berücksichtigt, ob eine Funktion kritisch oder wichtig ist.{{/dora}}
+
+                    Mindestens eine Sicherungskopie liegt getrennt vom Netz des gesicherten Systems und so weit entfernt, dass ein Schaden am Hauptstandort sie nicht erreicht. Mindestens eine Kopie soll unveränderbar oder offline sein, damit ein Angreifer mit Administratorrechten sie nicht löschen oder verschlüsseln kann. Sicherungen werden nach der Kryptografie-Richtlinie verschlüsselt; die Schlüssel liegen nicht bei den Sicherungen. Zugang zu Sicherungen und Sicherungssystemen erhalten nur berechtigte Personen nach der Zugriffsrichtlinie, entsprechend der Klassifizierung der gesicherten Informationen; Löschen oder Ändern von Sicherungen wird protokolliert.{{#dora}} Wird mit eigenen Systemen wiederhergestellt, sind diese vom Quellsystem physisch und logisch getrennt und vor unbefugtem Zugriff und Manipulation geschützt. Die Aktivierung der Sicherungssysteme gefährdet weder die Sicherheit der Systeme noch die Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit der Daten.{{/dora}}
+
+                    Sicherungen werden so lange aufbewahrt, wie es geschäftliche und gesetzliche Anforderungen verlangen, und danach gelöscht. Löschpflichten für personenbezogene Daten gelten auch für Sicherungen; die Aufbewahrungsdauer ist so gewählt, dass gelöschte Daten mit dem Ablauf der Sicherungen verschwinden.
+
+                    ## 17. Wiederherstellung, Tests und Redundanz
+                    Für jedes gesicherte System ist beschrieben, wie es wiederhergestellt wird. Sicherungen werden regelmäßig auf Vollständigkeit und Lesbarkeit geprüft. Die Wiederherstellung wird alle {{ backup.restore_test_months }} Monate getestet, für Systeme mit kurzer Wiederherstellungszeit häufiger; der Test zeigt, ob die Wiederherstellungszeit und der tolerierbare Datenverlust eingehalten werden. Ergebnisse und Abweichungen werden dokumentiert, Mängel werden mit Maßnahmen behoben.{{#nis2}} Die Tests decken alle Kopien, Verfahren und Kenntnisse ab, die für eine wirksame Wiederherstellung nötig sind, und schließen Redundanzen ein.{{/nis2}}{{#dora}} Nach einem Vorfall wird vor der Wiederaufnahme geprüft, dass die wiederhergestellten Daten vollständig und über alle Systeme hinweg stimmig sind, auch bei Daten externer Beteiligter.{{/dora}}
+
+                    Wo die Business-Impact-Analyse es verlangt, gibt es redundante Systeme, Standorte, Kommunikationswege und vertretende Personen, damit der Betrieb bei einem Ausfall weiterläuft.{{#dora}} Die redundanten Kapazitäten reichen aus, um den Geschäftsbedarf zu decken.{{/dora}}
+
+                    ## 18. Verantwortlichkeiten
+                    - **IT-Betrieb und Netzbetrieb:** pflegen die Grundkonfigurationen und die Netzdokumentation, setzen Zonen, Regeln, Schutzsoftware, Protokollierung, Zeitsynchronisation und Sicherungen um, spielen Updates ein, überwachen die Abdeckung und Verfügbarkeit, testen die Wiederherstellung und dokumentieren die Ergebnisse.
+                    - **Entwicklung:** behebt Schwachstellen in eigenen Entwicklungen und eingesetzten Bibliotheken und meldet die Behebung.
+                    - **Verantwortliche für Systeme:** bewerten Schwachstellen ihrer Systeme, halten die Fristen ein, beantragen benötigte Verbindungen und Änderungen und begründen Abweichungen.
+                    - **Verantwortliche für die Überwachung:** pflegen die Erkennungsregeln, bewerten Alarme und eskalieren Vorfälle.
+                    - **Verantwortliche für Geschäftsprozesse:** legen in der Business-Impact-Analyse Wiederherstellungszeit und tolerierbaren Datenverlust fest.
+                    - **CISO:** gibt Grundkonfigurationen, Zonenkonzept und wesentliche Regeländerungen frei, legt fest, was protokolliert und wie lange aufbewahrt wird, überwacht Fristen und offene Schwachstellen, prüft Testergebnisse und die Wirksamkeit der Schutzmaßnahmen, entscheidet bei Eskalationen und berichtet der Leitung.
+                    - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft personenbezogene Auswertungen von Protokollen und ob die Aufbewahrung von Protokollen und Sicherungen die Löschpflichten einhält.
+
+                    ## 19. Überprüfung dieser Richtlinie
+                    Diese Richtlinie, die Grundkonfigurationen, die Netzsegmentierung und die Liste der protokollierten Systeme werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, insbesondere einem Befall mit Schadsoftware, einem Vorfall, der auf eine bekannte Schwachstelle zurückging, oder einem Vorfall, bei dem eine Wiederherstellung nötig war oder misslang, und nach einer wesentlichen Änderung der Systeme, Netze oder Risiken.
                 tailoring_field:
-                    1:
+                    backup_solution:
+                        label: 'Eingesetzte Sicherungslösung und Speicherorte'
+                        placeholder: 'z. B. Sicherungsplattform am Hauptstandort, Zweitkopie im entfernten Rechenzentrum, unveränderbare Kopie in einer Cloud-Region der EU'
+                    short_recovery_systems:
+                        label: 'Systeme mit kurzer Wiederherstellungszeit'
+                        placeholder: 'z. B. Auftragsabwicklung, Kundenportal'
+                    log_collection:
+                        label: 'Eingesetzte zentrale Protokollsammlung und angebundene Quellen'
+                        placeholder: 'z. B. zentrale Protokollplattform mit Servern, Firewalls und den Audit-Protokollen der Cloud-Dienste'
+                    works_council_agreement:
+                        label: 'Vereinbarung mit der Arbeitnehmervertretung'
+                        placeholder: 'z. B. Betriebsvereinbarung zur IT-Protokollierung mit Liste der Auswertungen'
+                    scan_and_update_tools:
+                        label: 'Eingesetzte Werkzeuge für Schwachstellenscans und Updateverteilung'
+                        placeholder: 'z. B. Schwachstellenscanner für Server und Netz, zentrale Updateverteilung für Endgeräte'
+                    maintenance_windows:
+                        label: 'Reguläre Wartungsfenster'
+                        placeholder: 'z. B. jeden zweiten Dienstag am Abend'
+                    malware_protection_tools:
+                        label: 'Eingesetzte Schutzsoftware und Prüfung der Eingangswege'
+                        placeholder: 'z. B. zentral verwaltete Erkennungs- und Abwehrsoftware auf Endgeräten und Servern, E-Mail-Prüfung beim Anbieter'
+                    baseline_basis:
+                        label: 'Grundlage der Grundkonfigurationen'
+                        placeholder: 'z. B. Härtungsempfehlungen der Hersteller und unabhängiger Stellen, eigene Ergänzungen für Server und Endgeräte'
+                    network_zones:
                         label: 'Zonen des Netzes'
                         placeholder: 'z. B. Internet-Zone, Büronetz, Servernetz, Verwaltungsnetz, Produktion, Gäste-WLAN'
-                    2:
-                        label: 'Zeit bis zur Sperre inaktiver Sitzungen'
-                        placeholder: 'z. B. 15 Minuten für Fernzugriff'
 
         incident_management:
             v1:
@@ -778,7 +625,7 @@ policy:
                     Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Notfallplänen abgestimmt.
 
                     ## 5. Melden von Ereignissen
-                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie zur Protokollierung und Überwachung gehen direkt an das Vorfallsteam.
+                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie für den sicheren IT-Betrieb gehen direkt an das Vorfallsteam.
 
                     ## 6. Bewertung
                     Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
@@ -838,7 +685,7 @@ policy:
                     Für die IKT-Systeme wichtiger Geschäftsprozesse gibt es Wiederherstellungspläne. Sie legen fest: Rollen und Verantwortlichkeiten, Kontaktdaten und Kommunikationswege, Bedingungen für die Aktivierung und Deaktivierung, die Reihenfolge der Wiederherstellung, die Schritte je System mit ihren Wiederherstellungszielen, die benötigten Ressourcen einschließlich Sicherungen und Redundanzen sowie die Rückkehr in den Normalbetrieb nach vorübergehenden Maßnahmen. Die Pläne sind den Beteiligten bekannt und im Notfall auch ohne die betroffenen Systeme zugänglich.{{#dora}} Die Pläne sehen kurz- und langfristige Optionen vor, auch die teilweise Wiederherstellung, legen fest, wann ihre Ausführung als erfolgreich gilt, und nennen Alternativen, falls die vorgesehenen Maßnahmen nicht schnell genug durchführbar sind. Für Ausfälle von IKT-Dienstleistern, die kritische oder wichtige Funktionen unterstützen, sind Kontinuitätsmaßnahmen vorgesehen. Die Reaktions- und Wiederherstellungspläne werden von der internen Revision unabhängig geprüft, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist. Aufzeichnungen über die Tätigkeiten vor und während einer Störung sind jederzeit einsehbar.{{/dora}}
 
                     ## 6. Redundanz und Ressourcen
-                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie zur Datensicherung gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
+                    Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie für den sicheren IT-Betrieb gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
 
                     ## 7. Informationssicherheit während einer Störung
                     Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
@@ -888,7 +735,7 @@ policy:
                     Bedrohungsinformationen werden darauf bewertet, ob sie die eigenen Werte, Systeme und Prozesse betreffen; Grundlage ist das Inventar der Werte. Die Ergebnisse werden für ihre Empfänger aufbereitet: als Lagebild mit Akteuren und Trends für die Leitung, als Vorgehensweisen von Angreifern für Architektur und Sicherheitsverantwortliche und als konkrete Angriffsmerkmale für Überwachung und Betrieb.
 
                     ## 5. Nutzung
-                    Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie zum Schwachstellen- und Patch-Management, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
+                    Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie für den sicheren IT-Betrieb, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
 
                     ## 6. Konkrete Bedrohungen
                     Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt.
@@ -937,7 +784,7 @@ policy:
                     Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
 
                     ## 7. Verbindungen
-                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie zur Netzsicherheit. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
+                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie für den sicheren IT-Betrieb. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
 
                     ## 8. Verlust und Diebstahl
                     Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zum Management von Sicherheitsvorfällen behandelt, auch im Hinblick auf personenbezogene Daten.
@@ -1084,7 +931,7 @@ policy:
                     Entwicklungs-, Test- und Produktionsumgebungen sind getrennt, und die Rechte in jeder Umgebung sind auf das Nötige beschränkt. Werkzeuge, Ablagen für Quellcode und Auslieferungswege sind gegen unbefugte Änderung geschützt: Jede Änderung ist einer Person zugeordnet, und Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus. So wird verhindert, dass Systeme bei Entwicklung, Wartung und Einführung unbeabsichtigt verändert oder manipuliert werden, auch bei Quellcode, den Dienstleister liefern.
 
                     ## 6. Sicherheitstests
-                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie zum Schwachstellen- und Patch-Management.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
+                    Umfang, Häufigkeit und Art der Sicherheitstests richten sich nach der Risikobewertung und der Kritikalität der Geschäftsprozesse und Werte. Getestet wird in der Entwicklung laufend, mit Prüfung des Quellcodes und der eingesetzten Komponenten, und vor der Inbetriebnahme mit Tests der laufenden Anwendung. Aus dem Internet erreichbare Systeme werden vor der Inbetriebnahme und nach wesentlichen Änderungen getestet, kritische Anwendungen sollen außerdem regelmäßig einem Penetrationstest unterzogen werden. Art, Umfang, Zeitraum und Ergebnisse der Tests werden mit der Kritikalität und den Maßnahmen je Feststellung dokumentiert. Kritische Feststellungen werden vor der Inbetriebnahme behoben oder über die Risikoakzeptanz entschieden; im Betrieb gelten die Fristen der Richtlinie für den sicheren IT-Betrieb.{{#dora}} Die Quellcodeprüfungen umfassen statische und dynamische Tests; gefundene Schwachstellen und Anomalien werden analysiert, ein Aktionsplan zu ihrer Behebung festgelegt und seine Umsetzung überwacht. Softwarepakete werden spätestens in der Integrationsphase getestet. Proprietäre Software und, soweit möglich, der Quellcode von IKT-Drittdienstleistern und aus quelloffenen Projekten werden vor der Einführung in die Produktion analysiert und getestet.{{/dora}}
 
                     ## 7. Testdaten
                     Außerhalb der Produktion werden nur anonymisierte, pseudonymisierte oder künstlich erzeugte Daten verwendet. Produktionsdaten dürfen dort nur für einen bestimmten Test, befristet und mit Genehmigung der für den Wert verantwortlichen Person verwendet werden, bei personenbezogenen Daten unter Beteiligung der oder des Datenschutzbeauftragten.{{#dora}} Solche Fälle werden der IKT-Risikomanagementfunktion gemeldet.{{/dora}} Testdaten werden so geschützt wie ihre Herkunft verlangt und nach dem Test gelöscht.
@@ -1093,7 +940,7 @@ policy:
                     Für Dienstleister, die für die {{ tenant.legal_name }} entwickeln, gilt die Richtlinie zur Lieferantensicherheit. Der Vertrag legt die Sicherheitsanforderungen und die Regeln dieser Richtlinie fest, sichert Prüfrechte und regelt, wo nötig, die Hinterlegung des Quellcodes. Gelieferte Software wird vor der Abnahme getestet wie eigene.
 
                     ## 9. Freigabe und Änderungen
-                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie zur sicheren Konfiguration; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
+                    In Betrieb geht ein System erst, wenn die Tests bestanden sind und die für den Wert verantwortliche Person es freigegeben hat. Änderungen an Systemen im Betrieb laufen über das Änderungsmanagement der Richtlinie für den sicheren IT-Betrieb; wer eine Änderung beantragt oder umsetzt, genehmigt sie nicht selbst.
 
                     ## 10. Verantwortlichkeiten
                     - **Entwicklungsleitungen:** setzen diese Richtlinie in ihren Teams um und sorgen für Tests und Reviews.
@@ -1302,7 +1149,7 @@ policy:
                     Regelmäßige Übertragungen mit Dritten beruhen auf einer Vereinbarung, die den Schutz je Stufe, die Verantwortlichkeiten, die Meldung von Vorfällen und die Nachvollziehbarkeit regelt. Vor der Weitergabe vertraulicher Informationen wird eine Vertraulichkeitsvereinbarung geschlossen. Die Anforderungen an Vertraulichkeitsvereinbarungen mit Beschäftigten und Dritten sind dokumentiert und werden regelmäßig überprüft. Die Sicherheitsanforderungen an Lieferanten stehen in der Richtlinie zur Lieferantensicherheit.
 
                     ## 8. Schutz auf dem Übertragungsweg
-                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie zur Netzsicherheit. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie zur Protokollierung und Überwachung protokolliert, und die Maßnahmen gegen Datenabfluss aus der Klassifizierungsrichtlinie wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
+                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie für den sicheren IT-Betrieb. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie für den sicheren IT-Betrieb protokolliert, und die Maßnahmen gegen Datenabfluss aus der Klassifizierungsrichtlinie wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
 
                     ## 9. Verantwortlichkeiten
                     - **Alle Beschäftigten:** wählen den Weg nach der Stufe der Information, prüfen den Empfänger und melden Fehlversand sofort.

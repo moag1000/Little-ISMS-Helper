@@ -67,13 +67,12 @@ final class SeedIsoPolicyTemplatesCommand extends Command
      * PolicyTemplate row itself stores the catalogue key; the translation
      * key path uses the mapping below.
      *
-     * Identity entries (`malware → malware`) are omitted; lookup falls
+     * Identity entries (`backup → backup`) are omitted; lookup falls
      * back to the catalogue key when no override exists.
      *
      * @var array<string, string>
      */
     private const array TRANSLATION_KEY_OVERRIDES = [
-        'malware' => 'malware_protection',
         'supplier_relationships' => 'supplier_security',
         'privacy_pii' => 'privacy',
         'mobile_device' => 'mobile_teleworking',
@@ -90,6 +89,11 @@ final class SeedIsoPolicyTemplatesCommand extends Command
     public const array RETIRED_TOPICS = [
         'identity_management' => ['into' => 'access_control', 'since' => '2026-12-06'],
         'authentication_information' => ['into' => 'access_control', 'since' => '2026-12-06'],
+        'backup' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
+        'logging' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
+        'patch_management' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
+        'malware' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
+        'network_security' => ['into' => 'secure_configuration', 'since' => '2026-12-06'],
     ];
 
     /**
@@ -218,99 +222,24 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'target_audience' => 'it_operations',
             'climate_change_wording' => false,
         ],
-        // 8 — Backup (A.8.13)
-        [
-            'key' => 'iso27001.backup',
-            'topic' => 'backup',
-            'translation_topic' => 'backup',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.8.13',
-            'linked_annex_a_controls' => ['A.8.13', 'A.5.30', 'A.8.14'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'BCM'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 9 — Logging & Monitoring (A.8.15 / A.8.16 / A.8.17)
-        [
-            'key' => 'iso27001.logging',
-            'topic' => 'logging',
-            'translation_topic' => 'logging',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.8.15',
-            'linked_annex_a_controls' => ['A.8.15', 'A.8.16', 'A.8.17', 'A.5.28'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'DPO'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_DPO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => true,
-            'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 10 — Patch / Vulnerability Management (A.8.8)
-        [
-            'key' => 'iso27001.patch_management',
-            'topic' => 'patch_management',
-            'translation_topic' => 'patch_management',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.8.8',
-            'linked_annex_a_controls' => ['A.8.8', 'A.8.9', 'A.8.32', 'A.5.7'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 11 — Malware Protection (A.8.7)
-        [
-            'key' => 'iso27001.malware',
-            'topic' => 'malware',
-            'translation_topic' => 'malware_protection',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.8.7',
-            'linked_annex_a_controls' => ['A.8.7', 'A.6.3', 'A.8.32'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'all_staff',
-            'climate_change_wording' => false,
-        ],
-        // 12 — Secure Configuration (A.8.9)
+        // 8 — IT operations security: configuration, vulnerabilities and patches, malware, networks, logging and
+        // monitoring, backup (A.8.7–A.8.9, A.8.13–A.8.17, A.8.20–A.8.23, A.8.32; merged 2026-12-06, see RETIRED_TOPICS)
         [
             'key' => 'iso27001.secure_configuration',
             'topic' => 'secure_configuration',
             'translation_topic' => 'secure_configuration',
             'document_type' => 'policy',
             'norm_ref' => 'A.8.9',
-            'linked_annex_a_controls' => ['A.8.9', 'A.8.32', 'A.8.8'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
+            'linked_annex_a_controls' => [
+                'A.8.9', 'A.8.8', 'A.8.32', 'A.5.7', 'A.8.7', 'A.6.3', 'A.8.20', 'A.8.21', 'A.8.22', 'A.8.23',
+                'A.8.15', 'A.8.16', 'A.8.17', 'A.5.28', 'A.8.13', 'A.8.14', 'A.5.30',
+            ],
+            'affected_functions' => ['CISO', 'IT_OPERATIONS', 'DPO', 'BCM'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
+            // Logging and monitoring touch personal data and co-determination (former logging policy).
+            'approval_chain' => ['ROLE_CISO', 'ROLE_DPO'],
             'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
-            'target_audience' => 'it_operations',
-            'climate_change_wording' => false,
-        ],
-        // 13 — Network Security (A.8.20–A.8.23)
-        [
-            'key' => 'iso27001.network_security',
-            'topic' => 'network_security',
-            'translation_topic' => 'network_security',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.8.20',
-            'linked_annex_a_controls' => ['A.8.20', 'A.8.21', 'A.8.22', 'A.8.23', 'A.8.16'],
-            'affected_functions' => ['CISO', 'IT_OPERATIONS'],
-            'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-            'requires_works_council_evidence' => false,
+            'requires_works_council_evidence' => true,
             'target_audience' => 'it_operations',
             'climate_change_wording' => false,
         ],
