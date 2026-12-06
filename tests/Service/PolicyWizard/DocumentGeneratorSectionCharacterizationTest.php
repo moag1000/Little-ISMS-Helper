@@ -18,9 +18,10 @@ use App\Repository\DocumentSectionRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Repository\TagRepository;
 use App\Service\PolicyWizard\DocumentGenerator;
-use App\Service\PolicyWizard\DoraExtensionCatalogue;
 use App\Service\PolicyWizard\GdprSectionCatalogue;
 use App\Service\PolicyWizard\GdprSectionInjector;
+use App\Service\PolicyWizard\NormMap\PolicyNormMap;
+use App\Service\PolicyWizard\NormMap\WovenPolicyText;
 use App\Service\PolicyWizard\VariableCollector;
 use App\Service\PolicyWizard\WizardStepKeys;
 use Doctrine\ORM\EntityManagerInterface;
@@ -32,20 +33,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 /**
- * Characterization tests for DocumentGenerator section-extension dispatch.
+ * Characterization tests for how DocumentGenerator adds further norms:
  *
- * These tests pin the CURRENT behaviour so the SectionExtensionRegistry
- * refactor in STEP 5 can be proven byte-identical:
- *
- *  (a) DORA scope active  → generated Document body contains
- *      `## <DORA supplement title>` prose + dora tags.
- *  (b) GDPR scope active  → DocumentSection rows created on the host ISO
+ *  (a) DORA adopted → its rows from config/policy_norm_map.yaml stand in the norm table of the
+ *      ISO policy (woven text, nothing appended) and the dora tags are emitted.
+ *  (b) GDPR adopted → DocumentSection rows created on the host ISO
  *      policy, one per catalogue entry for the matching topic.
- *
- * Both assertions together guarantee that the registry-driven generic loop
- * produces the same artefacts as the two hard-coded private methods
- * (`GdprSectionInjector::inject`, `appendDoraExtensionIfApplicable`)
- * that it replaces.
  */
 #[AllowMockObjectsWithoutExpectations]
 final class DocumentGeneratorSectionCharacterizationTest extends TestCase
@@ -167,7 +160,6 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
         $translator->method('trans')->willReturnCallback(
             static fn (string $key): string => match (true) {
                 str_ends_with($key, '.title')               => 'Title: ' . $key,
-                str_ends_with($key, '.dora_extension.body') => 'DORA body for ' . $key,
                 str_ends_with($key, '.body')                => 'ISO body for ' . $key,
                 default                                      => $key,
             },
@@ -187,9 +179,10 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
             $translator,
             $sectionRepo,
             new NullLogger(),
-            $withDora ? new DoraExtensionCatalogue() : null,
             null,
             $withGdpr ? new GdprSectionInjector($em, $tagRepo, new GdprSectionCatalogue(), $sectionRepo) : null,
+            null,
+            $withDora ? new WovenPolicyText(new PolicyNormMap(__DIR__ . '/../../../config/policy_norm_map.yaml'), $translator) : null,
         );
     }
 
@@ -219,102 +212,70 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
     }
 
     // =========================================================================
-    // (a) DORA characterization — body_extension render mode
+    // (a) DORA characterization — woven norm table
     // =========================================================================
 
+    /** Body of the one persisted Document generated from the test template (a GDPR run may add the A.5.34 host). */
+    private function persistedBody(): string
+    {
+        $documents = array_values(array_filter(
+            $this->persisted,
+            static fn (object $o): bool => $o instanceof Document && $o->getGeneratedFromTemplate()?->getId() === 1,
+        ));
+        self::assertCount(1, $documents);
+
+        return (string) $documents[0]->getPolicyBody();
+    }
+
     /**
-     * When a run includes 'dora' in standardsAdopted, the ISO 27001 policy
-     * body for topics that have a DORA extension MUST contain the
-     * `## <DORA supplement title>` heading AND the dora tags must be emitted.
-     *
-     * This pins the current DocumentGenerator.appendDoraExtensionIfApplicable
-     * path so the registry-driven generic loop can be verified byte-identical.
+     * DORA adopted: the ISO policy carries the DORA rows of the norm map in its norm table
+     * (nothing appended) and the Document gets the dora markers.
      */
     #[Test]
-    public function doraExtensionProseAppearsWhenScopeActive(): void
+    public function doraRowsAreWovenWhenScopeActive(): void
     {
         $tenant = $this->makeTenant();
-        // 'cryptography' has a DORA Art. 9.4.b extension per DoraExtensionCatalogue
         $template = $this->makeTemplate('iso27001', 'cryptography');
         $generator = $this->makeGenerator([$template], withDora: true);
 
-        $run = $this->makeRun($tenant, ['iso27001', 'dora']);
-        $generator->generate($run);
+        $generator->generate($this->makeRun($tenant, ['iso27001', 'dora']));
 
-        // Verify via the public appendDoraExtensionIfApplicable method that
-        // the extension prose WOULD be present in the rendered body.
-        $rawIsoBody = 'ISO body for policy.iso27001.cryptography.v1.body';
-        $appended = $generator->appendDoraExtensionIfApplicable($template, $rawIsoBody, $run);
+        $body = $this->persistedBody();
+        self::assertStringContainsString('| Art. 9(2) |', $body, 'DORA row of the norm map in the norm table');
+        self::assertStringNotContainsString('dora_extension', $body);
 
-        self::assertStringContainsString(
-            '## Title: policy.iso27001.cryptography.v1.dora_extension.title',
-            $appended,
-            'DORA extension heading must be present in body when scope is active',
-        );
-        self::assertStringContainsString(
-            'DORA body for',
-            $appended,
-            'DORA extension body text must be appended',
-        );
-
-        // Tags: the produced Document must carry dora markers.
         $names = $this->tagNames();
         self::assertContains('dora-extension:applied', $names);
         self::assertContains('dora-validity:2025-01-17', $names);
         self::assertContains('standard:iso27001', $names);
     }
 
-    /**
-     * When DORA is NOT in standardsAdopted the body must NOT be extended and
-     * no dora tags emitted. Pins the guard `in_array('dora', $standards)`.
-     */
+    /** DORA not adopted: no DORA rows, no dora tags. */
     #[Test]
-    public function doraExtensionAbsentWhenScopeInactive(): void
+    public function doraAbsentWhenScopeInactive(): void
     {
         $tenant = $this->makeTenant();
         $template = $this->makeTemplate('iso27001', 'cryptography');
         $generator = $this->makeGenerator([$template], withDora: true);
 
-        $run = $this->makeRun($tenant, ['iso27001']); // no dora
-        $generator->generate($run);
+        $generator->generate($this->makeRun($tenant, ['iso27001']));
 
-        $rawIsoBody = 'ISO body for policy.iso27001.cryptography.v1.body';
-        $result = $generator->appendDoraExtensionIfApplicable($template, $rawIsoBody, $run);
-
-        self::assertSame(
-            $rawIsoBody,
-            $result,
-            'Body must be unchanged when DORA scope is absent',
-        );
-
-        $names = $this->tagNames();
-        self::assertNotContains('dora-extension:applied', $names);
+        self::assertStringNotContainsString('Art. 9(2)', $this->persistedBody());
+        self::assertNotContains('dora-extension:applied', $this->tagNames());
     }
 
-    /**
-     * DORA-only templates (standard='dora') must NOT receive the extension.
-     * This pins the guard `$template->getStandard() !== 'iso27001'`.
-     */
+    /** Standalone DORA templates are not ISO policies: nothing is woven into them. */
     #[Test]
-    public function doraExtensionNotAppliedToDoraOnlyTemplates(): void
+    public function doraOnlyTemplatesGetNoNormTable(): void
     {
         $tenant = $this->makeTenant();
-        // Standalone DORA template — NOT an ISO 27001 host.
         $template = $this->makeTemplate('dora', 'ict_risk_management');
         $generator = $this->makeGenerator([$template], withDora: true);
 
-        $run = $this->makeRun($tenant, ['dora']);
-        $generator->generate($run);
+        $generator->generate($this->makeRun($tenant, ['dora']));
 
-        // The DORA-extension method itself guards on `standard !== 'iso27001'`.
-        $rawBody = 'Standalone DORA body';
-        $result = $generator->appendDoraExtensionIfApplicable($template, $rawBody, $run);
-
-        self::assertSame(
-            $rawBody,
-            $result,
-            'DORA-only templates must NOT receive the extension prose (DORA-only templates handled as NEW standalone docs)',
-        );
+        self::assertStringNotContainsString('policy_wizard.document.norm_table.heading', $this->persistedBody());
+        self::assertNotContains('dora-extension:applied', $this->tagNames());
     }
 
     // =========================================================================
@@ -430,7 +391,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
     /**
      * Combined DORA + GDPR run: both standards active at the same time.
-     * ISO 27001/incident_management gets BOTH the DORA extension body prose
+     * ISO 27001/incident_management gets BOTH the DORA rows
      * AND the gdpr_breach_72h DocumentSection.
      */
     #[Test]
@@ -443,10 +404,8 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
         $run = $this->makeRun($tenant, ['iso27001', 'dora', 'gdpr']);
         $generator->generate($run);
 
-        // DORA extension prose (checked via public helper).
-        $rawBody = 'ISO body for policy.iso27001.incident_management.v1.body';
-        $appended = $generator->appendDoraExtensionIfApplicable($template, $rawBody, $run);
-        self::assertStringContainsString('## Title: policy.iso27001.incident_management.v1.dora_extension.title', $appended, 'DORA prose must be present');
+        // DORA rows in the norm table.
+        self::assertStringContainsString('policy_wizard.document.norm_table.standard.dora', $this->persistedBody(), 'DORA rows must be present');
 
         // GDPR section rows.
         $gdprSections = array_values(array_filter(

@@ -42,9 +42,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * wizard tooling can treat all four standards uniformly.
  *
  * @deprecated since policy-wizard section-extension catalogue was introduced.
- *             Use {@see \App\Service\PolicyWizard\SectionExtension\Nis2SectionCatalogue}
+ *             Use the woven ISO policies (config/policy_norm_map.yaml)
  *             for NIS2 section extensions on ISO 27001 topic policies.
- *             [DEPRECATED — superseded by Nis2SectionCatalogue]
+ *             [DEPRECATED — superseded by the policy norm map]
  *             This command remains for data-safety (existing DB rows are preserved).
  */
 #[AsCommand(
@@ -56,7 +56,7 @@ final class SeedNis2PolicyTemplatesCommand extends Command
     public const string STANDARD = 'nis2';
 
     // MIGRATION: The 12 standalone NIS2 templates seeded here remain valid as
-    // standalone policy documents. What IS superseded by Nis2SectionCatalogue
+    // standalone policy documents. What IS superseded by the policy norm map
     // is the silo pattern of generating NIS2 policies in isolation. The catalogue
     // approach instead enriches ISO 27001 topic policies with NIS2 extension
     // sections when a run adopts both standards.

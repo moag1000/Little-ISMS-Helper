@@ -11,7 +11,7 @@ use App\Entity\Tenant;
 use App\Repository\DocumentRepository;
 use App\Repository\EntityTagRepository;
 use App\Service\ComplianceWizard\Check\PolicyWizard\Dora\DoraExtensionCoverageCheck;
-use App\Service\PolicyWizard\DoraExtensionCatalogue;
+use App\Service\PolicyWizard\NormMap\PolicyNormMap;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -24,13 +24,13 @@ final class DoraExtensionCoverageCheckTest extends TestCase
 {
     private DocumentRepository&MockObject $documentRepository;
     private EntityTagRepository&MockObject $entityTagRepository;
-    private DoraExtensionCatalogue $catalogue;
+    private PolicyNormMap $catalogue;
 
     protected function setUp(): void
     {
         $this->documentRepository = $this->createMock(DocumentRepository::class);
         $this->entityTagRepository = $this->createMock(EntityTagRepository::class);
-        $this->catalogue = new DoraExtensionCatalogue();
+        $this->catalogue = new PolicyNormMap(__DIR__ . '/../../../../../../config/policy_norm_map.yaml');
     }
 
     #[Test]
@@ -57,9 +57,9 @@ final class DoraExtensionCoverageCheckTest extends TestCase
 
         self::assertTrue($result->passed);
         self::assertSame(100.0, $result->score);
-        self::assertSame($this->catalogue->count(), $result->details['expected_topics']);
-        self::assertSame($this->catalogue->count(), $result->details['applicable_topics']);
-        self::assertSame($this->catalogue->count(), $result->details['covered_topics']);
+        self::assertSame(count($this->catalogue->topicsFor('dora')), $result->details['expected_topics']);
+        self::assertSame(count($this->catalogue->topicsFor('dora')), $result->details['applicable_topics']);
+        self::assertSame(count($this->catalogue->topicsFor('dora')), $result->details['covered_topics']);
     }
 
     #[Test]

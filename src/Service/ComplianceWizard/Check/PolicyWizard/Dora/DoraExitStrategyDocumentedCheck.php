@@ -23,7 +23,7 @@ use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckResult;
  * this layer because Art. 28.8 explicitly anchors only on
  * "supporting critical or important functions"; the wizard surfaces
  * `important` as a soft warning via the dedicated policy template
- * (DoraExtensionCatalogue → `supplier_exit`).
+ * (the supplier policy, section exit strategy).
  */
 final class DoraExitStrategyDocumentedCheck implements PolicyWizardCheckInterface
 {

@@ -39,7 +39,7 @@ final class WelcomeStandardsStep extends AbstractStep
         'tisax',
         'soc2',
         'c5',
-        // BSI-Standard 300-1 (Grundschutz++): extends the ISO topic policies via GsppSectionCatalogue.
+        // BSI-Standard 300-1 (Grundschutz++): woven into the ISO topic policies (config/policy_norm_map.yaml).
         'gspp',
     ];
 

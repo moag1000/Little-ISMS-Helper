@@ -512,6 +512,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   ISO-Richtlinien: Leitlinie, Umgang mit Informationen und Werten, Zugriff, IT-Betrieb, Lieferanten, Vorfälle und
   IKT-Kontinuität, Projekte und Entwicklung, Kryptografie, physische Sicherheit, Datenschutz. Betreiber: Vorschläge
   abarbeiten.
+  Weitere Normen (NIS-2, DORA, IT-Grundschutz, Grundschutz++, C5, TISAX, SOC 2, ISO 27701, BCM) stehen nur noch als
+  Zeilen der Normtabelle und als Sätze im Richtlinientext (`config/policy_norm_map.yaml`); die angehängten
+  Ergänzungsabschnitte und ihre Kataloge sind entfernt. Die Kreuzabdeckung im Policy-Wizard und die Prüfungen
+  „DORA“ und „Grundschutz++“ der Richtlinien zählen dieselben Zeilen, sodass die Abdeckung einer Norm sinken kann,
+  wo ein Katalog früher mehr Verweise nannte, als die Richtlinie tatsächlich enthält. Kein Handgriff nötig.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

@@ -188,7 +188,6 @@ final class DocumentGeneratorSoaPropagationTest extends TestCase
             $translator,
             null, // documentSectionRepository
             new \Psr\Log\NullLogger(),
-            null, // doraExtensionCatalogue
             null, // policySettingProvider
             null, // gdprSectionCatalogue
         );

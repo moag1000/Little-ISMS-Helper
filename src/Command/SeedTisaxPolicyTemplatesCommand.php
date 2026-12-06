@@ -16,22 +16,20 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * @deprecated since 2026-06-20, superseded by {@see \App\Service\PolicyWizard\SectionExtension\TisaxSectionCatalogue}.
+ * @deprecated since 2026-06-20, superseded by the woven ISO policies (config/policy_norm_map.yaml).
  *
- * [DEPRECATED — superseded by TisaxSectionCatalogue]
+ * [DEPRECATED — superseded by the policy norm map]
  *
  * This command seeded stand-alone TISAX PolicyTemplate rows. The section-extension
- * catalogue pattern (TisaxSectionCatalogue registered via `app.policy_section_catalogue`
- * service tag) now delivers TISAX-specific prose as body_extension blocks on the existing
- * ISO 27001 baseline topics without requiring separate DB rows per standard.
+ * ISO 27001 topic policies are now written as one text for every norm: a further norm's
+ * requirements are rows in config/policy_norm_map.yaml and sentences in the ISO text.
  *
  * MIGRATION: Existing rows seeded by this command remain in the database and
- * continue to function (no row deletion is performed by the new catalogue).
- * New deployments should NOT run this command; TisaxSectionCatalogue is registered
- * automatically via the service tag and requires no explicit seeding step.
+ * continue to function (no row deletion is performed).
+ * New deployments should NOT run this command.
  *
  * Remove this command in a future major release once all existing TISAX-specific
- * PolicyTemplate rows have been migrated to the extension-catalogue pattern.
+ * PolicyTemplate rows have been migrated to the woven ISO policies.
  *
  * Policy-Wizard — seed the 10 TISAX (VDA ISA 5.x) Pflicht-
  * Richtlinien for the Automotive Supply Chain TISAX Pruefkatalog.

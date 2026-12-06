@@ -13,7 +13,7 @@ use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\ComplianceRequirementRepository;
 use App\Repository\DocumentRepository;
 use App\Repository\WorkflowInstanceRepository;
-use App\Service\PolicyWizard\SectionExtension\SectionExtensionRegistry;
+use App\Service\PolicyWizard\NormMap\PolicyNormMap;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
@@ -86,12 +86,12 @@ final readonly class CrossCoverageCalculator
     ];
 
     /**
-     * Maps section-extension catalogue standard tokens (as stored in
+     * Maps the norm keys of the norm map (as stored in
      * {@see WizardRun::getStandardsAdopted()}) to the uppercase framework
      * code used in {@see FRAMEWORK_DEFAULTS} / {@see FIELD_ACCESSORS}.
      *
      * GDPR is intentionally absent — its coverage is derived from section_keys
-     * via {@see collectGdprRefs}, not from SectionExtension::controlRefs.
+     * via {@see collectGdprRefs}, not from the norm map.
      * Adding a new standard here (e.g. 'nis2' → 'NIS2') also requires an
      * entry in {@see FRAMEWORK_DEFAULTS}.
      *
@@ -116,7 +116,7 @@ final readonly class CrossCoverageCalculator
         private ?ComplianceFrameworkRepository $complianceFrameworkRepository = null,
         private ?ComplianceRequirementRepository $complianceRequirementRepository = null,
         private LoggerInterface $logger = new NullLogger(),
-        private ?SectionExtensionRegistry $sectionExtensionRegistry = null,
+        private ?PolicyNormMap $normMap = null,
     ) {
     }
 
@@ -142,7 +142,7 @@ final readonly class CrossCoverageCalculator
         $coveredRefsByFramework['GDPR'] = [];
 
         // Pre-populate slots for standards whose coverage comes exclusively
-        // from section-extension catalogues (i.e. not from FIELD_ACCESSORS).
+        // from the norm map (i.e. not from FIELD_ACCESSORS).
         // Without this, the first array_merge below would trigger an
         // "Undefined array key" warning and the coverage loop would skip the code.
         foreach ($run->getStandardsAdopted() ?? [] as $standardToken) {
@@ -191,37 +191,19 @@ final readonly class CrossCoverageCalculator
                 ];
             }
 
-            // Section-extension path: for each adopted standard whose catalogue
-            // is registered, union the SectionExtension::controlRefs into the
-            // matching framework coverage bucket. array_unique() deduplicates
-            // against refs already contributed by FIELD_ACCESSORS above.
-            // Only ISO 27001 host policies receive extensions (DocumentGenerator), so
-            // only they may count the extension refs as covered.
-            if ($this->sectionExtensionRegistry !== null && $template->getStandard() === 'iso27001') {
-                $topic = $template->getTopic() ?? '';
-                foreach ($run->getStandardsAdopted() ?? [] as $standardToken) {
+            // Further norms: the requirements the policy text carries for each adopted norm
+            // (config/policy_norm_map.yaml) — the same rows the generator wove into the text,
+            // so nothing counts as covered that the policy does not say.
+            if ($this->normMap !== null && $template->getStandard() === 'iso27001') {
+                $rows = $this->normMap->rowsFor($template->getTopic() ?? '', $run->getStandardsAdopted() ?? []);
+                foreach ($rows as $standardToken => $references) {
                     $frameworkCode = self::SECTION_EXTENSION_FRAMEWORK_MAP[$standardToken] ?? null;
-                    if ($frameworkCode === null) {
-                        continue; // no mapping for this standard (e.g. 'iso27001', 'bsi')
-                    }
-                    $catalogue = $this->sectionExtensionRegistry->forStandard($standardToken);
-                    if ($catalogue === null || $topic === '') {
-                        continue;
-                    }
-                    $extensionRefs = [];
-                    foreach ($catalogue->sectionsForTopic($topic) as $section) {
-                        foreach ($section->controlRefs as $ref) {
-                            if ($ref !== '') {
-                                $extensionRefs[] = $ref;
-                            }
-                        }
-                    }
-                    if ($extensionRefs === []) {
+                    if ($frameworkCode === null || $references === []) {
                         continue;
                     }
                     $coveredRefsByFramework[$frameworkCode] = array_values(array_unique(array_merge(
-                        $coveredRefsByFramework[$frameworkCode],
-                        $extensionRefs,
+                        $coveredRefsByFramework[$frameworkCode] ?? [],
+                        array_map('strval', array_keys($references)),
                     )));
                 }
             }

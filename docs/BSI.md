@@ -409,24 +409,23 @@ zählen den SoA-Stand der ISO-Controls, die das amtliche BSI-Mapping der jeweili
 zuordnet. Wer ISO 27001 betreibt, sieht seinen GS++-Stand also ohne neue Eingaben. Den
 Erfüllungsgrad je Anforderung zeigt der Wizard getrennt davon als Katalogabdeckung von `BSI-GSPP`.
 
-**Policy-Wizard** (Standard „BSI Grundschutz++“). Jede der 25 ISO-27001-Richtlinien erhält
-einen Abschnitt „Ergänzung Grundschutz++“ mit den Anforderungen, die das BSI ihren
-Annex-A-Controls zuordnet. Die Tabelle nennt ID, Titel und Stufe. Die Leitlinie erhält
-zusätzlich die Anforderungen zu den ISO-Klauseln 4.3, 5.1–5.3 und 6.2 sowie den Verweis auf
-die Methodik nach 300-1. Der Compliance-Wizard-Check `gspp_policy_coverage` prüft, ob alle
-diese Richtlinien freigegeben oder veröffentlicht sind und mit Grundschutz++ erzeugt wurden
-(Tag `gspp-extension:applied`).
+**Policy-Wizard** (Standard „BSI Grundschutz++“). Die ISO-27001-Richtlinien sind ein Text für alle
+Normen: Welche Grundschutz++-Anforderungen eine Richtlinie umsetzt, steht als Zeile in
+`config/policy_norm_map.yaml` (Anforderung → Abschnitte). Mit dem Standard erscheint sie in der
+Normtabelle am Anfang der Richtlinie, und die Sätze mit `{{#gspp}}…{{/gspp}}` bleiben stehen; ein
+angehängter Ergänzungsabschnitt entfällt. Der Compliance-Wizard-Check `gspp_policy_coverage` prüft,
+ob jede Richtlinie mit Grundschutz++-Zeilen freigegeben oder veröffentlicht ist und mit
+Grundschutz++ erzeugt wurde (Tag `gspp-extension:applied`); die Kreuzabdeckung zählt dieselben Zeilen.
 
-Datengrundlage beider Wizards ist `reuse_map.json` im Katalogordner, die Abschnittstexte
-stehen in `translations/policy_gspp.{de,en}.yaml`. Beide erzeugt
-`python3 scripts/library/build_gspp_policy_sections.py` aus Katalog und Mappings.
-`GsppSectionCatalogueTest` schlägt fehl, sobald sie vom BSI-Mapping abweichen. Nach einem
-Katalog- oder Mapping-Update das Skript erneut laufen lassen.
+Datengrundlage des Compliance-Wizards ist `reuse_map.json` im Katalogordner (Praktik →
+Annex-A-Controls), erzeugt von `python3 scripts/library/build_gspp_reuse_map.py` aus Katalog und
+amtlichem Mapping. `GsppReuseMapTest` schlägt fehl, sobald sie vom BSI-Mapping abweicht, und prüft,
+dass jede Grundschutz++-ID der Normtabelle im Katalog steht. Nach einem Katalog- oder Mapping-Update
+das Skript erneut laufen lassen.
 
-Die Ergänzungsabschnitte aller anderen Standards (IT-Grundschutz, C5, NIS2, TISAX, SOC 2,
-ISO 27701, BCM) laufen seit dieser Änderung über denselben Weg
-(`SectionExtensionRegistry::appendBodyExtensions`). Vorher flossen sie nur in die
-Abdeckungsberechnung ein, im erzeugten Dokument fehlten sie.
+Alle anderen Standards (IT-Grundschutz, C5, NIS-2, DORA, TISAX, SOC 2, ISO 27701, BCM) stehen ebenso
+als Zeilen in der Normtabelle; die früheren angehängten Ergänzungsabschnitte und ihre Kataloge
+wurden mit dem Weben der Richtlinien (Dezember 2026) entfernt.
 
 ---
 
@@ -435,7 +434,7 @@ Abdeckungsberechnung ein, im erzeugten Dokument fehlten sie.
 | Norm | Version | Implementierung |
 |---|---|---|
 | BSI IT-Grundschutz-Kompendium | Edition 2023 | `LoadBsiItGrundschutzCatalogueCommand` |
-| BSI-Standard 300-1 (Grundschutz++) | Anwenderkatalog 2026-10 | `LoadBsiGrundschutzPlusPlusCommand`, Compliance-Wizard `bsi_gspp`, `GsppSectionCatalogue` (§ 14) |
+| BSI-Standard 300-1 (Grundschutz++) | Anwenderkatalog 2026-10 | `LoadBsiGrundschutzPlusPlusCommand`, Compliance-Wizard `bsi_gspp`, `config/policy_norm_map.yaml` (§ 14) |
 | BSI-Standard 200-1 | — | ISMS-Konzept (`BsiIsmsConceptPresentCheck`) |
 | BSI-Standard 200-2 | Kap. 3.6 | `AssetDependencyService` (Schutzbedarfsvererbung) |
 | BSI-Standard 200-3 | — | Risikoanalyse (Schutzbedarfsfelder) |

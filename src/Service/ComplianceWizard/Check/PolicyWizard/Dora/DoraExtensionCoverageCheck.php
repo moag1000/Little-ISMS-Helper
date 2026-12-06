@@ -10,16 +10,14 @@ use App\Repository\DocumentRepository;
 use App\Repository\EntityTagRepository;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckInterface;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckResult;
-use App\Service\PolicyWizard\DoraExtensionCatalogue;
+use App\Service\PolicyWizard\NormMap\PolicyNormMap;
 
 /**
- * DORA §10 — confirms every ISO 27001 topic listed in the
- * {@see DoraExtensionCatalogue} has its DORA extension applied to the
- * corresponding tenant Document.
+ * DORA §10 — confirms every ISO 27001 topic whose text carries DORA requirements
+ * ({@see PolicyNormMap::topicsFor()}) was generated with DORA adopted.
  *
- * The DocumentGenerator appends a `dora-extension:applied`
- * EntityTag to an ISO topic Document the moment its DORA extension
- * section is rendered into the body. This check verifies coverage:
+ * The DocumentGenerator tags an ISO topic Document `dora-extension:applied`
+ * when the DORA sentences and rows were woven into its text. This check verifies coverage:
  * for every catalogue topic where the tenant has a published ISO
  * Document, that Document MUST carry the marker.
  *
@@ -38,7 +36,7 @@ final class DoraExtensionCoverageCheck implements PolicyWizardCheckInterface
     public function __construct(
         private readonly DocumentRepository $documentRepository,
         private readonly EntityTagRepository $entityTagRepository,
-        private readonly DoraExtensionCatalogue $catalogue,
+        private readonly PolicyNormMap $normMap,
     ) {
     }
 
@@ -63,7 +61,7 @@ final class DoraExtensionCoverageCheck implements PolicyWizardCheckInterface
             );
         }
 
-        $expectedTopics = array_keys($this->catalogue->all());
+        $expectedTopics = $this->normMap->topicsFor(self::STANDARD);
         $coveredTopics = [];
         $missingTopics = [];
         $applicableTopics = 0;

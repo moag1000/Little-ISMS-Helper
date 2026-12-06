@@ -19,14 +19,13 @@ final class PolicyTranslationDomains
         'gdpr'      => ['policy_privacy_batch1', 'policy_privacy_sections'],
         'iso27001'  => ['policy_iso27001'],
         'iso27701'  => ['policy_iso27701'],
-        'bsi'       => ['policy_bsi', 'policy_bsi_batch1', 'policy_bsi_batch2', 'policy_bsi_batch3', 'policy_bsi_batch4', 'policy_bsi_batch5'],
-        'bcm'       => ['policy_bcm', 'policy_bcm_batch1', 'policy_bcm_batch2'],
+        'bsi'       => ['policy_bsi_batch1', 'policy_bsi_batch2', 'policy_bsi_batch3', 'policy_bsi_batch4', 'policy_bsi_batch5'],
+        'bcm'       => ['policy_bcm_batch1', 'policy_bcm_batch2'],
         'dora'      => ['policy_dora'],
         'soc2'      => ['policy_soc2'],
         'tisax'     => ['policy_tisax'],
         'nis2'      => ['policy_nis2'],
         'c5'        => ['policy_c5'],
-        'gspp'      => ['policy_gspp'],
         'kritis'    => ['policy_kritis'],
     ];
 
