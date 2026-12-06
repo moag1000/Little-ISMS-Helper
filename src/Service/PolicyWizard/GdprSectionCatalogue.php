@@ -34,18 +34,19 @@ use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
  * body, whereas the GDPR addon emits per-section `DocumentSection`
  * rows that drive the per-section approval gate.
  *
- * Sections (10 total per §0 Decision Matrix v2):
+ * Sections (10 total per §0 Decision Matrix v2; since 2026-12-06 the HR, classification, transfer and asset rows
+ * are hosted by the staff policy acceptable_use, into which those topics were merged):
  *
  *  | ISO Topic               | Section Key                       | GDPR Article            | Approval Role |
  *  |-------------------------|-----------------------------------|-------------------------|---------------|
  *  | acceptable_use          | gdpr_lawful_basis_workplace       | Art. 6, 9               | dpo           |
- *  | hr_security             | gdpr_dpo_mandate                  | Art. 37-39              | dpo           |
- *  | information_classification | gdpr_special_categories       | Art. 9                  | joint         |
+ *  | acceptable_use (HR)     | gdpr_dpo_mandate                  | Art. 37-39              | dpo           |
+ *  | acceptable_use (class.) | gdpr_special_categories       | Art. 9                  | joint         |
  *  | secure_development      | gdpr_privacy_by_design            | Art. 25                 | joint         |
  *  | secure_development      | gdpr_ai_systems                   | Art. 22 + EU AI Act     | dpo           |
  *  | supplier_relationships  | gdpr_joint_controllers            | Art. 26                 | dpo           |
- *  | information_transfer    | gdpr_international_transfers      | Art. 44-49 (Schrems II) | dpo           |
- *  | asset_management        | gdpr_retention_minimisation       | Art. 5(1)(c)+(e)        | joint         |
+ *  | acceptable_use (transf.)| gdpr_international_transfers      | Art. 44-49 (Schrems II) | dpo           |
+ *  | acceptable_use (assets) | gdpr_retention_minimisation       | Art. 5(1)(c)+(e)        | joint         |
  *  | incident_management     | gdpr_breach_72h                   | Art. 33                 | dpo           |
  *  | physical_security       | gdpr_premises_processing          | Art. 32                 | ciso          |
  */
@@ -70,13 +71,13 @@ final class GdprSectionCatalogue implements StandardSectionCatalogueInterface
             'approval_role' => DocumentSection::APPROVAL_ROLE_DPO,
         ],
         [
-            'iso_topic'     => 'hr_security',
+            'iso_topic'     => 'acceptable_use', // hr_security merged 2026-12-06
             'section_key'   => 'gdpr_dpo_mandate',
             'gdpr_articles' => ['Art. 37', 'Art. 38', 'Art. 39'],
             'approval_role' => DocumentSection::APPROVAL_ROLE_DPO,
         ],
         [
-            'iso_topic'     => 'information_classification',
+            'iso_topic'     => 'acceptable_use', // information_classification merged 2026-12-06
             'section_key'   => 'gdpr_special_categories',
             'gdpr_articles' => ['Art. 9'],
             'approval_role' => DocumentSection::APPROVAL_ROLE_JOINT,
@@ -100,13 +101,13 @@ final class GdprSectionCatalogue implements StandardSectionCatalogueInterface
             'approval_role' => DocumentSection::APPROVAL_ROLE_DPO,
         ],
         [
-            'iso_topic'     => 'information_transfer',
+            'iso_topic'     => 'acceptable_use', // information_transfer merged 2026-12-06
             'section_key'   => 'gdpr_international_transfers',
             'gdpr_articles' => ['Art. 44', 'Art. 45', 'Art. 46', 'Art. 47', 'Art. 48', 'Art. 49'],
             'approval_role' => DocumentSection::APPROVAL_ROLE_DPO,
         ],
         [
-            'iso_topic'     => 'asset_management',
+            'iso_topic'     => 'acceptable_use', // asset_management merged 2026-12-06
             'section_key'   => 'gdpr_retention_minimisation',
             'gdpr_articles' => ['Art. 5(1)(c)', 'Art. 5(1)(e)'],
             'approval_role' => DocumentSection::APPROVAL_ROLE_JOINT,

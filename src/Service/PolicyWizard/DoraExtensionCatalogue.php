@@ -34,8 +34,9 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
     /**
      * Static mapping `iso_topic_key` → `dora_article_refs`.
      *
-     * 12 ISO topics (identity management, logging, backup, network security, continuity, threat intelligence and
-     * project management were merged into other topics in 2026-12; their DORA requirements are woven into the receiving policies' text). The catalogue
+     * 8 ISO topics (identity management, logging, backup, network security, continuity, threat intelligence, project
+     * management, asset management, classification, transfer and mobile devices were merged into other topics in
+     * 2026-12; their DORA requirements are woven into the receiving policies' text). The catalogue
      * intentionally treats REPLACES the same way mechanically (append
      * a `## DORA-Erweiterung` section to the ISO body) because the
      * tenant's SoA still tracks the same Annex A control rows; the
@@ -60,18 +61,9 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
         // ICT risk-management framework (Art. 5-6) extends Cl. 4-6 + A.5.1.
         'top_level' => ['Art. 5', 'Art. 6'],
 
-        // ICT asset management (Art. 8) extends A.5.9 / A.5.10.
-        'asset_management' => ['Art. 8'],
-
-        // Identification + classification (Art. 8.1, 8.4) extends A.5.12.
-        'information_classification' => ['Art. 8.1', 'Art. 8.4'],
-
-        // Protection + prevention (Art. 9.4) extends the access,
-        // acceptable-use, transfer and mobile-device policies.
+        // Protection + prevention (Art. 9.4) extends the access policy and the staff policy.
         'access_control' => ['Art. 9.4'],
         'acceptable_use' => ['Art. 9.4'],
-        'information_transfer' => ['Art. 9.4'],
-        'mobile_device' => ['Art. 9.4'],
 
         // Cryptography extends A.8.24 (PQC + crypto-agility).
         'cryptography' => ['Art. 9.4.b'],

@@ -35,9 +35,6 @@ policy:
 
                             *Genehmigung: CISO + DPO (joint)*
                             *Genehmigungskette: {{ approval.chain }}*
-        hr_security:
-            v1:
-                gdpr_section:
                     gdpr_dpo_mandate:
                         title: 'Mandat und Stellung des Datenschutzbeauftragten'
                         body: |-
@@ -70,9 +67,6 @@ policy:
 
                             *Genehmigung: DPO*
                             *Genehmigungskette: {{ approval.chain }}*
-        information_classification:
-            v1:
-                gdpr_section:
                     gdpr_special_categories:
                         title: 'Besondere Kategorien personenbezogener Daten und Berufsgeheimnisse'
                         body: |-
@@ -100,6 +94,73 @@ policy:
 
                             ### 7. Drittlandtransfer
                             Übermittlungen in Drittländer ohne Angemessenheitsbeschluss bedürfen zwingender ergänzender Maßnahmen nach EDSA-Empfehlungen 01/2020 und einer TIA. Eine Stützung auf Art. 49 Abs. 1 lit. a DSGVO (ausdrückliche Einwilligung) ist nur als Einzelfall-Ausnahme zulässig.
+
+                            ---
+
+                            *Genehmigung: CISO + DPO (joint)*
+                            *Genehmigungskette: {{ approval.chain }}*
+                    gdpr_international_transfers:
+                        title: 'Internationale Datenübermittlungen, Schrems II und Standardvertragsklauseln'
+                        body: |-
+                            ## Übermittlung personenbezogener Daten in Drittländer
+
+                            *Abschnittsklasse: GDPR-Sektion zur Information-Transfer-Richtlinie | Norm-Anker: Art. 44 bis 49 DSGVO; EuGH C-311/18 *Schrems II* (16. Juli 2020); Durchführungsbeschluss (EU) 2021/914 der Kommission vom 4. Juni 2021 (Standardvertragsklauseln); EDSA-Empfehlungen 01/2020 zu ergänzenden Maßnahmen | Cross-Reference ISO/IEC 27001:2022 Annex A.5.14, A.5.31, A.5.20; ISO/IEC 27701:2025 Cl. 7.5.1 bis 7.5.4*
+
+                            ### 1. Geltungsbereich
+                            Dieser Abschnitt gilt für jede Übermittlung personenbezogener Daten aus dem EWR in ein Drittland im Sinne von Art. 44 DSGVO sowie für den Importerland-Zugriff aus einem Drittland auf im EWR gespeicherte Daten (EDSA-Leitlinien 05/2021). Er wird nur ausgelöst, wenn die Tenant-Einstellung `privacy.international_transfers=true` aktiv ist.
+
+                            ### 2. Stufenmodell der Übermittlungsgrundlagen
+                            Die Reihenfolge ist verbindlich: erstens ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO (z. B. Vereinigtes Königreich, Schweiz, Japan, Südkorea sowie das EU-US Data Privacy Framework für zertifizierte US-Empfänger). Zweitens geeignete Garantien nach Art. 46 DSGVO, insbesondere Standardvertragsklauseln nach Durchführungsbeschluss (EU) 2021/914 oder verbindliche interne Datenschutzvorschriften nach Art. 47 DSGVO. Drittens, nur in eng begrenzten Ausnahmefällen, Ausnahmen nach Art. 49 DSGVO; eine Routine-Verwendung ist unzulässig.
+
+                            ### 3. Schrems-II-Massstab
+                            In der Rechtssache C-311/18 (Urteil vom 16. Juli 2020) hat der EuGH den Privacy-Shield für ungültig erklärt und festgestellt, dass Standardvertragsklauseln zwar grundsätzlich gültig bleiben, ihre Wirksamkeit jedoch von der Rechtslage und den behördlichen Zugriffsbefugnissen im Drittland abhängt. Tragend war, dass das US-Recht (insbesondere FISA Section 702 und Executive Order 12333) Massenzugriffe ohne EU-äquivalentes Schutzniveau und ohne wirksamen Rechtsbehelf ermöglicht. Datenexporteure im EWR müssen daher im Einzelfall prüfen, ob das Übermittlungsinstrument durch ergänzende Maßnahmen so abzusichern ist, dass im Wesentlichen ein gleichwertiges Schutzniveau erreicht wird.
+
+                            ### 4. Standardvertragsklauseln (SCCs)
+                            Die {{ tenant.legal_name }} verwendet die Standardvertragsklauseln nach Durchführungsbeschluss (EU) 2021/914 in der jeweils einschlägigen Modul-Variante: Modul 1 (Verantwortlicher zu Verantwortlicher), Modul 2 (Verantwortlicher zu Auftragsverarbeiter), Modul 3 (Auftragsverarbeiter zu Auftragsverarbeiter), Modul 4 (Auftragsverarbeiter zu Verantwortlicher). Anlagen werden vollständig ausgefüllt; Beschreibung der Verarbeitung, TOMs, Sub-Auftragsverarbeiter-Liste und Streitbeilegung sind verbindlich. Zusätze, die das Schutzniveau senken, sind unzulässig.
+
+                            ### 5. Transfer Impact Assessment (TIA)
+                            Vor jeder neuen Drittland-Übermittlung führt die {{ tenant.legal_name }} eine TIA nach EDSA-Empfehlungen 01/2020 durch (Datencharakter, Zweck und Dauer, Empfängerlandschaft, anwendbares Recht und Zugriffspraxis, vorhandene Garantien und ergänzende Maßnahmen). Die TIA wird dokumentiert und mindestens alle 24 Monate sowie bei wesentlicher Änderung neu bewertet. {{ roles.dpo.fullName }} bestätigt das Ergebnis.
+
+                            ### 6. Ergänzende Maßnahmen
+                            Geeignete ergänzende Maßnahmen umfassen Ende-zu-Ende-Verschlüsselung mit Schlüsselverwahrung im EWR, Pseudonymisierung, geteilte Verarbeitung mit getrennten Schlüsselbruchstücken, Transparenzbericht-Vereinbarungen, Anfechtungsrechte gegen behördliche Zugriffsanordnungen, Empfängerwahl in Sektoren mit eingeschränktem Zugriffsrisiko und vertragliche Nutzungsbeschränkungen. Reichen sie nicht aus, ist die Übermittlung zu unterlassen oder zu beenden.
+
+                            ### 7. Ausnahmen nach Art. 49 DSGVO
+                            Ausnahmen sind eng auszulegen, je Einzelfall zu dokumentieren und bedürfen einer ausdrücklichen Genehmigung von {{ roles.dpo.fullName }}. Ausdrückliche Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO setzt vorherige Information über die spezifischen Risiken voraus; eine Routine-Stützung ist unzulässig.
+
+                            ### 8. Lieferantensteuerung und Sub-Auftragsverarbeiter
+                            Sub-Auftragsverarbeiter in Drittländern werden im Lieferantenregister mit Verarbeitungsort, Übermittlungsinstrument und TIA-Status erfasst. Wechsel werden gemäß Modul 2 bzw. 3 der SCCs kontrolliert.
+
+                            ---
+
+                            *Genehmigung: CISO + DPO (joint)*
+                            *Genehmigungskette: {{ approval.chain }}*
+                    gdpr_retention_minimisation:
+                        title: 'Datenminimierung, Speicherbegrenzung und Löschung'
+                        body: |-
+                            ## Datenminimierung und Löschpflichten im Asset-Lebenszyklus
+
+                            *Abschnittsklasse: GDPR-Sektion zur Asset-Management-Richtlinie | Norm-Anker: Art. 5 Abs. 1 lit. c und lit. e DSGVO; § 35 BDSG-neu; BSI-Standard 200-2 sowie BSI-Baustein CON.6 *Löschen und Vernichten* | Cross-Reference ISO/IEC 27001:2022 Annex A.5.9, A.5.10, A.8.10, A.8.13; ISO/IEC 27701:2025 Cl. 7.4.7*
+
+                            ### 1. Geltungsbereich
+                            Dieser Abschnitt erweitert die Asset-Management-Richtlinie um Anforderungen an Datenminimierung (Art. 5 Abs. 1 lit. c DSGVO) und Speicherbegrenzung (Art. 5 Abs. 1 lit. e DSGVO). Erfasst sind alle Informations-Assets mit personenbezogenen Daten, einschließlich Datenbanken, Dateiablagen, Backups, Archive, Logs, Reports und Endgeräte.
+
+                            ### 2. Grundsatz der Datenminimierung
+                            Bei Spezifikation und Betrieb eines Assets werden nur die für den Verarbeitungszweck angemessenen, erheblichen und auf das notwendige Maß beschränkten personenbezogenen Daten erhoben und verarbeitet. Felder ohne dokumentierten Zweck werden weder erhoben noch gespeichert. Asset-Owner dokumentieren je Asset Datenkategorien und Felder im Inventar; Änderungen werden im Change-Verfahren mit datenschutzrechtlicher Prüfung von {{ roles.dpo.fullName }} begleitet.
+
+                            ### 3. Speicherbegrenzung und Aufbewahrungsmatrix
+                            Die zentrale Aufbewahrungs- und Löschmatrix der {{ tenant.legal_name }} (Single Source of Truth gemäß Aufbewahrungs-Schedule) ordnet jeder Datenkategorie eine maximale Aufbewahrungsdauer zu. Asset-Owner verknüpfen Assets mit Datenkategorien; Löschfristen werden technisch durch automatisierte Löschjobs, Storage-Lifecycle-Regeln oder dokumentierte manuelle Routinen durchgesetzt. Anwendungen mit personenbezogenen Daten ohne dokumentierte Löschlösung sind nicht produktivfähig.
+
+                            ### 4. Löschung, Anonymisierung und Pseudonymisierung
+                            Löschung nach Art. 17 DSGVO setzt voraus, dass die Daten ohne unverhältnismäßigen Aufwand nicht wieder herstellbar sind. Anonymisierung ändert die Datenqualität nach Art. 4 Nr. 1 DSGVO und entzieht die Daten dem Anwendungsbereich der DSGVO; sie ist zulässig, sofern unumkehrbar nach ErwGr. 26 DSGVO. Pseudonymisierung nach Art. 4 Nr. 5 DSGVO entzieht die Daten nicht dem Anwendungsbereich und ist daher ergänzende Sicherheitsmassnahme, kein Ersatz für Löschung. Verfahren werden je Asset im Löschkonzept dokumentiert.
+
+                            ### 5. BSI CON.6 *Löschen und Vernichten*
+                            Für physische und logische Löschverfahren gilt BSI CON.6 als Mindestmassstab. Datenträger werden vor Wiederverwendung oder Aussonderung nach CON.6.A2 sicher gelöscht; Vernichtung defekter Träger erfolgt zertifiziert nach DIN 66399 in der je Datenkategorie erforderlichen Schutzklasse; Verantwortung ist im Asset-Inventar einer Rolle zugeordnet. Die CON.6-Querverweisung ist in der Löschmatrix dokumentiert.
+
+                            ### 6. Backup, Wiederherstellung, Archivierung
+                            Backups gelten als Verarbeitung. Der Löschanspruch wirkt grundsätzlich auf Backup-Bestände; aufgrund technischer Realitäten wird ein Lösch- bzw. Maskierungsverfahren mit dokumentierter Karenzfrist verwendet, die im Löschkonzept transparent ist und Betroffenen auf Anfrage erläutert wird. Archive sind zweckgebundene Sonderbestände mit eigener Rechtsgrundlage (z. B. HGB/AO-Aufbewahrung); sie unterliegen separater Zugriffskontrolle und werden bei Wegfall des Aufbewahrungsgrundes gelöscht.
+
+                            ### 7. Erfolgsnachweis
+                            Löschvorgänge werden revisionssicher protokolliert (A.8.15). Asset-Owner und {{ roles.dpo.fullName }} prüfen Stichproben der Löschwirksamkeit mindestens jährlich; die Ergebnisse fließen in den Datenschutz-Jahresbericht ein.
 
                             ---
 
@@ -205,79 +266,6 @@ policy:
 
                             ### 7. Beendigung
                             Endet die gemeinsame Verarbeitung, wird die Vereinbarung kontrolliert beendet: Datenrückgabe oder -löschung nach Art. 17 DSGVO, Schließung der Anlaufstellen, Information der Betroffenen soweit erforderlich, Aktualisierung von Verzeichnis und Lieferantenregister.
-
-                            ---
-
-                            *Genehmigung: CISO + DPO (joint)*
-                            *Genehmigungskette: {{ approval.chain }}*
-        information_transfer:
-            v1:
-                gdpr_section:
-                    gdpr_international_transfers:
-                        title: 'Internationale Datenübermittlungen, Schrems II und Standardvertragsklauseln'
-                        body: |-
-                            ## Übermittlung personenbezogener Daten in Drittländer
-
-                            *Abschnittsklasse: GDPR-Sektion zur Information-Transfer-Richtlinie | Norm-Anker: Art. 44 bis 49 DSGVO; EuGH C-311/18 *Schrems II* (16. Juli 2020); Durchführungsbeschluss (EU) 2021/914 der Kommission vom 4. Juni 2021 (Standardvertragsklauseln); EDSA-Empfehlungen 01/2020 zu ergänzenden Maßnahmen | Cross-Reference ISO/IEC 27001:2022 Annex A.5.14, A.5.31, A.5.20; ISO/IEC 27701:2025 Cl. 7.5.1 bis 7.5.4*
-
-                            ### 1. Geltungsbereich
-                            Dieser Abschnitt gilt für jede Übermittlung personenbezogener Daten aus dem EWR in ein Drittland im Sinne von Art. 44 DSGVO sowie für den Importerland-Zugriff aus einem Drittland auf im EWR gespeicherte Daten (EDSA-Leitlinien 05/2021). Er wird nur ausgelöst, wenn die Tenant-Einstellung `privacy.international_transfers=true` aktiv ist.
-
-                            ### 2. Stufenmodell der Übermittlungsgrundlagen
-                            Die Reihenfolge ist verbindlich: erstens ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO (z. B. Vereinigtes Königreich, Schweiz, Japan, Südkorea sowie das EU-US Data Privacy Framework für zertifizierte US-Empfänger). Zweitens geeignete Garantien nach Art. 46 DSGVO, insbesondere Standardvertragsklauseln nach Durchführungsbeschluss (EU) 2021/914 oder verbindliche interne Datenschutzvorschriften nach Art. 47 DSGVO. Drittens, nur in eng begrenzten Ausnahmefällen, Ausnahmen nach Art. 49 DSGVO; eine Routine-Verwendung ist unzulässig.
-
-                            ### 3. Schrems-II-Massstab
-                            In der Rechtssache C-311/18 (Urteil vom 16. Juli 2020) hat der EuGH den Privacy-Shield für ungültig erklärt und festgestellt, dass Standardvertragsklauseln zwar grundsätzlich gültig bleiben, ihre Wirksamkeit jedoch von der Rechtslage und den behördlichen Zugriffsbefugnissen im Drittland abhängt. Tragend war, dass das US-Recht (insbesondere FISA Section 702 und Executive Order 12333) Massenzugriffe ohne EU-äquivalentes Schutzniveau und ohne wirksamen Rechtsbehelf ermöglicht. Datenexporteure im EWR müssen daher im Einzelfall prüfen, ob das Übermittlungsinstrument durch ergänzende Maßnahmen so abzusichern ist, dass im Wesentlichen ein gleichwertiges Schutzniveau erreicht wird.
-
-                            ### 4. Standardvertragsklauseln (SCCs)
-                            Die {{ tenant.legal_name }} verwendet die Standardvertragsklauseln nach Durchführungsbeschluss (EU) 2021/914 in der jeweils einschlägigen Modul-Variante: Modul 1 (Verantwortlicher zu Verantwortlicher), Modul 2 (Verantwortlicher zu Auftragsverarbeiter), Modul 3 (Auftragsverarbeiter zu Auftragsverarbeiter), Modul 4 (Auftragsverarbeiter zu Verantwortlicher). Anlagen werden vollständig ausgefüllt; Beschreibung der Verarbeitung, TOMs, Sub-Auftragsverarbeiter-Liste und Streitbeilegung sind verbindlich. Zusätze, die das Schutzniveau senken, sind unzulässig.
-
-                            ### 5. Transfer Impact Assessment (TIA)
-                            Vor jeder neuen Drittland-Übermittlung führt die {{ tenant.legal_name }} eine TIA nach EDSA-Empfehlungen 01/2020 durch (Datencharakter, Zweck und Dauer, Empfängerlandschaft, anwendbares Recht und Zugriffspraxis, vorhandene Garantien und ergänzende Maßnahmen). Die TIA wird dokumentiert und mindestens alle 24 Monate sowie bei wesentlicher Änderung neu bewertet. {{ roles.dpo.fullName }} bestätigt das Ergebnis.
-
-                            ### 6. Ergänzende Maßnahmen
-                            Geeignete ergänzende Maßnahmen umfassen Ende-zu-Ende-Verschlüsselung mit Schlüsselverwahrung im EWR, Pseudonymisierung, geteilte Verarbeitung mit getrennten Schlüsselbruchstücken, Transparenzbericht-Vereinbarungen, Anfechtungsrechte gegen behördliche Zugriffsanordnungen, Empfängerwahl in Sektoren mit eingeschränktem Zugriffsrisiko und vertragliche Nutzungsbeschränkungen. Reichen sie nicht aus, ist die Übermittlung zu unterlassen oder zu beenden.
-
-                            ### 7. Ausnahmen nach Art. 49 DSGVO
-                            Ausnahmen sind eng auszulegen, je Einzelfall zu dokumentieren und bedürfen einer ausdrücklichen Genehmigung von {{ roles.dpo.fullName }}. Ausdrückliche Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO setzt vorherige Information über die spezifischen Risiken voraus; eine Routine-Stützung ist unzulässig.
-
-                            ### 8. Lieferantensteuerung und Sub-Auftragsverarbeiter
-                            Sub-Auftragsverarbeiter in Drittländern werden im Lieferantenregister mit Verarbeitungsort, Übermittlungsinstrument und TIA-Status erfasst. Wechsel werden gemäß Modul 2 bzw. 3 der SCCs kontrolliert.
-
-                            ---
-
-                            *Genehmigung: CISO + DPO (joint)*
-                            *Genehmigungskette: {{ approval.chain }}*
-        asset_management:
-            v1:
-                gdpr_section:
-                    gdpr_retention_minimisation:
-                        title: 'Datenminimierung, Speicherbegrenzung und Löschung'
-                        body: |-
-                            ## Datenminimierung und Löschpflichten im Asset-Lebenszyklus
-
-                            *Abschnittsklasse: GDPR-Sektion zur Asset-Management-Richtlinie | Norm-Anker: Art. 5 Abs. 1 lit. c und lit. e DSGVO; § 35 BDSG-neu; BSI-Standard 200-2 sowie BSI-Baustein CON.6 *Löschen und Vernichten* | Cross-Reference ISO/IEC 27001:2022 Annex A.5.9, A.5.10, A.8.10, A.8.13; ISO/IEC 27701:2025 Cl. 7.4.7*
-
-                            ### 1. Geltungsbereich
-                            Dieser Abschnitt erweitert die Asset-Management-Richtlinie um Anforderungen an Datenminimierung (Art. 5 Abs. 1 lit. c DSGVO) und Speicherbegrenzung (Art. 5 Abs. 1 lit. e DSGVO). Erfasst sind alle Informations-Assets mit personenbezogenen Daten, einschließlich Datenbanken, Dateiablagen, Backups, Archive, Logs, Reports und Endgeräte.
-
-                            ### 2. Grundsatz der Datenminimierung
-                            Bei Spezifikation und Betrieb eines Assets werden nur die für den Verarbeitungszweck angemessenen, erheblichen und auf das notwendige Maß beschränkten personenbezogenen Daten erhoben und verarbeitet. Felder ohne dokumentierten Zweck werden weder erhoben noch gespeichert. Asset-Owner dokumentieren je Asset Datenkategorien und Felder im Inventar; Änderungen werden im Change-Verfahren mit datenschutzrechtlicher Prüfung von {{ roles.dpo.fullName }} begleitet.
-
-                            ### 3. Speicherbegrenzung und Aufbewahrungsmatrix
-                            Die zentrale Aufbewahrungs- und Löschmatrix der {{ tenant.legal_name }} (Single Source of Truth gemäß Aufbewahrungs-Schedule) ordnet jeder Datenkategorie eine maximale Aufbewahrungsdauer zu. Asset-Owner verknüpfen Assets mit Datenkategorien; Löschfristen werden technisch durch automatisierte Löschjobs, Storage-Lifecycle-Regeln oder dokumentierte manuelle Routinen durchgesetzt. Anwendungen mit personenbezogenen Daten ohne dokumentierte Löschlösung sind nicht produktivfähig.
-
-                            ### 4. Löschung, Anonymisierung und Pseudonymisierung
-                            Löschung nach Art. 17 DSGVO setzt voraus, dass die Daten ohne unverhältnismäßigen Aufwand nicht wieder herstellbar sind. Anonymisierung ändert die Datenqualität nach Art. 4 Nr. 1 DSGVO und entzieht die Daten dem Anwendungsbereich der DSGVO; sie ist zulässig, sofern unumkehrbar nach ErwGr. 26 DSGVO. Pseudonymisierung nach Art. 4 Nr. 5 DSGVO entzieht die Daten nicht dem Anwendungsbereich und ist daher ergänzende Sicherheitsmassnahme, kein Ersatz für Löschung. Verfahren werden je Asset im Löschkonzept dokumentiert.
-
-                            ### 5. BSI CON.6 *Löschen und Vernichten*
-                            Für physische und logische Löschverfahren gilt BSI CON.6 als Mindestmassstab. Datenträger werden vor Wiederverwendung oder Aussonderung nach CON.6.A2 sicher gelöscht; Vernichtung defekter Träger erfolgt zertifiziert nach DIN 66399 in der je Datenkategorie erforderlichen Schutzklasse; Verantwortung ist im Asset-Inventar einer Rolle zugeordnet. Die CON.6-Querverweisung ist in der Löschmatrix dokumentiert.
-
-                            ### 6. Backup, Wiederherstellung, Archivierung
-                            Backups gelten als Verarbeitung. Der Löschanspruch wirkt grundsätzlich auf Backup-Bestände; aufgrund technischer Realitäten wird ein Lösch- bzw. Maskierungsverfahren mit dokumentierter Karenzfrist verwendet, die im Löschkonzept transparent ist und Betroffenen auf Anfrage erläutert wird. Archive sind zweckgebundene Sonderbestände mit eigener Rechtsgrundlage (z. B. HGB/AO-Aufbewahrung); sie unterliegen separater Zugriffskontrolle und werden bei Wegfall des Aufbewahrungsgrundes gelöscht.
-
-                            ### 7. Erfolgsnachweis
-                            Löschvorgänge werden revisionssicher protokolliert (A.8.15). Asset-Owner und {{ roles.dpo.fullName }} prüfen Stichproben der Löschwirksamkeit mindestens jährlich; die Ergebnisse fließen in den Datenschutz-Jahresbericht ein.
 
                             ---
 

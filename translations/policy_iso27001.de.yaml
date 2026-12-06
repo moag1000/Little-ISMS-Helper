@@ -66,7 +66,7 @@ policy:
                     Diese Leitlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei wesentlichen Änderungen, etwa des Geltungsbereichs, der obersten Leitung, der Rechtslage oder nach einem erheblichen Sicherheitsvorfall. Das Ergebnis geht in die Managementbewertung ein. Frühere Versionen bleiben mit ihrer Freigabe nachvollziehbar.{{#nis2}} Unabhängig davon überprüfen die Leitungsorgane die Leitlinie mindestens jährlich sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen der Betriebsabläufe oder Risiken und dokumentieren das Ergebnis. Die Leitlinie wird mit dem Datum ihrer förmlichen Genehmigung durch die Leitungsorgane geführt.{{/nis2}}{{#dora}} Der IKT-Risikomanagementrahmen wird mindestens einmal jährlich, nach schwerwiegenden IKT-bezogenen Vorfällen und nach Feststellungen der Aufsicht, aus Tests oder Audits dokumentiert und überprüft, und er wird regelmäßig intern revidiert.{{/dora}}
 
                     ## 10. Kommunikation
-                    Diese Leitlinie steht allen Beschäftigten und den betroffenen Dritten zur Verfügung: beim Eintritt, in der Sensibilisierung nach der Richtlinie zur Personalsicherheit und über die Verträge mit Dritten. Beschäftigte bestätigen, dass sie die Leitlinie zur Kenntnis genommen haben. Veröffentlicht wird sie nur, wenn die oberste Leitung das freigibt.
+                    Diese Leitlinie steht allen Beschäftigten und den betroffenen Dritten zur Verfügung: beim Eintritt, in der Sensibilisierung nach der Richtlinie zum Umgang mit Informationen und Werten und über die Verträge mit Dritten. Beschäftigte bestätigen, dass sie die Leitlinie zur Kenntnis genommen haben. Veröffentlicht wird sie nur, wenn die oberste Leitung das freigibt.
 
                     ## 11. Begriffe und Definitionen
                     Es gelten die Begriffsbestimmungen der Normen in der Tabelle am Anfang. Wesentliche Begriffe:
@@ -97,7 +97,7 @@ policy:
                     | anlassbezogen (auch: ad hoc) | zusätzlich zum Turnus, sobald ein Anlass eintritt: wesentliche Änderung, Sicherheitsvorfall, Auditfeststellung oder neue rechtliche Anforderung | – |
 
                     ## 12. Verstöße
-                    Verstöße gegen diese Leitlinie oder die Richtlinien werden nach der Richtlinie zur Personalsicherheit behandelt; bei Dritten gelten die vertraglichen Folgen.
+                    Verstöße gegen diese Leitlinie oder die Richtlinien werden nach der Richtlinie zum Umgang mit Informationen und Werten behandelt; bei Dritten gelten die vertraglichen Folgen.
 
                     ## 13. Themenspezifische Richtlinien
                     Diese Leitlinie wird durch themenspezifische Richtlinien konkretisiert. Welche gelten, steht mit Version und Freigabe in der Dokumentenlenkung des ISMS.{{#nis2}} Die Liste der geltenden Richtlinien sowie der aufzubewahrenden Dokumente mit ihrer Aufbewahrungsdauer ist Teil des Konzepts für die Sicherheit der Netz- und Informationssysteme.{{/nis2}}
@@ -113,48 +113,155 @@ policy:
                         placeholder: 'Beispiel: "Als Finanzdienstleister sind wir verstärkt durch gezielte Phishing-Angriffe sowie Supply-Chain-Kompromittierungen bedroht. Daraus abgeleitete Schwerpunkte: TPP-Register, Exit-Strategien für kritische Anbieter, regelmäßige Threat-Intelligence-Auswertung gemäß A.5.7."'
         acceptable_use:
             v1:
-                title: 'Richtlinie zur akzeptablen Nutzung von Informationen und Werten'
+                title: 'Richtlinie zum Umgang mit Informationen und Werten'
                 body: |-
-                    # Richtlinie zur akzeptablen Nutzung von Informationen und Werten der {{ tenant.legal_name }}
+                    # Richtlinie zum Umgang mit Informationen und Werten der {{ tenant.legal_name }}
 
                     ## 1. Zweck
-                    Diese Richtlinie legt fest, wie Informationen, Geräte, Anwendungen und Dienste der {{ tenant.legal_name }} genutzt werden dürfen. Sie fasst die Regeln zusammen, die jede Person im Arbeitsalltag selbst einhält; die technischen und organisatorischen Vorgaben stehen in den themenspezifischen Richtlinien, auf die sie verweist.
+                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informationen und Werte erfasst, einstuft, kennzeichnet, überträgt, aufbewahrt und löscht, wie Informationen, Geräte, Anwendungen und Dienste im Arbeitsalltag und außerhalb der Standorte genutzt werden und wie die Informationssicherheit vor, während und nach einer Beschäftigung sichergestellt ist. Sie fasst die Regeln zusammen, die jede Person im Arbeitsalltag selbst einhält; technische Vorgaben stehen in den themenspezifischen Richtlinien, auf die sie verweist.
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Beschäftigten, die Mitglieder der Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} haben. Sie gilt für alle Informationen, gleich in welcher Form, und für alle Geräte, Anwendungen und Dienste, die die {{ tenant.legal_name }} bereitstellt oder freigegeben hat.
+                    Die Richtlinie gilt für alle Informationen der {{ tenant.legal_name }} und die ihr anvertrauten Informationen Dritter, gleich in welcher Form (digital, Papier, mündlich), über ihren ganzen Lebenszyklus, für alle Werte im Geltungsbereich des Informationssicherheits-Managementsystems (Hardware, Software, Cloud-Dienste, Netze, Datenträger und unterstützende Dienste, auch an externen Standorten und bei Dienstleistern), für jede Übertragung von Informationen und für dienstliche und genehmigte private Geräte, auch im Homeoffice, unterwegs und auf Reisen. Sie gilt für alle Beschäftigten unabhängig von der Form der Beschäftigung, für die Mitglieder der Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} haben; für Externe gilt sie über die Verträge mit ihren Arbeitgebern.
 
                     ## 3. Grundsätze
-                    Informationen und Werte der {{ tenant.legal_name }} werden für dienstliche Zwecke genutzt; private Nutzung ist nur in dem Umfang zulässig, den die {{ tenant.legal_name }} schriftlich geregelt hat. Jede Person greift nur auf Informationen zu, die sie für ihre Aufgabe braucht, und behandelt sie nach ihrer Klassifizierung gemäß der Richtlinie zur Klassifizierung und Handhabung von Informationen. Schutzmechanismen werden weder abgeschaltet noch umgangen. Wer nicht sicher ist, ob eine Nutzung zulässig ist, fragt vorher den CISO.{{#nis2}} Die Regeln dieser Richtlinie sind die grundlegenden Verfahren der Cyberhygiene für Nutzer; sie gelten auch für die Mitglieder der Leitungsorgane und, soweit angemessen, für direkte Anbieter und Diensteanbieter.{{/nis2}}
+                    Informationen und Werte der {{ tenant.legal_name }} werden für dienstliche Zwecke genutzt; private Nutzung ist nur in dem Umfang zulässig, den die {{ tenant.legal_name }} schriftlich geregelt hat. Jede Person greift nur auf Informationen zu, die sie für ihre Aufgabe braucht, und behandelt sie nach ihrer Klassifizierung (Abschnitte 6 bis 12). Schutzmechanismen werden weder abgeschaltet noch umgangen. Wer nicht sicher ist, ob eine Nutzung zulässig ist, fragt vorher den CISO.{{#nis2}} Die Regeln dieser Richtlinie sind die grundlegenden Verfahren der Cyberhygiene für Nutzer; sie gelten auch für die Mitglieder der Leitungsorgane und, soweit angemessen, für direkte Anbieter und Diensteanbieter.{{/nis2}}
 
-                    ## 4. Geräte, Anwendungen und Speicherorte
+                    ## 4. Inventar der Werte
+                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
+
+                    ## 5. Verantwortung für Werte
+                    Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
+
+                    ## 6. Klassifizierungsschema
+                    Informationen und Werte werden nach den Anforderungen an Vertraulichkeit, Integrität und Verfügbarkeit{{#nis2}} sowie Authentizität{{/nis2}} eingestuft; die Stufe gibt den Schutz an, den Sensibilität, Kritikalität, Risiko und Geschäftswert verlangen. Für die Vertraulichkeit gilt ein Schema mit {{ data.classification_levels }} Stufen:
+
+                    - **Öffentlich:** zur Veröffentlichung freigegeben, etwa Pressemitteilungen oder Inhalte der Webseite.
+                    - **Intern:** für Beschäftigte und berechtigte Dritte bestimmt, etwa Prozessbeschreibungen.
+                    - **Vertraulich:** eine unbefugte Offenlegung kann erheblichen Schaden verursachen, etwa bei Verträgen, Kunden- und Personaldaten oder sicherheitsrelevanten Konfigurationen.
+                    - **Streng vertraulich** (nur im vierstufigen Schema): eine unbefugte Offenlegung kann die {{ tenant.legal_name }} existenziell gefährden, etwa bei Geschäftsgeheimnissen oder kryptografischen Schlüsseln.
+
+                    Für Integrität und Verfügbarkeit gelten die Stufen normal, hoch und sehr hoch. Die Verfügbarkeitsanforderungen richten sich nach den Wiederherstellungszielen aus der Business-Impact-Analyse.{{#dora}} Eingestuft werden auch die IKT-gestützten Geschäftsfunktionen mit ihren Rollen und Verantwortlichkeiten und die Informations- und IKT-Werte, die sie unterstützen, mit ihren Abhängigkeiten; ob eine Funktion kritisch oder wichtig ist, ergibt sich aus der Business-Impact-Analyse. Die Einstufung und ihre Dokumentation werden mindestens einmal jährlich überprüft.{{/dora}}
+
+                    ## 7. Einstufung und ihre Überprüfung
+                    Wer eine Information erstellt oder übernimmt, stuft sie ein; verantwortlich für die Einstufung ist die für den Wert verantwortliche Person aus dem Inventar. Werden Informationen zusammengeführt, gilt die höchste Stufe der Bestandteile, und eine Sammlung kann höher einzustufen sein als ihre Teile. Bei Zweifeln wird die höhere Stufe gewählt. Informationen Dritter werden mindestens so eingestuft, wie es die Vereinbarung mit ihnen verlangt.
+
+                    Die verantwortlichen Personen überprüfen die Einstufung ihrer Informationen und Werte regelmäßig und bei wesentlichen Änderungen. Eine Herabstufung entscheidet die verantwortliche Person; sie wird dokumentiert.
+
+                    ## 8. Kennzeichnung
+                    Informationen ab der Stufe intern werden gekennzeichnet: Dokumente in Kopf- oder Fußzeile, E-Mails im Betreff oder über eine Markierung des Mailsystems, Papier auf jeder Seite, Datenträger mit einem Etikett. Die Kennzeichnung selbst verrät keine vertraulichen Inhalte. Wo Systeme Markierungen unterstützen, werden sie als Metadaten gesetzt, damit Schutzmaßnahmen sie auswerten können. Informationen ohne Kennzeichnung gelten als intern.
+
+                    ## 9. Handhabung je Stufe
+                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt.
+
+                    | Stufe | Zugriff und Speicherung | Weitergabe | Vernichtung |
+                    |---|---|---|---|
+                    | Öffentlich | keine Einschränkung | erst nach Freigabe zur Veröffentlichung | normale Entsorgung |
+                    | Intern | nur zugelassene Speicherorte und Systeme | an Externe nur mit Vertraulichkeitsvereinbarung und verschlüsselt | Vernichtung, die eine Rekonstruktion nur mit erheblichem Aufwand erlaubt |
+                    | Vertraulich | Zugriff nur nach Bedarf, gespeichert verschlüsselt | nur an namentlich Berechtigte, verschlüsselt, über zugelassene Wege | sicheres Löschen oder Vernichtung mit Nachweis |
+                    | Streng vertraulich | Zugriff einzeln freigegeben und protokolliert, gespeichert verschlüsselt | nur mit Freigabe der verantwortlichen Person, Ende-zu-Ende-verschlüsselt | Vernichtung, die eine Rekonstruktion ausschließt, mit Nachweis |
+
+                    Verfahren und Schlüssellängen der Verschlüsselung stehen in der Kryptografie-Richtlinie, die Übertragungswege in den Abschnitten 13 bis 17, Lagerung und Transport von Datenträgern in der Richtlinie zur physischen Sicherheit, die Zugriffsrechte in der Zugriffsrichtlinie.{{#dora}} Werden Informations- oder IKT-Werte von einem IKT-Drittdienstleister betrieben, gelten die Anforderungen ihrer Stufe auch dort und werden vertraglich vereinbart.{{/dora}}
+
+                    ## 10. Aufbewahrung von Aufzeichnungen
+                    Für jede Kategorie von Aufzeichnungen ist eine Aufbewahrungsfrist festgelegt, die sich aus gesetzlichen, behördlichen und vertraglichen Pflichten und dem geschäftlichen Bedarf ergibt; die Pflichten dahinter stehen im Register „Rechtliche und vertragliche Anforderungen“. Aufzeichnungen werden über die ganze Frist vor Verlust, Verfälschung und unbefugtem Zugriff geschützt und bleiben lesbar, auch wenn Formate oder Datenträger wechseln.
+
+                    ## 11. Löschung und Aussonderung
+                    Informationen werden gelöscht, sobald die Aufbewahrungsfrist abgelaufen ist oder sie nicht mehr benötigt werden, auch Kopien, Datensicherungen und Daten bei Dienstleistern. Das Löschverfahren richtet sich nach der Stufe; Löschungen vertraulicher und streng vertraulicher Informationen werden nachgewiesen.
+
+                    Geräte und Datenträger werden nach der Richtlinie zur physischen Sicherheit gelöscht oder vernichtet, bevor sie entsorgt, weitergegeben oder wiederverwendet werden. Der Inventareintrag wird mit dem Nachweis geschlossen.
+
+                    ## 12. Schutz vor Datenabfluss
+                    Auf Systemen, Endgeräten und Übertragungswegen, die vertrauliche oder streng vertrauliche Informationen verarbeiten, sind Maßnahmen gegen unbefugten Abfluss eingerichtet, etwa Sperren für nicht zugelassene Speicherorte und Prüfungen beim Versand nach außen. Die Maßnahmen werten die Kennzeichnung aus. Bei der Überwachung werden die Rechte der Beschäftigten gewahrt.
+
+                    ## 13. Übertragung von Informationen
+                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in Abschnitt 9. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es sofort als Sicherheitsereignis.
+
+                    ## 14. Elektronische Übertragung
+                    - **E-Mail:** Das Mailsystem verschlüsselt den Transport. Vertrauliche Informationen werden Ende-zu-Ende-verschlüsselt oder über einen zugelassenen Dateiaustausch geteilt; unterstützt die Gegenstelle keine Verschlüsselung, wird ein anderer zugelassener Weg gewählt.
+                    - **Dateiaustausch:** Nur zugelassene Dienste werden genutzt, private Cloud-Dienste nicht. Freigaben an Externe gehen an benannte Empfänger und sind befristet.
+                    - **Chat, Telefon und Videokonferenz:** Nur zugelassene Dienste mit verschlüsselter Übertragung werden genutzt. Vertrauliche Inhalte werden nur über Dienste ausgetauscht, die für diese Stufe freigegeben sind.{{#nis2}} Für Sprach-, Video- und Textkommunikation werden gesicherte Lösungen eingesetzt und, wo nötig, ein gesichertes Notfallkommunikationssystem innerhalb der {{ tenant.legal_name }}, das auch bei Ausfall der üblichen Wege funktioniert.{{/nis2}}
+                    - **Schnittstellen:** Automatisierte Schnittstellen zu Externen werden vor der Inbetriebnahme freigegeben und übertragen verschlüsselt und authentisiert.
+
+                    Absender, Links und Anhänge werden vor dem Öffnen auf Plausibilität geprüft; verdächtige Nachrichten werden nicht beantwortet, sondern gemeldet. Dienstliche E-Mails werden nicht automatisch an private Adressen weitergeleitet. Rechtswidrige Inhalte werden weder abgerufen noch verbreitet. Im Namen der {{ tenant.legal_name }} äußert sich in sozialen Medien und anderen öffentlichen Kanälen nur, wer dafür freigegeben ist.
+
+                    ## 15. Physische und mündliche Übertragung
+                    Vertrauliche Unterlagen und Datenträger werden per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung versandt, in neutraler, versiegelter Verpackung. Datenträger mit vertraulichen Informationen sind verschlüsselt; der Schlüssel wird über einen anderen Weg übermittelt. Die Übergabe streng vertraulicher Informationen wird dokumentiert.
+
+                    Vertrauliche Informationen werden nicht dort besprochen, wo Unbefugte mithören können, etwa in öffentlichen Verkehrsmitteln oder offenen Bereichen. Bei unerwarteten Anfragen nach vertraulichen Informationen oder Zahlungen wird die Identität über einen bekannten Rückrufweg geprüft. Gespräche werden nur aufgezeichnet, wenn alle Teilnehmenden vorher informiert sind und zugestimmt haben.
+
+                    ## 16. Vereinbarungen mit Dritten
+                    Regelmäßige Übertragungen mit Dritten beruhen auf einer Vereinbarung, die den Schutz je Stufe, die Verantwortlichkeiten, die Meldung von Vorfällen und die Nachvollziehbarkeit regelt. Vor der Weitergabe vertraulicher Informationen wird eine Vertraulichkeitsvereinbarung geschlossen. Die Sicherheitsanforderungen an Lieferanten stehen in der Richtlinie zur Lieferantensicherheit.
+
+                    ## 17. Schutz auf dem Übertragungsweg
+                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie für den sicheren IT-Betrieb. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie für den sicheren IT-Betrieb protokolliert, und die Maßnahmen gegen Datenabfluss aus Abschnitt 12 wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
+
+                    ## 18. Geräte, Anwendungen und Speicherorte
                     Dienstliche Informationen werden nur auf freigegebenen Geräten, mit freigegebenen Anwendungen und an freigegebenen Speicherorten verarbeitet; welche das sind, steht im Inventar der Werte. Private Speicher, private Cloud-Konten und private E-Mail-Adressen werden für dienstliche Informationen nicht genutzt. Software wird nur aus freigegebenen Quellen installiert, nach der Richtlinie für den sicheren IT-Betrieb.
 
-                    ## 5. Anmeldung, Arbeitsplatz und Bildschirm
+                    ## 19. Wechseldatenträger
+                    Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.
+
+                    ## 20. Anmeldung, Arbeitsplatz und Bildschirm
                     Jede Person meldet sich nur mit der eigenen Kennung an, gibt ihre Zugangsdaten nicht weiter und nutzt den zweiten Faktor, wo er vorgesehen ist; die Einzelheiten stehen in der Zugriffsrichtlinie. Wer den Arbeitsplatz verlässt, sperrt den Bildschirm. Vertrauliche Unterlagen und Datenträger liegen nicht offen, sondern werden weggeschlossen, Ausdrucke werden sofort aus dem Drucker genommen.
 
-                    ## 6. E-Mail, Internet und Zusammenarbeit
-                    Absender, Links und Anhänge werden vor dem Öffnen auf Plausibilität geprüft; verdächtige Nachrichten werden nicht beantwortet, sondern gemeldet. Vertrauliche Informationen werden nur über die Kanäle übertragen, die die Richtlinie zur Informationsübertragung vorsieht; dienstliche E-Mails werden nicht automatisch an private Adressen weitergeleitet. Rechtswidrige Inhalte werden weder abgerufen noch verbreitet. Im Namen der {{ tenant.legal_name }} äußert sich in sozialen Medien und anderen öffentlichen Kanälen nur, wer dafür freigegeben ist.
-
-                    ## 7. KI-Werkzeuge
+                    ## 21. KI-Werkzeuge
                     Es werden nur KI-Werkzeuge genutzt, die im Inventar der Werte freigegeben sind, und nur mit Informationen bis zu der Klassifizierungsstufe, für die sie freigegeben sind. Personenbezogene Daten werden nur eingegeben, wenn das Werkzeug dafür freigegeben ist. Ergebnisse werden geprüft, bevor sie verwendet oder weitergegeben werden.
 
-                    ## 8. Arbeit außerhalb der Standorte
-                    Für mobile Geräte, private Geräte und die Arbeit im Homeoffice, unterwegs und auf Reisen gilt die Richtlinie für mobile Geräte und mobiles Arbeiten.
+                    ## 22. Mobiles Arbeiten und Heimarbeitsplatz
+                    Mobiles Arbeiten ist nach den Regeln dieser Richtlinie und den arbeitsrechtlichen Vereinbarungen zulässig; es darf die Informationssicherheit nicht beeinträchtigen. Arbeit aus dem Ausland wird vorher genehmigt, für Länder mit erhöhtem Risiko vom CISO und bei personenbezogenen Daten zusammen mit der oder dem Datenschutzbeauftragten. Außerhalb der Standorte werden Informationen so behandelt, dass Unbefugte sie weder sehen noch hören: Bildschirm vor Einblick geschützt, keine vertraulichen Gespräche in der Öffentlichkeit, Gerät bei Abwesenheit gesperrt und nicht unbeaufsichtigt gelassen. Papierunterlagen werden nur mitgenommen, wenn es nötig ist, sicher verwahrt und nach Abschnitt 11 entsorgt.
 
-                    ## 9. Protokollierung und Kontrolle
-                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie für den sicheren IT-Betrieb protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
+                    Am Heimarbeitsplatz haben Dritte keinen Einblick in dienstliche Informationen. Dienstliche Geräte und Unterlagen werden verschlossen aufbewahrt, wenn sie nicht genutzt werden. Das Heimnetz ist mit einem eigenen Passwort geschützt und der Router aktuell. Private Drucker, Speicher und andere Geräte werden nur genutzt, wenn sie freigegeben sind.
 
-                    ## 10. Meldung
-                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt.
+                    ## 23. Dienstliche Endgeräte und Verbindungen
+                    Nur zentral verwaltete Geräte erhalten Zugriff auf dienstliche Informationen. Die Verwaltung setzt durch: Verschlüsselung des Speichers nach der Kryptografie-Richtlinie, Anmeldung nach der Zugriffsrichtlinie, Bildschirmsperre nach kurzer Inaktivität, automatische Sicherheitsupdates, Schutz vor Schadsoftware, nur freigegebene Anwendungen sowie Sperren und Löschen aus der Ferne. Nutzer können diese Schutzmechanismen nicht abschalten oder umgehen; Geräte, deren Schutzmechanismen entfernt wurden, verlieren den Zugriff. Wechseldatenträger werden nur verwendet, wenn sie freigegeben und verschlüsselt sind. Wartung, Reparatur und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.{{#dora}} Für das Übermitteln und Speichern von Daten werden nur zugelassene Datenträger, Systeme und Endgeräte verwendet; mobile Datenspeicher nur, wenn das verbleibende IKT-Risiko unter der Risikotoleranzschwelle liegt. Auf Endgeräten verhindern Sicherheitsmaßnahmen Datenverlust und Datenabfluss.{{/dora}}
 
-                    ## 11. Rückgabe
-                    Bei Ende der Beschäftigung oder des Auftrags werden Werte nach der Richtlinie zum Management von Informationswerten zurückgegeben.
+                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie für den sicheren IT-Betrieb. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
 
-                    ## 12. Bestätigung und Verstöße
-                    Jede Person bestätigt vor dem ersten Zugang und nach jeder wesentlichen Änderung, dass sie diese Richtlinie zur Kenntnis genommen hat. Verstöße werden nach dem Verfahren der Richtlinie zur Personalsicherheit behandelt; für Externe gelten die vertraglichen Regelungen.
+                    ## 24. Private Geräte
+                    Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
 
-                    ## 13. Ausnahmen und Überprüfung
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt. Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Arbeitsweise, der Werkzeuge oder der Risiken.
+                    ## 25. Meldung, Verlust und Diebstahl
+                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt. Ein verlorenes oder gestohlenes Gerät wird gesperrt und, wenn nötig, gelöscht, und die Zugänge werden geprüft; bei der Behandlung werden personenbezogene Daten auf dem Gerät berücksichtigt.
+
+                    ## 26. Vor der Einstellung
+                    Eignung und Zuverlässigkeit werden vor Beginn der Tätigkeit im gesetzlich zulässigen Rahmen geprüft, mindestens Identität, Qualifikation und Angaben im Lebenslauf. Für festgelegte Rollen mit erhöhtem Risiko, etwa mit privilegiertem Zugriff oder Zugang zu besonders schutzbedürftigen Informationen, wird die Zuverlässigkeit weitergehend geprüft, bevor die Rolle übernommen wird. Welche Rollen das sind und wie geprüft wird, ist festgelegt; die oder der Datenschutzbeauftragte ist beteiligt.
+
+                    ## 27. Vertrag und Vertraulichkeit
+                    Arbeits- und Dienstverträge verpflichten auf die Richtlinien der Informationssicherheit und auf Vertraulichkeit und nennen die Pflichten, die nach dem Ende der Beschäftigung fortbestehen. Mit Externen und, wo es der Schutzbedarf verlangt, auch darüber hinaus werden Vertraulichkeitsvereinbarungen geschlossen; ihre Vorlagen werden regelmäßig auf Aktualität geprüft. Beschäftigte bestätigen die Kenntnis der für sie geltenden Richtlinien.
+
+                    ## 28. Sensibilisierung und Schulung
+                    Neue Beschäftigte werden spätestens mit dem ersten Zugang zu Informationen sensibilisiert; die Sensibilisierung wird regelmäßig wiederholt. Sie behandelt aktuelle Bedrohungen, die geltenden Regeln, die Meldewege und den sicheren Umgang mit Informationen und Geräten. Wer eine Rolle mit Sicherheitsaufgaben hat, etwa in Administration, Entwicklung oder Leitung, wird zusätzlich für diese Rolle geschult, auch beim Wechsel in eine solche Rolle. Die Wirksamkeit wird bewertet, die Teilnahme im ISMS nachgewiesen und das Programm an Bedrohungslage und Regeln angepasst. Lieferanten werden einbezogen, soweit es angemessen ist.{{#nis2}} Die Mitglieder der Leitung nehmen an Schulungen teil, um Risiken und Managementpraktiken der Cybersicherheit und deren Auswirkungen auf die Dienste erkennen und bewerten zu können. Nutzer mit administrativem oder privilegiertem Zugang kennen ihre Rollen, Verantwortlichkeiten und Befugnisse und handeln danach.{{/nis2}}{{#dora}} Die Programme zur Sensibilisierung für IKT-Sicherheit und die Schulungen zur digitalen operationalen Resilienz sind für alle Beschäftigten und die Geschäftsleitung verpflichtend und ihrem Aufgabenbereich angemessen; IKT-Dienstleister werden gegebenenfalls einbezogen. Die Mitglieder des Leitungsorgans halten ihre Kenntnisse über IKT-Risiken mit regelmäßigen speziellen Schulungen aktuell.{{/dora}}
+
+                    Wer mobil arbeitet, wird vorher in der sicheren Nutzung der Geräte und dem Verhalten außerhalb der Standorte geschult und bestätigt die Regeln dieser Richtlinie.
+
+                    ## 29. Wechsel und Ende der Beschäftigung
+                    Bei einem Wechsel werden Rechte nach der Zugriffsrichtlinie angepasst, bei Ende entzogen. Wer ausscheidet, wird auf die fortbestehenden Pflichten hingewiesen. Bei Ende der Beschäftigung oder des Auftrags werden Geräte, Datenträger, Schlüssel, Ausweise und Unterlagen zurückgegeben und dienstliche Daten auf privaten Geräten gelöscht; Rückgabe und Löschung werden dokumentiert. Ist eine Rückgabe nicht möglich, wird verhindert, dass die betroffenen Werte weiter auf Systeme der {{ tenant.legal_name }} zugreifen.
+
+                    ## 30. Rollen und Stellvertretung
+                    Für Schlüsselrollen der Informationssicherheit sind Stellvertretungen benannt. Die Besetzung der Rollen und die dafür vorgesehenen personellen Mittel werden regelmäßig überprüft.
+
+                    ## 31. Bestätigung und Verstöße
+                    Jede Person bestätigt vor dem ersten Zugang und nach jeder wesentlichen Änderung, dass sie diese Richtlinie zur Kenntnis genommen hat. Für Verstöße gegen Richtlinien der Informationssicherheit gibt es ein festgelegtes und bekanntes Verfahren. Maßnahmen werden nach Schwere abgestuft, im Rahmen des Arbeitsrechts und unter Beteiligung der Arbeitnehmervertretung. Für Externe gelten die vertraglichen Regelungen.
+
+                    ## 32. Protokollierung, Datenschutz und Mitbestimmung
+                    Die Nutzung der Systeme wird zum Schutz der Informationen nach der Richtlinie für den sicheren IT-Betrieb protokolliert. Inhalte der Kommunikation werden nicht anlasslos ausgewertet. Auswertungen über einzelne Personen, auch von Daten der Geräteverwaltung wie Standort oder Nutzung, erfolgen nur zweckgebunden, auf einer Rechtsgrundlage und nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
+
+                    Prüfungen vor der Einstellung, Auswertungen von Schulungen und Übungen wie simulierte Phishing-Nachrichten verarbeiten personenbezogene Daten nur zweckgebunden und so wenig wie möglich; Maßnahmen, die Verhalten oder Leistung einzelner Personen erkennen lassen, werden nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten eingeführt.
+
+                    ## 33. Ausnahmen
+                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+
+                    ## 34. Verantwortlichkeiten
+                    - **Alle Beschäftigten:** halten die Regeln ein, kennzeichnen und behandeln Informationen nach ihrer Stufe, wählen den Übertragungsweg nach der Stufe, prüfen den Empfänger, nehmen an Schulungen teil und melden Sicherheitsereignisse, Fehlversand, Verlust von Geräten und eine falsche Einstufung sofort.
+                    - **Verantwortliche für Werte:** legen den Schutzbedarf fest, stufen ein, entscheiden über Zugriff, Weitergabe und Herabstufung, überprüfen die Einstufung und halten ihre Einträge im Inventar aktuell.
+                    - **Führungskräfte:** genehmigen mobiles Arbeiten und private Geräte in ihrem Bereich, sorgen dafür, dass ihre Beschäftigten geschult sind und die Regeln einhalten, und stoßen die Rückgabe beim Ausscheiden an.
+                    - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel, Austritt und Rückgabe an.
+                    - **IT-Betrieb:** pflegt die technischen Daten im Inventar, führt die Liste der zugelassenen Übertragungswege, richtet Markierungen, Verschlüsselung, Löschverfahren, Protokollierung und den Schutz vor Datenabfluss ein, verwaltet die Geräte, sperrt Wechseldatenträger, sperrt oder löscht verlorene Geräte, gibt Schnittstellen technisch frei und nimmt Geräte zurück.
+                    - **Einkauf und Rechtsabteilung:** schließen Vereinbarungen und Vertraulichkeitsvereinbarungen mit Dritten.
+                    - **CISO:** verantwortet diese Richtlinie, das Klassifizierungsschema und das Programm für Sensibilisierung und Schulung, gibt Übertragungswege für Stufen frei, prüft das Inventar auf Vollständigkeit und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko und über Ausnahmen.
+
+                    ## 35. Überprüfung dieser Richtlinie
+                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Änderung der rechtlichen Vorgaben, der Einführung neuer Übertragungswege oder einer wesentlichen Änderung der Werte, Geräte, Arbeitsformen, Organisation oder Risiken.
                 tailoring_field:
                     byod_stance:
                         label: 'Haltung zu BYOD (Bring Your Own Device)'
@@ -165,6 +272,43 @@ policy:
                     monitoring_stance:
                         label: 'Monitoring-Stance und Betriebsvereinbarung'
                         placeholder: 'Beispiel: "Protokollierung gemäß Betriebsvereinbarung Nr. 2024-03 vom 15.04.2024. Inhaltliche Überwachung nur anlassbezogen mit Vier-Augen-Prinzip CISO + Betriebsratsvorsitz + DSB. Aufbewahrung: Sicherheitslogs 12 Monate, Anwendungslogs 90 Tage."'
+                    classification_scheme:
+                        label: 'Klassifizierungsschema und Beispiele'
+                        placeholder: 'Beispiel: "4-stufiges Schema: öffentlich / intern / vertraulich / streng vertraulich. Streng vertraulich nur für M&A-Daten, Geschäftsgeheimnisse, kryptografische Schlüssel. Standard-Klassifizierung bei Erstellung: intern. Re-Klassifizierung mind. alle 24 Monate."'
+                    label_format:
+                        label: 'Kennzeichnungs-Format pro Medium'
+                        placeholder: 'Beispiel: "Word/PDF: Klassifizierung in Kopfzeile (Schriftart Arial 10, fett, ausgerichtet rechts). E-Mail: Microsoft Sensitivity Label + Präfix [VERTRAULICH] im Betreff. Papier: roter Stempel oben + unten. Wechselmedien: Etikett mit Klassifizierung + Verantwortlichem."'
+                    retention_defaults:
+                        label: 'Aufbewahrungs-Defaults pro Klassifizierungsstufe'
+                        placeholder: 'Beispiel: "Öffentlich: unbegrenzt sofern relevant. Intern: 5 Jahre nach letzter Bearbeitung. Vertraulich: 7 Jahre (handelsrechtlich) oder gemäß Vertrag, danach Löschung. Streng vertraulich: nach Wegfall des Geheimhaltungszwecks unverzüglich; Schlüssel: gemäß Krypto-Richtlinie."'
+                    approved_channels:
+                        label: 'Genehmigte Datei-Austausch-Kanäle'
+                        placeholder: 'Beispiel: "Intern: Microsoft SharePoint Online. Extern (vertraulich): Nextcloud Enterprise mit MFA, externe Freigaben max. 30 Tage. Extern (streng vertraulich): SFTP-Server mit Schlüsselauthentisierung. Verboten: WeTransfer, Dropbox privat, ungemanagte Cloud-Dienste."'
+                    encryption_at_rest:
+                        label: 'At-Rest-Verschlüsselungs-Anforderung pro Stufe'
+                        placeholder: 'Beispiel: "Intern: keine Pflicht (Standard-Plattformverschlüsselung). Vertraulich: AES-256 Plattformverschlüsselung verpflichtend. Streng vertraulich: zusätzliche Datei-/Container-Verschlüsselung mit eigenem Schlüssel; Schlüssel im KMS verwaltet."'
+                    nda_template_reference:
+                        label: 'NDA-Vorlage und Verantwortlich'
+                        placeholder: 'Beispiel: "Standard-NDA-Vorlage Version 2025-03 im Vertrags-Repository (Compliance/Templates/NDA). Verantwortlich für Vertragsabschluss: Einkauf in Abstimmung mit Rechtsabteilung. Mind. Geheimhaltungsdauer: 5 Jahre nach Vertragsende."'
+                    screen_lock_time:
+                        label: 'Zeit bis zur Bildschirmsperre'
+                        placeholder: 'z. B. 5 Minuten'
+                    device_management_tool:
+                        label: 'Werkzeug der Geräteverwaltung'
+                        placeholder: 'z. B. zentrale Geräteverwaltung des Betriebssystemherstellers'
+                    asset_types:
+                        label: 'Arten von Werten im Inventar'
+                        placeholder: 'z. B. Informationen, Anwendungen, Server, Arbeitsplätze, Cloud-Dienste, Netzkomponenten'
+                    approved_removable_media:
+                        label: 'Zugelassene Wechseldatenträger'
+                        placeholder: 'z. B. verschlüsselte USB-Speicher aus dem IT-Bestand'
+                    extended_screening_roles:
+                        label: 'Rollen mit weitergehender Zuverlässigkeitsprüfung'
+                        placeholder: 'z. B. Administration, Finanzbuchhaltung, Zugang zu Kundendaten'
+                    awareness_format:
+                        label: 'Form der Sensibilisierung'
+                        placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
+
         access_control:
             v1:
                 title: 'Zugriffsrichtlinie'
@@ -225,7 +369,7 @@ policy:
                     - Systeme speichern Passwörter nur als gesalzene Hashwerte mit Verfahren nach der Kryptografie-Richtlinie.
 
                     ## 11. Fernzugriff und Dritte
-                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie für mobile Geräte und mobiles Arbeiten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
+                    Fernzugriff auf interne Systeme ist nur über freigegebene Zugangswege erlaubt; Einzelheiten regelt die Richtlinie zum Umgang mit Informationen und Werten. Dritte wie Lieferanten, Prüfer oder Beratungen erhalten Zugriff nur mit einem Vertrag, der die Sicherheitsanforderungen regelt, über persönliche Konten und befristet. Bei sensiblen Tätigkeiten begleitet eine interne verantwortliche Person den Zugriff.{{#dora}} Auf kritische Systeme erhalten Dritte keinen Dauerzugriff; jeder Zugriff wird vorab genehmigt und protokolliert.{{/dora}}
 
                     ## 12. Quellcode
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur Sicherheit in Projekten und Entwicklung).
@@ -244,7 +388,7 @@ policy:
                     - **CISO:** verantwortet diese Richtlinie, genehmigt privilegierte Berechtigungen und gemeinsam genutzte Kennungen und überprüft die eingesetzten Authentisierungsverfahren.
 
                     ## 16. Verstöße
-                    Verstöße werden nach der Richtlinie zur Personalsicherheit behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
+                    Verstöße werden nach der Richtlinie zum Umgang mit Informationen und Werten behandelt. Wer Zugriffskontrollen umgeht, Zugangsdaten weitergibt oder fremde Konten nutzt, muss mit der Sperrung seiner Zugänge und arbeitsrechtlichen Folgen rechnen.
 
                     ## 17. Überprüfung dieser Richtlinie
                     Diese Richtlinie und die eingesetzten Authentisierungsverfahren werden alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei neuen Angriffsmethoden gegen die eingesetzten Verfahren und bei grundlegenden Änderungen am Berechtigungskonzept oder an den Systemen der Identitätsverwaltung.
@@ -286,8 +430,8 @@ policy:
                     Ein Verfahren, das nicht auf der Liste steht, wird erst eingesetzt, wenn der CISO es aufgenommen hat.{{#dora}} Die Auswahl berücksichtigt anerkannte Normen und führende Praktiken sowie die Klassifizierung der betroffenen Systeme.{{/dora}}
 
                     ## 5. Wann verschlüsselt wird
-                    - **Übertragung:** Informationen ab der Stufe „intern“ werden außerhalb des eigenen Netzes nur verschlüsselt übertragen. Einzelheiten zu E-Mail und Dateiaustausch regelt die Richtlinie zur Informationsübertragung.{{#dora}} Auch interne Netzwerkverbindungen und alle Übertragungen mit externen Parteien sind verschlüsselt.{{/dora}}
-                    - **Speicherung:** Was gespeichert verschlüsselt wird, legt die Handhabungsmatrix der Klassifizierungsrichtlinie fest. Notebooks, mobile Geräte, Wechseldatenträger und Sicherungen außerhalb des Rechenzentrums sind immer vollständig verschlüsselt.
+                    - **Übertragung:** Informationen ab der Stufe „intern“ werden außerhalb des eigenen Netzes nur verschlüsselt übertragen. Einzelheiten zu E-Mail und Dateiaustausch regelt die Richtlinie zum Umgang mit Informationen und Werten.{{#dora}} Auch interne Netzwerkverbindungen und alle Übertragungen mit externen Parteien sind verschlüsselt.{{/dora}}
+                    - **Speicherung:** Was gespeichert verschlüsselt wird, legt die Handhabungsmatrix der Richtlinie zum Umgang mit Informationen und Werten fest. Notebooks, mobile Geräte, Wechseldatenträger und Sicherungen außerhalb des Rechenzentrums sind immer vollständig verschlüsselt.
                     {{#dora}}- **Verarbeitung:** Wo es erforderlich ist, werden auch Daten in Verwendung verschlüsselt. Ist das nicht möglich, werden sie in einer getrennten und geschützten Umgebung verarbeitet.{{/dora}}
 
                     ## 6. Schlüsselverwaltung
@@ -484,7 +628,7 @@ policy:
                     Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Systeme sicher konfiguriert, Schwachstellen behebt, sich vor Schadsoftware schützt, ihre Netze aufbaut und schützt, Ereignisse protokolliert und überwacht und ihre Daten sichert, damit Systeme nur das tun, was sie sollen, Angriffe früh erkannt und eingedämmt werden und der Betrieb nach einem Ausfall, einem Fehler oder einem Angriff in der vorgegebenen Zeit wiederhergestellt werden kann.{{#dora}} Sie ist zugleich die Richtlinie für die Datensicherung und regelt die Verfahren und Methoden zur Wiedergewinnung und Wiederherstellung.{{/dora}}
 
                     ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems: Server, Endgeräte, mobile Geräte, Netzkomponenten, Datenbanken, Anwendungen, eigene Entwicklungen und eingesetzte Bibliotheken Dritter, Cloud-Dienste und bezogene Netzdienste, alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze, E-Mail- und Webzugänge, Dateiablagen sowie alle Informationen einschließlich Konfigurationen, Quellcode und Verzeichnisdiensten. Sie gilt für neue Systeme ebenso wie für Systeme im Betrieb und für alle, die diese Systeme planen, einrichten, betreiben, ändern, sichern oder auswerten. Was alle Beschäftigten im Umgang mit Geräten und Software beachten, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Werten.
+                    Die Richtlinie gilt für alle Hardware, Firmware und Software im Geltungsbereich des Informationssicherheits-Managementsystems: Server, Endgeräte, mobile Geräte, Netzkomponenten, Datenbanken, Anwendungen, eigene Entwicklungen und eingesetzte Bibliotheken Dritter, Cloud-Dienste und bezogene Netzdienste, alle lokalen Netze, Funknetze, Fernzugänge, Verbindungen zu Dritten und Cloud-Netze, E-Mail- und Webzugänge, Dateiablagen sowie alle Informationen einschließlich Konfigurationen, Quellcode und Verzeichnisdiensten. Sie gilt für neue Systeme ebenso wie für Systeme im Betrieb und für alle, die diese Systeme planen, einrichten, betreiben, ändern, sichern oder auswerten. Was alle Beschäftigten im Umgang mit Geräten und Software beachten, regelt die Richtlinie zum Umgang mit Informationen und Werten.
 
                     ## 3. Inventar und sichere Grundkonfiguration
                     Grundlage ist das Inventar der Werte im Tool mit Verantwortlichen, Version, Schutzbedarf und der angewandten Grundkonfiguration. Systeme, die der Hersteller nicht mehr mit Sicherheitsupdates versorgt, sind dort gekennzeichnet.
@@ -713,156 +857,6 @@ policy:
                         label: 'Empfänger des Lagebilds und Rhythmus'
                         placeholder: 'z. B. Geschäftsführung quartalsweise, CISO monatlich'
 
-        mobile_teleworking:
-            v1:
-                title: 'Richtlinie für mobile Geräte und mobiles Arbeiten'
-                body: |-
-                    # Richtlinie für mobile Geräte und mobiles Arbeiten der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen auf mobilen Geräten und bei der Arbeit außerhalb ihrer Standorte schützt.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für dienstliche Notebooks, Smartphones und Tablets, für genehmigte private Geräte und für die Arbeit im Homeoffice, unterwegs und auf Reisen. Sie gilt für alle Beschäftigten und für Externe, die mit solchen Geräten auf Informationen der {{ tenant.legal_name }} zugreifen.
-
-                    ## 3. Mobiles Arbeiten
-                    Mobiles Arbeiten ist nach den Regeln dieser Richtlinie und den arbeitsrechtlichen Vereinbarungen zulässig; es darf die Informationssicherheit nicht beeinträchtigen. Arbeit aus dem Ausland wird vorher genehmigt, für Länder mit erhöhtem Risiko vom CISO und bei personenbezogenen Daten zusammen mit der oder dem Datenschutzbeauftragten. Außerhalb der Standorte werden Informationen so behandelt, dass Unbefugte sie weder sehen noch hören: Bildschirm vor Einblick geschützt, keine vertraulichen Gespräche in der Öffentlichkeit, Gerät bei Abwesenheit gesperrt und nicht unbeaufsichtigt gelassen. Papierunterlagen werden nur mitgenommen, wenn es nötig ist, sicher verwahrt und nach der Richtlinie zur Klassifizierung und Handhabung von Informationen entsorgt.
-
-                    ## 4. Heimarbeitsplatz
-                    Am Heimarbeitsplatz haben Dritte keinen Einblick in dienstliche Informationen. Dienstliche Geräte und Unterlagen werden verschlossen aufbewahrt, wenn sie nicht genutzt werden. Das Heimnetz ist mit einem eigenen Passwort geschützt und der Router aktuell. Private Drucker, Speicher und andere Geräte werden nur genutzt, wenn sie freigegeben sind.
-
-                    ## 5. Dienstliche Endgeräte
-                    Nur zentral verwaltete Geräte erhalten Zugriff auf dienstliche Informationen. Die Verwaltung setzt durch: Verschlüsselung des Speichers nach der Kryptografie-Richtlinie, Anmeldung nach der Zugriffsrichtlinie, Bildschirmsperre nach kurzer Inaktivität, automatische Sicherheitsupdates, Schutz vor Schadsoftware, nur freigegebene Anwendungen sowie Sperren und Löschen aus der Ferne. Nutzer können diese Schutzmechanismen nicht abschalten oder umgehen; Geräte, deren Schutzmechanismen entfernt wurden, verlieren den Zugriff. Wechseldatenträger werden nur verwendet, wenn sie freigegeben und verschlüsselt sind. Wartung, Reparatur und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.{{#dora}} Für das Übermitteln und Speichern von Daten werden nur zugelassene Datenträger, Systeme und Endgeräte verwendet; mobile Datenspeicher nur, wenn das verbleibende IKT-Risiko unter der Risikotoleranzschwelle liegt. Auf Endgeräten verhindern Sicherheitsmaßnahmen Datenverlust und Datenabfluss.{{/dora}}
-
-                    ## 6. Private Geräte
-                    Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
-
-                    ## 7. Verbindungen
-                    Zugriff von außen erfolgt nur über verschlüsselte Verbindungen mit starker Authentisierung nach der Richtlinie für den sicheren IT-Betrieb. Öffentliche Funknetze werden nur über diese Verbindung genutzt.
-
-                    ## 8. Verlust und Diebstahl
-                    Verlust oder Diebstahl eines Geräts wird sofort über die bekannten Meldewege gemeldet. Das Gerät wird gesperrt und, wenn nötig, gelöscht, die Zugänge werden geprüft, und der Fall wird nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, auch im Hinblick auf personenbezogene Daten.
-
-                    ## 9. Datenschutz und Mitbestimmung
-                    Daten der Geräteverwaltung, etwa Standort oder Nutzung, werden über einzelne Personen nur zweckgebunden ausgewertet und nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten.
-
-                    ## 10. Schulung
-                    Wer mobil arbeitet, wird vorher in der sicheren Nutzung der Geräte und dem Verhalten außerhalb der Standorte geschult und bestätigt die Regeln dieser Richtlinie.
-
-                    ## 11. Verantwortlichkeiten
-                    - **IT-Betrieb:** verwaltet die Geräte, setzt die Schutzmechanismen durch und sperrt oder löscht verlorene Geräte.
-                    - **Führungskräfte:** genehmigen mobiles Arbeiten und private Geräte in ihrem Bereich.
-                    - **CISO:** verantwortet diese Richtlinie und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko und über Ausnahmen.
-                    - **Alle Beschäftigten:** halten die Regeln ein und melden Verlust und Sicherheitsereignisse sofort.
-
-                    ## 12. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
-
-                    ## 13. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Geräte, Arbeitsformen oder Risiken.
-                tailoring_field:
-                    1:
-                        label: 'Zeit bis zur Bildschirmsperre'
-                        placeholder: 'z. B. 5 Minuten'
-                    2:
-                        label: 'Werkzeug der Geräteverwaltung'
-                        placeholder: 'z. B. zentrale Geräteverwaltung des Betriebssystemherstellers'
-
-        asset_management:
-            v1:
-                title: 'Richtlinie zum Management von Informationswerten'
-                body: |-
-                    # Richtlinie zum Management von Informationswerten der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} ihre Informationen und die zugehörigen Werte erfasst, Verantwortliche bestimmt und die Werte über ihren ganzen Lebenszyklus schützt.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für Informationen, Hardware, Software, Cloud-Dienste, Netze, Datenträger und unterstützende Dienste im Geltungsbereich des Informationssicherheits-Managementsystems, auch an externen Standorten und bei Dienstleistern, und für alle, die solche Werte nutzen oder verwalten.
-
-                    ## 3. Inventar
-                    Alle Werte sind im Inventar des ISMS erfasst, mit eindeutiger Kennung, Art, physischem oder logischem Standort, verantwortlicher Person, Klassifizierung, den unterstützten Geschäftsprozessen und Diensten und den Abhängigkeiten zu anderen Werten. Werte, die personenbezogene Daten verarbeiten, sind mit den zugehörigen Verarbeitungstätigkeiten verknüpft. Änderungen werden nachvollziehbar erfasst. Das Inventar wird regelmäßig und bei wesentlichen Änderungen überprüft; es ist die Grundlage für Risikobewertung, Schwachstellenmanagement, Zugriffssteuerung und Notfallplanung.{{#nis2}} Das Inventar enthält auch die Liste der Betriebsabläufe und Dienste mit ihrer Beschreibung.{{/nis2}}{{#dora}} Für IKT-Werte erfasst das Inventar zusätzlich die Anforderungen an die Geschäftsfortführung mit Wiederanlaufzeit und Wiederherstellungspunkt, die Erreichbarkeit über externe Netze einschließlich des Internets, das Ende der Unterstützung durch Hersteller oder Dienstleister, die Konfiguration und die Prozesse, die von IKT-Dienstleistern abhängen. Die Kritikalität wird nach festgelegten Kriterien bewertet: dem IKT-Risiko der unterstützten Funktionen und den Auswirkungen eines Verlusts von Vertraulichkeit, Integrität und Verfügbarkeit. Klassifizierung und Dokumentation werden mindestens einmal jährlich überprüft. Für IKT-Altsysteme wird mindestens einmal jährlich und vor und nach der Anbindung neuer Technologien eine eigene Risikobewertung durchgeführt, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
-
-                    ## 4. Verantwortung für Werte
-                    Jeder Wert hat eine verantwortliche Person. Sie legt den Schutzbedarf fest, entscheidet über Zugriff und Nutzung und hält den Eintrag im Inventar aktuell. Der technische Betrieb kann an andere übertragen werden; die Verantwortung bleibt.
-
-                    ## 5. Lebenszyklus und Nutzung
-                    Werte werden von der Beschaffung über Nutzung, Speicherung und Transport bis zur Aussonderung nach ihrer Klassifizierung geschützt; die Regeln je Stufe stehen in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Welche Nutzung erlaubt ist, regelt die Richtlinie zur akzeptablen Nutzung von Informationen und Werten.
-
-                    ## 6. Wechseldatenträger
-                    Anschlüsse für Wechseldatenträger sind technisch gesperrt, sofern keine betrieblichen Gründe für ihre Nutzung festgelegt sind. Dateien auf Wechseldatenträgern werden nicht automatisch ausgeführt, und die Datenträger werden vor der Nutzung auf Schadsoftware geprüft. Lagerung, Transport, Verschlüsselung und Entsorgung richten sich nach der Richtlinie zur physischen Sicherheit.
-
-                    ## 7. Rückgabe
-                    Bei Ende der Beschäftigung oder des Auftrags werden Geräte, Datenträger, Schlüssel, Ausweise und Unterlagen zurückgegeben und dienstliche Daten auf privaten Geräten gelöscht; Rückgabe und Löschung werden dokumentiert. Ist eine Rückgabe nicht möglich, wird verhindert, dass die betroffenen Werte weiter auf Systeme der {{ tenant.legal_name }} zugreifen. Zugänge enden nach der Zugriffsrichtlinie.
-
-                    ## 8. Aussonderung
-                    Geräte und Datenträger werden nach der Richtlinie zur physischen Sicherheit gelöscht oder vernichtet, bevor sie entsorgt, weitergegeben oder wiederverwendet werden. Der Inventareintrag wird mit dem Nachweis geschlossen.
-
-                    ## 9. Verantwortlichkeiten
-                    - **Verantwortliche für Werte:** legen den Schutzbedarf fest, entscheiden über Zugriff und halten ihre Einträge aktuell.
-                    - **IT-Betrieb:** pflegt die technischen Daten im Inventar, sperrt Wechseldatenträger und nimmt Geräte zurück.
-                    - **Personalabteilung und Führungskräfte:** stoßen die Rückgabe beim Ausscheiden an.
-                    - **CISO:** verantwortet diese Richtlinie und prüft das Inventar auf Vollständigkeit.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
-                tailoring_field:
-                    1:
-                        label: 'Arten von Werten im Inventar'
-                        placeholder: 'z. B. Informationen, Anwendungen, Server, Arbeitsplätze, Cloud-Dienste, Netzkomponenten'
-                    2:
-                        label: 'Zugelassene Wechseldatenträger'
-                        placeholder: 'z. B. verschlüsselte USB-Speicher aus dem IT-Bestand'
-
-        hr_security:
-            v1:
-                title: 'Richtlinie zur Personalsicherheit'
-                body: |-
-                    # Richtlinie zur Personalsicherheit der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationssicherheit vor, während und nach einer Beschäftigung sicherstellt, damit Beschäftigte ihre Pflichten kennen, dafür geeignet sind und sie einhalten.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Beschäftigten unabhängig von der Form der Beschäftigung, für die Leitung und für Externe, die Zugang zu Informationen oder Systemen der {{ tenant.legal_name }} erhalten; für Externe gilt sie über die Verträge mit ihren Arbeitgebern.
-
-                    ## 3. Vor der Einstellung
-                    Eignung und Zuverlässigkeit werden vor Beginn der Tätigkeit im gesetzlich zulässigen Rahmen geprüft, mindestens Identität, Qualifikation und Angaben im Lebenslauf. Für festgelegte Rollen mit erhöhtem Risiko, etwa mit privilegiertem Zugriff oder Zugang zu besonders schutzbedürftigen Informationen, wird die Zuverlässigkeit weitergehend geprüft, bevor die Rolle übernommen wird. Welche Rollen das sind und wie geprüft wird, ist festgelegt; die oder der Datenschutzbeauftragte ist beteiligt.
-
-                    ## 4. Vertrag und Vertraulichkeit
-                    Arbeits- und Dienstverträge verpflichten auf die Richtlinien der Informationssicherheit und auf Vertraulichkeit und nennen die Pflichten, die nach dem Ende der Beschäftigung fortbestehen. Mit Externen und, wo es der Schutzbedarf verlangt, auch darüber hinaus werden Vertraulichkeitsvereinbarungen geschlossen; ihre Vorlagen werden regelmäßig auf Aktualität geprüft. Beschäftigte bestätigen die Kenntnis der für sie geltenden Richtlinien.
-
-                    ## 5. Sensibilisierung und Schulung
-                    Neue Beschäftigte werden spätestens mit dem ersten Zugang zu Informationen sensibilisiert; die Sensibilisierung wird regelmäßig wiederholt. Sie behandelt aktuelle Bedrohungen, die geltenden Regeln, die Meldewege und den sicheren Umgang mit Informationen und Geräten. Wer eine Rolle mit Sicherheitsaufgaben hat, etwa in Administration, Entwicklung oder Leitung, wird zusätzlich für diese Rolle geschult, auch beim Wechsel in eine solche Rolle. Die Wirksamkeit wird bewertet, die Teilnahme im ISMS nachgewiesen und das Programm an Bedrohungslage und Regeln angepasst. Lieferanten werden einbezogen, soweit es angemessen ist.{{#nis2}} Die Mitglieder der Leitung nehmen an Schulungen teil, um Risiken und Managementpraktiken der Cybersicherheit und deren Auswirkungen auf die Dienste erkennen und bewerten zu können. Nutzer mit administrativem oder privilegiertem Zugang kennen ihre Rollen, Verantwortlichkeiten und Befugnisse und handeln danach.{{/nis2}}{{#dora}} Die Programme zur Sensibilisierung für IKT-Sicherheit und die Schulungen zur digitalen operationalen Resilienz sind für alle Beschäftigten und die Geschäftsleitung verpflichtend und ihrem Aufgabenbereich angemessen; IKT-Dienstleister werden gegebenenfalls einbezogen. Die Mitglieder des Leitungsorgans halten ihre Kenntnisse über IKT-Risiken mit regelmäßigen speziellen Schulungen aktuell.{{/dora}}
-
-                    ## 6. Verstöße
-                    Für Verstöße gegen Richtlinien der Informationssicherheit gibt es ein festgelegtes und bekanntes Verfahren. Maßnahmen werden nach Schwere abgestuft, im Rahmen des Arbeitsrechts und unter Beteiligung der Arbeitnehmervertretung.
-
-                    ## 7. Wechsel und Ende der Beschäftigung
-                    Bei einem Wechsel werden Rechte nach der Zugriffsrichtlinie angepasst, bei Ende entzogen. Geräte, Datenträger und Unterlagen werden nach der Richtlinie zum Management von Informationswerten zurückgegeben. Wer ausscheidet, wird auf die fortbestehenden Pflichten hingewiesen.
-
-                    ## 8. Rollen und Stellvertretung
-                    Für Schlüsselrollen der Informationssicherheit sind Stellvertretungen benannt. Die Besetzung der Rollen und die dafür vorgesehenen personellen Mittel werden regelmäßig überprüft.
-
-                    ## 9. Datenschutz und Mitbestimmung
-                    Prüfungen vor der Einstellung, Auswertungen von Schulungen und Übungen wie simulierte Phishing-Nachrichten verarbeiten personenbezogene Daten nur zweckgebunden und so wenig wie möglich; Maßnahmen, die Verhalten oder Leistung einzelner Personen erkennen lassen, werden nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten eingeführt.
-
-                    ## 10. Verantwortlichkeiten
-                    - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel und Austritt an.
-                    - **Führungskräfte:** sorgen dafür, dass ihre Beschäftigten geschult sind und die Regeln einhalten.
-                    - **CISO:** verantwortet diese Richtlinie und das Programm für Sensibilisierung und Schulung.
-                    - **Alle Beschäftigten:** nehmen an Schulungen teil, halten die Regeln ein und melden Sicherheitsereignisse sofort.
-
-                    ## 11. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Änderung der rechtlichen Vorgaben oder einer wesentlichen Änderung der Organisation oder Risiken.
-                tailoring_field:
-                    1:
-                        label: 'Rollen mit weitergehender Zuverlässigkeitsprüfung'
-                        placeholder: 'z. B. Administration, Finanzbuchhaltung, Zugang zu Kundendaten'
-                    2:
-                        label: 'Form der Sensibilisierung'
-                        placeholder: 'z. B. E-Learning beim Eintritt und jährlich, Präsenzschulung für Administratoren'
-
         secure_development:
             v1:
                 title: 'Richtlinie zur Sicherheit in Projekten und Entwicklung'
@@ -878,7 +872,7 @@ policy:
                     ## 3. Sicherheit im Projektablauf
                     Die Tiefe der Sicherheitsbetrachtung richtet sich nach Größe und Risiko des Projekts. In jedem Projekt gilt:
 
-                    - **Beginn:** Ziele, Verantwortlichkeiten, Planung und Etappen sind festgelegt; die betroffenen Informationen und Werte werden nach der Klassifizierungsrichtlinie eingestuft, und eine verantwortliche Person für die Sicherheit im Projekt ist benannt.
+                    - **Beginn:** Ziele, Verantwortlichkeiten, Planung und Etappen sind festgelegt; die betroffenen Informationen und Werte werden nach der Richtlinie zum Umgang mit Informationen und Werten eingestuft, und eine verantwortliche Person für die Sicherheit im Projekt ist benannt.
                     - **Konzeption:** Die Projektrisiken werden bewertet, die Sicherheitsanforderungen werden abgeleitet und mit den übrigen Anforderungen nachverfolgt. Die Fachbereiche, auf die das Projekt wirkt, bringen ihr Wissen ein.
                     - **Umsetzung:** Für Entwicklung und Beschaffung gelten die Abschnitte 6 bis 10, Änderungen am Projektumfang laufen über das Änderungsmanagement des Projekts.
                     - **Abnahme:** Alle Anforderungen, auch die Sicherheitsanforderungen, werden getestet. In Betrieb geht ein Ergebnis erst nach der Freigabe nach Abschnitt 12.
@@ -959,7 +953,7 @@ policy:
                     Software wird nur mit gültiger Lizenz eingesetzt; Lizenzen und ihre Bedingungen stehen im Inventar. Software, Dokumente und andere Werke Dritter werden nur im Rahmen der Lizenz oder des Gesetzes kopiert, verändert oder weitergegeben.
 
                     ## 5. Schutz personenbezogener Daten
-                    Personenbezogene Daten werden nur mit Rechtsgrundlage und für festgelegte Zwecke verarbeitet, auf das nötige Maß beschränkt, richtig gehalten und gelöscht, wenn sie nicht mehr gebraucht werden; Löschung und Schutz richten sich nach der Klassifizierungsrichtlinie. Die Verarbeitungen werden in einem Verzeichnis mit Zweck, Datenkategorien, Empfängern, Fristen und Schutzmaßnahmen geführt. Weiter gilt:
+                    Personenbezogene Daten werden nur mit Rechtsgrundlage und für festgelegte Zwecke verarbeitet, auf das nötige Maß beschränkt, richtig gehalten und gelöscht, wenn sie nicht mehr gebraucht werden; Löschung und Schutz richten sich nach der Richtlinie zum Umgang mit Informationen und Werten. Die Verarbeitungen werden in einem Verzeichnis mit Zweck, Datenkategorien, Empfängern, Fristen und Schutzmaßnahmen geführt. Weiter gilt:
 
                     - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
                     - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Sicherheit in Projekten und Entwicklung geprüft.
@@ -967,7 +961,7 @@ policy:
                     - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
 
                     ## 6. Pseudonymisierung und Maskierung
-                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung, den Schutz vor Datenabfluss die Klassifizierungsrichtlinie.
+                    Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung, den Schutz vor Datenabfluss die Richtlinie zum Umgang mit Informationen und Werten.
 
                     ## 7. Verantwortlichkeiten
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät, überwacht die Einhaltung und ist Ansprechstelle für Betroffene und Aufsichtsbehörde.
@@ -985,122 +979,3 @@ policy:
                     2:
                         label: 'Wo das Verzeichnis der Verarbeitungen geführt wird'
                         placeholder: 'z. B. im Modul Datenschutz dieses Werkzeugs'
-        information_classification:
-            v1:
-                title: 'Richtlinie zur Klassifizierung und Handhabung von Informationen'
-                body: |-
-                    # Richtlinie zur Klassifizierung und Handhabung von Informationen der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie die {{ tenant.legal_name }} Informationen und die zugehörigen Werte nach ihrem Schutzbedarf einstuft, kennzeichnet, handhabt, aufbewahrt und löscht, damit jede Information so geschützt ist, wie es ihre Bedeutung verlangt.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für alle Informationen der {{ tenant.legal_name }} und die ihr anvertrauten Informationen Dritter, unabhängig vom Medium (digital, Papier, mündlich), über ihren ganzen Lebenszyklus von der Erstellung bis zur Löschung, und für alle, die solche Informationen erstellen oder verarbeiten, auch bei Dienstleistern.
-
-                    ## 3. Klassifizierungsschema
-                    Informationen und Werte werden nach den Anforderungen an Vertraulichkeit, Integrität und Verfügbarkeit{{#nis2}} sowie Authentizität{{/nis2}} eingestuft; die Stufe gibt den Schutz an, den Sensibilität, Kritikalität, Risiko und Geschäftswert verlangen. Für die Vertraulichkeit gilt ein Schema mit {{ data.classification_levels }} Stufen:
-
-                    - **Öffentlich:** zur Veröffentlichung freigegeben, etwa Pressemitteilungen oder Inhalte der Webseite.
-                    - **Intern:** für Beschäftigte und berechtigte Dritte bestimmt, etwa Prozessbeschreibungen.
-                    - **Vertraulich:** eine unbefugte Offenlegung kann erheblichen Schaden verursachen, etwa bei Verträgen, Kunden- und Personaldaten oder sicherheitsrelevanten Konfigurationen.
-                    - **Streng vertraulich** (nur im vierstufigen Schema): eine unbefugte Offenlegung kann die {{ tenant.legal_name }} existenziell gefährden, etwa bei Geschäftsgeheimnissen oder kryptografischen Schlüsseln.
-
-                    Für Integrität und Verfügbarkeit gelten die Stufen normal, hoch und sehr hoch. Die Verfügbarkeitsanforderungen richten sich nach den Wiederherstellungszielen aus der Business-Impact-Analyse.{{#dora}} Eingestuft werden auch die IKT-gestützten Geschäftsfunktionen mit ihren Rollen und Verantwortlichkeiten und die Informations- und IKT-Werte, die sie unterstützen, mit ihren Abhängigkeiten; ob eine Funktion kritisch oder wichtig ist, ergibt sich aus der Business-Impact-Analyse. Die Einstufung und ihre Dokumentation werden mindestens einmal jährlich überprüft.{{/dora}}
-
-                    ## 4. Einstufung
-                    Wer eine Information erstellt oder übernimmt, stuft sie ein; verantwortlich für die Einstufung ist die für den Wert verantwortliche Person aus dem Inventar. Werden Informationen zusammengeführt, gilt die höchste Stufe der Bestandteile, und eine Sammlung kann höher einzustufen sein als ihre Teile. Bei Zweifeln wird die höhere Stufe gewählt. Informationen Dritter werden mindestens so eingestuft, wie es die Vereinbarung mit ihnen verlangt.
-
-                    ## 5. Kennzeichnung
-                    Informationen ab der Stufe intern werden gekennzeichnet: Dokumente in Kopf- oder Fußzeile, E-Mails im Betreff oder über eine Markierung des Mailsystems, Papier auf jeder Seite, Datenträger mit einem Etikett. Die Kennzeichnung selbst verrät keine vertraulichen Inhalte. Wo Systeme Markierungen unterstützen, werden sie als Metadaten gesetzt, damit Schutzmaßnahmen sie auswerten können. Informationen ohne Kennzeichnung gelten als intern.
-
-                    ## 6. Handhabung je Stufe
-                    | Stufe | Zugriff und Speicherung | Weitergabe | Vernichtung |
-                    |---|---|---|---|
-                    | Öffentlich | keine Einschränkung | erst nach Freigabe zur Veröffentlichung | normale Entsorgung |
-                    | Intern | nur zugelassene Speicherorte und Systeme | an Externe nur mit Vertraulichkeitsvereinbarung und verschlüsselt | Vernichtung, die eine Rekonstruktion nur mit erheblichem Aufwand erlaubt |
-                    | Vertraulich | Zugriff nur nach Bedarf, gespeichert verschlüsselt | nur an namentlich Berechtigte, verschlüsselt, über zugelassene Wege | sicheres Löschen oder Vernichtung mit Nachweis |
-                    | Streng vertraulich | Zugriff einzeln freigegeben und protokolliert, gespeichert verschlüsselt | nur mit Freigabe der verantwortlichen Person, Ende-zu-Ende-verschlüsselt | Vernichtung, die eine Rekonstruktion ausschließt, mit Nachweis |
-
-                    Verfahren und Schlüssellängen der Verschlüsselung stehen in der Kryptografie-Richtlinie, die Übertragungswege in der Richtlinie zur Informationsübertragung, Lagerung und Transport von Datenträgern in der Richtlinie zur physischen Sicherheit, die Zugriffsrechte in der Zugriffsrichtlinie.{{#dora}} Werden Informations- oder IKT-Werte von einem IKT-Drittdienstleister betrieben, gelten die Anforderungen ihrer Stufe auch dort und werden vertraglich vereinbart.{{/dora}}
-
-                    ## 7. Aufbewahrung von Aufzeichnungen
-                    Für jede Kategorie von Aufzeichnungen ist eine Aufbewahrungsfrist festgelegt, die sich aus gesetzlichen, behördlichen und vertraglichen Pflichten und dem geschäftlichen Bedarf ergibt; die Pflichten dahinter stehen im Register „Rechtliche und vertragliche Anforderungen“. Aufzeichnungen werden über die ganze Frist vor Verlust, Verfälschung und unbefugtem Zugriff geschützt und bleiben lesbar, auch wenn Formate oder Datenträger wechseln.
-
-                    ## 8. Löschung
-                    Informationen werden gelöscht, sobald die Aufbewahrungsfrist abgelaufen ist oder sie nicht mehr benötigt werden, auch Kopien, Datensicherungen und Daten bei Dienstleistern. Das Löschverfahren richtet sich nach der Stufe; Löschungen vertraulicher und streng vertraulicher Informationen werden nachgewiesen.
-
-                    ## 9. Schutz vor Datenabfluss
-                    Auf Systemen, Endgeräten und Übertragungswegen, die vertrauliche oder streng vertrauliche Informationen verarbeiten, sind Maßnahmen gegen unbefugten Abfluss eingerichtet, etwa Sperren für nicht zugelassene Speicherorte und Prüfungen beim Versand nach außen. Die Maßnahmen werten die Kennzeichnung aus. Bei der Überwachung werden die Rechte der Beschäftigten gewahrt.
-
-                    ## 10. Überprüfung der Einstufung
-                    Die verantwortlichen Personen überprüfen die Einstufung ihrer Informationen und Werte regelmäßig und bei wesentlichen Änderungen. Eine Herabstufung entscheidet die verantwortliche Person; sie wird dokumentiert.
-
-                    ## 11. Verantwortlichkeiten
-                    - **Verantwortliche für Werte:** stufen ein, entscheiden über Weitergabe und Herabstufung und überprüfen die Einstufung.
-                    - **Alle Beschäftigten:** kennzeichnen und behandeln Informationen nach ihrer Stufe und melden eine falsche Einstufung sofort der verantwortlichen Person.
-                    - **IT-Betrieb:** richtet Markierungen, Verschlüsselung, Löschverfahren und den Schutz vor Datenabfluss ein.
-                    - **CISO:** verantwortet diese Richtlinie und das Klassifizierungsschema.
-
-                    ## 12. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Werte, Prozesse oder Risiken.
-                tailoring_field:
-                    classification_scheme:
-                        label: 'Klassifizierungsschema und Beispiele'
-                        placeholder: 'Beispiel: "4-stufiges Schema: öffentlich / intern / vertraulich / streng vertraulich. Streng vertraulich nur für M&A-Daten, Geschäftsgeheimnisse, kryptografische Schlüssel. Standard-Klassifizierung bei Erstellung: intern. Re-Klassifizierung mind. alle 24 Monate."'
-                    label_format:
-                        label: 'Kennzeichnungs-Format pro Medium'
-                        placeholder: 'Beispiel: "Word/PDF: Klassifizierung in Kopfzeile (Schriftart Arial 10, fett, ausgerichtet rechts). E-Mail: Microsoft Sensitivity Label + Präfix [VERTRAULICH] im Betreff. Papier: roter Stempel oben + unten. Wechselmedien: Etikett mit Klassifizierung + Verantwortlichem."'
-                    retention_defaults:
-                        label: 'Aufbewahrungs-Defaults pro Klassifizierungsstufe'
-                        placeholder: 'Beispiel: "Öffentlich: unbegrenzt sofern relevant. Intern: 5 Jahre nach letzter Bearbeitung. Vertraulich: 7 Jahre (handelsrechtlich) oder gemäß Vertrag, danach Löschung. Streng vertraulich: nach Wegfall des Geheimhaltungszwecks unverzüglich; Schlüssel: gemäß Krypto-Richtlinie."'
-        information_transfer:
-            v1:
-                title: 'Richtlinie zur Informationsübertragung'
-                body: |-
-                    # Richtlinie zur Informationsübertragung der {{ tenant.legal_name }}
-
-                    ## 1. Zweck
-                    Diese Richtlinie legt fest, wie Informationen innerhalb der {{ tenant.legal_name }} und mit Dritten übertragen werden, damit sie auf dem Weg so geschützt bleiben, wie es ihre Klassifizierung verlangt.
-
-                    ## 2. Geltungsbereich
-                    Die Richtlinie gilt für jede Übertragung von Informationen der {{ tenant.legal_name }}: elektronisch (E-Mail, Dateiaustausch, Chat, Telefon, Videokonferenz, Schnittstellen zwischen Systemen), physisch (Post, Kurier, Datenträger) und mündlich, und für alle, die solche Informationen übertragen, auch Dienstleister.
-
-                    ## 3. Grundsätze
-                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in der Richtlinie zur Klassifizierung und Handhabung von Informationen. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es sofort als Sicherheitsereignis.
-
-                    ## 4. Elektronische Übertragung
-                    - **E-Mail:** Das Mailsystem verschlüsselt den Transport. Vertrauliche Informationen werden Ende-zu-Ende-verschlüsselt oder über einen zugelassenen Dateiaustausch geteilt; unterstützt die Gegenstelle keine Verschlüsselung, wird ein anderer zugelassener Weg gewählt.
-                    - **Dateiaustausch:** Nur zugelassene Dienste werden genutzt, private Cloud-Dienste nicht. Freigaben an Externe gehen an benannte Empfänger und sind befristet.
-                    - **Chat, Telefon und Videokonferenz:** Nur zugelassene Dienste mit verschlüsselter Übertragung werden genutzt. Vertrauliche Inhalte werden nur über Dienste ausgetauscht, die für diese Stufe freigegeben sind.{{#nis2}} Für Sprach-, Video- und Textkommunikation werden gesicherte Lösungen eingesetzt und, wo nötig, ein gesichertes Notfallkommunikationssystem innerhalb der {{ tenant.legal_name }}, das auch bei Ausfall der üblichen Wege funktioniert.{{/nis2}}
-                    - **Schnittstellen:** Automatisierte Schnittstellen zu Externen werden vor der Inbetriebnahme freigegeben und übertragen verschlüsselt und authentisiert.
-
-                    ## 5. Physische Übertragung
-                    Vertrauliche Unterlagen und Datenträger werden per Einschreiben oder zugelassenem Kurier mit Empfangsbestätigung versandt, in neutraler, versiegelter Verpackung. Datenträger mit vertraulichen Informationen sind verschlüsselt; der Schlüssel wird über einen anderen Weg übermittelt. Die Übergabe streng vertraulicher Informationen wird dokumentiert.
-
-                    ## 6. Mündliche Übertragung
-                    Vertrauliche Informationen werden nicht dort besprochen, wo Unbefugte mithören können, etwa in öffentlichen Verkehrsmitteln oder offenen Bereichen. Bei unerwarteten Anfragen nach vertraulichen Informationen oder Zahlungen wird die Identität über einen bekannten Rückrufweg geprüft. Gespräche werden nur aufgezeichnet, wenn alle Teilnehmenden vorher informiert sind und zugestimmt haben.
-
-                    ## 7. Vereinbarungen mit Dritten
-                    Regelmäßige Übertragungen mit Dritten beruhen auf einer Vereinbarung, die den Schutz je Stufe, die Verantwortlichkeiten, die Meldung von Vorfällen und die Nachvollziehbarkeit regelt. Vor der Weitergabe vertraulicher Informationen wird eine Vertraulichkeitsvereinbarung geschlossen. Die Anforderungen an Vertraulichkeitsvereinbarungen mit Beschäftigten und Dritten sind dokumentiert und werden regelmäßig überprüft. Die Sicherheitsanforderungen an Lieferanten stehen in der Richtlinie zur Lieferantensicherheit.
-
-                    ## 8. Schutz auf dem Übertragungsweg
-                    Verschlüsselungsverfahren stehen in der Kryptografie-Richtlinie, die Absicherung der Netze und Netzdienste in der Richtlinie für den sicheren IT-Betrieb. Übertragungen über zentrale Plattformen wie Mail-Gateway und Dateiaustausch werden nach der Richtlinie für den sicheren IT-Betrieb protokolliert, und die Maßnahmen gegen Datenabfluss aus der Klassifizierungsrichtlinie wirken auch hier.{{#dora}} Verfügbarkeit, Authentizität, Integrität und Vertraulichkeit der Daten sind auch während der Übermittlung über das Netz gewährleistet, und es gibt Verfahren, mit denen geprüft wird, ob diese Anforderungen eingehalten werden. Datenlecks werden verhindert und erkannt, auch bei der Übertragung an externe Parteien. Richtlinien, Protokolle und Werkzeuge zum Schutz übermittelter Informationen beruhen auf der genehmigten Datenklassifizierung und der IKT-Risikobewertung.{{/dora}}
-
-                    ## 9. Verantwortlichkeiten
-                    - **Alle Beschäftigten:** wählen den Weg nach der Stufe der Information, prüfen den Empfänger und melden Fehlversand sofort.
-                    - **IT-Betrieb:** führt die Liste der zugelassenen Wege, richtet Verschlüsselung und Protokollierung ein und gibt Schnittstellen technisch frei.
-                    - **Einkauf und Rechtsabteilung:** schließen Vereinbarungen und Vertraulichkeitsvereinbarungen mit Dritten.
-                    - **CISO:** verantwortet diese Richtlinie und gibt Übertragungswege für Stufen frei.
-
-                    ## 10. Überprüfung dieser Richtlinie
-                    Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, bei Einführung neuer Übertragungswege oder bei einer wesentlichen Änderung der Risiken.
-                tailoring_field:
-                    approved_channels:
-                        label: 'Genehmigte Datei-Austausch-Kanäle'
-                        placeholder: 'Beispiel: "Intern: Microsoft SharePoint Online. Extern (vertraulich): Nextcloud Enterprise mit MFA, externe Freigaben max. 30 Tage. Extern (streng vertraulich): SFTP-Server mit Schlüsselauthentisierung. Verboten: WeTransfer, Dropbox privat, ungemanagte Cloud-Dienste."'
-                    encryption_at_rest:
-                        label: 'At-Rest-Verschlüsselungs-Anforderung pro Stufe'
-                        placeholder: 'Beispiel: "Intern: keine Pflicht (Standard-Plattformverschlüsselung). Vertraulich: AES-256 Plattformverschlüsselung verpflichtend. Streng vertraulich: zusätzliche Datei-/Container-Verschlüsselung mit eigenem Schlüssel; Schlüssel im KMS verwaltet."'
-                    nda_template_reference:
-                        label: 'NDA-Vorlage und Verantwortlich'
-                        placeholder: 'Beispiel: "Standard-NDA-Vorlage Version 2025-03 im Vertrags-Repository (Compliance/Templates/NDA). Verantwortlich für Vertragsabschluss: Einkauf in Abstimmung mit Rechtsabteilung. Mind. Geheimhaltungsdauer: 5 Jahre nach Vertragsende."'

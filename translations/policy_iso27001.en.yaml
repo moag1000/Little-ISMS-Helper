@@ -66,7 +66,7 @@ policy:
                     This policy is reviewed every {{ review.interval_months }} months, and also on significant changes, for example to the scope, top management or the law, or after a major security incident. The result feeds into the management review. Earlier versions remain traceable with their approval.{{#nis2}} Regardless of this, the management bodies review the policy at least once a year and after significant incidents or significant changes to operations or risks, and document the result. The policy is kept with the date of its formal approval by the management bodies.{{/nis2}}{{#dora}} The ICT risk management framework is documented and reviewed at least once a year, after major ICT-related incidents and after findings from supervision, tests or audits, and it is audited internally on a regular basis.{{/dora}}
 
                     ## 10. Communication
-                    This policy is available to all staff and the third parties concerned: on joining, in the awareness programme under the human resources security policy and through contracts with third parties. Staff confirm that they have taken note of the policy. It is published only if top management releases it.
+                    This policy is available to all staff and the third parties concerned: on joining, in the awareness programme under the information and asset handling policy and through contracts with third parties. Staff confirm that they have taken note of the policy. It is published only if top management releases it.
 
                     ## 11. Terms and Definitions
                     The definitions of the standards in the table at the start apply. Key terms:
@@ -97,7 +97,7 @@ policy:
                     | event-driven (also: ad hoc) | in addition to the cycle, as soon as an occasion arises: significant change, security incident, audit finding or new legal requirement | – |
 
                     ## 12. Breaches
-                    Breaches of this policy or the policies are handled under the human resources security policy; for third parties the contractual consequences apply.
+                    Breaches of this policy or the policies are handled under the information and asset handling policy; for third parties the contractual consequences apply.
 
                     ## 13. Topic-specific policies
                     This policy is made concrete by topic-specific policies. Which ones apply is recorded with version and approval in the document control of the ISMS.{{#nis2}} The list of applicable policies and of the documents to be kept with their retention period is part of the network and information system security policy.{{/nis2}}
@@ -113,48 +113,155 @@ policy:
                         placeholder: 'Example: "As a financial services firm we face elevated targeted-phishing and supply-chain compromise threats. Resulting priorities: third-party register, exit strategies for critical providers, regular threat-intelligence review under A.5.7."'
         acceptable_use:
             v1:
-                title: 'Acceptable Use Policy'
+                title: 'Information and Asset Handling Policy'
                 body: |-
-                    # Acceptable Use Policy of {{ tenant.legal_name }}
+                    # Information and Asset Handling Policy of {{ tenant.legal_name }}
 
                     ## 1. Purpose
-                    This policy sets out how information, devices, applications and services of {{ tenant.legal_name }} may be used. It collects the rules that every person follows in daily work; the technical and organisational requirements are in the topic-specific policies it refers to.
+                    This policy sets out how {{ tenant.legal_name }} records, classifies, labels, transfers, retains and deletes its information and assets, how information, devices, applications and services are used in daily work and away from the premises, and how information security is ensured before, during and after employment. It collects the rules that every person follows in daily work; technical requirements are in the topic-specific policies it refers to.
 
                     ## 2. Scope
-                    The policy applies to all staff, the members of management and to external parties with access to information or systems of {{ tenant.legal_name }}. It applies to all information, in whatever form, and to all devices, applications and services that {{ tenant.legal_name }} provides or has approved.
+                    The policy applies to all information of {{ tenant.legal_name }} and to information entrusted to it by third parties, in whatever form (digital, paper, verbal), throughout its life cycle, to all assets within the scope of the information security management system (hardware, software, cloud services, networks, storage media and supporting services, also at external sites and at service providers), to every transfer of information and to business devices and approved private devices, also when working from home, on the move and when travelling. It applies to all staff regardless of the form of employment, to the members of management and to external parties with access to information or systems of {{ tenant.legal_name }}; for external parties it applies through the contracts with their employers.
 
                     ## 3. Principles
-                    Information and assets of {{ tenant.legal_name }} are used for business purposes; private use is permitted only to the extent {{ tenant.legal_name }} has laid down in writing. Every person accesses only the information they need for their task and handles it according to its classification under the information classification and handling policy. Protection mechanisms are neither switched off nor bypassed. Anyone unsure whether a use is permitted asks the CISO beforehand.{{#nis2}} The rules of this policy are the basic cyber hygiene practices for users; they also apply to the members of the management bodies and, where appropriate, to direct suppliers and service providers.{{/nis2}}
+                    Information and assets of {{ tenant.legal_name }} are used for business purposes; private use is permitted only to the extent {{ tenant.legal_name }} has laid down in writing. Every person accesses only the information they need for their task and handles it according to its classification (sections 6 to 12). Protection mechanisms are neither switched off nor bypassed. Anyone unsure whether a use is permitted asks the CISO beforehand.{{#nis2}} The rules of this policy are the basic cyber hygiene practices for users; they also apply to the members of the management bodies and, where appropriate, to direct suppliers and service providers.{{/nis2}}
 
-                    ## 4. Devices, applications and storage locations
+                    ## 4. Asset inventory
+                    All assets are recorded in the ISMS inventory, with a unique identifier, type, physical or logical location, owner, classification, the business processes and services they support and their dependencies on other assets. Assets that process personal data are linked to the related processing activities. Changes are recorded in a traceable way. The inventory is reviewed regularly and after material changes; it is the basis for risk assessment, vulnerability management, access control and continuity planning.{{#nis2}} The inventory also contains the list of operations and services with their description.{{/nis2}}{{#dora}} For ICT assets the inventory also records the business continuity requirements with recovery time and recovery point objectives, the accessibility via external networks including the internet, the end of support by the vendor or service provider, the configuration and the processes that depend on ICT third-party service providers. Criticality is assessed by defined criteria: the ICT risk of the functions supported and the impact of a loss of confidentiality, integrity and availability. The classification and documentation are reviewed at least once a year. For ICT legacy systems a specific risk assessment is carried out at least once a year and before and after connecting new technologies, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
+
+                    ## 5. Ownership of assets
+                    Every asset has an owner. The owner sets the protection requirements, decides on access and use and keeps the inventory entry up to date. Technical operation may be delegated to others; the responsibility remains.
+
+                    ## 6. Classification scheme
+                    Information and assets are classified by their requirements for confidentiality, integrity and availability{{#nis2}} as well as authenticity{{/nis2}}; the level states the protection that sensitivity, criticality, risk and business value require. Confidentiality uses a scheme with {{ data.classification_levels }} levels:
+
+                    - **Public:** released for publication, for example press releases or website content.
+                    - **Internal:** intended for staff and authorised third parties, for example process descriptions.
+                    - **Confidential:** unauthorised disclosure can cause considerable damage, for example contracts, customer and personnel data or security-relevant configurations.
+                    - **Strictly confidential** (four-level scheme only): unauthorised disclosure can threaten the existence of {{ tenant.legal_name }}, for example trade secrets or cryptographic keys.
+
+                    Integrity and availability use the levels normal, high and very high. Availability requirements follow the recovery objectives of the business impact analysis.{{#dora}} The classification also covers the ICT-supported business functions with their roles and responsibilities and the information and ICT assets supporting them, with their dependencies; whether a function is critical or important follows from the business impact analysis. The classification and its documentation are reviewed at least once a year.{{/dora}}
+
+                    ## 7. Classification and its review
+                    Whoever creates or takes over information classifies it; the person responsible for the asset in the inventory is accountable for the classification. When information is combined, the highest level of its parts applies, and a collection may need a higher level than its parts. In case of doubt the higher level is chosen. Third-party information is classified at least as the agreement with that party requires.
+
+                    The responsible persons review the classification of their information and assets regularly and on significant changes. A downgrade is decided by the responsible person and documented.
+
+                    ## 8. Labelling
+                    Information from the level internal upwards is labelled: documents in the header or footer, e-mails in the subject line or with a label of the mail system, paper on every page, media with a sticker. The label itself reveals no confidential content. Where systems support labels, they are set as metadata so that protective measures can evaluate them. Unlabelled information counts as internal.
+
+                    ## 9. Handling by level
+                    Assets are protected according to their classification from acquisition through use, storage and transport to disposal.
+
+                    | Level | Access and storage | Sharing | Destruction |
+                    |---|---|---|---|
+                    | Public | no restriction | only after release for publication | normal disposal |
+                    | Internal | approved storage locations and systems only | to external parties only under a confidentiality agreement and encrypted | destruction that allows reconstruction only with considerable effort |
+                    | Confidential | access on a need basis only, stored encrypted | only to named authorised persons, encrypted, over approved channels | secure deletion or destruction with evidence |
+                    | Strictly confidential | access approved individually and logged, stored encrypted | only with approval of the responsible person, end-to-end encrypted | destruction that rules out reconstruction, with evidence |
+
+                    Encryption algorithms and key lengths are set in the cryptography policy, transfer channels in sections 13 to 17, storage and transport of media in the physical security policy, access rights in the access control policy.{{#dora}} Where information or ICT assets are operated by an ICT third-party service provider, the requirements of their level apply there as well and are agreed in the contract.{{/dora}}
+
+                    ## 10. Retention of records
+                    Each category of records has a retention period derived from legal, regulatory and contractual obligations and business needs; the obligations behind it are recorded in the register "Legal and contractual requirements". Records are protected against loss, falsification and unauthorised access for the whole period and remain readable when formats or media change.
+
+                    ## 11. Deletion and disposal
+                    Information is deleted once its retention period has expired or it is no longer needed, including copies, backups and data held by service providers. The deletion method follows the level; deletion of confidential and strictly confidential information is evidenced.
+
+                    Devices and storage media are erased or destroyed according to the physical security policy before they are disposed of, passed on or reused. The inventory entry is closed with the proof.
+
+                    ## 12. Data leakage prevention
+                    Systems, endpoints and channels that process confidential or strictly confidential information have measures against unauthorised outflow, for example blocks on unapproved storage locations and checks on outbound sending. The measures evaluate the labels. Monitoring respects the rights of staff.
+
+                    ## 13. Transfer of information
+                    Transfer follows the classification of the information; what applies per level is set out in section 9. Information is transferred only over approved channels; IT operations keeps the list of approved channels with the levels they are approved for. Before transfer it is checked that the recipient is authorised and is who they claim to be. Where integrity or origin matters, the information is signed. Anyone who has sent information to the wrong recipient, or suspects so, reports it immediately as a security event.
+
+                    ## 14. Electronic transfer
+                    - **E-mail:** The mail system encrypts the transport. Confidential information is end-to-end encrypted or shared over an approved file exchange; if the other side does not support encryption, another approved channel is used.
+                    - **File exchange:** Only approved services are used, never private cloud services. Shares with external parties go to named recipients and expire.
+                    - **Chat, telephone and video conferencing:** Only approved services with encrypted transmission are used. Confidential content is exchanged only over services approved for that level.{{#nis2}} Secured solutions are used for voice, video and text communication and, where needed, a secured emergency communication system within {{ tenant.legal_name }} that works even when the usual channels fail.{{/nis2}}
+                    - **Interfaces:** Automated interfaces with external parties are approved before going live and transfer data encrypted and authenticated.
+
+                    Senders, links and attachments are checked for plausibility before opening; suspicious messages are not answered but reported. Business e-mails are not forwarded automatically to private addresses. Unlawful content is neither accessed nor distributed. Only persons authorised to do so speak on behalf of {{ tenant.legal_name }} on social media and other public channels.
+
+                    ## 15. Physical and verbal transfer
+                    Confidential documents and media are sent by registered mail or an approved courier with proof of receipt, in neutral, sealed packaging. Media holding confidential information are encrypted; the key is sent over a different channel. The handover of strictly confidential information is documented.
+
+                    Confidential information is not discussed where unauthorised persons can overhear, for example on public transport or in open areas. Unexpected requests for confidential information or payments are verified over a known call-back channel. Conversations are recorded only if all participants have been informed beforehand and have agreed.
+
+                    ## 16. Agreements with third parties
+                    Regular transfers with third parties rest on an agreement that covers protection per level, responsibilities, incident notification and traceability. A confidentiality agreement is concluded before confidential information is shared. Security requirements for suppliers are set out in the supplier security policy.
+
+                    ## 17. Protection in transit
+                    Encryption methods are set in the cryptography policy, the protection of networks and network services in the IT operations security policy. Transfers over central platforms such as the mail gateway and file exchange are logged under the IT operations security policy, and the data leakage measures of section 12 apply here as well.{{#dora}} Availability, authenticity, integrity and confidentiality of data are ensured during transmission over the network too, and there are procedures to assess whether these requirements are met. Data leakage is prevented and detected, including in transfers to external parties. Policies, protocols and tools for protecting transmitted information are based on the approved data classification and the ICT risk assessment.{{/dora}}
+
+                    ## 18. Devices, applications and storage locations
                     Business information is processed only on approved devices, with approved applications and in approved storage locations; these are listed in the asset inventory. Private storage, private cloud accounts and private e-mail addresses are not used for business information. Software is installed only from approved sources, under the IT operations security policy.
 
-                    ## 5. Sign-in, workplace and screen
+                    ## 19. Removable media
+                    Ports for removable media are technically blocked unless operational reasons for their use are defined. Files on removable media are not executed automatically, and the media are checked for malware before use. Storage, transport, encryption and disposal follow the physical security policy.
+
+                    ## 20. Sign-in, workplace and screen
                     Every person signs in only with their own identifier, does not share their credentials and uses the second factor where it is provided; the details are in the access control policy. Anyone leaving the workplace locks the screen. Confidential documents and media are not left out but locked away, and printouts are taken from the printer immediately.
 
-                    ## 6. E-mail, internet and collaboration
-                    Senders, links and attachments are checked for plausibility before opening; suspicious messages are not answered but reported. Confidential information is transferred only through the channels provided by the information transfer policy; business e-mails are not forwarded automatically to private addresses. Unlawful content is neither accessed nor distributed. Only persons authorised to do so speak on behalf of {{ tenant.legal_name }} on social media and other public channels.
-
-                    ## 7. AI tools
+                    ## 21. AI tools
                     Only AI tools approved in the asset inventory are used, and only with information up to the classification level for which they are approved. Personal data is entered only if the tool is approved for it. Results are checked before they are used or passed on.
 
-                    ## 8. Working away from the premises
-                    Mobile devices, private devices and work from home, on the move and when travelling are governed by the mobile devices and remote working policy.
+                    ## 22. Remote working and home workplace
+                    Remote working is permitted under the rules of this policy and the employment agreements; it must not impair information security. Working from abroad is approved in advance, for countries with increased risk by the CISO and, where personal data is concerned, together with the data protection officer. Outside the sites, information is handled so that unauthorised persons can neither see nor hear it: screen protected from view, no confidential conversations in public, device locked during absence and not left unattended. Paper documents are taken along only when necessary, kept safe and disposed of according to section 11.
 
-                    ## 9. Logging and monitoring
-                    Use of the systems is logged to protect information under the IT operations security policy. Communication content is not evaluated without cause. Evaluations about individual persons take place only for a defined purpose, on a legal basis and after involving the employee representatives and the data protection officer.
+                    At the home workplace, third parties have no view of business information. Company devices and documents are locked away when not in use. The home network is protected with its own password and the router is up to date. Private printers, storage and other devices are used only if they are approved.
 
-                    ## 10. Reporting
-                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the security incident and ICT continuity policy.
+                    ## 23. Business devices and connections
+                    Only centrally managed devices get access to business information. Device management enforces: encryption of storage according to the cryptography policy, sign-in according to the access control policy, screen lock after a short period of inactivity, automatic security updates, malware protection, approved applications only, and remote locking and wiping. Users cannot switch off or bypass these protection mechanisms; devices whose protection mechanisms have been removed lose access. Removable media are used only if they are approved and encrypted. Maintenance, repair and disposal follow the physical security policy.{{#dora}} Only approved data storage media, systems and endpoint devices are used to transfer and store data; portable data storage only if the residual ICT risk is below the risk tolerance threshold. Security measures on endpoint devices prevent data loss and data leakage.{{/dora}}
 
-                    ## 11. Return
-                    At the end of employment or of an engagement, assets are returned under the asset management policy.
+                    Access from outside is only via encrypted connections with strong authentication according to the IT operations security policy. Public wireless networks are used only through this connection.
 
-                    ## 12. Acknowledgement and breaches
-                    Every person confirms before first access and after every significant change that they have taken note of this policy. Breaches are handled under the procedure of the human resources security policy; for external parties the contractual provisions apply.
+                    ## 24. Private devices
+                    Private devices are used only with approval and only in a managed area separated from private data. They meet the same requirements as company devices: encrypted, current operating system, unaltered protection mechanisms. {{ tenant.legal_name }} wipes only the business area.
 
-                    ## 13. Exceptions and review
-                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO. This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a significant change in ways of working, tools or risks.
+                    ## 25. Reporting, loss and theft
+                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the security incident and ICT continuity policy. A lost or stolen device is locked and, if necessary, wiped, and access is checked; the handling takes personal data on the device into account.
+
+                    ## 26. Before employment
+                    Suitability and trustworthiness are checked before work begins, within the limits of the law, at least identity, qualifications and the details in the CV. For defined roles with increased risk, such as with privileged access or access to information requiring special protection, trustworthiness is checked further before the role is taken up. Which roles these are and how they are checked is defined; the data protection officer is involved.
+
+                    ## 27. Contract and confidentiality
+                    Employment and service contracts oblige staff to follow the information security policies and to keep information confidential, and name the duties that continue after employment ends. Confidentiality agreements are concluded with external persons and, where the protection requirements demand it, beyond that; their templates are reviewed regularly. Staff confirm that they know the policies that apply to them.
+
+                    ## 28. Awareness and training
+                    New staff receive awareness training no later than with their first access to information; awareness training is repeated regularly. It covers current threats, the applicable rules, the reporting channels and the secure handling of information and devices. Anyone with a role that carries security tasks, for example in administration, development or management, is also trained for that role, including when moving into such a role. Effectiveness is evaluated, participation is recorded in the ISMS and the programme is adapted to the threat landscape and the rules. Suppliers are included where appropriate.{{#nis2}} Members of management take part in training so that they can identify and assess cybersecurity risks and management practices and their impact on the services. Users with administrative or privileged access know their roles, responsibilities and authority and act accordingly.{{/nis2}}{{#dora}} The ICT security awareness programmes and the digital operational resilience training are mandatory for all staff and senior management and are appropriate to their tasks; ICT third-party service providers are included where relevant. Members of the management body keep their knowledge of ICT risks up to date with regular specific training.{{/dora}}
+
+                    Anyone who works remotely is trained beforehand in the secure use of devices and in conduct outside the sites, and confirms the rules of this policy.
+
+                    ## 29. Change and end of employment
+                    On a change of role, rights are adjusted according to the access control policy; at the end of employment they are revoked. Leavers are reminded of the duties that continue. At the end of employment or of the contract, devices, storage media, keys, badges and documents are returned and business data on private devices is deleted; return and deletion are documented. If a return is not possible, the assets concerned are prevented from accessing systems of {{ tenant.legal_name }} any further.
+
+                    ## 30. Roles and deputies
+                    Deputies are appointed for key information security roles. The staffing of the roles and the human resources provided for them are reviewed regularly.
+
+                    ## 31. Acknowledgement and breaches
+                    Every person confirms before first access and after every significant change that they have taken note of this policy. There is a defined and communicated procedure for violations of information security policies. Measures are graded by severity, within employment law and with the involvement of the employee representatives. For external parties the contractual provisions apply.
+
+                    ## 32. Logging, data protection and co-determination
+                    Use of the systems is logged to protect information under the IT operations security policy. Communication content is not evaluated without cause. Evaluations about individual persons, including device management data such as location or usage, take place only for a defined purpose, on a legal basis and after involving the employee representatives and the data protection officer.
+
+                    Pre-employment checks and evaluations of training and exercises such as simulated phishing messages process personal data only for a defined purpose and as little as possible; measures that reveal the behaviour or performance of individuals are introduced only after involving the employee representatives and the data protection officer.
+
+                    ## 33. Exceptions
+                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+
+                    ## 34. Responsibilities
+                    - **All staff:** follow the rules, label and handle information according to its level, choose the transfer channel by level, check the recipient, take part in training and report security events, misdirected transfers, loss of devices and a wrong classification immediately.
+                    - **Asset owners:** set the protection requirements, classify, decide on access, sharing and downgrading, review the classification and keep their inventory entries up to date.
+                    - **Line managers:** approve remote working and private devices in their area, ensure that their staff are trained and follow the rules, and initiate the return of assets when someone leaves.
+                    - **Human resources:** carries out pre-employment checks, takes care of contracts and confidentiality and initiates changes, departures and returns.
+                    - **IT operations:** maintains the technical data in the inventory, keeps the list of approved transfer channels, sets up labels, encryption, deletion procedures, logging and data leakage prevention, manages the devices, blocks removable media, locks or wipes lost devices, approves interfaces technically and takes devices back.
+                    - **Purchasing and legal:** conclude agreements and confidentiality agreements with third parties.
+                    - **CISO:** owns this policy, the classification scheme and the awareness and training programme, approves transfer channels for levels, checks the inventory for completeness and decides on work from countries with increased risk and on exceptions.
+
+                    ## 35. Review of this policy
+                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, a change in legal requirements, the introduction of new transfer channels or a significant change in assets, devices, ways of working, organisation or risks.
                 tailoring_field:
                     byod_stance:
                         label: 'BYOD (Bring Your Own Device) Stance'
@@ -165,6 +272,43 @@ policy:
                     monitoring_stance:
                         label: 'Monitoring Stance and Works-Council Agreement'
                         placeholder: 'Example: "Logging in line with Works-Council Agreement No. 2024-03 of 15 April 2024. Content monitoring only on cause with four-eyes principle CISO + Works-Council Chair + DPO. Retention: security logs 12 months, application logs 90 days."'
+                    classification_scheme:
+                        label: 'Classification Scheme and Examples'
+                        placeholder: 'Example: "Four-tier scheme: public / internal / confidential / strictly confidential. Strictly confidential reserved for M&A data, trade secrets and cryptographic keys. Default classification on creation: internal. Re-classification required at least every 24 months."'
+                    label_format:
+                        label: 'Labelling Format per Medium'
+                        placeholder: 'Example: "Word/PDF: classification in the header (Arial 10, bold, right-aligned). E-mail: Microsoft sensitivity label plus [CONFIDENTIAL] subject prefix. Paper: red stamp top and bottom. Removable media: label with classification and responsible person."'
+                    retention_defaults:
+                        label: 'Retention Defaults per Classification Level'
+                        placeholder: 'Example: "Public: indefinite where relevant. Internal: 5 years from last edit. Confidential: 7 years (commercial law) or as per contract, then deletion. Strictly confidential: deletion without undue delay once secrecy purpose ends; keys per Cryptography Policy."'
+                    approved_channels:
+                        label: 'Approved File-Transfer Channels'
+                        placeholder: 'Example: "Internal: Microsoft SharePoint Online. External (confidential): Nextcloud Enterprise with MFA, external shares limited to 30 days. External (strictly confidential): SFTP server with key authentication. Prohibited: WeTransfer, private Dropbox, unmanaged cloud services."'
+                    encryption_at_rest:
+                        label: 'Encryption-at-Rest Requirement per Level'
+                        placeholder: 'Example: "Internal: not mandatory (default platform encryption). Confidential: AES-256 platform encryption mandatory. Strictly confidential: additional file/container encryption with separate key; key managed in the KMS."'
+                    nda_template_reference:
+                        label: 'NDA Template and Owner'
+                        placeholder: 'Example: "Standard NDA template version 2025-03 in the contract repository (Compliance/Templates/NDA). Contract owner: Procurement in consultation with Legal. Minimum confidentiality term: 5 years after contract end."'
+                    screen_lock_time:
+                        label: 'Time until screen lock'
+                        placeholder: 'e.g. 5 minutes'
+                    device_management_tool:
+                        label: 'Device management tool'
+                        placeholder: 'e.g. the operating system vendor''s central device management'
+                    asset_types:
+                        label: 'Types of assets in the inventory'
+                        placeholder: 'e.g. information, applications, servers, workstations, cloud services, network components'
+                    approved_removable_media:
+                        label: 'Approved removable media'
+                        placeholder: 'e.g. encrypted USB drives issued by IT'
+                    extended_screening_roles:
+                        label: 'Roles with extended trustworthiness checks'
+                        placeholder: 'e.g. administration, financial accounting, access to customer data'
+                    awareness_format:
+                        label: 'Form of awareness training'
+                        placeholder: 'e.g. e-learning on joining and yearly, classroom training for administrators'
+
         access_control:
             v1:
                 title: 'Access Control Policy'
@@ -225,7 +369,7 @@ policy:
                     - Systems store passwords only as salted hashes using methods from the cryptography policy.
 
                     ## 11. Remote access and third parties
-                    Remote access to internal systems is allowed only through approved access paths; details are set out in the mobile devices and remote working policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
+                    Remote access to internal systems is allowed only through approved access paths; details are set out in the information and asset handling policy. Third parties such as suppliers, auditors or consultants receive access only under a contract that sets out the security requirements, through personal accounts and for a limited time. For sensitive activities, a responsible internal person accompanies the access.{{#dora}} Third parties receive no standing access to critical systems; every access is approved in advance and logged.{{/dora}}
 
                     ## 12. Source code
                     Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the project and development security policy).
@@ -244,7 +388,7 @@ policy:
                     - **CISO:** owns this policy, approves privileged access and shared identifiers and reviews the authentication methods in use.
 
                     ## 16. Violations
-                    Violations are handled according to the human resources security policy. Anyone who bypasses access controls, shares credentials or uses another person's account must expect their access to be blocked and consequences under employment law.
+                    Violations are handled according to the information and asset handling policy. Anyone who bypasses access controls, shares credentials or uses another person's account must expect their access to be blocked and consequences under employment law.
 
                     ## 17. Review of this policy
                     This policy and the authentication methods in use are reviewed every {{ review.interval_months }} months, and also after a major security incident, when new attack methods against the methods in use emerge, and when the authorisation concept or the identity management systems change fundamentally.
@@ -286,8 +430,8 @@ policy:
                     A method that is not on the list is used only once the CISO has added it.{{#dora}} The selection takes account of recognised standards and leading practices and of the classification of the systems concerned.{{/dora}}
 
                     ## 5. When information is encrypted
-                    - **Transfer:** information classified "internal" or higher is transferred outside the own network only in encrypted form. The information transfer policy covers e-mail and file exchange.{{#dora}} Internal network connections and all transfers with external parties are encrypted as well.{{/dora}}
-                    - **Storage:** the handling matrix of the classification policy sets what is encrypted at rest. Laptops, mobile devices, removable media and backups outside the data centre are always fully encrypted.
+                    - **Transfer:** information classified "internal" or higher is transferred outside the own network only in encrypted form. The information and asset handling policy covers e-mail and file exchange.{{#dora}} Internal network connections and all transfers with external parties are encrypted as well.{{/dora}}
+                    - **Storage:** the handling matrix of the information and asset handling policy sets what is encrypted at rest. Laptops, mobile devices, removable media and backups outside the data centre are always fully encrypted.
                     {{#dora}}- **Processing:** where necessary, data in use is encrypted as well. Where that is not possible, it is processed in a separate and protected environment.{{/dora}}
 
                     ## 6. Key management
@@ -484,7 +628,7 @@ policy:
                     This policy sets out how {{ tenant.legal_name }} configures its systems securely, remediates vulnerabilities, protects itself against malware, designs and protects its networks, logs and monitors events and backs up its data, so that systems do only what they are meant to do, attacks are detected and contained early, and operations can be restored within the required time after a failure, an error or an attack.{{#dora}} It is also the backup policy and governs the procedures and methods for restoration and recovery.{{/dora}}
 
                     ## 2. Scope
-                    The policy applies to all hardware, firmware and software within the scope of the information security management system: servers, endpoints, mobile devices, network components, databases, applications, own developments and third-party libraries in use, cloud services and network services obtained from others, all local networks, wireless networks, remote access, connections to third parties and cloud networks, e-mail and web access, file shares, and all information including configurations, source code and directory services. It applies to new systems as well as systems in operation and to everyone who plans, sets up, operates, changes, backs up or analyses these systems. What all staff observe when using devices and software is set out in the acceptable use policy.
+                    The policy applies to all hardware, firmware and software within the scope of the information security management system: servers, endpoints, mobile devices, network components, databases, applications, own developments and third-party libraries in use, cloud services and network services obtained from others, all local networks, wireless networks, remote access, connections to third parties and cloud networks, e-mail and web access, file shares, and all information including configurations, source code and directory services. It applies to new systems as well as systems in operation and to everyone who plans, sets up, operates, changes, backs up or analyses these systems. What all staff observe when using devices and software is set out in the information and asset handling policy.
 
                     ## 3. Inventory and secure baseline configuration
                     The basis is the asset inventory in the tool with owners, version, protection need and the baseline configuration applied. Systems that the vendor no longer supplies with security updates are marked there.
@@ -713,156 +857,6 @@ policy:
                         label: 'Recipients of the threat picture and rhythm'
                         placeholder: 'e.g. management quarterly, CISO monthly'
 
-        mobile_teleworking:
-            v1:
-                title: 'Mobile Devices and Remote Working Policy'
-                body: |-
-                    # Mobile Devices and Remote Working Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} protects information on mobile devices and when working outside its sites.
-
-                    ## 2. Scope
-                    The policy applies to company notebooks, smartphones and tablets, to approved private devices and to work from home, on the move and when travelling. It applies to all staff and to external persons who access information of {{ tenant.legal_name }} with such devices.
-
-                    ## 3. Remote working
-                    Remote working is permitted under the rules of this policy and the employment agreements; it must not impair information security. Working from abroad is approved in advance, for countries with increased risk by the CISO and, where personal data is concerned, together with the data protection officer. Outside the sites, information is handled so that unauthorised persons can neither see nor hear it: screen protected from view, no confidential conversations in public, device locked during absence and not left unattended. Paper documents are taken along only when necessary, kept safe and disposed of according to the information classification and handling policy.
-
-                    ## 4. Home workplace
-                    At the home workplace, third parties have no view of business information. Company devices and documents are locked away when not in use. The home network is protected with its own password and the router is up to date. Private printers, storage and other devices are used only if they are approved.
-
-                    ## 5. Company devices
-                    Only centrally managed devices get access to business information. Device management enforces: encryption of storage according to the cryptography policy, sign-in according to the access control policy, screen lock after a short period of inactivity, automatic security updates, malware protection, approved applications only, and remote locking and wiping. Users cannot switch off or bypass these protection mechanisms; devices whose protection mechanisms have been removed lose access. Removable media are used only if they are approved and encrypted. Maintenance, repair and disposal follow the physical security policy.{{#dora}} Only approved data storage media, systems and endpoint devices are used to transfer and store data; portable data storage only if the residual ICT risk is below the risk tolerance threshold. Security measures on endpoint devices prevent data loss and data leakage.{{/dora}}
-
-                    ## 6. Private devices
-                    Private devices are used only with approval and only in a managed area separated from private data. They meet the same requirements as company devices: encrypted, current operating system, unaltered protection mechanisms. {{ tenant.legal_name }} wipes only the business area.
-
-                    ## 7. Connections
-                    Access from outside is only via encrypted connections with strong authentication according to the IT operations security policy. Public wireless networks are used only through this connection.
-
-                    ## 8. Loss and theft
-                    Loss or theft of a device is reported immediately through the known reporting channels. The device is locked and, if necessary, wiped, access is checked, and the case is handled according to the security incident and ICT continuity policy, also with regard to personal data.
-
-                    ## 9. Data protection and co-determination
-                    Device management data, such as location or usage, is evaluated about individual persons only for a defined purpose and only after involving the employee representatives and the data protection officer.
-
-                    ## 10. Training
-                    Anyone who works remotely is trained beforehand in the secure use of devices and in conduct outside the sites, and confirms the rules of this policy.
-
-                    ## 11. Responsibilities
-                    - **IT operations:** manages the devices, enforces the protection mechanisms and locks or wipes lost devices.
-                    - **Line managers:** approve remote working and private devices in their area.
-                    - **CISO:** owns this policy and decides on work from countries with increased risk and on exceptions.
-                    - **All staff:** follow the rules and report loss and security events immediately.
-
-                    ## 12. Exceptions
-                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
-
-                    ## 13. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in devices, working arrangements or risks.
-                tailoring_field:
-                    1:
-                        label: 'Time until screen lock'
-                        placeholder: 'e.g. 5 minutes'
-                    2:
-                        label: 'Device management tool'
-                        placeholder: 'e.g. the operating system vendor''s central device management'
-
-        asset_management:
-            v1:
-                title: 'Asset Management Policy'
-                body: |-
-                    # Asset Management Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} records its information and associated assets, appoints owners and protects the assets throughout their life cycle.
-
-                    ## 2. Scope
-                    The policy applies to information, hardware, software, cloud services, networks, storage media and supporting services within the scope of the information security management system, also at external sites and at service providers, and to everyone who uses or manages such assets.
-
-                    ## 3. Inventory
-                    All assets are recorded in the ISMS inventory, with a unique identifier, type, physical or logical location, owner, classification, the business processes and services they support and their dependencies on other assets. Assets that process personal data are linked to the related processing activities. Changes are recorded in a traceable way. The inventory is reviewed regularly and after material changes; it is the basis for risk assessment, vulnerability management, access control and continuity planning.{{#nis2}} The inventory also contains the list of operations and services with their description.{{/nis2}}{{#dora}} For ICT assets the inventory also records the business continuity requirements with recovery time and recovery point objectives, the accessibility via external networks including the internet, the end of support by the vendor or service provider, the configuration and the processes that depend on ICT third-party service providers. Criticality is assessed by defined criteria: the ICT risk of the functions supported and the impact of a loss of confidentiality, integrity and availability. The classification and documentation are reviewed at least once a year. For ICT legacy systems a specific risk assessment is carried out at least once a year and before and after connecting new technologies, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
-
-                    ## 4. Ownership of assets
-                    Every asset has an owner. The owner sets the protection requirements, decides on access and use and keeps the inventory entry up to date. Technical operation may be delegated to others; the responsibility remains.
-
-                    ## 5. Life cycle and use
-                    Assets are protected according to their classification from acquisition through use, storage and transport to disposal; the rules per level are in the information classification and handling policy. The acceptable use policy governs which use is permitted.
-
-                    ## 6. Removable media
-                    Ports for removable media are technically blocked unless operational reasons for their use are defined. Files on removable media are not executed automatically, and the media are checked for malware before use. Storage, transport, encryption and disposal follow the physical security policy.
-
-                    ## 7. Return
-                    At the end of employment or of the contract, devices, storage media, keys, badges and documents are returned and business data on private devices is deleted; return and deletion are documented. If a return is not possible, the assets concerned are prevented from accessing systems of {{ tenant.legal_name }} any further. Access ends according to the access control policy.
-
-                    ## 8. Disposal
-                    Devices and storage media are erased or destroyed according to the physical security policy before they are disposed of, passed on or reused. The inventory entry is closed with the proof.
-
-                    ## 9. Responsibilities
-                    - **Asset owners:** set the protection requirements, decide on access and keep their entries up to date.
-                    - **IT operations:** maintains the technical data in the inventory, blocks removable media and takes back devices.
-                    - **HR and line managers:** initiate the return when someone leaves.
-                    - **CISO:** owns this policy and checks the inventory for completeness.
-
-                    ## 10. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident or a material change in assets, processes or risks.
-                tailoring_field:
-                    1:
-                        label: 'Types of assets in the inventory'
-                        placeholder: 'e.g. information, applications, servers, workstations, cloud services, network components'
-                    2:
-                        label: 'Approved removable media'
-                        placeholder: 'e.g. encrypted USB drives issued by IT'
-
-        hr_security:
-            v1:
-                title: 'Human Resources Security Policy'
-                body: |-
-                    # Human Resources Security Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} ensures information security before, during and after employment so that staff know their duties, are suitable for them and comply with them.
-
-                    ## 2. Scope
-                    The policy applies to all staff regardless of the form of employment, to management and to external persons who are given access to information or systems of {{ tenant.legal_name }}; for external persons it applies through the contracts with their employers.
-
-                    ## 3. Before employment
-                    Suitability and trustworthiness are checked before work begins, within the limits of the law, at least identity, qualifications and the details in the CV. For defined roles with increased risk, such as with privileged access or access to information requiring special protection, trustworthiness is checked further before the role is taken up. Which roles these are and how they are checked is defined; the data protection officer is involved.
-
-                    ## 4. Contract and confidentiality
-                    Employment and service contracts oblige staff to follow the information security policies and to keep information confidential, and name the duties that continue after employment ends. Confidentiality agreements are concluded with external persons and, where the protection requirements demand it, beyond that; their templates are reviewed regularly. Staff confirm that they know the policies that apply to them.
-
-                    ## 5. Awareness and training
-                    New staff receive awareness training no later than with their first access to information; awareness training is repeated regularly. It covers current threats, the applicable rules, the reporting channels and the secure handling of information and devices. Anyone with a role that carries security tasks, for example in administration, development or management, is also trained for that role, including when moving into such a role. Effectiveness is evaluated, participation is recorded in the ISMS and the programme is adapted to the threat landscape and the rules. Suppliers are included where appropriate.{{#nis2}} Members of management take part in training so that they can identify and assess cybersecurity risks and management practices and their impact on the services. Users with administrative or privileged access know their roles, responsibilities and authority and act accordingly.{{/nis2}}{{#dora}} The ICT security awareness programmes and the digital operational resilience training are mandatory for all staff and senior management and are appropriate to their tasks; ICT third-party service providers are included where relevant. Members of the management body keep their knowledge of ICT risks up to date with regular specific training.{{/dora}}
-
-                    ## 6. Violations
-                    There is a defined and communicated procedure for violations of information security policies. Measures are graded by severity, within employment law and with the involvement of the employee representatives.
-
-                    ## 7. Change and end of employment
-                    On a change of role, rights are adjusted according to the access control policy; at the end of employment they are revoked. Devices, storage media and documents are returned according to the asset management policy. Leavers are reminded of the duties that continue.
-
-                    ## 8. Roles and deputies
-                    Deputies are appointed for key information security roles. The staffing of the roles and the human resources provided for them are reviewed regularly.
-
-                    ## 9. Data protection and co-determination
-                    Pre-employment checks and evaluations of training and exercises such as simulated phishing messages process personal data only for a defined purpose and as little as possible; measures that reveal the behaviour or performance of individuals are introduced only after involving the employee representatives and the data protection officer.
-
-                    ## 10. Responsibilities
-                    - **HR:** carries out pre-employment checks, provides contracts and confidentiality agreements and initiates changes and departures.
-                    - **Line managers:** ensure that their staff are trained and follow the rules.
-                    - **CISO:** owns this policy and the awareness and training programme.
-                    - **All staff:** take part in training, follow the rules and report security events immediately.
-
-                    ## 11. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, a change in legal requirements or a material change in the organisation or risks.
-                tailoring_field:
-                    1:
-                        label: 'Roles with extended trustworthiness checks'
-                        placeholder: 'e.g. administration, financial accounting, access to customer data'
-                    2:
-                        label: 'Form of awareness training'
-                        placeholder: 'e.g. e-learning on joining and yearly, classroom training for administrators'
-
         secure_development:
             v1:
                 title: 'Project and Development Security Policy'
@@ -878,7 +872,7 @@ policy:
                     ## 3. Security in the project flow
                     The depth of the security work follows the size and risk of the project. In every project:
 
-                    - **Start:** Objectives, responsibilities, plan and milestones are set; the information and assets concerned are classified under the classification policy, and a person responsible for security in the project is named.
+                    - **Start:** Objectives, responsibilities, plan and milestones are set; the information and assets concerned are classified under the information and asset handling policy, and a person responsible for security in the project is named.
                     - **Design:** Project risks are assessed, security requirements are derived and tracked with the other requirements. The business units affected by the project contribute their knowledge.
                     - **Delivery:** Development and procurement follow sections 6 to 10, changes to the project scope go through the project's change management.
                     - **Acceptance:** All requirements, including the security requirements, are tested. A result goes live only after release under section 12.
@@ -959,7 +953,7 @@ policy:
                     Software is used only under a valid licence; licences and their terms are recorded in the inventory. Software, documents and other works of third parties are copied, modified or passed on only within the licence or the law.
 
                     ## 5. Protection of personal data
-                    Personal data is processed only with a legal basis and for defined purposes, limited to what is necessary, kept accurate and deleted when no longer needed; deletion and protection follow the classification policy. Processing activities are kept in a record with purpose, data categories, recipients, periods and protective measures. In addition:
+                    Personal data is processed only with a legal basis and for defined purposes, limited to what is necessary, kept accurate and deleted when no longer needed; deletion and protection follow the information and asset handling policy. Processing activities are kept in a record with purpose, data categories, recipients, periods and protective measures. In addition:
 
                     - Requests from data subjects are answered through a defined procedure within the legal deadlines.
                     - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the project and development security policy.
@@ -967,7 +961,7 @@ policy:
                     - Personal data breaches are security incidents; they are reported immediately and handled under the security incident and ICT continuity policy, including the legal notifications to the supervisory authority and data subjects.
 
                     ## 6. Pseudonymisation and masking
-                    Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the project and development security policy, data leakage prevention by the classification policy.
+                    Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the project and development security policy, data leakage prevention by the information and asset handling policy.
 
                     ## 7. Responsibilities
                     - **Data protection officer, where appointed:** advises, monitors compliance and is the contact for data subjects and the supervisory authority.
@@ -985,122 +979,3 @@ policy:
                     2:
                         label: 'Where the record of processing activities is kept'
                         placeholder: 'e.g. in the data protection module of this tool'
-        information_classification:
-            v1:
-                title: 'Information Classification and Handling Policy'
-                body: |-
-                    # Information Classification and Handling Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how {{ tenant.legal_name }} classifies, labels, handles, retains and deletes information and the associated assets according to their protection needs, so that every piece of information is protected as its importance requires.
-
-                    ## 2. Scope
-                    The policy applies to all information of {{ tenant.legal_name }} and to information entrusted to it by third parties, regardless of medium (digital, paper, spoken), over its whole life cycle from creation to deletion, and to everyone who creates or processes such information, including at service providers.
-
-                    ## 3. Classification scheme
-                    Information and assets are classified by their requirements for confidentiality, integrity and availability{{#nis2}} as well as authenticity{{/nis2}}; the level states the protection that sensitivity, criticality, risk and business value require. Confidentiality uses a scheme with {{ data.classification_levels }} levels:
-
-                    - **Public:** released for publication, for example press releases or website content.
-                    - **Internal:** intended for staff and authorised third parties, for example process descriptions.
-                    - **Confidential:** unauthorised disclosure can cause considerable damage, for example contracts, customer and personnel data or security-relevant configurations.
-                    - **Strictly confidential** (four-level scheme only): unauthorised disclosure can threaten the existence of {{ tenant.legal_name }}, for example trade secrets or cryptographic keys.
-
-                    Integrity and availability use the levels normal, high and very high. Availability requirements follow the recovery objectives of the business impact analysis.{{#dora}} The classification also covers the ICT-supported business functions with their roles and responsibilities and the information and ICT assets supporting them, with their dependencies; whether a function is critical or important follows from the business impact analysis. The classification and its documentation are reviewed at least once a year.{{/dora}}
-
-                    ## 4. Assigning a level
-                    Whoever creates or takes over information classifies it; the person responsible for the asset in the inventory is accountable for the classification. When information is combined, the highest level of its parts applies, and a collection may need a higher level than its parts. In case of doubt the higher level is chosen. Third-party information is classified at least as the agreement with that party requires.
-
-                    ## 5. Labelling
-                    Information from the level internal upwards is labelled: documents in the header or footer, e-mails in the subject line or with a label of the mail system, paper on every page, media with a sticker. The label itself reveals no confidential content. Where systems support labels, they are set as metadata so that protective measures can evaluate them. Unlabelled information counts as internal.
-
-                    ## 6. Handling by level
-                    | Level | Access and storage | Sharing | Destruction |
-                    |---|---|---|---|
-                    | Public | no restriction | only after release for publication | normal disposal |
-                    | Internal | approved storage locations and systems only | to external parties only under a confidentiality agreement and encrypted | destruction that allows reconstruction only with considerable effort |
-                    | Confidential | access on a need basis only, stored encrypted | only to named authorised persons, encrypted, over approved channels | secure deletion or destruction with evidence |
-                    | Strictly confidential | access approved individually and logged, stored encrypted | only with approval of the responsible person, end-to-end encrypted | destruction that rules out reconstruction, with evidence |
-
-                    Encryption algorithms and key lengths are set in the cryptography policy, transfer channels in the information transfer policy, storage and transport of media in the physical security policy, access rights in the access control policy.{{#dora}} Where information or ICT assets are operated by an ICT third-party service provider, the requirements of their level apply there as well and are agreed in the contract.{{/dora}}
-
-                    ## 7. Retention of records
-                    Each category of records has a retention period derived from legal, regulatory and contractual obligations and business needs; the obligations behind it are recorded in the register "Legal and contractual requirements". Records are protected against loss, falsification and unauthorised access for the whole period and remain readable when formats or media change.
-
-                    ## 8. Deletion
-                    Information is deleted once its retention period has expired or it is no longer needed, including copies, backups and data held by service providers. The deletion method follows the level; deletion of confidential and strictly confidential information is evidenced.
-
-                    ## 9. Data leakage prevention
-                    Systems, endpoints and channels that process confidential or strictly confidential information have measures against unauthorised outflow, for example blocks on unapproved storage locations and checks on outbound sending. The measures evaluate the labels. Monitoring respects the rights of staff.
-
-                    ## 10. Reviewing the classification
-                    The responsible persons review the classification of their information and assets regularly and on significant changes. A downgrade is decided by the responsible person and documented.
-
-                    ## 11. Responsibilities
-                    - **Asset owners:** classify, decide on sharing and downgrading and review the classification.
-                    - **All staff:** label and handle information according to its level and report a wrong classification to the responsible person immediately.
-                    - **IT operations:** set up labels, encryption, deletion methods and data leakage prevention.
-                    - **CISO:** owns this policy and the classification scheme.
-
-                    ## 12. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in assets, processes or risks.
-                tailoring_field:
-                    classification_scheme:
-                        label: 'Classification Scheme and Examples'
-                        placeholder: 'Example: "Four-tier scheme: public / internal / confidential / strictly confidential. Strictly confidential reserved for M&A data, trade secrets and cryptographic keys. Default classification on creation: internal. Re-classification required at least every 24 months."'
-                    label_format:
-                        label: 'Labelling Format per Medium'
-                        placeholder: 'Example: "Word/PDF: classification in the header (Arial 10, bold, right-aligned). E-mail: Microsoft sensitivity label plus [CONFIDENTIAL] subject prefix. Paper: red stamp top and bottom. Removable media: label with classification and responsible person."'
-                    retention_defaults:
-                        label: 'Retention Defaults per Classification Level'
-                        placeholder: 'Example: "Public: indefinite where relevant. Internal: 5 years from last edit. Confidential: 7 years (commercial law) or as per contract, then deletion. Strictly confidential: deletion without undue delay once secrecy purpose ends; keys per Cryptography Policy."'
-        information_transfer:
-            v1:
-                title: 'Information Transfer Policy'
-                body: |-
-                    # Information Transfer Policy of {{ tenant.legal_name }}
-
-                    ## 1. Purpose
-                    This policy sets out how information is transferred within {{ tenant.legal_name }} and with third parties, so that it stays protected in transit as its classification requires.
-
-                    ## 2. Scope
-                    The policy applies to every transfer of information of {{ tenant.legal_name }}: electronic (e-mail, file exchange, chat, telephone, video conferencing, interfaces between systems), physical (post, courier, media) and spoken, and to everyone who transfers such information, including service providers.
-
-                    ## 3. Principles
-                    Transfer follows the classification of the information; what applies per level is set out in the information classification and handling policy. Information is transferred only over approved channels; IT operations keeps the list of approved channels with the levels they are approved for. Before transfer it is checked that the recipient is authorised and is who they claim to be. Where integrity or origin matters, the information is signed. Anyone who has sent information to the wrong recipient, or suspects so, reports it immediately as a security event.
-
-                    ## 4. Electronic transfer
-                    - **E-mail:** The mail system encrypts the transport. Confidential information is end-to-end encrypted or shared over an approved file exchange; if the other side does not support encryption, another approved channel is used.
-                    - **File exchange:** Only approved services are used, never private cloud services. Shares with external parties go to named recipients and expire.
-                    - **Chat, telephone and video conferencing:** Only approved services with encrypted transmission are used. Confidential content is exchanged only over services approved for that level.{{#nis2}} Secured solutions are used for voice, video and text communication and, where needed, a secured emergency communication system within {{ tenant.legal_name }} that works even when the usual channels fail.{{/nis2}}
-                    - **Interfaces:** Automated interfaces with external parties are approved before going live and transfer data encrypted and authenticated.
-
-                    ## 5. Physical transfer
-                    Confidential documents and media are sent by registered mail or an approved courier with proof of receipt, in neutral, sealed packaging. Media holding confidential information are encrypted; the key is sent over a different channel. The handover of strictly confidential information is documented.
-
-                    ## 6. Spoken transfer
-                    Confidential information is not discussed where unauthorised persons can overhear, for example on public transport or in open areas. Unexpected requests for confidential information or payments are verified over a known call-back channel. Conversations are recorded only if all participants have been informed beforehand and have agreed.
-
-                    ## 7. Agreements with third parties
-                    Regular transfers with third parties rest on an agreement that covers protection per level, responsibilities, incident notification and traceability. A confidentiality agreement is concluded before confidential information is shared. The requirements for confidentiality agreements with staff and third parties are documented and reviewed regularly. Security requirements for suppliers are set out in the supplier security policy.
-
-                    ## 8. Protection in transit
-                    Encryption methods are set in the cryptography policy, the protection of networks and network services in the IT operations security policy. Transfers over central platforms such as the mail gateway and file exchange are logged under the IT operations security policy, and the data leakage measures of the classification policy apply here as well.{{#dora}} Availability, authenticity, integrity and confidentiality of data are ensured during transmission over the network too, and there are procedures to assess whether these requirements are met. Data leakage is prevented and detected, including in transfers to external parties. Policies, protocols and tools for protecting transmitted information are based on the approved data classification and the ICT risk assessment.{{/dora}}
-
-                    ## 9. Responsibilities
-                    - **All staff:** choose the channel by the level of the information, check the recipient and report misdirected transfers immediately.
-                    - **IT operations:** keeps the list of approved channels, sets up encryption and logging and enables interfaces technically.
-                    - **Procurement and legal:** conclude agreements and confidentiality agreements with third parties.
-                    - **CISO:** owns this policy and approves transfer channels for levels.
-
-                    ## 10. Review of this policy
-                    This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident, when new transfer channels are introduced or on a significant change in risks.
-                tailoring_field:
-                    approved_channels:
-                        label: 'Approved File-Transfer Channels'
-                        placeholder: 'Example: "Internal: Microsoft SharePoint Online. External (confidential): Nextcloud Enterprise with MFA, external shares limited to 30 days. External (strictly confidential): SFTP server with key authentication. Prohibited: WeTransfer, private Dropbox, unmanaged cloud services."'
-                    encryption_at_rest:
-                        label: 'Encryption-at-Rest Requirement per Level'
-                        placeholder: 'Example: "Internal: not mandatory (default platform encryption). Confidential: AES-256 platform encryption mandatory. Strictly confidential: additional file/container encryption with separate key; key managed in the KMS."'
-                    nda_template_reference:
-                        label: 'NDA Template and Owner'
-                        placeholder: 'Example: "Standard NDA template version 2025-03 in the contract repository (Compliance/Templates/NDA). Contract owner: Procurement in consultation with Legal. Minimum confidentiality term: 5 years after contract end."'

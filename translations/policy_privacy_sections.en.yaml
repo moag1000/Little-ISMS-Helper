@@ -35,9 +35,6 @@ policy:
 
                             *Approval: CISO + DPO (joint)*
                             *Approval chain: {{ approval.chain }}*
-        hr_security:
-            v1:
-                gdpr_section:
                     gdpr_dpo_mandate:
                         title: 'Mandate and Position of the Data Protection Officer'
                         body: |-
@@ -70,9 +67,6 @@ policy:
 
                             *Approval: DPO*
                             *Approval chain: {{ approval.chain }}*
-        information_classification:
-            v1:
-                gdpr_section:
                     gdpr_special_categories:
                         title: 'Special Categories of Personal Data and Professional Secrecy'
                         body: |-
@@ -100,6 +94,73 @@ policy:
 
                             ### 7. Cross-border transfers
                             Transfers to third countries without an adequacy decision require mandatory supplementary measures per EDPB Recommendations 01/2020 and a TIA. Reliance on Art. 49(1)(a) GDPR (explicit consent) is permissible only as an exception in individual cases.
+
+                            ---
+
+                            *Approval: CISO + DPO (joint)*
+                            *Approval chain: {{ approval.chain }}*
+                    gdpr_international_transfers:
+                        title: 'International Data Transfers, Schrems II and Standard Contractual Clauses'
+                        body: |-
+                            ## Transfers of Personal Data to Third Countries
+
+                            *Section class: GDPR section to the Information Transfer Policy | Normative anchors: Art. 44 to 49 GDPR; CJEU Case C-311/18 *Schrems II* (judgment of 16 July 2020); Commission Implementing Decision (EU) 2021/914 of 4 June 2021 (Standard Contractual Clauses); EDPB Recommendations 01/2020 on supplementary measures | Cross-reference ISO/IEC 27001:2022 Annex A.5.14, A.5.31, A.5.20; ISO/IEC 27701:2025 Cl. 7.5.1 to 7.5.4*
+
+                            ### 1. Scope
+                            This section applies to any transfer of personal data from the EEA to a third country within Art. 44 GDPR, and to importer-side access from a third country to data stored in the EEA (EDPB Guidelines 05/2021). It is triggered only where the tenant setting `privacy.international_transfers=true` is active.
+
+                            ### 2. Tiered model of transfer instruments
+                            The order is mandatory: first, an adequacy decision under Art. 45 GDPR (for example UK, Switzerland, Japan, South Korea, EU-US Data Privacy Framework for certified US recipients). Second, appropriate safeguards under Art. 46 GDPR, in particular Standard Contractual Clauses per Implementing Decision (EU) 2021/914 or binding corporate rules under Art. 47 GDPR. Third, only in narrowly defined exceptional cases, derogations under Art. 49 GDPR; routine reliance is prohibited.
+
+                            ### 3. The Schrems II standard
+                            In Case C-311/18 (judgment of 16 July 2020) the CJEU invalidated the Privacy Shield and held that, while Standard Contractual Clauses remain valid in principle, their effectiveness depends on the legal regime and surveillance powers in the recipient country. The Court emphasised that US law (FISA Section 702 and Executive Order 12333) enables bulk surveillance without a level of protection essentially equivalent to EU law and without an effective remedy. EEA-based data exporters must therefore assess case by case whether the transfer instrument needs to be reinforced with supplementary measures to achieve an essentially equivalent level of protection.
+
+                            ### 4. Standard Contractual Clauses (SCCs)
+                            {{ tenant.legal_name }} uses the SCCs adopted by Commission Implementing Decision (EU) 2021/914 in the relevant module: Module 1 (controller to controller), Module 2 (controller to processor), Module 3 (processor to processor), Module 4 (processor to controller). Annexes are completed in full; description of processing, TOMs, list of sub-processors and dispute resolution are mandatory checkpoints. Additions that lower the level of protection are not permitted.
+
+                            ### 5. Transfer Impact Assessment (TIA)
+                            Before any new third-country transfer, {{ tenant.legal_name }} performs a TIA per EDPB Recommendations 01/2020 covering nature of data, purpose and duration, recipient landscape, applicable law and surveillance practice, and safeguards. The TIA is documented and re-assessed at least every 24 months and immediately upon material change. {{ roles.dpo.fullName }} confirms the outcome.
+
+                            ### 6. Supplementary measures
+                            Appropriate supplementary measures include end-to-end encryption with key custody in the EEA, pseudonymisation, split processing with separated key shares, transparency-report covenants, the right to challenge governmental access requests, recipient selection in sectors with reduced access risk and contractual data-use restrictions. Where insufficient, the transfer must be refrained from or terminated.
+
+                            ### 7. Derogations under Art. 49 GDPR
+                            Derogations are interpreted narrowly, documented per case and require explicit approval by {{ roles.dpo.fullName }}. Explicit consent under Art. 49(1)(a) GDPR presupposes prior information about the specific risks; routine reliance is prohibited.
+
+                            ### 8. Supplier governance and sub-processors
+                            Sub-processors in third countries are recorded in the supplier register with processing location, transfer instrument and TIA status. Changes are governed by Modules 2 and 3 of the SCCs.
+
+                            ---
+
+                            *Approval: CISO + DPO (joint)*
+                            *Approval chain: {{ approval.chain }}*
+                    gdpr_retention_minimisation:
+                        title: 'Data Minimisation, Storage Limitation and Erasure'
+                        body: |-
+                            ## Data Minimisation and Erasure Duties in the Asset Lifecycle
+
+                            *Section class: GDPR section to the Asset Management Policy | Normative anchors: Art. 5(1)(c) and Art. 5(1)(e) GDPR; § 35 BDSG-new; BSI Standard 200-2 and BSI building block CON.6 *Loeschen und Vernichten* | Cross-reference ISO/IEC 27001:2022 Annex A.5.9, A.5.10, A.8.10, A.8.13; ISO/IEC 27701:2025 Cl. 7.4.7*
+
+                            ### 1. Scope
+                            This section extends the Asset Management Policy with data protection requirements concerning data minimisation (Art. 5(1)(c) GDPR) and storage limitation (Art. 5(1)(e) GDPR). It covers all information assets in which personal data is stored or processed, including databases, file shares, backups, archives, logs, reports and end-user devices.
+
+                            ### 2. Principle of data minimisation
+                            When specifying and operating an asset, only personal data that is adequate, relevant and limited to what is necessary for the purposes of the processing is collected and stored. Fields without a documented purpose are neither collected nor retained. The accountable asset owner documents data categories and fields per asset in the inventory; changes are accompanied by a privacy review by {{ roles.dpo.fullName }} within the change process.
+
+                            ### 3. Storage limitation and retention matrix
+                            The central retention and erasure matrix of {{ tenant.legal_name }} (single source of truth per the Retention Schedule) assigns a maximum retention period to each data category. Asset owners associate the asset with the data categories it contains; retention deadlines are technically enforced via automated deletion jobs, storage lifecycle rules or documented manual routines. Applications handling personal data without a documented deletion mechanism are not eligible for production.
+
+                            ### 4. Erasure, anonymisation and pseudonymisation
+                            Erasure under Art. 17 GDPR requires that the data cannot be reconstituted without disproportionate effort. Anonymisation modifies the quality of the data under Art. 4(1) GDPR and removes the data from the material scope of the GDPR; it is permissible if irreversible within the meaning of Recital 26. Pseudonymisation under Art. 4(5) GDPR does not remove the data from scope and is therefore an additional security measure rather than a substitute for erasure. Procedures are documented per asset in the deletion concept.
+
+                            ### 5. BSI CON.6 *Erasure and Destruction*
+                            For physical and logical erasure, BSI building block CON.6 sets the minimum standard. Storage media are securely erased before reuse or disposal per CON.6.A2; defective or decommissioned media are destroyed by certified providers per DIN 66399 in the protection class required for the data category; accountability is allocated to a role in the asset inventory. The cross-reference to CON.6 is recorded in the deletion matrix.
+
+                            ### 6. Backup, restore and archiving
+                            Backups qualify as processing. The right to erasure extends in principle to backups; due to technical realities a deletion or masking procedure with a documented grace period is used. The grace period is made transparent in the deletion concept and explained to data subjects on request. Archives are purpose-bound segregated repositories with a separate lawful basis (for example commercial or tax retention); they are subject to dedicated access control and erased once the obligation lapses.
+
+                            ### 7. Demonstration of effectiveness
+                            Erasure activities are recorded in tamper-evident logs (A.8.15). Asset owners and {{ roles.dpo.fullName }} sample-test erasure effectiveness at least annually; results are reflected in the annual data protection report.
 
                             ---
 
@@ -205,79 +266,6 @@ policy:
 
                             ### 7. Termination
                             When joint processing ends, the arrangement is wound down in a controlled manner: data return or deletion under Art. 17 GDPR, closure of contact points, information of data subjects where necessary, and updates to the record of processing activities and supplier register.
-
-                            ---
-
-                            *Approval: CISO + DPO (joint)*
-                            *Approval chain: {{ approval.chain }}*
-        information_transfer:
-            v1:
-                gdpr_section:
-                    gdpr_international_transfers:
-                        title: 'International Data Transfers, Schrems II and Standard Contractual Clauses'
-                        body: |-
-                            ## Transfers of Personal Data to Third Countries
-
-                            *Section class: GDPR section to the Information Transfer Policy | Normative anchors: Art. 44 to 49 GDPR; CJEU Case C-311/18 *Schrems II* (judgment of 16 July 2020); Commission Implementing Decision (EU) 2021/914 of 4 June 2021 (Standard Contractual Clauses); EDPB Recommendations 01/2020 on supplementary measures | Cross-reference ISO/IEC 27001:2022 Annex A.5.14, A.5.31, A.5.20; ISO/IEC 27701:2025 Cl. 7.5.1 to 7.5.4*
-
-                            ### 1. Scope
-                            This section applies to any transfer of personal data from the EEA to a third country within Art. 44 GDPR, and to importer-side access from a third country to data stored in the EEA (EDPB Guidelines 05/2021). It is triggered only where the tenant setting `privacy.international_transfers=true` is active.
-
-                            ### 2. Tiered model of transfer instruments
-                            The order is mandatory: first, an adequacy decision under Art. 45 GDPR (for example UK, Switzerland, Japan, South Korea, EU-US Data Privacy Framework for certified US recipients). Second, appropriate safeguards under Art. 46 GDPR, in particular Standard Contractual Clauses per Implementing Decision (EU) 2021/914 or binding corporate rules under Art. 47 GDPR. Third, only in narrowly defined exceptional cases, derogations under Art. 49 GDPR; routine reliance is prohibited.
-
-                            ### 3. The Schrems II standard
-                            In Case C-311/18 (judgment of 16 July 2020) the CJEU invalidated the Privacy Shield and held that, while Standard Contractual Clauses remain valid in principle, their effectiveness depends on the legal regime and surveillance powers in the recipient country. The Court emphasised that US law (FISA Section 702 and Executive Order 12333) enables bulk surveillance without a level of protection essentially equivalent to EU law and without an effective remedy. EEA-based data exporters must therefore assess case by case whether the transfer instrument needs to be reinforced with supplementary measures to achieve an essentially equivalent level of protection.
-
-                            ### 4. Standard Contractual Clauses (SCCs)
-                            {{ tenant.legal_name }} uses the SCCs adopted by Commission Implementing Decision (EU) 2021/914 in the relevant module: Module 1 (controller to controller), Module 2 (controller to processor), Module 3 (processor to processor), Module 4 (processor to controller). Annexes are completed in full; description of processing, TOMs, list of sub-processors and dispute resolution are mandatory checkpoints. Additions that lower the level of protection are not permitted.
-
-                            ### 5. Transfer Impact Assessment (TIA)
-                            Before any new third-country transfer, {{ tenant.legal_name }} performs a TIA per EDPB Recommendations 01/2020 covering nature of data, purpose and duration, recipient landscape, applicable law and surveillance practice, and safeguards. The TIA is documented and re-assessed at least every 24 months and immediately upon material change. {{ roles.dpo.fullName }} confirms the outcome.
-
-                            ### 6. Supplementary measures
-                            Appropriate supplementary measures include end-to-end encryption with key custody in the EEA, pseudonymisation, split processing with separated key shares, transparency-report covenants, the right to challenge governmental access requests, recipient selection in sectors with reduced access risk and contractual data-use restrictions. Where insufficient, the transfer must be refrained from or terminated.
-
-                            ### 7. Derogations under Art. 49 GDPR
-                            Derogations are interpreted narrowly, documented per case and require explicit approval by {{ roles.dpo.fullName }}. Explicit consent under Art. 49(1)(a) GDPR presupposes prior information about the specific risks; routine reliance is prohibited.
-
-                            ### 8. Supplier governance and sub-processors
-                            Sub-processors in third countries are recorded in the supplier register with processing location, transfer instrument and TIA status. Changes are governed by Modules 2 and 3 of the SCCs.
-
-                            ---
-
-                            *Approval: CISO + DPO (joint)*
-                            *Approval chain: {{ approval.chain }}*
-        asset_management:
-            v1:
-                gdpr_section:
-                    gdpr_retention_minimisation:
-                        title: 'Data Minimisation, Storage Limitation and Erasure'
-                        body: |-
-                            ## Data Minimisation and Erasure Duties in the Asset Lifecycle
-
-                            *Section class: GDPR section to the Asset Management Policy | Normative anchors: Art. 5(1)(c) and Art. 5(1)(e) GDPR; § 35 BDSG-new; BSI Standard 200-2 and BSI building block CON.6 *Loeschen und Vernichten* | Cross-reference ISO/IEC 27001:2022 Annex A.5.9, A.5.10, A.8.10, A.8.13; ISO/IEC 27701:2025 Cl. 7.4.7*
-
-                            ### 1. Scope
-                            This section extends the Asset Management Policy with data protection requirements concerning data minimisation (Art. 5(1)(c) GDPR) and storage limitation (Art. 5(1)(e) GDPR). It covers all information assets in which personal data is stored or processed, including databases, file shares, backups, archives, logs, reports and end-user devices.
-
-                            ### 2. Principle of data minimisation
-                            When specifying and operating an asset, only personal data that is adequate, relevant and limited to what is necessary for the purposes of the processing is collected and stored. Fields without a documented purpose are neither collected nor retained. The accountable asset owner documents data categories and fields per asset in the inventory; changes are accompanied by a privacy review by {{ roles.dpo.fullName }} within the change process.
-
-                            ### 3. Storage limitation and retention matrix
-                            The central retention and erasure matrix of {{ tenant.legal_name }} (single source of truth per the Retention Schedule) assigns a maximum retention period to each data category. Asset owners associate the asset with the data categories it contains; retention deadlines are technically enforced via automated deletion jobs, storage lifecycle rules or documented manual routines. Applications handling personal data without a documented deletion mechanism are not eligible for production.
-
-                            ### 4. Erasure, anonymisation and pseudonymisation
-                            Erasure under Art. 17 GDPR requires that the data cannot be reconstituted without disproportionate effort. Anonymisation modifies the quality of the data under Art. 4(1) GDPR and removes the data from the material scope of the GDPR; it is permissible if irreversible within the meaning of Recital 26. Pseudonymisation under Art. 4(5) GDPR does not remove the data from scope and is therefore an additional security measure rather than a substitute for erasure. Procedures are documented per asset in the deletion concept.
-
-                            ### 5. BSI CON.6 *Erasure and Destruction*
-                            For physical and logical erasure, BSI building block CON.6 sets the minimum standard. Storage media are securely erased before reuse or disposal per CON.6.A2; defective or decommissioned media are destroyed by certified providers per DIN 66399 in the protection class required for the data category; accountability is allocated to a role in the asset inventory. The cross-reference to CON.6 is recorded in the deletion matrix.
-
-                            ### 6. Backup, restore and archiving
-                            Backups qualify as processing. The right to erasure extends in principle to backups; due to technical realities a deletion or masking procedure with a documented grace period is used. The grace period is made transparent in the deletion concept and explained to data subjects on request. Archives are purpose-bound segregated repositories with a separate lawful basis (for example commercial or tax retention); they are subject to dedicated access control and erased once the obligation lapses.
-
-                            ### 7. Demonstration of effectiveness
-                            Erasure activities are recorded in tamper-evident logs (A.8.15). Asset owners and {{ roles.dpo.fullName }} sample-test erasure effectiveness at least annually; results are reflected in the annual data protection report.
 
                             ---
 

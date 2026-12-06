@@ -104,13 +104,14 @@ final class ExistingDocumentMatcher
             'incident', 'vorfall', 'störung', 'csirt', 'business continuity', 'continuity', 'kontinuität', 'bcm',
             'disaster recovery', 'notfallplan', 'threat intelligence', 'bedrohungsanalyse', 'threat',
         ],
-        'mobile_device' => ['mobile device', 'mobiles endgerät', 'remote work', 'home office', 'byod'],
-        'asset_management' => ['asset management', 'assetmanagement', 'inventar', 'inventory'],
-        'hr_security' => ['hr security', 'personalsicherheit', 'human resources'],
         'physical_security' => ['physical security', 'physische sicherheit', 'gebäude', 'facility'],
-        'information_classification' => ['classification', 'klassifizierung', 'kennzeichnung', 'labeling'],
-        'information_transfer' => ['information transfer', 'informationsübertragung', 'transfer', 'austausch'],
-        'acceptable_use' => ['acceptable use', 'nutzungsrichtlinie', 'usage policy'],
+        // Staff policy (merged 2026-12-06): acceptable use, classification, transfer, mobile working, assets, HR.
+        'acceptable_use' => [
+            'acceptable use', 'nutzungsrichtlinie', 'usage policy', 'classification', 'klassifizierung', 'kennzeichnung',
+            'labeling', 'information transfer', 'informationsübertragung', 'transfer', 'austausch', 'mobile device',
+            'mobiles endgerät', 'remote work', 'home office', 'byod', 'asset management', 'assetmanagement', 'inventar',
+            'inventory', 'hr security', 'personalsicherheit', 'human resources',
+        ],
         'top_level' => ['information security policy', 'isms-leitlinie', 'ismsleitlinie', 'top-level', 'sicherheitsleitlinie', 'leitlinie'],
     ];
 

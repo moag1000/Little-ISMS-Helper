@@ -65,10 +65,8 @@ final class TopicApproverRoleResolver
     private const array TOPIC_ROLE_MAP = [
         // ── ISO 27002:2022 organizational topics ──────────────────
         'top_level' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
-        'acceptable_use' => ['ROLE_CISO'],
+        'acceptable_use' => ['ROLE_CISO', 'ROLE_HR_LEAD'], // staff policy incl. HR security (merged 2026-12-06)
         'access_control' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
-        'information_classification' => ['ROLE_CISO'],
-        'information_transfer' => ['ROLE_CISO'],
         'cryptography' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'crypto_concept' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'backup_concept' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
@@ -79,8 +77,6 @@ final class TopicApproverRoleResolver
         'secure_development' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'software_development_policy' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'software_test_release_policy' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
-        'asset_management' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
-        'mobile_device' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
         'teleworking_policy' => ['ROLE_CISO', 'ROLE_HR_LEAD'],
         'foreign_travel_policy' => ['ROLE_CISO', 'ROLE_HR_LEAD'],
         'remote_maintenance_policy' => ['ROLE_CISO', 'ROLE_IT_OPS_LEAD'],
