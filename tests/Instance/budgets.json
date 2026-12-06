@@ -4,6 +4,7 @@
         "default": 250,
         "my-day": 150,
         "dashboard": 660,
+        "en-dashboard": 660,
         "compliance": 40
     },
     "axeKnown": [],

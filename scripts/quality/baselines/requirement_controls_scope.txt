@@ -1,6 +1,6 @@
 # check_requirement_controls_scope.py baseline (Gate 86) — may only shrink.
 # <path> <number of getMappedControls() calls>
 src/Controller/StatementOfApplicabilityController.php 1
-src/Service/InverseCoverageService.php 2
+src/Service/InverseCoverageService.php 1
 src/Service/MappingSuggestionService.php 1
 src/Service/Suggestion/Kind/ControlRequirementLinkKind.php 1

@@ -37,6 +37,9 @@ use App\Repository\ComplianceRequirementRepository;
  */
 final class InverseCoverageService
 {
+    /** ISO 27001:2022 asset-management controls. */
+    private const array ASSET_CONTROL_IDS = ['A.5.9', 'A.5.10', 'A.5.11', 'A.5.12', 'A.5.13', 'A.5.14', 'A.7.10', 'A.8.1', 'A.8.10'];
+
     public function __construct(
         private readonly ComplianceRequirementRepository $requirementRepository,
     ) {
@@ -201,12 +204,13 @@ final class InverseCoverageService
     {
         $hits = [];
         $seen = [];
+        $viaControl = $this->requirementIdsViaAssetControls();
         foreach ($this->requirementRepository->findAll() as $req) {
             $id = $req->getId();
             if ($id === null || isset($seen[$id])) {
                 continue;
             }
-            if ($this->requirementTouchesAsset($req, $asset)) {
+            if (isset($viaControl[$id]) || $this->requirementMappingNamesAsset($req)) {
                 $seen[$id] = true;
                 $hits[] = $req;
             }
@@ -281,40 +285,48 @@ final class InverseCoverageService
         return $this->groupByFramework($hits);
     }
 
-    private function requirementTouchesAsset(ComplianceRequirement $req, Asset $asset): bool
+    private function requirementMappingNamesAsset(ComplianceRequirement $req): bool
     {
         $mapping = $req->getDataSourceMapping();
-        if (is_array($mapping)) {
-            if (isset($mapping['entity']) && strtolower((string) $mapping['entity']) === 'asset') {
-                return true;
-            }
-            if (isset($mapping['entities']) && is_array($mapping['entities'])) {
-                foreach ($mapping['entities'] as $entity) {
-                    if (is_string($entity) && strtolower($entity) === 'asset') {
-                        return true;
-                    }
+        if (!is_array($mapping)) {
+            return false;
+        }
+        if (isset($mapping['entity']) && strtolower((string) $mapping['entity']) === 'asset') {
+            return true;
+        }
+        if (isset($mapping['entities']) && is_array($mapping['entities'])) {
+            foreach ($mapping['entities'] as $entity) {
+                if (is_string($entity) && strtolower($entity) === 'asset') {
+                    return true;
                 }
             }
         }
-        foreach ($req->getMappedControls() as $control) {
-            if ($this->controlTouchesAsset($control)) {
-                return true;
-            }
-        }
+
         return false;
     }
 
-    private function controlTouchesAsset(Control $control): bool
+    /**
+     * Requirement ids with at least one mapped asset-management control: one query for all requirements
+     * instead of loading the control collection of each of them (2,300 requirements = 2,500 statements per
+     * asset page). Same test as controlTouchesAsset(): control ids of the list or "asset" in the category.
+     *
+     * @return array<int, true>
+     */
+    private function requirementIdsViaAssetControls(): array
     {
-        $controlId = (string) $control->getControlId();
-        // ISO 27001:2022 asset-management controls
-        if (in_array($controlId, ['A.5.9', 'A.5.10', 'A.5.11', 'A.5.12', 'A.5.13', 'A.5.14', 'A.7.10', 'A.8.1', 'A.8.10'], true)) {
-            return true;
+        $rows = $this->requirementRepository->createQueryBuilder('r')
+            ->select('DISTINCT r.id AS id')
+            ->innerJoin('r.mappedControls', 'c')
+            ->andWhere('c.controlId IN (:ids) OR LOWER(c.category) LIKE :cat')
+            ->setParameter('ids', self::ASSET_CONTROL_IDS)
+            ->setParameter('cat', '%asset%')
+            ->getQuery()
+            ->getScalarResult();
+        $ids = [];
+        foreach ($rows as $row) {
+            $ids[(int) $row['id']] = true;
         }
-        $category = (string) $control->getCategory();
-        if ($category !== '' && stripos($category, 'asset') !== false) {
-            return true;
-        }
-        return false;
+
+        return $ids;
     }
 }
