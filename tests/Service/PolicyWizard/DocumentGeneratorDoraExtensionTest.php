@@ -196,8 +196,8 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
     public function testIso27001BodyAppendedWithDoraSectionWhenScopeActive(): void
     {
         $tenant = $this->makeTenant();
-        // backup is a known DORA extension topic (Art. 12 vs A.8.13).
-        $template = $this->makeTemplate('iso27001', 'backup');
+        // continuity is a known DORA extension topic (Art. 11 vs A.5.29/A.5.30).
+        $template = $this->makeTemplate('iso27001', 'continuity');
         $generator = $this->makeGenerator([$template]);
 
         $run = $this->makeRun($tenant, ['iso27001', 'dora']);
@@ -220,10 +220,10 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
         // helper exposes the append behaviour for verification.
         $appended = $generator->appendDoraExtensionIfApplicable(
             $template,
-            'Base ISO body for backup',
+            'Base ISO body for continuity',
             $run,
         );
-        self::assertStringContainsString('## Title for policy.iso27001.backup.v1.dora_extension.title', $appended);
+        self::assertStringContainsString('## Title for policy.iso27001.continuity.v1.dora_extension.title', $appended);
         self::assertStringContainsString('DORA-Erweiterung body for', $appended);
     }
 
@@ -231,7 +231,7 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
     #[Test]
     public function testDoraMarkDoesNotCarryOverToTheNextRun(): void
     {
-        $template = $this->makeTemplate('iso27001', 'backup');
+        $template = $this->makeTemplate('iso27001', 'continuity');
         $generator = $this->makeGenerator([$template]);
         $generator->generate($this->makeRun($this->makeTenant(), ['iso27001', 'dora']));
         self::assertContains('dora-extension:applied', $this->tagNames());
@@ -247,7 +247,7 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
     public function testNoExtensionWhenDoraScopeMissing(): void
     {
         $tenant = $this->makeTenant();
-        $template = $this->makeTemplate('iso27001', 'backup');
+        $template = $this->makeTemplate('iso27001', 'continuity');
         $generator = $this->makeGenerator([$template]);
 
         // ISO-only run — DORA NOT in standardsAdopted.
@@ -256,11 +256,11 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
 
         $appended = $generator->appendDoraExtensionIfApplicable(
             $template,
-            'Base ISO body for backup',
+            'Base ISO body for continuity',
             $run,
         );
         self::assertSame(
-            'Base ISO body for backup',
+            'Base ISO body for continuity',
             $appended,
             'no DORA append when standardsAdopted lacks dora',
         );
@@ -289,7 +289,7 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
     public function testDoraExtensionTagsAppliedToDocument(): void
     {
         $tenant = $this->makeTenant();
-        $template = $this->makeTemplate('iso27001', 'backup');
+        $template = $this->makeTemplate('iso27001', 'continuity');
         $generator = $this->makeGenerator([$template]);
 
         $run = $this->makeRun($tenant, ['iso27001', 'dora']);
@@ -303,7 +303,7 @@ final class DocumentGeneratorDoraExtensionTest extends TestCase
         // ISO standard tag still present (this is an ISO Document).
         self::assertContains('standard:iso27001', $names);
         // Topic + wizard-run + version + policy-wizard-generated still emitted.
-        self::assertContains('topic:backup', $names);
+        self::assertContains('topic:continuity', $names);
         self::assertContains('policy-wizard-generated', $names);
     }
 }

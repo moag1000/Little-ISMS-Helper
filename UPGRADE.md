@@ -481,6 +481,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   die Zugriffsrichtlinie neu zu erzeugen, und nach ihrer Freigabe, die beiden alten Richtlinien zu archivieren; archiviert
   wird nur, wenn eine Person annimmt. Die Prüfungen „Topic-Policy Identity Management/Authentication Information
   veröffentlicht“ entfallen. Betreiber: Vorschläge abarbeiten.
+  Ebenso sind Datensicherung, Protokollierung und Überwachung, Schwachstellen- und Patch-Management, Schutz vor
+  Schadsoftware, sichere Konfiguration und Netzsicherheit eine Richtlinie: die „Richtlinie für den sicheren IT-Betrieb“
+  (19 Abschnitte; Vorlage `iso27001.secure_configuration`, Freigabe CISO und DSB wie bisher bei der Protokollierung,
+  Nachweis der Arbeitnehmervertretung). Die Migration `Version20261206120000` stellt die fünf übrigen Vorlagen auf
+  inaktiv und archiviert und überträgt Controls und Freigabekette auf die aufnehmende Vorlage; Verweise der anderen
+  Richtlinien zeigen auf den neuen Titel. Derselbe Vorschlag „Richtlinie zusammengelegt“ führt durch Erzeugen und
+  Archivieren; die Prüfungen „Topic-Policy Backup/Logging/Patch/Malware/Network Security veröffentlicht“ entfallen.
+  Betreiber: Vorschläge abarbeiten.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
   „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
   „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe

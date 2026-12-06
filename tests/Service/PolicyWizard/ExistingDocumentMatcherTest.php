@@ -92,7 +92,7 @@ final class ExistingDocumentMatcherTest extends TestCase
         }
         $topics = array_column($hits, 'topic');
         self::assertContains('access_control', $topics);
-        self::assertContains('backup', $topics);
+        self::assertContains('secure_configuration', $topics); // backup belongs to the IT operations policy
     }
 
     #[Test]

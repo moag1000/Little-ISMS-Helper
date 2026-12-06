@@ -19,9 +19,9 @@ use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
  *   - 19 EXT  — appended as a `## <DORA supplement title>` section
  *               to the equivalent ISO topic policy (this catalogue).
  *   - 1 REP   — Network Security (Art. 9.4) — DORA replaces the ISO
- *               A.8.20-A.8.23 set wholesale; surfaced here as a single
- *               extension entry on the `network_security` ISO topic so
- *               the generated section flags the REPLACEMENT semantics.
+ *               A.8.20-A.8.23 set wholesale. Since the merge of the IT
+ *               operations policies (2026-12-06) its text is woven into the
+ *               IT operations policy (config/policy_norm_map.yaml).
  *
  * The catalogue is consulted by {@see DocumentGenerator} when the
  * tenant adopted both ISO 27001 and DORA: every ISO body whose topic
@@ -34,8 +34,8 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
     /**
      * Static mapping `iso_topic_key` → `dora_article_refs`.
      *
-     * 19 ISO topics: 18 EXTENDS rows plus `network_security` as the single
-     * REPLACES entry. The catalogue
+     * 15 ISO topics (identity management, logging, backup and network security were merged into other
+     * topics in 2026-12; their DORA requirements are woven into the receiving policies' text). The catalogue
      * intentionally treats REPLACES the same way mechanically (append
      * a `## DORA-Erweiterung` section to the ISO body) because the
      * tenant's SoA still tracks the same Annex A control rows; the
@@ -73,9 +73,6 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
         'information_transfer' => ['Art. 9.4'],
         'mobile_device' => ['Art. 9.4'],
 
-        // Network security REPLACES A.8.20-A.8.23 (stricter).
-        'network_security' => ['Art. 9.4'],
-
         // Cryptography extends A.8.24 (PQC + crypto-agility).
         'cryptography' => ['Art. 9.4.b'],
 
@@ -88,14 +85,8 @@ final class DoraExtensionCatalogue implements StandardSectionCatalogueInterface
         // Acquisition / development extends A.8.25-A.8.31.
         'secure_development' => ['Art. 9.4.g'],
 
-        // Detection of anomalous activities (Art. 10) extends A.8.15/A.8.16.
-        'logging' => ['Art. 10'],
-
         // ICT response + recovery extends A.5.29, A.5.30.
         'continuity' => ['Art. 11'],
-
-        // Backup extends A.8.13 (segregation + restoration evidence).
-        'backup' => ['Art. 12'],
 
         // Incident management + reporting extends A.5.24-A.5.28.
         'incident_management' => ['Art. 17', 'Art. 18', 'Art. 19', 'Art. 20', 'Art. 21', 'Art. 22', 'Art. 23'],

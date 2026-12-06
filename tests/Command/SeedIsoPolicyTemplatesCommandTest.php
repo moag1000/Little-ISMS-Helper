@@ -206,16 +206,16 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         self::assertContains('ROLE_DPO', $privacy->getApprovalChain() ?? []);
         self::assertTrue($privacy->isClimateChangeWording());
 
-        // Spot-check 4 — malware: catalogue topic ≠ translation topic
-        // (`malware` vs `malware_protection`).
-        $malware = $byKey['iso27001.malware'] ?? null;
-        self::assertInstanceOf(PolicyTemplate::class, $malware);
-        self::assertSame('malware', $malware->getTopic());
-        self::assertSame(
-            'policy.iso27001.malware_protection.v1.title',
-            $malware->getTitleTranslationKey(),
-        );
-        self::assertSame(['A.8.7', 'A.6.3', 'A.8.32'], $malware->getLinkedAnnexAControls());
+        // Spot-check 4 — secure_configuration: the IT operations policy (merged 2026-12-06) carries the controls
+        // of the merged topics and the logging policy's DPO approval and works-council evidence.
+        $operations = $byKey['iso27001.secure_configuration'] ?? null;
+        self::assertInstanceOf(PolicyTemplate::class, $operations);
+        foreach (['A.8.7', 'A.8.8', 'A.8.9', 'A.8.13', 'A.8.15', 'A.8.16', 'A.8.20', 'A.8.22'] as $control) {
+            self::assertContains($control, $operations->getLinkedAnnexAControls() ?? []);
+        }
+        self::assertSame(['ROLE_CISO', 'ROLE_DPO'], $operations->getApprovalChain());
+        self::assertTrue($operations->isRequiresWorksCouncilEvidence());
+        self::assertArrayNotHasKey('iso27001.malware', $byKey, 'merged into the IT operations policy');
 
         // Spot-check 5 — supplier_relationships: catalogue topic ≠
         // translation topic (`supplier_relationships` vs `supplier_security`).
@@ -242,7 +242,6 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         self::assertTrue($mobile->isRequiresWorksCouncilEvidence());
 
         // Spot-check 7 — translationTopicFor() static helper round-trip.
-        self::assertSame('malware_protection', SeedIsoPolicyTemplatesCommand::translationTopicFor('malware'));
         self::assertSame('supplier_security', SeedIsoPolicyTemplatesCommand::translationTopicFor('supplier_relationships'));
         self::assertSame('privacy', SeedIsoPolicyTemplatesCommand::translationTopicFor('privacy_pii'));
         self::assertSame('mobile_teleworking', SeedIsoPolicyTemplatesCommand::translationTopicFor('mobile_device'));
