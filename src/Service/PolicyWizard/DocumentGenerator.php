@@ -19,7 +19,6 @@ use App\Repository\DocumentSectionRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Repository\TagRepository;
 use App\Service\PolicyWizard\NormMap\WovenPolicyText;
-use App\Service\PolicyWizard\SectionExtension\SectionExtensionRegistry;
 use App\Service\TenantSettingResolver\PolicySettingProvider;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -85,16 +84,15 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         private readonly TranslatorInterface $translator,
         private readonly ?DocumentSectionRepository $documentSectionRepository = null,
         private readonly LoggerInterface $logger = new NullLogger(),
-        private readonly ?DoraExtensionCatalogue $doraExtensionCatalogue = null,
         private readonly ?PolicySettingProvider $policySettingProvider = null,
         private readonly ?GdprSectionInjector $gdprSectionInjector = null,
         private readonly ?PolicyParameterAnnexRenderer $policyParameterAnnexRenderer = null,
-        private readonly ?SectionExtensionRegistry $sectionExtensionRegistry = null,
+        private readonly ?WovenPolicyText $wovenPolicyText = null,
     ) {
     }
 
     /**
-     * Per-template flag indicating the DORA extension was appended for
+     * Per-template flag indicating the DORA sentences and rows were woven in for
      * this run. Drives §8.5 tag emission (`dora-extension:applied`,
      * `dora-validity:2025-01-17` on the underlying ISO Document).
      *
@@ -102,7 +100,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      */
     private array $doraExtensionApplied = [];
 
-    /** @var array<int, list<string>> standards whose body extension was appended, keyed on `spl_object_id($template)` */
+    /** @var array<int, list<string>> further norms woven into the text, keyed on `spl_object_id($template)` */
     private array $extensionsApplied = [];
 
     /**
@@ -648,114 +646,40 @@ final class DocumentGenerator implements DocumentGeneratorInterface
     }
 
     // =========================================================================
-    // Registry-driven generic extension dispatch (SectionExtensionRegistry)
+    // Further norms (config/policy_norm_map.yaml) and document sections (GDPR)
     // =========================================================================
 
     /**
-     * Body-extension dispatch: DORA first (own heading, validity tags), then every
-     * other `body_extension` catalogue of an adopted standard via
-     * {@see SectionExtensionRegistry::appendBodyExtensions()} (BSI, GS++, C5, NIS2,
-     * TISAX, SOC 2, ISO 27701, BCM). Only ISO 27001 host policies are extended;
-     * GDPR (`document_section`) goes through {@see dispatchDocumentSectionExtensions}.
-     * Each appended standard is tagged `<standard>-extension:applied`; callers run the
-     * result through {@see substitute()} because extension prose uses the same variables.
+     * Weaves the further norms the organisation adopted into an ISO 27001 topic text
+     * ({@see WovenPolicyText}): the norm-reference table at the start, the `{{#norm}}…{{/norm}}`
+     * sentences kept or dropped. Every ISO topic is written this way; nothing is appended.
+     * Each woven norm is tagged `<standard>-extension:applied` ({@see applyTags}); callers run the
+     * result through {@see substitute()}.
      */
     private function dispatchBodyExtensions(
         PolicyTemplate $template,
         string $body,
         WizardRun $run,
     ): string {
-        $woven = $this->sectionExtensionRegistry?->woven();
-        if ($woven?->covers($template) === true) {
-            // One text for every norm: table of references, further norms in their sentences — nothing appended.
-            ['body' => $body, 'applied' => $applied] = $woven->apply($template, $body, $run->getStandardsAdopted() ?? []);
-            $this->extensionsApplied[spl_object_id($template)] = array_values(array_diff($applied, ['dora']));
-            $this->doraExtensionApplied[spl_object_id($template)] = \in_array('dora', $applied, true);
-
+        if ($this->wovenPolicyText?->covers($template) !== true) {
             return $body;
         }
-        $body = $this->appendDoraExtensionIfApplicable($template, $body, $run);
-        if ($this->sectionExtensionRegistry === null || $template->getStandard() !== 'iso27001') {
-            return $body;
-        }
-        $result = $this->sectionExtensionRegistry->appendBodyExtensions(
-            $body,
-            (string) $template->getTopic(),
-            $run->getStandardsAdopted() ?? [],
-            fn (string $key, string $standard): string => $this->resolvePolicyTranslation($key, $standard),
-            fn (string $standard): string => '## ' . $this->translator->trans(
-                'policy_wizard.document.extension_heading',
-                ['%standard%' => $this->translator->trans('policy_wizard.standard_badge.' . $standard, [], 'policy_wizard')],
-                'policy_wizard',
-            ),
-        );
-        $this->extensionsApplied[spl_object_id($template)] = $result['applied'];
+        ['body' => $body, 'applied' => $applied] = $this->wovenPolicyText->apply($template, $body, $run->getStandardsAdopted() ?? []);
+        $this->extensionsApplied[spl_object_id($template)] = array_values(array_diff($applied, ['dora']));
+        $this->doraExtensionApplied[spl_object_id($template)] = \in_array('dora', $applied, true);
 
-        return $result['body'];
+        return $body;
     }
 
     /**
-     * Generic document-section extension dispatch.
-     *
-     * When {@see SectionExtensionRegistry} is wired, iterates every catalogue
-     * registered under the `app.policy_section_catalogue` tag and applies all
-     * extensions with `renderMode = 'document_section'` by persisting
-     * {@see DocumentSection} rows. Currently this covers GDPR
-     * ({@see GdprSectionInjector::inject()}).
-     *
-     * Fall-back: when the registry is not wired the old hard-coded GDPR method
-     * is called directly so output is byte-identical to pre-registry runs.
-     *
-     * The 'gdpr' standard uses {@see GdprSectionInjector::isGdprScopeActive()} instead of a plain
-     * `in_array('gdpr', $standards)` check because GDPR scope is also triggered
-     * by `'iso27701'` (PIMS overlay). This alias is preserved by delegating to
-     * the existing method rather than replacing its guard logic.
+     * Document sections of a further norm: GDPR sections that the DPO approves
+     * ({@see GdprSectionInjector::inject()}, which also decides whether GDPR or ISO 27701 is adopted).
      */
     private function dispatchDocumentSectionExtensions(Document $document, WizardRun $run): void
     {
-        if ($this->sectionExtensionRegistry === null) {
-            // Legacy path — no registry wired. Call the hard-coded method directly.
-            $this->gdprSectionInjector?->inject($document, $run);
-            return;
-        }
-
-        // Registry path — iterate all catalogues; apply document_section entries.
-        foreach ($this->sectionExtensionRegistry->all() as $catalogue) {
-            if ($catalogue->getStandard() === 'gdpr') {
-                // GDPR document-section injection — delegate to the existing
-                // method so the isGdprScopeActive + iso27701 alias guard fires
-                // and all idempotency / tenant-null guards remain intact.
-                $this->gdprSectionInjector?->inject($document, $run);
-            }
-            // Other document_section catalogues can be dispatched generically here in future.
-        }
+        $this->gdprSectionInjector?->inject($document, $run);
     }
 
-    /**
-     * Append the DORA-Erweiterung section to ISO 27001
-     * topic policies when the tenant adopted DORA scope.
-     *
-     * Per architecture §3 the DORA addon contributes 18 EXTENDS
-     * mappings + 1 REPLACES (network_security) on top of the ISO
-     * baseline (see {@see DoraExtensionCatalogue}). For every ISO
-     * topic with a DORA extension defined the rendered body grows a
-     * `## DORA-Erweiterung (Art. X)` section, translated via the
-     * `policy.iso27001.<topic>.v1.dora_extension.body` key (authored
-     * in the policy translation files). DORA-only templates (`standard='dora'`) are NOT
-     * extended — those are emitted as standalone Documents by the
-     * 6 NEW seed and the catalogue does not target them.
-     *
-     * Skip rules:
-     *  - catalogue not wired (legacy tests / dev environments).
-     *  - Run.standardsAdopted does NOT include 'dora'.
-     *  - Template standard is not 'iso27001'.
-     *  - Catalogue has no entry for the template's topic.
-     *
-     * Side effects:
-     *  - Marks {@see $doraExtensionApplied} so {@see applyTags} can
-     *    emit `dora-extension:applied` + `dora-validity:2025-01-17`
-     *    on the underlying ISO Document.
-     */
     /**
      * Appends the "Festgelegte Werte" section: every value of the template text that the
      * organisation sets elsewhere (security profile, duty calendar, review interval), with
@@ -795,73 +719,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         return rtrim($body) . "\n\n" . $annex . "\n";
     }
 
-    public function appendDoraExtensionIfApplicable(
-        PolicyTemplate $template,
-        string $body,
-        WizardRun $run,
-    ): string {
-        if ($this->doraExtensionCatalogue === null) {
-            return $body;
-        }
-        if ($template->getStandard() !== 'iso27001') {
-            return $body;
-        }
-        $standards = $run->getStandardsAdopted() ?? [];
-        if (!in_array('dora', $standards, true)) {
-            return $body;
-        }
-        $topic = $template->getTopic();
-        if (!is_string($topic) || $topic === '') {
-            return $body;
-        }
-        $articles = $this->doraExtensionCatalogue->getExtensionFor($topic);
-        if ($articles === null || $articles === []) {
-            return $body;
-        }
-
-        // The DORA supplements of the ISO topics are DORA prose: they live in the DORA domain
-        // (policy_dora), keyed under the ISO topic. Looking only in the ISO domains never found
-        // them, so no DORA organisation ever got a DORA section.
-        $prefix = sprintf('policy.iso27001.%s.v%d.dora_extension', $topic, $template->getVersion());
-        $extensionBody = $this->resolveExtensionText($prefix . '.body');
-        // No text for this topic → nothing appended and no tag: the policy must
-        // never claim (or print as a stub) a DORA section it does not contain.
-        if ($extensionBody === null) {
-            return $body;
-        }
-
-        $title = $this->resolveExtensionText($prefix . '.title') ?? sprintf(
-            '%s (%s)',
-            $this->translator->trans(
-                'policy_wizard.document.extension_heading',
-                ['%standard%' => $this->translator->trans('policy_wizard.standard_badge.dora', [], 'policy_wizard')],
-                'policy_wizard',
-            ),
-            implode(' / ', $articles),
-        );
-
-        // Mark for tag emission downstream.
-        $this->doraExtensionApplied[spl_object_id($template)] = true;
-
-        return SectionExtension\PolicyBodyComposer::insertBeforeClosingNote(
-            $body,
-            '## ' . $title . "\n\n" . trim($extensionBody),
-        );
-    }
-
-    /** A DORA supplement text (DORA domain first, then the ISO domains), or null when not written. */
-    private function resolveExtensionText(string $key): ?string
-    {
-        foreach (['dora', 'iso27001'] as $standard) {
-            $text = $this->resolvePolicyTranslation($key, $standard);
-            if ($text !== '' && $text !== $key) {
-                return $text;
-            }
-        }
-
-        return null;
-    }
-
     /**
      * Append the NIS-2 / DORA lex specialis footer
      * to DORA-standard bodies.
@@ -875,9 +732,8 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      *
      * Skip rules:
      *  - Run.standardsAdopted does NOT include 'dora'.
-     *  - Template.standard !== 'dora' (ISO/BSI/etc. carry their own
-     *    DORA section via {@see appendDoraExtensionIfApplicable}; we
-     *    only footer the standalone DORA documents here).
+     *  - Template.standard !== 'dora' (ISO topics carry their DORA
+     *    sentences woven in; we only footer the standalone DORA documents here).
      */
     public function appendNis2LexSpecialisFooterIfApplicable(
         PolicyTemplate $template,
@@ -910,7 +766,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      */
     public function prependNormAnkerHeader(PolicyTemplate $template, string $body): string
     {
-        if ($this->sectionExtensionRegistry?->woven()?->covers($template) === true) {
+        if ($this->wovenPolicyText?->covers($template) === true) {
             return $body; // the norm-reference table at the start replaces the anchor line
         }
         $segments = [];
@@ -950,7 +806,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
 
         $supplements = [];
         // DORA-Stand line — emit when the template itself is DORA OR
-        // when the DORA extension was appended to an ISO body.
+        // when DORA was woven into an ISO body.
         $isDoraTemplate = $template->getStandard() === 'dora';
         $isDoraExtension = ($this->doraExtensionApplied[spl_object_id($template)] ?? false) === true;
         if ($isDoraTemplate || $isDoraExtension) {
@@ -1254,7 +1110,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             $tagsToApply[] = 'dora-validity:2025-01-17';
         }
 
-        // When the DORA extension has been appended to
+        // When DORA has been woven into
         // an ISO body, mirror the DORA validity tag on the underlying
         // ISO Document plus an explicit `dora-extension:applied`
         // marker so the audit-export view can pivot on it.

@@ -14,7 +14,6 @@ use App\Repository\DocumentRepository;
 use App\Repository\PolicyTemplateRepository;
 use App\Repository\TagRepository;
 use App\Service\PolicyWizard\DocumentGenerator;
-use App\Service\PolicyWizard\DoraExtensionCatalogue;
 use App\Service\PolicyWizard\VariableCollector;
 use App\Service\PolicyWizard\WizardStepKeys;
 use Doctrine\ORM\EntityManagerInterface;
@@ -29,8 +28,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *
  * Footer must be appended to every DORA-standard body when DORA is
  * in scope (lex specialis evidence), and skipped for non-DORA bodies
- * (ISO/BSI/etc. — those carry the DORA section via
- * {@see DocumentGenerator::appendDoraExtensionIfApplicable}).
+ * (ISO/BSI/etc. — ISO policies carry DORA woven into their text).
  */
 #[AllowMockObjectsWithoutExpectations]
 final class DocumentGeneratorNis2LexSpecialisFooterTest extends TestCase
@@ -109,7 +107,6 @@ final class DocumentGeneratorNis2LexSpecialisFooterTest extends TestCase
             $translator,
             null,
             new \Psr\Log\NullLogger(),
-            new DoraExtensionCatalogue(),
         );
     }
 

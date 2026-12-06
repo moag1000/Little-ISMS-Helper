@@ -20,9 +20,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * Per `docs/plans/policy-wizard/03-dora-input.md` §10 cross-mapping
  * the DORA addon contributes 6 NEW documents on top of the ISO 27001
- * baseline (the remaining 18 mandates are EXTENSIONS to existing ISO
- * topic policies and 1 is a REPLACEMENT — see
- * {@see \App\Service\PolicyWizard\DoraExtensionCatalogue}). The 6 NEW
+ * baseline (the remaining mandates are woven into the ISO
+ * topic policies — see config/policy_norm_map.yaml). The 6 NEW
  * templates seeded here:
  *
  *   1. dora.ict_risk_management_framework — Art. 6 Framework

@@ -10,7 +10,8 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * Which requirement of which norm a policy topic covers, and in which section of its text
  * (`config/policy_norm_map.yaml`). A topic listed there is one text for every norm
- * ({@see WovenPolicyText}); the others keep the appended extension blocks until N4.
+ * ({@see WovenPolicyText}). It is the one answer to "which further norm does a policy cover": the generator weaves
+ * from it, cross-coverage and the wizard's coverage checks count from it.
  */
 final class PolicyNormMap
 {
@@ -41,6 +42,16 @@ final class PolicyNormMap
             static fn (string $norm): bool => $norm === 'iso27001' || \in_array($norm, $adopted, true),
             ARRAY_FILTER_USE_KEY,
         );
+    }
+
+    /**
+     * The topics whose text carries requirements of the norm.
+     *
+     * @return list<string>
+     */
+    public function topicsFor(string $norm): array
+    {
+        return array_keys(array_filter($this->all(), static fn (array $rows): bool => ($rows[$norm] ?? []) !== []));
     }
 
     /** @return array<string, array<string, array<string, list<int>>>> */

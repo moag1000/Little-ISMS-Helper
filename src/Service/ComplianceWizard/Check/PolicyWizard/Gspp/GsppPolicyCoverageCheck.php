@@ -8,28 +8,28 @@ use App\Entity\Document;
 use App\Entity\EntityTag;
 use App\Entity\Tenant;
 use App\Repository\DocumentRepository;
-use App\Service\Bsi\GsppReuseMap;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckInterface;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckResult;
-use App\Service\PolicyWizard\SectionExtension\GsppSectionCatalogue;
+use App\Service\PolicyWizard\NormMap\PolicyNormMap;
 
 /**
- * Grundschutz++ (BSI-Standard 300-1) — every ISO 27001 topic policy that carries a
- * Grundschutz++ section must exist as a published or approved Document that the
+ * Grundschutz++ (BSI-Standard 300-1) — every ISO 27001 topic policy whose text carries
+ * Grundschutz++ requirements ({@see PolicyNormMap::topicsFor()}) must exist as a published or approved Document that the
  * Policy-Wizard generated with the `gspp` standard adopted (tag
- * `gspp-extension:applied`, set by DocumentGenerator when the section was appended).
+ * `gspp-extension:applied`, set by DocumentGenerator when the GS++ rows were woven in).
  *
- * Score = covered topics / topics with a GS++ section. Missing topics are listed so the
+ * Score = covered topics / topics with GS++ rows. Missing topics are listed so the
  * wizard can re-run exactly those.
  */
 final class GsppPolicyCoverageCheck implements PolicyWizardCheckInterface
 {
     public const CHECK_ID = 'gspp_policy_coverage';
     public const TAG = 'gspp-extension:applied';
+    private const string STANDARD = 'gspp';
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
-        private readonly GsppReuseMap $reuseMap,
+        private readonly PolicyNormMap $normMap,
     ) {
     }
 
@@ -40,12 +40,12 @@ final class GsppPolicyCoverageCheck implements PolicyWizardCheckInterface
 
     public function getStandard(): string
     {
-        return GsppSectionCatalogue::STANDARD;
+        return self::STANDARD;
     }
 
     public function run(?Tenant $tenant): PolicyWizardCheckResult
     {
-        $expected = array_keys($this->reuseMap->policyTopics());
+        $expected = $this->normMap->topicsFor(self::STANDARD);
         if ($tenant === null) {
             return new PolicyWizardCheckResult(self::CHECK_ID, 0.0, false, ['reason' => 'no_tenant']);
         }

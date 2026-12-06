@@ -172,7 +172,6 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
             $sectionRepo,
             new \Psr\Log\NullLogger(),
             null,
-            null,
             new GdprSectionInjector($em, $tagRepo, new GdprSectionCatalogue(), $sectionRepo),
         );
     }

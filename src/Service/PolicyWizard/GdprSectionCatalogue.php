@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Service\PolicyWizard;
 
 use App\Entity\DocumentSection;
-use App\Service\PolicyWizard\SectionExtension\SectionExtension;
-use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
 
 /**
  * Policy-Wizard — GDPR section catalogue.
@@ -28,11 +26,9 @@ use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
  * privacy section independently of the host CISO-owned content via
  * {@see PolicySectionApprovalService}.
  *
- * Mechanically identical to {@see DoraExtensionCatalogue}: a
- * static lookup driven by ISO topic key. The difference is that the
- * DORA addon appends prose `## DORA-Erweiterung` blocks to the rendered
- * body, whereas the GDPR addon emits per-section `DocumentSection`
- * rows that drive the per-section approval gate.
+ * A static lookup driven by ISO topic key. Unlike the further norms woven
+ * into the policy text (config/policy_norm_map.yaml), the GDPR addon emits
+ * per-section `DocumentSection` rows that drive the per-section approval gate.
  *
  * Sections (10 total per §0 Decision Matrix v2; since 2026-12-06 the HR, classification, transfer and asset rows
  * are hosted by the staff policy acceptable_use, into which those topics were merged):
@@ -50,7 +46,7 @@ use App\Service\PolicyWizard\SectionExtension\StandardSectionCatalogueInterface;
  *  | incident_management     | gdpr_breach_72h                   | Art. 33                 | dpo           |
  *  | physical_security       | gdpr_premises_processing          | Art. 32                 | ciso          |
  */
-final class GdprSectionCatalogue implements StandardSectionCatalogueInterface
+final class GdprSectionCatalogue
 {
     /**
      * Catalogue rows. Each entry binds an ISO topic key to a unique
@@ -170,46 +166,6 @@ final class GdprSectionCatalogue implements StandardSectionCatalogueInterface
     public function all(): array
     {
         return self::SECTIONS;
-    }
-
-    // -------------------------------------------------------------------------
-    // StandardSectionCatalogueInterface
-    // -------------------------------------------------------------------------
-
-    public function getStandard(): string
-    {
-        return 'gdpr';
-    }
-
-    /**
-     * Maps each matching catalogue row to a {@see SectionExtension} DTO.
-     *
-     * Translation-key convention: `policy.iso27001.<iso_topic>.v1.gdpr_section.<section_key>.body` (policy_privacy_sections)
-     * (authored alongside the addon sections — kept as a static pattern here
-     * so consumers do not need to know the domain layout).
-     *
-     * @return list<SectionExtension>
-     */
-    public function sectionsForTopic(string $isoTopic): array
-    {
-        $rows = $this->getSectionsFor($isoTopic);
-        if ($rows === []) {
-            return [];
-        }
-
-        $extensions = [];
-        foreach ($rows as $row) {
-            $extensions[] = new SectionExtension(
-                sectionKey:          $row['section_key'],
-                standard:            'gdpr',
-                controlRefs:         $row['gdpr_articles'],
-                approvalRole:        $row['approval_role'],
-                bodyTranslationKey:  self::bodyKey($row['iso_topic'], $row['section_key']),
-                renderMode:          'document_section',
-            );
-        }
-
-        return $extensions;
     }
 
     /** Prose of a GDPR section in `policy_privacy_sections.{de,en}.yaml`. */

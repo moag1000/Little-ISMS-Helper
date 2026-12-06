@@ -431,8 +431,8 @@ final class ApprovalKickoffService
      * {@see DocumentGenerator::applyTags}: `standard:dora` (any of the
      * 6 NEW DORA standalone Documents seeded by
      * {@see \App\Command\SeedDoraPolicyTemplatesCommand}) and
-     * `dora-extension:applied` (any ISO body that grew a DORA-Erweiterung
-     * section per the {@see DoraExtensionCatalogue}).
+     * `dora-extension:applied` (any ISO body with DORA woven in,
+     * config/policy_norm_map.yaml).
      *
      * Falls back to `false` when:
      *  - tenant is null

@@ -149,7 +149,6 @@ final class DocumentGeneratorBsiTierFilterTest extends TestCase
             $translator,
             $sectionRepo,
             new \Psr\Log\NullLogger(),
-            null,
             $policyProvider,
         );
     }
@@ -322,7 +321,6 @@ final class DocumentGeneratorBsiTierFilterTest extends TestCase
             $translator,
             $sectionRepo,
             new \Psr\Log\NullLogger(),
-            null,
             $policyProvider,
         );
 
