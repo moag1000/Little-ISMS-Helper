@@ -217,6 +217,16 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         self::assertTrue($operations->isRequiresWorksCouncilEvidence());
         self::assertArrayNotHasKey('iso27001.malware', $byKey, 'merged into the IT operations policy');
 
+        // Spot-check 4b — incident_management: the incident and ICT continuity policy (merged 2026-12-06) carries
+        // the continuity and threat intelligence controls and the continuity policy's BCM approval.
+        $incidents = $byKey['iso27001.incident_management'] ?? null;
+        self::assertInstanceOf(PolicyTemplate::class, $incidents);
+        foreach (['A.5.7', 'A.5.24', 'A.5.28', 'A.5.29', 'A.5.30', 'A.6.8'] as $control) {
+            self::assertContains($control, $incidents->getLinkedAnnexAControls() ?? []);
+        }
+        self::assertSame(['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'], $incidents->getApprovalChain());
+        self::assertArrayNotHasKey('iso27001.continuity', $byKey, 'merged into the incident policy');
+
         // Spot-check 5 — supplier_relationships: catalogue topic ≠
         // translation topic (`supplier_relationships` vs `supplier_security`).
         // climate_change_wording=true per architecture §6 Step 2.
