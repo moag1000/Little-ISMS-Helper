@@ -38,7 +38,7 @@ policy:
                     - keine externen Datenträger ohne Verschlüsselung.
 
                     ## 8. Verlust / Diebstahl
-                    Bei Verlust oder Diebstahl sofort an Service-Desk / ISB {{ roles.isb.fullName }} melden; Remote-Wipe wird ausgelöst (Cross-Ref DER.2.1).
+                    Bei Verlust oder Diebstahl unverzüglich an Service-Desk / ISB {{ roles.isb.fullName }} melden; Remote-Wipe wird ausgelöst (Cross-Ref DER.2.1).
 
                     ## 9. Datenschutz und Mitbestimmung
                     Bei Heimarbeit gelten die DSGVO-Vorgaben unverändert. Die Mitbestimmung der Arbeitnehmervertretung wird beachtet (z. B. Betriebsvereinbarung Telearbeit).

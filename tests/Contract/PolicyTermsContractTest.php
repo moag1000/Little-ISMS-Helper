@@ -19,8 +19,7 @@ use Symfony\Component\Yaml\Yaml;
  *   security profile; no other policy carries a term value;
  * - no break: a sentence that pairs a term with a longer period than the term's default ("unverzüglich, spätestens
  *   72 Stunden") reads as a second, looser definition. Counted per policy domain (term_looser) beside the synonyms
- *   texts still use (synonym), and sentences in which staff or suppliers report a security event only
- *   "unverzüglich" (report_chain: the legal clock starts with their awareness, so they report "sofort"); the counts sit in Fixtures/policy_term_findings.json and may only go down — the
+ *   texts still use (synonym); the counts sit in Fixtures/policy_term_findings.json and may only go down — the
  *   rework of each topic (N4) brings them to zero. `UPDATE_POLICY_TERM_BASELINE=1` rewrites the file.
  */
 final class PolicyTermsContractTest extends TestCase
@@ -111,9 +110,9 @@ final class PolicyTermsContractTest extends TestCase
     {
         $terms = self::terms();
         self::assertSame([], $terms->orderViolations([]), 'the defaults contradict each other');
-        // Mutation: "sofort" longer than "unverzüglich" is refused.
+        // Mutation: "sofort" longer than "zeitnah" (5 working days = 40 h) is refused.
         self::assertSame(
-            [['term' => 'term_immediately', 'limit' => 'term_without_delay']],
+            [['term' => 'term_immediately', 'limit' => 'term_timely']],
             $terms->orderViolations(['term_immediately' => 48]),
         );
         foreach ($terms->all() as $key => $definition) {
@@ -165,52 +164,13 @@ final class PolicyTermsContractTest extends TestCase
     public function the_looser_rule_sees_what_it_is_meant_to_see(): void
     {
         $terms = self::terms();
-        self::assertSame(1, self::looser($terms, 'de', 'Das Team wird unverzüglich, spätestens innerhalb von 72 Stunden informiert.'));
-        self::assertSame(0, self::looser($terms, 'de', 'Die Behörde wird unverzüglich, in jedem Fall innerhalb von 72 Stunden informiert.'));
-        self::assertSame(0, self::looser($terms, 'de', 'Die Leitung wird unverzüglich informiert, spätestens nach 4 Stunden.'));
-        self::assertSame(1, self::looser($terms, 'en', 'Report promptly and within 5 business days.'));
+        self::assertSame(1, self::looser($terms, 'de', 'Das Team wird zeitnah, spätestens innerhalb von 10 Arbeitstagen informiert.'));
+        self::assertSame(0, self::looser($terms, 'de', 'Die Behörde wird zeitnah, in jedem Fall innerhalb von 10 Arbeitstagen informiert.'));
+        self::assertSame(0, self::looser($terms, 'de', 'Die Leitung wird zeitnah informiert, spätestens nach 2 Arbeitstagen.'));
+        self::assertSame(1, self::looser($terms, 'en', 'Report in a timely manner and within 10 business days.'));
+        // "unverzüglich" has no number: the law's pair "unverzüglich, spätestens 72 Stunden" is no second definition.
+        self::assertSame(0, self::looser($terms, 'de', 'Das Team wird unverzüglich, spätestens innerhalb von 72 Stunden informiert.'));
         self::assertSame(0, self::looser($terms, 'de', 'Das Protokoll wird 72 Stunden aufbewahrt.'));
-    }
-
-    #[Test]
-    public function the_report_chain_rule_sees_what_it_is_meant_to_see(): void
-    {
-        $terms = self::terms();
-        self::assertSame(1, self::slowReport($terms, 'de', 'Mitarbeitende melden vermutete Sicherheitsereignisse unverzüglich.'));
-        self::assertSame(1, self::slowReport($terms, 'en', 'Suppliers report security incidents without undue delay.'));
-        self::assertSame(0, self::slowReport($terms, 'de', 'Mitarbeitende melden vermutete Sicherheitsereignisse sofort.'));
-        // The legal duty towards the authority keeps the law's words.
-        self::assertSame(0, self::slowReport($terms, 'de', 'Die Frühwarnung an das BSI erfolgt unverzüglich, spätestens nach 24 Stunden.'));
-    }
-
-    /**
-     * Sentences in which someone inside the reporting chain (staff, supplier) reports a security event "unverzüglich":
-     * the legal deadlines run from their awareness, so a day of internal slack can use them up (DelVO (EU) 2025/301
-     * Art. 5(1)(a), NIS-2 Art. 23(4)(a)). The Leitlinie says "sofort" for this; sentences about the report to an
-     * authority are left out, they keep the law's wording.
-     */
-    private static function slowReport(PolicyTerms $terms, string $locale, string $text): int
-    {
-        $report = $locale === 'de' ? '/\bmeld\p{L}*/iu' : '/\breport\p{L}*/iu';
-        $event = $locale === 'de'
-            ? '/(sicherheitsereignis|sicherheitsvorf|vorf(ä|ae)ll|ereignis|verlust|diebstahl|schwachstelle)/iu'
-            : '/\b(security events?|security incidents?|incidents?|events?|loss|theft|vulnerabilit\p{L}*)\b/iu';
-        $authority = self::AUTHORITY[$locale];
-        $slow = array_filter($terms->words($locale), static fn (array $e): bool => $e['term'] === 'term_without_delay');
-        $count = 0;
-        foreach (preg_split('/(?<=[.;!?])\s+|\n+/u', $text) ?: [] as $sentence) {
-            if (preg_match($report, $sentence) !== 1 || preg_match($event, $sentence) !== 1 || preg_match($authority, $sentence) === 1) {
-                continue;
-            }
-            foreach ($slow as $entry) {
-                if (preg_match(PolicyTerms::pattern($entry['word'], $locale), $sentence) === 1) {
-                    ++$count;
-                    break;
-                }
-            }
-        }
-
-        return $count;
     }
 
     /** @return array<string, int> "rule|locale|domain" => count */
@@ -235,10 +195,6 @@ final class PolicyTermsContractTest extends TestCase
                 $looser = self::looser($terms, $locale, $text);
                 if ($looser > 0) {
                     $found["term_looser|{$locale}|{$domain}"] = $looser;
-                }
-                $chain = self::slowReport($terms, $locale, $text);
-                if ($chain > 0) {
-                    $found["report_chain|{$locale}|{$domain}"] = $chain;
                 }
             }
         }

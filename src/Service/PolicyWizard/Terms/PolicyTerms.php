@@ -11,7 +11,7 @@ use Symfony\Component\Yaml\Yaml;
  * The open words of the policies and what they mean (config/policy_parameters/terms.yaml): time words with a value
  * the organisation sets, plus the words with a fixed meaning (modal verbs, "laufend"). Their values live in the
  * parameter store like every other policy value; this class only knows the words, so the contract test can find a
- * time word nobody defined and the profile can refuse a value that breaks the order (sofort ≤ unverzüglich ≤ zeitnah).
+ * time word nobody defined and the profile can refuse a value that breaks the order (sofort ≤ zeitnah).
  */
 final class PolicyTerms
 {
@@ -34,6 +34,16 @@ final class PolicyTerms
         'event_driven' => [
             'words' => ['de' => 'anlassbezogen', 'en' => 'event-driven'],
             'synonyms' => ['de' => ['ad hoc'], 'en' => ['ad hoc']],
+        ],
+        // Legal term "ohne schuldhaftes Zögern" (§ 121 Abs. 1 Satz 1 BGB): what is culpable depends on the case, so
+        // the ISMS sets no number for it — a fixed number of hours would be a second, wrong definition.
+        'without_delay' => [
+            'words' => ['de' => 'unverzüglich', 'en' => 'without undue delay'],
+            'synonyms' => [
+                'de' => ['umgehend', 'ohne schuldhaftes Zögern', 'ohne Verzögerung', 'baldmöglichst', 'schnellstmöglich', 'so bald wie möglich'],
+                'en' => ['without delay', 'promptly', 'as soon as possible', 'as soon as practicable'],
+            ],
+            'legal_term' => true,
         ],
         'appropriate' => [
             'words' => ['de' => 'angemessen', 'en' => 'appropriate'],
@@ -127,7 +137,7 @@ final class PolicyTerms
     }
 
     /**
-     * Legal terms ("unverzüglich", "angemessen") keep their legal meaning; a value beside them is an internal upper limit.
+     * Legal terms ("unverzüglich", "angemessen") keep their legal meaning and carry no internal value.
      *
      * @return list<string> term keys
      */
@@ -154,7 +164,7 @@ final class PolicyTerms
 
     /**
      * Terms whose value is longer than the term it must not exceed, e.g. "sofort" set to 48 h while
-     * "unverzüglich" is 24 h. A basic rule that breaks at a specific one is a contradiction an auditor finds.
+     * "zeitnah" is 5 working days (40 h). A basic rule that breaks at a specific one is a contradiction an auditor finds.
      *
      * @param array<string, mixed> $resolved parameter key => value (missing keys use the default)
      *

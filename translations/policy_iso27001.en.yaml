@@ -49,7 +49,7 @@ policy:
                     - **Data protection officer, where appointed:** advises on data protection content and monitors compliance with it.
                     - **Compliance function:** checks conformity with the applicable standards and maintains the statement of applicability.
                     - **Risk and asset owners:** are responsible for the risks and assets of their area.
-                    - **All staff and third parties:** comply with this policy and the policies and report security events immediately through the defined reporting channel.
+                    - **All staff and third parties:** comply with this policy and the policies and report security events without undue delay through the defined reporting channel.
 
                     Incompatible duties are separated. Who holds which role is recorded in the tool under roles and people.{{#nis2}} At least one person is directly accountable to the management bodies for the security of network and information systems. The management bodies review roles, responsibilities and authorities regularly and after significant incidents or significant changes.{{/nis2}}{{#dora}} Management and monitoring of ICT risk lie with a control function with appropriate independence, separate from internal audit, unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
 
@@ -83,11 +83,11 @@ policy:
                     - **appropriate** (legal term): what is appropriate depends on risk, state of the art and effort. The organisation records the reasons for its choice with the risk or in the statement of applicability; the reasons make the choice verifiable but do not replace the legal assessment of the individual case.
 
                     ### Time terms
-                    These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning, and fixed terms of standards and laws (such as "continual improvement") keep the meaning of their source. The internal value next to them is an upper limit for the normal case: it makes the duty concrete, it does not replace it, and meeting the value does not by itself fulfil the legal duty. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events immediately: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
+                    These definitions apply to every policy of the ISMS; the policies do not repeat them. Legal terms keep their legal meaning, and fixed terms of standards and laws (such as "continual improvement") keep the meaning of their source. The ISMS therefore sets no number of hours for "without undue delay": whether a delay is culpable depends on the case. Where a law combines "without undue delay" with a maximum period, the maximum period is the outer limit; action is taken without culpable delay, which as a rule means earlier. The internal value of the other time terms is an upper limit for the normal case. A policy may set a shorter internal value for its area and then states the reason, never a longer one. Staff and service providers report security events without undue delay: legal reporting deadlines run from the organisation's awareness, which begins with theirs.
 
                     | Term | Meaning | Internal value |
                     |---|---|---|
-                    | without undue delay (legal term; also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable delay | as a rule at the latest {{ isms.term.without_delay }} h after becoming aware |
+                    | without undue delay (legal term; also: without delay, promptly, as soon as possible, as soon as practicable) | without culpable delay | – |
                     | immediately | without postponement, before other tasks | at the latest {{ isms.term.immediately }} h after becoming aware |
                     | in a timely manner (also: timely) | as soon as the workflow allows | at the latest {{ isms.term.timely }} working days after becoming aware |
                     | in good time | early enough for those affected to prepare | at least {{ isms.term.in_good_time }} working days before the date or change |
@@ -174,7 +174,7 @@ policy:
                     Systems, endpoints and channels that process confidential or strictly confidential information have measures against unauthorised outflow, for example blocks on unapproved storage locations and checks on outbound sending. The measures evaluate the labels. Monitoring respects the rights of staff.
 
                     ## 13. Transfer of information
-                    Transfer follows the classification of the information; what applies per level is set out in section 9. Information is transferred only over approved channels; IT operations keeps the list of approved channels with the levels they are approved for. Before transfer it is checked that the recipient is authorised and is who they claim to be. Where integrity or origin matters, the information is signed. Anyone who has sent information to the wrong recipient, or suspects so, reports it immediately as a security event.
+                    Transfer follows the classification of the information; what applies per level is set out in section 9. Information is transferred only over approved channels; IT operations keeps the list of approved channels with the levels they are approved for. Before transfer it is checked that the recipient is authorised and is who they claim to be. Where integrity or origin matters, the information is signed. Anyone who has sent information to the wrong recipient, or suspects so, reports it without undue delay as a security event.
 
                     ## 14. Electronic transfer
                     - **E-mail:** The mail system encrypts the transport. Confidential information is end-to-end encrypted or shared over an approved file exchange; if the other side does not support encryption, another approved channel is used.
@@ -221,7 +221,7 @@ policy:
                     Private devices are used only with approval and only in a managed area separated from private data. They meet the same requirements as company devices: encrypted, current operating system, unaltered protection mechanisms. {{ tenant.legal_name }} wipes only the business area.
 
                     ## 25. Reporting, loss and theft
-                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported immediately through the known reporting channels and handled under the security incident and ICT continuity policy. A lost or stolen device is locked and, if necessary, wiped, and access is checked; the handling takes personal data on the device into account.
+                    Security events, suspicious messages, loss of devices or media and breaches of this policy are reported without undue delay through the known reporting channels and handled under the security incident and ICT continuity policy. A lost or stolen device is locked and, if necessary, wiped, and access is checked; the handling takes personal data on the device into account.
 
                     ## 26. Before employment
                     Suitability and trustworthiness are checked before work begins, within the limits of the law, at least identity, qualifications and the details in the CV. For defined roles with increased risk, such as with privileged access or access to information requiring special protection, trustworthiness is checked further before the role is taken up. Which roles these are and how they are checked is defined; the data protection officer is involved.
@@ -252,7 +252,7 @@ policy:
                     Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
 
                     ## 34. Responsibilities
-                    - **All staff:** follow the rules, label and handle information according to its level, choose the transfer channel by level, check the recipient, take part in training and report security events, misdirected transfers, loss of devices and a wrong classification immediately.
+                    - **All staff:** follow the rules, label and handle information according to its level, choose the transfer channel by level, check the recipient, take part in training and report security events, misdirected transfers, loss of devices and a wrong classification without undue delay.
                     - **Asset owners:** set the protection requirements, classify, decide on access, sharing and downgrading, review the classification and keep their inventory entries up to date.
                     - **Line managers:** approve remote working and private devices in their area, ensure that their staff are trained and follow the rules, and initiate the return of assets when someone leaves.
                     - **Human resources:** carries out pre-employment checks, takes care of contracts and confidentiality and initiates changes, departures and returns.
@@ -362,7 +362,7 @@ policy:
                     ## 10. Sign-in and authentication information
                     The strength of authentication matches the classification of the assets accessed. Second factor at sign-in: {{ policy.access.mfa_value }}.{{#dora}} Strong authentication with a second factor is mandatory for critical systems, for publicly accessible systems, for remote access and for privileged actions.{{/dora}}{{#c5}} Privileged access to the administration of cloud services uses phishing-resistant methods such as FIDO2.{{/c5}} Phishing-resistant methods such as security keys or smart cards are preferred; one-time codes by SMS serve only as a fallback. Biometric features are verified only on the user's device and are not stored centrally.
 
-                    - Authentication information is personal and confidential; it is kept only in approved password managers or secret stores. Anyone who suspects that it has become known to others changes or blocks it immediately and reports it immediately as a security event.
+                    - Authentication information is personal and confidential; it is kept only in approved password managers or secret stores. Anyone who suspects that it has become known to others changes or blocks it immediately and reports it without undue delay as a security event.
                     - Initial and reset authentication information is individual, sent over a secure channel and changed on first use. A reset happens only after the identity of the requester has been verified. Default passwords of systems and devices are replaced before going live.
                     - Passwords have at least {{ policy.auth.password_min_length }} characters and are checked against lists of compromised passwords. A password is changed when there is a suspicion that it has become known to others.{{#nis2}} It is also changed at the latest after {{ policy.auth.password_max_age_months }} months.{{/nis2}}
                     - After at most {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset. Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
@@ -504,7 +504,7 @@ policy:
 
                     ## 4. Physical entry
                     - Entry rights are requested, approved, reviewed and revoked in the same process as access rights under the access control policy.
-                    - Badges, keys and cards are personal. A loss is reported immediately and the medium is blocked.
+                    - Badges, keys and cards are personal. A loss is reported without undue delay and the medium is blocked.
                     - Entries to secure areas are recorded in the physical access log.
                     - Visitors are registered, receive a visible visitor badge and are accompanied outside the public area.
                     - Deliveries are accepted in the public area.{{#nis2}} Physical entry controls are tested at planned intervals and after significant security incidents or material changes, and adjusted.{{/nis2}}
@@ -528,7 +528,7 @@ policy:
                     - Equipment is sited so that unauthorised persons cannot see, reach or damage it.
                     - Maintenance is carried out only by authorised personnel with an order. External technicians are accompanied, and equipment holding data leaves the premises only after erasure or with approval.{{#dora}} The physical access control equipment is maintained regularly as well.{{/dora}}
                     - Equipment and media outside the sites are not left unattended and not kept visibly in vehicles. Removable media are encrypted according to the cryptography policy.
-                    - A loss is reported immediately as a security event.
+                    - A loss is reported without undue delay as a security event.
                     - Before disposal or reuse, data is erased using recognised methods, or the medium is destroyed. The method follows the classification. Proof of destruction is kept.
 
                     ## 9. Responsibilities
@@ -536,7 +536,7 @@ policy:
                     - **IT operations:** technical rooms, equipment, maintenance and disposal of storage media.
                     - **CISO:** defines secure areas together with facility management and evaluates incidents.
                     - **Data protection officer:** is involved in video surveillance and physical access logs.
-                    - **All staff:** follow section 7 and report anomalies immediately.
+                    - **All staff:** follow section 7 and report anomalies without undue delay.
 
                     ## 10. Exceptions
                     A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date. It is recorded in risk management.
@@ -576,7 +576,7 @@ policy:
 
                     - the security requirements according to the protection need and the obligation to remediate vulnerabilities;
                     - confidentiality and, for personal data, a data processing agreement reviewed beforehand by the data protection officer;
-                    - the obligation to report security incidents that may affect {{ tenant.legal_name }} immediately;
+                    - the obligation to report security incidents that may affect {{ tenant.legal_name }} without undue delay;
                     - a right to audit or to audit reports;
                     - consent to subcontractors, who must meet the same requirements;
                     - disclosure of information only to the extent the service requires;
@@ -693,7 +693,7 @@ policy:
                     ## 14. Monitoring and detection
                     Systems, networks and applications are monitored for unusual behaviour, automatically where possible, including network traffic at boundaries, access to network components and alerts from the protection software. Important events have alert thresholds; an alert goes to a named function that assesses it and responds under the security incident and ICT continuity policy. The rules are tuned to produce as few false alarms and as few missed events as possible, and adjusted when the threat situation changes. A failure of logging or monitoring is detected and reported.{{#nis2}} The availability of the monitoring and logging systems is monitored independently of the systems they monitor; redundant systems are available for them.{{/nis2}}
 
-                    A confirmed or suspected malware infection is handled as a security incident; affected devices are disconnected from the network. In the event of an attack, network segments and devices can be isolated temporarily. Anyone who suspects an infection reports it immediately.
+                    A confirmed or suspected malware infection is handled as a security incident; affected devices are disconnected from the network. In the event of an attack, network segments and devices can be isolated temporarily. Anyone who suspects an infection reports it without undue delay.
 
                     ## 15. Data protection and co-determination
                     Logs contain personal data. They are analysed only for the purposes of this policy, not for monitoring performance or behaviour. A person-related analysis in case of concrete suspicion takes place only with the involvement of the data protection officer. Where employee representatives exist, the introduction or change of logging and monitoring tools is agreed with them.
@@ -769,7 +769,7 @@ policy:
 
                     The findings feed into the risk assessment, the selection and adjustment of security measures, the detection rules of monitoring, the prioritisation of vulnerabilities under the IT operations security policy, the management of suppliers, and training and tests. Material changes in the threat landscape are included in the management review.
 
-                    If information indicates a specific threat against {{ tenant.legal_name }}, it is reported to the CISO immediately and handled as a reported event under section 8.
+                    If information indicates a specific threat against {{ tenant.legal_name }}, it is reported to the CISO without undue delay and handled as a reported event under section 8.
 
                     ## 4. Sharing threat information
                     Information about threats is shared in trusted communities, the organisation's own findings only after approval by the CISO. Before any sharing it is checked which Traffic Light Protocol marking and which classification apply; trade secrets and personal data are protected, and the data protection officer is involved where personal data is concerned. Information received is handled according to its marking.{{#nis2}} The competent authority is informed when {{ tenant.legal_name }} joins or withdraws from a cybersecurity information-sharing arrangement, as soon as this takes effect.{{/nis2}}{{#dora}} Sharing with other financial entities is based on arrangements with rules of conduct that respect business confidentiality, the protection of personal data and the guidelines on competition policy. The start and end of participation are notified to the competent authority.{{/dora}}
@@ -781,7 +781,7 @@ policy:
                     A team with defined roles is appointed to handle incidents and can be reached outside working hours as well. For frequent or severe types of incident, such as malware, data exfiltration, outage of important services or compromised accounts, there are playbooks with escalation paths, contact lists and templates. Contacts with authorities, law enforcement, forensic service providers and special interest groups and warning services are maintained; their warnings feed into detection. The approach is aligned with the recovery plans under section 15.
 
                     ## 7. Reporting events
-                    Staff and suppliers report every observed or suspected information security event immediately through the known reporting channels; they do not investigate an incident themselves. Reports can also be made anonymously, and anyone who reports in good faith suffers no disadvantage. Reports from customers, authorities and security researchers are accepted in the same way. Staff, suppliers and customers know the reporting channels, and staff are trained in using them. Alerts from monitoring under the IT operations security policy go directly to the incident team.
+                    Staff and suppliers report every observed or suspected information security event without undue delay through the known reporting channels; they do not investigate an incident themselves. Reports can also be made anonymously, and anyone who reports in good faith suffers no disadvantage. Reports from customers, authorities and security researchers are accepted in the same way. Staff, suppliers and customers know the reporting channels, and staff are trained in using them. Alerts from monitoring under the IT operations security policy go directly to the incident team.
 
                     ## 8. Assessment
                     Every reported event is recorded in the incident register and assessed by defined criteria: whether it is an incident, how severe it is and which reporting obligations may apply. The related logs are analysed for this. Incidents of the levels high and critical are escalated to the CISO immediately, and management is informed of their impact, the countermeasures and any additional controls needed.
@@ -833,7 +833,7 @@ policy:
                     - **Data protection officer:** reviews incidents involving personal data and accompanies notifications to the supervisory authority.
                     - **Crisis team:** leads the handling of severe disruptions.
                     - **Management:** receives the threat picture, is informed about severe incidents, test results and deficiencies, decides on external communication for critical incidents and provides the necessary resources.
-                    - **All staff and suppliers:** report information security events immediately.
+                    - **All staff and suppliers:** report information security events without undue delay.
 
                     ## 22. Review of this policy
                     This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, an activation of the recovery plans or a material change in procedures, processes, systems, risks, the threat landscape or reporting obligations.{{#dora}} The results of the tests and the recommendations from audits and supervisory reviews are taken into account.{{/dora}}
@@ -958,7 +958,7 @@ policy:
                     - Requests from data subjects are answered through a defined procedure within the legal deadlines.
                     - New processing and systems take data protection into account from the start and in their default settings; whether a data protection impact assessment is needed is checked under the project and development security policy.
                     - Processors are selected under the supplier security policy and bound by contract.
-                    - Personal data breaches are security incidents; they are reported immediately and handled under the security incident and ICT continuity policy, including the legal notifications to the supervisory authority and data subjects.
+                    - Personal data breaches are security incidents; they are reported without undue delay and handled under the security incident and ICT continuity policy, including the legal notifications to the supervisory authority and data subjects.
 
                     ## 6. Pseudonymisation and masking
                     Where the purpose allows, personal and other sensitive data is pseudonymised, anonymised or masked, especially in tests, analyses and reports. Access to unmasked data is given only to those who need it for their task. Test data is governed by the project and development security policy, data leakage prevention by the information and asset handling policy.
@@ -967,7 +967,7 @@ policy:
                     - **Data protection officer, where appointed:** advises, monitors compliance and is the contact for data subjects and the supervisory authority.
                     - **Legal or compliance function:** keeps the register of legal and contractual requirements.
                     - **Owners of processing activities:** keep their entries in the record up to date.
-                    - **All staff:** process personal data only within their task and report breaches immediately.
+                    - **All staff:** process personal data only within their task and report breaches without undue delay.
                     - **CISO:** owns the technical and organisational protective measures and this policy together with data protection.
 
                     ## 8. Review of this policy

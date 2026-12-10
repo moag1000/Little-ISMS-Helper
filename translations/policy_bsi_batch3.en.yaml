@@ -38,7 +38,7 @@ policy:
                     - no external data carriers without encryption.
 
                     ## 8. Loss / Theft
-                    On loss or theft, immediately notify service desk / ISB {{ roles.isb.fullName }}; remote wipe is triggered (cross-reference DER.2.1).
+                    On loss or theft, notify service desk / ISB {{ roles.isb.fullName }} without undue delay; remote wipe is triggered (cross-reference DER.2.1).
 
                     ## 9. Data Protection and Co-Determination
                     GDPR requirements apply unchanged in home office. Co-determination of employee representation is observed (e.g. works agreement on teleworking).

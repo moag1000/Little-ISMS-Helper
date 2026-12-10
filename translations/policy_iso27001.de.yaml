@@ -49,7 +49,7 @@ policy:
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät zu datenschutzrelevanten Inhalten und überwacht ihre Einhaltung.
                     - **Compliance-Funktion:** prüft die Einhaltung der anwendbaren Normen und pflegt die Anwendbarkeitserklärung.
                     - **Verantwortliche für Risiken und Werte:** verantworten die Risiken und Werte ihres Bereichs.
-                    - **Alle Beschäftigten und Dritten:** halten diese Leitlinie und die Richtlinien ein und melden Sicherheitsereignisse sofort über den festgelegten Meldeweg.
+                    - **Alle Beschäftigten und Dritten:** halten diese Leitlinie und die Richtlinien ein und melden Sicherheitsereignisse unverzüglich über den festgelegten Meldeweg.
 
                     Unvereinbare Aufgaben werden getrennt. Wer welche Rolle innehat, steht im Werkzeug bei Rollen und Personen.{{#nis2}} Mindestens eine Person ist gegenüber den Leitungsorganen direkt für die Sicherheit der Netz- und Informationssysteme verantwortlich. Die Leitungsorgane überprüfen Rollen, Verantwortlichkeiten und Befugnisse regelmäßig und nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen.{{/nis2}}{{#dora}} Management und Überwachung des IKT-Risikos liegen bei einer Kontrollfunktion mit angemessener Unabhängigkeit, getrennt von der internen Revision, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
 
@@ -83,11 +83,11 @@ policy:
                     - **angemessen** (Rechtsbegriff): was angemessen ist, bestimmt sich nach Risiko, Stand der Technik und Aufwand. Die Organisation begründet ihre Festlegung beim Risiko oder in der Anwendbarkeitserklärung; die Begründung macht sie prüfbar, ersetzt aber nicht die rechtliche Bewertung im Einzelfall.
 
                     ### Zeitbegriffe
-                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Rechtsbegriffe behalten ihre rechtliche Bedeutung, feststehende Begriffe aus Normen und Gesetzen (etwa „kontinuierliche Verbesserung“ oder „kontinuierliche Authentifizierung“) die Bedeutung ihrer Quelle. Der interne Wert daneben ist eine Obergrenze für den Regelfall: Er konkretisiert die Pflicht, ersetzt sie nicht, und wer ihn einhält, hat die Rechtspflicht damit nicht schon erfüllt. Verbindet ein Gesetz „unverzüglich“ mit einer Höchstfrist, ist die Höchstfrist die äußerste Grenze; gehandelt wird ohne schuldhaftes Zögern, also in der Regel früher. Eine Richtlinie darf für ihren Bereich einen kürzeren internen Wert festlegen und nennt dann den Grund, einen längeren nie. Sicherheitsereignisse melden Beschäftigte und Dienstleister sofort: Gesetzliche Meldefristen laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
+                    Diese Festlegungen gelten für alle Richtlinien des ISMS; sie werden dort nicht wiederholt. Rechtsbegriffe behalten ihre rechtliche Bedeutung, feststehende Begriffe aus Normen und Gesetzen (etwa „kontinuierliche Verbesserung“ oder „kontinuierliche Authentifizierung“) die Bedeutung ihrer Quelle. Für „unverzüglich“ legt das ISMS deshalb keine Stundenzahl fest: Ob ein Zögern schuldhaft ist, hängt vom Einzelfall ab. Verbindet ein Gesetz „unverzüglich“ mit einer Höchstfrist, ist die Höchstfrist die äußerste Grenze; gehandelt wird ohne schuldhaftes Zögern, also in der Regel früher. Der interne Wert bei den übrigen Zeitbegriffen ist eine Obergrenze für den Regelfall. Eine Richtlinie darf für ihren Bereich einen kürzeren internen Wert festlegen und nennt dann den Grund, einen längeren nie. Sicherheitsereignisse melden Beschäftigte und Dienstleister unverzüglich: Gesetzliche Meldefristen laufen ab der Kenntnis der Organisation, und die beginnt mit ihrer Kenntnis.
 
                     | Begriff | Bedeutung | Interner Wert |
                     |---|---|---|
-                    | unverzüglich (Rechtsbegriff; auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern (§ 121 Abs. 1 Satz 1 BGB) | in der Regel spätestens {{ isms.term.without_delay }} h nach Kenntnis |
+                    | unverzüglich (Rechtsbegriff; auch: umgehend, ohne schuldhaftes Zögern, ohne Verzögerung, baldmöglichst, schnellstmöglich, so bald wie möglich) | ohne schuldhaftes Zögern (§ 121 Abs. 1 Satz 1 BGB) | – |
                     | sofort (auch: unmittelbar) | ohne Aufschub, vor anderen Aufgaben | spätestens {{ isms.term.immediately }} h nach Kenntnis |
                     | zeitnah (auch: kurzfristig, zügig) | so bald, wie es der Arbeitsablauf zulässt | spätestens {{ isms.term.timely }} Arbeitstage nach Kenntnis |
                     | rechtzeitig (auch: frühzeitig) | so früh, dass sich die Betroffenen vorbereiten können | mindestens {{ isms.term.in_good_time }} Arbeitstage vor dem Termin oder der Änderung |
@@ -174,7 +174,7 @@ policy:
                     Auf Systemen, Endgeräten und Übertragungswegen, die vertrauliche oder streng vertrauliche Informationen verarbeiten, sind Maßnahmen gegen unbefugten Abfluss eingerichtet, etwa Sperren für nicht zugelassene Speicherorte und Prüfungen beim Versand nach außen. Die Maßnahmen werten die Kennzeichnung aus. Bei der Überwachung werden die Rechte der Beschäftigten gewahrt.
 
                     ## 13. Übertragung von Informationen
-                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in Abschnitt 9. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es sofort als Sicherheitsereignis.
+                    Die Übertragung richtet sich nach der Klassifizierung der Information; was je Stufe gilt, steht in Abschnitt 9. Übertragen wird nur über zugelassene Wege; die Liste der zugelassenen Wege mit den Stufen, für die sie freigegeben sind, führt der IT-Betrieb. Vor der Übertragung wird geprüft, ob der Empfänger berechtigt ist und ob er der ist, für den er sich ausgibt. Wo es auf Integrität oder Herkunft ankommt, wird die Information signiert. Wer Informationen an einen falschen Empfänger übertragen hat oder dies vermutet, meldet es unverzüglich als Sicherheitsereignis.
 
                     ## 14. Elektronische Übertragung
                     - **E-Mail:** Das Mailsystem verschlüsselt den Transport. Vertrauliche Informationen werden Ende-zu-Ende-verschlüsselt oder über einen zugelassenen Dateiaustausch geteilt; unterstützt die Gegenstelle keine Verschlüsselung, wird ein anderer zugelassener Weg gewählt.
@@ -221,7 +221,7 @@ policy:
                     Private Geräte werden nur mit Genehmigung genutzt und nur in einem verwalteten, von privaten Daten getrennten Bereich. Sie erfüllen dieselben Voraussetzungen wie dienstliche Geräte: verschlüsselt, aktuelles Betriebssystem, unveränderte Schutzmechanismen. Die {{ tenant.legal_name }} löscht nur den dienstlichen Bereich.
 
                     ## 25. Meldung, Verlust und Diebstahl
-                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden sofort über die bekannten Meldewege gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt. Ein verlorenes oder gestohlenes Gerät wird gesperrt und, wenn nötig, gelöscht, und die Zugänge werden geprüft; bei der Behandlung werden personenbezogene Daten auf dem Gerät berücksichtigt.
+                    Sicherheitsereignisse, verdächtige Nachrichten, Verlust von Geräten oder Datenträgern und Verstöße gegen diese Richtlinie werden unverzüglich über die bekannten Meldewege gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt. Ein verlorenes oder gestohlenes Gerät wird gesperrt und, wenn nötig, gelöscht, und die Zugänge werden geprüft; bei der Behandlung werden personenbezogene Daten auf dem Gerät berücksichtigt.
 
                     ## 26. Vor der Einstellung
                     Eignung und Zuverlässigkeit werden vor Beginn der Tätigkeit im gesetzlich zulässigen Rahmen geprüft, mindestens Identität, Qualifikation und Angaben im Lebenslauf. Für festgelegte Rollen mit erhöhtem Risiko, etwa mit privilegiertem Zugriff oder Zugang zu besonders schutzbedürftigen Informationen, wird die Zuverlässigkeit weitergehend geprüft, bevor die Rolle übernommen wird. Welche Rollen das sind und wie geprüft wird, ist festgelegt; die oder der Datenschutzbeauftragte ist beteiligt.
@@ -252,7 +252,7 @@ policy:
                     Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
 
                     ## 34. Verantwortlichkeiten
-                    - **Alle Beschäftigten:** halten die Regeln ein, kennzeichnen und behandeln Informationen nach ihrer Stufe, wählen den Übertragungsweg nach der Stufe, prüfen den Empfänger, nehmen an Schulungen teil und melden Sicherheitsereignisse, Fehlversand, Verlust von Geräten und eine falsche Einstufung sofort.
+                    - **Alle Beschäftigten:** halten die Regeln ein, kennzeichnen und behandeln Informationen nach ihrer Stufe, wählen den Übertragungsweg nach der Stufe, prüfen den Empfänger, nehmen an Schulungen teil und melden Sicherheitsereignisse, Fehlversand, Verlust von Geräten und eine falsche Einstufung unverzüglich.
                     - **Verantwortliche für Werte:** legen den Schutzbedarf fest, stufen ein, entscheiden über Zugriff, Weitergabe und Herabstufung, überprüfen die Einstufung und halten ihre Einträge im Inventar aktuell.
                     - **Führungskräfte:** genehmigen mobiles Arbeiten und private Geräte in ihrem Bereich, sorgen dafür, dass ihre Beschäftigten geschult sind und die Regeln einhalten, und stoßen die Rückgabe beim Ausscheiden an.
                     - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel, Austritt und Rückgabe an.
@@ -362,7 +362,7 @@ policy:
                     ## 10. Anmeldung und Authentisierungsinformationen
                     Die Stärke der Authentisierung entspricht der Klassifizierung der Werte, auf die zugegriffen wird. Zweiter Faktor bei der Anmeldung: {{ policy.access.mfa_value }}.{{#dora}} Für kritische Systeme, für öffentlich erreichbare Systeme, für Fernzugriffe und für privilegierte Aktionen ist eine starke Authentisierung mit zweitem Faktor Pflicht.{{/dora}}{{#c5}} Privilegierte Zugänge zur Verwaltung von Cloud-Diensten nutzen phishingresistente Verfahren wie FIDO2.{{/c5}} Bevorzugt werden phishingresistente Verfahren wie Sicherheitsschlüssel oder Smartcards; Einmalcodes per SMS dienen nur als Rückfallweg. Biometrische Merkmale werden nur auf dem Gerät des Nutzers geprüft und nicht zentral gespeichert.
 
-                    - Authentisierungsinformationen sind persönlich und vertraulich; sie werden nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Wer vermutet, dass sie anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es sofort als Sicherheitsereignis.
+                    - Authentisierungsinformationen sind persönlich und vertraulich; sie werden nur in zugelassenen Passwortmanagern oder Geheimnisspeichern abgelegt. Wer vermutet, dass sie anderen bekannt geworden sind, ändert oder sperrt sie sofort und meldet es unverzüglich als Sicherheitsereignis.
                     - Erstmalige und zurückgesetzte Authentisierungsinformationen sind individuell, werden über einen sicheren Weg übermittelt und bei der ersten Nutzung geändert. Zurückgesetzt wird nur, nachdem die Identität der anfragenden Person geprüft wurde. Voreingestellte Passwörter von Systemen und Geräten werden vor der Inbetriebnahme ersetzt.
                     - Passwörter haben mindestens {{ policy.auth.password_min_length }} Zeichen und werden gegen Listen bekannt gewordener Passwörter geprüft. Ein Passwort wird geändert, wenn der Verdacht besteht, dass es anderen bekannt geworden ist.{{#nis2}} Außerdem wird es spätestens nach {{ policy.auth.password_max_age_months }} Monaten geändert.{{/nis2}}
                     - Nach höchstens {{ policy.auth.lockout_attempts }} fehlgeschlagenen Anmeldeversuchen wird das Konto gesperrt oder die Anmeldung verzögert; entsperrt wird nach Prüfung oder Zurücksetzen. Inaktive Sitzungen enden nach höchstens {{ policy.auth.session_idle_minutes }} Minuten.
@@ -504,7 +504,7 @@ policy:
 
                     ## 4. Zutritt
                     - Zutrittsrechte werden nach demselben Ablauf beantragt, genehmigt, überprüft und entzogen wie Berechtigungen nach der Zugriffsrichtlinie.
-                    - Ausweise, Schlüssel und Karten sind persönlich. Ein Verlust wird sofort gemeldet, und das Medium wird gesperrt.
+                    - Ausweise, Schlüssel und Karten sind persönlich. Ein Verlust wird unverzüglich gemeldet, und das Medium wird gesperrt.
                     - Zutritte zu Sicherheitsbereichen werden im Zutrittsprotokoll festgehalten.
                     - Besucher werden angemeldet, erhalten einen sichtbaren Besucherausweis und werden außerhalb des öffentlichen Bereichs begleitet.
                     - Lieferungen werden im öffentlichen Bereich angenommen.{{#nis2}} Die Zutrittskontrollen werden in geplanten Abständen sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen getestet und angepasst.{{/nis2}}
@@ -528,7 +528,7 @@ policy:
                     - Geräte werden so aufgestellt, dass Unbefugte sie nicht sehen, erreichen oder beschädigen können.
                     - Wartung erfolgt nur durch berechtigtes Personal mit Auftrag. Externe Techniker werden begleitet, und Geräte mit Daten verlassen das Haus nur nach Löschung oder mit Genehmigung.{{#dora}} Auch die Einrichtungen der Zutrittskontrolle werden regelmäßig gewartet.{{/dora}}
                     - Geräte und Datenträger außerhalb der Standorte werden nicht unbeaufsichtigt gelassen und nicht sichtbar im Fahrzeug aufbewahrt. Wechseldatenträger sind nach der Kryptografie-Richtlinie verschlüsselt.
-                    - Ein Verlust wird sofort als Sicherheitsereignis gemeldet.
+                    - Ein Verlust wird unverzüglich als Sicherheitsereignis gemeldet.
                     - Vor Entsorgung oder Weitergabe werden Daten nach anerkannten Verfahren gelöscht, oder der Datenträger wird vernichtet. Das Verfahren richtet sich nach der Klassifizierung. Für die Vernichtung wird ein Nachweis aufbewahrt.
 
                     ## 9. Verantwortlichkeiten
@@ -536,7 +536,7 @@ policy:
                     - **IT-Betrieb:** Technikräume, Geräte, Wartung und Entsorgung von Datenträgern.
                     - **CISO:** legt Sicherheitsbereiche mit dem Facility-Management fest und wertet Vorfälle aus.
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** wird bei Videoüberwachung und Zutrittsprotokollen beteiligt.
-                    - **Alle Beschäftigten:** halten Abschnitt 7 ein und melden Auffälligkeiten sofort.
+                    - **Alle Beschäftigten:** halten Abschnitt 7 ein und melden Auffälligkeiten unverzüglich.
 
                     ## 10. Ausnahmen
                     Eine Abweichung von dieser Richtlinie ist nur als befristete Risikoakzeptanz mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum zulässig. Sie wird im Risikomanagement erfasst.
@@ -576,7 +576,7 @@ policy:
 
                     - die Sicherheitsanforderungen nach dem Schutzbedarf und die Pflicht, Schwachstellen zu beheben;
                     - Vertraulichkeit und, bei personenbezogenen Daten, einen Vertrag zur Auftragsverarbeitung, den die oder der Datenschutzbeauftragte vorher prüft;
-                    - die Pflicht, Sicherheitsvorfälle, die die {{ tenant.legal_name }} betreffen können, sofort zu melden;
+                    - die Pflicht, Sicherheitsvorfälle, die die {{ tenant.legal_name }} betreffen können, unverzüglich zu melden;
                     - ein Recht auf Prüfung oder auf Prüfberichte;
                     - die Zustimmung zu Unterauftragnehmern, die dieselben Anforderungen erfüllen müssen;
                     - die Weitergabe von Informationen nur in dem Umfang, den die Leistung erfordert;
@@ -693,7 +693,7 @@ policy:
                     ## 14. Überwachung und Erkennung
                     Systeme, Netze und Anwendungen werden, soweit möglich automatisch, auf ungewöhnliches Verhalten überwacht, einschließlich des Netzverkehrs an Übergängen, der Zugriffe auf Netzkomponenten und der Meldungen der Schutzsoftware. Für wichtige Ereignisse gibt es Alarmschwellen; ein Alarm geht an eine benannte Stelle, die ihn bewertet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität reagiert. Die Regeln werden so eingestellt, dass möglichst wenige Fehlalarme und möglichst keine übersehenen Ereignisse entstehen, und angepasst, wenn sich die Bedrohungslage ändert. Fällt die Protokollierung oder Überwachung aus, wird das erkannt und gemeldet.{{#nis2}} Die Verfügbarkeit der Überwachungs- und Protokollierungssysteme wird unabhängig von den überwachten Systemen überwacht; für sie stehen Redundanzsysteme zur Verfügung.{{/nis2}}
 
-                    Ein bestätigter oder vermuteter Befall mit Schadsoftware wird als Sicherheitsvorfall behandelt; betroffene Geräte werden vom Netz getrennt. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden. Wer einen Befall vermutet, meldet ihn sofort.
+                    Ein bestätigter oder vermuteter Befall mit Schadsoftware wird als Sicherheitsvorfall behandelt; betroffene Geräte werden vom Netz getrennt. Bei einem Angriff können Teilnetze und Geräte vorübergehend isoliert werden. Wer einen Befall vermutet, meldet ihn unverzüglich.
 
                     ## 15. Datenschutz und Mitbestimmung
                     Protokolle enthalten personenbezogene Daten. Sie werden nur für die Zwecke dieser Richtlinie ausgewertet, nicht zur Leistungs- oder Verhaltenskontrolle. Eine personenbezogene Auswertung bei konkretem Verdacht erfolgt nur mit Beteiligung der oder des Datenschutzbeauftragten. Wo eine Arbeitnehmervertretung besteht, wird die Einführung oder Änderung von Protokollierungs- und Überwachungswerkzeugen mit ihr vereinbart.
@@ -769,7 +769,7 @@ policy:
 
                     Die Erkenntnisse fließen in die Risikobewertung, in die Auswahl und Anpassung von Schutzmaßnahmen, in die Erkennungsregeln der Überwachung, in die Priorisierung von Schwachstellen nach der Richtlinie für den sicheren IT-Betrieb, in die Steuerung der Lieferanten sowie in Schulungen und Tests. Wesentliche Änderungen der Bedrohungslage gehen in die Managementbewertung ein.
 
-                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie sofort an den CISO gemeldet und wie ein gemeldetes Ereignis nach Abschnitt 8 behandelt.
+                    Deutet eine Information auf eine konkrete Bedrohung gegen die {{ tenant.legal_name }} hin, wird sie unverzüglich an den CISO gemeldet und wie ein gemeldetes Ereignis nach Abschnitt 8 behandelt.
 
                     ## 4. Austausch von Bedrohungsinformationen
                     Informationen über Bedrohungen werden in vertrauenswürdigen Gemeinschaften ausgetauscht, eigene Erkenntnisse nur nach Freigabe durch den CISO. Vor jeder Weitergabe wird geprüft, welche Kennzeichnung nach dem Traffic Light Protocol und welche Klassifizierung gilt; Geschäftsgeheimnisse und personenbezogene Daten werden geschützt, bei personenbezogenen Daten wird die oder der Datenschutzbeauftragte beteiligt. Erhaltene Informationen werden entsprechend ihrer Kennzeichnung behandelt.{{#nis2}} Der zuständigen Behörde wird mitgeteilt, wenn die {{ tenant.legal_name }} einer Vereinbarung über den Austausch von Informationen zur Cybersicherheit beitritt oder von ihr zurücktritt, sobald dies wirksam wird.{{/nis2}}{{#dora}} Der Austausch mit anderen Finanzunternehmen beruht auf Vereinbarungen mit Verhaltensregeln, die Geschäftsgeheimnisse, den Schutz personenbezogener Daten und die Leitlinien der Wettbewerbspolitik wahren. Beginn und Ende der Mitwirkung werden der zuständigen Behörde mitgeteilt.{{/dora}}
@@ -781,7 +781,7 @@ policy:
                     Für die Behandlung von Vorfällen ist ein Team mit festgelegten Rollen benannt, das auch außerhalb der Arbeitszeit erreichbar ist. Für häufige oder schwere Vorfallsarten, etwa Schadsoftware, Datenabfluss, Ausfall wichtiger Dienste oder übernommene Konten, gibt es Ablaufpläne mit Eskalationswegen, Kontaktlisten und Vorlagen. Kontakte zu Behörden, Strafverfolgung, Dienstleistern für Forensik sowie zu Fachgruppen und Warndiensten werden gepflegt; deren Warnungen fließen in die Erkennung ein. Das Vorgehen ist mit den Wiederherstellungsplänen nach Abschnitt 15 abgestimmt.
 
                     ## 7. Melden von Ereignissen
-                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis sofort über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie für den sicheren IT-Betrieb gehen direkt an das Vorfallsteam.
+                    Beschäftigte und Lieferanten melden jedes beobachtete oder vermutete Sicherheitsereignis unverzüglich über die bekannten Meldewege; sie untersuchen einen Vorfall nicht selbst. Melden ist auch anonym möglich, und wer in gutem Glauben meldet, hat keine Nachteile. Hinweise von Kunden, Behörden und Sicherheitsforschern werden ebenso angenommen. Die Meldewege sind Beschäftigten, Lieferanten und Kunden bekannt, und Beschäftigte werden in ihrer Nutzung geschult. Warnmeldungen der Überwachung nach der Richtlinie für den sicheren IT-Betrieb gehen direkt an das Vorfallsteam.
 
                     ## 8. Bewertung
                     Jedes gemeldete Ereignis wird im Vorfallsregister erfasst und nach festgelegten Kriterien bewertet: ob es ein Sicherheitsvorfall ist, wie schwer er ist und welche Meldepflichten berührt sein können. Dafür werden die zugehörigen Protokolle ausgewertet. Vorfälle der Stufen hoch und kritisch werden sofort an den CISO eskaliert, und die Leitung wird über ihre Auswirkungen, die Gegenmaßnahmen und nötige zusätzliche Kontrollen informiert.
@@ -833,7 +833,7 @@ policy:
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter:** prüft Vorfälle mit personenbezogenen Daten und begleitet Meldungen an die Aufsichtsbehörde.
                     - **Krisenstab:** leitet die Bewältigung schwerer Störungen.
                     - **Leitung:** erhält das Lagebild, wird über schwere Vorfälle, Testergebnisse und Mängel informiert, entscheidet bei kritischen Vorfällen über die Kommunikation nach außen und stellt die nötigen Ressourcen bereit.
-                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse sofort.
+                    - **Alle Beschäftigten und Lieferanten:** melden Sicherheitsereignisse unverzüglich.
 
                     ## 22. Überprüfung dieser Richtlinie
                     Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Aktivierung der Wiederherstellungspläne oder einer wesentlichen Änderung der Abläufe, Prozesse, Systeme, Risiken, Bedrohungslage oder Meldepflichten.{{#dora}} Dabei werden die Ergebnisse der Tests und die Empfehlungen aus Audits und aufsichtlichen Überprüfungen berücksichtigt.{{/dora}}
@@ -958,7 +958,7 @@ policy:
                     - Anfragen betroffener Personen werden über ein festgelegtes Verfahren innerhalb der gesetzlichen Fristen beantwortet.
                     - Neue Verarbeitungen und Systeme berücksichtigen den Datenschutz von Anfang an und in den Voreinstellungen; ob eine Datenschutz-Folgenabschätzung nötig ist, wird nach der Richtlinie zur Sicherheit in Projekten und Entwicklung geprüft.
                     - Auftragsverarbeiter werden nach der Richtlinie zur Lieferantensicherheit ausgewählt und vertraglich gebunden.
-                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden sofort gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
+                    - Verletzungen des Schutzes personenbezogener Daten sind Sicherheitsvorfälle; sie werden unverzüglich gemeldet und nach der Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität behandelt, einschließlich der gesetzlichen Meldungen an Aufsichtsbehörde und Betroffene.
 
                     ## 6. Pseudonymisierung und Maskierung
                     Wo der Zweck es erlaubt, werden personenbezogene und andere schutzbedürftige Daten pseudonymisiert, anonymisiert oder maskiert, besonders in Tests, Auswertungen und Berichten. Zugriff auf unmaskierte Daten erhält nur, wer ihn für seine Aufgabe braucht. Testdaten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung, den Schutz vor Datenabfluss die Richtlinie zum Umgang mit Informationen und Werten.
@@ -967,7 +967,7 @@ policy:
                     - **Datenschutzbeauftragte oder Datenschutzbeauftragter, soweit benannt:** berät, überwacht die Einhaltung und ist Ansprechstelle für Betroffene und Aufsichtsbehörde.
                     - **Rechts- oder Compliance-Funktion:** führt das Register der rechtlichen und vertraglichen Anforderungen.
                     - **Verantwortliche für Verarbeitungen:** halten ihre Einträge im Verzeichnis aktuell.
-                    - **Alle Beschäftigten:** verarbeiten personenbezogene Daten nur im Rahmen ihrer Aufgabe und melden Verletzungen sofort.
+                    - **Alle Beschäftigten:** verarbeiten personenbezogene Daten nur im Rahmen ihrer Aufgabe und melden Verletzungen unverzüglich.
                     - **CISO:** verantwortet die technischen und organisatorischen Schutzmaßnahmen und diese Richtlinie gemeinsam mit dem Datenschutz.
 
                     ## 8. Überprüfung dieser Richtlinie

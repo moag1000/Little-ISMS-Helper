@@ -406,7 +406,7 @@ policy:
                     - SYS.2.1 General Client (interface protection)
 
                     ## 7. Data Protection
-                    Loss or theft of removable media containing personal data are potentially notifiable data breaches per GDPR Art. 33/34 and are reported to the DPO ({{ roles.dpo.fullName }}) immediately.
+                    Loss or theft of removable media containing personal data are potentially notifiable data breaches per GDPR Art. 33/34 and are reported to the DPO ({{ roles.dpo.fullName }}) without undue delay.
 
                     ## 8. Review and Approval
                     Reviewed at least every 24 months. Approval chain: {{ approval.chain }}.
