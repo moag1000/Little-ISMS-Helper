@@ -184,6 +184,73 @@ final class ResponsibilityResolverTest extends TestCase
         self::assertSame([$this->admin], $this->resolver()->resolve(Responsibility::roles('ROLE_BCM_OFFICER')->thenRoles('ROLE_RISK_MANAGER'), $this->tenant));
     }
 
+    #[Test]
+    public function aRecordNoSourceKnowsOrWithoutOrganisationHasNobodyResponsible(): void
+    {
+        $risk = (new Risk())->setTenant($this->tenant);
+        $known = $this->resolver($this->sourceFor($risk, Responsibility::holders($this->owner)));
+
+        self::assertSame([$this->owner], $known->responsibleFor($risk));
+        // No source knows this record: nobody, not an admin fallback.
+        self::assertSame([], $known->responsibleFor((new Risk())->setTenant($this->tenant)));
+        self::assertSame([], $known->recipientsFor((new Risk())->setTenant($this->tenant)));
+        // A known record without organisation (cannot scope the lookup) has nobody either.
+        $orphan = new Risk();
+        $orphanResolver = $this->resolver($this->sourceFor($orphan, Responsibility::holders($this->owner)));
+        self::assertSame([], $orphanResolver->responsibleFor($orphan));
+        self::assertSame([], $orphanResolver->recipientsFor($orphan));
+    }
+
+    #[Test]
+    public function recipientsAreTheResponsiblePlusWhoIsKeptInformedWithoutDuplicates(): void
+    {
+        $risk = (new Risk())->setTenant($this->tenant);
+        $responsibility = Responsibility::holders($this->owner)->alsoInform($this->owner, $this->ciso, 'ROLE_ISB');
+        $resolver = $this->resolver($this->sourceFor($risk, $responsibility));
+
+        $recipients = $resolver->recipientsFor($risk);
+
+        self::assertCount(3, $recipients);
+        self::assertContains($this->owner, $recipients);
+        self::assertContains($this->ciso, $recipients);
+        self::assertContains($this->isb, $recipients);
+    }
+
+    #[Test]
+    public function isResponsibleForSaysNoToAnybodyElse(): void
+    {
+        $risk = (new Risk())->setTenant($this->tenant);
+        $resolver = $this->resolver($this->sourceFor($risk, Responsibility::holders($this->owner)));
+
+        self::assertTrue($resolver->isResponsibleFor($this->owner, $risk));
+        self::assertFalse($resolver->isResponsibleFor($this->isb, $risk));
+        self::assertFalse($resolver->isResponsibleFor($this->admin, $risk));
+    }
+
+    #[Test]
+    public function byRecordMeansNamedOnTheRecordNotAnyFallback(): void
+    {
+        $risk = (new Risk())->setTenant($this->tenant);
+        $resolver = $this->resolver($this->sourceFor($risk, Responsibility::holders($this->owner)->orRoles('ROLE_ISB')));
+
+        self::assertTrue($resolver->isResponsibleByRecord($this->owner, $risk));
+        self::assertFalse($resolver->isResponsibleByRecord($this->isb, $risk));
+        // A record no source knows, or without organisation, has nobody "by record".
+        self::assertFalse($resolver->isResponsibleByRecord($this->owner, (new Risk())->setTenant($this->tenant)));
+        $orphan = new Risk();
+        self::assertFalse($this->resolver($this->sourceFor($orphan, Responsibility::holders($this->owner)))->isResponsibleByRecord($this->owner, $orphan));
+    }
+
+    #[Test]
+    public function usersHoldingLeavesOutAdminsWhoOnlyInheritTheRole(): void
+    {
+        $resolver = $this->resolver();
+
+        self::assertSame([$this->isb], $resolver->usersHolding($this->tenant, 'ROLE_ISB'));
+        self::assertContains($this->admin, $resolver->usersReaching($this->tenant, 'ROLE_ISB'));
+        self::assertContains($this->admin, $resolver->usersHolding($this->tenant, 'ROLE_ADMIN'));
+    }
+
     private function resolver(?DeadlineSource ...$sources): ResponsibilityResolver
     {
         $repository = $this->createStub(UserRepository::class);

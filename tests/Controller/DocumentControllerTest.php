@@ -361,19 +361,6 @@ class DocumentControllerTest extends TestCase
     }
 
     /**
-     * Test show action denies access when not authorized
-     *
-     * NOTE: This test requires the SecurityBundle to properly handle AccessDeniedException.
-     * The AbstractController::denyAccessUnlessGranted() method requires full Symfony container context.
-     * Functional tests with WebTestCase would be more appropriate for testing access control.
-     */
-    #[Test]
-    public function testShowDeniesAccessWhenNotAuthorized(): void
-    {
-        $this->markTestSkipped('Unit test limitation: AccessDeniedException requires SecurityBundle context');
-    }
-
-    /**
      * Test download action returns binary file response
      */
     #[Test]
@@ -407,19 +394,6 @@ class DocumentControllerTest extends TestCase
     }
 
     /**
-     * Test download denies access when not authorized
-     *
-     * NOTE: This test requires the SecurityBundle to properly handle AccessDeniedException.
-     * The AbstractController::denyAccessUnlessGranted() method requires full Symfony container context.
-     * Functional tests with WebTestCase would be more appropriate for testing access control.
-     */
-    #[Test]
-    public function testDownloadDeniesAccessWhenNotAuthorized(): void
-    {
-        $this->markTestSkipped('Unit test limitation: AccessDeniedException requires SecurityBundle context');
-    }
-
-    /**
      * Test download prevents path traversal attacks
      */
     #[Test]
@@ -434,17 +408,6 @@ class DocumentControllerTest extends TestCase
         $this->expectExceptionMessage('Invalid file');
 
         $this->controller->download($document);
-    }
-
-    /**
-     * Test download throws exception when file not found
-     *
-     * NOTE: Skipped because this requires the SecurityBundle context to properly execute denyAccessUnlessGranted()
-     */
-    #[Test]
-    public function testDownloadThrowsExceptionWhenFileNotFound(): void
-    {
-        $this->markTestSkipped('Unit test limitation: Requires SecurityBundle for access control checks');
     }
 
     /**
@@ -481,19 +444,6 @@ class DocumentControllerTest extends TestCase
         $response = $this->controller->edit($request, $document);
 
         $this->assertInstanceOf(Response::class, $response);
-    }
-
-    /**
-     * Test edit denies access when not authorized
-     *
-     * NOTE: This test requires the SecurityBundle to properly handle AccessDeniedException.
-     * The AbstractController::denyAccessUnlessGranted() method requires full Symfony container context.
-     * Functional tests with WebTestCase would be more appropriate for testing access control.
-     */
-    #[Test]
-    public function testEditDeniesAccessWhenNotAuthorized(): void
-    {
-        $this->markTestSkipped('Unit test limitation: AccessDeniedException requires SecurityBundle context');
     }
 
     /**

@@ -198,12 +198,29 @@ final class UserManagementAdminScopeTest extends WebTestCase
             $this->privilegedCustomRole = $role;
         }
 
-        $this->bulkAssignRole($this->adminA, $role, $this->userA);
-        self::assertNotContains('ROLE_KONZERN_AUDITOR', $this->reload($this->userA)->getRoles());
+        // A role with a privileged name counts in User::getRoles() only as a system role (RoleNames::
+        // isGrantedByCustomRole). Another test of the same process may have left a custom row of that name;
+        // make it a system role for this test and put it back afterwards — the positive control below
+        // must not depend on what ran before this test.
+        $wasSystemRole = $role->isSystemRole();
+        if (!$wasSystemRole) {
+            $role->setIsSystemRole(true);
+            $this->em->flush();
+        }
 
-        // Positive control (proves the request itself is valid): SUPER_ADMIN may.
-        $this->bulkAssignRole($this->superA, $role, $this->userA);
-        self::assertContains('ROLE_KONZERN_AUDITOR', $this->reload($this->userA)->getRoles());
+        try {
+            $this->bulkAssignRole($this->adminA, $role, $this->userA);
+            self::assertNotContains('ROLE_KONZERN_AUDITOR', $this->reload($this->userA)->getRoles());
+
+            // Positive control (proves the request itself is valid): SUPER_ADMIN may.
+            $this->bulkAssignRole($this->superA, $role, $this->userA);
+            self::assertContains('ROLE_KONZERN_AUDITOR', $this->reload($this->userA)->getRoles());
+        } finally {
+            if (!$wasSystemRole) {
+                $this->em->find(Role::class, $role->getId())?->setIsSystemRole(false);
+                $this->em->flush();
+            }
+        }
     }
 
     private function bulkAssignRole(User $actor, Role $role, User $target): void

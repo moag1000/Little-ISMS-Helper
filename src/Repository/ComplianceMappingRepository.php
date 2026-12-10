@@ -708,7 +708,7 @@ class ComplianceMappingRepository extends ServiceEntityRepository
             $totalWeight += $weight;
             $weightedGapScore += $weight;
 
-            $priorityDistribution[$priority]++;
+            $priorityDistribution[$priority] = ($priorityDistribution[$priority] ?? 0) + 1;
 
             if ($priority === 'critical') {
                 $uncoveredCritical[] = [

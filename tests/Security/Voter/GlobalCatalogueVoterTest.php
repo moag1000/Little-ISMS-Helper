@@ -62,6 +62,34 @@ final class GlobalCatalogueVoterTest extends TestCase
         );
     }
 
+    #[Test]
+    public function theWorkerPathFollowsTheSameRule(): void
+    {
+        // Jobs and Messenger handlers have no request: userMayWrite() must not be looser than the voter.
+        $superAdmin = $this->createStub(\App\Entity\User::class);
+        $superAdmin->method('getRoles')->willReturn(['ROLE_SUPER_ADMIN']);
+        $admin = $this->createStub(\App\Entity\User::class);
+        $admin->method('getRoles')->willReturn(['ROLE_ADMIN']);
+
+        self::assertTrue($this->voterWith(tenants: 3)->userMayWrite($superAdmin));
+        self::assertFalse($this->voterWith(tenants: 3)->userMayWrite($admin));
+        self::assertFalse($this->voterWith(tenants: 3)->userMayWrite(null));
+        self::assertTrue($this->voterWith(tenants: 1)->userMayWrite($admin));
+    }
+
+    private function voterWith(int $tenants): GlobalCatalogueVoter
+    {
+        $connection = $this->createStub(Connection::class);
+        $connection->method('fetchOne')->willReturn((string) $tenants);
+        $metadata = $this->createStub(ClassMetadata::class);
+        $metadata->method('getTableName')->willReturn('tenant');
+        $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('getConnection')->willReturn($connection);
+        $em->method('getClassMetadata')->willReturn($metadata);
+
+        return new GlobalCatalogueVoter($this->createStub(Security::class), $em);
+    }
+
     private function globalMapping(): ComplianceMapping
     {
         return (new ComplianceMapping())

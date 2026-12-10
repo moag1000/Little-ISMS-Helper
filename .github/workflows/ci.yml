@@ -12,6 +12,11 @@ on:
   pull_request:
     branches: [ main, develop ]
   workflow_dispatch:
+  # Coverage (pcov) adds ~37 min to the test job and its threshold only warns, so it runs weekly
+  # on main (Mon 03:10 UTC) instead of on every push. Move back: change the
+  # `event_name == 'schedule'` coverage conditions below back to 'push'.
+  schedule:
+    - cron: '10 3 * * 1'
 
 # A new push to the same PR cancels the superseded run. main, tags and manual
 # dispatches never cancel each other (every main commit keeps its own result).
@@ -210,10 +215,146 @@ jobs:
           php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
           php bin/console doctrine:migrations:up-to-date
 
-  tests:
-    name: Tests (PHP ${{ matrix.php-version }})
+  tests-shard:
+    name: Tests shard ${{ matrix.shard }}/4
+    timeout-minutes: 30
     needs: changes
-    if: needs.changes.outputs.tier != '0'
+    if: needs.changes.outputs.tier != '0' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.4']
+        shard: [1, 2, 3, 4]
+
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          # Create both isms and isms_test databases
+          # Doctrine adds '_test' suffix in test env, so 'isms' becomes 'isms_test'
+          MARIADB_DATABASE: isms
+          MARIADB_USER: isms_user
+          MARIADB_PASSWORD: isms_password
+          MARIADB_ROOT_PASSWORD: root_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: intl, pdo, pdo_mysql, gd, zip, opcache, mbstring, xml
+          # pcov is ~10x faster than xdebug for line-coverage collection (only
+          # capability we need — coverage-clover output, no debugger / no
+          # step-through). Switching shaves several minutes off the test job's
+          # wall-clock without changing the resulting clover report shape.
+          # Coverage is informational only (threshold step only warns), so it is collected
+          # on main pushes; PR runs skip the pcov overhead.
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Check PHP syntax
+        if: matrix.shard == 1
+        run: find src tests -name "*.php" -print0 | xargs -0 -n1 -P4 php -l
+
+      - name: Create test database
+        run: |
+          # Create isms_test database and grant permissions using root
+          mysql -h 127.0.0.1 -u root -proot_password -e "CREATE DATABASE IF NOT EXISTS isms_test;"
+          mysql -h 127.0.0.1 -u root -proot_password -e "GRANT ALL PRIVILEGES ON isms_test.* TO 'isms_user'@'%';"
+          mysql -h 127.0.0.1 -u root -proot_password -e "FLUSH PRIVILEGES;"
+
+      - name: Build test database (hard-reset, entity-direct schema)
+        env:
+          DATABASE_URL: mysql://isms_user:isms_password@127.0.0.1:3306/isms?serverVersion=mariadb-11.0.0&charset=utf8mb4
+          APP_ENV: test
+          APP_SECRET: test_secret_for_ci
+        run: |
+          # Hard-reset: drop + recreate test-DB so every run starts deterministic.
+          # Migration-only setup hits 229+ entity-vs-DB drift statements caused by
+          # legacy PREPARE/EXECUTE migrations (CLAUDE.md pitfall #6) and 1832 FK-blocked
+          # ALTER COLUMNs. Bypass migrations in test env — build schema directly from
+          # entity-metadata for guaranteed parity.
+          mysql -h 127.0.0.1 -u root -proot_password -e "DROP DATABASE IF EXISTS isms_test; CREATE DATABASE isms_test;"
+          mysql -h 127.0.0.1 -u root -proot_password -e "GRANT ALL PRIVILEGES ON isms_test.* TO 'isms_user'@'%'; FLUSH PRIVILEGES;"
+
+          # Build schema directly from entity-metadata (no migrations, no drift).
+          php bin/console doctrine:schema:create --env=test
+
+          # Initialize the doctrine_migration_versions table (schema:create skips it).
+          php bin/console doctrine:migrations:sync-metadata-storage --no-interaction --env=test
+
+          # Mark all migrations as already-executed so any code path that triggers
+          # `migrations:migrate` during tests sees "no pending" and skips silently.
+          php bin/console doctrine:migrations:version --add --all --no-interaction --env=test
+
+          # Mark setup as complete to bypass setup wizard redirect
+          touch config/setup_complete.lock
+
+          # Provision active_modules.yaml for test env (gitignored; required by
+          # ModuleConfigurationService for module-gated show-templates added in M-4).
+          # Without this file the service falls back to core-only modules and
+          # module-gated show-template tests (e.g. SoaSnapshotControllerTest) fail.
+          cp config/active_modules.yaml.dist config/active_modules.yaml
+
+      - name: Run PHPUnit tests (shard ${{ matrix.shard }} of 4)
+        env:
+          DATABASE_URL: mysql://isms_user:isms_password@127.0.0.1:3306/isms?serverVersion=mariadb-11.0.0&charset=utf8mb4
+          APP_ENV: test
+          APP_SECRET: test_secret_for_ci
+          DEFAULT_URI: http://localhost
+          MAILER_DSN: null://null
+          MESSENGER_TRANSPORT_DSN: sync://
+        run: |
+          # scripts/ci/phpunit_shard.py puts every tests/**/*Test.php into exactly one of the 4 shards
+          python3 scripts/ci/phpunit_shard.py --check --of 4
+          python3 scripts/ci/phpunit_shard.py --shard ${{ matrix.shard }} --of 4 > phpunit.shard.xml
+          php bin/phpunit -c phpunit.shard.xml --display-skipped --log-junit junit.xml
+
+      - name: Slowest test classes of this shard
+        if: always()
+        run: python3 scripts/ci/slowest_tests.py junit.xml >> "$GITHUB_STEP_SUMMARY" || true
+
+  tests:
+    name: Tests (PHP 8.4)
+    needs: [changes, tests-shard]
+    if: always() && needs.changes.outputs.tier != '0' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: All four test shards passed
+        run: |
+          echo "shards: ${{ needs.tests-shard.result }}"
+          test "${{ needs.tests-shard.result }}" = "success"
+
+  coverage:
+    name: Tests with coverage (PHP 8.4)
+    needs: changes
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
 
     strategy:
@@ -254,7 +395,7 @@ jobs:
           # wall-clock without changing the resulting clover report shape.
           # Coverage is informational only (threshold step only warns), so it is collected
           # on main pushes; PR runs skip the pcov overhead.
-          coverage: ${{ github.event_name == 'push' && 'pcov' || 'none' }}
+          coverage: ${{ github.event_name == 'schedule' && 'pcov' || 'none' }}
           tools: composer:v2
 
       - name: Get Composer cache directory
@@ -323,14 +464,14 @@ jobs:
           MAILER_DSN: null://null
           MESSENGER_TRANSPORT_DSN: sync://
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            php bin/phpunit --coverage-text --coverage-clover=coverage.xml
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            php bin/phpunit --display-skipped --coverage-text --coverage-clover=coverage.xml
           else
-            php bin/phpunit
+            php bin/phpunit --display-skipped
           fi
 
       - name: Check Code Coverage Threshold
-        if: matrix.php-version == '8.4' && github.event_name == 'push'
+        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
         run: |
           echo "Checking test coverage threshold..."
           COVERAGE=$(php -r '$xml = simplexml_load_file("coverage.xml"); $metrics = $xml->project->metrics; $percentage = round(($metrics["coveredstatements"] / $metrics["statements"]) * 100, 2); echo $percentage;')
@@ -348,7 +489,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
-        if: matrix.php-version == '8.4' && github.event_name == 'push'
+        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
