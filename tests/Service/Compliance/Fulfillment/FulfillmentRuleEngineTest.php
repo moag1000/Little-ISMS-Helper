@@ -198,6 +198,59 @@ final class FulfillmentRuleEngineTest extends TestCase
         self::assertSame('5.1', FulfillmentRuleEngine::normalise(' A.5.1 '));
     }
 
+    #[Test]
+    public function aOneWayMappingNeverCarriesValueBackwards(): void
+    {
+        $this->control('5.1', 'implemented');
+        $iso = $this->requirement('ISO27001', 'A.5.1');
+        $nis = $this->requirement('NIS2', '21.2.c');
+        // NIS2 covers ISO (source nis → target iso), not marked bidirectional: ISO's value says nothing about NIS2.
+        $this->mapping($nis, $iso, 90);
+
+        self::assertNull($this->engine()->derive($nis, $this->tenant));
+    }
+
+    #[Test]
+    public function aSoaExclusionBeatsInheritanceThroughMappings(): void
+    {
+        $this->control('5.1', 'not_started', applicable: false, justification: 'Kein Cloud-Betrieb');
+        $iso = $this->requirement('ISO27001', 'A.5.1');
+        $nis = $this->requirement('NIS2', '21.2.c');
+        $this->mapping($nis, $iso, 100);
+        $this->stored[(int) $nis->getId()] = (new ComplianceRequirementFulfillment())
+            ->setTenant($this->tenant)->setRequirement($nis)->setFulfillmentPercentage(100);
+
+        $derivation = $this->engine()->derive($iso, $this->tenant);
+
+        self::assertNotNull($derivation);
+        self::assertFalse($derivation->applicable);
+        self::assertNull($derivation->percentage);
+    }
+
+    #[Test]
+    public function inheritanceThroughMappingsStopsAtTheDepthLimit(): void
+    {
+        $this->control('5.1', 'implemented');
+        $chain = [$this->requirement('ISO27001', 'A.5.1')];
+        foreach (['B', 'C', 'D', 'E'] as $name) {
+            $next = $this->requirement('F' . $name, $name . '.1');
+            $this->mapping(end($chain), $next, 100);
+            $chain[] = $next;
+        }
+
+        $reached = array_map(fn (ComplianceRequirement $r): ?int => $this->engine()->derive($r, $this->tenant)?->percentage, $chain);
+
+        self::assertSame([100, 100, 100, null, null], $reached, 'two hops of inheritance, the third is not derived');
+    }
+
+    #[Test]
+    public function onlyIsoAnnexARowsFollowTheirOwnControl(): void
+    {
+        self::assertTrue(FulfillmentRuleEngine::isAnnexARequirement($this->requirement('ISO27001', 'A.5.1')));
+        self::assertFalse(FulfillmentRuleEngine::isAnnexARequirement($this->requirement('ISO27001', '6.1.2')));
+        self::assertFalse(FulfillmentRuleEngine::isAnnexARequirement($this->requirement('NIS2', 'A.5.1')));
+    }
+
     private function engine(): FulfillmentRuleEngine
     {
         $controls = $this->createStub(ControlRepository::class);

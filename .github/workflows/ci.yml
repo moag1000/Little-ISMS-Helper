@@ -12,6 +12,11 @@ on:
   pull_request:
     branches: [ main, develop ]
   workflow_dispatch:
+  # Coverage (pcov) adds ~37 min to the test job and its threshold only warns, so it runs weekly
+  # on main (Mon 03:10 UTC) instead of on every push. Move back: change the
+  # `event_name == 'schedule'` coverage conditions below back to 'push'.
+  schedule:
+    - cron: '10 3 * * 1'
 
 # A new push to the same PR cancels the superseded run. main, tags and manual
 # dispatches never cancel each other (every main commit keeps its own result).
@@ -254,7 +259,7 @@ jobs:
           # wall-clock without changing the resulting clover report shape.
           # Coverage is informational only (threshold step only warns), so it is collected
           # on main pushes; PR runs skip the pcov overhead.
-          coverage: ${{ github.event_name == 'push' && 'pcov' || 'none' }}
+          coverage: ${{ github.event_name == 'schedule' && 'pcov' || 'none' }}
           tools: composer:v2
 
       - name: Get Composer cache directory
@@ -323,14 +328,14 @@ jobs:
           MAILER_DSN: null://null
           MESSENGER_TRANSPORT_DSN: sync://
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then
             php bin/phpunit --display-skipped --coverage-text --coverage-clover=coverage.xml
           else
             php bin/phpunit --display-skipped
           fi
 
       - name: Check Code Coverage Threshold
-        if: matrix.php-version == '8.4' && github.event_name == 'push'
+        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
         run: |
           echo "Checking test coverage threshold..."
           COVERAGE=$(php -r '$xml = simplexml_load_file("coverage.xml"); $metrics = $xml->project->metrics; $percentage = round(($metrics["coveredstatements"] / $metrics["statements"]) * 100, 2); echo $percentage;')
@@ -348,7 +353,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
-        if: matrix.php-version == '8.4' && github.event_name == 'push'
+        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
