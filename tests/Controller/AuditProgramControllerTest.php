@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Entity\User;
+use App\Tests\Support\EnsureUser;
 use App\Entity\AuditProgram;
 use App\Repository\AuditProgramRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -43,9 +45,6 @@ final class AuditProgramControllerTest extends WebTestCase
     public function auditorCanAccessIndexPage(): void
     {
         $user = $this->findUserWithRole('ROLE_AUDITOR');
-        if ($user === null) {
-            self::markTestSkipped('No ROLE_AUDITOR user available.');
-        }
         $this->client->loginUser($user);
         $this->client->request('GET', '/en/audit-programs');
         // 200 when audits module active; 302 (module redirect) when inactive — both are gated correctly.
@@ -59,9 +58,6 @@ final class AuditProgramControllerTest extends WebTestCase
     public function auditorCannotAccessNewPage(): void
     {
         $user = $this->findUserWithRole('ROLE_AUDITOR', exclude: ['ROLE_MANAGER', 'ROLE_ADMIN']);
-        if ($user === null) {
-            self::markTestSkipped('No auditor-only user available.');
-        }
         $this->client->loginUser($user);
         $this->client->request('GET', '/en/audit-programs/new');
         // 403 when audits module active; 302 (module redirect) when inactive — either rejects non-manager.
@@ -78,9 +74,6 @@ final class AuditProgramControllerTest extends WebTestCase
     public function managerCanAccessNewPage(): void
     {
         $user = $this->findUserWithRole('ROLE_MANAGER');
-        if ($user === null) {
-            self::markTestSkipped('No ROLE_MANAGER user available.');
-        }
         $this->client->loginUser($user);
         $this->client->request('GET', '/en/audit-programs/new');
         // 200 when audits module active; 302 (module redirect) when inactive.
@@ -112,20 +105,9 @@ final class AuditProgramControllerTest extends WebTestCase
         self::assertSame('planning', $program->getStatus());
     }
 
-    private function findUserWithRole(string $role, array $exclude = []): mixed
+    private function findUserWithRole(string $role, array $exclude = []): User
     {
-        $users = $this->entityManager->getRepository(\App\Entity\User::class)->findAll();
-        foreach ($users as $user) {
-            if (!in_array($role, $user->getRoles(), true)) {
-                continue;
-            }
-            foreach ($exclude as $ex) {
-                if (in_array($ex, $user->getRoles(), true)) {
-                    continue 2;
-                }
-            }
-            return $user;
-        }
-        return null;
+        // exclude is satisfied by construction: the new user holds only the one role
+        return EnsureUser::with($this->entityManager, [$role]);
     }
 }
