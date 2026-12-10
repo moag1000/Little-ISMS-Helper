@@ -93,9 +93,18 @@ jobs:
             exit 1
           fi
           echo "Waiting for CI run $run_id"
-          # Up to ~60 min; the full suite takes ~25 min.
-          for _ in $(seq 1 120); do
+          # Up to ~90 min; the full suite takes ~25 min, a busy runner queue more.
+          # Stop at the first failed job: on 2026-12-07 Security Checks was red
+          # after one minute, the loop still waited 60 min and then reported
+          # "still running" instead of the failed job.
+          for _ in $(seq 1 180); do
             read -r status conclusion < <(gh run view "$run_id" --repo "$repo" --json status,conclusion --jq '"\(.status) \(.conclusion)"')
+            failed=$(gh run view "$run_id" --repo "$repo" --json jobs \
+              --jq '[.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | .name] | join(", ")')
+            if [ -n "$failed" ]; then
+              echo "::error::CI run $run_id: job(s) failed: $failed — not merging. https://github.com/$repo/actions/runs/$run_id"
+              exit 1
+            fi
             if [ "$status" = "completed" ]; then
               if [ "$conclusion" = "success" ]; then
                 echo "CI green."
@@ -106,7 +115,7 @@ jobs:
             fi
             sleep 30
           done
-          echo "::error::CI run $run_id still running after waiting — not merging."
+          echo "::error::CI run $run_id still running after 90 min — not merging. https://github.com/$repo/actions/runs/$run_id"
           exit 1
 
       - name: Merge release-please PR
