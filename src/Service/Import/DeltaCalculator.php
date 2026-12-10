@@ -338,7 +338,7 @@ final class DeltaCalculator
             $value instanceof \Stringable        => (string) $value,
             is_object($value) && is_callable([$value, 'getId'])
                                                  => '#' . $value->getId(), // same field → same class
-            is_object($value)                    => spl_object_hash($value),
+            is_object($value)                    => 'obj#' . spl_object_id($value),
             is_array($value)                     => (string) json_encode($value),
             is_bool($value)                      => $value ? '1' : '0',
             default                              => (string) $value,

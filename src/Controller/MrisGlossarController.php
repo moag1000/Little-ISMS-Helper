@@ -75,13 +75,14 @@ final class MrisGlossarController extends AbstractController
             }
         }
 
-        // Alphabetisch nach Begriff sortieren (locale-aware).
+        // Alphabetisch nach Begriff sortieren, nach den Regeln der Sprache (Umlaute bei ihrem
+        // Grundbuchstaben). Ohne intl-Erweiterung bleibt die Byte-Reihenfolge, wie zuvor strcoll()
+        // ohne setlocale() sortierte.
+        $collator = class_exists(\Collator::class) ? new \Collator($locale) : null;
         usort(
             $entries,
-            static fn (array $a, array $b): int => strcoll(
-                mb_strtolower($a['term']),
-                mb_strtolower($b['term'])
-            )
+            static fn (array $a, array $b): int => $collator?->compare($a['term'], $b['term'])
+                ?: strcmp(mb_strtolower($a['term']), mb_strtolower($b['term']))
         );
 
         return $this->render('mris/glossar.html.twig', [
