@@ -1349,3 +1349,14 @@ im Konsistenztest. Gegenproben: `RTS-ICT-RMF-Art.20` in `DoraLevel2Rekey::MAP_WA
 wird `LEGACY-…`, Erfüllung bleibt nicht an Art. 21); `DoraLevel2Renumbering` ohne den Block „Ziel von einer stehenden Zeile belegt“
 → `a_target_taken_by_a_row_that_stays_is_not_overwritten` rot (Unique-Key-Fehler); in `MAP_WAVE2` einen Schlüssel aus `MAP` eintragen
 → Konsistenztest „zwei Wellen teilen keine Altnummer“ rot.
+
+
+## CI: Testläufe in vier Teilen (`scripts/ci/phpunit_shard.py`)
+
+Der PHPUnit-Lauf (rund 50 Minuten am Stück) ist in vier parallele CI-Jobs geteilt („Tests shard 1/4“ bis „4/4“, je eigene
+MariaDB). `phpunit_shard.py` legt jede `tests/**/*Test.php` in genau einen Teil (`--check` beweist das; neue Tests brauchen
+keine Eintragung) und balanciert nach Gewicht: gemessene Sekunden aus `scripts/ci/test_weights.json` (Datei → Sekunden, wenn
+vorhanden), sonst eine Größenschätzung. Der Job „Tests (PHP 8.4)“ bleibt als Sammelprüfung unter dem alten Namen (rot, sobald
+ein Teil rot ist). Jeder Teil schreibt die 25 langsamsten Testdateien in die Job-Zusammenfassung (`slowest_tests.py`);
+daraus die Gewichte nachziehen, wenn ein Teil deutlich länger läuft als die anderen. Coverage (pcov) läuft nur noch montags
+03:10 UTC im Job „Tests with coverage“ (ein Lauf, ungeteilt). Lokal ein Teil: `python3 scripts/ci/phpunit_shard.py --shard 2 --of 4 > phpunit.shard.xml && php bin/phpunit -c phpunit.shard.xml`.
