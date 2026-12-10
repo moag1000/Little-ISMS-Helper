@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Tests\Support\EnsureUser;
 use App\Entity\User;
 use App\Enum\MenuDensity;
 use Doctrine\ORM\EntityManagerInterface;
@@ -17,14 +18,9 @@ final class DensityToggleControllerTest extends WebTestCase
      * Returns a stable test user that always exists (created by fixture/seeder).
      * Falls back to any user if the preferred fixture email is absent.
      */
-    private function findAnyUser(EntityManagerInterface $em): ?User
+    private function findAnyUser(EntityManagerInterface $em): User
     {
-        $user = $em->getRepository(User::class)->findOneBy(['email' => 'notif-channel-manager@test.test']);
-        if ($user instanceof User) {
-            return $user;
-        }
-        // Fallback: grab whichever user exists
-        return $em->getRepository(User::class)->findOneBy([]);
+        return EnsureUser::with($em, ['ROLE_USER']);
     }
 
     private function getValidCsrfToken(mixed $client, string $tokenId): string
@@ -43,9 +39,6 @@ final class DensityToggleControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findAnyUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No user found in test DB');
-        }
         $client->loginUser($user);
 
         $userId = $user->getId();
@@ -69,9 +62,6 @@ final class DensityToggleControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findAnyUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No user found in test DB');
-        }
         $client->loginUser($user);
 
         $userId = $user->getId();
@@ -91,9 +81,6 @@ final class DensityToggleControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findAnyUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No user found in test DB');
-        }
         $client->loginUser($user);
 
         $userId = $user->getId();
@@ -113,9 +100,6 @@ final class DensityToggleControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findAnyUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No user found in test DB');
-        }
         $client->loginUser($user);
 
         $client->request('POST', '/en/preferences/density', [

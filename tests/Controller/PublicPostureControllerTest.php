@@ -66,16 +66,15 @@ final class PublicPostureControllerTest extends WebTestCase
         $client = static::createClient();
         $this->skipIfNoDatabaseConnection($client);
 
-        $tenantRepo = static::getContainer()->get(TenantRepository::class);
-        foreach ($tenantRepo->findAll() as $t) {
-            if ($t->getPublicPostureToken() !== null) {
-                $client->request('GET', '/trust/' . $t->getPublicPostureToken());
-                self::assertResponseStatusCodeSame(404);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        $uid = str_replace('.', '', uniqid('pp', true));
+        $tenant = (new Tenant())->setName('Posture ' . $uid)->setCode('pp_' . $uid);
+        $tenant->issuePublicPostureToken();
+        $em->persist($tenant);
+        $em->flush();
 
-                return;
-            }
-        }
-        self::markTestSkipped('No tenant with a Trust-Center token in the test DB.');
+        $client->request('GET', '/trust/' . $tenant->getPublicPostureToken());
+        self::assertResponseStatusCodeSame(404);
     }
 
     // ── Guard-logic unit tests (no kernel) ────────────────────────────────────

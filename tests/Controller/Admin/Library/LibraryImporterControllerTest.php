@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Admin\Library;
 
+use App\Tests\Support\EnsureUser;
 use App\Entity\ComplianceFramework;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use PHPUnit\Framework\Attributes\Test;
@@ -33,13 +34,7 @@ final class LibraryImporterControllerTest extends WebTestCase
         $client = static::createClient();
 
         // Get admin user from the database
-        /** @var \App\Repository\UserRepository $userRepo */
-        $userRepo = static::getContainer()->get('App\Repository\UserRepository');
-        $adminUser = $userRepo->findOneBy(['email' => 'admin@example.com']);
-
-        if ($adminUser === null) {
-            self::markTestSkipped('No admin user found in test database.');
-        }
+        $adminUser = EnsureUser::with(static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class), ['ROLE_ADMIN']);
 
         $client->loginUser($adminUser);
         $client->request('GET', '/de/admin/library');
@@ -62,23 +57,17 @@ final class LibraryImporterControllerTest extends WebTestCase
     {
         $client = static::createClient();
 
-        // Library import is `W global` per Role-Scope spec §3.1 — writes global
-        // ComplianceFramework rows shared across all tenants. Restricted to
-        // ROLE_SUPER_ADMIN via TenantScopedAdminVoter::ADMIN_GLOBAL_OP since
-        // Phase 4b. Prefer a SUPER user fixture; fall back to the legacy admin
-        // user (skipped when neither is present so the test stays clean on
-        // empty fixtures).
-        /** @var \App\Repository\UserRepository $userRepo */
-        $userRepo = static::getContainer()->get('App\Repository\UserRepository');
-        $superUser = $userRepo->findOneBy(['email' => 'superadmin@example.com'])
-            ?? $userRepo->findOneBy(['email' => 'admin@example.com']);
-
-        if ($superUser === null) {
-            self::markTestSkipped('No admin user found in test database.');
-        }
+        // Library import is `W global` per Role-Scope spec §3.1 (ROLE_SUPER_ADMIN via
+        // TenantScopedAdminVoter::ADMIN_GLOBAL_OP since Phase 4b): the test brings its own super admin.
+        $superUser = EnsureUser::with(static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class), ['ROLE_SUPER_ADMIN']);
 
         $client->loginUser($superUser);
-        $client->request('POST', '/de/admin/library/import?type=bsi');
+        $client->request('GET', '/de/admin/library');
+        $session = $client->getRequest()->getSession();
+        $token = bin2hex(random_bytes(16));
+        $session->set('_csrf/admin_library_import_bsi', $token);
+        $session->save();
+        $client->request('POST', '/de/admin/library/import?type=bsi', ['_token' => $token]);
 
         // Import may succeed or show partial result — both are 200
         self::assertTrue(
@@ -92,13 +81,7 @@ final class LibraryImporterControllerTest extends WebTestCase
     {
         $client = static::createClient();
 
-        /** @var \App\Repository\UserRepository $userRepo */
-        $userRepo = static::getContainer()->get('App\Repository\UserRepository');
-        $adminUser = $userRepo->findOneBy(['email' => 'admin@example.com']);
-
-        if ($adminUser === null) {
-            self::markTestSkipped('No admin user found in test database.');
-        }
+        $adminUser = EnsureUser::with(static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class), ['ROLE_ADMIN']);
 
         $client->loginUser($adminUser);
         $client->request('GET', '/de/admin/library/export/999999/yaml');
@@ -111,13 +94,7 @@ final class LibraryImporterControllerTest extends WebTestCase
     {
         $client = static::createClient();
 
-        /** @var \App\Repository\UserRepository $userRepo */
-        $userRepo = static::getContainer()->get('App\Repository\UserRepository');
-        $adminUser = $userRepo->findOneBy(['email' => 'admin@example.com']);
-
-        if ($adminUser === null) {
-            self::markTestSkipped('No admin user found in test database.');
-        }
+        $adminUser = EnsureUser::with(static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class), ['ROLE_ADMIN']);
 
         $client->loginUser($adminUser);
         $client->request('GET', '/de/admin/library/export/999999/csv');

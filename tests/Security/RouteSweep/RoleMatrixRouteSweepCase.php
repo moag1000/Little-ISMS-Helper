@@ -19,6 +19,10 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
+ * Shared setup and sweeps of the role matrix; the four test classes below split the cases so CI can run them in
+ * parallel shards (the single class took 10 of 34 test minutes): RoleMatrixGetSweepTest (USER, AUDITOR, MANAGER),
+ * RoleMatrixAdminGetSweepTest (ADMIN, SUPER_ADMIN), RoleMatrixRefusalSweepTest, RoleMatrixReviewerSweepTest.
+ *
  * R1 (Welle 13, T4/T5/T8 of the ninth assessment): the router sweep as every role, not only as an administrator
  * who holds every persona.
  *
@@ -41,19 +45,19 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  * `csrf_protection => false` would otherwise stay green because an empty body never submits it. This is best effort
  * (a body that validates is the controller's business); Gate 65 stays the rule, this is the counter-check.
  */
-final class RoleMatrixRouteSweepTest extends WebTestCase
+abstract class RoleMatrixRouteSweepCase extends WebTestCase
 {
-    private const float MIN_REACHED = 0.95;
+    protected const float MIN_REACHED = 0.95;
 
     /**
      * Routes the sweep cannot build a URL for, with the reason. Empty: every route is reached since R1.
      *
      * @var array<string, string>
      */
-    private const array NOT_REACHED = [];
+    protected const array NOT_REACHED = [];
 
     /** GET routes no role sweep calls (they end the session the sweep runs in). */
-    private const array NOT_CALLED = ['app_logout' => 'ends the session', 'logout' => 'ends the session'];
+    protected const array NOT_CALLED = ['app_logout' => 'ends the session', 'logout' => 'ends the session'];
 
     /**
      * GET routes that write on purpose for the named role, with the reason (the administrator sweep has its own list
@@ -61,7 +65,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
      *
      * @var array<string, string>
      */
-    private const array GET_WRITES = [];
+    protected const array GET_WRITES = [];
 
     /**
      * Foreign-record routes that are known to write, with the reason, until their fix is merged. A listed route that no
@@ -69,12 +73,12 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
      *
      * @var array<string, string>
      */
-    private const array FOREIGN_KNOWN = [];
+    protected const array FOREIGN_KNOWN = [];
 
     /** Minimum number of routes the refusal sweep has to find per role (a floor against a broken expectation reader). */
-    private const array MIN_REFUSALS = ['ROLE_USER' => 20, 'ROLE_AUDITOR' => 20, 'ROLE_MANAGER' => 20, 'ROLE_ADMIN' => 5, 'ROLE_SUPER_ADMIN' => 1, 'ROLE_GROUP_CISO' => 20, 'ROLE_KONZERN_AUDITOR' => 20, 'ROLE_TOP_MGMT' => 20];
+    protected const array MIN_REFUSALS = ['ROLE_USER' => 20, 'ROLE_AUDITOR' => 20, 'ROLE_MANAGER' => 20, 'ROLE_ADMIN' => 5, 'ROLE_SUPER_ADMIN' => 1, 'ROLE_GROUP_CISO' => 20, 'ROLE_KONZERN_AUDITOR' => 20, 'ROLE_TOP_MGMT' => 20];
 
-    private const array ROLES = [
+    protected const array ROLES = [
         'USER' => 'ROLE_USER',
         'AUDITOR' => 'ROLE_AUDITOR',
         'MANAGER' => 'ROLE_MANAGER',
@@ -82,7 +86,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         'SUPER_ADMIN' => 'ROLE_SUPER_ADMIN',
     ];
 
-    private const array REVIEWERS = [
+    protected const array REVIEWERS = [
         'AUDITOR' => 'ROLE_AUDITOR',
         'GROUP_CISO' => 'ROLE_GROUP_CISO',
         'KONZERN_AUDITOR' => 'ROLE_KONZERN_AUDITOR',
@@ -90,9 +94,9 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
     ];
 
     /** Mirror of ReadOnlyRoleSubscriber::REVIEWER_ATTRIBUTES: an action that names one is built for reviewers. */
-    private const array REVIEWER_ATTRIBUTES = ['ROLE_AUDITOR', 'ROLE_GROUP_CISO', 'ROLE_KONZERN_AUDITOR', 'ADMIN_HOLDING_READ', 'ROLE_TOP_MGMT'];
+    protected const array REVIEWER_ATTRIBUTES = ['ROLE_AUDITOR', 'ROLE_GROUP_CISO', 'ROLE_KONZERN_AUDITOR', 'ADMIN_HOLDING_READ', 'ROLE_TOP_MGMT'];
 
-    private KernelBrowser $client;
+    protected KernelBrowser $client;
 
     protected function setUp(): void
     {
@@ -110,6 +114,22 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
     }
 
     /** @return iterable<string, array{string}> */
+    public static function lowRoles(): iterable
+    {
+        foreach (['USER', 'AUDITOR', 'MANAGER'] as $label) {
+            yield $label => [self::ROLES[$label]];
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function adminRoles(): iterable
+    {
+        foreach (['ADMIN', 'SUPER_ADMIN'] as $label) {
+            yield $label => [self::ROLES[$label]];
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
     public static function reviewers(): iterable
     {
         foreach (self::REVIEWERS as $label => $role) {
@@ -117,33 +137,10 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         }
     }
 
-    #[Test]
-    public function everyRouteGetsAUrl(): void
-    {
-        [$tenant] = $this->organisation('reach', ['ROLE_ADMIN']);
-        $targets = $this->targets($tenant);
-        $routes = $targets->appRoutes();
-        $unreached = [];
-        foreach ($routes as $name => $target) {
-            $url = $targets->url($name, $target);
-            if ($url['url'] === null && !isset(self::NOT_REACHED[$name])) {
-                $unreached[] = (string) $url['skipped'];
-            }
-        }
-        $reached = count($routes) - count($unreached);
-
-        self::assertGreaterThan(1000, count($routes), 'route discovery broke');
-        self::assertGreaterThanOrEqual(
-            (int) (count($routes) * self::MIN_REACHED),
-            $reached,
-            sprintf("Sweep reaches %d of %d routes (%.1f %%), the rest:\n%s", $reached, count($routes), 100 * $reached / count($routes), implode("\n", $unreached)),
-        );
-        self::assertSame([], $unreached, sprintf("%d of %d routes cannot be reached by the sweep (add the record to RouteTargets, or list the route in NOT_REACHED with a reason):\n%s", count($unreached), count($routes), implode("\n", $unreached)));
-    }
-
-    #[Test]
-    #[DataProvider('roles')]
-    public function aGetRouteChangesNothingForThisRole(string $role): void
+    /**
+     * @return list<string>
+     */
+    protected function assertGetChangesNothing(string $role): void
     {
         [$tenant, $user] = $this->organisation('get' . strtolower(substr($role, 5)), [$role]);
         $targets = $this->targets($tenant);
@@ -175,83 +172,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         self::assertSame([], $failures, "GET routes that change data as {$role} (move the write to a POST with a token, or mark the action `@get-write-ok: <reason>`):\n" . implode("\n", $failures));
     }
 
-    #[Test]
-    #[DataProvider('roles')]
-    public function aRoleBelowTheRequirementIsRefused(string $role): void
-    {
-        [$tenant, $user] = $this->organisation('deny' . strtolower(substr($role, 5)), [$role]);
-        $failures = $this->refusalSweep($tenant, $user, $role, false);
-
-        self::assertSame([], $failures, "Routes that serve {$role} although the route asks for more (a missing #[IsGranted], a wrong voter):\n" . implode("\n", $failures));
-    }
-
-    #[Test]
-    #[DataProvider('reviewers')]
-    public function aReviewerRoleWritesNothing(string $role): void
-    {
-        [$tenant, $user] = $this->organisation('rev' . strtolower(substr($role, 5)), [$role]);
-        $failures = $this->refusalSweep($tenant, $user, $role, true);
-
-        self::assertSame([], $failures, "Write routes that serve {$role} although ReadOnlyRoleSubscriber restricts them (reviewer roles are read-only):\n" . implode("\n", $failures));
-    }
-
-    #[Test]
-    public function aForeignRecordIsUntouched(): void
-    {
-        [$tenantA, $adminA] = $this->organisation('forea', ['ROLE_ADMIN']);
-        $marker = 'foreignmark' . bin2hex(random_bytes(4));
-        [$tenantB] = $this->organisation('foreb', ['ROLE_ADMIN']);
-        $targets = new RouteTargets(static::getContainer()->get(RouterInterface::class), $this->em(), $tenantB, null, $marker);
-        $spy = $this->spy();
-
-        $calls = [];
-        foreach ($targets->appRoutes() as $name => $target) {
-            $url = $targets->url($name, $target);
-            if ($url['url'] === null || !$url['owned'] || isset(self::NOT_CALLED[$name])) {
-                continue;
-            }
-            $methods = $target['route']->getMethods();
-            foreach ($methods === [] ? ['GET'] : $methods as $verb) {
-                if (in_array($verb, ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], true)) {
-                    $calls[] = [$name, $verb, (string) $url['url']];
-                }
-            }
-        }
-
-        WriteSpy::disableCsrfAttribute(static::getContainer());
-        $spy->attach();
-        $failures = [];
-        foreach ($calls as [$name, $verb, $url]) {
-            [$status, $written, $body] = $this->call($adminA, $verb, $url, $spy, $targets->appRoutes()[$name]);
-            if ($written !== []) {
-                $failures[] = sprintf('%s %s (%s) → %d wrote: %s', $verb, $url, $name, $status, implode(', ', $written));
-            } elseif ($verb === 'GET' && $status < 400 && str_contains($body, $marker)) {
-                $failures[] = sprintf('GET %s (%s) → %d shows a record of another organisation', $url, $name, $status);
-            }
-            if (!$this->em()->isOpen()) {
-                break;
-            }
-        }
-        $spy->detach();
-
-        // A known route must still fail (the fix removes its line here), and must not hide a second finding.
-        $stale = [];
-        foreach (self::FOREIGN_KNOWN as $route => $reason) {
-            $hit = array_filter($failures, static fn (string $f): bool => str_contains($f, '(' . $route . ')'));
-            if ($hit === []) {
-                $stale[] = $route . ' no longer writes: remove it from FOREIGN_KNOWN';
-            }
-            $failures = array_values(array_diff($failures, $hit));
-        }
-        self::assertSame([], $stale);
-        self::assertGreaterThan(300, count($calls), 'foreign record discovery broke');
-        self::assertSame([], $failures, "Routes that read or write a record of another organisation (tenant A: {$tenantA->getCode()}):\n" . implode("\n", $failures));
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function refusalSweep(Tenant $tenant, User $user, string $role, bool $reviewerOnly): array
+    protected function refusalSweep(Tenant $tenant, User $user, string $role, bool $reviewerOnly): array
     {
         $targets = $this->targets($tenant);
         $hierarchy = static::getContainer()->get(RoleHierarchyInterface::class);
@@ -313,7 +234,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
      * @param array{route: \Symfony\Component\Routing\Route, class: class-string, method: string} $target
      * @return list<string>
      */
-    private function requiredRoles(array $target): array
+    protected function requiredRoles(array $target): array
     {
         $required = [];
         $class = new \ReflectionClass($target['class']);
@@ -333,7 +254,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
     }
 
     /** @return list<string> the roles of security.yaml's role_hierarchy (keys and what they inherit) */
-    private function knownRoles(): array
+    protected function knownRoles(): array
     {
         static $known = null;
         if ($known === null) {
@@ -345,7 +266,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
     }
 
     /** @param array{route: \Symfony\Component\Routing\Route, class: class-string, method: string} $target */
-    private function builtForReviewers(array $target): bool
+    protected function builtForReviewers(array $target): bool
     {
         $class = new \ReflectionClass($target['class']);
         foreach ([...$class->getAttributes(IsGranted::class), ...$class->getMethod($target['method'])->getAttributes(IsGranted::class)] as $attribute) {
@@ -367,7 +288,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
      * @return array{int, list<string>, string} status, writes, body
      */
     /** @param array{route: \Symfony\Component\Routing\Route, class: class-string, method: string} $target */
-    private function call(User $user, string $verb, string $url, WriteSpy $spy, array $target): array
+    protected function call(User $user, string $verb, string $url, WriteSpy $spy, array $target): array
     {
         $this->client->loginUser($this->em()->find(User::class, $user->getId()) ?? $user);
         $connection = $this->em()->getConnection();
@@ -397,7 +318,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
     }
 
     /** The action carries Gate 65's marker `@get-write-ok: <reason>` in its lead. */
-    private function reviewedGetWrite(RouteTargets $targets, string $name): bool
+    protected function reviewedGetWrite(RouteTargets $targets, string $name): bool
     {
         $target = $targets->appRoutes()[$name] ?? null;
         if ($target === null) {
@@ -417,12 +338,12 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         return preg_match('/@get-write-ok:[ \t]*[^\s*\/]/', $lead . $lines[$method->getStartLine() - 1]) === 1;
     }
 
-    private function spy(): WriteSpy
+    protected function spy(): WriteSpy
     {
         return new WriteSpy($this->em(), static::getContainer()->get('doctrine.debug_data_holder'));
     }
 
-    private function targets(Tenant $tenant): RouteTargets
+    protected function targets(Tenant $tenant): RouteTargets
     {
         return new RouteTargets(static::getContainer()->get(RouterInterface::class), $this->em(), $tenant, $this->actor ?? null);
     }
@@ -433,7 +354,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
      * @param list<string> $roles
      * @return array{Tenant, User}
      */
-    private function organisation(string $prefix, array $roles): array
+    protected function organisation(string $prefix, array $roles): array
     {
         $em = $this->em();
         $id = bin2hex(random_bytes(5));
@@ -456,7 +377,7 @@ final class RoleMatrixRouteSweepTest extends WebTestCase
         return [$tenant, $user];
     }
 
-    private function em(): EntityManagerInterface
+    protected function em(): EntityManagerInterface
     {
         return static::getContainer()->get(EntityManagerInterface::class);
     }

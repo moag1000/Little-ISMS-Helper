@@ -99,12 +99,10 @@ final class UserTypeEditPrefillTest extends KernelTestCase
     #[Test]
     public function editModePreservesCustomRoles(): void
     {
-        // Use an existing persisted Role if available, otherwise skip the
-        // collection assertion (EntityType needs a managed entity).
-        $role = $this->em->getRepository(Role::class)->findOneBy([]);
-        if ($role === null) {
-            self::markTestSkipped('No Role entities available in test database — customRoles assertion skipped.');
-        }
+        // The EntityType needs a managed entity: persist an own role instead of hoping one exists.
+        $role = (new Role())->setName('ROLE_PREFILL_' . strtoupper(bin2hex(random_bytes(4))))->setDescription('prefill probe');
+        $this->em->persist($role);
+        $this->em->flush();
 
         $user = new User();
         $user->setIsActive(true);

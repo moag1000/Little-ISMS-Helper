@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Tests\Support\EnsureUser;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -15,16 +16,9 @@ final class PersonaSwitcherControllerTest extends WebTestCase
     /**
      * Find a user with ROLE_SUPER_ADMIN or ROLE_COMPLIANCE_MANAGER for persona-switch testing.
      */
-    private function findComplianceUser(EntityManagerInterface $em): ?User
+    private function findComplianceUser(EntityManagerInterface $em): User
     {
-        // Try SUPER_ADMIN first (always has PERSONA_COMPLIANCE via voter)
-        $users = $em->getRepository(User::class)->findAll();
-        foreach ($users as $u) {
-            if (in_array('ROLE_SUPER_ADMIN', $u->getRoles(), true) || in_array('ROLE_COMPLIANCE_MANAGER', $u->getRoles(), true)) {
-                return $u;
-            }
-        }
-        return null;
+        return EnsureUser::with($em, ['ROLE_COMPLIANCE_MANAGER']);
     }
 
     private function getValidCsrfToken(mixed $client, string $tokenId): string
@@ -43,9 +37,6 @@ final class PersonaSwitcherControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findComplianceUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No ROLE_SUPER_ADMIN or ROLE_COMPLIANCE_MANAGER user in test DB');
-        }
         $client->loginUser($user);
 
         $token = $this->getValidCsrfToken($client, 'persona_switch_' . $user->getId());
@@ -68,9 +59,6 @@ final class PersonaSwitcherControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findComplianceUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No ROLE_SUPER_ADMIN or ROLE_COMPLIANCE_MANAGER user in test DB');
-        }
         $client->loginUser($user);
 
         $token = $this->getValidCsrfToken($client, 'persona_switch_' . $user->getId());
@@ -93,9 +81,6 @@ final class PersonaSwitcherControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findComplianceUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No ROLE_SUPER_ADMIN or ROLE_COMPLIANCE_MANAGER user in test DB');
-        }
         $client->loginUser($user);
 
         $token = $this->getValidCsrfToken($client, 'persona_switch_' . $user->getId());
@@ -114,9 +99,6 @@ final class PersonaSwitcherControllerTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $user = $this->findComplianceUser($em);
-        if (!$user instanceof User) {
-            self::markTestSkipped('No ROLE_SUPER_ADMIN or ROLE_COMPLIANCE_MANAGER user in test DB');
-        }
         $client->loginUser($user);
 
         $client->request('POST', '/en/preferences/persona-switch', [

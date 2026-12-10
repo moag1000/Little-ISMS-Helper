@@ -411,14 +411,14 @@ stehen mit Grund in `WriteSpy::ALLOWED_TABLES`.
 - `RouteTargets` füllt jede Pfadvariable: Entity-Argumente nach Namen, übrige `{id}` der Reihe nach, ein skalares `int $id` aus
   dem Quelltext der Action (`$this->xRepository->find($id)`, `find(X::class, $id)`, Hilfsmethode derselben Klasse), sonst ein
   Eintrag mit Grund in `ROUTE_VARIABLES`/`VARIABLE_ENTITIES`. Stand: 1225 von 1225 Routen erreicht (vorher 1079). Eine
-  unerreichte Route ist rot und steht als Liste in der Meldung (`RoleMatrixRouteSweepTest::everyRouteGetsAUrl`,
+  unerreichte Route ist rot und steht als Liste in der Meldung (`RoleMatrixRefusalSweepTest::everyRouteGetsAUrl`,
   Ausnahmen nur in `NOT_REACHED` mit Grund); die Schwelle der drei Sweeps liegt bei 95 % statt 60 %.
 - POST/PUT/PATCH/DELETE tragen einen Körper (`RouteBody`: Standardfelder plus ein Eintrag je `XType::class` des Controllers unter
   dem Block-Präfix), damit ein Formular mit `csrf_protection => false` abgeschickt wird (T3).
 - `audit_log` ist keine pauschale Ausnahme mehr: der Eintrag eines abgewiesenen Schreibaufrufs ist erlaubt, ein GET darf nur
   die Lesespur schreiben (`view`, `export*`, `*.export`, `login_*`, `field.access.*`, `alva_hint_*`). Ein Audit-Eintrag
   `create`/`update` auf einem GET ist ein Schreibzugriff (so fand der Sweep den Bibliotheks-Export, der „create“ protokollierte).
-- `RoleMatrixRouteSweepTest`: (1) GET schreibt nichts, für USER, AUDITOR, MANAGER, ADMIN und SUPER_ADMIN je einzeln;
+- Role-Matrix-Sweep (Basis `RoleMatrixRouteSweepCase`, vier Testklassen für die parallelen CI-Teile: `RoleMatrixGetSweepTest`, `RoleMatrixAdminGetSweepTest`, `RoleMatrixRefusalSweepTest`, `RoleMatrixReviewerSweepTest`): (1) GET schreibt nichts, für USER, AUDITOR, MANAGER, ADMIN und SUPER_ADMIN je einzeln;
   (2) eine Rolle unter der Anforderung der Route wird abgewiesen (kein 2xx, kein Schreiben; Anforderung aus `#[IsGranted('ROLE_…')]`
   an Klasse/Action und der Regel `/admin`, SUPER_ADMIN erbt weder ROLE_DPO noch ROLE_TOP_MGMT, also werden auch diese Routen
   für ihn geprüft); (3) Prüferrollen (Auditor, Group-CISO, Konzern-Auditor, Leitung) schreiben nichts, wo `ReadOnlyRoleSubscriber`
