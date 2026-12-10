@@ -351,7 +351,7 @@ jobs:
           test "${{ needs.tests-shard.result }}" = "success"
 
   coverage:
-    name: Tests with coverage (PHP ${{ matrix.php-version }})
+    name: Tests with coverage (PHP 8.4)
     needs: changes
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
