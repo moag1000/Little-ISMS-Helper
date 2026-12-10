@@ -324,9 +324,9 @@ jobs:
           MESSENGER_TRANSPORT_DSN: sync://
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            php bin/phpunit --coverage-text --coverage-clover=coverage.xml
+            php bin/phpunit --display-skipped --coverage-text --coverage-clover=coverage.xml
           else
-            php bin/phpunit
+            php bin/phpunit --display-skipped
           fi
 
       - name: Check Code Coverage Threshold
