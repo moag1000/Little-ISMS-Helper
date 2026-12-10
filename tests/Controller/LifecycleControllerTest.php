@@ -40,36 +40,6 @@ class LifecycleControllerTest extends WebTestCase
         $this->assertNotNull($router->getRouteCollection()->get('app_lifecycle_allowed'));
     }
 
-    #[Test]
-    public function testSingleTransitionSuccess(): void
-    {
-        $this->markTestSkipped('Requires DocumentFixtureFactory; deferred to Sprint X.3.');
-    }
-
-    #[Test]
-    public function testVersionConflictReturns409(): void
-    {
-        $this->markTestSkipped('Requires DocumentFixtureFactory; deferred to Sprint X.3.');
-    }
-
-    #[Test]
-    public function testInvalidTransitionReturns422(): void
-    {
-        $this->markTestSkipped('Requires DocumentFixtureFactory; deferred to Sprint X.3.');
-    }
-
-    #[Test]
-    public function testVoterDeniedReturns403(): void
-    {
-        $this->markTestSkipped('Requires DocumentFixtureFactory; deferred to Sprint X.3.');
-    }
-
-    #[Test]
-    public function testBulkBestEffort(): void
-    {
-        $this->markTestSkipped('Requires DocumentFixtureFactory; deferred to Sprint X.3.');
-    }
-
     /**
      * Seeds a draft document, logs a manager in and returns the CSRF token the
      * show page renders for the lifecycle dropdown (data-*-csrf-value).

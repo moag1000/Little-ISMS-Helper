@@ -372,16 +372,6 @@ class DataBreachControllerTest extends WebTestCase
         $this->assertResponseRedirects();
     }
 
-    /**
-     * Note: Dashboard test skipped - requires incident fixture setup
-     * The template accesses breach.incident.detectedAt which causes errors when no incident is linked
-     */
-    #[Test]
-    public function testDashboardDisplaysStatistics(): void
-    {
-        $this->markTestSkipped('Dashboard requires incident fixtures to avoid template errors');
-    }
-
     // ========== SHOW ACTION TESTS ==========
 
     #[Test]
@@ -848,16 +838,6 @@ class DataBreachControllerTest extends WebTestCase
         $this->client->request('GET', '/en/data-breach/' . $this->testBreach->getId() . '/export/pdf');
 
         $this->assertResponseRedirects();
-    }
-
-    /**
-     * Note: PDF export test skipped - requires incident fixture setup
-     * The template accesses breach.incident.detectedAt which causes errors when no incident is linked
-     */
-    #[Test]
-    public function testExportPdfGeneratesPdfFile(): void
-    {
-        $this->markTestSkipped('PDF export requires incident fixtures to avoid template errors');
     }
 
     #[Test]

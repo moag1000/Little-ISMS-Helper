@@ -508,7 +508,7 @@ class ComplianceExportController extends AbstractController
         foreach ($gaps as $gap) {
             $analysis = $this->complianceAssessmentService->assessRequirement($gap);
             $priority = $gap->getPriority() ?? 'low';
-            $severityCounts[$priority]++;
+            $severityCounts[$priority] = ($severityCounts[$priority] ?? 0) + 1;
 
             $gapAnalysis[] = [
                 'requirement' => $gap,
@@ -643,7 +643,7 @@ class ComplianceExportController extends AbstractController
         foreach ($gaps as $gap) {
             $analysis = $this->complianceAssessmentService->assessRequirement($gap);
             $priority = $gap->getPriority() ?? 'low';
-            $severityCounts[$priority]++;
+            $severityCounts[$priority] = ($severityCounts[$priority] ?? 0) + 1;
 
             // Get tenant-specific fulfillment for this gap (only if tenant exists)
             $fulfillment = null;

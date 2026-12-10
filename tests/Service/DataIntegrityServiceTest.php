@@ -183,12 +183,6 @@ class DataIntegrityServiceTest extends TestCase
         $this->markTestSkipped('Refactored to generic MetadataFactory scan — covered by integration tests.');
     }
 
-    #[Test]
-    public function testFindAllOrphanedEntitiesReturnsOrphanedAssets(): void
-    {
-        $this->markTestSkipped('Refactored to generic MetadataFactory scan — covered by integration tests.');
-    }
-
     // ========== findDuplicateEntities TESTS ==========
 
     #[Test]
@@ -476,12 +470,6 @@ class DataIntegrityServiceTest extends TestCase
         $result = $this->service->getSummaryStatistics();
 
         $this->assertSame(100, $result['health_score']);
-    }
-
-    #[Test]
-    public function testGetSummaryStatisticsCalculatesTotalIssues(): void
-    {
-        $this->markTestSkipped('orphaned_count now sourced from MetadataFactory scan — covered by integration tests.');
     }
 
     // ========== Helper Methods ==========

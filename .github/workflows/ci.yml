@@ -217,6 +217,7 @@ jobs:
 
   tests-shard:
     name: Tests shard ${{ matrix.shard }}/4
+    timeout-minutes: 30
     needs: changes
     if: needs.changes.outputs.tier != '0' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
