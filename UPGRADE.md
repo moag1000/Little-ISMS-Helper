@@ -15,6 +15,12 @@ eine Handlung verlangt oder Verhalten bricht.
    Alle Migrationen sind wiederholbar: Bricht eine ab, den Knopf erneut drücken.
 4. Die Punkte des Abschnitts zur neuen Version abarbeiten.
 
+## Sicherheitsupdate der Abhängigkeiten (2026-12-10)
+
+`composer install` genügt, kein weiterer Schritt. Enthalten sind `onelogin/php-saml` 4.6.0 mit `robrichards/xmlseclibs` 4.0
+(Signatur-Prüfung der SAML-Antworten), `api-platform/core` 5.0.13, `guzzlehttp/guzzle` 8.6, `spomky-labs/otphp` 11.6
+und `spomky-labs/pki-framework` 1.6.4. Wer SAML-SSO nutzt, meldet sich nach dem Update einmal testweise an.
+
 ## Upgrade auf 4.x (von 3.16.1)
 
 Gilt für jede Instanz, die von 3.16.1 (oder älter) auf 4.0.0, 4.1.0 oder den aktuellen Stand wechselt; in einem Zug
