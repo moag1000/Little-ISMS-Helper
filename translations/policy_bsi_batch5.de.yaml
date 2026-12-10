@@ -411,7 +411,7 @@ policy:
                     - SYS.2.1 Allgemeiner Client (Schnittstellen-Schutz)
 
                     ## 7. Datenschutz
-                    Verluste oder Diebstähle von Wechseldatenträgern mit personenbezogenen Daten sind potenziell meldepflichtige Datenschutzvorfälle gemäß DSGVO Art. 33 / 34 und werden sofort an den DSB ({{ roles.dpo.fullName }}) gemeldet.
+                    Verluste oder Diebstähle von Wechseldatenträgern mit personenbezogenen Daten sind potenziell meldepflichtige Datenschutzvorfälle gemäß DSGVO Art. 33 / 34 und werden unverzüglich an den DSB ({{ roles.dpo.fullName }}) gemeldet.
 
                     ## 8. Prüfintervall und Genehmigung
                     Prüfung mindestens alle 24 Monate. Genehmigungskette: {{ approval.chain }}.

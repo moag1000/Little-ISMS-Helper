@@ -12,7 +12,7 @@ policy_wizard:
         sector_applied: 'Sector baseline applied.'
         sector_unknown: 'Unknown sector.'
         saved: 'Parameters saved.'
-        term_order: 'Not saved: “immediately” may not be longer than “without undue delay”, and “without undue delay” not longer than “in a timely manner” (one working day = 8 hours).'
+        term_order: 'Not saved: “immediately” may not be longer than “in a timely manner” (one working day = 8 hours).'
     generator:
         unfilled_variable: '[to be completed: %name%]'
     title: Policy Wizard

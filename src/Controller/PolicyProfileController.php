@@ -93,7 +93,7 @@ class PolicyProfileController extends AbstractController
                 $profile->setValue($key, $def->type === 'int' ? (int) $raw : (string) $raw);
             }
         }
-        // "sofort" longer than "unverzüglich" would contradict itself in every policy: refused, nothing saved.
+        // "sofort" longer than "zeitnah" would contradict itself in every policy: refused, nothing saved.
         if ($this->terms->orderViolations($this->profileManager->resolveAll($profile)) !== []) {
             $this->addFlash('error', 'policy_wizard.profile_flash.term_order');
 

@@ -483,7 +483,7 @@ policy:
                     Quellen: Auswärtiges Amt (Reisehinweise), BfV (Verfassungsschutzberichte zu Industriespionage), BSI (Cyber-Lageberichte). Klassifikation wird mind. quartalsweise aktualisiert.
 
                     ## 4. Verantwortlichkeiten
-                    - **Reisende Person:** Anmeldung der Reise, Einhaltung der Vorgaben, sofortige Vorfall-Meldung;
+                    - **Reisende Person:** Anmeldung der Reise, Einhaltung der Vorgaben, unverzügliche Vorfall-Meldung;
                     - **Führungskraft:** Genehmigung der Reise, ggf. Genehmigung Mitnahme klassifizierter Daten;
                     - **ISB:** Briefing bei Hochrisiko-Zielen, Bereitstellung Loaner-Konzept, Forensik bei Rückkehr;
                     - **Reisestelle / Travel Office:** zentrale Erfassung aller Auslandsreisen, Versicherungsschutz;
@@ -517,7 +517,7 @@ policy:
                     - **Keine Mitnahme oder Abgabe von USB-Sticks** an Geschäftspartner ohne ISB-Freigabe;
                     - **Geschenke (USB-Geräte, Powerbanks)** nicht annehmen oder einstecken;
                     - **WLAN-Hotspot-Erstellung** über dienstliches Gerat nur mit VPN-Tunnel;
-                    - **Verlust / Diebstahl** sofort an SOC und Reisestelle melden (Hotline rund um die Uhr);
+                    - **Verlust / Diebstahl** unverzüglich an SOC und Reisestelle melden (Hotline rund um die Uhr);
                     - **Verdacht auf behördliche Prüfung / Geräte-Konfiszierung:** Gerät als kompromittiert betrachten, sofort Sperrung der Konten, Forensik bei Rückkehr.
 
                     ## 8. Rückkehr-Prozedur
@@ -1986,7 +1986,7 @@ policy:
                     Bei Reisen ins Ausland gelten zusätzlich: Risikobewertung des Ziellandes (z. B. Krypto-Restriktionen), Prüfung Drittlandtransfer (Schrems II), reduzierte Datenmitnahme (Reise-Notebook), VPN-Zwang für alle Verbindungen, ggf. Verzicht auf hochsensible Daten.
 
                     ## 8. Vorfallsmeldung
-                    Sicherheitsvorfälle (Verlust, Diebstahl, Schadcode-Verdacht, unautorisierter Zugriff Dritter) sind sofort zu melden (Cross-Ref DER.2.1). Bei Verdacht auf Datenschutzverletzung Eskalation an DSB binnen 1 Stunde.
+                    Sicherheitsvorfälle (Verlust, Diebstahl, Schadcode-Verdacht, unautorisierter Zugriff Dritter) sind unverzüglich zu melden (Cross-Ref DER.2.1). Bei Verdacht auf Datenschutzverletzung Eskalation an DSB binnen 1 Stunde.
 
                     ## 9. Mess-Kriterien
                     - Anteil Telearbeitender mit aktueller Schulung (Ziel: ≥ 95 %)

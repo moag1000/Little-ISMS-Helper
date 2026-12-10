@@ -483,7 +483,7 @@ policy:
                     Sources: German Federal Foreign Office (travel advice), BfV (federal protection-of-the-constitution reports on industrial espionage), BSI (cyber situation reports). Classification is updated at least quarterly.
 
                     ## 4. Responsibilities
-                    - **Travelling person:** Trip registration, adherence to requirements, immediate incident reporting;
+                    - **Travelling person:** Trip registration, adherence to requirements, incident reporting without undue delay;
                     - **Line manager:** Approval of travel, where applicable approval of carrying classified data;
                     - **ISO:** Briefing on high-risk destinations, provision of loaner concept, forensics on return;
                     - **Travel office:** Central registration of all foreign travel, insurance coverage;
@@ -517,7 +517,7 @@ policy:
                     - **No carrying or handover of USB sticks** with business partners without ISO approval;
                     - **Gifts (USB devices, power banks)** not to be accepted or plugged in;
                     - **Wi-Fi tethering** via business device only with VPN tunnel;
-                    - **Loss / theft** report immediately to SOC and travel office (hotline around the clock);
+                    - **Loss / theft** report without undue delay to SOC and travel office (hotline around the clock);
                     - **Suspicion of governmental inspection / device confiscation:** Treat device as compromised, immediately lock accounts, forensics on return.
 
                     ## 8. Return Procedure
@@ -858,7 +858,7 @@ policy:
                     - Response time to a misdelivery report (target: less than 4 hours)
 
                     ## 11. Escalation and incident handling
-                    Misdeliveries, compromised channels or lost media must be reported immediately to the Service Desk. Where personal data are concerned, the GDPR Art. 33/34 escalation paths apply (72-hour clock) along with Building Block DER.2.1.
+                    Misdeliveries, compromised channels or lost media must be reported without undue delay to the Service Desk. Where personal data are concerned, the GDPR Art. 33/34 escalation paths apply (72-hour clock) along with Building Block DER.2.1.
 
                     ## 12. Validity, review and approval
                     The policy is reviewed at least every twelve months and on a triggered basis. Breaches are sanctioned per the Personnel Policy (Building Block ORP.2). Approval chain: {{ approval.chain }}.
@@ -1187,7 +1187,7 @@ policy:
                     | Quarterly board reporting | ISO | Executive Board | – | – |
 
                     ## 6. Reporting and escalation
-                    - All employees must report security observations immediately to the Service Desk or the ISO.
+                    - All employees must report security observations without undue delay to the Service Desk or the ISO.
                     - The ISO reports quarterly in writing and at least annually in person to the Executive Board.
                     - Escalation into the crisis organisation (Building Block DER.4) occurs for incidents with severe business impact or regulatory notification duties.
                     - The ISO holds a veto right on security-critical projects with immediate notification to the Executive Board.
@@ -1206,7 +1206,7 @@ policy:
                     External persons receive controlled access only; escort obligation in non-public areas. Visitor badges must be worn visibly and returned at the end of the visit (cross-ref INF.1.A4). External staff are bound to confidentiality before commencing work.
 
                     ## 10. Maturity and effectiveness measurement
-                    Maturity of the security organisation is assessed annually against defined criteria (e.g. share of filled key roles, share of completed trainings, proportion of immediately reported observations) and included in the report to the Executive Board.
+                    Maturity of the security organisation is assessed annually against defined criteria (e.g. share of filled key roles, share of completed trainings, proportion of observations reported without undue delay) and included in the report to the Executive Board.
 
                     ## 11. Metrics and KPIs
                     - Share of mandatory security key roles filled (target: 100 percent)
@@ -1986,7 +1986,7 @@ policy:
                     Additional rules apply for travel abroad: country risk assessment (e.g. crypto restrictions), third-country transfer review (Schrems II), reduced data carry (travel notebook), mandatory VPN for all connections, possibly waiver of highly sensitive data.
 
                     ## 8. Incident Reporting
-                    Security incidents (loss, theft, malware suspicion, third-party access) must be reported immediately (Cross-Ref DER.2.1). On suspicion of personal data breach, escalation to the DPO within 1 hour.
+                    Security incidents (loss, theft, malware suspicion, third-party access) must be reported without undue delay (Cross-Ref DER.2.1). On suspicion of personal data breach, escalation to the DPO within 1 hour.
 
                     ## 9. Metrics
                     - Share of teleworkers with current training (target: ≥ 95%)

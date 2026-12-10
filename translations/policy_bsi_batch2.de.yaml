@@ -46,7 +46,7 @@ policy:
                     Vor Löschung werden gesetzliche und vertragliche Aufbewahrungsfristen geprüft (z. B. AO §147, HGB §257; DSGVO Art. 17 Abs. 3 Ausnahmen).
 
                     ## 10. Notfall-Vernichtung
-                    Bei Verlust oder Diebstahl wird der Vorfall sofort an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1); falls relevant erfolgt zusätzlich Meldung an die Aufsichtsbehörde (Cross-Ref CON.2 Datenschutz, Art. 33 DSGVO).
+                    Bei Verlust oder Diebstahl wird der Vorfall unverzüglich an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1); falls relevant erfolgt zusätzlich Meldung an die Aufsichtsbehörde (Cross-Ref CON.2 Datenschutz, Art. 33 DSGVO).
 
                     ---
                     *Cross-Ref ISO/IEC 27002:2022 § 7.10, 7.14, 8.10. Genehmigt: {{ approval.chain }}.*
@@ -124,7 +124,7 @@ policy:
                     Bei Grenzkontrollen in Hochrisikoländern werden Travel-Geräte bevorzugt; Geräte dürfen ggf. abgegeben werden, wenn dies rechtlich gefordert wird. Nach Rückreise erfolgt Forensik-Prüfung des Geräts, bevor es ins Unternehmensnetz zurückgeführt wird.
 
                     ## 8. Verhalten bei Verlust / Diebstahl
-                    Verlust oder Diebstahl wird sofort an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1). Remote-Wipe wird ausgelöst; Prüfung auf Datenschutz-Meldepflicht (Art. 33 DSGVO).
+                    Verlust oder Diebstahl wird unverzüglich an den ISB {{ roles.isb.fullName }} gemeldet (Cross-Ref DER.2.1). Remote-Wipe wird ausgelöst; Prüfung auf Datenschutz-Meldepflicht (Art. 33 DSGVO).
 
                     ## 9. Sichtschutz und Lauschangriffe (CON.7.A6)
                     Privacy-Filter sind verpflichtend bei Reise. Vertrauliche Telefonate sind in öffentlichen Bereichen zu vermeiden; Notebook-Kamera und Mikrofon sind außerhalb von Konferenzen zu deaktivieren.
@@ -690,7 +690,7 @@ policy:
 
                     - Gerät **NICHT** ausschalten (Speicher-Forensik);
                     - Netzverbindung trennen (Kabel ziehen oder WLAN deaktivieren);
-                    - sofortige Meldung an Service-Desk / ISB {{ roles.isb.fullName }};
+                    - unverzügliche Meldung an Service-Desk / ISB {{ roles.isb.fullName }};
                     - keine eigenständige Wiederherstellung versuchen.
 
                     ## 6. Zentrales Reporting / SIEM-Anbindung

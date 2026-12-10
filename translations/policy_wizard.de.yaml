@@ -12,7 +12,7 @@ policy_wizard:
         sector_applied: 'Branchen-Baseline angewendet.'
         sector_unknown: 'Unbekannte Branche.'
         saved: 'Parameter gespeichert.'
-        term_order: 'Nicht gespeichert: „sofort“ darf nicht länger sein als „unverzüglich“ und „unverzüglich“ nicht länger als „zeitnah“ (ein Arbeitstag = 8 Stunden).'
+        term_order: 'Nicht gespeichert: „sofort“ darf nicht länger sein als „zeitnah“ (ein Arbeitstag = 8 Stunden).'
     generator:
         unfilled_variable: '[zu ergänzen: %name%]'
     title: Policy-Wizard

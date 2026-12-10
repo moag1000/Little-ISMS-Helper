@@ -518,14 +518,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „DORA“ und „Grundschutz++“ der Richtlinien zählen dieselben Zeilen, sodass die Abdeckung einer Norm sinken kann,
   wo ein Katalog früher mehr Verweise nannte, als die Richtlinie tatsächlich enthält. Kein Handgriff nötig.
   Begriffe und Fristen stehen einmal, in der Informationssicherheits-Leitlinie (Abschnitt 11): was „muss“, „soll“,
-  „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „unverzüglich“, „zeitnah“, „rechtzeitig“ und
-  „regelmäßig“ gelten (Standard 1 h, 24 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe
-  („unverzüglich“ = ohne schuldhaftes Zögern, „angemessen“) behalten ihre rechtliche Bedeutung; der Wert ist nur eine
-  interne Obergrenze für den Regelfall und gilt nicht als Erfüllung der Rechtspflicht. Beschäftigte und Dienstleister
-  melden Sicherheitsereignisse „sofort“. Die Werte stellt
+  „kann“ und „angemessen“ bedeuten und welche internen Werte für „sofort“, „zeitnah“, „rechtzeitig“ und „regelmäßig“
+  gelten (Standard 1 h, 5 Arbeitstage, 10 Arbeitstage vorher, höchstens 12 Monate). Rechtsbegriffe („unverzüglich“ =
+  ohne schuldhaftes Zögern nach § 121 Abs. 1 Satz 1 BGB, „angemessen“) behalten ihre rechtliche Bedeutung und haben
+  keinen internen Wert: Ob ein Zögern schuldhaft ist, hängt vom Einzelfall ab, eine feste Stundenzahl wäre eine zweite,
+  falsche Definition. Beschäftigte und Dienstleister melden Sicherheitsereignisse „unverzüglich“. Die Werte stellt
   die Organisation im Sicherheitsprofil ein (`config/policy_parameters/terms.yaml`); eine Änderung kommt als
-  Überarbeitungsvorschlag zur Leitlinie. Das Profil speichert nicht, wenn „sofort“ länger wäre als „unverzüglich“ oder
-  „unverzüglich“ länger als „zeitnah“. Andere Richtlinien nennen nur die Wörter, im Anhang „Festgelegte Werte“ mit
+  Überarbeitungsvorschlag zur Leitlinie. Das Profil speichert nicht, wenn „sofort“ länger wäre als „zeitnah“. Ein im
+  Sicherheitsprofil gespeicherter Wert für „unverzüglich“ wird nicht mehr gelesen. Andere Richtlinien nennen nur die Wörter, im Anhang „Festgelegte Werte“ mit
   Verweis auf die Leitlinie. Gesetzliche Fristen bleiben feste Zahlen und gelten als Obergrenze.
   DORA-Mindestwert für den MFA-Geltungsbereich ist jetzt „privilegierte Konten und Zugänge von außen“ nach dem gelesenen
   Text (DORA Art. 9 Abs. 4 Buchst. d, Delegierte Verordnung (EU) 2024/1774 Art. 21 Buchst. f); „alle Benutzerkonten“ mit

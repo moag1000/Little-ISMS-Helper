@@ -93,7 +93,7 @@ policy:
                     Jeder Fachbereich und jeder Standort benennt eine fachliche Sicherheitsverantwortung. Diese Person ist erste Anlaufstelle für den ISB, führt lokal die Risikobewertung durch und meldet Sicherheitsvorfälle.
 
                     ### 3.7 Beschäftigte
-                    Alle Beschäftigten sind verpflichtet, die Sicherheitsanforderungen zu beachten, Schwachstellen und Vorfälle sofort zu melden und an Awareness-Maßnahmen teilzunehmen.
+                    Alle Beschäftigten sind verpflichtet, die Sicherheitsanforderungen zu beachten, Schwachstellen und Vorfälle unverzüglich zu melden und an Awareness-Maßnahmen teilzunehmen.
 
                     ## 4. Funktionstrennung
                     Sicherheitskritische Tätigkeiten werden so verteilt, dass keine Person eine vollständige Transaktion allein ausführen und nachträglich verschleiern kann. Insbesondere sind administrative IT-Aufgaben, Anwendungsfreigaben sowie Zugriffsvergabe und Prüfung der Zugriffsvergabe getrennt zu organisieren. Wo eine Trennung nicht möglich ist, sind kompensierende Kontrollen (z. B. Vier-Augen-Prinzip, vollständige Protokollierung) etabliert.
