@@ -22,10 +22,10 @@ class SchemaHealthServiceDestructiveGateTest extends TestCase
 {
     private function makeService(array $stubSql, array &$executed): SchemaHealthService
     {
-        $em = $this->createMock(EntityManagerInterface::class);
-        $conn = $this->createMock(Connection::class);
+        $em = $this->createStub(EntityManagerInterface::class);
+        $conn = $this->createStub(Connection::class);
         $em->method('getConnection')->willReturn($conn);
-        $mf = $this->createMock(ClassMetadataFactory::class);
+        $mf = $this->createStub(ClassMetadataFactory::class);
         $mf->method('getAllMetadata')->willReturn([]);
         $em->method('getMetadataFactory')->willReturn($mf);
         $conn->method('executeStatement')->willReturnCallback(
@@ -36,8 +36,8 @@ class SchemaHealthServiceDestructiveGateTest extends TestCase
         );
         $conn->method('fetchOne')->willReturn('0'); // FK checks already off
 
-        $df = $this->createMock(DependencyFactory::class);
-        $audit = $this->createMock(AuditLogger::class);
+        $df = $this->createStub(DependencyFactory::class);
+        $audit = $this->createStub(AuditLogger::class);
 
         return new class ($em, $audit, $df, $stubSql) extends SchemaHealthService {
             /** @param list<string> $stub */

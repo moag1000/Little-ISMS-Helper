@@ -370,8 +370,8 @@ final class FieldCompletionAutoTransitionConditionsTest extends TestCase
         // Legacy rule alongside extended rule — both keys in the rule map
         $entity = $this->entity(severity: 'high', count: 200, accepted: false);
 
-        $registry       = $this->createMock(Registry::class);
-        $workflow       = $this->createMock(WorkflowInterface::class);
+        $registry       = $this->createStub(Registry::class);
+        $workflow       = $this->createStub(WorkflowInterface::class);
         $workflow->method('can')->willReturn(true);
         $registry->method('get')->willReturn($workflow);
 
@@ -404,10 +404,10 @@ final class FieldCompletionAutoTransitionConditionsTest extends TestCase
 
     private function assertTransitionCalled(object $entity, array $rule): void
     {
-        $workflow = $this->createMock(WorkflowInterface::class);
+        $workflow = $this->createStub(WorkflowInterface::class);
         $workflow->method('can')->willReturn(true);
 
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('get')->willReturn($workflow);
 
         $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
@@ -445,7 +445,7 @@ final class FieldCompletionAutoTransitionConditionsTest extends TestCase
 
     private function makeEvent(object $entity): PostUpdateEventArgs
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         return new PostUpdateEventArgs($entity, $em);
     }
 

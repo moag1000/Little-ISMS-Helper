@@ -60,9 +60,9 @@ final class Gdpr27701QualityTest extends TestCase
     protected function setUp(): void
     {
         $this->trustService = new IsoToBsiGapService(
-            $this->createMock(ComplianceRequirementRepository::class),
-            $this->createMock(ComplianceMappingRepository::class),
-            $this->createMock(ComplianceRequirementFulfillmentRepository::class),
+            $this->createStub(ComplianceRequirementRepository::class),
+            $this->createStub(ComplianceMappingRepository::class),
+            $this->createStub(ComplianceRequirementFulfillmentRepository::class),
         );
     }
 

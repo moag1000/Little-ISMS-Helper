@@ -108,7 +108,7 @@ final class ReferenceIntegrityCheckerTest extends TestCase
         $risk  = $this->createMockRisk($asset, $tenant1, null);
 
         // Entity is "contained" in EM (not detached/missing)
-        $this->entityManager->method('contains')->with($asset)->willReturn(true);
+        $this->entityManager->expects(self::atLeastOnce())->method('contains')->with($asset)->willReturn(true);
 
         $this->riskRepository->method('findAll')->willReturn([$risk]);
         $this->incidentRepository->method('findAll')->willReturn([]);

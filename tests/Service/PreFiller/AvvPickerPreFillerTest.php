@@ -38,7 +38,7 @@ class AvvPickerPreFillerTest extends TestCase
         $s2 = (new Supplier())->setName('Mailgun GmbH');
         $s3 = (new Supplier())->setName('Other');
 
-        $repo = $this->createMock(SupplierRepository::class);
+        $repo = $this->createStub(SupplierRepository::class);
         $repo->method('findBy')->willReturn([$s1, $s2, $s3]);
 
         $pa = (new ProcessingActivity())
@@ -54,7 +54,7 @@ class AvvPickerPreFillerTest extends TestCase
     public function returnsEmptyWhenNoSuppliersExist(): void
     {
         $tenant = new Tenant();
-        $repo = $this->createMock(SupplierRepository::class);
+        $repo = $this->createStub(SupplierRepository::class);
         $repo->method('findBy')->willReturn([]);
 
         $candidates = (new AvvPickerPreFiller($repo))->candidatesFor(new ProcessingActivity(), $tenant);

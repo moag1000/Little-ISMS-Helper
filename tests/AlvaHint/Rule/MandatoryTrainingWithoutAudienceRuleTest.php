@@ -20,7 +20,7 @@ class MandatoryTrainingWithoutAudienceRuleTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->repo = $this->createMock(TrainingParticipationRepository::class);
+        $this->repo = $this->createStub(TrainingParticipationRepository::class);
         $this->rule = new MandatoryTrainingWithoutAudienceRule($this->repo);
         $this->user = new User();
     }
@@ -30,12 +30,14 @@ class MandatoryTrainingWithoutAudienceRuleTest extends TestCase
     {
         $training = (new Training())->setMandatory(true);
 
-        $this->repo->expects($this->once())
+        $repo = $this->createMock(TrainingParticipationRepository::class);
+        $rule = new MandatoryTrainingWithoutAudienceRule($repo);
+        $repo->expects($this->once())
             ->method('findOneBy')
             ->with(['training' => $training])
             ->willReturn(null);
 
-        $this->assertTrue($this->rule->appliesTo($training, $this->user));
+        $this->assertTrue($rule->appliesTo($training, $this->user));
     }
 
     #[Test]
@@ -52,11 +54,13 @@ class MandatoryTrainingWithoutAudienceRuleTest extends TestCase
         $training = (new Training())->setMandatory(true);
         $existing = new TrainingParticipation();
 
-        $this->repo->expects($this->once())
+        $repo = $this->createMock(TrainingParticipationRepository::class);
+        $rule = new MandatoryTrainingWithoutAudienceRule($repo);
+        $repo->expects($this->once())
             ->method('findOneBy')
             ->willReturn($existing);
 
-        $this->assertFalse($this->rule->appliesTo($training, $this->user));
+        $this->assertFalse($rule->appliesTo($training, $this->user));
     }
 
     #[Test]

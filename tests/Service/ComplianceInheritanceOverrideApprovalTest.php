@@ -76,7 +76,7 @@ final class ComplianceInheritanceOverrideApprovalTest extends TestCase
             ->setActionType(FourEyesApprovalRequest::ACTION_MAPPING_OVERRIDE)
             ->setRequestedBy($reviewer)
             ->setPayload(['inheritance_log_id' => 7, 'override_value' => 130, 'reason' => 'Valid override reason that passes the twenty char minimum.']);
-        $this->logs->method('find')->with(7)->willReturn($log);
+        $this->logs->expects(self::atLeastOnce())->method('find')->with(7)->willReturn($log);
         // derived requirement: the writer records an explicit override, value capped to 100
         $this->derivation->expects(self::once())->method('setManual')->with($log->getFulfillment(), 100);
 

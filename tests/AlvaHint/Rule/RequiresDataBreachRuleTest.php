@@ -24,7 +24,7 @@ final class RequiresDataBreachRuleTest extends TestCase
     #[Test]
     public function appliesWhenIncidentFlagsBreachAndNoLinkedRecordExists(): void
     {
-        $repo = $this->createMock(DataBreachRepository::class);
+        $repo = $this->createStub(DataBreachRepository::class);
         $repo->method('findOneBy')->willReturn(null);
         $rule = new RequiresDataBreachRule($repo);
 
@@ -48,7 +48,7 @@ final class RequiresDataBreachRuleTest extends TestCase
     #[Test]
     public function doesNotApplyOnceDataBreachIsLinked(): void
     {
-        $repo = $this->createMock(DataBreachRepository::class);
+        $repo = $this->createStub(DataBreachRepository::class);
         $repo->method('findOneBy')->willReturn(new DataBreach());
         $rule = new RequiresDataBreachRule($repo);
 

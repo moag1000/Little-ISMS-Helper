@@ -59,7 +59,7 @@ class DashboardsControllerTest extends WebTestCase
         // Module-gate the dashboards: 'privacy' active (DPO needs it implicitly via
         // module-aware templates), 'compliance' active (Compliance-Manager-Dashboard
         // assumes it). Use a permissive stub so we don't have to seed active_modules.
-        $moduleService = $this->createMock(ModuleConfigurationService::class);
+        $moduleService = $this->createStub(ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturn(true);
         $container->set(ModuleConfigurationService::class, $moduleService);
 

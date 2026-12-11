@@ -7,17 +7,17 @@ namespace App\Tests\Service\DataIntegrity;
 use App\Service\DataIntegrity\StatusEnumDriftChecker;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class StatusEnumDriftCheckerTest extends TestCase
 {
-    private MockObject $entityManager;
+    private Stub $entityManager;
     private StatusEnumDriftChecker $checker;
 
     protected function setUp(): void
     {
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
         $this->checker = new StatusEnumDriftChecker($this->entityManager);
     }
 
@@ -27,9 +27,7 @@ final class StatusEnumDriftCheckerTest extends TestCase
         // All entity classes are mapped in the application but the unit-test
         // EM mock's metadata factory does not know them — every getMetadataFor()
         // call throws, so the checker must skip silently and return [].
-        $metadataFactory = $this->getMockBuilder(\Doctrine\ORM\Mapping\ClassMetadataFactory::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $metadataFactory = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadataFactory::class);
         $metadataFactory->method('getMetadataFor')
             ->willThrowException(new \RuntimeException('not mapped in unit test'));
         $this->entityManager->method('getMetadataFactory')->willReturn($metadataFactory);
@@ -63,18 +61,14 @@ final class StatusEnumDriftCheckerTest extends TestCase
             ->getMock();
         $metadata->expects(self::atLeastOnce())->method('hasField')->with('status')->willReturn(true);
 
-        $metadataFactory = $this->getMockBuilder(\Doctrine\ORM\Mapping\ClassMetadataFactory::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $metadataFactory = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadataFactory::class);
         $metadataFactory->method('getMetadataFor')->willReturn($metadata);
 
-        $query = $this->createMock(\Doctrine\ORM\Query::class);
+        $query = $this->createStub(\Doctrine\ORM\Query::class);
         // Return one unknown value 'legacy_draft' with count 3.
         $query->method('getArrayResult')->willReturn([['status' => 'legacy_draft', 'cnt' => 3]]);
 
-        $qb = $this->getMockBuilder(\Doctrine\ORM\QueryBuilder::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $qb = $this->createStub(\Doctrine\ORM\QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();

@@ -142,6 +142,7 @@ final class RestoreSecretsHandlerTest extends TestCase
         $warnings = [];
 
         $this->passwordHasher
+            ->expects(self::atLeastOnce())
             ->method('hashPassword')
             ->with($user, 'admin123')
             ->willReturn('$hashed$admin123');

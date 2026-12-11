@@ -34,7 +34,7 @@ use Symfony\Contracts\Service\ResetInterface;
  * - Infinite loop prevention: Skips AuditLog entities
  * - Selective auditing: Only logs configured entity types
  * - Change set tracking: Captures field-level changes
- * - Temporal storage: Uses pendingUpdates array for pre/post update coordination
+ * - Temporal storage: Uses the pendingUpdates WeakMap for pre/post update coordination
  *
  * Audited Entities:
  * - Core ISMS: Asset, Risk, Control, Incident
@@ -60,7 +60,14 @@ use Symfony\Contracts\Service\ResetInterface;
 #[AsDoctrineListener(event: Events::postFlush)]
 final class AuditLogSubscriber implements ResetInterface
 {
-    private array $pendingUpdates = [];
+    /**
+     * Old/new values captured in preUpdate, keyed by the entity object itself: a WeakMap
+     * drops an entry with its entity, so a flush that fails between pre- and postUpdate
+     * cannot hand its values to a later object (object ids and hashes are reused).
+     *
+     * @var \WeakMap<object, array{entityType: string, entityId: mixed, oldValues: array<string, mixed>, newValues: array<string, mixed>}>
+     */
+    private \WeakMap $pendingUpdates;
 
     /** @var list<callable(): mixed> S29 delete entries, written after the flush */
     private array $deferredDeletes = [];
@@ -86,6 +93,7 @@ final class AuditLogSubscriber implements ResetInterface
     public function __construct(
         private readonly AuditLogger $auditLogger
     ) {
+        $this->pendingUpdates = new \WeakMap();
     }
 
     /**
@@ -135,7 +143,6 @@ final class AuditLogSubscriber implements ResetInterface
         }
 
         $entityId = $this->getEntityId($entity);
-        $entityHash = spl_object_hash($entity);
 
         // Store old and new values
         $oldValues = [];
@@ -146,7 +153,7 @@ final class AuditLogSubscriber implements ResetInterface
             $newValues[$field] = $changes[1];
         }
 
-        $this->pendingUpdates[$entityHash] = [
+        $this->pendingUpdates[$entity] = [
             'entityType' => $this->auditLogger->getEntityTypeName($entity),
             'entityId' => $entityId,
             'oldValues' => $oldValues,
@@ -166,14 +173,12 @@ final class AuditLogSubscriber implements ResetInterface
             return;
         }
 
-        $entityHash = spl_object_hash($entity);
-
         // Check if we have pending update data
-        if (!isset($this->pendingUpdates[$entityHash])) {
+        if (!isset($this->pendingUpdates[$entity])) {
             return;
         }
 
-        $updateData = $this->pendingUpdates[$entityHash];
+        $updateData = $this->pendingUpdates[$entity];
 
         $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logUpdate(
             $updateData['entityType'],
@@ -184,7 +189,7 @@ final class AuditLogSubscriber implements ResetInterface
         ));
 
         // Clean up
-        unset($this->pendingUpdates[$entityHash]);
+        unset($this->pendingUpdates[$entity]);
     }
 
     /**
@@ -250,6 +255,7 @@ final class AuditLogSubscriber implements ResetInterface
 
     public function reset(): void
     {
+        $this->pendingUpdates = new \WeakMap();
         $this->deferredDeletes = [];
         $this->drainingDeletes = false;
     }

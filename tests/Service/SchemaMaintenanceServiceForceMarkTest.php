@@ -19,7 +19,7 @@ use Doctrine\Migrations\MigrationsRepository;
 use Doctrine\Migrations\Version\Version;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -39,24 +39,35 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
 {
     private const VERSION_STRING = 'App\\Migrations\\Version20991231000000';
 
-    private MockObject&SchemaHealthService $schemaHealthService;
-    private MockObject&DependencyFactory $dependencyFactory;
-    private MockObject&AuditLogger $auditLogger;
-    private MockObject&MigrationsRepository $migrationRepository;
-    private MockObject&MetadataStorage $metadataStorage;
-    private MockObject&Connection $connection;
-    private MockObject&ManagerRegistry $managerRegistry;
+    private Stub&SchemaHealthService $schemaHealthService;
+    private Stub&DependencyFactory $dependencyFactory;
+    private Stub&AuditLogger $auditLogger;
+    private Stub&MigrationsRepository $migrationRepository;
+    private Stub&MetadataStorage $metadataStorage;
+    private Stub&Connection $connection;
+    private Stub&ManagerRegistry $managerRegistry;
     private SchemaMaintenanceService $service;
 
     protected function setUp(): void
     {
-        $this->schemaHealthService = $this->createMock(SchemaHealthService::class);
-        $this->dependencyFactory = $this->createMock(DependencyFactory::class);
-        $this->auditLogger = $this->createMock(AuditLogger::class);
-        $this->migrationRepository = $this->createMock(MigrationsRepository::class);
-        $this->metadataStorage = $this->createMock(MetadataStorage::class);
-        $this->connection = $this->createMock(Connection::class);
+        $this->schemaHealthService = $this->createStub(SchemaHealthService::class);
+        $this->auditLogger = $this->createStub(AuditLogger::class);
+        $this->migrationRepository = $this->createStub(MigrationsRepository::class);
+        $this->metadataStorage = $this->createStub(MetadataStorage::class);
+        $this->connection = $this->createStub(Connection::class);
 
+        $this->managerRegistry = $this->createStub(ManagerRegistry::class);
+
+        $this->buildService();
+    }
+
+    /**
+     * (Re)wires the service from the current doubles; a test that needs
+     * expectations swaps one property for a mock first.
+     */
+    private function buildService(): void
+    {
+        $this->dependencyFactory = $this->createStub(DependencyFactory::class);
         $this->dependencyFactory
             ->method('getMigrationRepository')
             ->willReturn($this->migrationRepository);
@@ -66,8 +77,6 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
         $this->dependencyFactory
             ->method('getConnection')
             ->willReturn($this->connection);
-
-        $this->managerRegistry = $this->createMock(ManagerRegistry::class);
 
         $this->service = new SchemaMaintenanceService(
             $this->schemaHealthService,
@@ -86,7 +95,7 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
         $items = [];
         foreach ($versionStrings as $vs) {
             // AbstractMigration is abstract — createMock() creates a concrete sub-class.
-            $abstractMigration = $this->createMock(AbstractMigration::class);
+            $abstractMigration = $this->createStub(AbstractMigration::class);
             $items[] = new AvailableMigration(new Version($vs), $abstractMigration);
         }
         return new AvailableMigrationsSet($items);
@@ -145,6 +154,10 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
     #[Test]
     public function markMigrationAsExecuted_withAlreadyExecutedVersion_returnsSuccessWithoutInsert(): void
     {
+        $connection = $this->createMock(Connection::class);
+        $this->connection = $connection;
+        $this->buildService();
+
         // Arrange: version exists in fs + already in executed list
         $this->migrationRepository
             ->method('getMigrations')
@@ -157,7 +170,7 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
         $this->metadataStorage->method('ensureInitialized');
 
         // INSERT must NOT be called
-        $this->connection
+        $connection
             ->expects(self::never())
             ->method('insert');
 
@@ -173,6 +186,12 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
     #[Test]
     public function markMigrationAsExecuted_withValidPendingVersion_insertsAndReturnsSuccess(): void
     {
+        $connection = $this->createMock(Connection::class);
+        $this->connection = $connection;
+        $auditLogger = $this->createMock(AuditLogger::class);
+        $this->auditLogger = $auditLogger;
+        $this->buildService();
+
         // Arrange: version on fs, NOT yet executed
         $this->primeKnownPendingVersion(self::VERSION_STRING);
 
@@ -189,7 +208,7 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
         ]);
 
         // INSERT must be called with correct data
-        $this->connection
+        $connection
             ->expects(self::once())
             ->method('insert')
             ->with(
@@ -202,7 +221,7 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
             );
 
         // Audit log must fire with correct event name
-        $this->auditLogger
+        $auditLogger
             ->expects(self::once())
             ->method('logCustom')
             ->with(
@@ -274,6 +293,9 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
     #[Test]
     public function marksWhenNoAdditiveDriftRemains(): void
     {
+        $connection = $this->createMock(Connection::class);
+        $this->connection = $connection;
+        $this->buildService();
         $this->primeKnownPendingVersion(self::VERSION_STRING);
         $this->schemaHealthService->method('validate')->willReturn([
             'mapping_in_sync' => true,
@@ -284,11 +306,11 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
             'overall_status' => 'healthy',
         ]);
         $inserted = false;
-        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
+        $connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
             $inserted = true;
             return 1;
         });
-        $this->connection->expects(self::never())->method('delete');
+        $connection->expects(self::never())->method('delete');
 
         $result = $this->service->markMigrationAsExecuted(self::VERSION_STRING);
 
@@ -299,15 +321,20 @@ class SchemaMaintenanceServiceForceMarkTest extends TestCase
     #[Test]
     public function verifyFalseSkipsDriftCheckAndMarks(): void
     {
+        $connection = $this->createMock(Connection::class);
+        $this->connection = $connection;
+        $shs = $this->createMock(SchemaHealthService::class);
+        $this->schemaHealthService = $shs;
+        $this->buildService();
         $this->primeKnownPendingVersion(self::VERSION_STRING);
         // validate() would report drift, but verify:false must NOT consult it.
-        $this->schemaHealthService->expects(self::never())->method('validate');
+        $shs->expects(self::never())->method('validate');
         $inserted = false;
-        $this->connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
+        $connection->method('insert')->willReturnCallback(function (...$a) use (&$inserted) {
             $inserted = true;
             return 1;
         });
-        $this->connection->expects(self::never())->method('delete');
+        $connection->expects(self::never())->method('delete');
 
         $result = $this->service->markMigrationAsExecuted(self::VERSION_STRING, verify: false);
 

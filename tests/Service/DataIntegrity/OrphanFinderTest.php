@@ -38,7 +38,7 @@ final class OrphanFinderTest extends TestCase
         $filters = $this->getMockBuilder(\Doctrine\ORM\Query\FilterCollection::class)
             ->disableOriginalConstructor()
             ->getMock();
-        $filters->method('isEnabled')->with('tenant_filter')->willReturn(true);
+        $filters->expects(self::atLeastOnce())->method('isEnabled')->with('tenant_filter')->willReturn(true);
         $filters->expects(self::once())->method('suspend')->with('tenant_filter')->willReturn($sqlFilter);
         $filters->expects(self::once())->method('restore')->with('tenant_filter')->willReturn($sqlFilter);
 

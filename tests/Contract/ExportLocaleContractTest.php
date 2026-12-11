@@ -70,7 +70,7 @@ final class ExportLocaleContractTest extends KernelTestCase
         $jobLocale = new JobLocale(new LocaleSwitcher('de', []), $stack, ['de', 'en']);
 
         $seen = [];
-        $inRequest = $this->createMock(InRequestJobRunner::class);
+        $inRequest = $this->createStub(InRequestJobRunner::class);
         $inRequest->method('dispatch')->willReturnCallback(
             function (string $class, array $args, string $id, Response $response) use (&$seen): Response {
                 $seen[$class] = $args;

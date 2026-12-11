@@ -41,7 +41,7 @@ final class AuditProgramArchiveLifecycleTest extends WebTestCase
             @file_put_contents($lock, date('c'));
         }
 
-        $modules = $this->createMock(ModuleConfigurationService::class);
+        $modules = $this->createStub(ModuleConfigurationService::class);
         $modules->method('isModuleActive')->willReturn(true);
         $modules->method('isModuleActiveForTenant')->willReturn(true);
         $container->set(ModuleConfigurationService::class, $modules);

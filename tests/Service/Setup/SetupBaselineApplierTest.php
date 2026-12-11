@@ -65,7 +65,7 @@ final class SetupBaselineApplierTest extends TestCase
     public function apply_returns_skip_message_when_no_tenant_exists(): void
     {
         $baseline = $this->createMock(\App\Entity\IndustryBaseline::class);
-        $this->baselineRepository->method('findByCode')->with('BL-GENERIC-v1')->willReturn($baseline);
+        $this->baselineRepository->expects(self::atLeastOnce())->method('findByCode')->with('BL-GENERIC-v1')->willReturn($baseline);
         $this->tenantRepository->method('findOneBy')->willReturn(null);
 
         $applier = $this->buildApplier();

@@ -21,7 +21,7 @@ class RequiresDpiaWithoutDpiaRuleTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->dpiaRepo = $this->createMock(DataProtectionImpactAssessmentRepository::class);
+        $this->dpiaRepo = $this->createStub(DataProtectionImpactAssessmentRepository::class);
         $this->rule = new RequiresDpiaWithoutDpiaRule($this->dpiaRepo);
         $this->user = new User();
     }
@@ -49,12 +49,14 @@ class RequiresDpiaWithoutDpiaRuleTest extends TestCase
         $risk = (new Risk())->setRequiresDPIA(true)->setAsset($asset);
         $existingDpia = new DataProtectionImpactAssessment();
 
-        $this->dpiaRepo->expects($this->once())
+        $repo = $this->createMock(DataProtectionImpactAssessmentRepository::class);
+        $rule = new RequiresDpiaWithoutDpiaRule($repo);
+        $repo->expects($this->once())
             ->method('findOneBy')
             ->with(['relatedAsset' => $asset])
             ->willReturn($existingDpia);
 
-        $this->assertFalse($this->rule->appliesTo($risk, $this->user));
+        $this->assertFalse($rule->appliesTo($risk, $this->user));
     }
 
     #[Test]
@@ -63,12 +65,14 @@ class RequiresDpiaWithoutDpiaRuleTest extends TestCase
         $asset = new Asset();
         $risk = (new Risk())->setRequiresDPIA(true)->setAsset($asset);
 
-        $this->dpiaRepo->expects($this->once())
+        $repo = $this->createMock(DataProtectionImpactAssessmentRepository::class);
+        $rule = new RequiresDpiaWithoutDpiaRule($repo);
+        $repo->expects($this->once())
             ->method('findOneBy')
             ->with(['relatedAsset' => $asset])
             ->willReturn(null);
 
-        $this->assertTrue($this->rule->appliesTo($risk, $this->user));
+        $this->assertTrue($rule->appliesTo($risk, $this->user));
     }
 
     #[Test]

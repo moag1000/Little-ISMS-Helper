@@ -866,7 +866,7 @@ class IncidentControllerTest extends TestCase
 
         // The recipients are resolved inside the user's organisation, so the
         // temporary incident must carry the current tenant.
-        $this->incidentEscalationWorkflowService->method('previewEscalation')
+        $this->incidentEscalationWorkflowService->expects(self::atLeastOnce())->method('previewEscalation')
             ->with($this->callback(static fn (Incident $i): bool => $i->getTenant() === $tenant))
             ->willReturn($preview);
 

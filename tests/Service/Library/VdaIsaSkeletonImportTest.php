@@ -10,7 +10,7 @@ use App\Repository\ComplianceRequirementRepository;
 use App\Service\Library\VdaIsaImporter;
 use App\Service\Tisax\TisaxCatalogueProvider;
 use Doctrine\ORM\EntityManagerInterface;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -25,17 +25,17 @@ use PHPUnit\Framework\Attributes\Test;
  */
 final class VdaIsaSkeletonImportTest extends TestCase
 {
-    private EntityManagerInterface&MockObject $entityManager;
-    private ComplianceFrameworkRepository&MockObject $frameworkRepository;
-    private ComplianceRequirementRepository&MockObject $requirementRepository;
-    private TisaxCatalogueProvider&MockObject $catalogueProvider;
+    private EntityManagerInterface&Stub $entityManager;
+    private ComplianceFrameworkRepository&Stub $frameworkRepository;
+    private ComplianceRequirementRepository&Stub $requirementRepository;
+    private TisaxCatalogueProvider&Stub $catalogueProvider;
 
     protected function setUp(): void
     {
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
-        $this->frameworkRepository = $this->createMock(ComplianceFrameworkRepository::class);
-        $this->requirementRepository = $this->createMock(ComplianceRequirementRepository::class);
-        $this->catalogueProvider = $this->createMock(TisaxCatalogueProvider::class);
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
+        $this->frameworkRepository = $this->createStub(ComplianceFrameworkRepository::class);
+        $this->requirementRepository = $this->createStub(ComplianceRequirementRepository::class);
+        $this->catalogueProvider = $this->createStub(TisaxCatalogueProvider::class);
     }
 
     private function makeImporter(string $dir): VdaIsaImporter
@@ -104,13 +104,17 @@ YAML;
         $this->writeFixture($tmpDir, self::tisaxYaml());
 
         // Framework not yet present → frameworks_created path.
-        $this->frameworkRepository->expects($this->once())->method('findOneBy')->willReturn(null);
+        $frameworkRepository = $this->createMock(ComplianceFrameworkRepository::class);
+        $frameworkRepository->expects($this->once())->method('findOneBy')->willReturn(null);
+        $this->frameworkRepository = $frameworkRepository;
         // The single importer is the provider; VdaIsaImporter must delegate to it.
-        $this->catalogueProvider->expects($this->once())
+        $catalogueProvider = $this->createMock(TisaxCatalogueProvider::class);
+        $this->catalogueProvider = $catalogueProvider;
+        $catalogueProvider->expects($this->once())
             ->method('loadCatalogue')
             ->with(true)
             ->willReturn([
-                'framework' => $this->createMock(ComplianceFramework::class),
+                'framework' => $this->createStub(ComplianceFramework::class),
                 'created' => 80,
                 'updated' => 0,
                 'skipped' => 0,
@@ -151,9 +155,13 @@ YAML;
 
         $this->frameworkRepository->method('findOneBy')->willReturn(null);
         $this->requirementRepository->method('findOneBy')->willReturn(null);
-        $this->catalogueProvider->expects($this->never())->method('loadCatalogue');
-        $this->entityManager->expects($this->atLeastOnce())->method('persist');
-        $this->entityManager->expects($this->once())->method('flush');
+        $catalogueProvider = $this->createMock(TisaxCatalogueProvider::class);
+        $this->catalogueProvider = $catalogueProvider;
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $this->entityManager = $entityManager;
+        $catalogueProvider->expects($this->never())->method('loadCatalogue');
+        $entityManager->expects($this->atLeastOnce())->method('persist');
+        $entityManager->expects($this->once())->method('flush');
 
         $stats = $this->makeImporter($tmpDir)->importDefault();
 

@@ -30,7 +30,7 @@ use App\Service\Clone\SupplierCloner;
 use App\Service\Clone\TrainingCloner;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -43,13 +43,12 @@ use PHPUnit\Framework\TestCase;
  */
 final class EntityClonersTest extends TestCase
 {
-    private EntityManagerInterface&MockObject $em;
+    private EntityManagerInterface&Stub $em;
     private Tenant $tenant;
 
     protected function setUp(): void
     {
-        $this->em = $this->createMock(EntityManagerInterface::class);
-        $this->em->expects(self::any())->method('persist');
+        $this->em = $this->createStub(EntityManagerInterface::class);
         $this->tenant = new Tenant();
     }
 

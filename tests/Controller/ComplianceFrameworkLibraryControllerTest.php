@@ -113,7 +113,7 @@ class ComplianceFrameworkLibraryControllerTest extends TestCase
     #[Test]
     public function testLoadFrameworkForManagerRejectsMissingCsrfToken(): void
     {
-        $this->csrfTokenManager->method('isTokenValid')
+        $this->csrfTokenManager->expects(self::atLeastOnce())->method('isTokenValid')
             ->with($this->isInstanceOf(CsrfToken::class))
             ->willReturn(false);
 
@@ -135,7 +135,7 @@ class ComplianceFrameworkLibraryControllerTest extends TestCase
         $this->csrfTokenManager->method('isTokenValid')
             ->willReturn(true);
 
-        $this->complianceFrameworkLoaderService->method('loadFramework')
+        $this->complianceFrameworkLoaderService->expects(self::atLeastOnce())->method('loadFramework')
             ->with('ISO27001')
             ->willReturn(['success' => true, 'message' => 'Framework loaded successfully.']);
 
@@ -157,7 +157,7 @@ class ComplianceFrameworkLibraryControllerTest extends TestCase
         $this->csrfTokenManager->method('isTokenValid')
             ->willReturn(true);
 
-        $this->complianceFrameworkLoaderService->method('loadFramework')
+        $this->complianceFrameworkLoaderService->expects(self::atLeastOnce())->method('loadFramework')
             ->with('UNKNOWN')
             ->willReturn(['success' => false, 'message' => 'Framework not found.']);
 

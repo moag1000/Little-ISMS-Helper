@@ -130,7 +130,7 @@ final class SendNotificationDigestsCommandTest extends TestCase
         $delivery2 = $this->makeDelivery($channel, ['severity' => 'medium']);
 
         $this->deliveryRepo->method('findChannelsWithPendingDigests')->willReturn([$channel]);
-        $this->deliveryRepo->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery1, $delivery2]);
+        $this->deliveryRepo->expects(self::atLeastOnce())->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery1, $delivery2]);
 
         $this->mailer->expects($this->once())->method('send');
         $this->em->expects($this->once())->method('flush');
@@ -151,7 +151,7 @@ final class SendNotificationDigestsCommandTest extends TestCase
         $delivery = $this->makeDelivery($channel);
 
         $this->deliveryRepo->method('findChannelsWithPendingDigests')->willReturn([$channel]);
-        $this->deliveryRepo->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
+        $this->deliveryRepo->expects(self::atLeastOnce())->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
 
         $this->mailer->expects($this->never())->method('send');
         $this->em->expects($this->once())->method('flush');
@@ -173,7 +173,7 @@ final class SendNotificationDigestsCommandTest extends TestCase
         $delivery = $this->makeDelivery($channel, ['key' => 'value']);
 
         $this->deliveryRepo->method('findChannelsWithPendingDigests')->willReturn([$channel]);
-        $this->deliveryRepo->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
+        $this->deliveryRepo->expects(self::atLeastOnce())->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
 
         $this->mailer->expects($this->never())->method('send');
         $this->em->expects($this->never())->method('flush');
@@ -210,7 +210,7 @@ final class SendNotificationDigestsCommandTest extends TestCase
         $delivery = $this->makeDelivery($channel);
 
         $this->deliveryRepo->method('findChannelsWithPendingDigests')->willReturn([$channel]);
-        $this->deliveryRepo->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
+        $this->deliveryRepo->expects(self::atLeastOnce())->method('findPendingDigestByChannel')->with($channel)->willReturn([$delivery]);
 
         $this->mailer->expects($this->never())->method('send');
 

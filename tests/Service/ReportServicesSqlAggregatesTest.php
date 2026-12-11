@@ -150,7 +150,7 @@ final class ReportServicesSqlAggregatesTest extends KernelTestCase
 
             return $a;
         };
-        $dashboard = $this->createMock(DashboardStatisticsService::class);
+        $dashboard = $this->createStub(DashboardStatisticsService::class);
         $dashboard->method('auditsFor')->willReturn([
             $audit(($year - 1) . '-06-01', 'completed'),
             $audit(($year - 2) . '-06-01', 'completed'),

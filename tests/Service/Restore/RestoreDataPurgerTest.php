@@ -117,7 +117,7 @@ final class RestoreDataPurgerTest extends TestCase
         // Role, Permission, SystemSettings, MfaToken, UserSession … have no tenant
         // association: an organisation restore never writes them.
         $metadata = $this->createMock(ClassMetadata::class);
-        $metadata->method('hasAssociation')->with('tenant')->willReturn(false);
+        $metadata->expects(self::atLeastOnce())->method('hasAssociation')->with('tenant')->willReturn(false);
         $this->entityManager->method('getClassMetadata')->willReturn($metadata);
 
         $rows = [['id' => 1, 'name' => 'ROLE_USER'], ['id' => 2, 'user_id' => ['id' => 1]]];
