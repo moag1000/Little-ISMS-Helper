@@ -22,6 +22,12 @@ doctrine:
         entity_managers:
             default:
                 naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+                # use_schema_editor_api stays off on purpose (ORM 3.8 deprecates "off"; mandatory only in ORM 4).
+                # Measured 2026-12-11 (MySQL, all entities): create and update SQL identical except foreign keys —
+                # the schema editor emits them unnamed (MySQL then names them <table>_ibfk_N) instead of FK_<hash>.
+                # FKs added by Quick-Fix/reconcile, setup or schema:create would then be named differently from
+                # migrated installs, and migrations that DROP FOREIGN KEY FK_... (67 today) would fail there.
+                # Switch only together with explicit FK names or name-independent FK drops in migrations.
                 identity_generation_preferences:
                     Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
                 auto_mapping: true
@@ -42,7 +48,6 @@ doctrine:
                         is_bundle: false
                         dir: '%kernel.project_dir%/src/Entity'
                         prefix: 'App\Entity'
-                        alias: App
 when@test:
     doctrine:
         dbal:
