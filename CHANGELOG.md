@@ -3,6 +3,106 @@
 Alle wesentlichen Aenderungen an diesem Projekt werden in dieser Datei dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [4.2.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.1.0...v4.2.0) (2026-12-11)
+
+
+### Added
+
+* **forms:** paralleles Bearbeiten — Versionsspalte, Formularfehler, 409, ETag/If-Match ([#1327](https://github.com/moag1000/Little-ISMS-Helper/issues/1327)) ([70e0aaf](https://github.com/moag1000/Little-ISMS-Helper/commit/70e0aafd9afeffd4274895b5716bc23bb1a60fc3))
+* **gates:** G1a gate base — OnlyCalledFrom, Gate 107, 118 mutations decided ([#1263](https://github.com/moag1000/Little-ISMS-Helper/issues/1263)) ([33d66b4](https://github.com/moag1000/Little-ISMS-Helper/commit/33d66b442e81617827cd0744720a85949b4aef19))
+* **instance:** Testinstanz mit Datengenerator und Nachtproben (I1) ([#1261](https://github.com/moag1000/Little-ISMS-Helper/issues/1261)) ([6e989c9](https://github.com/moag1000/Little-ISMS-Helper/commit/6e989c9e90a0fab0a582a44f2553dd5f2da7e3eb))
+* **mcp:** OAuth-Anbindung für claude.ai als Connector (O1) ([#1282](https://github.com/moag1000/Little-ISMS-Helper/issues/1282)) ([de58fe1](https://github.com/moag1000/Little-ISMS-Helper/commit/de58fe1fe228d7b5adf67164ce6be48d7c6366d2))
+* **mcp:** record_version for save_record; notifications list only in sessionStorage ([#1340](https://github.com/moag1000/Little-ISMS-Helper/issues/1340)) ([36ee364](https://github.com/moag1000/Little-ISMS-Helper/commit/36ee364edd6dab5207fd902e8c74488095f08ae2))
+* **policy:** 16 weitere Richtlinien als ein Text für alle Normen (N4 Teil 4) ([#1339](https://github.com/moag1000/Little-ISMS-Helper/issues/1339)) ([5113ed0](https://github.com/moag1000/Little-ISMS-Helper/commit/5113ed0eac6efdca8887b4e6737db7ff27429f20))
+* **policy:** Identitäten und Authentisierung in der Zugriffsrichtlinie (Zusammenlegen Teil 1) ([#1346](https://github.com/moag1000/Little-ISMS-Helper/issues/1346)) ([f39cea8](https://github.com/moag1000/Little-ISMS-Helper/commit/f39cea8231beed698372b30f6b7c7a95992af574))
+* **policy:** Kryptografie-Richtlinie als ein Text für alle Normen (N4 Teil 2) ([#1332](https://github.com/moag1000/Little-ISMS-Helper/issues/1332)) ([49cdb37](https://github.com/moag1000/Little-ISMS-Helper/commit/49cdb3743d38a60c607b54d2d6a0791657dffc99))
+* **policy:** Leitlinie, akzeptable Nutzung, Entwicklung, Projekte, Datenschutz als ein Text (N4 Teil 5) ([#1342](https://github.com/moag1000/Little-ISMS-Helper/issues/1342)) ([161fe66](https://github.com/moag1000/Little-ISMS-Helper/commit/161fe66af33314c4b1197a98d85d4d20f76defa9))
+* **policy:** Normbezüge als Tabelle, Begriffe und Fristen zentral ([#1319](https://github.com/moag1000/Little-ISMS-Helper/issues/1319)) ([3456dd3](https://github.com/moag1000/Little-ISMS-Helper/commit/3456dd34980c94d0a235ce336997441a4c3b3133))
+* **policy:** physische Sicherheit und Lieferantensicherheit als ein Text für alle Normen (N4 Teil 3) ([#1337](https://github.com/moag1000/Little-ISMS-Helper/issues/1337)) ([1b50a7a](https://github.com/moag1000/Little-ISMS-Helper/commit/1b50a7ad3f855c4b48b3e3190861808834de9b6c))
+* **policy:** Pilot Zugriffsrichtlinie über den neuen Weg ([#1307](https://github.com/moag1000/Little-ISMS-Helper/issues/1307)) ([fe0525b](https://github.com/moag1000/Little-ISMS-Helper/commit/fe0525beb54996c0b5f83a7664d0c3ae6d7c6137))
+* **policy:** Richtlinie für den sicheren IT-Betrieb (Zusammenlegen Teil 2) ([#1347](https://github.com/moag1000/Little-ISMS-Helper/issues/1347)) ([000ef50](https://github.com/moag1000/Little-ISMS-Helper/commit/000ef50e54ce5d5d98dbdaad35dc43558afadbe9))
+* **policy:** Richtlinie zu Sicherheitsvorfällen und IKT-Kontinuität (Zusammenlegen Teil 3) ([#1348](https://github.com/moag1000/Little-ISMS-Helper/issues/1348)) ([4608848](https://github.com/moag1000/Little-ISMS-Helper/commit/4608848622b24dfc17341e39332981fae62060af))
+* **policy:** Richtlinie zur Sicherheit in Projekten und Entwicklung (Zusammenlegen Teil 4) ([#1349](https://github.com/moag1000/Little-ISMS-Helper/issues/1349)) ([4e966ee](https://github.com/moag1000/Little-ISMS-Helper/commit/4e966ee27f1e2a4e4d90fa22e79528405796761d))
+* **policy:** Zusammenlegen Teil 5 – Richtlinie zum Umgang mit Informationen und Werten ([#1351](https://github.com/moag1000/Little-ISMS-Helper/issues/1351)) ([b37f20a](https://github.com/moag1000/Little-ISMS-Helper/commit/b37f20ae24d4c0501206640de23056a722b5b9f4))
+* **privacy:** Lese-Voter für Personendaten, Mindestrolle je Export (S37a) ([#1274](https://github.com/moag1000/Little-ISMS-Helper/issues/1274)) ([62d8b23](https://github.com/moag1000/Little-ISMS-Helper/commit/62d8b231de2ced718d3eeca9c15fa6d1358ac315))
+* **privacy:** VVT nach Art. 30 DSGVO vollständig (W13) ([#1273](https://github.com/moag1000/Little-ISMS-Helper/issues/1273)) ([cbf6712](https://github.com/moag1000/Little-ISMS-Helper/commit/cbf67125302f794d3b37bc8a1e5c35f52eb5492c))
+* **responsibility:** Meldungen über Zuständigkeit, Quelle „Kein DSB bestellt“ (S36) ([#1276](https://github.com/moag1000/Little-ISMS-Helper/issues/1276)) ([ee96d74](https://github.com/moag1000/Little-ISMS-Helper/commit/ee96d74e7374e4220f38b266a7bece91d3266726))
+* **security:** KI, Webhooks, Backup-Passwort und Link-Tokens härten (S37b) ([#1277](https://github.com/moag1000/Little-ISMS-Helper/issues/1277)) ([f89efbe](https://github.com/moag1000/Little-ISMS-Helper/commit/f89efbe54efa2ed0be88070a15e77f03fda5adce))
+* **ui:** Autosave für reine Einstellungen, Entwurf im Richtlinien-Assistenten, Stand der Audit-Checkliste ([#1335](https://github.com/moag1000/Little-ISMS-Helper/issues/1335)) ([71306a8](https://github.com/moag1000/Little-ISMS-Helper/commit/71306a8efbfbf8e6268c5f3518b7d8c9df41267b))
+
+
+### Fixed
+
+* **a11y:** alert body wraps long tokens (audit-log reflow at 320 px) ([#1344](https://github.com/moag1000/Little-ISMS-Helper/issues/1344)) ([8102e1f](https://github.com/moag1000/Little-ISMS-Helper/commit/8102e1f58917f7984fff1530b5a66c4b9e0b210b))
+* **a11y:** Barrierefreiheit mit allen 16 Rollen, Reflow 320 px, Dialog-Tastatur (W15) ([#1296](https://github.com/moag1000/Little-ISMS-Helper/issues/1296)) ([be241f9](https://github.com/moag1000/Little-ISMS-Helper/commit/be241f9fe5fdfae05cbfa5d496516842a43b1d05))
+* **a11y:** Muted-Text auf getönten Kacheln, Fundstelle im Probe-Log (W15) ([#1311](https://github.com/moag1000/Little-ISMS-Helper/issues/1311)) ([328db3d](https://github.com/moag1000/Little-ISMS-Helper/commit/328db3d0517813c81c01ae8160295e2b7ddd28dd))
+* **a11y:** status pill on subtle surfaces keeps AA contrast; instance report groups failures ([#1316](https://github.com/moag1000/Little-ISMS-Helper/issues/1316)) ([9e2200b](https://github.com/moag1000/Little-ISMS-Helper/commit/9e2200b6eef78fcf0c0e60bb0c5ebe7050cb5363))
+* **alva,sso:** Issues [#1206](https://github.com/moag1000/Little-ISMS-Helper/issues/1206) [#1208](https://github.com/moag1000/Little-ISMS-Helper/issues/1208) [#1210](https://github.com/moag1000/Little-ISMS-Helper/issues/1210), Symfony 8.x in Dependabot ignorieren ([#1259](https://github.com/moag1000/Little-ISMS-Helper/issues/1259)) ([8336f44](https://github.com/moag1000/Little-ISMS-Helper/commit/8336f446437350a2df7cc2ef702cfcf4c92ff24c))
+* **api:** VVT und Notfallplan per REST/MCP anlegbar (S43) ([#1295](https://github.com/moag1000/Little-ISMS-Helper/issues/1295)) ([037a7d9](https://github.com/moag1000/Little-ISMS-Helper/commit/037a7d93898751c8bfedd099f40754e9c2f1f854))
+* **deps:** Sicherheitsupdates otphp, pki-framework, api-platform, guzzle, php-saml; Release-Automatik bricht beim ersten roten Job ab ([#1358](https://github.com/moag1000/Little-ISMS-Helper/issues/1358)) ([41c637c](https://github.com/moag1000/Little-ISMS-Helper/commit/41c637cded272b70dfa9004a3fcfb65869ae4ef3))
+* **deps:** web-token/jwt-library 4.3.1 (three security advisories) ([#1318](https://github.com/moag1000/Little-ISMS-Helper/issues/1318)) ([f6c0a58](https://github.com/moag1000/Little-ISMS-Helper/commit/f6c0a587f5c5b60f4cf9dd320b2a7bf016048394))
+* **dora:** falsche Rechtsaktnummern in Texten und Doku ([#1303](https://github.com/moag1000/Little-ISMS-Helper/issues/1303)) ([00056a5](https://github.com/moag1000/Little-ISMS-Helper/commit/00056a5f11a02c59abf5326dcd91c9dc7cf4acfd))
+* **dora:** Katalog Welle 2 nach Primärtexten (2024/1774, 2025/1190, 2024/1502, 2024/2956) ([#1312](https://github.com/moag1000/Little-ISMS-Helper/issues/1312)) ([ce23f01](https://github.com/moag1000/Little-ISMS-Helper/commit/ce23f01c977dd656c2d4473aad0963c8b6d2a5e6))
+* **dora:** Level-2-Katalog nach EUR-Lex-Artikeln, Umschlüsselung in place ([#1305](https://github.com/moag1000/Little-ISMS-Helper/issues/1305)) ([f07fc86](https://github.com/moag1000/Little-ISMS-Helper/commit/f07fc86babaca3249d08974e9d9f8feef05513d8))
+* **incident:** DORA-Erstmeldung zählt ab Einstufung als schwerwiegend (S44) ([#1322](https://github.com/moag1000/Little-ISMS-Helper/issues/1322)) ([e1b7b9b](https://github.com/moag1000/Little-ISMS-Helper/commit/e1b7b9b9ed763a4ca120f280127e044c31716548))
+* **incident:** NIS-2 24 h for trust service providers, DORA final report after the latest updated intermediate report (S44 follow-up) ([#1328](https://github.com/moag1000/Little-ISMS-Helper/issues/1328)) ([5e4fc7e](https://github.com/moag1000/Little-ISMS-Helper/commit/5e4fc7e23229479d033a9e0a24d579b08b528421))
+* **instance:** axe je Rechtestufe statt je Rolle ([#1309](https://github.com/moag1000/Little-ISMS-Helper/issues/1309)) ([d4c2db3](https://github.com/moag1000/Little-ISMS-Helper/commit/d4c2db3aa87891e09f12fb67bc7848e00d5bb2a4))
+* **instance:** Schrittlimit des Browserlaufs nach Messung ([#1310](https://github.com/moag1000/Little-ISMS-Helper/issues/1310)) ([71ff166](https://github.com/moag1000/Little-ISMS-Helper/commit/71ff166d38c8e06179d5810d08a5d97241c8ce18))
+* **instance:** Seitengang der Testinstanz kürzen ([#1308](https://github.com/moag1000/Little-ISMS-Helper/issues/1308)) ([31173bc](https://github.com/moag1000/Little-ISMS-Helper/commit/31173bc12ce4d0734ea0a7f8e20abb80c44ef1ad))
+* **instance:** Serverstart und Unique-Entitäten der Testinstanz ([#1272](https://github.com/moag1000/Little-ISMS-Helper/issues/1272)) ([8c86c67](https://github.com/moag1000/Little-ISMS-Helper/commit/8c86c67ef243520ffdf6b564b6155c2da5f10ccd))
+* **instance:** Vorschläge in Batches schreiben, Mailprobe liest die Queue richtig ([#1313](https://github.com/moag1000/Little-ISMS-Helper/issues/1313)) ([c0d96de](https://github.com/moag1000/Little-ISMS-Helper/commit/c0d96de194df4e673e396f695bce51675e6f7249))
+* **iso:** Normverweise an ISO 27001/27002:2022 angleichen, Katalog-Vertragstest ([#1334](https://github.com/moag1000/Little-ISMS-Helper/issues/1334)) ([f6b3d6c](https://github.com/moag1000/Little-ISMS-Helper/commit/f6b3d6c687105d7c60afea2edbab2754b50b39a6))
+* **lifecycle:** Folgepunkte Schritt 1 (T14, Dokument-Statusbrücke, Barrierefreiheit der Instanz-Sonde) ([#1281](https://github.com/moag1000/Little-ISMS-Helper/issues/1281)) ([d901a35](https://github.com/moag1000/Little-ISMS-Helper/commit/d901a35f3281021e804be48b4b506029971d9f6f))
+* **oauth:** Verbindung härten — Höchstalter, Widerruf bei Passwort/MFA, Limit je Grant, Registrierungsflut (S41) ([#1291](https://github.com/moag1000/Little-ISMS-Helper/issues/1291)) ([c255820](https://github.com/moag1000/Little-ISMS-Helper/commit/c25582050035da24514b2139b88c8250ae582e4b))
+* **ops:** verworfene Mails sichtbar, feste Wertelisten an der Entität, Worker-Stopp vor Cache-Neubau ([#1302](https://github.com/moag1000/Little-ISMS-Helper/issues/1302)) ([3731dee](https://github.com/moag1000/Little-ISMS-Helper/commit/3731dee1efe291e872d51985bb79d76f23a91c27))
+* **php86:** spl_object_hash und strcoll ersetzt, PHPUnit-Hinweise mit Testnamen ([#1361](https://github.com/moag1000/Little-ISMS-Helper/issues/1361)) ([45e556a](https://github.com/moag1000/Little-ISMS-Helper/commit/45e556a76c92641c0280bc910bb3929df6b79791))
+* **policy-wizard:** DORA-Abschnitt erscheint, SoA-Entscheidung bleibt, Kenntnisnahme erreicht echte Rollen (P1) ([#1301](https://github.com/moag1000/Little-ISMS-Helper/issues/1301)) ([89580fe](https://github.com/moag1000/Little-ISMS-Helper/commit/89580feb63e10c8b295a0c163fe52cb0f20fefdb))
+* **policy-wizard:** kein stilles Grün — SoA und Erfüllung erst mit der Freigabe; Dauertest Richtlinientexte (N0, N2) ([#1304](https://github.com/moag1000/Little-ISMS-Helper/issues/1304)) ([9e286a6](https://github.com/moag1000/Little-ISMS-Helper/commit/9e286a6e08be4752f62127166070a226b346c8c1))
+* **policy:** „unverzüglich“ ohne Stundenwert, Meldepflichten wieder „unverzüglich“ ([#1357](https://github.com/moag1000/Little-ISMS-Helper/issues/1357)) ([e2e7c92](https://github.com/moag1000/Little-ISMS-Helper/commit/e2e7c92cdbfc1b35db5166b63c9da46541d6a80c))
+* **policy:** Richtlinie in Prüfung bleibt unverändert, Titel statt Dateiname, Text auf der Quittierseite ([#1315](https://github.com/moag1000/Little-ISMS-Helper/issues/1315)) ([e44632b](https://github.com/moag1000/Little-ISMS-Helper/commit/e44632bc6eb13ce610b031e31cd3874f502f7155))
+* **policy:** Umlaute, Begriffe der Leitlinie und Fristen am Primärtext in allen Vorlagen (N4 Teil 1) ([#1329](https://github.com/moag1000/Little-ISMS-Helper/issues/1329)) ([4dd1c0e](https://github.com/moag1000/Little-ISMS-Helper/commit/4dd1c0e73bdc4122d30f2ce58d181c53b9b0986f))
+* **privacy:** Datenpannen-Entwurf aus Vorfall ohne Pflichttexte (S43) ([#1292](https://github.com/moag1000/Little-ISMS-Helper/issues/1292)) ([310790b](https://github.com/moag1000/Little-ISMS-Helper/commit/310790b42b2ed5b0c9f855c6c98f03373dfb0abb))
+* **privacy:** Kontaktdaten in Notfallplan, Schulung und Übung schützen (S39) ([#1287](https://github.com/moag1000/Little-ISMS-Helper/issues/1287)) ([d013835](https://github.com/moag1000/Little-ISMS-Helper/commit/d0138359498950c65e9db16d252fcdc5355fb4e0))
+* **quickfix:** Update-Snapshots geschützt und befristet (S40) ([#1286](https://github.com/moag1000/Little-ISMS-Helper/issues/1286)) ([b5f5296](https://github.com/moag1000/Little-ISMS-Helper/commit/b5f52961d4dcd576993cf0302ba490ced7dd2b41))
+* **restore:** Einstellungsschalter, Freigaben und Ketten am Rand schließen (S42) ([#1290](https://github.com/moag1000/Little-ISMS-Helper/issues/1290)) ([7e33e40](https://github.com/moag1000/Little-ISMS-Helper/commit/7e33e40db7c79614db55436bb071158cf5bac488))
+* **tour:** Guided Tours zeigen wieder auf vorhandene Ziele ([#1260](https://github.com/moag1000/Little-ISMS-Helper/issues/1260)) ([63a330d](https://github.com/moag1000/Little-ISMS-Helper/commit/63a330d46013fcea157443ed90da32b5e9fff87b)), closes [#1211](https://github.com/moag1000/Little-ISMS-Helper/issues/1211)
+* **ui:** fa-* classes without rule: remove dead modifiers, add rules for review tiles and SSO preset selection ([#1336](https://github.com/moag1000/Little-ISMS-Helper/issues/1336)) ([867e68e](https://github.com/moag1000/Little-ISMS-Helper/commit/867e68ea229c0f278c0b7c155d65dfbc8e1be67f))
+* **ui:** fehlende fa-*-Varianten umstellen, Vertragstest für Klassen ohne CSS-Regel ([#1331](https://github.com/moag1000/Little-ISMS-Helper/issues/1331)) ([ea35393](https://github.com/moag1000/Little-ISMS-Helper/commit/ea35393acb28ac08f07c4035dae071cd5af5d832))
+* **workflow:** start approval chains only on records of the acting organisation (S38) ([#1262](https://github.com/moag1000/Little-ISMS-Helper/issues/1262)) ([30b4397](https://github.com/moag1000/Little-ISMS-Helper/commit/30b43975f188c7a890ec1e719662238c787eaf4f))
+
+
+### Performance
+
+* **asset:** Asset-Detail ohne Abfrage je Anforderung ([#1350](https://github.com/moag1000/Little-ISMS-Helper/issues/1350)) ([af9d1a6](https://github.com/moag1000/Little-ISMS-Helper/commit/af9d1a6c168e0d0f6f590824e96b495a527b23ac))
+* **inbox:** Mein Tag, Vorfallsliste, Dashboard ohne Abfrage je Datensatz ([#1345](https://github.com/moag1000/Little-ISMS-Helper/issues/1345)) ([f407245](https://github.com/moag1000/Little-ISMS-Helper/commit/f407245993c1a5af0128e7021034b88e7f014289))
+* **list:** 39 Listen in SQL blättern, Gate-101-Baseline 80 → 39 ([#1289](https://github.com/moag1000/Little-ISMS-Helper/issues/1289)) ([4e29e77](https://github.com/moag1000/Little-ISMS-Helper/commit/4e29e774c5f177fc84a752a7ad69f80a5332f407))
+* **list:** Berichte, Dashboards, BC-Listen in SQL, Gate-101-Baseline 39 → 25 ([#1297](https://github.com/moag1000/Little-ISMS-Helper/issues/1297)) ([eb07570](https://github.com/moag1000/Little-ISMS-Helper/commit/eb0757069f75749bc048a43dd7010d6ff2199841))
+* **load:** Dashboard und Compliance gebündelt abfragen (W12 Teil 2) ([#1280](https://github.com/moag1000/Little-ISMS-Helper/issues/1280)) ([2b28cdc](https://github.com/moag1000/Little-ISMS-Helper/commit/2b28cdce3ca5636d78c18afbc4cd06d24942baf3))
+* **my-day:** Last von Mein Tag und Scheduler senken (W12) ([#1278](https://github.com/moag1000/Little-ISMS-Helper/issues/1278)) ([a9796e8](https://github.com/moag1000/Little-ISMS-Helper/commit/a9796e84b8c26f91ef536d1909f8ff14e9e8515a))
+
+
+### Changed
+
+* **policy:** Normtabelle als einzige Quelle weiterer Normen ([#1352](https://github.com/moag1000/Little-ISMS-Helper/issues/1352)) ([8f23356](https://github.com/moag1000/Little-ISMS-Helper/commit/8f23356a31967f58d844bfad2d61cdcbef4451d9))
+
+
+### Documentation
+
+* .git-blame-ignore-revs für das PSR-12-Reformat (F1) ([#1324](https://github.com/moag1000/Little-ISMS-Helper/issues/1324)) ([ac382a9](https://github.com/moag1000/Little-ISMS-Helper/commit/ac382a918937459ef17305b65ece3b4fbf279cd3))
+* **compliance:** BSI-Primärquellen (TR-02102-1, PQC, 300-1) und DORA-Meldeakte 2025/301, 2025/302 ([#1321](https://github.com/moag1000/Little-ISMS-Helper/issues/1321)) ([3c6374a](https://github.com/moag1000/Little-ISMS-Helper/commit/3c6374ab120a5e01057b56dc36ca14f410d1a772))
+* **compliance:** DSGVO, BDSG, BSIG 2025, KRITISDachG, BSI-KritisV, CTPP-Liste ([#1333](https://github.com/moag1000/Little-ISMS-Helper/issues/1333)) ([06601d2](https://github.com/moag1000/Little-ISMS-Helper/commit/06601d244fab9252d5fa66271eb13476764113a9))
+* **compliance:** Primärtexte DORA (inkl. RTS/ITS) und NIS-2 als PDF ([#1317](https://github.com/moag1000/Little-ISMS-Helper/issues/1317)) ([7243bba](https://github.com/moag1000/Little-ISMS-Helper/commit/7243bba3eae47757af0875b9c5b8352610813122))
+* **skills:** 27005- und 27701-Gliederung an Verlagsvorschau belegt, 2018-Struktur und erfundene 27701-Kapitel markiert ([#1338](https://github.com/moag1000/Little-ISMS-Helper/issues/1338)) ([67c1952](https://github.com/moag1000/Little-ISMS-Helper/commit/67c1952aa13ee06063c1a3460bb6213ea9057683))
+* **skills:** BDSG am Gesetzestext geprüft, DSGVO als ungeprüft markiert ([#1330](https://github.com/moag1000/Little-ISMS-Helper/issues/1330)) ([89bcd1a](https://github.com/moag1000/Little-ISMS-Helper/commit/89bcd1aea7d2b8a9a522963593154fc99be2fcf9))
+* **skills:** DORA-Rechtsakte korrigiert, Abgrenzung, Grundschutz++/PQC, UX-Erkenntnisse ([#1298](https://github.com/moag1000/Little-ISMS-Helper/issues/1298)) ([62f5221](https://github.com/moag1000/Little-ISMS-Helper/commit/62f5221a88c4fd525312c628518fdfc889bd9d50))
+* **skills:** DSGVO, BSIG, KRITIS-Dachgesetz, BSI-KritisV und CTPP-Liste am Text belegt, Fehler korrigiert ([#1343](https://github.com/moag1000/Little-ISMS-Helper/issues/1343)) ([95a8528](https://github.com/moag1000/Little-ISMS-Helper/commit/95a85288e95c259a5af6891e1b365508fc95f0a3))
+* **skills:** erfundene und falsche ISO-/DORA-Teile löschen statt markieren ([#1341](https://github.com/moag1000/Little-ISMS-Helper/issues/1341)) ([e0a307f](https://github.com/moag1000/Little-ISMS-Helper/commit/e0a307fa7f005c38bbb3fbeca780514e7b81cc26))
+* **skills:** Inventur gegen Primärtexte, BSI-PDFs und Code ([#1325](https://github.com/moag1000/Little-ISMS-Helper/issues/1325)) ([8bb9bfc](https://github.com/moag1000/Little-ISMS-Helper/commit/8bb9bfc2baf5e49e3e1b0204a4c33c6e502bb45c))
+* **skills:** NIS-2- und DORA-Artikelangaben der Skills am Originaltext geprüft und korrigiert ([#1320](https://github.com/moag1000/Little-ISMS-Helper/issues/1320)) ([3d61bc5](https://github.com/moag1000/Little-ISMS-Helper/commit/3d61bc50cf481f6508f82691ce8b9a479d4c61fb))
+* **skills:** Skills auf belegten Stand (BSI, KRITIS, PQC, DORA, Entity-Angaben) ([#1314](https://github.com/moag1000/Little-ISMS-Helper/issues/1314)) ([63fbbbb](https://github.com/moag1000/Little-ISMS-Helper/commit/63fbbbb97048be02fb7e76ca1d3ae2dee24ff63c))
+* **skills:** UX-Skill um Erkenntnisse aus anderen Projekten ergänzen ([#1326](https://github.com/moag1000/Little-ISMS-Helper/issues/1326)) ([2deca18](https://github.com/moag1000/Little-ISMS-Helper/commit/2deca18d97a1bbaeaaee8716dd594ac0f2f9aaf1))
+* **skills:** W15-Punkte im UX-Skill am Code bestätigt ([#1306](https://github.com/moag1000/Little-ISMS-Helper/issues/1306)) ([c5cea33](https://github.com/moag1000/Little-ISMS-Helper/commit/c5cea33013c23337330a391ca750454dbe9814cf))
+
 ## [4.1.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.0.0...v4.1.0) (2026-11-21)
 
 
