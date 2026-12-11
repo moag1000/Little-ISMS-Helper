@@ -20,7 +20,7 @@ final class DocumentReviewCheckTest extends TestCase
         $doc = $this->createMock(Document::class);
         $doc->method('getCategory')->willReturn($category);
         $doc->method('getStatus')->willReturn($status);
-        $doc->method('getNextReviewDate')->willReturn($nextReview);
+        $doc->method('getNextReviewDate')->willReturn(\App\Util\ImmutableDate::of($nextReview));
 
         return $doc;
     }

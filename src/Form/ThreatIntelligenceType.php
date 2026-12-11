@@ -130,11 +130,13 @@ final class ThreatIntelligenceType extends AbstractType implements SectionMapInt
                 'choice_translation_domain' => 'threat',
             ])
             ->add('detectionDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'field.detection_date',
                 'required' => true,
                 'widget' => 'single_text',
             ])
             ->add('mitigationDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'field.mitigation_date',
                 'required' => false,
                 'widget' => 'single_text',

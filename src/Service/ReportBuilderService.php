@@ -601,7 +601,7 @@ final class ReportBuilderService
             foreach ($params as $name => $value) {
                 $qb->setParameter($name, $value, match (true) {
                     $value instanceof DateTimeImmutable => Types::DATETIME_IMMUTABLE,
-                    $value instanceof \DateTimeInterface => Types::DATETIME_MUTABLE,
+                    $value instanceof \DateTime => Types::DATETIME_MUTABLE,
                     default => null,
                 });
             }

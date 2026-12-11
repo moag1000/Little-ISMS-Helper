@@ -610,7 +610,7 @@ class RiskForecastServiceTest extends TestCase
         $risk->method('getTitle')->willReturn($title);
         $risk->method('getInherentRiskLevel')->willReturn($inherentLevel);
         $risk->method('getStatus')->willReturn(\App\Enum\RiskStatus::tryFrom($status));
-        $risk->method('getCreatedAt')->willReturn($createdAt);
+        $risk->method('getCreatedAt')->willReturn(\App\Util\ImmutableDate::of($createdAt));
         $risk->method('getUpdatedAt')->willReturn(null);
         return $risk;
     }
@@ -622,8 +622,8 @@ class RiskForecastServiceTest extends TestCase
         $risk->method('getTitle')->willReturn($title);
         $risk->method('getInherentRiskLevel')->willReturn($inherentLevel);
         $risk->method('getStatus')->willReturn(\App\Enum\RiskStatus::tryFrom($status));
-        $risk->method('getCreatedAt')->willReturn($createdAt);
-        $risk->method('getUpdatedAt')->willReturn($updatedAt);
+        $risk->method('getCreatedAt')->willReturn(\App\Util\ImmutableDate::of($createdAt));
+        $risk->method('getUpdatedAt')->willReturn(\App\Util\ImmutableDate::of($updatedAt));
         return $risk;
     }
 
@@ -634,7 +634,7 @@ class RiskForecastServiceTest extends TestCase
         $risk->method('getTitle')->willReturn($title);
         $risk->method('getInherentRiskLevel')->willReturn($inherentLevel);
         $risk->method('getStatus')->willReturn(\App\Enum\RiskStatus::tryFrom($status));
-        $risk->method('getCreatedAt')->willReturn(new \DateTime()); // createdAt typically not null
+        $risk->method('getCreatedAt')->willReturn(\App\Util\ImmutableDate::of(new \DateTime())); // createdAt typically not null
         $risk->method('getUpdatedAt')->willReturn(null);
         return $risk;
     }

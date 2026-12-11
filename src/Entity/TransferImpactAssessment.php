@@ -174,8 +174,8 @@ class TransferImpactAssessment
     /**
      * Date when the assessment was finalised (status = assessed).
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $assessedAt = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $assessedAt = null;
 
     /**
      * User who performed / finalised the assessment.
@@ -197,8 +197,8 @@ class TransferImpactAssessment
      * Re-evaluation date (deadline type `tia_review`); set to one year after
      * the assessment when left empty.
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $nextReviewDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     // ============================================================================
     // Optimistic locking (Lifecycle X.1)
@@ -390,14 +390,14 @@ class TransferImpactAssessment
         return $this;
     }
 
-    public function getAssessedAt(): ?DateTimeInterface
+    public function getAssessedAt(): ?DateTimeImmutable
     {
         return $this->assessedAt;
     }
 
     public function setAssessedAt(?DateTimeInterface $assessedAt): static
     {
-        $this->assessedAt = $assessedAt;
+        $this->assessedAt = \App\Util\ImmutableDate::of($assessedAt);
         return $this;
     }
 
@@ -473,14 +473,14 @@ class TransferImpactAssessment
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = \App\Util\ImmutableDate::of($nextReviewDate);
 
         return $this;
     }

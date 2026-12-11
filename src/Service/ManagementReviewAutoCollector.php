@@ -63,7 +63,7 @@ final class ManagementReviewAutoCollector
             $this->translator->trans('management_review.auto_collect.title_prefix', [], 'management_review'),
             $referenceDate->format('Y-m-d')
         ));
-        $review->setReviewDate($referenceDate instanceof \DateTime ? $referenceDate : new \DateTime($referenceDate->format('Y-m-d')));
+        $review->setReviewDate(DateTimeImmutable::createFromInterface($referenceDate)->setTime(0, 0));
         $review->setStatus('planned'); // @phpstan-ignore lifecycle.directSetStatus (initial state on pre-persist entity; 'planned' is the management_review_lifecycle initial_marking, replacing legacy 'draft' value which was never a valid management_review status)
         $review->setCreatedAt(new DateTimeImmutable());
 

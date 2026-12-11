@@ -40,6 +40,7 @@ final class AccessReviewCampaignType extends AbstractType
                 'multiple' => false,
             ])
             ->add('dueDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label'   => 'access_review.field.due_date',
                 'widget'  => 'single_text',
             ]);

@@ -259,6 +259,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             ])
             // @intentional-bind: shown read-only, disabled fields are not submitted, the workflow's value stays
             ->add('acceptanceApprovedAt', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk.field.acceptance_approved_at',
                 'widget' => 'single_text',
                 'required' => false,
@@ -281,6 +282,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
             // silent" after the approver leaves the org or threat changes.
             // @intentional-bind: shown read-only, disabled fields are not submitted, the request's value stays
             ->add('acceptanceExpiryDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk.field.acceptance_expiry_date',
                 'widget' => 'single_text',
                 'required' => false,
@@ -346,6 +348,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
                 'choice_translation_domain' => 'risk',
             ])
             ->add('reviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk.field.review_date',
                 'widget' => 'single_text',
                 'required' => false,

@@ -12,6 +12,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Attribute\OnlyCalledFrom;
+use App\Util\ImmutableDate;
 use Symfony\Component\Serializer\Attribute\Groups;
 use DateTimeInterface;
 use DateTimeImmutable;
@@ -143,11 +144,11 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['document:read'])]
-    private ?DateTimeInterface $uploadedAt = null;
+    private ?DateTimeImmutable $uploadedAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['document:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $sha256Hash = null;
@@ -346,9 +347,9 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
      * date are treated as "no scheduled review" — typically uploads from
      * before LB-8.
      */
-    #[ORM\Column(name: 'next_review_date', type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(name: 'next_review_date', type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['document:read'])]
-    private ?DateTimeInterface $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     /**
      * Cadence in months for the review-cycle. Default 12
@@ -594,22 +595,22 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return $this->ownerPerson?->getFullName()
             ?? $this->uploadedBy?->getFullName();
     }
-    public function getUploadedAt(): ?DateTimeInterface
+    public function getUploadedAt(): ?DateTimeImmutable
     {
         return $this->uploadedAt;
     }
     public function setUploadedAt(?DateTimeInterface $uploadedAt): static
     {
-        $this->uploadedAt = $uploadedAt;
+        $this->uploadedAt = ImmutableDate::of($uploadedAt);
         return $this;
     }
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
     public function getSha256Hash(): ?string
@@ -862,14 +863,14 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = ImmutableDate::of($nextReviewDate);
         return $this;
     }
 

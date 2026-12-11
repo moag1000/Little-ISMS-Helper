@@ -100,13 +100,13 @@ class ISMSContext
     #[Groups(['isms_context:read', 'isms_context:write'])]
     private ?string $rolesAndResponsibilities = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['isms_context:read', 'isms_context:write'])]
-    private ?DateTimeInterface $lastReviewDate = null;
+    private ?DateTimeImmutable $lastReviewDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['isms_context:read', 'isms_context:write'])]
-    private ?DateTimeInterface $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['isms_context:read'])]
@@ -273,25 +273,25 @@ class ISMSContext
         return $this;
     }
 
-    public function getLastReviewDate(): ?DateTimeInterface
+    public function getLastReviewDate(): ?DateTimeImmutable
     {
         return $this->lastReviewDate;
     }
 
     public function setLastReviewDate(?DateTimeInterface $lastReviewDate): static
     {
-        $this->lastReviewDate = $lastReviewDate;
+        $this->lastReviewDate = \App\Util\ImmutableDate::of($lastReviewDate);
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = \App\Util\ImmutableDate::of($nextReviewDate);
         return $this;
     }
 

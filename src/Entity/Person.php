@@ -11,13 +11,13 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use App\Attribute\ManagerOrResponsibleField;
+use App\Util\ImmutableDate;
 use App\Attribute\PersonalDataResource;
 use App\Attribute\RequiresModule;
 use App\Entity\Trait\VersionedTrait;
 use App\Repository\PersonRepository;
 use App\State\TenantAwareStateProcessor;
 use App\Validator\Constraint\SameTenantOwner;
-use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -114,15 +114,15 @@ class Person
     #[Groups(['person:read', 'person:write'])]
     private ?string $notes = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['person:read', 'person:write'])]
     #[ManagerOrResponsibleField('Access validity of a person is identity administration (ISO 27001 A.5.16, A.5.18)')]
-    private ?DateTimeInterface $accessValidFrom = null;
+    private ?DateTimeImmutable $accessValidFrom = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['person:read', 'person:write'])]
     #[ManagerOrResponsibleField('Access validity of a person is identity administration (ISO 27001 A.5.16, A.5.18)')]
-    private ?DateTimeInterface $accessValidUntil = null;
+    private ?DateTimeImmutable $accessValidUntil = null;
 
     /** @var Collection<int, PhysicalAccessLog> */
     #[ORM\OneToMany(targetEntity: PhysicalAccessLog::class, mappedBy: 'person')]
@@ -134,11 +134,11 @@ class Person
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['person:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['person:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * Net ISMS availability (0.0…1.0) for resource planning.
@@ -306,25 +306,25 @@ class Person
         return $this;
     }
 
-    public function getAccessValidFrom(): ?DateTimeInterface
+    public function getAccessValidFrom(): ?DateTimeImmutable
     {
         return $this->accessValidFrom;
     }
 
     public function setAccessValidFrom(?DateTimeInterface $accessValidFrom): static
     {
-        $this->accessValidFrom = $accessValidFrom;
+        $this->accessValidFrom = ImmutableDate::of($accessValidFrom);
         return $this;
     }
 
-    public function getAccessValidUntil(): ?DateTimeInterface
+    public function getAccessValidUntil(): ?DateTimeImmutable
     {
         return $this->accessValidUntil;
     }
 
     public function setAccessValidUntil(?DateTimeInterface $accessValidUntil): static
     {
-        $this->accessValidUntil = $accessValidUntil;
+        $this->accessValidUntil = ImmutableDate::of($accessValidUntil);
         return $this;
     }
 
@@ -366,25 +366,25 @@ class Person
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -393,7 +393,7 @@ class Person
      */
     public function hasValidAccess(): bool
     {
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
 
         if (!$this->active) {
             return false;

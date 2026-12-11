@@ -77,11 +77,11 @@ final class ManagementReportService
     /**
      * Get executive summary data for management dashboard
      *
-     * @param ?\DateTime $from Optional start date filter (by creation date)
-     * @param ?\DateTime $to Optional end date filter (by creation date)
+     * @param ?\DateTimeInterface $from Optional start date filter (by creation date)
+     * @param ?\DateTimeInterface $to Optional end date filter (by creation date)
      * @return array Executive summary with key metrics
      */
-    public function getExecutiveSummary(?\DateTime $from = null, ?\DateTime $to = null): array
+    public function getExecutiveSummary(?\DateTimeInterface $from = null, ?\DateTimeInterface $to = null): array
     {
         // Risk analysis: each risk in its own organisation's scale (ISO 27001 6.1.2 b), counted in SQL.
         $riskFigures = $this->riskFigures($this->riskQuery([], $from, $to));
@@ -138,11 +138,11 @@ final class ManagementReportService
      * Get comprehensive risk management report data
      *
      * @param array $filters Optional filters (status, category, owner)
-     * @param ?\DateTime $from Optional start date filter (by creation date)
-     * @param ?\DateTime $to Optional end date filter (by creation date)
+     * @param ?\DateTimeInterface $from Optional start date filter (by creation date)
+     * @param ?\DateTimeInterface $to Optional end date filter (by creation date)
      * @return array Risk management report data
      */
-    public function getRiskManagementReport(array $filters = [], ?\DateTime $from = null, ?\DateTime $to = null): array
+    public function getRiskManagementReport(array $filters = [], ?\DateTimeInterface $from = null, ?\DateTimeInterface $to = null): array
     {
         $query = $this->riskQuery($filters, $from, $to);
 
@@ -203,18 +203,18 @@ final class ManagementReportService
     public function getRiskTrendData(int $months = 12): array
     {
         $trends = [];
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
 
         for ($i = $months - 1; $i >= 0; $i--) {
-            $monthStart = (clone $now)->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
-            $monthEnd = (clone $monthStart)->modify('last day of this month')->setTime(23, 59, 59);
+            $monthStart = $now->modify("-{$i} months")->modify('first day of this month')->setTime(0, 0);
+            $monthEnd = $monthStart->modify('last day of this month')->setTime(23, 59, 59);
 
             // Cumulative: risks that EXISTED at month-end (created before it); closed risks no
             // longer represent active exposure.
             $existing = $this->riskRepository->createQueryBuilder('r')
                 ->where('r.createdAt <= :monthEnd')
                 ->andWhere('(r.status IS NULL OR r.status != :closed)')
-                ->setParameter('monthEnd', $monthEnd, Types::DATETIME_MUTABLE)
+                ->setParameter('monthEnd', $monthEnd, Types::DATETIME_IMMUTABLE)
                 ->setParameter('closed', RiskStatus::Closed);
             $existingAtMonthEnd = 0;
             $highCriticalAtMonthEnd = 0;
@@ -332,11 +332,11 @@ final class ManagementReportService
     /**
      * Get compliance status report across all frameworks
      *
-     * @param ?\DateTime $from Optional start date filter
-     * @param ?\DateTime $to Optional end date filter
+     * @param ?\DateTimeInterface $from Optional start date filter
+     * @param ?\DateTimeInterface $to Optional end date filter
      * @return array Compliance status data
      */
-    public function getComplianceStatusReport(?\DateTime $from = null, ?\DateTime $to = null): array
+    public function getComplianceStatusReport(?\DateTimeInterface $from = null, ?\DateTimeInterface $to = null): array
     {
         // @bounded-load: global catalogue of compliance frameworks (a few dozen rows)
         $frameworks = $this->complianceFrameworkRepository->findAll();
@@ -762,7 +762,7 @@ final class ManagementReportService
             foreach ($params as $name => $value) {
                 $qb->setParameter($name, $value, match (true) {
                     $value instanceof DateTimeImmutable => Types::DATETIME_IMMUTABLE,
-                    $value instanceof \DateTimeInterface => Types::DATETIME_MUTABLE,
+                    $value instanceof \DateTime => Types::DATETIME_MUTABLE,
                     default => null,
                 });
             }
@@ -832,16 +832,16 @@ final class ManagementReportService
      *
      * @param array<string, mixed> $filters
      */
-    private function riskQuery(array $filters, ?\DateTime $from, ?\DateTime $to): QueryBuilder
+    private function riskQuery(array $filters, ?\DateTimeInterface $from, ?\DateTimeInterface $to): QueryBuilder
     {
         $qb = $this->riskRepository->createQueryBuilder('r');
         // A risk without creation date passes the date range, as before.
         if ($from !== null) {
-            $qb->andWhere('(r.createdAt IS NULL OR r.createdAt >= :from)')->setParameter('from', $from, Types::DATETIME_MUTABLE);
+            $qb->andWhere('(r.createdAt IS NULL OR r.createdAt >= :from)')->setParameter('from', DateTimeImmutable::createFromInterface($from), Types::DATETIME_IMMUTABLE);
         }
         if ($to !== null) {
             $qb->andWhere('(r.createdAt IS NULL OR r.createdAt <= :to)')
-                ->setParameter('to', (clone $to)->setTime(23, 59, 59), Types::DATETIME_MUTABLE);
+                ->setParameter('to', DateTimeImmutable::createFromInterface($to)->setTime(23, 59, 59), Types::DATETIME_IMMUTABLE);
         }
         if (!empty($filters['status'])) {
             // Accept the enum or its backing value (e.g. a query parameter).

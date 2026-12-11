@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Util\LikePattern;
-use DateTime;
+use DateTimeImmutable;
+use DateTimeInterface;
 use App\Entity\PhysicalAccessLog;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -23,19 +24,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find unauthorized access attempts
      */
-    public function findUnauthorizedAccess(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findUnauthorizedAccess(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.authorized = :authorized')
             ->setParameter('authorized', false)
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -46,19 +47,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find denied access attempts
      */
-    public function findDeniedAccess(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findDeniedAccess(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.accessType = :type')
             ->setParameter('type', 'denied')
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -69,19 +70,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find forced entry incidents
      */
-    public function findForcedEntry(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findForcedEntry(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.accessType = :type')
             ->setParameter('type', 'forced_entry')
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -92,19 +93,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find after-hours access
      */
-    public function findAfterHoursAccess(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findAfterHoursAccess(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.afterHours = :afterHours')
             ->setParameter('afterHours', true)
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -115,18 +116,18 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find access logs with alerts
      */
-    public function findWithAlerts(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findWithAlerts(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.alertLevel IS NOT NULL')
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -137,19 +138,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find access by person
      */
-    public function findByPerson(string $personName, ?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findByPerson(string $personName, ?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.personName LIKE :personName')
             ->setParameter('personName', LikePattern::contains($personName))
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -160,19 +161,19 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Find access by location
      */
-    public function findByLocation(string $location, ?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function findByLocation(string $location, ?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.location = :location')
             ->setParameter('location', $location)
             ->orderBy('p.accessTime', \SortDirection::Descending);
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -183,16 +184,16 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Get access statistics
      */
-    public function getStatistics(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function getStatistics(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -215,18 +216,18 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Get count by access type
      */
-    private function getCountByType(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    private function getCountByType(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->select('p.accessType as type, COUNT(p.id) as count')
             ->groupBy('p.accessType');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -244,18 +245,18 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Get count by location
      */
-    private function getCountByLocation(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    private function getCountByLocation(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->select('p.location, COUNT(p.id) as count')
             ->groupBy('p.location');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -273,18 +274,18 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
     /**
      * Get count by authentication method
      */
-    private function getCountByAuthMethod(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    private function getCountByAuthMethod(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('p')
             ->select('p.authenticationMethod as method, COUNT(p.id) as count')
             ->groupBy('p.authenticationMethod');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('p.accessTime <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -304,7 +305,7 @@ class PhysicalAccessLogRepository extends ServiceEntityRepository
      */
     public function findRecentSecurityIncidents(int $days = 7): array
     {
-        $startDate = new DateTime()->modify("-$days days");
+        $startDate = new DateTimeImmutable()->modify("-$days days");
 
         $queryBuilder = $this->createQueryBuilder('p')
             ->andWhere('p.accessTime >= :startDate')

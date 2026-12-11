@@ -33,8 +33,8 @@ class ManagementReview
     #[Assert\NotBlank]
     private ?string $title = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?DateTimeInterface $reviewDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?DateTimeImmutable $reviewDate = null;
 
     /** @var Collection<int, User> */
     #[ORM\ManyToMany(targetEntity: User::class)]
@@ -160,7 +160,7 @@ class ManagementReview
 
     /** Periodic review date — ≥1× per year required by §9.3 */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     /** Formal meeting-minutes document reference (§7.5.3) */
     #[ORM\ManyToOne(targetEntity: Document::class)]
@@ -203,14 +203,14 @@ class ManagementReview
         return $this;
     }
 
-    public function getReviewDate(): ?DateTimeInterface
+    public function getReviewDate(): ?DateTimeImmutable
     {
         return $this->reviewDate;
     }
 
     public function setReviewDate(?DateTimeInterface $reviewDate): static
     {
-        $this->reviewDate = $reviewDate;
+        $this->reviewDate = \App\Util\ImmutableDate::of($reviewDate);
         return $this;
     }
 
@@ -601,12 +601,12 @@ class ManagementReview
         return $this;
     }
 
-    public function getNextReviewDate(): ?\DateTimeImmutable
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
-    public function setNextReviewDate(?\DateTimeImmutable $nextReviewDate): static
+    public function setNextReviewDate(?DateTimeImmutable $nextReviewDate): static
     {
         $this->nextReviewDate = $nextReviewDate;
         return $this;

@@ -110,7 +110,7 @@ final class FulfillmentOverrideController extends AbstractController
         $percentage = $request->request->get('percentage');
 
         if (mb_strlen($reason) < self::MIN_REASON_LENGTH || !is_numeric($percentage)
-            || !$reviewDue instanceof \DateTime || $reviewDue < new \DateTime('today')) {
+            || !$reviewDue instanceof \DateTimeInterface || $reviewDue < new \DateTimeImmutable('today')) {
             $this->addFlash('warning', $this->translator->trans('compliance.fulfillment_rule.flash.override_invalid', ['%min%' => self::MIN_REASON_LENGTH], 'compliance'));
 
             return $this->backToRequirement($requirement);
@@ -121,7 +121,7 @@ final class FulfillmentOverrideController extends AbstractController
             $fulfillment,
             max(0, min(100, (int) $percentage)),
             $reason,
-            DateTimeImmutable::createFromMutable($reviewDue),
+            DateTimeImmutable::createFromInterface($reviewDue),
             $user instanceof User ? $user : null,
         );
         $this->derivation->save($fulfillment);
@@ -166,8 +166,8 @@ final class FulfillmentOverrideController extends AbstractController
         }
         $today = new DateTimeImmutable('today');
         $next = InputDate::ymd($request->request->get('next_review'));
-        $next = $next instanceof \DateTime && $next > new \DateTime('today')
-            ? DateTimeImmutable::createFromMutable($next)
+        $next = $next instanceof \DateTimeInterface && $next > new \DateTimeImmutable('today')
+            ? DateTimeImmutable::createFromInterface($next)
             : $today->modify(sprintf('+%d months', self::REVIEW_CADENCE_MONTHS));
         $fulfillment->setLastReviewDate($today);
         $fulfillment->setNextReviewDate($next);

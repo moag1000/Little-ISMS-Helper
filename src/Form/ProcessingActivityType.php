@@ -494,6 +494,7 @@ final class ProcessingActivityType extends AbstractType implements SectionMapInt
                 'choice_translation_domain' => 'privacy',
             ])
             ->add('dpiaDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'processing_activity.form.dpia_date',
                 'widget' => 'single_text',
                 'required' => false,
@@ -581,17 +582,20 @@ final class ProcessingActivityType extends AbstractType implements SectionMapInt
                 'choice_translation_domain' => 'privacy',
             ])
             ->add('startDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'processing_activity.form.start_date',
                 'widget' => 'single_text',
                 'required' => false,
             ])
             ->add('endDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'processing_activity.form.end_date',
                 'help' => 'processing_activity.help.end_date',
                 'widget' => 'single_text',
                 'required' => false,
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'processing_activity.form.next_review_date',
                 'help' => 'processing_activity.help.next_review_date',
                 'widget' => 'single_text',

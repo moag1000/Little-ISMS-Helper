@@ -322,7 +322,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getReferenceNumber')->willReturn('DPIA-2025-001');
         $dpia->method('getReviewFrequencyMonths')->willReturn(12);
         $dpia->method('getResidualRiskLevel')->willReturn('medium');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime()); // Art. 35(2) gate satisfied
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable()); // Art. 35(2) gate satisfied
         $dpia->method('getProcessingActivity')->willReturn(null);
 
         $this->lifecycleService->expects($this->once())->method('transition')
@@ -351,7 +351,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getReferenceNumber')->willReturn('DPIA-2025-001');
         $dpia->method('getReviewFrequencyMonths')->willReturn(0);
         $dpia->method('getResidualRiskLevel')->willReturn('low');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime()); // Art. 35(2) gate satisfied
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable()); // Art. 35(2) gate satisfied
         $dpia->method('getProcessingActivity')->willReturn($processingActivity);
 
         $this->entityManager->expects($this->exactly(2))->method('flush');
@@ -387,7 +387,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getId')->willReturn(1);
         $dpia->method('getStatus')->willReturn('in_review');
         $dpia->method('getReferenceNumber')->willReturn('DPIA-2025-001');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getResidualRiskLevel')->willReturn('high');
         $dpia->method('getSupervisoryConsultationDate')->willReturn(null);
 
@@ -408,7 +408,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getId')->willReturn(1);
         $dpia->method('getStatus')->willReturn('in_review');
         $dpia->method('getReferenceNumber')->willReturn('DPIA-2025-001');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getResidualRiskLevel')->willReturn('critical');
         $dpia->method('getSupervisoryConsultationDate')->willReturn(null);
 
@@ -429,9 +429,9 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getStatus')->willReturn('in_review');
         $dpia->method('getReferenceNumber')->willReturn('DPIA-2025-001');
         $dpia->method('getReviewFrequencyMonths')->willReturn(0);
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getResidualRiskLevel')->willReturn('high');
-        $dpia->method('getSupervisoryConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getSupervisoryConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getProcessingActivity')->willReturn(null);
 
         $this->lifecycleService->expects($this->once())->method('transition')
@@ -737,7 +737,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getTechnicalMeasures')->willReturn('Encryption, access control');
         $dpia->method('getOrganizationalMeasures')->willReturn('Training, policies');
         $dpia->method('getStatus')->willReturn('approved');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getRequiresSupervisoryConsultation')->willReturn(true);
         $dpia->method('getSupervisoryConsultationDate')->willReturn(null);
         $dpia->method('getResidualRiskLevel')->willReturn('low');
@@ -836,8 +836,8 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getTitle')->willReturn('Test DPIA');
         $dpia->method('getCompletenessPercentage')->willReturn(100);
         $dpia->method('isComplete')->willReturn(true);
-        $dpia->method('getApprovalDate')->willReturn(new DateTime());
-        $dpia->method('getNextReviewDate')->willReturn(new DateTime('+1 year'));
+        $dpia->method('getApprovalDate')->willReturn(new \DateTimeImmutable());
+        $dpia->method('getNextReviewDate')->willReturn(new \DateTimeImmutable('+1 year'));
 
         $report = $this->service->generateComplianceReport($dpia);
 
@@ -921,7 +921,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getTechnicalMeasures')->willReturn('Encryption, access control');
         $dpia->method('getOrganizationalMeasures')->willReturn('Training, policies');
         $dpia->method('getStatus')->willReturn('approved');
-        $dpia->method('getDpoConsultationDate')->willReturn(new DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getRequiresSupervisoryConsultation')->willReturn(false);
         $dpia->method('getSupervisoryConsultationDate')->willReturn(null);
         $dpia->method('getResidualRiskLevel')->willReturn('low');

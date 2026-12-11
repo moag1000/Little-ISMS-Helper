@@ -115,13 +115,13 @@ class ThreatIntelligence
     #[ORM\Column(name: 'lock_version', type: 'integer', options: ['default' => 0])]
     private int $lockVersion = 0;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Groups(['threat:read', 'threat:write'])]
-    private ?DateTimeInterface $detectionDate = null;
+    private ?DateTimeImmutable $detectionDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['threat:read', 'threat:write'])]
-    private ?DateTimeInterface $mitigationDate = null;
+    private ?DateTimeImmutable $mitigationDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['threat:read', 'threat:write'])]
@@ -237,7 +237,7 @@ class ThreatIntelligence
     public function __construct()
     {
         $this->createdAt = new DateTimeImmutable();
-        $this->detectionDate = new \DateTime(); // mutable `date` column
+        $this->detectionDate = new DateTimeImmutable(); // mutable `date` column
         $this->affectedAssets = new ArrayCollection();
         $this->resultingIncidents = new ArrayCollection();
         $this->assignedDeputyPersons = new ArrayCollection();
@@ -369,25 +369,25 @@ class ThreatIntelligence
         return ThreatIntelligenceStatus::tryFrom($this->status);
     }
 
-    public function getDetectionDate(): ?DateTimeInterface
+    public function getDetectionDate(): ?DateTimeImmutable
     {
         return $this->detectionDate;
     }
 
     public function setDetectionDate(?DateTimeInterface $detectionDate): static
     {
-        $this->detectionDate = $detectionDate;
+        $this->detectionDate = \App\Util\ImmutableDate::of($detectionDate);
         return $this;
     }
 
-    public function getMitigationDate(): ?DateTimeInterface
+    public function getMitigationDate(): ?DateTimeImmutable
     {
         return $this->mitigationDate;
     }
 
     public function setMitigationDate(?DateTimeInterface $mitigationDate): static
     {
-        $this->mitigationDate = $mitigationDate;
+        $this->mitigationDate = \App\Util\ImmutableDate::of($mitigationDate);
         return $this;
     }
 

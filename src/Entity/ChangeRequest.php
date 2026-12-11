@@ -110,10 +110,10 @@ class ChangeRequest
     #[Groups(['change_request:read', 'change_request:write'])]
     private ?string $requestedBy = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotNull]
     #[Groups(['change_request:read', 'change_request:write'])]
-    private ?DateTimeInterface $requestedDate = null;
+    private ?DateTimeImmutable $requestedDate = null;
 
     /**
      * Priority: critical, high, medium, low
@@ -231,16 +231,16 @@ class ChangeRequest
     /**
      * Planned implementation date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['change_request:read', 'change_request:write'])]
-    private ?DateTimeInterface $plannedImplementationDate = null;
+    private ?DateTimeImmutable $plannedImplementationDate = null;
 
     /**
      * Actual implementation date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request form (implementation evidence)')]
-    private ?DateTimeInterface $actualImplementationDate = null;
+    private ?DateTimeImmutable $actualImplementationDate = null;
 
     /**
      * Legacy free-text approver (P5): read-only once the approver is a Person;
@@ -260,9 +260,9 @@ class ChangeRequest
     #[SameTenantOwner]
     private ?Person $approverPerson = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request approval')]
-    private ?DateTimeInterface $approvedDate = null;
+    private ?DateTimeImmutable $approvedDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request form (approval evidence)')]
@@ -286,9 +286,9 @@ class ChangeRequest
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request verification')]
     private ?string $verifiedBy = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request verification')]
-    private ?DateTimeInterface $verifiedDate = null;
+    private ?DateTimeImmutable $verifiedDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['change_request:read', 'change_request:write'])]
@@ -297,9 +297,9 @@ class ChangeRequest
     /**
      * Closure
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['change_request:read']), ApiReadOnlyEvidence('change request form (lifecycle)')]
-    private ?DateTimeInterface $closedDate = null;
+    private ?DateTimeImmutable $closedDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['change_request:read', 'change_request:write'])]
@@ -355,7 +355,7 @@ class ChangeRequest
         $this->associatedRisks = new ArrayCollection();
         $this->documents = new ArrayCollection();
         $this->createdAt = new DateTimeImmutable();
-        $this->requestedDate = new \DateTime(); // mutable `date` column
+        $this->requestedDate = new DateTimeImmutable(); // mutable `date` column
     }
 
     #[ORM\PrePersist]
@@ -450,14 +450,14 @@ class ChangeRequest
         return $this;
     }
 
-    public function getRequestedDate(): ?DateTimeInterface
+    public function getRequestedDate(): ?DateTimeImmutable
     {
         return $this->requestedDate;
     }
 
     public function setRequestedDate(?DateTimeInterface $requestedDate): static
     {
-        $this->requestedDate = $requestedDate;
+        $this->requestedDate = \App\Util\ImmutableDate::of($requestedDate);
         return $this;
     }
 
@@ -646,25 +646,25 @@ class ChangeRequest
         return $this;
     }
 
-    public function getPlannedImplementationDate(): ?DateTimeInterface
+    public function getPlannedImplementationDate(): ?DateTimeImmutable
     {
         return $this->plannedImplementationDate;
     }
 
     public function setPlannedImplementationDate(?DateTimeInterface $plannedImplementationDate): static
     {
-        $this->plannedImplementationDate = $plannedImplementationDate;
+        $this->plannedImplementationDate = \App\Util\ImmutableDate::of($plannedImplementationDate);
         return $this;
     }
 
-    public function getActualImplementationDate(): ?DateTimeInterface
+    public function getActualImplementationDate(): ?DateTimeImmutable
     {
         return $this->actualImplementationDate;
     }
 
     public function setActualImplementationDate(?DateTimeInterface $actualImplementationDate): static
     {
-        $this->actualImplementationDate = $actualImplementationDate;
+        $this->actualImplementationDate = \App\Util\ImmutableDate::of($actualImplementationDate);
         return $this;
     }
 
@@ -697,14 +697,14 @@ class ChangeRequest
         return $this->approvedBy ?? $this->approverPerson?->getFullName();
     }
 
-    public function getApprovedDate(): ?DateTimeInterface
+    public function getApprovedDate(): ?DateTimeImmutable
     {
         return $this->approvedDate;
     }
 
     public function setApprovedDate(?DateTimeInterface $approvedDate): static
     {
-        $this->approvedDate = $approvedDate;
+        $this->approvedDate = \App\Util\ImmutableDate::of($approvedDate);
         return $this;
     }
 
@@ -752,14 +752,14 @@ class ChangeRequest
         return $this;
     }
 
-    public function getVerifiedDate(): ?DateTimeInterface
+    public function getVerifiedDate(): ?DateTimeImmutable
     {
         return $this->verifiedDate;
     }
 
     public function setVerifiedDate(?DateTimeInterface $verifiedDate): static
     {
-        $this->verifiedDate = $verifiedDate;
+        $this->verifiedDate = \App\Util\ImmutableDate::of($verifiedDate);
         return $this;
     }
 
@@ -774,14 +774,14 @@ class ChangeRequest
         return $this;
     }
 
-    public function getClosedDate(): ?DateTimeInterface
+    public function getClosedDate(): ?DateTimeImmutable
     {
         return $this->closedDate;
     }
 
     public function setClosedDate(?DateTimeInterface $closedDate): static
     {
-        $this->closedDate = $closedDate;
+        $this->closedDate = \App\Util\ImmutableDate::of($closedDate);
         return $this;
     }
 

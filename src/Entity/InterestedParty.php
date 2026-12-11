@@ -186,16 +186,16 @@ class InterestedParty
     /**
      * Last communication date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['interested_party:read', 'interested_party:write'])]
-    private ?DateTimeInterface $lastCommunication = null;
+    private ?DateTimeImmutable $lastCommunication = null;
 
     /**
      * Next planned communication
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['interested_party:read', 'interested_party:write'])]
-    private ?DateTimeInterface $nextCommunication = null;
+    private ?DateTimeImmutable $nextCommunication = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['interested_party:read', 'interested_party:write'])]
@@ -395,25 +395,25 @@ class InterestedParty
         return $this;
     }
 
-    public function getLastCommunication(): ?DateTimeInterface
+    public function getLastCommunication(): ?DateTimeImmutable
     {
         return $this->lastCommunication;
     }
 
     public function setLastCommunication(?DateTimeInterface $lastCommunication): static
     {
-        $this->lastCommunication = $lastCommunication;
+        $this->lastCommunication = \App\Util\ImmutableDate::of($lastCommunication);
         return $this;
     }
 
-    public function getNextCommunication(): ?DateTimeInterface
+    public function getNextCommunication(): ?DateTimeImmutable
     {
         return $this->nextCommunication;
     }
 
     public function setNextCommunication(?DateTimeInterface $nextCommunication): static
     {
-        $this->nextCommunication = $nextCommunication;
+        $this->nextCommunication = \App\Util\ImmutableDate::of($nextCommunication);
         return $this;
     }
 

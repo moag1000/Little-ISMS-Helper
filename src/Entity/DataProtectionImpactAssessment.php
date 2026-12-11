@@ -341,8 +341,8 @@ class DataProtectionImpactAssessment
     /**
      * Date DPO was consulted
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('DPO consultation action (S22, GDPR Art. 35(2))')]
-    private ?DateTimeInterface $dpoConsultationDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('DPO consultation action (S22, GDPR Art. 35(2))')]
+    private ?DateTimeImmutable $dpoConsultationDate = null;
 
     /**
      * DPO advice/feedback
@@ -381,8 +381,8 @@ class DataProtectionImpactAssessment
     /**
      * Date supervisory authority was consulted
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('supervisory consultation action (S22, GDPR Art. 36)')]
-    private ?DateTimeInterface $supervisoryConsultationDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('supervisory consultation action (S22, GDPR Art. 36)')]
+    private ?DateTimeImmutable $supervisoryConsultationDate = null;
 
     /**
      * Supervisory authority feedback/decision
@@ -408,8 +408,8 @@ class DataProtectionImpactAssessment
     /**
      * Date of approval
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('lifecycle step approve (GDPR Art. 35, S26)')]
-    private ?DateTimeInterface $approvalDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('lifecycle step approve (GDPR Art. 35, S26)')]
+    private ?DateTimeImmutable $approvalDate = null;
 
     /**
      * Approval comments
@@ -436,14 +436,14 @@ class DataProtectionImpactAssessment
     /**
      * Date of last review
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $lastReviewDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lastReviewDate = null;
 
     /**
      * Next scheduled review date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $nextReviewDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     /**
      * Review frequency in months (e.g., 12 = annually)
@@ -1015,14 +1015,14 @@ class DataProtectionImpactAssessment
         );
     }
 
-    public function getDpoConsultationDate(): ?DateTimeInterface
+    public function getDpoConsultationDate(): ?DateTimeImmutable
     {
         return $this->dpoConsultationDate;
     }
 
     public function setDpoConsultationDate(?DateTimeInterface $dpoConsultationDate): static
     {
-        $this->dpoConsultationDate = $dpoConsultationDate;
+        $this->dpoConsultationDate = \App\Util\ImmutableDate::of($dpoConsultationDate);
         return $this;
     }
 
@@ -1081,14 +1081,14 @@ class DataProtectionImpactAssessment
         return $this;
     }
 
-    public function getSupervisoryConsultationDate(): ?DateTimeInterface
+    public function getSupervisoryConsultationDate(): ?DateTimeImmutable
     {
         return $this->supervisoryConsultationDate;
     }
 
     public function setSupervisoryConsultationDate(?DateTimeInterface $supervisoryConsultationDate): static
     {
-        $this->supervisoryConsultationDate = $supervisoryConsultationDate;
+        $this->supervisoryConsultationDate = \App\Util\ImmutableDate::of($supervisoryConsultationDate);
         return $this;
     }
 
@@ -1128,14 +1128,14 @@ class DataProtectionImpactAssessment
         return $this->lockVersion;
     }
 
-    public function getApprovalDate(): ?DateTimeInterface
+    public function getApprovalDate(): ?DateTimeImmutable
     {
         return $this->approvalDate;
     }
 
     public function setApprovalDate(?DateTimeInterface $approvalDate): static
     {
-        $this->approvalDate = $approvalDate;
+        $this->approvalDate = \App\Util\ImmutableDate::of($approvalDate);
         return $this;
     }
 
@@ -1172,25 +1172,25 @@ class DataProtectionImpactAssessment
         return $this;
     }
 
-    public function getLastReviewDate(): ?DateTimeInterface
+    public function getLastReviewDate(): ?DateTimeImmutable
     {
         return $this->lastReviewDate;
     }
 
     public function setLastReviewDate(?DateTimeInterface $lastReviewDate): static
     {
-        $this->lastReviewDate = $lastReviewDate;
+        $this->lastReviewDate = \App\Util\ImmutableDate::of($lastReviewDate);
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = \App\Util\ImmutableDate::of($nextReviewDate);
         return $this;
     }
 

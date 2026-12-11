@@ -311,7 +311,7 @@ class SoAReportServiceTest extends TestCase
     {
         $control = $this->createMock(Control::class);
         $control->method('isApplicable')->willReturn(true);
-        $control->method('getTargetDate')->willReturn(new \DateTime('-10 days'));
+        $control->method('getTargetDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('-10 days')));
         $control->method('getImplementationStatus')->willReturn('in_progress');
 
         $this->controlRepository->method('findAllInIsoOrder')->willReturn([$control]);
@@ -327,7 +327,7 @@ class SoAReportServiceTest extends TestCase
     {
         $control = $this->createMock(Control::class);
         $control->method('isApplicable')->willReturn(true);
-        $control->method('getTargetDate')->willReturn(new \DateTime('-10 days'));
+        $control->method('getTargetDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('-10 days')));
         $control->method('getImplementationStatus')->willReturn('implemented');
 
         $this->controlRepository->method('findAllInIsoOrder')->willReturn([$control]);
@@ -357,7 +357,7 @@ class SoAReportServiceTest extends TestCase
     {
         $control = $this->createMock(Control::class);
         $control->method('isApplicable')->willReturn(true);
-        $control->method('getTargetDate')->willReturn(new \DateTime('+30 days'));
+        $control->method('getTargetDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('+30 days')));
         $control->method('getImplementationStatus')->willReturn('not_implemented');
 
         $this->controlRepository->method('findAllInIsoOrder')->willReturn([$control]);
@@ -378,7 +378,7 @@ class SoAReportServiceTest extends TestCase
 
         $control2 = $this->createMock(Control::class);
         $control2->method('isApplicable')->willReturn(true);
-        $control2->method('getTargetDate')->willReturn(new \DateTime('-5 days'));
+        $control2->method('getTargetDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('-5 days')));
         $control2->method('getImplementationStatus')->willReturn('in_progress');
 
         $this->controlRepository->method('findAllInIsoOrder')->willReturn([$control1, $control2]);

@@ -151,12 +151,14 @@ final class InterestedPartyType extends AbstractType implements SectionMapInterf
                 'attr' => ['rows' => 2],
             ])
             ->add('lastCommunication', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'interested_party.field.last_communication',
                 'widget' => 'single_text',
                 'required' => false,
                 'help' => 'interested_party.help.last_communication',
             ])
             ->add('nextCommunication', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'interested_party.field.next_communication',
                 'widget' => 'single_text',
                 'required' => false,

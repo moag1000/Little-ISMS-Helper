@@ -200,7 +200,7 @@ class DashboardLayoutControllerTest extends TestCase
         ];
 
         $dashboardLayout = $this->createMock(DashboardLayout::class);
-        $dashboardLayout->method('getUpdatedAt')->willReturn($updatedAt);
+        $dashboardLayout->method('getUpdatedAt')->willReturn(\App\Util\ImmutableDate::of($updatedAt));
 
         $this->mockAuthenticatedUser($user);
         $this->tenantContext->method('getCurrentTenant')->willReturn($tenant);

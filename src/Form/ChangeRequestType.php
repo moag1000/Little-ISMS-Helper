@@ -66,6 +66,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
                 'attr' => ['maxlength' => 100],
             ])
             ->add('requestedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.requested_date',
                 'widget' => 'single_text',
                 'required' => true,
@@ -159,12 +160,14 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
                 'attr' => ['rows' => 3],
             ])
             ->add('plannedImplementationDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.planned_implementation_date',
                 'widget' => 'single_text',
                 'required' => false,
             ])
             // @intentional-bind: S12 — written by the lifecycle step, shown read-only (disabled fields are not submitted)
             ->add('actualImplementationDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.actual_implementation_date',
                 'widget' => 'single_text',
                 'required' => false,
@@ -189,6 +192,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
             ])
             // @intentional-bind: S12 — written by the lifecycle step, shown read-only (disabled fields are not submitted)
             ->add('approvedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.approved_date',
                 'widget' => 'single_text',
                 'required' => false,
@@ -226,6 +230,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
             ])
             // @intentional-bind: S12 — written by the lifecycle step, shown read-only (disabled fields are not submitted)
             ->add('verifiedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.verified_date',
                 'widget' => 'single_text',
                 'required' => false,
@@ -239,6 +244,7 @@ final class ChangeRequestType extends AbstractType implements SectionMapInterfac
             ])
             // @intentional-bind: S12 — written by the lifecycle step, shown read-only (disabled fields are not submitted)
             ->add('closedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'change_request.field.closed_date',
                 'widget' => 'single_text',
                 'required' => false,

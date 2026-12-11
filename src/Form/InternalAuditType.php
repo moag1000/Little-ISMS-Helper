@@ -129,6 +129,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
                 'help' => 'audit.help.objectives',
             ])
             ->add('plannedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'audit.field.planned_date',
                 'widget' => 'single_text',
                 'constraints' => [
@@ -136,6 +137,7 @@ final class InternalAuditType extends AbstractType implements SectionMapInterfac
                 ],
             ])
             ->add('actualDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'audit.field.actual_date',
                 'required' => false,
                 'widget' => 'single_text',

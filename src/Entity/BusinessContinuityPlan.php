@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Util\ImmutableDate;
 use DateTimeInterface;
 use DateTimeImmutable;
-use DateTime;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
@@ -322,21 +322,21 @@ class BusinessContinuityPlan
     #[Groups(['bc_plan:read', 'bc_plan:write'])]
     private ?string $version = '1.0';
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['bc_plan:read']), \App\Attribute\ApiReadOnlyEvidence('plan form / exercise (ISO 22301 8.5)')]
-    private ?DateTimeInterface $lastTested = null;
+    private ?DateTimeImmutable $lastTested = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['bc_plan:read', 'bc_plan:write']), \App\Attribute\ManagerOrResponsibleField('BCM data: ISO 22301 8.4/8.5, set by the BCM officer or the plan owner')]
-    private ?DateTimeInterface $nextTestDate = null;
+    private ?DateTimeImmutable $nextTestDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['bc_plan:read', 'bc_plan:write']), \App\Attribute\ManagerOrResponsibleField('BCM data: ISO 22301 8.4/8.5, set by the BCM officer or the plan owner')]
-    private ?DateTimeInterface $lastReviewDate = null;
+    private ?DateTimeImmutable $lastReviewDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['bc_plan:read', 'bc_plan:write']), \App\Attribute\ManagerOrResponsibleField('BCM data: ISO 22301 8.4/8.5, set by the BCM officer or the plan owner')]
-    private ?DateTimeInterface $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['bc_plan:read', 'bc_plan:write'])]
@@ -350,11 +350,11 @@ class BusinessContinuityPlan
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['bc_plan:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['bc_plan:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     public function __construct()
     {
@@ -720,47 +720,47 @@ class BusinessContinuityPlan
         return $this;
     }
 
-    public function getLastTested(): ?DateTimeInterface
+    public function getLastTested(): ?DateTimeImmutable
     {
         return $this->lastTested;
     }
 
     public function setLastTested(?DateTimeInterface $lastTested): static
     {
-        $this->lastTested = $lastTested;
+        $this->lastTested = ImmutableDate::of($lastTested);
         return $this;
     }
 
-    public function getNextTestDate(): ?DateTimeInterface
+    public function getNextTestDate(): ?DateTimeImmutable
     {
         return $this->nextTestDate;
     }
 
     public function setNextTestDate(?DateTimeInterface $nextTestDate): static
     {
-        $this->nextTestDate = $nextTestDate;
+        $this->nextTestDate = ImmutableDate::of($nextTestDate);
         return $this;
     }
 
-    public function getLastReviewDate(): ?DateTimeInterface
+    public function getLastReviewDate(): ?DateTimeImmutable
     {
         return $this->lastReviewDate;
     }
 
     public function setLastReviewDate(?DateTimeInterface $lastReviewDate): static
     {
-        $this->lastReviewDate = $lastReviewDate;
+        $this->lastReviewDate = ImmutableDate::of($lastReviewDate);
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = ImmutableDate::of($nextReviewDate);
         return $this;
     }
 
@@ -775,25 +775,25 @@ class BusinessContinuityPlan
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -807,7 +807,7 @@ class BusinessContinuityPlan
             return $this->status === 'active' && !$this->lastTested instanceof DateTimeInterface;
         }
 
-        return $this->nextTestDate < new DateTime();
+        return $this->nextTestDate < new DateTimeImmutable();
     }
 
     /**
@@ -819,7 +819,7 @@ class BusinessContinuityPlan
             return false;
         }
 
-        return $this->nextReviewDate < new DateTime();
+        return $this->nextReviewDate < new DateTimeImmutable();
     }
 
     public function getResponseTeamMembers(): ?array
@@ -893,7 +893,7 @@ class BusinessContinuityPlan
 
         // Tested recently (30%)
         if ($this->lastTested instanceof DateTimeInterface) {
-            $testInterval = new DateTime()->diff($this->lastTested);
+            $testInterval = new DateTimeImmutable()->diff($this->lastTested);
             $monthsSinceTest = $testInterval->y * 12 + $testInterval->m;
             if ($monthsSinceTest <= 6) {
                 $score += 30;
@@ -906,7 +906,7 @@ class BusinessContinuityPlan
 
         // Reviewed recently (20%)
         if ($this->lastReviewDate instanceof DateTimeInterface) {
-            $reviewInterval = new DateTime()->diff($this->lastReviewDate);
+            $reviewInterval = new DateTimeImmutable()->diff($this->lastReviewDate);
             $monthsSinceReview = $reviewInterval->y * 12 + $reviewInterval->m;
             if ($monthsSinceReview <= 6) {
                 $score += 20;

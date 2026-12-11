@@ -15,7 +15,6 @@ use App\Entity\Patch;
 use App\Entity\Training;
 use App\Entity\User;
 use App\Entity\Vulnerability;
-use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -86,7 +85,7 @@ final class LifecycleEvidenceStamper
                 ? $subject->setTopManagementAttended(true)
                 : null,
             $subject instanceof Training => $transition === 'complete'
-                ? $subject->setCompletionDate(DateTime::createFromImmutable($now))
+                ? $subject->setCompletionDate($now)
                 : null,
             default => null,
         };
@@ -96,7 +95,7 @@ final class LifecycleEvidenceStamper
     private function changeRequest(ChangeRequest $change, string $transition, array $context, DateTimeImmutable $now): void
     {
         $actor = self::actorName($context);
-        $today = DateTime::createFromImmutable($now); // DATE_MUTABLE columns
+        $today = $now; // DATE_IMMUTABLE columns (ChangeRequest)
         switch ($transition) {
             case 'approve':
                 $change->setApprovedDate($today)->setApprovedBy($actor);
@@ -155,11 +154,11 @@ final class LifecycleEvidenceStamper
             return;
         }
         $exercise->deriveReportCompleted();
-        $tested = $exercise->getExerciseDate() ?? DateTime::createFromImmutable($now);
+        $tested = $exercise->getExerciseDate() ?? $now;
         foreach ($exercise->getTestedPlans() as $plan) {
             $last = $plan->getLastTested();
             if (!$last instanceof DateTimeInterface || $last < $tested) {
-                $plan->setLastTested(DateTime::createFromInterface($tested));
+                $plan->setLastTested(DateTimeImmutable::createFromInterface($tested));
             }
         }
     }

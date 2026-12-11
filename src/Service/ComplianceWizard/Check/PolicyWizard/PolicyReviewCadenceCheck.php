@@ -137,11 +137,7 @@ final class PolicyReviewCadenceCheck implements PolicyWizardCheckInterface
             ? $template->getReviewIntervalMonths()
             : self::DEFAULT_INTERVAL_MONTHS;
 
-        $base = $uploaded instanceof DateTimeImmutable
-            ? $uploaded
-            : DateTimeImmutable::createFromInterface($uploaded);
-
-        return $base->modify(sprintf('+%d months', $interval));
+        return $uploaded->modify(sprintf('+%d months', $interval));
     }
 
     /**

@@ -104,7 +104,7 @@ final class DashboardKpiTenantScopeTest extends TestCase
         $tenant->method('getSubsidiaries')->willReturn(new \Doctrine\Common\Collections\ArrayCollection());
 
         $exercise = $this->createStub(\App\Entity\BCExercise::class);
-        $exercise->method('getExerciseDate')->willReturn(new \DateTime());
+        $exercise->method('getExerciseDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime()));
         $exercises = $this->createMock(BCExerciseRepository::class);
         $exercises->expects(self::once())->method('findBy')->with(['tenant' => $tenant])->willReturn([$exercise]);
         $exercises->expects(self::never())->method('findAll');

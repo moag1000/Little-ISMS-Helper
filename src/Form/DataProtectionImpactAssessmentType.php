@@ -303,6 +303,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             ])
             // @intentional-bind: S22 — written by the step that produces it, shown read-only (disabled fields are not submitted)
             ->add('dpoConsultationDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'disabled' => true,
                 'label' => 'dpia.form.dpo_consultation_date',
                 'widget' => 'single_text',
@@ -346,6 +347,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             ])
             // @intentional-bind: S22 — written by the step that produces it, shown read-only (disabled fields are not submitted)
             ->add('supervisoryConsultationDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'disabled' => true,
                 'label' => 'dpia.form.supervisory_consultation_date',
                 'widget' => 'single_text',
@@ -419,6 +421,7 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
                 'data' => 12,
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'dpia.form.next_review_date',
                 'widget' => 'single_text',
                 'required' => false,

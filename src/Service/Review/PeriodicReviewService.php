@@ -12,7 +12,7 @@ use App\Enum\SupplierStatus;
 use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\AuditLogger;
 use App\Service\RiskReviewService;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
@@ -82,7 +82,7 @@ final class PeriodicReviewService
         if (!$this->isReviewable($entity)) {
             return false;
         }
-        $today ??= new DateTime('today');
+        $today ??= new DateTimeImmutable('today');
         $next = $this->nextDateOf($entity);
         $neverReviewed = match (true) {
             $entity instanceof Control => $entity->getLastReviewDate() === null,
@@ -103,7 +103,7 @@ final class PeriodicReviewService
      */
     public function filterDue(iterable $entities): array
     {
-        $today = new DateTime('today');
+        $today = new DateTimeImmutable('today');
         $due = [];
         foreach ($entities as $entity) {
             if ($this->isDue($entity, $today)) {
@@ -140,7 +140,7 @@ final class PeriodicReviewService
             return;
         }
         $alias = $list->alias();
-        $today = \DateTime::createFromInterface($today ?? new DateTime('today'));
+        $today = \DateTime::createFromInterface($today ?? new DateTimeImmutable('today'));
         match ($class) {
             Risk::class => $list->where(
                 "$alias.status IN (:due_statuses) AND ($alias.reviewDate IS NULL OR $alias.reviewDate < :due_today)",
@@ -159,9 +159,9 @@ final class PeriodicReviewService
     /**
      * The next review date a confirmation today would set.
      */
-    public function nextReviewDate(object $entity, ?DateTime $today = null): DateTime
+    public function nextReviewDate(object $entity, ?DateTimeInterface $today = null): DateTimeImmutable
     {
-        $today = $today !== null ? clone $today : new DateTime('today');
+        $today = $today !== null ? DateTimeImmutable::createFromInterface($today) : new DateTimeImmutable('today');
 
         return match (true) {
             $entity instanceof Risk => $today->modify(
@@ -197,7 +197,7 @@ final class PeriodicReviewService
      */
     public function confirm(string $entityType, array $entities, array $rejected = []): array
     {
-        $today = new DateTime('today');
+        $today = new DateTimeImmutable('today');
         $perEntity = [];
         $batchId = null;
 
@@ -264,7 +264,7 @@ final class PeriodicReviewService
      *
      * @return array{old_values: array<string, ?string>, new_values: array<string, ?string>}
      */
-    private function apply(object $entity, DateTime $today): array
+    private function apply(object $entity, DateTimeImmutable $today): array
     {
         $next = $this->nextReviewDate($entity, $today);
         $fmt = static fn (?DateTimeInterface $d): ?string => $d?->format('Y-m-d');
@@ -285,7 +285,7 @@ final class PeriodicReviewService
                     'last_review_date' => $fmt($entity->getLastReviewDate()),
                     'next_review_date' => $fmt($entity->getNextReviewDate()),
                 ];
-                $entity->setLastReviewDate(clone $today);
+                $entity->setLastReviewDate($today);
                 $entity->setNextReviewDate($next);
                 $new = ['last_review_date' => $fmt($today), 'next_review_date' => $fmt($next)];
                 break;
@@ -294,7 +294,7 @@ final class PeriodicReviewService
                     'last_security_assessment' => $fmt($entity->getLastSecurityAssessment()),
                     'next_assessment_date' => $fmt($entity->getNextAssessmentDate()),
                 ];
-                $entity->setLastSecurityAssessment(clone $today);
+                $entity->setLastSecurityAssessment($today);
                 $entity->setNextAssessmentDate($next);
                 $new = ['last_security_assessment' => $fmt($today), 'next_assessment_date' => $fmt($next)];
                 break;
@@ -319,7 +319,7 @@ final class PeriodicReviewService
     /**
      * today + (next − last) when the record has a cadence, else 12 months.
      */
-    private function keepCadence(DateTime $today, ?DateTimeInterface $last, ?DateTimeInterface $next): DateTime
+    private function keepCadence(DateTimeImmutable $today, ?DateTimeInterface $last, ?DateTimeInterface $next): DateTimeImmutable
     {
         if ($last !== null && $next !== null && $next > $last) {
             $days = (int) $last->diff($next)->days;

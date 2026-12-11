@@ -533,9 +533,9 @@ class ProcessingActivity
     /**
      * Date of DPIA completion (if applicable)
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['processing_activity:read'])]
-    private ?DateTimeInterface $dpiaDate = null;
+    private ?DateTimeImmutable $dpiaDate = null;
 
     /**
      * Risk level assessment: low, medium, high, critical
@@ -596,30 +596,30 @@ class ProcessingActivity
     /**
      * Date when this processing activity started
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['processing_activity:read', 'processing_activity:write'])]
-    private ?DateTimeInterface $startDate = null;
+    private ?DateTimeImmutable $startDate = null;
 
     /**
      * Date when this processing activity ended (if applicable)
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['processing_activity:read', 'processing_activity:write'])]
-    private ?DateTimeInterface $endDate = null;
+    private ?DateTimeImmutable $endDate = null;
 
     /**
      * Last review date (VVT should be reviewed regularly)
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['processing_activity:read'])]
-    private ?DateTimeInterface $lastReviewDate = null;
+    private ?DateTimeImmutable $lastReviewDate = null;
 
     /**
      * Next planned review date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['processing_activity:read', 'processing_activity:write'])]
-    private ?DateTimeInterface $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['processing_activity:read'])]
@@ -1091,14 +1091,14 @@ class ProcessingActivity
         return $this;
     }
 
-    public function getDpiaDate(): ?DateTimeInterface
+    public function getDpiaDate(): ?DateTimeImmutable
     {
         return $this->dpiaDate;
     }
 
     public function setDpiaDate(?DateTimeInterface $dpiaDate): static
     {
-        $this->dpiaDate = $dpiaDate;
+        $this->dpiaDate = \App\Util\ImmutableDate::of($dpiaDate);
         return $this;
     }
 
@@ -1166,47 +1166,47 @@ class ProcessingActivity
         return ProcessingActivityStatus::from($this->status);
     }
 
-    public function getStartDate(): ?DateTimeInterface
+    public function getStartDate(): ?DateTimeImmutable
     {
         return $this->startDate;
     }
 
     public function setStartDate(?DateTimeInterface $startDate): static
     {
-        $this->startDate = $startDate;
+        $this->startDate = \App\Util\ImmutableDate::of($startDate);
         return $this;
     }
 
-    public function getEndDate(): ?DateTimeInterface
+    public function getEndDate(): ?DateTimeImmutable
     {
         return $this->endDate;
     }
 
     public function setEndDate(?DateTimeInterface $endDate): static
     {
-        $this->endDate = $endDate;
+        $this->endDate = \App\Util\ImmutableDate::of($endDate);
         return $this;
     }
 
-    public function getLastReviewDate(): ?DateTimeInterface
+    public function getLastReviewDate(): ?DateTimeImmutable
     {
         return $this->lastReviewDate;
     }
 
     public function setLastReviewDate(?DateTimeInterface $lastReviewDate): static
     {
-        $this->lastReviewDate = $lastReviewDate;
+        $this->lastReviewDate = \App\Util\ImmutableDate::of($lastReviewDate);
         return $this;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = \App\Util\ImmutableDate::of($nextReviewDate);
         return $this;
     }
 

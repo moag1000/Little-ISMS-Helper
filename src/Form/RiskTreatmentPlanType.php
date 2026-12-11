@@ -126,12 +126,14 @@ final class RiskTreatmentPlanType extends AbstractType implements SectionMapInte
                     'choice_translation_domain' => 'risk_treatment_plan',
             ])
             ->add('startDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk_treatment_plan.field.start_date',
                 'widget' => 'single_text',
                 'required' => false,
                                 'help' => 'risk_treatment_plan.help.start_date'
             ])
             ->add('targetCompletionDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk_treatment_plan.field.target_completion_date',
                 'widget' => 'single_text',
                 'required' => true,
@@ -140,6 +142,7 @@ final class RiskTreatmentPlanType extends AbstractType implements SectionMapInte
                 ]
             ])
             ->add('actualCompletionDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'risk_treatment_plan.field.actual_completion_date',
                 'widget' => 'single_text',
                 'required' => false,

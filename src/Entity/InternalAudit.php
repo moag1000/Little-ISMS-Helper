@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Util\ImmutableDate;
 use App\Attribute\ModuleField;
 use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
@@ -185,14 +186,14 @@ class InternalAudit
     #[Groups(['audit:read', 'audit:write'])]
     private ?string $objectives = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Groups(['audit:read', 'audit:write'])]
     #[Assert\NotNull(message: 'internal_audit.validation.planned_date_required')]
-    private ?DateTimeInterface $plannedDate = null;
+    private ?DateTimeImmutable $plannedDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['audit:read', 'audit:write'])]
-    private ?DateTimeInterface $actualDate = null;
+    private ?DateTimeImmutable $actualDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['audit:read', 'audit:write'])]
@@ -262,17 +263,17 @@ class InternalAudit
     #[Groups(['audit:read', 'audit:write'])]
     private ?string $conclusion = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['audit:read', 'audit:write'])]
-    private ?DateTimeInterface $reportDate = null;
+    private ?DateTimeImmutable $reportDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['audit:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['audit:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: true)]
@@ -528,25 +529,25 @@ class InternalAudit
         return $this;
     }
 
-    public function getPlannedDate(): ?DateTimeInterface
+    public function getPlannedDate(): ?DateTimeImmutable
     {
         return $this->plannedDate;
     }
 
     public function setPlannedDate(?DateTimeInterface $plannedDate): static
     {
-        $this->plannedDate = $plannedDate;
+        $this->plannedDate = ImmutableDate::of($plannedDate);
         return $this;
     }
 
-    public function getActualDate(): ?DateTimeInterface
+    public function getActualDate(): ?DateTimeImmutable
     {
         return $this->actualDate;
     }
 
     public function setActualDate(?DateTimeInterface $actualDate): static
     {
-        $this->actualDate = $actualDate;
+        $this->actualDate = ImmutableDate::of($actualDate);
         return $this;
     }
 
@@ -559,7 +560,7 @@ class InternalAudit
             return null;
         }
 
-        $diff = (new \DateTime())->diff($this->actualDate);
+        $diff = (new DateTimeImmutable())->diff($this->actualDate);
 
         return $diff->invert ? $diff->days : -$diff->days;
     }
@@ -690,36 +691,36 @@ class InternalAudit
         return $this;
     }
 
-    public function getReportDate(): ?DateTimeInterface
+    public function getReportDate(): ?DateTimeImmutable
     {
         return $this->reportDate;
     }
 
     public function setReportDate(?DateTimeInterface $reportDate): static
     {
-        $this->reportDate = $reportDate;
+        $this->reportDate = ImmutableDate::of($reportDate);
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
