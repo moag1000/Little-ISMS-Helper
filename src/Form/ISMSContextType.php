@@ -159,12 +159,14 @@ final class ISMSContextType extends AbstractType implements SectionMapInterface
                 'help' => 'context.help.roles_and_responsibilities'
             ])
             ->add('lastReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'context.field.last_review_date',
                 'required' => false,
                 'widget' => 'single_text',
                                 'help' => 'context.help.last_review_date'
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'context.field.next_review_date',
                 'required' => false,
                 'widget' => 'single_text',

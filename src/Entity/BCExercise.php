@@ -125,11 +125,11 @@ class BCExercise
     /**
      * Exercise date
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotNull]
     #[Groups(['bc_exercise:read', 'bc_exercise:write'])]
     #[\App\Attribute\FrozenInEndState('ISO 22301 8.5: the result of a completed exercise is evidence')]
-    private ?DateTimeInterface $exerciseDate = null;
+    private ?DateTimeImmutable $exerciseDate = null;
 
     /**
      * Duration in hours
@@ -358,10 +358,10 @@ class BCExercise
     #[Groups(['bc_exercise:read']), \App\Attribute\ApiReadOnlyEvidence('exercise form (ISO 22301 8.5)')]
     private bool $reportCompleted = false;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['bc_exercise:read', 'bc_exercise:write'])]
     #[ManagerOrResponsibleField('exercise result: ISO 22301 8.5, set by the BCM officer or the exercise leader')]
-    private ?DateTimeInterface $reportDate = null;
+    private ?DateTimeImmutable $reportDate = null;
 
     /**
      * Documents related to this exercise
@@ -525,14 +525,14 @@ class BCExercise
         return $this;
     }
 
-    public function getExerciseDate(): ?DateTimeInterface
+    public function getExerciseDate(): ?DateTimeImmutable
     {
         return $this->exerciseDate;
     }
 
     public function setExerciseDate(?DateTimeInterface $exerciseDate): static
     {
-        $this->exerciseDate = $exerciseDate;
+        $this->exerciseDate = \App\Util\ImmutableDate::of($exerciseDate);
         return $this;
     }
 
@@ -811,14 +811,14 @@ class BCExercise
         return $this;
     }
 
-    public function getReportDate(): ?DateTimeInterface
+    public function getReportDate(): ?DateTimeImmutable
     {
         return $this->reportDate;
     }
 
     public function setReportDate(?DateTimeInterface $reportDate): static
     {
-        $this->reportDate = $reportDate;
+        $this->reportDate = \App\Util\ImmutableDate::of($reportDate);
         return $this;
     }
 

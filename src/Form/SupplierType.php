@@ -176,6 +176,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
             ])
             // @intentional-bind: S22 — written by the step that produces it, shown read-only (disabled fields are not submitted)
             ->add('lastSecurityAssessment', DateType::class, [
+                'input' => 'datetime_immutable',
                 'disabled' => true,
                 'label' => 'supplier.field.last_security_assessment',
                 'widget' => 'single_text',
@@ -183,6 +184,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'help' => 'supplier.step_evidence.last_security_assessment',
             ])
             ->add('nextAssessmentDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.next_assessment_date',
                 'help' => 'supplier.help.next_assessment',
                 'widget' => 'single_text',
@@ -207,12 +209,14 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 ],
             ])
             ->add('contractStartDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.contract_start_date',
                 'help' => 'supplier.help.contract_start',
                 'widget' => 'single_text',
                 'required' => false,
             ])
             ->add('contractEndDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.contract_end_date',
                 'help' => 'supplier.help.contract_end',
                 'widget' => 'single_text',
@@ -329,6 +333,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'required' => false,
             ])
             ->add('dpaSignedDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.dpa_signed_date',
                 'help' => 'supplier.help.dpa_signed',
                 'widget' => 'single_text',
@@ -479,6 +484,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'attr' => ['rows' => 2, 'placeholder' => 'supplier.placeholder.processing_locations'],
             ])
             ->add('lastDoraAuditDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.last_dora_audit_date',
                 'help' => 'supplier.help.last_dora_audit_date',
                 'widget' => 'single_text',
@@ -526,6 +532,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'attr' => ['min' => 0, 'max' => 100],
             ])
             ->add('lksgRiskAnalysisDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'supplier.field.lksg_risk_analysis_date',
                 'help' => 'supplier.help.lksg_risk_analysis_date',
                 'widget' => 'single_text',

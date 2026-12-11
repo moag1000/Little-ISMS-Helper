@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeInterface;
 use App\Entity\CryptographicOperation;
 use App\Enum\CryptographicOperationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -49,7 +49,7 @@ class CryptographicOperationRepository extends ServiceEntityRepository
     /**
      * Get operations within date range
      */
-    public function findByDateRange(DateTime $start, DateTime $end): array
+    public function findByDateRange(DateTimeInterface $start, DateTimeInterface $end): array
     {
         return $this->createQueryBuilder('c')
             ->andWhere('c.timestamp >= :start')
@@ -64,16 +64,16 @@ class CryptographicOperationRepository extends ServiceEntityRepository
     /**
      * Get statistics for cryptographic operations
      */
-    public function getStatistics(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    public function getStatistics(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('c');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -86,18 +86,18 @@ class CryptographicOperationRepository extends ServiceEntityRepository
         ];
     }
 
-    private function getCountByType(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    private function getCountByType(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('c')
             ->select('c.operationType as type, COUNT(c.id) as count')
             ->groupBy('c.operationType');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp <= :endDate')
                ->setParameter('endDate', $endDate);
         }
@@ -112,18 +112,18 @@ class CryptographicOperationRepository extends ServiceEntityRepository
         return $counts;
     }
 
-    private function getCountByStatus(?DateTime $startDate = null, ?DateTime $endDate = null): array
+    private function getCountByStatus(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null): array
     {
         $queryBuilder = $this->createQueryBuilder('c')
             ->select('c.status, COUNT(c.id) as count')
             ->groupBy('c.status');
 
-        if ($startDate instanceof DateTime) {
+        if ($startDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp >= :startDate')
                ->setParameter('startDate', $startDate);
         }
 
-        if ($endDate instanceof DateTime) {
+        if ($endDate instanceof DateTimeInterface) {
             $queryBuilder->andWhere('c.timestamp <= :endDate')
                ->setParameter('endDate', $endDate);
         }

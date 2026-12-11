@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\ModuleField;
+use App\Util\ImmutableDate;
 use App\Attribute\OnlyCalledFrom;
 use App\Entity\Trait\IsmsScopeTrait;
 use DateTimeInterface;
@@ -258,9 +259,9 @@ class Asset
     /**
      * Return date for assets that need to be returned (e.g., leased equipment).
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['asset:read', 'asset:write'])]
-    private ?DateTimeInterface $returnDate = null;
+    private ?DateTimeImmutable $returnDate = null;
 
     /**
      * DORA Art. 28 — Register of Information scope flag.
@@ -294,11 +295,11 @@ class Asset
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['asset:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['asset:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * @var Collection<int, Risk>
@@ -668,25 +669,25 @@ class Asset
         return !in_array($this->status, ['retired', 'disposed'], true);
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -844,14 +845,14 @@ class Asset
         return $this;
     }
 
-    public function getReturnDate(): ?DateTimeInterface
+    public function getReturnDate(): ?DateTimeImmutable
     {
         return $this->returnDate;
     }
 
     public function setReturnDate(?DateTimeInterface $returnDate): static
     {
-        $this->returnDate = $returnDate;
+        $this->returnDate = ImmutableDate::of($returnDate);
         return $this;
     }
 

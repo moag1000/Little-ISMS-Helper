@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\{ApiReadOnlyEvidence, ModuleField, PersonalDataResource, RequiresModule, ManagerOrResponsibleField};
+use App\Util\ImmutableDate;
 use App\Attribute\OnlyCalledFrom;
 use DateTimeInterface;
 use DateTimeImmutable;
-use DateTime;
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
@@ -158,13 +158,13 @@ class Supplier
     #[Groups(['supplier:read']), ApiReadOnlyEvidence('supplier questionnaire review (S22)')]
     private ?int $securityScore = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read']), ApiReadOnlyEvidence('supplier questionnaire review / "Review bestätigen" (S22)')]
-    private ?DateTimeInterface $lastSecurityAssessment = null;
+    private ?DateTimeImmutable $lastSecurityAssessment = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write']), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
-    private ?DateTimeInterface $nextAssessmentDate = null;
+    private ?DateTimeImmutable $nextAssessmentDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write'])]
@@ -181,13 +181,13 @@ class Supplier
     #[Groups(['supplier:read', 'supplier:write'])]
     private ?array $contractualSLAs = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write'])]
-    private ?DateTimeInterface $contractStartDate = null;
+    private ?DateTimeImmutable $contractStartDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write'])]
-    private ?DateTimeInterface $contractEndDate = null;
+    private ?DateTimeImmutable $contractEndDate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write'])]
@@ -233,9 +233,9 @@ class Supplier
     #[Groups(['supplier:read', 'supplier:write']), ModuleField('privacy'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
     private bool $hasDPA = false;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write']), ModuleField('privacy'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
-    private ?DateTimeInterface $dpaSignedDate = null;
+    private ?DateTimeImmutable $dpaSignedDate = null;
 
     /**
      * @var Collection<int, Asset>
@@ -263,11 +263,11 @@ class Supplier
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['supplier:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     public function __construct()
     {
@@ -424,25 +424,25 @@ class Supplier
         return $this;
     }
 
-    public function getLastSecurityAssessment(): ?DateTimeInterface
+    public function getLastSecurityAssessment(): ?DateTimeImmutable
     {
         return $this->lastSecurityAssessment;
     }
 
     public function setLastSecurityAssessment(?DateTimeInterface $lastSecurityAssessment): static
     {
-        $this->lastSecurityAssessment = $lastSecurityAssessment;
+        $this->lastSecurityAssessment = ImmutableDate::of($lastSecurityAssessment);
         return $this;
     }
 
-    public function getNextAssessmentDate(): ?DateTimeInterface
+    public function getNextAssessmentDate(): ?DateTimeImmutable
     {
         return $this->nextAssessmentDate;
     }
 
     public function setNextAssessmentDate(?DateTimeInterface $nextAssessmentDate): static
     {
-        $this->nextAssessmentDate = $nextAssessmentDate;
+        $this->nextAssessmentDate = ImmutableDate::of($nextAssessmentDate);
         return $this;
     }
 
@@ -479,25 +479,25 @@ class Supplier
         return $this;
     }
 
-    public function getContractStartDate(): ?DateTimeInterface
+    public function getContractStartDate(): ?DateTimeImmutable
     {
         return $this->contractStartDate;
     }
 
     public function setContractStartDate(?DateTimeInterface $contractStartDate): static
     {
-        $this->contractStartDate = $contractStartDate;
+        $this->contractStartDate = ImmutableDate::of($contractStartDate);
         return $this;
     }
 
-    public function getContractEndDate(): ?DateTimeInterface
+    public function getContractEndDate(): ?DateTimeImmutable
     {
         return $this->contractEndDate;
     }
 
     public function setContractEndDate(?DateTimeInterface $contractEndDate): static
     {
-        $this->contractEndDate = $contractEndDate;
+        $this->contractEndDate = ImmutableDate::of($contractEndDate);
         return $this;
     }
 
@@ -567,14 +567,14 @@ class Supplier
         return $this;
     }
 
-    public function getDpaSignedDate(): ?DateTimeInterface
+    public function getDpaSignedDate(): ?DateTimeImmutable
     {
         return $this->dpaSignedDate;
     }
 
     public function setDpaSignedDate(?DateTimeInterface $dpaSignedDate): static
     {
-        $this->dpaSignedDate = $dpaSignedDate;
+        $this->dpaSignedDate = ImmutableDate::of($dpaSignedDate);
         return $this;
     }
 
@@ -644,25 +644,25 @@ class Supplier
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -717,7 +717,7 @@ class Supplier
             return !$this->lastSecurityAssessment instanceof DateTimeInterface;
         }
 
-        return $this->nextAssessmentDate < new DateTime();
+        return $this->nextAssessmentDate < new DateTimeImmutable();
     }
 
     /**
@@ -733,7 +733,7 @@ class Supplier
             return 'overdue';
         }
 
-        $thirtyDaysFromNow = new DateTime('+30 days');
+        $thirtyDaysFromNow = new DateTimeImmutable('+30 days');
         if ($this->nextAssessmentDate instanceof DateTimeInterface && $this->nextAssessmentDate < $thirtyDaysFromNow) {
             return 'due_soon';
         }
@@ -796,7 +796,7 @@ class Supplier
     private ?string $alternativeSupplier = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $bcmAssessmentDate = null;
+    private ?DateTimeImmutable $bcmAssessmentDate = null;
 
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $bcmAssessmentResult = null;
@@ -821,8 +821,8 @@ class Supplier
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $processingLocations = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
-    private ?\DateTimeInterface $lastDoraAuditDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
+    private ?DateTimeImmutable $lastDoraAuditDate = null;
 
     #[ORM\Column]
     private bool $hasExitStrategy = false;
@@ -879,8 +879,8 @@ class Supplier
     private ?string $lksgRiskCategory = null;
 
     /** Datum der letzten LkSG-Risikoanalyse. */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $lksgRiskAnalysisDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lksgRiskAnalysisDate = null;
 
     /** Beschwerdekanal-Beschreibung oder URL. */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -924,13 +924,13 @@ class Supplier
         return $this;
     }
 
-    public function getLksgRiskAnalysisDate(): ?\DateTimeInterface
+    public function getLksgRiskAnalysisDate(): ?DateTimeImmutable
     {
         return $this->lksgRiskAnalysisDate;
     }
     public function setLksgRiskAnalysisDate(?\DateTimeInterface $v): self
     {
-        $this->lksgRiskAnalysisDate = $v;
+        $this->lksgRiskAnalysisDate = ImmutableDate::of($v);
         return $this;
     }
 
@@ -1078,13 +1078,13 @@ class Supplier
         return $this;
     }
 
-    public function getLastDoraAuditDate(): ?\DateTimeInterface
+    public function getLastDoraAuditDate(): ?DateTimeImmutable
     {
         return $this->lastDoraAuditDate;
     }
     public function setLastDoraAuditDate(?\DateTimeInterface $v): self
     {
-        $this->lastDoraAuditDate = $v;
+        $this->lastDoraAuditDate = ImmutableDate::of($v);
         return $this;
     }
 
@@ -1148,13 +1148,13 @@ class Supplier
         return $this;
     }
 
-    public function getGdprAvContractDate(): ?\DateTimeInterface
+    public function getGdprAvContractDate(): ?DateTimeImmutable
     {
         return $this->dpaSignedDate;
     }
     public function setGdprAvContractDate(?\DateTimeInterface $v): self
     {
-        $this->dpaSignedDate = $v;
+        $this->dpaSignedDate = ImmutableDate::of($v);
         return $this;
     }
 
@@ -1189,11 +1189,11 @@ class Supplier
         return $this;
     }
 
-    public function getBcmAssessmentDate(): ?\DateTimeImmutable
+    public function getBcmAssessmentDate(): ?DateTimeImmutable
     {
         return $this->bcmAssessmentDate;
     }
-    public function setBcmAssessmentDate(?\DateTimeImmutable $v): static
+    public function setBcmAssessmentDate(?DateTimeImmutable $v): static
     {
         $this->bcmAssessmentDate = $v;
         return $this;
@@ -1232,7 +1232,7 @@ class Supplier
      */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write']), ModuleField('marisk'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
-    private ?\DateTimeImmutable $outsourcingDueDiligenceDate = null;
+    private ?DateTimeImmutable $outsourcingDueDiligenceDate = null;
 
     /**
      * Exit strategy for the outsourcing relationship (MaRisk AT 9.6).
@@ -1253,7 +1253,7 @@ class Supplier
      */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['supplier:read', 'supplier:write']), ModuleField('marisk'), ManagerOrResponsibleField('supplier assessment: ISO 27001 A.5.19-A.5.22, DORA Art. 28, GDPR Art. 28')]
-    private ?\DateTimeImmutable $bafinNotificationDate = null;
+    private ?DateTimeImmutable $bafinNotificationDate = null;
 
     /**
      * Impact on risk-bearing capacity (MaRisk AT 4.1).
@@ -1305,12 +1305,12 @@ class Supplier
         return $this;
     }
 
-    public function getOutsourcingDueDiligenceDate(): ?\DateTimeImmutable
+    public function getOutsourcingDueDiligenceDate(): ?DateTimeImmutable
     {
         return $this->outsourcingDueDiligenceDate;
     }
 
-    public function setOutsourcingDueDiligenceDate(?\DateTimeImmutable $outsourcingDueDiligenceDate): static
+    public function setOutsourcingDueDiligenceDate(?DateTimeImmutable $outsourcingDueDiligenceDate): static
     {
         $this->outsourcingDueDiligenceDate = $outsourcingDueDiligenceDate;
         return $this;
@@ -1338,12 +1338,12 @@ class Supplier
         return $this;
     }
 
-    public function getBafinNotificationDate(): ?\DateTimeImmutable
+    public function getBafinNotificationDate(): ?DateTimeImmutable
     {
         return $this->bafinNotificationDate;
     }
 
-    public function setBafinNotificationDate(?\DateTimeImmutable $bafinNotificationDate): static
+    public function setBafinNotificationDate(?DateTimeImmutable $bafinNotificationDate): static
     {
         $this->bafinNotificationDate = $bafinNotificationDate;
         return $this;

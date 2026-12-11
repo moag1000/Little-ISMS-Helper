@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Util\ImmutableDate;
 use DateTimeInterface;
 use DateTimeImmutable;
 use App\Entity\Tenant;
@@ -162,10 +163,10 @@ class ISMSObjective
     #[SameTenantOwner]
     private Collection $responsibleDeputyPersons;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Groups(['isms_objective:read', 'isms_objective:write'])]
     #[Assert\NotBlank]
-    private ?DateTimeInterface $targetDate = null;
+    private ?DateTimeImmutable $targetDate = null;
 
     /**
      * Optional KPI-catalog key: the current value is then computed instead of
@@ -191,17 +192,17 @@ class ISMSObjective
     #[Groups(['isms_objective:read', 'isms_objective:write'])]
     private ?string $progressNotes = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['isms_objective:read'])]
-    private ?DateTimeInterface $achievedDate = null;
+    private ?DateTimeImmutable $achievedDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['isms_objective:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['isms_objective:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
 
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
@@ -379,14 +380,14 @@ class ISMSObjective
         return $this;
     }
 
-    public function getTargetDate(): ?DateTimeInterface
+    public function getTargetDate(): ?DateTimeImmutable
     {
         return $this->targetDate;
     }
 
     public function setTargetDate(?DateTimeInterface $targetDate): static
     {
-        $this->targetDate = $targetDate;
+        $this->targetDate = ImmutableDate::of($targetDate);
         return $this;
     }
 
@@ -421,36 +422,36 @@ class ISMSObjective
         return $this;
     }
 
-    public function getAchievedDate(): ?DateTimeInterface
+    public function getAchievedDate(): ?DateTimeImmutable
     {
         return $this->achievedDate;
     }
 
     public function setAchievedDate(?DateTimeInterface $achievedDate): static
     {
-        $this->achievedDate = $achievedDate;
+        $this->achievedDate = ImmutableDate::of($achievedDate);
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 

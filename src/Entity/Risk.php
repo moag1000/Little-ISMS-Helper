@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Attribute\OnlyCalledFrom;
+use App\Util\ImmutableDate;
 use App\Entity\Trait\RiskOwnerPersonTrait;
 use App\Risk\RiskMatrixThresholds;
 use DateTimeInterface;
@@ -25,7 +25,7 @@ use App\Enum\{IncidentSeverity, RiskStatus, TreatmentStrategy};
 use App\Repository\RiskRepository;
 use App\State\TenantAwareStateProcessor;
 use App\Validator\Constraint\SameTenantOwner;
-use App\Attribute\{ApiReadOnlyEvidence, ModuleField};
+use App\Attribute\{ApiReadOnlyEvidence, ModuleField, OnlyCalledFrom};
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -280,17 +280,17 @@ class Risk
     #[ORM\Column(name: 'lock_version', type: 'integer', options: ['default' => 0])]
     private int $lockVersion = 0;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['risk:read', 'risk:write'])]
-    private ?DateTimeInterface $reviewDate = null;
+    private ?DateTimeImmutable $reviewDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['risk:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['risk:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * Risk Acceptance Approval (ISO 27005)
@@ -300,9 +300,9 @@ class Risk
     #[Groups(['risk:read']), ApiReadOnlyEvidence('RiskAcceptanceWorkflowService (formal acceptance)')]
     private ?string $acceptanceApprovedBy = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['risk:read']), ApiReadOnlyEvidence('RiskAcceptanceWorkflowService (formal acceptance)')]
-    private ?DateTimeInterface $acceptanceApprovedAt = null;
+    private ?DateTimeImmutable $acceptanceApprovedAt = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['risk:read']), ApiReadOnlyEvidence('acceptance request (RiskAcceptanceRequestController), approved with the acceptance')]
@@ -317,9 +317,9 @@ class Risk
      * accepted risk to carry a finite review horizon. Auditors check this
      * field as a tripwire for stale acceptances.
      */
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['risk:read']), ApiReadOnlyEvidence('acceptance request (RiskAcceptanceRequestController), approved with the acceptance')]
-    private ?DateTimeInterface $acceptanceExpiryDate = null;
+    private ?DateTimeImmutable $acceptanceExpiryDate = null;
 
     /**
      * Formal approval for risk acceptance
@@ -366,7 +366,7 @@ class Risk
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['risk:read']), ApiReadOnlyEvidence('risk treatment decision approval')]
-    private ?\DateTimeImmutable $decisionApprovalDate = null;
+    private ?DateTimeImmutable $decisionApprovalDate = null;
 
     /**
      * Custom review interval in days (overrides default from RiskReviewService).
@@ -718,36 +718,36 @@ class Risk
         return $this;
     }
 
-    public function getReviewDate(): ?DateTimeInterface
+    public function getReviewDate(): ?DateTimeImmutable
     {
         return $this->reviewDate;
     }
 
     public function setReviewDate(?DateTimeInterface $reviewDate): static
     {
-        $this->reviewDate = $reviewDate;
+        $this->reviewDate = ImmutableDate::of($reviewDate);
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -965,14 +965,14 @@ class Risk
         return $this;
     }
 
-    public function getAcceptanceApprovedAt(): ?DateTimeInterface
+    public function getAcceptanceApprovedAt(): ?DateTimeImmutable
     {
         return $this->acceptanceApprovedAt;
     }
 
     public function setAcceptanceApprovedAt(?DateTimeInterface $acceptanceApprovedAt): static
     {
-        $this->acceptanceApprovedAt = $acceptanceApprovedAt;
+        $this->acceptanceApprovedAt = ImmutableDate::of($acceptanceApprovedAt);
         return $this;
     }
 
@@ -987,14 +987,14 @@ class Risk
         return $this;
     }
 
-    public function getAcceptanceExpiryDate(): ?DateTimeInterface
+    public function getAcceptanceExpiryDate(): ?DateTimeImmutable
     {
         return $this->acceptanceExpiryDate;
     }
 
     public function setAcceptanceExpiryDate(?DateTimeInterface $acceptanceExpiryDate): static
     {
-        $this->acceptanceExpiryDate = $acceptanceExpiryDate;
+        $this->acceptanceExpiryDate = ImmutableDate::of($acceptanceExpiryDate);
         return $this;
     }
 
@@ -1013,7 +1013,7 @@ class Risk
         if ($this->acceptanceExpiryDate === null) {
             return false;
         }
-        return $this->acceptanceExpiryDate < new \DateTimeImmutable('today');
+        return $this->acceptanceExpiryDate < new DateTimeImmutable('today');
     }
 
     /**
@@ -1026,7 +1026,7 @@ class Risk
         if (!$this->isAcceptanceExpired() || $this->acceptanceExpiryDate === null) {
             return 0;
         }
-        $now = new \DateTimeImmutable('today');
+        $now = new DateTimeImmutable('today');
         $diff = $now->diff($this->acceptanceExpiryDate);
         return (int) $diff->days;
     }
@@ -1348,12 +1348,12 @@ class Risk
         return $this;
     }
 
-    public function getDecisionApprovalDate(): ?\DateTimeImmutable
+    public function getDecisionApprovalDate(): ?DateTimeImmutable
     {
         return $this->decisionApprovalDate;
     }
 
-    public function setDecisionApprovalDate(?\DateTimeImmutable $decisionApprovalDate): static
+    public function setDecisionApprovalDate(?DateTimeImmutable $decisionApprovalDate): static
     {
         $this->decisionApprovalDate = $decisionApprovalDate;
         return $this;

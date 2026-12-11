@@ -158,14 +158,7 @@ class ExistingDocumentInventoryService
      */
     private function extractLastApprovedAt(Document $document): ?DateTimeImmutable
     {
-        $candidate = $document->getUpdatedAt() ?? $document->getUploadedAt();
-        if ($candidate === null) {
-            return null;
-        }
-        if ($candidate instanceof DateTimeImmutable) {
-            return $candidate;
-        }
-        return DateTimeImmutable::createFromInterface($candidate);
+        return $document->getUpdatedAt() ?? $document->getUploadedAt();
     }
 
     private function suggestAction(

@@ -16,6 +16,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Util\ImmutableDate;
 use App\Attribute\ModuleField;
 use App\Entity\Trait\ControlResponsiblePersonTrait;
 use App\Entity\Trait\VersionedTrait;
@@ -174,26 +175,26 @@ class Control
     )]
     private ?int $implementationPercentage = 0;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['control:read', 'control:write'])]
-    private ?DateTimeInterface $targetDate = null;
+    private ?DateTimeImmutable $targetDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['control:read'])]
     #[ApiReadOnlyEvidence('"Review bestätigen" (S22)')]
-    private ?DateTimeInterface $lastReviewDate = null;
+    private ?DateTimeImmutable $lastReviewDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['control:read', 'control:write'])]
-    private ?DateTimeInterface $nextReviewDate = null;
+    private ?DateTimeImmutable $nextReviewDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['control:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['control:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * @var Collection<int, Risk>
@@ -405,25 +406,25 @@ class Control
         return $this;
     }
 
-    public function getTargetDate(): ?DateTimeInterface
+    public function getTargetDate(): ?DateTimeImmutable
     {
         return $this->targetDate;
     }
 
     public function setTargetDate(?DateTimeInterface $targetDate): static
     {
-        $this->targetDate = $targetDate;
+        $this->targetDate = ImmutableDate::of($targetDate);
         return $this;
     }
 
-    public function getLastReviewDate(): ?DateTimeInterface
+    public function getLastReviewDate(): ?DateTimeImmutable
     {
         return $this->lastReviewDate;
     }
 
     public function setLastReviewDate(?DateTimeInterface $lastReviewDate): static
     {
-        $this->lastReviewDate = $lastReviewDate;
+        $this->lastReviewDate = ImmutableDate::of($lastReviewDate);
         return $this;
     }
 
@@ -436,48 +437,48 @@ class Control
             return null;
         }
 
-        $diff = (new \DateTime())->diff($this->lastReviewDate);
+        $diff = (new DateTimeImmutable())->diff($this->lastReviewDate);
 
         return $diff->invert ? $diff->days : -$diff->days;
     }
 
-    public function getNextReviewDate(): ?DateTimeInterface
+    public function getNextReviewDate(): ?DateTimeImmutable
     {
         return $this->nextReviewDate;
     }
 
     public function setNextReviewDate(?DateTimeInterface $nextReviewDate): static
     {
-        $this->nextReviewDate = $nextReviewDate;
+        $this->nextReviewDate = ImmutableDate::of($nextReviewDate);
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
     #[ORM\PreUpdate]
     public function setUpdatedAtValue(): void
     {
-        $this->updatedAt = new \DateTimeImmutable();
+        $this->updatedAt = new DateTimeImmutable();
     }
 
     /**
@@ -794,14 +795,14 @@ class Control
      */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['control:read']), \App\Attribute\ApiReadOnlyEvidence('control form, verified corrective action (ISO 27001 9.1)')]
-    private ?\DateTimeImmutable $lastEffectivenessTest = null;
+    private ?DateTimeImmutable $lastEffectivenessTest = null;
 
     /**
      * Planned date for the next effectiveness test.
      */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['control:read', 'control:write'])]
-    private ?\DateTimeImmutable $nextEffectivenessTest = null;
+    private ?DateTimeImmutable $nextEffectivenessTest = null;
 
     /**
      * Cross-framework references as JSON map.
@@ -889,23 +890,23 @@ class Control
         return $this;
     }
 
-    public function getLastEffectivenessTest(): ?\DateTimeImmutable
+    public function getLastEffectivenessTest(): ?DateTimeImmutable
     {
         return $this->lastEffectivenessTest;
     }
 
-    public function setLastEffectivenessTest(?\DateTimeImmutable $lastEffectivenessTest): static
+    public function setLastEffectivenessTest(?DateTimeImmutable $lastEffectivenessTest): static
     {
         $this->lastEffectivenessTest = $lastEffectivenessTest;
         return $this;
     }
 
-    public function getNextEffectivenessTest(): ?\DateTimeImmutable
+    public function getNextEffectivenessTest(): ?DateTimeImmutable
     {
         return $this->nextEffectivenessTest;
     }
 
-    public function setNextEffectivenessTest(?\DateTimeImmutable $nextEffectivenessTest): static
+    public function setNextEffectivenessTest(?DateTimeImmutable $nextEffectivenessTest): static
     {
         $this->nextEffectivenessTest = $nextEffectivenessTest;
         return $this;

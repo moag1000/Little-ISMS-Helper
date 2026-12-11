@@ -78,6 +78,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
                 ],
             ])
             ->add('reviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'management_review.field.review_date',
                 'widget' => 'single_text',
                 'constraints' => [

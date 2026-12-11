@@ -136,7 +136,7 @@ final class TransferImpactAssessmentTest extends TestCase
         $tia = new TransferImpactAssessment();
         $date = new DateTime('2026-06-01');
         $tia->setAssessedAt($date);
-        self::assertSame($date, $tia->getAssessedAt());
+        self::assertEquals($date, $tia->getAssessedAt());
     }
 
     #[Test]

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Entity\Trait\VersionedTrait;
+use App\Util\ImmutableDate;
 use App\Repository\ScheduledReportRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -113,11 +114,11 @@ class ScheduledReport
     #[ORM\Column]
     private bool $isActive = false;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $lastRunAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lastRunAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $nextRunAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $nextRunAt = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $lastRunStatus = null;
@@ -125,8 +126,8 @@ class ScheduledReport
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $lastRunMessage = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $preferredTime = null;
+    #[ORM\Column(type: Types::TIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $preferredTime = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $dayOfWeek = null;
@@ -156,8 +157,8 @@ class ScheduledReport
      * Symfony-mailer TLS pre-flight before a send attempt.
      */
     // @evidence-ok: result of the TLS probe of the mail transport (machine)
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $tlsVerifiedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $tlsVerifiedAt = null;
 
     /** Failed runs in a row; drives the retry back-off and is reset by the next sent or skipped run (S32). */
     #[ORM\Column(options: ['default' => 0])]
@@ -270,25 +271,25 @@ class ScheduledReport
         return $this;
     }
 
-    public function getLastRunAt(): ?DateTimeInterface
+    public function getLastRunAt(): ?DateTimeImmutable
     {
         return $this->lastRunAt;
     }
 
     public function setLastRunAt(?DateTimeInterface $lastRunAt): static
     {
-        $this->lastRunAt = $lastRunAt;
+        $this->lastRunAt = ImmutableDate::of($lastRunAt);
         return $this;
     }
 
-    public function getNextRunAt(): ?DateTimeInterface
+    public function getNextRunAt(): ?DateTimeImmutable
     {
         return $this->nextRunAt;
     }
 
     public function setNextRunAt(?DateTimeInterface $nextRunAt): static
     {
-        $this->nextRunAt = $nextRunAt;
+        $this->nextRunAt = ImmutableDate::of($nextRunAt);
         return $this;
     }
 
@@ -314,14 +315,14 @@ class ScheduledReport
         return $this;
     }
 
-    public function getPreferredTime(): ?DateTimeInterface
+    public function getPreferredTime(): ?DateTimeImmutable
     {
         return $this->preferredTime;
     }
 
     public function setPreferredTime(?DateTimeInterface $preferredTime): static
     {
-        $this->preferredTime = $preferredTime;
+        $this->preferredTime = ImmutableDate::of($preferredTime);
         return $this;
     }
 
@@ -402,14 +403,14 @@ class ScheduledReport
         return $this;
     }
 
-    public function getTlsVerifiedAt(): ?DateTimeInterface
+    public function getTlsVerifiedAt(): ?DateTimeImmutable
     {
         return $this->tlsVerifiedAt;
     }
 
     public function setTlsVerifiedAt(?DateTimeInterface $tlsVerifiedAt): static
     {
-        $this->tlsVerifiedAt = $tlsVerifiedAt;
+        $this->tlsVerifiedAt = ImmutableDate::of($tlsVerifiedAt);
         return $this;
     }
 
@@ -423,7 +424,7 @@ class ScheduledReport
      */
     public function recordRun(int $status, string $message): void
     {
-        $this->lastRunAt = new \DateTime();
+        $this->lastRunAt = new DateTimeImmutable();
         $this->lastRunStatus = $status;
         $this->lastRunMessage = $message;
         $this->failedRuns = 0;
@@ -436,13 +437,13 @@ class ScheduledReport
      */
     public function recordFailure(string $message): void
     {
-        $this->lastRunAt = new \DateTime();
+        $this->lastRunAt = new DateTimeImmutable();
         $this->lastRunStatus = self::RUN_FAILED;
         $this->lastRunMessage = $message;
         $this->failedRuns++;
         $this->calculateNextRunAt();
         $hours = min(self::MAX_RETRY_HOURS, 2 ** min($this->failedRuns - 1, 5));
-        $retry = (new \DateTime())->modify(sprintf('+%d hours', $hours));
+        $retry = (new DateTimeImmutable())->modify(sprintf('+%d hours', $hours));
         if ($this->nextRunAt === null || $retry < $this->nextRunAt) {
             $this->nextRunAt = $retry;
         }
@@ -453,11 +454,10 @@ class ScheduledReport
      */
     public function calculateNextRunAt(): void
     {
-        $now = new \DateTime();
-        $preferredTime = $this->preferredTime ?? new \DateTime('08:00:00');
+        $now = new DateTimeImmutable();
+        $preferredTime = $this->preferredTime ?? new DateTimeImmutable('08:00:00');
 
-        $next = clone $now;
-        $next->setTime(
+        $next = $now->setTime(
             (int) $preferredTime->format('H'),
             (int) $preferredTime->format('i'),
             0
@@ -466,7 +466,7 @@ class ScheduledReport
         switch ($this->schedule) {
             case self::SCHEDULE_DAILY:
                 if ($next <= $now) {
-                    $next->modify('+1 day');
+                    $next = $next->modify('+1 day');
                 }
                 break;
 
@@ -479,16 +479,16 @@ class ScheduledReport
                     $daysUntilTarget = 7;
                 }
 
-                $next->modify("+{$daysUntilTarget} days");
+                $next = $next->modify("+{$daysUntilTarget} days");
                 break;
 
             case self::SCHEDULE_MONTHLY:
                 $targetDay = $this->dayOfMonth ?? 1; // Default: 1st of month
-                $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
+                $next = $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
 
                 if ($next <= $now) {
-                    $next->modify('+1 month');
-                    $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
+                    $next = $next->modify('+1 month');
+                    $next = $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
                 }
                 break;
         }
@@ -505,7 +505,7 @@ class ScheduledReport
             return false;
         }
 
-        return $this->nextRunAt <= new \DateTime();
+        return $this->nextRunAt <= new DateTimeImmutable();
     }
 
     /**

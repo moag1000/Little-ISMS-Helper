@@ -125,12 +125,14 @@ final class PersonType extends AbstractType implements SectionMapInterface
                 'required' => false,
             ])
             ->add('accessValidFrom', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'person.field.access_valid_from',
                 'required' => false,
                 'widget' => 'single_text',
                 'help' => 'person.help.access_valid_from',
             ])
             ->add('accessValidUntil', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'person.field.access_valid_until',
                 'required' => false,
                 'widget' => 'single_text',

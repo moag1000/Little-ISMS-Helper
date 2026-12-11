@@ -104,6 +104,7 @@ final class TransferImpactAssessmentType extends AbstractType implements Section
                 'attr'         => ['data-controller' => 'tom-select'],
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label'    => 'tia.field.next_review_date',
                 'help'     => 'tia.help.next_review_date',
                 'required' => false,

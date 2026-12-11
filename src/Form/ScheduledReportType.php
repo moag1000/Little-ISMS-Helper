@@ -85,6 +85,7 @@ final class ScheduledReportType extends AbstractType implements SectionMapInterf
                 'expanded' => true,
             ])
             ->add('preferredTime', TimeType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'scheduled_report.form.preferred_time',
                 'widget' => 'single_text',
                 'required' => false,

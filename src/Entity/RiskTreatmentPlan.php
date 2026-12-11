@@ -106,18 +106,18 @@ class RiskTreatmentPlan
     )]
     private ?string $priority = 'medium';
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['treatment_plan:read', 'treatment_plan:write'])]
-    private ?DateTimeInterface $startDate = null;
+    private ?DateTimeImmutable $startDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Groups(['treatment_plan:read', 'treatment_plan:write'])]
     #[Assert\NotNull(message: 'risk_treatment_plan.validation.target_completion_date_required')]
-    private ?DateTimeInterface $targetCompletionDate = null;
+    private ?DateTimeImmutable $targetCompletionDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['treatment_plan:read', 'treatment_plan:write'])]
-    private ?DateTimeInterface $actualCompletionDate = null;
+    private ?DateTimeImmutable $actualCompletionDate = null;
 
     /**
      * Budget allocated for this treatment plan
@@ -281,36 +281,36 @@ class RiskTreatmentPlan
         return $this;
     }
 
-    public function getStartDate(): ?DateTimeInterface
+    public function getStartDate(): ?DateTimeImmutable
     {
         return $this->startDate;
     }
 
     public function setStartDate(?DateTimeInterface $startDate): static
     {
-        $this->startDate = $startDate;
+        $this->startDate = \App\Util\ImmutableDate::of($startDate);
         return $this;
     }
 
-    public function getTargetCompletionDate(): ?DateTimeInterface
+    public function getTargetCompletionDate(): ?DateTimeImmutable
     {
         return $this->targetCompletionDate;
     }
 
     public function setTargetCompletionDate(?DateTimeInterface $targetCompletionDate): static
     {
-        $this->targetCompletionDate = $targetCompletionDate;
+        $this->targetCompletionDate = \App\Util\ImmutableDate::of($targetCompletionDate);
         return $this;
     }
 
-    public function getActualCompletionDate(): ?DateTimeInterface
+    public function getActualCompletionDate(): ?DateTimeImmutable
     {
         return $this->actualCompletionDate;
     }
 
     public function setActualCompletionDate(?DateTimeInterface $actualCompletionDate): static
     {
-        $this->actualCompletionDate = $actualCompletionDate;
+        $this->actualCompletionDate = \App\Util\ImmutableDate::of($actualCompletionDate);
         return $this;
     }
 

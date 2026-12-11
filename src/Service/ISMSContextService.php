@@ -183,10 +183,10 @@ final class ISMSContextService
     /**
      * Schedule next review (default: 1 year from last review or today)
      */
-    public function scheduleNextReview(ISMSContext $ismsContext, ?DateTime $baseDate = null): void
+    public function scheduleNextReview(ISMSContext $ismsContext, ?\DateTimeInterface $baseDate = null): void
     {
-        $baseDate ??= $ismsContext->getLastReviewDate() ?? new DateTime();
-        $nextReview = DateTime::createFromInterface($baseDate)->modify('+1 year');
+        $baseDate ??= $ismsContext->getLastReviewDate() ?? new \DateTimeImmutable();
+        $nextReview = \DateTimeImmutable::createFromInterface($baseDate)->modify('+1 year');
 
         $ismsContext->setNextReviewDate($nextReview);
     }

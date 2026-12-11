@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
+use App\Util\ImmutableDate;
 use App\Attribute\PersonalDataResource;
 use DateTimeInterface;
 use DateTimeImmutable;
@@ -108,10 +109,10 @@ class Training
     ])]
     private ?string $trainingType = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Groups(['training:read', 'training:write'])]
     #[Assert\NotNull(message: 'training.validation.scheduled_date_required')]
-    private ?DateTimeInterface $scheduledDate = null;
+    private ?DateTimeImmutable $scheduledDate = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['training:read', 'training:write'])]
@@ -210,18 +211,18 @@ class Training
     #[Groups(['training:read', 'training:write'])]
     private ?string $feedback = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Groups(['training:read'])]
     #[ApiReadOnlyEvidence('lifecycle step complete (S22)')]
-    private ?DateTimeInterface $completionDate = null;
+    private ?DateTimeImmutable $completionDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Groups(['training:read'])]
-    private ?DateTimeInterface $createdAt = null;
+    private ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['training:read'])]
-    private ?DateTimeInterface $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     /**
      * @var Collection<int, Control>
@@ -273,7 +274,7 @@ class Training
      */
     #[ORM\Column(name: 'last_reminder_sent_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Groups(['training:read'])]
-    private ?DateTimeInterface $lastReminderSentAt = null;
+    private ?DateTimeImmutable $lastReminderSentAt = null;
 
     #[ORM\ManyToOne(targetEntity: Tenant::class)]
     #[ORM\JoinColumn(nullable: true)]
@@ -405,14 +406,14 @@ class Training
         return $this;
     }
 
-    public function getScheduledDate(): ?DateTimeInterface
+    public function getScheduledDate(): ?DateTimeImmutable
     {
         return $this->scheduledDate;
     }
 
     public function setScheduledDate(?DateTimeInterface $scheduledDate): static
     {
-        $this->scheduledDate = $scheduledDate;
+        $this->scheduledDate = ImmutableDate::of($scheduledDate);
         return $this;
     }
 
@@ -607,36 +608,36 @@ class Training
         return $this;
     }
 
-    public function getCompletionDate(): ?DateTimeInterface
+    public function getCompletionDate(): ?DateTimeImmutable
     {
         return $this->completionDate;
     }
 
     public function setCompletionDate(?DateTimeInterface $completionDate): static
     {
-        $this->completionDate = $completionDate;
+        $this->completionDate = ImmutableDate::of($completionDate);
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = ImmutableDate::of($createdAt);
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = ImmutableDate::of($updatedAt);
         return $this;
     }
 
@@ -917,14 +918,14 @@ class Training
         return $this;
     }
 
-    public function getLastReminderSentAt(): ?DateTimeInterface
+    public function getLastReminderSentAt(): ?DateTimeImmutable
     {
         return $this->lastReminderSentAt;
     }
 
     public function setLastReminderSentAt(?DateTimeInterface $lastReminderSentAt): static
     {
-        $this->lastReminderSentAt = $lastReminderSentAt;
+        $this->lastReminderSentAt = ImmutableDate::of($lastReminderSentAt);
         return $this;
     }
 }

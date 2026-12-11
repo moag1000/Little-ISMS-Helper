@@ -11,7 +11,7 @@ use App\Enum\TreatmentStrategy;
 use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\RiskAcceptanceWorkflowService;
 use App\Util\InputDate;
-use DateTime;
+use DateTimeInterface;
 use DateTimeImmutable;
 use DomainException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -82,7 +82,7 @@ final class RiskAcceptanceRequestController extends AbstractController
             $expiry = InputDate::ymd($request->request->get('expiry_date'));
             if ($justification === '') {
                 $this->flashError('risk.acceptance.error.justification_required');
-            } elseif (!$expiry instanceof DateTime || !self::expiryAllowed($expiry)) {
+            } elseif (!$expiry instanceof DateTimeInterface || !self::expiryAllowed($expiry)) {
                 $this->flashError('risk.acceptance.error.expiry_invalid', ['%months%' => RiskAcceptanceWorkflowService::MAX_ACCEPTANCE_MONTHS]);
             } else {
                 try {
@@ -142,10 +142,10 @@ final class RiskAcceptanceRequestController extends AbstractController
         return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId(), '_fragment' => 'treatment']);
     }
 
-    private static function expiryAllowed(DateTime $expiry): bool
+    private static function expiryAllowed(DateTimeInterface $expiry): bool
     {
-        $today = new DateTime('today');
-        $max = (clone $today)->modify(sprintf('+%d months', RiskAcceptanceWorkflowService::MAX_ACCEPTANCE_MONTHS));
+        $today = new DateTimeImmutable('today');
+        $max = $today->modify(sprintf('+%d months', RiskAcceptanceWorkflowService::MAX_ACCEPTANCE_MONTHS));
 
         return $expiry > $today && $expiry <= $max;
     }

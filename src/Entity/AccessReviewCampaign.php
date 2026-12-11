@@ -75,9 +75,9 @@ class AccessReviewCampaign
     #[Assert\Choice(choices: self::ALLOWED_SCOPES)]
     private string $scope = self::SCOPE_ALL_USERS;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotNull]
-    private ?DateTimeInterface $dueDate = null;
+    private ?DateTimeImmutable $dueDate = null;
 
     #[ORM\Column(length: 16)]
     #[Assert\Choice(choices: self::ALLOWED_STATUSES)]
@@ -159,14 +159,14 @@ class AccessReviewCampaign
         return $this;
     }
 
-    public function getDueDate(): ?DateTimeInterface
+    public function getDueDate(): ?DateTimeImmutable
     {
         return $this->dueDate;
     }
 
     public function setDueDate(?DateTimeInterface $dueDate): static
     {
-        $this->dueDate = $dueDate;
+        $this->dueDate = \App\Util\ImmutableDate::of($dueDate);
         return $this;
     }
 

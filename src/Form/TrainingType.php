@@ -103,6 +103,7 @@ final class TrainingType extends AbstractType implements SectionMapInterface
                 'choice_translation_domain' => 'training',
             ])
             ->add('scheduledDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'training.field.scheduled_date',
                 'widget' => 'single_text',
                 'constraints' => [
@@ -285,6 +286,7 @@ final class TrainingType extends AbstractType implements SectionMapInterface
             ])
             // @intentional-bind: S22 — written by the step that produces it, shown read-only (disabled fields are not submitted)
             ->add('completionDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'disabled' => true,
                 'label' => 'training.field.completion_date',
                 'widget' => 'single_text',

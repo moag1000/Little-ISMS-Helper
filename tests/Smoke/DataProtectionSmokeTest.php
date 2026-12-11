@@ -149,7 +149,7 @@ final class DataProtectionSmokeTest extends TestCase
 
         $dpia = $this->createMock(DataProtectionImpactAssessment::class);
         $dpia->method('getStatus')->willReturn('in_review');
-        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTime());
+        $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable());
         $dpia->method('getResidualRiskLevel')->willReturn('high');
         $dpia->method('getSupervisoryConsultationDate')->willReturn(null);
 

@@ -9,6 +9,7 @@ use DateTime;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use DateTimeImmutable;
 
 /**
  * Scheduled Task Entity
@@ -52,11 +53,11 @@ class ScheduledTask
     #[ORM\Column]
     private bool $enabled = true;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $lastRunAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lastRunAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $nextRunAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $nextRunAt = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $lastOutput = null;
@@ -67,23 +68,23 @@ class ScheduledTask
     #[ORM\Column]
     private ?int $tenantId = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?DateTimeInterface $createdAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?DateTimeInterface $updatedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?DateTimeImmutable $updatedAt = null;
 
     #[ORM\PrePersist]
     public function onPrePersist(): void
     {
-        $this->createdAt = new DateTime();
-        $this->updatedAt = new DateTime();
+        $this->createdAt = new DateTimeImmutable();
+        $this->updatedAt = new DateTimeImmutable();
     }
 
     #[ORM\PreUpdate]
     public function onPreUpdate(): void
     {
-        $this->updatedAt = new DateTime();
+        $this->updatedAt = new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -163,26 +164,26 @@ class ScheduledTask
         return $this;
     }
 
-    public function getLastRunAt(): ?DateTimeInterface
+    public function getLastRunAt(): ?DateTimeImmutable
     {
         return $this->lastRunAt;
     }
 
     public function setLastRunAt(?DateTimeInterface $lastRunAt): static
     {
-        $this->lastRunAt = $lastRunAt;
+        $this->lastRunAt = \App\Util\ImmutableDate::of($lastRunAt);
 
         return $this;
     }
 
-    public function getNextRunAt(): ?DateTimeInterface
+    public function getNextRunAt(): ?DateTimeImmutable
     {
         return $this->nextRunAt;
     }
 
     public function setNextRunAt(?DateTimeInterface $nextRunAt): static
     {
-        $this->nextRunAt = $nextRunAt;
+        $this->nextRunAt = \App\Util\ImmutableDate::of($nextRunAt);
 
         return $this;
     }
@@ -223,26 +224,26 @@ class ScheduledTask
         return $this;
     }
 
-    public function getCreatedAt(): ?DateTimeInterface
+    public function getCreatedAt(): ?DateTimeImmutable
     {
         return $this->createdAt;
     }
 
     public function setCreatedAt(?DateTimeInterface $createdAt): static
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = \App\Util\ImmutableDate::of($createdAt);
 
         return $this;
     }
 
-    public function getUpdatedAt(): ?DateTimeInterface
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTimeInterface $updatedAt): static
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = \App\Util\ImmutableDate::of($updatedAt);
 
         return $this;
     }

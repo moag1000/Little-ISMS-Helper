@@ -193,6 +193,7 @@ final class BusinessContinuityPlanType extends AbstractType implements SectionMa
             ])
             // @intentional-bind: S12 — written when an exercise testing this plan is completed, shown read-only
             ->add('lastTested', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_plans.field.last_tested',
                 'widget' => 'single_text',
                 'required' => false,
@@ -200,18 +201,21 @@ final class BusinessContinuityPlanType extends AbstractType implements SectionMa
                 'help' => 'bc_plans.help.last_tested_from_exercise',
             ])
             ->add('nextTestDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_plans.field.next_test_date',
                 'widget' => 'single_text',
                 'required' => false,
                 'help' => 'bc_plans.help.next_test_date',
             ])
             ->add('lastReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_plans.field.last_review_date',
                 'widget' => 'single_text',
                 'required' => false,
                 'help' => 'bc_plans.help.last_review_date',
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_plans.field.next_review_date',
                 'widget' => 'single_text',
                 'required' => false,

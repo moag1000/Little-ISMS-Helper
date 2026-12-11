@@ -207,6 +207,7 @@ final class ControlType extends AbstractType implements SectionMapInterface
                 'help' => 'control.help.responsible_deputies',
             ])
             ->add('targetDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'control.field.target_date',
                 'required' => false,
                 'widget' => 'single_text',
@@ -214,6 +215,7 @@ final class ControlType extends AbstractType implements SectionMapInterface
             ])
             // @intentional-bind: S22 — written by the step that produces it, shown read-only (disabled fields are not submitted)
             ->add('lastReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'disabled' => true,
                 'label' => 'control.field.last_review_date',
                 'required' => false,
@@ -221,6 +223,7 @@ final class ControlType extends AbstractType implements SectionMapInterface
                 'help' => 'control.step_evidence.last_review_date',
             ])
             ->add('nextReviewDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'control.field.next_review_date',
                 'required' => false,
                 'widget' => 'single_text',

@@ -88,6 +88,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'attr' => ['rows' => 4],
             ])
             ->add('exerciseDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_exercises.field.exercise_date',
                 'widget' => 'single_text',
                 'required' => true,
@@ -238,6 +239,7 @@ final class BCExerciseType extends AbstractType implements SectionMapInterface
                 'disabled' => true,
             ])
             ->add('reportDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'bc_exercises.field.report_date',
                 'help' => 'bc_exercises.help.report_date',
                 'widget' => 'single_text',

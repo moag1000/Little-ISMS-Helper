@@ -208,6 +208,7 @@ final class ISMSObjectiveType extends AbstractType implements SectionMapInterfac
                 ],
             ])
             ->add('targetDate', DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'objective.field.target_date',
                 'widget' => 'single_text',
                                 'constraints' => [

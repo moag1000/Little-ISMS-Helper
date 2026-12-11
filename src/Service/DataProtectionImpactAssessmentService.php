@@ -529,12 +529,12 @@ final class DataProtectionImpactAssessmentService
     /**
      * Mark DPIA for review when circumstances change
      */
-    public function markForReview(DataProtectionImpactAssessment $dataProtectionImpactAssessment, string $reason, ?DateTime $dueDate = null): DataProtectionImpactAssessment
+    public function markForReview(DataProtectionImpactAssessment $dataProtectionImpactAssessment, string $reason, ?\DateTimeInterface $dueDate = null): DataProtectionImpactAssessment
     {
         $dataProtectionImpactAssessment->setReviewRequired(true);
         $dataProtectionImpactAssessment->setReviewReason($reason);
 
-        if ($dueDate instanceof DateTime) {
+        if ($dueDate instanceof \DateTimeInterface) {
             $dataProtectionImpactAssessment->setNextReviewDate($dueDate);
         }
 
