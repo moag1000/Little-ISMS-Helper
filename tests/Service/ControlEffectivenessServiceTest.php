@@ -379,7 +379,7 @@ class ControlEffectivenessServiceTest extends TestCase
         $control->method('getImplementationPercentage')->willReturn($percentage);
         $control->method('getCategory')->willReturn('A.5');
         $control->method('getRisks')->willReturn(new ArrayCollection());
-        $control->method('getLastReviewDate')->willReturn($reviewDate);
+        $control->method('getLastReviewDate')->willReturn(\App\Util\ImmutableDate::of($reviewDate));
         $diff = (new \DateTime())->diff($reviewDate);
         $control->method('getDaysSinceLastReview')->willReturn($diff->invert ? $diff->days : -$diff->days);
         return $control;
@@ -395,7 +395,7 @@ class ControlEffectivenessServiceTest extends TestCase
         $control->method('getImplementationPercentage')->willReturn($percentage);
         $control->method('getCategory')->willReturn('A.5');
         $control->method('getRisks')->willReturn(new ArrayCollection($risks));
-        $control->method('getLastReviewDate')->willReturn($reviewDate);
+        $control->method('getLastReviewDate')->willReturn(\App\Util\ImmutableDate::of($reviewDate));
         $diff = (new \DateTime())->diff($reviewDate);
         $control->method('getDaysSinceLastReview')->willReturn($diff->invert ? $diff->days : -$diff->days);
         return $control;

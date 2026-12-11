@@ -122,7 +122,7 @@ final class PolicyReviewCadenceCheckTest extends TestCase
 
         $document = $this->createMock(Document::class);
         $document->method('getId')->willReturn(1);
-        $document->method('getUploadedAt')->willReturn($uploadedAt);
+        $document->method('getUploadedAt')->willReturn(\App\Util\ImmutableDate::of($uploadedAt));
         $document->method('getGeneratedFromTemplate')->willReturn($template);
         $document->method('getOriginalFilename')->willReturn('test-policy.pdf');
         return $document;

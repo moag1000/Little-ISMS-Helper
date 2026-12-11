@@ -42,8 +42,8 @@ class ControlEffectivenessMonitorTest extends TestCase
     {
         $control = $this->createMock(Control::class);
         $control->method('isApplicable')->willReturn($applicable);
-        $control->method('getLastEffectivenessTest')->willReturn($last);
-        $control->method('getNextEffectivenessTest')->willReturn($next);
+        $control->method('getLastEffectivenessTest')->willReturn(\App\Util\ImmutableDate::of($last));
+        $control->method('getNextEffectivenessTest')->willReturn(\App\Util\ImmutableDate::of($next));
         return $control;
     }
 

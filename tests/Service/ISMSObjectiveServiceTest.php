@@ -200,7 +200,7 @@ class ISMSObjectiveServiceTest extends TestCase
         $existingDate = new \DateTime('-10 days');
         $objective = $this->createMock(ISMSObjective::class);
         $objective->method('getStatus')->willReturn('achieved');
-        $objective->method('getAchievedDate')->willReturn($existingDate);
+        $objective->method('getAchievedDate')->willReturn(\App\Util\ImmutableDate::of($existingDate));
 
         $objective->expects($this->once())
             ->method('setUpdatedAt');
@@ -283,8 +283,8 @@ class ISMSObjectiveServiceTest extends TestCase
     {
         $objective = $this->createMock(ISMSObjective::class);
         $objective->method('getStatus')->willReturn($status);
-        $objective->method('getTargetDate')->willReturn($targetDate);
-        $objective->method('getAchievedDate')->willReturn($status === 'achieved' ? new \DateTime() : null);
+        $objective->method('getTargetDate')->willReturn(\App\Util\ImmutableDate::of($targetDate));
+        $objective->method('getAchievedDate')->willReturn(\App\Util\ImmutableDate::of($status === 'achieved' ? new \DateTime() : null));
         return $objective;
     }
 

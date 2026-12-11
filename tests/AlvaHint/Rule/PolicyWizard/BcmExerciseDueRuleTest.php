@@ -147,7 +147,7 @@ final class BcmExerciseDueRuleTest extends TestCase
         $stub->method('getId')->willReturn($id);
         $stub->method('getName')->willReturn($name);
         $stub->method('getExerciseType')->willReturn($type);
-        $stub->method('getExerciseDate')->willReturn($exerciseDate);
+        $stub->method('getExerciseDate')->willReturn(\App\Util\ImmutableDate::of($exerciseDate));
         $stub->method('getStatus')->willReturn('planned');
         return $stub;
     }

@@ -127,7 +127,7 @@ final class HealthIssueAggregatorTest extends TestCase
         $risk->method('getInherentRiskLevel')->willReturn(5);
         $risk->method('getTreatmentDescription')->willReturn(null);
         $risk->method('getControls')->willReturn(new ArrayCollection());
-        $risk->method('getReviewDate')->willReturn($pastDate);
+        $risk->method('getReviewDate')->willReturn(\App\Util\ImmutableDate::of($pastDate));
 
         $this->riskRepository->method('findAll')->willReturn([$risk]);
 

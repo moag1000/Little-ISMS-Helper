@@ -303,7 +303,7 @@ class ISOComplianceIntelligenceServiceTest extends TestCase
     {
         $supplier = $this->createMock(Supplier::class);
         $supplier->method('getName')->willReturn('Test Supplier');
-        $supplier->method('getNextAssessmentDate')->willReturn(new \DateTime('-1 day'));
+        $supplier->method('getNextAssessmentDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('-1 day')));
         $supplier->method('calculateRiskScore')->willReturn(50);
 
         $this->supplierRepository->method('findOverdueAssessments')->willReturn([$supplier]);
@@ -351,7 +351,7 @@ class ISOComplianceIntelligenceServiceTest extends TestCase
     {
         $plan = $this->createMock(BusinessContinuityPlan::class);
         $plan->method('getName')->willReturn('Test Plan');
-        $plan->method('getNextTestDate')->willReturn(new \DateTime('-5 days'));
+        $plan->method('getNextTestDate')->willReturn(\App\Util\ImmutableDate::of(new \DateTime('-5 days')));
 
         $this->supplierRepository->method('findOverdueAssessments')->willReturn([]);
         $this->supplierRepository->method('findCriticalSuppliers')->willReturn([]);

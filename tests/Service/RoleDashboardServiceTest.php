@@ -751,7 +751,7 @@ class RoleDashboardServiceTest extends TestCase
         $control = $this->createMock(Control::class);
         $control->method('getId')->willReturn($id);
         $control->method('getName')->willReturn($name);
-        $control->method('getLastReviewDate')->willReturn($lastReviewDate);
+        $control->method('getLastReviewDate')->willReturn(\App\Util\ImmutableDate::of($lastReviewDate));
 
         return $control;
     }
