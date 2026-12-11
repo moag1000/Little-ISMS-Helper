@@ -111,9 +111,9 @@ final class OrphanReassignerTest extends KernelTestCase
             $level = 0;
         });
 
-        $metadata = $this->createMock(\Doctrine\ORM\Mapping\ClassMetadata::class);
+        $metadata = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadata::class);
         $metadata->method('getName')->willReturn(Tag::class);
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('isOpen')->willReturn(true);
         $em->method('contains')->willReturn(true);
         $em->method('getClassMetadata')->willReturn($metadata);

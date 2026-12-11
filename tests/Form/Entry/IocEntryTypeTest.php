@@ -6,6 +6,7 @@ namespace App\Tests\Form\Entry;
 
 use App\Form\Entry\IocEntryType;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 
 /**
@@ -15,6 +16,13 @@ use Symfony\Component\Form\Test\TypeTestCase;
  */
 final class IocEntryTypeTest extends TypeTestCase
 {
+    protected function setUp(): void
+    {
+        // TypeTestCase would create a mock dispatcher without expectations.
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
     /**
      * @return list<class-string>
      */

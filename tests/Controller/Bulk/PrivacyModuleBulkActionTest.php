@@ -62,7 +62,7 @@ class PrivacyModuleBulkActionTest extends WebTestCase
         }
 
         // Mock all modules active
-        $moduleService = $this->createMock(ModuleConfigurationService::class);
+        $moduleService = $this->createStub(ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturn(true);
         $moduleService->method('isModuleActiveForTenant')->willReturn(true);
         $container->set(ModuleConfigurationService::class, $moduleService);

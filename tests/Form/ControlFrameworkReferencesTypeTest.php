@@ -9,6 +9,7 @@ use App\Form\DataTransformer\FrameworkReferencesTransformer;
 use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\ComplianceRequirementRepository;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 
 /**
@@ -19,14 +20,21 @@ use Symfony\Component\Form\Test\TypeTestCase;
  */
 final class ControlFrameworkReferencesTypeTest extends TypeTestCase
 {
+    protected function setUp(): void
+    {
+        // TypeTestCase would create a mock dispatcher without expectations.
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
     /**
      * @return list<\Symfony\Component\Form\FormTypeInterface>
      */
     protected function getTypes(): array
     {
-        $frameworkRepository = $this->createMock(ComplianceFrameworkRepository::class);
+        $frameworkRepository = $this->createStub(ComplianceFrameworkRepository::class);
         $frameworkRepository->method('findAll')->willReturn([]);
-        $requirementRepository = $this->createMock(ComplianceRequirementRepository::class);
+        $requirementRepository = $this->createStub(ComplianceRequirementRepository::class);
 
         return [new ControlFrameworkReferencesType($frameworkRepository, $requirementRepository)];
     }

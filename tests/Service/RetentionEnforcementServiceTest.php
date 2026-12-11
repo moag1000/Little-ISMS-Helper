@@ -209,7 +209,7 @@ class RetentionEnforcementServiceTest extends TestCase
         $this->stubQuery([$incident]);
 
         $audit = $this->createMock(\App\Repository\AuditLogRepository::class);
-        $audit->method('lastChangeAt')->with('Incident', [41])->willReturn([41 => new \DateTimeImmutable('-2 days')]);
+        $audit->expects(self::atLeastOnce())->method('lastChangeAt')->with('Incident', [41])->willReturn([41 => new \DateTimeImmutable('-2 days')]);
         $service = new RetentionEnforcementService(
             $this->entityManager,
             $this->tenantRepository,

@@ -6,10 +6,18 @@ namespace App\Tests\Form\Type;
 
 use App\Form\Type\JsonTagsType;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 
 final class JsonTagsTypeTest extends TypeTestCase
 {
+    protected function setUp(): void
+    {
+        // TypeTestCase would create a mock dispatcher without expectations.
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
     #[Test]
     public function emptyValueProducesEmptyArray(): void
     {

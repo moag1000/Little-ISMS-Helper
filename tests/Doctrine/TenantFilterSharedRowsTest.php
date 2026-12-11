@@ -24,9 +24,9 @@ final class TenantFilterSharedRowsTest extends TestCase
 {
     private function filterScopedTo(string $tenantId): TenantFilter
     {
-        $connection = $this->createMock(Connection::class);
+        $connection = $this->createStub(Connection::class);
         $connection->method('quote')->willReturnCallback(static fn (string $value): string => '\''.$value.'\'');
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getConnection')->willReturn($connection);
         $filter = new TenantFilter($em);
         $filter->setParameter('tenant_id', $tenantId);
@@ -41,8 +41,8 @@ final class TenantFilterSharedRowsTest extends TestCase
     {
         $metadata = $this->createMock(ClassMetadata::class);
         $metadata->method('getReflectionClass')->willReturn(new \ReflectionClass($entity));
-        $metadata->method('hasAssociation')->with('tenant')->willReturn(true);
-        $metadata->method('getAssociationMapping')->with('tenant')
+        $metadata->expects(self::atLeastOnce())->method('hasAssociation')->with('tenant')->willReturn(true);
+        $metadata->expects(self::atLeastOnce())->method('getAssociationMapping')->with('tenant')
             ->willReturn(new ManyToOneAssociationMapping('tenant', $entity, 'App\Entity\Tenant'));
 
         return $metadata;

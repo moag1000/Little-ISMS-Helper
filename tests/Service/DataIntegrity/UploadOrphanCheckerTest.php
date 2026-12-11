@@ -7,16 +7,16 @@ namespace App\Tests\Service\DataIntegrity;
 use App\Service\DataIntegrity\UploadOrphanChecker;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class UploadOrphanCheckerTest extends TestCase
 {
-    private MockObject $entityManager;
+    private EntityManagerInterface&Stub $entityManager;
 
     protected function setUp(): void
     {
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
     }
 
     #[Test]
@@ -51,7 +51,7 @@ final class UploadOrphanCheckerTest extends TestCase
     public function testCollectReferencedUploadPathsReturnsArrayWhenEntityManagerHasNoData(): void
     {
         // EM metadata factory throws for unknown classes → checker returns empty set.
-        $metaFactory = $this->createMock(\Doctrine\ORM\Mapping\ClassMetadataFactory::class);
+        $metaFactory = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadataFactory::class);
         $metaFactory->method('getMetadataFor')->willThrowException(new \RuntimeException('no metadata'));
         $this->entityManager->method('getMetadataFactory')->willReturn($metaFactory);
 

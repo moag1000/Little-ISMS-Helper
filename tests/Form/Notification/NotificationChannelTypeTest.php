@@ -7,6 +7,7 @@ namespace App\Tests\Form\Notification;
 use App\Entity\Notification\NotificationChannel;
 use App\Form\Notification\NotificationChannelType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\Validator\ConstraintValidatorFactory;
 use Symfony\Component\Validator\Validation;
@@ -19,6 +20,13 @@ use PHPUnit\Framework\Attributes\Test;
  */
 final class NotificationChannelTypeTest extends TypeTestCase
 {
+    protected function setUp(): void
+    {
+        // TypeTestCase would create a mock dispatcher without expectations.
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
     protected function getExtensions(): array
     {
         // JsonShapeValidator (configJson) needs a translator; the factory keeps one instance per

@@ -48,7 +48,7 @@ class BcmModuleBulkActionTest extends WebTestCase
         }
 
         // Mock all modules active (including bcm)
-        $moduleService = $this->createMock(ModuleConfigurationService::class);
+        $moduleService = $this->createStub(ModuleConfigurationService::class);
         $moduleService->method('isModuleActive')->willReturn(true);
         $container->set(ModuleConfigurationService::class, $moduleService);
 

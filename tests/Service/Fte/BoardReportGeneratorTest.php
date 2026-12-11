@@ -13,30 +13,37 @@ use App\Service\RiskQuantSummaryInterface;
 use DateInterval;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 
 class BoardReportGeneratorTest extends TestCase
 {
-    private FteTrackingMetricRepository $metricRepo;
-    private PdfExportService $pdfExportService;
-    private Environment $twig;
-    private RiskQuantSummaryInterface $riskQuantSummary;
-    private ModuleConfigurationService $moduleConfig;
+    private FteTrackingMetricRepository&Stub $metricRepo;
+    private PdfExportService&Stub $pdfExportService;
+    private Environment&Stub $twig;
+    private RiskQuantSummaryInterface&Stub $riskQuantSummary;
+    private ModuleConfigurationService&Stub $moduleConfig;
     private BoardReportGenerator $generator;
     private Tenant $tenant;
 
     protected function setUp(): void
     {
-        $this->metricRepo = $this->createMock(FteTrackingMetricRepository::class);
-        $this->pdfExportService = $this->createMock(PdfExportService::class);
-        $this->twig = $this->createMock(Environment::class);
-        $this->riskQuantSummary = $this->createMock(RiskQuantSummaryInterface::class);
-        $this->moduleConfig = $this->createMock(ModuleConfigurationService::class);
+        $this->metricRepo = $this->createStub(FteTrackingMetricRepository::class);
+        $this->pdfExportService = $this->createStub(PdfExportService::class);
+        $this->twig = $this->createStub(Environment::class);
+        $this->riskQuantSummary = $this->createStub(RiskQuantSummaryInterface::class);
+        $this->moduleConfig = $this->createStub(ModuleConfigurationService::class);
         $this->moduleConfig->method('isModuleActive')->willReturn(false);
         $this->riskQuantSummary->method('getRiskQuantSummary')->willReturn(['total_ale_eur' => 0, 'quantified_risk_count' => 0]);
         $this->tenant = $this->createStub(Tenant::class);
 
+        $this->buildGenerator();
+    }
+
+    private function buildGenerator(): void
+    {
         $this->generator = new BoardReportGenerator(
             $this->metricRepo,
             $this->pdfExportService,
@@ -46,6 +53,34 @@ class BoardReportGeneratorTest extends TestCase
             $this->englishTranslator(),
             new \App\Twig\AppDateFormatExtension($this->createStub(\App\Repository\SystemSettingsRepository::class)),
         );
+    }
+
+    /** The PDF service as a mock (for tests that set expectations); rebuilds the generator. */
+    private function pdfExportService(): PdfExportService&MockObject
+    {
+        if ($this->pdfExportService instanceof MockObject) {
+            return $this->pdfExportService;
+        }
+
+        $mock = $this->createMock(PdfExportService::class);
+        $this->pdfExportService = $mock;
+        $this->buildGenerator();
+
+        return $mock;
+    }
+
+    /** Twig as a mock (for tests that set expectations); rebuilds the generator. */
+    private function twig(): Environment&MockObject
+    {
+        if ($this->twig instanceof MockObject) {
+            return $this->twig;
+        }
+
+        $mock = $this->createMock(Environment::class);
+        $this->twig = $mock;
+        $this->buildGenerator();
+
+        return $mock;
     }
 
     private function englishTranslator(): \Symfony\Contracts\Translation\TranslatorInterface
@@ -106,7 +141,7 @@ class BoardReportGeneratorTest extends TestCase
     {
         $data = ['tenant' => $this->tenant];
 
-        $this->pdfExportService
+        $this->pdfExportService()
             ->expects($this->once())
             ->method('generatePdf')
             ->with('dashboard/fte_tracking/board_report.html.twig', $data, $this->anything())
@@ -122,7 +157,7 @@ class BoardReportGeneratorTest extends TestCase
     {
         $data = ['tenant' => $this->tenant];
 
-        $this->twig
+        $this->twig()
             ->expects($this->once())
             ->method('render')
             ->with('dashboard/fte_tracking/board_report.html.twig', $data)

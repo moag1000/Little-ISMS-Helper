@@ -113,7 +113,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
         $instance = $this->makeInstance('approved', 'Document', 7, $approver);
 
         $calls = [];
-        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle = $this->createStub(LifecycleTransitionInterface::class);
         $lifecycle->method('transition')->willReturnCallback(
             static function (object $e, string $wf, string $tr) use (&$calls): void {
                 $calls[] = $tr;
@@ -137,7 +137,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
         $instance = $this->makeInstance('approved', 'Document', 7, $approver);
 
         $calls = [];
-        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle = $this->createStub(LifecycleTransitionInterface::class);
         $lifecycle->method('transition')->willReturnCallback(
             static function (object $e, string $wf, string $tr) use (&$calls): void {
                 $calls[] = $tr;
@@ -198,7 +198,7 @@ final class WorkflowAutoProgressionBridgeTest extends TestCase
         $approver = $this->approver();
         $instance = $this->makeInstance('approved', 'Document', 1, $approver);
 
-        $lifecycle = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycle = $this->createStub(LifecycleTransitionInterface::class);
         $lifecycle->method('transition')->willThrowException(new \RuntimeException('Lifecycle error'));
 
         $bridge = $this->makeBridge($lifecycle);

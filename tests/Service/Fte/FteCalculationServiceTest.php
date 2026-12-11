@@ -11,6 +11,7 @@ use App\Service\AuditLogger;
 use App\Service\Fte\FteCalculationService;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -21,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  */
 class FteCalculationServiceTest extends TestCase
 {
-    private FteCalibrationConstantRepository $calibrationRepo;
+    private FteCalibrationConstantRepository&Stub $calibrationRepo;
     private EntityManagerInterface $em;
     private AuditLogger $auditLogger;
     private FteCalculationService $service;
@@ -29,13 +30,18 @@ class FteCalculationServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
-        $this->em = $this->createMock(EntityManagerInterface::class);
-        $this->auditLogger = $this->createMock(AuditLogger::class);
+        $this->calibrationRepo = $this->createStub(FteCalibrationConstantRepository::class);
+        $this->em = $this->createStub(EntityManagerInterface::class);
+        $this->auditLogger = $this->createStub(AuditLogger::class);
         $this->tenant = $this->createStub(Tenant::class);
 
-        $this->service = new FteCalculationService(
-            $this->calibrationRepo,
+        $this->service = $this->serviceWith($this->calibrationRepo);
+    }
+
+    private function serviceWith(FteCalibrationConstantRepository $calibrationRepo): FteCalculationService
+    {
+        return new FteCalculationService(
+            $calibrationRepo,
             $this->em,
             $this->auditLogger,
         );
@@ -44,13 +50,14 @@ class FteCalculationServiceTest extends TestCase
     #[Test]
     public function calculateSsoJitSavingsReturnsCorrectValue(): void
     {
-        $this->calibrationRepo
+        $calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
+        $calibrationRepo
             ->expects(self::once())
             ->method('getMinutesFor')
             ->with($this->tenant, FteCalibrationConstant::OP_MANUAL_USER_PROVISIONING)
             ->willReturn(20.0);
 
-        $savings = $this->service->calculateSsoJitSavings(3, $this->tenant);
+        $savings = $this->serviceWith($calibrationRepo)->calculateSsoJitSavings(3, $this->tenant);
 
         // 3 users × 20 min/user - 0 actual = 60
         $this->assertSame(60, $savings);
@@ -71,13 +78,14 @@ class FteCalculationServiceTest extends TestCase
     #[Test]
     public function calculateBulkImportSavingsForRisk(): void
     {
-        $this->calibrationRepo
+        $calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
+        $calibrationRepo
             ->expects(self::once())
             ->method('getMinutesFor')
             ->with($this->tenant, FteCalibrationConstant::OP_MANUAL_RISK_CREATION)
             ->willReturn(5.0);
 
-        $savings = $this->service->calculateBulkImportSavings(100, 'risk', $this->tenant);
+        $savings = $this->serviceWith($calibrationRepo)->calculateBulkImportSavings(100, 'risk', $this->tenant);
 
         // 100 rows × 5 min - 1 actual = 499
         $this->assertSame(499, $savings);
@@ -86,13 +94,14 @@ class FteCalculationServiceTest extends TestCase
     #[Test]
     public function calculateBulkImportSavingsForAsset(): void
     {
-        $this->calibrationRepo
+        $calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
+        $calibrationRepo
             ->expects(self::once())
             ->method('getMinutesFor')
             ->with($this->tenant, FteCalibrationConstant::OP_MANUAL_ASSET_CREATION)
             ->willReturn(3.0);
 
-        $savings = $this->service->calculateBulkImportSavings(50, 'asset', $this->tenant);
+        $savings = $this->serviceWith($calibrationRepo)->calculateBulkImportSavings(50, 'asset', $this->tenant);
 
         // 50 × 3 - 1 = 149
         $this->assertSame(149, $savings);
@@ -121,13 +130,14 @@ class FteCalculationServiceTest extends TestCase
     #[Test]
     public function calculateEvidenceReuseSavingsWithMultipleFrameworks(): void
     {
-        $this->calibrationRepo
+        $calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
+        $calibrationRepo
             ->expects(self::once())
             ->method('getMinutesFor')
             ->with($this->tenant, FteCalibrationConstant::OP_SINGLE_FRAMEWORK_EVIDENCE_MAINTENANCE)
             ->willReturn(8.0);
 
-        $savings = $this->service->calculateEvidenceReuseSavings(1, 3, $this->tenant);
+        $savings = $this->serviceWith($calibrationRepo)->calculateEvidenceReuseSavings(1, 3, $this->tenant);
 
         // Manual: 1 × 3 × 8 = 24
         // Actual: 1 × 8 + 1 × 1 = 9
@@ -150,13 +160,14 @@ class FteCalculationServiceTest extends TestCase
     #[Test]
     public function bulkActionSavesAllButOneSingleUpdate(): void
     {
-        $this->calibrationRepo
+        $calibrationRepo = $this->createMock(FteCalibrationConstantRepository::class);
+        $calibrationRepo
             ->expects(self::once())
             ->method('getMinutesFor')
             ->with($this->tenant, FteCalibrationConstant::OP_MANUAL_RECORD_UPDATE)
             ->willReturn(2.0);
 
         // 5 sites in one step instead of 5 edits: 4 × 2 min saved
-        $this->assertSame(8, $this->service->calculateBulkActionSavings(5, $this->tenant));
+        $this->assertSame(8, $this->serviceWith($calibrationRepo)->calculateBulkActionSavings(5, $this->tenant));
     }
 }

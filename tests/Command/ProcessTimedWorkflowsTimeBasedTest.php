@@ -152,6 +152,7 @@ final class ProcessTimedWorkflowsTimeBasedTest extends TestCase
 
     /** An exception escaping the loop must never leave a tenant pinned in the process. */
     #[Test]
+    #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
     public function tenantContextIsResetEvenWhenProcessingThrows(): void
     {
         [$a] = $this->instance('1 hours', new DateTimeImmutable('-2 hours'));
@@ -159,7 +160,7 @@ final class ProcessTimedWorkflowsTimeBasedTest extends TestCase
         $a->setTenant($tenant);
 
         $seen = [];
-        $context = $this->createMock(\App\Service\TenantContext::class);
+        $context = $this->createStub(\App\Service\TenantContext::class);
         $context->method('setCurrentTenant')->willReturnCallback(
             static function (?\App\Entity\Tenant $t) use (&$seen): void {
                 $seen[] = $t;

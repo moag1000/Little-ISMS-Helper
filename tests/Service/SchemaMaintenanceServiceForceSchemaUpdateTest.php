@@ -15,6 +15,7 @@ use Doctrine\ORM\Tools\SchemaTool;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -36,21 +37,21 @@ use PHPUnit\Framework\TestCase;
  */
 class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
 {
-    private MockObject&SchemaHealthService $schemaHealthService;
-    private MockObject&DependencyFactory $dependencyFactory;
-    private MockObject&AuditLogger $auditLogger;
-    private MockObject&ManagerRegistry $managerRegistry;
-    private MockObject&EntityManagerInterface $entityManager;
-    private MockObject&Connection $connection;
+    private Stub&SchemaHealthService $schemaHealthService;
+    private Stub&DependencyFactory $dependencyFactory;
+    private Stub&AuditLogger $auditLogger;
+    private Stub&ManagerRegistry $managerRegistry;
+    private Stub&EntityManagerInterface $entityManager;
+    private Stub&Connection $connection;
 
     protected function setUp(): void
     {
-        $this->schemaHealthService = $this->createMock(SchemaHealthService::class);
-        $this->dependencyFactory = $this->createMock(DependencyFactory::class);
-        $this->auditLogger = $this->createMock(AuditLogger::class);
-        $this->managerRegistry = $this->createMock(ManagerRegistry::class);
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
-        $this->connection = $this->createMock(Connection::class);
+        $this->schemaHealthService = $this->createStub(SchemaHealthService::class);
+        $this->dependencyFactory = $this->createStub(DependencyFactory::class);
+        $this->auditLogger = $this->createStub(AuditLogger::class);
+        $this->managerRegistry = $this->createStub(ManagerRegistry::class);
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
+        $this->connection = $this->createStub(Connection::class);
 
         $this->managerRegistry
             ->method('getManager')
@@ -73,6 +74,32 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
         $this->connection->method('executeStatement')->willReturn(0);
     }
 
+    /** The schema health service as a mock (for tests that set expectations). */
+    private function schemaHealth(): MockObject&SchemaHealthService
+    {
+        if ($this->schemaHealthService instanceof MockObject) {
+            return $this->schemaHealthService;
+        }
+
+        $mock = $this->createMock(SchemaHealthService::class);
+        $this->schemaHealthService = $mock;
+
+        return $mock;
+    }
+
+    /** The audit logger as a mock (for tests that set expectations). */
+    private function auditLogger(): MockObject&AuditLogger
+    {
+        if ($this->auditLogger instanceof MockObject) {
+            return $this->auditLogger;
+        }
+
+        $mock = $this->createMock(AuditLogger::class);
+        $this->auditLogger = $mock;
+
+        return $mock;
+    }
+
     private function makeService(): SchemaMaintenanceService
     {
         return new SchemaMaintenanceService(
@@ -91,7 +118,7 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
     public function forceSchemaUpdate_whenSchemaAlreadyInSync_returnsSuccessWithZeroStatements(): void
     {
         // Arrange: schemaHealthService returns empty executed_sql (already in sync)
-        $this->schemaHealthService
+        $this->schemaHealth()
             ->expects(self::once())
             ->method('applyUpdate')
             ->with('test-actor', true, false)
@@ -105,7 +132,7 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
             ]);
 
         // Audit log fires with noop event
-        $this->auditLogger
+        $this->auditLogger()
             ->expects(self::once())
             ->method('logCustom')
             ->with(
@@ -130,10 +157,10 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
     public function forceSchemaUpdate_whenConnectionThrowsOnFkDisable_returnsFailure(): void
     {
         // Arrange: metadata factory returns one class so SQL > 0
-        $classMetadata = $this->createMock(\Doctrine\ORM\Mapping\ClassMetadata::class);
+        $classMetadata = $this->createStub(\Doctrine\ORM\Mapping\ClassMetadata::class);
         $classMetadata->name = \stdClass::class;
 
-        $metadataFactory = $this->createMock(ClassMetadataFactory::class);
+        $metadataFactory = $this->createStub(ClassMetadataFactory::class);
         // Return a non-empty list so the service proceeds past the noop check.
         // SchemaTool will then compute its diff — in unit test with a mock EM
         // it typically returns empty SQL (no real DB), so to exercise the error
@@ -201,7 +228,7 @@ class SchemaMaintenanceServiceForceSchemaUpdateTest extends TestCase
             ]);
 
         $capturedEvent = null;
-        $this->auditLogger
+        $this->auditLogger()
             ->expects(self::once())
             ->method('logCustom')
             ->willReturnCallback(function (string $event) use (&$capturedEvent): void {

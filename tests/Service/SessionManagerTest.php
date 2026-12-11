@@ -83,7 +83,7 @@ class SessionManagerTest extends TestCase
         $this->mockTableExists();
         $user = $this->createMockUser(1, 'test@example.com');
         $existing = (new UserSession())->setUser($user)->setSessionId('session123');
-        $this->sessionRepository->method('findBySessionId')->with('session123')->willReturn($existing);
+        $this->sessionRepository->expects(self::atLeastOnce())->method('findBySessionId')->with('session123')->willReturn($existing);
 
         // a second authentication in the same session must not insert the id again
         $this->entityManager->expects($this->never())->method('persist');

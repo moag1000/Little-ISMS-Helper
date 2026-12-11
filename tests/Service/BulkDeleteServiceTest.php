@@ -15,27 +15,30 @@ use App\Service\TenantContext;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class BulkDeleteServiceTest extends TestCase
 {
-    private EntityManagerInterface&MockObject $em;
-    private AuditLogger&MockObject $auditLogger;
-    private AuthorizationCheckerInterface&MockObject $authChecker;
-    private TenantContext&MockObject $tenantContext;
+    private EntityManagerInterface&Stub $em;
+    private AuditLogger&Stub $auditLogger;
+    private AuthorizationCheckerInterface&Stub $authChecker;
+    private TenantContext&Stub $tenantContext;
+    private TranslatorInterface&Stub $translator;
     private BulkDeleteService $service;
 
     protected function setUp(): void
     {
-        $this->em = $this->createMock(EntityManagerInterface::class);
-        $this->auditLogger = $this->createMock(AuditLogger::class);
-        $this->authChecker = $this->createMock(AuthorizationCheckerInterface::class);
-        $translator = $this->createStub(TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
+        // Stubs by default; a test that sets expectations asks for em() / auditLogger().
+        $this->em = $this->createStub(EntityManagerInterface::class);
+        $this->auditLogger = $this->createStub(AuditLogger::class);
+        $this->authChecker = $this->createStub(AuthorizationCheckerInterface::class);
+        $this->translator = $this->createStub(TranslatorInterface::class);
+        $this->translator->method('trans')->willReturnArgument(0);
 
-        $this->tenantContext = $this->createMock(TenantContext::class);
+        $this->tenantContext = $this->createStub(TenantContext::class);
         $this->tenantContext->method('canAccessTenant')->willReturnCallback(
             fn (Tenant $candidate): bool => TenantOwnership::isSameOrDescendant(
                 $this->tenantContext->getCurrentTenant(),
@@ -43,13 +46,46 @@ final class BulkDeleteServiceTest extends TestCase
             ),
         );
 
+        $this->buildService();
+    }
+
+    private function buildService(): void
+    {
         $this->service = new BulkDeleteService(
             $this->em,
             $this->auditLogger,
             $this->authChecker,
-            $translator,
+            $this->translator,
             $this->tenantContext,
         );
+    }
+
+    /** The entity manager as a mock (for tests that set expectations); rebuilds the service. */
+    private function em(): EntityManagerInterface&MockObject
+    {
+        if ($this->em instanceof MockObject) {
+            return $this->em;
+        }
+
+        $mock = $this->createMock(EntityManagerInterface::class);
+        $this->em = $mock;
+        $this->buildService();
+
+        return $mock;
+    }
+
+    /** The audit logger as a mock (for tests that set expectations); rebuilds the service. */
+    private function auditLogger(): AuditLogger&MockObject
+    {
+        if ($this->auditLogger instanceof MockObject) {
+            return $this->auditLogger;
+        }
+
+        $mock = $this->createMock(AuditLogger::class);
+        $this->auditLogger = $mock;
+        $this->buildService();
+
+        return $mock;
     }
 
     #[Test]
@@ -60,9 +96,9 @@ final class BulkDeleteServiceTest extends TestCase
         $foreign = $this->asset(11, $this->tenant(2), 'Foreign');
         $rows = [10 => $own, 11 => $foreign];
 
-        $this->em->expects(self::once())->method('remove')->with($own);
-        $this->em->expects(self::once())->method('flush');
-        $this->auditLogger->expects(self::once())->method('logBulk')
+        $this->em()->expects(self::once())->method('remove')->with($own);
+        $this->em()->expects(self::once())->method('flush');
+        $this->auditLogger()->expects(self::once())->method('logBulk')
             ->with(
                 'bulk_delete',
                 'Asset',
@@ -92,9 +128,9 @@ final class BulkDeleteServiceTest extends TestCase
     public function callerWithoutTenantCannotDeleteAnything(): void
     {
         $asset = $this->asset(10, $this->tenant(1), 'Server');
-        $this->em->expects(self::never())->method('remove');
-        $this->em->expects(self::never())->method('flush');
-        $this->auditLogger->expects(self::never())->method('logBulk');
+        $this->em()->expects(self::never())->method('remove');
+        $this->em()->expects(self::never())->method('flush');
+        $this->auditLogger()->expects(self::never())->method('logBulk');
 
         $result = $this->actingIn(null)->delete('Asset', [10], static fn (): object => $asset);
 
@@ -109,7 +145,7 @@ final class BulkDeleteServiceTest extends TestCase
         $this->authChecker->method('isGranted')->willReturnCallback(
             static fn (string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN',
         );
-        $this->em->expects(self::once())->method('remove')->with($asset);
+        $this->em()->expects(self::once())->method('remove')->with($asset);
 
         $result = $this->actingIn(null)->delete('Asset', [10], static fn (): object => $asset);
 
@@ -121,7 +157,7 @@ final class BulkDeleteServiceTest extends TestCase
     {
         $orphan = $this->createStub(Asset::class);
         $orphan->method('getTenant')->willReturn(null);
-        $this->em->expects(self::never())->method('remove');
+        $this->em()->expects(self::never())->method('remove');
 
         $result = $this->actingIn($this->tenant(1))->delete('Asset', [10], static fn (): object => $orphan);
 
@@ -139,8 +175,8 @@ final class BulkDeleteServiceTest extends TestCase
         $this->authChecker->method('isGranted')->willReturnCallback(
             static fn (string $attr, ?object $subject = null): bool => $attr !== 'ROLE_SUPER_ADMIN' && $subject !== $a,
         );
-        $this->em->expects(self::never())->method('remove');
-        $this->auditLogger->expects(self::never())->method('logBulk');
+        $this->em()->expects(self::never())->method('remove');
+        $this->auditLogger()->expects(self::never())->method('logBulk');
 
         $result = $this->actingIn($tenant)->delete(
             'Asset',
@@ -159,7 +195,7 @@ final class BulkDeleteServiceTest extends TestCase
         $tenant = $this->tenant(1);
         $asset = $this->asset(5, $tenant, 'X');
         $this->em->method('flush')->willThrowException(new \RuntimeException('FK violation'));
-        $this->auditLogger->expects(self::never())->method('logBulk');
+        $this->auditLogger()->expects(self::never())->method('logBulk');
         $afterFlushCalled = false;
 
         $result = $this->actingIn($tenant)->delete(
@@ -183,7 +219,7 @@ final class BulkDeleteServiceTest extends TestCase
         $asset = $this->asset(7, $tenant, 'Y');
         $deleted = [];
         $cleaned = [];
-        $this->em->expects(self::never())->method('remove');
+        $this->em()->expects(self::never())->method('remove');
         $this->auditLogger->method('logBulk')->willReturn('b');
 
         $result = $this->actingIn($tenant)->delete(
@@ -217,7 +253,7 @@ final class BulkDeleteServiceTest extends TestCase
         // tenant is whatever TenantContext says (non-SUPER_ADMIN actor).
         $asset = $this->asset(10, $this->tenant(1), 'Server');
         $this->authChecker->method('isGranted')->willReturn(false);
-        $this->em->expects(self::once())->method('remove')->with($asset);
+        $this->em()->expects(self::once())->method('remove')->with($asset);
         $this->auditLogger->method('logBulk')->willReturn('b');
 
         $result = $this->actingIn($this->tenant(1))->delete('Asset', [10], static fn (): object => $asset);
@@ -236,7 +272,7 @@ final class BulkDeleteServiceTest extends TestCase
         $this->authChecker->method('isGranted')->willReturnCallback(
             static fn (string $attribute): bool => $attribute === 'ROLE_SUPER_ADMIN',
         );
-        $this->em->expects(self::once())->method('remove')->with($asset);
+        $this->em()->expects(self::once())->method('remove')->with($asset);
         $this->auditLogger->method('logBulk')->willReturn('b');
 
         $result = $this->actingIn($this->tenant(1))->delete('Asset', [10], static fn (): object => $asset);
@@ -255,7 +291,7 @@ final class BulkDeleteServiceTest extends TestCase
         $subsidiary->method('getParent')->willReturn($holding);
         $asset = $this->asset(10, $subsidiary, 'Server');
         $this->authChecker->method('isGranted')->willReturn(false);
-        $this->em->expects(self::never())->method('remove');
+        $this->em()->expects(self::never())->method('remove');
 
         $result = $this->actingIn($holding)->delete('Asset', [10], static fn (): object => $asset);
 
@@ -271,11 +307,11 @@ final class BulkDeleteServiceTest extends TestCase
         $rows = [1 => $a, 2 => $b];
         $deleted = [];
 
-        $this->em->expects(self::once())->method('beginTransaction');
-        $this->em->expects(self::never())->method('commit');
-        $this->em->expects(self::once())->method('rollback');
-        $this->em->expects(self::once())->method('clear');
-        $this->auditLogger->expects(self::never())->method('logBulk');
+        $this->em()->expects(self::once())->method('beginTransaction');
+        $this->em()->expects(self::never())->method('commit');
+        $this->em()->expects(self::once())->method('rollback');
+        $this->em()->expects(self::once())->method('clear');
+        $this->auditLogger()->expects(self::never())->method('logBulk');
 
         $result = $this->actingIn($tenant)->delete(
             'Asset',
@@ -331,8 +367,8 @@ final class BulkDeleteServiceTest extends TestCase
         $tenant = $this->tenant(1);
         $asset = $this->asset(3, $tenant, 'C');
         $this->auditLogger->method('logBulk')->willThrowException(new \RuntimeException('audit down'));
-        $this->em->expects(self::never())->method('commit');
-        $this->em->expects(self::once())->method('rollback');
+        $this->em()->expects(self::never())->method('commit');
+        $this->em()->expects(self::once())->method('rollback');
 
         $result = $this->actingIn($tenant)->delete('Asset', [3], static fn (): object => $asset);
 
@@ -377,7 +413,7 @@ final class BulkDeleteServiceTest extends TestCase
     {
         $tenant = $this->tenant(1);
         $inUse = $this->asset(10, $tenant, 'Server', 'in_use');
-        $this->em->expects(self::never())->method('remove');
+        $this->em()->expects(self::never())->method('remove');
         // S29: the rule itself (from the asset workflow) is DeletionPolicyTest; here: bulk asks it.
         $policy = $this->createStub(DeletionPolicy::class);
         $policy->method('refusal')->willReturnCallback(static fn (object $e): ?DeletionRefusal => $e === $inUse

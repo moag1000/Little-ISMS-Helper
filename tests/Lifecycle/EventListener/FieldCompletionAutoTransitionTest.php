@@ -71,7 +71,7 @@ final class FieldCompletionAutoTransitionTest extends TestCase
         $workflow = $this->createMock(WorkflowInterface::class);
         $workflow->expects(self::once())->method('can')->with($entity, 'assess')->willReturn(false);
 
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('get')->willReturn($workflow);
 
         $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
@@ -102,7 +102,7 @@ final class FieldCompletionAutoTransitionTest extends TestCase
     {
         $entity = $this->makeEntity('high', 100, ['PII']);
 
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('get')->willThrowException(new \InvalidArgumentException('Workflow not found'));
 
         $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
@@ -118,13 +118,13 @@ final class FieldCompletionAutoTransitionTest extends TestCase
     {
         $entity = $this->makeEntity('high', 100, ['PII']);
 
-        $workflow = $this->createMock(WorkflowInterface::class);
+        $workflow = $this->createStub(WorkflowInterface::class);
         $workflow->method('can')->willReturn(true);
 
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('get')->willReturn($workflow);
 
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
+        $lifecycleService = $this->createStub(LifecycleTransitionInterface::class);
         $lifecycleService->method('transition')->willThrowException(new \RuntimeException('State-machine error'));
 
         $listener = $this->makeListener($registry, $lifecycleService, $entity::class);
@@ -187,8 +187,8 @@ final class FieldCompletionAutoTransitionTest extends TestCase
     {
         // Y.1 gap: verify the concrete listener satisfies the interface so that
         // test doubles and service-container bindings can use the interface type.
-        $registry = $this->createMock(Registry::class);
-        $lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
+        $registry = $this->createStub(Registry::class);
+        $lifecycleService = $this->createStub(LifecycleTransitionInterface::class);
         $listener = new FieldCompletionAutoTransition(
             workflowRegistry: $registry,
             lifecycleService: $lifecycleService,
@@ -248,7 +248,7 @@ final class FieldCompletionAutoTransitionTest extends TestCase
 
     private function makeEvent(object $entity): PostUpdateEventArgs
     {
-        $em = $this->createMock(\Doctrine\ORM\EntityManagerInterface::class);
+        $em = $this->createStub(\Doctrine\ORM\EntityManagerInterface::class);
         return new PostUpdateEventArgs($entity, $em);
     }
 }

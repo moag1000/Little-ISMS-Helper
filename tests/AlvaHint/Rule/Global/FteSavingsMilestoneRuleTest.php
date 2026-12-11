@@ -9,16 +9,17 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\Fte\FteTrackingMetricRepository;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 class FteSavingsMilestoneRuleTest extends TestCase
 {
-    private FteTrackingMetricRepository $metricRepo;
+    private FteTrackingMetricRepository&Stub $metricRepo;
     private FteSavingsMilestoneRule $rule;
 
     protected function setUp(): void
     {
-        $this->metricRepo = $this->createMock(FteTrackingMetricRepository::class);
+        $this->metricRepo = $this->createStub(FteTrackingMetricRepository::class);
         $this->rule = new FteSavingsMilestoneRule($this->metricRepo);
     }
 

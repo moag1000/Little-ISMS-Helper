@@ -11,7 +11,7 @@ use App\Service\ModuleConfigurationService;
 use App\Service\PdfExportService;
 use App\Service\RiskQuantSummaryInterface;
 use DateTimeImmutable;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 use Twig\Environment;
@@ -23,32 +23,36 @@ use Twig\Environment;
 class BoardReportQuantTest extends TestCase
 {
     private BoardReportGenerator $generator;
-    /** @var FteTrackingMetricRepository&MockObject */
+    /** @var FteTrackingMetricRepository&Stub */
     private FteTrackingMetricRepository $metricRepo;
-    /** @var RiskQuantSummaryInterface&MockObject */
+    /** @var RiskQuantSummaryInterface&Stub */
     private RiskQuantSummaryInterface $riskQuantSummary;
-    /** @var ModuleConfigurationService&MockObject */
+    /** @var ModuleConfigurationService&Stub */
     private ModuleConfigurationService $moduleConfig;
 
     protected function setUp(): void
     {
-        $this->metricRepo = $this->createMock(FteTrackingMetricRepository::class);
+        $this->metricRepo = $this->createStub(FteTrackingMetricRepository::class);
         $this->metricRepo->method('getSavingsAggregate')->willReturn(120);
         $this->metricRepo->method('getSavingsBySource')->willReturn([]);
         $this->metricRepo->method('getMonthlyTrend')->willReturn([]);
 
-        $this->riskQuantSummary = $this->createMock(RiskQuantSummaryInterface::class);
-        $this->moduleConfig = $this->createMock(ModuleConfigurationService::class);
+        $this->riskQuantSummary = $this->createStub(RiskQuantSummaryInterface::class);
+        $this->moduleConfig = $this->createStub(ModuleConfigurationService::class);
 
-        $twig = $this->createMock(Environment::class);
-        $pdf = $this->createMock(PdfExportService::class);
+        $this->generator = $this->generatorWith($this->riskQuantSummary, $this->moduleConfig);
+    }
 
-        $this->generator = new BoardReportGenerator(
+    private function generatorWith(
+        RiskQuantSummaryInterface $riskQuantSummary,
+        ModuleConfigurationService $moduleConfig,
+    ): BoardReportGenerator {
+        return new BoardReportGenerator(
             $this->metricRepo,
-            $pdf,
-            $twig,
-            $this->riskQuantSummary,
-            $this->moduleConfig,
+            $this->createStub(PdfExportService::class),
+            $this->createStub(Environment::class),
+            $riskQuantSummary,
+            $moduleConfig,
             $this->englishTranslator(),
             new \App\Twig\AppDateFormatExtension($this->createStub(\App\Repository\SystemSettingsRepository::class)),
         );
@@ -66,19 +70,23 @@ class BoardReportQuantTest extends TestCase
     #[Test]
     public function generateMonthlyIncludesAleWhenModuleActive(): void
     {
-        $tenant = $this->createMock(Tenant::class);
+        $tenant = $this->createStub(Tenant::class);
 
-        $this->moduleConfig
+        $moduleConfig = $this->createMock(ModuleConfigurationService::class);
+        $moduleConfig
+            ->expects(self::atLeastOnce())
             ->method('isModuleActive')
             ->with('risk_quant')
             ->willReturn(true);
 
-        $this->riskQuantSummary
+        $riskQuantSummary = $this->createMock(RiskQuantSummaryInterface::class);
+        $riskQuantSummary
+            ->expects(self::atLeastOnce())
             ->method('getRiskQuantSummary')
             ->with($tenant)
             ->willReturn(['total_ale_eur' => 250000, 'quantified_risk_count' => 3]);
 
-        $data = $this->generator->generateMonthly($tenant, new DateTimeImmutable('2026-06-01'));
+        $data = $this->generatorWith($riskQuantSummary, $moduleConfig)->generateMonthly($tenant, new DateTimeImmutable('2026-06-01'));
 
         $this->assertTrue($data['risk_quant_active']);
         $this->assertSame(250000, $data['risk_quant']['total_ale_eur']);
@@ -88,14 +96,16 @@ class BoardReportQuantTest extends TestCase
     #[Test]
     public function generateMonthlyExcludesAleWhenModuleInactive(): void
     {
-        $tenant = $this->createMock(Tenant::class);
+        $tenant = $this->createStub(Tenant::class);
 
-        $this->moduleConfig
+        $moduleConfig = $this->createMock(ModuleConfigurationService::class);
+        $moduleConfig
+            ->expects(self::atLeastOnce())
             ->method('isModuleActive')
             ->with('risk_quant')
             ->willReturn(false);
 
-        $data = $this->generator->generateMonthly($tenant, new DateTimeImmutable('2026-06-01'));
+        $data = $this->generatorWith($this->riskQuantSummary, $moduleConfig)->generateMonthly($tenant, new DateTimeImmutable('2026-06-01'));
 
         $this->assertFalse($data['risk_quant_active']);
         $this->assertSame(0, $data['risk_quant']['total_ale_eur']);
@@ -105,7 +115,7 @@ class BoardReportQuantTest extends TestCase
     #[Test]
     public function generateMonthlyCsvIncludesAleLinesWhenActive(): void
     {
-        $tenant = $this->createMock(Tenant::class);
+        $tenant = $this->createStub(Tenant::class);
 
         $this->moduleConfig->method('isModuleActive')->willReturn(true);
         $this->riskQuantSummary->method('getRiskQuantSummary')->willReturn([
@@ -124,7 +134,7 @@ class BoardReportQuantTest extends TestCase
     #[Test]
     public function generateMonthlyCsvOmitsAleLinesWhenInactive(): void
     {
-        $tenant = $this->createMock(Tenant::class);
+        $tenant = $this->createStub(Tenant::class);
 
         $this->moduleConfig->method('isModuleActive')->willReturn(false);
 

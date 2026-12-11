@@ -15,7 +15,7 @@ use App\Repository\KpiSnapshotRepository;
 use App\Service\PostureSnapshotService;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -31,26 +31,26 @@ use PHPUnit\Framework\TestCase;
  */
 final class PostureSnapshotServiceTest extends TestCase
 {
-    /** @var ComplianceFrameworkRepository&MockObject */
-    private MockObject $frameworkRepo;
+    /** @var ComplianceFrameworkRepository&Stub */
+    private Stub $frameworkRepo;
 
-    /** @var ComplianceRequirementRepository&MockObject */
-    private MockObject $requirementRepo;
+    /** @var ComplianceRequirementRepository&Stub */
+    private Stub $requirementRepo;
 
-    /** @var KpiSnapshotRepository&MockObject */
-    private MockObject $kpiRepo;
+    /** @var KpiSnapshotRepository&Stub */
+    private Stub $kpiRepo;
 
-    /** @var InternalAuditRepository&MockObject */
-    private MockObject $auditRepo;
+    /** @var InternalAuditRepository&Stub */
+    private Stub $auditRepo;
 
     private PostureSnapshotService $service;
 
     protected function setUp(): void
     {
-        $this->frameworkRepo   = $this->createMock(ComplianceFrameworkRepository::class);
-        $this->requirementRepo = $this->createMock(ComplianceRequirementRepository::class);
-        $this->kpiRepo         = $this->createMock(KpiSnapshotRepository::class);
-        $this->auditRepo       = $this->createMock(InternalAuditRepository::class);
+        $this->frameworkRepo   = $this->createStub(ComplianceFrameworkRepository::class);
+        $this->requirementRepo = $this->createStub(ComplianceRequirementRepository::class);
+        $this->kpiRepo         = $this->createStub(KpiSnapshotRepository::class);
+        $this->auditRepo       = $this->createStub(InternalAuditRepository::class);
 
         $this->service = new PostureSnapshotService(
             $this->frameworkRepo,
@@ -177,7 +177,7 @@ final class PostureSnapshotServiceTest extends TestCase
     {
         $tenant = $this->buildTenant();
 
-        $kpi = $this->createMock(KpiSnapshot::class);
+        $kpi = $this->createStub(KpiSnapshot::class);
         $kpi->method('getKpiData')->willReturn(['control_compliance' => 82]);
 
         $this->frameworkRepo->method('findActiveFrameworks')->willReturn([]);
@@ -208,7 +208,7 @@ final class PostureSnapshotServiceTest extends TestCase
     {
         $tenant = $this->buildTenant();
 
-        $audit = $this->createMock(InternalAudit::class);
+        $audit = $this->createStub(InternalAudit::class);
         $audit->method('getStatus')->willReturn('completed');
         $audit->method('getActualDate')->willReturn(new DateTimeImmutable('2026-03-15 14:30:00'));
 
@@ -228,7 +228,7 @@ final class PostureSnapshotServiceTest extends TestCase
     {
         $tenant = $this->buildTenant();
 
-        $audit = $this->createMock(InternalAudit::class);
+        $audit = $this->createStub(InternalAudit::class);
         $audit->method('getStatus')->willReturn('planned');
 
         $this->frameworkRepo->method('findActiveFrameworks')->willReturn([]);

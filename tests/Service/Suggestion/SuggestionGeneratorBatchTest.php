@@ -105,7 +105,7 @@ final class SuggestionGeneratorBatchTest extends TestCase
         };
         $flushes = 0;
         $offers = 0;
-        $queue = $this->createMock(SuggestionQueue::class);
+        $queue = $this->createStub(SuggestionQueue::class);
         $queue->method('kinds')->willReturn(['test.kind' => $kind]);
         $queue->method('isKindActive')->willReturn(true);
         $queue->method('flush')->willReturnCallback(static function () use (&$flushes): void {
