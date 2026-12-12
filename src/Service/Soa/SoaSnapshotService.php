@@ -414,7 +414,7 @@ final class SoaSnapshotService
             }
         }
 
-        if ($best === null || $bestAt === null) {
+        if ($best === null) {
             return $this->emptyApproval();
         }
 

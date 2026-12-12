@@ -426,7 +426,7 @@ final class TisaxMaturityAssessmentService
 
         $byTier = [];
         foreach ($tierData as $tier => $data) {
-            if (($data['model'] ?? 'reifegrad') === 'tristate') {
+            if ($data['model'] === 'tristate') {
                 $t = $data['total'] ?? 0;
                 $c = $data['compliant'] ?? 0;
                 $byTier[$tier] = [

@@ -1012,7 +1012,7 @@ class DashboardStatisticsService
                 'status' => $this->getStatus($pct, 80, 60),
                 'details' => [
                     'fulfilled' => $overall['fulfilled'] ?? 0,
-                    'total' => $overall['total'] ?? 0,
+                    'total' => $overall['total'],
                     'muss' => $overall['breakdown']['muss'] ?? [],
                     'sollte' => $overall['breakdown']['sollte'] ?? [],
                     'kann' => $overall['breakdown']['kann'] ?? [],

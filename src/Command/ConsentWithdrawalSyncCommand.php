@@ -64,7 +64,7 @@ class ConsentWithdrawalSyncCommand
                 continue;
             }
 
-            if ($revoked && !$withdrawn) {
+            if ($revoked) {
                 // revoke() path only → mirror into the withdrawal group.
                 $consent->setWithdrawnAt($consent->getRevokedAt());
                 if ($consent->getWithdrawalChannel() === null) {

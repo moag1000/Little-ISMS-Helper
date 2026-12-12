@@ -448,7 +448,7 @@ final class ComplianceImportController extends AbstractController
                     'line' => $lineNo,
                     'status' => 'error',
                     'message' => 'compliance_import.preview.col_count_mismatch',
-                    'source_framework' => (string) ($row[0] ?? ''),
+                    'source_framework' => (string) $row[0],
                     'source_requirement_id' => (string) ($row[1] ?? ''),
                     'target_framework' => (string) ($row[2] ?? ''),
                     'target_requirement_id' => (string) ($row[3] ?? ''),
