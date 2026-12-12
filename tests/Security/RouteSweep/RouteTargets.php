@@ -68,7 +68,7 @@ final class RouteTargets
         'admin_lifecycle_overrides_show' => ['workflowName' => 'document_lifecycle'],
         'admin_lifecycle_overrides_edit' => ['workflowName' => 'document_lifecycle', 'transitionName' => 'approve'],
         'admin_lifecycle_overrides_reset' => ['workflowName' => 'document_lifecycle', 'transitionName' => 'approve'],
-        'admin_loader_fixer_run_one' => ['code' => 'sweep'],
+        'admin_loader_fixer_run_one' => ['code' => 'SWEEP'], // requirement [A-Z0-9_-]+
         'admin_tour_completion_reset' => ['id' => User::class, 'role' => 'user'],
         'app_compliance_wizard_diff' => ['wizard' => 'iso27001', 'fromId' => WizardRun::class, 'toId' => WizardRun::class],
         // Token of a supplier questionnaire (public bearer URL).

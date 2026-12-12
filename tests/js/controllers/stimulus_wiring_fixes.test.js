@@ -70,7 +70,7 @@ describe('policy-wizard-preset-picker multi select', () => {
         }));
         const { element } = await mount('policy-wizard-preset-picker', PresetPicker, `
           <div data-controller="policy-wizard-preset-picker"
-               data-policy-wizard-preset-picker-preview-url-value="/preview/__KEY__">
+               data-policy-wizard-preset-picker-preview-url-value="/preview/__key__">
             <select multiple data-action="change->policy-wizard-preset-picker#onMultiChange">
               <option value="a" selected>a</option><option value="b" selected>b</option>
             </select>
