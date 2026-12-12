@@ -5,22 +5,30 @@ name: Dependabot Auto-Merge
 #   - major: bleibt offen, braucht manuelle Pruefung (haeufig Breaking-Changes
 #     in CI-Actions-API, Config-Format, oder Library-Defaults)
 #
-# Trigger: pull_request_target damit der Workflow auch fuer Forks-PRs den
-# repo-eigenen GITHUB_TOKEN bekommt — bei Dependabot-PRs immer same-repo,
-# also unkritisch.
+# Trigger: pull_request (wie in GitHubs Dependabot-Doku). Dependabot-PRs kommen
+# immer aus dem eigenen Repo; fuer von Dependabot ausgeloeste pull_request-Laeufe
+# gelten die `permissions:` unten (Schreibrechte fuer Review + Auto-Merge).
+# Frueher pull_request_target — seit 2026-12-02 blockiert GitHub dieses Event in
+# oeffentlichen Repos standardmaessig: jeder Lauf endete in startup_failure.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
   contents: write
   pull-requests: write
+  actions: read
+
+# A newer push (Dependabot rebase) supersedes the wait of the older one.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
+    if: ${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' }}
     steps:
       - name: Fetch Dependabot metadata
         id: meta
@@ -35,12 +43,57 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: gh pr review "$PR_URL" --approve
 
-      - name: Enable auto-merge for minor/patch updates
+      # main has no required status checks, so `gh pr merge --auto` would merge at once,
+      # before CI. Wait for the CI run of exactly this commit instead and merge only when
+      # it is green; stop at the first failed job (same gate as release-please-auto-merge).
+      - name: Merge minor/patch updates once CI is green
         if: ${{ steps.meta.outputs.update-type == 'version-update:semver-patch' || steps.meta.outputs.update-type == 'version-update:semver-minor' }}
+        timeout-minutes: 120
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --squash --delete-branch "$PR_URL"
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          run_id=""
+          for _ in $(seq 1 30); do
+            run_id=$(gh run list --repo "$REPO" --workflow ci.yml --commit "$SHA" --event pull_request \
+              --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run_id" ] && break
+            sleep 20
+          done
+          if [ -z "$run_id" ]; then
+            echo "::error::No CI run for $SHA after 10 min — not merging."
+            exit 1
+          fi
+          for _ in $(seq 1 330); do
+            read -r status conclusion < <(gh run view "$run_id" --repo "$REPO" --json status,conclusion \
+              --jq '"\(.status) \(.conclusion)"')
+            failed=$(gh run view "$run_id" --repo "$REPO" --json jobs \
+              --jq '[.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | .name] | join(", ")')
+            if [ -n "$failed" ]; then
+              echo "::error::CI run $run_id: job(s) failed: $failed — not merging."
+              exit 1
+            fi
+            if [ "$status" = "completed" ]; then
+              if [ "$conclusion" = "success" ]; then
+                # The PR head must still be the commit CI tested.
+                head=$(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid)
+                if [ "$head" != "$SHA" ]; then
+                  echo "::notice::PR moved on to $head — the newer run decides."
+                  exit 0
+                fi
+                gh pr merge --squash --delete-branch --match-head-commit "$SHA" "$PR_URL"
+                exit 0
+              fi
+              echo "::error::CI run $run_id ended $conclusion — not merging."
+              exit 1
+            fi
+            sleep 20
+          done
+          echo "::error::CI run $run_id still running after 110 min — not merging."
+          exit 1
 
       - name: Note major-bump PR
         if: ${{ steps.meta.outputs.update-type == 'version-update:semver-major' }}
