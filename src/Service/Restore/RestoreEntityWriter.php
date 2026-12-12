@@ -474,7 +474,7 @@ class RestoreEntityWriter
                         'row_id' => $data['id'] ?? null, 'error' => $e->getMessage(),
                     ]);
 
-                    if ($batchSpName !== null && !$batchErrored) {
+                    if ($batchSpName !== null) {
                         $this->restoreSavepoint($batchSpName, $connection, $entityName);
                         $batchSpName  = null;
                         $batchErrored = true;

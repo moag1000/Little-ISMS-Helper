@@ -471,12 +471,6 @@ parameters:
 		-
 			message: '#^Offset ''coverage_percentage'' on array\{source_framework\: string, target_framework\: string, total_target_requirements\: int, covered_requirements\: int, coverage_percentage\: float, strong_mappings\: int, partial_mappings\: int, weak_mappings\: int\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 6
-			path: src/Controller/ComplianceExportController.php
-
-		-
-			message: '#^Offset ''covered_requirements'' on array\{source_framework\: string, target_framework\: string, total_target_requirements\: int, covered_requirements\: int, coverage_percentage\: float, strong_mappings\: int, partial_mappings\: int, weak_mappings\: int\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
 			count: 3
 			path: src/Controller/ComplianceExportController.php
 
@@ -1917,13 +1911,13 @@ parameters:
 		-
 			message: '#^Call to function is_writable\(\) with non\-falsy\-string will always evaluate to false\.$#'
 			identifier: function.impossibleType
-			count: 2
+			count: 1
 			path: src/Service/HealthAutoFixService.php
 
 		-
 			message: '#^Call to function is_writable\(\) with string will always evaluate to false\.$#'
 			identifier: function.impossibleType
-			count: 3
+			count: 2
 			path: src/Service/HealthAutoFixService.php
 
 		-
@@ -1961,12 +1955,6 @@ parameters:
 			identifier: return.unusedType
 			count: 1
 			path: src/Service/Import/GstoolMigrationTable.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between "\\t"\|'',''\|'';''\|''\|'' and null will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/Service/Import/SpreadsheetParser.php
 
 		-
 			message: '#^Variable \$sheetName on left side of \?\? always exists and is not nullable\.$#'

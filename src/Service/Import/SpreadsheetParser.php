@@ -303,6 +303,6 @@ final class SpreadsheetParser
         arsort($scores);
         $best = array_key_first($scores);
 
-        return $best !== null ? $best : ',';
+        return $best;
     }
 }

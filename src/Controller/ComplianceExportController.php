@@ -689,9 +689,7 @@ class ComplianceExportController extends AbstractController
                 $achievedWeight += $isGap ? 0 : $weight;
             }
 
-            $weightedScore = $totalPossibleWeight > 0
-                ? round(($achievedWeight / $totalPossibleWeight) * 100, 1)
-                : 0;
+            $weightedScore = round(($achievedWeight / $totalPossibleWeight) * 100, 1);
         }
 
         // Close session to prevent blocking other requests during PDF generation
@@ -770,9 +768,9 @@ class ComplianceExportController extends AbstractController
                     $frameworkRelationships[] = [
                         'sourceFramework' => $framework,
                         'targetFramework' => $targetFramework,
-                        'mappedRequirements' => $coverage['covered_requirements'] ?? 0,
+                        'mappedRequirements' => $coverage['covered_requirements'],
                         'totalRequirements' => $coverage['total_target_requirements'],
-                        'coveragePercentage' => round($coverage['coverage_percentage'] ?? 0, 2),
+                        'coveragePercentage' => round($coverage['coverage_percentage'], 2),
                     ];
                 }
             }
@@ -875,9 +873,9 @@ class ComplianceExportController extends AbstractController
                     $frameworkRelationships[] = [
                         'source' => $framework,
                         'target' => $targetFramework,
-                        'mapped' => $coverage['covered_requirements'] ?? 0,
+                        'mapped' => $coverage['covered_requirements'],
                         'total' => $coverage['total_target_requirements'],
-                        'coverage' => round($coverage['coverage_percentage'] ?? 0, 1),
+                        'coverage' => round($coverage['coverage_percentage'], 1),
                     ];
                 }
             }
@@ -1006,7 +1004,7 @@ class ComplianceExportController extends AbstractController
                 }
 
                 if ($mappings !== [] && ($coverage['coverage_percentage'] ?? 0) > 0) {
-                    $coveragePercentage = round($coverage['coverage_percentage'] ?? 0, 1);
+                    $coveragePercentage = round($coverage['coverage_percentage'], 1);
 
                     // Calculate impact score and ROI
                     $impactAnalysis = $this->complianceMappingRepository->calculateFrameworkImpactScore(
@@ -1020,7 +1018,7 @@ class ComplianceExportController extends AbstractController
                     $relationship = [
                         'source' => $framework,
                         'target' => $targetFramework,
-                        'mapped' => $coverage['covered_requirements'] ?? 0,
+                        'mapped' => $coverage['covered_requirements'],
                         'total' => $coverage['total_target_requirements'],
                         'coverage' => $coveragePercentage,
                         'impact_score' => $impactAnalysis['impact_score'],

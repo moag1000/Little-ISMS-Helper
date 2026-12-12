@@ -264,7 +264,7 @@ class WorkflowService
             $firstStep = $hasDbSteps ? $dbSteps->first() : null;
             $firstStepDays = $hasYamlSteps
                 ? (int) ($yamlSteps[0]['days_to_complete'] ?? 0)
-                : ($firstStep?->getDaysToComplete() ?? 0);
+                : ($firstStep->getDaysToComplete() ?? 0);
 
             if ($firstStep instanceof WorkflowStep) {
                 $workflowInstance->setCurrentStep($firstStep);

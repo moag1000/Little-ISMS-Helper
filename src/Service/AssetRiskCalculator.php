@@ -96,11 +96,8 @@ final class AssetRiskCalculator
             return 'under_protected';
         }
 
-        if ($controlCount >= $riskCount) {
-            return 'adequately_protected';
-        }
-
-        return 'unknown'; // defensive — branches above are exhaustive (covers controlCount >= riskCount incl. 0==0)
+        // Exhaustive: controlCount >= riskCount here (incl. 0==0).
+        return 'adequately_protected';
     }
 
     /**
