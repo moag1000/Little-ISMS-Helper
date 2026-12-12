@@ -452,9 +452,9 @@ class ScheduledReport
     /**
      * Calculate next run time based on schedule configuration
      */
-    public function calculateNextRunAt(): void
+    public function calculateNextRunAt(?DateTimeImmutable $now = null): void
     {
-        $now = new DateTimeImmutable();
+        $now ??= new DateTimeImmutable();
         $preferredTime = $this->preferredTime ?? new DateTimeImmutable('08:00:00');
 
         $next = $now->setTime(
@@ -487,7 +487,9 @@ class ScheduledReport
                 $next = $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
 
                 if ($next <= $now) {
-                    $next = $next->modify('+1 month');
+                    // "first day of next month", not "+1 month": from the 31st, +1 month
+                    // overflows into the month after (31 Jan → 3 Mar) and skipped February.
+                    $next = $next->modify('first day of next month');
                     $next = $next->setDate((int) $next->format('Y'), (int) $next->format('m'), min($targetDay, (int) $next->format('t')));
                 }
                 break;
