@@ -19,7 +19,7 @@ import { Controller } from '@hotwired/stimulus'
  *   - preview  : the inline preview <div>
  *
  * Values:
- *   - previewUrl: route template containing the literal `__KEY__`
+ *   - previewUrl: route template containing the literal `__key__`
  *                 placeholder which gets substituted at fetch time.
  */
 export default class extends Controller {
@@ -49,7 +49,7 @@ export default class extends Controller {
             return
         }
 
-        Promise.all(keys.map((key) => fetch(this.previewUrlValue.replace('__KEY__', encodeURIComponent(key)), {
+        Promise.all(keys.map((key) => fetch(this.previewUrlValue.replace('__key__', encodeURIComponent(key)), {
             method: 'GET',
             credentials: 'same-origin',
             headers: { Accept: 'application/json' },
