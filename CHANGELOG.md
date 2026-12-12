@@ -3,6 +3,18 @@
 Alle wesentlichen Aenderungen an diesem Projekt werden in dieser Datei dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [4.2.1](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.2.0...v4.2.1) (2026-12-12)
+
+
+### Fixed
+
+* **reports:** monatlicher Bericht am 31. überspringt den Februar nicht mehr ([#1366](https://github.com/moag1000/Little-ISMS-Helper/issues/1366)) ([9fef3ba](https://github.com/moag1000/Little-ISMS-Helper/commit/9fef3bae8f9f28439463c79813f96b4eed4e7008))
+
+
+### Changed
+
+* **entity:** Datumsspalten unveränderlich (DateTimeImmutable) ([#1363](https://github.com/moag1000/Little-ISMS-Helper/issues/1363)) ([7795d3b](https://github.com/moag1000/Little-ISMS-Helper/commit/7795d3bfd71434539011d448a3cdc1db6e436e24))
+
 ## [4.2.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.1.0...v4.2.0) (2026-12-11)
 
 
