@@ -139,12 +139,15 @@ gates:
     baseline_max: 40
     run: |
       set -euo pipefail
+      # --depth=1 only where the clone is already shallow (CI checkout); a full local
+      # clone would otherwise be turned shallow by this fetch.
+      depth=""; [ "$(git rev-parse --is-shallow-repository)" = true ] && depth="--depth=1"
       if [ "${EVENT_NAME:-}" = "push" ] && [ "${FORCED:-}" != "true" ] \
          && [[ -n "${BEFORE_SHA:-}" && ! "${BEFORE_SHA:-}" =~ ^0+$ ]] \
-         && git fetch --no-tags --depth=1 origin "${BEFORE_SHA:-}"; then
+         && git fetch --no-tags $depth origin "${BEFORE_SHA:-}"; then
         echo "Gate 25 ratchet base: previous tip ${BEFORE_SHA:-} (push)"
       else
-        git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
+        git fetch --no-tags $depth origin "${BASE_REF:-main}"
         echo "Gate 25 ratchet base: origin/${BASE_REF:-main}"
       fi
       python3 scripts/quality/check_god_class_size.py --baseline scripts/quality/baselines/god_class_size.txt --ratchet-ref FETCH_HEAD --strict-shrink --quiet
@@ -508,7 +511,8 @@ gates:
     baseline_max: 25
     run: |
       set -euo pipefail
-      git fetch --no-tags --depth=1 origin "${BASE_REF:-main}"
+      depth=""; [ "$(git rev-parse --is-shallow-repository)" = true ] && depth="--depth=1"  # see Gate 25
+      git fetch --no-tags $depth origin "${BASE_REF:-main}"
       python3 scripts/quality/check_unbounded_loads.py --strict-shrink --ratchet-ref FETCH_HEAD --quiet
   - id: pdf_i18n
     gate: "102"
