@@ -5,7 +5,7 @@
         "@axe-core/playwright": "^4.14.1",
         "@hotwired/stimulus": "^3.2.2",
         "@playwright/test": "^1.66.0",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "js-yaml": "^5.5.0",
         "jsdom": "^31.2.0",
         "playwright": "^1.65.1",
