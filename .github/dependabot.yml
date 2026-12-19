@@ -37,6 +37,9 @@ updates:
     ignore:
       - dependency-name: "symfony/*"
         versions: [">=8.0"]
+      # 6.3 needs PHP 8.5, we support 8.4 (#1372). Drop this with the PHP minimum.
+      - dependency-name: "endroid/qr-code"
+        versions: [">=6.3"]
     labels:
       - dependencies
       - composer
