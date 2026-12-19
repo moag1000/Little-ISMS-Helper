@@ -32,7 +32,7 @@ Backups are produced by `BackupService::createBackup()` and serialized by `Backu
 {
   "metadata": {
     "version":          "2.0",
-    "app_version":      "3.16.1",
+    "app_version":      "4.2.1",
     "schema_version":   "20260420140000",
     "php_version":      "8.4.x",
     "symfony_version":  "7.4.x",
@@ -92,8 +92,6 @@ backup_2026-04-24_03-00-00.zip
     └── user_avatars/       # User.profilePicture            (from public/uploads/users/)
 ```
 
-Not in the archive: profile pictures (`User.profilePicture`, `public/uploads/`).
-
 When no files exist on disk, the service falls back to a legacy `.json.gz` (or `.json` when ext-zlib is unavailable).
 
 ### Format Detection
@@ -122,7 +120,7 @@ return 'single';
 
 **Entities without tenant association** (e.g., `Role`, `Permission`, `SystemSettings`) are silently skipped in scoped backups and listed in `metadata.skipped_global_entities`. They are only included in global backups.
 
-**Restore scope filtering** is performed in `RestoreService::filterEntitiesByScope()`: each serialized entity's `tenant_id` key (stored as `{"id": X}`) is checked against `$targetScopeIds`. Entities with no `tenant_id` key (global entities) are always included, except `Tenant` rows, which are kept only when their own `id` is in scope. A scoped restore always updates the organisation record in place (never deletes or replaces it, whatever the existing-data strategy), keeps the live `@ORM\Version` value of existing rows, pins the identity fields of an existing organisation (`code`, `azureTenantId`, `isActive`, `status`, `isCorporateParent`, `parent`) to their current values (the SHA256 seal can be recomputed, so a crafted backup must not rebind SSO or move the organisation into another group), and a scoped `clear_before_restore` never empties a table without tenant association. An organisation backup restored without a target scope (instance-wide restore, setup wizard) uses the backup's recorded `tenant_scope` as scope, so it never clears other organisations' data.
+**Restore scope filtering** is performed in `RestoreDataPurger::filterEntitiesByScope()`: each serialized entity's `tenant_id` key (stored as `{"id": X}`) is checked against `$targetScopeIds`. Entities with no `tenant_id` key (global entities) are always included, except `Tenant` rows, which are kept only when their own `id` is in scope. A scoped restore always updates the organisation record in place (never deletes or replaces it, whatever the existing-data strategy), keeps the live `@ORM\Version` value of existing rows, pins the identity fields of an existing organisation (`code`, `azureTenantId`, `isActive`, `status`, `isCorporateParent`, `parent`) to their current values (the SHA256 seal can be recomputed, so a crafted backup must not rebind SSO or move the organisation into another group), and a scoped `clear_before_restore` never empties a table without tenant association. An organisation backup restored without a target scope (instance-wide restore, setup wizard) uses the backup's recorded `tenant_scope` as scope, so it never clears other organisations' data.
 
 ---
 
@@ -149,6 +147,7 @@ When you add a new entity in `src/Entity/`, the CI gate will fail until you have
 | `ObligationNotice` | Reminder log, rebuilt by the next `app:send-reminders` run |
 | `PortfolioSnapshot`, `ReuseTrendSnapshot` | Derived trend caches |
 | `ApiToken` | Security credential (token hashes), re-create via `app:api-token:create` |
+| `OAuthClient`, `OAuthAuthorizationCode` | Assistant connection (OAuth): apps connect again after a restore; the code lives 60 seconds |
 
 **Implicit coverage** (outside PRODUCTIVE_ENTITIES, via flags):
 
@@ -157,7 +156,7 @@ When you add a new entity in `src/Entity/`, the CI gate will fail until you have
 
 ### Entity list
 
-The list itself (129 entries as of 3.16.1) lives only in `BackupService::PRODUCTIVE_ENTITIES`, grouped
+The list itself (128 entries as of 4.2.1) lives only in `BackupService::PRODUCTIVE_ENTITIES`, grouped
 by comment (core, config, ISMS core, BCM, compliance, privacy, documents/training, audits, DORA, context,
 operations, workflows, reports, user prefs). Restore writes only names from that list
 (`BackupService::restorableEntityNames()`); anything else in a file is dropped with a warning.
@@ -245,7 +244,7 @@ $backup['metadata']['sha256'] = hash('sha256', (string) json_encode($backup['dat
 
 The hash covers only the `data` section (not `metadata`) to avoid a chicken-and-egg problem where the hash itself would be part of the hashed content.
 
-**Verification is automatic.** `RestoreService::verifyIntegrity()` runs at the very start of `restoreFromBackup()` (before validation). On mismatch it throws `RuntimeException('Backup integrity check failed: sha256 mismatch (expected …, got …)')`. Legacy backups without `sha256` emit a warning but continue, so old backups remain restorable. Ops can still re-compute the hash manually as a smoke test (see [DISASTER_RECOVERY.md §5](DISASTER_RECOVERY.md#5-integritätsprüfung-sha-256)).
+**Verification is automatic.** `RestoreValidator::verifyIntegrity()` runs at the very start of `restoreFromBackup()` (before validation). On mismatch it throws `RuntimeException('Backup integrity check failed: sha256 mismatch (expected …, got …)')`. Legacy backups without `sha256` emit a warning but continue, so old backups remain restorable. Ops can still re-compute the hash manually as a smoke test (see [DISASTER_RECOVERY.md §5](DISASTER_RECOVERY.md#5-integritätsprüfung-sha-256)).
 
 ---
 
@@ -291,7 +290,7 @@ private const array EXCLUDED_FIELDS = [
 This is a security feature. Users that already exist in the target database keep their password. Users the
 restore creates get the password entered in the restore form (`admin_password` option,
 `RestoreSecretsHandler::applyAdminPasswordToUser()`); without it they cannot log in until an admin sets one.
-The CLI `app:backup:restore` has no such option. MFA secrets (`MfaToken`) are stored encrypted with
+The CLI `app:backup:restore --admin-password` sets it too (asked interactively; without a terminal it reads `ISMS_RESTORE_ADMIN_PASSWORD`). MFA secrets (`MfaToken`) are stored encrypted with
 `MFA_ENCRYPTION_KEY` (fallback `APP_SECRET`) and need the same key on the target host.
 
 ---
@@ -375,17 +374,16 @@ area has no entry.
 | `createBackup(bool $includeAuditLog, bool $includeUserSessions, bool $includeFiles, ?Tenant $tenantScope)` | Main backup creation entry point |
 | `saveBackupToFile(array $backup, ?string $filename)` | Persist backup to `.zip` or `.json.gz` in `var/backups/` |
 | `loadBackupFromFile(string $filepath)` | Load and auto-detect ZIP / .gz / .json format |
-| `listBackups()` | List available backups in `var/backups/` |
+| `listBackups(?Tenant $scope)` | List available backups in `var/backups/` |
 | `resolveScopeIds(?Tenant $tenantScope)` | Expand holding tenant to list of all subsidiary IDs |
 
 ### RestoreService — Key Methods
 
 | Method | Description |
 |---|---|
-| `validateBackup(array $backup)` | Format version + data structure check; returns `['valid', 'errors', 'warnings']` |
-| `restoreFromBackup(array $backup, array $options, ?Tenant $targetTenantScope)` | Full restore with FK disable, two-pass M2M, transaction management |
+| `validateBackup(array $backup, ?Tenant $callerScope)` | Format version + data structure check; returns `['valid', 'errors', 'warnings']` |
+| `restoreFromBackup(array $backup, array $options, ?Tenant $targetTenantScope, ?string $archivePath)` | Full restore with FK disable, two-pass M2M, transaction management |
 | `getRestorePreview(array $backup)` | Counts without committing |
-| `orderEntitiesByDependency(array $entityNames)` | Sort by FK dependency priority |
 
 ### AdminBackupController — HTTP Endpoints
 

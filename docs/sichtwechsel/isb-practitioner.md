@@ -8,108 +8,123 @@
 
 [← Zurück zur Übersicht](README.md)
 
+Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Jedes Bild ist ein Fensterausschnitt; was weiter unten auf der Seite steht, ist nicht zu sehen.
+
 ---
 
 ## Erster Anlauf: Dashboard
 
-Die ISB landet nach Login auf dem **Hauptdashboard**. Erwartung: "Was muss ich heute anschauen?" — überfällige Reviews, offene Maßnahmen, Risikoakzeptanzen ohne Ablaufdatum, Audit-Findings-Status.
+Das **Dashboard** (`/dashboard`) beginnt mit dem Band „ISMS-Implementierung“: sieben Schritte von „Kontext verstehen“ bis „Verbessern“ mit Fortschritt in Prozent und dem nächsten Schritt als Link. Darunter stehen dringende Punkte (im Bild: 17, davon 10 überfällige Bewertungen und 7 ausstehende Lifecycles) und die ausstehenden Workflow-Genehmigungen. Weitere Kennzahlen folgen unter dem Bildausschnitt. Über „Rollen-Dashboards“ wechselt die ISB in ihre eigene Sicht.
 
 ![ISB-Dashboard](img/isb-practitioner/dashboard.png)
 
-> *"KPIs offen-überfällig direkt sichtbar. Drilldown auf Top-Risiken."*
+> *"Was muss ich heute anschauen?"*
 
 ---
 
-## My-Day — Zentrale Aufgaben-Inbox
+## Mein Tag — zentrale Aufgaben-Inbox
 
-Aggregator über alle Module: anstehende Reviews, Maßnahmen-Fristen, eingehende Workflow-Freigaben, neue Findings. Eine Stelle, ein Tag.
+Seite `/my-day`, Menü *Mein Tag*. Der Aggregator über alle Module zeigt je Art von Pflicht eine Kachel mit Zahl. Im Bildausschnitt: Freigaben für mich, Meldepflichten, Alva-Empfehlungen, Betroffenenanfragen, Korrekturmaßnahmen, Risiko-Akzeptanz ohne Ablauf, Lieferanten-Reassessment, BC-Plan-Reviews, offene Trainings, offene Datenpannen, fällige Schwachstellen, anstehende Managementbewertung, wiederkehrende Pflichten, kritische Framework-Lücken und fällige Changes. Unter dem Ausschnitt folgen weitere Kacheln. Die Kacheln sind Links auf die jeweilige Liste.
 
-![My-Day](img/isb-practitioner/my-day.png)
+![Mein Tag](img/isb-practitioner/my-day.png)
 
-> *"Vor My-Day musste ich drei Module manuell durchklicken um den Stand des Tages zu kennen."*
+> *"Vor Mein Tag musste ich drei Module manuell durchklicken, um den Stand des Tages zu kennen."*
 
----
-
-## Activity-Feed
-
-Chronologischer Stream aller relevanten Aktivitäten — wer hat wann was angelegt/geändert/freigegeben. Audit-Log-Light für den Tagesüberblick.
-
-![Activity-Feed](img/isb-practitioner/activity-feed.png)
+Der Demo-Benutzer hat alle Rollen, deshalb sind viele Kacheln gefüllt. Eine einzelne Rolle sieht nur die Pflichten, für die sie zuständig ist.
 
 ---
 
-## SoA — Statement of Applicability
+## Aktivität
 
-Das Herzstück für die ISB. 93 ISO-27001-Annex-A-Controls, anwendbar/nicht-anwendbar, Begründung, Mapping zu Risiken und Nachweisen.
+Seite `/activity-feed`, Menü *Aktivität*: die letzten Ereignisse aus Audit-Log, Workflows, Dokumenten und Risiken, chronologisch. Zwei Filter: „Alle Events“ und „Nur Compliance“.
 
-![Statement of Applicability](img/isb-practitioner/soa.png)
+![Aktivität](img/isb-practitioner/activity-feed.png)
 
-> *"Wo sehe ich die letzte Wirksamkeitsprüfung zu A.8.16? Kann ich den SoA-Stand zum Audit-Stichtag einfrieren?"*
+---
 
-Der Freeze-Mechanismus liegt unter `Audits → Audit-Freeze` und erlaubt einen Point-in-Time-Snapshot inklusive PDF-Export — Stichtags-belastbar für externe Audits.
+## SoA — Anwendbarkeitserklärung
+
+Menü *ISMS Kern*. Die SoA zeigt die Controls aus ISO 27001:2022 Anhang A, gruppiert nach Kategorie (organisatorisch, personenbezogen, physisch und technologisch), mit den Zahlen je Kategorie: gesamt, anwendbar, implementiert. Oben stehen die Exporte (HTML, PDF, Audit-Workbook als Excel, gefilterte Liste), der Status „Freigabe durch die Leitung“, der Geltungsbereich und der Link „Eingefrorene Stände“.
+
+![SoA](img/isb-practitioner/soa.png)
+
+> *"Kann ich den SoA-Stand zum Audit-Stichtag einfrieren?"*
+
+Den Stichtags-Snapshot legt man im Menü *Compliance → Audit-Freeze (SoA-Stichtag)* an (ab `ROLE_MANAGER`). Der Freeze sichert SoA, Anforderungsabdeckung, KPIs und Top-Risiken, versiegelt sie mit einem SHA-256-Hash und erzeugt auf Wunsch ein PDF. Die Werte entsprechen dem Zeitpunkt der Erzeugung (siehe [Auditor-Sicht](auditor-external.md)).
+
+---
+
+## Assets
+
+Menü *Assets & Risiken*. Die Liste zeigt Name, Typ, Eigentümer, Klassifizierung, CIA-Bewertung, Zahl der Risiken und Status. Chips über der Liste zählen kritische Assets. Der Alva-Tipp weist auf kritische Assets ohne Risiko-Eintrag hin und bietet „Risiko anlegen“ an.
+
+![Assets](img/isb-practitioner/assets.png)
 
 ---
 
 ## Risikoregister
 
-Liste mit Treatment-Status, Restrisiko, Owner und Behandlungsplänen. Filterbar nach Schutzziel, Asset, Bereich.
+Menü *Assets & Risiken → Risikomanagement*. Die Liste zeigt Titel, Bedrohung, Risikoscore (Wahrscheinlichkeit × Auswirkung), Restrisiko, Behandlung und Risikosubjekt. Chips zählen kritische und hohe Risiken und die fälligen Reviews. Oben stehen „Neues Risiko“, „Schnell erfassen“, die Risikomatrix, der Audit-Workbook-Export und der PDF-Report.
 
 ![Risikoregister](img/isb-practitioner/risk-register.png)
 
-Verknüpfung Risiko↔Asset↔Control↔Nachweis ist die operative Pflicht der ISB. Jedes Risiko zeigt im Detail Bedrohung, Schwachstelle, getroffene und geplante Maßnahmen.
+Suche und erweiterte Filter stehen über der Liste. Mehrere Risiken lassen sich markieren und gemeinsam bearbeiten, zum Beispiel für die Review-Bestätigung.
 
 ---
 
-## Audit-Findings
+## Behandlungspläne
 
-Strukturierte Befund-Liste statt Freitext. Severity (major-nc / minor-nc / observation / OFI), Status (open / in-progress / closed / wont-fix), finding-Nummer, Korrekturmaßnahme-Verknüpfung.
+Menü *Assets & Risiken → Behandlungspläne*: Planung und Nachverfolgung von Maßnahmen zur Risikobehandlung. Die Demo hat noch keine Pläne, daher die leere Liste mit der Schaltfläche „Neuer Behandlungsplan“.
 
-![Audit-Findings](img/isb-practitioner/audit-findings.png)
+![Behandlungspläne](img/isb-practitioner/risk-treatment-plan.png)
+
+---
+
+## Audit-Feststellungen
+
+Menü *Compliance → Audit-Findings*. Eine Feststellung hat einen Typ (wesentliche Nichtkonformität, geringfügige Nichtkonformität, Beobachtung, Verbesserungspotenzial), eine Kritikalität und einen Status (offen → in Bearbeitung → behoben → verifiziert → geschlossen). Die Demo hat noch keine Feststellungen; die leere Liste verweist auf „Neue Feststellung“.
+
+![Audit-Feststellungen](img/isb-practitioner/audit-findings.png)
 
 ---
 
 ## Audit-Log
 
-Manipulationssicher, gefiltert nach Wer/Wann/Was. Pflicht für ISO 27001 Klausel 9.1 (Überwachung) und 7.5 (dokumentierte Information).
+Seite `/admin/audit-log`, nur für Admins. Ein Eintrag je Änderung; Filter nach Entitätstyp, Aktion, Benutzer und Datum. Die Schaltfläche „HMAC-Kette verifizieren“ prüft, ob die Einträge unverändert verkettet sind. Klausel 9.1 (Überwachung) und 7.5 (dokumentierte Information).
 
 ![Audit-Log](img/auditor-external/audit-log.png)
 
 > *"Ist das Audit-Log manipulationssicher? Wer hat das freigegeben und wann?"*
 
-Statistik-Sub-View aggregiert Aktivität nach User/Entity/Aktion — Datenpunkt für Management-Review.
+Die Seite „Statistiken“ zählt die Aktivität nach Aktion und Entitätstyp, ein Datenpunkt für die Managementbewertung.
 
 ---
 
-## Management-Review
+## Managementbewertung
 
-Eingangs-/Ausgangsgrößen strukturiert nach ISO-27001-Klausel 9.3.
+Menü *Compliance → Managementbewertungen*, Klausel 9.3. Der Alva-Tipp „Aus aktueller Datenlage generieren“ füllt eine neue Bewertung mit Risiken, Audit-Ergebnissen, KPIs und Behandlungsplänen vor. Die Liste zeigt Titel, Datum und Status.
 
-![Management-Review](img/isb-practitioner/management-review.png)
+![Managementbewertung](img/isb-practitioner/management-review.png)
 
-Vorbereitung des regelmäßigen Reviews mit Vorstand: Performance-Indikatoren, Audit-Ergebnisse, Risikoänderungen, Verbesserungsvorschläge — alles aus dem ISMS direkt verknüpft, kein paralleles Excel.
+Die Bewertung wird im Tool vorbereitet und muss nicht in einer parallelen Tabelle gepflegt werden.
+
+---
+
+## Wirksamkeit der Maßnahmen
+
+Seite `/analytics/controls/effectiveness`. Vier Kennzahlen (93 Maßnahmen, Umsetzungsrate, durchschnittliche Wirksamkeit, Risikoabdeckung) und je Kategorie eine Tabelle mit Umsetzungsrate und Wirksamkeit.
+
+![Maßnahmenwirksamkeit](img/isb-practitioner/control-effectiveness.png)
 
 ---
 
 ## Compliance-Übersicht
 
-Multi-Framework-Sicht. Aktive Frameworks (ISO 27001, NIS2, DORA, GDPR, BSI-Grundschutz, …) mit Abdeckungsgrad und offenen Anforderungen.
+Seite `/compliance`: das Reifegrad-Portfolio über alle aktiven Frameworks mit Abdeckung, Cross-Mappings und der Bedingung für die nächste Stufe.
 
-![Compliance-Übersicht](img/compliance-manager/compliance-overview.png)
+![Compliance-Management](img/compliance-manager/compliance-overview.png)
 
-Cross-Mapping zwischen Frameworks (z.B. ISO 27001 ↔ NIS2 Art. 21) bedeutet: ein Control deckt mehrere Anforderungen ab. Aufwand spart die ISB damit für die nächste Zertifizierung.
-
----
-
-## Was die ISB hier nicht findet (und vermisst)
-
-Aus der [Persona-Definition](../../.claude/skills/persona-isb-practitioner/SKILL.md):
-
-- **Bulk-Operationen** über alle 50+ Risiken (Quartalsreassessment in einem Flow).
-- **Reviewzyklen-Reminder** automatisiert (heute manuell anstoßen).
-- **Soll/Ist-Trennung** bei Controls (Reife-Roadmap pro Control, nicht nur Status).
-- **Restrisiko-Begründungs-Feld** mit Pflicht-Versionierung.
-
-→ Roadmap-Items, getriggert über die ISB-Persona im laufenden Tool-Review.
+Ein Cross-Mapping verbindet zum Beispiel ISO 27001 mit NIS-2: Ein Control kann mehrere Anforderungen decken. Details dazu in der [Compliance-Manager-Sicht](compliance-manager.md).
 
 ---
 

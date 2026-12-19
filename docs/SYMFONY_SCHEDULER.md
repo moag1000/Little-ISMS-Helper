@@ -12,10 +12,12 @@ Docker): [user-guide/HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md).
 - **Transport:** `scheduler_default`. Der Scheduler tickt nur, wenn ein Worker ihn
   abarbeitet:
   ```bash
-  php bin/console messenger:consume scheduler_default async --time-limit=55
+  php bin/console messenger:consume scheduler_default scheduler async --time-limit=55
   ```
+  `async` trägt ausgehende Mails, `scheduler` von der Anwendung eingereihte Nachrichten
+  (Transporte: [HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md)).
 - **Docker:** `supervisord` startet den Prozess `messenger-scheduler`
-  (`messenger:consume scheduler_default scheduler --time-limit=3600 --memory-limit=128M`,
+  (`messenger:consume scheduler_default scheduler async -vv --time-limit=3600 --memory-limit=128M`,
   Log `/var/log/supervisor/messenger-scheduler.log`).
 - Uhrzeiten gelten in der PHP-Zeitzone des Servers (`date.timezone`).
 

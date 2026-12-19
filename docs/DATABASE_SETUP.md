@@ -1,45 +1,40 @@
 # Database Setup Guide
 
-## For Fresh Installation (Production/Staging)
+Supported databases: MySQL 8 and MariaDB 10.6+ (CI runs MariaDB 11.4). The migrations use MySQL DDL;
+other engines are not supported. Set `DATABASE_URL` in `.env.local` first.
 
-Use the migration-based approach to ensure all schema changes are tracked:
+> **Warning:** every `doctrine:database:drop --force` below deletes the whole database. Run it only
+> against a database you can lose, never against a live installation. Take a backup first
+> ([DISASTER_RECOVERY.md](operations/DISASTER_RECOVERY.md)).
+
+## Fresh installation (production, staging)
+
+Create an empty database (the Docker image does this itself) and open `/setup`; the setup wizard
+creates the schema ([deployment/DEPLOYMENT_WIZARD.md](deployment/DEPLOYMENT_WIZARD.md)). Without the
+wizard, run the migrations against the empty database:
 
 ```bash
-./setup_fresh_db.sh
-```
-
-Or manually:
-```bash
-php bin/console doctrine:database:drop --force --if-exists
-php bin/console doctrine:database:create
+php bin/console doctrine:database:create --if-not-exists
 php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-**When to use:**
-- First time setup in production
-- Staging environment setup
-- When you need full migration history
+Use this for production, staging and whenever you need the full migration history.
 
-## For Development (Faster Setup)
+## Development (reset, faster)
 
-Use the schema-based approach for quicker setup during development:
+`./setup_dev_db.sh` drops the database, creates the schema from the entities and marks all migrations
+as executed. `./setup_fresh_db.sh` does the same with the migrations instead. Both ask for Enter
+before they delete anything. By hand:
 
 ```bash
-./setup_dev_db.sh
-```
-
-Or manually:
-```bash
-php bin/console doctrine:database:drop --force --if-exists
+php bin/console doctrine:database:drop --force --if-exists   # deletes all data
 php bin/console doctrine:database:create
 php bin/console doctrine:schema:create
 php bin/console doctrine:migrations:version --add --all --no-interaction
 ```
 
-**When to use:**
-- Local development environment
-- Quick database reset during development
-- Testing different schema states
+Use this for local development, quick resets and testing schema states. The Docker image bootstraps a
+fresh embedded database the same way (`docker/scripts/init-mysql.sh`).
 
 ## Troubleshooting
 
@@ -60,7 +55,7 @@ If you see this error, check migration status:
 php bin/console doctrine:migrations:status
 ```
 
-To reset migrations (⚠️ **DANGEROUS - only for fresh setup**):
+To reset migrations (**DANGEROUS: deletes all data, only for a fresh setup**):
 ```bash
 php bin/console doctrine:database:drop --force
 php bin/console doctrine:database:create

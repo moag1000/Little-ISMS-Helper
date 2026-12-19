@@ -8,15 +8,16 @@ gates, and shows how to add a new one.
 
 ## The Baseline Ratchet Pattern
 
-Most gates work on the ratchet principle:
+Many gates work on the ratchet principle (not all; PHPStan gates use
+`phpstan-gates-baseline.neon`):
 
 1. A baseline file in `scripts/quality/baselines/` captures the **current**
    state of known violations.
 2. On each CI run the gate re-scans the codebase and compares against the
    baseline.
 3. If the scan finds **more** violations than the baseline records, CI fails.
-4. If the scan finds **fewer** violations, CI passes — and you should remove
-   the resolved entries from the baseline to prevent future regressions.
+4. If the scan finds **fewer** violations, CI fails on a stale entry (`--strict-shrink`) until you
+   remove the resolved entries from the baseline.
 
 This allows us to gate new violations without requiring the entire codebase to
 be clean first ("brownfield ratchet").
@@ -25,21 +26,19 @@ be clean first ("brownfield ratchet").
 
 ## Running Gates Locally
 
+One command, tier by the path of your change (tier table: CLAUDE.md, "Pflichtprogramm je PR"):
+
 ```bash
-# Individual gate (Python)
-python3 scripts/quality/check_god_class_size.py
-
-# Individual gate (shell)
-bash scripts/quality/check_migration_reserved_words.sh
-
-# PHP DQL check
-php scripts/quality/check-dql-mismatches.php
-
-# All Python gates (convenience loop)
-for f in scripts/quality/check_*.py; do
-    echo "=== $f ===" && python3 "$f" || true
-done
+pip install pyyaml                                   # once; run_gates.py needs it
+python3 scripts/quality/run_gates.py --list          # every gate with number, tier, baseline
+python3 scripts/quality/run_gates.py --tier 1        # all gates of tier 0 and 1
+python3 scripts/quality/run_gates.py --tier 3 --only stimulus_wiring,copy_slop
 ```
+
+Every gate runs even if an earlier one failed, so one run shows all findings. Do not
+loop over `check_*.py` by hand: scripts without a manifest entry are manual tools, and the
+manifest knows each gate's baseline and arguments. The PHPStan-based gates (11, 65, 72, 85,
+91-94, 97, 104-107) are not in the manifest; they run with `vendor/bin/phpstan analyse`.
 
 ---
 
@@ -54,71 +53,34 @@ per-script sections below it are the explanation. Scripts in `scripts/quality/` 
 
 ---
 
-## Largest Baselines
+## Baselines
 
-Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`.
-
-| Baseline file | Lines | Meaning |
-|---|---|---|
-| `unbounded_loads.txt` | see file | Gate 101: loads of whole tables on the request path (may only shrink) |
-
-Gates 36, 40, 46, 47 and 60 have empty baselines: a new finding is fixed, never listed.
+Current sizes: `wc -l scripts/quality/baselines/*.txt | sort -rn | head`. The manifest records each
+baseline's allowed maximum (`baseline_max`); it may only fall (`GateManifestTest`). Gates with
+`baseline_max: 0` have an empty baseline: a new finding is fixed, never listed
+(`grep -B6 'baseline_max: 0' scripts/quality/gates.yaml`). Baselines with a `deadline:` are
+cleaned up or dropped together with their gate.
 
 ---
 
 ## How to Add a New Gate
 
-1. **Write the check script** in `scripts/quality/`:
-   ```python
-   # scripts/quality/check_my_new_rule.py
-   #!/usr/bin/env python3
-   """Description of what this gate enforces."""
-   import sys
-   from pathlib import Path
+Usually: do not. The rule is in CLAUDE.md, "Keine neue Gate-Nummer ohne Beleg". A finding first
+becomes a test case or fixture (`tests/PHPStan/Rule/Gate/Fixtures`, contract test with
+auto-discovery), then a structural fix (one writer, rule on the entity). A new gate only when
+the same mistake happened twice and no structural fix exists. Then:
 
-   ROOT = Path(__file__).resolve().parents[2]
-   BASELINE = ROOT / 'scripts/quality/baselines/my_new_rule.txt'
-
-   def scan() -> list[str]:
-       violations = []
-       # ... scan logic ...
-       return violations
-
-   if __name__ == '__main__':
-       violations = scan()
-       baseline = BASELINE.read_text().splitlines() if BASELINE.exists() else []
-       new = [v for v in violations if v not in baseline]
-       if new:
-           print('FAIL — new violations:')
-           for v in new:
-               print(f'  {v}')
-           sys.exit(1)
-       print(f'PASS ({len(violations)} known, 0 new)')
-   ```
-
-2. **Create the baseline** with the current violations:
-   ```bash
-   python3 scripts/quality/check_my_new_rule.py > /dev/null
-   # If there are existing violations, capture them:
-   python3 scripts/quality/check_my_new_rule.py 2>&1 | grep -v FAIL \
-     > scripts/quality/baselines/my_new_rule.txt
-   ```
-
-3. **List it in `scripts/quality/gates.yaml`** (never as a step in `ci.yml`; `GateManifestTest` fails otherwise):
-   ```yaml
-   - id: my_new_rule
-     gate: "<next free number>"
-     name: "my new rule"
-     tier: 2            # 0 docs, 1 UI, 2 code without writes, 3 write paths/rights
-     run: "python3 scripts/quality/check_my_new_rule.py"
-   ```
-   Only after the same mistake happened twice and no structural fix exists — see "Keine neue Gate-Nummer ohne Beleg" in `CLAUDE.md`.
-
-4. **Add a `lint:twig` equivalent** if the rule applies to Twig — run it in
-   the same job as other Twig checks.
-
-5. **Document the gate** in `scripts/README.md` (row in the gate table plus a section with
-   purpose, usage and baseline).
+1. **Write it as a PHPStan AST rule** with a fixture whose `// expect:` lines are its mutation
+   table (`tests/PHPStan/Rule/Gate/`). Rules use static reflection only (no `class_exists()`,
+   `is_subclass_of()`); see `scripts/README.md`, "Cloud-Threads". A Python script is only for
+   things PHPStan cannot see (Twig, YAML, translations).
+2. **List it in `scripts/quality/gates.yaml`** (never as a step in `ci.yml`; `GateManifestTest`
+   fails otherwise): `id`, `gate` (next free number), `name`, `tier`, `run`, and `baselines` +
+   `baseline_max` if it has a ratchet file. PHPStan rules need no manifest entry; they run in the
+   PHPStan step, exceptions go to `phpstan-gates-baseline.neon` or a marker comment with a reason.
+3. **Prove it**: break the protected property on purpose and see the gate go red, then restore
+   (CLAUDE.md, "Fünf Fragen" question 4; mutation table in `scripts/README.md`).
+4. **Document it** in `scripts/README.md` (row in the gate table plus a section).
 
 ---
 

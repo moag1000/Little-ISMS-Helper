@@ -1,242 +1,153 @@
-# Compliance Frameworks - Ladenanleitung
+# Compliance-Frameworks laden und nutzen
 
-> Visuelle Sicht aus Compliance-Manager-Perspektive: [Sichtwechsel — Compliance-Manager](sichtwechsel/compliance-manager.md)
+> Sicht aus der Praxis des Compliance-Managers: [Sichtwechsel — Compliance-Manager](sichtwechsel/compliance-manager.md)
 
-## 📋 Übersicht
+## Übersicht
 
-Little ISMS Helper unterstützt **20+ internationale Compliance-Frameworks**, die Sie je nach Bedarf laden können.
+Little ISMS Helper bringt über 30 Anforderungskataloge mit (ISO 27001, BSI IT-Grundschutz, NIS2, DORA, TISAX, DSGVO und weitere). Ein Katalog wird erst nach dem Laden nutzbar. Laden kopiert alle Anforderungen in die Datenbank; Bewertung, Mapping und Wiederverwendung laufen danach über die Compliance-Seiten.
+
+Voraussetzung: Das Modul `compliance` ist aktiv (Administration > Module). Jedes Framework nennt auf seiner Karte die Module, die es zusätzlich braucht, mit Link zur Aktivierung.
 
 ![Compliance-Übersicht mit aktiven Frameworks](sichtwechsel/img/compliance-manager/compliance-overview.png)
 
-## 🚀 Wie lade ich Compliance Frameworks?
+## Wer darf laden?
 
-### **Methode 1: Admin UI (Empfohlen)**
+Kataloge, Anforderungen und Mappings gelten für **alle Organisationen einer Instanz**. Deshalb gilt:
 
-Die einfachste Methode ist über die Admin-Oberfläche:
+| Instanz | Wer lädt Frameworks |
+|---|---|
+| Eine Organisation | ROLE_MANAGER und höher |
+| Mehrere Organisationen | nur der Super-Admin (ROLE_SUPER_ADMIN) |
 
-1. **Navigieren Sie zu:** `/admin/compliance` oder klicken Sie im Admin-Menü auf **"Compliance Management"**
+Framework löschen und Frameworks anlegen oder bearbeiten darf immer nur der Super-Admin; die Löschung entfernt Anforderungen, Mappings und Erfüllungsstände **aller** Organisationen.
 
-2. **Verfügbare Frameworks anzeigen:**
-   - Sie sehen eine Liste aller verfügbaren Frameworks
-   - Jedes Framework zeigt:
-     - ✅ **Geladen** (grün) - Framework ist bereits aktiv
-     - ⬜ **Nicht geladen** (grau) - Framework kann geladen werden
+## Frameworks laden
 
-3. **Framework laden:**
-   - Klicken Sie auf **"Load"** neben dem gewünschten Framework
-   - Das System lädt automatisch alle Requirements
-   - Sie erhalten eine Bestätigungsmeldung
+### Schnellstart für neue Organisationen
 
-4. **Framework löschen:**
-   - Klicken Sie auf **"Delete"** (nur wenn Sie es wirklich entfernen möchten)
-   - ⚠️ **Warnung:** Alle Requirements und Mappings werden gelöscht!
+Ist der Bereich noch leer, zeigt die Seite **Compliance Frameworks** die Karte „Schnellstart: Standard-Frameworks + Zuordnungen laden“. Der Button **Standard-Frameworks jetzt laden** lädt im Hintergrund ISO 27001:2022, BSI IT-Grundschutz und (bei aktivem Datenschutz-Modul) die DSGVO, danach die zugehörigen Cross-Framework-Mappings. Der Vorgang kann gefahrlos wiederholt werden, es entstehen keine Duplikate.
 
-### **Methode 2: CLI Commands**
+### Einzelne Frameworks über die Oberfläche
 
-Für Entwickler oder automatisierte Prozesse:
+1. Seitenleiste **Compliance** > Abschnitt „Frameworks & Mapping“ > **Compliance Frameworks** (`/compliance`).
+2. Button **Frameworks verwalten** oben rechts. Ab ROLE_ADMIN führt er zu Administration > ISMS-Daten > **Compliance-Frameworks** (`/admin/compliance`), für Manager zur Bibliothek `/compliance/frameworks`. Beide Seiten zeigen dieselben Karten.
+3. Jede Karte zeigt Version, Branche, Aufsichtsstelle, Einstufung und benötigte Module. Der Status ist **Geladen** oder **Nicht geladen**.
+4. Auf einer nicht geladenen Karte auf **Framework laden** klicken und die Rückfrage bestätigen.
+5. Nach dem Laden erscheinen **Framework öffnen** (Dashboard des Frameworks) und **Neu laden**. Eine geladene Karte zeigt den gesperrten Button **Bereits geladen**; erneut laden lässt sie sich nicht. Der Super-Admin sieht dort zusätzlich **Framework löschen**.
+
+Oben auf der Seite stehen die Kennzahlen: Gesamt verfügbar, Geladen, Nicht geladen, Universell pflichtig und nicht geladen. Der Button **Framework-Statistiken** (nur auf `/admin/compliance`, `/admin/compliance/statistics`) zeigt sie je Framework.
+
+**Einstufung** auf der Karte:
+
+| Einstufung | Bedeutung |
+|---|---|
+| Pflicht | gilt für jede Organisation (DSGVO) |
+| Bedingt | gilt, wenn die genannte Bedingung zutrifft (z. B. NIS2, DORA, KRITIS, TKG, DiGAV, EU AI Act, EU CRA) |
+| Freiwillig | Norm oder Rahmenwerk zur freiwilligen Anwendung (z. B. ISO 27001, SOC 2, NIST CSF 2.0, CIS Controls, C5) |
+
+### Verfügbare Frameworks
+
+Die Liste ist der Katalog in `ComplianceFrameworkLoaderService`. Der Code steht in der Spalte „Code“.
+
+| Code | Framework |
+|---|---|
+| `ISO27001` | ISO/IEC 27001:2022, Annex A |
+| `ISO27005` | ISO/IEC 27005:2022, Risikomanagement |
+| `ISO27701` / `ISO27701_2025` | ISO/IEC 27701 (2019 / 2025), PIMS |
+| `ISO27017` / `ISO27018` | Cloud-Sicherheit / Cloud-Datenschutz |
+| `ISO-22301` | Business Continuity Management |
+| `ISO42001` | KI-Managementsystem |
+| `BSI_GRUNDSCHUTZ` | BSI IT-Grundschutz |
+| `BSI-GSPP` | BSI Grundschutz++ (BSI-Standard 300-1) |
+| `BSI-C5` / `BSI-C5-2026` | BSI C5:2020 / C5:2026 |
+| `TISAX` / `TISAX-2027` | TISAX (VDA ISA 6 / ISA 2027), siehe [TISAX-Onboarding](user-guide/TISAX_ONBOARDING.md) |
+| `GDPR`, `BDSG` | DSGVO, BDSG |
+| `NIS2`, `NIS2UMSUCG` | NIS2-Richtlinie, deutsches Umsetzungsgesetz |
+| `DORA` | DORA (inkl. RTS/ITS in der Volllade-Variante) |
+| `KRITIS`, `KRITIS-HEALTH` | KRITIS (§ 8a BSIG), KRITIS Gesundheit |
+| `DIGAV`, `TKG-2024`, `GXP` | DiGAV, TKG 2024, GxP |
+| `SOC2`, `PCI-DSS-4.0.1` | SOC 2, PCI DSS 4.0.1 |
+| `NIST-CSF-2.0`, `CIS-CONTROLS` | NIST CSF 2.0, CIS Controls v8.1 |
+| `EU-AI-ACT`, `EU-CRA`, `EUCS` | EU AI Act, Cyber Resilience Act, EUCS |
+| `NISG-AT`, `REVDSG-CH`, `IKT-MINSTD-CH` | Österreich NISG, Schweizer revDSG, IKT-Minimalstandard (CH) |
+| `MRIS-v1.5` | MRIS (eigenes Rahmenwerk des Tools) |
+
+### Über die Kommandozeile
+
+Nur für Automatisierung oder wenn die Oberfläche nicht erreichbar ist. Jedes Framework hat einen eigenen Befehl; `--update` aktualisiert vorhandene Anforderungen, statt sie zu überspringen.
 
 ```bash
-# ISO 27001:2022
+php bin/console list app:load      # alle Lade-Befehle anzeigen
+
 php bin/console app:load-iso27001-requirements
-
-# BSI IT-Grundschutz
-php bin/console app:load-bsi-grundschutz-requirements
-
-# GDPR/DSGVO
+php bin/console app:load-bsi-grundschutz-catalogue      # BSI IT-Grundschutz
 php bin/console app:load-gdpr-requirements
-
-# EU-DORA
-php bin/console app:load-dora-requirements
-
-# NIS2
 php bin/console app:load-nis2-requirements
-
-# TISAX
+php bin/console app:load-dora-requirements
 php bin/console app:load-tisax-requirements
-
-# BSI C5:2020
-php bin/console app:load-c5-requirements
-
-# BSI C5:2025
-php bin/console app:load-c5-2025-requirements
-
-# ISO 27701:2019 (PIMS)
-php bin/console app:load-iso27701-requirements
-
-# ISO 27701:2025 (neu)
+php bin/console app:load-c5-2020-full-catalogue         # BSI C5:2020
+php bin/console app:load-c5-2026-full-catalogue         # BSI C5:2026
 php bin/console app:load-iso27701v2025-requirements
-
-# KRITIS
 php bin/console app:load-kritis-requirements
-
-# KRITIS Health
-php bin/console app:load-kritis-health-requirements
-
-# DiGAV
-php bin/console app:load-digav-requirements
-
-# TKG 2024
-php bin/console app:load-tkg-requirements
-
-# GxP
-php bin/console app:load-gxp-requirements
-
-# ISO 22301 (BCM)
 php bin/console app:load-iso22301-requirements
-
-# NIST CSF 2.0
-php bin/console app:load-nist-csf-requirements
-
-# SOC 2
+php bin/console app:load-nist-csf-2-0-full-catalogue
 php bin/console app:load-soc2-requirements
-
-# CIS Controls v8
 php bin/console app:load-cis-controls-requirements
-
-# BSI Requirements
-php bin/console app:load-bsi-requirements
 ```
 
-## 📚 Verfügbare Frameworks
+Die übrigen Befehle folgen dem Muster `app:load-<framework>-requirements` oder `app:load-<framework>-full`; `list app:load` nennt sie vollständig. Ein Befehl kann ein Framework im Vergleich zur Oberfläche mit mehr Tiefe laden (Zusatz `-full`).
 
-| Framework | Code | Industry | Mandatory | Requirements |
-|-----------|------|----------|-----------|--------------|
-| **ISO 27001:2022** | ISO27001 | All Sectors | No | 93 Controls (Annex A) |
-| **BSI IT-Grundschutz** | BSI_GRUNDSCHUTZ | All Sectors | No | 100+ Bausteine |
-| **GDPR** | GDPR | All Sectors | Yes (EU) | 99+ Articles |
-| **EU-DORA** | DORA | Financial Services | Yes (EU) | 45+ Requirements |
-| **NIS2** | NIS2 | All Sectors | Yes (EU) | 21 Requirements |
-| **TISAX** | TISAX | Automotive | No | 150+ Requirements |
-| **BSI C5:2020** | BSI-C5 | Cloud Services | No | 121 Criteria |
-| **BSI C5:2025** | BSI-C5-2025 | Cloud Services | No (2027+) | 164 Criteria |
-| **ISO 27701:2019** | ISO27701 | All Sectors | No | 80+ PIMS Controls |
-| **ISO 27701:2025** | ISO27701_2025 | All Sectors | No | 90+ AI/Privacy |
-| **KRITIS** | KRITIS | Critical Infrastructure | Yes (Germany) | 135 Controls |
-| **KRITIS Health** | KRITIS-HEALTH | Healthcare | Yes (Germany) | 37 Requirements |
-| **DiGAV** | DIGAV | Healthcare (DiGA) | Yes (Germany) | 38 Requirements |
-| **TKG 2024** | TKG-2024 | Telecommunications | Yes (Germany) | 43 Requirements |
-| **GxP** | GXP | Pharmaceutical | Yes | 65+ Requirements |
-| **ISO 22301** | ISO22301 | All Sectors | No | 30+ BCM Requirements |
-| **NIST CSF 2.0** | NIST-CSF | All Sectors | No (US) | 106 Controls |
-| **SOC 2** | SOC2 | All Sectors | No | 64 TSC |
-| **CIS Controls v8** | CIS-CONTROLS | All Sectors | No | 153 Controls |
+## Nach dem Laden
 
-## 🔄 Cross-Framework Mapping
+### Anforderungen bewerten
+
+Das Dashboard eines Frameworks (`/compliance/framework/{id}`) zeigt Erfüllungsgrad und Lücken. Anforderungen stehen unter `/compliance/requirement`. Den Erfüllungsgrad berechnet das Tool aus Maßnahmen, Mappings, Reifegraden und Datensätzen; von Hand gesetzte Werte sind nur Übersteuerungen mit Begründung. Siehe [Erfüllung aus Daten](user-guide/ERFUELLUNG_AUS_DATEN.md).
+
+### Cross-Framework-Mappings
 
 ![Cross-Framework-Matrix](sichtwechsel/img/compliance-manager/compliance-cross-framework.png)
 
-Nach dem Laden mehrerer Frameworks:
+Seitenleiste **Compliance** > **Mapping-Hub** (`/compliance/mapping/hub`) ist der Einstieg. Reiter: **Übersicht**, **Mappings**, **Qualität**, **Vergleich**.
 
-1. **Automatische Mappings:**
-   - Viele Frameworks haben bereits **vordefinierte Mappings** zu ISO 27001
-   - Diese werden automatisch geladen
+1. **Seed-Kataloge** laden fertige Mapping-Pakete (z. B. BSI ↔ ISO, SOC 2 ↔ ISO, C5 ↔ ISO) in einem Klick. Maschinell erstellte Mappings erscheinen in der **Seed-Review-Queue** zur Prüfung.
+2. **Neues Mapping (Wizard)** führt in vier Schritten durch ein einzelnes Mapping.
+3. **CSV-Import** lädt Mapping-Tabellen mit Vorschau.
+4. **Transitive Abdeckung** zeigt, was über Zwischenframeworks mit erfüllt wird (A erfüllt B, B erfüllt C).
+5. **Frameworks vergleichen** und **Framework-Mappings** (`/compliance/cross-framework`) sind die Sichten des Reiters „Vergleich“.
 
-2. **Manuelle Mappings erstellen:**
-   - Gehen Sie zu: `/compliance`
-   - Klicken Sie auf **"Cross-Framework Mapping"**
-   - Wählen Sie **Source** und **Target** Framework
-   - Klicken Sie auf **"Create Mappings"**
+Mappings gelten instanzweit. Auf einer Instanz mit mehreren Organisationen ändert nur der Super-Admin die globalen Mappings; eine Organisation kann eigene Mappings zu eigenen Anforderungen führen.
 
-3. **Quality Analysis:**
-   - Automatische Ähnlichkeitsanalyse
-   - Textual Similarity Score
-   - Keyword Overlap
-   - Structural Similarity
-   - Quality Score (0-100)
+**Mapping-Qualität** (`/compliance/mapping-quality`, auch als Button auf der Seite Compliance Frameworks) bewertet jedes Mapping nach Text-Ähnlichkeit, Schlagwort-Überschneidung und Struktur und führt eine Review-Queue. Details: [Mapping-Qualität](QUICKSTART_MAPPING_QUALITY.md).
 
-## 📊 Gap Analysis
+### Lückenanalyse und Data Reuse
 
-Nach dem Laden von Frameworks:
+- **Lücken:** `/compliance/framework/{id}/gaps`, erreichbar vom Dashboard des Frameworks.
+- **Data Reuse je Framework:** `/compliance/framework/{id}/data-reuse`.
+- **Data-Reuse-Hub:** Seitenleiste Compliance > **Data-Reuse-Hub** (`/reuse`) zeigt, welche Dokumente und Lieferanten die meisten Frameworks abdecken.
 
-1. **Navigieren Sie zu:** `/compliance/framework/{id}/gaps`
-2. **Sehen Sie:**
-   - Alle nicht erfüllten Requirements
-   - Kritische Gaps
-   - Prioritäten
-   - Empfehlungen
+## Datenbankgröße
 
-## 💾 Datenbank-Größe
+Jedes geladene Framework legt je nach Umfang einige Dutzend bis über tausend Anforderungen an (BSI Grundschutz++ etwa 1000). Laden Sie nur, was die Organisation braucht.
 
-**Hinweis:** Jedes Framework lädt Requirements in die Datenbank:
+## Fehlersuche
 
-- **Klein:** 20-50 Requirements (~50 KB)
-- **Mittel:** 50-100 Requirements (~150 KB)
-- **Groß:** 100-200+ Requirements (~500 KB)
+| Meldung | Ursache und Abhilfe |
+|---|---|
+| „Framework already loaded with X requirements“ | Framework ist schon geladen. Aktualisieren geht nur per Kommandozeile mit `--update`; Löschen ist dem Super-Admin vorbehalten. |
+| „Framework not found“ | Kein Lader für diesen Code registriert. Gültige Codes stehen in der Tabelle oben. |
+| „Framework or requirements already exist in database“ | Teilbestand aus einem früheren Lauf. Unter Administration > System > **Loader-Fixer** (nur Super-Admin) prüfen und reparieren. |
+| Karte zeigt keinen Button „Framework laden“, sondern den Hinweis zum Super-Admin | Instanz hat mehrere Organisationen; nur der Super-Admin lädt Kataloge. |
+| Seite „Compliance Frameworks“ leitet auf das Dashboard um | Modul `compliance` ist nicht aktiv. |
+| `Command not found` | `composer install` ausführen, dann `php bin/console cache:clear`. |
 
-**Empfehlung:** Laden Sie nur die Frameworks, die Sie wirklich benötigen.
+## Weiterführend
 
-## ⚙️ Erweiterte Konfiguration
-
-### Framework-spezifische Features:
-
-**ISO 27001:**
-- Annex A Controls als ComplianceRequirements
-- Separate Control Entities für SOA
-- Automatische Mappings
-
-**BSI IT-Grundschutz:**
-- Bausteine + BCM Module
-- Schichtenmodell
-- ISO 27001 Mappings
-
-**GDPR:**
-- Articles, Recitals
-- Processing Activities Mapping
-- Data Subject Rights
-
-**DORA:**
-- ICT Risk Management
-- Third-Party Risk
-- Incident Reporting
-
-**KRITIS:**
-- Sector-specific Requirements
-- BSI Orientierungshilfe
-- Audit Requirements
-
-## 🔒 Sicherheit
-
-**Berechtigungen:**
-- Framework laden: `COMPLIANCE_MANAGE` oder `ROLE_ADMIN`
-- Framework anzeigen: `COMPLIANCE_VIEW` oder `ROLE_USER`
-- Framework löschen: `COMPLIANCE_MANAGE` oder `ROLE_ADMIN`
-
-## 🆘 Troubleshooting
-
-### **"Framework already loaded with X requirements"**
-- Framework ist bereits geladen
-- Löschen Sie das Framework zuerst, wenn Sie neu laden möchten
-
-### **"Database error: Unique constraint violation"**
-- Requirements existieren bereits
-- Prüfen Sie die Datenbank: `SELECT * FROM compliance_framework WHERE code = 'CODE'`
-
-### **"Command not found"**
-- Stellen Sie sicher, dass Composer-Abhängigkeiten installiert sind: `composer install`
-- Cache leeren: `php bin/console cache:clear`
-
-### **Zu viele Requirements**
-- Filtern Sie nach Applicability
-- Markieren Sie nicht-relevante Requirements als "Not Applicable"
-
-## 📖 Weiterführende Dokumentation
-
-- **Compliance Dashboard:** `/compliance`
-- **Requirements Management:** `/compliance/requirement`
-- **Mappings Management:** `/compliance/mapping`
-- **Gap Analysis:** `/compliance/framework/{id}/gaps`
-- **Data Reuse Insights:** `/compliance/framework/{id}/data-reuse`
-
-## 🎯 Best Practices
-
-1. **Starten Sie mit ISO 27001** - Als Basis-Framework
-2. **Laden Sie branchenspezifische Frameworks** - Nur was Sie brauchen
-3. **Nutzen Sie Cross-Framework Mappings** - Reduziert Arbeit
-4. **Regelmäßige Gap Analysis** - Compliance-Status überwachen
-5. **Data Reuse Analysis** - Zeitersparnis berechnen
+- Compliance-Dashboard: `/compliance`
+- Anforderungen: `/compliance/requirement`
+- Mapping-Hub: `/compliance/mapping/hub`
+- Compliance-Wizard (Daten-Prüfungen je Norm): [Compliance-Wizard](user-guide/COMPLIANCE_WIZARD.md)
+- Module aktivieren: [Modul-Aktivierung](user-guide/MODULE_AKTIVIERUNG.md)
 
 ---
 
-**Aktualisiert:** November 2025
-**Version:** 1.0
-**Frameworks:** 20+ verfügbar
+**Aktualisiert:** Dezember 2026 · **Version:** 4.2.1

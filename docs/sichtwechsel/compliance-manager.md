@@ -8,138 +8,144 @@
 
 [← Zurück zur Übersicht](README.md)
 
+Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. In dieser Demo sind die Mappings noch nicht freigegeben und die meisten Frameworks nicht bewertet; viele Werte stehen deshalb auf 0 %. Das ist der Datenstand, nicht das Normalbild eines gepflegten Portfolios.
+
 ---
 
-## Compliance-Übersicht
+## Compliance-Management
 
-Aktive Frameworks im Portfolio. ISO 27001:2022, NIS2, EU-DORA, GDPR, BSI IT-Grundschutz, BSI C5:2026, TISAX, MRIS und mehr — bei diesem Tenant 25+ Frameworks.
+Seite `/compliance`, Menü *Compliance*. Oben die Einstiege: Mapping Quality Dashboard, Framework-Mappings, Transitive Mappings, Frameworks vergleichen und „Frameworks verwalten“. Darunter das „Reifegrad-Portfolio“: je Framework die Reifestufe von L0 (nicht erfasst) bis L5, die Abdeckung, die Zahl der Cross-Mappings und die Bedingung für die nächste Stufe.
 
-![Compliance-Übersicht](img/compliance-manager/compliance-overview.png)
+![Compliance-Management](img/compliance-manager/compliance-overview.png)
 
 > *"Wir sind 27001-zertifiziert und jetzt NIS2-pflichtig geworden. Welche NIS2-Art.-21-Anforderungen sind durch bestehende 27001-Controls bereits erfüllt?"*
 
+Die Demo-Organisation hat 18 aktive Frameworks. Welche Frameworks im Katalog stehen und welche geladen sind, zeigt der [Loader-Fixer](tool-tester.md) in der Tester-Sicht.
+
 ---
 
-## Compliance-Wizard
+## Compliance-Wizards
 
-Geführtes Onboarding eines neuen Frameworks. Branchen-Preset wählen, Reuse-Vorschau, Gap-Bericht, Aktionsliste mit FTE-Schätzung.
+Seite „Compliance Wizards“: geführte Prüfungen je Norm, jede Karte mit den benötigten und empfohlenen Modulen und der Zahl der Prüfbereiche. Im Bild: ISO 27001:2022 Readiness, NIS2 Compliance, DORA Readiness; weiter unten TISAX, DSGVO und ISO 22301.
 
-![Compliance-Wizard](img/compliance-manager/compliance-wizard.png)
+![Compliance-Wizards](img/compliance-manager/compliance-wizard.png)
 
-> *"Onboarding eines neuen Frameworks darf nicht > 20 FTE-Tage kosten, wenn 70 % Überlappung besteht."*
+Die Karten nennen, welche ISMS-Module ein Wizard braucht (zum Beispiel Controls, Incidents, Assets). Ohne diese Module lässt sich die Prüfung nicht sinnvoll durchführen.
 
 ---
 
 ## Cross-Framework-Mapping
 
-Welche Anforderungen verschiedener Frameworks decken sich? Welche eines Framework lassen sich durch Controls aus einem anderen erfüllen?
+Seite „Framework-übergreifende-Mappings“, Reiter *Vergleich → Cross-Framework*. Die Abdeckungsmatrix zeigt für jedes Paar aus Quell- und Ziel-Framework, welcher Anteil der Anforderungen über Mappings abgedeckt ist.
 
-![Cross-Framework](img/compliance-manager/compliance-cross-framework.png)
+![Cross-Framework-Matrix](img/compliance-manager/compliance-cross-framework.png)
 
-ISO-27001-Controls mappen zu NIS2-Art.-21-Anforderungen (~70% Überlappung), DORA-ICT-Risk (~60%), TISAX (~85%).
+Die Reiter *Übersicht, Mappings, Qualität, Vergleich* sind dieselben wie im Mapping-Hub. Unter *Vergleich* liegen außerdem Framework-Vergleich, Transitiv und Abdeckung.
 
 ---
 
 ## Transitive Compliance
 
-Vererbung im Detail: Control A erfüllt Anforderung B erfüllt Anforderung C. Die Kette macht Reuse messbar.
+Die Seite wertet aus, wie Frameworks sich über Mappings gegenseitig abdecken: gesamte Beziehungen, transitive Abdeckung, Hebelrate und genutzte Frameworks. Exporte als PDF, Excel und CSV. „Fehlende Mappings ergänzen“ führt zur Mapping-Arbeit.
 
 ![Transitive Compliance](img/compliance-manager/compliance-transitive.png)
 
+Control A erfüllt Anforderung B, B entspricht Anforderung C: Die Kette macht sichtbar, was ein einmal erfüllter Nachweis in anderen Frameworks bringt. In der Demo steht die Seite auf „Noch keine Framework-Mappings vorhanden“.
+
 ---
 
-## Data-Reuse-Heatmap
+## Reuse-Heatmap
 
-Welche Daten werden wie oft framework-übergreifend wiederverwendet? KPI: eingesparte FTE-Tage durch Reuse.
+Seite *Data-Reuse-Hub → Reuse-Heatmap*. Welche Dokumente und welche Lieferanten stützen mehrere Anforderungen? Helle Kacheln bedeuten wenig Wiederverwendung, rote viel. Ein Hinweis warnt vor Monokultur: Fällt ein einzelnes Artefakt weg, bricht die Abdeckung vieler Frameworks ein.
 
-![Data-Reuse-Heatmap](img/compliance-manager/data-reuse-heatmap.png)
+![Reuse-Heatmap](img/compliance-manager/data-reuse-heatmap.png)
+
+In der Demo ist noch kein Dokument als Evidence an eine Anforderung gehängt; die Kacheln sind deshalb leer. Evidence ordnet man auf der Seite der einzelnen Anforderung zu.
 
 ---
 
 ## Mapping-Hub
 
-Mappings als eigenständige, versionierte Artefakte. Library unter [`fixtures/library/mappings/`](../../fixtures/library/mappings/) als YAML — git-versioniert, diff-fähig, community-PR-fähig.
+Der Einstieg für alle Mapping-Arbeit: Kennzahlen (Mappings insgesamt, noch zu prüfen, bidirektional, aktive Frameworks), „Neues Mapping (Wizard)“, „Seed-Kataloge“ (fertige Mapping-Pakete) und „Mapping-Qualität“. Die Mapping-Bibliothek liegt als YAML unter [`fixtures/library/mappings/`](../../fixtures/library/mappings/), git-versioniert und diff-fähig.
 
 ![Mapping-Hub](img/compliance-manager/mapping-hub.png)
 
 ---
 
-## Mapping-Wizard
+## Mapping-Assistent
 
-Cross-Mappings nicht manuell, sondern wizard-gesteuert. Vorschläge auf Basis von Norm-Wortlaut und vorhandenen Controls.
+Der Assistent legt ein Cross-Framework-Mapping in vier Schritten an: Framework-Paar wählen, Anforderungs-Paar wählen (Schritt 2 erscheint erst nach Schritt 1, die Auswahl ist auf die gewählten Frameworks gefiltert), Mapping-Typ (vollständig 100 %, teilweise 70 %, schwach 30 %, übertrifft 120 %) mit Konfidenz, dann Begründung und Richtung. Der Typ füllt Prozent (0–150 %) und Konfidenz vor; beides bleibt änderbar. Wer lieber ein Formular will, nutzt „Klassisches Formular“.
 
-![Mapping-Wizard](img/compliance-manager/mapping-wizard.png)
+![Mapping-Assistent](img/compliance-manager/mapping-wizard.png)
 
 ---
 
 ## Anforderungs-Liste
 
-Alle Anforderungen aller Frameworks in einer durchsuchbaren Tabelle. Pro Anforderung: Status, Erfüllt-durch, Owner.
+Seite „Compliance-Anforderungen“: alle Anforderungen aller geladenen Frameworks in einer Tabelle mit Suche und Filtern, Spalten ID, Titel, Framework, Kategorie, Priorität, Erfüllung und Anwendbarkeit. Im Bild stehen 1051 Anforderungen.
 
 ![Anforderungs-Liste](img/compliance-manager/requirements-list.png)
+
+Die Spaltenköpfe und der Status „not_started“ erscheinen im Bild noch in Englisch beziehungsweise als technischer Wert.
 
 ---
 
 ## Lieferanten
 
-Einmal gepflegt, deckt DORA-Drittdienstleister + ISO 27001 A.5.19–22 + GDPR Art. 28 gleichzeitig ab.
+Seite „Lieferantenmanagement“. Oben die Exporte (LkSG-Jahresbericht, Register of Information, ITS-konform) und die ICT-Provider-Bibliothek, darunter die Liste mit Leistung, Kritikalität, Status, Risiko-Score und ISO-27001-Spalte.
 
 ![Lieferanten](img/compliance-manager/suppliers.png)
+
+Ein Lieferant, einmal gepflegt, dient mehreren Normen: dem Register der IKT-Drittdienstleister nach DORA, den Lieferanten-Controls aus ISO 27001 Anhang A und der Auftragsverarbeitung nach DSGVO Art. 28.
 
 ---
 
 ## Policy-Wizard
 
-Geführte Policy-Erstellung pro Framework (ISO, NIS2, DORA, BSI). 7 Schritte vom Scope bis zum Sign-Off. Sandbox-Modus, Targeted-Re-Run, Konzern-Push-Down.
+Seite `/policy-wizard`. Drei Modi: „Vollständiger Lauf“ (sieben Schritte bis zur Generierungsphase), „Gezielter Re-Run“ (einzelne Abschnitte nach einem Audit-Finding oder einer Rechtsänderung neu erzeugen) und „Sandbox-Vorschau“ (Probelauf ohne Speichern). Darüber erzeugt „Einzelne Richtlinie erzeugen“ eine Richtlinie aus den Angaben des letzten Laufs. Oben rechts liegen die Konzern-Defaults.
 
 ![Policy-Wizard](img/compliance-manager/policy-wizard.png)
 
-Dazu der **Konzern-Rollup**: Policy-Coverage über alle Tochtergesellschaften, One-Pager-PDF-Export für Vorstand.
+Der **Konzern-Roll-Up** zeigt die Policy-Abdeckung über alle Tochtergesellschaften der Holding und erzeugt einen One-Pager für den Vorstand. Er ist den Konzern-Rollen vorbehalten. Die Demo-Organisation ist keine Holding und zeigt deshalb nur den Hinweis darauf.
 
-![Policy-Wizard Konzern-Rollup](img/compliance-manager/policy-wizard-konzern-rollup.png)
+![Konzern-Roll-Up](img/compliance-manager/policy-wizard-konzern-rollup.png)
 
 ---
 
-## Industry-Presets-Admin
+## Branchen-Presets
 
-Branchen-Bundles als versionierte Artefakte (`fixtures/library/presets/`): Mittelstand NIS-2, Healthcare DORA, KRITIS Energie, SaaS ISO 27001. Ein Preset (`/admin/industry-presets`) ergänzt Module und Frameworks und legt die initialen Controls und Dokument-Entwürfe an; vorhandene Datensätze bleiben unverändert. Mappings kommen getrennt aus der Mapping-Bibliothek.
+Seite `/admin/industry-presets`, nur für Admins. Branchen-Bündel als YAML unter [`fixtures/library/presets/`](../../fixtures/library/presets/): Deutscher Mittelstand mit NIS2, Health-Care mit DORA-Exposure, KRITIS Energie-Sektor und SaaS-Startup ISO 27001. Jede Karte nennt, wie viele Module, Frameworks, Initial-Controls und Dokumente sie mitbringt. „Preview“ zeigt vorab, was passiert; „Anwenden“ ergänzt Module und Frameworks und legt die Initial-Controls und Dokument-Entwürfe an. Vorhandene Datensätze bleiben unverändert. Mappings kommen getrennt aus der Mapping-Bibliothek.
 
-![Industry-Presets](img/compliance-manager/industry-presets.png)
+![Branchen-Presets](img/compliance-manager/industry-presets.png)
 
 ---
 
 ## GSTOOL-XML-Import
 
-5-phasiger Migrationspfad für Verinice/BSI-Grundschutz-Profile (Zielobjekte → Bausteine → Maßnahmen → Risikoanalyse).
+Seite für Admins unter *Administration → GSTOOL XML-Import*. Fünf Phasen: Zielobjekte als Assets mit Schutzbedarf, Modellierungs-Beziehungen als Abhängigkeiten, dann Bausteine, Maßnahmen und Risikoanalyse. Der Import erwartet ein einfaches XML-Zwischenformat (Schema `gstool_xml_v1`); echte GSTOOL-Exporte müssen zuerst dorthin umgewandelt werden. „Vorschau“ ist vorausgewählt und schreibt nichts in die Datenbank, empfohlen für den ersten Test.
 
 ![GSTOOL-Import](img/compliance-manager/gstool-import.png)
 
 ---
 
-## BCM-Data-Reuse-Insights
+## Daten-Wiederverwendungs-Insights (BCM)
 
-Wo werden BCM-Daten (Geschäftsprozesse, BIA, BC-Pläne) bereits framework-übergreifend genutzt? Effektivitäts-Lens für BCM-Investitionen.
+Die Seite zeigt, wie BCM-Daten die Schutzbedarfsanforderungen von Assets verbessern. Die Business Impact Analysis liefert die Wiederanlaufzeit (RTO) je Geschäftsprozess; daraus leitet das Tool einen Vorschlag für die Verfügbarkeitsanforderung der unterstützenden Assets ab (RTO ≤ 1 Stunde: Stufe 5, ≤ 4 Stunden: Stufe 4, ≤ 24 Stunden: Stufe 3, ≤ 72 Stunden: Stufe 2). Die Kennzahlen zeigen Geschäftsprozesse, beeinflusste Assets, Empfehlungen und die Reuse-Rate.
 
 ![BCM-Data-Reuse-Insights](img/compliance-manager/bcm-data-reuse-insights.png)
+
+Der Text der Seite ist teilweise noch Englisch.
 
 ---
 
 ## Querverweise
 
-- **DORA-Cockpit + Compliance-Ampel** (CISO-View): [CISO-Sicht](ciso-executive.md)
-- **Modul-Aktivierung**: [Admin → Module-Verwaltung](../sichtwechsel/img/admin/modules-overview.png)
+- **Modul-Aktivierung**: Admin → Modul-Verwaltung (`/admin/modules`); im Bild sind alle 45 Module aktiv.
+
+  ![Modul-Verwaltung](img/admin/modules-overview.png)
+
+- **Leitungs- und CISO-Sicht**: [CISO-Sicht](ciso-executive.md)
 - **Audit-Beweissammlung**: [Auditor-Sicht](auditor-external.md)
-
----
-
-## Was der Compliance-Manager vermisst
-
-Aus der [Persona-Definition](../../.claude/skills/persona-compliance-manager/):
-
-- **Vererbungs-Visualisierung** (transitive Abdeckung als Graph)
-- **Auto-Vorschläge** beim Framework-Onboarding (heute Wizard, nicht aggressiv genug)
-- **Bulk-Operationen auf Framework-Ebene** ("alle NIS2-relevanten Controls als Pflicht markieren")
-- **API-Export** für externe BI-Tools (Reuse-Statistik in Tableau)
 
 ---
 

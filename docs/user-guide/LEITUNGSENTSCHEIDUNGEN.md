@@ -1,8 +1,8 @@
 # Leitungsentscheidungen und Managementbewertung
 
 Was die Leitung entscheidet, steht an einer Stelle: **Leitungsentscheidungen**
-(Menü Compliance, Suche „Beschluss“ oder „Leitungsentscheidung“, Route
-`/{locale}/management-decisions`). Jede Entscheidung hält fest, wer wann was
+(Seitenleiste Compliance > Audits & Reviews, Suche „Beschluss“ oder „Leitungsentscheidung“, Route
+`/{locale}/management-decisions`; lesen ab `ROLE_AUDITOR`). Jede Entscheidung hält fest, wer wann was
 gebilligt oder abgelehnt hat, mit Kommentar oder Begründung und dem Bezug auf
 den Datensatz. Das ist der Nachweis für ISO 27001 5.1, 6.1.2 a, 6.1.3 d/f,
 9.3.3 und NIS-2 Art. 20 Abs. 1.
@@ -33,6 +33,7 @@ gültige Billigung besteht. Die Vorlage ist vorbefüllt:
 | Sicherheitsziele | offene Ziele mit Sollwert und Termin | 12 Monate |
 | Ressourcen | Ressourcenbedarf der letzten Managementbewertung | — |
 | NIS-2-Risikomanagementmaßnahmen (Modul NIS-2/DORA) | umgesetzte von anwendbaren Maßnahmen | 12 Monate |
+| DORA: IKT-Risikomanagementrahmen, Resilienzstrategie, Drittparteienstrategie (Modul NIS-2/DORA) | Vorlage mit Normbezug | 12 Monate |
 
 Eine neue Billigung ersetzt die ältere derselben Art (Status „Ersetzt“).
 
@@ -45,12 +46,11 @@ Restrisiken bis zur ersten Freigabestufe werden nur dann automatisch
 akzeptiert, wenn die Leitung die aktuellen Risikokriterien gebilligt hat. Ohne
 Billigung, oder nach einer Änderung an Skala, Stufenbedeutung oder
 Freigabestufen, entscheidet das Risikomanagement. Jede automatische Akzeptanz
-verweist auf die Billigung, auf der sie beruht. Die Seite Admin >
-Risikokriterien zeigt den Stand und legt die Billigung mit einem Klick vor.
+verweist auf die Billigung, auf der sie beruht. Die Seite **Risikokriterien** im Admin-Hub (Gruppe Audit & Compliance, `/admin/risk-governance/approval-thresholds`) zeigt den Stand und legt die Billigung mit einem Klick vor.
 
 ## Risikoskala (ISO 27001 6.1.2 a/b)
 
-Die Skala gehört der Organisation und wird unter **Admin > Risikokriterien**
+Die Skala gehört der Organisation und wird unter **Risikokriterien** (Admin-Hub, Gruppe Audit & Compliance)
 gepflegt (Suche: „Risikoskala“):
 
 - **Stufengrenzen**: ab welchem Wert (Wahrscheinlichkeit × Auswirkung, je

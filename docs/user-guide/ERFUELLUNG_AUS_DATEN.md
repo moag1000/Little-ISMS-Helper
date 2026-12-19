@@ -33,7 +33,7 @@ nur Auditoren, Manager sowie Leitauditor und Auditteam des Audits. „Nicht konf
 0 %, „teilweise“ auf den Konformitätsgrad der Zeile (ohne Angabe 50 %), „konform“ lässt den
 Wert, wie er ist. Ist die Anforderung zu 100 % erfüllt und das Audit sagt „konform“, steht sie
 auf **Verifiziert**. Ohne andere Quelle gilt das Urteil allein (Quelle „Aus Audit“). „Nicht
-anwendbar“ und „nicht geprüft“ zählen nicht. Unter „Warum dieser Wert?“ steht das Audit mit
+anwendbar“ und „nicht geprüft“ zählen nicht. In der aufklappbaren Herleitung der Karte **Erfüllung** (z. B. „Aus dem Audit-Urteil“) steht das Audit mit
 Datum; der Link führt zur Checkliste.
 
 Die Checkliste selbst entsteht beim ersten Öffnen aus dem Scope des Audits: eine Zeile je
@@ -45,7 +45,7 @@ ergänzt **„Aus dem Scope ergänzen“** neue Anforderungen; vorhandene Urteil
 
 | Datensatz | Prüfung | Klauseln |
 |---|---|---|
-| Register (ISMS > Register, siehe [REGISTER.md](REGISTER.md)) | Einträge vorhanden und nicht überfällig zur Prüfung | ISO 27001 4.1 (Themen), 4.2 (rechtliche Anforderungen), 4.3 (Schnittstellen), 5.3 (Rollen), 6.1.1 (Chancen), 7.2 (Kompetenzen), 7.4 (Kommunikation), 10.1 (Verbesserungen; offene Vorschläge aus Bewertung, Audit und Erkenntnissen zählen als fehlend), A.8.16 (überwachte Quellen) |
+| Register (Seitenleiste ISMS Kern > Register, siehe [REGISTER.md](REGISTER.md)) | Einträge vorhanden und nicht überfällig zur Prüfung | ISO 27001 4.1 (Themen), 4.2 (rechtliche Anforderungen), 4.3 (Schnittstellen), 5.3 (Rollen), 6.1.1 (Chancen), 7.2 (Kompetenzen), 7.4 (Kommunikation), 10.1 (Verbesserungen; offene Vorschläge aus Bewertung, Audit und Erkenntnissen zählen als fehlend), A.8.16 (überwachte Quellen) |
 | Rollenregister | jede vergebene Persona-Rolle (ISB, DSB, Leitung …) steht im Register; nicht übernommene Vorschläge zählen als fehlend | ISO 27001 5.3 |
 | Leitungsentscheidungen | Billigung in Kraft 100 %, vorgelegt 50 %, abgelaufen 25 % | ISO 27001 5.1 (Leitlinie, Ressourcen, Ziele), 5.2, 6.1.2 (Risikokriterien), 6.1.3 (SoA), 6.2, 7.1, 9.3.3; NIS-2 Art. 20 (1); DORA Art. 5 (2), 6 (1) (IKT-Risikomanagementrahmen), 6 (8) (Resilienzstrategie), 28 (2) (Drittparteienstrategie) |
 | Fristen (Mein Tag, Pflichtenkalender) | Anteil der offenen Pflichten, die nicht überfällig sind (`deadline_adherence`) | ISO 27001 8.1 (alle Fristenquellen), 9.1 (Zielmessung und Wirksamkeitstests; Ziele mit Kennzahl misst das Tool und zählen als fristgerecht; neu berechnet, sobald ein Datensatz einer Fristenquelle angelegt, gelöscht oder in Datum oder Status geändert wird) |
@@ -62,14 +62,14 @@ Gibt es zu einer Prüfung noch keinen einzigen Datensatz (kein Registereintrag, 
 
 Die Kacheln Art. 21 (2)(a)–(j) im NIS-2-Dashboard und in der Anforderungsübersicht zeigen die Erfüllung der jeweiligen Anforderung, also denselben Wert wie die Anforderung selbst. Die Kennzahl der Kachel (zum Beispiel der Anteil gelöster Vorfälle) steht darunter als „Indicator“. Eine Kachel, deren Anforderung noch niemand bewertet hat, zeigt weiter nur die Kennzahl.
 
-Auf der Anforderung zeigt die Karte **Erfüllung** den Wert, die Quelle und unter
-„Warum dieser Wert?“ jedes Control oder Mapping, aus dem er stammt.
+Auf der Anforderung zeigt die Karte **Erfüllung** den Wert, die Quelle und in der aufklappbaren
+Herleitung (z. B. „Aus 2 Controls“) jedes Control oder Mapping, aus dem er stammt.
 
 ## Nachweise je Anforderung
 
 Die Karte **Nachweise** auf der Anforderung zeigt jedes Dokument Ihrer Organisation, das hinter ihr steht. Das sind Dokumente an der Anforderung selbst, an ihrer Erfüllung und an den Controls, die die Regel liest (Nachweise am Control und Dokument-Control-Verknüpfungen). Ein Nachweis an Control A.5.1 zählt damit für ISO 27001, NIS-2, TISAX und jede andere Norm, hinter der A.5.1 steht. Daneben steht, woher der Nachweis kommt.
 
-Das **Audit-Paket** (Compliance > Framework > Audit-Paket) und das **Zertifizierungs-Bundle** legen genau diese Nachweise ab. Dokumente anderer Organisationen und archivierte Dokumente sind nicht dabei. Die Karte „Controls dahinter“ zeigt nur die Controls Ihrer Organisation.
+Das **Audit-Paket** (Seitenleiste Compliance > Reports & Exporte > Audit-Paket (Framework-Export)) und das **Zertifizierungs-Bundle** legen genau diese Nachweise ab. Dokumente anderer Organisationen und archivierte Dokumente sind nicht dabei. Die Karte „Controls dahinter“ zeigt nur die Controls Ihrer Organisation.
 
 ## Abweichen: Übersteuerung mit Begründung
 
@@ -82,12 +82,12 @@ Audit-Log.
 Übersteuerungen entstehen auch automatisch:
 
 - **Altbestand:** Ein Wert, der vor der Regel von Hand gepflegt wurde und von ihr abweicht, bleibt erhalten. Er wird als Übersteuerung „Altbestand“ geführt und ist in 90 Tagen zu prüfen.
-- **Zertifikat:** Ein hochgeladenes Zertifikat (Compliance > Zertifikate) setzt 100 % mit Status „Verifiziert“ bis zu seinem Ablaufdatum.
+- **Zertifikat:** Ein hochgeladenes Zertifikat (Seitenleiste Compliance > Frameworks & Mapping > Zertifikate) setzt 100 % mit Status „Verifiziert“ bis zu seinem Ablaufdatum.
 - **Vererbung:** Eine bestätigte Vererbung mit eigener Begründung gilt ein Jahr.
 
 ## Liste „Übersteuerungen“
 
-Sie finden die Liste unter Compliance > Übersteuerungen, oder Sie suchen mit ⌘K nach „Übersteuerungen“.
+Sie finden die Liste unter Compliance > Frameworks & Mapping > Übersteuerungen (`/compliance/fulfillment/overrides`), oder Sie suchen mit ⌘K nach „Übersteuerungen“.
 Auditoren dürfen sie lesen. Filter: Altbestand, Prüfung fällig, von Hand, Zertifikat,
 Vererbung. **„Regel für N Altbestände übernehmen“** übergibt mit einem Klick jeden
 Altbestand, für den eine Regel rechnet, wieder der Regel.

@@ -1,6 +1,6 @@
 # Vorschläge — eine Queue für Ableitungen, Vererbung, Importe und KI
 
-Unter **Vorschläge** (`/{locale}/suggestions`, ⌘K „Vorschläge“, Abschnitt „Vorschläge“ in „Mein Tag“)
+Unter **Vorschläge** (`/{locale}/suggestions`, Seitenleiste Tägliche Arbeit → Meine Inbox, ⌘K „Vorschläge“, Abschnitt „Vorschläge“ in „Mein Tag“)
 steht alles, was das Tool selbst vorbereitet hat: abgeleitet aus Ihren Daten, vererbt
 aus einem anderen Framework, aus einem Import übernommen oder von einem Sprachmodell
 geschrieben. Nichts davon ändert einen Datensatz, bevor eine berechtigte Person
@@ -19,7 +19,10 @@ annimmt. Jede Entscheidung steht mit Person, Zeit und Begründung im Audit-Log
 | Control herabstufen | Regel: offene Abweichung aus einem Audit gegen ein Control, das als umgesetzt gilt (ISO 27001 10.2) | Hauptabweichung: Umsetzung „in Arbeit“ (50 %); Nebenabweichung: „verifiziert“ wird zu „umgesetzt“. Die Erfüllung der Anforderungen dahinter rechnet sofort neu | ISB, Manager |
 | Risiko nach Vorfall | Regel: Vorfall als eingetretenes Risiko geschlossen (90 Tage) | Wahrscheinlichkeit +1 (ISO 27001 6.1.2) | Risikomanager, Manager |
 | Risiko aus Schwachstelle | Regel: offene Schwachstelle ab CVSS 7 ohne Risiko | Risiko wird angelegt und verknüpft | Risikomanager, Manager |
-| Register: Thema, rechtliche Anforderung, Schnittstelle, Rolle, Kompetenz, Chance | Import: Kontext-Freitexte, Frameworks, interessierte Parteien, kritische Lieferanten, Persona-Rollen, letzte Managementbewertung | Registereintrag wird angelegt (siehe [Register](REGISTER.md)) | ISB; rechtliche Anforderungen Compliance-Manager, Chancen Risikomanager; Manager |
+| Register: Thema, rechtliche Anforderung, Schnittstelle, Rolle, Kompetenz, Chance, Verbesserung, überwachte Quelle, Kryptoobjekt | Import: Kontext-Freitexte, Frameworks, interessierte Parteien, kritische Lieferanten, Persona-Rollen, letzte Managementbewertung, Vorfälle und Übungen, Cloud-Dienste, Schlüsseloperationen | Registereintrag wird angelegt (siehe [Register](REGISTER.md)) | ISB; rechtliche Anforderungen Compliance-Manager, Chancen Risikomanager; Manager |
+| Richtlinie überarbeiten | Regel: Ein Wert, den eine erzeugte Richtlinie nennt (Intervall im Pflichtenkalender, Parameter des Sicherheitsprofils), hat sich geändert (ISO 27001 5.2, 7.5.2, A.5.1) | Die Richtlinie wird neu erzeugt: ein Entwurf wird aktualisiert, eine freigegebene Richtlinie bekommt einen neuen Entwurf, der sie erst nach der Freigabe ersetzt | CISO, ISB |
+| Richtlinie zusammengelegt | Regel: Das Thema einer Richtlinie gehört jetzt zu einer anderen (ISO 27001 7.5.3, A.5.1) | Zwei Schritte, je von einer Person entschieden: zuerst die aufnehmende Richtlinie erzeugen, nach deren Freigabe die zusammengelegte archivieren | CISO, ISB |
+| Statuswechsel (Assistent) | Der eigene KI-Assistent über MCP (`propose_draft`), kein Knopf in der Oberfläche und kein nächtlicher Lauf | Der Statuswechsel läuft über den Lebenszyklus; Rollen, Begründung und Audit-Log gelten unverändert. Schritte mit Vier-Augen-Prinzip bleiben in der Anwendung | Manager |
 | Erfüllung übernehmen | Vererbung über Framework-Mappings | Erfüllungsgrad wird übernommen, Kommentar anpassbar | Compliance-Manager, ISB |
 | Anforderung zuordnen | Textähnlichkeit auf der SoA-Seite | Maßnahme wird der Anforderung zugeordnet | Compliance-Manager, ISB |
 | Risiko aus Vorfall (KI) | Sprachmodell, Vorfälle ohne Risiko | Risiko wird angelegt und mit dem Vorfall verknüpft | Risikomanager, Manager |
@@ -101,7 +104,7 @@ schon gemeldet, die Anfrage beantwortet oder das Audit abgeschlossen, wird er be
 
 ## KI einrichten
 
-**Admin > Einstellungen > KI-Vorschläge** (`/admin/settings/ai`). Standard ist **aus**.
+**Administration → System → KI-Vorschläge** (`/admin/settings/ai`). Standard ist **aus**.
 
 1. **Betreiber (Super-Admin), einmal je Instanz:** lokales Modell eintragen, z. B. Ollama
    unter `http://localhost:11434/v1` mit Modell `mistral`. Jeder OpenAI-kompatible Server
@@ -110,12 +113,15 @@ schon gemeldet, die Anfrage beantwortet oder das Audit abgeschlossen, wird er be
    - *Lokales Modell der Instanz* (empfohlen),
    - *Externe API*, z. B. Mistral (`https://api.mistral.ai/v1`, Modell
      `mistral-small-latest`) mit eigenem API-Schlüssel. Der Schlüssel wird verschlüsselt
-     gespeichert. Erlaubt sind nur https-Adressen im öffentlichen Netz.
+     gespeichert. Erlaubt sind nur https-Adressen im öffentlichen Netz. Eine externe Adresse und die
+     Weitergabe personenbezogener Daten ändert nur, wer die Rolle Datenschutzbeauftragte(r)
+     zugewiesen hat, oder der Super-Admin.
 3. **Personenbezogene Daten:** Standardmäßig ersetzt das Tool vor jedem externen Aufruf
    Namen der Personen der Organisation, E-Mail-Adressen, Telefonnummern, IBAN und
-   IP-Adressen durch Platzhalter. Erst der Schalter „Personenbezogene Daten senden“
+   IP-Adressen durch Platzhalter. Erst der Schalter „Personenbezogene Daten an die externe API senden“
    hebt das auf, nur mit Auftragsverarbeitungsvertrag einschalten.
-4. **Einsatzzwecke** einzeln an- oder abwählen, dann **Verbindung testen**.
+4. **Einsatzzwecke** einzeln an- oder abwählen, dann **Verbindung testen**. Freitext zu
+   Betroffenenanfragen und Datenpannen geht nie an eine externe Adresse, nur an das lokale Modell.
 
 Jeder KI-Aufruf steht im Audit-Log (`ai.request`) mit Einsatzzweck, Modell, Zieladresse
 und ob ersetzt wurde, nie mit Inhalt. Je Lauf schreibt die KI höchstens zehn Vorschläge

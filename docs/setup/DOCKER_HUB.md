@@ -13,8 +13,8 @@ Branch-Pushes und Pull Requests bauen kein Image.
 ## Image
 
 ```bash
-docker pull moag2000/little-isms-helper:3.16.1   # genaue Version (für Produktion)
-docker pull moag2000/little-isms-helper:3.16     # neueste Patch-Version der Linie
+docker pull moag2000/little-isms-helper:4.2.1   # genaue Version (für Produktion)
+docker pull moag2000/little-isms-helper:4.2     # neueste Patch-Version der Linie
 docker pull moag2000/little-isms-helper:latest   # neueste stabile Version
 ```
 

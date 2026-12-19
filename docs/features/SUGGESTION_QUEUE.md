@@ -2,7 +2,7 @@
 
 One generic mechanism for everything the tool proposes and a person decides:
 derivations from the organisation's data, inherited fulfilment, import matches and
-language-model output. User guide: `docs/user-guide/VORSCHLAEGE.md`.
+language-model output. User guide: [`VORSCHLAEGE.md`](../user-guide/VORSCHLAEGE.md). Menu entry **Vorschläge** (`/suggestions`) in the sidebar category **Tägliche Arbeit**, section *Meine Inbox*.
 
 ## Pieces
 
@@ -115,6 +115,8 @@ field headed "Label:"; a removed heading keeps the drafted value), e.g.
 | `ai.evidence_fit` | Control with evidence documents | a `Comment` ("Control") with verdict + audit note; stale when the evidence list changed. ROLE_ISB/CISO, `audits` |
 | `ai.audit_sample` | InternalAudit (planned / in progress) | appends the sample (controls and scoped assets with reason) to `observations`. ROLE_ISB/CISO, `audits` |
 | `ai.risk_acceptance_explained` | Risk (strategy accept, justification given, not formally accepted) | a `Comment` ("Risk") with the plain-language explanation; never accepts the risk. ROLE_RISK_MANAGER/CISO (+ risk owner), `risks` |
+| `ai.risk_from_incident` | Incident (recent, no risk covers it) | creates a `Risk` in status `identified` (threat, vulnerability, likelihood, impact), linked to the incident and its first affected asset. ROLE_RISK_MANAGER, `risks` |
+| `ai.corrective_action` | AuditFinding without corrective action | creates a corrective action in status `planned`, linked to the finding; owner and due date stay open. ROLE_ISB/MANAGER, `corrective_actions` |
 | `ai.decision_rationale` | ManagementDecision (pending, empty `proposal`) | fills `proposal` only while empty; status stays with the decision workflow. ROLE_ISB/CISO, `core` |
 
 Auditors are read-only (`ReadOnlyRoleSubscriber` does not allow `app_suggestion_*`), so audit drafts are decided

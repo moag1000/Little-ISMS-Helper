@@ -6,7 +6,7 @@ führt sie in **einem** Register-Mechanismus. Ein Register ist ein Typ (`App\Enu
 keine eigene Tabelle; alle Einträge liegen in `isms_register_entry`, Verknüpfungen zu anderen
 Datensätzen in `isms_register_link`.
 
-Einstieg: **ISMS > Register** (`/register`), über ⌘K „Register“ oder von der Kontextseite aus.
+Einstieg: **ISMS Kern → Grundlagen → Register** (`/register`), über ⌘K „Register“ oder von der Kontextseite aus.
 
 ## Die Register
 
@@ -16,10 +16,10 @@ Einstieg: **ISMS > Register** (`/register`), über ⌘K „Register“ oder von 
 | Interne Themen | ISO 27001 4.1 | ISB | Kontext: interne Themen (Freitext) |
 | Rechtliche und vertragliche Anforderungen | ISO 27001 4.2 b, A.5.31 · NIS-2 Art. 21 | Compliance-Manager | aktive verpflichtende Frameworks, Anforderungen der interessierten Parteien, Kontext-Freitexte |
 | Schnittstellen des Geltungsbereichs | ISO 27001 4.3 c | ISB | kritische Lieferanten |
-| Rollen und Zuständigkeiten | ISO 27001 5.3 · NIS-2 Art. 20 | ISB | Inhaber der Persona-Rollen (CISO, ISB, DSB, …), Datenschutzbeauftragter der Organisation |
+| ISMS-Rollen | ISO 27001 5.3 · NIS-2 Art. 20 | ISB | Inhaber der Persona-Rollen (CISO, ISB, DSB, …), Datenschutzbeauftragter der Organisation |
 | Chancen | ISO 27001 6.1.1 | Risikomanager | — (von Hand) |
-| Kompetenzen | ISO 27001 7.2 · NIS-2 Art. 20 (2) | ISB | Standard-Kompetenzen je Persona-Rolle im Rollenregister |
-| Kommunikation | ISO 27001 7.4 | ISB | — (Kommunikationsplan der interessierten Parteien wird darunter angezeigt) |
+| Erforderliche Kompetenzen | ISO 27001 7.2 · NIS-2 Art. 20 (2) | ISB | Standard-Kompetenzen je Persona-Rolle im Rollenregister |
+| Kommunikationsplan | ISO 27001 7.4 | ISB | — (Kommunikationsplan der interessierten Parteien wird darunter angezeigt) |
 | Verbesserungen | ISO 27001 10.1 · 9.3.2 g | ISB | Verbesserungsmöglichkeiten der letzten Managementbewertung, Audit-Feststellungen „Verbesserungspotenzial“, Erkenntnisse (Lessons Learned) aus Vorfällen und Notfallübungen der letzten 12 Monate |
 | Überwachte Quellen | ISO 27001 A.8.16 · NIS-2 Art. 21 (2) b | ISB | genutzte Cloud-Dienste (Lieferanten mit Kennzeichen „Cloud-Dienst“) |
 | Kryptoinventar | ISO 27001 A.8.24 · NIS-2 Art. 21 (2) h · DORA Art. 9 (4) d | ISB | Verfahren aus dem Protokoll der Schlüsseloperationen, genutzte Cloud-Dienste (Herstellerauskunft zur Kryptografie einholen) |

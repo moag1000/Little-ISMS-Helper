@@ -191,7 +191,7 @@ personas:
     screens:
       - { name: workflows-inbox,       path: /de/workflow/ }
       - { name: business-processes,    path: /de/bcm/business-process/ }
-      - { name: bcm-overview,          path: /de/bcm/ }
+      - { name: bcm-overview,          path: /de/business-continuity-plan }
       - { name: bc-exercises,          path: /de/bc-exercise/ }
       # BCM exercise log — requires at least one BC exercise to exist
       - { name: bcm-exercise-log,      path: /de/bcm/exercise-log }

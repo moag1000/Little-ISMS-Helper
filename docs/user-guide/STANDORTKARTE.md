@@ -92,7 +92,7 @@ jeden Standort einzeln.
 **Kennzahlen.** Über der Karte stehen je Sicht vier Kennzahlen aus dem
 KPI-Katalog (dieselben Werte wie auf den Dashboards und im Management-Report):
 *Prüfungen erfüllt* (Anteil der anwendbaren Prüfungen über alle Standorte,
-Schwellen unter *Admin → KPI-Schwellen*, Standard 90/70 %), *Offene Prüfungen*,
+Schwellen unter *Administration → KPI-Schwellwerte*, Standard 90/70 %), *Offene Prüfungen*,
 *Standorte mit kritischem Restrisiko*, dazu je Rolle überfällige Behandlungen,
 offene Vorfälle, Control-Erfüllung oder *Eingesparte Tage (12 Monate)* aus dem
 FTE-Tracking (ab Manager). In *Meine Standorte* steht stattdessen je eigener
@@ -221,7 +221,7 @@ eine eigene Nominatim-Instanz eintragen. Standard: aus.
 
 ## Einstellungen
 
-Je Organisation unter *Admin → Einstellungen → Standortkarte* (ab Admin):
+Je Organisation unter *Administration → System → Standortkarte* (`/admin/settings/location-map`, ab Admin):
 
 | Einstellung | Standard | Wirkung |
 |---|---|---|

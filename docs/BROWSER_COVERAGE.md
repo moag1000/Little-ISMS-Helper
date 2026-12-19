@@ -6,7 +6,7 @@ and produces a single HTML report.
 
 ## Why
 
-The existing `tests/E2e/specs/` suite covers critical golden-paths
+The existing `tests/E2e/specs/` suite (`npm run e2e`, see `tests/E2e/README.md`) covers critical golden-paths
 (login, asset CRUD, risk create, …). It does NOT cover the breadth of the
 app — a new bug in `/de/training/123/edit` lands in production unnoticed.
 L1 closes that gap with a cheap, broad sweep: every navigable route,
@@ -31,6 +31,7 @@ console-errors, "Modul nicht aktiv" banner-sightings, navigation latency.
 
 ```bash
 # 1. Start Symfony + seed the screenshot-user
+#    (needs PyYAML for the persona list: pip install pyyaml)
 symfony serve -d
 php bin/console app:create-screenshot-user
 
@@ -75,8 +76,8 @@ have to worry about them in the persona config.
 ## Adding a new route to the sweep
 
 Nothing to do — the route shows up automatically once you add the
-`#[Route]` attribute. Re-run `php bin/console app:browser-coverage:export-routes`
-to refresh `routes.json`.
+`#[Route]` attribute. `npm run e2e:smoke` re-exports `routes.json` first
+(`php bin/console app:browser-coverage:export-routes`) unless `BROWSER_COVERAGE_SKIP_EXPORT=1` is set.
 
 ## CI
 
@@ -109,19 +110,21 @@ open var/browser-coverage/scenario-report.html
 
 Schema reference: `tests/E2e/coverage/scenarios/_schema.yaml`.
 
-Available scenarios:
+Available scenarios (`ls tests/E2e/coverage/scenarios/` lists the files):
+
 | File | Scenarios |
 |---|---|
 | `risk.yaml` | risk_create_minimal, risk_quick_create |
 | `asset.yaml` | asset_create_minimal |
 | `incident.yaml` | incident_report_high_severity |
-| `document.yaml` | document_create_minimal |
+| `document.yaml` | document_index_render |
 | `supplier.yaml` | supplier_onboard_minimal (gated on `suppliers` module) |
 | `objective.yaml` | objective_create_minimal |
 | `training.yaml` | training_create_minimal |
 | `data_breach.yaml` | databreach_init_minimal (gated on `privacy`) |
-| `audit_finding.yaml` | audit_finding_create_minor |
-| `corrective_action.yaml` | capa_create_minimal |
+| `clone_flows.yaml` | clone_risk, clone_asset, clone_document, clone_training, clone_supplier, clone_bc_plan, clone_bc_exercise |
+| `admin.yaml` | admin settings forms (KPI threshold, supplier criticality, tag, notification rule, audit retention, quick-fix settings, data retention, lifecycle override) |
+| `audit_finding.yaml`, `corrective_action.yaml` | empty for now (need seeded audits) |
 
 Adding a scenario: drop a new file under `tests/E2e/coverage/scenarios/`
 following `_schema.yaml`. The spec auto-discovers via `readdirSync`. No

@@ -12,11 +12,11 @@ Assistent nur als Entwurf in die [Vorschlags-Queue](VORSCHLAEGE.md); eine verant
 
 ## In drei Schritten verbinden
 
-1. **Admin schaltet frei** (einmal je Organisation): *Admin > Einstellungen > KI-Einstellungen*, Abschnitt
+1. **Admin schaltet frei** (einmal je Organisation): Admin-Hub, Gruppe System > **KI-Vorschläge** (`/admin/settings/ai`), Abschnitt
    „KI-Assistent anbinden (MCP)“, Schalter an, Speichern. Ausgeschaltet antwortet der Server jedem Token mit 403.
    Der zweite Schalter „Assistent darf Datensätze anlegen und ändern“ ist dabei vorausgewählt; aus = nur lesen und
    Entwürfe.
-2. **Token anlegen**: *Profil > API-Tokens* (Suche: „MCP“), Bezeichnung z. B. „Laptop“, bei Bedarf **„Assistent darf
+2. **Token anlegen**: *Profil > API-Tokens* (Knopf auf der Profilseite, `/profile/api-tokens`; Suche: „MCP“), Bezeichnung z. B. „Laptop“, bei Bedarf **„Assistent darf
    schreiben“** anhaken, Erstellen. Ohne Haken bleibt das Token lesend. Das Token steht nur jetzt im Klartext da; die
    Konfigurationsbeispiele darunter enthalten es bereits. Jedes Token läuft nach höchstens 365 Tagen ab
    (Feld „Gültig (Tage)“ leer = 365); ändern sich deine Rollen, wird es widerrufen und du legst ein neues an.
@@ -92,12 +92,12 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
 - **Besitzer sind Personen**: Verantwortliche sind Verweise auf Personen (`/api/people/7`) bzw. Benutzer, kein Freitext —
   die alten Freitext-Besitzerfelder gibt es nicht mehr.
 - **Rechte**: Der Assistent sieht und ändert genau, was die Person des Tokens in der App sieht und ändern darf
-  (Rollen, Voter, Mandant, aktive Module). Prüfer- und Leitungsrollen ohne Manager-Rechte bleiben lesend, auch mit
+  (Rollen, Voter, Organisation, aktive Module). Prüfer- und Leitungsrollen ohne Manager-Rechte bleiben lesend, auch mit
   schreibendem Token; Entwürfe darf anlegen, wer über sie entscheiden darf.
 - **Direkt schreiben nur, wo keine Entscheidung nötig ist**: `save_record` braucht drei Dinge — Schalter der
   Organisation, Token mit „Assistent darf schreiben“, keine reine Prüferrolle. Es nutzt die Schreib-Operation der
-  REST-Ressource (Rechteprüfung, Pflichtfelder, Mandant beim Anlegen erzwungen) und nur deren Schreibfelder; Status,
-  Mandant, IDs und Freigabe-Nachweise (Risikoakzeptanz, Billigung, Genehmigung von Änderungen) sind dort nicht
+  REST-Ressource (Rechteprüfung, Pflichtfelder, Organisation beim Anlegen erzwungen) und nur deren Schreibfelder; Status,
+  Organisation, IDs und Freigabe-Nachweise (Risikoakzeptanz, Billigung, Genehmigung von Änderungen) sind dort nicht
   schreibbar und werden abgewiesen; ebenso der Umsetzungsstand eines Controls (Status und Prozent, speist die
   Erfüllung — gesetzt im Control-Formular, in der SoA oder im geprüften Massenimport). Globale Kataloge (Normen, Rollen, Vorlagen) schreibt kein Organisations-Token.
   Gelöscht wird nie. Die REST-API selbst bleibt für jedes Token lesend.
@@ -187,7 +187,7 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
 - Werkzeuge: `src/Mcp/Tool/*` (Tag `app.mcp_tool`). Ein neues Werkzeug nur, wenn kein generisches passt —
   neue REST-Ressourcen, Fristenquellen und Vorschlagsarten erscheinen ohne Code hier.
 - `App\Mcp\ApiResourceGateway` liest die Ressourcen aus den API-Platform-Metadaten und führt deren Get/GetCollection als
-  Sub-Request aus (security, Groups, Filter, Mandantenfilter); das Modul-Gate der Ressourcenklasse prüft das Gateway selbst.
+  Sub-Request aus (security, Groups, Filter, Organisationsfilter); das Modul-Gate der Ressourcenklasse prüft das Gateway selbst.
 - Schreiben: `ApiResourceGateway::write()` führt Post (anlegen) bzw. Patch oder Put mit `standard_put: false` (ändern)
   als Sub-Request aus; nur Klassen mit `getTenant()/setTenant()`, nur Felder der Schreib-Gruppe, nie `status`/`tenant`/
   `id`. Ob geschrieben werden darf, entscheidet `App\Mcp\McpWriteAccess` (Schalter, `ApiToken::canWrite()`,

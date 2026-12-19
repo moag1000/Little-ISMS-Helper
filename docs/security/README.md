@@ -1,6 +1,6 @@
 # Security Documentation
 
-This directory contains security-related documentation for the Little ISMS Helper project.
+Security documentation for developers and operators. How to report a vulnerability, supported versions and response times: [`.github/SECURITY.md`](../../.github/SECURITY.md). Overview for reporters: [`SECURITY.md`](../../SECURITY.md) in the repository root.
 
 ## 📚 Available Documents
 
@@ -29,7 +29,7 @@ rights, restore, exports.
 - Impact assessment
 - Risk scoring
 
-### 3. Response
+### 3. Response (internal targets for scanner and dependency findings)
 - Critical (CVSS 9-10): Immediate action within 24h
 - High (CVSS 7-8.9): Action within 7 days
 - Medium (CVSS 4-6.9): Action within 30 days
@@ -75,7 +75,7 @@ All ignored CVEs must have:
 
 ## 🔐 Docker Image
 
-- Multi-stage build (`production` / `development`), base `php:8.5-fpm-trixie` pinned by digest
+- Multi-stage build (`production` / `development`), PHP-FPM Debian trixie base image pinned by digest (see `Dockerfile`)
 - App files owned by `www-data`; nginx, PHP-FPM and MariaDB run under supervisor
 - OCI labels, no secrets in the image
 
@@ -108,7 +108,7 @@ Application security features: see [SECURITY.md](SECURITY.md).
 
 ## 🚨 Security Incident Response
 
-Reporting channels, response times and disclosure policy: root [`SECURITY.md`](../../SECURITY.md)
+Reporting channels, response times and disclosure policy: [`.github/SECURITY.md`](../../.github/SECURITY.md)
 (private advisory or e-mail — no public issues).
 
 ## 🔄 Regular Security Reviews

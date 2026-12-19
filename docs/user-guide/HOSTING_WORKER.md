@@ -3,7 +3,7 @@
 Zielgruppe: Admins, die Little-ISMS-Helper selbst betreiben — auf Shared-Hosting
 (cPanel, Plesk, ISPConfig, generischer PHP-FPM-Host) oder auf einem eigenen Server
 ohne Docker. Im Docker-Image startet `supervisord` den Scheduler-Worker selbst; zur
-Mail-Queue dort siehe [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md#4-setup-wizard-aufrufen).
+Mail-Queue dort siehe [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md).
 
 ## Was der Worker erledigt
 
@@ -149,7 +149,7 @@ systemctl start isms-worker
 - **Cron-Zeile (Shared Hosting):** Die Läufe dauern höchstens 55 s. Die Zeile während des Deploys in Plesk/crontab
   auskommentieren oder nach dem Cache-Neubau 1 Minute abwarten, bevor Fehler im Worker-Log als Problem gelten.
 - **Docker:** Ein neues Image startet den Container samt Worker neu; nichts zu tun.
-- **Automatische Update-Schritte** (`app:update:run`, Admin > Quick-Fix) bauen den Cache nicht neu und führen nur
+- **Automatische Update-Schritte** (`app:update:run`, Einstellungen im Admin-Hub unter System > Quick-Fix-Settings, Oberfläche `/quick-fix`) bauen den Cache nicht neu und führen nur
   Migrationen und Datenschritte aus; sie brauchen keinen Worker-Stopp.
 - **Fehlende Mails** werden nach drei Versuchen nicht mehr still verworfen, siehe nächster Abschnitt.
 
@@ -157,11 +157,11 @@ systemctl start isms-worker
 
 ### Worker-Status-Seite
 
-Admin → "Queue-Status" (`/admin/queue-status`, Route `admin_queue_status`):
+Admin-Hub, Gruppe System > **Queue-Status** (`/admin/queue-status`, Route `admin_queue_status`, ab `ROLE_ADMIN`):
 
 - Heartbeat-Ampel: grün (< 60 s), gelb (60–300 s), rot (> 300 s)
 - Warteschlangen-Tiefe, letzte 20 Jobs
-- Button "Queue jetzt verarbeiten" (nur Super-Admin: die Warteschlange enthält Jobs und Mails aller Organisationen)
+- Button "Queue jetzt verarbeiten" (nur `ROLE_SUPER_ADMIN`: die Warteschlange enthält Jobs und Mails aller Organisationen)
 
 Jeder Worker-Lauf setzt den Heartbeat, auch bei leerer Warteschlange. Nach jeder Aufgabe setzt der
 Worker den Organisationskontext zurück; keine Aufgabe erbt die Organisation der vorigen.
@@ -207,7 +207,7 @@ PHP-CLI-Prozessen erlaubt (meist 5–10).
 - Bei Logging die Rechte auf `var/log/worker.log` beschränken (`chmod 640`).
 - Job-Datensätze (`var/jobs/<uuid>.json`) enthalten Payloads; `var/` liegt außerhalb
   des Web-Roots.
-- **Mandanten-Scope im Job (fail closed):** Jede Job-Nachricht trägt die Organisation
+- **Organisations-Scope im Job (fail closed):** Jede Job-Nachricht trägt die Organisation
   des Auftraggebers. Ohne Organisation läuft ein Job nur dann
   organisationsübergreifend, wenn die Nachricht das ausdrücklich erlaubt
   (Instanz-Operator `ROLE_SUPER_ADMIN`). Sonst sieht der Job nur Datensätze ohne

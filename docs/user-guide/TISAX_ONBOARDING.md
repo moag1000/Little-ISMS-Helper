@@ -13,9 +13,15 @@ canonical sequence).
 
 ## 1. Normal onboarding (fresh tenant, no legacy data) — UI only
 
-1. **Activate** the `tisax` module (`config/active_modules.yaml` / admin module page).
-2. **Import wizard** — `/{locale}/tisax-import/disclaimer` → Upload → Validate → Preview →
-   Commit → Assess. The commit step automatically:
+1. **Activate** the `tisax` module (Administration → System → Module, `/admin/modules`;
+   instance default in `config/active_modules.yaml`).
+2. **Import wizard** (ROLE_MANAGER) — Compliance → Wizards & Assistenten →
+   "TISAX-Selbstauskunft starten", or `/{locale}/tisax-import/disclaimer`. Steps:
+   Rechtliche Bestätigung → Hochladen → Prüfen → Vorschau → Festschreiben → Bewerten.
+   The workbook decides the catalogue: the wizard detects ISA 6 or ISA 2027 from the
+   upload (both are certifiable in parallel and live as separate frameworks; the 2027
+   control numbers are loaded with `app:load-tisax-2027-requirements`). The commit step
+   automatically:
    - creates the requirements under the canonical `TISAX` framework,
    - materialises `ComplianceRequirementFulfillment` from the imported Reifegrad
      (`TisaxFulfillmentSync`), so catalogue coverage / SoA / inheritance reflect it,
@@ -31,9 +37,11 @@ canonical sequence).
    ```
    Idempotent, no-op for tenants without TISAX. Run after the first import and after any
    bulk change.
-4. The user lands on **`/compliance/framework/{id}`** (the "Zur TISAX-Übersicht" CTA) —
-   coverage %, the three dimensions (Informationssicherheit / Prototypenschutz /
-   Datenschutz), and the gap-to-target.
+4. After the commit the wizard opens the **Bewerten** step (Reifegrad 0–5 per
+   requirement, Datenschutz as OK / Nicht OK; button "ENX-Bewertungsplan exportieren (.xlsx)"). Its
+   button "Zur TISAX-Übersicht" opens **`/compliance/framework/{id}`** — coverage %,
+   the three dimensions (Informationssicherheit / Prototypenschutz / Datenschutz),
+   and the gap-to-target.
 
 That is the whole happy path for a fresh tenant. No `consolidate`, no crosswalk.
 
@@ -115,7 +123,8 @@ php bin/console app:tisax:restore-snapshot var/backups/tisax_consolidate_snapsho
 ---
 
 ## 5. Versions
-ISA 6.x → full import. ISA 5.x → partial (subset of 6; `ISA New` ids + 5.x-DP `9.x`→`9.x.1`
+ISA 6.x → full import against the ISA 6 framework. ISA 2027 → full import against the
+separate ISA 2027 framework (detected from the workbook; 78 controls). ISA 5.x → partial (subset of 6; `ISA New` ids + 5.x-DP `9.x`→`9.x.1`
 normalisation). ISA 4.x → rejected (different catalogue). After an ISA minor bump
 (6.0.x → 6.1) re-run `derive-crosswalk` + `reconcile`; verify no dangling mappings (see
 `app:tisax:verify-mappings`).

@@ -15,7 +15,8 @@ keine EU-AI-Act-Felder.
 
 Module gelten je Organisation. Ausgewählt werden sie im Setup-Wizard im Schritt
 **Module** (`/setup/step7-modules`, mit Empfehlungen nach Branche und Größe aus
-Schritt „Organisation“) und später unter **Admin → Module** (`/admin/modules`).
+Schritt „Organisation“; ein Branchen-Preset belegt Module und Frameworks vor)
+und später unter **Administration → System → Module** (`/admin/modules`).
 Eine Organisation ohne eigene Auswahl erbt die Vorgabe der Instanz
 (`config/active_modules.yaml`). Abhängigkeiten werden beim Aktivieren mit
 eingeschaltet.
@@ -90,12 +91,12 @@ eingeschaltet.
 
 ## Immer aktive Module (nicht deaktivierbar)
 
-`core`, `authentication`, `audit_logging`, `documents`, `objectives`,
-`notifications`, `workflows` (`required: true` in `config/modules.yaml`).
+`core`, `assets`, `risks`, `controls`, `incidents`, `audits`, `reviews`,
+`authentication`, `audit_logging`, `documents`, `objectives`, `notifications`,
+`workflows` (`required: true` in `config/modules.yaml`). Auf der Seite Module
+steht bei ihnen „Erforderlich“ statt „Deaktivieren“.
 
-Alle anderen Module sind abschaltbar, auch `assets`, `risks`, `controls`,
-`incidents`, `audits`, `training` und `reviews`; für ISO 27001 sollten sie aktiv
-bleiben (siehe FAQ).
+Alle anderen Module sind abschaltbar.
 
 ### Optional, aber häufig aktiviert
 
@@ -104,7 +105,19 @@ bleiben (siehe FAQ).
 | `bcm` | Business-Continuity-Pläne, Krisenteam, BC-Übungen (ISO 22301) |
 | `compliance` | Multi-Framework-Compliance-Import, Framework-Bibliothek |
 | `bsi_grundschutz` | BSI IT-Grundschutz-Bausteine und Maßnahmen |
+| `training` | Schulungen und Sensibilisierung |
 | `ocr_processing` | Server-seitige OCR für Compliance-Zertifikate — extrahiert Felder automatisch aus hochgeladenen PDFs/Scans (pdftotext + Tesseract) |
+
+### Weitere optionale Module
+
+`access_review` (Zugriffsrezertifizierung), `eu_authority_reporting`
+(EU-Behörden-Reporting-Hub), `answer_library` (Antwort-Bibliothek für
+Sicherheitsfragebögen), `suppliers`, `locations`, `persons`,
+`interested_parties`, `change_requests`, `patches`, `corrective_actions`,
+`risk_appetite`, `risk_treatment_plans`, `analytics`, `report_builder`,
+`scheduled_reports`, `portfolio_reports`, `lksg`, `mris`, `resource_planning`.
+Beschreibung, Abhängigkeiten und die zugehörigen Datensatzarten zeigt
+„Details“ je Modul auf der Seite Module.
 
 ---
 
@@ -127,7 +140,7 @@ Cloud-OCR-Dienste genutzt.
 
 | Voraussetzung | Details |
 |---|---|
-| Modul aktiv | `ocr_processing` muss unter `Admin → Module` (`/admin/modules`) aktiviert sein |
+| Modul aktiv | `ocr_processing` muss unter Administration → System → Module (`/admin/modules`) aktiviert sein |
 | `pdftotext` | Aus dem Paket `poppler-utils` (Debian/Ubuntu) — wandelt PDF in Klartext um |
 | `tesseract` | Aus dem Paket `tesseract-ocr` + Sprachpaket `tesseract-ocr-deu` (Deutsch) + `tesseract-ocr-eng` (Englisch) — Bilderkennung für eingescannte Zertifikate |
 | `ghostscript` | Aus dem Paket `ghostscript` — PDF-Vorverarbeitung für Scan-Qualität |
@@ -143,9 +156,9 @@ Fehler; nur die automatische Vorausfüllung entfällt.
 
 ### Aktivierung
 
-1. Navigieren Sie zu `Admin → Module` (`/admin/modules`)
-2. Aktivieren Sie das Toggle bei `ocr_processing`
-3. Speichern — die Erkennung ist sofort aktiv für neue Zertifikat-Uploads
+1. Öffnen Sie Administration → System → Module (`/admin/modules`)
+2. Klicken Sie bei `ocr_processing` auf „Aktivieren“
+3. Die Erkennung ist sofort aktiv für neue Zertifikat-Uploads
 
 Ob OCR auf Ihrem Server verfügbar ist, zeigt die Zertifikat-Upload-Seite:
 erscheint kein OCR-Hinweis, fehlen entweder die Binaries oder das Modul ist
@@ -157,9 +170,13 @@ nicht aktiviert.
 
 **Als Administrator:**
 
-1. Navigieren Sie zu `Admin → Module` (`/admin/modules`)
-2. Aktivieren oder deaktivieren Sie Module per Toggle
-3. Speichern → sofort wirksam (kein Neustart erforderlich)
+1. Öffnen Sie Administration → System → Module (`/admin/modules`)
+2. Klicken Sie bei einem Modul auf „Aktivieren“ bzw. „Deaktivieren“ (die Bestätigung
+   erfolgt im Dialog). „Details“ zeigt Abhängigkeiten, der „Abhängigkeitsgraph“
+   alle Module im Überblick.
+3. Die Änderung ist sofort wirksam (kein Neustart erforderlich). Ein Modul,
+   von dem ein aktives Modul abhängt, lässt sich erst deaktivieren, wenn die
+   abhängigen Module aus sind.
 4. Bereits eingegebene Daten in deaktivierten Feldern gehen **nicht** verloren —
    die Felder werden nur ausgeblendet.
 
@@ -181,10 +198,9 @@ active_modules:
 
 ### "Welche Module brauche ich für ISO 27001 Zertifizierung?"
 
-Mindestens: `core`, `assets`, `risks`, `controls`, `incidents`, `audits`,
-`training`, `reviews`, `audit_logging`.
-
-Empfohlen zusätzlich: `bcm` (Business Continuity ist Teil des ISO 27001 Scope
+Die Kernmodule `core`, `assets`, `risks`, `controls`, `incidents`, `audits`,
+`reviews` und `audit_logging` sind immer aktiv. Empfohlen zusätzlich: `training`
+(Schulungsnachweise), `bcm` (Business Continuity ist Teil des ISO 27001 Scope
 und ISO 22301), `compliance` (für Framework-Mapping-Nachweis).
 
 ### "Welche Module aktiviere ich für DSGVO-Compliance?"
@@ -223,7 +239,7 @@ Corrective Actions mit ActionType.
 
 ### "Wie weise ich dem Auditor nach, welche Module aktiv sind?"
 
-Unter `Admin → Module` (`/admin/modules`) steht der aktuelle Status je Organisation.
+Unter Administration → System → Module (`/admin/modules`) steht der aktuelle Status je Organisation.
 
 ---
 
@@ -231,7 +247,7 @@ Unter `Admin → Module` (`/admin/modules`) steht der aktuelle Status je Organis
 
 | Framework | Pflicht-Module | Empfehlung |
 |---|---|---|
-| ISO 27001:2022 | core, assets, risks, controls, incidents, audits, training, reviews | + bcm, compliance |
+| ISO 27001:2022 | Kernmodule (immer aktiv) | + training, bcm, compliance |
 | DSGVO / GDPR | privacy | + risks (Art. 35-Trigger) |
 | DORA | nis2_dora | + marisk (Banken/Vers.) |
 | NIS2 Art. 21 | nis2_dora | + incidents (KRITIS) |

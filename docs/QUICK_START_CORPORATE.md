@@ -3,7 +3,8 @@
 ## 🚀 In 5 Minuten zur ersten Konzernstruktur
 
 Voraussetzung: Schritte 2 und 3 macht ein **Instanz-Betreiber** (`ROLE_SUPER_ADMIN`); Governance-Regeln
-und Kontext-Verteilung (Schritte 4 und 5) auch der `ROLE_ADMIN` der Muttergesellschaft.
+und Kontext-Verteilung (Schritte 4 und 5) auch der `ROLE_ADMIN` der Muttergesellschaft. Neue Organisationen
+und Muttergesellschaften setzt oder löst nur der Instanz-Betreiber.
 
 ### Schritt 1: Datenbank aktuell (einmalig)
 
@@ -12,11 +13,11 @@ Ausstehende Migrationen über `/quick-fix` oder `php bin/console doctrine:migrat
 
 ---
 
-### Schritt 2: Tenants anlegen
+### Schritt 2: Organisationen anlegen
 
-Erstelle mindestens 2 Tenants:
+Lege mindestens 2 Organisationen an:
 
-1. Gehe zu **Admin → Mandanten** (`/de/admin/tenants`) → **Neuer Mandant**
+1. Gehe zu **Administration → Organisationen** (`/de/admin/tenants`, Admin-Hub, Gruppe „Organisation") → **Neue Organisation erstellen**
 2. Erstelle "Parent Corp" (z.B. Code: `PARENT`)
 3. Erstelle "Subsidiary A" (z.B. Code: `SUBA`)
 
@@ -24,40 +25,42 @@ Erstelle mindestens 2 Tenants:
 
 ### Schritt 3: Konzernstruktur aufbauen
 
-1. Gehe zu **Admin → Konzernstruktur** (`/de/admin/tenants/corporate-structure`)
-2. Bei "Subsidiary A" klicke **"Muttergesellschaft zuweisen"**
+1. Gehe zu **Administration → Konzernstruktur** (`/de/admin/tenants/corporate-structure`)
+2. Bei "Subsidiary A" (Liste „Eigenständige Organisation") klicke **"Muttergesellschaft zuordnen"**
 3. Wähle:
    - **Muttergesellschaft:** Parent Corp
-   - **Governance-Modell:** Hierarchisch
+   - **Governance-Modell:** Hierarchisch (100% Muttergesellschaft)
 4. Klicke **Speichern**
 
-✅ Subsidiary A erscheint jetzt unter Parent Corp in der Hierarchie
+✅ Subsidiary A erscheint jetzt unter Parent Corp in „Organisationsgruppen". Parent Corp gilt ab
+dann automatisch als Holding-Organisation (Konzern-Wurzel).
 
 ---
 
 ### Schritt 4: Granulare Governance konfigurieren
 
-1. Öffne Detail-Seite von "Subsidiary A"
-2. Scrolle zu **"Granulare Governance-Regeln"**
-3. Klicke **"Regel hinzufügen"**
+1. Öffne unter **Administration → Organisationen** die Detail-Seite von "Subsidiary A" (Auge-Symbol in der Konzernstruktur)
+2. Scrolle im Abschnitt zur Konzernstruktur zu den granularen Governance-Regeln (nur bei Organisationen mit Muttergesellschaft)
+3. Klicke **"Add Rule"** (in der deutschen Oberfläche noch englisch beschriftet)
 4. Konfiguriere:
-   - **Bereich:** Control
-   - **Bereichs-ID:** A.5.1
+   - **Geltungsbereich:** Maßnahme
+   - **Geltungsbereich ID:** A.5.1 (leer = gilt für den ganzen Bereich)
    - **Governance-Modell:** Hierarchisch
-5. Klicke **Speichern**
+5. Speichern
 
-✅ Control A.5.1 wird jetzt von Parent Corp gesteuert
+✅ Maßnahme A.5.1 wird jetzt von Parent Corp gesteuert
 
 ---
 
 ### Schritt 5: ISMS-Kontext vererben
 
-1. Als **Parent Corp**: Gehe zu **ISMS → Kontext** und definiere Organisation
-2. Zurück zu Parent Corp Detail-Seite
-3. Im Bereich **"ISMS-Kontext & Organisation"** klicke **"An Tochtergesellschaften verteilen"**
-4. Bestätige
+1. Als **Parent Corp**: Gehe zu **ISMS Kern → ISMS Kontext** und pflege den Kontext der Organisation
+2. Öffne unter **Administration → Organisationen** die Detail-Seite von Parent Corp
+3. Im Bereich **"Vererbung"** klicke **"An Tochtergesellschaften vererben"** (nur bei Holding-Organisationen sichtbar)
+4. Bestätige die Rückfrage
 
-✅ Subsidiary A hat jetzt denselben ISMS-Kontext wie Parent Corp
+✅ Tochtergesellschaften mit Governance-Modell „Hierarchisch" haben jetzt denselben ISMS-Kontext wie Parent Corp
+(bei „Geteilt" und „Unabhängig" bleibt der eigene Kontext unverändert).
 
 ---
 
@@ -112,9 +115,9 @@ Group Parent
 ```
 
 **Ergebnis:**
-- Kein Zugriff auf Parent-Ressourcen
+- Keine Vererbung von Kontext und Datensätzen der Muttergesellschaft
 - Vollständig autonome ISMS-Verwaltung
-- Nur Reporting zur Holding
+- Konzern-Reports lesen die Struktur trotzdem (Rollen `ROLE_GROUP_CISO` / `ROLE_KONZERN_AUDITOR`)
 
 ---
 
@@ -127,15 +130,15 @@ Group Parent
 Subsidiary hat Default-Governance: **Geteilt**
 
 **Aber spezielle Rules:**
-- Control A.5.1 (Access Control): **Hierarchisch** ← Von Parent
-- Control A.8.1 (Asset Management): **Hierarchisch** ← Von Parent
-- Control A.12.1 (Operations): **Geteilt** ← Default gilt
-- Control A.14.1 (Acquisition): **Unabhängig** ← Spezielle Rule
+- Maßnahme A.5.1 (Richtlinien für Informationssicherheit): **Hierarchisch** ← Von Parent
+- Maßnahme A.5.9 (Inventar der Informationswerte): **Hierarchisch** ← Von Parent
+- Maßnahme A.8.15 (Protokollierung): **Geteilt** ← Default gilt
+- Maßnahme A.5.19 (Lieferantenbeziehungen): **Unabhängig** ← Spezielle Rule
 
 **Ergebnis:**
-- Security-kritische Controls zentral gesteuert
-- Operations kann Subsidiary selbst bestimmen
-- Einkauf vollständig autonom
+- Security-kritische Maßnahmen zentral gesteuert
+- Betrieb kann die Tochter selbst bestimmen
+- Lieferantenthemen vollständig autonom
 
 ---
 
@@ -145,7 +148,7 @@ Subsidiary hat Default-Governance: **Geteilt**
 
 Im Browser: `http://localhost/de/admin/tenants/corporate-structure`
 
-**Erwartung:** Subsidiary erscheint eingerückt unter Parent
+**Erwartung:** Tochtergesellschaft erscheint eingerückt unter der Muttergesellschaft
 
 ---
 
@@ -192,10 +195,10 @@ curl -b "isms_session=<cookie>" http://localhost/de/api/corporate-structure/effe
 
 ## ⚡ Tipps & Tricks
 
-### Tipp 1: Multi-Tenant-Check
+### Tipp 1: Einzel-Organisations-Modus
 
-Bei nur einem aktiven Mandanten zeigt die Konzernstruktur-Seite einen Hinweis. Zweiten Mandanten unter
-**Admin → Mandanten** aktivieren (Aktivieren/Deaktivieren, `ROLE_SUPER_ADMIN`).
+Bei nur einer aktiven Organisation zeigt die Konzernstruktur-Seite den Hinweis „Einzel-Organisations-Modus".
+Zweite Organisation unter **Administration → Organisationen** anlegen oder aktivieren (`ROLE_SUPER_ADMIN`).
 
 ---
 
@@ -207,9 +210,17 @@ das umgeht Validierung (Zyklen) und Audit-Log.
 
 ---
 
-### Tipp 3: Debugging
+### Tipp 3: Konzern-Sichten
 
-Die Governance-Regeln auf der Mandanten-Detailseite lädt der Stimulus-Controller `tenant-governance`
+Wer `ROLE_GROUP_CISO` oder `ROLE_KONZERN_AUDITOR` hat und zu einem Konzern gehört, sieht in der Seitenleiste den
+Eintrag **Portfolio** (Konzern-Reports unter `/de/group-report/tree`: Struktur, Vergleich, Risiken, SoA-Matrix,
+Lieferanten, Vorfälle, Auditprogramm, NIS2-Registrierung). Beide Rollen lesen nur.
+
+---
+
+### Tipp 4: Debugging
+
+Die Governance-Regeln auf der Organisations-Detailseite lädt der Stimulus-Controller `tenant-governance`
 (`assets/controllers/tenant-governance_controller.js`); Fehler stehen im Network-Tab (F12).
 
 ---
@@ -228,22 +239,22 @@ Die Governance-Regeln auf der Mandanten-Detailseite lädt der Stimulus-Controlle
 
 ### Fehler: "Tenant must have a parent to set governance"
 
-**Ursache:** Versuch, Governance für Standalone-Tenant zu setzen
+**Ursache:** Versuch, Governance für eine Organisation ohne Muttergesellschaft zu setzen
 
 **Lösung:**
-- Zuerst Parent zuweisen
+- Zuerst Muttergesellschaft zuordnen
 - Dann granulare Rules hinzufügen
 
 ---
 
 ### Fehler: "Circular reference detected"
 
-**Ursache:** Tenant soll eigener Parent werden
+**Ursache:** Die Zuordnung würde einen Kreis in der Hierarchie erzeugen (z.B. Organisation wird ihre eigene Muttergesellschaft)
 
 **Lösung:**
 ```
-❌ Tenant A → Parent: Tenant A (nicht erlaubt)
-✅ Tenant A → Parent: Tenant B (erlaubt)
+❌ Organisation A → Muttergesellschaft: Organisation A (nicht erlaubt)
+✅ Organisation A → Muttergesellschaft: Organisation B (erlaubt)
 ```
 
 ---
@@ -251,7 +262,7 @@ Die Governance-Regeln auf der Mandanten-Detailseite lädt der Stimulus-Controlle
 ## 📚 Weiterführende Dokumentation
 
 - **Vollständige Dokumentation:** [CORPORATE_STRUCTURE.md](./CORPORATE_STRUCTURE.md)
-- **Rechte und Mandantentrennung:** [admin/TENANT_SYSTEM.md](./admin/TENANT_SYSTEM.md)
+- **Rechte und Organisationstrennung:** [admin/TENANT_SYSTEM.md](./admin/TENANT_SYSTEM.md)
 - **API-Referenz:** [CORPORATE_STRUCTURE.md#api-endpoints](./CORPORATE_STRUCTURE.md#api-endpoints)
 
 ---

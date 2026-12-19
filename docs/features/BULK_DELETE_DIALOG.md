@@ -6,7 +6,7 @@ Ein wiederverwendbarer, accessible Confirmation Dialog für Bulk-Delete-Operatio
 
 - **WCAG 2.1 AA konform** - Screen Reader freundlich mit korrekten ARIA-Attributen
 - **Keyboard Navigation** - Vollständig über Tastatur bedienbar
-- **Dependency Check** - Zeigt betroffene Verknüpfungen an
+- **Dependency Check** - Zeigt betroffene Verknüpfungen an (Endpunkt `<endpoint>/bulk-delete-check`; fehlt er, antwortet 404 und der Dialog fragt ohne Verknüpfungsliste)
 - **Accessible Design** - Klare Fokus-Indikatoren und Skip-Links
 - **Promise-basiert** - Einfache Integration mit async/await
 - **Mehrsprachig** - Unterstützt Deutsch und Englisch
@@ -15,11 +15,11 @@ Ein wiederverwendbarer, accessible Confirmation Dialog für Bulk-Delete-Operatio
 
 ### 1. Template Setup
 
-Der Dialog ist global verfügbar und bereits in `base.html.twig` eingebunden. Keine zusätzliche Konfiguration nötig.
+Der Dialog (`templates/_components/_bulk_delete_confirmation.html.twig`) ist global verfügbar und bereits in `base.html.twig` eingebunden. Keine zusätzliche Konfiguration nötig. Fehlt er auf einer Seite, fragt `bulk-actions` über `faConfirm` nach.
 
 ### 2. Controller Setup
 
-In deinem Twig-Template, füge die bulk-actions Controller Attribute hinzu:
+Im Twig-Template die `bulk-actions`-Controller-Attribute setzen (`data-bulk-actions-endpoint-value` ist die Basis-URL; daraus entstehen `/bulk-delete-check` und `/bulk-delete`):
 
 ```twig
 <div data-controller="bulk-actions"
@@ -111,8 +111,19 @@ public function bulkDelete(Request $request, BulkDeleteService $bulkDeleteServic
 }
 ```
 
-`BulkDeleteService` applies the deletion policy (`App\Lifecycle\DeletionPolicy::refusal()`): an asset is
-deleted only once it is `disposed`, or within 24 hours of its creation. Refused rows are reported per id, the rest is deleted.
+`BulkDeleteService` applies the deletion policy (`App\Lifecycle\DeletionPolicy::refusal()`, the one rule for
+form, bulk action, REST, MCP and data repair). Refused rows are reported per id with a reason, the rest is
+deleted in one transaction together with one audit batch (`logBulk()`). The policy refuses:
+
+- **End states:** a record whose lifecycle status is an end place (`end_state: true` in
+  `config/workflows/<entity>.yaml`, e.g. a disposed asset, a closed incident) is kept as evidence. Archive it
+  through its lifecycle instead.
+- **Lifecycle-only removal:** an asset is deleted only as a correction within 24 hours of its creation
+  (`delete_only_within_hours`); afterwards it leaves through retire and dispose.
+- **Evidence references:** a record that evidence rows still point at (e.g. participations of a training,
+  findings of an audit) is refused with the count of those rows.
+
+The browser reports a partly rejected selection as a warning toast listing the reasons and reloads the list.
 
 ## Accessibility Features
 

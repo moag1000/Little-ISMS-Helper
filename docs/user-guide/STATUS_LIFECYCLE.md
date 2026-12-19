@@ -11,25 +11,25 @@ ISO 27001 Clause 7.5.3 requires an evidence trail for all documented information
 
 ---
 
-## The status-pill
+## The status chip
 
-On every entity show-page (e.g. `/de/document/42`) you will find a **status-pill** near the entity title. The pill color encodes the lifecycle stage at a glance:
+On every entity show-page (e.g. `/de/document/42`) the **status band** under the title shows the current status as a chip, next to the responsible person and the next due date. The chip colour encodes the lifecycle stage at a glance (one tone per status word, defined in `App\Twig\StatusVocabulary`):
 
 | Color | Meaning | Example statuses |
 |---|---|---|
-| Grey (neutral) | Not yet active / early draft | `draft` |
-| Brand (primary) | Under review / in progress, live / published / active | `in_review`, `in_progress`, `published`, `active` |
-| Green (success) | Approved / completed / achieved | `approved`, `completed`, `achieved` |
-| Grey (neutral) | No longer active | `archived`, `returned`, `retired` |
-| Red (danger) | Permanently removed from flow | `deleted`, `disposed` |
+| Grey (neutral) | Not started, or out of play | `draft`, `inactive`, `archived`, `deleted`, `retired`, `returned`, `disposed`, `closed`, `terminated` |
+| Brand (primary) | Planned / in work | `planned`, `in_review`, `in_progress`, `in_treatment`, `assessed` |
+| Yellow (warning) | Waiting / open / needs attention | `pending`, `open`, `identified`, `reported`, `suspended` |
+| Green (success) | Done / valid / in force | `active`, `in_use`, `approved`, `published`, `completed`, `achieved` |
+| Red (danger) | Rejected / failed | `rejected`, `failed`, `expired`, `overdue` |
 
-The pill is read-only — clicking it does nothing. To change status, use the **Aktionen** dropdown (see below).
+The chip is read-only. To change status, use the **Aktionen** dropdown in the status band (see below).
 
 ---
 
 ## The Aktionen dropdown
 
-Next to the status-pill you will find an **Aktionen** button (or a dropdown chevron on wider screens). It lists every transition your current role is allowed to execute from the entity's current status.
+Next to the status chip you will find an **Aktionen** button. It lists every transition your current role is allowed to execute from the entity's current status.
 
 **Example — Document in status `in_review`:**
 
@@ -39,7 +39,7 @@ Next to the status-pill you will find an **Aktionen** button (or a dropdown chev
 If a transition is shown but greyed out, one of these prerequisites is not yet met:
 
 - **4-eyes requirement:** A second authorized user must confirm the transition before it executes. Choosing it in the dropdown files a counter-sign request ("Gegenzeichnung angefragt") and the status stays as it is; the second person confirms it signed in, in "Mein Tag" / the four-eyes inbox, and only then the step runs — with both names in the evidence. Nobody can name a confirmer on someone else's behalf (S27). In an organisation where nobody else holds the role, the step runs at once with the offline counter-signature documented in the reason.
-- **Module not activated:** The transition requires an optional module (e.g. `privacy` for GDPR-related ProcessingActivity transitions) that is not enabled for your tenant. Contact your admin.
+- **Module not activated:** The transition requires an optional module (e.g. `privacy` for GDPR-related ProcessingActivity transitions) that is not enabled for your organisation. Contact your admin.
 - **Reason required, not yet provided:** Some transitions open a reason-prompt before executing (see below).
 
 Transitions that are not applicable from the current status at all (e.g. "Publish" when status is `draft`) are not shown — they are not hidden, they simply do not exist as options in the current state.
@@ -53,25 +53,25 @@ Some transitions require a **reason** before they execute — for example, "Requ
 The reason is:
 - **Mandatory** — the transition is rejected if you submit an empty reason.
 - **Stored permanently** in the audit log alongside the transition record.
-- **Visible** in the Status-History tab to all users with read access to the entity.
+- **Visible** in the Statushistorie to all users with read access to the entity.
 
 Keep reasons factual and brief (one to three sentences). They serve as compliance evidence, not internal notes.
 
 ---
 
-## Status-History tab
+## Statushistorie
 
-On every lifecycle-managed entity show-page, a **Status-History** tab (or section) shows the chronological log of all status changes. Each row shows:
+On every lifecycle-managed entity show-page, the section **Historie** (anchor bar) contains the **Statushistorie** with the chronological log of all status changes. Each row shows:
 
 - The transition name (e.g. "Approve", "Request changes")
 - Previous status → New status
 - Who performed the transition (user display name)
-- When (date + time, tenant timezone)
+- When (date + time, in the timezone set under Administration → Einstellungen → Anwendung)
 - Reason (if one was recorded)
 
 The history is append-only. No entry can be modified or deleted. The newest change appears at the top.
 
-**Compliance note:** This tab is your primary evidence artefact for ISO 27001 Cl. 7.5.3 and GDPR Art. 5(2) accountability audits. Auditors can be granted read access via `ROLE_AUDITOR` without needing write permissions.
+**Compliance note:** This history is your primary evidence artefact for ISO 27001 Cl. 7.5.3 and GDPR Art. 5(2) accountability audits. Auditors can be granted read access via `ROLE_AUDITOR` without needing write permissions.
 
 ---
 
@@ -82,7 +82,7 @@ Different entities have different lifecycle definitions. Here is a quick referen
 ### Document
 `draft` → `in_review` → `approved` → `published` → `archived`
 
-Publishing requires 4-eyes confirmation from a second Manager. Archiving requires a reason. Archived documents can be restored to `published`.
+Publishing requires 4-eyes confirmation from a second Manager. Archiving requires a reason. Archived documents can be restored to `published` (reason and 4-eyes) or to `approved`. Deleting (soft delete) is `ROLE_ADMIN` with a reason.
 
 ### Risk
 `identified` → `assessed` → `in_treatment` → `treated` → `monitored` → `closed`, or `assessed` → `accepted`
@@ -104,12 +104,12 @@ High/Critical incidents trigger a parallel `WorkflowInstance` for the regulatory
 ### ProcessingActivity (GDPR module required)
 `draft` → `in_review` → `approved` → `published` → `archived`
 
-Identical stage names to Document, but only visible / accessible when the `privacy` module is active for your tenant. The audit trail for ProcessingActivity transitions feeds directly into your GDPR Article 30 Register of Processing Activities evidence package.
+Identical stage names to Document, but only visible / accessible when the `privacy` module is active for your organisation. The audit trail for ProcessingActivity transitions feeds directly into your GDPR Article 30 Register of Processing Activities evidence package.
 
 ### Audit programme
-`planning` → `active` → `completed` → `archived`
+`planning` → `active` → `completed` → `archived`; a completed or archived programme can be reopened to `active` (reason)
 
-Archiving an audit programme requires a reason (entered on the programme page) and is recorded in the Status-History.
+Archiving an audit programme requires a reason (entered on the programme page) and is recorded in the Statushistorie.
 
 ### Policy section (generated policies)
 `draft` / `dpo_sign_off` → `approved`, or → `rejected` → `draft`
@@ -125,7 +125,7 @@ Reopening an assessed TIA requires DPO or Manager and a reason.
 `planned` → `scoping` → `red_team` → `reporting` → `closed`
 
 Closing and cancelling a TLPT require a reason. The register lives at
-*Compliance > DORA > TLPT* (`/tlpt`): managers (CISO, ISB) plan and edit a test,
+*Compliance → DORA / NIS2 / MRIS / AI → TLPT (DORA Art. 26)* (`/tlpt`): managers (CISO, ISB) plan and edit a test,
 everybody in the organisation reads it. The actual start and end dates are not
 typed in: starting the red-team phase stamps the start, starting the report or
 closing stamps the end. A closed or cancelled test is evidence and cannot be
@@ -145,7 +145,7 @@ Nobody decides on their own access (segregation of duties, ISO 27001 A.5.18): a 
 ### Organisation (tenant)
 `draft` → `active` ⇄ `suspended` → `terminated` → `archived`
 
-Suspending and reactivating an organisation is done in the "Organisation status" section of the organisation page (SUPER_ADMIN only). Both need a reason and a second super admin of the same organisation, who confirms the counter-sign request in the four-eyes inbox; the organisation's status changes only then. If there is no second super admin, the step runs at once and the reason documents the offline counter-signature. The organisation edit form has no "active" switch.
+Suspending and reactivating an organisation is done in the section "Status der Organisation" of the organisation page (SUPER_ADMIN only). Both need a reason and a second super admin of the same organisation, who confirms the counter-sign request in the four-eyes inbox; the organisation's status changes only then. If there is no second super admin, the step runs at once and the reason documents the offline counter-signature. The organisation edit form has no "active" switch.
 
 ### Compliance mapping (global catalogue data)
 `draft` → `review` → `approved` → `published` → `deprecated`, restore → `published`
@@ -193,14 +193,14 @@ The edit forms show these fields read-only:
 | Change request | verified on / by | lifecycle step **Verify** |
 | Change request | closed on | lifecycle step **Close** |
 | Incident | closed at | lifecycle step **Close** (or *false positive*) |
-| Incident | early warning, notification, final and DORA report times | **Mark as reported** in the reporting duties section; the time can be entered afterwards (not in the future, not before detection). Manager or the incident's responsible |
+| Incident | early warning, notification, final and DORA report times | **Als gemeldet markieren** in the reporting duties section; the time can be entered afterwards (not in the future, not before detection). Manager or the incident's responsible |
 | BC exercise | report completed | derived: exercise completed (lifecycle) **and** results + report date filled in |
 | BC exercise | achieved RTO / RPO | editable until the exercise is completed, then frozen |
 | BC plan | last tested | completing an exercise that tests the plan; record an earlier test as a completed exercise |
-| Supplier | board-level risk acceptance (MaRisk AT 4.3) | supplier page → **Put before top management**; the approval by top management (ROLE_TOP_MGMT) sets it |
-| Risk | acceptance reason, valid until | **Request acceptance** (reason and valid-until date, at most 36 months) |
-| Risk | residual probability / impact | frozen while the risk is accepted; **Re-evaluate or extend** ends the acceptance and sends a new request to the responsible level |
-| Risk | treatment decision approved by / on | risk page → **Approve treatment** (risk owner or manager, ISO 27001 6.1.3 f) |
+| Supplier | board-level risk acceptance (MaRisk AT 4.3) | supplier page → **Der Leitung vorlegen**; the approval by top management (ROLE_TOP_MGMT) sets it |
+| Risk | acceptance reason, valid until | **Akzeptanz anfordern** (reason and valid-until date, at most 36 months) |
+| Risk | residual probability / impact | frozen while the risk is accepted; **Neu bewerten oder verlängern** ends the acceptance and sends a new request to the responsible level |
+| Risk | treatment decision approved by / on | risk page → **Behandlung freigeben** (risk owner or manager, ISO 27001 6.1.3 f) |
 
 Still typed in, because typing is the evidence itself: a control's effectiveness test result and date (control owner or
 manager), an objective's measured value (its responsible), the authority's name and case number of an incident report.
@@ -208,7 +208,7 @@ REST and the assistant (MCP) cannot write any of the fields above either.
 
 ## Admin overrides (ROLE_ADMIN only)
 
-Each tenant can customize the lifecycle behavior for their organization without touching code. The admin interface at `/admin/lifecycle-overrides` allows:
+Each organisation can customize the lifecycle behavior without touching code. The admin interface at `/admin/lifecycle-overrides` allows:
 
 - **Role override:** Pick which roles may execute a specific transition (checkboxes; ROLE_USER and the read-only reviewer roles are not offered).
 - **Reason required:** Switch the reason prompt on for a transition.
@@ -223,7 +223,7 @@ Each tenant can customize the lifecycle behavior for their organization without 
 
 The page refuses such values with a message, and overrides stored before this rule (free-text roles, four eyes switched off) have no effect any more. The overrides of the **record's** organisation apply — also in background jobs and for holding users acting in another organisation.
 
-Overrides are **tenant-scoped** — they affect only your tenant and are invisible to other tenants. They take effect immediately without a deployment.
+Overrides are **organisation-scoped** — they affect only your organisation and are invisible to other organisations. They take effect immediately without a deployment.
 
 Only workflows of records that belong to your organisation can be overridden. Workflows of instance-wide records (organisations, roles, permissions, policy templates, mappings) are not offered; their transitions follow the system configuration.
 
@@ -245,19 +245,19 @@ Bulk transitions are recorded as a **batch** in the audit log: one batch entry w
 
 ## Troubleshooting
 
-**"Transition X nicht möglich aus Status Y"**
-The entity is in a status from which this transition is not wired. Check the Status-History tab to understand how the entity arrived at its current status.
+**"Ungültiger Statusübergang von "X" zu "Y". Erlaubte Folgezustände: …"**
+The entity is in a status from which this transition is not wired. Check the Statushistorie to understand how the entity arrived at its current status.
 
-**"Berechtigung fehlt für Transition X"**
-Your role does not allow this transition. Ask a user with MANAGER or higher access to perform it, or ask your admin to adjust the role configuration for this transition.
+**"Nicht ausgeführt. Für diesen Schritt fehlt die nötige Rolle."**
+Your role does not allow this transition (HTTP 403). Ask a user with the role the transition needs (see the lists above) to perform it, or ask your admin about the role configuration under Lifecycle-Overrides.
 
-**"Entity wurde geändert — neu laden"**
-Another user saved a change to this entity between the time you opened the page and the time you clicked the transition. Reload the page to get the latest version, then try again.
+**"Der Datensatz wurde zwischenzeitlich geändert – die Seite wird neu geladen."**
+Another user saved a change to this entity between the time you opened the page and the time you clicked the transition. Try the transition again on the reloaded page.
 
-**"Modul 'X' nicht aktiviert"**
-This transition requires an optional module that is not currently enabled for your tenant. Your admin can enable it at `/admin/modules`.
+**"Modul 'X' nicht aktiviert."**
+This transition requires an optional module that is not currently enabled for your organisation. Your admin can enable it at Administration → System → Module (`/admin/modules`).
 
-**"Begründung erforderlich für Transition X"**
+**"Bitte Begründung angeben"**
 You attempted the transition without providing a reason. Enter a reason in the prompt and resubmit.
 
 ---
@@ -265,7 +265,7 @@ You attempted the transition without providing a reason. Enter a reason in the p
 ## Related documentation
 
 - ADR (why we chose Symfony Workflow): `docs/decisions/2026-05-17-lifecycle-state-machine.md`
-- Admin override UI: `/admin/lifecycle-overrides` (ROLE_ADMIN required)
+- Admin override UI: Administration → System → Lifecycle-Overrides (`/admin/lifecycle-overrides`, ROLE_ADMIN required)
 - Workflow System (multi-step approval chains): see CLAUDE.md § "Workflow System"
 - Module activation: `docs/user-guide/MODULE_AKTIVIERUNG.md`
 - Quick Fix operator UI: `docs/user-guide/QUICK_FIX.md`
