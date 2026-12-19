@@ -61,8 +61,8 @@ RE_JS_URL = re.compile(r"['\"]\s*javascript:", re.I)
 # Inline handler built in JS: `setAttribute('onclick', …)` or an `on…=` inside a string.
 RE_JS_SET_ON = re.compile(r"setAttribute\(\s*['\"`]on[a-z]{3,}['\"`]", re.I)
 RE_CSS_IMPORT = re.compile(r"^\s*import\s+(?:[\w{}\s,*]+\s+from\s+)?['\"][^'\"]+\.css['\"]")
-RE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
-RE_STYLE = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.S | re.I)
+RE_SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script\b[^>]*>", re.S | re.I)
+RE_STYLE = re.compile(r"(<style\b[^>]*>)(.*?)(</style\b[^>]*>)", re.S | re.I)
 NONCE_ATTR = 'nonce="{{ csp_nonce() }}"'
 # Script types the browser executes (others are data blocks: JSON, text/php for dompdf, …).
 EXECUTABLE_TYPES = {"", "text/javascript", "application/javascript", "module"}

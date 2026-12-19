@@ -1,6 +1,6 @@
 # EU-DSGVO / GDPR - Datenschutz-Grundverordnung
 
-> **Belegstand 2026-12-05:** Art. 7, 12(3)/(5), 33, 35, 36, 37 und 83 sind am amtlichen Text der Verordnung (EU) 2016/679 (DE, `docs/compliance/rechtstexte/DSGVO_VO_2016-679_DE.pdf`) gelesen und, wo nötig, korrigiert. Alle übrigen Artikelangaben dieser Datei sind weiterhin nicht am Text geprüft.
+> **Belegstand 2026-12-19:** Jede Artikelangabe dieser Datei ist am amtlichen Text der Verordnung (EU) 2016/679 (DE, `docs/compliance/rechtstexte/DSGVO_VO_2016-679_DE.pdf`) gelesen und, wo nötig, korrigiert (2026-12-05: Art. 7, 12, 33, 35, 36, 37, 83; 2026-12-19: alle übrigen). Nicht im Verordnungstext stehen und sind als solche gekennzeichnet: die Liste der Angemessenheitsbeschlüsse (Art. 45), Beispiele und Orientierungswerte.
 ## Schnellreferenz für Datenschutzbeauftragten
 
 ### Überblick
@@ -18,7 +18,7 @@
 - Sachlich: Verarbeitung personenbezogener Daten (Art. 2)
 - Persönlich: Natürliche Personen (nicht juristische Personen)
 
-**Struktur:** 11 Kapitel, 99 Artikel, 173 Erwägungsgründe
+**Struktur:** 11 Kapitel, 99 Artikel, 173 Erwägungsgründe (Zählung am Amtsblatttext: Art. 1–99)
 
 ---
 
@@ -33,29 +33,31 @@
 - Nicht-automatisierte Verarbeitung in Dateisystem
 
 **Ausnahmen (Art. 2(2)):**
-- Privat/familiär (z.B. Adressbuch)
-- Strafverfolgung (Richtlinie (EU) 2016/680)
-- Nationale Sicherheit
+- (a) Tätigkeiten außerhalb des Unionsrechts (z.B. nationale Sicherheit)
+- (b) Mitgliedstaaten im Rahmen der Gemeinsamen Außen- und Sicherheitspolitik (Titel V Kap. 2 EUV)
+- (c) Ausschließlich persönliche oder familiäre Tätigkeiten (z.B. Adressbuch)
+- (d) Zuständige Behörden zur Verhütung, Verfolgung von Straftaten, Strafvollstreckung, Gefahrenabwehr (Richtlinie (EU) 2016/680 regelt dies; der Verordnungstext nennt sie nicht)
 
 ### Art. 3 - Räumlicher Anwendungsbereich (Marktortprinzip!)
 **Anwendbar wenn:**
 - (1) Niederlassung in EU (auch wenn Verarbeitung außerhalb EU)
 - (2) Betroffene in EU + Verarbeitung im Zusammenhang mit:
   - (a) Anbieten von Waren/Dienstleistungen (auch kostenlos!) ODER
-  - (b) Beobachtung Verhalten (Tracking, Profiling)
+  - (b) Beobachtung des Verhaltens, soweit es in der Union erfolgt (Tracking, Profiling)
+- (3) Nicht in der EU niedergelassener Verantwortlicher an einem Ort, der kraft Völkerrechts dem Recht eines Mitgliedstaats unterliegt
 
 **Beispiel:** US-Unternehmen ohne EU-Niederlassung, aber EU-Kunden → DSGVO gilt!
 
-### Art. 4 - Begriffsbestimmungen (36 Definitionen)
+### Art. 4 - Begriffsbestimmungen (26 Definitionen)
 
 **Wichtigste:**
 - **Personenbezogene Daten:** Alle Informationen zu identifizierter/identifizierbarer Person
 - **Verarbeitung:** Jeder Vorgang (Erhebung, Speicherung, Weitergabe, Löschung, etc.)
-- **Verantwortlicher:** Bestimmt Zwecke und Mittel der Verarbeitung
+- **Verantwortlicher:** Entscheidet allein oder gemeinsam mit anderen über Zwecke und Mittel der Verarbeitung
 - **Auftragsverarbeiter:** Verarbeitet im Auftrag des Verantwortlichen
 - **Einwilligung:** Freiwillige, informierte, unmissverständliche Willensbekundung
-- **Verletzung Schutz personenbezogener Daten (Datenpanne):** Sicherheitsverletzung → unbefugter/unrechtmäßiger Zugriff, Verlust
-- **Besondere Kategorien:** Art. 9 - Gesundheit, Genetik, Biometrie, Religion, etc.
+- **Verletzung des Schutzes personenbezogener Daten (Datenpanne, Nr. 12):** Verletzung der Sicherheit, die unbeabsichtigt oder unrechtmäßig zu Vernichtung, Verlust, Veränderung, unbefugter Offenlegung oder unbefugtem Zugang führt
+- **Besondere Kategorien:** Art. 9 - Gesundheit, Genetik, Biometrie (zur eindeutigen Identifizierung), Religion, etc.
 
 ---
 
@@ -137,9 +139,9 @@
 
 ### Art. 8 - Einwilligung Kinder (Information Society Services)
 
-- **Alter:** 16 Jahre (Mitgliedstaaten können auf 13 senken - DE: 16, UK: 13)
+- **Alter:** 16 Jahre; Mitgliedstaaten können durch Rechtsvorschrift eine niedrigere Grenze vorsehen, jedoch nicht unter 13 (Art. 8(1) UAbs. 2). Deutschland hat keine niedrigere Grenze geregelt (Stand: nicht am DSGVO-Text belegbar, nationale Rechtslage prüfen)
 - **Unter Alter:** Einwilligung durch Eltern/Sorgeberechtigte
-- **Verantwortlicher:** Angemessene Anstrengungen zur Überprüfung
+- **Verantwortlicher:** Angemessene Anstrengungen zur Überprüfung (Art. 8(2)), unter Berücksichtigung der verfügbaren Technik; gilt nur für Dienste der Informationsgesellschaft, die einem Kind direkt angeboten werden
 
 ### Art. 9 - Verarbeitung besonderer Kategorien (Verbot + Ausnahmen)
 
@@ -153,21 +155,22 @@
 - Sexualleben, sexuelle Orientierung
 
 **(2) Zehn Ausnahmen (Rechtsgrundlagen):**
-- **a) Explizite Einwilligung** (nicht nur "Einwilligung" wie Art. 6(1)(a)!)
-- **b) Arbeitsrecht** (§ 22 BDSG)
+- **a) Ausdrückliche Einwilligung** (nicht nur "Einwilligung" wie Art. 6(1)(a)!) — es sei denn, das Recht schließt die Aufhebung des Verbots durch Einwilligung aus
+- **b) Arbeitsrecht, soziale Sicherheit, Sozialschutz** (soweit Unionsrecht, mitgliedstaatliches Recht oder Kollektivvereinbarung mit Garantien es zulässt; national z.B. § 26(3), § 22 BDSG)
 - **c) Schutz lebenswichtiger Interessen** (Betroffener kann keine Einwilligung geben)
 - **d) Verein/Stiftung** (politisch, weltanschaulich, religiös, gewerkschaftlich - nur Mitglieder/Kontaktpersonen)
 - **e) Öffentlich gemachte Daten** (Betroffener hat selbst veröffentlicht)
 - **f) Rechtliche Ansprüche** (Geltendmachung, Ausübung, Verteidigung)
 - **g) Erhebliches öffentliches Interesse** (EU-/nationales Recht mit Garantien)
-- **h) Gesundheitsvorsorge** (Arbeitsmedizin, Medizinprodukte, etc. - Berufsgeheimnis!)
-- **i) Öffentliches Interesse Gesundheit** (Pandemie, grenzüberschreitende Gesundheitsgefahren)
+- **h) Gesundheitsvorsorge** (Arbeitsmedizin, Beurteilung der Arbeitsfähigkeit, Diagnostik, Versorgung/Behandlung, Verwaltung von Gesundheits- und Sozialsystemen) - nur mit Fachpersonal unter Berufsgeheimnis (Art. 9(3))
+- **i) Öffentliches Interesse Gesundheit** (grenzüberschreitende Gesundheitsgefahren, hohe Qualitäts- und Sicherheitsstandards bei Gesundheitsversorgung, Arzneimitteln, Medizinprodukten)
 - **j) Archivzwecke, Forschung, Statistik** (Art. 89 Garantien)
 
 ### Art. 10 - Verarbeitung strafrechtlicher Daten
 
 - Nur unter behördlicher Aufsicht ODER
-- Wenn durch EU-/nationales Recht mit Garantien autorisiert
+- Wenn durch EU-/nationales Recht mit Garantien zulässig
+- Ein umfassendes Register strafrechtlicher Verurteilungen darf nur unter behördlicher Aufsicht geführt werden
 - Beispiel: Führungszeugnis-Anforderung bei Bewerbung im Finanzsektor
 
 ---
@@ -200,7 +203,8 @@ Pflichtangaben:
 
 **Art. 14 - Informationspflicht (Daten nicht direkt erhoben)**
 - Zusätzlich zu Art. 13: **Kategorien personenbezogener Daten** + **Quelle** (öffentlich zugänglich?)
-- Frist: Binnen **1 Monat** nach Erhalt ODER bei Kommunikation: Spätestens bei erster Mitteilung ODER bei Weitergabe: Spätestens bei Weitergabe
+- Frist (Art. 14(3)): angemessene Frist nach Erlangung, **längstens 1 Monat**; wird mit der Person kommuniziert: spätestens bei der ersten Mitteilung; ist eine Offenlegung an Dritte beabsichtigt: spätestens bei der ersten Offenlegung
+- Ausnahmen Art. 14(5): Person verfügt bereits über die Informationen, Unmöglichkeit/unverhältnismäßiger Aufwand, ausdrückliche gesetzliche Regelung, Berufsgeheimnis
 
 ### Abschnitt 3: Auskunfts- und Interventionsrechte (Art. 15-22)
 
@@ -260,9 +264,10 @@ Betroffener hat Recht auf:
 
 **Umfang:**
 - Betroffener hat Recht auf Erhalt in **strukturiertem, gängigem, maschinenlesbarem Format** (JSON, XML, CSV)
-- **Direkte Übermittlung** an anderen Verantwortlichen (wo technisch machbar)
+- **Direkte Übermittlung** an anderen Verantwortlichen (soweit technisch machbar, Art. 20(2))
+- Nur Daten, die die Person dem Verantwortlichen **bereitgestellt** hat; Rechte und Freiheiten anderer dürfen nicht beeinträchtigt werden (Art. 20(4))
 
-**Ausnahme:** Nicht für öffentliche Aufgaben (Art. 6(1)(e))
+**Ausnahme:** Nicht für Verarbeitung zur Wahrnehmung öffentlicher Aufgaben (Art. 20(3), Art. 6(1)(e))
 
 **Art. 21 - Widerspruchsrecht**
 
@@ -272,12 +277,13 @@ Betroffener hat Recht auf:
   - Zwingende schutzwürdige Gründe überwiegen **ODER**
   - Geltendmachung, Ausübung, Verteidigung von Rechtsansprüchen
 
-**(2) Widerspruch bei Direktmarketing:**
-- **Absolutes Widerspruchsrecht** (keine Abwägung)
-- Verantwortlicher muss **unverzüglich** Verarbeitung für Direktmarketing einstellen
-- Inklusive Profiling für Direktmarketing
+**(2)/(3) Widerspruch bei Direktwerbung:**
+- **Jederzeit, ohne Abwägung** (Abs. 2); danach dürfen die Daten nicht mehr für diese Zwecke verarbeitet werden (Abs. 3)
+- Inklusive Profiling, soweit mit Direktwerbung verbunden
 
-**(3) Widerspruchsrecht muss spätestens bei erster Kommunikation **ausdrücklich hingewiesen** werden (deutlich, von anderen Informationen getrennt)
+**(4) Hinweispflicht:** Auf das Widerspruchsrecht (Abs. 1 und 2) muss spätestens bei der ersten Kommunikation **ausdrücklich** hingewiesen werden, verständlich und von anderen Informationen getrennt
+
+**(6)** Widerspruch auch gegen Verarbeitung zu Forschungs-/Statistikzwecken (Art. 89(1)), außer sie dient einer Aufgabe im öffentlichen Interesse
 
 **Art. 22 - Automatisierte Entscheidungen im Einzelfall inkl. Profiling**
 
@@ -330,9 +336,8 @@ Betroffener hat Recht auf:
 
 ### Art. 28 - Auftragsverarbeiter
 
-**(1) Nur schriftlicher Vertrag!**
-
-**(3) Vertrag muss enthalten:**
+**(1) Hinreichende Garantien:** Verantwortlicher arbeitet nur mit Auftragsverarbeitern, die geeignete TOM bieten.
+**(3) Vertrag oder anderes Rechtsinstrument** (Unionsrecht/mitgliedstaatliches Recht), das Gegenstand, Dauer, Art und Zweck, Datenart, Kategorien Betroffener, Pflichten und Rechte festlegt. **Form (Art. 28(9)): schriftlich, auch elektronisch.** Er sieht insbesondere vor, dass der Auftragsverarbeiter:
 - a) Verarbeitung **nur auf Weisung** (dokumentiert)
 - b) **Vertraulichkeit** der Verarbeitenden
 - c) **Sicherheitsmaßnahmen** Art. 32
@@ -340,31 +345,31 @@ Betroffener hat Recht auf:
 - e) **Unterstützung** bei Betroffenenrechten (Art. 15-22)
 - f) **Unterstützung** bei Art. 32-36 (Sicherheit, Meldepflicht, DSFA, Konsultation)
 - g) **Löschung/Rückgabe** nach Ende
-- h) **Informationen für Nachweise** zur Verfügung stellen
-- i) **Audits** ermöglichen
+- h) **Nachweisinformationen** zur Verfügung stellen und **Überprüfungen/Inspektionen** (auch durch beauftragte Prüfer) ermöglichen; informiert unverzüglich, wenn eine Weisung gegen Datenschutzrecht verstößt
 
-**(4) Weitere Auftragsverarbeiter:**
-- Schriftlich genehmigen (allgemein oder spezifisch)
-- Bei allgemeiner Genehmigung: Information über Änderungen, Widerspruchsmöglichkeit
-- Weitere Auftragsverarbeiter: Gleiche Datenschutzpflichten (Art. 28(3))
+**(2) Weitere Auftragsverarbeiter:**
+- Vorherige gesonderte oder allgemeine **schriftliche** Genehmigung
+- Bei allgemeiner Genehmigung: Information über jede beabsichtigte Änderung, Einspruchsmöglichkeit
+
+**(4)** Weiterer Auftragsverarbeiter erhält dieselben Datenschutzpflichten (Vertrag/Rechtsinstrument); der erste Auftragsverarbeiter haftet dem Verantwortlichen für dessen Pflichterfüllung
 
 ### Art. 30 - Verzeichnis von Verarbeitungstätigkeiten (VVT)
 
-**Pflicht für:** Verantwortliche + Auftragsverarbeiter (>250 Mitarbeiter ODER risikoreiche Verarbeitung ODER nicht nur gelegentlich ODER besondere Kategorien/strafrechtliche Daten)
+**Pflicht für:** Verantwortliche + Auftragsverarbeiter. **Ausnahme (Art. 30(5)):** Unternehmen/Einrichtungen mit weniger als 250 Mitarbeitern — es sei denn, die Verarbeitung birgt ein Risiko für Rechte und Freiheiten, erfolgt nicht nur gelegentlich oder umfasst besondere Kategorien (Art. 9(1)) bzw. strafrechtliche Daten (Art. 10). Auf Anfrage der Aufsichtsbehörde vorzulegen (Art. 30(4))
 
 **Verantwortlicher Art. 30(1) - VVT muss enthalten:**
-- a) Name/Kontaktdaten Verantwortlicher, Vertreter, DSB
+- a) Name/Kontaktdaten Verantwortlicher, gemeinsam Verantwortlicher, Vertreter, DSB
 - b) **Zwecke** der Verarbeitung
 - c) **Kategorien betroffener Personen** + **Kategorien personenbezogener Daten**
 - d) **Kategorien von Empfängern** (inkl. Drittländer)
-- e) **Drittlandübermittlungen** (Dokumentation Garantien Art. 46)
+- e) **Drittlandübermittlungen** (Drittland/Organisation; bei Art. 49(1) UAbs. 2 Dokumentation der Garantien)
 - f) **Löschfristen** (wenn möglich)
 - g) **Beschreibung technischer und organisatorischer Maßnahmen** Art. 32 (wenn möglich)
 
 **Auftragsverarbeiter Art. 30(2) - VVT muss enthalten:**
 - a) Name/Kontaktdaten Auftragsverarbeiter, Vertreter, DSB + alle Verantwortlichen
 - b) **Kategorien von Verarbeitungen** im Auftrag
-- c) **Drittlandübermittlungen** (Dokumentation Garantien Art. 46)
+- c) **Drittlandübermittlungen** (bei Art. 49(1) UAbs. 2 Dokumentation der Garantien)
 - d) **Beschreibung technischer und organisatorischer Maßnahmen** Art. 32 (wenn möglich)
 
 **Form:** Schriftlich (elektronisch möglich)
@@ -404,7 +409,7 @@ Betroffener hat Recht auf:
 **Inhalt:** Analog Art. 33(3)(b-d) + Empfehlungen an Betroffene
 
 **Ausnahmen Art. 34(3) - keine Benachrichtigung wenn:**
-- a) **Verschlüsselung:** Geeignete Schutzmaßnahmen (z.B. AES-256, Schlüssel nicht kompromittiert)
+- a) **Vorkehrungen:** Geeignete TOM, die die Daten für Unbefugte unzugänglich machen, etwa durch Verschlüsselung (Beispiel AES-256 nicht im Verordnungstext)
 - b) **Nachträgliche Maßnahmen:** Hohes Risiko nicht mehr wahrscheinlich
 - c) **Unverhältnismäßiger Aufwand:** Öffentliche Mitteilung stattdessen
 
@@ -447,16 +452,16 @@ Betroffener hat Recht auf:
 ### Art. 38 - Stellung DSB
 - Rechtzeitige Einbindung
 - Unterstützung (Ressourcen, Zugang zu Daten)
-- Keine Weisungen bzgl. Ausübung der Aufgaben
-- Kündigungsschutz
-- Berichtet direkt an höchste Managementebene
+- Keine Weisungen bzgl. Ausübung der Aufgaben; darf wegen der Aufgabenerfüllung nicht abberufen oder benachteiligt werden (Art. 38(3); der besondere Kündigungsschutz kommt aus § 38(2) i.V.m. § 6(4) BDSG)
+- Berichtet unmittelbar an die höchste Managementebene
+- Betroffene können ihn zu allen Fragen zu Rate ziehen (Art. 38(4)); Geheimhaltung (Abs. 5); andere Aufgaben nur ohne Interessenkonflikt (Abs. 6)
 
 ### Art. 39 - Aufgaben DSB
 - a) **Unterrichtung und Beratung** (Verantwortlicher, Auftragsverarbeiter, Beschäftigte)
 - b) **Überwachung Einhaltung** (Datenschutzrecht, Strategien, Sensibilisierung, Schulung, Audits)
-- c) **Beratung DSFA** (Art. 35)
+- c) **Beratung auf Anfrage zur DSFA** und Überwachung ihrer Durchführung (Art. 35)
 - d) **Zusammenarbeit** mit Aufsichtsbehörde
-- e) **Anlaufstelle** für Aufsichtsbehörde
+- e) **Anlaufstelle** für Aufsichtsbehörde (auch vorherige Konsultation Art. 36)
 
 ---
 
@@ -472,11 +477,11 @@ Betroffener hat Recht auf:
 
 **Angemessenheitsbeschluss:** EU-Kommission stellt fest, dass Drittland/Organisation angemessenes Schutzniveau bietet
 
-**Aktuelle Angemessenheitsbeschlüsse (Stand 2025):**
+**Angemessenheitsbeschlüsse (Liste nicht im Verordnungstext, Stand 2025 aus Kommissionsveröffentlichungen, vor Verwendung gegen die aktuelle Kommissionsliste prüfen):**
 - Andorra, Argentinien, Kanada (kommerziell), Faroe Islands, Guernsey, Isle of Man, Israel, Japan, Jersey, Neuseeland, Südkorea, Schweiz, UK, Uruguay
 - **EU-US Data Privacy Framework** (DPF) - ersetzt Privacy Shield seit 2023
 
-**Überwachung:** Kommission überwacht laufend (mind. alle 4 Jahre)
+**Überwachung:** Der Beschluss sieht eine regelmäßige Überprüfung mindestens alle vier Jahre vor (Art. 45(3)); Widerruf/Änderung/Aussetzung nach Art. 45(5)
 
 **Widerruf:** Möglich bei Veränderungen (Präzedenz: Safe Harbor 2015, Privacy Shield 2020)
 
@@ -484,16 +489,19 @@ Betroffener hat Recht auf:
 
 **Wenn kein Angemessenheitsbeschluss → geeignete Garantien:**
 
-**Art. 46(2) - Ohne Genehmigung möglich:**
-- c) **Standardvertragsklauseln (SCCs)** - Von Kommission erlassen (2021er Version!)
-- d) **Genehmigte Verhaltensregeln** (Art. 40)
-- e) **Genehmigte Zertifizierungsmechanismen** (Art. 42)
+**Art. 46(2) - Ohne besondere Genehmigung einer Aufsichtsbehörde:**
+- a) Rechtlich bindendes, durchsetzbares Dokument zwischen Behörden/öffentlichen Stellen
+- b) **Verbindliche interne Datenschutzvorschriften** (BCR, Art. 47)
+- c) **Standarddatenschutzklauseln (SCCs)** der Kommission (Durchführungsbeschluss (EU) 2021/914)
+- d) Von einer Aufsichtsbehörde angenommene und von der Kommission genehmigte Standarddatenschutzklauseln
+- e) **Genehmigte Verhaltensregeln** (Art. 40) + verbindliche Verpflichtungen im Drittland
+- f) **Genehmigter Zertifizierungsmechanismus** (Art. 42) + verbindliche Verpflichtungen im Drittland
 
 **Art. 46(3) - Mit Genehmigung:**
 - a) **Vertragliche Bestimmungen** zwischen Verantwortlichen/Auftragsverarbeitern (individuelle Verträge)
 - b) **Verwaltungsvereinbarungen** zwischen Behörden
 
-**Art. 46(2)(b) - Binding Corporate Rules (BCR):**
+**Binding Corporate Rules (BCR, Art. 46(2)(b), Art. 47):**
 - Für **konzerninterne** Übermittlungen
 - Verbindliche interne Datenschutzvorschriften
 - Genehmigung durch Aufsichtsbehörde (Konsistenzverfahren)
@@ -513,13 +521,14 @@ Anforderungen:
 **Nur wenn:** Kein Angemessenheitsbeschluss **UND** keine geeigneten Garantien (Art. 46)
 
 **Art. 49(1) Ausnahmen:**
-- a) **Einwilligung** (ausdrücklich, nach Hinweis auf Risiken!)
-- b) **Vertragserfüllung** mit Betroffenem
-- c) **Öffentliches Interesse** (Vertrag)
-- d) **Rechtliche Ansprüche** (Geltendmachung, Ausübung, Verteidigung)
-- e) **Lebenswichtige Interessen** (Betroffener kann keine Einwilligung geben)
-- f) **Öffentliches Register** (für öffentliche Einsichtnahme bestimmt)
-- g) **Zwingendes berechtigtes Interesse** (gelegentlich, keine Wiederholung, begrenzte Zahl Betroffener, Garantien, Dokumentation)
+- a) **Einwilligung** (ausdrücklich, nach Unterrichtung über die Risiken!)
+- b) **Vertragserfüllung** mit Betroffenem oder vorvertragliche Maßnahmen auf deren Antrag
+- c) **Vertrag im Interesse der betroffenen Person** (mit einem Dritten)
+- d) **Wichtige Gründe des öffentlichen Interesses**
+- e) **Rechtliche Ansprüche** (Geltendmachung, Ausübung, Verteidigung)
+- f) **Lebenswichtige Interessen** (Betroffener kann nicht einwilligen)
+- g) **Öffentliches Register** (zur Information der Öffentlichkeit)
+- **Auffangfall (Art. 49(1) UAbs. 2):** zwingende berechtigte Interessen des Verantwortlichen, nur nicht wiederholt, begrenzte Zahl Betroffener, Beurteilung + geeignete Garantien; Aufsichtsbehörde und Betroffene sind zu informieren; Dokumentation im VVT
 
 **Wichtig:** Derogationen sind **Ausnahmen**, nicht Standardlösung! Für wiederkehrende Übermittlungen: Angemessenheitsbeschluss oder Art. 46 Garantien nutzen.
 
@@ -529,36 +538,35 @@ Anforderungen:
 
 ### Art. 51 - Aufsichtsbehörde
 - **Jeder Mitgliedstaat:** Eine oder mehrere Aufsichtsbehörden
-- **Deutschland:** Bund + 16 Länder = 17 Aufsichtsbehörden
-  - Bund: BfDI (Bundesbeauftragter für Datenschutz und Informationsfreiheit)
-  - Länder: z.B. LfDI Baden-Württemberg, Berliner Beauftragte für Datenschutz
+- **Deutschland (national, nicht im Verordnungstext):** Bund (BfDI) und Landesbehörden; bei mehreren Behörden bestimmt der Mitgliedstaat einen gemeinsamen Vertreter (Art. 51(3), Art. 68(4); BDSG)
 
 ### Art. 56 - Zuständigkeit federführende Aufsichtsbehörde
-- **One-Stop-Shop:** Hauptniederlassung = federführende Aufsichtsbehörde (für grenzüberschreitende Verarbeitung)
-- **Zusammenarbeit:** Art. 60-62 Konsistenzverfahren
+- **One-Stop-Shop:** Aufsichtsbehörde der Hauptniederlassung oder einzigen Niederlassung = federführende Behörde für grenzüberschreitende Verarbeitung (Art. 56(1)); Ausnahme für rein lokale Fälle (Art. 56(2))
+- **Zusammenarbeit:** Art. 60–62 (Zusammenarbeit, Amtshilfe, gemeinsame Maßnahmen); das Kohärenzverfahren beginnt mit Art. 63
 
 ### Art. 57 - Aufgaben
-- u.a. Überwachung, Beratung, Untersuchung, Sanktionen, Zertifizierung
+- u.a. Anwendung überwachen und durchsetzen, Öffentlichkeit sensibilisieren, Beschwerden bearbeiten, Untersuchungen
 
 ### Art. 58 - Befugnisse
 - **Untersuchung:** Audits, Zugang zu Daten
-- **Abhilfe:** Verwarnung, Anordnungen, Verarbeitungsverbot, Löschung
-- **Genehmigung/Beratung:** DSFA-Konsultation (Art. 36), BCR-Genehmigung (Art. 47)
+- **Abhilfe (Art. 58(2)):** Warnung, Verwarnung, Anweisungen, Beschränkung/Verbot der Verarbeitung, Löschungsanordnung, Geldbuße (Art. 83)
+- **Genehmigung/Beratung:** Befugnisse nach Art. 58(3), z.B. Stellungnahmen, Genehmigung von Vertragsklauseln (Art. 46(3)); BCR-Genehmigung (Art. 47) und vorherige Konsultation (Art. 36) sind eigene Verfahren
 
 ---
 
 ## Kapitel VII - Zusammenarbeit und Kohärenz (Art. 60-76)
 
 ### Art. 60 - Zusammenarbeit federführende Aufsichtsbehörde
-- **Grenzüberschreitende Verarbeitung:** Federführende Aufsichtsbehörde koordiniert (One-Stop-Shop)
-- **Konsistenzverfahren:** Abstimmung zwischen Aufsichtsbehörden
+- **Grenzüberschreitende Verarbeitung:** Federführende Aufsichtsbehörde arbeitet konsensorientiert mit den betroffenen Behörden zusammen und tauscht Informationen aus
+- Amtshilfe Art. 61, gemeinsame Maßnahmen Art. 62
 
 ### Art. 63 - Kohärenzverfahren
-- **Verbindliche Beschlüsse:** EDSA (Europäischer Datenschutzausschuss) kann bei Uneinigkeit entscheiden
+- Aufsichtsbehörden arbeiten zur einheitlichen Anwendung untereinander und mit der Kommission zusammen
+- Verbindliche Beschlüsse des Ausschusses bei Streitigkeiten: Art. 65 (Streitbeilegung)
 
 ### Art. 68 - Europäischer Datenschutzausschuss (EDSA/EDPB)
-- **Mitglieder:** Leiter aller Aufsichtsbehörden + EDSB (Europäischer Datenschutzbeauftragter)
-- **Aufgaben:** Leitlinien, Empfehlungen, Best Practices, Kohärenz
+- **Mitglieder (Art. 68(3)):** Leiter einer Aufsichtsbehörde jedes Mitgliedstaats + EDSB (Europäischer Datenschutzbeauftragter); Einrichtung der Union mit eigener Rechtspersönlichkeit
+- **Aufgaben:** Art. 70 (u.a. Leitlinien, Empfehlungen, Kohärenz)
 
 ---
 
@@ -566,18 +574,19 @@ Anforderungen:
 
 ### Art. 77 - Beschwerderecht
 - Betroffener kann bei Aufsichtsbehörde Beschwerde einreichen
-- Zuständig: Aufenthaltsort Betroffener **ODER** Ort Verstoß **ODER** federführende Aufsichtsbehörde
+- Insbesondere im Mitgliedstaat des Aufenthaltsorts, des Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77(1)); Rechtsbehelf gegen Beschlüsse der Behörde: Art. 78
 
 ### Art. 79 - Recht auf wirksamen gerichtlichen Rechtsbehelf gegen Verantwortlichen/Auftragsverarbeiter
-- **Zivilklage** bei Verstoß gegen DSGVO
+- Wirksamer gerichtlicher Rechtsbehelf gegen Verantwortliche/Auftragsverarbeiter; Gerichtsstand: Niederlassung des Beklagten oder Aufenthaltsort der betroffenen Person (Art. 79(2))
 
 ### Art. 80 - Vertretung Betroffener
-- **Verbände/Organisationen:** Können Beschwerde/Klage im Namen von Betroffenen einreichen (wenn nationales Recht vorsieht)
+- **Gemeinnützige Einrichtungen/Organisationen:** auf Auftrag der betroffenen Person Beschwerde und Rechtsbehelfe (Art. 77–79); Schadensersatz nach Art. 82 nur, sofern im Recht des Mitgliedstaats vorgesehen (Art. 80(1)); Verbandsklage ohne Auftrag nur, wenn der Mitgliedstaat es vorsieht (Art. 80(2))
 
 ### Art. 82 - Haftung und Recht auf Schadenersatz
-- **Materiell/immateriell:** Beide Schadensarten ersatzfähig (z.B. Schmerzensgeld)
-- **Haftung:** Verantwortlicher + Auftragsverarbeiter (wenn Pflichten nicht erfüllt)
-- **Beweislastumkehr:** Verantwortlicher muss nachweisen, dass er nicht verantwortlich
+- **Materiell/immateriell:** Beide Schadensarten ersatzfähig (Art. 82(1))
+- **Haftung:** Jeder beteiligte Verantwortliche; Auftragsverarbeiter nur bei Verstoß gegen speziell ihm auferlegte Pflichten oder Missachtung rechtmäßiger Weisungen (Art. 82(2))
+- **Entlastung (Art. 82(3)):** Befreiung, wenn der Verantwortliche/Auftragsverarbeiter nachweist, in keinerlei Hinsicht für den Schadenseintritt verantwortlich zu sein
+- **Gesamtschuld (Art. 82(4)/(5)):** Jeder haftet für den gesamten Schaden; Rückgriff im Innenverhältnis
 
 ### Art. 83 - Allgemeine Bedingungen Verhängung Geldbußen
 
@@ -612,21 +621,21 @@ Anforderungen:
 ## Kapitel IX - Besondere Verarbeitungssituationen (Art. 85-91)
 
 ### Art. 85 - Meinungs- und Informationsfreiheit
-- **Mitgliedstaaten:** Ausgleich Datenschutz vs. Meinungsfreiheit (Presse, Journalismus)
+- **Mitgliedstaaten:** Ausgleich Datenschutz vs. Meinungs- und Informationsfreiheit (journalistische, wissenschaftliche, künstlerische, literarische Zwecke)
 
 ### Art. 88 - Beschäftigtenkontext
-- **Mitgliedstaaten:** Spezifischere Regelungen für Beschäftigtendaten (DE: BDSG § 26)
+- **Mitgliedstaaten:** Spezifischere Regelungen für Beschäftigtendaten durch Rechtsvorschrift oder Kollektivvereinbarung (DE: BDSG § 26), mit Maßnahmen zur Wahrung der Menschenwürde (Abs. 2)
 
 ### Art. 89 - Garantien für Verarbeitung zu Archivzwecken, Forschung, Statistik
-- **Ausnahmen:** Von Art. 15, 16, 18, 21 (wenn unmöglich/unverhältnismäßig)
-- **Garantien:** Technische/organisatorische Maßnahmen (Pseudonymisierung, Datenminimierung)
+- **Garantien (Abs. 1):** Technische/organisatorische Maßnahmen (Datenminimierung, ggf. Pseudonymisierung)
+- **Ausnahmen (Abs. 2/3):** Unionsrecht oder mitgliedstaatliches Recht kann Rechte aus Art. 15, 16, 18, 21 (Forschung/Statistik) bzw. zusätzlich Art. 19, 20 (Archiv) beschränken, soweit sonst die Zwecke unmöglich oder ernsthaft beeinträchtigt würden
 
 ---
 
 ## Kapitel X - Delegierte Rechtsakte und Durchführungsrechtsakte (Art. 92-93)
 
 ### Art. 93 - Ausschussverfahren
-- Kommission wird von Ausschuss unterstützt
+- Kommission wird von einem Ausschuss nach Verordnung (EU) Nr. 182/2011 unterstützt (Prüfverfahren, z.B. für SCCs nach Art. 46(2)(c))
 
 ---
 
@@ -636,11 +645,10 @@ Anforderungen:
 - **Alt-Richtlinie:** Aufgehoben ab 25. Mai 2018
 
 ### Art. 95 - Verhältnis zu Richtlinie 2002/58/EG (ePrivacy)
-- **ePrivacy-Richtlinie:** Bleibt bestehen (Cookie-Consent, elektronische Kommunikation)
-- **ePrivacy-Verordnung:** In Vorbereitung (wird ePrivacy-Richtlinie ersetzen)
+- Keine zusätzlichen Pflichten für Anbieter öffentlicher elektronischer Kommunikationsdienste, soweit die Richtlinie 2002/58/EG dasselbe Ziel verfolgende Sonderpflichten enthält (Cookies/Endgeräte-Zugriff: national § 25 TDDDG, nicht im Verordnungstext)
 
 ### Art. 99 - Inkrafttreten und Anwendung
-- **Inkrafttreten:** 24. Mai 2016
+- **Inkrafttreten:** 20 Tage nach Veröffentlichung im Amtsblatt (4.5.2016), d. h. 24. Mai 2016
 - **Anwendung:** 25. Mai 2018
 
 ---
@@ -650,7 +658,7 @@ Anforderungen:
 | Pflicht | Frist | Rechtsgrundlage |
 |---------|-------|-----------------|
 | **Auskunft Betroffener** | 1 Monat (verlängerbar auf 3 bei Komplexität) | Art. 12(3) |
-| **Information (Daten nicht direkt erhoben)** | 1 Monat nach Erhalt | Art. 14(3)(a) |
+| **Information (Daten nicht direkt erhoben)** | angemessene Frist, längstens 1 Monat nach Erlangung | Art. 14(3)(a) |
 | **Meldung Aufsichtsbehörde (Datenpanne)** | 72 Stunden | Art. 33(1) |
 | **Benachrichtigung Betroffener (Datenpanne)** | Unverzüglich | Art. 34(1) |
 | **Antwort Aufsichtsbehörde (DSFA-Konsultation)** | 8 Wochen (verlängerbar auf 14) | Art. 36(2) |

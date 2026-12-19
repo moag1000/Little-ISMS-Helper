@@ -157,6 +157,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Direkt nach dem Update
 
+- **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
+  Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
+  Seiten brachen mit „Unknown column“ ab. `Version20261220010000_MissingVersionColumns` ergänzt sie, Daten ändern
+  sich nicht. Neuinstallationen waren nicht betroffen.
+
 - **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
   „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
   nächsten Klick den Code ein.
@@ -1066,3 +1071,4 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   verwalteten Rollen.
 - Mehrere Webserver brauchen einen gemeinsamen Cache. Ein nackter Aufruf von `/logout` meldet nicht
   mehr ab, der Menülink schon. Der Lieferanten-Fragebogen-Link gilt 90 Tage.
+- KRITIS-Sektorprofile (Richtlinien-Generator): Paragrafen der BSI-KritisV, Schwellenwerte und das Prüfintervall (36 Monate nach BSIG § 39) sind am Gesetzestext korrigiert. Die rechtlichen Anker (Normverweis, Prüfintervall) bereits angelegter Vorlagen gleicht der automatische Update-Lauf nach dem Deploy an (Schritt „policy_templates“); die Texte kommen mit dem Code. Bereits erzeugte Richtlinien-Dokumente bleiben unberührt.

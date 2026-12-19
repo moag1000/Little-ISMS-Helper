@@ -333,7 +333,7 @@
     "source": "KRITIS-KritisV-threshold-sector-scope",
     "target": "ISO22301:2019-4.3",
     "relationship": "related",
-    "rationale": "BSI-KritisV sector thresholds (e.g., 500,000 persons served for water, 3,700 GWh/a for energy) determine which facilities are KRITIS-regulated; ISO 22301 §4.3 requires defining the BCMS scope based on the organization's critical activities and regulatory obligations — KritisV thresholds drive the BCMS scope boundary."
+    "rationale": "BSI-KritisV sector thresholds (e.g., 22 million m³/year of drinking water, 3,700 GWh/a for energy) determine which facilities are KRITIS-regulated; ISO 22301 §4.3 requires defining the BCMS scope based on the organization's critical activities and regulatory obligations — KritisV thresholds drive the BCMS scope boundary."
   },
   {
     "source": "KRITIS-KritisV-threshold-sector-scope",
