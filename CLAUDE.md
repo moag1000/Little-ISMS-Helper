@@ -1043,7 +1043,8 @@ Config-Files: `release-please-config.json`, `.release-please-manifest.json`,
      migration that mixes DDL and data re-runnable (`$schema->getTable()->hasColumn()` guards), since a
      non-transactional migration that fails halfway leaves its DDL behind. CI job "Upgrade migrations with
      data" migrates the last stable release, fills every table (`scripts/deployment/seed_every_table.php`)
-     and then migrates to HEAD.
+     and then migrates to HEAD; `check_migrated_columns.php` then fails on any mapped column
+     the migrations left out. Name tables as in the database, and never skip an unknown table silently.
    - **Recovery**: run `php bin/console app:schema:reconcile --dry-run` then
      `php bin/console app:schema:reconcile` to bring schema in sync with
      entity metadata. Non-destructive for additive changes.
