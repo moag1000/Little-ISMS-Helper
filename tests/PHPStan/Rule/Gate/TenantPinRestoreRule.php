@@ -59,7 +59,7 @@ final class TenantPinRestoreRule extends ClassLikeGateRule
                     continue 2;
                 }
             }
-            $parent = $parents->contains($string) ? $parents[$string] : null;
+            $parent = $parents->offsetExists($string) ? $parents[$string] : null;
             // Inside a longer concatenation it is a part; assigned to a local it is read where the call folds it.
             if (!$parent instanceof Expr\BinaryOp\Concat
                 && !($parent instanceof Expr\Assign && $parent->var instanceof Expr\Variable)) {

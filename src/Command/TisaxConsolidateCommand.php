@@ -418,7 +418,7 @@ final class TisaxConsolidateCommand extends Command
         $moveTargets = new \SplObjectStorage();
         foreach ($perTenant as $tenantPlan) {
             foreach ($tenantPlan['move'] as $moveRow) {
-                $moveTargets->attach($moveRow['canonical']);
+                $moveTargets->offsetSet($moveRow['canonical']);
             }
         }
 
@@ -438,7 +438,7 @@ final class TisaxConsolidateCommand extends Command
                 if (!$isKap && !$isIsaStub) {
                     continue;
                 }
-                if ($this->hasTenantAssessment($req) || $moveTargets->contains($req)) {
+                if ($this->hasTenantAssessment($req) || $moveTargets->offsetExists($req)) {
                     $junkKept++;
                     continue;
                 }

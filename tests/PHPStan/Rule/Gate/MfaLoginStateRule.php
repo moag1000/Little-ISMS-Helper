@@ -222,7 +222,7 @@ final class MfaLoginStateRule extends ClassLikeGateRule
     /** @param \SplObjectStorage<Node, Node> $parents */
     private function methodOf(Node $node, \SplObjectStorage $parents): ?ClassMethod
     {
-        while ($parents->contains($node)) {
+        while ($parents->offsetExists($node)) {
             $node = $parents[$node];
             if ($node instanceof ClassMethod) {
                 return $node;

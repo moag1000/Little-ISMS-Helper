@@ -184,7 +184,7 @@ final class TenantlessRowRule extends ClassLikeGateRule
     private function getsTenant(Expr $new, Node $method, \SplObjectStorage $parents, Scope $scope): bool
     {
         $node = $new;
-        while ($parents->contains($node)) {
+        while ($parents->offsetExists($node)) {
             $parent = $parents[$node];
             if (($parent instanceof Expr\MethodCall || $parent instanceof Expr\NullsafeMethodCall) && $parent->var === $node) {
                 if ($this->setsTenant($parent) && !GateAst::dead($parent, $parents, $scope)) {

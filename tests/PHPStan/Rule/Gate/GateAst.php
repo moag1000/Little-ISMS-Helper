@@ -291,7 +291,7 @@ final class GateAst
     {
         $map = self::$functions[count(self::$functions) - 1] ?? null;
 
-        return $map !== null && $map->contains($node) ? $map[$node] : null;
+        return $map !== null && $map->offsetExists($node) ? $map[$node] : null;
     }
 
     /**

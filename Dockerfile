@@ -5,8 +5,8 @@
 # PHP 8.6 via mlocati/install-php-extensions — handles the apt build-deps + cleanup
 # automatically and works around the docker-php-ext-install failures on Trixie.
 # Pinned digest for reproducible builds — update via:
-#   docker buildx imagetools inspect php:8.6-fpm-trixie | grep '^Digest:'
-FROM php:8.6-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS production
+#   docker buildx imagetools inspect php:8.6.1-fpm-trixie | grep '^Digest:'
+FROM php:8.6.1-fpm-trixie@sha256:ba5d9b9516dc9b342db27de11935ba71353f1246ee9fc764a9e5eaab7c1729d9 AS production
 
 # OCI Image Labels (https://github.com/opencontainers/image-spec/blob/main/annotations.md)
 LABEL org.opencontainers.image.title="Little ISMS Helper"
