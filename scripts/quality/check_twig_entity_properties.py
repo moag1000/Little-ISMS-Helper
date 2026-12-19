@@ -101,7 +101,7 @@ def main() -> int:
         (`window.location.href`) — the dominant false-positive sources."""
         def spaces(m: re.Match) -> str:
             return "".join(c if c == "\n" else " " for c in m.group(0))
-        text = re.sub(r"<script\b[^>]*>.*?</script>", spaces, text, flags=re.DOTALL | re.IGNORECASE)
+        text = re.sub(r"<script\b[^>]*>.*?</script\b[^>]*>", spaces, text, flags=re.DOTALL | re.IGNORECASE)
         text = re.sub(r"'[^'\n]*'", spaces, text)
         text = re.sub(r'"[^"\n]*"', spaces, text)
         return text

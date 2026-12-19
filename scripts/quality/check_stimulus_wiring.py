@@ -57,7 +57,7 @@ CONTROLLER_ATTR = re.compile(r"""data-controller["']?""" + ATTR_VALUE, re.S)
 ACTION_ATTR = re.compile(r"""data-action["']?""" + ATTR_VALUE, re.S)
 TARGET_ATTR = re.compile(r"""data-(?P<id>[a-z][a-z0-9-]*?)-target["']?""" + ATTR_VALUE, re.S)
 TWIG_EXPR = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.S)
-ACTION_TOKEN = re.compile(r"^(?:[^\s>]+->)?(?P<id>[a-z][a-z0-9-]*(?:--[a-z0-9-]+)*)#(?P<m>[A-Za-z_$][\w$]*)(?:@\w+)?(?::[\w:]+)?$")
+ACTION_TOKEN = re.compile(r"^(?:[^\s>]+->)?(?P<id>[a-z][a-z0-9-]*)#(?P<m>[A-Za-z_$][\w$]*)(?:@\w+)?(?::[\w:]+)?$")
 IDENT = re.compile(r"^[a-z][a-z0-9]*(?:-{1,2}[a-z0-9]+)*$")
 
 

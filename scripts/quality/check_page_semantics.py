@@ -89,7 +89,7 @@ TABINDEX = re.compile(r"\stabindex\s*=")
 DISABLED = re.compile(r"\sdisabled\b")
 FOCUSABLE = {"a", "button", "input", "select", "textarea"}
 # Print-only copies and JS print windows are not part of the page outline.
-PRINT_ONLY = re.compile(r"<(div|header|section)[^>]*\bd-none d-print-block\b.*?</\1>|<script\b.*?</script>", re.S)
+PRINT_ONLY = re.compile(r"<(div|header|section)[^>]*\bd-none d-print-block\b.*?</\1>|<script\b.*?</script\b[^>]*>", re.S | re.I)
 
 
 def _call_args(text: str, start: int) -> list[str]:

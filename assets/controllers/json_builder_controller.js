@@ -1,5 +1,8 @@
 import { Controller } from '@hotwired/stimulus';
 
+/** Numbers the builders on a page so their field ids stay distinct. */
+let instanceCount = 0;
+
 /**
  * json-builder — generic, schema-driven editor for JSON entity columns.
  *
@@ -36,7 +39,7 @@ export default class extends Controller {
     };
 
     connect() {
-        this.uid = Math.random().toString(36).slice(2, 8);
+        this.uid = ++instanceCount;
         this.entries = this.#parse(this.hiddenTarget.value);
         this.#render();
     }
