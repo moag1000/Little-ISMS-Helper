@@ -1,29 +1,34 @@
 # ISO 22301:2019 - Business Continuity Management Systems
 ## Quick Reference for BCM Specialist
 
+> **Ausgabe (iso.org, gelesen 2026-12-19):** Dieses Skill bezieht sich auf ISO 22301:2019 (Edition 2, Oktober 2019), die gültige Ausgabe; ISO 22301:2012 ist zurückgezogen und wird hier nicht beschrieben. Dazu gehört die Änderung ISO 22301:2019/Amd 1:2024 „Climate action changes“ (nur Ergänzung, nicht in den Grundtext eingearbeitet; ihr Inhalt ist hier nicht gelesen). Status „zu überarbeiten“ (Stufe 90.92, 2025-12-05), Nachfolger ISO/CD 22301 in Entwicklung: bei Erscheinen einer neuen Ausgabe Gliederung und Bezüge neu prüfen, Ausgaben nicht mischen.
+>
+> **Belegstand 2026-12-19:** Die Gliederung (Klauseln 4–10 mit Unterklauseln) ist am frei zugänglichen Inhaltsverzeichnis der ISO-22301:2019-Vorschau (ANSI-Webstore-Vorschau, Verlagsdokument) abgeglichen. Die Normtexte selbst sind kostenpflichtig und lagen nicht vor: alle Inhaltsangaben unterhalb der Gliederung (Detailanforderungen zu 8.2.2, 8.3, 8.4.4, 8.5, 8.6, Definitionen, Checklisten) sind **nicht am Normtext belegt** und als Fachwissen/Orientierung zu lesen, nicht als Wortlaut.
+
 ### Standard Structure
 
 **Clause 4: Context of the Organization**
 - 4.1 Understanding the organization and its context
-- 4.2 Understanding the needs and expectations of interested parties
-- 4.3 Determining the scope of the BCMS
+- 4.2 Understanding the needs and expectations of interested parties (4.2.1 General, 4.2.2 Legal and regulatory requirements)
+- 4.3 Determining the scope of the BCMS (4.3.1 General, 4.3.2 Scope of the BCMS)
 - 4.4 Business continuity management system
 
 **Clause 5: Leadership**
 - 5.1 Leadership and commitment
-- 5.2 Policy
-- 5.3 Organizational roles, responsibilities and authorities
+- 5.2 Policy (5.2.1 Establishing, 5.2.2 Communicating)
+- 5.3 Roles, responsibilities and authorities
 
 **Clause 6: Planning**
-- 6.1 Actions to address risks and opportunities
-- 6.2 Business continuity objectives and planning to achieve them
+- 6.1 Actions to address risks and opportunities (6.1.1 Determining, 6.1.2 Addressing)
+- 6.2 Business continuity objectives and planning to achieve them (6.2.1 Establishing, 6.2.2 Determining)
+- 6.3 Planning changes to the BCMS
 
 **Clause 7: Support**
 - 7.1 Resources
 - 7.2 Competence
 - 7.3 Awareness
 - 7.4 Communication
-- 7.5 Documented information
+- 7.5 Documented information (7.5.1 General, 7.5.2 Creating and updating, 7.5.3 Control)
 
 **Clause 8: Operation**
 - 8.1 Operational planning and control
@@ -31,20 +36,25 @@
   - 8.2.1 General
   - 8.2.2 Business impact analysis
   - 8.2.3 Risk assessment
-- 8.3 Business continuity strategy
-- 8.4 Business continuity procedures
+- 8.3 Business continuity strategies and solutions
+  - 8.3.1 General
+  - 8.3.2 Identification
+  - 8.3.3 Selection
+  - 8.3.4 Resource requirements
+  - 8.3.5 Implementation
+- 8.4 Business continuity plans and procedures
   - 8.4.1 General
-  - 8.4.2 Incident response structure
+  - 8.4.2 Response structure
   - 8.4.3 Warning and communication
   - 8.4.4 Business continuity plans
   - 8.4.5 Recovery
-- 8.5 Exercising and testing
-- 8.6 Evaluation of business continuity procedures and capabilities
+- 8.5 Exercise programme
+- 8.6 Evaluation of business continuity documentation and capabilities
 
 **Clause 9: Performance Evaluation**
 - 9.1 Monitoring, measurement, analysis and evaluation
-- 9.2 Internal audit
-- 9.3 Management review
+- 9.2 Internal audit (9.2.1 General, 9.2.2 Audit programme(s))
+- 9.3 Management review (9.3.1 General, 9.3.2 Management review input, 9.3.3 Management review outputs)
 
 **Clause 10: Improvement**
 - 10.1 Nonconformity and corrective action

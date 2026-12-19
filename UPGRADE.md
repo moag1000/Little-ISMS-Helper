@@ -1064,3 +1064,4 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   verwalteten Rollen.
 - Mehrere Webserver brauchen einen gemeinsamen Cache. Ein nackter Aufruf von `/logout` meldet nicht
   mehr ab, der Menülink schon. Der Lieferanten-Fragebogen-Link gilt 90 Tage.
+- KRITIS-Sektorprofile (Richtlinien-Generator): Paragrafen der BSI-KritisV, Schwellenwerte und das Prüfintervall (36 Monate nach BSIG § 39) sind am Gesetzestext korrigiert. Bereits angelegte Vorlagen ändern sich erst mit `app:policy-wizard:seed-kritis --force`; bestehende Richtlinien-Entwürfe bleiben unberührt.

@@ -855,7 +855,7 @@ policy:
                     kritis:
                         title: 'KRITIS reference and Stufenmodell-2023'
                         body: |-
-                            KRITIS-Stufenmodell-2023 of the BBK; KRITIS-DachG §§ 11-14 (resilience duties, incident reports); KritisV (sectoral thresholds); BSIG §§ 30, 31 (state of the art); BSIG § 32 (reporting duties pursuant to NIS2 transposition). KRITIS Annex to the Emergency Manual.
+                            KRITIS-Stufenmodell-2023 of the BBK; KRITIS-DachG §§ 12, 13 (risk analysis, resilience duties) and § 18 (incident reporting); KritisV (sectoral thresholds); BSIG §§ 30, 31 (state of the art); BSIG § 32 (reporting duties pursuant to NIS2 transposition). KRITIS Annex to the Emergency Manual.
                     interfaces:
                         title: 'Interfaces to other management systems'
                         body: |-

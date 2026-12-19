@@ -855,7 +855,7 @@ policy:
                     kritis:
                         title: 'KRITIS-Bezug und Stufenmodell-2023'
                         body: |-
-                            KRITIS-Stufenmodell-2023 des BBK; KRITIS-DachG §§ 11-14 (Resilienzpflichten, Störungsmeldungen); KritisV (sektorale Schwellenwerte); BSIG §§ 30, 31 (Stand der Technik); BSIG § 32 (Meldepflichten gemäß NIS2-Umsetzung). KRITIS-Annex zum Notfallhandbuch.
+                            KRITIS-Stufenmodell-2023 des BBK; KRITIS-DachG §§ 12, 13 (Risikoanalyse, Resilienzpflichten) und § 18 (Meldewesen für Vorfälle); KritisV (sektorale Schwellenwerte); BSIG §§ 30, 31 (Stand der Technik); BSIG § 32 (Meldepflichten gemäß NIS2-Umsetzung). KRITIS-Annex zum Notfallhandbuch.
                     interfaces:
                         title: 'Schnittstellen zu anderen Managementsystemen'
                         body: |-
