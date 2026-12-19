@@ -72,6 +72,7 @@ final class PostUpdateRunnerTest extends TestCase
             new NullLogger(),
             $this->dir,
             $make(\App\Service\Tenant\TenantDefaults::class),
+            $make(\App\Service\PolicyWizard\KritisTemplateCatalogueSync::class),
             $failSteps,
             $called,
         ) extends PostUpdateRunner {
@@ -87,10 +88,11 @@ final class PostUpdateRunnerTest extends TestCase
                 \Psr\Log\LoggerInterface $l,
                 string $dir,
                 \App\Service\Tenant\TenantDefaults $defaults,
+                \App\Service\PolicyWizard\KritisTemplateCatalogueSync $kritis,
                 private readonly array $failSteps,
                 private array &$called,
             ) {
-                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults);
+                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis);
             }
 
             protected function migrations(): array
@@ -111,6 +113,11 @@ final class PostUpdateRunnerTest extends TestCase
             protected function tenantDefaults(): array
             {
                 return $this->fake('defaults');
+            }
+
+            protected function policyTemplates(): array
+            {
+                return $this->fake('policy_templates');
             }
 
             /** @return array{0: string, 1: string} */
@@ -134,7 +141,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'policy_templates'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }
