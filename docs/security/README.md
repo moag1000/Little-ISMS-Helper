@@ -75,7 +75,7 @@ All ignored CVEs must have:
 
 ## 🔐 Docker Image
 
-- Multi-stage build (`production` / `development`), base `php:8.5-fpm-trixie` pinned by digest
+- Multi-stage build (`production` / `development`), base `php:8.6-fpm-trixie` pinned by digest
 - App files owned by `www-data`; nginx, PHP-FPM and MariaDB run under supervisor
 - OCI labels, no secrets in the image
 

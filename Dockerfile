@@ -2,10 +2,10 @@
 # Multi-stage Dockerfile for Little ISMS Helper
 # Stage 1: Production Build
 # Using Debian Trixie (13) instead of Alpine for better QEMU cross-compilation support
-# PHP 8.5 via mlocati/install-php-extensions — handles the apt build-deps + cleanup
+# PHP 8.6 via mlocati/install-php-extensions — handles the apt build-deps + cleanup
 # automatically and works around the docker-php-ext-install failures on Trixie.
 # Pinned digest for reproducible builds — update via:
-#   docker buildx imagetools inspect php:8.5-fpm-trixie | grep '^Digest:'
+#   docker buildx imagetools inspect php:8.6-fpm-trixie | grep '^Digest:'
 FROM php:8.6-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS production
 
 # OCI Image Labels (https://github.com/opencontainers/image-spec/blob/main/annotations.md)
@@ -50,8 +50,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 # Install PHP extensions via mlocati/install-php-extensions:
 #  - handles all apt build-deps internally and removes them after compile
-#  - works around docker-php-ext-install failures on Debian Trixie + PHP 8.5
-#  - opcache/mbstring/xml ship with php:8.5-fpm-trixie; only build the rest.
+#  - works around docker-php-ext-install failures on Debian Trixie + PHP 8.6
+#  - opcache/mbstring/xml ship with php:8.6-fpm-trixie; only build the rest.
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions \
     pdo_mysql \
@@ -70,11 +70,10 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 
 # Copy composer files first for better caching
-COPY composer.json symfony.lock ./
-# Note: composer.lock intentionally omitted - will be generated during install
+COPY composer.json composer.lock symfony.lock ./
 
 # Install dependencies (production) WITHOUT running scripts (bin/console doesn't exist yet)
-# This will generate a fresh composer.lock with the latest compatible versions.
+# composer.lock pins the versions CI tested; without it the image resolved its own, untested ones.
 # BuildKit cache-mount reuses Composer's package cache across builds.
 # Disable symfony/flex plugin so Composer does NOT fetch recipes over the network
 # (corporate DNS/firewall blocks flex.symfony.com + raw.githubusercontent.com).

@@ -49,9 +49,9 @@ echo "=== PREREQUISITES ==="
 echo ""
 
 # Check 1: PHP version
-check "PHP version >= 8.4"
+check "PHP version >= 8.5"
 PHP_VERSION=$(php -r 'echo PHP_VERSION;')
-if php -r 'exit(version_compare(PHP_VERSION, "8.4.0", ">=") ? 0 : 1);'; then
+if php -r 'exit(version_compare(PHP_VERSION, "8.5.0", ">=") ? 0 : 1);'; then
     pass
     info "  Found: PHP $PHP_VERSION"
 else

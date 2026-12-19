@@ -48,10 +48,10 @@ PHP_VERSION=$(php -r 'echo PHP_VERSION;')
 PHP_MAJOR=$(php -r 'echo PHP_MAJOR_VERSION;')
 PHP_MINOR=$(php -r 'echo PHP_MINOR_VERSION;')
 
-if [ "$PHP_MAJOR" -gt 8 ] || ([ "$PHP_MAJOR" -eq 8 ] && [ "$PHP_MINOR" -ge 2 ]); then
-    check_success "PHP $PHP_VERSION (>= 8.2 erforderlich)"
+if [ "$PHP_MAJOR" -gt 8 ] || ([ "$PHP_MAJOR" -eq 8 ] && [ "$PHP_MINOR" -ge 5 ]); then
+    check_success "PHP $PHP_VERSION (>= 8.5 erforderlich)"
 else
-    check_error "PHP $PHP_VERSION ist zu alt! Mindestens 8.2 erforderlich"
+    check_error "PHP $PHP_VERSION ist zu alt! Mindestens 8.5 erforderlich"
 fi
 
 # 3. Check: Composer installiert

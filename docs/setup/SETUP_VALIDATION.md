@@ -12,5 +12,5 @@ Prüfen, ob eine Installation vollständig ist:
 | Worker / geplante Aufgaben | `/admin/queue-status`, `php bin/console debug:scheduler` ([HOSTING_WORKER.md](../user-guide/HOSTING_WORKER.md)) |
 | Erreichbarkeit | `curl https://<host>/health` |
 
-Voraussetzungen der Anwendung: PHP 8.4+ (8.5 getestet), MySQL 8 / MariaDB 10.6+, Composer 2.
+Voraussetzungen der Anwendung: PHP 8.5+ (8.6 getestet), MySQL 8 / MariaDB 10.6+, Composer 2.
 Installationsweg: [QUICKSTART.md](../QUICKSTART.md).

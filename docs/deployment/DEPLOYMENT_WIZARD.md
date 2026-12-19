@@ -71,7 +71,7 @@ rm var/setup_complete.lock config/setup_complete.lock
 
 | Meldung | Lösung |
 |---|---|
-| "System erfüllt kritische Anforderungen nicht" | Extensions nachinstallieren: `sudo apt-get install php8.4-{mysql,mbstring,intl,xml,zip,opcache}` |
+| "System erfüllt kritische Anforderungen nicht" | Extensions nachinstallieren: `sudo apt-get install php8.5-{mysql,mbstring,intl,xml,zip,opcache}` |
 | "Datenbank nicht konfiguriert" | `DATABASE_URL="mysql://user:password@127.0.0.1:3306/little_isms?serverVersion=8.0&charset=utf8mb4"` in `.env.local` |
 | "Verzeichnisse nicht beschreibbar" | `chown -R www-data:www-data var/ public/uploads/` und `chmod -R 775 var/` |
 | "Modul kann nicht deaktiviert werden" | Zuerst die abhängigen Module deaktivieren |

@@ -103,6 +103,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Vor dem Update
 
+- **PHP 8.5 ist jetzt Pflicht (bisher 8.4).** Vor dem Deploy die PHP-Version der Domain **und** der Cron-Aufgaben auf
+  8.5 oder 8.6 stellen (Plesk: Domain > PHP-Einstellungen; Cron: Pfad zu `php` anpassen). Mit PHP 8.4 startet die
+  Anwendung nicht. Docker: nichts zu tun, das Image läuft auf PHP 8.6.
+
 - **Quick-Fix-Link sichern (S33):** Migrationen und Schema-Abgleich laufen nicht mehr ohne Anmeldung. Nach
   dem Update als Super-Admin anmelden (Quick-Fix-Seite: „Als Super-Admin anmelden“, danach geht es zurück zum
   Quick-Fix). Falls die Anmeldung nach dem Update scheitert: **vorher** unter Admin > Quick-Fix den

@@ -328,7 +328,7 @@ Access at `/admin/monitoring/health`
 |-------|-------------|------------|
 | **Database** | Connection status and response time | < 100ms: Good, < 500ms: Warning, >= 500ms: Critical |
 | **Disk Space** | Available disk space | > 20%: Good, > 10%: Warning, <= 10%: Critical |
-| **PHP** | Version and required extensions | PHP 8.4+, All extensions loaded |
+| **PHP** | Version and required extensions | PHP 8.5+, All extensions loaded |
 | **Symfony** | Framework version | 7.4+ |
 | **Cache** | Cache directory writable | Writable: Good |
 | **Logs** | Log directory writable | Writable: Good |

@@ -13,8 +13,8 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__ . '/src/Kernel.php',
     ])
-    // PHP 8.4 features
-    ->withPhpSets(php84: true)
+    // PHP 8.5 features
+    ->withPhpSets(php85: true)
     // Composer-based sets (replaces deprecated SymfonySetList and DoctrineSetList)
     ->withComposerBased(
         twig: true,

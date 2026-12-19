@@ -47,7 +47,7 @@ Baselines wachsen nie (`GateManifestTest`); Baselines mit `deadline:` im Manifes
 
 ## Quick Reference
 
-**Stack:** Symfony 7.4 LTS, PHP 8.4+ (8.5 tested), Doctrine ORM 3.7, Doctrine-Migrations-Bundle 4.0, Twig 3.30, Stimulus 3.2 / Turbo 8, Bootstrap 5.3, FairyAurora v4 Design System, PHPUnit 13, Chart.js 4, API Platform 5
+**Stack:** Symfony 7.4 LTS, PHP 8.5+ (image and CI tests: 8.6), Doctrine ORM 3.7, Doctrine-Migrations-Bundle 4.0, Twig 3.30, Stimulus 3.2 / Turbo 8, Bootstrap 5.3, FairyAurora v4 Design System, PHPUnit 13, Chart.js 4, API Platform 5
 
 **Multi-tenancy:** Tenant-owned entities carry a `tenant_id` field (most of them); global catalogues
 (frameworks, requirements, roles, permissions, policy templates, …) and child/join rows that inherit

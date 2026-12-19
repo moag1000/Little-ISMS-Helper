@@ -30,7 +30,7 @@ vendor/bin/phpstan analyse -c phpstan.cloud.neon --memory-limit=2G --no-progress
 
 `cloud_vendor.py` holt jeden gesperrten Commit flach per git (`git fetch --depth 1`, 16 parallel), packt ihn mit
 `git archive` und installiert daraus ohne Netz — dieselben Versionen wie CI. `phpstan.cloud.neon` = `phpstan.dist.neon`
-mit `phpVersion: 80400` (analysiert wie CI auf PHP 8.4, obwohl PHP 8.3 läuft). Einzelne Datei:
+mit `phpVersion: 80500` (analysiert wie CI auf PHP 8.5, obwohl PHP 8.3 läuft). Einzelne Datei:
 `vendor/bin/phpstan analyse -c phpstan.cloud.neon --memory-limit=2G src/Pfad/Datei.php`.
 
 Eine Mutation gegen eine Gate-Regel (T4) läuft so: Datei in `src/` ändern, PHPStan über diese Datei laufen lassen,
@@ -38,9 +38,9 @@ der Fehler-Identifier (`gate65.…`) muss erscheinen, dann `git checkout -- src/
 
 Regel für eigene PHPStan-Regeln: nur statische Reflexion (`$scope`, `ReflectionProvider`,
 `$type->getObjectClassReflections()`), nie `is_subclass_of()`/`class_exists()`/`new \ReflectionClass()` auf
-analysierte Klassen — das lädt die Klasse zur Laufzeit, und PHP 8.3 scheitert an PHP-8.4-Syntax.
+analysierte Klassen — das lädt die Klasse zur Laufzeit, und PHP 8.3 scheitert an PHP-8.5-Syntax.
 
-PHPUnit braucht PHP ≥ 8.4 (PHPUnit 13). `scripts/setup/cloud_phpunit.sh` holt PHP 8.5 und PostgreSQL 16 von
+Die Anwendung braucht PHP ≥ 8.5. `scripts/setup/cloud_phpunit.sh` holt PHP 8.5 und PostgreSQL 16 von
 conda-forge nach `/opt/cloudphp` (3–5 Minuten, ein zweiter Lauf ist in Sekunden fertig), startet Postgres, legt
 `.env.test.local`, `config/active_modules.yaml` und die Setup-Sperre an und baut das Testschema:
 
@@ -71,7 +71,7 @@ chmod +x validate-setup.sh
 ```
 
 **Prüft:**
-- ✅ PHP-Version (8.4+ erforderlich, 8.5 getestet)
+- ✅ PHP-Version (8.5+ erforderlich, 8.6 getestet)
 - ✅ PHP-Extensions (pdo, intl, mbstring, xml, etc.)
 - ✅ Composer Dependencies
 - ✅ Entity-Migration Konsistenz
@@ -1356,7 +1356,7 @@ wird `LEGACY-…`, Erfüllung bleibt nicht an Art. 21); `DoraLevel2Renumbering` 
 Der PHPUnit-Lauf (rund 50 Minuten am Stück) ist in vier parallele CI-Jobs geteilt („Tests shard 1/4“ bis „4/4“, je eigene
 MariaDB). `phpunit_shard.py` legt jede `tests/**/*Test.php` in genau einen Teil (`--check` beweist das; neue Tests brauchen
 keine Eintragung) und balanciert nach Gewicht: gemessene Sekunden aus `scripts/ci/test_weights.json` (Datei → Sekunden, wenn
-vorhanden), sonst eine Größenschätzung. Der Job „Tests (PHP 8.4)“ bleibt als Sammelprüfung unter dem alten Namen (rot, sobald
+vorhanden), sonst eine Größenschätzung. Der Job „Tests (PHP 8.6)“ bleibt als Sammelprüfung unter eigenem Namen (rot, sobald
 ein Teil rot ist). Jeder Teil schreibt die 25 langsamsten Testdateien in die Job-Zusammenfassung (`slowest_tests.py`);
 daraus die Gewichte nachziehen, wenn ein Teil deutlich länger läuft als die anderen. Coverage (pcov) läuft nur noch montags
 03:10 UTC im Job „Tests with coverage“ (ein Lauf, ungeteilt). Lokal ein Teil: `python3 scripts/ci/phpunit_shard.py --shard 2 --of 4 > phpunit.shard.xml && php bin/phpunit -c phpunit.shard.xml`.

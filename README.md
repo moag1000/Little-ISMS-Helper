@@ -6,7 +6,7 @@
 
 **Multi-Tenant ISMS-Plattform mit Multi-Framework-Compliance -- ISO 27001:2022, NIS2, DORA, TISAX, BSI IT-Grundschutz und 21 weitere Frameworks.**
 
-[![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony 7.4](https://img.shields.io/badge/Symfony-7.4-000000?logo=symfony&logoColor=white)](https://symfony.com/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![ISO 27001:2022](https://img.shields.io/badge/ISO-27001%3A2022-blue)](https://www.iso.org/standard/27001)
@@ -445,7 +445,7 @@ Siehe [DOCKER_PRODUCTION.md](docs/deployment/DOCKER_PRODUCTION.md) fuer Details.
 
 ### Lokale Installation
 
-**Voraussetzungen:** PHP 8.4+, Composer 2.x, PostgreSQL 16+ oder MySQL 8.0+
+**Voraussetzungen:** PHP 8.5+, Composer 2.x, PostgreSQL 16+ oder MySQL 8.0+
 
 ```bash
 git clone https://github.com/moag1000/Little-ISMS-Helper.git
@@ -489,7 +489,7 @@ Neu im Projekt? Lies **[ONBOARDING.md](ONBOARDING.md)** und die Dokumente unter 
 
 | Komponente | Technologie |
 |---|---|
-| Backend | PHP 8.4+ (8.5 tested), Symfony 7.4 LTS, Doctrine ORM 3.7, Doctrine-Migrations-Bundle 4.0 |
+| Backend | PHP 8.5+ (8.6 tested), Symfony 7.4 LTS, Doctrine ORM 3.7, Doctrine-Migrations-Bundle 4.0 |
 | Frontend | Twig 3.30, Bootstrap 5.3, Stimulus 3.2, Turbo 8 (Hotwire), Chart.js 4 |
 | API | API Platform 5, OpenAPI 3; MCP-Server unter `/mcp` |
 | Datenbank | PostgreSQL 16+ / MySQL 8.0+ / MariaDB 10.11+ |

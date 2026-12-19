@@ -10,7 +10,7 @@ Diese Anleitung führt durch die Erstinstallation und den Setup-Wizard. Am Ende 
 
 | Anforderung | Version / Wert |
 |---|---|
-| **PHP** | 8.4+ (8.5 getestet) |
+| **PHP** | 8.5+ (8.6 getestet) |
 | **MariaDB / MySQL** | 10.6+ / 8.0+ |
 | **Composer** | 2.x |
 | **Symfony CLI** | empfohlen für `symfony serve` |
@@ -97,7 +97,7 @@ Der Wizard führt durch 11 Schritte. Jeder Schritt prüft eine Voraussetzung ode
 
 Automatischer Check: PHP-Version, PHP-Extensions, Datenbank-Verbindung, Verzeichnis-Berechtigungen, Memory-Limit, Max-Execution-Time, Symfony-Version. **Grüner Haken** = OK; **rotes X** = Sie müssen die Anforderung beheben, bevor Sie weiter können. Häufige Probleme:
 
-- *PHP-Extension `intl` fehlt* → `apt install php-intl` / `brew install php@8.4`
+- *PHP-Extension `intl` fehlt* → `apt install php-intl` / `brew install php@8.5`
 - *DB-Verbindung fehlgeschlagen* → `DATABASE_URL` in `.env.local` prüfen
 - *`var/cache` nicht beschreibbar* → `chmod -R 775 var/`
 

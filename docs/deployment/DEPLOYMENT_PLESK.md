@@ -140,7 +140,7 @@ Oder in Plesk:
 ### Schritt 4: PHP-Einstellungen in Plesk prüfen
 
 1. **PHP-Einstellungen öffnen**
-2. **PHP-Version prüfen:** Mindestens PHP 8.4
+2. **PHP-Version prüfen:** Mindestens PHP 8.5
 3. **PHP-Handler:** "FPM durch Apache bedient" auswählen
 4. **Erforderliche PHP-Erweiterungen aktivieren:**
    - pdo
@@ -925,7 +925,7 @@ Dieses Script überprüft automatisch alle kritischen Punkte unten und gibt deta
 **Manuelle Checkliste:**
 - [ ] Document Root auf `public` Verzeichnis gesetzt
 - [ ] .htaccess Datei in `public` Verzeichnis vorhanden
-- [ ] PHP-Version >= 8.4
+- [ ] PHP-Version >= 8.5
 - [ ] Alle PHP-Erweiterungen aktiviert
 - [ ] Composer Dependencies installiert (`composer install --no-dev --optimize-autoloader`)
 - [ ] ⚠️ **KRITISCH:** Assets installiert (Verzeichnis `public/assets/` existiert)

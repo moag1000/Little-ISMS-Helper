@@ -4,7 +4,7 @@
 
 The recommended installation path is the setup wizard at `/setup` ([QUICKSTART.md](../QUICKSTART.md)).
 These scripts are for developers and for hosts where the wizard cannot run. The application runs on
-PHP 8.4+ and MySQL 8 / MariaDB 10.6+ only.
+PHP 8.5+ and MySQL 8 / MariaDB 10.6+ only.
 
 ## Overview
 
@@ -51,7 +51,7 @@ chmod +x validate-setup.sh
 ### Checks Performed
 
 **Prerequisites (Checks 1-4):**
-- ✓ PHP version (the script still accepts >= 8.2; the application needs 8.4)
+- ✓ PHP version (>= 8.5)
 - ✓ Required PHP extensions (pdo_mysql, pdo_sqlite, mbstring, xml, ctype, iconv, intl, json — `pdo_sqlite` is checked but not used)
 - ✓ Composer installed
 - ✓ Composer dependencies (vendor/ directory)
@@ -93,7 +93,7 @@ Setup Validation Tool
 === PREREQUISITES ===
 
 [1] PHP version >= 8.2... ✓
-→  Found: PHP 8.4.0
+→  Found: PHP 8.5.0
 
 [2] Required PHP extensions... ✓
 
@@ -222,7 +222,7 @@ Database Creation & Setup Tool
 ==========================================
 
 → Checking prerequisites...
-✓ PHP found: PHP 8.4.0
+✓ PHP found: PHP 8.5.0
 ✓ Project root detected
 ✓ .env file found
 ✓ .env.local found
@@ -664,11 +664,11 @@ scripts/tools/license-report.sh
 
 ### validate-setup.sh Reports Errors
 
-**"PHP version too old"** — install PHP 8.4 or 8.5 (`sudo apt install php8.4`, `brew install php@8.4`).
+**"PHP version too old"** — install PHP 8.5 or 8.6 (`sudo apt install php8.5`, `brew install php@8.5`).
 
 **"Missing extensions"**
 ```bash
-sudo apt install php8.4-{mysql,sqlite3,mbstring,xml,intl,zip}
+sudo apt install php8.5-{mysql,sqlite3,mbstring,xml,intl,zip}
 ```
 
 **"APP_SECRET is empty"**

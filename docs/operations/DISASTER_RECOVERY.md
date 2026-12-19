@@ -463,7 +463,7 @@ php bin/console doctrine:migrations:execute \
 | `Encrypted secret could not be decrypted` | APP_SECRET stimmt nicht überein | Siehe [Abschnitt 4](#4-app_secret-bei-wiederherstellung) |
 | `EntityManager is closed` | DB-Constraint-Verletzung während Restore | Option "Bestehende Daten löschen" aktivieren und erneut versuchen |
 | `ZIP backup does not contain backup.json` | Beschädigte ZIP-Datei | Backup neu herunterladen |
-| `Cannot decompress backup: ext-zlib not available` | PHP-Extension fehlt | PHP mit zlib/zip installieren (z. B. `apt install php8.4-zip`) |
+| `Cannot decompress backup: ext-zlib not available` | PHP-Extension fehlt | PHP mit zlib/zip installieren (z. B. `apt install php8.5-zip`) |
 | `Backup file not found` | Falscher Pfad oder Datei gelöscht | Backup erneut hochladen oder von Backup-Storage kopieren |
 | Schema-Version-Warnung | Backup älter/neuer als aktuelles Schema | Nicht blockierend — Felder mit Defaults befüllen |
 | `Cross-Tenant-Restore-Warnung` | Backup-Tenant != Ziel-Tenant | Bei Absicht: ignorieren; sonst falsches Backup gewählt |

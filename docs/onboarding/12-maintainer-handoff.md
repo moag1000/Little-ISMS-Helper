@@ -16,7 +16,7 @@ The reference deployment is a single-server setup:
 
 ```
 Nginx (reverse proxy, TLS termination)
-  └── PHP-FPM 8.4 pool (www-data, pm.dynamic, max_children=20)
+  └── PHP-FPM 8.5 pool (www-data, pm.dynamic, max_children=20)
       └── Symfony application (var/cache/prod, var/log/prod.log)
 Database: MySQL 8.0 (local socket or managed DB service)
 Object storage: local filesystem (var/uploads/, var/exports/) or S3-compatible

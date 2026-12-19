@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PHPUnit in a Claude cloud thread (B3): PHP 8.5 + PostgreSQL 16 from conda-forge, no Docker, no apt.
 #
-# The cloud host has PHP 8.3 (PHPUnit 13 needs >= 8.4) and blocks PPAs/Docker images; conda.anaconda.org
+# The cloud host has PHP 8.3 (the app needs >= 8.5) and blocks PPAs/Docker images; conda.anaconda.org
 # is reachable. Installs into /opt/cloudphp (about 3-5 minutes, re-runs skip what exists), starts Postgres on
 # 127.0.0.1:5432 as user `pgrun` (initdb refuses root), writes .env.test.local if missing and creates the
 # test schema like CI. Postgres differs from CI's MySQL in raw SQL details — CI stays the reference.

@@ -37,7 +37,7 @@ We are committed to providing a welcoming and inspiring community for everyone. 
 
 ### Prerequisites
 
-- PHP 8.4+ required (8.5 supported and tested in CI)
+- PHP 8.5+ required (CI tests run on 8.6, the version of the Docker image)
 - Composer 2.x
 - PostgreSQL 16+ or MySQL 8.0+ or MariaDB 10.11+
 - Git

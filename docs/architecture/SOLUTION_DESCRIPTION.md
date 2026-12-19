@@ -78,7 +78,7 @@ Die Software implementiert ein **datenzentrisches ISMS-Managementsystem mit inte
 
 ### Technologie-Stack
 
-- **Backend**: PHP 8.4, Symfony 7.4
+- **Backend**: PHP 8.5, Symfony 7.4
 - **Database**: PostgreSQL/MySQL mit Doctrine ORM
 - **Frontend**: Twig Templates, Symfony UX (Turbo, Stimulus)
 - **Charts**: Chart.js für Analytics-Visualisierungen
@@ -643,7 +643,7 @@ public function logDelete(string $entityType, ?int $entityId, array $oldValues, 
 **Funktionalität:**
 - **Schritt-für-Schritt Setup-Wizard**:
   1. **System-Requirements-Check**:
-     - PHP Version (≥ 8.4)
+     - PHP Version (≥ 8.5)
      - Required Extensions (pdo, intl, mbstring, xml, curl, gd, zip)
      - Database Connection (PostgreSQL/MySQL)
      - File Permissions (var/, public/uploads/)
@@ -941,7 +941,7 @@ Die Lösung ist primär für **kleine und mittelständische Unternehmen** konzip
 
 ### Technologie
 
-- **Modern**: PHP 8.4, Symfony 7.4, PostgreSQL/MySQL
+- **Modern**: PHP 8.5, Symfony 7.4, PostgreSQL/MySQL
 - **Getestet**: PHPUnit-Suite, Quality-Gates in CI
 - **Sicher**: RBAC, Audit Logging, CSRF-Protection, Input Validation
 - **Skalierbar**: Multi-Tenancy-fähig für SaaS-Betrieb

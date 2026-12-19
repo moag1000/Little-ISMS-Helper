@@ -48,7 +48,7 @@ Verpasste Läufe holt der Scheduler einmal nach.
 
 Wichtig:
 
-- Pfad zu `php` an den Host anpassen (`which php`, z. B. `/usr/local/bin/php8.4`).
+- Pfad zu `php` an den Host anpassen (`which php`, z. B. `/usr/local/bin/php8.5`).
 - Das Arbeitsverzeichnis ist die Installation (dort liegt `bin/console`).
 - Der Cron läuft unter demselben User wie PHP-FPM und braucht Schreibrechte auf `var/`.
 - `DEFAULT_URI` in `.env.local` muss die öffentliche URL sein
