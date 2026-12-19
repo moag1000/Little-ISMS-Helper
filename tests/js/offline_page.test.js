@@ -7,8 +7,9 @@ const offlineHtml = readFileSync(resolve(process.cwd(), 'public/offline.html'), 
 
 /** The real offline page body, so the test exercises the shipped markup. */
 function mountOfflinePage() {
-    const body = offlineHtml.match(/<body>([\s\S]*)<\/body>/)[1].replace(/<script[\s\S]*?<\/script>/g, '');
-    document.body.innerHTML = body;
+    const page = new DOMParser().parseFromString(offlineHtml, 'text/html');
+    page.querySelectorAll('script').forEach((script) => script.remove());
+    document.body.innerHTML = page.body.innerHTML;
 }
 
 describe('offline.js — offline page', () => {
