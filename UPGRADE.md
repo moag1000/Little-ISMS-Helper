@@ -157,6 +157,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Direkt nach dem Update
 
+- **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
+  Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
+  Seiten brachen mit „Unknown column“ ab. `Version20261220010000_MissingVersionColumns` ergänzt sie, Daten ändern
+  sich nicht. Neuinstallationen waren nicht betroffen.
+
 - **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
   „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
   nächsten Klick den Code ein.
