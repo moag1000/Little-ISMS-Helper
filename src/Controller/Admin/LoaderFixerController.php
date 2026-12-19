@@ -46,7 +46,7 @@ final class LoaderFixerController extends AbstractController
         ]);
     }
 
-    #[Route('/run/{code}', name: 'run_one', methods: ['POST'], requirements: ['code' => '[A-Z0-9_\-]+'])]
+    #[Route('/run/{code}', name: 'run_one', methods: ['POST'], requirements: ['code' => '[A-Z0-9._\-]+'])]
     public function runOne(string $code, Request $request): Response
     {
         $token = (string) $request->request->get('_token');
