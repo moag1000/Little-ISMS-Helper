@@ -160,6 +160,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Alle melden sich einmal neu an.** Das Sitzungscookie hat einen neuen Namen, und alle
   „Angemeldet bleiben“-Cookies sind ungültig. Wer TOTP nutzt, gibt in einer offenen Sitzung beim
   nächsten Klick den Code ein.
+  Das gilt auch für den Wechsel von 4.0.0 bis 4.2.1: Symfony 7.4.27 bindet „Angemeldet bleiben“-Cookies an die
+  Benutzerquelle (CVE-2026-149632); ältere Cookies sind ungültig, offene Sitzungen laufen weiter.
 - **Leitung zuweisen:** Leitungsentscheidungen, Risikoakzeptanzen der Leitung und Workflow-Schritte
   mit `ROLE_TOP_MGMT` gehen nicht mehr ersatzweise an Admins. Ohne Person mit dieser Rolle zeigt das
   Entscheidungsregister „Rolle zuweisen“. `ROLE_ADMIN` erbt die Rolle nicht.
