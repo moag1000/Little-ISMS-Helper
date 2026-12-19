@@ -533,7 +533,7 @@ ISO 27001:2022 Control-Kern: A.5.23 (Cloud bei Telemedizin-Plattformen), A.5.33 
 
 Quellen-Nachweis:
 - B3S Krankenhaus der DKG, aktuelle Version 1.3 (2024)
-- BSI-KritisV, BSIG § 8a, NIS2UmsuCG (Entwurf)
+- BSI-KritisV, BSIG §§ 30, 31, 39, NIS2UmsuCG
 - KHZG § 19 + BMG-Förderrichtlinie
 - MDR (VO (EU) 2017/745), IEC 80001-1 Risk Management for Medical Device Networks
 - § 75b SGB V (IT-Sicherheitsrichtlinie für Arztpraxen als Referenz)

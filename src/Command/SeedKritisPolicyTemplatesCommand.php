@@ -19,23 +19,23 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * Policy-Wizard — seed 8 KRITIS-sektorspezifische
  * B3S-PolicyTemplates (Branchenspezifische Sicherheits-Standards).
  *
- * Adressiert KRITIS-Betreiber, die nach BSIG § 8a Abs. 3 alle 24 Monate
- * gegenueber dem BSI nachweisen muessen, dass sie angemessene Vorkehrungen
+ * Adressiert Betreiber kritischer Anlagen, die nach BSIG § 39 (frueher § 8a
+ * Abs. 3) alle drei Jahre gegenueber dem BSI nachweisen muessen, dass sie angemessene Vorkehrungen
  * zur Vermeidung von Stoerungen der Verfuegbarkeit, Integritaet, Authenti-
  * zitaet und Vertraulichkeit ihrer informationstechnischen Systeme,
  * Komponenten oder Prozesse getroffen haben — sektorspezifisch operatio-
- * nalisiert via B3S (vom BSI gemaess BSIG § 8a Abs. 2 anerkannt) und
+ * nalisiert via B3S (vom BSI nach BSIG § 30 Abs. 9 anerkannt) und
  * ergaenzt um die Aufsicht der Sektorbehoerden (BNetzA, BaFin, BfArM,
  * BBK, BLE).
  *
  * Die 8 Templates decken vollstaendig die KRITIS-Sektoren der
- * BSI-KritisV §§ 2-7 + § 8 (BSIG) ab:
+ * BSI-KritisV §§ 2-9 (Stand 2026-12, am Text) bzw. BSIG ab:
  *   1. Energie       (BSI-KritisV § 2 + EnWG § 11 Abs. 1b)
  *   2. Wasser        (BSI-KritisV § 3 + DVGW-W 1060/1100)
- *   3. IT/TK         (BSI-KritisV § 6 + TKG § 165 + BNetzA-Sicherheitsplan)
+ *   3. IT/TK         (BSI-KritisV § 5 + TKG § 165 + BNetzA-Sicherheitsplan)
  *   4. Finanz/Vers.  (KWG § 25a/b + DORA + MaRisk AT 11.2)
- *   5. Gesundheit    (BSI-KritisV § 7 + KHZG + DigiG + § 75c SGB V)
- *   6. Transport     (BSI-KritisV § 5)
+ *   5. Gesundheit    (BSI-KritisV § 6 + KHZG + DigiG + § 75c SGB V)
+ *   6. Transport     (BSI-KritisV § 9)
  *   7. Ernaehrung    (BSI-KritisV § 4)
  *   8. Staat/Verw.   (BSIG § 8 + UP Bund + IT-Konsolidierung Bund)
  *
@@ -44,7 +44,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *   • `bsi_tier` — i.d.R. 'standard' (KRITIS = hoher Schutzbedarf)
  *   • `linked_bsi_bausteine` — IT-Grundschutz Bausteine inkl. IND.* fuer OT
  *   • `linked_annex_a_controls` — ISO 27001:2022 Annex A Cross-Mapping
- *   • `review_interval_months=24` — BSIG § 8a Abs. 3 Pflichtintervall
+ *   • `review_interval_months=36` — Nachweisintervall BSIG § 39 (3 Jahre); Staat/Verwaltung 24 (UP Bund)
  *
  * Idempotent: Re-Run ohne `--force` ist No-Op fuer existierende Rows.
  * Mit `--force` werden bestehende Rows aktualisiert.
@@ -75,7 +75,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
      * the §8.7 versioning scheme (`policy.kritis.<topic>.v1.body`); real
      * translation content lives in `translations/policy_kritis.{de,en}.yaml`.
      *
-     * Pflicht-Niveau: KRITIS-Betreiber MUESSEN nach § 8a BSIG den "Stand
+     * Pflicht-Niveau: KRITIS-Betreiber MUESSEN nach §§ 30, 31 BSIG den "Stand
      * der Technik" einhalten — das entspricht regelhaft der Standard-
      * Absicherung (oder Kern-Absicherung fuer besonders schutzbeduerftige
      * Zielobjekte). Daher tier='standard' fuer alle Sektor-Profile.
@@ -101,7 +101,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'key' => 'kritis.kritis_energie_b3s',
             'topic' => 'kritis_energie_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 2 + EnWG § 11 Abs. 1b',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 2 + EnWG § 11 Abs. 1b',
             'title_translation_key' => 'policy.kritis.kritis_energie_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_energie_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -114,7 +114,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.7', 'A.5.24', 'A.5.30', 'A.7.4', 'A.8.14', 'A.8.16',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
@@ -123,7 +123,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'key' => 'kritis.kritis_wasser_b3s',
             'topic' => 'kritis_wasser_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 3 + DVGW W 1060/1100',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 3 + DVGW W 1060/1100',
             'title_translation_key' => 'policy.kritis.kritis_wasser_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_wasser_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -137,16 +137,16 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.30', 'A.7.1', 'A.7.4', 'A.8.14', 'A.8.16',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
-        // 3 — Sektor IT/TK (TKG § 165 + BSI-KritisV § 6 + BNetzA-Katalog)
+        // 3 — Sektor IT/TK (TKG § 165 + BSI-KritisV § 5 + BNetzA-Katalog)
         [
             'key' => 'kritis.kritis_itk_b3s',
             'topic' => 'kritis_itk_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 6 + TKG § 165',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 5 + TKG § 165',
             'title_translation_key' => 'policy.kritis.kritis_itk_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_itk_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -159,7 +159,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.7', 'A.5.24', 'A.5.30', 'A.8.16', 'A.8.20', 'A.8.21', 'A.8.22',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_DPO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
@@ -168,7 +168,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'key' => 'kritis.kritis_finanz_b3s',
             'topic' => 'kritis_finanz_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + KWG § 25a/b + DORA Art. 5-15 + MaRisk AT 11.2',
+            'norm_ref' => 'BSIG §§ 30, 31 + KWG § 25a/b + DORA Art. 5-15 + MaRisk AT 11.2',
             'title_translation_key' => 'policy.kritis.kritis_finanz_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_finanz_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -182,16 +182,16 @@ final class SeedKritisPolicyTemplatesCommand extends Command
                 'A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23',
                 'A.5.24', 'A.5.30', 'A.8.13', 'A.8.16',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_DPO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
-        // 5 — Sektor Gesundheit (BSI-KritisV § 7 + KHZG + DigiG + § 75c SGB V)
+        // 5 — Sektor Gesundheit (BSI-KritisV § 6 + KHZG + DigiG + § 75c SGB V)
         [
             'key' => 'kritis.kritis_gesundheit_b3s',
             'topic' => 'kritis_gesundheit_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 7 + KHZG + § 75c SGB V',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 6 + KHZG + § 75c SGB V',
             'title_translation_key' => 'policy.kritis.kritis_gesundheit_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_gesundheit_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -204,16 +204,16 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.30', 'A.5.34', 'A.7.4', 'A.8.10', 'A.8.13', 'A.8.16', 'A.8.24',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_DPO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
-        // 6 — Sektor Transport + Verkehr (BSI-KritisV § 5)
+        // 6 — Sektor Transport + Verkehr (BSI-KritisV § 9)
         [
             'key' => 'kritis.kritis_transport_logistik_b3s',
             'topic' => 'kritis_transport_logistik_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 5',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 9',
             'title_translation_key' => 'policy.kritis.kritis_transport_logistik_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_transport_logistik_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -227,7 +227,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.30', 'A.7.1', 'A.7.4', 'A.8.14', 'A.8.16',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
@@ -236,7 +236,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'key' => 'kritis.kritis_ernaehrung_b3s',
             'topic' => 'kritis_ernaehrung_b3s',
             'document_type' => 'sector_profile',
-            'norm_ref' => 'BSIG § 8a + BSI-KritisV § 4',
+            'norm_ref' => 'BSIG §§ 30, 31 + BSI-KritisV § 4',
             'title_translation_key' => 'policy.kritis.kritis_ernaehrung_b3s.v1.title',
             'body_translation_key' => 'policy.kritis.kritis_ernaehrung_b3s.v1.body',
             'bsi_tier' => PolicyTemplate::BSI_TIER_STANDARD,
@@ -250,7 +250,7 @@ final class SeedKritisPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => [
                 'A.5.30', 'A.7.1', 'A.7.4', 'A.8.14', 'A.8.16',
             ],
-            'review_interval_months' => 24,
+            'review_interval_months' => 36,
             'approval_chain' => ['ROLE_CISO', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],

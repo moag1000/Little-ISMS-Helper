@@ -17,7 +17,7 @@ use Symfony\Component\Console\Tester\CommandTester;
  * Policy-Wizard W5-K — SeedKritisPolicyTemplatesCommand unit tests.
  *
  * Exercises the 8 KRITIS-sektorspezifischen B3S-Sektorprofile
- * (`app:policy-wizard:seed-kritis`) — covers BSI-KritisV §§ 2-7
+ * (`app:policy-wizard:seed-kritis`) — covers BSI-KritisV §§ 2-9
  * (Energie, Wasser, IT/TK, Finanz, Gesundheit, Transport, Ernaehrung)
  * sowie BSIG § 8 (Staat/Verwaltung).
  *
@@ -126,7 +126,7 @@ final class SeedKritisPolicyTemplatesCommandTest extends TestCase
         self::assertSame($expected, $keys);
 
         // Every template carries standard='kritis', tier='standard',
-        // 24-month review interval (BSIG § 8a Abs. 3 Pflichtintervall),
+        // 36-month review interval (BSIG § 39 Nachweisintervall; Staat 24 per UP Bund),
         // and document_type='sector_profile'.
         foreach ($this->persisted as $template) {
             self::assertSame('kritis', $template->getStandard(), $template->getKey() . ' standard=kritis');
@@ -136,9 +136,9 @@ final class SeedKritisPolicyTemplatesCommandTest extends TestCase
                 $template->getKey() . ' KRITIS-Pflicht qualifies as Standard-Absicherung',
             );
             self::assertSame(
-                24,
+                'kritis.kritis_staat_verwaltung_b3s' === $template->getKey() ? 24 : 36,
                 $template->getReviewIntervalMonths(),
-                $template->getKey() . ' 24-month review per BSIG § 8a Abs. 3',
+                $template->getKey() . ' review interval per BSIG § 39 (3 years) / UP Bund (24 months)',
             );
             self::assertSame(
                 'sector_profile',

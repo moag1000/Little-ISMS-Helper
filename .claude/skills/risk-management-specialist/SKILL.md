@@ -4,7 +4,7 @@ description: Expert IT Risk Manager with deep knowledge of ISO 27005 (IT risk ma
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
-> **ISO-Belegstand 2026-12-05:** ISO 27005:2022: Gliederung an der VDE-Verlagsvorschau belegt (`iso-27005-reference.md`, nur Gliederung). ISO 31000: Kapitel- und Unterkapitelnummern sowie Wortlautangaben nicht geprüft (Vorschau nicht abrufbar); vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
+> **ISO-Belegstand 2026-12-05:** ISO 27005:2022: Gliederung an der VDE-Verlagsvorschau belegt (`iso-27005-reference.md`, nur Gliederung). ISO 31000:2018 (gültig, keine Änderungen, zur Überarbeitung vorgemerkt; 2009 zurückgezogen, iso.org 2026-12-19): Gliederung der Klauseln 4–6 am Verlags-Inhaltsverzeichnis geprüft (`iso-31000-reference.md`), Wortlautangaben nicht; vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
 
 
 # Risk Management Specialist
