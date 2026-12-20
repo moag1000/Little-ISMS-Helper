@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Doctrine\Deprecations\Deprecation;
 use Symfony\Component\Dotenv\Dotenv;
 
 $loader = require dirname(__DIR__).'/vendor/autoload.php';
@@ -21,6 +22,10 @@ if (method_exists(Dotenv::class, 'bootEnv')) {
 if ($_SERVER['APP_DEBUG']) {
     umask(0000);
 }
+
+// The one deprecation we keep on purpose (reason and condition for switching: use_schema_editor_api in
+// config/packages/doctrine.yaml). Every other deprecation fails the run (failOnDeprecation).
+Deprecation::ignoreDeprecations('https://github.com/doctrine/orm/pull/12780');
 
 // Run schema:reconcile --non-destructive-only once per test session to eliminate
 // local-vs-CI schema drift caused by PREPARE/EXECUTE legacy migrations (see CLAUDE.md pitfall #6).
