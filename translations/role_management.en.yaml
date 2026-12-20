@@ -147,6 +147,29 @@ role:
         select_prompt: 'Please select at least one role to compare.'
         system_badge: 'System'
     templates:
+        permissions: 'Permissions'
+        permission_count: '%count% permissions'
+        use: 'Use template'
+        create: 'Create %name%'
+        name_hint: 'Leave empty to use the default name “%name%”'
+        auditor:
+            name: 'Auditor'
+            description: 'Read-only access to all compliance and audit data'
+        risk_manager:
+            name: 'Risk Manager'
+            description: 'Full access to risk management features'
+        compliance_officer:
+            name: 'Compliance Officer'
+            description: 'Manage compliance requirements and audits'
+        incident_manager:
+            name: 'Incident Manager'
+            description: 'Manage security incidents and responses'
+        asset_manager:
+            name: 'Asset Manager'
+            description: 'Manage IT assets and inventory'
+        readonly:
+            name: 'Read-Only User'
+            description: 'View-only access to basic features'
         title: Title
         description: 'Predefined role templates for typical ISMS functions'
         intro: 'Pick a predefined role template and optionally adjust the name. The template already bundles a sensible set of permissions for the typical use case.'

@@ -92,7 +92,7 @@
     {% set _training_rows = _training_rows|merge([[
         training.id,
         training.title|length > 35 ? training.title|slice(0, 35) ~ '...' : training.title,
-        training.trainingType,
+        training.trainingType ? ('training.type.' ~ training.trainingType)|trans({}, 'training') : null,
         training.scheduledDate|fa_date,
         (training.durationMinutes ?? 0) ~ ' min',
         training.participants|length,

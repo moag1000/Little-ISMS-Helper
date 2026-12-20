@@ -87,7 +87,7 @@ management_reports:
         methodology: '<p>Die Executive Summary aggregiert ISMS-Kernmetriken: Assets, Risiken (nach Stufe), Maßnahmenumsetzung und Vorfallsstatus. Risikoscore = Eintrittswahrscheinlichkeit × Auswirkung (1-25). Compliance-Quote = umgesetzte / anwendbare Maßnahmen.</p>'
         assets: 'Assets'
         risks: 'Risiken'
-        compliance: 'Compliance'
+        compliance: 'Maßnahmen umgesetzt'
         controls: 'Maßnahmen'
         risk_distribution: 'Risikoverteilung'
         control_status: 'Maßnahmen-Umsetzungsstatus'

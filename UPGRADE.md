@@ -1057,6 +1057,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Speichern des Kontexts nachgezogen. Der Export eines Bibliotheks-Frameworks (CSV/YAML) steht im Audit-Log als „export“ statt
   als „create“. Der Nutzungszähler der Berichtsvorlagen zählt Klone statt Seitenaufrufe (Vorschau und PDF schreiben nicht mehr). Eine Anfrage kann eine bestehende Zeile nicht mehr in eine Organisation außerhalb ihres Konzernbaums verschieben
   (Super-Admin-Reparaturen ausgenommen).
+- Kennzahlen umbenannt, Werte unverändert: „Gesamtkonformität“ heißt jetzt „Anforderungen erfüllt“ (Durchschnitt über die Rahmenwerke), „Control-Compliance“ und die Kachel „Compliance“ im Executive-Bericht heißen „Maßnahmen umgesetzt“. Die Mapping-Abdeckung zählt nur noch freigegebene Zuordnungen, Entwürfe stehen daneben; der Wert kann dadurch sinken. Migration `Version20261220120000_SampleDataScales` rechnet BIA-Bewertungen über 5 (nur aus alten Beispieldaten möglich) auf die Skala 1–5 um.
 
 ### SSO (Azure, SAML, OIDC)
 

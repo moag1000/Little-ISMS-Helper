@@ -39,7 +39,7 @@ ciso:
     subtitle: 'Strategische Übersicht zur Informationssicherheit'
     badge: 'CISO'
     kpi:
-        overall_compliance: 'Gesamtkonformität'
+        overall_compliance: 'Anforderungen erfüllt (Ø Rahmenwerke)'
         risk_trend: 'Risikotrend'
     section:
         framework_compliance: 'Framework-Konformität'
@@ -243,7 +243,7 @@ board:
         risk: 'Risiko'
         operations: 'Betrieb'
     metric:
-        compliance: 'Konformität'
+        compliance: 'Anforderungen erfüllt'
         risks: 'Risiken'
         critical: 'Hoch + kritisch'
         incidents: 'Vorfälle (YTD)'

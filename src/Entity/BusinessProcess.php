@@ -123,17 +123,20 @@ class BusinessProcess
     // process is promoted out of draft, not at first save).
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['business_process:read', 'business_process:write'])]
-    private ?int $reputationalImpact = null; // 1-5 Skala
+    #[Assert\Range(min: 1, max: 5)]
+    private ?int $reputationalImpact = null;
 
     // Rechtliche/Regulatorische Auswirkungen — same as above (T4.2 nullable).
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['business_process:read', 'business_process:write'])]
-    private ?int $regulatoryImpact = null; // 1-5 Skala
+    #[Assert\Range(min: 1, max: 5)]
+    private ?int $regulatoryImpact = null;
 
     // Operationale Auswirkungen — same as above (T4.2 nullable).
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     #[Groups(['business_process:read', 'business_process:write'])]
-    private ?int $operationalImpact = null; // 1-5 Skala
+    #[Assert\Range(min: 1, max: 5)]
+    private ?int $operationalImpact = null;
 
     /**
      * @deprecated since 2026-05-25 — use upstreamProcesses (typed M2M collection).

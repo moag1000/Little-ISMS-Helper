@@ -87,7 +87,7 @@ management_reports:
         methodology: '<p>Executive summary aggregates key ISMS metrics: assets, risks (by level), control implementation, and incident status. Risk score = L × I (1-25). Compliance rate = implemented / applicable controls.</p>'
         assets: 'Assets'
         risks: 'Risks'
-        compliance: 'Compliance'
+        compliance: 'Controls implemented'
         controls: 'Controls'
         risk_distribution: 'Risk Distribution'
         control_status: 'Control Implementation Status'

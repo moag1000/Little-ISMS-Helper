@@ -53,7 +53,7 @@
                     <div class="fa-section__body">
                         <p>{{ template.description }}</p>
 
-                        <h3 class="h6 mt-3 mb-2">Berechtigungen:</h3>
+                        <h3 class="h6 mt-3 mb-2">{{ 'role.templates.permissions'|trans({}, 'role_management') }}:</h3>
                         <div class="permissions-list" style="max-height: 200px; overflow-y: auto;">
                             {% for permission in template.permissions %}
                                 <div class="mb-1">
@@ -63,14 +63,14 @@
                         </div>
 
                         <div class="mt-3">
-                            <span class="fa-status-pill fa-status-pill--neutral">{{ template.permissions|length }} Berechtigungen</span>
+                            <span class="fa-status-pill fa-status-pill--neutral">{{ 'role.templates.permission_count'|trans({'%count%': template.permissions|length}, 'role_management') }}</span>
                         </div>
                     </div>
                     <div class="fa-section__footer">
                         <button type="button"
                                 class="fa-cyber-btn fa-cyber-btn--primary w-100"
                                 data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="templateModal{{ key }}">
-                            <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> Vorlage verwenden
+                            <i class="fa-icon fa-icon--ui-plus" aria-hidden="true"></i> {{ 'role.templates.use'|trans({}, 'role_management') }}
                         </button>
                     </div>
                 </section>
@@ -83,7 +83,7 @@
     <div class="fa-modal__backdrop" data-fa-modal-target="backdrop" data-action="click->fa-modal#backdropClick" aria-hidden="true"></div>
     <div class="fa-modal__container" data-fa-modal-target="dialog"><form method="post" data-fa-modal-target="form">
                             <input type="hidden" name="_token" value="{{ csrf_token('role_template_apply') }}">
-                            <header class="fa-modal__header"><span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--nav-collection"></i></span><div class="fa-modal__heading"><h4  id="templateModal{{ key }}Label" class="fa-modal__title">{{ template.name }} erstellen</h4></div><button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="Close"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button></header>
+                            <header class="fa-modal__header"><span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--nav-collection"></i></span><div class="fa-modal__heading"><h4  id="templateModal{{ key }}Label" class="fa-modal__title">{{ 'role.templates.create'|trans({'%name%': template.name}, 'role_management') }}</h4></div><button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="{{ 'common.close'|trans({}, 'messages') }}"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button></header>
                             <div class="fa-modal__body">
                                 <input type="hidden" name="template" value="{{ key }}">
 
@@ -97,7 +97,7 @@
                                            name="custom_name"
                                            placeholder="{{ template.name }}">
                                     <div class="form-text">
-                                        Leer lassen, um den Standard-Namen "{{ template.name }}" zu verwenden
+                                        {{ 'role.templates.name_hint'|trans({'%name%': template.name}, 'role_management') }}
                                     </div>
                                 </div>
 

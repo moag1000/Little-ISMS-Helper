@@ -66,6 +66,29 @@ bcm:
         no_critical_processes: No critical processes available.
         no_critical_processes_desc: 'There are currently no critical processes defined'
     data_reuse:
+        insights:
+            kpi_processes: 'Business processes'
+            kpi_assets: 'Assets influenced'
+            kpi_recommendations: 'Recommendations'
+            kpi_per_process: 'Assets influenced per 100 processes'
+            how_title: 'How the reuse works'
+            how_bia: 'The business impact analysis (BIA) sets how quickly a business process has to run again after a disruption (RTO, recovery time objective).'
+            how_reuse: 'From this the tool derives the availability need of the supporting assets: a process with a short RTO (e.g. 1 hour) needs highly available assets.'
+            rto: 'RTO ≤ %hours% h'
+            suggests: 'Availability: %level%'
+            match: 'Rating matches the BCM data'
+            update: 'Set availability to %level%'
+            empty: 'No recommendations. Create business processes and link them to assets.'
+            level:
+                l1: 'Very low'
+                l2: 'Low'
+                l3: 'Medium'
+                l4: 'High'
+                l5: 'Very high'
+            confidence:
+                high: 'High'
+                medium: 'Medium'
+                low: 'Low'
         asset_recommendations_title: 'Asset Recommendations from BCM Analysis'
         benefits_title: 'Benefits of Data Reuse'
         benefit_efficiency: 'Efficiency: No duplicate data entry required'
