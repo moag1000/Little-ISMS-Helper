@@ -1,4 +1,6 @@
 # ISO 22313:2020 - Business Continuity Management Systems
+
+> **Ausgabe (iso.org, gelesen 2026-12-19):** ISO 22313:2020 (Edition 2, 2020-02-20), gültig, 2025 bestätigt; ISO 22313:2012 ist zurückgezogen. Keine Änderungen gelistet. Status „zu überarbeiten“ (Stufe 90.92, 2026-04-28), Nachfolger ISO/AWI 22313 in Entwicklung. Die Gliederung dieser Datei ist **nicht** am Normtext oder Verlagsinhaltsverzeichnis geprüft; sie gehört zur Ausgabe 2020 und ist mit der Ausgabe 22301:2019 abzugleichen, nicht mit der Fassung 2012.
 ## Guidance on the Use of ISO 22301 - Quick Reference
 
 ### Purpose of ISO 22313

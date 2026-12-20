@@ -46,7 +46,7 @@ Regeln:
   Dashboard und in der Benutzerverwaltung einen Hinweis mit Link zum Zuweisen.
 - **Kontext und Ziele pflegen ISB und CISO** (ISO 27001 4.1–4.3, 6.2), nicht nur
   der Admin: ein Voter-Attribut `ISMS_STEERING_EDIT` (`IsmsSteeringVoter`).
-- **Rechte folgen der Rollenhierarchie.** Jede Persona-Rolle erbt `ROLE_MANAGER`;
+- **Rechte folgen der Rollenhierarchie.** Jede Persona-Rolle außer Leitung erbt `ROLE_MANAGER`;
   ein ISB sieht in My Day deshalb Pannen, Vorfaelle und Freigaben wie ein Manager.
 - **Leitung liest, aendert nichts operativ** (`ROLE_TOP_MGMT` erbt `ROLE_AUDITOR`).
   Freigaben, die der Leitung zustehen, pruefen `ROLE_TOP_MGMT` ausdruecklich.
@@ -54,11 +54,13 @@ Regeln:
 - **Auditoren laden Audit-Paket und Zertifizierungsbuendel selbst**, nur lesend
   (`ReportAccessVoter`). Das Audit-Paket je Framework steht auf der Seite
   Zertifizierungsbuendel (Menue Berichte, Suche "Audit-Paket").
-- Die Persona-Vorschau des Compliance-Managers ("Persona-Vorschau" im Menue)
-  oeffnet das jeweilige Dashboard fuer die Dauer der Sitzung.
+- Die Persona-Vorschau des Compliance-Managers (Schalter "Persona-Vorschau" in
+  der Seitenleiste: CISO, Risk, DPO, ISB, BCM) oeffnet das jeweilige Dashboard
+  fuer die Dauer der Sitzung; "Eigene Sicht" kehrt zurueck. Jeder Wechsel steht im
+  Audit-Log.
 
-Rollen vergibt der Administrator unter Administration → Benutzer → Bearbeiten →
-Systemrollen.
+Rollen vergibt der Administrator unter Administration → Zugriff & Identität →
+Benutzer → Bearbeiten → Systemrollen.
 
 **Wer welche Rolle vergeben darf (Rollen-Obergrenze, S14, `App\Security\RoleCeiling`):**
 
@@ -114,16 +116,14 @@ DORA-Konformität (Modul NIS-2/DORA).
 
 Separate, druckoptimierte Ansicht fuer Geschaeftsfuehrung und Aufsichtsgremien
 (Rolle `ROLE_TOP_MGMT`, dazu CISO, Compliance-Manager, Konzern-ISB). Der Knopf
-"One-Pager (PDF)" oben rechts laedt den Board-One-Pager direkt.
+"One-Pager (PDF)" oben rechts laedt den Leitungs-One-Pager direkt.
 Oben steht, was die Leitung entscheidet: offene Vorlagen mit Billigen und
 Ablehnen, fehlende oder bald endende Billigungen und die letzten
 Entscheidungen ([Leitungsentscheidungen](LEITUNGSENTSCHEIDUNGEN.md)).
 Darunter: Zusammenfassung, Erfordert Aufmerksamkeit, anstehende Meilensteine,
 Ressourcen & Budget, Quartalsvergleich und Risiko in Euro.
 
-Das Board-Dashboard laesst sich direkt als PDF exportieren
-("Board-One-Pager"). Der Export beinhaltet das Tenant-Logo und das
-Erstellungsdatum.
+Der One-Pager enthaelt das Logo der Organisation und das Erstellungsdatum.
 
 ---
 
@@ -176,12 +176,26 @@ Lifecycles, Quick-Actions, Standortkachel und DORA-RoI-Status.
   (z. B. BSI C5:2026) absanken.
 - **Quartals-Reporting:** Exportiere Drill-Down-Ansicht als PDF fuer das Management.
 
-### Wann CertBundle-Preflight nutzen
+### Wann den Pre-Audit-Check nutzen
 
-- **4-8 Wochen vor Zertifizierungsaudit:** Preflight zeigt offene Pflichtdokumente,
+Der Pre-Audit-Check (Zertifizierungsbereitschaft, `/certification-bundle/preflight`)
+gehoert zum Zertifizierungsbuendel.
+
+- **4-8 Wochen vor Zertifizierungsaudit:** Der Check zeigt offene Pflichtdokumente,
   abgelaufene Nachweise und fehlende Unterschriften.
-- **Nach Rezertifizierungszyklus:** Starte einen neuen Preflight um den
-  Reset-Baseline zu dokumentieren.
+- **Nach Rezertifizierungszyklus:** Fuehre den Check erneut aus, um
+  die neue Ausgangslage zu dokumentieren.
+
+---
+
+## ISB- und BCM-Dashboard
+
+**Routen:** `/{locale}/dashboards/isb`, `/{locale}/dashboards/bcm`
+
+Schlanke Arbeitsansichten fuer ISB bzw. BCM-Beauftragte: Schnellzugriff (ISB:
+Maßnahmen, Vorfälle, Audits; BCM: BC-Pläne, Übungen, Krisenstab), Ausstehende
+Freigaben und Überfällige Lifecycles, dazu die Bausteine "Was bei dir ansteht"
+und "Downloads". Das BCM-Dashboard braucht das Modul `bcm`.
 
 ---
 
@@ -213,7 +227,7 @@ Alle Dashboards, die Startseite, Management-Reports, geplante Reports und die
 monatlichen KPI-Snapshots lesen dieselben Kennzahlen aus dem KPI-Katalog. Eine
 Kennzahl hat überall denselben Wert und dieselbe Ampel.
 
-- **Ampel-Schwellen:** Admin → KPI-Schwellwerte. Die Werte gelten sofort für alle
+- **Ampel-Schwellen:** Administration → KPI-Schwellwerte. Die Werte gelten sofort für alle
   Seiten; im Konzern erbt eine Tochter die Werte der Holding, solange sie keine
   eigenen setzt. Ohne Eintrag gelten 80/60 % (Compliance, Readiness, Health Score)
   bzw. 90/70 % (Behandlungs-, Klassifizierungs-, Schulungs-, Lieferanten-, BIA-Quote).
@@ -221,10 +235,10 @@ Kennzahl hat überall denselben Wert und dieselbe Ampel.
   erwarteter Jahresschaden über alle offenen Risiken (SLE × ARO, akzeptierte Risiken
   zählen mit) und die fünf größten Einzelrisiken. Der Hinweis „x von y offenen
   Risiken bewertet“ zeigt, wie viel des Registers die Summe abdeckt. Zu sehen auf
-  CISO-, Vorstands-, Risikomanager- und ISB-Dashboard, auf der Startseite und im
+  CISO-, Leitungs-, Risikomanager- und ISB-Dashboard, auf der Startseite und im
   Konzern-One-Pager.
 - **Risikostufen:** überall dieselbe Skala wie in der Risikomatrix. Die Grenzen legt
-  jede Organisation unter Admin → Risikokriterien fest (Vorgabe: kritisch ab 20, hoch
+  jede Organisation unter Administration → Risikokriterien fest (Vorgabe: kritisch ab 20, hoch
   ab 12, mittel ab 6), siehe [LEITUNGSENTSCHEIDUNGEN.md](LEITUNGSENTSCHEIDUNGEN.md#risikoskala-iso-27001-612-ab).
 
 ## Risikoakzeptanz entscheiden
@@ -232,8 +246,8 @@ Kennzahl hat überall denselben Wert und dieselbe Ampel.
 Eine beantragte Risikoakzeptanz erscheint bei der zuständigen Person in **Mein Tag**
 („Risikoakzeptanzen zu entscheiden“) mit einer Zeile wie „Hoch (12) · ca. 100.000 €/Jahr ·
 Asset: Kundenportal“. Akzeptieren und Ablehnen (mit Begründung) laufen dort im
-Entscheidungsdialog. Zuständig ist bis zur Manager-Schwelle (Admin →
-Risiko-Genehmigungsschwellen) das Risikomanagement (Risikomanager, CISO oder ISB, sonst
+Entscheidungsdialog. Zuständig ist bis zur Manager-Schwelle (Administration →
+Risikokriterien, Freigabestufen) das Risikomanagement (Risikomanager, CISO oder ISB, sonst
 jeder Manager), darüber die Leitung (`ROLE_TOP_MGMT`, kein Rückfall auf Admins). Wer
 wann akzeptiert hat, schreibt nur die Freigabe; im Risikoformular ist es nur lesbar.
 
@@ -282,7 +296,7 @@ Bulk-Importe laufen über "Bulk-Import – Übersicht" (ISMS Kern).
 
 Alle Detailseiten haben denselben Aufbau, von Risiko, Asset und Control über
 Lieferant, BC-Plan, Verarbeitungstätigkeit und Audit bis zu den
-Verwaltungsseiten (Benutzer, Rollen, SSO, Mandanten):
+Verwaltungsseiten (Benutzer, Rollen, SSO, Organisationen):
 
 1. **Statusband** unter dem Titel: Lebenszyklus-Status mit Statuswechsel,
    Verantwortliche Person, nächste Fälligkeit bzw. Restrisiko oder Schweregrad

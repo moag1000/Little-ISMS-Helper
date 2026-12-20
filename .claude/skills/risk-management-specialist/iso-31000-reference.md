@@ -1,6 +1,10 @@
 # ISO 31000:2018 - Risk Management Guidelines
 ## Quick Reference for Risk Management Specialist
 
+> **Ausgabe (iso.org, gelesen 2026-12-19):** Dieses Skill bezieht sich auf ISO 31000:2018 (Edition 2, 2018-02-14), gültig (2023 bestätigt), keine Änderungen gelistet; ISO 31000:2009 ist zurückgezogen und wird nicht beschrieben (Unterschiede 2009/2018 stehen nur im Abschnitt „Key Changes“, nicht am Normtext belegt). Seit 2024-10-11 Status „zu überarbeiten“, ein Entwurf ISO/DIS 31000 wird erwartet: bei neuer Ausgabe Gliederung neu prüfen, Ausgaben nicht mischen.
+>
+> **Belegstand 2026-12-19:** Nur die Gliederung der Klauseln 4–6 (Überschriften und Unterklauseln) ist am frei zugänglichen Inhaltsverzeichnis der ISO-31000:2018-Vorschau (ANSI-Webstore, Verlagsdokument) abgeglichen. Die Normtexte sind kostenpflichtig und lagen nicht vor: alle Inhaltsangaben, Beispiele, Checklisten, Zahlen (z. B. Anzahl Behandlungsoptionen, Prinzipien der Fassung 2009) und der Vergleich mit ISO 27005 sind **nicht am Normtext belegt**, sondern Fachwissen/Orientierung.
+
 ### Standard Overview
 
 **Full Title:** ISO 31000:2018 - Risk management — Guidelines
@@ -35,7 +39,7 @@
    - Removed "PDCA" (Plan-Do-Check-Act) structure
    - Emphasized iterative, continuous nature of risk management
 
-2. **Enhanced Principles** - Expanded from 11 principles to 8 refined principles
+2. **Enhanced Principles** - Reduced to 8 refined principles (Fassung 2009 hatte 11; nicht am Normtext belegt)
    - More focus on integration, human factors, continual improvement
 
 3. **Framework vs. Process** - Clearer distinction
@@ -69,22 +73,24 @@ Key terms (see Definitions section below)
 Foundation for effective risk management
 
 ### Clause 5: Framework (organizational foundation)
+- 5.1: General
 - 5.2: Leadership and commitment
 - 5.3: Integration
-- 5.4: Design
+- 5.4: Design (5.4.1 Understanding the organization and its context; 5.4.2 Articulating risk management commitment; 5.4.3 Assigning organizational roles, authorities, responsibilities and accountabilities; 5.4.4 Allocating resources; 5.4.5 Establishing communication and consultation)
 - 5.5: Implementation
 - 5.6: Evaluation
-- 5.7: Improvement
+- 5.7: Improvement (5.7.1 Adapting; 5.7.2 Continually improving)
 
 ### Clause 6: Process (operational activities)
+- 6.1: General
 - 6.2: Communication and consultation
-- 6.3: Scope, context, and criteria
+- 6.3: Scope, context, and criteria (6.3.1 General; 6.3.2 Defining the scope; 6.3.3 External and internal context; 6.3.4 Defining risk criteria)
 - 6.4: Risk assessment
   - 6.4.1: General
   - 6.4.2: Risk identification
   - 6.4.3: Risk analysis
   - 6.4.4: Risk evaluation
-- 6.5: Risk treatment
+- 6.5: Risk treatment (6.5.1 General; 6.5.2 Selection of risk treatment options; 6.5.3 Preparing and implementing risk treatment plans)
 - 6.6: Monitoring and review
 - 6.7: Recording and reporting
 
@@ -872,7 +878,7 @@ Stakeholder Communication Matrix
 
 **Purpose:** Define boundaries and parameters for risk management
 
-**6.3.1 Scope**
+**6.3.2 Defining the scope**
 
 **Define What is Included/Excluded:**
 - Organizational scope (departments, subsidiaries, locations)
@@ -886,7 +892,7 @@ Stakeholder Communication Matrix
 > Includes: Strategic risks, IT/cybersecurity risks, operational risks, financial risks, compliance risks (GDPR, NIS2), reputational risks.
 > Excludes: Project-specific risks (managed separately), market risks (managed by Treasury), environmental risks (managed by EHS team)."
 
-**6.3.2 External and Internal Context**
+**6.3.3 External and internal context**
 
 **External Context:**
 - **Regulatory**: Laws, regulations, compliance requirements (GDPR, NIS2, ISO 27001)
@@ -909,7 +915,7 @@ Stakeholder Communication Matrix
 - Affects risk appetite (e.g., startups accept higher risk than utilities)
 - Determines available treatments (e.g., resources, capabilities)
 
-**6.3.3 Risk Criteria**
+**6.3.4 Defining risk criteria**
 
 **Define How Risk Will Be Evaluated:**
 
@@ -1138,7 +1144,7 @@ Treatment Plan Summary:
 - Residual risk (will it bring risk within appetite?)
 - Secondary risks (does treatment introduce new risks?)
 
-**Treatment Plan (same as ISO 27005 6.4.2):**
+**Treatment Plan (6.5.3):**
 - Actions to implement
 - Resources required
 - Responsibilities
@@ -1296,9 +1302,9 @@ Appendices:
 | **Scope** | Generic risk management (all risk types) | Information security risk management |
 | **Applicability** | All organizations, all industries | Organizations with ISMS (ISO 27001) |
 | **Risk Focus** | Strategic, operational, financial, project, compliance, any risk | Information security risks (confidentiality, integrity, availability) |
-| **Structure** | Principles (4) + Framework (5) + Process (6) | Process focus (Clause 6), references ISO 31000 principles |
+| **Structure** | Principles (4) + Framework (5) + Process (6) | Kontext (6), Beurteilung (7), Behandlung (8), Betrieb (9), Verknüpfung mit ISMS-Prozessen (10); Gliederung siehe `iso-27005-reference.md` |
 | **Status** | Guidance (non-certifiable) | Guidance (non-certifiable, supports ISO 27001) |
-| **Treatment Options** | 7 options (avoid, take, remove source, change likelihood, change consequences, share, retain) | 4 options (reduce, accept, avoid, transfer) |
+| **Treatment Options** | Auswahl nach 6.5.2 (Liste der Optionen nicht am Normtext gelesen) | Behandlung nach Kapitel 8 (Optionen nicht am Normtext gelesen) |
 | **Integration** | Integrate into any management system | Integrate into ISMS (ISO 27001) |
 | **Terminology** | Aligned with ISO Guide 73 | Aligned with ISO 31000 + ISO 27000 |
 

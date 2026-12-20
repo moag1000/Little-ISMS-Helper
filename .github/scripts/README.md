@@ -1,37 +1,30 @@
-# GitHub Actions Scripts
+# GitHub-Actions-Skripte
 
-Dieses Verzeichnis enthält Utility-Scripts für GitHub Actions Workflows.
+Hilfsskripte für die Workflows in `.github/workflows/`. Die Qualitäts-Gates liegen nicht hier,
+sondern in `scripts/quality/` (Liste: `scripts/quality/gates.yaml`, Läufer:
+`python3 scripts/quality/run_gates.py --tier N`).
 
-## 📜 Verfügbare Scripts
+## upload-dockerhub-logo.sh
 
-### upload-dockerhub-logo.sh
+Setzt Logo und Beschreibung (Overview-Tab) des Docker-Hub-Repositories.
 
-Lädt automatisch das Repository-Logo zu Docker Hub hoch.
-
-**Usage:**
 ```bash
-./upload-dockerhub-logo.sh <username> <repository> <token> <logo-file>
+.github/scripts/upload-dockerhub-logo.sh <username> <repository> <token> <logo-file> <readme-file>
 ```
 
-**Parameter:**
-- `username`: Docker Hub Username
-- `repository`: Repository Name (default: `little-isms-helper`)
-- `token`: Docker Hub Access Token
-- `logo-file`: Pfad zum Logo (default: `public/logo-512.png`)
+| Parameter | Bedeutung | Vorgabe |
+|---|---|---|
+| `username` | Docker-Hub-Benutzer (Pflicht) | |
+| `repository` | Repository-Name | `little-isms-helper` |
+| `token` | Docker-Hub-Access-Token (Pflicht) | |
+| `logo-file` | Pfad zum Logo | `public/logo-512.png` |
+| `readme-file` | Datei für die Beschreibung | `README.md` |
 
-**Beispiel:**
-```bash
-./upload-dockerhub-logo.sh myuser little-isms-helper dckr_pat_xxx public/logo-512.png
-```
+Das Skript braucht `curl` und `jq`. Es beendet sich auch bei einem Upload-Fehler mit Exit 0
+(nur ein fehlendes Token oder Logo bricht ab), damit ein Docker-Hub-Problem keinen Release stoppt.
 
-**Features:**
-- ✅ Authentifizierung mit Docker Hub API
-- ✅ Upload von PNG/JPG Logos
-- ✅ Fehler-tolerant (exit 0 bei Fehlern)
-- ✅ Detaillierte Status-Meldungen
+**Aufruf in CI:** Job "Docker Build & Push" in `.github/workflows/ci.yml`, Schritt "Upload Logo & README
+to Docker Hub", nur bei einem Tag `v*` (nicht bei einem Push auf `main`). Der Schritt läuft mit
+`continue-on-error`. Die Secrets heißen `DOCKERHUB_USERNAME` und `DOCKERHUB_TOKEN`.
 
-**Integration:**
-Wird automatisch vom CI/CD Workflow ausgeführt beim Push zu `main` Branch.
-
-**Siehe auch:**
-- [DOCKER_HUB.md](../../docs/setup/DOCKER_HUB.md) - Docker Hub Integration Guide
+Siehe auch [`docs/setup/DOCKER_HUB.md`](../../docs/setup/DOCKER_HUB.md).

@@ -2,13 +2,15 @@
 
 This guide walks you through contributing a real, mergeable change from zero to open PR.
 The example task is: **fix a missing German translation key** — a common, safe, and
-self-contained contribution that touches one file and requires no database migration.
+self-contained contribution that touches translation files and requires no database migration.
+By the tiers in CLAUDE.md ("Pflichtprogramm je PR") translations are **tier 1**.
 
 ---
 
 ## Prerequisites
 
-- Local environment running (see [01-environment-setup.md](01-environment-setup.md))
+- Local environment running (see [01-environment-setup.md](01-environment-setup.md)); for tests also the
+  setup notes in [05-test-runbook.md](05-test-runbook.md)
 - Git configured with your name and email (`git config --global user.name/user.email`)
 - GitHub account with fork/PR access to the repository
 
@@ -100,20 +102,19 @@ grep -r "risk.foo.bar" templates/
 
 Read the surrounding template code to understand what the string means.
 
-Open `translations/risk.de.yaml`:
+Open `translations/risk.de.yaml`. The file's top-level key is the domain name (`risk:`); the key
+`risk.foo.bar` is nested below it:
 
 ```yaml
-# existing keys above...
-foo:
-    bar: "Risiko-Foo-Bar"   # <-- add this line
+risk:
+  # existing keys above...
+  foo:
+    bar: 'Risiko-Foo-Bar'   # <-- add this
 ```
 
-Open `translations/risk.en.yaml`:
-
-```yaml
-foo:
-    bar: "Risk Foo Bar"     # <-- add this line
-```
+Open `translations/risk.en.yaml` and add the same key with the English text. Both files must
+carry the key. No duplicate YAML keys (Gate 63). Inserting a line shifts line-based baselines, so
+re-run the gates and regenerate a baseline only if a gate names it.
 
 **Rules for good translation keys:**
 - German is the primary language — German string must be clear and formal (ISO/BSI style)
@@ -135,23 +136,17 @@ php bin/console debug:translation en --only-missing 2>&1 | grep "risk.foo.bar"
 
 ## Step 4: Run the Relevant Tests
 
-Do not run the full test suite for a translation change. Run targeted:
+Do not run the full test suite for a translation change; CI runs it. Run the gates of the tier
+and targeted tests:
 
 ```bash
-# Lint all templates (catches translation key syntax errors)
+python3 scripts/quality/run_gates.py --tier 1
+
+# If you changed a template
 php bin/console lint:twig templates/
 
-# Translation quality script
-python3 scripts/quality/check_translation_issues.py
-
-# If you changed a specific template, run its test
+# The test of the page that shows the key
 php bin/phpunit tests/Controller/RiskControllerTest.php
-```
-
-Full suite is only required immediately before opening a PR:
-
-```bash
-php bin/phpunit
 ```
 
 ---
@@ -173,6 +168,7 @@ git commit -m "fix(translations): add missing risk.foo.bar key in risk domain (D
 | `docs` | Documentation only |
 | `refactor` | Code restructure, no behaviour change |
 | `test` | Tests only |
+| `perf`, `build`, `revert` | See [08-release-cadence.md](08-release-cadence.md) for CHANGELOG effect |
 | `style` | Formatting, whitespace (no logic change) |
 
 Scope is optional but helpful — use the affected area (`risk`, `assets`, `admin`, `ci`, etc.).
@@ -186,23 +182,22 @@ Scope is optional but helpful — use the affected area (`risk`, `assets`, `admi
 
 ## Step 6: Run Pre-Push CI Gates
 
-Before pushing, run all gates that touch the files you changed:
+Before pushing (CLAUDE.md, "Vor jedem Push"):
 
 ```bash
-# PHP syntax (always)
-find src -name "*.php" -print0 | xargs -0 -n1 php -l
+# PHP syntax of changed files
+php -l path/to/ChangedFile.php
 
-# Container wiring (always)
+# Container wiring and templates (when touched)
 php bin/console lint:container
-
-# Templates (if you touched .html.twig)
 php bin/console lint:twig templates/
 
-# Full test suite (required before PR)
-php bin/phpunit
+# The gate programme of your tier (one command)
+python3 scripts/quality/run_gates.py --tier 1
 ```
 
-See [06-quality-gates.md](06-quality-gates.md) for the full gate list.
+For tier 2 and above also `vendor/bin/phpstan analyse` and targeted tests; tier 3 adds the five
+questions in the PR text. The full suite runs in CI. See [06-quality-gates.md](06-quality-gates.md).
 
 ---
 
@@ -218,9 +213,10 @@ Then open a PR on GitHub. Use the PR template (`.github/PULL_REQUEST_TEMPLATE.md
 See [10-pr-template-guide.md](10-pr-template-guide.md) for how to fill it in.
 
 **Checklist before submitting:**
-- [ ] Branch is up-to-date with `main` (rebase if needed: `git rebase upstream/main`)
-- [ ] `php bin/phpunit` passes locally
-- [ ] `php bin/console lint:twig templates/` passes
+- [ ] Branch is up-to-date with `main` (external contributors: `git rebase upstream/main`, see CONTRIBUTING.md)
+- [ ] `python3 scripts/quality/run_gates.py --tier N` passes for your tier
+- [ ] Targeted tests pass; `php bin/console lint:twig templates/` passes if templates changed
+- [ ] Operator-relevant change noted in `UPGRADE.md`
 - [ ] Commit messages follow Conventional Commits
 - [ ] PR description explains the *why* (even for small fixes)
 - [ ] No debug output, no commented-out code left in
@@ -234,7 +230,7 @@ A reviewer may:
 - **Request changes** — address each comment, then push a new commit (don't force-push unless asked)
 - **Ask questions** — answer in the PR thread, not in the code
 
-After approval, the maintainer will squash-merge and delete your branch.
+After approval the PR is squash-merged and the branch deleted. Re-run only failed CI jobs.
 
 ---
 
@@ -242,7 +238,7 @@ After approval, the maintainer will squash-merge and delete your branch.
 
 - **GitHub Issues** — search for existing issues before opening a new one
 - **PR comments** — questions in your PR are visible to all contributors
-- **CLAUDE.md** — the authoritative guide for this codebase (checked into repo root)
+- **CLAUDE.md** — the authoritative guide for this codebase (checked into repo root); `CONTRIBUTING.md` for the contributor flow
 - **docs/onboarding/** — the full onboarding series (this file is part of it)
 
 For regulatory/compliance questions (ISO 27001 clause interpretation, NIS2 implementation
@@ -253,7 +249,7 @@ project includes persona-specific skills for ISMS, BSI, DORA, and DPO contexts.
 
 ## Good First Issues
 
-Look for issues labelled `good first issue` on GitHub. These are typically:
+Look for issues labelled `good first issue` on GitHub (if the label is in use). Typical candidates:
 - Missing translation keys (DE or EN)
 - Broken links in documentation
 - Accessibility improvements (missing `aria-label`, incorrect heading hierarchy)
@@ -270,9 +266,8 @@ and are not suitable as first contributions.
 ```bash
 git checkout -b fix/my-fix
 # ... make change ...
-php bin/console lint:twig templates/
-python3 scripts/quality/check_translation_issues.py
-php bin/phpunit
+python3 scripts/quality/run_gates.py --tier 1
+php bin/console lint:twig templates/   # if templates changed
 git add <files>
 git commit -m "fix(scope): description"
 git push origin fix/my-fix

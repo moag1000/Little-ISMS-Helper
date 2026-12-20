@@ -76,7 +76,7 @@ Worker ab, den `supervisord` im Container startet (`messenger-scheduler`).
 | `MYSQL_USER` | `isms` | DB-Benutzer |
 | `MYSQL_PASSWORD` | (auto) | DB-Passwort (leer = auto-generiert) |
 | `MAILER_DSN` | (leer) | SMTP-Konfiguration |
-| `DEFAULT_URI` | `http://localhost` | Öffentliche Basis-URL (im Container `ISMS_PUBLIC_URL`, beim Start nach `var/.env.local` geschrieben), z. B. `https://isms.example.com` — alle Links in E-Mails, Lieferantenfragebögen, Trust Center und QR-Labels werden damit gebaut, nie aus dem Host-Header. Ohne Wert zeigt Überwachung > Health eine Warnung mit Knopf „Adresse übernehmen“ |
+| `DEFAULT_URI` | (leer) | Öffentliche Basis-URL (im Container `ISMS_PUBLIC_URL`, beim Start nach `var/.env.local` geschrieben), z. B. `https://isms.example.com` — alle Links in E-Mails, Lieferantenfragebögen, Trust Center und QR-Labels werden damit gebaut, nie aus dem Host-Header. Ohne Wert zeigt Überwachung > Health eine Warnung mit Knopf „Adresse übernehmen“ |
 | `SYMFONY_TRUSTED_HOSTS` | aus `DEFAULT_URI` | Erlaubte Hostnamen als verankerte Muster, z. B. `'^isms\.example\.com$,^localhost$'` (localhost für den Container-Healthcheck); jeder andere Host-Header bekommt 400 |
 | `APP_SECRET` | generiert | Wird beim ersten Start erzeugt und in `var/app_secret` gespeichert; ein gesetzter Wert hat Vorrang |
 | `SYMFONY_TRUSTED_PROXIES` | private Netze | Siehe [Vertrauenswürdige Proxys](#vertrauenswürdige-proxys-client-ip) |
@@ -86,7 +86,7 @@ Worker ab, den `supervisord` im Container startet (`messenger-scheduler`).
 
 Wenn `MYSQL_PASSWORD` leer gelassen wird:
 - Container generiert automatisch ein sicheres Passwort
-- Passwort wird in `/var/www/html/var/mysql_password.txt` gespeichert
+- Passwort steht in `/var/www/html/var/mysql_credentials.txt` (Zeile `Auto-generated MySQL password: …`, Modus 600) und wird bei jedem Neustart wiederverwendet
 - Keine manuelle Konfiguration nötig
 
 ### Eigenes DB-Passwort
@@ -111,7 +111,7 @@ Das `isms_data` Volume enthält:
 ├── backups/         # Backup-Dateien (nächtlich 02:00, 30 Tage)
 ├── app_secret       # Persistiertes APP_SECRET
 ├── .env.local       # Einstellungen aus Setup-Assistent und Admin-Seiten (/var/www/html/.env.local zeigt hierher)
-└── mysql_password.txt  # Auto-generiertes DB-Passwort (falls nicht gesetzt)
+└── mysql_credentials.txt  # Auto-generiertes DB-Passwort (falls nicht gesetzt)
 ```
 
 Logos und Profilbilder liegen in `public/uploads/`, im Volume `isms_uploads`.
@@ -119,7 +119,8 @@ Logos und Profilbilder liegen in `public/uploads/`, im Volume `isms_uploads`.
 ### Backup erstellen
 
 ```bash
-# Automatisch: jede Nacht 02:00 nach var/backups/ (Scheduler) — regelmäßig vom Host wegkopieren
+# Automatisch: jede Nacht 02:00 nach var/backups/ (Scheduler, app:backup:create), 02:30 räumt
+# app:backup:prune auf (älter als 30 Tage, die letzten 10 bleiben) — regelmäßig vom Host wegkopieren
 
 # Methode 1: Über Web-UI
 # Admin → Datenverwaltung → Backup (/admin/data/backup)
@@ -139,10 +140,12 @@ docker compose -f docker-compose.prod.yml start
 # Methode 1: Über Web-UI
 # Admin → Datenverwaltung → Backup → Wiederherstellen
 
-# Methode 2: Via Console
+# Methode 2: Via Console (zuerst --dry-run; ohne den Schalter schreibt der Befehl in die Datenbank,
+# --clear-before-restore löscht vorher alle vorhandenen Daten)
 docker compose -f docker-compose.prod.yml exec app php bin/console app:backup:restore /var/www/html/var/backups/backup_YYYY-MM-DD_HH-ii-ss.zip --dry-run
 
-# Methode 3: Volume-Restore
+# Methode 3: Volume-Restore. ACHTUNG: überschreibt den Inhalt von var/ im Volume.
+# Container vorher stoppen (docker compose -f docker-compose.prod.yml stop).
 docker run --rm -v isms_data:/data -v $(pwd):/backup alpine tar xzf /backup/isms_backup_YYYYMMDD.tar.gz -C /
 ```
 
@@ -207,6 +210,9 @@ SYMFONY_TRUSTED_PROXIES=127.0.0.1,10.0.0.0/8,203.0.113.0/24
 
 ## 🔄 Updates
 
+Vorher ein Backup ziehen (siehe oben) und den Abschnitt der neuen Version in
+[UPGRADE.md](../../UPGRADE.md) lesen — dort stehen alle Schritte, die Betreiber tun müssen.
+
 `docker-compose.prod.yml` baut das Image aus dem Quellcode:
 
 ```bash
@@ -215,9 +221,14 @@ docker compose --env-file .env.docker.local -f docker-compose.prod.yml up -d --b
 ```
 
 Mit dem fertigen Image (`moag2000/little-isms-helper:<version>`, siehe
-[DOCKER_HUB.md](../setup/DOCKER_HUB.md)) stattdessen den Tag erhöhen und
-`docker compose pull && docker compose up -d`. Daten bleiben im Volume. Danach
-ausstehende Migrationen unter `/quick-fix` anwenden
+[DOCKER_HUB.md](../setup/DOCKER_HUB.md)) ersetzt man im Service `app` den Block `build:` durch
+`image: moag2000/little-isms-helper:<version>`, erhöht den Tag und startet mit
+`docker compose -f docker-compose.prod.yml pull && docker compose -f docker-compose.prod.yml up -d`.
+Daten bleiben im Volume.
+
+Beim Start des Containers wendet `docker/scripts/init-mysql.sh` ausstehende Migrationen an und
+leert den Cache; schlägt eine Migration fehl, startet der Container trotzdem und der Fehler steht im
+Log. Danach unter `/quick-fix` als Super-Admin prüfen und ausstehende Migrationen anwenden
 ([QUICK_FIX.md](../user-guide/QUICK_FIX.md)).
 
 ## 🛠️ Verwaltung
@@ -257,6 +268,9 @@ docker compose -f docker-compose.prod.yml down
 ```
 
 ### Alles entfernen (inkl. Daten!)
+
+**Achtung:** `-v` löscht die Volumes `isms_data` und `isms_uploads` — Datenbank, Nachweisdateien,
+Backups und `APP_SECRET` sind danach weg. Vorher ein Backup vom Host aus sichern.
 
 ```bash
 docker compose -f docker-compose.prod.yml down -v
@@ -314,7 +328,7 @@ deploy:
 
 ```bash
 # Auto-generiertes MySQL-Passwort
-docker compose -f docker-compose.prod.yml exec app cat /var/www/html/var/mysql_password.txt
+docker compose -f docker-compose.prod.yml exec app cat /var/www/html/var/mysql_credentials.txt
 
 # Admin-User im Setup Wizard erstellt
 # Login über Web-UI

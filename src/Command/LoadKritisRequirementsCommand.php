@@ -58,12 +58,12 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
         }
         $framework->setCode('KRITIS')
             ->setName('KRITIS (BSIG + NIS2UmsuCG)')
-            ->setDescription('German critical-infrastructure regulations: legacy § 8a BSIG requirements combined with the NIS2-Umsetzungsgesetz (NIS2UmsuCG, in force 2025-12-05) — BSI registration, sector supervision, expanded scope, fines up to 10M EUR / 2% of global turnover.')
+            ->setDescription('German critical-infrastructure regulations: operator duties of critical facilities (BSIG §§ 30, 31, 32, 39; the former § 8a/8b BSIG were replaced) within the NIS2-Umsetzungsgesetz (NIS2UmsuCG, in force 2025-12-05) — BSI registration, sector supervision, expanded scope, fines up to 10M EUR / 2% of global turnover.')
             ->setVersion('2025 (NIS2UmsuCG)')
             ->setApplicableIndustry('critical_infrastructure')
             ->setRegulatoryBody('BSI - Bundesamt für Sicherheit in der Informationstechnik')
             ->setMandatory(true)
-            ->setScopeDescription('Mandatory for essential and important entities per NIS2UmsuCG §§ 28, 29 (superseding KRITIS-Betreiber under § 8a BSIG). Sectors: Energy, Transport, Banking, Financial Market, Health, Water, Digital Infrastructure, ICT service management, Public Administration, Postal/Courier, Waste, Chemicals, Food, Manufacturing, Digital Providers, Research.')
+            ->setScopeDescription('Mandatory for essential and important entities per NIS2UmsuCG §§ 28, 29 (the former KRITIS operators under § 8a BSIG are now operators of critical facilities, § 31 BSIG). Sectors: Energy, Transport, Banking, Financial Market, Health, Water, Digital Infrastructure, ICT service management, Public Administration, Postal/Courier, Waste, Chemicals, Food, Manufacturing, Digital Providers, Research.')
             ->setActive(true);
 
         if ($isNew) {
@@ -111,36 +111,36 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
     private function getKritisRequirements(): array
     {
         return [
-            // § 8a Abs. 1 BSIG - General Security Requirements
+            // BSIG § 30 - risk management measures (replaces § 8a Abs. 1; ids keep the old numbering)
             [
                 'id' => 'KRITIS-8a-1.1',
                 'title' => 'Appropriate Organizational and Technical Precautions',
                 'description' => 'KRITIS operators shall implement appropriate organizational and technical precautions to prevent disruptions to their IT systems.',
-                'category' => '§ 8a Abs. 1 BSIG',
+                'category' => 'BSIG § 30 Risk Management Measures',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.1', '5.2'],
                     'bsi_grundschutz' => true,
-                    'legal_requirement' => '§ 8a Abs. 1 BSIG',
+                    'legal_requirement' => 'BSIG § 30 Abs. 1',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1.2',
                 'title' => 'State of the Art Security',
                 'description' => 'Security measures shall correspond to the state of the art (Stand der Technik) and be continuously updated.',
-                'category' => '§ 8a Abs. 1 BSIG',
+                'category' => 'BSIG § 30 Risk Management Measures',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.1', '8.8'],
                     'bsi_grundschutz' => true,
-                    'legal_requirement' => '§ 8a Abs. 1 Satz 2 BSIG',
+                    'legal_requirement' => 'BSIG § 30 Abs. 1 Satz 1 and 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1.3',
                 'title' => 'IT Security Concept',
                 'description' => 'A comprehensive IT security concept shall be established based on BSI IT-Grundschutz or equivalent standards.',
-                'category' => '§ 8a Abs. 1 BSIG',
+                'category' => 'BSIG § 30 Risk Management Measures',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.1', '5.2'],
@@ -149,57 +149,56 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
                 ],
             ],
 
-            // § 8a Abs. 1a BSIG - Attack Detection Systems (IT Security Act 2.0)
+            // BSIG § 31 Abs. 2, 5 - attack detection systems (replaces § 8a Abs. 1a)
             [
                 'id' => 'KRITIS-8a-1a.1',
                 'title' => 'Attack Detection Systems Implementation',
                 'description' => 'KRITIS operators shall deploy systems for the detection of attacks on their IT systems (Angriffserkennung).',
-                'category' => '§ 8a Abs. 1a BSIG Attack Detection',
+                'category' => 'BSIG § 31 Attack Detection',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['8.15', '8.16'],
-                    'legal_requirement' => '§ 8a Abs. 1a BSIG (IT-SiG 2.0)',
-                    'mandatory_since' => '2021-05-28',
+                    'legal_requirement' => 'BSIG § 31 Abs. 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1a.2',
                 'title' => 'Real-Time Attack Detection',
                 'description' => 'Attack detection systems shall operate in real-time or near real-time to enable timely response.',
-                'category' => '§ 8a Abs. 1a BSIG Attack Detection',
+                'category' => 'BSIG § 31 Attack Detection',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['8.16'],
-                    'legal_requirement' => '§ 8a Abs. 1a BSIG',
+                    'legal_requirement' => 'BSIG § 31 Abs. 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1a.3',
                 'title' => 'Attack Pattern Recognition',
                 'description' => 'Systems shall be capable of recognizing known attack patterns and anomalous behavior.',
-                'category' => '§ 8a Abs. 1a BSIG Attack Detection',
+                'category' => 'BSIG § 31 Attack Detection',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['8.16'],
-                    'legal_requirement' => '§ 8a Abs. 1a BSIG',
+                    'legal_requirement' => 'BSIG § 31 Abs. 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1a.4',
                 'title' => 'Attack Detection Coverage',
                 'description' => 'Attack detection shall cover all critical IT systems and network segments.',
-                'category' => '§ 8a Abs. 1a BSIG Attack Detection',
+                'category' => 'BSIG § 31 Attack Detection',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['8.15', '8.16'],
-                    'legal_requirement' => '§ 8a Abs. 1a BSIG',
+                    'legal_requirement' => 'BSIG § 31 Abs. 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-1a.5',
                 'title' => 'Automated Alerting',
                 'description' => 'Automated alerting mechanisms shall notify responsible personnel of detected attacks.',
-                'category' => '§ 8a Abs. 1a BSIG Attack Detection',
+                'category' => 'BSIG § 31 Attack Detection',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.24', '8.16'],
@@ -207,49 +206,49 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
                 ],
             ],
 
-            // § 8a Abs. 3 BSIG - Audit and Certification Requirements
+            // BSIG § 39 - proof for operators of critical facilities (replaces § 8a Abs. 3)
             [
                 'id' => 'KRITIS-8a-3.1',
-                'title' => 'Biennial Security Audit',
-                'description' => 'KRITIS operators shall have security measures audited at least every two years.',
-                'category' => '§ 8a Abs. 3 BSIG Audit Requirements',
+                'title' => 'Triennial Proof of Security Measures',
+                'description' => 'Operators of critical facilities shall prove the implementation of the measures by security audits, inspections or certifications at a date set by BSI and every three years thereafter (BSIG § 39 Abs. 1).',
+                'category' => 'BSIG § 39 Proof Requirements',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.35', '5.36'],
                     'audit_evidence' => true,
-                    'legal_requirement' => '§ 8a Abs. 3 Satz 1 BSIG',
-                    'audit_interval' => 'every 2 years',
+                    'legal_requirement' => 'BSIG § 39 Abs. 1 Satz 1',
+                    'audit_interval' => 'every 3 years',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-3.2',
                 'title' => 'Qualified Auditor',
-                'description' => 'Audits shall be conducted by qualified and BSI-certified auditors or recognized certification bodies.',
-                'category' => '§ 8a Abs. 3 BSIG Audit Requirements',
+                'description' => 'BSI may set requirements for the manner of the proof, the suitability of the evidence and the expert and organisational qualification of the auditing bodies (BSIG § 39 Abs. 2).',
+                'category' => 'BSIG § 39 Proof Requirements',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.36'],
                     'audit_evidence' => true,
-                    'legal_requirement' => '§ 8a Abs. 3 BSIG',
+                    'legal_requirement' => 'BSIG § 39 Abs. 2 Nr. 3',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-3.3',
                 'title' => 'Audit Documentation Submission',
-                'description' => 'Audit documentation shall be submitted to BSI within the specified timeframe.',
-                'category' => '§ 8a Abs. 3 BSIG Audit Requirements',
+                'description' => 'The results of the audits, inspections or certifications including the security deficiencies found shall be submitted to BSI; BSI may demand the underlying documentation, a remediation plan and proof of remediation (BSIG § 39 Abs. 1 Satz 2-5).',
+                'category' => 'BSIG § 39 Proof Requirements',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.36'],
                     'audit_evidence' => true,
-                    'legal_requirement' => '§ 8a Abs. 3 Satz 2 BSIG',
+                    'legal_requirement' => 'BSIG § 39 Abs. 1 Satz 2',
                 ],
             ],
             [
                 'id' => 'KRITIS-8a-3.4',
                 'title' => 'ISO 27001 Certification Alternative',
-                'description' => 'A valid ISO 27001 certification on the basis of IT-Grundschutz may fulfill audit requirements.',
-                'category' => '§ 8a Abs. 3 BSIG Audit Requirements',
+                'description' => 'Certifications are one of the permitted forms of proof (BSIG § 39 Abs. 1); which certificate BSI accepts follows from its public requirements under § 39 Abs. 2 (not read in this catalogue).',
+                'category' => 'BSIG § 39 Proof Requirements',
                 'priority' => 'high',
                 'data_source_mapping' => [
                     'iso_controls' => ['all'],
@@ -259,24 +258,24 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
                 ],
             ],
 
-            // § 8b BSIG - Incident Reporting Obligations
+            // BSIG § 32 - reporting duties (replaces § 8b)
             [
                 'id' => 'KRITIS-8b-4.1',
                 'title' => 'Reporting Significant IT Security Incidents',
-                'description' => 'KRITIS operators shall immediately report significant disruptions to IT security to BSI.',
-                'category' => '§ 8b BSIG Incident Reporting',
+                'description' => 'Significant security incidents shall be reported to the joint reporting office of BSI and BBK (BSIG § 32 Abs. 1); operators of critical facilities add facility type, critical service and impact (§ 32 Abs. 3).',
+                'category' => 'BSIG § 32 Incident Reporting',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.24', '5.26'],
                     'incident_management' => true,
-                    'legal_requirement' => '§ 8b Abs. 4 BSIG',
+                    'legal_requirement' => 'BSIG § 32 Abs. 1, 3',
                 ],
             ],
             [
                 'id' => 'KRITIS-8b-4.2',
                 'title' => 'Incident Classification Criteria',
                 'description' => 'Incidents shall be classified according to impact on availability, integrity, authenticity, or confidentiality.',
-                'category' => '§ 8b BSIG Incident Reporting',
+                'category' => 'BSIG § 32 Incident Reporting',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.24', '5.25'],
@@ -285,22 +284,22 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
             ],
             [
                 'id' => 'KRITIS-8b-4.3',
-                'title' => 'Immediate Incident Notification',
-                'description' => 'Significant incidents shall be reported to BSI without undue delay, typically within 24 hours.',
-                'category' => '§ 8b BSIG Incident Reporting',
+                'title' => 'Early Notification and Incident Report',
+                'description' => 'Significant security incidents shall be reported without undue delay: early notification within 24 hours of becoming aware, incident report within 72 hours, final report one month after the incident report (BSIG § 32 Abs. 1).',
+                'category' => 'BSIG § 32 Incident Reporting',
                 'priority' => 'critical',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.26'],
                     'incident_management' => true,
-                    'legal_requirement' => '§ 8b Abs. 4 Satz 1 BSIG',
-                    'reporting_deadline' => '24 hours',
+                    'legal_requirement' => 'BSIG § 32 Abs. 1 Nr. 1, 2, 4',
+                    'reporting_deadline' => '24 hours / 72 hours / 1 month',
                 ],
             ],
             [
                 'id' => 'KRITIS-8b-4.4',
                 'title' => 'Detailed Incident Information',
                 'description' => 'Incident reports shall include technical details, impact assessment, affected systems, and remediation measures.',
-                'category' => '§ 8b BSIG Incident Reporting',
+                'category' => 'BSIG § 32 Incident Reporting',
                 'priority' => 'high',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.26', '5.27'],
@@ -310,12 +309,12 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
             [
                 'id' => 'KRITIS-8b-5.1',
                 'title' => 'BSI Incident Information Sharing',
-                'description' => 'BSI may inform other KRITIS operators anonymously about relevant IT security incidents.',
-                'category' => '§ 8b BSIG Incident Reporting',
+                'description' => 'BSI may warn the public or the affected circles about vulnerabilities and security risks (BSIG § 13).',
+                'category' => 'BSIG § 32 Incident Reporting',
                 'priority' => 'medium',
                 'data_source_mapping' => [
                     'iso_controls' => ['5.26'],
-                    'legal_requirement' => '§ 8b Abs. 5 BSIG',
+                    'legal_requirement' => 'BSIG § 13',
                 ],
             ],
 
@@ -1559,16 +1558,16 @@ class LoadKritisRequirementsCommand extends Command implements FrameworkLoaderIn
                 ],
             ],
 
-            // § 14 BSIG - Penalties
+            // BSIG § 65 - fines (replaces § 14)
             [
                 'id' => 'KRITIS-14.1',
                 'title' => 'Penalty Framework',
-                'description' => 'Violations of § 8a or § 8b BSIG constitute administrative offenses with fines up to 2 million euros.',
+                'description' => 'Missing risk management measures, missing documentation or missed reports are administrative offences; fines up to 10 million euros (particularly important entities) or 7 million euros (important entities), above 500 million euros turnover up to 2 % / 1.4 % of turnover (BSIG § 65 Abs. 2 Nr. 2-5, Abs. 5-7).',
                 'category' => 'Legal Consequences',
                 'priority' => 'critical',
                 'data_source_mapping' => [
-                    'legal_requirement' => '§ 14 Abs. 1 BSIG',
-                    'penalty_amount' => 'up to 2 million EUR',
+                    'legal_requirement' => 'BSIG § 65 Abs. 5',
+                    'penalty_amount' => 'up to 10 million EUR / 2 % of turnover',
                 ],
             ],
         ];

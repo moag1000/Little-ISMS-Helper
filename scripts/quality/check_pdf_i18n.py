@@ -66,7 +66,7 @@ NEUTRAL = {
 
 TWIG_COMMENT = re.compile(r"\{#.*?#\}", re.S)
 TWIG_BLOCK = re.compile(r"\{#.*?#\}|\{%.*?%\}|\{\{.*?\}\}", re.S)
-STYLE_SCRIPT = re.compile(r"<(style|script)\b.*?</\1>", re.S | re.I)
+STYLE_SCRIPT = re.compile(r"<(style|script)\b.*?</\1\b[^>]*>", re.S | re.I)
 TAG = re.compile(r"<[^>]*>", re.S)
 ENTITY = re.compile(r"&[a-zA-Z#0-9]+;")
 WORD = re.compile(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß\-/]*")

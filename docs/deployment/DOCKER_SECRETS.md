@@ -8,7 +8,7 @@ How to keep credentials out of the compose file for the production image
 | Variable | Needed | Notes |
 |---|---|---|
 | `APP_SECRET` | yes | Generated on first start and kept in `var/app_secret` (volume). Set it only to take over a value from another host. Changing it makes encrypted backup fields and MFA secrets (without `MFA_ENCRYPTION_KEY`) unreadable |
-| `MYSQL_PASSWORD` | no | Empty = generated, stored in `var/mysql_password.txt` |
+| `MYSQL_PASSWORD` | no | Empty = generated, stored in `var/mysql_credentials.txt` |
 | `MAILER_DSN` | for mail | Contains the SMTP password |
 | `APP_AUDIT_HMAC_KEY` | recommended | ≥ 32 random bytes; signs the audit log |
 | `MFA_ENCRYPTION_KEY` | optional | Own key for TOTP secrets (fallback `APP_SECRET`) |

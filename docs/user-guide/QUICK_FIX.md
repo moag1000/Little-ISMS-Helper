@@ -32,8 +32,8 @@ Workflow-Definitionen abgleichen, Upload-Schutz. Auslöser ist der Scheduler (`a
 ohne Worker/Cron startet der erste Seitenaufruf den Lauf nach der Antwort. Der Abschnitt „Automatisches Update“
 auf dieser Seite zeigt Stand und Schritte; ein Fehler (Migration schlägt fehl) stoppt den Lauf, wird im
 Audit-Log (`system.auto_update.failed`) festgehalten und nicht von selbst wiederholt — Ursache beheben, dann
-„Update-Schritte jetzt ausführen“ (Super-Admin oder Installer-Token). Abschaltbar unter Admin >
-Quick-Fix-Einstellungen. Manuell bleiben destruktive Schema-Änderungen und die Datenreparaturen.
+„Update-Schritte jetzt ausführen“ (Super-Admin oder Installer-Token). Abschaltbar unter Administration → System →
+Quick-Fix-Settings. Manuell bleiben destruktive Schema-Änderungen und die Datenreparaturen.
 
 Der Snapshot vor Migrationen (`var/quickfix-snapshots/`, Ordner 0700, Dateien 0600) ist ein Vollabzug aller
 Organisationen und damit Personendaten: Er dient 7 Tage als Rückweg und wird danach vom Scheduler
@@ -47,7 +47,7 @@ Abzug länger braucht, kopiert ihn selbst weg.
 ### 1. Migrationen anwenden
 
 ```
-Schaltflaeche: "Ausstehende Migrationen anwenden"
+Schaltflaeche: "Migrationen jetzt anwenden"
 ```
 
 Fuehrt `doctrine:migrations:migrate --no-interaction` aus. Nach dem Durchlauf
@@ -63,19 +63,20 @@ noch nicht-destruktive Abweichungen bestehen.
 ### 2. Schema-Drift reconcilen
 
 ```
-Schaltflaeche: "Schema-Reconcile ausfuehren"
+Schaltflaeche: "Schema jetzt reconcilen"
 ```
 
-Fuehrt `app:schema:reconcile` aus. Das Tool vergleicht Doctrine-Entity-Metadata
+Fuehrt `app:schema:reconcile` aus (Anzeige der Anweisungen: "SQL anzeigen"). Das Tool vergleicht Doctrine-Entity-Metadata
 mit dem tatsaechlichen Datenbankschema und wendet additive Aenderungen an
 (neue Spalten, neue Indizes, neue Tabellen).
 
 **Destructive Operationen (DROP / TRUNCATE):** Werden nur ausgefuehrt, wenn Sie
 die Checkbox "Ich bestatige destructive Aenderungen" explizit angehakt haben.
-Ohne Haken wird ein Dry-Run-Bericht angezeigt.
+Ohne Haken wird nur der Bericht angezeigt. Der Knopf heisst dann
+"Reconcile inkl. destruktiver Statements".
 
 ```
-Checkbox: "Ich bestatige destructive Aenderungen (DROP TABLE / TRUNCATE)"
+Checkbox: "Ich verstehe das Risiko und will destruktive Statements anwenden"
 ```
 
 > Destructive Operationen sind selten. Sie treten auf, wenn eine Migration
@@ -90,15 +91,15 @@ Auf `/quick-fix`:
 
 | Aktion | Beschreibung |
 |---|---|
-| **Orphans zuordnen** | Ordnet Datensaetze ohne Organisation einer Organisation zu (nur bei genau einer Organisation, siehe unten) |
-| **Tenant-Mismatches korrigieren** | Setzt `tenant_id` auf Basis des Elternobjekts (Asset → Risk-Link etc.) |
-| **Duplikate** | Zaehlt Eintraege mit gleichem Schluessel (Titel, Name, Nummer, Dateiname) je Organisation. Seit S29 nur ein Bericht: gleicher Titel heisst nicht doppelt (zwei Vorfaelle "Phishing" sind zwei Vorfaelle). Pruefen unter Admin → Datenreparatur → Duplikate, dann ueber den Datensatz archivieren oder loeschen; Nachweise bleiben (DeletionPolicy). |
+| **Orphans zuweisen** | Ordnet Datensaetze ohne Organisation einer Organisation zu (nur bei genau einer Organisation, siehe unten) |
+| **Mismatches beheben** (Organisations-Fehlzuordnungen) | Setzt `tenant_id` auf Basis des Elternobjekts (Asset → Risk-Link etc.) |
+| **Duplikate** | Zaehlt Eintraege mit gleichem Schluessel (Titel, Name, Nummer, Dateiname) je Organisation. Seit S29 nur ein Bericht: gleicher Titel heisst nicht doppelt (zwei Vorfaelle "Phishing" sind zwei Vorfaelle). Pruefen unter Administration → System → Daten-Reparatur → Duplikate, dann ueber den Datensatz archivieren oder loeschen; Nachweise bleiben (DeletionPolicy). |
 
-Weitere Pruefungen unter **Admin → Datenreparatur** (`/admin/data-repair`):
+Weitere Pruefungen unter **Administration → System → Daten-Reparatur** (`/admin/data-repair`, nur Super-Admin auf Instanzen mit mehreren Organisationen):
 
 | Aktion | Beschreibung |
 |---|---|
-| **Verwaiste Datei-Uploads in Quarantaene** | Verschiebt Dateien aus `public/uploads/` und `var/uploads/`, die kein Datensatz referenziert, nach `var/quarantine/<datum>/`. Nie direkt `unlink`. |
+| **Verwaiste Datei-Uploads in Quarantaene** | Verschiebt Dateien aus `public/uploads/` und den Nachweisbereichen unter `var/uploads/`, die kein Datensatz referenziert, nach `var/quarantine/<datum>/`. Nie direkt `unlink`. |
 | **Cascade-Cleanup** | Loescht dangling Referenzen (WorkflowInstance ohne Ziel, abgelaufene MfaToken, SsoUserApproval ohne Reviewer, EvidenceReverificationTask ohne Anker, NotificationDelivery ohne Rule) unter einem Audit-Batch. Begruendung >= 20 Zeichen erforderlich. |
 | **JSON-Schema-Validierung** | Nur Erkennung — listet Tenant.settings / TenantPolicySetting.value / NotificationRule.conditions / WorkflowStep.metadata-Verletzungen. Keine Auto-Reparatur. |
 | **Audit-Log-Integritaet** | Nur Erkennung — Bulk-Batch-Mismatches, Tages-Luecken im AuditLog, NULL-Tenant-Eintraege. Keine Auto-Reparatur. |
@@ -117,7 +118,7 @@ FTE-Konstanten, globale Benachrichtigungsvorlagen — alles mit
 `SharedTenantRowsInterface`), zaehlen nicht als Orphans und werden nie einer
 Organisation zugeordnet. Mit mehr als einer Organisation ordnen *Orphans
 zuordnen* und *Alles sicher reparieren* nichts mehr „der ersten Organisation“
-zu; der Lauf verweist auf Admin → Datenreparatur, wo pro Datensatz die
+zu; der Lauf verweist auf Administration → Daten-Reparatur, wo pro Datensatz die
 Organisation gewaehlt wird.
 
 Die letzten drei Kategorien sind detection-only — eine versteckte automatische Reparatur
@@ -157,8 +158,8 @@ Schaltflaeche: "Alles sicher reparieren"
 
 Fuehrt in dieser Reihenfolge aus, jeden Schritt mit eigenem Audit-Eintrag:
 
-1. Orphans zuordnen (nur mit genau einer Organisation, siehe oben)
-2. Tenant-Mismatches korrigieren
+1. Orphans zuweisen (nur mit genau einer Organisation, siehe oben)
+2. Mismatches beheben
 3. Duplikate zaehlen (nur Bericht, nichts wird geloescht)
 
 Migrationen und Schema-Reconcile sind nicht Teil dieses Buttons (Punkte 1 und 2).
@@ -244,7 +245,7 @@ php bin/console app:schema:reconcile
 php bin/console doctrine:migrations:status
 ```
 
-Orphans und Duplikate repariert man ohne CLI unter Admin → Datenreparatur.
+Orphans und Duplikate repariert man ohne CLI unter Administration → Daten-Reparatur.
 
 ---
 
@@ -264,13 +265,13 @@ findet.
 nach dem zweiten Faktor) zum Quick-Fix zurück. Das reicht in den meisten Fällen, auch mit ausstehenden
 Migrationen.
 
-**Wenn die Anmeldung nach einem Update scheitert:** den Installer-Token benutzen. Unter **Admin >
-Quick-Fix-Einstellungen** sieht der Super-Admin den „Quick-Fix-Link mit Installer-Token“ (fehlt die Datei
+**Wenn die Anmeldung nach einem Update scheitert:** den Installer-Token benutzen. Unter **Administration → System →
+Quick-Fix-Settings** sieht der Super-Admin den „Quick-Fix-Link mit Installer-Token“ (fehlt die Datei
 `var/setup-token`, etwa bei Docker, erzeugt „Link erzeugen“ sie). Den Link **vor** dem Update kopieren und
 aufbewahren; er öffnet den Quick-Fix ohne Anmeldung, das Token wird als Sitzungs-Cookie gemerkt. Ohne Link:
 Datei `var/setup-token` im Dateimanager des Hosters öffnen und das Token im Feld der Quick-Fix-Seite eingeben.
 
-Die erste Stufe lässt sich unter **Admin > Quick-Fix-Einstellungen**
+Die erste Stufe lässt sich unter **Administration → System → Quick-Fix-Settings**
 (`/admin/quick-fix-settings`) weiter einschränken (Kategorie `quick_fix` der Systemeinstellungen):
 
 | Einstellung | Standard | Wirkung |
@@ -290,7 +291,7 @@ Guard die Proxy-IP.
 Reparaturen und Phantom-Markierungen schreiben Audit-Eintraege mit Aktionen
 `quick_fix.*` (z. B. `quick_fix.repair.orphan_assigned`,
 `quick_fix.repair.tenant_mismatch_fixed`,
-`quick_fix.force_mark_migration_executed`). Filter: Admin → Audit-Log
+`quick_fix.force_mark_migration_executed`). Filter: Administration → Audit-Log
 (`/admin/audit-log?action=quick_fix.repair.orphan_assigned`).
 
 ---

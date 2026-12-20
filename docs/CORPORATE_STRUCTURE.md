@@ -20,23 +20,36 @@ Das Corporate Structure Management ermöglicht die Verwaltung von **hierarchisch
 ### Kernfunktionalitäten
 
 1. **Hierarchische Strukturen**: Unbegrenzte Verschachtelung von Parent-Child-Beziehungen
-2. **Granulare Governance**: Pro Scope (z.B. pro Control) individuelle Governance-Regeln
-3. **ISMS-Kontext-Vererbung**: Automatische Propagierung von ISMS-Kontexten
-4. **Multi-Tenant-Check**: Hinweis auf der Konzernstruktur-Seite, wenn nur 1 Mandant aktiv ist
+2. **Granulare Governance**: Pro Scope (z.B. pro Maßnahme) individuelle Governance-Regeln
+3. **ISMS-Kontext-Vererbung**: Propagierung von ISMS-Kontexten an hierarchisch geführte Töchter
+4. **Einzel-Organisations-Hinweis**: Die Konzernstruktur-Seite weist darauf hin, wenn nur 1 Organisation aktiv ist
+5. **Konzern-Reports** (Seitenleiste **Portfolio**, `/group-report/tree`): lesende Sichten über die ganze Gruppe
 
-Zugriff: `ROLE_ADMIN` für die eigene Organisation und ihre Töchter; Mandanten anlegen und
+Menüpfad: **Administration → Konzernstruktur** (Admin-Hub, Gruppe „Organisation", `/admin/tenants/corporate-structure`);
+die Organisationsliste liegt unter **Administration → Organisationen** (`/admin/tenants`).
+
+Zugriff: `ROLE_ADMIN` für die eigene Organisation und ihre Töchter; Organisationen anlegen und
 Muttergesellschaft setzen/lösen nur `ROLE_SUPER_ADMIN` (Rechte-Tabelle in
-[`admin/TENANT_SYSTEM.md`](admin/TENANT_SYSTEM.md#admin-portal-access)). Holding-Rollen
-(`ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR`) lesen Datensätze der Töchter, schreiben nie.
+[`admin/TENANT_SYSTEM.md`](admin/TENANT_SYSTEM.md#admin-portal-access)). Das Governance-Modell einer Tochter
+legt die Muttergesellschaft fest (deren `ROLE_ADMIN`), die Tochter liest es nur. Holding-Rollen
+(`ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR`, beide erben `ROLE_AUDITOR`) lesen Datensätze der Töchter, schreiben nie;
+der Seitenleisten-Eintrag **Portfolio** erscheint nur für diese Rollen innerhalb einer Konzernstruktur.
+`ROLE_GROUP_BCM_OFFICER` (erbt `ROLE_MANAGER`) pflegt konzernweite Policy-Vorgaben (**Konzern-Defaults** im
+Policy-Wizard).
+
+**Schreibweg:** Struktur (Muttergesellschaft, Governance-Regeln) schreibt nur `Group\CorporateStructureChange`,
+von der Konzernstruktur-Seite wie von der JSON-API; jede Änderung steht mit Wert vorher/nachher im Audit-Log.
+Konzernweite Lesezugriffe laufen über `Group\HoldingScope`; Vorfälle anderer Organisationen sieht die Holding nur,
+wenn sie „Für Konzern-Krisenstab sichtbar" sind (Standard: ein).
 
 ---
 
 ## Features
 
-### ✅ Feature 1: Multi-Tenant-Check
+### ✅ Feature 1: Einzel-Organisations-Hinweis
 
-- `MultiTenantCheckService::isMultiTenant()` prüft, ob mehrere aktive Mandanten existieren
-- Die Corporate-Structure-Seite zeigt bei nur 1 Mandant einen Info-Hinweis; der Admin-Hub-Eintrag
+- `MultiTenantCheckService::isMultiTenant()` prüft, ob mehrere aktive Organisationen existieren
+- Die Konzernstruktur-Seite zeigt bei nur 1 Organisation den Hinweis „Einzel-Organisations-Modus"; der Admin-Hub-Eintrag
   bleibt sichtbar (`AdminHubCatalog`, Attribut `ADMIN_OWN_TENANT`)
 
 **Betroffene Dateien:**
@@ -46,7 +59,9 @@ Muttergesellschaft setzen/lösen nur `ROLE_SUPER_ADMIN` (Rechte-Tabelle in
 
 ### ✅ Feature 2: Granulare Governance
 
-- **Scopes**: `default`, `control`, `isms_context`, `risk`, `asset`, `process`, `document`
+- **Scopes**: `default`, `control`, `isms_context`, `risk`, `asset`, `process`, `document`, `supplier`, `compliance`
+  (die Oberfläche bietet Maßnahme, ISMS Context, Risiko, Asset und Process an; Dokument, Lieferant und Compliance
+  nur über die API; ausgewertet werden `control`, `isms_context`, `risk`, `asset`, `document`, `supplier`, `compliance`)
 - **Pro Scope**: Individuelles Governance-Modell definierbar
 - **Fallback-Chain**: ScopeID → Scope → Default
 
@@ -65,9 +80,11 @@ DELETE /api/corporate-structure/{tenantId}/governance/{scope}/{scopeId}
 
 ### ✅ Feature 3: ISMS-Kontext-Vererbung
 
-- Anzeige des effektiven ISMS-Kontexts (eigen vs. geerbt)
-- Propagierungs-Funktion für Muttergesellschaften
-- Automatische Vererbung bei hierarchischem Governance-Modell
+- Anzeige des effektiven ISMS-Kontexts (eigen vs. geerbt) im Abschnitt „Vererbung" der Organisations-Detailseite
+- Button „An Tochtergesellschaften vererben" (nur bei Holding-Organisationen; kopiert den Kontext in alle
+  Töchter mit Governance-Modell Hierarchisch, rekursiv; Geteilt/Unabhängig bleiben unverändert)
+- Eine Organisation wird Holding (`isCorporateParent`), sobald ihr eine Tochter zugeordnet wird
+- Bei hierarchischem Governance-Modell liest die Tochter den Kontext der Muttergesellschaft
 
 **API-Endpoints:**
 ```
@@ -84,8 +101,9 @@ Keine eigenen Schritte: Tabelle `corporate_governance` kommt mit `doctrine:migra
 
 **Routen** (alle mit Locale-Präfix, `/de/…`):
 - `tenant_management_corporate_structure` (GET `/admin/tenants/corporate-structure`)
-- `tenant_management_set_parent` (POST, `ROLE_SUPER_ADMIN`)
-- `tenant_management_update_governance` (POST, Admin der Muttergesellschaft)
+- `tenant_management_set_parent` (POST `/admin/tenants/{id}/set-parent`, `ROLE_SUPER_ADMIN`)
+- `tenant_management_update_governance` (POST `/admin/tenants/{id}/update-governance`, Admin der Muttergesellschaft)
+- `app_group_report_*` (Konzern-Reports, `ROLE_GROUP_CISO` / `ROLE_KONZERN_AUDITOR`)
 - `api_corporate_structure_*` (11 JSON-Routen in `CorporateStructureController`, `ROLE_ADMIN`)
 
 ---
@@ -99,7 +117,7 @@ Keine eigenen Schritte: Tabelle `corporate_governance` kommt mit `doctrine:migra
 **Verhalten:**
 - ISMS-Kontext wird vom Parent geerbt
 - Tochtergesellschaft folgt allen Parent-Richtlinien
-- Keine lokale Autonomie
+- Keine lokale Autonomie; je Bereich (Maßnahmen, Risiken, Assets, Dokumente, Lieferanten) sind die Datensätze der Muttergesellschaft sichtbar
 
 **Use Case:** Zentral verwaltete Konzerne
 
@@ -119,7 +137,7 @@ Keine eigenen Schritte: Tabelle `corporate_governance` kommt mit `doctrine:migra
 **Beschreibung:** Vollständige Autonomie
 
 **Verhalten:**
-- Kein Zugriff auf Parent-Ressourcen
+- Keine Vererbung von Kontext und Datensätzen der Muttergesellschaft
 - Eigenes ISMS-Management
 - Nur organisatorische Zugehörigkeit
 
@@ -234,37 +252,39 @@ POST /api/corporate-structure/propagate-context/{id}
 
 ### Corporate Structure Seite
 
-**Route:** `/admin/tenants/corporate-structure`
+**Route:** `/admin/tenants/corporate-structure` (Titel „Konzernstruktur")
 
 **Features:**
-- Übersicht aller Konzerngruppen
-- Statistiken (Gruppen, Standalone, Gesamt)
-- Hierarchische Darstellung mit Indentation
-- Set-Parent-Modal
-- Update-Governance-Modal
+- Abschnitt „Organisationsgruppen" mit allen Konzerngruppen
+- Kennzahlen: Gruppen, Eigenständig, Gesamt
+- Hierarchische Darstellung mit Einrückung und Governance-Badge pro Tochter
+- „Eigenständige Organisation": Liste ohne Konzernzugehörigkeit mit Button „Muttergesellschaft zuordnen" (`ROLE_SUPER_ADMIN`)
+- Pro Tochter: „Governance aktualisieren" (Zahnrad), Ansehen, „Muttergesellschaft entfernen" (`ROLE_SUPER_ADMIN`)
+- Dialog Muttergesellschaft zuordnen: Tochtergesellschaft, Muttergesellschaft, Governance-Modell
+  (Hierarchisch (100% Muttergesellschaft) / Geteilte Verantwortung / Unabhängig)
 
-### Tenant Detail Seite
+### Organisations-Detailseite
 
-**Route:** `/admin/tenants/{id}`
+**Route:** `/admin/tenants/{id}` (**Administration → Organisationen**, Organisation öffnen; Abschnitte nur bei Konzernzugehörigkeit)
 
-**Neue Sektionen:**
+#### 1. Konzernstruktur
+- Muttergesellschaft mit Link
+- Governance-Modell als Badge
+- Hierarchietiefe
+- Liste der Tochtergesellschaften
+- Link „Unternehmensstruktur anzeigen"
 
-#### 1. Corporate Structure Information
-- Parent-Anzeige mit Link
-- Governance-Modell Badge
-- Hierarchieebene
-- Liste der Subsidiaries
+#### 2. Vererbung
+- Effektiver ISMS-Kontext (eigen oder geerbt von …)
+- Button „An Tochtergesellschaften vererben" (nur Holding-Organisationen)
 
-#### 2. ISMS Context & Organization
-- Effektiver ISMS-Kontext
-- Vererbungsstatus
-- Propagierungs-Button (nur für Parents)
+#### 3. Granulare Governance-Regeln (nur bei Organisationen mit Muttergesellschaft)
+- Regelliste je Geltungsbereich
+- Button „Add Rule" (Dialog: Geltungsbereich, Geltungsbereich ID, Governance-Modell)
+- Löschen pro Regel (die Standard-Regel kann nicht gelöscht werden)
 
-#### 3. Granular Governance Rules
-- Liste aller Rules gruppiert nach Scope
-- Add-Rule-Button
-- Delete-Button pro Rule
-- Loading-State
+Reiter **ISMS Kontext** zeigt den Kontext der Organisation; die Konzernfelder (Muttergesellschaft, Holding,
+NIS2-Klassifikation je Rechtsperson) pflegt das Organisationsformular.
 
 ---
 
@@ -303,7 +323,7 @@ CREATE TABLE corporate_governance (
 
 ### Problem: 404 "Tenant not found"
 
-**Ursache:** Gelöschter Tenant wird noch referenziert
+**Ursache:** Gelöschte Organisation (Tabelle `tenant`) wird noch referenziert
 
 **Lösung:**
 1. Event Subscriber aktiviert? → Prüfe `src/EventSubscriber/TenantNotFoundSubscriber.php`
@@ -323,13 +343,13 @@ CREATE TABLE corporate_governance (
 3. API-Response analysieren
 
 **Typische Fehler:**
-- 403 Forbidden → Fehlende ROLE_ADMIN, Tenant außerhalb des eigenen Baums oder CSRF-Token fehlt
-- 404 Not Found → Tenant existiert nicht
+- 403 Forbidden → Fehlende ROLE_ADMIN, Organisation außerhalb des eigenen Baums oder CSRF-Token fehlt
+- 404 Not Found → Organisation existiert nicht
 - 500 Server Error → Prüfe Logs: `var/log/dev.log`
 
 ### Problem: Circular Reference beim Parent-Setzen
 
-**Ursache:** Tenant soll eigener Parent werden
+**Ursache:** Die neue Zuordnung würde einen Kreis in der Hierarchie bilden (z.B. eigene Muttergesellschaft)
 
 **Validierung:** Bereits implementiert in `CorporateStructureService::validateStructure()`
 
@@ -350,32 +370,32 @@ WHERE t1.id = t1.parent_id
 ### Manuelle Tests
 
 #### Test 1: Hierarchie erstellen
-1. Gehe zu `/admin/tenants/corporate-structure`
-2. Klicke bei einem Standalone-Tenant auf "Muttergesellschaft zuweisen"
-3. Wähle Parent und Governance-Modell
+1. Gehe zu **Administration → Konzernstruktur** (`/admin/tenants/corporate-structure`)
+2. Klicke bei einer eigenständigen Organisation auf "Muttergesellschaft zuordnen"
+3. Wähle Muttergesellschaft und Governance-Modell
 4. Speichern
-5. **Erwartung:** Tenant erscheint unter Parent in Hierarchie
+5. **Erwartung:** Organisation erscheint unter der Muttergesellschaft in der Hierarchie
 
 #### Test 2: Granulare Governance
-1. Öffne Tenant-Detail-Seite eines Subsidiary
-2. Scrolle zu "Granulare Governance-Regeln"
-3. Klicke "Regel hinzufügen"
-4. Wähle Scope `control`, ID `A.5.1`, Modell `hierarchical`
+1. Öffne die Organisations-Detailseite einer Tochter
+2. Scrolle zu den granularen Governance-Regeln
+3. Klicke "Add Rule"
+4. Wähle Geltungsbereich Maßnahme (`control`), ID `A.5.1`, Modell Hierarchisch
 5. Speichern
 6. **Erwartung:** Regel erscheint in Liste mit Badge
 
 #### Test 3: ISMS-Kontext-Propagierung
-1. Als Parent-Tenant: Erstelle/Ändere ISMS-Kontext
-2. Gehe zu Parent-Tenant-Detail-Seite
-3. Klicke "An Tochtergesellschaften verteilen"
+1. Als Muttergesellschaft: Erstelle/ändere den Kontext unter **ISMS Kern → ISMS Kontext**
+2. Gehe zur Detailseite der Muttergesellschaft
+3. Klicke "An Tochtergesellschaften vererben"
 4. Bestätige
-5. **Erwartung:** Alert "ISMS context propagated to X subsidiary(ies)"
-6. **Prüfe:** Subsidiary hat jetzt gleichen ISMS-Kontext
+5. **Erwartung:** Rückmeldung mit der Zahl aktualisierter Tochtergesellschaften
+6. **Prüfe:** Hierarchisch geführte Töchter haben jetzt den gleichen ISMS-Kontext
 
-#### Test 4: Multi-Tenant-Check
-1. Deaktiviere alle Tenants außer einem
+#### Test 4: Einzel-Organisations-Hinweis
+1. Deaktiviere alle Organisationen außer einer
 2. Navigiere zu `/admin/tenants/corporate-structure`
-3. **Erwartung:** Info-Hinweis „nur ein Mandant“
+3. **Erwartung:** Hinweis „Einzel-Organisations-Modus“
 
 ### Automatisierte Tests
 
@@ -390,5 +410,5 @@ php bin/phpunit tests/Controller/CorporateStructureControllerTest.php \
 
 1. **Keine Drag & Drop UI** für Hierarchie-Änderungen
 2. **Keine Bulk-Operations** für Governance-Rules
-3. **Keine Visualisierung** als Baum-Diagramm
+3. **Keine grafische Baum-Darstellung** (Portfolio → Konzern-Struktur zeigt die Hierarchie nur lesend als Liste)
 4. **Keine Benachrichtigungen** bei Propagierung

@@ -24,3 +24,7 @@ services:
 volumes:
   vendor_data:
     driver: local
+  var_cache:
+    driver: local
+  var_log:
+    driver: local

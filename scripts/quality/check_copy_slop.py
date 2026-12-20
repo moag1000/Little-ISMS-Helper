@@ -67,10 +67,10 @@ CODE_RULES = {
     "en": [RULES["en"][0], ("exclamation", CODE_EXCLAMATION), RULES["en"][2]],
 }
 # A literal that is a key / class / selector / identifier, not a sentence: lowercase tokens only.
-KEY_SHAPED = re.compile(r"^[a-z0-9_%@#:.\-]+(?:[.\-/][a-z0-9_%@:\-]+)*$")
+KEY_SHAPED = re.compile(r"^[a-z0-9_%@#:.\-]+(?:/[a-z0-9_%@:\-]+(?:\.[a-z0-9_%@:\-]+)*)*$")
 URL_OR_PATH = re.compile(r"^(?:[a-z][a-z0-9+.-]*:)?//|^/\S*$|^\S+/\S+$|^https?:", re.I)
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
-SCRIPT_STYLE = re.compile(r"<(script|style)\b[^>]*>(.*?)</\1\s*>", re.S | re.I)
+SCRIPT_STYLE = re.compile(r"<(script|style)\b[^>]*>(.*?)</\1\b[^>]*>", re.S | re.I)
 TWIG_ANY = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.S)
 TWIG_OUTPUT = re.compile(r"\{\{(.*?)\}\}", re.S)
 TAG = re.compile(r"<[^>]*>", re.S)

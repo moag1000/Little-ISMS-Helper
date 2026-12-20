@@ -4,7 +4,7 @@ description: Expert for Business Continuity Management (BCM) with deep knowledge
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
-> **ISO-Belegstand 2026-12-05:** Kapitel- und Unterkapitelnummern sowie Wortlautangaben zu ISO 22301 und ISO 22313 sind nicht am Normtext oder einer Verlagsvorschau geprüft (Online-Vorschau nicht abrufbar); vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
+> **ISO-Belegstand 2026-12-19:** Ausgaben (iso.org): ISO 22301:2019 (gültig, mit Amd 1:2024 „Climate action changes“, zur Überarbeitung vorgemerkt) und ISO 22313:2020 (gültig, zur Überarbeitung vorgemerkt); die Vorgänger 2012 sind zurückgezogen. Die Gliederung von ISO 22301:2019 ist am Verlags-Inhaltsverzeichnis geprüft (`iso-22301-reference.md`); Wortlautangaben und die Gliederung von ISO 22313 sind nicht am Normtext geprüft, vor dem Zitieren die Norm öffnen. Geprüft ist nur ISO/IEC 27001:2022 / 27002:2022 (siehe isms-specialist).
 
 
 # BCM Specialist Agent

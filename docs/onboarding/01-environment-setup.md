@@ -8,25 +8,26 @@ native PHP-FPM, and shared-hosting. Pick the one that matches your setup.
 - PHP 8.5+ with extensions: `intl`, `mbstring`, `pdo_mysql`, `xml`, `curl`, `zip`, `gd`
 - Composer 2.x
 - MySQL 8.0+ / MariaDB 10.11+ / PostgreSQL 16+
-- Node.js 20+ (for `importmap:install` asset pipeline)
+- Node.js 24 (only for JS tests and Playwright: `npm run test:js`, `npm run e2e`; CI uses 24). `importmap:install` needs no Node.
 - Git
 
 ---
 
 ## Path A — Docker (Recommended for New Contributors)
 
-The project ships with three compose files:
+The project ships with these compose files (`docker-compose.instance.yml` is for hosted instances, not for development):
 
 | File | Purpose |
 |---|---|
-| `docker-compose.yml` | Base definition (app + db + mail) |
+| `docker-compose.yml` | Base definition (app + db + MailHog) |
 | `docker-compose.dev.yml` | Dev override: bind-mount, Xdebug, hot-reload |
 | `docker-compose.prod.yml` | Production override: optimised build, no Xdebug |
+| `docker-compose.instance.yml` | Per-instance setup, see `.github/workflows/instance.yml` |
 
 ### Start the development stack
 
 ```bash
-# Start all services (app, MySQL, Mailpit for local mail capture)
+# Start all services (app, MariaDB, MailHog for local mail capture)
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
 
 # Check that all containers are healthy
@@ -47,16 +48,16 @@ php bin/console isms:load-annex-a-controls
 php bin/console app:generate-regulatory-workflows
 ```
 
-The app is now available at `http://localhost:8080` (or whichever port is mapped in
-`docker-compose.yml`).
+The app is now available at `http://localhost:8000` (`APP_PORT`, HTTPS on `APP_PORT_HTTPS`,
+default 8443). MailHog web UI: `http://localhost:8025`. First start runs the setup wizard.
 
 ### Key Docker notes
 
 - The dev override uses a bind-mount (`./:/var/www/html:cached`), so code changes on the
   host are reflected immediately — no container rebuild required.
 - `vendor/` and `var/cache/` are named volumes to avoid performance penalties on macOS.
-- Xdebug is enabled in the `development` build target. Set `XDEBUG_MODE=debug` in your
-  IDE run configuration and connect to port 9003.
+- The `development` build target (`docker-compose.dev.yml`) is the one with Xdebug; check
+  the `Dockerfile` for the configured mode and port.
 
 ---
 
@@ -94,7 +95,7 @@ symfony serve --no-tls # HTTP only
 
 ```bash
 cp .env .env.local
-# Set DATABASE_URL, APP_SECRET, MAILER_DSN in .env.local
+# Set DATABASE_URL (or DB_USER/DB_PASS/DB_HOST/DB_PORT/DB_NAME), APP_SECRET, MAILER_DSN in .env.local
 
 composer install
 php bin/console importmap:install
@@ -189,9 +190,9 @@ access. See `docs/user-guide/QUICK_FIX.md`.
 php bin/console app:create-screenshot-user
 ```
 
-Creates demo users for each RBAC persona (ADMIN, MANAGER, AUDITOR, CISO, DPO,
-RISK_MANAGER, COMPLIANCE_MANAGER). Useful for local testing of persona-gated
-dashboards.
+Creates one idempotent demo user (dev/test only) with `ROLE_SUPER_ADMIN`, `ROLE_MANAGER`,
+`ROLE_AUDITOR` and `ROLE_DPO`; `scripts/screenshots/capture.mjs` uses it. For other personas,
+assign roles in `/admin/users`.
 
 ### Reference data (required for normal operation)
 
@@ -207,12 +208,10 @@ php bin/console app:generate-regulatory-workflows   # regulatory workflow defini
 
 ### PREPARE/EXECUTE migrations silently fail
 
-Seventeen legacy migrations (Phase 8, `20260418*`-`20260420*`) use a
-`SET @sql := IF(...); PREPARE; EXECUTE; DEALLOCATE` pattern. Doctrine records
-the migration as executed but the DDL never runs. Symptoms: `Column not found`.
-
-**Do not copy this pattern.** New migrations must use plain `ALTER TABLE` /
-`CREATE TABLE IF NOT EXISTS`.
+A `SET @sql := IF(...); PREPARE; EXECUTE; DEALLOCATE` migration is recorded by
+Doctrine as executed, but the DDL never runs. Symptom: `Column not found`.
+Gate 33 blocks new ones. Use plain `ALTER TABLE` / `CREATE TABLE IF NOT EXISTS`
+(CLAUDE.md, "Common Pitfalls" item 6).
 
 ### DDL migrations need `isTransactional(): false`
 
@@ -220,7 +219,7 @@ MySQL implicitly commits on `ALTER TABLE` / `CREATE TABLE`, which invalidates
 Doctrine's per-migration `SAVEPOINT`. Running more than one DDL migration in a
 single `migrate` call fails with `SAVEPOINT DOCTRINE_X does not exist`.
 
-Add this override to every migration that contains DDL:
+Add this override to every migration that contains DDL (details: CLAUDE.md, "Common Pitfalls" item 6):
 
 ```php
 public function isTransactional(): bool
@@ -236,7 +235,7 @@ every diff-generated migration.
 
 ```bash
 php bin/console cache:clear
-# or touch public/index.php to invalidate OPcache
+# and reload PHP-FPM (or touch public/index.php) to drop OPcache
 ```
 
 ### Missing `intl` extension

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Little ISMS Helper includes a **complete multi-tenancy system** that allows multiple organizations (tenants) to use the same application instance while keeping their data completely separated.
+Little ISMS Helper includes a **complete multi-tenancy system** that allows multiple organizations (tenants) to use the same application instance while keeping their data completely separated. In the UI a tenant is called **Organisation** (German) / **Organization** (English); *tenant* is the technical term used in code, routes and tables.
 
 ## Core Components
 
@@ -15,9 +15,11 @@ The Tenant entity represents an organization/client in the system.
 - `name` (string) - Tenant display name
 - `description` (text, optional) - Tenant description
 - `azureTenantId` (UUID, optional) - Azure AD tenant ID for SSO
-- `isActive` (boolean) - Tenant activation status
-- `status` (string) - lifecycle status (`Tenant::STATUS_*`)
-- `settings` (JSON, optional) - Tenant-specific settings override
+- `status` (string) - lifecycle status (`Tenant::STATUS_*`): `draft`, `active`, `suspended`, `terminated`, `archived`
+  (workflow `tenant_lifecycle`, `config/workflows/tenant.yaml`)
+- `isActive` (boolean) - legacy flag, kept in step with `status` (only `active` is true)
+- `activeModules` (JSON, optional) - module selection of the organisation; empty = instance default (see `docs/MODULE_GATING_GUIDE.md`)
+- `settings` (JSON, optional) - internal settings bag, see *Tenant Settings* below
 - `logoPath` (string, optional) - Path to tenant logo
 - `createdAt` / `updatedAt` - Timestamps
 
@@ -98,7 +100,7 @@ Set the context through `TenantContext` (it syncs the filter parameter), not via
 
 ### Admin Portal Access
 
-Navigate to: `/admin/tenants`
+Navigate to **Administration > Admin Panel > Organisation > Organisationen** (`/admin/tenants`).
 
 **Required Role:** `ROLE_ADMIN` (the `TENANT_*` permissions), scoped to the organisation:
 
@@ -106,9 +108,9 @@ Navigate to: `/admin/tenants`
 |---|---|---|
 | List, corporate structure | Own organisation and its subsidiaries | All organisations |
 | Show, edit, organisation context, ISMS context, remove user | Own organisation and its subsidiaries | All organisations |
-| Edit code, active flag, parent, corporate-parent flag, Azure tenant ID, raw settings | Read-only | Yes |
+| Edit code, parent, corporate-parent flag, Azure tenant ID (`TenantType::OPERATOR_FIELDS`) | Read-only | Yes |
 | Governance model of a subsidiary | Admin of the parent organisation | Yes |
-| Create, activate/deactivate, delete, set parent, add (move) a user | No | Yes |
+| Create, change status (activate/suspend/reactivate), delete, set parent, add (move) a user | No | Yes |
 
 Restructuring through the corporate-structure view
 (`POST /api/corporate-structure/set-parent`): an organisation admin may move a
@@ -121,27 +123,25 @@ only; organisation admins use the API endpoint.
 
 ### Features
 
-1. **Tenant List** (`/admin/tenants`)
-   - View all tenants
-   - Filter: All / Active / Inactive
-   - Statistics: Total, Active, Inactive counts
-   - Columns: Code, Name, Description, Azure Tenant ID, Status, User Count
+1. **Tenant List** (`/admin/tenants`, "Organisationsverwaltung")
+   - Organisations of the admin's tree (operator: all)
+   - Filter: Alle / Aktiv / Inaktiv, counts per state
+   - Columns: Logo, Code, Name, Users, Azure Tenant ID, Status, Created
+   - Operators see a notice with the number of accounts without an organisation
+     (links to user management and data repair)
 
 2. **Create Tenant** (`/admin/tenants/new`)
-   - Tenant Code (unique identifier)
-   - Tenant Name
-   - Description (optional)
-   - Azure Tenant ID (optional)
-   - Active Status (checkbox)
-   - Logo (image upload)
-   - Settings (JSON, `ROLE_SUPER_ADMIN` only)
+   - Tabs *Allgemein* (name, code, description, logo, legal name/form, LEI, reporting currency, NACE),
+     *Konzernstruktur* (parent, corporate-parent flag, notes), *Integration* (Azure tenant ID,
+     NIS-2 classification/sector/contact), *Einstellungen* (read-only view of the stored settings)
+   - The code is generated from the name when empty and cannot be changed by organisation admins
+   - New organisations start `active`; there is no raw JSON editing of `settings`
 
 3. **View Tenant** (`/admin/tenants/{id}`)
-   - Tenant information
+   - Tenant information, setup progress (organisation profile, ISMS context)
    - Statistics: Total Users, Active Users, Inactive Users
-   - User list (showing first 10 users)
-   - Settings display (if configured)
-   - Actions: Edit, Activate/Deactivate, Delete
+   - Tabs *Details*, *ISMS Kontext*, *Benutzer* (add by e-mail, remove)
+   - Actions: Bearbeiten, Compliance-Einstellungen, Organisationsprofil, status change, Löschen (danger zone)
 
 4. **Edit Tenant** (`/admin/tenants/{id}/edit`)
    - Update all tenant properties
@@ -149,15 +149,19 @@ only; organisation admins use the API endpoint.
    - Help sidebar with field descriptions
 
 5. **Tenant Actions**
-   - **Activate/Deactivate**: Toggle tenant status (POST `/admin/tenants/{id}/toggle`)
-   - **Delete**: Remove tenant (only if no users assigned)
+   - **Status** (POST `/admin/tenants/{id}/toggle`, operator only): the next transition of `tenant_lifecycle`
+     (Aktivieren, Sperren, Reaktivieren). Suspending and reactivating need a reason (audit log) and a
+     four-eyes countersignature by a second super admin; `terminate` and `archive` exist in the workflow
+     but have no button (`TenantStatusService::STATUS_TRANSITIONS` knows only activate, suspend, reactivate).
+   - **Delete**: Remove tenant (operator only, only if no users assigned)
    - **Corporate structure** (`/admin/tenants/corporate-structure`), set parent, governance model,
      add/remove user, organisation context
 
 ## Tenant Settings
 
-`settings` is a free JSON column read by individual services (e.g. MRIS KPI and policy-section
-approval settings). There is no generic override mechanism. Branding for generated policy PDFs
+`settings` is an internal JSON column read by individual services (e.g. MRIS KPI and policy-section
+approval settings), shown read-only on the form's *Einstellungen* tab; the parts have their own editors
+(organisation profile, MRIS KPI toggle, TISAX). There is no generic override mechanism. Branding for generated policy PDFs
 (letterhead, logo, colours, font) is a separate entity, `TenantBranding` (1:1 with Tenant).
 
 ## Logo Upload
@@ -251,7 +255,7 @@ $tenantContext->setCurrentTenantById($tenantId);
 3. **User Assignment:**
    - Users must belong to exactly one tenant
    - Tenant cannot be deleted if users are assigned
-   - Deactivating tenant blocks all user logins for that tenant
+   - A suspended (inactive) tenant blocks the logins of its users; only `ROLE_SUPER_ADMIN` still gets in (`UserChecker`)
 
 ## Upgrade notes — 3.15.3 security release
 
@@ -295,7 +299,7 @@ logs every change in the `doctrine:migrations:migrate` output):
    are assigned to it (instance operators stay without organisation). With
    several organisations nothing is assigned; the affected e-mail addresses
    are listed in the migration output and a `ROLE_SUPER_ADMIN` must assign
-   them under *Admin → Users*.
+   them under *Admin → Benutzer*.
 
 **Phantom-repaired installs:** if migrations were marked as executed
 without running them (`/quick-fix` phantom repair, `doctrine:migrations:version
@@ -331,7 +335,7 @@ web UI for this.
   admin's organisation. The import no longer says an e-mail "already
   exists"; the per-row message is generic. An async user export can only be
   downloaded by the user who started it (or a `ROLE_SUPER_ADMIN`).
-- **Organisation pages:** *Admin → Organisations* only lists and opens the
+- **Organisation pages:** *Admin → Organisationen* only lists and opens the
   accessible tree (404 otherwise). Adding a user to an organisation requires
   that the admin may edit the user; making users organisation-less and
   re-parenting outside the own tree are `ROLE_SUPER_ADMIN` only.
@@ -423,7 +427,7 @@ web UI for this.
   definitions stay its own. Quick-Fix no longer hands them to the first
   organisation (that left every other organisation's incident page without its
   workflow step).
-- **Sample data** from Admin → Modules is imported into the admin's current
+- **Sample data** from Admin → Module is imported into the admin's current
   organisation, never into "the default" or the first one.
 - **Lifecycle overrides** (`/admin/lifecycle-overrides`) exist only for
   workflows of organisation-owned records. Tenant, role, permission, policy
@@ -582,22 +586,19 @@ local account with the same e-mail — including `ROLE_SUPER_ADMIN`. Now:
 - an account already bound to another Azure object id, or to an SSO
   provider record, is not re-bound;
 - the privileged exclusion does **not** cover organisation admins
-  (`ROLE_ADMIN`): with the default `true` they stay linkable by e-mail;
-- `AZURE_ALLOW_EMAIL_LINKING` (default `true` for backward compatibility of
-  existing single-tenant setups) switches linking of ordinary accounts by
-  e-mail off. **Recommendation:** set `AZURE_ALLOW_EMAIL_LINKING=false` once
-  your accounts are linked (every user has signed in via Azure at least
-  once). With `false` a first Azure login of an existing, unlinked account is
-  refused with the same message as above; the password login stays
-  available.
+  (`ROLE_ADMIN`): with `AZURE_ALLOW_EMAIL_LINKING=true` they stay linkable by e-mail;
+- `AZURE_ALLOW_EMAIL_LINKING` is **`false` by default** (`.env`, since S9; it was `true` in 3.15.3).
+  Only `true` links ordinary accounts by e-mail, and then only when the directory vouches for the
+  address (`email_verified`, Entra optional claim `xms_edov`). With `false` a first Azure login of an
+  existing, unlinked account is refused with the same message as above; the password login stays
+  available. Link accounts by hand (*SSO-Verknüpfung*) or sign in once with the option on.
 - **SAML without the `objectidentifier` claim:** no Azure object id is ever
   stored, so the link is the SAML NameID stored on the account's last SAML
   login (`azureMetadata.saml_nameid`). With `AZURE_ALLOW_EMAIL_LINKING=false`
   an account signs in via SAML only if it has signed in via SAML before with
   the same NameID; every other existing account is refused, and privileged
   accounts can only use SAML once they have such a stored binding. Configure
-  the Entra app to emit `objectidentifier` (default) before switching to
-  `false`.
+  the Entra app to emit `objectidentifier` (default).
   The NameID fallback is only as strong as the NameID: use an immutable one
   (UPN or persistent NameID, the Entra default) — if NameID is mapped to
   `user.mail`, the "binding" is an e-mail match again. Rows written before
@@ -710,7 +711,7 @@ endpoints with a module switched off will start failing after the upgrade.
 reachable before they were gated. An instance file written by an older release
 does not list them, so they are treated as active as long as the file carries
 no `gating_baseline` marker. Nothing to do on upgrade. The marker is written
-the next time a module selection is saved (Admin -> Modules, setup wizard,
+the next time a module selection is saved (Admin -> Module, setup wizard,
 industry preset); from then on a module missing from the file is really
 inactive. New installs get the marker from `config/active_modules.yaml.dist`.
 Organisations with their own module selection are not affected by this

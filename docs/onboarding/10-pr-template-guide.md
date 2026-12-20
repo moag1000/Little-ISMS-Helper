@@ -24,44 +24,24 @@ Keep titles under 72 characters. The title drives the CHANGELOG entry for
 
 ## Expected PR Description Sections
 
-```markdown
-## Description
-One paragraph: what changed and why, from the user's perspective.
+The template is `.github/PULL_REQUEST_TEMPLATE.md`; GitHub fills it in. Its sections:
+Summary, Type of change, How tested, Compliance / Security checklist, CHANGELOG, Related.
 
-## Type of Change
-- [ ] Bug fix (non-breaking)
-- [ ] New feature (non-breaking)
-- [ ] Breaking change (existing behaviour changes)
-- [ ] Documentation update
-- [ ] Refactor / performance (no behaviour change)
+What to add beyond the template, by tier (CLAUDE.md, "Pflichtprogramm je PR" is authoritative):
 
-## Related Issues
-Closes #123
-<!-- or: Refs #456 if not fully resolved -->
+- **Tier 0 (docs only)**: `python3 scripts/quality/run_gates.py --tier 0`; `lint:twig` if a template was touched.
+- **Tier 1 (UI)**: `--tier 1`, `php bin/console lint:twig templates/`, vitest (`npm run test:js`), targeted tests.
+- **Tier 2 (code without rights or writes)**: `--tier 2`, `vendor/bin/phpstan analyse`, targeted PHPUnit,
+  and answers to the Five Questions 3-5 in the PR text.
+- **Tier 3 (write paths, rights, tenants, lifecycle, migration, restore, import, REST/MCP, jobs, auth, workflows)**:
+  `--tier 3`, all five questions answered in two sentences each, a mutation counter-test (fixture or a line in
+  `scripts/README.md`), `main` merged in, open PRs checked for shared files.
 
-## Changes Made
-- Bullet list of significant additions / modifications
-- Include entity changes, migration files, new services, template changes
-- If you bumped a god-class baseline: explain why growth was justified
-
-## Pre-PR Checklist (local)
-- [ ] `find src -name "*.php" -print0 | xargs -0 -n1 php -l` — no syntax errors
-- [ ] `php bin/console lint:container` — no DI wiring errors
-- [ ] `php bin/console lint:twig templates/` — all templates valid
-- [ ] Targeted tests pass: `php bin/phpunit tests/[affected-directory]/`
-- [ ] `python3 scripts/quality/check_twig_macro_scope.py` — embed scope clean
-- [ ] No competitor product names in changed files
-
-## Testing
-- [ ] Targeted unit/integration tests added or updated
-- [ ] Manual testing completed (describe scenario briefly)
-- [ ] Screenshots attached if UI changed
-
-## Migration Notes (if applicable)
-- Migration file: `migrations/Version20260601120000.php`
-- `isTransactional(): false` added for DDL? Yes / No
-- Baseline bumps: `scripts/quality/baselines/god_class_size.txt` — justified by [reason]
-```
+Before every push: `php -l` on changed files, `php bin/console lint:container`, and
+`lint:twig templates/` if templates changed. If you changed what an operator must do on update
+(env variable, web-server rule, data-moving migration, re-login, breaking API/MCP change, role
+rights), add it to the next release section of `UPGRADE.md`. For migrations state whether
+`isTransactional(): false` is set for DDL. If a god-class baseline moved, say why (it may only shrink).
 
 ---
 
@@ -71,16 +51,20 @@ Commit types and their CHANGELOG visibility:
 
 | Type | Version bump | CHANGELOG section | Visible to users |
 |---|---|---|---|
-| `feat:` | minor | "Features" | Yes |
-| `fix:` | patch | "Bug Fixes" | Yes |
-| `feat!:` / `BREAKING CHANGE:` | major | "Breaking Changes" | Yes |
-| `refactor:` | none | hidden | No |
-| `perf:` | none | hidden | No |
+| `feat:` | minor | "Added" | Yes |
+| `fix:` | patch | "Fixed" | Yes |
+| `feat!:` / `BREAKING CHANGE:` | major | by type | Yes |
+| `perf:` | none | "Performance" | Yes |
+| `refactor:` | none | "Changed" | Yes |
+| `revert:` | none | "Reverted" | Yes |
+| `docs:` | none | "Documentation" | Yes |
+| `build:` | none | "Build" | Yes |
 | `test:` | none | hidden | No |
-| `docs:` | none | hidden | No |
 | `chore:` | none | hidden | No |
 | `ci:` | none | hidden | No |
 | `style:` | none | hidden | No |
+
+Source: `release-please-config.json` (`changelog-sections`). CHANGELOG.md is not edited by hand.
 
 Use `feat:` only for genuinely user-visible additions. Use `fix:` only for
 actual bug corrections. Misusing these types inflates version numbers
@@ -96,11 +80,10 @@ When a PR was partially or fully generated with AI assistance, add a
 ```
 feat(bcm): add BCM officer persona dashboard
 
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+Co-Authored-By: <assistant name and model> <noreply@anthropic.com>
 ```
 
-This is required for transparency and audit trail purposes under the project's
-AI-usage disclosure policy.
+The tool in use adds its own attribution lines to commit messages and PR bodies; keep them.
 
 ---
 
@@ -112,13 +95,12 @@ Do not name competing ISMS tools, GRC platforms, or ISMS-adjacent SaaS
 products in source code, comments, documentation, or CHANGELOG entries.
 Referencing standards and frameworks (ISO, BSI, NIST, NIS2, DORA) is fine.
 
-CI gate: `check_no_competitor_names.sh` — direct fail on push.
+Gate 7: `check_no_competitor_names.sh` (tier 0) — direct fail.
 
 ### No WIP Commits in PRs
 
-Squash WIP/temp/fixup commits before requesting review. Use
-`git rebase -i HEAD~N` to clean up. Each commit in the PR should be
-independently deployable (even if not merged individually).
+Keep the history of the PR clean before requesting review (the PR is squash-merged, but
+reviewers read the commits). Each commit should build on its own.
 
 ### One Logical Change Per PR
 
@@ -130,21 +112,17 @@ Split large features into reviewable units:
 This is a guideline, not a hard rule — use judgement for tightly coupled
 changes.
 
-### Rebase Before Merge
+### Keep Up With `main`
 
-Always rebase onto `main` before requesting final review:
-```bash
-git fetch origin
-git rebase origin/main
-```
+For a tier-3 PR, merge `main` into your branch before the final push and check open PRs for shared
+files (CLAUDE.md, "Pflichtprogramm je PR"). Long-lived feature branches: update early. The PR is
+squash-merged into `main`, so branch history does not reach `main`.
 
-The maintainer will squash-merge into `main`. Do not merge `main` into your
-feature branch (creates noise in the linear history).
+### Merging
 
-### Auto-Merge on Green CI
-
-PRs from co-maintainers with fully green CI may be squash-merged by the
-author without waiting for a second review, unless the PR touches:
+Own PRs are squash-merged by the author once CI is fully green for the exact head SHA (there is
+no branch protection, so check it yourself). After a failure re-run only the failed jobs; do not
+restart CI without a reason. Without a second review unless the PR touches:
 - Security voters or authentication
 - Multi-tenant isolation logic
 - Database migrations with destructive DDL

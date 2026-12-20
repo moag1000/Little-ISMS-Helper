@@ -1,27 +1,24 @@
 # Browser E2E Test Suite (Playwright)
 
-Functional happy-path browser tests for Little ISMS Helper. Foundation laid in
-PR `feat(e2e): Playwright test suite foundation`.
+Functional happy-path browser tests for Little ISMS Helper (Playwright, config in
+`playwright.config.ts`).
 
 ## Layout
 
 ```
-tests/e2e/
-├── fixtures/          # auth helpers, test-data builders
-│   ├── auth.ts        # loginAs(role) — wraps the Symfony login form
-│   └── data.ts        # unique entity-name builders
-├── page-objects/      # one file per main entity
-│   ├── AssetPage.ts
-│   ├── RiskPage.ts
-│   ├── IncidentPage.ts
-│   └── DataBreachPage.ts
-├── specs/             # 15 happy-path specs, numbered for ordering
-│   ├── 01-login.spec.ts
-│   ├── 02-asset-crud.spec.ts
-│   └── ...
+tests/E2e/
+├── fixtures/          # auth.ts (loginAs), data.ts (unique names), i18n.ts
+├── page-objects/      # AssetPage, RiskPage, IncidentPage, DataBreachPage
+├── specs/             # numbered golden-path specs (01-login ... 17-policy-wizard-step),
+│                      # a11y-axe, route-smoke, scenarios-smoke
+├── coverage/          # persona-routes.yaml + scenarios/*.yaml (see docs/BROWSER_COVERAGE.md)
 ├── tsconfig.json      # TypeScript options scoped to e2e
 └── README.md          # you are here
 ```
+
+`npm run e2e:list` lists every test. The route sweep and the form scenarios are described
+in [`docs/BROWSER_COVERAGE.md`](../../docs/BROWSER_COVERAGE.md); the workflow scenarios in
+[`docs/testing/E2E_WORKFLOWS.md`](../../docs/testing/E2E_WORKFLOWS.md).
 
 ## Running locally
 
@@ -70,7 +67,7 @@ The suite shares the screenshot-user fixture (see
 | `E2E_BASE_URL`    | `http://127.0.0.1:8000`          |
 | `E2E_NO_WEBSERVER`| _unset_ — set `1` to skip boot   |
 
-That user has `SUPER_ADMIN + ADMIN + MANAGER + AUDITOR + DPO`, so the `role`
+That user has `ROLE_SUPER_ADMIN`, `ROLE_ADMIN`, `ROLE_MANAGER`, `ROLE_AUDITOR`, `ROLE_USER` and `ROLE_DPO`, so the `role`
 parameter on `loginAs(page, 'admin' | 'manager' | 'auditor' | ...)` is currently
 advisory. When per-role isolation matters, swap to a fresh `app:create-screenshot-user
 --email=...` per role.
@@ -91,7 +88,7 @@ password })`.
 
 ## Test-data lifecycle
 
-**Today (foundation pass):** tests run against the shared screenshot-user
+**Today:** tests run against the shared screenshot-user
 tenant. Each test creates entities with a unique-per-run suffix
 (`testEntityName(...)` from `fixtures/data.ts`), so concurrent or repeated
 runs do not collide on unique constraints. Stale rows accumulate; clean them
@@ -107,8 +104,7 @@ DELETE FROM data_breach WHERE title     LIKE 'E2E-%';
 
 **Planned upgrade:** per-test ephemeral tenants via
 `app:create-screenshot-user --tenant-code=e2e-<uuid>` + a teardown command
-(`app:drop-tenant <code>`). Out of scope for the foundation pass — see
-the open-questions block at the bottom of this README.
+(no such command exists yet). See the open-questions block at the bottom of this README.
 
 ## Debugging
 
@@ -117,7 +113,7 @@ the open-questions block at the bottom of this README.
 npm run e2e:debug
 
 # Re-run a single test file
-npx playwright test tests/e2e/specs/02-asset-crud.spec.ts
+npx playwright test tests/E2e/specs/02-asset-crud.spec.ts
 
 # Re-run a single test by name
 npx playwright test -g "admin can create"
@@ -131,16 +127,18 @@ Failure artefacts land in `var/playwright-results/` (per-test) and
 
 ## Visual regression
 
-Out of scope for this foundation. No snapshots are stored. All assertions are
+No snapshots are stored. All assertions are
 functional (URL, DOM, text content). If we add visual regression later, use
-`expect(page).toHaveScreenshot(...)` with a dedicated `playwright-visual.yml`
-workflow and a baseline branch (the noise floor of a multi-tenant app is too
+`expect(page).toHaveScreenshot(...)` with a dedicated workflow
+and a baseline branch (the noise floor of a multi-tenant app is too
 high for it to live in the main e2e pipeline).
 
 ## CI
 
-Triggered on every PR and push to `main` via `.github/workflows/e2e.yml`.
-HTML report is uploaded as an artefact on failure.
+The browser suites are **not** wired into CI: there is no Playwright workflow in
+`.github/workflows/`. Run them locally before a change that touches flows they cover.
+The one exception is the axe accessibility spec (next section). Vitest and Stylelint
+(`npm run test:js`, `npm run stylelint`) run in the "JS Unit Tests" job of `ci.yml`.
 
 ## Accessibility (axe)
 
@@ -161,8 +159,6 @@ missing there (importmap placeholders), so ARIA states set by JS may differ from
 - [ ] Cleanup teardown command for stale `E2E-%` rows.
 - [ ] Visual-regression baseline (out of scope here).
 - [ ] Multi-role isolation (per-role login users).
-- [ ] CI MySQL service container parity with `ci.yml` (currently the workflow
-      mirrors that exact recipe; deviation would risk schema-drift between PHPUnit
-      and E2E runs).
+- [ ] A CI job for the golden-path specs (none exists today).
 - [ ] Add specs for the missing skipped flows (SoA edit modal,
       CAPA closure, supplier-cloud-template).

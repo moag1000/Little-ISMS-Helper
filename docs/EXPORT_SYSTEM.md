@@ -6,7 +6,8 @@ Das Little ISMS Helper verfügt über ein professionelles Export-System mit **CS
 
 ### Implementierungsstatus
 
-Alle Routen tragen das Locale-Präfix (`/de/…`, `/en/…`).
+Alle Routen tragen das Locale-Präfix (`/de/…`, `/en/…`). Die Compliance-Exporte (`ComplianceExportController`)
+brauchen `ROLE_USER` und das Modul `compliance`; Risiko-Exporte `ROLE_USER` und das Modul `risks`.
 
 | Modul | CSV Export | Excel Export (Multi-Tab) | PDF Export | Status |
 |-------|-----------|--------------------------|------------|--------|
@@ -22,7 +23,8 @@ Alle Routen tragen das Locale-Präfix (`/de/…`, `/en/…`).
 
 ### Professional PDF Reports with DomPDF
 
-**PdfExportService:** `src/Service/PdfExportService.php`
+**PdfExportService:** `src/Service/PdfExportService.php` (rendert das Twig-Template und übergibt an `App\Service\Pdf\PdfRenderer`,
+den einzigen Weg zu PDF: kein Remote-Zugriff, kein PHP/JS, lokale Dateien nur unterhalb `public/`)
 
 **Features:**
 - Professional Twig-based templates
@@ -36,7 +38,7 @@ Alle Routen tragen das Locale-Präfix (`/de/…`, `/en/…`).
 ### 1. Risk Management PDF Export
 
 **Route:** `GET /risk/export/pdf`
-**Button:** Risk Index → "PDF Report" (rot)
+**Button:** Risikomanagement (Seitenkopf) → "PDF Report" (übernimmt die aktiven Listenfilter)
 
 **Content:**
 - Executive Summary Box with KPIs
@@ -52,12 +54,14 @@ Alle Routen tragen das Locale-Präfix (`/de/…`, `/en/…`).
 
 Risiko-Exporte baut `App\Service\Risk\RiskRegisterExporter`. Große CSV-Register laufen asynchron
 über `POST /risk/export/dispatch` (Fortschrittsseite, Download unter `/risk/export/download/{id}`,
-nur für den Auftraggeber — `AsyncJobVoter`).
+nur für den Auftraggeber und `ROLE_SUPER_ADMIN` — `AsyncJobVoter`). Die Seitenkopf-Schaltflächen der Risikoliste sind
+„PDF Report", „Gefilterte Liste exportieren" (ab `ROLE_MANAGER`) und für Auditoren „Audit-Workbook (.xlsx) exportieren";
+CSV und Excel des Risikoregisters sind über die URLs unten erreichbar.
 
 ### 2. Gap Analysis PDF Export
 
 **Route:** `GET /compliance/framework/{id}/gaps/export/pdf`
-**Button:** Gap Analysis → "PDF Report" (rot)
+**Button:** Gap-Analyse (Seitenkopf) → "PDF Report" (rot)
 
 **Content:**
 - Executive Summary with Compliance Score
@@ -77,7 +81,7 @@ nur für den Auftraggeber — `AsyncJobVoter`).
 ### 3. Framework Comparison PDF Export
 
 **Route:** `GET /compliance/export/comparison/pdf?framework1={id}&framework2={id}`
-**Button:** Framework Compare → "PDF Report" (rot)
+**Button:** Framework-Vergleich → "PDF Report" (rot)
 
 **Content:**
 - Executive Summary with Framework Metrics
@@ -99,7 +103,7 @@ nur für den Auftraggeber — `AsyncJobVoter`).
 ### 4. Data Reuse Insights PDF Export
 
 **Route:** `GET /compliance/framework/{id}/data-reuse/export/pdf`
-**Button:** Data Reuse Insights → "PDF Report" (rot)
+**Button:** Data-Reuse-Insights (Seitenkopf) → "PDF Report" (rot)
 
 **Content:**
 - Executive Summary with Time Savings
@@ -122,7 +126,7 @@ nur für den Auftraggeber — `AsyncJobVoter`).
 ### 5. Transitive Compliance PDF Export
 
 **Route:** `GET /compliance/export/transitive/pdf`
-**Button:** Transitive Compliance → "PDF Report" (rot)
+**Button:** Transitive Compliance (Seitenkopf) → "PDF Report" (rot)
 
 **Content:**
 - Executive Summary with Framework Statistics
@@ -156,6 +160,8 @@ nur für den Auftraggeber — `AsyncJobVoter`).
 - `templates/pdf/data_reuse_insights_report.html.twig`
 - `templates/pdf/transitive_compliance_report.html.twig`
 
+Unter den PDF-Buttons bietet der Link „auch verfügbar in EN/DE" (`_fa_pdf_locale_switch`) dasselbe PDF in der anderen Sprache an.
+
 **Usage Example:**
 ```php
 $pdfContent = $this->pdfExportService->generatePdf('pdf/risk_report.html.twig', [
@@ -176,8 +182,7 @@ $response->headers->set('Content-Disposition', 'attachment; filename="report.pdf
 
 ### 1. Risk Management Excel Export
 
-**Route:** `GET /risk/export/excel`
-**Button:** Risk Index → "Excel Export" (grün)
+**Route:** `GET /risk/export/excel` (keine eigene Schaltfläche in der Liste; Excel der gefilterten Liste über „Gefilterte Liste exportieren")
 
 **3 Tabs:**
 1. **Zusammenfassung**
@@ -208,7 +213,7 @@ $response->headers->set('Content-Disposition', 'attachment; filename="report.pdf
 ### 2. Framework Comparison Excel Export
 
 **Route:** `GET /compliance/export/comparison/excel?framework1=1&framework2=2`
-**Button:** Compare Page → "Excel Export" (grün)
+**Button:** Framework-Vergleich → "Excel Export"
 
 **3 Tabs:**
 1. **Zusammenfassung**
@@ -382,10 +387,29 @@ Export-Buttons sind Aktionen im Seitenkopf (`_fa_page_header`), siehe `templates
 
 ---
 
-## 🎨 Tenant-Branding
+## 🧩 Weitere Exporte und Berichte
 
-Eine Export-Konfiguration pro Tenant (Farben, Logo in Excel/PDF) gibt es nicht. Die Farben stehen
-zentral in `ExcelExportService::getColor()`. Tenant-Logos liegen in `public/uploads/tenants/`
+Neben den oben beschriebenen Exporten gibt es zentrale Wege, die nicht neu gebaut werden sollen:
+
+| Weg | Wo | Recht |
+|---|---|---|
+| **Gefilterte Liste exportieren** (XLSX/CSV/JSON der aktuellen Listenansicht inkl. Filter; Assets, Risiken, Lieferanten, Controls, Geschäftsprozesse, Dokumente, Vorfälle, Audit-Feststellungen) | Button im Seitenkopf der Liste, `/export/{typ}.{format}` (`Export\FilteredExportController`, im Audit-Log, Modul des Typs muss aktiv sein) | `ROLE_MANAGER` |
+| **Sammelexport** ausgewählter Zeilen | Bulk-Leiste der Liste, `POST …/bulk-export` | wie die Liste |
+| **Management-Reports** (Executive, Risiko, BCM, Compliance, Audit, Assets, Datenschutz; PDF und teils Excel) | Seitenleiste Dashboard → Management-Reports, `/reports/management` | `ROLE_AUDITOR`, Modul je Bericht |
+| **Audit-Paket (Framework-Export)** / Zertifizierungs-Bundle | Seitenleiste Compliance → Audit-Paket (Framework-Export), `/certification-bundle`; große Bundles laufen als Async-Job | Bericht-Recht `REPORT_CERTIFICATION_BUNDLE` (Persona-abhängig, Auditoren eingeschlossen) |
+| **Report-Builder** (eigene Berichte, PDF-Export) | Seitenleiste Compliance → Report-Builder, `/report-builder` | `ROLE_USER`, Modul `report_builder` |
+| **Geplante Reports** (wiederkehrender Versand per E-Mail) | Seitenleiste Compliance → Geplante Reports, `/reports/scheduled` | `ROLE_MANAGER`, Modul `scheduled_reports` |
+| **Datenschutz-Exporte** (VVT als XLSX/CSV/PDF, DSFA-PDF, Datenpannen-PDF, Betroffenenauskunft) | Listen und Detailseiten im Datenschutz-Bereich | `ROLE_DPO` oder `ROLE_MANAGER`, Modul `privacy` |
+| **Datenexport der Organisation** (Admin) | Befehlspalette (Eintrag „Export“) bzw. `/admin/data/export` (Async-Job, Download nur für den Auftraggeber; nur die eigene Organisation) | `ROLE_ADMIN` |
+
+Jeder Export- und Download-Endpunkt trägt `#[IsGranted]`; Jobs übernehmen Organisation und Auftraggeber beim Start.
+
+---
+
+## 🎨 Organisations-Branding
+
+Eine Export-Konfiguration pro Organisation (Farben, Logo in Excel/PDF) gibt es nicht. Die Farben stehen
+zentral in `ExcelExportService::getColor()`. Organisations-Logos liegen in `public/uploads/tenants/`
 (`Tenant::logoPath` = `uploads/tenants/<code>-<id>.<ext>`, Upload in `TenantManagementController`).
 
 ---
@@ -414,9 +438,9 @@ zentral in `ExcelExportService::getColor()`. Tenant-Logos liegen in `public/uplo
 Alle Exporte nutzen:
 - **Formula Injection Prevention** – Zellen mit Datensatztext laufen durch `App\Util\CsvSanitizer::sanitize()`
   (`ExcelExportService` für Header, Summary und Datenzeilen)
-- **Login erforderlich** – `ROLE_USER` (Attribut an `RiskController`, `access_control` für die Compliance-Exporte)
-- **Tenant Isolation** – Risiken und Erfüllungen nur der eigenen Organisation
-- **PDF ohne Remote-Ressourcen** – DomPDF mit `isRemoteEnabled: false`
+- **Login erforderlich** – mindestens `ROLE_USER` (`#[IsGranted]` an `RiskController` und `ComplianceExportController`), Modul-Gate per `#[RequiresModule]`
+- **Organisationstrennung** – Risiken und Erfüllungen nur der eigenen Organisation
+- **PDF ohne Remote-Ressourcen** – nur über `PdfRenderer` (DomPDF, `isRemoteEnabled` aus, Chroot `public/`)
 
 ---
 
@@ -449,5 +473,5 @@ GET /de/risk/export/excel
 ## 📞 Support
 
 Bei Fragen oder Problemen:
-- Service: `src/Service/ExcelExportService.php`, `src/Service/PdfExportService.php`
+- Service: `src/Service/ExcelExportService.php`, `src/Service/PdfExportService.php`, `src/Service/Pdf/PdfRenderer.php`
 - Beispiel: `src/Service/Risk/RiskRegisterExporter.php`

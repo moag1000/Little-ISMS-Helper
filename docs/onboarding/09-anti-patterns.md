@@ -1,8 +1,9 @@
 # 09 — Anti-Patterns
 
-Twelve named pitfalls extracted from `CLAUDE.md`. Each entry describes the
-problem, gives the correct alternative, and cites the CI gate that catches
-future regressions.
+Named pitfalls extracted from `CLAUDE.md` (it is authoritative: "Common Pitfalls", "Lifecycle",
+"Security Checklist"). Each entry describes the problem, gives the correct alternative, and
+cites the gate that catches future regressions. Gate numbers and tiers: `python3
+scripts/quality/run_gates.py --list`.
 
 ---
 
@@ -22,8 +23,9 @@ try {
 }
 ```
 
-**Fix:** Check `$em->isOpen()` before reusing, or open a new EntityManager
-via `$managerRegistry->resetManager()`.
+**Fix:** Check `$em->isOpen()` before reusing. Recovery goes through
+`App\Doctrine\EntityManagerRecovery` (see its docblock: never plain
+`ManagerRegistry::resetManager()`). Wrap in try/catch and catch `\Throwable` on JSON/AJAX paths.
 
 **Gate:** No automated gate — caught via code review and test failures.
 
@@ -42,8 +44,7 @@ if ($existing !== null) {
 }
 ```
 
-**Gate:** `check_ddl_transactional.py` catches related migration issues;
-unique-constraint logic is verified in `tests/Entity/` constraint tests.
+**Gate:** none for the constraint itself; it is verified in `tests/Entity/` constraint tests.
 
 ---
 
@@ -52,13 +53,13 @@ unique-constraint logic is verified in `tests/Entity/` constraint tests.
 **Problem:** Restoring entities in the wrong order causes FK constraint
 violations. Example: restoring `Risk` before its parent `Asset` fails.
 
-**Fix:** `RestoreService` has a hand-maintained insertion order (lines 400-600).
-When adding a new entity with FK references, insert it after all referenced
-entities. Add a `// FK: EntityA → EntityB` comment at the insertion point.
+**Fix:** `RestoreService` orders entities with
+`RestoreEntityWriter::orderEntitiesByDependency()` (`src/Service/Restore/`). A new entity with FK
+references must be known to the backup/restore (see Gate 43) and works in that order; verify with
+the restore tests, and mark evidence classes with `#[EvidenceRecord]` (CLAUDE.md, Security Checklist).
 
-**Gate:** `check_backup_entity_coverage.py` — fails if an entity is not
-covered by `RestoreService`. Does not validate order; verify by running the
-restore integration test.
+**Gate:** `check_backup_entity_coverage.py` (Gate 43) — fails if an entity is not
+covered by the backup. Does not validate order; verify by running the restore tests.
 
 ---
 
@@ -72,8 +73,8 @@ before module resolution cannot access `window.bootstrap`.
 const modal = new window.bootstrap.Modal(element);
 ```
 
-**Fix:** Guard with an existence check, or use the Aurora `fa-modal`
-Stimulus controller instead of calling Bootstrap Modal JS directly:
+**Fix:** Use the Aurora `fa-modal` Stimulus controller instead of calling Bootstrap Modal JS
+directly. Only in the rare inline case guard with an existence check:
 
 ```javascript
 // Safe guard (only needed outside Stimulus controllers)
@@ -83,8 +84,8 @@ if (window.bootstrap && window.bootstrap.Modal) {
 }
 ```
 
-For new modals, always use `fa-modal` (see `_fa_modal.html.twig`). Open from
-JS via:
+For new modals, always use `fa-modal` (see `_fa_modal.html.twig`). Inline `<script>` needs
+`nonce="{{ csp_nonce() }}"`; no `on*=` handlers. Open from JS via:
 ```javascript
 document.dispatchEvent(new CustomEvent('fa-modal:request-open', {
     detail: { id: 'modal-id' }
@@ -114,7 +115,7 @@ document.addEventListener('turbo:load', () => {
 });
 ```
 
-**Gate:** No automated gate. Caught by Playwright screenshot tests or manual
+**Gate:** No automated gate. Caught by Playwright tests (`npm run e2e`) or manual
 testing after Turbo-navigating back to a dynamic page.
 
 ---
@@ -145,9 +146,8 @@ DEALLOCATE PREPARE stmt;
 ALTER TABLE risk ADD COLUMN foo VARCHAR(255) NULL;
 ```
 
-**Gate:** `check_no_prepare_execute_migrations.py` — fails on any migration
-file containing `PREPARE` or `EXECUTE` keywords. Baseline:
-`scripts/quality/baselines/no_prepare_execute_migrations.txt`.
+**Gate 33:** `check_no_prepare_execute_migrations.py` — fails on new migrations with the
+pattern. Baseline: `scripts/quality/baselines/no_prepare_execute_migrations.txt`.
 
 ---
 
@@ -168,8 +168,8 @@ public function isTransactional(): bool
 `doctrine:migrations:diff` does **not** add this automatically.
 
 **Gate 20:** `check_ddl_transactional.py` — scans every migration for
-DDL (`ALTER`/`CREATE`/`DROP TABLE`, `CREATE`/`DROP INDEX`) without `isTransactional(): false`. Baseline:
-`scripts/quality/baselines/ddl_transactional.txt`.
+DDL (`ALTER`/`CREATE`/`DROP TABLE`, `CREATE`/`DROP INDEX`) without `isTransactional(): false`. Baseline
+`scripts/quality/baselines/ddl_transactional.txt` is empty (`baseline_max: 0`).
 
 ---
 
@@ -185,13 +185,14 @@ on load order with equal specificity.
 <div class="card bg-primary text-white">
 ```
 
-**Fix:** For KPI/hero tiles use the `fa-feature-card` macro with
-`borderColor: 'primary'`. For coloured indicators use `text-<colour>` on
-inner elements like `.badge`, `.progress-bar`, `.btn`, or `.alert`.
+**Fix:** For KPI/hero tiles use the `fa-feature-card` macro (or `variant: 'kpi'` with
+`borderColor: 'primary'`). For status colour use Aurora pills/alerts (`fa-status-pill`,
+`_fa_alert`) and `text-<colour>` on inner elements; Bootstrap `btn btn-*`, `badge bg-*`,
+`alert alert-*` and `.progress-bar` markup is rejected (Gate 62).
 
-**Gate:** `check_aurora_anti_patterns.py` — detects `bg-*` and `text-white`
-on `.card` and `.card-header`. Full anti-pattern list in
-`templates/_components/_CARD_GUIDE.md`.
+**Gate 62:** `check_aurora_anti_patterns.py` — detects `bg-*` and `text-white`
+on `.card` and `.card-header`; `check_aurora_legacy_markup.py` the legacy components. Full
+anti-pattern list in `templates/_components/_CARD_GUIDE.md`.
 
 ---
 
@@ -210,8 +211,9 @@ ignores any Aurora mapping.
 
 Both light and dark theme forks need the pair.
 
-**Gate:** `check_aurora_utility_misuse.py` — catches missing `-rgb` companions
-for mapped tokens. Baseline: `scripts/quality/baselines/aurora_utility_misuse.txt`.
+**Gate:** none for the `-rgb` pairs (`check_aurora_utility_misuse.py` is a different rule:
+Bootstrap size utilities on Aurora components). Token changes also run Gate 61
+(`check_design_tokens_sync.py`). Rule: CLAUDE.md, "Common Pitfalls" item 8.
 
 ---
 
@@ -245,7 +247,7 @@ the file level are **not** visible inside embed blocks.
 Regular `{% block %}` under `{% extends %}` inherits file-scope imports — only
 `{% embed %}` is the trap.
 
-**Gate:** `check_twig_macro_scope.py` — CI gate since v3.5. Direct fail.
+**Gate:** `check_twig_macro_scope.py` (tier 1, `run_gates.py`) — direct fail.
 
 ---
 
@@ -255,20 +257,21 @@ Regular `{% block %}` under `{% extends %}` inherits file-scope imports — only
 inside `{% embed %}` blocks. Translation keys silently resolve against the
 `messages` fallback domain.
 
-**Fix:** Repeat the directive inside every embed block, or use the explicit
-domain parameter on every `|trans` call:
+**Fix:** Use the explicit domain parameter on every `|trans` call (required anyway); a repeated
+directive inside the embed block is optional:
 ```twig
 {% embed '_partials/layout.html.twig' %}
     {% block content %}
         {% trans_default_domain 'crypto' %}
-        {{ 'crypto.key_type'|trans }}
-        {# or explicitly: #}
         {{ 'crypto.key_type'|trans({}, 'crypto') }}
     {% endblock %}
 {% endembed %}
 ```
 
-**Gate:** `check_twig_embed_domain.py` — direct fail.
+Better still: every `|trans` call names its domain (Gate 44), so the embed trap cannot bite:
+`{{ 'crypto.key_type'|trans({}, 'crypto') }}`.
+
+**Gate 2:** `check_twig_embed_domain.py` — direct fail.
 
 ---
 
@@ -279,7 +282,7 @@ the `LifecycleService` facade, skipping the audit log, RBAC guard, 4-eyes
 check, and workflow event dispatch.
 
 ```php
-// BAD — zero audit trail, no RBAC check
+// BAD — zero audit trail, no RBAC check; PHPStan fails on it
 $document->setStatus('approved');
 $em->flush();
 ```
@@ -300,3 +303,43 @@ by the PHPStan rule `tests/PHPStan/Rule/Gate/OnlyCalledFromRule.php` (also calla
 `UPDATE … SET status`); `OnlyCalledFromContractTest` keeps the attribute on every class of
 `EntityTypeRegistry::managedEntityClasses()`. `check_status_enum_yaml_parity.py` (Gate 42) only checks
 that status enum cases match the workflow YAML places.
+
+---
+
+## 12. Denying Access by Hand
+
+**Problem:** `$this->denyAccessUnlessGranted('ROLE_X')` or
+`in_array('ROLE_X', $user->getRoles())` ignores the role hierarchy and the persona rules.
+
+**Fix:** `#[IsGranted('ROLE_X')]` on the action; "which persona am I" only via
+`PersonaResolver::reaches()`; "who has to act" only via `ResponsibilityResolver`.
+Every export/download action carries `#[IsGranted]` (`ExportRoutesGatedTest`).
+
+---
+
+## 13. Unbounded Loads and Unscoped Jobs
+
+**Problem:** `findAll()` or a tenant `findBy()` without a limit on the request path loads whole
+tables. In an async job (after `fastcgi_finish_request()`) the Doctrine tenant filter is not armed,
+so an unscoped query leaks across organisations.
+
+**Fix:** Page in SQL (`ListQuery`, `BoundedQuery`); a small global catalogue carries
+`// @bounded-load: <reason>`. Jobs take the scope from `JobTenantScope::argsForCurrentUser()` at
+dispatch, call `JobTenantScope::resolve($ctx)` in `run()` and pass the tenant into every query.
+
+**Gate 101:** `check_unbounded_loads.py` (ratchet). Gate 97 (PHPStan `TenantPinRestoreRule`) for
+bare `setCurrentTenant*()`; `tests/Scheduler/ScheduledCommandsTenantIsolationTest`.
+
+---
+
+## 14. Legacy UI Markup, Native Dialogs, Inline JavaScript
+
+**Problem:** Bootstrap `btn btn-*`, `badge bg-*`, `alert alert-*`, Bootstrap modals, `onclick=`
+handlers, `alert()` / `confirm()` / `prompt()`.
+
+**Fix:** Aurora components (`_fa_*.html.twig` macros), Stimulus `data-action`
+(`ui-actions#confirm`, `fa-modal`), `window.faConfirm` / `window.faToast` from JS. UI text
+in `|trans({}, '<domain>')`, JS text via `faT()`.
+
+**Gate:** Gate 62 (legacy markup), Gate 67 (`check_native_dialogs.py`, no native dialogs, no
+inline JavaScript), Gate 44 (missing domains / hard-coded text).

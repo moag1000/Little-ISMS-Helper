@@ -29,19 +29,21 @@ out. Read it top-to-bottom once; use it as a reference afterward.
 
 ### Entities (`src/Entity/`; count: `ls src/Entity/*.php | wc -l`)
 
-Every entity carries a `tenant_id` column. This is the primary isolation
-mechanism for multi-tenancy. There is no global query scope applied
-automatically — controllers and repositories are responsible for filtering
-by the active tenant via `TenantContext`.
+Tenant-owned entities carry a `tenant_id` field. Global catalogues (frameworks,
+requirements, roles, permissions, policy templates) and child rows that inherit
+the parent's scope do not. The Doctrine `TenantFilter` (`src/Doctrine/TenantFilter.php`)
+is armed on `kernel.request` only; jobs, workers and cron commands must set the
+tenant themselves (`TenantContext::runAs()`, `JobTenantScope`). See CLAUDE.md,
+"Multi-tenancy", "Async Admin Jobs" and the Security Checklist.
 
 **Core entity clusters:**
 
 | Cluster | Key Entities |
 |---|---|
 | Asset Management | `Asset`, `AssetDependency`, `AssetSubType` |
-| Risk Management | `Risk`, `RiskTreatment`, `RiskAppetite` |
+| Risk Management | `Risk`, `RiskTreatmentPlan`, `RiskAppetite` |
 | Controls / SoA | `Control`, `ComplianceFramework`, `ComplianceRequirement`, `ComplianceMapping` |
-| Incident | `Incident`, `DataBreach`, `DPIA` |
+| Incident / Privacy | `Incident`, `DataBreach`, `DataProtectionImpactAssessment` |
 | Audit | `AuditFinding`, `AuditLog`, `AuditFreeze`, `AuditChecklist` |
 | BCM | `BusinessContinuityPlan`, `BusinessProcess`, `BCExercise`, `CrisisTeam` |
 | Documents | `Document`, `DocumentVersion`, `DocumentSection` |
@@ -50,9 +52,10 @@ by the active tenant via `TenantContext`.
 
 ### Lifecycle facade
 
-Every entity with a `status` field transitions through `LifecycleService`, not
-via direct `setStatus()`. The service records the transition in the audit log,
-enforces RBAC guards, and fires Symfony Workflow events.
+Every entity with a staged `status` field transitions through `LifecycleService`,
+not via direct `setStatus()` (PHPStan rule `OnlyCalledFromRule` fails the build).
+The service records the transition in the audit log, checks the acting person's
+roles and fires Symfony Workflow events. Rules: CLAUDE.md, section "Lifecycle".
 
 ```php
 // Correct:
@@ -72,25 +75,23 @@ in `config/packages/workflow.yaml`.
 
 ### Multi-Tenancy
 
-`TenantContext` (injected as a service) holds the active `tenant_id` for the
-current request. All repository queries that return user-visible data must
-include a `WHERE tenant_id = :tenantId` clause. Missing this filter is a
-security defect, not just a bug.
+`TenantContext` (injected as a service) holds the active tenant for the
+current request. The Doctrine `TenantFilter` narrows tenant-owned queries during
+the request; code outside a request (jobs, commands) passes the tenant into every
+query itself. A missing scope is a security defect, not just a bug.
 
-Entity-specific voters (`AssetVoter`, `ControlVoter`, etc.) and the Doctrine
-`TenantFilter` enforce cross-tenant access prevention at the HTTP layer.
+Entity-specific voters (`AssetVoter`, `ControlVoter`, etc.) enforce access per record.
 
 ### Module Gating
 
 Optional compliance frameworks are controlled by the module keys defined in
-`config/modules.yaml`. Six modules are always on (`core`, `authentication`,
-`documents`, `audit_logging`, `workflows`, `objectives`); the rest are
-per-tenant opt-in.
+`config/modules.yaml`. Modules marked `required: true` are always on
+(`grep -c 'required: true' config/modules.yaml`); the rest are opt-in.
 
 Check module state in:
 
-- **PHP controllers:** `$this->checkModuleActive('privacy')` (trait)
-- **PHP FormTypes:** `$this->isModuleActive('nis2_dora')` (trait)
+- **PHP controllers:** `#[RequiresModule('privacy')]` on class or action (enforced by `RequiresModuleListener`)
+- **PHP FormTypes:** `$this->isModuleActive('nis2_dora')` (`ModuleAwareFormTrait`)
 - **Twig templates:** `{% if is_module_active('bcm') %}`
 
 Never add GDPR or DORA fields to a form without the corresponding module gate.
@@ -105,12 +106,12 @@ USER < AUDITOR < MANAGER < ADMIN < SUPER_ADMIN
 
 Holding-level roles: `ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR`
 
-Persona-roles (each gates its own dashboard):
-`ROLE_CISO`, `ROLE_RISK_MANAGER`, `ROLE_DPO`, `ROLE_COMPLIANCE_MANAGER`
+Persona-roles (each gates its own dashboard): `ROLE_CISO`, `ROLE_ISB`, `ROLE_RISK_MANAGER`,
+`ROLE_DPO`, `ROLE_COMPLIANCE_MANAGER`, `ROLE_BCM_OFFICER`, `ROLE_TOP_MGMT`. "Which persona am I"
+is answered only by `App\Security\Persona\PersonaResolver` (CLAUDE.md, "RBAC").
 
-Authorization uses fine-grained permissions (see `src/Security/Voter/`). Authorization is enforced via Symfony
-Security Voters in `src/Security/Voter/`. Controllers use the `#[IsGranted]`
-attribute — do not use `denyAccessUnlessGranted()` (deprecated pattern).
+Authorization is enforced via Symfony Security Voters in `src/Security/Voter/`. Controllers
+use the `#[IsGranted]` attribute, not `denyAccessUnlessGranted()`.
 
 ---
 
@@ -125,7 +126,8 @@ attribute — do not use `denyAccessUnlessGranted()` (deprecated pattern).
 
 ### Symfony Workflow / LifecycleService
 
-Used for entity lifecycle management. Five live workflow definitions:
+Used for entity lifecycle management. Examples (authoritative list: imports in
+`config/packages/workflow.yaml`):
 
 - `document_lifecycle` — 5 stages: draft → in_review → approved → published → archived
 - `processing_activity_lifecycle` — GDPR-gated, 5 stages
@@ -152,11 +154,12 @@ All in `config/workflows/regulatory/`. Key workflows:
 | `dsr.yaml` | GDPR Art. 15-22 | — |
 | `capa.yaml` | ISO 9001/27001 | — |
 | `management_review.yaml` | ISO 27001 Cl. 9.3 | — |
-| (7 more) | various | — |
+| (more) | `ls config/workflows/regulatory/` | — |
 
-Auto-progression fires via `FieldCompletionAutoTransition` (Doctrine
-`postUpdate` listener). Define conditions in the YAML step metadata — no
-code changes required for simple field-completion triggers.
+Record-driven auto-progression of lifecycle transitions is configured in
+`config/packages/lifecycle.yaml` (`FieldCompletionAutoTransition`, Doctrine
+`postUpdate`). The regulatory YAMLs are approval chains: a person approves each step;
+only `time_based` conditions advance on their own. Details: CLAUDE.md, "Workflow System".
 
 **DEPRECATION:** `App\Entity\Workflow` and `App\Entity\WorkflowStep` are
 read-only since Y.4. Do not instantiate them. PHPStan blocks `new Workflow()`
@@ -169,14 +172,10 @@ and `new WorkflowStep()` outside Repository/Command namespaces.
 ### AuditLogger
 
 Every CRUD operation that modifies security-relevant data must be logged via
-`AuditLogger`. It creates an HMAC-chained audit trail that satisfies
-ISO 27001 Clause 7.5.3.
-
-```php
-$this->auditLogger->log($entity, 'update', $user, $changedFields);
-// For bulk ops:
-$batchId = $this->auditLogger->logBulk($entities, 'bulk_delete', $user);
-```
+`AuditLogger`. It writes an HMAC-signed audit trail (ISO 27001 Clause 7.5.3).
+Signatures: `log(string $action, string $entityType, ?int $entityId, ?array $oldValues,
+?array $newValues, ?string $description, ...)` and `logBulk(string $eventType,
+string $entityType, array $batchData, array $perEntityData, ...)` (returns the batch id).
 
 Never bypass Doctrine lifecycle with raw `executeStatement()` without an
 explicit `auditLogger` call.
@@ -185,12 +184,13 @@ explicit `auditLogger` call.
 
 Sensitive transitions (e.g. asset disposal) can require a second approver. The
 `four_eyes` metadata key in lifecycle YAML enables this. Pending approvals are
-tracked in `FourEyesRequest` entities and surfaced in the `/four-eyes` dashboard.
+tracked in `FourEyesApprovalRequest` entities and surfaced under `/four-eyes` (`FourEyesController`, `FourEyesInboxController`).
 
 ### CSRF Protection
 
-All state-changing forms use `#[IsCsrfTokenValid('token_id')]` attribute
-(Symfony 7.1+). Do not use the legacy `$this->isCsrfTokenValid()` call.
+All state-changing actions use the `#[IsCsrfTokenValid('token_id')]` attribute
+(Symfony 7.1+). Gate 65 (PHPStan rule `CsrfStateChangingActionRule`) fails on
+unprotected POST/PUT/PATCH/DELETE actions. Details: CLAUDE.md, Security Checklist.
 
 ### Input Validation
 
@@ -205,8 +205,8 @@ will be persisted.
 
 ### Stack
 
-- **Bootstrap 5.3** — utility classes, grid, modals (loaded as ES module)
-- **FairyAurora v4** — custom design system layered on Bootstrap; 67 Twig macros
+- **Bootstrap 5.3** — utility classes and grid (loaded as ES module); components come from Aurora (modal: `fa-modal`)
+- **FairyAurora v4** — custom design system layered on Bootstrap; macros in `templates/_components/_fa_*.html.twig`
 - **Stimulus 3.2** — lightweight JS controllers in `assets/controllers/`
 - **Turbo 8** — SPA-like navigation without writing SPA code
 
@@ -217,10 +217,9 @@ Import pattern:
 {% import '_components/_fa_feature_card.html.twig' as _fa_feature_card %}
 ```
 
-67 macros cover: page headers, tables, modals, filters, bulk action bars,
-progress bars, KPI tiles, entity cards, wizard steppers, and more. See
-`docs/onboarding/04-hot-files.md` for the full table and the live preview at
-`/dev/design-system` (dev mode only).
+The macros cover page headers, tables, modals, filters, progress bars, KPI tiles,
+entity cards, wizard steppers, and more. Component table: CLAUDE.md, "Aurora v4
+Components"; live preview at `/dev/design-system` (dev mode only).
 
 ### Critical Twig scoping rules
 
@@ -243,15 +242,17 @@ progress bars, KPI tiles, entity cards, wizard steppers, and more. See
 
 Located in `assets/controllers/`. Controllers are auto-registered via the
 `importmap`. Key controllers: `async_job`, `density-toggle`, `glossary-tooltip`,
-`fa-modal`, `fa-confirm`, `reuse-roi-counter`.
+`fa-modal`, `fa-confirm` (`ls assets/controllers/`). Gate 79 checks Stimulus wiring.
 
 ---
 
 ## Layer 6 — CI / Quality Gates
 
-48+ automated checks run on every push. They fall into several categories:
+The repo gates are listed in one manifest, `scripts/quality/gates.yaml`, and run with
+`python3 scripts/quality/run_gates.py --tier N` (`--list` shows them; count:
+`grep -c 'id:' scripts/quality/gates.yaml`). Categories:
 
-- **PHP static analysis** — PHPStan + custom rules (`tools/phpstan/`)
+- **PHP static analysis** — PHPStan + custom rules (`tests/PHPStan/Rule/`, security gates in `tests/PHPStan/Rule/Gate/`)
 - **Twig validation** — `lint:twig` + scope checks (`check_twig_macro_scope.py`)
 - **Translation completeness** — every domain in `translations/` in DE and EN
 - **Architecture rules** — god-class size, entity reserved words, EM writes in controllers
@@ -259,9 +260,8 @@ Located in `assets/controllers/`. Controllers are auto-registered via the
 - **Security** — audit-log coverage, tenant isolation, module gating
 - **Competitor name ban** — `check_no_competitor_names.sh`
 
-Each gate has a baseline file in `scripts/quality/baselines/`. A gate fails
-if the current value **exceeds** (for size gates) or **differs** (for allow-lists)
-from the baseline. This is the "baseline ratchet" pattern.
+Some gates have a baseline file in `scripts/quality/baselines/`. Baselines may only
+shrink (`GateManifestTest`). This is the "baseline ratchet" pattern.
 
 See [docs/onboarding/06-quality-gates.md](06-quality-gates.md) for the full
 gate inventory and how to add a new gate.

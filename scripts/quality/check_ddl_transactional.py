@@ -39,11 +39,11 @@ RE_IS_TRANSACTIONAL_FALSE = re.compile(
     # {
     #     return false; // any trailing comment
     # }
-    r"public\s+function\s+isTransactional\s*\([^)]*\)\s*:\s*bool\s*\{"
-    r"(?:\s*//[^\n]*)*"
-    r"\s*return\s+false\s*;"
-    r"(?:\s*//[^\n]*)?"
-    r"\s*\}",
+    r"public\s+function\s+isTransactional\s*\([^)]*\)\s*:\s*bool\s*\{\s*"
+    r"(?://[^\n]*\n\s*)*"
+    r"return\s+false\s*;\s*"
+    r"(?://[^\n]*\n\s*)?"
+    r"\}",
     re.MULTILINE,
 )
 

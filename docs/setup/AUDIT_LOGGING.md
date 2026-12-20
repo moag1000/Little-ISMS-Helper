@@ -110,8 +110,8 @@ class MyController extends AbstractController
 
 ### Verfügbare Methoden des AuditLogger
 
-Konsolenbefehle und Cron-Läufe haben keinen TenantContext; ihre Einträge würden
-ohne Mandant (`tenant = null`) geschrieben. Dort den Mandanten explizit setzen:
+Konsolenbefehle und Scheduler-Läufe haben keinen TenantContext; ihre Einträge würden
+ohne Organisation (`tenant = null`) geschrieben. Dort die Organisation explizit setzen:
 `$auditLogger->withTenant($tenant, fn () => $auditLogger->logBulk(...))`
 (Retention-Sweep, Benachrichtigungs-Digest, versendete geplante Berichte).
 HTTP-Aufrufer brauchen das nicht.
@@ -120,7 +120,7 @@ HTTP-Aufrufer brauchen das nicht.
 // Erstellung protokollieren
 $auditLogger->logCreate(
     string $entityType,
-    int $entityId,
+    ?int $entityId,
     array $newValues,
     ?string $description = null
 ): void
@@ -128,7 +128,7 @@ $auditLogger->logCreate(
 // Änderung protokollieren
 $auditLogger->logUpdate(
     string $entityType,
-    int $entityId,
+    ?int $entityId,
     array $oldValues,
     array $newValues,
     ?string $description = null
@@ -137,7 +137,7 @@ $auditLogger->logUpdate(
 // Löschung protokollieren
 $auditLogger->logDelete(
     string $entityType,
-    int $entityId,
+    ?int $entityId,
     array $oldValues,
     ?string $description = null
 ): void
