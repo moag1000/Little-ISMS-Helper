@@ -3,19 +3,19 @@
     "source": "KRITIS-8a-1-general",
     "target": "ISO22301:2019-4.1",
     "relationship": "related",
-    "rationale": "§8a Abs.1 BSIG requires KRITIS operators to protect availability, integrity, authenticity and confidentiality of IT systems; ISO 22301 §4.1 requires understanding the organizational context including legal/regulatory obligations, establishing the foundation for the BCMS."
+    "rationale": "BSIG § 30 Abs. 1 requires measures against disruptions of availability, integrity and confidentiality of the IT systems used for the service; ISO 22301 §4.1 requires understanding the organizational context including legal/regulatory obligations, establishing the foundation for the BCMS."
   },
   {
     "source": "KRITIS-8a-1-general",
     "target": "ISO22301:2019-4.2",
     "relationship": "related",
-    "rationale": "§8a Abs.1 obligation to protect critical-service availability for the public mirrors ISO 22301 §4.2 requirement to understand interested parties (regulators, the public, sector-authority) and their needs/expectations."
+    "rationale": "BSIG § 30 Abs. 1 obligation to protect critical-service availability for the public mirrors ISO 22301 §4.2 requirement to understand interested parties (regulators, the public, sector-authority) and their needs/expectations."
   },
   {
     "source": "KRITIS-8a-1-general",
     "target": "ISO22301:2019-6.1",
     "relationship": "subset",
-    "rationale": "§8a Abs.1 requires state-of-the-art risk-proportionate measures; ISO 22301 §6.1 requires the organization to identify risks and opportunities that could affect the BCMS, which is the planning-layer precondition for availability assurance."
+    "rationale": "BSIG § 30 Abs. 1 requires state-of-the-art risk-proportionate measures; ISO 22301 §6.1 requires the organization to identify risks and opportunities that could affect the BCMS, which is the planning-layer precondition for availability assurance."
   },
   {
     "source": "KRITIS-8a-1.1-ISMS",
@@ -27,7 +27,7 @@
     "source": "KRITIS-8a-1.1-ISMS",
     "target": "ISO22301:2019-5.2",
     "relationship": "subset",
-    "rationale": "BSI KdA ISMS requirements include a documented information security policy aligned to §8a obligations; ISO 22301 §5.2 requires a BCMS policy that is appropriate to the organization's purpose and includes commitment to continual improvement."
+    "rationale": "BSI KdA ISMS requirements include a documented information security policy aligned to the former BSIG § 8a (now §§ 30, 31, 39 BSIG) obligations; ISO 22301 §5.2 requires a BCMS policy that is appropriate to the organization's purpose and includes commitment to continual improvement."
   },
   {
     "source": "KRITIS-8a-1.1-ISMS",
@@ -39,7 +39,7 @@
     "source": "KRITIS-8a-1.2-Risikomanagement",
     "target": "ISO22301:2019-6.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 and BSI KdA risk management controls require a documented risk identification and treatment process proportionate to critical-service risk; ISO 22301 §6.1 mandates the same — identifying risks/opportunities relevant to the BCMS."
+    "rationale": "BSIG § 30 Abs. 1 and BSI KdA risk management controls require a documented risk identification and treatment process proportionate to critical-service risk; ISO 22301 §6.1 mandates the same — identifying risks/opportunities relevant to the BCMS."
   },
   {
     "source": "KRITIS-8a-1.2-Risikomanagement",
@@ -51,7 +51,7 @@
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
     "target": "ISO22301:2019-8.2.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 requires organizational and technical measures to ensure availability of critical services; ISO 22301 §8.2.1 requires establishing a formal documented BIA/RA process, the mandatory first step for continuity planning."
+    "rationale": "BSIG § 30 Abs. 1 requires organizational and technical measures to ensure availability of critical services; ISO 22301 §8.2.1 requires establishing a formal documented BIA/RA process, the mandatory first step for continuity planning."
   },
   {
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
@@ -63,7 +63,7 @@
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
     "target": "ISO22301:2019-8.3.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 availability assurance requires identifying and selecting strategies to prevent/reduce disruptions to critical services; ISO 22301 §8.3.1 requires identifying continuity strategies addressing pre-, during-, and post-disruption phases."
+    "rationale": "BSIG § 30 Abs. 1 availability assurance requires identifying and selecting strategies to prevent/reduce disruptions to critical services; ISO 22301 §8.3.1 requires identifying continuity strategies addressing pre-, during-, and post-disruption phases."
   },
   {
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
@@ -81,7 +81,7 @@
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
     "target": "ISO22301:2019-8.4.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 requires documented emergency plans for continuity of critical services; ISO 22301 §8.4.1 (General) requires establishing, implementing, and maintaining plans and procedures to manage disruptions."
+    "rationale": "BSIG § 30 Abs. 1 requires documented emergency plans for continuity of critical services; ISO 22301 §8.4.1 (General) requires establishing, implementing, and maintaining plans and procedures to manage disruptions."
   },
   {
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
@@ -99,7 +99,7 @@
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
     "target": "ISO22301:2019-8.4.4",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 and BSI KdA BCM require documented, tested, and regularly updated IT emergency/continuity plans; ISO 22301 §8.4.4 requires business continuity plans documenting response actions, roles, contacts, and recovery procedures."
+    "rationale": "BSIG § 30 Abs. 1 and BSI KdA BCM require documented, tested, and regularly updated IT emergency/continuity plans; ISO 22301 §8.4.4 requires business continuity plans documenting response actions, roles, contacts, and recovery procedures."
   },
   {
     "source": "KRITIS-8a-1.3-BCM-Notfallmanagement",
@@ -207,127 +207,127 @@
     "source": "KRITIS-8a-1a-SzA-general",
     "target": "ISO22301:2019-8.1",
     "relationship": "related",
-    "rationale": "§8a Abs.1a (since 01.05.2023) requires deployment of attack-detection systems (SzA) as an operational measure; ISO 22301 §8.1 operational planning and control requires establishing all operational processes needed to meet BCMS objectives, of which detection is a precondition."
+    "rationale": "BSIG § 31 Abs. 2 (since 01.05.2023) requires deployment of attack-detection systems (SzA) as an operational measure; ISO 22301 §8.1 operational planning and control requires establishing all operational processes needed to meet BCMS objectives, of which detection is a precondition."
   },
   {
     "source": "KRITIS-8a-1a-SzA-logging",
     "target": "ISO22301:2019-9.1",
     "relationship": "related",
-    "rationale": "§8a Abs.1a SzA requires continuous automated parameter capture and log evaluation; ISO 22301 §9.1 requires monitoring and measurement of BCMS-relevant parameters — attack-detection logs contribute to security performance measurement."
+    "rationale": "BSIG § 31 Abs. 2 SzA requires continuous automated parameter capture and log evaluation; ISO 22301 §9.1 requires monitoring and measurement of BCMS-relevant parameters — attack-detection logs contribute to security performance measurement."
   },
   {
     "source": "KRITIS-8a-1a-SzA-detection",
     "target": "ISO22301:2019-8.4.2",
     "relationship": "subset",
-    "rationale": "§8a Abs.1a SzA requires automated detection of attack patterns to trigger incident response; ISO 22301 §8.4.2 response structure requires defined triggers and escalation mechanisms to activate the crisis management team — SzA detection is a sub-enabler."
+    "rationale": "BSIG § 31 Abs. 2 SzA requires automated detection of attack patterns to trigger incident response; ISO 22301 §8.4.2 response structure requires defined triggers and escalation mechanisms to activate the crisis management team — SzA detection is a sub-enabler."
   },
   {
     "source": "KRITIS-8a-1a-SzA-detection",
     "target": "ISO22301:2019-8.4.3",
     "relationship": "subset",
-    "rationale": "§8a Abs.1a SzA must generate alerts that trigger notification to the relevant response parties; ISO 22301 §8.4.3 warning and communication procedures require automatic or manual alerting upon detection of a disruption — SzA alert output feeds this."
+    "rationale": "BSIG § 31 Abs. 2 SzA must generate alerts that trigger notification to the relevant response parties; ISO 22301 §8.4.3 warning and communication procedures require automatic or manual alerting upon detection of a disruption — SzA alert output feeds this."
   },
   {
     "source": "KRITIS-8a-1a-SzA-response",
     "target": "ISO22301:2019-8.4.4",
     "relationship": "related",
-    "rationale": "§8a Abs.1a SzA requires remediation measures for detected threats; ISO 22301 §8.4.4 BC plans must include actions to manage and resolve disruptions, including cyber-attack scenarios — SzA response playbooks map into plan procedures."
+    "rationale": "BSIG § 31 Abs. 2 SzA requires remediation measures for detected threats; ISO 22301 §8.4.4 BC plans must include actions to manage and resolve disruptions, including cyber-attack scenarios — SzA response playbooks map into plan procedures."
   },
   {
     "source": "KRITIS-8a-1a-SzA-maturity-level",
     "target": "ISO22301:2019-9.1",
     "relationship": "partial_overlap",
-    "rationale": "§8a Abs.1a mandates a minimum SzA maturity level (stage 3/Reifegrad 3) verified at audit; ISO 22301 §9.1 requires measurement and evaluation of security/BCMS performance — maturity measurement overlaps but SzA maturity is specific to cybersecurity rather than broader BCMS performance."
+    "rationale": "BSIG § 31 Abs. 2 mandates a minimum SzA maturity level (stage 3/Reifegrad 3) verified at audit; ISO 22301 §9.1 requires measurement and evaluation of security/BCMS performance — maturity measurement overlaps but SzA maturity is specific to cybersecurity rather than broader BCMS performance."
   },
   {
     "source": "KRITIS-8a-3-audit-certification",
     "target": "ISO22301:2019-9.2",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 requires KRITIS operators to provide proof of compliance every two years via audit, inspection, or recognized certification; ISO 22301 §9.2 requires a planned internal audit program to assess BCMS conformance — both require systematic, evidence-based periodic assurance."
+    "rationale": "BSIG § 39 Abs. 1 requires proof by security audits, inspections or certifications every three years; ISO 22301 §9.2 requires a planned internal audit programme to assess BCMS conformance — both require systematic, evidence-based periodic assurance."
   },
   {
     "source": "KRITIS-8a-3-audit-certification",
     "target": "ISO22301:2019-9.3",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 audit results including identified deficiencies must be reported and addressed; ISO 22301 §9.3 requires management review of BCMS performance including audit results, with decisions on improvement — equivalent obligation to review and act on audit outputs."
+    "rationale": "BSIG § 39 Abs. 1 audit results including identified deficiencies must be reported and addressed; ISO 22301 §9.3 requires management review of BCMS performance including audit results, with decisions on improvement — equivalent obligation to review and act on audit outputs."
   },
   {
     "source": "KRITIS-8a-3-audit-scope",
     "target": "ISO22301:2019-4.3",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 audit scope is defined by the KRITIS facility's critical-service boundary (Geltungsbereich); ISO 22301 §4.3 requires the organization to define and document the BCMS scope including the boundaries — both mandate a defined, documented scope for assurance purposes."
+    "rationale": "BSIG § 39 Abs. 1 audit scope is defined by the KRITIS facility's critical-service boundary (Geltungsbereich); ISO 22301 §4.3 requires the organization to define and document the BCMS scope including the boundaries — both mandate a defined, documented scope for assurance purposes."
   },
   {
     "source": "KRITIS-8a-3-remediation",
     "target": "ISO22301:2019-10.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 requires that identified deficiencies from KRITIS audits are communicated to BSI and must be remediated; ISO 22301 §10.1 requires nonconformities to be documented, root-cause analyzed, corrected, and eliminated — equivalent corrective action obligation."
+    "rationale": "BSIG § 39 Abs. 1 requires that identified deficiencies from KRITIS audits are communicated to BSI and must be remediated; ISO 22301 §10.1 requires nonconformities to be documented, root-cause analyzed, corrected, and eliminated — equivalent corrective action obligation."
   },
   {
     "source": "KRITIS-8a-3-remediation",
     "target": "ISO22301:2019-10.2",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 implies continual improvement through repeated two-year audit cycles; ISO 22301 §10.2 requires continual improvement of the suitability, adequacy, and effectiveness of the BCMS — structurally equivalent improvement obligation."
+    "rationale": "BSIG § 39 Abs. 1 implies continual improvement through repeated two-year audit cycles; ISO 22301 §10.2 requires continual improvement of the suitability, adequacy, and effectiveness of the BCMS — structurally equivalent improvement obligation."
   },
   {
     "source": "KRITIS-8a-3-documented-evidence",
     "target": "ISO22301:2019-7.5",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.3 requires operators to provide documented proof (B3S certification, audit reports, ISO 22301 cert) to the BSI; ISO 22301 §7.5 requires documented information to be created, controlled, and maintained as evidence of BCMS conformance."
+    "rationale": "BSIG § 39 Abs. 1 requires operators to provide documented proof (B3S certification, audit reports, ISO 22301 cert) to the BSI; ISO 22301 §7.5 requires documented information to be created, controlled, and maintained as evidence of BCMS conformance."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-initial",
     "target": "ISO22301:2019-8.4.3",
     "relationship": "equivalent",
-    "rationale": "§8b Abs.4 requires KRITIS operators to report significant IT security incidents to BSI within 24 hours of awareness; ISO 22301 §8.4.3 requires documented warning and communication procedures including timely notification to external authorities — the 24-hour notification is an instance of this requirement."
+    "rationale": "BSIG § 32 Abs. 1 requires KRITIS operators to report significant IT security incidents to BSI within 24 hours of awareness; ISO 22301 §8.4.3 requires documented warning and communication procedures including timely notification to external authorities — the 24-hour notification is an instance of this requirement."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-initial",
     "target": "ISO22301:2019-8.4.2",
     "relationship": "subset",
-    "rationale": "§8b Abs.4 initial incident report requires identification of affected systems, likely cause, and initial impact; ISO 22301 §8.4.2 response structure requires establishing an incident management process with initial assessment and documentation — §8b reporting is a regulatory output of this process."
+    "rationale": "BSIG § 32 Abs. 1 initial incident report requires identification of affected systems, likely cause, and initial impact; ISO 22301 §8.4.2 response structure requires establishing an incident management process with initial assessment and documentation — BSIG § 32 reporting is a regulatory output of this process."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-intermediate",
     "target": "ISO22301:2019-8.4.4",
     "relationship": "subset",
-    "rationale": "§8b Abs.4 intermediate report (within ongoing incident management) requires updates on affected systems and containment measures; ISO 22301 §8.4.4 BC plans must include progress tracking procedures during active disruptions — intermediate reporting is a plan element."
+    "rationale": "BSIG § 32 Abs. 1 intermediate report (within ongoing incident management) requires updates on affected systems and containment measures; ISO 22301 §8.4.4 BC plans must include progress tracking procedures during active disruptions — intermediate reporting is a plan element."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-final",
     "target": "ISO22301:2019-8.4.5",
     "relationship": "subset",
-    "rationale": "§8b Abs.4 final report requires documentation of root cause, impact, and measures taken; ISO 22301 §8.4.5 recovery procedures require post-incident documentation of restoration actions — the final regulatory report draws from BCMS recovery documentation."
+    "rationale": "BSIG § 32 Abs. 1 final report requires documentation of root cause, impact, and measures taken; ISO 22301 §8.4.5 recovery procedures require post-incident documentation of restoration actions — the final regulatory report draws from BCMS recovery documentation."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-final",
     "target": "ISO22301:2019-10.1",
     "relationship": "subset",
-    "rationale": "§8b Abs.4 final incident report includes lessons learned and corrective measures; ISO 22301 §10.1 requires root-cause analysis and corrective action for nonconformities — the regulatory post-incident review feeds the BCMS improvement cycle."
+    "rationale": "BSIG § 32 Abs. 1 final incident report includes lessons learned and corrective measures; ISO 22301 §10.1 requires root-cause analysis and corrective action for nonconformities — the regulatory post-incident review feeds the BCMS improvement cycle."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-threshold",
     "target": "ISO22301:2019-8.2.2",
     "relationship": "related",
-    "rationale": "§8b Abs.4 reporting threshold (significant impairment of critical-service functionality) aligns with ISO 22301 §8.2.2 BIA outputs — the threshold is defined by the minimum service level (MBCO) and MTPD determined in the BIA."
+    "rationale": "BSIG § 32 Abs. 1 reporting threshold (significant impairment of critical-service functionality) aligns with ISO 22301 §8.2.2 BIA outputs — the threshold is defined by the minimum service level (MBCO) and MTPD determined in the BIA."
   },
   {
     "source": "KRITIS-8b-4-incident-reporting-threshold",
     "target": "ISO22301:2019-8.4.2",
     "relationship": "subset",
-    "rationale": "§8b Abs.4 threshold requires operators to have defined criteria for declaring a significant incident; ISO 22301 §8.4.2 response structure requires decision criteria and escalation thresholds for activating incident and crisis management — threshold definition is a component of the response structure."
+    "rationale": "BSIG § 32 Abs. 1 threshold requires operators to have defined criteria for declaring a significant incident; ISO 22301 §8.4.2 response structure requires decision criteria and escalation thresholds for activating incident and crisis management — threshold definition is a component of the response structure."
   },
   {
     "source": "KRITIS-8b-4-contact-registration",
     "target": "ISO22301:2019-7.4",
     "relationship": "subset",
-    "rationale": "§8b Abs.3 requires KRITIS operators to register a contact point with BSI for incident reporting; ISO 22301 §7.4 (Communication) requires defining who communicates, when, and to which external parties including regulators — BSI contact registration is an instance of external communication planning."
+    "rationale": "Operators of critical facilities are registered under BSIG § 33 Abs. 2 in conjunction with KRITIS-DachG § 8; ISO 22301 §7.4 (Communication) requires defining who communicates, when, and to which external parties including regulators — registration contact data is an instance of external communication planning."
   },
   {
     "source": "KRITIS-8b-4-contact-registration",
     "target": "ISO22301:2019-8.4.3",
     "relationship": "subset",
-    "rationale": "§8b contact registration ensures the regulatory notification channel is pre-established; ISO 22301 §8.4.3 requires contact lists for external parties including regulatory bodies to be maintained as part of the warning and communication procedure."
+    "rationale": "BSIG § 32 contact registration ensures the regulatory notification channel is pre-established; ISO 22301 §8.4.3 requires contact lists for external parties including regulatory bodies to be maintained as part of the warning and communication procedure."
   },
   {
     "source": "KRITIS-KritisV-threshold-sector-scope",
@@ -345,31 +345,31 @@
     "source": "KRITIS-8a-1-availability-objective",
     "target": "ISO22301:2019-6.2",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 establishes availability of the critical service as the primary protection objective; ISO 22301 §6.2 requires BCMS objectives to be established including specific availability and recovery targets — the KRITIS availability obligation translates directly to BCMS objectives."
+    "rationale": "BSIG § 30 Abs. 1 establishes availability of the critical service as the primary protection objective; ISO 22301 §6.2 requires BCMS objectives to be established including specific availability and recovery targets — the KRITIS availability obligation translates directly to BCMS objectives."
   },
   {
     "source": "KRITIS-8a-1-availability-objective",
     "target": "ISO22301:2019-8.2.2",
     "relationship": "superset",
-    "rationale": "§8a Abs.1 availability objective covers IT systems, components, and processes; ISO 22301 §8.2.2 BIA covers critical activities across all resources — ISO 22301 BIA is broader (includes non-IT assets like personnel, facilities) while KRITIS focuses on IT systems, making the standard a superset on scope."
+    "rationale": "BSIG § 30 Abs. 1 availability objective covers IT systems, components, and processes; ISO 22301 §8.2.2 BIA covers critical activities across all resources — ISO 22301 BIA is broader (includes non-IT assets like personnel, facilities) while KRITIS focuses on IT systems, making the standard a superset on scope."
   },
   {
     "source": "KRITIS-8a-1-state-of-the-art",
     "target": "ISO22301:2019-9.1",
     "relationship": "related",
-    "rationale": "§8a Abs.1 'state of the art' requirement mandates ongoing review of measures against current threat landscape; ISO 22301 §9.1 requires periodic monitoring and evaluation of BCMS effectiveness, ensuring measures remain adequate over time."
+    "rationale": "BSIG § 30 Abs. 1 'state of the art' requirement mandates ongoing review of measures against current threat landscape; ISO 22301 §9.1 requires periodic monitoring and evaluation of BCMS effectiveness, ensuring measures remain adequate over time."
   },
   {
     "source": "KRITIS-8a-1-state-of-the-art",
     "target": "ISO22301:2019-10.2",
     "relationship": "related",
-    "rationale": "§8a Abs.1 'state of the art' mandate requires adaptation of measures as technology and threats evolve; ISO 22301 §10.2 continual improvement requires the BCMS to be updated to reflect changing context, threats, and lessons learned."
+    "rationale": "BSIG § 30 Abs. 1 'state of the art' mandate requires adaptation of measures as technology and threats evolve; ISO 22301 §10.2 continual improvement requires the BCMS to be updated to reflect changing context, threats, and lessons learned."
   },
   {
     "source": "KRITIS-8a-1-proportionality",
     "target": "ISO22301:2019-6.1",
     "relationship": "equivalent",
-    "rationale": "§8a Abs.1 proportionality principle requires measures to be commensurate with the disruption risk; ISO 22301 §6.1 requires risk-based planning where actions address risks proportionate to their potential impact on BCMS objectives."
+    "rationale": "BSIG § 30 Abs. 1 proportionality principle requires measures to be commensurate with the disruption risk; ISO 22301 §6.1 requires risk-based planning where actions address risks proportionate to their potential impact on BCMS objectives."
   },
   {
     "source": "KRITIS-8a-1.3-BCM-training",
@@ -417,12 +417,12 @@
     "source": "KRITIS-8a-3-BSI-reporting",
     "target": "ISO22301:2019-9.3",
     "relationship": "subset",
-    "rationale": "§8a Abs.3 requires audit results and deficiencies to be submitted to BSI; ISO 22301 §9.3 management review requires review of BCMS performance with outputs including decisions and improvement actions — BSI submission is a regulatory subset of the management review output."
+    "rationale": "BSIG § 39 Abs. 1 requires audit results and deficiencies to be submitted to BSI; ISO 22301 §9.3 management review requires review of BCMS performance with outputs including decisions and improvement actions — BSI submission is a regulatory subset of the management review output."
   },
   {
     "source": "KRITIS-8a-3-BSI-reporting",
     "target": "ISO22301:2019-7.5",
     "relationship": "subset",
-    "rationale": "§8a Abs.3 requires structured documented proof (audit reports, certificates) submitted every two years; ISO 22301 §7.5 requires documented information to be retained as evidence — the regulatory proof package is a subset of required BCMS documented information."
+    "rationale": "BSIG § 39 Abs. 1 requires submitting the results of audits, inspections or certifications including identified deficiencies every three years; ISO 22301 §7.5 requires documented information to be retained as evidence — the regulatory proof package draws on the BCMS documented information."
   }
 ]
