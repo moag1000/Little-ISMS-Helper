@@ -13,7 +13,7 @@ The project uses two related but distinct "persona" concepts:
 
 ## RBAC Persona-Roles (Application Level)
 
-Seven persona-roles exist alongside the main privilege hierarchy (the one answer to "which persona am I" is
+Seven persona-roles with their own dashboard exist alongside the main privilege hierarchy (the one answer to "which persona am I" is
 `App\Security\Persona\PersonaResolver`, table in the `Persona` enum):
 
 | Role | Dashboard route | Typical holder |
@@ -31,23 +31,24 @@ aggregate KPIs, pending approvals, and action items relevant to each role.
 
 ### Assigning persona-roles
 
-Via the admin panel: `/admin/users/{id}/edit` — tick the persona checkboxes.
+Via the admin panel: user management (`/admin/users`, edit a user) — the role choices come from
+`src/Form/UserType.php`.
 
-Via console (for demo/test users):
+Via console (dev/test only, for screenshots):
 ```bash
 php bin/console app:create-screenshot-user
-# Creates one user per persona with appropriate roles
+# One idempotent user with ROLE_SUPER_ADMIN, ROLE_MANAGER, ROLE_AUDITOR, ROLE_DPO
 ```
 
 ### Persona-gated features
 
-Some features are visible only when the user holds a specific persona-role:
+Some features are visible only when the user holds a specific persona-role. Controllers use the
+attribute, never `denyAccessUnlessGranted()`; persona checks go through `PersonaResolver`
+(`reaches()`, role hierarchy), never `in_array(..., $user->getRoles())`:
 
 ```php
-// Controller check (trait method)
-if (!$this->isGranted('ROLE_CISO')) {
-    throw $this->createAccessDeniedException();
-}
+#[IsGranted('ROLE_CISO')]
+public function index(): Response { /* ... */ }
 ```
 
 ```twig
@@ -116,7 +117,7 @@ Session B: /persona-isb-practitioner → operational norm compliance
 Session C: /persona-auditor-external → evidence and audit trail quality
 ```
 
-This pattern catches 80% of domain-specific issues before human review.
+Persona feedback is an input, not a verdict; a human decides.
 
 ---
 
@@ -135,8 +136,9 @@ Beyond persona-skills, several specialist skills provide deep domain knowledge:
 | `pentester-specialist` | Application security review |
 | `docker-specialist` | Docker images, compose, container deployment |
 
-These activate automatically on keyword detection (e.g. typing "ISO 27001" or
-"BSI IT-Grundschutz" triggers the relevant specialist).
+These activate on matching keywords (e.g. "ISO 27001" or "BSI IT-Grundschutz"); the trigger
+words are in each skill's `SKILL.md` (`ls .claude/skills/`). Also present:
+`norm-abdeckung-bewerten` (norm coverage assessment for ISO 27001, NIS-2, DORA).
 
 ---
 
@@ -147,10 +149,11 @@ across sessions:
 
 | Path | Contents |
 |---|---|
-| `.claude/MEMORY.md` (via user memory) | Learned patterns, feedback, project decisions |
-| `.claude/skills/` | Persona and specialist skill definitions |
+| `.claude/skills/` | Persona and specialist skill definitions (in the repo) |
 | `CLAUDE.md` (project root) | Authoritative project guidelines and anti-patterns |
 
+Personal auto-memory lives outside the repo (per user) and is not part of the project.
+
 New contributors should read `CLAUDE.md` in full before their first PR.
-It is the canonical source for coding standards, commit format, migration
-rules, and the quality gate pre-commit checklist.
+It is the canonical source for the tiered PR duty, the five questions, coding standards,
+commit format, migration rules and the gate programme.

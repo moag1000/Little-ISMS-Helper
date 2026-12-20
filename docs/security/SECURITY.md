@@ -1,6 +1,6 @@
 # Security Implementation Guide
 
-This document describes the security features implemented in Little ISMS Helper, following OWASP Top 10 guidelines and Symfony best practices.
+This document describes the security features implemented in Little ISMS Helper, following OWASP Top 10 guidelines and Symfony best practices. It is for developers and operators. How to report a vulnerability: [`.github/SECURITY.md`](../../.github/SECURITY.md). The rules for new code (tenant, CSRF, uploads, exports) are the "Security Checklist" in [`CLAUDE.md`](../../CLAUDE.md); this guide does not repeat them in full.
 
 ## OWASP Top 10 2021 Coverage
 
@@ -316,13 +316,13 @@ Applied in every environment except `dev` (`SecurityHeadersSubscriber`):
 1. **File Upload:**
 ```bash
 # Try uploading malicious files
-curl -F "file=@malicious.php.jpg" http://localhost/document/new
+curl -F "file=@malicious.php.jpg" http://localhost/de/document/new
 ```
 
 2. **Access Control:**
 ```bash
 # Try accessing other tenant's resources
-curl -H "Cookie: isms_session=..." http://localhost/asset/1
+curl -H "Cookie: isms_session=..." http://localhost/de/asset/1
 ```
 
 3. **Rate Limiting:**
@@ -349,7 +349,9 @@ php bin/phpunit --coverage-html coverage/
 
 Before deploying to production:
 
-- [ ] Enable HTTPS
+- [ ] Enable HTTPS and set `SYMFONY_TRUSTED_HOSTS` (and `SYMFONY_TRUSTED_PROXIES` behind a public proxy)
+- [ ] Set a dedicated `MFA_ENCRYPTION_KEY`
+- [ ] Require the installer token for `/quick-fix` on a public instance
 - [ ] Configure proper session storage (Redis/Memcached)
 - [ ] Set up log rotation
 - [ ] Configure monitoring and alerting

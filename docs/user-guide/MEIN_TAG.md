@@ -32,13 +32,15 @@ Freigaben und Vier-Augen-Anfragen sind aufgeklappt, alle anderen zeigen nur den 
 
 | Kategorie | Inhalt |
 |---|---|
+| Register-Prüfungen, Kompetenzlücken | Einträge der Register (ISO 27001 4.1–7.4), deren Prüfung fällig ist, und Rollen ohne Kompetenznachweis (7.2) |
+| Risikoakzeptanzen zu entscheiden, Leitungsentscheidungen offen | Anträge auf Risikoakzeptanz und Vorlagen, die auf meine Entscheidung bzw. die der Leitung warten |
 | Freigaben für mich | Workflow-Schritte, die ich entscheiden darf: als namentlich eingetragene Person, über die Rolle des Schritts (inkl. vererbter Rollen) oder als Admin |
 | Freigaben überfällig | Von mir gestartete Workflows über der Frist |
 | 4-Augen-Anfragen | Vier-Augen-Freigaben, die auf mich warten (entscheiden ab Manager) |
 | Standorte mit offenen Prüfungen | Eigene Standorte (als verantwortliche Person eingetragen) mit offenen Prüfungen der Standortkarte, je Prüfung mit Normbezug; Link zum Steckbrief. Nur mit Modul Standorte, siehe `STANDORTKARTE.md` |
 | Meldepflichten | Behördenmeldungen mit Stundenfrist: NIS-2 (24 h / 72 h / 1 Monat), DORA (bis 24 h / 72 h / 1 Monat), DSGVO Art. 33 (72 h ab Entdeckung); „Als gemeldet markieren“ am Vorfall schließt die Frist |
 | Pflichtenkalender | Wiederkehrende Pflichten ohne Datum am Datensatz (Risikoakzeptanzkriterien, SoA-Review, BIA, BC-Übung, Schlüsselrotation, TOM-Review, NIS-2-Maßnahmenreview, DORA-Register …), 30 Tage vor Fälligkeit; „Erledigt“ mit Nachweis unter Pflichtenkalender |
-| NIS-2-Leitungsschulung | Jede Person mit Leitungsrolle (ROLE_TOP_MGMT) in einer NIS-2-regulierten Organisation, 12 Monate nach ihrer letzten abgeschlossenen Schulung, 30 Tage vorher; ISB/CISO informiert |
+| Leitungsschulung fällig (NIS-2) | Jede Person mit Leitungsrolle (ROLE_TOP_MGMT) in einer NIS-2-regulierten Organisation, 12 Monate nach ihrer letzten abgeschlossenen Schulung, 30 Tage vorher; ISB/CISO informiert |
 | Leitungsentscheidungen vorbereiten | Für den ISB: Billigungen der Leitung, die fehlen oder in 60 Tagen enden (Leitlinie, Risikokriterien, SoA, Ziele, Ressourcen, NIS-2-Maßnahmen); der Link öffnet die Vorlage |
 | Fristen aus Datensätzen | Einwilligungen laufen ab (DSB), Zugang einer Person endet (Admins, die Person selbst informiert), Patch-Frist, Lieferantenvertrag endet (90 Tage), Krisenstab-Training, Team läuft aus, TISAX-Prototypenschutz, eigene Mappings, TLPT, Exit-Plan-Test (DORA), Maßnahmen mit Fälligkeit, angekündigte Löschungen nach Aufbewahrungsfrist (14 Tage vorher) |
 | Alva-Empfehlungen | Alvas Hinweise der Priorität 1; die übrigen stehen im Alva-Posteingang |
@@ -54,7 +56,7 @@ verantwortet, und immer auch beim ISB. Ein anstehendes Management-Review sieht a
 die Leitung.
 
 Welche Fristtypen es gibt, mit Norm, Datumsfeld, Vorlauf und wer handelt, zeigt
-**Admin > Benachrichtigungen > Fristtypen** (nur lesen). Die meisten sind Einträge in
+im Admin-Hub unter Benachrichtigungen > **Fristtypen** (`/admin/deadline-types`, nur lesen). Die meisten sind Einträge in
 `config/deadline_types.yaml`; ein neuer Fristtyp dieser Art braucht keinen Code.
 
 Dieselben Punkte kommen einmal täglich als Sammelmail, zur Stunde der Organisation

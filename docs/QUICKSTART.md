@@ -1,8 +1,11 @@
-# Quickstart — Vom Klon zum laufenden ISMS in 30 Minuten
+# Quickstart: vom Klon zum laufenden ISMS
 
-Diese Anleitung führt durch die Erstinstallation und den Setup-Wizard. Am Ende läuft der **Little ISMS Helper** mit ausgewählten Frameworks, einem Admin-User und (optional) Demo-Daten.
+Diese Anleitung führt durch die Installation ohne Docker und durch den Setup-Wizard. Am Ende läuft der
+**Little ISMS Helper** mit Ihrer Organisation, einem Admin-Konto und dem ersten Norm-Katalog. Rechnen Sie mit etwa
+30 Minuten.
 
-> Für die Sicht durch verschiedene Rollen siehe [Sichtwechsel](sichtwechsel/README.md). Für tiefe Architektur-Details siehe [docs/architecture/](architecture/).
+> **Mit Docker** entfallen die Abschnitte 1 bis 4: Container nach dem [README](../README.md#quick-start) starten, `/setup`
+> öffnen und bei [Abschnitt 5](#5-setup-wizard-durchlaufen) weiterlesen.
 
 ---
 
@@ -11,243 +14,258 @@ Diese Anleitung führt durch die Erstinstallation und den Setup-Wizard. Am Ende 
 | Anforderung | Version / Wert |
 |---|---|
 | **PHP** | 8.4+ (8.5 getestet) |
-| **MariaDB / MySQL** | 10.6+ / 8.0+ |
+| **PHP-Extensions** | `pdo_mysql`, `mbstring`, `intl`, `xml`, `zip`, `gd`, `curl`, `openssl`, `opcache` |
+| **MySQL / MariaDB** | 8.0+ / 10.6+ (PostgreSQL wird nicht unterstützt) |
 | **Composer** | 2.x |
-| **Symfony CLI** | empfohlen für `symfony serve` |
-| **Browser** | aktueller Chrome/Firefox/Safari |
-| **Disk** | ~500 MB (Code + Vendor + DB) |
-| **RAM** | 512 MB minimum, 1 GB empfohlen |
+| **Symfony CLI** | für den lokalen Webserver (`symfony serve`) |
+| **PHP-Limits** | `memory_limit` 256 MB, `max_execution_time` 300 Sekunden |
 
-Erweiterte Setup-Optionen (Docker, Plesk, Production-Hardening): [docs/setup/](setup/) und [docs/deployment/](deployment/).
+Andere Wege: [Docker](deployment/DOCKER_PRODUCTION.md), [Plesk / Shared Hosting](deployment/DEPLOYMENT_PLESK.md).
 
 ---
 
-## 1. Code holen + Abhängigkeiten
+## 1. Code holen und Abhängigkeiten installieren
 
 ```bash
 git clone https://github.com/moag1000/Little-ISMS-Helper.git
 cd Little-ISMS-Helper
-
 composer install
-php bin/console importmap:install
 ```
+
+`composer install` holt auch die JavaScript-Pakete.
 
 ---
 
 ## 2. Basis-Konfiguration
 
-`.env.local` anlegen, minimum:
+`.env.local` anlegen:
 
 ```env
 APP_ENV=dev
-APP_SECRET=<32-byte-zufalls-string>
-DATABASE_URL="mysql://user:pass@127.0.0.1:3306/isms_helper?serverVersion=10.6&charset=utf8mb4"
+APP_SECRET=<Zufallswert>
+DATABASE_URL="mysql://user:pass@127.0.0.1:3306/isms_helper?serverVersion=mariadb-11.4.0&charset=utf8mb4"
 ```
 
-`APP_SECRET` generieren: `php -r 'echo bin2hex(random_bytes(32));'`. Er verschlüsselt geheime Einstellungen in Backups und (ohne `MFA_ENCRYPTION_KEY`) die MFA-Geheimnisse — bei Verlust sind diese nicht mehr lesbar.
+- `serverVersion` an Ihre Datenbank anpassen: `mariadb-11.4.0` für MariaDB 11.4, `8.0.32` für MySQL 8.0. Ohne das Wort
+  `mariadb` behandelt die Anwendung den Server als MySQL.
+- `APP_SECRET` erzeugen Sie mit `php -r 'echo bin2hex(random_bytes(32));'`. **Bewahren Sie den Wert auf:** Er verschlüsselt
+  geheime Einstellungen in Backups und (ohne `MFA_ENCRYPTION_KEY`) die MFA-Geheimnisse. Geht er verloren, sind diese nicht
+  mehr lesbar.
 
-Für Produktion zusätzlich `APP_ENV=prod`, `DEFAULT_URI=https://<öffentliche-url>` (Links in Mails aus dem Scheduler) und `MAILER_DSN`; Vorlage: `.env.prod.example`.
+Für Produktion kommen `APP_ENV=prod`, `DEFAULT_URI=https://<öffentliche-url>` (Links in Mails),
+`SYMFONY_TRUSTED_HOSTS` und `MAILER_DSN` dazu. Vorlage: [`.env.prod.example`](../.env.prod.example).
 
 ---
 
-## 3. Datenbank vorbereiten
+## 3. Leere Datenbank anlegen
 
 ```bash
 php bin/console doctrine:database:create
-php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-Migrations dauern beim ersten Lauf 30–60 Sekunden.
+Mehr ist nicht nötig, die Tabellen legt der Setup-Wizard an.
+
+> **Achtung:** Der Wizard leert die angegebene Datenbank, bevor er die Tabellen anlegt. Geben Sie ihm eine eigene
+> Datenbank, in der nichts anderes liegt.
 
 ---
 
-## 4. Symfony-Server starten
+## 4. Webserver starten
 
 ```bash
 symfony server:start --daemon --port=8000
-# alternativ: php -S 127.0.0.1:8000 -t public/
 ```
 
-Browser: <http://127.0.0.1:8000> — der **Setup-Wizard** öffnet sich automatisch.
-
-Erinnerungen, Fristen-Workflows, Mails und nächtliche Backups brauchen einen Worker
-(`messenger:consume scheduler_default async`). Für einen Test reicht ein zweites Terminal:
-
-```bash
-php bin/console messenger:consume scheduler_default async -vv
-```
-
-Dauerbetrieb (Cron-Zeile, systemd): [HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md).
+<http://127.0.0.1:8000> öffnen. Solange die Einrichtung nicht abgeschlossen ist, leitet jede Seite zum Setup-Wizard weiter.
 
 ---
 
 ## 5. Setup-Wizard durchlaufen
 
-Der Wizard führt durch 11 Schritte. Jeder Schritt prüft eine Voraussetzung oder erfasst Konfiguration. Speicherung erfolgt schritt-weise — Sie können jederzeit pausieren und später fortsetzen.
+Die Schritte sind von 0 bis 11 nummeriert. Ihre Auswahl liegt bis zum Abschluss in der Browser-Sitzung: Führen Sie den
+Wizard in einem Zug und im selben Browser zu Ende.
 
-### Schritt 0 — Willkommen
+### Schritt 0: Willkommen
 
 ![Setup-Welcome](sichtwechsel/img/setup/setup-step0-welcome.png)
 
-Übersicht der kommenden Schritte. Geschätzte Dauer: ~30 Minuten. Kein Eingabefeld — nur "Weiter".
+Übersicht, keine Eingabe.
 
-### Schritt 1 — System-Anforderungen
+### Schritt 1: System-Anforderungen
 
-![Setup Step 1 — Anforderungen](sichtwechsel/img/setup/setup-step1-requirements.png)
+![Setup Schritt 1: Anforderungen](sichtwechsel/img/setup/setup-step1-requirements.png)
 
-Automatischer Check: PHP-Version, PHP-Extensions, Datenbank-Verbindung, Verzeichnis-Berechtigungen, Memory-Limit, Max-Execution-Time, Symfony-Version. **Grüner Haken** = OK; **rotes X** = Sie müssen die Anforderung beheben, bevor Sie weiter können. Häufige Probleme:
+Geprüft werden PHP-Version, Extensions, Datenbank, Schreibrechte, Speicher- und Laufzeitlimit. Fehler bei PHP, Extensions,
+Datenbank oder Schreibrechten müssen Sie beheben, bevor es weitergeht; zu niedrige Limits sind nur Warnungen.
 
-- *PHP-Extension `intl` fehlt* → `apt install php-intl` / `brew install php@8.4`
-- *DB-Verbindung fehlgeschlagen* → `DATABASE_URL` in `.env.local` prüfen
-- *`var/cache` nicht beschreibbar* → `chmod -R 775 var/`
+- *Extension `intl` fehlt:* Paket `php-intl` installieren und den Webserver neu starten.
+- *Datenbank nicht erreichbar:* `DATABASE_URL` in `.env.local` prüfen.
+- *`var/cache` nicht beschreibbar:* Der Benutzer des Webservers braucht Schreibrechte auf `var/` und `public/uploads/`.
 
-### Schritt 2 — Datenbank-Konfiguration
+### Schritt 2: Datenbank
 
-DB-Verbindungstest. Falls in Schritt 1 alles grün war, wird hier nur bestätigt — manuelle Konfiguration nur wenn `DATABASE_URL` nicht passt. Bei Docker-Installation wird das Default-Passwort gesetzt.
+![Setup Schritt 2: Datenbank](sichtwechsel/img/setup/setup-step2-database-config.png)
 
-### Schritt 3 — Backup-Restore (optional)
+Der Wizard übernimmt die Werte aus `DATABASE_URL`, testet die Verbindung und speichert sie in `.env.local`. Wählen Sie MySQL
+oder MariaDB, auch wenn weitere Typen angeboten werden. Im Docker-Image entfällt der Schritt.
 
-Wenn Sie aus einem bestehenden ISMS migrieren: ZIP-Backup hochladen, Schema reparieren, verwaiste Entitäten zuordnen. Andernfalls überspringen mit "Frische Installation".
+### Schritt 3: Datenbankstruktur und Backup
 
-Details: [Backup Architecture](operations/BACKUP_ARCHITECTURE.md), [Disaster Recovery](operations/DISASTER_RECOVERY.md).
+Zuerst die Datenbankstruktur erstellen lassen. Danach haben Sie zwei Möglichkeiten:
 
-### Schritt 4 — Administrator anlegen
+- **Backup wiederherstellen**, wenn Sie eine bestehende Installation umziehen. Die übrigen Schritte entfallen dann.
+- **Überspringen** für eine neue Installation.
 
-Erster User. **ROLE_SUPER_ADMIN** — kann alles, inklusive andere User anlegen, Tenants verwalten, Module aktivieren.
+Details: [Disaster Recovery](operations/DISASTER_RECOVERY.md).
+
+### Schritt 4: Administrator
+
+Das erste Konto bekommt `ROLE_SUPER_ADMIN`: Es betreibt die Instanz und verwaltet alle Organisationen.
 
 | Feld | Hinweis |
 |---|---|
-| E-Mail | später für SSO-Mapping verwendet (Azure OAuth/SAML) |
-| Passwort | min. 8 Zeichen, mindestens 1 Klein-, 1 Großbuchstabe und 1 Zahl |
-| Vor-/Nachname | Pflicht — wird in Audit-Log und Reports angezeigt |
+| E-Mail | Anmeldename, auch für Benachrichtigungen |
+| Vor- und Nachname | Pflicht, erscheinen in Berichten und im Audit-Log |
+| Passwort | mindestens 8 Zeichen mit Groß-, Kleinbuchstabe und Zahl |
 
-### Schritt 5 — E-Mail-Konfiguration (optional)
+### Schritt 5: E-Mail (optional)
 
-SMTP-Daten falls das Tool Notifications versenden soll (Workflow-Approvals, Scheduled-Reports). Kann später unter Admin → Tenant-Email-Branding nachgepflegt werden.
+Zugangsdaten für den Mailversand (Erinnerungen, Freigaben, Berichte, Passwort-Reset). Ohne Angabe verschickt das Tool keine
+Mails; nachtragen können Sie `MAILER_DSN` in `.env.local`.
 
-### Schritt 6 — Organisation
+### Schritt 6: Organisation
 
-Compliance-relevante Stammdaten der Organisation:
+Name, Branchen (mehrere möglich), Beschäftigtenzahl, Land und eine kurze Beschreibung. Daraus leiten sich die Vorschläge der
+nächsten Schritte ab.
 
-- Firmenname, Branche (NACE-Code), Mitarbeiterzahl, Standorte
-- NIS2-Klassifikation (wesentlich / wichtig / nicht-NIS2-pflichtig)
-- BSI-Phase (Basis / Standard / Kern-Absicherung)
-- Holding-Struktur (Mutter / Tochter / Standalone)
+### Branchen-Preset (Abkürzung)
 
-Diese Angaben steuern, welche Frameworks in Schritt 8 als **Pflicht** vs. **Empfohlen** vorgeschlagen werden.
+![Branchen-Preset](sichtwechsel/img/setup/setup-industry-preset.png)
 
-### Schritt 7 — Module auswählen
+Ein Preset wählt Module und Frameworks für ein typisches Profil aus, zum Beispiel Mittelstand mit NIS2, und springt direkt
+zu Schritt 9. Wer selbst auswählen will, überspringt diese Seite.
 
-![Setup Step 7 — Module](sichtwechsel/img/setup/setup-step7-modules.png)
+### Schritt 7: Module
 
-Funktionsmodule aktivieren — jedes Modul ist eine Domäne (z.B. `BCM`, `Datenschutz`, `Lieferanten`, `Vorfälle`). Empfehlungen basieren auf Schritt 6 (z.B. NIS2-Klassifikation aktiviert automatisch `Vorfallmeldung`-Modul).
+![Setup Schritt 7: Module](sichtwechsel/img/setup/setup-step7-modules.png)
 
-Module können später jederzeit unter **Admin → Module-Verwaltung** aktiviert/deaktiviert werden.
+Die Kernmodule (Assets, Risiken, Controls, Vorfälle, Audits …) sind immer aktiv. Empfohlene Module sind nach Branche und Größe
+vorausgewählt, Abhängigkeiten ergänzt der Wizard. Später ändern: **Administration → Module**
+([Anleitung](user-guide/MODULE_AKTIVIERUNG.md)).
 
-### Schritt 8 — Compliance-Frameworks
+Bei aktivem Modul Compliance folgt die Frage, welche Normen Sie schon erfüllen. Sie dient der Schätzung, wie viel sich
+wiederverwenden lässt, und kann übersprungen werden.
 
-![Setup Step 8 — Frameworks](sichtwechsel/img/setup/setup-step8-compliance-frameworks.png)
+### Schritt 8: Compliance-Frameworks
 
-Frameworks laden — **Pflicht** (basierend auf Branche), **Empfohlen** (Best-Practice für die Größe), **Optional** (auf Anforderung). Beispiele:
+![Setup Schritt 8: Frameworks](sichtwechsel/img/setup/setup-step8-compliance-frameworks.png)
 
-- Mittelständler in DE → ISO 27001:2022 (Empfohlen) + DSGVO (Pflicht für jeden, der personenbezogene Daten verarbeitet)
-- KRITIS Energie → ISO 27001 + NIS2 + BSI IT-Grundschutz + KRITIS-Sektor-Anforderungen
-- Finanzdienstleister BaFin → ISO 27001 + DORA (löst VAIT/BAIT/KAIT/ZAIT seit 2025-01 ab) + DSGVO
+Die Normen sind nach **Pflicht**, **Empfohlen** und **Optional** sortiert, abgeleitet aus Branche, Größe und Land. ISO 27001 ist
+immer dabei. Die Einstufung ist ein Vorschlag und ersetzt keine rechtliche Prüfung.
 
-Geladene Frameworks erscheinen sofort unter **Compliance → Frameworks** und sind für Cross-Mapping verfügbar (siehe [Compliance Frameworks Guide](COMPLIANCE_FRAMEWORKS_GUIDE.md)).
+> Der Wizard **merkt sich** diese Auswahl nur. Die Anforderungskataloge laden Sie nach der Anmeldung, siehe
+> [Abschnitt 6](#6-erste-anmeldung).
 
-### Schritt 9 — Basis-Daten
+### Schritt 9: Basis-Daten
 
-Branchen-spezifische Vorbefüllung: typische Asset-Kategorien, Risiko-Templates, Bedrohungs-Kataloge, Maßnahmen-Vorlagen. Spart 5–15 Personentage Erstbefüllung.
+Lädt Berechtigungen und Rollen. Die 93 Annex-A-Controls Ihrer Organisation legt das Tool an, sobald jemand ab der Rolle Manager
+die SoA zum ersten Mal öffnet.
 
-### Schritt 10 — Beispiel-Daten (optional)
+Für Organisationen bis 50 Beschäftigte bietet der Wizard eine Starter-Baseline an. Bei einer neuen Installation bleibt sie hier
+ohne Wirkung, weil die Organisation erst mit Schritt 11 entsteht. Wenden Sie sie nach der Anmeldung an: **Compliance →
+Branchen-Baselines**.
 
-![Setup Step 10 — Beispiel-Daten](sichtwechsel/img/setup/setup-step10-sample-data.png)
+### Schritt 10: Beispiel-Daten (optional)
 
-Demo-Datensätze laden — 5 Beispiel-Assets, 8 Risiken, 3 Lieferanten, 2 Vorfälle, etc. **Nur in Test-/Lernumgebungen**, nicht in Produktion.
+![Setup Schritt 10: Beispiel-Daten](sichtwechsel/img/setup/setup-step10-sample-data.png)
 
-Demo-Daten können jederzeit unter **Admin → Beispiel-Daten** gelöscht werden.
+Beispielhafte Assets, Risiken, Lieferanten, Vorfälle und mehr. **Nur zum Lernen und Testen**, nicht für Produktion.
 
-### Schritt 11 — Fertigstellung
+Überspringen Sie den Schritt bei einer neuen Installation und laden Sie die Daten nach der Anmeldung unter **Administration →
+Sample-Data**. Erst dann gibt es die Organisation, der sie gehören sollen. Dort lassen sie sich auch wieder entfernen.
 
-![Setup Step 11 — Abschluss](sichtwechsel/img/setup/setup-step11-complete.png)
+### Schritt 11: Abschluss
 
-Bestätigung. Das ISMS ist eingerichtet. Erster Login folgt — danach landet man auf der **Welcome-Seite** mit Dringend-Aufgaben und Modul-Kacheln.
+![Setup Schritt 11: Abschluss](sichtwechsel/img/setup/setup-step11-complete.png)
 
----
-
-## 6. Erster Login
-
-Nach Setup-Abschluss → **Anmeldung** mit dem in Schritt 4 angelegten Admin.
-
-![Welcome-Seite nach erstem Login](sichtwechsel/img/implementer-junior/welcome.png)
-
-Die **Welcome-Seite** zeigt:
-
-- Dringend-Aufgaben-Karte (anfangs leer)
-- Aktive Compliance-Wizards (basierend auf Schritt 8)
-- Modul-Kacheln (basierend auf Schritt 7)
-- Onboarding-Hinweise
-
-Ab hier ist das ISMS einsatzbereit. Empfohlene Reihenfolge der weiteren Schritte:
-
-1. **Kontext / Scope** anlegen (`/de/context/`) — interessierte Parteien, ISMS-Geltungsbereich
-2. **Assets** erfassen (`/de/asset/`) — Schutzobjekte mit CIA-Werten
-3. **Risiken** erfassen (`/de/risk/`) — Bedrohungs-Schwachstelle-Kombinationen pro Asset
-4. **SoA** befüllen (`/de/soa/`) — Annex-A-Controls Anwendbar/Nicht + Begründung
-5. **Compliance-Wizard** durchlaufen (`/de/compliance-wizard`) für jedes Framework
-
-> Detaillierter Junior-Walkthrough: [JUNIOR_IMPLEMENTER_WALKTHROUGH.md](JUNIOR_IMPLEMENTER_WALKTHROUGH.md)
+Die Einrichtung ist gespeichert. Ab jetzt ist `/setup` nur noch für `ROLE_SUPER_ADMIN` erreichbar.
 
 ---
 
-## 7. Häufige Probleme nach Setup
+## 6. Erste Anmeldung
 
-### "Welcome-Seite zeigt 23 kritische Lücken"
-Diese Karte aggregiert offene SoA-Begründungen, fehlende Risk-Owner, ungeprüfte Controls. Direkt nach Setup ist das normal — wird durch das Befüllen der Module abgebaut.
+Melden Sie sich mit dem Konto aus Schritt 4 an. Verlangt die Instanz für Ihre Rolle einen zweiten Faktor, richten Sie ihn
+jetzt ein; sonst empfiehlt sich das für das Admin-Konto trotzdem (im Profil).
 
-### "Mein Tenant erscheint nicht in der Mandanten-Auswahl"
-Setup legt automatisch den ersten Tenant an. Falls Sie als ROLE_SUPER_ADMIN eingeloggt sind und keinen Tenant-Switcher sehen: **Admin → Tenant-Verwaltung** prüfen.
+![Startseite](sichtwechsel/img/implementer-junior/welcome.png)
 
-### "Compliance-Wizard sagt 'Keine Frameworks verfügbar'"
-Schritt 8 wurde übersprungen oder Datenbank-Migration unvollständig. Manuelles Laden:
+Die **Startseite** zeigt dringende Aufgaben, offene Compliance-Wizards und die aktiven Module.
+
+**Zuerst ein Arbeitskonto anlegen.** Das Konto aus Schritt 4 betreibt die Instanz und gehört zu keiner Organisation; was Sie
+damit anlegen, wäre keiner Organisation zugeordnet. Legen Sie unter **Administration → Benutzer** ein Konto mit der Rolle
+Administrator an, wählen Sie dort Ihre Organisation aus und melden Sie sich damit neu an.
+
+Dann in dieser Reihenfolge:
+
+1. **Norm-Kataloge laden:** Administration → Compliance-Frameworks, oder über den „Schnellstart“ auf der leeren Seite
+   Compliance → Compliance Frameworks (lädt ISO 27001, IT-Grundschutz und, mit Modul Datenschutz, die DSGVO samt Mappings).
+2. **Kontext und Geltungsbereich** (`/de/context`): Worum geht es, was gehört dazu?
+3. **Assets** (`/de/asset`): schützenswerte Werte mit Vertraulichkeit, Integrität und Verfügbarkeit.
+4. **Risiken** (`/de/risk`): Was kann den Assets passieren?
+5. **SoA** (`/de/soa`): Welche Annex-A-Controls gelten, und warum?
+6. **Compliance-Wizard** (`/de/compliance-wizard`): Wo stehen Sie je Norm?
+7. **Rollen vergeben:** Kolleginnen und Kollegen anlegen und vor allem die Rolle „Leitung“ zuweisen. Admins können nicht
+   anstelle der Leitung entscheiden.
+
+Ausführlich aus Sicht eines Quereinsteigers: [Junior-Walkthrough](JUNIOR_IMPLEMENTER_WALKTHROUGH.md).
+
+---
+
+## 7. Worker starten
+
+Erinnerungen, Mails, Fristen und nächtliche Backups erledigt ein Hintergrundprozess. Zum Testen genügt ein zweites Terminal:
+
+```bash
+php bin/console messenger:consume scheduler_default scheduler async -vv
+```
+
+Im Dauerbetrieb reicht eine Cron-Zeile oder ein systemd-Dienst: [HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md). Im
+Docker-Image läuft der Worker bereits.
+
+---
+
+## 8. Häufige Probleme
+
+**Nach der Einrichtung erscheint wieder der Setup-Wizard.** Es fehlt `var/setup_complete.lock` oder die Datenbank ist
+leer. Bei Docker: Ist das Volume für `/var/www/html/var` eingebunden?
+
+**Unter Compliance gibt es keine Anforderungen.** Die Kataloge sind noch nicht geladen, siehe Abschnitt 6, Punkt 1. Per
+Kommandozeile:
+
 ```bash
 php bin/console app:load-iso27001-requirements
-php bin/console app:load-nis2-full
-# alle verfügbaren Loader: php bin/console list app:load
+php bin/console list app | grep app:load  # alle verfügbaren Loader
 ```
 
-### "Migration `SAVEPOINT DOCTRINE_X does not exist`"
-Bekannter Fall bei DDL-Migrations ohne `isTransactional()=false`. Recovery:
-```bash
-php bin/console app:schema:reconcile --dry-run
-php bin/console app:schema:reconcile
-```
-Details siehe [`CLAUDE.md` Common Pitfalls #6](../CLAUDE.md).
+**Seiten antworten nach einem Update mit einem Fehler 500, im Log steht „Column not found“.** Unter `/quick-fix` als
+Super-Admin die ausstehenden Migrationen anwenden ([Quick-Fix](user-guide/QUICK_FIX.md)).
+
+**Es kommen keine Mails an.** Läuft der Worker (Administration → Queue-Status), und ist `MAILER_DSN` gesetzt?
+
+**Links in Mails zeigen auf `localhost`.** `DEFAULT_URI` auf die öffentliche Adresse setzen.
 
 ---
 
-## 8. Nächste Schritte
+## 9. Weiter geht es hier
 
 | Was | Wo |
 |---|---|
-| **Persona-Walkthroughs** mit Screenshots | [Sichtwechsel](sichtwechsel/README.md) |
-| **Modul-Übersicht** und -Aktivierung | [Admin Guide](ADMIN_GUIDE.md) |
-| **Cross-Framework-Mappings** | [Compliance Frameworks Guide](COMPLIANCE_FRAMEWORKS_GUIDE.md) |
-| **Production-Deployment** (Docker, Plesk) | [Docker Production](deployment/DOCKER_PRODUCTION.md) · [Plesk Deployment](deployment/DEPLOYMENT_PLESK.md) |
-| **Authentication-Setup** (SSO, Azure, SAML) | [Authentication Setup](setup/AUTHENTICATION_SETUP.md) |
-| **Backup & Restore** | [Disaster Recovery](operations/DISASTER_RECOVERY.md) |
-| **Workflow-Auto-Progression** | [Workflow Auto-Progression](WORKFLOW_AUTO_PROGRESSION.md) |
-| **Architektur-Übersicht** | [Solution Description](architecture/SOLUTION_DESCRIPTION.md) |
+| Rundgänge je Rolle mit Bildern | [Sichtwechsel](sichtwechsel/README.md) |
+| Normen und ihre Kataloge | [Compliance Frameworks Guide](COMPLIANCE_FRAMEWORKS_GUIDE.md) |
+| Anmeldung über SSO, Azure, SAML | [Authentication Setup](setup/AUTHENTICATION_SETUP.md) |
+| Backup und Wiederherstellung | [Disaster Recovery](operations/DISASTER_RECOVERY.md) |
+| Administration | [Admin Guide](ADMIN_GUIDE.md) |
+| Alle Dokumente | [Dokumentationsübersicht](README.md) |
 
----
-
-## Support
-
-- Bug-Reports: [GitHub Issues](https://github.com/moag1000/Little-ISMS-Helper/issues) — bitte mit Reproduktionsschritten
-- Discussions: GitHub Discussions Tab
-- Dev-Doku: [`CLAUDE.md`](../CLAUDE.md) (für Beiträger)
-
----
-
-[← Zurück zum Haupt-README](../README.md)
+Fehler gefunden? [GitHub Issues](https://github.com/moag1000/Little-ISMS-Helper/issues), bitte mit Schritten zum Nachstellen.
+Fragen: [Discussions](https://github.com/moag1000/Little-ISMS-Helper/discussions).

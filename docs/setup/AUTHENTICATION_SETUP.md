@@ -16,7 +16,7 @@ Das Little ISMS Helper Framework implementiert ein ausgefeiltes Benutzer-, Rolle
 
 - **Granulare Berechtigungen**: Feinkörnige Kontrolle über einzelne Aktionen (view, create, edit, delete, approve, export)
 - **Rollenverwaltung**: Vordefinierte und benutzerdefinierte Rollen
-- **Rollenhierarchie**: ROLE_USER < ROLE_AUDITOR < ROLE_MANAGER < ROLE_ADMIN < ROLE_SUPER_ADMIN (zusätzliche Sonderrollen: ROLE_GROUP_CISO, ROLE_KONZERN_AUDITOR)
+- **Rollenhierarchie**: ROLE_USER < ROLE_AUDITOR < ROLE_MANAGER < ROLE_ADMIN < ROLE_SUPER_ADMIN (zusätzlich die Konzernrollen ROLE_GROUP_CISO und ROLE_KONZERN_AUDITOR sowie Persona-Rollen wie ROLE_CISO oder ROLE_DPO; Quelle: `role_hierarchy` in `config/packages/security.yaml`)
 - **Security Voters**: Automatische Berechtigungsprüfung auf Entity-Ebene
 
 ## Einrichtung
@@ -130,8 +130,8 @@ php bin/console doctrine:migrations:migrate
 # Berechtigungen und Rollen initialisieren
 php bin/console app:setup-permissions
 
-# Admin-Benutzer erstellen
-php bin/console app:setup-permissions --admin-email=admin@example.com --admin-password=SecurePassword123!
+# Admin-Benutzer erstellen (der erste so angelegte Benutzer wird ROLE_SUPER_ADMIN)
+php bin/console app:setup-permissions --admin-email=admin@example.com --admin-password='<starkes Passwort>'
 ```
 
 ### 5. Berechtigungen zurücksetzen (optional)
@@ -140,7 +140,7 @@ php bin/console app:setup-permissions --admin-email=admin@example.com --admin-pa
 php bin/console app:setup-permissions --reset
 ```
 
-**WARNUNG**: Dies löscht alle bestehenden Berechtigungen und Rollen!
+**WARNUNG**: Dies löscht alle bestehenden Berechtigungen und Rollen (der Befehl fragt vorher nach)! Vorher ein Backup ziehen ([DISASTER_RECOVERY.md](../operations/DISASTER_RECOVERY.md)).
 
 ## Verwendung
 
@@ -238,7 +238,7 @@ erstellen, bearbeiten und löschen darf sie deshalb nur `ROLE_SUPER_ADMIN`
 ### Report (Berichte)
 - `report.view`, `report.create`, `report.export`
 
-> **Hinweis**: Das System verfügt über 50+ Berechtigungen in vielen weiteren Kategorien (z.B. supplier, document, workflow, training, bcm, dpia, change_request u.v.m.). Die obige Liste zeigt nur die wichtigsten Kernkategorien.
+> **Hinweis**: Das System verfügt über rund 75 Berechtigungen in vielen weiteren Kategorien (z.B. supplier, document, workflow, training, bcm, dpia, change_request u.v.m.). Die obige Liste zeigt nur die wichtigsten Kernkategorien.
 
 ## Programmierung mit Berechtigungen
 
@@ -252,10 +252,10 @@ class AdminController extends AbstractController
     // ...
 }
 
-// Einzelne Berechtigungsprüfung
+// Einzelne Berechtigungsprüfung (bevorzugt als Attribut)
+#[IsGranted('risk.edit', subject: 'risk')]
 public function someAction(Risk $risk): Response
 {
-    $this->denyAccessUnlessGranted('risk.edit', $risk);
     // ...
 }
 
@@ -306,11 +306,6 @@ class RiskVoter extends Voter
 
         /** @var Risk $risk */
         $risk = $subject;
-
-        // Admins können alles bearbeiten
-        if (in_array('ROLE_ADMIN', $user->getRoles())) {
-            return true;
-        }
 
         // Benutzer mit der Berechtigung können bearbeiten
         return $user->hasPermission(self::EDIT);
@@ -405,9 +400,8 @@ SAML authentication failed
 ```
 Access Denied
 ```
-- Überprüfen Sie Benutzerrollen mit: `php bin/console debug:container --env-vars`
-- Prüfen Sie Berechtigungen in der Datenbank
-- Führen Sie `php bin/console app:setup-permissions --reset` aus
+- Rollen und Berechtigungen des Benutzers unter `/admin/users` und `/admin/roles` prüfen
+- Fehlen Standard-Berechtigungen ganz: `php bin/console app:setup-permissions` (ohne `--reset` ergänzt der Befehl nur)
 
 ## Support
 
@@ -418,4 +412,4 @@ Bei Problemen oder Fragen:
 
 ## Lizenz
 
-Proprietary - Alle Rechte vorbehalten
+AGPL-3.0-or-later, siehe [LICENSE](../../LICENSE).

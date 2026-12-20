@@ -8,82 +8,100 @@
 
 [← Zurück zur Übersicht](README.md)
 
----
-
-## Welcome-Screen
-
-Erste Anmeldung. Das ist der Moment, in dem der Junior das Tool entweder lieb gewinnt oder aufgibt.
-
-![Welcome](img/implementer-junior/welcome.png)
-
-Statt direkt ins leere Dashboard kippen: Einstiegspfad mit Module-Übersicht und "Begrüßung nicht mehr anzeigen"-Option. Aktive-Module-Kacheln zeigen, was im Tool *aktuell* zu tun ist — keine alphabetische Mega-Menü-Wand.
+Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“. Die Setup-Bilder entstehen auf einer frischen Instanz, alle anderen nach der Anmeldung als Benutzer mit allen Rollen.
 
 ---
 
 ## Setup-Wizard
 
-Geführtes Onboarding für die Erstkonfiguration. Schritt-für-Schritt durch Tenant-Daten, Branche, Frameworks.
+Der Wizard (`/setup`) führt in 12 Schritten durch die Erstinstallation. Unten im linken Bereich zeigt ein Band den Fortschritt in vier Etappen: Start, Technik, Inhalt, Fertig. Alva begleitet jeden Schritt.
 
-![Setup-Wizard](img/setup/setup-wizard.png)
+Schritt 1 nennt, was kommt: Datenbank konfigurieren, Administrator erstellen, Systemanforderungen prüfen, Module auswählen, Migrationen ausführen, Basisdaten importieren, Beispieldaten (optional). Dazu die Voraussetzungen (circa 5–10 Minuten, MySQL/MariaDB oder PostgreSQL, PHP 8.2 oder höher, Schreibrechte auf `var/`).
 
-Branchen-Preset (z.B. "Mittelstand-NIS2", "BaFin-Financial", "KRITIS-Energie") lädt vorgeschlagene Frameworks, Mappings und initiale Controls — der Junior muss nicht entscheiden, was 27001 ist.
+![Setup-Wizard: Willkommen](img/setup/setup-wizard.png)
 
-> *"Ich weiß nicht was ich hier reinschreiben soll."* — der Wizard reduziert genau diese Momente.
+> *"Ich weiß nicht was ich hier reinschreiben soll."* — der Wizard nimmt die Entscheidungen in kleine Schritte auseinander.
+
+Beim Inhalt hilft das **Branchen-Preset**: Wer „Deutscher Mittelstand mit NIS2“ wählt, bekommt passende Module, Frameworks, Initial-Controls und Dokument-Vorlagen in einem Schritt. Es gibt vier Presets und die Wahl „Lieber manuell konfigurieren“. Der Junior muss nicht selbst entscheiden, welche Frameworks er laden soll.
+
+![Setup: Branchen-Preset](img/setup/setup-industry-preset.png)
+
+Danach wählt der Wizard Module aus. Erforderliche Module sind vorausgewählt und abgeblendet. Module mit der Kennzeichnung „Empfohlen“ sind nach Branche und Unternehmensgröße vorausgewählt; der Hinweis darüber sagt das. Die Auswahl lässt sich anpassen.
+
+![Setup: Module](img/setup/setup-step7-modules.png)
+
+Bei den Frameworks sortiert der Wizard nach „Pflicht“, „Empfohlen“ und „Optional“ und nennt je Eintrag den Grund („Pflicht weil: …“).
+
+![Setup: Frameworks](img/setup/setup-step8-compliance-frameworks.png)
+
+Beispieldaten sind ein eigener, optionaler Schritt: Assets, Risiken und Geschäftsprozesse lassen sich einzeln zum Üben laden und später wieder löschen.
+
+![Setup: Beispieldaten](img/setup/setup-step10-sample-data.png)
+
+Am Ende zeigt der Wizard, welche Module aktiv sind, und nennt die nächsten Schritte: Dashboard erkunden, ISMS-Kontext definieren, Assets erfassen, Compliance-Status prüfen, weitere Module aktivieren, Leitung zuweisen.
+
+![Setup: Fertig](img/setup/setup-step11-complete.png)
+
+---
+
+## Willkommen-Seite
+
+Nach der Anmeldung öffnet `/welcome`, solange man sie nicht abgewählt hat. Ganz oben stehen „Dringende Aufgaben“ (im Bild: 10 überfällige Risiko-Reviews, 7 ausstehende Genehmigungen), darunter der Willkommens-Block mit der Schaltfläche „Zum Dashboard“ und die „Compliance Prüfung“ mit dem Fortschritt der Wizards für ISO 27001, NIS2 und DORA. Weiter unten folgen die aktiven Module und die Einstellung „Beim nächsten Login direkt zum Dashboard“.
+
+![Willkommen-Seite](img/implementer-junior/welcome.png)
+
+Der Junior sieht zuerst, was heute zu tun ist, nicht eine Wand aus Menüpunkten.
 
 ---
 
 ## Asset-Anlage
 
-Form mit Pflichtfeld-Markierung, Tooltip pro Feld, Beispiel-Input.
+Das Formular „Neues Asset“ ist in neun Abschnitte gegliedert (Grundinformationen, Zuordnung, Finanzielle Informationen, Klassifizierung & Status, Verknüpfte Verarbeitungstätigkeiten, CIA-Bewertung, Richtlinien & Anweisungen, AI-Agent, Weitere Felder). Links steht die Liste der Abschnitte mit dem Fortschritt („0/3“), rechts sind zunächst nur die ersten Felder offen: Name, Asset-Typ, Beschreibung. Oben rechts im Formular steht „0 von 9 Abschnitten“.
 
 ![Asset-Anlage](img/implementer-junior/asset-new.png)
 
 > *"Was ist der Unterschied zwischen Asset und Bedrohung? Bei 9001 hieß das einfach Prozess, warum hier drei Felder?"*
 
-Tooltips erklären Norm-Begriffe (z.B. "Asset = ISO 27000:2022 Term 3.1: Anything that has value to the organization") in 1–2 Sätzen, nicht in Klausel-Paragraphen.
+Die Kopfzeile nennt den Normbezug („ISO 27001 A.5.9 · Asset Inventory“). Unter den Feldern steht eine kurze Erklärung, zum Beispiel „Detaillierte Beschreibung des Assets und seiner Funktion“.
 
 ---
 
 ## Risiko-Anlage
 
-Kurz-Form mit den drei Pflichtangaben (Bedrohung, Schwachstelle, Auswirkung) und einer Auto-Verknüpfung zum Asset.
+Das Formular „Neues Risiko“ ist wie das Asset-Formular in Abschnitte gegliedert (Grundinformationen, DSGVO-Bewertung, Inhärentes Risiko, Restrisiko, Risikobehandlung, Risikoakzeptanz, Weitere Felder). Über dem Formular nennt ein Hinweis den Normbezug („ISO 27001 6.1.2 → ISO 27005“) und erklärt Bedrohung, Schwachstelle und Restrisiko per Mouseover. Der Fortschritt steht oben rechts („1 von 7 Abschnitten“).
 
 ![Risiko-Anlage](img/implementer-junior/risk-new.png)
 
-Das geführte Wizard-Variante (mehrere Schritte, je 2-3 Felder pro Step) ist als Alternative aufrufbar — für Junior-Implementer realistisch im Tagesgeschäft.
+Der erste Abschnitt fragt Risikobezeichnung, betroffenes Asset, Beschreibung, Kategorie und, falls nötig, betroffene Person, Standort, Lieferant sowie verknüpfte Threat-Intelligence- und Schwachstellen-Einträge. Das Asset wählt man aus einer Liste. Am unteren Bildrand beginnen zwei Bewertungsmatrizen mit der Skala 5 bis 25.
 
 ---
 
-## Hauptdashboard
+## Dashboard
 
-Nach erstem Setup. Zeigt Aufgaben, Pending-Reviews, Dringend-zu-tun.
+Das Dashboard zeigt oben das Band „ISMS-Implementierung“ mit sieben Schritten (Kontext verstehen, Assets inventarisieren, Risiken bewerten, Controls zuordnen, Notfall planen, Nachweisen, Verbessern), den Fortschritt in Prozent und den „Nächsten Schritt“ als Link. Darunter folgen dringende Punkte (überfällige Bewertungen, ausstehende Lifecycles) und ausstehende Workflow-Genehmigungen.
 
 ![Dashboard](img/isb-practitioner/dashboard.png)
 
-Junior sieht: "Was muss ich heute machen?" — nicht: "Hier sind 47 Klausel-Status-Indikatoren, viel Spaß."
+Der Junior sieht daran: Was ist als Nächstes dran? Statt nur Kennzahlen zeigt das Dashboard einen Weg.
 
 ---
 
-## Hilfe & Tour
+## Einweisungs-Touren
 
-Tour-Modus für Onboarding. Alva (die ISMS-Fee/Maskotchen-Figur) führt durch das Tool.
+Seite `/help/tour`, Menü *Hilfe & Ressourcen*. Sie listet die Touren je Rolle als ruhige Referenz, druckbar als Handout: Neu-Nutzer (10 Schritte), Compliance-Manager, CISO, ISB, Risk-Owner, Auditoren, Leitung, Risikomanagement und BCM. Die interaktive Tour mit Hervorhebungen startet man im Benutzermenü über „Tour neu starten“.
 
-![Hilfe-Tour](img/implementer-junior/help-tour.png)
+![Einweisungs-Touren](img/implementer-junior/help-tour.png)
 
-Tour-Inhalte je Persona pflegt der Admin unter `/admin/tours/content`.
+Die Texte der Touren pflegt ein Admin unter `/admin/tours/content`.
 
 ---
 
 ## Was der Junior hier nicht findet (und vermisst)
 
-Aus der [Persona-Definition](../../.claude/skills/persona-implementer-junior/SKILL.md):
+Aus der [Persona-Definition](../../.claude/skills/persona-implementer-junior/SKILL.md), soweit die Bilder es belegen:
 
-- **Onboarding-Wizard nach Reihenfolge ISMS-Aufbau** ("Erstelle jetzt: Kontext → Assets → Risiken → SoA").
-- **9001→27001-Bridge-View**: "Du kennst CAPA aus 9001 — hier heißt das Maßnahme. Du kennst Prozesslandkarte — hier heißt das SoA."
-- **Empty-States mit konkreter CTA** auf jeder Listen-Seite (heute teils nur "Keine Einträge" ohne Anlege-Vorschlag).
-- **Beispieldaten-Import** als ein-Klick-Schalter im Setup-Wizard für Lernumgebungen.
-
-→ Roadmap-Items getriggert über die Junior-Persona im UX-Review.
+- Eine Brücke zwischen 9001 und 27001 gibt es als Hinweisbox im Mapping-Hub und im Mapping-Assistenten („Für 9001-Praktiker“, Link „volle Brücke 9001 ↔ 27001“, Seite `/help/iso9001-bridge`).
+- Einen Aufbau-Pfad in der Reihenfolge Kontext → Assets → Risiken → SoA zeigt das Band „ISMS-Implementierung“ im Dashboard. Es führt zur nächsten offenen Stufe, ist aber kein Assistent, der Eingaben abfragt.
 
 Mehr Detail: [Junior-Implementer-Walkthrough (textuell)](../JUNIOR_IMPLEMENTER_WALKTHROUGH.md).
 

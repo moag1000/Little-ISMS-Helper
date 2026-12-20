@@ -9,8 +9,8 @@ Test-Szenario formuliert: Route → Eingaben → erwartetes Ergebnis → Akzepta
 Schritt konkret („was trage ich wo ein, warum"). So sind die Workflows zugleich
 fachlich korrekt und mechanisch ausführbar.
 
-**Test-User:** `p.nis@example.com` / `Admin123!` (Tenant 1, Admin, Seed-Daten).
-Routen sind locale-prefixed (`/de/...`).
+**Test-User:** der Screenshot-/E2E-Benutzer (`php bin/console app:create-screenshot-user`,
+Zugangsdaten in [`tests/E2e/README.md`](../../tests/E2e/README.md)). Routen sind locale-prefixed (`/de/...`).
 
 ---
 

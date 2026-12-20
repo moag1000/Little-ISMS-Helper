@@ -8,92 +8,99 @@
 
 [← Zurück zur Übersicht](README.md)
 
+Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Zahlen und leere Bereiche sind der Stand der Demo-Daten.
+
 ---
 
 ## CISO-Dashboard
 
-Time-to-Insight unter 30 Sekunden. Ein Klick, Status klar.
+Seite `/dashboards/ciso`, Menü *Mein Cockpit*. Strategische Übersicht zur Informationssicherheit.
 
 ![CISO-Dashboard](img/ciso-executive/ciso-dashboard.png)
 
-> *"Wo steht unser Reifegrad vs. letztes Quartal? Wie viele offene Top-Risiken trage ich aktuell im Report an den Vorstand? Kann ich das ohne ISB-Zuarbeit selbst ziehen?"*
+> *"Wo steht unser Reifegrad? Wie viele offene Top-Risiken trage ich aktuell im Report an den Vorstand? Kann ich das ohne ISB-Zuarbeit selbst ziehen?"*
 
-KPIs aggregiert. Kein Klausel-Wortlaut, kein Field-Level-Detail — das macht die ISB.
+Im Bild: Alva-Tipps mit Handlungsbedarf (versäumte Meldefristen, genehmigte Richtlinien ohne Bestätigung, kritische Assets ohne Risiko-Eintrag), vier Kennzahlen (Gesamtkonformität, Control-Compliance, hohe Risiken, Risikotrend) und der Block „Risiko in Euro“ mit dem erwarteten Jahresschaden. Er braucht Schadenshöhe und Häufigkeit am Risiko. Die Demo hat dafür keine Werte („0 von 12 offenen Risiken“ bewertet), deshalb steht dort ein Strich. Darunter folgt die Standortkarte.
 
----
-
-## Board-Dashboard
-
-Vorbereitet für Vorstandssitzung. Heatmap, Top-Risiken, Compliance-Ampel.
-
-![Board-Dashboard](img/ciso-executive/board-dashboard.png)
-
-NIS2-Geschäftsleiter-Verantwortung (§ 38 BSIG-neu) und DORA Art. 5 verlangen, dass die Geschäftsleitung Cybersicherheitsrisiken überwacht und die getroffenen Massnahmen dokumentiert hat. Diese Sicht liefert den Nachweis.
+Oben rechts wechselt die Schaltfläche „Leitungsansicht“ ins Leitungs-Dashboard.
 
 ---
 
-## Analytics-Dashboard
+## Leitungs-Dashboard
 
-Tieferer Einblick — Reifegrad-Trend, Control-Effektivität, Compliance-Coverage über Frameworks.
+Seite `/dashboards/board` für die Rolle Leitung (`ROLE_TOP_MGMT`). Admins erben diese Rolle nicht; sie wird in der Benutzerverwaltung vergeben.
 
-![Analytics-Dashboard](img/ciso-executive/analytics-advanced.png)
+![Leitungs-Dashboard](img/ciso-executive/board-dashboard.png)
+
+Links „Zu entscheiden“: Dinge, die die Leitung billigen muss, etwa Informationssicherheitsleitlinie, Risikokriterien, Erklärung zur Anwendbarkeit, Sicherheitsziele, Ressourcen und die Risikomanagementmaßnahmen nach NIS-2 (Art. 20 Abs. 1). Je Punkt gibt es „Vorlage erstellen“. Rechts „Letzte Entscheidungen“ (in der Demo leer). Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung. Darunter folgt „Was bei dir ansteht“.
+
+NIS-2 Art. 20 verlangt, dass die Leitung die Risikomanagementmaßnahmen billigt und überwacht. Diese Seite hält fest, was gebilligt ist und was noch fehlt.
+
+---
+
+## Erweiterte Analytics
+
+Seite `/analytics/advanced`. Vier Kennzahlen (Gesamt-Compliance, Maßnahmenwirksamkeit, Umsetzungsrate, Risiko-Geschwindigkeit) und Kacheln, die zu den Analyse-Dashboards führen: Multi-Framework-Compliance, Maßnahmenwirksamkeit, Risiko-Prognose, Asset-Kritikalität und Basis-Analytics.
+
+![Erweiterte Analytics](img/ciso-executive/analytics-advanced.png)
 
 > *"Was kostet uns Nicht-Umsetzung von Control X?"*
 
-Der CISO will quantifizieren — ALE/EL/Restrisiko-€ ist Roadmap-Thema. Aktueller Stand: Control-Coverage und Reifegrad als KPI-Trend.
+Die Analytics liefern Compliance, Umsetzungsrate und Wirksamkeit der Maßnahmen. Eine Kostenrechnung je Control gibt es dort nicht. Euro-Werte entstehen nur aus Schadenshöhe und Häufigkeit am einzelnen Risiko (siehe „Risiko in Euro“ im CISO-Dashboard).
+
+Die Seite „Multi-Framework Compliance Analytics“ (`/analytics/compliance/frameworks`) vergleicht die Frameworks mit Balkendiagramm, Zusammenfassung je Framework und, auf eigenen Reitern, Überlappung und Roadmap:
+
+![Multi-Framework-Compliance-Analytics](img/ciso-executive/compliance-frameworks-radar.png)
 
 ---
 
-## Risk-Forecast
+## Risiko-Prognose
 
-Risikoportfolio-Verlauf über Zeit. Trend-Chart Restrisiko-Volumen.
+Seite `/analytics/risk/forecast`: Risikoniveau-Prognose über die nächsten Monate, Risiko-Geschwindigkeit der letzten 30 Tage, Reiter für Risikoappetit und Anomalien.
 
-![Risk-Forecast](img/ciso-executive/risk-forecast.png)
+![Risiko-Prognose](img/ciso-executive/risk-forecast.png)
 
-Für CRQ/ALE-Diskussionen mit dem CFO: "Welcher Treatment-Plan reduziert ALE am meisten pro €?" — heute qualitativ über Trend, quantitativ als Dev-Item.
-
----
-
-## Executive Report
-
-One-Pager-Export für Vorstandsvorlage. Logo, Compliance-Status, Top-Findings, getroffene Massnahmen.
-
-![Executive Report](img/ciso-executive/executive-report.png)
-
-PDF-Export auf Knopfdruck. Kein manueller Excel-Stress vor jeder Sitzung.
+Das Diagramm zeigt die Zahl der Risiken je Stufe und die Prognose daraus. Es ist eine Zählung, keine Euro-Rechnung. In den Demo-Daten steigt die Kurve erst im Dezember 2026 von 0 auf 12. Die Zahlen unter „Prognose-Details“ („+11 (1100 %)“) sind ein Effekt davon, nicht ein Befund über die Organisation.
 
 ---
 
-## Management-Reports-Hub
+## Executive Summary Bericht
 
-Alle CISO-relevanten Reports in einem Cockpit: Portfolio, Executive, Group/Konzern, Compliance-Gap.
+Seite `/reports/management/executive`. Kennzahlen zu Assets, Risiken, Compliance und Maßnahmen, Risikoverteilung, Umsetzungsstatus der Maßnahmen, danach Vorfälle (12 Monate), Audits und Schulungen. Ein Zeitraum lässt sich über „Von“ und „Bis“ eingrenzen.
 
-![Management-Reports](img/ciso-executive/management-reports.png)
+![Executive Summary Bericht](img/ciso-executive/executive-report.png)
 
-Auch die Scheduled-Reports laufen über diese Hub-Seite — wöchentlicher Vorstandsversand vorkonfiguriert, kein manueller Versand.
-
----
-
-## AI-Agents-Cockpit
-
-Übersicht über aktive AI-Agents (Mapping-Quality-Reviewer, Risk-Forecast, Audit-Companion). Aktiv/inaktiv, letzter Lauf, Budget-Verbrauch.
-
-![AI-Agents](img/ciso-executive/ai-agents.png)
-
-> *"Was kostet uns die AI-Pipeline pro Monat? Welche Agents liefern messbar Effizienz?"*
+Die Schaltfläche „PDF herunterladen“ erzeugt den Bericht als PDF, ein Link daneben die englische Fassung.
 
 ---
 
-## Was der CISO hier nicht findet (und vermisst)
+## Management-Berichte
 
-Aus der [Persona-Definition](../../.claude/skills/persona-ciso-executive/SKILL.md):
+Seite `/reports/management` (Breadcrumb: Berichte → Management-Berichte). Vier Kennzahlen und darunter Berichtskategorien: Executive Summary, Risikomanagement, Business Continuity, Compliance, Audit-Management, Asset-Management und weitere. Jede Kategorie führt über „Berichte anzeigen“ zu den Einzelberichten, viele davon auch als PDF oder Excel.
 
-- **Finanzielle Risiko-Bewertung** (Annual Loss Expectancy, EL, ALE in €) — heute qualitative Matrix.
-- **Szenario-Simulation** ("was wenn wir Control Y nicht umsetzen?").
-- **Verknüpfung Kontrollen ↔ Budget ↔ FTE** — Lizenz-/Betriebskosten-Sicht.
-- **Branchenbenchmarks** (z.B. NIST CSF Tier-Vergleich vs. Peer-Group).
+![Management-Berichte](img/ciso-executive/management-reports.png)
 
-→ Roadmap-Items aus CISO-Sicht, getriggert über die Persona im Roadmap-Review.
+Berichte, die automatisch per Mail kommen sollen, richtet man unter `/reports/scheduled` ein (Geplante Berichte). Die Hub-Seite selbst verlinkt sie nicht.
+
+---
+
+## AI-Agent-Inventar
+
+Seite `/ai-agents`: Verzeichnis der KI-Agenten der Organisation. Ein AI-Agent ist ein Asset mit dem Subtyp `ai_agent` (zum Beispiel ein Coding-Assistent oder ein eigener MCP-Server). Die Seite verweist auf die Anforderungen, die so erfasst werden: EU AI Act Art. 6/9–16, ISO 42001 Anhang A, MRIS MHC-13 und ISO 27001 A.5.16/A.8.27.
+
+![AI-Agent-Inventar](img/ciso-executive/ai-agents.png)
+
+Je Agent verlangt das Tool neun Pflichtfelder (unter anderem Risikoklassifikation, Zweckbestimmung, Datengovernance, Human Oversight und Anbieter). In der Demo sind keine Agenten angelegt. Kosten oder Budget-Verbrauch zeigt die Seite nicht.
+
+---
+
+## Was in dieser Sicht nicht belegt ist
+
+Bilder und Seiten zeigen für diese Rolle nicht:
+
+- Szenario-Simulation („was wenn wir Control Y nicht umsetzen?“).
+- Branchen-Benchmarks (Vergleich mit einer Peer-Group).
+- Eine Verknüpfung von Controls mit Budget und Personalaufwand.
 
 ---
 

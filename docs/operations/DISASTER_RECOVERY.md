@@ -12,7 +12,7 @@
    - [Szenario A: Gleicher Host, gleiche DB (Rollback)](#szenario-a-gleicher-host-gleiche-db--normaler-rollback)
    - [Szenario B: Gleicher Host, frische DB](#szenario-b-gleicher-host-frische-db--db-korrupt-oder-gelöscht)
    - [Szenario C: Anderer Host (Serverumzug)](#szenario-c-anderer-host--serverumzug)
-   - [Szenario D: Tenant-selektive Wiederherstellung](#szenario-d-tenant-selektive-wiederherstellung)
+   - [Szenario D: Wiederherstellung einer Organisation](#szenario-d-wiederherstellung-einer-organisation)
    - [Szenario E: Dry-Run (Validierung ohne Persistenz)](#szenario-e-dry-run--validierung-ohne-persistenz)
 4. [APP_SECRET bei Wiederherstellung](#4-app_secret-bei-wiederherstellung)
 5. [Integritätsprüfung (SHA-256)](#5-integritätsprüfung-sha-256)
@@ -33,7 +33,7 @@
 | User-Sessions (`UserSession`) | Nur wenn explizit gewählt | Standard: aus |
 | Organisations-Einstellungen (Datensatz `Tenant`) | Ja, auch im Organisations-Backup | Organisations-Backups vor 2026-11 enthalten sie nicht |
 | Nachweisdateien: Dokumente, Dokumentversionen, Schulungsmaterial (`var/uploads/`) | Ja, im ZIP | `files_included: true` in Metadaten |
-| Logos (`public/uploads/`) | Ja, im ZIP | |
+| Logos und Profilbilder (`public/uploads/`) | Ja, im ZIP | Beim Restore nach `public/uploads/tenants/` bzw. `users/` zurückgeschrieben |
 | ManyToMany-Pivot-Tabellen | Ja | Zweiter Pass im Restore |
 
 ### Was ist NICHT im Backup enthalten?
@@ -42,14 +42,13 @@
 |-----------|-----------------|-------|
 | `APP_SECRET`, `MFA_ENCRYPTION_KEY`, `APP_AUDIT_HMAC_KEY` | Nein | Schlüssel für verschlüsselte Einstellungen, MFA-Geheimnisse und Audit-Log-Signatur; separat sichern (`.env.local`, in Docker `var/app_secret`) |
 | `.env.local` | Nein | Umgebungsspezifisch |
-| Profilbilder (`public/uploads/`) | Nein | Nach Restore neu hochladen |
 | API-Tokens | Nein | Nach Restore neu erzeugen (`app:api-token:create`) |
 | `var/cache/` | Nein | Regenerierbar via `php bin/console cache:clear` |
 | `var/log/` | Nein | Operational Logs, kein Restore-Bedarf |
 | Benutzerpasswörter | Nein | Sicherheitsfeature — Felder `password`, `salt`, `mfaSecret` werden explizit ausgeschlossen |
 | `resetToken`, `resetTokenExpiresAt` | Nein | Nicht persistent relevant |
 
-> **Hinweis zu Passwörtern:** Benutzer, die in der Ziel-Datenbank schon existieren, behalten ihr Passwort. Benutzer, die der Restore neu anlegt, erhalten das Passwort aus dem Restore-Formular ("Admin-Passwort"). Der CLI-Restore setzt keins.
+> **Hinweis zu Passwörtern:** Benutzer, die in der Ziel-Datenbank schon existieren, behalten ihr Passwort. Benutzer, die der Restore neu anlegt, erhalten das Passwort aus dem Restore-Formular ("Admin-Passwort"). Der CLI-Restore setzt es mit `--admin-password` (Eingabe am Terminal, ohne Terminal aus der Umgebungsvariable `ISMS_RESTORE_ADMIN_PASSWORD`).
 
 ---
 
@@ -57,14 +56,18 @@
 
 ### 2.1 Über die Admin-UI
 
-1. In der Anwendung anmelden als `ROLE_SUPER_ADMIN` (globales Backup) oder `ROLE_ADMIN` (Backup der eigenen Organisation)
-2. Navigieren zu **Admin > Datenverwaltung > Backup**
+1. Anmelden als `ROLE_ADMIN` (eigene Organisation samt Tochterorganisationen) oder `ROLE_SUPER_ADMIN`
+2. **Admin > Daten-Verwaltung > Backup** öffnen (Seite „Backup & Wiederherstellung“)
 3. Optionen wählen:
-   - **Audit-Log einschließen** (empfohlen: aktiviert)
-   - **User-Sessions einschließen** (Standard: deaktiviert)
-   - **Tenant-Scope** (leer = global; nur SUPER_ADMIN kann global)
-4. Auf **Backup erstellen** klicken
-5. Der Job läuft im Hintergrund; danach Download des `.zip` (oder `.json.gz` ohne Dateien) über den Download-Button
+   - **Audit-Logs einschließen** (empfohlen: aktiviert)
+   - **Aktive Benutzersitzungen einschließen** (Standard: deaktiviert)
+4. Auf **Neues Backup erstellen** klicken
+5. Der Job läuft im Hintergrund; danach das `.zip` (oder `.json.gz` ohne Dateien) über den Download-Button laden
+
+Die Seite hat kein Auswahlfeld für den Geltungsbereich. Der Umfang folgt der Organisation, die der
+Administrator gerade gewählt hat; ein Super-Admin ohne gewählte Organisation sichert instanzweit
+(`TenantContext::resolveAdminScope()`). Für ein sicher instanzweites Backup `app:backup:create` ohne
+`--tenant` verwenden (2.2).
 
 **URL:** `/admin/data/backup` (lokale Instanz: `https://isms.example.com/admin/data/backup`)
 
@@ -76,7 +79,7 @@ Voraussetzung: ein laufender Worker ([HOSTING_WORKER.md](../user-guide/HOSTING_W
 `var/backups/` liegt auf demselben Server — täglich auf externen Speicher kopieren.
 
 ```bash
-# Backup von Hand
+# Backup von Hand (Docker: docker compose -f docker-compose.prod.yml exec app php bin/console …)
 php bin/console app:backup:create                    # instanzweit, mit Audit-Log und Dateien
 php bin/console app:backup:create --tenant=ACME      # nur eine Organisation (Kennung)
 php bin/console app:backup:create --notify=ops@example.com
@@ -84,7 +87,9 @@ php bin/console app:backup:create --notify=ops@example.com
 # Restore von Hand
 php bin/console app:backup:restore var/backups/backup_YYYY-MM-DD_HH-ii-ss.zip --dry-run
 php bin/console app:backup:restore var/backups/backup_YYYY-MM-DD_HH-ii-ss.zip --clear-before-restore
-# weitere Optionen: --tenant=<Kennung>, --skip-entities=AuditLog,UserSession, --best-effort, --json
+# --clear-before-restore löscht vorher alle vorhandenen Daten (mit --tenant nur die der Organisation)
+# weitere Optionen: --tenant=<Kennung>, --skip-entities=AuditLog,UserSession, --best-effort, --json,
+#   --admin-password
 
 # Beschädigtes Backup reparieren
 php bin/console app:backup:repair --help
@@ -112,7 +117,9 @@ Backups werden in `var/backups/` gespeichert:
 
 ## 3. Wiederherstellungsszenarien
 
-> **Vor jedem Restore:** Dry-Run gemäß [Szenario E](#szenario-e-dry-run--validierung-ohne-persistenz) durchführen, um Fehler zu erkennen, bevor Daten überschrieben werden.
+> **Docker (`docker-compose.prod.yml`):** Die Befehle laufen mit `docker compose -f docker-compose.prod.yml exec app …`. Datenbank, `.env.local` und `APP_SECRET` liegen im Volume `isms_data`; Volume-Backup und -Restore: [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md#-daten--backup). Die Szenarien B und C (neue Datenbank, `.env.local` von Hand) gelten für Installationen ohne Docker; im Container legt der Start Datenbank und Schema selbst an, danach den Restore über `/setup` (Schritt 3) oder die Admin-Seite ausführen.
+
+> **Vor jedem Restore:** Backup des aktuellen Stands ziehen (die Optionen „Alle bestehenden Daten löschen“ und `--clear-before-restore` sind nicht umkehrbar) und Dry-Run gemäß [Szenario E](#szenario-e-dry-run--validierung-ohne-persistenz) durchführen, um Fehler zu erkennen, bevor Daten überschrieben werden.
 
 ---
 
@@ -131,11 +138,11 @@ Backups werden in `var/backups/` gespeichert:
 php bin/console doctrine:migrations:migrate --no-interaction
 
 # 3. Restore über Admin-UI:
-#    Admin > Datenverwaltung > Backup > [Backup auswählen] > Wiederherstellen
+#    Admin > Daten-Verwaltung > Backup > [Backup auswählen] > wiederherstellen
 #    Optionen:
-#      - "Bestehende Daten löschen vor Restore": JA (für sauberes Rollback)
+#      - "Alle bestehenden Daten löschen vor Wiederherstellung": JA (für sauberes Rollback)
 #      - "Fehlende Felder": Standard verwenden
-#      - Dry-Run: vorher testen (Szenario E)
+#      - "Testlauf durchführen": vorher testen (Szenario E)
 
 # 4. Cache leeren
 php bin/console cache:clear
@@ -170,11 +177,12 @@ cp /mnt/backup/backup_2026-04-20_03-00-00.zip var/backups/
 
 # 5. Restore über Admin-UI:
 #    - Backup hochladen oder aus Liste wählen
-#    - "Bestehende Daten löschen vor Restore": JA
-#    - "Admin-Passwort nach Restore setzen": neues temporäres Passwort eintragen
-#    - Dry-Run: erst testen, dann echten Restore starten
+#    - "Alle bestehenden Daten löschen vor Wiederherstellung": JA
+#    - "Admin-Passwort setzen (optional)": neues temporäres Passwort eintragen
+#    - "Testlauf durchführen": erst testen, dann echten Restore starten
 
-# 6. Fehlt danach ein Login: neuen Admin anlegen (nur für eine noch nicht vorhandene E-Mail)
+# 6. Fehlt danach ein Login: neuen Admin anlegen (der erste so angelegte Benutzer wird
+#    ROLE_SUPER_ADMIN, solange es noch keinen gibt)
 php bin/console app:setup-permissions \
   --admin-email=notfall-admin@example.com \
   --admin-password='TemporarySecurePassword123'
@@ -231,10 +239,10 @@ cp /tmp/backup_2026-04-24_*.zip var/backups/
 
 # 7. Restore im Setup-Wizard: /setup → Schritt 3 "Backup wiederherstellen"
 #    (Backup hochladen, temporäres Admin-Passwort für die wiederhergestellten Benutzer)
-#    Alternativ nach erstem Setup: Admin > Datenverwaltung > Backup > hochladen > Wiederherstellen,
-#    "Bestehende Daten löschen": JA, "Admin-Passwort": temporäres Passwort
+#    Alternativ nach erstem Setup: Admin > Daten-Verwaltung > Backup > hochladen > wiederherstellen,
+#    "Alle bestehenden Daten löschen": JA, "Admin-Passwort": temporäres Passwort
 
-# 8. Dateien synchronisieren (falls Backup kein ZIP mit Dateien; Profilbilder immer)
+# 8. Dateien synchronisieren (nur nötig, wenn das Backup kein ZIP mit Dateien ist)
 rsync -av user@old-server:/var/www/isms/var/uploads/ /var/www/isms/var/uploads/
 rsync -av user@old-server:/var/www/isms/public/uploads/ /var/www/isms/public/uploads/
 
@@ -247,33 +255,34 @@ php bin/console cache:clear
 
 ---
 
-### Szenario D: Tenant-selektive Wiederherstellung
+### Szenario D: Wiederherstellung einer Organisation
 
-**Anwendungsfall:** Einen einzelnen Mandanten aus einem Backup wiederherstellen, ohne andere Mandanten zu beeinflussen.
+**Anwendungsfall:** Eine einzelne Organisation aus einem Backup wiederherstellen, ohne andere Organisationen zu beeinflussen.
 
 **Einschränkungen:**
-- Nur Entitäten mit Tenant-Zuordnung werden wiederhergestellt
-- Globale Entitäten (Role, Permission, SystemSettings) werden im tenant-scoped Backup übersprungen
-- Der Organisationsdatensatz selbst ist enthalten und wird beim Restore an Ort und Stelle aktualisiert (nie gelöscht oder ersetzt): Branding und Logo, TLP-Standard, Behörden/CSIRT, Rufbereitschaft, DSB-Daten, Methodik, Reifegrad-Ziel, Standortkarten-Einstellungen, aktive Module. Bei einem Cross-Tenant-Restore bleiben die Einstellungen der Ziel-Organisation unverändert. Kennung, SSO-Bindung, Aktiv-Status, Konzernzuordnung und Muttergesellschaft behalten immer ihre aktuellen Werte.
-- `ROLE_ADMIN` kann nur den eigenen Mandanten wiederherstellen; `ROLE_SUPER_ADMIN` kann jeden Mandanten wählen
+- Nur Entitäten mit Organisationszuordnung werden wiederhergestellt
+- Globale Entitäten (Role, Permission, SystemSettings) werden im Backup einer Organisation übersprungen
+- Der Organisationsdatensatz selbst ist enthalten und wird beim Restore an Ort und Stelle aktualisiert (nie gelöscht oder ersetzt): Branding und Logo, TLP-Standard, Behörden/CSIRT, Rufbereitschaft, DSB-Daten, Methodik, Reifegrad-Ziel, Standortkarten-Einstellungen, aktive Module. Bei einer Wiederherstellung in eine andere Organisation bleiben die Einstellungen der Ziel-Organisation unverändert. Kennung, SSO-Bindung, Aktiv-Status, Konzernzuordnung und Muttergesellschaft behalten immer ihre aktuellen Werte.
+- `ROLE_ADMIN` kann nur die eigene Organisation wiederherstellen; `ROLE_SUPER_ADMIN` jede
 
 ```bash
-# Tenant-selektive Wiederherstellung erfolgt ausschließlich über Admin-UI:
-# Admin > Datenverwaltung > Backup > [Backup wählen] > Wiederherstellen
-#   - Tenant-Scope: gewünschten Mandanten auswählen
-#   - "Bestehende Daten löschen": löscht NUR Daten des gewählten Mandanten
-#   - Dry-Run: IMMER vorher testen
+# Admin > Daten-Verwaltung > Backup > [Backup wählen] > wiederherstellen
+#   - Die Seite hat kein Auswahlfeld für die Organisation: Ziel ist die gerade gewählte Organisation
+#     des Administrators (TenantContext::resolveAdminScope()). Zuerst in die Ziel-Organisation wechseln.
+#   - "Alle bestehenden Daten löschen vor Wiederherstellung": löscht NUR Daten der Ziel-Organisation
+#   - "Testlauf durchführen": IMMER vorher
+# CLI: php bin/console app:backup:restore <datei> --tenant=<Kennung> --dry-run
 
-# Cross-Tenant-Warnung:
-# Falls das Backup für Tenant-ID X erstellt wurde, aber in Tenant-ID Y
-# wiederhergestellt wird, erscheint eine Warnung:
+# Warnung bei anderer Ziel-Organisation:
+# Falls das Backup für Organisations-ID X erstellt wurde, aber in Organisations-ID Y
+# wiederhergestellt wird, erscheint (Originaltext der Anwendung) eine Warnung:
 # "Cross-Tenant-Restore: Das Backup wurde für Tenant-IDs [X] erstellt,
 #  aber die Wiederherstellung erfolgt für Tenant-IDs [Y]."
-# Dies ist beabsichtigt bei Tenant-Konsolidierung oder -Umzug.
+# Das ist beabsichtigt bei Zusammenlegung oder Umzug von Organisationen.
 ```
 
 **Warnung bei globalen Entitäten:**  
-Bei einem tenant-scoped Backup wurden globale Entitäten (Role, Permission, SystemSettings) nicht gesichert. Deren Wiederherstellung ist nur aus einem globalen Backup möglich.
+Bei einem Backup einer Organisation wurden globale Entitäten (Role, Permission, SystemSettings) nicht gesichert. Deren Wiederherstellung ist nur aus einem globalen Backup möglich.
 
 ---
 
@@ -283,8 +292,8 @@ Bei einem tenant-scoped Backup wurden globale Entitäten (Role, Permission, Syst
 
 ```bash
 # Über Admin-UI:
-# Admin > Datenverwaltung > Backup > [Backup wählen] > Wiederherstellen
-#   - Option "Testlauf (Dry-Run)": aktivieren
+# Admin > Daten-Verwaltung > Backup > [Backup wählen] > wiederherstellen
+#   - Option "Testlauf durchführen (empfohlen)": aktivieren (ist vorbelegt)
 #   - Alle anderen Optionen wie beim echten Restore einstellen
 #   - Starten — die Transaktion wird am Ende automatisch ZURÜCKGEROLLT
 #   - Warnungen und Statistiken prüfen
@@ -303,10 +312,11 @@ Bei einem tenant-scoped Backup wurden globale Entitäten (Role, Permission, Syst
 ```bash
 # 1. Backup-Datei hochladen (Admin-UI: Backup hochladen)
 # 2. Validierung starten:
-#    Admin > Backup > [Backup] > Validieren
+#    Admin > Daten-Verwaltung > Backup > [Backup] > Validieren
 #    Prüft: Format-Version, Metadaten-Struktur, Entity-Klassen, Pflichtfelder
+#    (die SHA-256-Prüfung läuft erst im Restore, also auch im Testlauf)
 # 3. Vorschau anzeigen:
-#    Admin > Backup > [Backup] > Vorschau
+#    Admin > Daten-Verwaltung > Backup > [Backup] > Vorschau
 #    Zeigt: Anzahl Datensätze pro Entity, bestehende DB-Einträge
 # 4. Dry-Run starten (wie oben)
 # 5. Bei 0 Fehlern: echten Restore durchführen
@@ -368,40 +378,13 @@ Jedes Backup enthält in den Metadaten einen SHA-256-Hash über den gesamten `da
 }
 ```
 
-Der Hash wird beim Erstellen des Backups berechnet (`hash('sha256', json_encode($backup['data']))`). Beim Restore wird der Hash **automatisch verifiziert** (`RestoreService::verifyIntegrity()`) — bei Mismatch bricht der Restore mit `RuntimeException: Backup integrity check failed: sha256 mismatch` ab. Legacy-Backups ohne `sha256` laufen weiter und erzeugen eine Warnung im Ergebnis. Ops können zusätzlich manuell per Script prüfen (siehe unten).
+Der Hash wird beim Erstellen des Backups berechnet (`hash('sha256', json_encode($backup['data']))`). Beim Restore wird der Hash **automatisch verifiziert** (`RestoreValidator::verifyIntegrity()`, aufgerufen von `RestoreService::restoreFromBackup()`, auch im Testlauf) — bei Mismatch bricht der Restore mit `RuntimeException: Backup integrity check failed: sha256 mismatch` ab. Legacy-Backups ohne `sha256` laufen weiter und erzeugen eine Warnung im Ergebnis. 
 
-### Manuelle Integritätsprüfung
+### Manuelle Prüfung
 
-```bash
-# ZIP-Backup: zuerst extrahieren
-unzip -p var/backups/backup_2026-04-24_03-00-00.zip backup.json > /tmp/backup.json
-
-# SHA-256 aus Metadaten lesen
-EXPECTED=$(python3 -c "
-import json, sys
-d = json.load(open('/tmp/backup.json'))
-print(d['metadata'].get('sha256', 'nicht vorhanden'))
-")
-echo "Erwarteter Hash: $EXPECTED"
-
-# SHA-256 des data-Blocks berechnen
-ACTUAL=$(python3 -c "
-import json, hashlib
-d = json.load(open('/tmp/backup.json'))
-h = hashlib.sha256(json.dumps(d['data'], separators=(',',':')).encode()).hexdigest()
-print(h)
-")
-echo "Berechneter Hash: $ACTUAL"
-
-# Vergleich
-if [ "$EXPECTED" = "$ACTUAL" ]; then
-  echo "INTEGRITAET OK"
-else
-  echo "WARNUNG: Hash-Mismatch — Backup moeglicherweise beschaedigt!"
-fi
-```
-
-> **Hinweis:** Die json_encode-Serialisierung in PHP und Python kann bei Unicode-Escaping abweichen. Falls der Hash nicht übereinstimmt, trotzdem Dry-Run versuchen — die eigentlichen Daten können intakt sein.
+Es gibt kein Werkzeug außerhalb der Anwendung, das den Hash zuverlässig nachrechnet: PHP-`json_encode` und
+andere JSON-Bibliotheken serialisieren Unicode und Schrägstriche verschieden. Den Hash prüft der
+Testlauf (Szenario E).
 
 ### Was tun bei SHA-256-Mismatch?
 
@@ -409,7 +392,6 @@ fi
 |---------|---------|
 | Backup bei Übertragung beschädigt (FTP binary mode vergessen) | Backup neu herunterladen / neu übertragen |
 | Backup-Datei manuell editiert | Originales Backup verwenden |
-| Python/PHP JSON-Serialisierungsunterschied | Dry-Run trotzdem versuchen |
 | Echter Datenfehler im Backup | Älteres Backup verwenden |
 
 ---
@@ -457,16 +439,16 @@ php bin/console doctrine:migrations:execute \
 | Fehlermeldung | Ursache | Behebung |
 |--------------|---------|----------|
 | `FK constraint violation` | Migrations nicht angewendet | `php bin/console doctrine:migrations:migrate --no-interaction` |
-| `Cannot assign null to property` | Veraltetes Backup (vor Fix 89ade1d3) | Restore mit `missing_field_strategy: use_default` |
+| `Cannot assign null to property` | Feld fehlt im älteren Backup | Restore mit `missing_field_strategy: use_default` (Standard) |
 | `SHA256 mismatch` | Backup beschädigt oder manuell bearbeitet | Frisches Backup verwenden; Dry-Run versuchen |
 | `Unsupported backup version: 3.0` | Backup mit zukünftiger App-Version erstellt | App aktualisieren oder Backup manuell konvertieren |
 | `Encrypted secret could not be decrypted` | APP_SECRET stimmt nicht überein | Siehe [Abschnitt 4](#4-app_secret-bei-wiederherstellung) |
-| `EntityManager is closed` | DB-Constraint-Verletzung während Restore | Option "Bestehende Daten löschen" aktivieren und erneut versuchen |
+| `EntityManager is closed` | DB-Constraint-Verletzung während Restore | Option "Alle bestehenden Daten löschen vor Wiederherstellung" aktivieren und erneut versuchen |
 | `ZIP backup does not contain backup.json` | Beschädigte ZIP-Datei | Backup neu herunterladen |
 | `Cannot decompress backup: ext-zlib not available` | PHP-Extension fehlt | PHP mit zlib/zip installieren (z. B. `apt install php8.4-zip`) |
 | `Backup file not found` | Falscher Pfad oder Datei gelöscht | Backup erneut hochladen oder von Backup-Storage kopieren |
 | Schema-Version-Warnung | Backup älter/neuer als aktuelles Schema | Nicht blockierend — Felder mit Defaults befüllen |
-| `Cross-Tenant-Restore-Warnung` | Backup-Tenant != Ziel-Tenant | Bei Absicht: ignorieren; sonst falsches Backup gewählt |
+| Warnung „Cross-Tenant-Restore“ | Organisation des Backups ≠ Ziel-Organisation | Bei Absicht: ignorieren; sonst falsches Backup gewählt |
 
 ### Fehler-Diagnose-Befehle
 
@@ -513,10 +495,10 @@ php bin/console cache:clear --env=prod
 # 3. Validierung durchführen:
 #    Admin-UI Staging > Backup hochladen > Validieren
 # 4. Dry-Run in Staging:
-#    Admin-UI > Wiederherstellen > Dry-Run: JA
+#    Admin-UI > wiederherstellen > Testlauf: JA
 #    → Alle Warnungen und Fehler dokumentieren
-# 5. Echten Restore in Staging (Bestehende Daten löschen: JA):
-#    Admin-UI > Wiederherstellen > Dry-Run: NEIN
+# 5. Echten Restore in Staging (Alle bestehenden Daten löschen: JA):
+#    Admin-UI > wiederherstellen > Testlauf: NEIN
 # 6. Funktionsprüfung nach Restore:
 #    - Anmeldung möglich (temporäres Passwort)
 #    - Risiken, Assets, Compliance-Daten vorhanden
@@ -532,12 +514,11 @@ php bin/console cache:clear --env=prod
 | Rollback gleicher Host | 15–30 Minuten | Letztes Backup (täglich = max. 24h) |
 | Frische DB gleicher Host | 30–60 Minuten | Letztes Backup |
 | Serverumzug | 2–4 Stunden | Letztes Backup |
-| Tenant-selektiver Restore | 15–30 Minuten | Letztes Backup |
+| Restore einer Organisation | 15–30 Minuten | Letztes Backup |
 
 ---
 
 ## Verwandte Dokumente
 
 - [BACKUP_ARCHITECTURE.md](BACKUP_ARCHITECTURE.md) — technische Referenz für Entwickler
-- [config/workflows/regulatory/](../../config/workflows/regulatory/) — Regulatory Workflow Definitionen
 - [docs/setup/AUDIT_LOGGING.md](../setup/AUDIT_LOGGING.md) — Audit-Log Konfiguration

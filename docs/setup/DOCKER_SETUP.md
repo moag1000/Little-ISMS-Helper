@@ -55,14 +55,23 @@ Services from `docker-compose.yml`:
 
 ## Common Commands
 
+`bin/phpunit` and `composer install` with dev packages work only with the `development` stage
+(`-f docker-compose.yml -f docker-compose.dev.yml`); the `production` stage has no dev packages.
+
 ```bash
 docker compose exec app php bin/console cache:clear
 docker compose exec app php bin/console doctrine:migrations:status
 docker compose exec app php bin/phpunit
 docker compose exec app composer install
-docker compose exec app supervisorctl status     # nginx, php-fpm, mariadb, messenger-scheduler
+docker compose exec app supervisorctl status     # nginx, php-fpm, mariadb (idle with EMBEDDED_DB=none), messenger-scheduler
 docker compose logs -f app
 docker compose down        # keeps volumes
+```
+
+> **Warning:** `docker compose down -v` deletes all volumes: database (`db_data`), cache and logs. For
+> `docker-compose.prod.yml` it also deletes `isms_data` (evidence files, backups, `APP_SECRET`). Back up first.
+
+```bash
 docker compose down -v     # deletes volumes and all data
 ```
 
@@ -103,7 +112,7 @@ curl http://localhost:8000/health
 
 ## Custom Configuration
 
-- PHP settings: `docker/php/local.ini`
+- PHP settings: the `Dockerfile` writes `memory_limit=512M`, `max_execution_time=300`, session and OPcache settings. `docker/php/local.ini` exists but is not copied into the image; mount it to `/usr/local/etc/php/conf.d/` to use it (it sets `max_execution_time = 120`, lower than the 300 of the image, and wins over it).
 - nginx: `docker/nginx/default.conf` (rebuild with `--build`)
 - Processes: `docker/supervisor/supervisord.conf`
 

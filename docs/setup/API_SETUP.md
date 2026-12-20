@@ -2,7 +2,7 @@
 
 ## Overview
 
-REST API of Little ISMS Helper (Symfony 7.4, API Platform 4.3). 21 entities are API resources
+REST API of Little ISMS Helper (Symfony 7.4, API Platform 5). 22 entities are API resources
 (`grep -l '#\[ApiResource' src/Entity`); the current list is the Swagger UI at `/api`.
 
 - Serialization groups: the API writes exactly the fields the form writes (`<entity>:write` groups)
@@ -14,7 +14,7 @@ REST API of Little ISMS Helper (Symfony 7.4, API Platform 4.3). 21 entities are 
 ## Prerequisites
 
 - PHP 8.4+
-- MySQL 8.0+ / MariaDB (default in `.env`; PostgreSQL is a commented alternative there)
+- MySQL 8.0+ / MariaDB 10.6+ (no other database is supported)
 - Composer 2.x
 - Symfony CLI (optional)
 

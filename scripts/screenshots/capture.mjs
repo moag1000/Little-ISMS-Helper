@@ -8,9 +8,13 @@
 //   node scripts/screenshots/capture.mjs [--persona=isb-practitioner] [--theme=light] [--screen=dashboard]
 //
 // Output: var/screenshots/<persona>/<theme>/<screen>.png
+//
+// --docs refreshes the pictures the documentation uses: every PNG that exists under
+// docs/sichtwechsel/img/ is taken again in place (light theme, window size instead of the
+// full page). A page that answers an error or redirects is reported and its picture kept.
 
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load as yamlLoad } from 'js-yaml';
@@ -19,6 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = resolve(__dirname, '..', '..');
 const CONFIG_PATH = resolve(__dirname, 'personas.yaml');
 const OUTPUT_ROOT = resolve(PROJECT_ROOT, 'var', 'screenshots');
+const DOCS_ROOT = resolve(PROJECT_ROOT, 'docs', 'sichtwechsel', 'img');
 const STORAGE_STATE = resolve(PROJECT_ROOT, 'var', 'screenshots', '.auth-state.json');
 
 const BASE_URL = process.env.SCREENSHOT_BASE_URL || 'http://127.0.0.1:8000';
@@ -72,7 +77,7 @@ async function login(context) {
     console.log(`  → logged in as ${USER}, session stored at ${STORAGE_STATE}`);
 }
 
-async function captureOne(browser, persona, theme, screen, viewport) {
+async function captureOne(browser, persona, theme, screen, viewport, docsFile = null) {
     const context = await browser.newContext({
         viewport,
         storageState: STORAGE_STATE,
@@ -84,14 +89,17 @@ async function captureOne(browser, persona, theme, screen, viewport) {
 
     const page = await context.newPage();
     const url = new URL(screen.path, BASE_URL).toString();
-    const outDir = resolve(OUTPUT_ROOT, persona, theme);
-    ensureDir(outDir);
-    const outFile = resolve(outDir, `${screen.name}.png`);
+    const outFile = docsFile ?? resolve(OUTPUT_ROOT, persona, theme, `${screen.name}.png`);
+    ensureDir(dirname(outFile));
 
     let status = '?';
     try {
         const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
         status = resp ? resp.status() : 'no-response';
+        const landed = new URL(page.url()).pathname.replace(/\/$/, '');
+        if (docsFile && (status !== 200 || landed !== new URL(url).pathname.replace(/\/$/, ''))) {
+            throw new Error(`picture kept: ${url} answered ${status} at ${landed}`);
+        }
         await page.waitForSelector(screen.wait || 'body', { timeout: 10_000 }).catch(() => {});
         // give async charts/turbo a moment
         await page.waitForTimeout(800);
@@ -130,10 +138,10 @@ async function captureOne(browser, persona, theme, screen, viewport) {
 
             // PII / environment sweep across all text nodes.
             // Patterns we strip:
-            //   1. Absolute home paths: /Users/<x>/..., /home/<x>/...
+            //   1. Absolute home paths: /Users/<x>/..., /home/<x>/..., /Volumes/<x>/...
             //   2. Real-domain e-mail addresses (allowlist example.com/.test/.local/.localhost)
             //   3. Local OS-username literal (`michaelbanda`, `banda`, etc.) outside paths
-            const PATH_RE = /\/(?:Users|home)\/[^/\s<>"']+\/[^\s<>"']*/g;
+            const PATH_RE = /\/(?:Users|home|Volumes)\/[^/\s<>"']+\/[^\s<>"']*/g;
             const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@(?!example\.com\b|local\.test\b|localhost\b|.*\.local\b|.*\.test\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
             const USERNAME_LITERALS = [
                 /\bmichaelbanda\b/g,
@@ -152,7 +160,7 @@ async function captureOne(browser, persona, theme, screen, viewport) {
                     text = text.replace(PATH_RE, (m) => {
                         // Keep the suffix after the project name so var/cache/dev
                         // remains visible — useful information, not PII.
-                        const tail = m.replace(/^\/(?:Users|home)\/[^/]+\/(?:[^/]+\/)*/, '');
+                        const tail = m.replace(/^\/(?:Users|home|Volumes)\/[^/]+\/(?:[^/]+\/)*/, '');
                         return tail ? `~/${tail}` : '~/';
                     });
                     dirty = true;
@@ -170,16 +178,43 @@ async function captureOne(browser, persona, theme, screen, viewport) {
                 if (dirty) node.nodeValue = text;
             }
         }).catch(() => {});
+        // Forms focus their first field, which scrolls the header out of view.
+        if (docsFile) await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
         await page.screenshot({
             path: outFile,
-            fullPage: screen.full_page !== false,
+            fullPage: !docsFile && screen.full_page !== false,
         });
         console.log(`  ✓ [${theme}] ${persona}/${screen.name} (${status}) → ${url}`);
     } catch (err) {
+        failures += 1;
         console.log(`  ✗ [${theme}] ${persona}/${screen.name} → ${err.message}`);
     } finally {
         await context.close();
     }
+}
+
+let failures = 0;
+
+/** One task per picture in docs/sichtwechsel/img, matched to the catalogue by screen name. */
+function docsTasks(config) {
+    const byName = new Map();
+    for (const [personaKey, persona] of Object.entries(config.personas)) {
+        for (const screen of persona.screens) {
+            byName.set(`${personaKey}/${screen.name}`, screen);
+            if (!byName.has(screen.name)) byName.set(screen.name, screen);
+        }
+    }
+    return readdirSync(DOCS_ROOT, { recursive: true })
+        .filter((file) => file.endsWith('.png'))
+        .map((file) => file.slice(0, -4))
+        .filter((key) => !args.screen || key.endsWith(`/${args.screen}`))
+        .flatMap((key) => {
+            const screen = byName.get(key) ?? byName.get(key.split('/').pop());
+            if (screen) return [{ key, screen }];
+            failures += 1;
+            console.log(`  ✗ ${key}: not in personas.yaml, picture kept`);
+            return [];
+        });
 }
 
 function filterPersonas(config) {
@@ -203,7 +238,8 @@ function filterPersonas(config) {
 async function main() {
     const config = loadConfig();
     const viewport = config.config.viewport;
-    const tasks = filterPersonas(config);
+    const docs = args.docs ? docsTasks(config) : [];
+    const tasks = args.docs ? docs : filterPersonas(config);
     if (tasks.length === 0) {
         console.error('No matching screens. Check --persona / --theme / --screen filters.');
         process.exit(1);
@@ -218,6 +254,18 @@ async function main() {
         await login(authContext);
     } finally {
         await authContext.close();
+    }
+
+    if (args.docs) {
+        const queue = [...docs];
+        await Promise.all(Array.from({ length: 4 }, async () => {
+            for (let t = queue.shift(); t; t = queue.shift()) {
+                await captureOne(browser, t.key.split('/')[0], 'light', t.screen, { ...viewport, height: 1100 }, resolve(DOCS_ROOT, `${t.key}.png`));
+            }
+        }));
+        await browser.close();
+        console.log(`\nDone. ${docs.length} pictures, ${failures} problem(s).`);
+        process.exit(failures > 0 ? 1 : 0);
     }
 
     const grouped = tasks.reduce((acc, t) => {

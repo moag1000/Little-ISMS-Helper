@@ -1,6 +1,6 @@
 # Contributing to Little ISMS Helper
 
-Thank you for your interest in contributing to Little ISMS Helper! This document provides guidelines and instructions for contributing to this project.
+Thank you for contributing to Little ISMS Helper. This file is the entry point: setup, branches, commits, releases and the pull request process. The binding engineering rules (risk tiers, the five PR questions, tenant, lifecycle, security checklist, UI components) live in [`CLAUDE.md`](CLAUDE.md). This file links to it and does not repeat it.
 
 ## Table of Contents
 
@@ -9,9 +9,11 @@ Thank you for your interest in contributing to Little ISMS Helper! This document
 - [Development Workflow](#development-workflow)
 - [Coding Standards](#coding-standards)
 - [Commit Guidelines](#commit-guidelines)
+- [Release Cadence](#release-cadence)
 - [Pull Request Process](#pull-request-process)
 - [Testing Requirements](#testing-requirements)
 - [Documentation](#documentation)
+- [Security](#security)
 
 ---
 
@@ -33,335 +35,155 @@ We are committed to providing a welcoming and inspiring community for everyone. 
 
 ## Getting Started
 
-> **First time contributing?** Start with **[ONBOARDING.md](ONBOARDING.md)** and the step-by-step guides under `docs/onboarding/` (environment setup → architecture tour → hot files → test runbook → anti-patterns). Takes about 30 minutes and will save hours later.
+> **First time contributing?** Start with [ONBOARDING.md](ONBOARDING.md) and the guides in `docs/onboarding/`.
 
 ### Prerequisites
 
 - PHP 8.4+ required (8.5 supported and tested in CI)
 - Composer 2.x
-- PostgreSQL 16+ or MySQL 8.0+ or MariaDB 10.11+
+- PostgreSQL 16+, MySQL 8.0+ or MariaDB 10.11+
+- Node.js with npm (only for JS tests, Stylelint and Playwright)
 - Git
 - Symfony CLI (optional but recommended)
 
 ### Initial Setup
 
-1. **Fork the repository**
-   ```bash
-   # Click "Fork" on GitHub, then clone your fork
-   git clone https://github.com/YOUR-USERNAME/Little-ISMS-Helper.git
-   cd Little-ISMS-Helper
-   ```
+```bash
+# Fork on GitHub, then:
+git clone https://github.com/YOUR-USERNAME/Little-ISMS-Helper.git
+cd Little-ISMS-Helper
+git remote add upstream https://github.com/moag1000/Little-ISMS-Helper.git
 
-2. **Add upstream remote**
-   ```bash
-   git remote add upstream https://github.com/moag1000/Little-ISMS-Helper.git
-   ```
+composer install
+php bin/console importmap:install
+cp .env .env.local          # set DATABASE_URL in .env.local
 
-3. **Install dependencies**
-   ```bash
-   composer install
-   php bin/console importmap:install
-   ```
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console isms:load-annex-a-controls
 
-4. **Configure environment**
-   ```bash
-   cp .env .env.local
-   # Edit .env.local with your database credentials
-   ```
+symfony serve               # or: php -S localhost:8000 -t public/
+```
 
-5. **Setup database**
-   ```bash
-   php bin/console doctrine:database:create
-   php bin/console doctrine:migrations:migrate
-   php bin/console isms:load-annex-a-controls
-   ```
-
-6. **Run development server**
-   ```bash
-   symfony serve
-   # or
-   php -S localhost:8000 -t public/
-   ```
+A fresh instance opens the setup wizard on first request. Docker, native PHP-FPM and
+shared hosting: [`docs/onboarding/01-environment-setup.md`](docs/onboarding/01-environment-setup.md).
+Local test setup (test database, `active_modules.yaml`, `setup_complete.lock`): see
+[Testing Requirements](#testing-requirements). Without it about 99 controller tests fail
+in misleading ways.
 
 ---
 
 ## Development Workflow
 
-### Branch Naming Convention
+### Branches
 
-Use descriptive branch names that indicate the type of work:
-
-- `feature/` - New features (e.g., `feature/document-upload`)
-- `bugfix/` - Bug fixes (e.g., `bugfix/risk-calculation`)
-- `hotfix/` - Urgent production fixes (e.g., `hotfix/security-patch`)
-- `refactor/` - Code refactoring (e.g., `refactor/service-layer`)
-- `docs/` - Documentation updates (e.g., `docs/api-guide`)
-- `test/` - Test additions/improvements (e.g., `test/audit-coverage`)
-
-**Example:**
-```bash
-git checkout -b feature/training-certificates
-```
-
-### Keeping Your Branch Updated
+Work on a topic branch in your fork and open the pull request against `main`.
+Descriptive prefixes by type of work: `feature/`, `bugfix/`, `hotfix/`, `refactor/`,
+`docs/`, `test/` (for example `feature/training-certificates`). CI runs on the pull
+request; feature branches are not built on push.
 
 ```bash
-# Fetch latest changes from upstream
 git fetch upstream
-
-# Rebase your branch on upstream/main
 git rebase upstream/main
-
-# Force push to your fork (if already pushed)
-git push --force-with-lease origin feature/your-feature
+git push --force-with-lease origin feature/your-feature   # only if already pushed
 ```
+
+### Pick your risk tier first
+
+The path of your change decides how much you must run and answer. The table
+(tiers 0 to 3), the five questions for the PR text and the pre-push list are in
+[`CLAUDE.md`](CLAUDE.md), section "Pflichtprogramm je PR". In short:
+
+```bash
+python3 scripts/quality/run_gates.py --tier N     # N = tier of your change; --list shows the gates
+```
+
+CI runs the same runner (`.github/workflows/ci.yml`, job "Code Quality"). A pull
+request that only touches `docs/**` or root `*.md` runs tier 0 only. If you are unsure,
+take the higher tier. Gate details: [`scripts/README.md`](scripts/README.md) and
+[`docs/onboarding/06-quality-gates.md`](docs/onboarding/06-quality-gates.md).
 
 ---
 
 ## Coding Standards
 
-### PHP Standards
+The rules are in [`CLAUDE.md`](CLAUDE.md) ("Coding Standards", "Symfony 7.4 Best Practices",
+"Security Checklist", "Common Pitfalls"). What contributors trip over most:
 
-We follow **Symfony Best Practices** and **PSR-12** coding standards.
+- PSR-12, 4 spaces, max 120 characters, type hints and return types. CI runs
+  `vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php`
+  on `src/` and `tests/`; fix a file with `vendor/bin/php-cs-fixer fix <file>`.
+- Routes, security and CSRF by attribute: `#[Route]`, `#[IsGranted]`, `#[IsCsrfTokenValid]`.
+  Constructor injection with `private readonly`.
+- Status changes of lifecycle entities go through `LifecycleService::transition()`, never
+  `setStatus()` (see "Lifecycle" in `CLAUDE.md`).
+- Tenant-owned entities carry a tenant and every new record gets `setTenant()`. Jobs and
+  commands set the tenant themselves (`JobTenantScope`, `TenantContext::runAs()`).
+- Every `|trans` call names its domain; UI text lives in `translations/<domain>.{de,en}.yaml`,
+  JS text in `ui.js.*` read with `faT()`.
+- Dates in text through `|fa_date` / `|fa_datetime`; no inline `<script>` without nonce, no
+  `on*=` handlers, no native `alert()`/`confirm()`.
+- Doctrine sort directions are `\SortDirection::Ascending` / `Descending`, not strings.
 
-#### Code Style
+### Twig and UI
 
-- **Indentation:** 4 spaces (no tabs)
-- **Line length:** Max 120 characters
-- **Naming conventions:**
-  - Classes: `PascalCase` (e.g., `RiskController`)
-  - Methods: `camelCase` (e.g., `calculateRiskScore()`)
-  - Constants: `UPPER_SNAKE_CASE` (e.g., `MAX_RISK_LEVEL`)
-  - Properties: `camelCase` (e.g., `$riskLevel`)
+Use the Aurora v4 components from `templates/_components/` (table of components in
+`CLAUDE.md`, "Aurora v4 Components"; live preview at `/dev/design-system` in the dev
+environment; component guides next to the templates, for example
+`templates/_components/_CARD_GUIDE.md`). Do not write Bootstrap `btn btn-*`, `badge bg-*`
+or `alert alert-*` markup or Bootstrap modals: Gate 62 fails on them. Templates that
+embed macros must re-import them inside `{% embed %}` (pitfall 10 in `CLAUDE.md`).
 
-#### Example
+Import macros as `{% import '_components/_fa_feature_card.html.twig' as _fa_feature_card %}`;
+each component file documents its arguments in its header.
 
-```php
-<?php
+Pattern guides: [`docs/ui-patterns/README.md`](docs/ui-patterns/README.md).
 
-namespace App\Service;
+### Forms
 
-use App\Entity\Risk;
-use Doctrine\ORM\EntityManagerInterface;
+All Symfony forms render through the global Aurora form theme
+`templates/form/fa_cyber_input.html.twig` (set in `config/packages/twig.yaml`).
 
-class RiskIntelligenceService
-{
-    private const MAX_RISK_LEVEL = 25;
+- FormTypes set `data_class` and `translation_domain` in `configureOptions()`.
+- Render with `form_start` / `form_widget` (or `form_row`) / `form_end`; `form_end` renders the CSRF field.
+- Do not switch to `bootstrap_5_layout.html.twig`. To override one field, write a theme
+  that `{% use "form/fa_cyber_input.html.twig" %}` (example:
+  `templates/audit_finding/_audit_finding_form_theme.html.twig`).
+- FormTypes with more than six fields implement `SectionMapInterface` (Gate 59).
+- User choice fields use `OwnerUserType`. JSON columns use `JsonBuilderType`, never a textarea (Gate 34).
+- GET filter bars may use raw `form-control` inputs; Aurora styles them.
 
-    public function __construct(
-        private EntityManagerInterface $entityManager
-    ) {}
+### Module gating
 
-    public function calculateRiskScore(Risk $risk): int
-    {
-        $likelihood = $risk->getLikelihood();
-        $impact = $risk->getImpact();
-
-        return min($likelihood * $impact, self::MAX_RISK_LEVEL);
-    }
-}
-```
-
-### Twig Templates
-
-- **Indentation:** 4 spaces
-- **Use semantic HTML5 elements**
-- **Include ARIA labels for accessibility**
-- **Use Bootstrap 5 classes consistently**
-
-```twig
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">{{ 'risk.details'|trans }}</h3>
-    </div>
-    <div class="card-body">
-        {% if risk.isHighRisk %}
-            <div class="alert alert-danger" role="alert">
-                {{ 'risk.high_risk_warning'|trans }}
-            </div>
-        {% endif %}
-    </div>
-</div>
-```
-
-### Form Standards (Aurora v4)
-
-The application uses a **single global form-theme** — `templates/form/fa_cyber_input.html.twig` — set in `config/packages/twig.yaml`. All Symfony forms render through this theme automatically.
-
-**MUST do:**
-- All `FormType` classes extend `AbstractType` and set `data_class` + `translation_domain` in `configureOptions()`.
-- Render forms via `{{ form_start(form) }}` + `{{ form_widget(form) }}` (or `{{ form_row(form.field) }}` for custom layouts) + `{{ form_end(form) }}`. `form_end` auto-renders CSRF.
-- For new field types (e.g. `file`, `range`, `date`, `time`, `datetime`), the theme adds `.fa-cyber-input__field--<type>` modifiers — no custom markup needed.
-
-**MUST NOT do:**
-- Override `getBlockPrefix()` in a `FormType` — this breaks global theming.
-- Use `{% form_theme form '...' %}` to switch to `bootstrap_5_layout.html.twig`. If you need to override one specific field, write a custom theme that `{% use "form/fa_cyber_input.html.twig" %}` and only overrides the specific block (see `templates/audit_finding/_audit_finding_form_theme.html.twig` for an example).
-- Hand-roll `<input class="form-control">` instead of `form_widget()` inside Symfony forms. Filter forms (GET, stateless) may use raw inputs — they're styled via the Aurora CSS bridge in `fairy-aurora-components.css`.
-
-**Validation + accessibility:**
-- The theme renders errors as `.fa-cyber-input__errors[role="alert"]` automatically.
-- All inputs receive an associated `<label for="...">` via `form_label`.
-- Required fields show `<span class="fa-cyber-input__req" aria-label="form.required">*</span>`.
-
-**CSS bridge:** Raw Bootstrap classes (`.form-control`, `.form-select`) inside `<form method="get">` filter bars are styled with Aurora tokens via `fairy-aurora-components.css` (~line 3751). This is intentional — filter forms don't go through Symfony's form system.
-
-### Module-Gating Pattern
-
-Forms and UI sections that depend on optional compliance modules must use the
-module-gating infrastructure introduced in T31 (May 2026).
-
-> Full developer reference: [docs/MODULE_GATING_GUIDE.md](docs/MODULE_GATING_GUIDE.md)
-
-#### FormType: use `ModuleAwareFormTrait`
+Forms, routes and menu entries of an optional framework (privacy, NIS2/DORA, TISAX, ...)
+must be gated by the module. Full reference: [`docs/MODULE_GATING_GUIDE.md`](docs/MODULE_GATING_GUIDE.md);
+authoritative module list: `config/modules.yaml`.
 
 ```php
-use App\Form\Trait\ModuleAwareFormTrait;
-use App\Service\ModuleConfigurationService;
+use App\Attribute\RequiresModule;
 
-class MyFormType extends AbstractType
-{
-    use ModuleAwareFormTrait;
-
-    public function __construct(
-        private readonly ModuleConfigurationService $moduleConfiguration,
-    ) {}
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        // Core fields — always shown
-        $builder->add('title', TextType::class, ['label' => 'my.field.title']);
-
-        // Module-gated section with norm reference
-        // GDPR Art. 7(3) — consent withdrawal mandatory when privacy module active
-        if ($this->isModuleActive('privacy')) {
-            $builder->add('withdrawnAt', DateTimeType::class, [
-                'label' => 'my.field.withdrawn_at',
-                'required' => false,
-            ]);
-        }
-    }
-}
+#[RequiresModule('privacy')]            // whole controller or single action (RequiresModuleListener)
+final class MyGdprController extends AbstractController { /* ... */ }
 ```
 
-Rules:
-- Use `private readonly ModuleConfigurationService $moduleConfiguration` (exact property name — the trait uses it).
-- Gate entire logical field groups, not individual fields.
-- Add a doc comment with the norm reference next to every `if` block.
-- Do NOT duplicate the `isModuleActive()` method — use the trait.
+- FormType: `use ModuleAwareFormTrait;` with a `private readonly ModuleConfigurationService $moduleConfiguration`
+  property (exact name, the trait reads it), then `if ($this->isModuleActive('privacy')) { ... }`.
+  Gate whole field groups and add the norm reference as a comment.
+- Twig: `{% if is_module_active('privacy') %}`.
+- Conditional sub-fields inside a gated group: `data-depends-on` (Stimulus `conditional-fields`).
+- PHPStan rule `ModuleGateRule` (Gate 11) fails on framework routes and form fields without a gate.
 
-#### Controller: use `ModuleGatedControllerTrait`
+### JavaScript and Stimulus
 
-For whole-module gating (entire controller blocked when module is inactive):
-
-```php
-use App\Controller\Trait\ModuleGatedControllerTrait;
-use App\Service\ModuleConfigurationService;
-use Symfony\Contracts\Translation\TranslatorInterface;
-
-class MyController extends AbstractController
-{
-    use ModuleGatedControllerTrait;
-
-    public function __construct(
-        private readonly ModuleConfigurationService $moduleService,
-        private readonly TranslatorInterface $translator,
-    ) {}
-
-    public function index(): Response
-    {
-        if ($redirect = $this->checkModuleActive('privacy')) return $redirect;
-        // ... controller logic
-    }
-}
-```
-
-#### Twig: `is_module_active()` global function
-
-```twig
-{% if is_module_active('privacy') %}
-    <div class="card">
-        {# GDPR-specific content #}
-    </div>
-{% endif %}
-```
-
-#### Stimulus: `data-depends-on` for conditional sub-fields
-
-Within a module-gated section, use `data-depends-on` for field-level conditional
-visibility (no round-trip needed):
-
-```php
-$builder->add('specialCategoryData', CheckboxType::class, [
-    'attr' => [
-        'data-depends-on' => 'my_form_involvesPersonalData',
-        'data-depends-on-value' => '1',
-    ],
-]);
-```
-
-#### Translation Key Convention
-
-Module-gated fields use the same translation domain as the surrounding FormType.
-No separate domain for gated fields. The "module inactive" flash message uses
-the `messages` domain key `common.module_not_active`.
-
-#### Module Keys Reference
-
-Authoritative list: `config/modules.yaml`; the table below shows the common ones.
-
-| Key | Trigger |
-|---|---|
-| `privacy` | GDPR / ISO 27701 |
-| `nis2_dora` | NIS2 + DORA |
-| `ai_governance` | EU AI Act + ISO 42001 |
-| `cloud_security` | ISO 27017/18, BSI C5 |
-| `vulnerability_intel` | Vulnerability + Threat Intelligence |
-| `marisk` | MaRisk (DACH banks/insurers) |
-| `tisax` | TISAX / VDA ISA |
-| `quantitative_risk` | FAIR methodology |
-| `bcm` | ISO 22301 BCM |
-| `compliance` | Multi-framework compliance |
-| `bsi_grundschutz` | BSI IT-Grundschutz |
-| `core`, `assets`, `risks`, `controls`, `incidents`, `audits`, `training`, `reviews`, `authentication`, `audit_logging` | Always active |
-
----
-
-### JavaScript/Stimulus
-
-- **Use modern ES6+ syntax**
-- **Follow Stimulus conventions**
-- **Use meaningful variable names**
-
-```javascript
-import { Controller } from '@hotwired/stimulus';
-
-export default class extends Controller {
-    static targets = ['modal', 'content'];
-
-    connect() {
-        this.boundCloseOnEscape = this.closeOnEscape.bind(this);
-        document.addEventListener('keydown', this.boundCloseOnEscape);
-    }
-
-    disconnect() {
-        document.removeEventListener('keydown', this.boundCloseOnEscape);
-    }
-
-    closeOnEscape(event) {
-        if (event.key === 'Escape' && this.modalTarget.classList.contains('show')) {
-            this.close();
-        }
-    }
-}
-```
+Stimulus controllers live in `assets/controllers/`. Gate 79 checks every `data-controller`,
+action, target and value in templates against them. Reuse `fa-modal`, `ui-actions`, `bulk-actions`,
+`fa-drawer`, `chart` before writing a new one. Unit tests: `npm run test:js` (vitest).
 
 ---
 
 ## Commit Guidelines
 
-### Commit Message Format
-
-We follow the **Conventional Commits** specification:
+We follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 <type>(<scope>): <subject>
@@ -371,61 +193,26 @@ We follow the **Conventional Commits** specification:
 <footer>
 ```
 
-#### Types
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
+Example:
 
-- `feat:` - New feature
-- `fix:` - Bug fix
-- `docs:` - Documentation changes
-- `style:` - Code style changes (formatting, no logic change)
-- `refactor:` - Code refactoring
-- `perf:` - Performance improvements
-- `test:` - Adding or updating tests
-- `build:` - Build system or dependency changes
-- `ci:` - CI/CD configuration changes
-- `chore:` - Other changes (e.g., updating dependencies)
-
-#### Examples
-
-**Good:**
-```
-feat(risk): add automatic risk recalculation on asset change
-
-- Add RiskRecalculationService
-- Trigger recalculation on asset CIA value updates
-- Add unit tests for recalculation logic
-
-Closes #123
-```
-
-**Good:**
 ```
 fix(audit): correct date filtering in audit list
 
-The audit list was not filtering correctly by planned date.
-Fixed the DQL query to use proper date comparison.
+The audit list ignored the planned date. The DQL query now compares dates.
 
 Fixes #456
 ```
 
-**Bad:**
-```
-updated stuff
-```
+- One logical change per commit.
+- Reference issues (`Fixes #123`).
+- Do not commit "WIP" or "temp" commits; squash them before review.
+- The PR is squash-merged, so the PR title becomes the commit on `main` and
+  must follow the same format.
+- Do not edit `CHANGELOG.md` by hand; release-please writes it from the commit types.
+  Anything operators must do on update goes into `UPGRADE.md` (next release section).
 
-**Bad:**
-```
-fix bug
-```
-
-### Commit Best Practices
-
-- **One logical change per commit**
-- **Write clear, descriptive commit messages**
-- **Reference issue numbers** (e.g., `Fixes #123`, `Closes #456`)
-- **Keep commits atomic** - each commit should be self-contained
-- **Avoid commits with "WIP" or "temp"** - squash them before submitting PR
-
-### Release Cadence
+## Release Cadence
 
 This project uses **release-please** for automated releases. The flow:
 
@@ -441,7 +228,7 @@ This project uses **release-please** for automated releases. The flow:
    the PR's own bot-triggered runs stay "action required") and squash-merges
    only when that run is green; red, missing or still-running CI stops it.
 4. Merge → tag (`vX.Y.Z`) + GitHub Release auto-created + CI/CD Pipeline
-   builds + pushes Docker image (`:vX.Y.Z`, `:X.Y`, `:latest`).
+   builds + pushes Docker image (`:X.Y.Z`, `:X.Y`, `:latest`; the image tag has no `v`).
 
 **Skip a weekly release:** add label `release-blocked` or `do-not-merge` to
 the open release PR before Monday.
@@ -452,10 +239,10 @@ the cadence-discipline purpose.
 
 Version-bump rules driven by commit `type`:
 
-- `fix:` → patch (e.g. 3.3.2 → 3.3.3)
-- `feat:` → minor (e.g. 3.3.2 → 3.4.0)
-- `feat!:` / `BREAKING CHANGE:` footer → major (e.g. 3.3.2 → 4.0.0)
-- `docs:` / `chore:` / `test:` → no release (hidden in changelog)
+- `fix:` → patch
+- `feat:` → minor
+- `feat!:` / `BREAKING CHANGE:` footer → major
+- `docs:` / `chore:` / `ci:` / `test:` / `style:` → no release on their own (`chore`, `ci`, `test`, `style` are hidden in the changelog, `docs` is listed)
 
 Hot-fixes bypass this only when a production-breaking issue is live —
 otherwise let the release PR accumulate and ship on cadence.
@@ -467,10 +254,10 @@ For Docker test deployments without affecting `:latest`:
 - **Manual**: trigger the **Dev Release (manual)** GitHub Action with the
   desired bump (patch / minor / major). It computes the next semver,
   appends `-dev.N` (auto-incremented), tags `main` HEAD, pushes — CI builds
-  Docker image with `:vX.Y.Z-dev.N` + `:dev` (rolling). **Never `:latest`,
+  Docker image with `:X.Y.Z-dev.N` + `:dev` (rolling). **Never `:latest`,
   never `:X.Y`** (semver minor floating tag).
-- **Manual via CLI** (alternative): `git tag v3.4.0-dev.1 && git push origin v3.4.0-dev.1`.
-  CI applies the same dev-tag rules based on the `-dev.` segment.
+- **Release candidate**: push a tag such as `v3.4.0-rc.1`. Never tag a stable `vX.Y.Z` by hand;
+  stable releases come only from the release-please PR.
 
 Tag-to-image mapping enforced in `.github/workflows/ci.yml`:
 
@@ -480,122 +267,69 @@ Tag-to-image mapping enforced in `.github/workflows/ci.yml`:
 | `v3.4.0-dev.1`     | `:3.4.0-dev.1`, `:dev`              |
 | `v3.4.0-rc.1`      | `:3.4.0-rc.1`, `:rc`                |
 
-Pi / production deployments stay on `:latest`. Test environments pull
-`:dev` (or pin to a specific `:vX.Y.Z-dev.N`) for QA cycles.
+Production deployments stay on `:latest`. Test environments pull
+`:dev` (or pin to a specific `-dev.N` tag) for QA cycles.
+
+---
 
 ---
 
 ## Pull Request Process
 
-### Before Submitting
+### Before submitting
 
-1. **Update your branch**
-   ```bash
-   git fetch upstream
-   git rebase upstream/main
-   ```
+1. Rebase on `upstream/main`.
+2. Run the checks of your tier (see [Pick your risk tier first](#pick-your-risk-tier-first)):
+   `php -l` on changed files, `php bin/console lint:container`, `php bin/console lint:twig templates/`
+   (if templates changed), `python3 scripts/quality/run_gates.py --tier N`, and from tier 2 on
+   `vendor/bin/phpstan analyse` plus targeted PHPUnit tests. The full suite runs in CI; after a
+   failure rerun only what failed.
+3. Update the docs your change touches (edit the existing file; operator-relevant changes go
+   into the next section of `UPGRADE.md`).
+4. Test the change in the browser, with the roles that matter.
 
-2. **Run tests**
-   ```bash
-   php bin/phpunit
-   ```
+### Opening the pull request
 
-3. **Check code style**
-   ```bash
-   # If you have PHP CS Fixer installed
-   vendor/bin/php-cs-fixer fix --dry-run --diff
-   ```
+Push to your fork and open a pull request against `main`. The PR text follows
+[`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). The title uses the
+commit format (`feat(risk): add automatic risk recalculation`). Tier 3 changes answer all
+five questions of `CLAUDE.md` in the PR text, tier 2 questions 3 to 5.
 
-4. **Update documentation** if needed
+### Review
 
-5. **Test manually** - verify your changes work as expected
-
-### Creating the Pull Request
-
-1. **Push to your fork**
-   ```bash
-   git push origin feature/your-feature
-   ```
-
-2. **Create PR on GitHub**
-   - Go to https://github.com/moag1000/Little-ISMS-Helper
-   - Click "New Pull Request"
-   - Select your fork and branch
-   - Fill out the PR template
-
-### PR Title Format
-
-Follow the same format as commit messages:
-
-```
-feat(risk): Add automatic risk recalculation
-```
-
-### PR Description Template
-
-```markdown
-## Description
-Brief description of changes
-
-## Type of Change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
-
-## Related Issues
-Closes #123
-
-## Changes Made
-- Added RiskRecalculationService
-- Updated RiskController to trigger recalculation
-- Added unit tests
-
-## Testing
-- [ ] Unit tests added/updated
-- [ ] Manual testing completed
-- [ ] All tests pass
-
-## Screenshots (if applicable)
-[Add screenshots here]
-
-## Checklist
-- [ ] My code follows the project's coding standards
-- [ ] I have performed a self-review of my code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
-```
-
-### Review Process
-
-1. **At least one maintainer must approve** the PR
-2. **All CI checks must pass**
-3. **Address review comments** promptly
-4. **Keep the PR updated** with upstream changes
-5. **Squash commits** if requested before merge
+1. A maintainer reviews and approves.
+2. CI must be green (workflow "CI/CD Pipeline"); rerun only failed jobs.
+3. Address review comments, keep the branch rebased.
+4. The PR is squash-merged.
 
 ---
 
 ## Testing Requirements
 
-### Unit Tests
+All new behaviour needs PHPUnit tests (`tests/`, PHPUnit 13, `#[Test]` attribute, `WebTestCase`
+for HTTP, `KernelTestCase` for services). A test only counts as proof once it failed without the
+fix: revert the fix, see it fail, restore the fix.
 
-All new features must include unit tests using PHPUnit.
-
-**Location:** `tests/`
-
-**Running tests:**
 ```bash
-php bin/phpunit
+php bin/phpunit                                      # full suite (CI runs it sharded)
+php bin/phpunit tests/Risk/RiskMatrixThresholdsTest.php   # one file
+npm ci && npm run test:js                            # Stimulus unit tests (vitest)
+npm run stylelint                                    # CSS tokens
 ```
 
-Local setup the suite needs (`.env.test.local`, `config/active_modules.yaml`, `config/setup_complete.lock`):
-[`docs/onboarding/05-test-runbook.md`](docs/onboarding/05-test-runbook.md).
+One-time local setup, without which many controller tests fail:
 
-**Example:**
+1. `.env.test.local` with real database credentials (`.env.local` is ignored in the test
+   environment) and a database whose name ends in `_test`.
+2. `cp config/active_modules.yaml.dist config/active_modules.yaml` (with few modules active,
+   pages redirect to `/dashboard`).
+3. `config/setup_complete.lock` must exist, or the setup wizard intercepts requests.
+
+Details and troubleshooting: [`docs/onboarding/05-test-runbook.md`](docs/onboarding/05-test-runbook.md).
+Browser tests (Playwright, `npm run e2e`): [`tests/E2e/README.md`](tests/E2e/README.md).
+
+Example of a test that checks behaviour:
+
 ```php
 <?php
 
@@ -623,94 +357,43 @@ final class RiskMatrixThresholdsTest extends TestCase
 }
 ```
 
-### Test Coverage
-
-- **Aim for 80%+ code coverage** for new code
-- **All business logic must be tested**
-- **Edge cases should be covered**
-
-### Manual Testing
-
-Before submitting a PR:
-- [ ] Test in fresh database
-- [ ] Test with different user roles
-- [ ] Test error scenarios
-- [ ] Test on different browsers (Chrome, Firefox, Safari)
-- [ ] Verify mobile responsiveness
+Manual check before a PR: fresh database, different roles (including a read-only role such
+as `ROLE_AUDITOR`), error cases, a second browser, and a narrow viewport for UI changes.
 
 ---
 
 ## Documentation
 
-### When to Update Documentation
+Update the docs in the same PR when you add a feature, change behaviour, add a setting
+or change an API. Edit the existing file instead of creating a new one.
 
-Update documentation when:
-- Adding new features
-- Changing existing behavior
-- Adding new configuration options
-- Updating dependencies
-- Changing API endpoints
+- `README.md`: overview and quick start.
+- `CLAUDE.md`: engineering rules (single source; other docs link to it).
+- `UPGRADE.md`: what operators must do on update.
+- `docs/user-guide/`, `docs/admin/`, `docs/setup/`, `docs/architecture/`, `docs/features/`: guides by audience.
+- `docs/adr/` and `docs/decisions/`: decisions. Historical, add new ones, do not rewrite old ones.
+- `docs/setup/API_SETUP.md`: REST API.
 
-### Documentation Locations
+Write short sentences, add a code example where it helps, and add screenshots for UI changes.
 
-- **README.md** - Project overview, installation, quick start
-- **docs/** - Detailed documentation
-  - `docs/setup/` - Setup guides
-  - `docs/architecture/` - Architecture documentation
-  - `docs/setup/API_SETUP.md` - API documentation
-- **Code comments** - Complex logic explanation
-- **Docblocks** - PHP class/method documentation
+---
 
-### Documentation Style
+## Security
 
-- **Use clear, concise language**
-- **Include code examples**
-- **Add screenshots for UI changes**
-- **Keep it up-to-date**
+Report vulnerabilities privately, not as issues: [`.github/SECURITY.md`](.github/SECURITY.md).
+Security rules for code: "Security Checklist" in [`CLAUDE.md`](CLAUDE.md);
+implementation guide: [`docs/security/SECURITY.md`](docs/security/SECURITY.md).
 
 ---
 
 ## Questions or Problems?
 
-### Getting Help
-
-- **GitHub Issues:** Open an issue for bugs or feature requests
-- **GitHub Discussions:** Ask questions or discuss ideas
-- **Email:** Contact the maintainers (see README.md)
-
-### Reporting Bugs
-
-When reporting bugs, include:
-- **Symfony version** (`php bin/console about`)
-- **PHP version** (`php -v`)
-- **Steps to reproduce**
-- **Expected vs. actual behavior**
-- **Error messages** (full stack trace if possible)
-- **Screenshots** (if UI-related)
-
-### Suggesting Features
-
-When suggesting features:
-- **Explain the use case** - why is this needed?
-- **Describe the solution** - how should it work?
-- **Consider alternatives** - are there other ways to solve this?
-- **Check existing issues** - has this been suggested before?
-
----
+- **GitHub Issues** for bugs and feature requests.
+- Bug reports include the Symfony and PHP version (`php bin/console about`), steps to reproduce,
+  expected and actual behaviour, the full error message and a screenshot for UI problems.
+- Feature requests explain the use case, the proposed behaviour and alternatives; check for an existing issue first.
 
 ## License
 
-By contributing to Little ISMS Helper, you agree that your contributions will be licensed under the same license as the project (see LICENSE file).
-
----
-
-## Thank You!
-
-Your contributions make Little ISMS Helper better for everyone. We appreciate your time and effort! 🎉
-
-For questions about these guidelines, please open an issue or contact the maintainers.
-
----
-
-**Last Updated:** 2026-04-29
-**Project Version:** 3.2.6
+By contributing you agree that your contributions are licensed under the project license
+(AGPL-3.0-or-later, see [`LICENSE`](LICENSE)).

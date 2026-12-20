@@ -1,6 +1,6 @@
 # Compliance-Wizard — Benutzerhandbuch
 
-Der Compliance-Wizard (`/de/compliance-wizard`, ab `ROLE_AUDITOR`) prüft je Framework, was die Daten der
+Der Compliance-Wizard (Seitenleiste **Compliance** > Wizards & Assistenten > **Compliance Wizard**, `/de/compliance-wizard`, ab `ROLE_AUDITOR`) prüft je Framework, was die Daten der
 Organisation schon belegen: Controls, Register, Leitungsentscheidungen, Schulungen, Fristen, Meldungen und
 weitere Datensätze. Jede Prüfung nennt ihre Klausel oder ihren Artikel; dieselben Prüfungen speisen den
 Erfüllungsgrad der Anforderungen, siehe [ERFUELLUNG_AUS_DATEN.md](ERFUELLUNG_AUS_DATEN.md).
@@ -44,7 +44,7 @@ Erfüllungen der Organisation).
 
 ## Cross-Framework-Mapping-Hub
 
-Unter `/de/compliance/mapping/hub` (Menü: Compliance → Mapping-Hub) liegen alle Mapping-Werkzeuge hinter einer
+Unter `/de/compliance/mapping/hub` (Seitenleiste **Compliance** > Frameworks & Mapping > **Mapping-Hub**) liegen alle Mapping-Werkzeuge hinter einer
 Tab-Leiste:
 
 | Tab | Inhalt |
@@ -61,7 +61,7 @@ Ein freigegebenes Mapping überträgt die Erfüllung einer Anforderung auf die g
 
 ## Module
 
-Wizards aktivieren keine Module. Module schaltet der Admin unter Admin → Module, siehe
+Wizards aktivieren keine Module. Module schaltet der Admin im Admin-Hub unter System > **Module** (`/admin/modules`), siehe
 [MODULE_AKTIVIERUNG.md](MODULE_AKTIVIERUNG.md).
 
 ## Verwandte Dokumente

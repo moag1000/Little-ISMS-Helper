@@ -1,7 +1,7 @@
 # 03 — Where Things Live
 
-A 30-namespace index to orient you in the codebase. Numbers in parentheses are
-approximate file counts as of the 3.x release series.
+An index to orient you in the codebase. Counts go stale; use the commands shown.
+`ls -d src/*/` lists the top-level namespaces.
 
 ---
 
@@ -9,9 +9,9 @@ approximate file counts as of the 3.x release series.
 
 ### Entity (count: `ls src/Entity/*.php | wc -l`)
 
-All entities live in `src/Entity/`. Every entity:
+All entities live in `src/Entity/`. Entities:
 
-- Has a `tenant_id` field (multi-tenancy isolation)
+- Tenant-owned ones carry a `tenant_id` field; global catalogues and child rows do not (CLAUDE.md, "Multi-tenancy")
 - Uses PHP 8 ORM attributes (`#[ORM\Entity]`), not annotations
 - Uses typed properties and PHP generics in collection hints
 
@@ -25,7 +25,7 @@ Most-imported entities:
 | `User` | Symfony Security user; carries tenant, roles, persona-roles |
 | `Tenant` | Organisation unit; root of multi-tenant scoping |
 
-Sub-directories: `src/Entity/Authority/` (authority-specific entities).
+Sub-directory: `src/Entity/Authority/` (authority-specific entities, e.g. DORA register).
 
 ---
 
@@ -35,11 +35,11 @@ Business logic lives in `src/Service/`. Grouped by namespace prefix:
 
 | Prefix / Sub-directory | Domain |
 |---|---|
-| `AlvaHint/` | Alva hint rule engine (17 rules, tier system) |
+| `AlvaHint/` | Alva hint services (rules live in `src/AlvaHint/`) |
 | `Admin/` | Admin-only services (repair, schema maintenance) |
 | `Audit/` | Audit checklist + findings |
 | `Authority/` | Authority-template services |
-| `Clone/` | Entity cloner implementations (8 entities, `EntityClonerInterface`) |
+| `Clone/` | Entity cloner implementations (`EntityClonerInterface`) |
 | `ComplianceWizard/` | Category providers for the compliance framework wizard |
 | `DataIntegrity/` | Data repair, orphan detection, tenant-mismatch fixes |
 | `Document/` | Document versioning, approval pipeline |
@@ -60,13 +60,14 @@ Business logic lives in `src/Service/`. Grouped by namespace prefix:
 | `Soa/` | SoA report builder |
 | `Sso/` | SSO providers (OIDC, SAML, Azure OAuth) |
 | Root-level files | `RiskService`, `AssetService`, `ControlService`, `TenantContext`, `AuditLogger`, `WorkflowService`, `ModuleConfigurationService` |
+| Further areas | `ls -d src/Service/*/` (e.g. `Compliance/`, `Responsibility/`, `Deadline/`, `Reminder/`, `Suggestion/`, `Kpi/`, `Restore/`) |
 
 **Key services for new contributors:**
 
-- `TenantContext` — always-available; provides active `tenant_id`
-- `AuditLogger` — must be called on every data-mutating operation
+- `TenantContext` — holds the active tenant; outside a request scope it with `runAs()`
+- `AuditLogger` — compliance audit trail; call it on security-relevant writes
 - `WorkflowService` — stable public API facade for regulatory workflow instances
-- `LifecycleService` — state machine facade for entity status transitions
+- `LifecycleService` (`src/Lifecycle/`) — state machine facade for entity status transitions
 - `ModuleConfigurationService` — check module activation before adding gated fields
 
 ---
@@ -82,13 +83,14 @@ HTTP handlers in `src/Controller/`. Grouped by routing prefix:
 | `Api/` | `/api/*` — API Platform resources |
 | `Audit/` | `/audit/*` |
 | `Authority/` | `/authority/*` |
+| other sub-directories | `ls -d src/Controller/*/` (`Dashboard/`, `Export/`, `Import/`, `Security/`, `Setup/`, `Tisax/`, ...) |
 | Root-level | All feature controllers (`RiskController`, `AssetController`, `DocumentController`, etc.) |
 
 Controllers must:
 - Extend `AbstractController`
 - Use `#[Route]` attributes (no YAML routes)
 - Use `#[IsGranted('ROLE_X')]` (not `denyAccessUnlessGranted`)
-- Use `#[IsCsrfTokenValid]` for state-changing actions
+- Use `#[IsCsrfTokenValid]` for state-changing actions (Gate 65)
 - Use constructor injection with `private readonly`
 
 ---
@@ -113,7 +115,7 @@ Console commands in `src/Command/`:
 |---|---|
 | `AlvaHint/` | Alva hint rules, rule interface, service, form-rule variants |
 | `ApiResource/` | API Platform resource definitions |
-| `Doctrine/` | Custom DBAL types, Doctrine extensions |
+| `Doctrine/` | `TenantFilter`, `PostFlushWriter`, DQL functions, entity-manager recovery |
 | `Enum/` | PHP 8 backed enums (status, severity, type fields) |
 | `Event/` | Custom Symfony events |
 | `EventListener/` / `EventSubscriber/` | Doctrine + Symfony event hooks |
@@ -126,13 +128,14 @@ Console commands in `src/Command/`:
 | `Model/` | Value objects, DTOs |
 | `Repository/` | `ServiceEntityRepository` subclasses; all extend Doctrine |
 | `Risk/` | Risk-domain value objects |
-| `Security/` | Authenticators (OIDC, SAML, Azure), voters |
+| `Security/` | Authenticators (OIDC, SAML, Azure, API token), `Persona/`, `Mfa/`, voters |
 | `Security/Voter/` | Per-entity access voters + `PermissionVoter` |
 | `Serializer/` | Custom normalizers for API Platform |
 | `Setup/` | Setup wizard logic |
 | `State/` | API Platform state providers/processors |
-| `Template/` | Twig extensions, global functions |
-| `Twig/` | Twig extension classes |
+| `Template/` | System templates (`SystemTemplate`, `SystemTemplateApplier`, providers) |
+| `Twig/` | Twig extensions, global functions |
+| `Mcp/` | MCP server and tools (`POST /mcp`) |
 | `Validator/` | Custom validation constraints |
 | `Workflow/` | Regulatory workflow engine (YAML loader, instance manager) |
 
@@ -146,7 +149,7 @@ Feature directories mirror the controller structure:
 templates/
   _components/         Aurora v4 macro library (_fa_*.html.twig, _bulk_action_bar.html.twig)
   _macros/             Shared utility macros
-  _previews/           Design-system preview partials
+  _layouts/            Layout shells (drawer, base variants)
   admin/               Admin panel pages
   asset/               Asset management views
   audit/               Audit views
@@ -159,7 +162,7 @@ templates/
   workflow/            Regulatory workflow views
   base.html.twig       Master layout (Aurora v4, Stimulus wiring, Turbo)
   base_auth.html.twig  Authentication pages layout
-  (50+ more feature directories)
+  (more feature directories: `ls templates/`)
 ```
 
 ---
@@ -173,6 +176,8 @@ templates/
 | `config/services.yaml` | Service definitions, tagged services |
 | `config/packages/security.yaml` | Firewalls, access control, password hasher |
 | `config/packages/workflow.yaml` | Imports all lifecycle YAML definitions |
+| `config/packages/lifecycle.yaml` | Auto-progression rules (`FieldCompletionAutoTransition`) |
+| `config/deadline_types.yaml` | Duties that are one date field of one entity |
 | `config/packages/messenger.yaml` | Async transport configuration |
 | `config/workflows/` | Entity lifecycle YAML definitions |
 | `config/workflows/regulatory/` | Regulatory workflow YAML definitions |
@@ -198,9 +203,11 @@ Pre-built library data loaded by seed commands:
 
 ```
 fixtures/library/
-  catalogues/          BSI, ISO, NIS2, DORA, TISAX requirement catalogues
+  catalogues/          Full requirement catalogues (BSI, NIST CSF; `ls fixtures/library/catalogues`)
   mappings/            Cross-framework control mappings (ISO↔BSI, ISO↔DORA, etc.)
   presets/             Industry preset bundles
+  decompositions/      Framework decomposition JSONs
+  metadata/            Library metadata
   frameworks/          Framework definition JSONs
 ```
 
@@ -208,8 +215,9 @@ fixtures/library/
 
 ## `scripts/quality/` — CI Gate Scripts
 
-Python and shell scripts (`ls scripts/quality`). Each has a corresponding baseline file in
-`scripts/quality/baselines/`. See [06-quality-gates.md](06-quality-gates.md).
+Python, shell and PHP scripts (`ls scripts/quality`). The one list of gates is
+`scripts/quality/gates.yaml`; ratchet baselines sit in `scripts/quality/baselines/`.
+See [06-quality-gates.md](06-quality-gates.md).
 
 ---
 
@@ -223,5 +231,5 @@ docs/
   onboarding/          This guide set
   user-guide/          End-user documentation (German)
   superpowers/specs/   Technical design specifications
-  (40+ more directories)
+  (more: `ls docs/`)
 ```

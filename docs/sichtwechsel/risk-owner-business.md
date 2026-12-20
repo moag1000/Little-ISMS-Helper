@@ -1,4 +1,4 @@
-# Risk-Owner-Sicht — Business-Pfade, mobil, knapp
+# Risk-Owner-Sicht — Business-Pfade, knapp
 
 > **Wer:** Abteilungsleiter oder Prozessverantwortlicher (Vertrieb, Einkauf, HR, Produktion). Kein InfoSec-Hintergrund. Tool öffnet er/sie nur wenn er/sie muss.
 > **Denkweise:** Geschäftsprozess steht über Security. Denkt in Umsatz, Kunden, Mitarbeitern, Lieferketten, Reputation. Risiko in € und Ausfalltagen.
@@ -8,82 +8,79 @@
 
 [← Zurück zur Übersicht](README.md)
 
----
-
-## Dashboard
-
-Eigene KPIs gefiltert auf Bereich. Offene Tasks, eigene Top-Risiken, anstehende Freigaben.
-
-![Risk-Owner-Dashboard](img/isb-practitioner/dashboard.png)
-
-> *"Ich hab 5 Minuten — was muss ich wissen?"*
-
-Kein Klausel-Wortlaut. Kein Field-Level-Detail. Eine Aufgabe, eine Entscheidung pro Karte.
+Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Ein Risk-Owner sieht weniger Menüeinträge und weniger Kacheln. Jedes Bild ist ein Fensterausschnitt.
 
 ---
 
-## Aufgaben-Inbox
+## Mein Tag — die eigene Aufgabenliste
 
-"Das musst DU jetzt tun." Mit Frist, Direktlink, Business-Kontext.
+Seite `/my-day`, Menü *Mein Tag*. Hier steht, was die Person selbst tun muss: Freigaben, Korrekturmaßnahmen, Reviews, Fristen. Eine Kachel je Art von Pflicht, mit Zahl.
 
-![Workflows-Inbox](img/risk-owner-business/workflows-inbox.png)
+![Mein Tag](img/isb-practitioner/my-day.png)
 
 Freigabe-Schritte mit `approver_role: owner` landen beim Verantwortlichen des Datensatzes in „Mein Tag“ und in der Sammelmail (siehe [Workflow-Auto-Progression](../WORKFLOW_AUTO_PROGRESSION.md)).
 
+Die Seite „Workflows“ (Menü *Tägliche Arbeit*) zeigt dazu den Überblick: laufend, ausstehend, überfällig.
+
+> *"Ich hab 5 Minuten — was muss ich wissen?"*
+
 ---
 
-## Eigene Risiken
+## Risiken
 
-Filterbar auf "meine Risiken" — Risiken im eigenen Geschäftsbereich, ich als Risk-Owner zugewiesen.
+Menü *Assets & Risiken → Risikomanagement*. Die Liste zeigt Titel, Bedrohung, Risikoscore, Restrisiko, Behandlung und das betroffene Asset. Das Suchfeld sucht auch nach Verantwortlichen. Die Chips über der Liste zählen kritische und hohe Risiken und fällige Reviews.
 
-![Eigene Risiken](img/isb-practitioner/risk-register.png)
+![Risiken](img/isb-practitioner/risk-register.png)
 
 > *"Was passiert wenn ich 'ablehne'? Mein ISB kümmert sich drum, warum bin ich hier?"*
 
-Detail-View pro Risiko: Was bedeutet das für den Geschäftsprozess? Welcher Schaden in € pro Tag bei Ausfall? Welche Optionen — akzeptieren / behandeln / eskalieren?
+Die Spalte „Behandlung“ zeigt, was für das Risiko entschieden ist (im Bild „Mindern“).
 
 ---
 
 ## Geschäftsprozesse
 
-Eigener Bereich aus Prozess-Sicht statt aus Asset/Control-Sicht.
+Menü *Geschäftskontinuität → Geschäftsprozesse*. Der Bereich aus Prozess-Sicht statt aus Asset- und Control-Sicht. Die Liste zeigt je Prozess Kritikalität, RTO (Wiederanlaufzeit), RPO (tolerierbarer Datenverlust), MTPD (maximal tolerierbare Ausfallzeit) und einen Impact-Score. Chips zählen kritische Prozesse und Prozesse mit Risiken.
 
 ![Geschäftsprozesse](img/risk-owner-business/business-processes.png)
 
-BIA (Business Impact Analysis) zugeordnet: RTO, RPO, kritische Abhängigkeiten — in Stunden und €, nicht in CIA-Triade-Buchstaben.
+Die Werte der BIA (Business Impact Analysis) stehen in Stunden, nicht in CIA-Buchstaben. Die Seite „Daten-Wiederverwendungs-Insights“ leitet daraus die Verfügbarkeitsanforderung der unterstützenden Assets ab (siehe [Compliance-Manager-Sicht](compliance-manager.md)).
 
 ---
 
-## BCM-Übersicht
+## BC-Pläne
 
-BC-Pläne, BC-Übungen, Krisenteam — falls der Risk-Owner als Crisis-Leader nominiert ist.
+Menü *Geschäftskontinuität → BC-Pläne* (`/business-continuity-plan`). Die Seite listet die Business-Continuity-Pläne. Darüber stehen Hinweise: ein Alva-Tipp, dass in den letzten 12 Monaten keine BCM-Übung dokumentiert wurde, die überfälligen Plan-Tests und die überfälligen Plan-Reviews, jeweils mit dem nächsten Termin.
 
-![BCM-Übersicht](img/risk-owner-business/bcm-overview.png)
+![BC-Pläne](img/risk-owner-business/bcm-overview.png)
 
-Eigener Notfallplan abrufbar mit einem Klick. Wenn ich Bereitschaft habe und um 3 Uhr morgens das Telefon klingelt — der Plan ist hier.
-
----
-
-## Risikobehandlungsplan
-
-Was ist mit den Risiken aus meinem Bereich entschieden worden? Welche Massnahmen laufen, wer verantwortet, bis wann?
-
-![Risikobehandlungsplan](img/isb-practitioner/risk-treatment-plan.png)
-
-Verfolgung als Risk-Owner: keine paralleles Excel mit Fristen, sondern direkt im Tool mit Ampel-Status und Owner.
+Im selben Menü liegen BC-Übungen und Krisenstab (falls der Risk-Owner dort eingetragen ist). Das Bild zeigt die Listenansicht; was weiter unten steht, ist hier nicht zu sehen.
 
 ---
 
-## Was der Risk-Owner hier nicht findet (und vermisst)
+## Risikobehandlungspläne
 
-Aus der [Persona-Definition](../../.claude/skills/persona-risk-owner-business/SKILL.md):
+Menü *Assets & Risiken → Behandlungspläne*. Die Seite plant und verfolgt die Maßnahmen zur Risikobehandlung. Die Demo hat noch keine Pläne, daher die leere Liste. Ein Plan entsteht über „Neuer Behandlungsplan“.
 
-- **Mobile-First-Bedienung** — heute Desktop-optimiert; Tablet-Sicht OK, Smartphone-Approval-Flow noch nicht.
-- **E-Mail-Direkt-Approval** — Ein-Klick-Akzeptanz aus dem Inbox-Mail (signed token).
-- **Business-Sprache pro Risiko** durchgängig — heute teils noch CIA-Triade-Wording in Risiko-Details.
-- **One-Pager-Audit-Spur** ("Was hab ich freigegeben in den letzten 12 Monaten?") für persönliche Haftungsdoku.
+![Behandlungspläne](img/isb-practitioner/risk-treatment-plan.png)
 
-→ Roadmap-Items aus Risk-Owner-Sicht.
+---
+
+## Einwilligungen
+
+Für Fachbereiche mit personenbezogenen Daten: Menü *Datenschutz & DSGVO → Einwilligungen*. Die Liste zeigt betroffene Person, Verarbeitungstätigkeit, Status (aktiv, ausstehend, widerrufen), Erteilungsdatum und ob die Einwilligung verifiziert ist.
+
+![Einwilligungen](img/risk-owner-business/consent-list.png)
+
+Die Demo zeigt Muster-Adressen.
+
+---
+
+## Was in dieser Doku nicht belegt ist
+
+- Bilder der Smartphone-Ansicht. Alle Bilder hier sind Desktop.
+- Eine Ein-Klick-Freigabe aus der Mail heraus.
+- Eine Übersicht „Was habe ich in den letzten 12 Monaten freigegeben?“.
 
 ---
 

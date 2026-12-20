@@ -1,273 +1,110 @@
-# SSL/TLS Certificate Setup
+# SSL/TLS Certificates
 
-This directory contains SSL certificates for HTTPS support in Little ISMS Helper.
+This directory holds `cert.pem` and `key.pem` for TLS **inside the container**. Both files are gitignored
+(`/docker/ssl/*.pem`); `.gitkeep` keeps the folder.
 
-## 🔒 Quick Start
+**Recommended for production:** terminate TLS in a reverse proxy in front of the container (nginx,
+Traefik, Plesk) and leave the container on HTTP. Example and trusted-proxy settings:
+[docs/deployment/DOCKER_PRODUCTION.md](../../docs/deployment/DOCKER_PRODUCTION.md). Use this directory only if
+the container itself must answer on port 443.
 
-### Development (Self-Signed Certificates)
+Also set `DEFAULT_URI` to the `https://` address, so links in mails are built correctly.
 
-For local development, generate self-signed certificates:
+## 1. Get a certificate
+
+**Development (self-signed):**
 
 ```bash
-# Navigate to this directory
 cd docker/ssl
-
-# Generate self-signed certificate (valid for 365 days)
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout key.pem \
-  -out cert.pem \
-  -subj "/C=DE/ST=State/L=City/O=Development/OU=IT/CN=localhost"
-
-# Set proper permissions
+  -keyout key.pem -out cert.pem \
+  -subj "/C=DE/O=Development/CN=localhost"
 chmod 600 key.pem
 chmod 644 cert.pem
 ```
 
-### Production (Let's Encrypt)
-
-For production, use **Let's Encrypt** for free, trusted SSL certificates:
-
-#### Option 1: Certbot with Docker
+**Production (Let's Encrypt, standalone):** port 80 must be free while certbot runs, so stop the container first.
 
 ```bash
-# Install certbot
-sudo apt-get update
-sudo apt-get install certbot
-
-# Generate certificate (replace with your domain)
-sudo certbot certonly --standalone \
-  -d your-domain.com \
-  -d www.your-domain.com \
-  --email your-email@example.com \
-  --agree-tos
-
-# Certificates will be in /etc/letsencrypt/live/your-domain.com/
-# Copy to this directory:
-sudo cp /etc/letsencrypt/live/your-domain.com/fullchain.pem ./cert.pem
-sudo cp /etc/letsencrypt/live/your-domain.com/privkey.pem ./key.pem
+docker compose -f docker-compose.prod.yml stop
+sudo certbot certonly --standalone -d your-domain.com --email you@example.com --agree-tos
+sudo cp /etc/letsencrypt/live/your-domain.com/fullchain.pem docker/ssl/cert.pem
+sudo cp /etc/letsencrypt/live/your-domain.com/privkey.pem docker/ssl/key.pem
+sudo chmod 600 docker/ssl/key.pem
 ```
 
-#### Option 2: Certbot with Webroot
+**Certificate from a CA:** copy the certificate chain to `cert.pem` and the private key to `key.pem`.
 
-If your application is already running:
+## 2. Switch the container to HTTPS
 
-```bash
-# Use webroot method (requires nginx to serve .well-known/)
-sudo certbot certonly --webroot \
-  -w /var/www/certbot \
-  -d your-domain.com \
-  -d www.your-domain.com \
-  --email your-email@example.com \
-  --agree-tos
-```
+`docker/nginx/ssl.conf` redirects port 80 to 443 and serves HTTPS with TLS 1.2/1.3. The image uses
+`docker/nginx/default.conf` (HTTP only) and installs it as `/etc/nginx/sites-available/default`. Two lines of
+`ssl.conf` do not fit the image and need a local copy:
 
-#### Option 3: Use Existing Certificates
-
-If you have certificates from a CA:
-
-```bash
-# Copy your certificates here
-cp /path/to/your/certificate.crt ./cert.pem
-cp /path/to/your/private.key ./key.pem
-
-# Ensure proper permissions
-chmod 600 key.pem
-chmod 644 cert.pem
-```
-
-## 🔧 Nginx Configuration
-
-### Enable HTTPS in Docker
-
-1. **Update docker-compose.prod.yml:**
+1. `cp docker/nginx/ssl.conf docker/nginx/ssl.local.conf`
+2. In the copy, change `fastcgi_pass unix:/run/php-fpm.sock;` to `fastcgi_pass 127.0.0.1:9000;`
+   (the image's PHP-FPM listens on TCP 127.0.0.1:9000, there is no socket).
+3. In the copy, delete the `add_header Content-Security-Policy …` line. The application sends its own
+   nonce-based policy; the static one in `ssl.conf` still lists a CDN and `'unsafe-inline'`.
+4. Mount the copy and the certificates in `docker-compose.prod.yml`:
 
 ```yaml
-app:
-  volumes:
-    - ./docker/ssl:/etc/nginx/ssl:ro
+services:
+  app:
+    volumes:
+      - ./docker/nginx/ssl.local.conf:/etc/nginx/sites-available/default:ro
+      - ./docker/ssl:/etc/nginx/ssl:ro
 ```
 
-2. **Switch to SSL Nginx config:**
+Port 443 is already published (`APP_PORT_HTTPS`, default 443). Restart with
+`docker compose --env-file .env.docker.local -f docker-compose.prod.yml up -d`.
 
-```dockerfile
-# In Dockerfile (production stage)
-COPY docker/nginx/ssl.conf /etc/nginx/http.d/default.conf
-```
+The container health check calls `http://localhost/health`; with this setup it receives the 301 redirect,
+which `curl -f` counts as healthy.
 
-Or mount at runtime:
-
-```yaml
-app:
-  volumes:
-    - ./docker/nginx/ssl.conf:/etc/nginx/http.d/default.conf:ro
-```
-
-3. **Expose port 443:**
-
-```yaml
-app:
-  ports:
-    - "443:443"
-    - "80:80"  # For redirect
-```
-
-### Verify SSL Configuration
+### Verify
 
 ```bash
-# Test SSL certificate
-openssl x509 -in docker/ssl/cert.pem -text -noout
-
-# Check certificate expiry
 openssl x509 -in docker/ssl/cert.pem -noout -enddate
-
-# Test HTTPS connection
-curl -v https://localhost:443 --insecure  # For self-signed
-
-# Test with SSL Labs (Production only)
-# https://www.ssllabs.com/ssltest/analyze.html?d=your-domain.com
+curl -v https://localhost --insecure          # self-signed
+openssl verify docker/ssl/cert.pem
+# certificate and key belong together when both hashes match:
+openssl x509 -noout -modulus -in docker/ssl/cert.pem | openssl md5
+openssl rsa  -noout -modulus -in docker/ssl/key.pem  | openssl md5
 ```
 
-## 🔄 Certificate Renewal
+## 3. Renewal
 
-### Let's Encrypt Auto-Renewal
+Let's Encrypt certificates run 90 days. Renew, copy and reload nginx in the container:
 
 ```bash
-# Test renewal (dry-run)
-sudo certbot renew --dry-run
-
-# Actual renewal (automatic via cron)
-sudo certbot renew
-
-# After renewal, copy new certificates
-sudo cp /etc/letsencrypt/live/your-domain.com/fullchain.pem ./docker/ssl/cert.pem
-sudo cp /etc/letsencrypt/live/your-domain.com/privkey.pem ./docker/ssl/key.pem
-
-# Reload nginx
+sudo certbot renew          # standalone needs port 80: stop the container first, or use a proxy-based method
+sudo cp /etc/letsencrypt/live/your-domain.com/fullchain.pem docker/ssl/cert.pem
+sudo cp /etc/letsencrypt/live/your-domain.com/privkey.pem docker/ssl/key.pem
 docker exec isms-app-prod nginx -s reload
 ```
 
-### Automatic Renewal Script
+The container has no certbot and no webroot for `/.well-known/acme-challenge/`: `ssl.conf` points it to
+`/var/www/certbot`, which is not mounted. For unattended renewal prefer a reverse proxy that handles
+certificates itself.
 
-Create a renewal script at `/etc/cron.monthly/renew-ssl.sh`:
+## 4. What `ssl.conf` sets
 
-```bash
-#!/bin/bash
-# Renew Let's Encrypt certificates
+- TLS 1.2 and 1.3, Mozilla intermediate cipher list, session cache, OCSP stapling
+- Headers: HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`
+- Rate limits for login (`/de|en/login`) and `/api/`, upload limit 100 MB, 403 for the old public evidence paths
 
-certbot renew --quiet
+## Security
 
-# Copy new certificates
-cp /etc/letsencrypt/live/your-domain.com/fullchain.pem /path/to/Little-ISMS-Helper/docker/ssl/cert.pem
-cp /etc/letsencrypt/live/your-domain.com/privkey.pem /path/to/Little-ISMS-Helper/docker/ssl/key.pem
+- Never commit `key.pem`; keep it at mode 600.
+- Back up certificates in encrypted form.
+- Minimum 2048-bit RSA or 256-bit ECC.
 
-# Reload nginx
-docker exec isms-app-prod nginx -s reload
+## Troubleshooting
 
-echo "SSL certificates renewed: $(date)" >> /var/log/ssl-renewal.log
-```
-
-Make it executable:
-
-```bash
-chmod +x /etc/cron.monthly/renew-ssl.sh
-```
-
-## 🛡️ Security Best Practices
-
-### Certificate Storage
-
-- ✅ **Never commit** `key.pem` to version control (already in `.gitignore`)
-- ✅ Set restrictive permissions: `chmod 600 key.pem`
-- ✅ Backup certificates securely (encrypted)
-- ✅ Use strong key size: minimum 2048-bit RSA or 256-bit ECC
-
-### SSL Configuration
-
-The `ssl.conf` file implements:
-- ✅ TLS 1.2 and 1.3 only (no SSLv3, TLS 1.0, TLS 1.1)
-- ✅ Strong cipher suites (Mozilla Intermediate profile)
-- ✅ HSTS (HTTP Strict Transport Security)
-- ✅ OCSP Stapling for faster verification
-- ✅ Session cache for performance
-- ✅ Content Security Policy (CSP)
-
-### Testing SSL Security
-
-```bash
-# Test SSL configuration with testssl.sh
-docker run --rm -ti drwetter/testssl.sh https://your-domain.com
-
-# Or use nmap
-nmap --script ssl-enum-ciphers -p 443 your-domain.com
-```
-
-## 📁 File Structure
-
-```
-docker/ssl/
-├── README.md          # This file
-├── cert.pem          # Public certificate (gitignored)
-├── key.pem           # Private key (gitignored)
-└── .gitkeep          # Keep directory in git
-```
-
-## 🔍 Troubleshooting
-
-### Error: "SSL certificate problem"
-
-```bash
-# Check certificate validity
-openssl verify cert.pem
-
-# Check if certificate matches key
-openssl x509 -noout -modulus -in cert.pem | openssl md5
-openssl rsa -noout -modulus -in key.pem | openssl md5
-# Both should output the same hash
-```
-
-### Error: "Permission denied" for key.pem
-
-```bash
-# Fix permissions
-chmod 600 key.pem
-chown root:root key.pem  # Or www-data if nginx runs as www-data
-```
-
-### Browser shows "Not Secure" with self-signed cert
-
-This is expected for development. You can:
-1. Click "Advanced" → "Proceed anyway" (Chrome/Edge)
-2. Add exception in Firefox
-3. Trust the certificate in your OS keychain (macOS/Windows)
-
-For production, always use certificates from a trusted CA (like Let's Encrypt).
-
-## 📚 Additional Resources
-
-- [Let's Encrypt Documentation](https://letsencrypt.org/docs/)
-- [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/)
-- [SSL Labs Server Test](https://www.ssllabs.com/ssltest/)
-- [Certbot Documentation](https://certbot.eff.org/docs/)
-
-## ⚙️ Environment-Specific Configuration
-
-### Development
-- Use self-signed certificates
-- Access via `https://localhost:443`
-- Browser will show security warning (expected)
-
-### Staging
-- Use Let's Encrypt staging environment
-- Test certificate renewal process
-- Verify HTTPS redirect works
-
-### Production
-- Use Let's Encrypt production certificates
-- Enable HSTS with `includeSubDomains`
-- Set up auto-renewal via cron
-- Monitor certificate expiry (30 days before)
-
----
-
-**Last Updated:** 2025-11-14
-**Maintained by:** Little ISMS Helper Project
+| Symptom | Fix |
+|---|---|
+| 502 Bad Gateway after switching | `fastcgi_pass` still points to the socket (step 2) |
+| nginx does not start, key error | `cert.pem` and `key.pem` do not match (hash check above), or the files are not readable |
+| Browser warns "Not secure" | Expected with a self-signed certificate; trust it in the OS keychain for development |
+| Mail links use `http://` | `DEFAULT_URI` is not set to the `https://` address |

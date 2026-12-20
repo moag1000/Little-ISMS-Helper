@@ -52,7 +52,7 @@ Abhängigkeiten: `config/modules.yaml`. Leitfaden: [MODULE_AKTIVIERUNG.md](../us
 php bin/console isms:load-annex-a-controls
 php bin/console app:load-tisax-requirements
 php bin/console app:load-dora-requirements
-php bin/console list app:load          # alle Framework-Loader
+php bin/console list app | grep app:load  # alle Framework-Loader
 
 # Migrationen
 php bin/console doctrine:migrations:migrate --no-interaction

@@ -3,69 +3,71 @@
 > Visuelle End-to-End-Sicht: [Sichtwechsel — Compliance-Manager](sichtwechsel/compliance-manager.md)
 
 ## Szenario
-Du hast ISO 27001 vollständig implementiert und möchtest jetzt auch NIS2 erfüllen.
+Du hast ISO 27001 umgesetzt und möchtest jetzt auch NIS2 erfüllen. Ziel: möglichst viel über bestehende Controls abdecken und nur die Lücken neu bearbeiten.
 
 ![Compliance-Wizard für Framework-Onboarding](sichtwechsel/img/compliance-manager/compliance-wizard.png)
 
-## 🎯 Schritt-für-Schritt Anleitung
+Die Anforderungs-IDs und Prozentwerte unten sind Beispiele. Die echten Werte siehst du in deiner Organisation.
 
-### 1. NIS2 Framework laden
+## Schritt-für-Schritt Anleitung
 
-**Navigation:** Admin Panel → Compliance Frameworks (`http://127.0.0.1:8000/de/admin/compliance`)
+### 1. NIS2-Framework laden
 
-1. Scrolle zu **NIS2** Framework Karte
-2. Klicke auf "⬇️ Load Framework"
-3. Bestätige die Aktion
-4. Warte bis "✅ Successfully Loaded" erscheint
+**Navigation:** Seitenleiste **Compliance** > **Compliance Frameworks** > **Frameworks verwalten** (`/compliance/frameworks`, ab `ROLE_MANAGER`; Administratoren landen unter `/admin/compliance`, derselbe Katalog).
+
+1. Auf der Karte **NIS2** auf **Framework laden** klicken.
+2. Erscheint ein Hinweis zu erforderlichen Modulen, vorher das Modul `nis2_dora` aktivieren (Link **Aktivieren**).
+3. Der Status wechselt von *Nicht geladen* auf *Geladen*.
+
+Der Katalog gilt für alle Organisationen der Instanz. Auf Instanzen mit mehreren Organisationen darf ihn nur der Super-Admin laden; sonst steht dort der Hinweis "Kataloge gelten für alle Organisationen dieser Instanz".
 
 **Was passiert:**
-- System lädt ~80 NIS2 Anforderungen
-- Erstellt automatisch Cross-Framework Mappings zu ISO 27001
-- Berechnet initiale Erfüllungsgrade basierend auf existierenden Controls
+- Die NIS2-Anforderungen werden geladen.
+- Cross-Framework-Mappings zu ISO 27001 kommen aus den Seed-Paketen: **Mapping-Hub** > Tab **Mappings** bzw. Admin-Hub-Karte **Mapping-Seeds**. Das Laden des Frameworks legt sie nicht von selbst an.
+- Der Erfüllungsgrad wird aus deinen Controls, Mappings, Reifegraden und Datensätzen **abgeleitet** (siehe Schritt 6).
 
 ---
 
-### 2. Gap Analysis durchführen
+### 2. Gap-Analyse durchführen
 
-**Navigation:** Compliance → Requirements (`http://127.0.0.1:8000/de/compliance/requirement`)
+**Navigation:** Compliance > **Compliance Frameworks** > Framework **NIS2** öffnen (Framework-Dashboard mit *Gaps* und Handlungsschritten), oder die Anforderungsliste unter `/compliance/requirement`.
 
-1. Wähle im Filter **"NIS2"** aus
-2. Sortiere nach **Fulfillment** (aufsteigend)
-3. Identifiziere Anforderungen mit **0% oder niedrigem Fulfillment**
+1. In der Anforderungsliste im Filter **Framework** "NIS2" wählen (Suchfeld für ID und Titel vorhanden).
+2. Anforderungen mit **0 % oder niedriger Erfüllung** heraussuchen. Das Framework-Dashboard führt per Link dorthin (*Anforderungen umsetzen*, *Gaps ansehen*).
 
 **Beispiel-Ansicht:**
 ```
 ┌─────────────┬──────────────────────────┬────────────┬──────────────┐
 │ ID          │ Title                    │ Fulfillment│ Applicable   │
 ├─────────────┼──────────────────────────┼────────────┼──────────────┤
-│ NIS2-4.1    │ Incident Reporting       │ 95% ████   │ Yes          │
-│ NIS2-4.2    │ Cyber Threat Handling    │ 85% ███    │ Yes          │
-│ NIS2-5.1    │ Security Measures        │ 45% ██     │ Yes ⚠️       │
-│ NIS2-6.1    │ Supply Chain Security    │ 20% █      │ Yes ⚠️       │
-│ NIS2-7.1    │ Network Segmentation     │ 0%         │ Yes ❌       │
+│ NIS2-4.1    │ Incident Reporting       │ 95%        │ Yes          │
+│ NIS2-5.1    │ Security Measures        │ 45%        │ Yes          │
+│ NIS2-6.1    │ Supply Chain Security    │ 20%        │ Yes          │
+│ NIS2-7.1    │ Network Segmentation     │ 0%         │ Yes          │
 └─────────────┴──────────────────────────┴────────────┴──────────────┘
 ```
 
+Für den Vergleich ISO 27001 → NIS2 als Bericht: **Compliance Frameworks** > Schaltfläche **Framework-Vergleich** oder Mapping-Hub > Tab **Vergleich**.
+
 ---
 
-### 3. Cross-Framework Mapping prüfen
+### 3. Cross-Framework-Mapping prüfen
 
-**Navigation:** Compliance → Mappings (`http://127.0.0.1:8000/de/compliance/mapping`)
+**Navigation:** Compliance > **Mapping-Hub** > Tab **Mappings** (`/compliance/mapping`).
 
 ![Mapping-Hub](sichtwechsel/img/compliance-manager/mapping-hub.png)
 
-1. Filtere nach **Source Framework: ISO 27001**
-2. Filtere nach **Target Framework: NIS2**
-3. Prüfe welche Controls bereits mapped sind
+1. Nach Quell-Framework ISO 27001 und Ziel-Framework NIS2 filtern.
+2. Prüfen, welche Anforderungen schon über Mappings abgedeckt sind.
+3. Unsichere Mappings im Tab **Qualität** (Review-Queue, Kennzahlen, Lücken) prüfen. Details: [Quickstart Mapping Quality](QUICKSTART_MAPPING_QUALITY.md).
 
-**Beispiel Mappings:**
+**Beispiel-Mappings:**
 ```
 ISO 27001 A.5.24 (Incident Management Planning)
     ↓ 80% Full Mapping
 NIS2-4.1 (Incident Reporting)
-    → Bereits teilweise erfüllt durch existierende Controls
 
-ISO 27001 A.8.30 (Network Segmentation)
+ISO 27001 A.8.22 (Segregation of networks)
     ↓ 60% Partial Mapping
 NIS2-7.1 (Network Segmentation)
     → Zusätzliche Maßnahmen erforderlich
@@ -75,205 +77,119 @@ NIS2-7.1 (Network Segmentation)
 
 ### 4. Fehlende Anforderungen erfüllen
 
-Für jede NIS2 Anforderung mit niedrigem Fulfillment:
+Für jede NIS2-Anforderung mit niedriger Erfüllung:
 
-#### Option A: Existierende Controls erweitern
+#### Option A: Bestehende Controls erweitern
 
-**Navigation:** Compliance → Requirements → [Klick auf Anforderung] → Mapped Controls
+**Navigation:** Anforderung öffnen (Detailseite), Abschnitt **Erfüllung** bzw. die Control-Liste der Anforderung.
 
-1. Öffne NIS2 Anforderung (z.B. NIS2-7.1)
-2. Prüfe "Mapped Controls" Sektion
-3. Wenn ISO 27001 Controls gemappt sind:
-   - Öffne das gemappte Control
-   - Prüfe Implementation Status
-   - Erweitere Control um NIS2-spezifische Aspekte
-   - Update Implementation Percentage
+1. Anforderung öffnen (z.B. NIS2-7.1).
+2. Zugeordnete Controls ansehen. Die Karte **Erfüllung** zeigt unter *Warum?*, aus welchen Controls und Mappings der Wert kommt.
+3. Control öffnen, Umsetzungsstand prüfen und um NIS2-spezifische Aspekte ergänzen.
 
-#### Option B: Neue Controls erstellen
+#### Option B: Neue Controls anlegen
 
-Wenn keine passenden Controls existieren:
+Wenn kein passendes Control existiert:
 
-1. **Navigation:** Controls → Statement of Applicability
-2. Klicke "➕ New Control"
-3. Erstelle NIS2-spezifisches Control
-4. Mappe es zur NIS2 Anforderung
-5. Mappe es ggf. auch zu ISO 27001 (falls relevant)
+1. **ISMS Kern** > **SoA (Anwendbarkeitserklärung)** öffnen, dort ein neues Control anlegen.
+2. Das Control der NIS2-Anforderung zuordnen (und bei Bedarf auch ISO 27001).
 
 ---
 
-### 5. Fortschritt tracken
+### 5. Fortschritt verfolgen
 
-**Navigation:** Admin → Compliance → Statistics (`http://127.0.0.1:8000/de/admin/compliance/statistics`)
-
-Dort siehst du:
+- **Framework-Dashboard** (Compliance > Framework öffnen): Compliance-Quote, Anforderungen, Erfüllte, Gaps.
+- **Statistiken** für Administratoren: `/admin/compliance/statistics` (Schaltfläche **Framework-Statistiken** auf der Seite *Frameworks verwalten*).
+- **Compliance-Radar**: Analytics (`/analytics`), Tab **Compliance-Radar**, vergleicht alle Frameworks.
 
 ```
-📊 Compliance Overview
-
 ┌──────────────┬───────────────┬─────────────┬──────────────┐
 │ Framework    │ Requirements  │ Compliant   │ Percentage   │
 ├──────────────┼───────────────┼─────────────┼──────────────┤
-│ ISO 27001    │ 114           │ 114         │ 100% ✅      │
-│ NIS2         │ 82            │ 48          │ 58% 🟡       │
-│ GDPR         │ 45            │ 42          │ 93% ✅       │
+│ ISO 27001    │ 114           │ 114         │ 100%         │
+│ NIS2         │ 82            │ 48          │ 58%          │
 └──────────────┴───────────────┴─────────────┴──────────────┘
 ```
 
 ---
 
-### 6. Quick Updates nutzen
+### 6. Erfüllungsgrad: abgeleitet, nicht per Schieberegler
 
-Für schnelle Fortschritts-Updates:
+Der Erfüllungsgrad einer Anforderung wird aus deinen Daten berechnet (Controls, Mappings, Reifegrad, Prüfungen von Datensätzen, Audit-Urteil). Auf der Detailseite zeigt die Karte **Erfüllung**, woher der Wert stammt (*Aus Controls*, *Über Mapping*, *Aus Datensätzen*, *Aus Reifegrad*, *Aus Audit*).
 
-**Navigation:** Compliance → Requirements → [Anforderung öffnen]
+- **Mit Regel:** Der Wert lässt sich nur über eine **Übersteuerung** mit Begründung und Prüfdatum ("Prüfen bis") ändern. Alle Übersteuerungen stehen unter Compliance > **Übersteuerungen** (ab `ROLE_AUDITOR`); dort gibt es auch **Regel übernehmen**.
+- **Ohne Regel** ("Keine Regel: Diese Anforderung wird von Hand bewertet."): Ein Manager trägt den Wert in der Karte **Erfüllung** direkt ein und setzt, ob die Anforderung anwendbar ist.
+- **Zertifikat:** Ein vorhandenes Zertifikat kann viele Anforderungen auf einmal setzen: Compliance > **Zertifikate** (ab `ROLE_MANAGER`).
+- Anforderungen, die eine Muttergesellschaft vererbt, sind nur lesbar.
 
-Rechte Sidebar nutzen:
-
-```
-┌──────────────────────────┐
-│ Fulfillment Status       │
-├──────────────────────────┤
-│ Current: 45%             │
-│                          │
-│ [Slider: 0% ━━━━━ 100%] │
-│                          │
-│ ☑ Applicable             │
-│                          │
-│ [Quick Update Button]    │
-└──────────────────────────┘
-```
+Änderungen am Control schlagen automatisch auf die Erfüllung durch; zusätzlich läuft nachts eine Neuberechnung.
 
 ---
 
-## 🎯 Beispiel: NIS2-7.1 Network Segmentation
+## Beispiel: NIS2-7.1 Network Segmentation
 
 ### Schritt 1: Anforderung prüfen
 ```
 NIS2-7.1: Network Segmentation
-Fulfillment: 0%
-Mapped to: ISO 27001 A.8.30 (Partial, 60%)
+Erfüllung: 0%
+Zugeordnet: ISO 27001 A.8.22 (Partial, 60%)
 ```
 
-### Schritt 2: ISO Control prüfen
+### Schritt 2: ISO-Control prüfen
 ```
-ISO 27001 A.8.30: Network Segmentation
-Implementation: 75%
-Status: Implemented
+ISO 27001 A.8.22: Segregation of networks
+Umsetzung: 75%
 
-Current Controls:
-✓ VLANs für Departments
-✓ Firewall Rules
-✗ OT/IT Segmentation (fehlt für NIS2!)
-✗ DMZ für Internet-facing Systems
+✓ VLANs für Abteilungen
+✓ Firewall-Regeln
+✗ OT/IT-Segmentierung (fehlt für NIS2)
+✗ DMZ für Internet-Systeme
 ```
 
 ### Schritt 3: Control erweitern
-1. Öffne Control A.8.30
-2. Füge hinzu:
-   - OT/IT Network Segmentation
-   - DMZ Implementation
-   - Network Access Controls
-3. Update Implementation auf 95%
+Control A.8.22 um OT/IT-Segmentierung, DMZ und Netzwerkzugriffskontrolle ergänzen und den Umsetzungsstand auf 95 % anheben.
 
-### Schritt 4: Mapping aktualisieren
-```
-ISO 27001 A.8.30 (Network Segmentation)
-    ↓ 95% Full Mapping (vorher 60%)
-NIS2-7.1 (Network Segmentation)
-    → Fulfillment jetzt 95%
-```
+### Schritt 4: Ergebnis
+Die Erfüllung von NIS2-7.1 folgt dem Control und dem Mapping. Ein Mapping von 60 % begrenzt den Wert; passt das Mapping nicht, im Mapping-Hub korrigieren oder im Review anpassen.
 
 ---
 
-## 📈 Typische Wiederverwendung ISO 27001 → NIS2
+## Praktische Checkliste
 
-Basierend auf Cross-Framework Analysis:
-
-| NIS2 Bereich | ISO 27001 Wiederverwendung | Gap |
-|--------------|---------------------------|-----|
-| **Governance** | 90% | Spezifische Rollen (CISO, etc.) |
-| **Risk Management** | 95% | NIS2 Threat Intelligence |
-| **Incident Response** | 85% | 24h Meldepflicht |
-| **Business Continuity** | 90% | Krisenkommunikation |
-| **Supply Chain** | 60% | ⚠️ Supplier Assessments erweitern |
-| **Network Security** | 70% | ⚠️ OT Security hinzufügen |
-| **Access Control** | 95% | MFA Requirements |
-| **Cryptography** | 90% | Quantum-safe Crypto |
-
-**Durchschnitt:** ~80% der ISO 27001 Controls sind für NIS2 nutzbar!
+- [ ] NIS2 unter *Frameworks verwalten* laden (Modul `nis2_dora` aktiv)
+- [ ] Mappings ISO 27001 → NIS2 vorhanden (Seed-Pakete im Mapping-Hub)
+- [ ] Gap-Analyse: Anforderungen mit 0-50 % identifizieren
+- [ ] Je Anforderung: zugeordnete Controls prüfen, erweitern oder neu anlegen
+- [ ] Erfüllung nur über Controls/Daten verändern, Handwerte nur ohne Regel oder per Übersteuerung mit Begründung
+- [ ] Fortschritt im Framework-Dashboard und im Compliance-Radar verfolgen
+- [ ] Bei 100 %: Nachweise sammeln (Audit-Paket unter Compliance > **Audit-Paket (Framework-Export)**)
 
 ---
 
-## ✅ Praktische Checkliste
-
-- [ ] NIS2 Framework im Admin Panel laden
-- [ ] Gap Analysis durchführen (Filter in Requirements)
-- [ ] Cross-Framework Mappings prüfen
-- [ ] Anforderungen mit 0-50% Fulfillment identifizieren
-- [ ] Für jede Anforderung:
-  - [ ] Gemappte ISO 27001 Controls prüfen
-  - [ ] Controls erweitern oder neue erstellen
-  - [ ] Fulfillment % updaten
-- [ ] Fortschritt in Statistics Dashboard tracken
-- [ ] Bei 100%: Audit Evidence sammeln
-
----
-
-## 🔧 Hilfreiche Features
+## Hilfreiche Funktionen
 
 ### Transitive Compliance
-**Navigation:** Compliance → Transitive Analysis
+**Navigation:** Compliance > **Mapping-Hub** > Tab **Vergleich** > **Transitiv** (`/compliance/transitive-compliance`)
 
-Zeigt automatisch:
-- Welche Anforderungen durch gleiche Controls erfüllt werden
-- Cluster von zusammenhängenden Requirements
-- Optimierungspotenzial (ein Control für mehrere Frameworks)
+Zeigt, wie Anforderungen verschiedener Frameworks sich gegenseitig abdecken und wo ein Control mehrere Frameworks bedient.
 
-### Compliance Radar
-**Navigation:** Analytics → Dashboard**
+### Data-Reuse-Hub
+**Navigation:** Compliance > **Data-Reuse-Hub** (`/reuse`)
 
-Visueller Überblick über alle Frameworks:
-```
-        ISO 27001
-           /|\
-          / | \
-         /  |  \
-    NIS2---+---GDPR
-         \  |  /
-          \ | /
-           \|/
-         TISAX
-```
+Zeigt Wiederverwendung von Daten über Frameworks hinweg und die Heatmap.
 
 ---
 
-## 💡 Pro-Tipps
+## Tipps
 
-1. **Start mit High-Priority Requirements**
-   - Filtere nach Priority: "Critical" oder "High"
-   - Diese haben oft rechtliche Konsequenzen
-
-2. **Nutze Bulk Operations**
-   - Markiere mehrere ähnliche Requirements
-   - Update Applicability in einem Schritt
-
-3. **Evidence Management**
-   - Für jeden Control: Documents hochladen
-   - Audit Trail wird automatisch erstellt
-
-4. **Regular Reviews**
-   - Setze Review Dates für Controls
-   - System erinnert dich an fällige Reviews
-
-5. **Mapping Quality**
-   - Prüfe "Confidence" Score bei Mappings
-   - Niedrige Confidence → Manual Review nötig
+1. **Mit kritischen Anforderungen beginnen** (Priorität Critical/High), sie haben oft rechtliche Folgen.
+2. **Nachweise am Control ablegen.** Der Audit-Trail entsteht automatisch.
+3. **Prüfdaten setzen.** Das System erinnert an fällige Prüfungen und abgelaufene Übersteuerungen.
+4. **Mapping-Qualität beachten:** Niedrige Confidence heißt manuelle Prüfung in der Review-Queue.
 
 ---
 
-## 📞 Support
+## Weiterführend
 
-Bei Fragen:
-- Check: `docs/COMPLIANCE_FRAMEWORKS_GUIDE.md`
-- CLI Commands: `php bin/console list app` (Loader: `app:load-*`)
-- UI: Admin Panel → Compliance → Statistics
+- [Compliance-Frameworks-Leitfaden](COMPLIANCE_FRAMEWORKS_GUIDE.md)
+- CLI: `php bin/console list app` (Loader: `app:load-*`)

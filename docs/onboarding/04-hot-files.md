@@ -1,10 +1,13 @@
 # 04 — Hot Files (God-Classes and Most-Edited)
 
-The following files are among the largest in the codebase as tracked by
-`scripts/quality/check_god_class_size.py` (Gate 25). Each entry in
-`scripts/quality/baselines/god_class_size.txt` is a one-way ratchet: the file may
-only shrink; CI rejects a raised or added entry. Current sizes: `wc -l <file>`;
-the full list is the baseline file itself.
+The following files are large and often touched. Gate 25
+(`scripts/quality/check_god_class_size.py`) holds a per-kind size limit (controller 600,
+service 1500 LOC / 15 constructor deps, entity 1000, repository 600, command 800, rest 800).
+Files over the limit are listed in `scripts/quality/baselines/god_class_size.txt`, a one-way
+ratchet: the file may only shrink; CI rejects a raised or added entry. The baseline file is
+the authoritative list and the gate's own LOC count is authoritative (not `wc -l`).
+`DocumentGenerator` is currently under the service limit and `EuRegulatoryFrameworkCategoryProvider`
+is a listed data catalogue (limit 2000); both are kept here because they are hot.
 
 Do not add new features to any file on this list without first discussing a
 split strategy.
@@ -17,65 +20,58 @@ split strategy.
 
 - **What it does:** Drives the multi-step initial deployment wizard that
   configures the database, admin user, tenant, module selection, and
-  integrations (SSO, mail, S3 backup) in a single guided flow.
-- **Why it is large:** The wizard has 20+ steps, each with its own POST
-  handler, validation branch, and progress-state serialisation. The wizard
-  state is kept in session, not in a dedicated entity, which forces all step
-  logic into one controller.
-- **Refactor caution:** The session state schema is not versioned; changes to
-  step order or field names silently break in-progress wizards. Any split
-  requires a step-state migration strategy. Do not add new wizard steps here —
-  raise an issue first.
+  integrations in a single guided flow (routes under `/setup/...`).
+- **Why it is large:** Every step has its own handler, validation branch and
+  progress-state handling; the state is kept in the session.
+- **Refactor caution:** Changes to step order or field names break in-progress
+  wizards. After setup the wizard is `ROLE_SUPER_ADMIN` only
+  (`SetupAccessChecker::ACCESS`). Do not add new wizard steps here — raise an issue first.
 
 ### 2. `src/Service/PolicyWizard/DocumentGenerator.php`
 
 - **What it does:** Generates Word/PDF policy documents from Twig templates,
-  injecting tenant variables, control references, approval signatures, and
-  version metadata. Handles 50+ policy template types.
-- **Why it is large:** Each template type requires a bespoke variable-injection
-  strategy; the generator also manages header/footer branding, watermarks, and
-  multi-language rendering.
-- **Refactor caution:** Template binding is implicit (template name → generator
-  method name via convention). Breaking the naming convention breaks
-  generation silently. New policy types must follow the naming contract;
-  document it in the method docblock.
+  injecting tenant variables, control references and version metadata
+  (`generate()`, `runPersistent()`, `runSandbox()`, `renderBody()`).
+- **Why it is large:** Persistent and sandbox runs, template selection by BSI tier
+  filter and body rendering all live in one class.
+- **Refactor caution:** PDF output goes only through `App\Service\Pdf\PdfRenderer`
+  and carries no text outside `|trans` (Gate 102). Read the method before changing
+  the placeholder handling for unauthored templates.
 
 ### 3. `src/Service/ComplianceWizard/CategoryProvider/EuRegulatoryFrameworkCategoryProvider.php`
 
 - **What it does:** Provides the category tree and requirement list for all EU
-  regulatory frameworks (NIS2, DORA, GDPR, eIDAS) used in the compliance
-  wizard. Each framework has its own category hierarchy embedded as arrays.
+  regulatory frameworks used in the compliance wizard. The category data is
+  embedded as PHP arrays.
 - **Why it is large:** The category data is inlined rather than loaded from
-  YAML/JSON, because the wizard needs it resolved at PHP compile-time for
-  performance reasons.
-- **Refactor caution:** Moving the data to YAML requires a cache-warm step
-  and a version-aware loader. Do not inline more frameworks here — create a
-  new `CategoryProvider` implementation and register it as a tagged service.
+  YAML/JSON.
+- **Refactor caution:** Do not inline more frameworks here — add a new class beside it in
+  `src/Service/ComplianceWizard/CategoryProvider/` and wire it like the existing ones.
+  A wizard check with a clause feeds fulfilment (CLAUDE.md, `RecordCheck`).
 
 ### 4. `src/Service/DashboardStatisticsService.php`
 
-- **What it does:** Aggregates KPIs for all persona dashboards (CISO, DPO,
-  Risk Manager, Compliance Manager, ISB, BCM Officer) plus the main dashboard.
-  Issues 25+ DQL queries per page load; results are cached per tenant.
+- **What it does:** Aggregates statistics for the dashboards (persona list:
+  `Persona` enum). Uses an optional cache.
 - **Why it is large:** Every persona requires a different set of metrics, and
   the metrics are tenant-scoped and module-gated, making shared query helpers
   difficult without over-abstraction.
 - **Refactor caution:** Query performance is highly sensitive. Before changing
-  a DQL query, check `EXPLAIN` output on a dataset with 1000+ entities. All
-  queries must filter by `tenant_id` — missing this filter is a security defect.
+  a DQL query, check `EXPLAIN` output on a dataset with 1000+ entities. Every
+  query must be tenant-scoped — a missing scope is a security defect.
   Dashboards read management KPIs only through `Kpi\KpiCatalog` (Gate 74), not
   `getManagementKPIs()` directly.
 
 ### 5. `src/Controller/RiskController.php`
 
 - **What it does:** Full CRUD for risks including: risk matrix, treatment plan,
-  approval workflow, bulk operations, risk appetite configuration, risk
-  inheritance from assets, DORA/NIS2-specific fields, and export.
+  risk acceptance, bulk operations and export.
 - **Why it is large:** Risk management is the most feature-dense module; the
-  controller handles 30+ routes, each with its own guard, form, and template.
-- **Refactor caution:** The risk treatment approval flow is coupled to the
-  `WorkflowService` at specific method call sites. Do not move or rename these
-  methods without updating the regulatory workflow YAML references.
+  controller has many routes (`grep -c '#\[Route' src/Controller/RiskController.php`),
+  each with its own guard, form, and template.
+- **Refactor caution:** Risk acceptance runs through `RiskAcceptanceWorkflowService`;
+  lifecycle changes go through `LifecycleService::transition()`. Risk bands come only
+  from `RiskMatrixThresholds` (Gate 87).
 
 ### 6. `src/Service/Export/CertificationBundleExporter.php`
 
@@ -84,22 +80,19 @@ split strategy.
   analysis) required for ISO 27001 certification audits.
 - **Why it is large:** Each bundle section has its own formatter and evidence
   collection logic; the exporter also generates an index PDF and a manifest.
-- **Refactor caution:** The exporter is invoked as an async job — it runs after
-  `fastcgi_finish_request()`. It must not depend on session or request-bound
-  services. Pass everything via `$jobArgs`.
+- **Refactor caution:** The exporter runs from `ExportCertificationBundleJob` /
+  `ExportKonzernCertificationBundleJob` (async, after `fastcgi_finish_request()`). It must not
+  depend on session or request-bound services; pass everything via the job args and scope the
+  tenant explicitly (CLAUDE.md, "Async Admin Jobs").
 
 ### 7. `src/Service/Search/SearchService.php`
 
-- **What it does:** Full-text search across the searchable entity types with faceted
-  filtering, relevance scoring, tenant isolation, module-gating per entity
-  type, and result-type grouping.
-- **Why it is large:** Each entity type requires a custom search query with
-  entity-specific relevance fields; results are normalised to a common
-  `SearchResult` value object.
-- **Refactor caution:** Adding a new entity to search requires: (a) a new
-  `search<Entity>` private method, (b) a new result-type constant, (c) a
-  module-gate check, and (d) a test in `tests/Service/Search/`. Missing any
-  one of these causes the entity to silently not appear in results.
+- **What it does:** Search across the searchable entity types with tenant
+  isolation and module-gating per entity type.
+- **Why it is large:** Each entity type has its own query and result mapping.
+- **Refactor caution:** Each entity type has a public `search<Entity>()` method called from
+  `search()`. A new type needs its method, a module gate and a test in `tests/Service/Search/`
+  (`SearchServiceTest`). Page hits come from `NavigationSearch`.
 
 ---
 
@@ -112,7 +105,7 @@ feature PR:
 |---|---|
 | `config/modules.yaml` | Every new optional feature adds a module key |
 | `config/services.yaml` | New tagged services, parameter bindings |
-| `translations/messages.de.yaml` | Common cross-domain translation keys |
+| `translations/<domain>.{de,en}.yaml` | Feature translations; `messages.*` only for common terms |
 | `templates/base.html.twig` | Global layout changes, new Stimulus wiring |
 | `src/Service/Kpi/KpiCatalog.php` | New management KPI per feature (never via `DashboardStatisticsService` directly, Gate 74) |
 | `src/Security/Voter/EntityVoter.php` | New entity types needing generic vote |
@@ -122,6 +115,7 @@ feature PR:
 ## Checking the Baseline Locally
 
 ```bash
+python3 scripts/quality/run_gates.py --list | grep -i god   # find the gate
 python3 scripts/quality/check_god_class_size.py --baseline scripts/quality/baselines/god_class_size.txt \
     --ratchet-ref origin/main --strict-shrink
 ```

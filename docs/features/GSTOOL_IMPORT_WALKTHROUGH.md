@@ -1,12 +1,13 @@
 # GSTOOL Import — Step-by-Step Walkthrough
 
-End-to-end Anleitung für Tenants, die einen historischen GSTOOL-XML-Export ins aktuelle BSI-IT-Grundschutz-Modul migrieren wollen.
+End-to-end Anleitung für Organisationen, die einen historischen GSTOOL-XML-Export ins aktuelle BSI-IT-Grundschutz-Modul migrieren wollen. Der Import übernimmt Zielobjekte als Assets und ihre Abhängigkeiten. Bausteine, Maßnahmen und Risikoanalyse landen nur als Migrationsvorschau im Protokoll; ein Mensch entscheidet, was daraus wird.
 
 ## Voraussetzungen
 
 - GSTOOL XML-Export (üblicherweise via "Datei → Exportieren → XML" oder GSTOOL-Exportwerkzeug)
-- ROLE_ADMIN-Account im Tool, ein aktiver Tenant
-- PHP-Extension `ext-xsl` aktiv (für die Transformation; auf den meisten LAMP-Stacks Standard)
+- ROLE_ADMIN-Account in der Ziel-Organisation
+- Modul **BSI IT-Grundschutz** (`bsi_grundschutz`) aktiv (Administration > System > Module); sonst fehlt der Menüpunkt
+- PHP-Extension `ext-xsl` aktiv (nur für `app:transform-gstool-xml`; fehlt sie, meldet der Befehl das und `xsltproc` übernimmt)
 - Optional `xsltproc` als CLI-Alternative
 
 ## Schritt-für-Schritt
@@ -43,9 +44,11 @@ Real GSTOOL-XMLs nutzen ISO-8859-1 Encoding und SQL-Server-Tabellen-shape:
 </gstool>
 ```
 
-Schutzbedarf-Werte sind numerisch (1=normal, 2=hoch, 3=sehr hoch). Umsetzungsstatus ebenso.
+Schutzbedarf-Werte sind numerisch (1=normal, 2=hoch, 3=sehr hoch). Der Umsetzungsstatus ebenso. Die Transformation in Schritt 3 macht daraus Worte (normal, hoch, sehr hoch; ja, nein, teilweise, entbehrlich).
 
-### 2. Encoding zu UTF-8 konvertieren
+### 2. Encoding zu UTF-8 konvertieren (nur bei Encoding-Fehlern)
+
+Bricht der Transform in Schritt 3 mit „input not proper UTF-8“ ab, konvertieren Sie die Datei vorher:
 
 ```bash
 iconv -f ISO-8859-1 -t UTF-8 export.xml > export-utf8.xml
@@ -89,18 +92,20 @@ php bin/console app:import-gstool-xml \
     --dry-run
 ```
 
-Output: Tabellarisches Preview pro Phase mit Zeilen-Status (new/update/error).
+Ausgabe: Vorschau pro Phase mit Zeilen-Status (neu, aktualisiert, Fehler). `--tenant` nimmt die Organisations-ID oder den Slug, `--file` einen absoluten Pfad.
 
 ### 6. Live-Import
 
 #### Variante A — Über das UI
 
-1. Login als ROLE_ADMIN, Tenant wählen
-2. `/admin/import/gstool` öffnen
-3. `export-v1.xml` hochladen
-4. **Vorschau (kein Schreiben)** ankreuzen, `Importieren` klicken
-5. Tabs `Assets` / `Bausteine` / `Maßnahmen` / `Risiken` durchgehen, Migration-Status pro Baustein verifizieren
-6. Wenn alles passt: erneut hochladen, **Vorschau** abhaken, commit
+1. Als ROLE_ADMIN anmelden, Organisation wählen.
+2. Administration (Admin-Hub) > Gruppe **Integrationen** > **GSTool-Import** öffnen (`/admin/import/gstool`).
+3. `export-v1.xml` unter „GSTOOL-XML-Datei (Schema gstool_xml_v1)“ hochladen.
+4. **Vorschau (kein Schreiben in die Datenbank)** angehakt lassen, **Importieren** klicken. Es erscheint „Vorschau-Ergebnis“ mit der Summe „neu / aktualisiert / Fehler“.
+5. Die Reiter **Zielobjekte → Assets**, **Bausteine**, **Maßnahmen** und **Risikoanalyse** durchgehen. Im Reiter Bausteine steht der Migrationsstatus je Baustein.
+6. Passt alles: Datei erneut hochladen, Vorschau abwählen, **Importieren**. Das Ergebnis heißt dann „Import abgeschlossen“.
+
+Jeder echte Lauf steht danach unter Administration > Integrationen > **Import-Historie**.
 
 #### Variante B — CLI
 
@@ -113,15 +118,15 @@ php bin/console app:import-gstool-xml \
 ### 7. Post-Import Review (Compliance Manager)
 
 Nach dem Commit sind diese Daten geschrieben:
-- **Assets** (Phase 1) — direkt in `asset`-Tabelle
-- **Asset.dependsOn** (Phase 2) — Modellierungs-Hierarchie
+- **Assets** (Phase 1) — als Assets der Organisation (Assets & Risiken > Assets)
+- **Abhängigkeiten** (Phase 2) — Feld „Abhängigkeiten (Upstream)“ der Assets aus der Modellierung
 
-Diese Daten sind nur als Audit-Trail-Vorschlag in `import_session_event` gelandet (kein Auto-Entity):
-- **Bausteine-Mapping** (Phase 3) — Compliance-Manager prüft, welche Bausteine `direct`/`split`/`merged`/`removed` sind und legt manuell `ComplianceRequirement`-Verknüpfungen an
-- **Maßnahmen-Status** (Phase 4) — pro Maßnahme entscheiden, ob daraus ein `Control` mit dem geerbten `implementationStatus` angelegt werden soll
-- **Risikoanalyse** (Phase 5) — pro Risiko entscheiden, ob daraus ein `Risk` mit `inherent_risk_score` angelegt wird; RiskAppetite-Vergleich als Folgeschritt
+Diese Daten sind nur als Audit-Trail-Vorschlag in `import_row_event` gelandet (keine automatischen Datensätze):
+- **Bausteine-Mapping** (Phase 3) — Compliance-Manager prüft, welche Bausteine `direct`/`split`/`merged`/`removed` sind und legt manuell Verknüpfungen zu den Anforderungen im Framework BSI IT-Grundschutz an
+- **Maßnahmen-Status** (Phase 4) — pro Maßnahme entscheiden, ob daraus ein Control mit dem übernommenen Umsetzungsstatus angelegt werden soll
+- **Risikoanalyse** (Phase 5) — pro Risiko entscheiden, ob daraus ein Risiko mit inhärentem Risikowert angelegt wird; der Abgleich mit der Risikobereitschaft folgt danach
 
-**Hintergrund:** Phase 3-5-Daten sind nicht 1:1 maschinell entscheidbar, weil Bausteine gesplittet/gemerged wurden und die Behandlung von Risiken Tenant-spezifisch ist.
+**Hintergrund:** Phase 3-5-Daten sind nicht 1:1 maschinell entscheidbar, weil Bausteine gesplittet/gemerged wurden und die Behandlung von Risiken organisationsspezifisch ist.
 
 ## Häufige Probleme
 
@@ -146,12 +151,12 @@ Falls dein Export `<ZIELOBJEKT>` (ohne `N_`-Prefix) verwendet, im XSLT die `matc
 
 Phase-3-Tab zeigt rote "kein Mapping"-Marker. Lösungswege:
 1. `fixtures/migrations/gstool-to-kompendium-2023.yaml` um deinen Baustein erweitern
-2. Tenant-spezifisch über manuelle ComplianceRequirement-Anlage abdecken
+2. in der Organisation manuell über eine eigene Anforderung abdecken
 3. Wenn der Baustein im neuen Kompendium entfallen ist (z.B. `B 3.402 Anrufbeantworter`): Migration als `removed` markieren
 
-### Schutzbedarf 4-stufig vs. Tool 5-stufig
+### Schutzbedarf-Stufen des Exports vs. Skala 1–5 im Tool
 
-Tool nutzt 1-5, Mapping springt absichtlich von 2 auf 4 (Wert 3 wird nicht vergeben um keine Information zu erfinden). Tenants können nach dem Import auf Wert 3 umstufen.
+Das Tool nutzt 1–5. Die Zuordnung ist normal = 2, hoch = 4, sehr hoch = 5; die 3 wird nicht vergeben, um keine Information zu erfinden. Nach dem Import können Sie einzelne Assets auf 3 umstufen.
 
 ## Mitgelieferte Werkzeuge — Übersicht
 
@@ -170,7 +175,7 @@ Tool nutzt 1-5, Mapping springt absichtlich von 2 auf 4 (Wert 3 wird nicht verge
 ## Sicherheits-Aspekte
 
 - **XXE**: Importer und Transformer nutzen `LIBXML_NONET` — externe Entities werden nicht geladen
-- **Tenant-Scoping**: Import IMMER an den aktiven Tenant gebunden, cross-tenant nicht möglich
+- **Organisations-Scope**: Der Import ist immer an die aktive Organisation gebunden
 - **Audit-Trail**: jede Zeile als `ImportRowEvent` mit before/after-Snapshot
 
 ## Quellen

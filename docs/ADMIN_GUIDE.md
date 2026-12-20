@@ -20,11 +20,12 @@
 
 ## Introduction
 
-The Little ISMS Helper Admin Panel provides comprehensive system administration capabilities for managing modules, compliance frameworks, licenses, users, system health, and data backups.
+The Little ISMS Helper Admin Panel provides comprehensive system administration capabilities for managing organisations, modules, compliance frameworks, licenses, users, system health, and data backups. Organisation administration (create, status, corporate structure) is described in [admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md).
 
 ### Key Features
 
-- **Module Management**: Activate/deactivate functional modules with dependency tracking
+- **Organisation Management**: Organisations, corporate structure, branding, compliance settings
+- **Module Management**: Activate/deactivate functional modules per organisation with dependency tracking
 - **Compliance Management**: Load and manage compliance frameworks (ISO 27001, NIST, etc.)
 - **License Management**: Track third-party licenses and ensure compliance
 - **User Management**: Manage users, roles, permissions, and MFA tokens
@@ -37,38 +38,60 @@ The Little ISMS Helper Admin Panel provides comprehensive system administration 
 
 ### Prerequisites
 
-- User account with `ROLE_ADMIN` permission
+- User account with `ROLE_ADMIN` (organisation admin) or `ROLE_SUPER_ADMIN` (instance operator)
 - Authenticated session
 - Modern web browser (Chrome, Firefox, Edge, Safari)
 
+### Two admin levels
+
+| Level | Role | Scope |
+|-------|------|-------|
+| Organisation admin | `ROLE_ADMIN` | Own organisation and its subsidiaries (`ADMIN_OWN_TENANT`): users, modules, settings, backups of the own tree |
+| Instance operator | `ROLE_SUPER_ADMIN` | Whole instance (`ADMIN_GLOBAL_OP`, `GLOBAL_CATALOGUE_WRITE`): creating organisations, roles, shared catalogues and mappings, system health, schema and instance settings, licence report |
+
+Cards the signed-in account may not use are not shown in the Admin Panel. With a single organisation the
+setup-wizard admin is also super admin. Details and the upgrade rules:
+[admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md).
+
 ### Accessing the Admin Panel
 
-Admin features are available through the main navigation sidebar when logged in with admin privileges:
+The sidebar category **Administration** (for `ROLE_ADMIN`) holds two entries:
 
-```
-Navigation > [Admin Section]
-- Users
-- Module Management
-- Compliance Management
-- License Management
-```
+- **Admin Panel** (`/admin/hub`): all admin pages as cards in eight groups, with search
+- **Admin Dashboard** (`/admin`): overview of the instance
 
 ---
 
 ## Admin Features Overview
 
-### Navigation Structure
+### Admin Panel groups
 
-The admin panel integrates seamlessly into the main application navigation:
+| Group | Cards (German labels) |
+|-------|-----------------------|
+| Organisation | Organisationen, Konzernstruktur, Standorte, Organisations-Branding, Compliance-Einstellungen, Trust Center, Policy-Optik, Report-Optik |
+| Zugriff & Identität | Benutzer, Rollen, Berechtigungen, SSO, Sitzungen, MFA-Tokens |
+| ISMS-Daten | Compliance-Frameworks, Cross-Framework-Mappings, Mapping-Quality-Score, Branchen-Baselines (super admin), Branchen-Presets, Mapping-Seeds, Tags |
+| Audit & Compliance | Audit-Log, Retention-Policy, Compliance-Policy, Risikokriterien, Incident-SLAs, Audit-Log-Monitoring, Workflow-Definitionen, Freigabeketten, Geplante Reports; with module: EU-Behörden-Hub, NIS-2-BSI-Registrierung, DORA RoI XBRL-Export |
+| Benachrichtigungen | Benachrichtigungsregeln, Benachrichtigungskanäle, Vorlagen-Galerie, Fristtypen |
+| Integrationen | Compliance-Import (shared catalogue: super admin on multi-organisation instances), GSTool-Import (module `bsi_grundschutz`), Sample-Data, Import-Historie, BSI / TISAX Library |
+| System | System-Health, Performance-Monitor, Fehler-Monitoring, Daten-Reparatur, Loader-Fixer, Lizenz, Application-Settings, Aufbewahrungsfristen, Lifecycle-Overrides, Setup-Wizard (all super admin); Queue-Status, Module, Quick-Fix-Settings, KPI-Schwellen, FTE-Tracking (module `analytics`), Standortkarte, KI-Vorschläge, Backup & Restore, API-Dokumentation |
+| Branding & UX | Lieferanten-Kritikalitäten (module `suppliers`), Alva-Hint-Statistik; Guided-Tour-Inhalte and Tour-Completion (super admin) |
 
-| Menu Item | Route | Description |
-|-----------|-------|-------------|
-| Module Management | `/admin/modules` | Manage system modules |
-| Compliance Management | `/admin/compliance` | Manage compliance frameworks |
-| License Management | `/admin/licensing` | View license information |
-| User Management | `/admin/users` | Manage users and roles |
-| System Monitoring | `/admin/monitoring/health` | System health dashboard |
-| Data Management | `/admin/data/backup` | Backup and data operations |
+### Main routes
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Organisationen | `/admin/tenants` | Organisations, see [admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md) |
+| Modul-Verwaltung | `/admin/modules` | Modules of the organisation |
+| Frameworks verwalten | `/admin/compliance` | Load compliance frameworks |
+| Lizenz | `/admin/licensing` | Licence information |
+| Benutzer | `/admin/users` | Users |
+| Rollen / Berechtigungen | `/admin/roles`, `/admin/permissions` | Roles and permissions |
+| Sitzungen / MFA-Tokens | `/admin/sessions`, `/admin/mfa` | Sessions and second factors |
+| System-Health | `/admin/monitoring/health` | System health (super admin) |
+| Audit-Log | `/admin/audit-log` | Audit trail |
+| Backup & Restore | `/admin/data/backup` | Backup and restore |
+| Queue-Status | `/admin/queue-status` | Background queue (Messenger mode) |
 
 ---
 
@@ -76,51 +99,52 @@ The admin panel integrates seamlessly into the main application navigation:
 
 ### Overview
 
-The Module Management interface allows administrators to activate/deactivate functional modules and manage their dependencies.
+The Modul-Verwaltung (Administration > Admin Panel > System > Module) activates and deactivates functional modules and shows their dependencies.
+The selection applies to the current organisation only; until it is saved the page shows "folgt noch der Instanz-Voreinstellung".
 
 ![Module Management UI](sichtwechsel/img/admin/modules-overview.png)
 
 ### Module Statistics
 
-- **Total Modules**: All available modules in the system
-- **Active Modules**: Currently enabled modules
-- **Inactive Modules**: Disabled modules
-- **Required Modules**: Core modules that cannot be deactivated
+- **Gesamt**: All available modules in the system
+- **Aktiv**: Currently enabled modules
+- **Inaktiv**: Disabled modules
+- **Erforderlich**: Core modules that cannot be deactivated (`required: true` in `config/modules.yaml`)
 
 ### Activating a Module
 
-1. Navigate to **Module Management** (`/admin/modules`)
-2. Locate the desired module in the "Inactive Modules" section
+1. Navigate to **Modul-Verwaltung** (`/admin/modules`)
+2. Locate the desired module in "Inaktive Module"
 3. Review module dependencies (if any)
-4. Click **Activate** button
-5. System will automatically activate required dependencies
+4. Click **Aktivieren**
+5. System will automatically activate required dependencies (shown as info message)
 6. Confirmation message will appear
 
-**Note**: Some modules may require sample data import after activation.
+**Note**: Some modules offer sample data on their details page (**Details**).
 
 ### Deactivating a Module
 
-1. Navigate to **Module Management** (`/admin/modules`)
-2. Locate the module in the "Active Modules" section
-3. Click **Deactivate** button (disabled for required modules)
+1. Navigate to **Modul-Verwaltung** (`/admin/modules`)
+2. Locate the module in "Aktive Module"
+3. Click **Deaktivieren** (not offered for required modules)
 4. Confirm deactivation
-5. System will prevent deactivation if other modules depend on it
+5. System will prevent deactivation if other modules depend on it; no data is deleted
 
 ### Module Details
 
 Click **Details** on any module to view:
 - Module description and entities
-- Dependency graph (required and dependent modules)
-- Available sample data for import
-- Export functionality for module data
+- Dependencies (`Benötigt von` / required modules)
+- Available sample data for import (imported into the admin's current organisation)
+- Export of the module's data
 
 ### Dependency Graph
 
 View the complete module dependency structure:
-1. Click **Dependency Graph** button
+1. Click **Abhängigkeitsgraph** (`/admin/modules/dependency-graph`)
 2. Review table showing:
-   - Module status (Active/Inactive)
-   - Module type (Required/Optional)
+   - Module status (Aktiv/Inaktiv)
+   - Module type (Erforderlich/Optional)
    - Dependencies (modules it needs)
    - Dependents (modules that need it)
 
@@ -130,27 +154,27 @@ View the complete module dependency structure:
 
 ### Overview
 
-Manage compliance frameworks including ISO 27001, NIST CSF, BSI IT-Grundschutz, and custom frameworks.
+Manage compliance frameworks (ISO 27001, NIST CSF, BSI IT-Grundschutz, NIS-2, DORA, TISAX, …). The page is titled "Frameworks verwalten".
 
 ### Framework Statistics
 
-- **Total Available**: All loadable frameworks
-- **Loaded**: Currently active frameworks
-- **Not Loaded**: Available but not activated
-- **Mandatory Missing**: Required frameworks not yet loaded
+- **Gesamt verfügbar**: All loadable frameworks
+- **Geladen**: Frameworks whose catalogue is in the database
+- **Nicht geladen**: Available but not loaded
+- **Pflicht-Frameworks fehlen**: Mandatory frameworks not yet loaded
 
 ### Loading a Framework
 
-1. Navigate to **Compliance Management** (`/admin/compliance`)
-2. Locate framework in the available frameworks list
+1. Navigate to **Frameworks verwalten** (`/admin/compliance`)
+2. Locate framework in "Verfügbare Frameworks"
 3. Review framework details:
    - Version
    - Industry (General, Healthcare, Finance, etc.)
    - Regulatory body
    - Mandatory status
-4. Click **Load Framework** button
+4. Click **Framework laden**
 5. Wait for loading confirmation
-6. Framework requirements will be imported into database
+6. Framework requirements will be imported into database (loading is not destructive; a framework that already has requirements is refused)
 
 Framework catalogues and global mappings are shared by every organisation of the instance. With more than one
 organisation, only `ROLE_SUPER_ADMIN` loads a framework (or the starter pack) or changes global mappings
@@ -162,13 +186,13 @@ organisation, only `ROLE_SUPER_ADMIN` loads a framework (or the starter pack) or
 Only `ROLE_SUPER_ADMIN` may delete (`ADMIN_GLOBAL_OP`).
 
 1. Locate loaded framework
-2. Click **Delete Framework** button
-3. Confirm deletion in dialog
+2. Click **Framework löschen**
+3. Confirm deletion in the dialog (second confirmation step)
 4. Framework and all related data will be removed
 
 ### Viewing Compliance Statistics
 
-1. Navigate to **Compliance Statistics** (`/admin/compliance/statistics`)
+1. Navigate to **Framework-Statistiken** (`/admin/compliance/statistics`)
 2. Review compliance metrics:
    - Total requirements per framework
    - Assessed requirements count
@@ -177,8 +201,8 @@ Only `ROLE_SUPER_ADMIN` may delete (`ADMIN_GLOBAL_OP`).
    - Progress bar visualization
 
 **Compliance Calculation** (this page only):
-- **Assessed**: Requirements with at least one mapped control
-- **Compliant**: Requirements with at least one mapped control in status "implemented"
+- **Assessed**: Requirements with at least one control of the current organisation behind them
+- **Compliant**: Requirements with at least one such control in status "implemented"
 - **Compliance Rate**: (Compliant / Total) × 100%
 
 The fulfilment shown on requirements, dashboards and reports is derived per organisation instead, see
@@ -194,16 +218,16 @@ Track and manage third-party open-source licenses used in the project.
 
 ### License Overview
 
-Navigate to **License Management** (`/admin/licensing`) to view:
+Navigate to **Lizenz** (`/admin/licensing`) to view (any organisation admin):
 - Project license information
-- Third-party dependency notices (NOTICE.md)
+- Third-party dependency notices (`NOTICE.md`)
 - License compliance status
 
 ### Generating License Reports
 
-1. Navigate to **License Report** or **License Summary**
-2. If report doesn't exist, click **Generate Report**
-3. System will analyze composer dependencies
+1. Open the license report (`/admin/licensing/report`) or summary (`/admin/licensing/summary`)
+2. If the report doesn't exist, a `ROLE_SUPER_ADMIN` clicks **Generate Report** (`POST /admin/licensing/generate`; the file is instance-wide)
+3. System runs `scripts/tools/license-report.sh` on the composer dependencies
 4. Report includes:
    - License type classification (Allowed, Restricted, Copyleft)
    - Package counts per license
@@ -213,11 +237,11 @@ Navigate to **License Management** (`/admin/licensing`) to view:
 
 | Category | Description | Examples |
 |----------|-------------|----------|
-| **Allowed** | Permissive licenses | MIT, Apache-2.0, BSD |
-| **Restricted** | Conditional use | MPL-2.0, EPL-2.0 |
+| **Erlaubt** | Permissive licenses | MIT, Apache-2.0, BSD |
+| **Eingeschränkt** | Conditional use | MPL-2.0, EPL-2.0 |
 | **Copyleft** | Requires source distribution | GPL, LGPL |
-| **Not Allowed** | Incompatible with project | AGPL (depends on policy) |
-| **Unknown** | Unrecognized licenses | Custom, proprietary |
+| **Nicht erlaubt** | Incompatible with project | depends on policy |
+| **Unbekannt** | Unrecognized licenses | Custom, proprietary |
 
 ---
 
@@ -225,88 +249,88 @@ Navigate to **License Management** (`/admin/licensing`) to view:
 
 ### User Management
 
-Comprehensive user administration features:
+**Benutzer** (`/admin/users`). An organisation admin sees and edits the users of the own organisation and its
+subsidiaries; a super admin sees all (see [admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md)). Only a super admin
+grants `ROLE_SUPER_ADMIN`, `ROLE_GROUP_CISO`, `ROLE_KONZERN_AUDITOR` and `ROLE_ALLOWED_TO_SWITCH`.
 
 #### User Operations
 
-1. **Create User**
-   - Set username, email, password
-   - Assign roles
-   - Configure MFA settings
+1. **Create User** (`/admin/users/new`)
+   - Name, e-mail, password, organisation
+   - Assign roles (persona roles such as CISO, ISB, DPO, … are set here)
+   - Local accounts: second factor, see below
 
 2. **Edit User**
-   - Update user information
-   - Modify role assignments
-   - Enable/disable account
+   - Update user information and role assignments
+   - Activate/deactivate the account (a deactivated account cannot log in; its API tokens are revoked)
 
-3. **Bulk Actions**
-   - Select multiple users
-   - Bulk enable/disable
-   - Bulk role assignment
-   - Bulk delete
+3. **Bulk Actions** (list page, select users)
+   - Activate / deactivate
+   - Assign role
+   - Delete
+   - The setup admin and the own account are skipped; accounts the admin may not edit are skipped with a reason
 
 4. **CSV Import/Export**
-   - Export user list to CSV
-   - Import users from CSV template
+   - Export user list to CSV (background job; download only by the person who started it)
+   - Import users from CSV (`/admin/users/import`), placed in the admin's organisation
 
-#### User Activity Dashboard
+#### User Activity
 
-Track user activity including:
-- Last login times
-- Failed login attempts
-- Active sessions
-- Action history
+Per user (`/admin/users/{id}/activity`): the audit-log entries this person caused, grouped by date, with a
+count per action.
+
+#### SSO link
+
+The user page has an **SSO-Verknüpfung** card to bind, change or remove an account's SSO identity by hand. SSO
+providers are configured under **SSO** (`/admin/sso`); details of the linking rules in
+[admin/TENANT_SYSTEM.md](admin/TENANT_SYSTEM.md).
 
 #### MFA Token Management
 
-Manage Multi-Factor Authentication tokens:
-- View all MFA tokens per user
-- Token types: TOTP, WebAuthn, SMS, backup codes
-- Reset MFA tokens for locked-out users
-- Monitor token usage and last use
+- **MFA-Tokens** (`/admin/mfa`): all tokens of the users the admin may edit; show, disable, delete
+- Per user: `/admin/users/{id}/mfa` lists the tokens (types TOTP, WebAuthn, SMS, hardware, backup codes)
+- Resetting a token of a locked-out user from the user page is `ROLE_SUPER_ADMIN` only
 
 #### User Impersonation
 
 Impersonate users for troubleshooting (needs `ROLE_ALLOWED_TO_SWITCH`, which only `ROLE_SUPER_ADMIN` has; a
 super admin is never a target, and nobody may become a user with roles they do not reach, `SwitchUserVoter`):
 1. Navigate to user details
-2. Click **Impersonate** button
-3. Session switches to target user
-4. Exit impersonation using `/_switch_user` link
+2. Click **Als Benutzer anmelden** and confirm
+3. Session switches to target user; all actions are executed in that user's name and logged
+4. Exit impersonation with `/?_switch_user=_exit`
 
 **Security Note**: All impersonation actions are logged in audit log.
 
 ### Role Management
 
-Manage role hierarchy and permissions:
+**Rollen** (`/admin/roles`). Roles are global (they act in every organisation), so creating, editing and
+deleting roles needs `ROLE_SUPER_ADMIN`; organisation admins can view them. System roles cannot be deleted.
 
 #### Role Operations
 
 1. **Create Role**
-   - Define role name
+   - Define role name (names of Symfony roles such as `ROLE_ADMIN` are reserved)
    - Assign permissions
-   - Set role hierarchy
 
-2. **Role Templates**
-   (`/admin/roles/templates`): Auditor, Risk Manager, Compliance Officer, Incident Manager, Asset Manager,
-   Read-only. Persona roles (CISO, ISB, DPO, …, Leitung) are system roles assigned on the user form; see
-   [PERSONA_DASHBOARDS.md](user-guide/PERSONA_DASHBOARDS.md).
+2. **Role Templates** (`/admin/roles/templates`): Auditor, Risk Manager, Compliance Officer, Incident Manager,
+   Asset Manager, Read-Only User. Persona roles (CISO, ISB, DPO, …, Leitung) are system roles assigned on the
+   user form; see [PERSONA_DASHBOARDS.md](user-guide/PERSONA_DASHBOARDS.md).
 
-3. **Role Comparison**
+3. **Role Comparison** (`/admin/roles/compare`)
    - Compare permissions across roles
    - Identify permission gaps
-   - Optimize role structure
 
 ### Permission Management
 
-View and manage system permissions:
+**Berechtigungen** (`/admin/permissions`): view system permissions:
 - Grouped by category (user, risk, asset, etc.)
 - Permission details showing usage in roles
 - Permission statistics
 
 ### Session Management
 
-Monitor active user sessions:
+**Sitzungen** (`/admin/sessions`): monitor active user sessions:
 - Session tracking based on login events
 - User activity timeline
 - Session termination (requires database session storage). "Sitzung beenden" signs the browser out on its next
@@ -320,42 +344,52 @@ Monitor active user sessions:
 
 ### Health Dashboard
 
-Access at `/admin/monitoring/health`
+**System-Health** at `/admin/monitoring/health` (also `/admin/monitoring/health/json`). Instance operations
+(health, schema update, composer install, cache and log clean-up, error log, performance) are `ROLE_SUPER_ADMIN` only.
 
 #### Health Checks
 
-| Check | Description | Thresholds |
-|-------|-------------|------------|
-| **Database** | Connection status and response time | < 100ms: Good, < 500ms: Warning, >= 500ms: Critical |
-| **Disk Space** | Available disk space | > 20%: Good, > 10%: Warning, <= 10%: Critical |
-| **PHP** | Version and required extensions | PHP 8.4+, All extensions loaded |
-| **Symfony** | Framework version | 7.4+ |
-| **Cache** | Cache directory writable | Writable: Good |
-| **Logs** | Log directory writable | Writable: Good |
+| Check | Description | Status rule |
+|-------|-------------|-------------|
+| **Database** | Connection and response time | error if `SELECT 1` fails |
+| **Disk Space** | Free/used space of the project directory | warning above 90 % used |
+| **PHP** | Version, memory limit, required extensions | error if an extension is missing |
+| **Symfony** | Framework version, environment, debug flag | informational |
+| **Cache / Logs** | Directory writable | error if not writable |
+| **Permissions** | Write access of `var/` and upload folders | error on problems |
+| **Composer** | Dependencies installed and current | error if not |
+| **Environment** | Required environment variables and URLs | error if variables missing, warning on address issues |
+| **PHP config** | OPcache and related settings | warning on issues |
+| **Sessions / Uploads** | Session and upload directories | warning if not writable |
+| **Schema** | Database schema against the entity mapping | status of the schema check |
+
+Several checks offer a fix button (clear cache, rotate logs, fix permissions, composer install, schema update).
+Pending migrations and drift are handled in [Quick-Fix](user-guide/QUICK_FIX.md).
 
 #### Performance Monitoring
 
-View performance metrics:
-- Request processing time averages
-- Memory usage statistics
-- Cache hit/miss ratios
-- Database query performance
+**Performance-Monitor** (`/admin/monitoring/performance`):
+- Requests and active users of the last 24 hours (from the audit log)
+- Most frequent actions and entity types
+- Memory usage, peak and limit
 
 #### Error Log Viewer
 
-Access recent errors at `/admin/monitoring/errors`:
-- Log level filtering (error, critical, warning)
-- Log source filtering (app, request, security)
-- Timestamp and message details
-- Stack trace viewing
+**Fehler-Monitoring** (`/admin/monitoring/errors`):
+- Filter by log level, channel, search text and date
+- File size and last modification of the log
+- Message details
 
 #### Audit Log Integration
 
-The audit log (`/admin/audit-log`, menu entry for admins only, `ROLE_ADMIN`) shows:
+The audit log (**Audit-Log**, `/admin/audit-log`, `ROLE_ADMIN`) shows:
 - User actions and changes
 - Timestamp and user identification
 - IP address tracking
 - Entity modifications
+
+**Audit-Log-Monitoring** (`/admin/monitoring/audit-log`) adds quick filters (today, week, critical) and
+statistics per action and entity type.
 
 ---
 
@@ -366,7 +400,7 @@ The audit log (`/admin/audit-log`, menu entry for admins only, `ROLE_ADMIN`) sho
 Backups are application-level (JSON), not database dumps, and belong to the organisation of the admin who
 creates or uploads them.
 
-1. **Data Management** > **Backup** (`/admin/data/backup`) → **Create Backup** starts an async job.
+1. **Backup & Restore** (`/admin/data/backup`, Admin Panel > System) → **Create Backup** starts an async job.
 2. The file lands in `var/backups/` as `backup_YYYY-MM-DD_HH-ii-ss.zip` (`backup.json` plus evidence files) or
    `.json.gz` without files.
 3. Download, upload, validate, preview and restore run on the same page (`RestoreService`).
@@ -389,7 +423,7 @@ Export application data in JSON or CSV format:
 
 #### Entity Selection
 
-1. Navigate to **Data Export** (`/admin/data/export`)
+1. Navigate to **Daten-Export** (`/admin/data/export`)
 2. Select export format:
    - **JSON**: Preserves data types, recommended for re-import
    - **CSV**: Compatible with spreadsheet applications
@@ -397,16 +431,17 @@ Export application data in JSON or CSV format:
 4. Click **Export Selected Entities**
 5. Download generated file
 
-**Note**: JSON export maintains entity relationships; CSV does not.
+**Note**: JSON export maintains entity relationships; CSV does not. To move data between instances use backup and
+restore; there is no raw data import page. The spreadsheet wizard below is the way to load records.
 
-### Data Import
+### Background jobs
 
-**Status**: preview only. **Execute Import** writes nothing and shows a "not implemented" notice. To move data
-between instances use backup and restore.
-
-1. Navigate to **Data Import** (`/admin/data/import`)
-2. Upload JSON export file
-3. Preview import data and statistics
+Long admin tasks (backup, exports, data repair) run as asynchronous jobs. After starting one, the progress page
+(`/admin/jobs/{id}/progress`) polls the status every 3 seconds; only the person who started a job (or a super
+admin) can open its status and download its result. By default the job runs inside the web request after the
+response was sent; with `APP_ASYNC_JOB_RUNNER=messenger` a worker (`messenger:consume async`) is needed and
+**Queue-Status** (`/admin/queue-status`) shows queue depth and worker heartbeat with a "process queue now" button.
+Worker setup: [user-guide/HOSTING_WORKER.md](user-guide/HOSTING_WORKER.md).
 
 ### Bulk Import (spreadsheet wizard)
 
@@ -438,7 +473,8 @@ other schema-driven entity types: upload → column mapping → preview → comm
 | `confidence` | `low`, `medium`, `high` (case-insensitive) |
 
 Rows with another value are shown as error in the preview ("Ungültiger Wert") and skipped on commit with
-`Line N: invalid <column>`; the other rows are imported.
+`Line N: invalid <column>`; the other rows are imported. The catalogue import is shared data: with more than one
+organisation only `ROLE_SUPER_ADMIN` uses it.
 
 ---
 
@@ -447,7 +483,7 @@ Rows with another value are shown as error in the preview ("Ungültiger Wert") a
 ### Security
 
 1. **Access Control**
-   - Limit `ROLE_ADMIN` assignment to trusted users
+   - Limit `ROLE_ADMIN` assignment to trusted users and `ROLE_SUPER_ADMIN` to the instance operators
    - Regularly review admin user list
    - Enable MFA for all admin accounts
 
@@ -523,12 +559,13 @@ Rows with another value are shown as error in the preview ("Ungültiger Wert") a
 
 **Causes**:
 - Database connection error
-- Framework command class not found
-- Duplicate framework code
+- Framework loader not registered ("Framework not found")
+- Framework already loaded with requirements
+- Account without the right to load shared catalogues (multi-organisation instance: super admin only)
 
 **Solutions**:
 - Check database connection in `.env`
-- Verify framework command exists in `src/Command/`
+- Verify the framework is listed under "Verfügbare Frameworks"
 - Review error logs for details
 
 #### 3. Backup Creation Fails
@@ -546,7 +583,7 @@ Rows with another value are shown as error in the preview ("Ungültiger Wert") a
 
 #### 4. License Report Generation Fails
 
-**Symptoms**: "License report not found" or generation error
+**Symptoms**: "License report not found" or generation error (generation is super admin only)
 
 **Causes**:
 - `license-report.sh` script not found
@@ -572,13 +609,13 @@ Rows with another value are shown as error in the preview ("Ungültiger Wert") a
 - User should try incognito/private mode
 - Verify tokens deleted in database:
   ```sql
-  SELECT * FROM mfa_token WHERE user_id = X;
+  SELECT * FROM mfa_tokens WHERE user_id = X;
   ```
 
 ### Getting Help
 
 1. **Check Logs**
-   - Application logs: `var/log/dev.log` or `var/log/prod.log`
+   - Application logs: `var/log/dev.log` or `var/log/prod.log` (also in the Fehler-Monitoring page)
    - Web server logs: `/var/log/nginx/error.log` or `/var/log/apache2/error.log`
 
 2. **Error Details**
@@ -609,7 +646,7 @@ Rows with another value are shown as error in the preview ("Ungültiger Wert") a
 
 ### API Endpoints
 
-Admin API endpoints (require `ROLE_ADMIN`):
+Admin endpoints (session-based, `ROLE_ADMIN`; loading frameworks needs the shared-catalogue right, deleting and generating the licence report `ROLE_SUPER_ADMIN`):
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -620,6 +657,22 @@ Admin API endpoints (require `ROLE_ADMIN`):
 
 **Authentication**: Session-based (cookie)
 **CSRF Protection**: Required for POST requests
+
+### Command line
+
+Everything below also exists in the UI except the first two commands (shell access is the authorisation).
+
+| Command | Purpose |
+|---------|---------|
+| `app:user:grant-super-admin <email> [--yes]` | Make an account instance operator (audit-logged) |
+| `app:setup-permissions` | Seed roles/permissions; creates the initial admin (`--admin-email`, `--admin-password`, `--reset`) |
+| `app:backup:create` | Backup (`--tenant`, `--include-audit-log`, `--include-user-sessions`, `--include-files`, `--notify`, `--json`) |
+| `app:backup:prune` | Delete old backups (`--keep-days` 30, `--keep-last` 10, `--dry-run`) |
+| `app:backup:restore <file>` | Restore (`--dry-run`, `--best-effort`, `--clear-before-restore`, `--skip-entities`, `--tenant`, `--json`) |
+| `app:backup:repair <file>` | Salvage a malformed backup (`--output`, `--dry-run`, `--json`) |
+| `app:schema:reconcile` | Align the schema with the entities (`--dry-run`); in the UI via Quick-Fix |
+| `app:generate-regulatory-workflows` | Align approval-chain rows with the YAML (`--dry-run`) |
+| `app:data:cross-tenant-user-links` | Report links to users of another organisation |
 
 ### File Locations
 

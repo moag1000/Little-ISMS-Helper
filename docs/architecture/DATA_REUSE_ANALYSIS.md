@@ -1,149 +1,46 @@
-# Data Reuse Analysis - Entity Relationship Audit
+# Data Reuse: Beziehungen zwischen den ISMS-Entitäten
 
-## Ziel
-Maximale Wiederverwendung eingegebener Daten über alle ISMS-Module hinweg.
+Ziel: Eine Angabe wird einmal erfasst und überall wiederverwendet (Asset, Risiko, Control,
+Vorfall, Schulung, Prozess, Anforderung). Diese Seite zeigt, welche Beziehungen es gibt und wo
+sie im Code liegen. Sie ersetzt die frühere Lückenanalyse: alle damals fehlenden Beziehungen sind
+umgesetzt. Die Regel für Listen mit zwei Wegen steht in
+[`docs/user-guide/EINE_LISTE.md`](../user-guide/EINE_LISTE.md); die Regeln für neue Felder und
+Schreibpfade stehen in [`CLAUDE.md`](../../CLAUDE.md).
 
-## Aktueller Status
+## Beziehungen
 
-### ✅ Bereits implementierte Beziehungen
+| Beziehung | Feld (besitzende Seite) | Zweck |
+|---|---|---|
+| Asset → Risiko | `Risk::$asset` (ManyToOne), `Asset::$risks` | Risiko betrifft ein Asset |
+| Asset ↔ Vorfall | `Incident::$affectedAssets` (Tabelle `incident_asset`) | Vorfallhistorie je Asset |
+| Asset ↔ Control | `Control::$protectedAssets` (Tabelle `control_asset`), `Asset::$protectingControls` | Schutzmatrix, Abdeckungslücken |
+| Asset ↔ Asset | `Asset::$dependsOn` | Schutzbedarfsvererbung (Maximumprinzip) |
+| Asset ↔ Prozess | `BusinessProcess::$supportingAssets` | Unterstützende Assets eines Prozesses |
+| Risiko ↔ Control | `Control::$risks`, `Risk::$controls` | Eine Liste: Controls hängen am Risiko; ein Behandlungsplan liest und schreibt dieselbe Liste |
+| Risiko ↔ Vorfall | `RiskIncidentLink` (`Risk::$incidentLinks`, `Incident::getRiskLinks()`) | Eine Liste: eingetretene Risiken sind Zeilen mit Typ `materialized` / `mitigation_failed` |
+| Risiko ↔ Prozess | `BusinessProcess::$identifiedRisks` (Tabelle `business_process_risk`) | Risiken nach Geschäftskritikalität priorisieren |
+| Control ↔ Vorfall | `Incident::$relatedControls` / `Control::$incidents` | Vorfall zeigt Control-Versagen |
+| Control ↔ Schulung | `Training::$coveredControls` / `Control::$trainings` | Awareness-Nachweis für Personen-Controls |
+| Schulung ↔ Anforderung | `Training::$complianceRequirements` (Tabelle `training_compliance_requirement`) | Schulungsnachweise für DORA, TISAX u. a. |
+| Control ↔ Anforderung | Mapping- und Erfüllungs-Zeilen | Erfüllungsgrad kommt nur aus `FulfillmentDerivationService` |
+| Vorfall ↔ Prozess | `Incident::$affectedBusinessProcesses` | Auswirkung auf Prozesse |
+| Audit → Assets / Framework | `InternalAudit::$scopedAssets`, Scope-Typ `compliance_framework` | Audit-Umfang |
 
-#### Asset
-- ✓ Risk (one-to-many) - Assets haben Risiken
-- ✓ BusinessProcess (many-to-many) - Assets unterstützen Prozesse
+Feldnamen gegen den Code prüfen, bevor man sich darauf stützt:
+`grep -n "ManyToMany\|ManyToOne" src/Entity/<Entity>.php`.
 
-#### Risk
-- ✓ Asset (many-to-one) - Risiko betrifft Asset
-- ✓ Control (many-to-many) - Controls mitigieren Risiken
+## Daraus abgeleitete Auswertungen
 
-#### Control
-- ✓ Risk (many-to-many) - Controls addressieren Risiken
-- ✓ Incident (many-to-many) - Incidents zeigen Control-Versagen
-- ✓ ComplianceRequirement (many-to-many) - Controls erfüllen Requirements
+- Asset-Risikoprofil: Risiken, Vorfälle und Control-Abdeckung je Asset.
+- Control-Wirksamkeit: Vorfälle vor und nach Umsetzung eines Controls.
+- Schulungsabdeckung: welche Controls und Anforderungen Schulungen belegen.
+- Prozessrisiko: BIA (RTO/RPO) zusammen mit Risiken und Vorfällen.
+- Erfüllungsgrad einer Anforderung: aus Controls, Mappings, Reifegrad und Datenprüfungen
+  (`docs/user-guide/ERFUELLUNG_AUS_DATEN.md`).
 
-#### Incident
-- ✓ Control (many-to-many) - Betroffene/empfohlene Controls
+## Neue Beziehung hinzufügen
 
-#### ComplianceRequirement
-- ✓ Control (many-to-many) - ISO 27001 Control Mapping
-- ✓ ComplianceRequirement (parent-child) - Hierarchische Anforderungen
-- ✓ ComplianceMapping (cross-framework) - Norm-übergreifende Mappings
-
-#### InternalAudit
-- ✓ Asset (many-to-many via scopedAssets) - Asset-spezifische Audits
-- ✓ ComplianceFramework (many-to-one) - Framework-spezifische Audits
-- ✓ AuditChecklist - Requirement Verification
-
-#### BusinessProcess
-- ✓ Asset (many-to-many) - Supporting Assets
-
-## ❌ Fehlende kritische Beziehungen
-
-### ~~1. **Asset ↔ Incident** (KRITISCH)~~ ✅ IMPLEMENTED
-**Implementierung**: `Incident.affectedAssets` ManyToMany-Beziehung
-- Asset-spezifische Incident-Historie verfügbar
-- Risikobewertung basierend auf Asset-Vorfällen möglich
-- Identifikation von "High-Risk Assets" über Incident-Daten
-
-### ~~2. **Risk ↔ Incident** (KRITISCH)~~ ✅ IMPLEMENTED
-**Implementierung**: `Risk.incidents` ManyToMany mit Data-Reuse-Methoden
-- Risk Validation: realisierte Risiken mit tatsächlichen Incidents verknüpft
-- Probability Adjustment basierend auf eingetretenen Risiken
-- Impact Validation: tatsächlicher vs. geschätzter Impact vergleichbar
-
-### 3. **Control ↔ Asset** (WICHTIG)
-**Problem**: Keine direkte Zuordnung welche Controls welche Assets schützen
-**Impact**:
-- Keine Asset-Coverage-Analyse
-- Schwierig zu sehen: "Welche Assets sind unzureichend geschützt?"
-- Keine Control-Effektivität pro Asset-Typ
-
-**Lösung**: Many-to-Many Beziehung
-
-**Data Reuse Potential**:
-- Asset Protection Matrix: "Asset X ist durch Controls A, B, C geschützt"
-- Coverage Gaps: "Assets ohne zugeordnete Controls"
-- Control Priority: "Controls die kritische Assets schützen = höhere Priorität"
-
-### 4. **Training ↔ Control** (WICHTIG)
-**Problem**: Keine Verknüpfung zwischen Schulungen und Controls
-**Impact**:
-- Nicht nachvollziehbar, welche Controls Awareness erfordern
-- Keine Training-Gap-Analyse
-- ISO 27001 Annex A 6.3 nicht vollständig nachweisbar
-
-**Lösung**: Many-to-Many Beziehung
-
-**Data Reuse Potential**:
-- Training Coverage: "Control X erfordert Training Y"
-- People Controls: "Mitarbeiter geschult für Controls A, B, C"
-- Compliance Evidence: "Schulungsnachweise für People Controls"
-
-### 5. **BusinessProcess ↔ Risk** (WICHTIG)
-**Problem**: Keine direkte Verknüpfung zwischen Prozessen und Risiken
-**Impact**:
-- Business Impact nicht mit Risiken verknüpft
-- Keine Priorisierung von Risiken nach Business-Kritikalität
-- BCM-Daten fließen nicht in Risikobewertung ein
-
-**Lösung**: Many-to-Many Beziehung
-
-**Data Reuse Potential**:
-- Risk Priority: "Risiken für kritische Prozesse = höhere Priorität"
-- BIA Integration: "Prozess mit RTO 1h + Risiko = sehr hohe Dringlichkeit"
-- Business-aligned Risk Treatment: Investitionen nach Geschäftswert
-
-### 6. **Training ↔ ComplianceRequirement** (NÜTZLICH)
-**Problem**: Awareness-Requirements nicht mit Trainings verknüpft
-**Impact**:
-- DORA Art. 13.6, TISAX People Controls nicht nachweisbar
-- Keine systematische Training-Planung für Compliance
-
-**Lösung**: Many-to-Many Beziehung
-
-**Data Reuse Potential**:
-- Compliance Training Matrix
-- Automatic Fulfillment: "Training durchgeführt → Requirement erfüllt"
-
-## 📊 Quantifizierung des Data Reuse Potentials
-
-### Ohne neue Beziehungen:
-- Asset Risk Assessment: Manuelle Analyse erforderlich (~2h pro Asset)
-- Incident Pattern Analysis: Separate Reports (~4h)
-- Control Coverage: Manuelle Matrix (~3h)
-- Training Compliance: Separate Tracking (~2h)
-
-**Total**: ~11 Stunden manuelle Arbeit pro Audit-Zyklus
-
-### Mit neuen Beziehungen:
-- Automatische Asset Risk Profiles
-- Automatische Incident Pattern Detection
-- Automatische Control Coverage Matrix
-- Automatische Training Compliance Reports
-
-**Total**: ~0.5 Stunden (nur Review der automatischen Berichte)
-
-**Zeitersparnis**: 10.5 Stunden (95%) pro Audit-Zyklus
-
-## 🎯 Implementierungspriorität
-
-1. **KRITISCH** - Asset ↔ Incident
-2. **KRITISCH** - Risk ↔ Incident
-3. **WICHTIG** - Control ↔ Asset
-4. **WICHTIG** - Training ↔ Control
-5. **WICHTIG** - BusinessProcess ↔ Risk
-6. **NÜTZLICH** - Training ↔ ComplianceRequirement
-
-## 🔄 Neue Data Reuse Patterns nach Implementierung
-
-1. **Incident → Risk → Control → Asset** (Full Lifecycle)
-2. **BusinessProcess → Risk → Control → Training** (Business-aligned)
-3. **ComplianceRequirement → Control → Asset → Incident** (Compliance Evidence)
-4. **Training → Control → Risk → BusinessProcess** (Awareness Impact)
-
-## 📈 KPIs die möglich werden
-
-- **Asset Risk Score**: Berechnet aus Risiken + Incidents + Control Coverage
-- **Control Effectiveness**: Incidents vor/nach Control-Implementierung
-- **Training ROI**: Incidents/Risiken vor/nach Training
-- **Business Process Risk**: Kombiniert BIA + Risiken + Incidents
-- **Compliance Coverage**: Requirements → Controls → Assets → Evidence
+1. Prüfen, ob es die Beziehung schon gibt (Tabelle oben, `src/Entity/`). Keine zweite Liste für dasselbe.
+2. Einen Schreiber festlegen und drei Fragen beantworten: wer setzt das Feld, wer liest es, was passiert, wenn es fehlt.
+3. Backup-Abdeckung prüfen (`check_backup_entity_coverage.py`) und Migration schreiben
+   ([`migrations/README.md`](../../migrations/README.md)).
