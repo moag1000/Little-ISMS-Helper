@@ -32,7 +32,7 @@ ins Root.
 ```bash
 cd /var/www/vhosts/<domain>/httpdocs
 git clone https://github.com/moag1000/Little-ISMS-Helper.git .   # oder Release-Archiv entpacken
-composer install --no-dev --optimize-autoloader
+COMPOSER_MEMORY_LIMIT=1G composer install --no-dev --optimize-autoloader
 ```
 
 `composer install` führt danach automatisch aus: Verzeichnisse und `var/setup-token` anlegen, alte
@@ -47,6 +47,15 @@ php bin/console cache:clear --env=prod
 ```
 
 `importmap:install` muss vor `asset-map:compile` laufen, sonst fehlen die externen Pakete.
+
+Zwei Plesk-Eigenheiten, die `composer install` scheitern lassen:
+
+- **Speicher:** PHP auf der Kommandozeile hat dort oft nur 128 MB; `cache:clear` bricht dann mit „Allowed memory size exhausted“
+  ab und `composer install` endet mit 255. `COMPOSER_MEMORY_LIMIT=1G` gilt auch für die Befehle, die Composer startet;
+  `php -d memory_limit=1G` gilt nur für Composer selbst.
+- **Aufruf über PHP:** `composer` kann dort ein Shell-Skript sein. `php /usr/local/bin/composer install` gibt dann nur dessen Text
+  aus und endet mit 0, **ohne etwas zu installieren**. In Skripten `composer` direkt aufrufen oder
+  `php /pfad/zu/composer.phar`. Kontrolle: `composer install --no-dev --dry-run` meldet „Nothing to install, update or remove“.
 
 Hat Strato kein Composer, lokal installieren: `php composer-setup.php` (Installer von getcomposer.org),
 dann `php composer.phar install --no-dev --optimize-autoloader`.
@@ -170,8 +179,8 @@ HTTPS erzwingen: in Plesk „Permanente SEO-sichere 301-Weiterleitung von HTTP a
 2. Abschnitt der neuen Version in [UPGRADE.md](../../UPGRADE.md) lesen
 3. Läuft ein Worker per systemd: vorher stoppen (`systemctl stop isms-worker`); Reihenfolge und Cron-Zeile
    siehe [HOSTING_WORKER.md](../user-guide/HOSTING_WORKER.md#beim-ausrollen-reihenfolge)
-4. Code aktualisieren (`git pull`), dann `composer install --no-dev --optimize-autoloader`
-   (baut die Assets neu) und `php bin/console cache:clear --env=prod`
+4. Code aktualisieren (`git pull`), dann `COMPOSER_MEMORY_LIMIT=1G composer install --no-dev --optimize-autoloader`
+   (baut die Assets neu; Fallstricke in Abschnitt 2) und `php bin/console cache:clear --env=prod`
 5. `/quick-fix` öffnen, als Super-Admin anmelden und ausstehende Migrationen anwenden
    ([QUICK_FIX.md](../user-guide/QUICK_FIX.md)); das erledigt auch `app:update:run` von selbst (Scheduler alle 15
    Minuten, ohne Worker der erste Seitenaufruf nach dem Deploy; siehe UPGRADE.md)
@@ -189,6 +198,8 @@ Logs: `var/log/prod.log`, Apache-Log in Plesk unter **Logs**.
 | Dark Mode, Suche (Strg+K), Charts, Dropdowns funktionieren nicht | JavaScript-Pakete fehlen oder `asset-map:compile` lief vor `importmap:install`. Prüfen: `ls public/assets/vendor/@hotwired/`. Wenn die Download-Quelle jsDelivr von der Firewall blockiert wird, schlägt `importmap:install` fehl |
 | Nach einem Update alte Assets im Browser | `asset-map:compile` vergibt neue Dateinamen. Hilft das nicht: Browser-Cache der Domain löschen oder ein privates Fenster testen |
 | Konsole: CSP blockiert `data:application/javascript` | Ein JS-Modul importiert CSS (AssetMapper macht daraus einen `data:`-Loader, den die CSP verbietet). Stylesheets gehören ins Layout, nicht in JS-Module (Gate 67). `.map`-Warnungen für Vendor-Dateien sind harmlos |
+| `composer install` endet mit 255, „Allowed memory size exhausted“ | `COMPOSER_MEMORY_LIMIT=1G` davorsetzen (Abschnitt 2) |
+| Nach dem Update alte Paketversionen | Composer lief nicht wirklich, siehe „Aufruf über PHP“ in Abschnitt 2 |
 | 500 sonst | `var/log/prod.log` lesen; `chmod -R 775 var`; `memory_limit` erhöhen |
 | „Permission denied“ | Besitzer und Rechte setzen (Abschnitt 5) |
 | „Database connection failed“ | `DB_*` prüfen, `php bin/console dbal:run-sql "SELECT 1"`, Datenbankserver erreichbar? |
