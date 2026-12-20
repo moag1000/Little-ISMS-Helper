@@ -65,7 +65,8 @@ class SchemaMaintenanceService
             return $operation();
         } finally {
             try {
-                $conn->executeStatement('SELECT RELEASE_LOCK(' . $conn->quote(self::SCHEMA_LOCK_NAME) . ')');
+                // Not executeStatement(): an unread SELECT result blocks every later query on the connection.
+                $conn->fetchOne('SELECT RELEASE_LOCK(:n)', ['n' => self::SCHEMA_LOCK_NAME]);
             } catch (\Throwable) {
                 // MySQL frees the named lock when the connection closes, so a failed explicit release is harmless.
             }
@@ -172,6 +173,7 @@ class SchemaMaintenanceService
 
         try {
             $df->getMetadataStorage()->ensureInitialized();
+            (new MisregisteredMigrations($df->getConnection()))->repair();
 
             $latest = $df->getVersionAliasResolver()->resolveVersionAlias('latest');
             $plan = $df->getMigrationPlanCalculator()->getPlanUntilVersion($latest);

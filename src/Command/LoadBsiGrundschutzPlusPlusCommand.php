@@ -7,6 +7,7 @@ namespace App\Command;
 use App\Entity\ComplianceFramework;
 use App\Entity\ComplianceRequirement;
 use App\Repository\ComplianceFrameworkRepository;
+use App\Service\Compliance\CatalogueBatch;
 use App\Service\Compliance\FrameworkLoaderInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -83,6 +84,13 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
             return Command::FAILURE;
         }
 
+        return $this->em->wrapInTransaction(fn (): int => $this->writeCatalogue($catalogue, $update, $io));
+    }
+
+    /** @param array<string, mixed> $catalogue */
+    private function writeCatalogue(array $catalogue, bool $update, ?SymfonyStyle $io): int
+    {
+        $batch = new CatalogueBatch($this->em);
         $framework = $this->resolveFramework($catalogue['source'] ?? []);
         $topicTitles = $this->topicTitles($catalogue['groups'] ?? []);
         $repo = $this->em->getRepository(ComplianceRequirement::class);
@@ -108,15 +116,16 @@ final class LoadBsiGrundschutzPlusPlusCommand extends Command implements Framewo
                 $req = (new ComplianceRequirement())
                     ->setFramework($framework)
                     ->setRequirementId($id);
-                $this->em->persist($req);
+                $this->apply($req, $row, $topicTitles);
+                $batch->add($req);
                 $created++;
             } else {
+                $this->apply($req, $row, $topicTitles);
                 $updated++;
             }
-            $this->apply($req, $row, $topicTitles);
         }
 
-        $this->em->flush();
+        $batch->flush();
         $io?->success(sprintf(
             'BSI Grundschutz++: %d created, %d updated, %d skipped (total in catalogue: %d).',
             $created,
