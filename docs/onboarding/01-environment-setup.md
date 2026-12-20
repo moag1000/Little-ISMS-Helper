@@ -5,7 +5,7 @@ native PHP-FPM, and shared-hosting. Pick the one that matches your setup.
 
 ## Prerequisites Checklist
 
-- PHP 8.4+ with extensions: `intl`, `mbstring`, `pdo_mysql`, `xml`, `curl`, `zip`, `gd`
+- PHP 8.5+ with extensions: `intl`, `mbstring`, `pdo_mysql`, `xml`, `curl`, `zip`, `gd`
 - Composer 2.x
 - MySQL 8.0+ / MariaDB 10.11+ / PostgreSQL 16+
 - Node.js 24 (only for JS tests and Playwright: `npm run test:js`, `npm run e2e`; CI uses 24). `importmap:install` needs no Node.
@@ -75,7 +75,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;

@@ -969,7 +969,7 @@ function generate_report(SecurityAuditChecker $checker, string $owaspVersion = '
 
 **Berichtsdatum:** {$date}
 **Gepruefte Version:** Little ISMS Helper Symfony 7.4 LTS
-**PHP Version:** 8.4+
+**PHP Version:** 8.5+
 **Pruefumfang:** OWASP Top 10 {$versionLabel}{$versionNote}
 **Gesamtbewertung:** {$overallScore}/10 ({$status})
 

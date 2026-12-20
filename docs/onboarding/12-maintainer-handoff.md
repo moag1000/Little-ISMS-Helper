@@ -16,7 +16,7 @@ The reference deployment is a single-server setup:
 
 ```
 Nginx (reverse proxy, TLS termination)
-  └── PHP-FPM 8.4 pool (www-data, pm.dynamic, max_children=20)
+  └── PHP-FPM 8.5 pool (www-data, pm.dynamic, max_children=20)
       └── Symfony application (var/cache/prod, var/log/prod.log)
 Database: MySQL 8.0+ / MariaDB / PostgreSQL 16+ (CI and the Docker stack use MariaDB 11)
 Files: local filesystem (var/uploads/, var/backups/, var/jobs/); evidence only via ProtectedUploads

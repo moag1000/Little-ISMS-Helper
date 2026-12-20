@@ -117,6 +117,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Vor dem Update
 
+- **PHP 8.5 ist jetzt Pflicht (bisher 8.4).** Vor dem Deploy die PHP-Version der Domain **und** der Cron-Aufgaben auf
+  8.5 oder 8.6 stellen (Plesk: Domain > PHP-Einstellungen; Cron: Pfad zu `php` anpassen). Mit PHP 8.4 startet die
+  Anwendung nicht. Docker: nichts zu tun, das Image läuft auf PHP 8.6.
 - **`docker-compose.yml` (App plus eigener Datenbank-Container): Dateien vor dem Update sichern.** Diese Datei hob bisher
   nur Cache und Logs auf; hochgeladene Nachweise, Backups, `.env.local` und Logos lagen im Container und gingen beim
   Neuanlegen verloren. Jetzt liegen sie in den Volumes `app_data` und `app_uploads`. Vor `docker compose up`, solange der

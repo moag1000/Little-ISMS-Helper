@@ -214,7 +214,7 @@ final class ModuleGateRule extends ClassLikeGateRule
             return true;
         }
         $node = $call;
-        while ($parents->contains($node) && !$node instanceof Node\Stmt) {
+        while ($parents->offsetExists($node) && !$node instanceof Node\Stmt) {
             $node = $parents[$node];
         }
 
@@ -240,7 +240,7 @@ final class ModuleGateRule extends ClassLikeGateRule
         array $seen = [],
     ): ?array {
         $child = $node;
-        while ($parents->contains($child)) {
+        while ($parents->offsetExists($child)) {
             $parent = $parents[$child];
             if (($parent instanceof Node\Stmt\If_ || $parent instanceof Node\Stmt\ElseIf_)
                 && in_array($child, $parent->stmts, true)) {
@@ -322,7 +322,7 @@ final class ModuleGateRule extends ClassLikeGateRule
     /** @param \SplObjectStorage<Node, Node> $parents */
     private function enclosingMethod(Node $node, \SplObjectStorage $parents): ?Node
     {
-        while ($parents->contains($node)) {
+        while ($parents->offsetExists($node)) {
             $node = $parents[$node];
             if ($node instanceof Node\FunctionLike) {
                 return $node;

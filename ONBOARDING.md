@@ -10,14 +10,14 @@ workflow automation — all under one roof, without SaaS lock-in.
 
 ## Tech Stack
 
-Symfony 7.4 LTS · PHP 8.4+ · Doctrine ORM 3.7 · MySQL 8+ · Twig 3 · Stimulus 3 / Turbo 8
+Symfony 7.4 LTS · PHP 8.5+ · Doctrine ORM 3.7 · MySQL 8+ · Twig 3 · Stimulus 3 / Turbo 8
 · Bootstrap 5.3 · FairyAurora v4 design system · PHPUnit 13 · API Platform 5
 
 ## Hard Requirements
 
 | Requirement | Minimum | Notes |
 |---|---|---|
-| PHP | 8.4 | 8.5 is tested and supported in CI |
+| PHP | 8.5 | CI tests and the Docker image run on 8.6 |
 | Database | MySQL 8.0+ or MariaDB 10.6+ | No PostgreSQL: migrations use MySQL DDL. CI runs MariaDB 11 |
 | Composer | 2.x | `composer install` also installs the JavaScript packages (importmap) |
 | Symfony CLI | current | local web server (`symfony serve`) |

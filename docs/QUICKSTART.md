@@ -13,7 +13,7 @@ Diese Anleitung führt durch die Installation ohne Docker und durch den Setup-Wi
 
 | Anforderung | Version / Wert |
 |---|---|
-| **PHP** | 8.4+ (8.5 getestet) |
+| **PHP** | 8.5+ (8.6 getestet) |
 | **PHP-Extensions** | `pdo_mysql`, `mbstring`, `intl`, `xml`, `zip`, `gd`, `curl`, `openssl`, `opcache` |
 | **MySQL / MariaDB** | 8.0+ / 10.6+ (PostgreSQL wird nicht unterstützt) |
 | **Composer** | 2.x |

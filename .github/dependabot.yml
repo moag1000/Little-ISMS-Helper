@@ -79,7 +79,7 @@ updates:
       prefix: chore(ci)
       include: scope
 
-  # Docker base images in Dockerfile (php:8.4-fpm-trixie etc.)
+  # Docker base images in Dockerfile (php:8.6-fpm-trixie etc.)
   - package-ecosystem: docker
     directory: /
     schedule:

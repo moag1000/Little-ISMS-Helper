@@ -18,7 +18,7 @@ docker pull moag2000/little-isms-helper:4.2     # neueste Patch-Version der Lini
 docker pull moag2000/little-isms-helper:latest   # neueste stabile Version
 ```
 
-Inhalt: PHP 8.5 FPM (Debian trixie), nginx, eingebettete MariaDB, supervisord mit
+Inhalt: PHP 8.6 FPM (Debian trixie), nginx, eingebettete MariaDB, supervisord mit
 Scheduler-Worker, OPcache, nur Production-Dependencies. Start, Volumes und
 Umgebungsvariablen: [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md).
 

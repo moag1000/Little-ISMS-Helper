@@ -6,7 +6,7 @@ in [UPGRADE.md](../../UPGRADE.md).
 
 ## Voraussetzungen
 
-- PHP 8.4 oder neuer (8.5 getestet) mit den Erweiterungen, die Wizard-Schritt 1 prüft: `pdo_mysql`,
+- PHP 8.5 oder neuer (8.6 getestet) mit den Erweiterungen, die Wizard-Schritt 1 prüft: `pdo_mysql`,
   `mbstring`, `intl`, `xml`, `json`, `zip`, `opcache`, `curl`, `openssl` (das Docker-Image installiert
   zusätzlich `gd`, `soap`, `mysqli`, `pgsql`)
 - MySQL 8 oder MariaDB 10.6+ (kein PostgreSQL)

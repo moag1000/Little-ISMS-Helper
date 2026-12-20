@@ -13,7 +13,7 @@ REST API of Little ISMS Helper (Symfony 7.4, API Platform 5). 22 entities are AP
 
 ## Prerequisites
 
-- PHP 8.4+
+- PHP 8.5+
 - MySQL 8.0+ / MariaDB 10.6+ (no other database is supported)
 - Composer 2.x
 - Symfony CLI (optional)
@@ -429,7 +429,7 @@ server {
     }
 
     location ~ ^/index\.php(/|$) {
-        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.5-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;

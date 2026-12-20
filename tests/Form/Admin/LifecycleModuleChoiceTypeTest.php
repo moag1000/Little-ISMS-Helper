@@ -9,6 +9,7 @@ use App\Service\ModuleConfigurationService;
 use App\Validator\Constraint\JsonShapeValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
@@ -24,6 +25,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final class LifecycleModuleChoiceTypeTest extends TypeTestCase
 {
+    protected function setUp(): void
+    {
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
     protected function getExtensions(): array
     {
         $modules = new ModuleConfigurationService(\dirname(__DIR__, 3));

@@ -80,7 +80,7 @@ Die Compliance-Ansichten zeigen eingesparte Stunden als Schätzung: vier Stunden
 
 | Schicht | Technik |
 |---|---|
-| Backend | PHP 8.4, Symfony 7.4 LTS, Doctrine ORM |
+| Backend | PHP 8.5, Symfony 7.4 LTS, Doctrine ORM |
 | Datenbank | MySQL 8.0+ oder MariaDB 10.6+ |
 | Oberfläche | Twig, Stimulus und Turbo, Bootstrap 5.3 mit FairyAurora, Chart.js |
 | Schnittstellen | REST (API Platform, OpenAPI), MCP unter `/mcp` |

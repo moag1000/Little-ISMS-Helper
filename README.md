@@ -6,7 +6,7 @@
 
 **Selbst gehostetes ISMS für ISO 27001, NIS2, DORA, TISAX, BSI IT-Grundschutz und DSGVO, gebaut für den DACH-Raum.**
 
-[![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony 7.4](https://img.shields.io/badge/Symfony-7.4-000000?logo=symfony&logoColor=white)](https://symfony.com/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![ISO 27001:2022](https://img.shields.io/badge/ISO-27001%3A2022-blue)](https://www.iso.org/standard/27001)
@@ -66,7 +66,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 ### Ohne Docker
 
-Voraussetzungen: PHP 8.5 oder neuer empfohlen, 8.4 Minimum; Composer 2; MySQL 8.0+ oder MariaDB 10.6+ (PostgreSQL wird
+Voraussetzungen: PHP 8.5 oder neuer (Image und Tests: 8.6); Composer 2; MySQL 8.0+ oder MariaDB 10.6+ (PostgreSQL wird
 nicht unterstützt, die Migrationen nutzen MySQL-Syntax).
 
 Schritt für Schritt: [Quickstart](docs/QUICKSTART.md). Shared Hosting mit Plesk:

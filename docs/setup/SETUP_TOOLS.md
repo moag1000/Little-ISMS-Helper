@@ -4,7 +4,7 @@
 
 The recommended installation path is the setup wizard at `/setup` ([QUICKSTART.md](../QUICKSTART.md)).
 These scripts are for developers and for hosts where the wizard cannot run. The application runs on
-PHP 8.4+ and MySQL 8 / MariaDB 10.6+ only.
+PHP 8.5+ and MySQL 8 / MariaDB 10.6+ only.
 
 All scripts are interactive (there is no non-interactive mode) and run from the project root.
 `./validate-setup.sh`, `./create-database.sh` and `./reset-database.sh` in the root are wrappers for
@@ -33,7 +33,7 @@ scripts/setup/validate-setup.sh
 
 | Group | Checks |
 |---|---|
-| Prerequisites | PHP >= 8.4; extensions `pdo_mysql`, `mbstring`, `xml`, `ctype`, `iconv`, `intl`, `json`; Composer; `vendor/` present |
+| Prerequisites | PHP >= 8.5; extensions `pdo_mysql`, `mbstring`, `xml`, `ctype`, `iconv`, `intl`, `json`; Composer; `vendor/` present |
 | Configuration | `.env` exists; `.env.local` exists (warning only); `APP_SECRET` not empty; `DATABASE_URL` set |
 | Entity-migration consistency | every entity has a table in the migrations; NOT NULL fields without defaults (informational) |
 | Migration integrity | migration files are valid PHP; foreign key references; no table created twice |
@@ -117,8 +117,8 @@ scripts/tools/license-report.sh
 
 | Symptom | Fix |
 |---|---|
-| "PHP version too old" | Install PHP 8.4 or 8.5 |
-| "Missing extensions" | e.g. `sudo apt install php8.4-{mysql,mbstring,xml,intl,zip}` |
+| "PHP version too old" | Install PHP 8.5 or 8.6 |
+| "Missing extensions" | e.g. `sudo apt install php8.5-{mysql,mbstring,xml,intl,zip}` |
 | "APP_SECRET is empty" | `echo "APP_SECRET=$(openssl rand -hex 32)" >> .env.local` |
 | "Database creation failed" | Check `DATABASE_URL` in `.env.local`, that the server runs and that the user may create databases |
 | "Migration failed" | Run `scripts/setup/validate-setup.sh`; schema drift: `php bin/console app:schema:reconcile --dry-run` or `/quick-fix` ([QUICK_FIX.md](../user-guide/QUICK_FIX.md)) |

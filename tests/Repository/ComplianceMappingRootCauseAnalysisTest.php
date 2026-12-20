@@ -26,6 +26,7 @@ final class ComplianceMappingRootCauseAnalysisTest extends TestCase
             ->setTitle('Policies')
             ->setCategory('Organizational')
             ->setPriority('high');
+        (new \ReflectionProperty(ComplianceRequirement::class, 'id'))->setValue($gap, 1);
 
         $analysis = $repository->analyzeGapRootCauses([$gap], null);
 

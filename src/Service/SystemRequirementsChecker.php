@@ -49,7 +49,7 @@ final class SystemRequirementsChecker
     private function checkPhpVersion(): array
     {
         $currentVersion = PHP_VERSION;
-        $requiredVersion = $this->requirements['php']['version'] ?? '8.2.0';
+        $requiredVersion = $this->requirements['php']['version'] ?? '8.5.0';
         $passed = version_compare($currentVersion, $requiredVersion, '>=');
 
         return [

@@ -13,8 +13,8 @@ What it does, from composer.lock and nothing else (same versions as CI):
   3. runs `composer install` from them (no network), then deletes the temporary files
 
 PHP: the host may be older than the project (cloud: 8.3). Composer runs with
---ignore-platform-req=php; PHPStan runs on 8.3 with `phpstan.cloud.neon` (sets phpVersion 80400,
-like CI). PHPUnit needs PHP >= 8.4: see scripts/README.md "Cloud-Threads".
+--ignore-platform-req=php; PHPStan runs on 8.3 with `phpstan.cloud.neon` (sets phpVersion 80500,
+like CI). PHPUnit needs PHP >= 8.5: see scripts/README.md "Cloud-Threads".
 
 Usage:  python3 scripts/setup/cloud_vendor.py            (about 2-4 minutes, cache is reused)
 """

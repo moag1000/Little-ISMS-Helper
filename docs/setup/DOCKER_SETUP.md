@@ -4,7 +4,7 @@
 
 | File | Purpose |
 |---|---|
-| `docker-compose.prod.yml` | Self-contained single container: nginx + PHP 8.5-FPM + embedded MariaDB + scheduler worker. Use this for production **and** for a quick local test. Guide: [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md) |
+| `docker-compose.prod.yml` | Self-contained single container: nginx + PHP 8.6-FPM + embedded MariaDB + scheduler worker. Use this for production **and** for a quick local test. Guide: [DOCKER_PRODUCTION.md](../deployment/DOCKER_PRODUCTION.md) |
 | `docker-compose.yml` | App container with a MariaDB 11.4 service and MailHog |
 | `docker-compose.dev.yml` | Override for `docker-compose.yml`: `development` build stage (Xdebug), source bind mount |
 

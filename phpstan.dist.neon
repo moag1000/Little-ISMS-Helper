@@ -15,10 +15,10 @@ parameters:
     # checks — the class of static bug that previously slipped through.
     level: 5
 
-    # Analysed as PHP 8.4 on every machine (CI runs 8.4, the prod image 8.5), so a baseline entry matches
+    # Analysed as PHP 8.5, the minimum, on every machine (the prod image runs 8.6), so a baseline entry matches
     # or is stale regardless of the PHP that runs PHPStan. An entry that no longer matches fails the build:
     # a fixed finding leaves the baseline, which can then only shrink (G1b; it used to be tolerated).
-    phpVersion: 80400
+    phpVersion: 80500
     reportUnmatchedIgnoredErrors: true
 
     # src/Entity/ and src/Lifecycle/ are analysed like the rest of src/. They

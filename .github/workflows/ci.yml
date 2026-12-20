@@ -103,7 +103,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: intl, pdo, pdo_mysql, gd, zip, opcache, mbstring, xml
           tools: composer:v2
 
@@ -185,7 +185,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: intl, pdo, pdo_mysql, gd, zip, opcache, mbstring, xml
           tools: composer:v2
 
@@ -228,7 +228,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.4']
+        # The PHP of the Docker image (Dockerfile). The minimum runs in Code Quality and the nightly suite.
+        php-version: ['8.6']
         shard: [1, 2, 3, 4]
 
     services:
@@ -344,7 +345,7 @@ jobs:
         run: python3 scripts/ci/slowest_tests.py junit.xml >> "$GITHUB_STEP_SUMMARY" || true
 
   tests:
-    name: Tests (PHP 8.4)
+    name: Tests (PHP 8.6)
     needs: [changes, tests-shard]
     if: always() && needs.changes.outputs.tier != '0' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
@@ -355,7 +356,7 @@ jobs:
           test "${{ needs.tests-shard.result }}" = "success"
 
   coverage:
-    name: Tests with coverage (PHP 8.4)
+    name: Tests with coverage (PHP 8.5)
     needs: changes
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -363,7 +364,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.4']
+        php-version: ['8.5']
 
     services:
       mariadb:
@@ -474,7 +475,7 @@ jobs:
           fi
 
       - name: Check Code Coverage Threshold
-        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
+        if: matrix.php-version == '8.5' && github.event_name == 'schedule'
         run: |
           echo "Checking test coverage threshold..."
           COVERAGE=$(php -r '$xml = simplexml_load_file("coverage.xml"); $metrics = $xml->project->metrics; $percentage = round(($metrics["coveredstatements"] / $metrics["statements"]) * 100, 2); echo $percentage;')
@@ -492,7 +493,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
-        if: matrix.php-version == '8.4' && github.event_name == 'schedule'
+        if: matrix.php-version == '8.5' && github.event_name == 'schedule'
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
@@ -535,7 +536,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: intl, pdo, pdo_mysql, gd, zip
           tools: composer:v2
 
@@ -608,7 +609,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           tools: composer:v2
 
       - name: Cache Composer downloads
