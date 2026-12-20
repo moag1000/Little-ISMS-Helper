@@ -73,6 +73,7 @@ final class PostUpdateRunnerTest extends TestCase
             $this->dir,
             $make(\App\Service\Tenant\TenantDefaults::class),
             $make(\App\Service\PolicyWizard\KritisTemplateCatalogueSync::class),
+            $make(\App\Service\Compliance\KritisRequirementCatalogueRefresh::class),
             $failSteps,
             $called,
         ) extends PostUpdateRunner {
@@ -89,10 +90,11 @@ final class PostUpdateRunnerTest extends TestCase
                 string $dir,
                 \App\Service\Tenant\TenantDefaults $defaults,
                 \App\Service\PolicyWizard\KritisTemplateCatalogueSync $kritis,
+                \App\Service\Compliance\KritisRequirementCatalogueRefresh $catalogue,
                 private readonly array $failSteps,
                 private array &$called,
             ) {
-                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis);
+                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis, $catalogue);
             }
 
             protected function migrations(): array
@@ -113,6 +115,11 @@ final class PostUpdateRunnerTest extends TestCase
             protected function tenantDefaults(): array
             {
                 return $this->fake('defaults');
+            }
+
+            protected function kritisCatalogue(): array
+            {
+                return $this->fake('kritis_catalogue');
             }
 
             protected function policyTemplates(): array
@@ -141,7 +148,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'policy_templates'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'policy_templates', 'kritis_catalogue'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }
