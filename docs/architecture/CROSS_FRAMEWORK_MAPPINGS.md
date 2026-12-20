@@ -27,7 +27,7 @@ the reverse direction is read through the `bidirectional` flag, not stored twice
 ## Getting mappings in
 
 ```bash
-php bin/console list app:load          # catalogue loaders, one per framework
+php bin/console list app | grep app:load  # catalogue loaders, one per framework
 php bin/console list app:mapping       # library import and checks
 ```
 

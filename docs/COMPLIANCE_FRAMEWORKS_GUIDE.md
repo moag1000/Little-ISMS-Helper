@@ -77,7 +77,7 @@ Die Liste ist der Katalog in `ComplianceFrameworkLoaderService`. Der Code steht 
 Nur für Automatisierung oder wenn die Oberfläche nicht erreichbar ist. Jedes Framework hat einen eigenen Befehl; `--update` aktualisiert vorhandene Anforderungen, statt sie zu überspringen.
 
 ```bash
-php bin/console list app:load      # alle Lade-Befehle anzeigen
+php bin/console list app | grep app:load  # alle Lade-Befehle anzeigen
 
 php bin/console app:load-iso27001-requirements
 php bin/console app:load-bsi-grundschutz-catalogue      # BSI IT-Grundschutz
@@ -95,7 +95,7 @@ php bin/console app:load-soc2-requirements
 php bin/console app:load-cis-controls-requirements
 ```
 
-Die übrigen Befehle folgen dem Muster `app:load-<framework>-requirements` oder `app:load-<framework>-full`; `list app:load` nennt sie vollständig. Ein Befehl kann ein Framework im Vergleich zur Oberfläche mit mehr Tiefe laden (Zusatz `-full`).
+Die übrigen Befehle folgen dem Muster `app:load-<framework>-requirements` oder `app:load-<framework>-full`; `list app | grep app:load` nennt sie vollständig. Ein Befehl kann ein Framework im Vergleich zur Oberfläche mit mehr Tiefe laden (Zusatz `-full`).
 
 ## Nach dem Laden
 

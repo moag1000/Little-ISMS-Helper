@@ -244,7 +244,7 @@ Kommandozeile:
 
 ```bash
 php bin/console app:load-iso27001-requirements
-php bin/console list app:load     # alle verfügbaren Loader
+php bin/console list app | grep app:load  # alle verfügbaren Loader
 ```
 
 **Seiten antworten nach einem Update mit einem Fehler 500, im Log steht „Column not found“.** Unter `/quick-fix` als

@@ -78,7 +78,7 @@ After the schema exists, open `/setup`. The setup wizard creates the first organ
 ```bash
 php bin/console app:setup-permissions --admin-email=admin@example.com --admin-password='…'
 php bin/console isms:load-annex-a-controls         # 93 ISO 27001 Annex A controls
-php bin/console app:load-iso27001-requirements     # further loaders: php bin/console list app:load
+php bin/console app:load-iso27001-requirements     # further loaders: php bin/console list app | grep app:load
 ```
 
 ## Production Deployment
