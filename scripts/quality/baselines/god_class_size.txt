@@ -3,7 +3,7 @@
 # Format: <relative-path>:LOC=NNN deps=MMM
 # Entries may only be lowered or removed; CI rejects new or raised entries
 # (--ratchet-ref) and stale ones (--strict-shrink). See scripts/README.md.
-src/Controller/DeploymentWizardController.php:LOC=1535 deps=0
+src/Controller/DeploymentWizardController.php:LOC=1522 deps=0
 src/Service/DashboardStatisticsService.php:LOC=1510 deps=24
 src/Entity/Risk.php:LOC=1494 deps=0
 src/Controller/ComplianceExportController.php:LOC=1408 deps=0

@@ -395,8 +395,11 @@ setup:
     step9:
         title: 'Step 9: Base Data - Deployment Wizard'
         header: 'Step 9: Import Base Data'
-        description: 'The following base data is required for operation and will be imported automatically.'
+        description: 'The following base data is required for operation and will be imported automatically. The selected frameworks and their mappings are loaded in this step.'
         data_to_import: 'Data to Import'
+        errors:
+            title: 'Not everything was imported'
+            message: 'Go back to step 9 and import again, or load the rest later under Admin > Compliance. Affected: %errors%'
         note:
             title: 'Note'
             message: 'This data is essential for operation and is based on official standards (ISO 27001:2022). The import may take a few minutes.'
@@ -473,6 +476,7 @@ setup:
         activated_modules: 'Activated Modules'
         next_steps:
             title: 'Next Steps'
+            second_factor: 'Set up the second factor: admin accounts cannot continue without it (NIS-2 Art. 21)'
             explore_dashboard: 'Explore Dashboard'
             define_context: 'Define ISMS Context'
             capture_assets: 'Capture Assets'

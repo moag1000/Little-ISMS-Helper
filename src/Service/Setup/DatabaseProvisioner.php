@@ -30,6 +30,7 @@ final class DatabaseProvisioner
         private readonly EntityManagerInterface $entityManager,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
+        private readonly InstallationDefaults $defaults,
     ) {
     }
 
@@ -41,9 +42,9 @@ final class DatabaseProvisioner
      * creation, marks every migration version as executed so future `migrate` calls
      * skip them.
      *
-     * Trade-off: data-seed INSERTs from older migrations are NOT replayed.  The
-     * setup-wizard fills those defaults in subsequent steps (admin-user, organisation,
-     * frameworks, base-data) — fresh-install convergence is correct.
+     * The migrations' data INSERTs are not replayed; {@see InstallationDefaults} writes the
+     * same rows (CI compares both). Admin user, organisation, frameworks and base data follow
+     * in the later wizard steps.
      *
      * @return array{success: bool, message: string, output?: string, timings?: array<string, mixed>}
      */
@@ -77,6 +78,7 @@ final class DatabaseProvisioner
                 // Unsupported driver — fall back to Doctrine SchemaTool.
                 $schemaTool->dropSchema($metadata);
                 $schemaTool->createSchema($metadata);
+                $this->defaults->seedFreshInstallation();
                 return [
                     'success' => true,
                     'message' => 'Schema created via SchemaTool (non-PDO driver)',
@@ -249,6 +251,8 @@ final class DatabaseProvisioner
             // Force Doctrine to re-establish its connection state — the raw
             // PDO calls above bypassed Doctrine's transaction tracker.
             $connection->close();
+
+            $timings['defaults_rows'] = $this->defaults->seedFreshInstallation();
             $timings['total_ms'] = (int) round((microtime(true) - $t0) * 1000);
 
             return [

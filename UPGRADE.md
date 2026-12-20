@@ -46,6 +46,15 @@ Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation be
 bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
 behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
 
+**Grunddaten für Installationen aus dem Einrichtungsassistenten.** Der Assistent legte das Datenbankschema an, ohne die Grunddaten
+der Migrationen zu schreiben, und lud die gewählten Rahmenwerke nicht. Neue Installationen bekommen jetzt beides, samt den 93 Maßnahmen
+aus Anhang A und der **MFA-Pflicht** für Admins, Super-Admins und Konzern-CISO. Bestehende Installationen: Richtlinien- und
+Benachrichtigungsvorlagen, Branchenpakete und Systemrollen, die ganz fehlen, ergänzt der automatische Update-Lauf (Schritt
+„installation_defaults“). Zwei Punkte bleiben Ihre Entscheidung: fehlende Rahmenwerke unter Admin > Compliance laden, und die
+MFA-Pflicht prüfen (Admin > Einstellungen > Sicherheit). Sie wird auf bestehenden Instanzen **nicht** von selbst eingeschaltet; nach dem
+Einschalten müssen die betroffenen Konten beim nächsten Aufruf einen zweiten Faktor einrichten. Installationen per Migration (Docker-Image, Plesk
+über die Kommandozeile) hatten die Grunddaten schon immer.
+
 **Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
 logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
 Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen

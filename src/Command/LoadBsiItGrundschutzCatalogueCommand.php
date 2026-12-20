@@ -6,6 +6,7 @@ namespace App\Command;
 
 use App\Entity\ComplianceFramework;
 use App\Entity\ComplianceRequirement;
+use App\Service\Compliance\CatalogueBatch;
 use App\Service\Compliance\FrameworkLoaderInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -65,6 +66,12 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
      */
     public function loadRequirements(bool $update = false, ?SymfonyStyle $io = null): int
     {
+        return $this->em->wrapInTransaction(fn (): int => $this->loadLayers($update, $io));
+    }
+
+    private function loadLayers(bool $update, ?SymfonyStyle $io): int
+    {
+        $batch = new CatalogueBatch($this->em);
         $framework = $this->ensureFramework();
         $stats = ['bausteine' => 0, 'created' => 0, 'updated' => 0, 'skipped' => 0];
 
@@ -81,11 +88,11 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
             }
             foreach ($data['bausteine'] as $baustein) {
                 $stats['bausteine']++;
-                $this->upsertBaustein($framework, $baustein, $update, $stats);
+                $this->upsertBaustein($framework, $baustein, $update, $stats, $batch);
             }
         }
 
-        $this->em->flush();
+        $batch->flush();
         $io?->success(sprintf(
             'BSI Grundschutz catalogue: %d Bausteine processed — %d Anforderungen created, %d updated, %d skipped.',
             $stats['bausteine'],
@@ -113,6 +120,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
 
         if ($layer !== null) {
             // Layer-specific load (CLI only) — handle inline without calling loadRequirements()
+            $batch = new CatalogueBatch($this->em);
             $framework = $this->ensureFramework();
             $stats = ['bausteine' => 0, 'created' => 0, 'updated' => 0, 'skipped' => 0];
             $path = sprintf('%s/%s/%s.yml', $this->projectDir, self::CATALOGUE_DIR, strtoupper($layer));
@@ -127,9 +135,9 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
             }
             foreach ($data['bausteine'] as $baustein) {
                 $stats['bausteine']++;
-                $this->upsertBaustein($framework, $baustein, $update, $stats);
+                $this->upsertBaustein($framework, $baustein, $update, $stats, $batch);
             }
-            $this->em->flush();
+            $batch->flush();
             $io->success(sprintf(
                 'BSI Grundschutz catalogue (layer %s): %d Bausteine — %d created, %d updated, %d skipped.',
                 strtoupper($layer),
@@ -175,6 +183,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
         array $baustein,
         bool $update,
         array &$stats,
+        CatalogueBatch $batch,
     ): void {
         $bausteinId = (string) ($baustein['id'] ?? '');
         $bausteinTitle = (string) ($baustein['title'] ?? '');
@@ -209,6 +218,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
                     priority: $priority,
                     update: $update,
                     stats: $stats,
+                    batch: $batch,
                 );
             }
         }
@@ -229,6 +239,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
         string $priority,
         bool $update,
         array &$stats,
+        CatalogueBatch $batch,
     ): void {
         $repo = $this->em->getRepository(ComplianceRequirement::class);
         $existing = $repo->findOneBy([
@@ -254,7 +265,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
             ->setAbsicherungsStufe($stufe);
 
         if ($existing === null) {
-            $this->em->persist($requirement);
+            $batch->add($requirement);
             $stats['created']++;
         } else {
             $stats['updated']++;

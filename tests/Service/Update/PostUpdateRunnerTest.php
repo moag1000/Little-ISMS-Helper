@@ -74,6 +74,7 @@ final class PostUpdateRunnerTest extends TestCase
             $make(\App\Service\Tenant\TenantDefaults::class),
             $make(\App\Service\PolicyWizard\KritisTemplateCatalogueSync::class),
             $make(\App\Service\Compliance\KritisRequirementCatalogueRefresh::class),
+            $make(\App\Service\Setup\InstallationDefaults::class),
             $failSteps,
             $called,
         ) extends PostUpdateRunner {
@@ -91,10 +92,11 @@ final class PostUpdateRunnerTest extends TestCase
                 \App\Service\Tenant\TenantDefaults $defaults,
                 \App\Service\PolicyWizard\KritisTemplateCatalogueSync $kritis,
                 \App\Service\Compliance\KritisRequirementCatalogueRefresh $catalogue,
+                \App\Service\Setup\InstallationDefaults $installationDefaults,
                 private readonly array $failSteps,
                 private array &$called,
             ) {
-                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis, $catalogue);
+                parent::__construct($state, $m, $s, $w, $u, $a, $t, $r, $l, $dir, $defaults, $kritis, $catalogue, $installationDefaults);
             }
 
             protected function migrations(): array
@@ -115,6 +117,11 @@ final class PostUpdateRunnerTest extends TestCase
             protected function tenantDefaults(): array
             {
                 return $this->fake('defaults');
+            }
+
+            protected function installationDefaults(): array
+            {
+                return $this->fake('installation_defaults');
             }
 
             protected function kritisCatalogue(): array
@@ -148,7 +155,7 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->assertTrue($runner->isDue());
         $this->assertSame(['ran' => true, 'status' => 'ok'], $runner->run('first_request'));
-        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'policy_templates', 'kritis_catalogue'], $called);
+        $this->assertSame(['migrations', 'workflows', 'uploads', 'defaults', 'installation_defaults', 'policy_templates', 'kritis_catalogue'], $called);
         $this->assertFalse($runner->isDue(), 'nothing new: the next request does not run again');
         $this->assertSame(['ran' => false, 'status' => 'not_due'], $runner->run('scheduler'));
     }

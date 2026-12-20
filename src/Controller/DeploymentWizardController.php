@@ -28,7 +28,7 @@ use App\Service\Setup\DatabaseProvisioner;
 use App\Service\Setup\SetupConsoleRunner;
 use App\Service\Setup\SetupIndustryPresetService;
 use App\Service\Setup\SetupJobStatusService;
-use App\Service\Setup\SetupBaselineApplier;
+use App\Service\Setup\SetupBaseDataLoader;
 use App\Service\Setup\SetupRecommendationEngine;
 use App\Service\Setup\SetupTenantBootstrapper;
 use App\Service\SystemRequirementsChecker;
@@ -70,7 +70,7 @@ class DeploymentWizardController extends AbstractController
         private readonly SetupConsoleRunner $setupConsoleRunner,
         private readonly SetupRecommendationEngine $recommendationEngine,
         private readonly SetupTenantBootstrapper $tenantBootstrapper,
-        private readonly SetupBaselineApplier $setupBaselineApplier,
+        private readonly SetupBaseDataLoader $baseDataLoader,
     ) {
     }
     /**
@@ -1496,7 +1496,11 @@ class DeploymentWizardController extends AbstractController
 
         // Pre-read session + request data — session becomes read-only after fastcgi_finish_request
         $selectedModules = $session->get('setup_selected_modules', []);
+        $selectedFrameworks = $session->get('setup_selected_frameworks', ['ISO27001']);
         $applyBaseline = $request->request->getBoolean('apply_baseline');
+
+        // Controls, baseline and sample data belong to the organisation: it has to exist before them.
+        $this->tenantBootstrapper->saveOrganisationDataToTenant($session);
 
         // Release session lock so polling doesn't block on it.
         $session->save();
@@ -1505,37 +1509,16 @@ class DeploymentWizardController extends AbstractController
         $this->detachAndContinue($immediateResponse);
 
         try {
-            $result = $this->dataImportService->importBaseData($selectedModules);
-
-            $successCount = 0;
-            $errorCount = 0;
-            $details = [];
-            foreach ($result['results'] as $importResult) {
-                if ($importResult['status'] === 'success') {
-                    $successCount++;
-                } elseif ($importResult['status'] === 'error') {
-                    $errorCount++;
-                    $details[] = $importResult['name'] . ': ' . $importResult['message'];
-                }
-            }
-
-            // SMB-2: Apply Generic Starter baseline if requested
-            $baselineMessage = '';
-            if ($applyBaseline) {
-                $baselineMessage = $this->setupBaselineApplier->applyGenericStarterBaseline();
-            }
-
-            $message = sprintf(
-                '%d Imports erfolgreich%s%s',
-                $successCount,
-                $errorCount > 0 ? ' (' . $errorCount . ' Fehler: ' . implode('; ', $details) . ')' : '',
-                $baselineMessage !== '' ? ' | ' . $baselineMessage : '',
+            $result = $this->baseDataLoader->import(
+                $selectedModules,
+                $selectedFrameworks,
+                $applyBaseline,
+                fn () => $this->setupJobStatusService->heartbeat('base_data'),
             );
-            $this->setupJobStatusService->succeed(
-                'base_data',
-                $message,
-                ['setup_base_data_imported' => true]
-            );
+            $this->setupJobStatusService->succeed('base_data', $result['message'], [
+                'setup_base_data_imported' => true,
+                'setup_base_data_errors' => $result['errors'],
+            ]);
         } catch (\Throwable $e) {
             $this->setupJobStatusService->fail('base_data', $e->getMessage());
         }
@@ -1577,6 +1560,7 @@ class DeploymentWizardController extends AbstractController
             'selected_modules' => $selectedModules,
             'sample_data' => $sampleData,
             'backup_restore_result' => $backupRestoreResult,
+            'import_errors' => $session->get('setup_base_data_errors', []),
         ]);
     }
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Service\Setup;
 
 use App\Service\Setup\DatabaseProvisioner;
+use App\Service\Setup\InstallationDefaults;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\ORM\EntityManagerInterface;
@@ -47,7 +48,11 @@ final class DatabaseProvisionerTest extends TestCase
 
         $this->entityManager->method('getMetadataFactory')->willReturn($metadataFactory);
 
-        $provisioner = new DatabaseProvisioner($this->entityManager, '/tmp');
+        $provisioner = new DatabaseProvisioner(
+            $this->entityManager,
+            '/tmp',
+            new InstallationDefaults($this->createStub(Connection::class), '/tmp'),
+        );
 
         $result = $provisioner->runFreshSchemaInstall();
 
@@ -63,7 +68,11 @@ final class DatabaseProvisionerTest extends TestCase
 
         $this->entityManager->method('getMetadataFactory')->willReturn($metadataFactory);
 
-        $provisioner = new DatabaseProvisioner($this->entityManager, '/tmp');
+        $provisioner = new DatabaseProvisioner(
+            $this->entityManager,
+            '/tmp',
+            new InstallationDefaults($this->createStub(Connection::class), '/tmp'),
+        );
 
         $result = $provisioner->runFreshSchemaInstall();
 
