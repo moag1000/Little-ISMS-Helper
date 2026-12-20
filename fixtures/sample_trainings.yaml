@@ -49,7 +49,7 @@ trainings:
 
   - title: 'Incident-Response-Tabletop-Übung: Ransomware-Szenario'
     description: 'Planspiel zur Ransomware-Attacke auf Produktionssysteme. Teilnehmer durchlaufen Meldekette, Entscheidungsprozesse und Krisenkommunikation. Ergebnis fließt in BCM-Plan ein.'
-    trainingType: 'incident_drill'
+    trainingType: 'emergency_drill'
     scheduledDate: '2025-04-15'
     durationMinutes: 240
     trainer: 'Thomas Berger (CISO) & externe Moderation (SecConsult GmbH)'
@@ -108,7 +108,7 @@ trainings:
 
   - title: 'Führungskräfte-Briefing: NIS2 und CISO-Reporting-Pflichten'
     description: 'Executive-Briefing für Geschäftsführung und Bereichsleitung zu NIS2-Anforderungen, Haftung des Managements, Berichtswesen an BSI.'
-    trainingType: 'management_briefing'
+    trainingType: 'compliance'
     scheduledDate: '2025-11-18'
     durationMinutes: 90
     trainer: 'RA Dr. Michael Kraus (externe Kanzlei) und CISO'

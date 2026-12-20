@@ -66,6 +66,29 @@ bcm:
         no_critical_processes: Keine kritischen Prozesse vorhanden.
         no_critical_processes_desc: 'Es sind derzeit keine kritischen Prozesse definiert'
     data_reuse:
+        insights:
+            kpi_processes: 'Geschäftsprozesse'
+            kpi_assets: 'Beeinflusste Assets'
+            kpi_recommendations: 'Empfehlungen'
+            kpi_per_process: 'Beeinflusste Assets je 100 Prozesse'
+            how_title: 'So funktioniert die Wiederverwendung'
+            how_bia: 'Die Business-Impact-Analyse (BIA) legt fest, wie schnell ein Geschäftsprozess nach einer Störung wieder laufen muss (RTO, Recovery Time Objective).'
+            how_reuse: 'Daraus leitet das Tool den Verfügbarkeitsbedarf der unterstützenden Assets ab: Ein Prozess mit kurzer RTO (z. B. 1 Stunde) braucht hochverfügbare Assets.'
+            rto: 'RTO ≤ %hours% h'
+            suggests: 'Verfügbarkeit: %level%'
+            match: 'Bewertung passt zu den BCM-Daten'
+            update: 'Verfügbarkeit auf %level% setzen'
+            empty: 'Keine Empfehlungen vorhanden. Geschäftsprozesse anlegen und mit Assets verknüpfen.'
+            level:
+                l1: 'Sehr niedrig'
+                l2: 'Niedrig'
+                l3: 'Mittel'
+                l4: 'Hoch'
+                l5: 'Sehr hoch'
+            confidence:
+                high: 'Hoch'
+                medium: 'Mittel'
+                low: 'Niedrig'
         asset_recommendations_title: 'Asset-Empfehlungen aus BCM-Analyse'
         benefits_title: 'Vorteile der Datenwiederverwendung'
         benefit_efficiency: 'Effizienz: Keine doppelte Dateneingabe erforderlich'

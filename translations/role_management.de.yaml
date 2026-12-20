@@ -147,6 +147,29 @@ role:
         select_prompt: 'Bitte wählen Sie mindestens eine Rolle zum Vergleichen aus.'
         system_badge: 'System'
     templates:
+        permissions: 'Berechtigungen'
+        permission_count: '%count% Berechtigungen'
+        use: 'Vorlage verwenden'
+        create: '%name% erstellen'
+        name_hint: 'Leer lassen, um den Standardnamen „%name%“ zu verwenden'
+        auditor:
+            name: 'Auditor'
+            description: 'Liest alle Compliance- und Auditdaten, ändert nichts'
+        risk_manager:
+            name: 'Risikomanager'
+            description: 'Voller Zugriff auf das Risikomanagement'
+        compliance_officer:
+            name: 'Compliance-Beauftragter'
+            description: 'Pflegt Anforderungen und Audits'
+        incident_manager:
+            name: 'Vorfallmanager'
+            description: 'Bearbeitet Sicherheitsvorfälle und Reaktionen'
+        asset_manager:
+            name: 'Asset-Manager'
+            description: 'Pflegt IT-Assets und Inventar'
+        readonly:
+            name: 'Nur-Lese-Benutzer'
+            description: 'Sieht die Grundfunktionen, ändert nichts'
         title: Rollenvorlagen
         description: 'Vordefinierte Rollenvorlagen für typische ISMS-Funktionen'
         intro: 'Wählen Sie eine vordefinierte Rollenvorlage aus und passen Sie optional den Namen an. Die Vorlage enthält bereits eine sinnvolle Kombination von Berechtigungen für den jeweiligen Anwendungsfall.'

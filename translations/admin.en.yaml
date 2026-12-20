@@ -516,6 +516,7 @@ admin:
             min_score: 'Min. MQS'
             all: '— all —'
         col:
+            in_review: '+ %count% draft only'
             source_target: 'Source → Target'
             relationship: 'Relationship'
             confidence: 'Confidence'
@@ -1853,8 +1854,8 @@ kpi_threshold:
     hint:
         thresholds: 'Good threshold must be ≥ warning threshold. Values below warning are classified as "danger".'
     key:
-        control_compliance: 'Control Compliance'
-        control_compliance_weighted: 'Control Compliance (weighted)'
+        control_compliance: 'Controls implemented'
+        control_compliance_weighted: 'Controls implemented (weighted)'
         risk_treatment_rate: 'Risk Treatment Rate'
         asset_classification_rate: 'Asset Classification Rate'
         training_completion_rate: 'Training Completion Rate'

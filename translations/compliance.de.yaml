@@ -662,6 +662,10 @@ compliance:
         action:
             new: 'Neue Anforderung'
             create: 'Anforderung erstellen'
+        category:
+            information_security: 'Informationssicherheit'
+            prototype_protection: 'Prototypenschutz'
+            data_protection: 'Datenschutz'
         col:
             id: 'ID'
             title: 'Titel'
@@ -756,6 +760,7 @@ compliance:
         applicable_description: 'Diese Anforderung gilt für unsere Organisation'
         save_quick_update: 'Schnell-Update speichern'
     cross_framework:
+        covered_sentence: '%covered% von %total% Anforderungen abgedeckt (%percent% %)'
         exceeds_tooltip: 'Erweiterte Abdeckung: Quell-Framework deckt %pct%% des Ziel-Requirements ab — mehr als 100 % bedeutet, dass Source-Controls strenger sind als die Ziel-Anforderung.'
         source_target_label: 'Quell- und Ziel-Framework'
         table:

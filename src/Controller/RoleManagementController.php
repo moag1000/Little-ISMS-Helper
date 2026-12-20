@@ -144,7 +144,7 @@ class RoleManagementController extends AbstractController
     ): Response {
 
         // Define role templates
-        $templates = $this->getRoleTemplates();
+        $templates = $this->getRoleTemplates($translator);
 
         // Handle template application
         if ($request->isMethod('POST')) {
@@ -315,12 +315,12 @@ class RoleManagementController extends AbstractController
     /**
      * Define role templates with predefined permissions
      */
-    private function getRoleTemplates(): array
+    private function getRoleTemplates(TranslatorInterface $translator): array
     {
         return [
             'auditor' => [
-                'name' => 'Auditor',
-                'description' => 'Read-only access to all compliance and audit data',
+                'name' => $translator->trans('role.templates.auditor.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.auditor.description', [], 'role_management'),
                 'permissions' => [
                     'risk.view',
                     'asset.view',
@@ -333,8 +333,8 @@ class RoleManagementController extends AbstractController
                 ],
             ],
             'risk_manager' => [
-                'name' => 'Risk Manager',
-                'description' => 'Full access to risk management features',
+                'name' => $translator->trans('role.templates.risk_manager.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.risk_manager.description', [], 'role_management'),
                 'permissions' => [
                     'risk.view',
                     'risk.create',
@@ -351,8 +351,8 @@ class RoleManagementController extends AbstractController
                 ],
             ],
             'compliance_officer' => [
-                'name' => 'Compliance Officer',
-                'description' => 'Manage compliance requirements and audits',
+                'name' => $translator->trans('role.templates.compliance_officer.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.compliance_officer.description', [], 'role_management'),
                 'permissions' => [
                     'compliance.view',
                     'compliance.create',
@@ -371,8 +371,8 @@ class RoleManagementController extends AbstractController
                 ],
             ],
             'incident_manager' => [
-                'name' => 'Incident Manager',
-                'description' => 'Manage security incidents and responses',
+                'name' => $translator->trans('role.templates.incident_manager.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.incident_manager.description', [], 'role_management'),
                 'permissions' => [
                     'incident.view',
                     'incident.create',
@@ -385,8 +385,8 @@ class RoleManagementController extends AbstractController
                 ],
             ],
             'asset_manager' => [
-                'name' => 'Asset Manager',
-                'description' => 'Manage IT assets and inventory',
+                'name' => $translator->trans('role.templates.asset_manager.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.asset_manager.description', [], 'role_management'),
                 'permissions' => [
                     'asset.view',
                     'asset.create',
@@ -400,8 +400,8 @@ class RoleManagementController extends AbstractController
                 ],
             ],
             'readonly' => [
-                'name' => 'Read-Only User',
-                'description' => 'View-only access to basic features',
+                'name' => $translator->trans('role.templates.readonly.name', [], 'role_management'),
+                'description' => $translator->trans('role.templates.readonly.description', [], 'role_management'),
                 'permissions' => [
                     'dashboard.view',
                     'risk.view',

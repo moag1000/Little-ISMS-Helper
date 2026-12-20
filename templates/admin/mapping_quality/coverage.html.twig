@@ -55,6 +55,9 @@
                                 <td class="fa-table__cell fa-table__cell--num">
                                     <span class="fw-bold text-{{ covClass }}">{{ r.coverage_pct }}%</span>
                                     <div class="small text-muted">{{ r.covered }} / {{ r.source_total }}</div>
+                                    {% if r.in_review > 0 %}
+                                        <div class="small text-muted">{{ 'admin.mapping_quality.coverage.in_review'|trans({'%count%': r.in_review}, 'admin') }}</div>
+                                    {% endif %}
                                 </td>
                                 <td class="fa-table__cell">
                                     {# Stacked bar: high (success) | medium (warning) | low (secondary) #}

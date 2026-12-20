@@ -3,7 +3,7 @@
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_feature_card.html.twig' as _fa_feature_card %}
 
-{% block title %}BCM Data Reuse Insights{% endblock %}
+{% block title %}{{ 'bcm.title.data_reuse_insights'|trans({}, 'bcm') }}{% endblock %}
 
 {% block body %}
 <div class="container">
@@ -18,16 +18,16 @@
     {# Summary Cards #}
     <div class="kpi-grid">
         <div class="col-auto">
-            {{ _fa_feature_card.render({ label: 'Business Processes', value: total_processes, variant: 'primary' }) }}
+            {{ _fa_feature_card.render({ label: 'bcm.data_reuse.insights.kpi_processes'|trans({}, 'bcm'), value: total_processes, variant: 'primary' }) }}
         </div>
         <div class="col-auto">
-            {{ _fa_feature_card.render({ label: 'Assets Influenced', value: assets_influenced, variant: 'success' }) }}
+            {{ _fa_feature_card.render({ label: 'bcm.data_reuse.insights.kpi_assets'|trans({}, 'bcm'), value: assets_influenced, variant: 'success' }) }}
         </div>
         <div class="col-auto">
-            {{ _fa_feature_card.render({ label: 'Recommendations', value: insights|length, variant: 'info' }) }}
+            {{ _fa_feature_card.render({ label: 'bcm.data_reuse.insights.kpi_recommendations'|trans({}, 'bcm'), value: insights|length, variant: 'info' }) }}
         </div>
         <div class="col-auto">
-            {{ _fa_feature_card.render({ label: 'Data Reuse Rate', value: (assets_influenced > 0 ? (assets_influenced / total_processes * 100)|number_format(0) : 0) ~ '%', variant: 'warning' }) }}
+            {{ _fa_feature_card.render({ label: 'bcm.data_reuse.insights.kpi_per_process'|trans({}, 'bcm'), value: total_processes > 0 ? (assets_influenced / total_processes * 100)|round : 0, variant: 'warning' }) }}
         </div>
     </div>
 
@@ -35,34 +35,19 @@
     {% embed '_components/_card.html.twig' with {class: 'mb-lg'} %}
         {% block card_header %}
             <div class="card-header">
-                <h2>How Data Reuse Works</h2>
+                <h2>{{ 'bcm.data_reuse.insights.how_title'|trans({}, 'bcm') }}</h2>
             </div>
         {% endblock %}
         {% block card_body %}
-            <p>
-                <strong>The BCM module performs Business Impact Analysis (BIA)</strong> to determine how quickly business processes need to be recovered after a disruption (RTO - Recovery Time Objective).
-            </p>
-            <p>
-                <strong>This data is automatically reused</strong> to inform the availability protection requirements of supporting IT assets.
-                A business process with a low RTO (e.g., 1 hour) indicates that supporting assets need high availability ratings.
-            </p>
+            <p>{{ 'bcm.data_reuse.insights.how_bia'|trans({}, 'bcm') }}</p>
+            <p>{{ 'bcm.data_reuse.insights.how_reuse'|trans({}, 'bcm') }}</p>
             <div class="info-grid">
-                <div class="info-item">
-                    <strong>RTO ≤ 1 hour</strong>
-                    <p>Suggests Availability: {% include '_components/_badge.html.twig' with { variant: 'danger', content: '5 - Very High' } %}</p>
-                </div>
-                <div class="info-item">
-                    <strong>RTO ≤ 4 hours</strong>
-                    <p>Suggests Availability: {% include '_components/_badge.html.twig' with { variant: 'warning', content: '4 - High' } %}</p>
-                </div>
-                <div class="info-item">
-                    <strong>RTO ≤ 24 hours</strong>
-                    <p>Suggests Availability: {% include '_components/_badge.html.twig' with { variant: 'info', content: '3 - Medium' } %}</p>
-                </div>
-                <div class="info-item">
-                    <strong>RTO ≤ 72 hours</strong>
-                    <p>Suggests Availability: {% include '_components/_badge.html.twig' with { variant: 'success', content: '2 - Low' } %}</p>
-                </div>
+                {% for hours, level in {1: 5, 4: 4, 24: 3, 72: 2} %}
+                    <div class="info-item">
+                        <strong>{{ 'bcm.data_reuse.insights.rto'|trans({'%hours%': hours}, 'bcm') }}</strong>
+                        <p>{{ 'bcm.data_reuse.insights.suggests'|trans({'%level%': level ~ ' - ' ~ ('bcm.data_reuse.insights.level.l' ~ level)|trans({}, 'bcm')}, 'bcm') }}</p>
+                    </div>
+                {% endfor %}
             </div>
         {% endblock %}
     {% endembed %}
@@ -112,42 +97,32 @@
                             </div>
                         </td>
                         <td class="text-center">
-                            {% set availability_labels = {
-                                1: 'Very Low',
-                                2: 'Low',
-                                3: 'Medium',
-                                4: 'High',
-                                5: 'Very High'
-                            } %}
-                            {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(insight.current_availability|default('')), content: insight.current_availability ~ ' - ' ~ (availability_labels[insight.current_availability] ?? '—') } %}
+                            {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(insight.current_availability|default('')), content: insight.current_availability ? insight.current_availability ~ ' - ' ~ ('bcm.data_reuse.insights.level.l' ~ insight.current_availability)|trans({}, 'bcm') : '—' } %}
                         </td>
                         <td class="text-center">
-                            {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(availability.value|default('')), content: availability.value ~ ' - ' ~ (availability_labels[availability.value] ?? '—') } %}
+                            {% include '_components/_badge.html.twig' with { variant: pill_tone_severity(availability.value|default('')), content: availability.value ? availability.value ~ ' - ' ~ ('bcm.data_reuse.insights.level.l' ~ availability.value)|trans({}, 'bcm') : '—' } %}
                         </td>
                         <td>
                             {% if matchStatus == 'match' %}
                                 <div class="recommendation recommendation-match">
-                                    ✓ Current rating aligns with BCM data
+                                    ✓ {{ 'bcm.data_reuse.insights.match'|trans({}, 'bcm') }}
                                 </div>
                             {% else %}
                                 <div class="recommendation recommendation-mismatch">
-                                    <strong>Consider updating:</strong><br>
-                                    {{ availability.recommendation }}
+                                    <strong>{{ 'bcm.data_reuse.insights.update'|trans({'%level%': availability.recommendation}, 'bcm') }}</strong>
                                 </div>
                             {% endif %}
                             <small class="text-muted">{{ availability.reasoning }}</small>
                         </td>
                         <td class="text-center">
                             {% import '_components/_status_vocabulary.html.twig' as _vocab %}
-                            {{ _vocab.pill('confidence', availability.confidence, availability.confidence|upper, { noDot: true }) }}
+                            {{ _vocab.pill('confidence', availability.confidence, ('bcm.data_reuse.insights.confidence.' ~ availability.confidence)|trans({}, 'bcm'), { noDot: true }) }}
                         </td>
                     </tr>
                 {% else %}
                     <tr>
                         <td colspan="7" class="text-center text-muted">
-                            No BCM-based recommendations available.
-                            <br>
-                            Start by creating business processes and linking them to assets.
+                            {{ 'bcm.data_reuse.insights.empty'|trans({}, 'bcm') }}
                         </td>
                     </tr>
                 {% endfor %}
