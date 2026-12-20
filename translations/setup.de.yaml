@@ -395,8 +395,11 @@ setup:
     step9:
         title: 'Schritt 9: Basis-Daten - Deployment Wizard'
         header: 'Schritt 9: Basis-Daten importieren'
-        description: 'Die folgenden Basis-Daten sind für den Betrieb erforderlich und werden automatisch importiert.'
+        description: 'Die folgenden Basis-Daten sind für den Betrieb erforderlich und werden automatisch importiert. Die gewählten Rahmenwerke und ihre Zuordnungen werden dabei geladen.'
         data_to_import: 'Zu importierende Daten'
+        errors:
+            title: 'Nicht alles wurde importiert'
+            message: 'Zurück zu Schritt 9 und erneut importieren, oder später unter Admin > Compliance nachladen. Betroffen: %errors%'
         note:
             title: 'Hinweis'
             message: 'Diese Daten sind essentiell für den Betrieb und basieren auf offiziellen Standards (ISO 27001:2022). Der Import kann einige Minuten dauern.'
@@ -473,6 +476,7 @@ setup:
         activated_modules: 'Aktivierte Module'
         next_steps:
             title: 'Nächste Schritte'
+            second_factor: 'Zweiten Faktor einrichten: Admin-Konten kommen ohne ihn nicht weiter (NIS-2 Art. 21)'
             explore_dashboard: 'Dashboard erkunden'
             define_context: 'ISMS-Kontext definieren'
             capture_assets: 'Assets erfassen'

@@ -64,7 +64,7 @@ jobs:
           else
             echo "tier=3" >> "$GITHUB_OUTPUT"
           fi
-          if echo "$files" | grep -qE '^(migrations/|src/Entity/|src/Doctrine/|config/packages/doctrine|composer\.lock|scripts/deployment/|\.github/workflows/ci\.yml)'; then
+          if echo "$files" | grep -qE '^(migrations/|src/Entity/|src/Doctrine/|config/packages/doctrine|composer\.lock|scripts/deployment/|fixtures/installation_defaults\.json|\.github/workflows/ci\.yml)'; then
             echo "migrations=true" >> "$GITHUB_OUTPUT"
           else
             echo "migrations=false" >> "$GITHUB_OUTPUT"
@@ -134,6 +134,7 @@ jobs:
           APP_SECRET: ci_secret_for_fresh_install
         run: |
           php scripts/deployment/check_migrated_columns.php
+          php scripts/deployment/installation_defaults.php --check
           applied=$(mysql -h 127.0.0.1 -u root -proot_password -N -e "SELECT COUNT(*) FROM isms_fresh.doctrine_migration_versions;")
           onDisk=$(find migrations -name 'Version*.php' | wc -l | tr -d ' ')
           echo "applied=$applied on-disk=$onDisk"

@@ -18,10 +18,15 @@
                     </div>
                 {% endblock %}
                 {% block card_body %}
+                    {% import '_components/_fa_alert.html.twig' as _fa_alert %}
                     <div class="p-4">
                         <p class="lead mb-4">
                             {{ 'setup.step10.description'|trans({}, 'setup') }}
                         </p>
+
+                        {% if import_errors|default([]) is not empty %}
+                            {{ _fa_alert.render({ variant: 'danger', class: 'mb-4', title: 'setup.step9.errors.title'|trans({}, 'setup'), body: 'setup.step9.errors.message'|trans({ '%errors%': import_errors|join('; ') }, 'setup') }) }}
+                        {% endif %}
 
                         <div class="fa-alert fa-alert--warning" role="alert">
                             <i class="fa-icon fa-icon--status-warning fa-alert__icon" aria-hidden="true"></i>
