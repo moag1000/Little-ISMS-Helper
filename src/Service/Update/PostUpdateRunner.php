@@ -9,7 +9,9 @@ use App\Service\AuditLogger;
 use App\Service\Backup\BackupVersionInfo;
 use App\Service\SchemaMaintenanceService;
 use App\Service\SchemaSnapshotService;
+use App\Service\Compliance\KritisRequirementCatalogueRefresh;
 use App\Service\PolicyWizard\KritisTemplateCatalogueSync;
+use App\Service\Setup\InstallationDefaults;
 use App\Service\Tenant\TenantDefaults;
 use App\Service\TenantContext;
 use App\Service\Upload\ProtectedUploads;
@@ -29,7 +31,9 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  3. uploads that still lie in public/uploads moved to var/uploads,
  *  4. default rows (supplier criticality, incident SLA) for organisations that lack them
  *     (new organisations get them at creation; no page seeds them on a GET any more),
- *  5. legal anchors of the seeded KRITIS sector templates ({@see KritisTemplateCatalogueSync}).
+ *  5. legal anchors of the seeded KRITIS sector templates ({@see KritisTemplateCatalogueSync}),
+ *  6. templates and system roles an installation made by the setup wizard never got ({@see InstallationDefaults}),
+ *  7. KRITIS requirement catalogue, only where the framework is loaded ({@see KritisRequirementCatalogueRefresh}).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -58,6 +62,8 @@ class PostUpdateRunner
         private readonly string $projectDir,
         private readonly TenantDefaults $defaults,
         private readonly KritisTemplateCatalogueSync $kritisTemplates,
+        private readonly KritisRequirementCatalogueRefresh $kritisCatalogue,
+        private readonly InstallationDefaults $installationDefaults,
     ) {
     }
 
@@ -178,7 +184,9 @@ class PostUpdateRunner
                 $this->step($state, 'workflows', $this->workflowDefinitions(...));
                 $this->step($state, 'uploads', $this->protectUploads(...));
                 $this->step($state, 'defaults', $this->tenantDefaults(...));
+                $this->step($state, 'installation_defaults', $this->installationDefaults(...));
                 $this->step($state, 'policy_templates', $this->policyTemplates(...));
+                $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
             }
         });
 
@@ -281,6 +289,14 @@ class PostUpdateRunner
     }
 
     /** @return array{0: string, 1: string} */
+    protected function installationDefaults(): array
+    {
+        $written = $this->installationDefaults->seedMissingCatalogues();
+
+        return $written === 0 ? ['skipped', 'templates and system roles are present'] : ['ok', sprintf('%d missing default row(s) added', $written)];
+    }
+
+    /** @return array{0: string, 1: string} */
     protected function policyTemplates(): array
     {
         $changed = $this->kritisTemplates->sync();
@@ -292,5 +308,13 @@ class PostUpdateRunner
     {
         return is_file($this->projectDir . '/var/setup_complete.lock')
             || is_file($this->projectDir . '/config/setup_complete.lock');
+    }
+
+    /** @return array{0: string, 1: string} */
+    protected function kritisCatalogue(): array
+    {
+        return $this->kritisCatalogue->refresh()
+            ? ['ok', 'KRITIS requirement catalogue refreshed']
+            : ['skipped', 'KRITIS framework not loaded'];
     }
 }

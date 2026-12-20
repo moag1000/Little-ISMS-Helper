@@ -46,6 +46,20 @@ Branchen-Baselines je Organisation an die Erfüllungszeile. Jede Organisation be
 bisher sah; auf Mehr-Organisations-Instanzen sind die Werte danach getrennt. Die globale Anforderung
 behält nur das TISAX-Katalog-Soll; dafür ist kein Klick nötig.
 
+**Grunddaten für Installationen aus dem Einrichtungsassistenten.** Der Assistent legte das Datenbankschema an, ohne die Grunddaten
+der Migrationen zu schreiben, und lud die gewählten Rahmenwerke nicht. Neue Installationen bekommen jetzt beides, samt den 93 Maßnahmen
+aus Anhang A und der **MFA-Pflicht** für Admins, Super-Admins und Konzern-CISO. Bestehende Installationen: Richtlinien- und
+Benachrichtigungsvorlagen, Branchenpakete und Systemrollen, die ganz fehlen, ergänzt der automatische Update-Lauf (Schritt
+„installation_defaults“). Zwei Punkte bleiben Ihre Entscheidung: fehlende Rahmenwerke unter Admin > Compliance laden, und die
+MFA-Pflicht prüfen (Admin > Einstellungen > Sicherheit). Sie wird auf bestehenden Instanzen **nicht** von selbst eingeschaltet; nach dem
+Einschalten müssen die betroffenen Konten beim nächsten Aufruf einen zweiten Faktor einrichten. Installationen per Migration (Docker-Image, Plesk
+über die Kommandozeile) hatten die Grunddaten schon immer.
+
+**Update-Lauf auf Assistenten-Installationen.** Sechs Migrationen galten dort fälschlich als offen; jeder Update-Lauf brach mit
+„Duplicate column“ ab. Die Einträge werden beim nächsten Lauf (automatisch, `/quick-fix` oder `doctrine:migrations:migrate`) von selbst
+berichtigt. Außerdem liefen nach angewendeten Migrationen die übrigen automatischen Schritte nicht („unbuffered queries“); auch das ist
+behoben. Steht auf `/quick-fix` ein fehlgeschlagener Lauf, nach dem Update „Erneut ausführen“ drücken.
+
 **Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
 logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
 Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen
@@ -1082,4 +1096,4 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - Mehrere Webserver brauchen einen gemeinsamen Cache. Ein nackter Aufruf von `/logout` meldet nicht
   mehr ab, der Menülink schon. Der Lieferanten-Fragebogen-Link gilt 90 Tage.
 - KRITIS-Sektorprofile (Richtlinien-Generator): Paragrafen der BSI-KritisV, Schwellenwerte und das Prüfintervall (36 Monate nach BSIG § 39) sind am Gesetzestext korrigiert. Die rechtlichen Anker (Normverweis, Prüfintervall) bereits angelegter Vorlagen gleicht der automatische Update-Lauf nach dem Deploy an (Schritt „policy_templates“); die Texte kommen mit dem Code. Bereits erzeugte Richtlinien-Dokumente bleiben unberührt.
-- KRITIS-Anforderungskatalog und seine Zuordnungen zu ISO 27005 / ISO 22301 zitieren jetzt BSIG 2025 (§§ 30, 31, 32, 39, 65) statt der aufgehobenen §§ 8a, 8b, 14. Die Kennungen (`KRITIS-8a-*`) bleiben, bestehende Erfüllungsdaten bleiben erhalten. Nachweisintervall drei Jahre (§ 39), Meldestufen 24 h / 72 h / ein Monat (§ 32). Der Katalog wird beim nächsten Lauf von `app:load-kritis-requirements` aktualisiert; sonst ist nichts zu tun.
+- KRITIS-Anforderungskatalog und seine Zuordnungen zu ISO 27005 / ISO 22301 zitieren jetzt BSIG 2025 (§§ 30, 31, 32, 39, 65) statt der aufgehobenen §§ 8a, 8b, 14. Die Kennungen (`KRITIS-8a-*`) bleiben, bestehende Erfüllungsdaten bleiben erhalten. Nachweisintervall drei Jahre (§ 39), Meldestufen 24 h / 72 h / ein Monat (§ 32). Der automatische Update-Lauf nach dem Deploy liest den Katalog neu ein (Schritt „kritis_catalogue“), aber nur dort, wo das Rahmenwerk KRITIS bereits geladen ist; keine Kommandozeile nötig.
