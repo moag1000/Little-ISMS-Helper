@@ -3,6 +3,30 @@
 Alle wesentlichen Aenderungen an diesem Projekt werden in dieser Datei dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [4.3.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.2.1...v4.3.0) (2026-12-20)
+
+
+### Added
+
+* **update:** KRITIS-Anforderungskatalog nach dem Deploy automatisch neu einlesen ([#1389](https://github.com/moag1000/Little-ISMS-Helper/issues/1389)) ([7952e5c](https://github.com/moag1000/Little-ISMS-Helper/commit/7952e5cb0adcea35091bc835317f42fcf0719b69))
+
+
+### Fixed
+
+* **deps:** Symfony 7.4.27, Guzzle 8.8.1 und UX Turbo 3.9.1 gegen neue Sicherheitsmeldungen ([#1379](https://github.com/moag1000/Little-ISMS-Helper/issues/1379)) ([e0840dd](https://github.com/moag1000/Little-ISMS-Helper/commit/e0840dd82106faa2c91b36d9c9627623804f7302))
+* **docker:** PHP 8.6.1 (Sicherheitsrelease vom 17.12.2026) ([#1382](https://github.com/moag1000/Little-ISMS-Helper/issues/1382)) ([1ef1193](https://github.com/moag1000/Little-ISMS-Helper/commit/1ef11935d13436b45a6789cd417a2af0fb3f642e))
+* **migrations:** fehlende lock_version-Spalten nach Update auf 4.2.x ergänzt ([#1385](https://github.com/moag1000/Little-ISMS-Helper/issues/1385)) ([dffb578](https://github.com/moag1000/Little-ISMS-Helper/commit/dffb578f42c72540efc6f2a6f454ba0d14efa726))
+* Nachweise in docker-compose.yml dauerhaft, Loader-Knopf und Audit-Beispieldaten ([#1387](https://github.com/moag1000/Little-ISMS-Helper/issues/1387)) ([b9c35d8](https://github.com/moag1000/Little-ISMS-Helper/commit/b9c35d872551c193d2124079fe4e2316c4fd5e19))
+* **setup:** Neuinstallation bekommt Grunddaten, Rahmenwerke, Maßnahmen und MFA-Pflicht ([#1390](https://github.com/moag1000/Little-ISMS-Helper/issues/1390)) ([8b8d30b](https://github.com/moag1000/Little-ISMS-Helper/commit/8b8d30be668153509335831a44f53fefddc85a73))
+* **ui:** Kennzahlen, Skalen und Texte, die Falsches oder Englisches zeigten ([#1391](https://github.com/moag1000/Little-ISMS-Helper/issues/1391)) ([68a97b3](https://github.com/moag1000/Little-ISMS-Helper/commit/68a97b34ff0f0d7607d0c6cb46135a77f5e565f7))
+
+
+### Documentation
+
+* **kritis:** KRITIS-Katalog und Zuordnungen auf BSIG 2025 ([#1386](https://github.com/moag1000/Little-ISMS-Helper/issues/1386)) ([5707013](https://github.com/moag1000/Little-ISMS-Helper/commit/5707013b6544cad2de70b346cdc7cea6fe96a1c1))
+* README, Anleitungen und Screenshots auf Stand 4.2 gebracht ([#1388](https://github.com/moag1000/Little-ISMS-Helper/issues/1388)) ([3c39f60](https://github.com/moag1000/Little-ISMS-Helper/commit/3c39f60346daec4c13f4f8a326a06fc38daab054))
+* **skills:** Skills am Primärtext belegen (DSGVO, KritisV, ISO 22301/31000) ([#1384](https://github.com/moag1000/Little-ISMS-Helper/issues/1384)) ([f3758ed](https://github.com/moag1000/Little-ISMS-Helper/commit/f3758edab4d0eb1386097a17e842898fefd119cc))
+
 ## [4.2.1](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.2.0...v4.2.1) (2026-12-14)
 
 
