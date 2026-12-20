@@ -55,9 +55,10 @@ services:
       - "${APP_PORT:-8000}:80"
       - "${APP_PORT_HTTPS:-8443}:443"
     volumes:
-      # Named volumes for cache and logs
-      - var_cache:/var/www/html/var/cache
-      - var_log:/var/www/html/var/log
+      # Everything the application writes: evidence files, backups, settings (.env.local), setup state, logs
+      - app_data:/var/www/html/var
+      # Logos and profile pictures
+      - app_uploads:/var/www/html/public/uploads
     environment:
       # Note: APP_SECRET und DATABASE_URL werden vom Deployment Wizard konfiguriert
       APP_ENV: ${APP_ENV:-prod}
@@ -126,9 +127,9 @@ volumes:
   # ✅ Alle Volumes sind persistent - überleben docker-compose down und Reboot!
   db_data:
     driver: local
-  var_cache:
+  app_data:
     driver: local
-  var_log:
+  app_uploads:
     driver: local
 
 networks:

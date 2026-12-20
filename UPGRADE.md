@@ -103,6 +103,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Vor dem Update
 
+- **`docker-compose.yml` (App plus eigener Datenbank-Container): Dateien vor dem Update sichern.** Diese Datei hob bisher
+  nur Cache und Logs auf; hochgeladene Nachweise, Backups, `.env.local` und Logos lagen im Container und gingen beim
+  Neuanlegen verloren. Jetzt liegen sie in den Volumes `app_data` und `app_uploads`. Vor `docker compose up`, solange der
+  alte Container existiert: `docker cp isms-app:/var/www/html/var ./var-alt` und
+  `docker cp isms-app:/var/www/html/public/uploads ./uploads-alt`; danach `uploads`, `backups`, `.env.local` und
+  `setup_complete.lock` zurückkopieren. `docker-compose.prod.yml` und das einzelne Image sind nicht betroffen.
+
 - **Quick-Fix-Link sichern (S33):** Migrationen und Schema-Abgleich laufen nicht mehr ohne Anmeldung. Nach
   dem Update als Super-Admin anmelden (Quick-Fix-Seite: „Als Super-Admin anmelden“, danach geht es zurück zum
   Quick-Fix). Falls die Anmeldung nach dem Update scheitert: **vorher** unter Admin > Quick-Fix den
