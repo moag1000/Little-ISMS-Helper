@@ -45,12 +45,13 @@ class SchemaMaintenanceServiceLockTest extends TestCase
     public function withSchemaLockRunsAndReleasesWhenFree(): void
     {
         $conn = $this->createMock(\Doctrine\DBAL\Connection::class);
-        $conn->method('fetchOne')->willReturn(1);   // GET_LOCK acquired
-        $conn->method('quote')->willReturn("'quickfix_schema'");
         $released = false;
-        $conn->method('executeStatement')->willReturnCallback(function () use (&$released): int {
-            $released = true;
-            return 0;
+        // An unread SELECT result from executeStatement() would block every later query on MySQL.
+        $conn->expects(self::never())->method('executeStatement');
+        $conn->method('fetchOne')->willReturnCallback(static function (string $sql) use (&$released): int {
+            $released = $released || str_contains($sql, 'RELEASE_LOCK');
+
+            return 1;
         });
 
         $service = $this->makeServiceWithConnection($conn);

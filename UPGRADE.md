@@ -55,6 +55,11 @@ MFA-Pflicht prüfen (Admin > Einstellungen > Sicherheit). Sie wird auf bestehend
 Einschalten müssen die betroffenen Konten beim nächsten Aufruf einen zweiten Faktor einrichten. Installationen per Migration (Docker-Image, Plesk
 über die Kommandozeile) hatten die Grunddaten schon immer.
 
+**Update-Lauf auf Assistenten-Installationen.** Sechs Migrationen galten dort fälschlich als offen; jeder Update-Lauf brach mit
+„Duplicate column“ ab. Die Einträge werden beim nächsten Lauf (automatisch, `/quick-fix` oder `doctrine:migrations:migrate`) von selbst
+berichtigt. Außerdem liefen nach angewendeten Migrationen die übrigen automatischen Schritte nicht („unbuffered queries“); auch das ist
+behoben. Steht auf `/quick-fix` ein fehlgeschlagener Lauf, nach dem Update „Erneut ausführen“ drücken.
+
 **Update-Snapshots (S40).** Kein Klick. Der Datenbank-Abzug vor Migrationen (`var/quickfix-snapshots/`, auch der
 logische Ersatz, der früher in `var/backups/` lag) ist jetzt nur für den Web-/Worker-Benutzer lesbar (Ordner 0700,
 Dateien 0600) und wird nach 7 Tagen gelöscht (Scheduler `app:snapshots:purge` 03:25, zusätzlich vor jedem neuen
