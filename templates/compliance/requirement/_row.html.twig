@@ -20,9 +20,9 @@
             <span class="text-muted">—</span>
         {% endif %}
     </td>
-    <td>{{ requirement.category|default('—') }}</td>
+    <td>{{ requirement.category in ['information_security', 'prototype_protection', 'data_protection'] ? ('compliance.requirement.category.' ~ requirement.category)|trans({}, 'compliance') : requirement.category|default('—') }}</td>
     <td>
-        <span class="{{ badge_priority(requirement.priority) }}">{{ requirement.priority }}</span>
+        <span class="{{ badge_priority(requirement.priority) }}">{{ requirement.priority in ['critical', 'high', 'medium', 'low'] ? ('compliance.requirement.priority.' ~ requirement.priority)|trans({}, 'compliance') : requirement.priority|default('—') }}</span>
     </td>
     <td>
         {% if fulfillment %}
@@ -37,7 +37,7 @@
                         class: 'progress-h-20',
                     }) }}
                 </div>
-                <small class="text-muted">{{ fulfillment.status }}</small>
+                <small class="text-muted">{{ ('compliance.fulfillment_rule.status.' ~ fulfillment.status)|trans({}, 'compliance') }}</small>
             </div>
         {% else %}
             <span class="text-muted">—</span>

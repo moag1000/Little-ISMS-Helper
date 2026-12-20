@@ -662,6 +662,10 @@ compliance:
         action:
             new: 'New Requirement'
             create: 'Create Requirement'
+        category:
+            information_security: 'Information security'
+            prototype_protection: 'Prototype protection'
+            data_protection: 'Data protection'
         col:
             id: 'ID'
             title: 'Title'
@@ -756,6 +760,7 @@ compliance:
         applicable_description: 'This requirement applies to our organization'
         save_quick_update: 'Save Quick Update'
     cross_framework:
+        covered_sentence: '%covered% of %total% requirements covered (%percent% %)'
         exceeds_tooltip: 'Extended coverage: source framework covers %pct%% of the target requirement — over 100 % means source controls are stricter than the target requires.'
         source_target_label: 'Source and Target Framework'
         table:

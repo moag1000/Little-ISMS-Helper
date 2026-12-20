@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 {% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 
-{% block title %}Compliance Requirements{% endblock %}
+{% block title %}{{ 'compliance.requirement.index_title'|trans({}, 'compliance') }}{% endblock %}
 
 {% block body %}
 <div class="container-fluid mt-4">
@@ -68,14 +68,14 @@
             } %}
                 {% block table_head %}
                     <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Title</th>
-                        <th scope="col">Framework</th>
-                        <th scope="col">Category</th>
-                        <th scope="col">Priority</th>
-                        <th scope="col">Fulfillment</th>
-                        <th scope="col">Applicable</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col">{{ 'compliance.requirement.col.id'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.title'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.framework'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.category'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.priority'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.fulfillment'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'compliance.requirement.col.applicable'|trans({}, 'compliance') }}</th>
+                        <th scope="col">{{ 'common.actions'|trans({}, 'messages') }}</th>
                     </tr>
                 {% endblock %}
                 {% block table_body_attrs %}id="compliance-requirement-rows"{% endblock %}

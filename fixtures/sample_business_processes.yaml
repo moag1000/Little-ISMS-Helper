@@ -6,9 +6,9 @@ business_processes:
     rto: 4
     rpo: 1
     mtpd: 8
-    reputationalImpact: 8
-    regulatoryImpact: 6
-    operationalImpact: 9
+    reputationalImpact: 4
+    regulatoryImpact: 3
+    operationalImpact: 5
     dependenciesUpstream: 'CRM-System, ERP-System, Warenwirtschaft'
     recoveryStrategy: 'Manuelle Bearbeitung mit Backup-System, Auslagerung an Partnerunternehmen'
 
@@ -19,9 +19,9 @@ business_processes:
     rto: 8
     rpo: 4
     mtpd: 24
-    reputationalImpact: 7
-    regulatoryImpact: 4
-    operationalImpact: 8
+    reputationalImpact: 4
+    regulatoryImpact: 2
+    operationalImpact: 4
     dependenciesUpstream: 'E-Mail-Server, Internet-Anbindung, Active Directory'
     recoveryStrategy: 'Failover auf Backup-Mail-Server, Nutzung von Webmail'
 
@@ -32,9 +32,9 @@ business_processes:
     rto: 48
     rpo: 24
     mtpd: 120
-    reputationalImpact: 8
-    regulatoryImpact: 9
-    operationalImpact: 6
+    reputationalImpact: 4
+    regulatoryImpact: 5
+    operationalImpact: 3
     dependenciesUpstream: 'Personalverwaltungssystem, Zeiterfassung, Bankverbindung'
     recoveryStrategy: 'Manuelle Abrechnung, Auslagerung an externen Dienstleister'
 
@@ -45,9 +45,9 @@ business_processes:
     rto: 2
     rpo: 1
     mtpd: 4
-    reputationalImpact: 9
-    regulatoryImpact: 5
-    operationalImpact: 10
+    reputationalImpact: 5
+    regulatoryImpact: 3
+    operationalImpact: 5
     dependenciesUpstream: 'Webserver, Datenbank, Zahlungsdienstleister, Warenwirtschaft'
     recoveryStrategy: 'Automatischer Failover auf Cloud-Infrastruktur'
 
@@ -58,9 +58,9 @@ business_processes:
     rto: 24
     rpo: 8
     mtpd: 72
-    reputationalImpact: 6
-    regulatoryImpact: 9
-    operationalImpact: 7
+    reputationalImpact: 3
+    regulatoryImpact: 5
+    operationalImpact: 4
     dependenciesUpstream: 'ERP-System, Buchhaltungssoftware, Bankverbindung'
     recoveryStrategy: 'Wiederherstellung aus Backup, manuelle Buchungen'
 
@@ -71,9 +71,9 @@ business_processes:
     rto: 8
     rpo: 24
     mtpd: 48
-    reputationalImpact: 5
-    operationalImpact: 7
-    regulatoryImpact: 3
+    reputationalImpact: 3
+    operationalImpact: 4
+    regulatoryImpact: 2
     dependenciesUpstream: 'Ticketsystem, Fernwartungs-Tools, Wissensdatenbank'
     recoveryStrategy: 'Manuelle Ticketerfassung, Priorisierung kritischer Anfragen'
 
@@ -84,9 +84,9 @@ business_processes:
     rto: 48
     rpo: 8
     mtpd: 168
-    reputationalImpact: 5
-    regulatoryImpact: 2
-    operationalImpact: 5
+    reputationalImpact: 3
+    regulatoryImpact: 1
+    operationalImpact: 3
     dependenciesUpstream: 'Entwicklungsumgebung, Versionskontrolle, Testumgebung'
     recoveryStrategy: 'Arbeit von alternativen Standorten, Cloud-Entwicklungsumgebung'
 
@@ -97,9 +97,9 @@ business_processes:
     rto: 4
     rpo: 2
     mtpd: 12
-    reputationalImpact: 7
-    regulatoryImpact: 8
-    operationalImpact: 10
+    reputationalImpact: 4
+    regulatoryImpact: 4
+    operationalImpact: 5
     dependenciesUpstream: 'Backup-Server, Backup-Software, Offsite-Storage'
     recoveryStrategy: 'Sekundäres Backup-System, Cloud-Backup als Fallback'
 
@@ -110,9 +110,9 @@ business_processes:
     rto: 4
     rpo: 2
     mtpd: 16
-    reputationalImpact: 9
-    regulatoryImpact: 5
-    operationalImpact: 8
+    reputationalImpact: 5
+    regulatoryImpact: 3
+    operationalImpact: 4
     dependenciesUpstream: 'CRM-System, Telefonie, E-Mail-System'
     recoveryStrategy: 'Umleitung an externes Call-Center, Mobiltelefone als Backup'
 
@@ -123,8 +123,8 @@ business_processes:
     rto: 24
     rpo: 8
     mtpd: 72
-    reputationalImpact: 8
-    regulatoryImpact: 10
-    operationalImpact: 6
+    reputationalImpact: 4
+    regulatoryImpact: 5
+    operationalImpact: 3
     dependenciesUpstream: 'Datenschutz-Management-Tool, Dokumentenmanagementsystem'
     recoveryStrategy: 'Manuelle Bearbeitung, Priorisierung gesetzlicher Fristen'

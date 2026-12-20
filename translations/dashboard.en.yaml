@@ -143,8 +143,8 @@ dashboard:
       danger: Critical
       info: Info
   kpi:
-    control_compliance: Control Compliance
-    control_compliance_weighted: Control Compliance (weighted)
+    control_compliance: 'Controls implemented'
+    control_compliance_weighted: 'Controls implemented (weighted)'
     controls_implemented: Controls Implemented
     residual_risk_exposure: Residual Risk Exposure
     isms_health_score: ISMS Health Score

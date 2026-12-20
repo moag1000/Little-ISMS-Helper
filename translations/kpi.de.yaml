@@ -8,7 +8,7 @@ kpi:
         disabled: "MRIS-KPIs sind für diese Organisation deaktiviert. Aktivierung über die Organisations-Einstellungen."
         saved: "Manuelle MRIS-KPI-Werte gespeichert."
     # Core KPIs
-    control_compliance: "Control-Compliance"
+    control_compliance: 'Maßnahmen umgesetzt'
     controls_implemented: "Implementierte Controls"
 
     # Risk Management KPIs

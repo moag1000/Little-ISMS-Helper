@@ -532,7 +532,8 @@ admin:
             min_score: 'Min. MQS'
             all: '— alle —'
         col:
-            source_target: 'Source → Target'
+            in_review: '+ %count% nur als Entwurf'
+            source_target: 'Quelle → Ziel'
             relationship: 'Beziehung'
             confidence: 'Konfidenz'
             lifecycle: 'Lifecycle'
@@ -557,20 +558,20 @@ admin:
         recomputed: '%count% Mapping-MQS-Scores neu berechnet.'
         coverage_title: 'Coverage-Übersicht'
         coverage_button: 'Coverage-Übersicht'
-        coverage_description: 'Aggregat pro Framework-Paar — wie viele Source-Items abgedeckt, mit welcher Konfidenz, was bleibt offen? Antwortet die Board-Frage „Wie viel von Y ist durch X abgedeckt — und wie sicher sind wir uns dabei?"'
+        coverage_description: 'Aggregat pro Framework-Paar — wie viele Anforderungen abgedeckt, mit welcher Konfidenz, was bleibt offen? Antwortet die Board-Frage „Wie viel von Y ist durch X abgedeckt — und wie sicher sind wir uns dabei?"'
         coverage_empty: 'Keine Cross-Framework-Mappings vorhanden. Importiere Library-Files via app:mapping:library:import.'
         coverage:
-            source_target: 'Source → Target'
+            source_target: 'Quelle → Ziel'
             coverage: 'Abdeckung'
             distribution: 'Konfidenz-Verteilung'
             unmapped: 'Lücke'
-            items: 'Source-Items'
-            high: 'high'
-            medium: 'medium'
-            low: 'low'
+            items: 'Anforderungen'
+            high: 'hoch'
+            medium: 'mittel'
+            low: 'niedrig'
             gap: 'ohne Mapping'
             legend_title: 'Hinweis'
-            legend: 'Coverage = Anteil der Source-Items mit ≥1 published/approved-Mapping. Konfidenz-Verteilung zeigt wie sicher die Mappings sind.'
+            legend: 'Abdeckung = Anteil der Anforderungen mit mindestens einer freigegebenen Zuordnung; Entwürfe zählen nicht. Konfidenz-Verteilung zeigt wie sicher die Mappings sind.'
 
     sample_data:
         framework_not_found: 'Framework %code% nicht gefunden – nichts zu entfernen.'
@@ -1868,8 +1869,8 @@ kpi_threshold:
     hint:
         thresholds: 'Good-Schwelle muss ≥ Warning-Schwelle sein. Werte unterhalb Warning werden als "danger" eingestuft.'
     key:
-        control_compliance: 'Control-Compliance'
-        control_compliance_weighted: 'Control-Compliance (gewichtet)'
+        control_compliance: 'Maßnahmen umgesetzt'
+        control_compliance_weighted: 'Maßnahmen umgesetzt (gewichtet)'
         risk_treatment_rate: 'Risiko-Behandlungsrate'
         asset_classification_rate: 'Asset-Klassifizierungsrate'
         training_completion_rate: 'Schulungs-Abschlussrate'

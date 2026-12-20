@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace App\Service\Compliance;
 
 use App\Entity\ComplianceFramework;
+use App\Entity\ComplianceMapping;
 use App\Entity\ComplianceRequirement;
 use App\Repository\ComplianceMappingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
  * Framework-pair coverage and confidence distribution for the mapping-quality
- * coverage page. Three grouped queries for all pairs instead of four per
+ * coverage page. Four grouped queries for all pairs instead of four per
  * pair; counts only mappings and requirements visible to the current tenant.
+ * Coverage means released mappings (approved, published); requirements whose only mappings still wait for
+ * review are reported apart.
  */
 final class MappingCoverageMatrix
 {
@@ -26,7 +29,7 @@ final class MappingCoverageMatrix
     /**
      * @param list<ComplianceFramework> $frameworks
      * @return list<array{source: ComplianceFramework, target: ComplianceFramework, source_total: int,
-     *     covered: int, unmapped: int, coverage_pct: float, high: int, medium: int, low: int}>
+     *     covered: int, in_review: int, unmapped: int, coverage_pct: float, high: int, medium: int, low: int}>
      */
     public function rows(array $frameworks): array
     {
@@ -44,10 +47,17 @@ final class MappingCoverageMatrix
                 ->andWhere('IDENTITY(sr.framework) != IDENTITY(tr.framework)'),
         );
 
-        $covered = [];
+        $released = [];
+        foreach ($base()->select('IDENTITY(sr.framework) AS sf, IDENTITY(tr.framework) AS tf, COUNT(DISTINCT sr.id) AS n')
+            ->andWhere('cm.lifecycleState IN (:released)')
+            ->setParameter('released', ComplianceMapping::OPERATIONAL_STATES)
+            ->groupBy('sf, tf')->getQuery()->getArrayResult() as $r) {
+            $released[(int) $r['sf']][(int) $r['tf']] = (int) $r['n'];
+        }
+        $mapped = [];
         foreach ($base()->select('IDENTITY(sr.framework) AS sf, IDENTITY(tr.framework) AS tf, COUNT(DISTINCT sr.id) AS n')
             ->groupBy('sf, tf')->getQuery()->getArrayResult() as $r) {
-            $covered[(int) $r['sf']][(int) $r['tf']] = (int) $r['n'];
+            $mapped[(int) $r['sf']][(int) $r['tf']] = (int) $r['n'];
         }
         $confidence = [];
         foreach ($base()->select('IDENTITY(sr.framework) AS sf, IDENTITY(tr.framework) AS tf, cm.confidence AS c, COUNT(cm.id) AS n')
@@ -56,19 +66,21 @@ final class MappingCoverageMatrix
         }
 
         $rows = [];
-        foreach ($covered as $sf => $targets) {
+        foreach ($mapped as $sf => $targets) {
             foreach ($targets as $tf => $count) {
                 if (!isset($byId[$sf], $byId[$tf]) || $count === 0) {
                     continue;
                 }
                 $total = $totals[$sf] ?? 0;
+                $covered = $released[$sf][$tf] ?? 0;
                 $rows[] = [
                     'source' => $byId[$sf],
                     'target' => $byId[$tf],
                     'source_total' => $total,
-                    'covered' => $count,
+                    'covered' => $covered,
+                    'in_review' => $count - $covered,
                     'unmapped' => $total - $count,
-                    'coverage_pct' => round($total > 0 ? ($count / $total) * 100 : 0, 1),
+                    'coverage_pct' => round($total > 0 ? ($covered / $total) * 100 : 0, 1),
                     'high' => $confidence[$sf][$tf]['high'] ?? 0,
                     'medium' => $confidence[$sf][$tf]['medium'] ?? 0,
                     'low' => $confidence[$sf][$tf]['low'] ?? 0,
