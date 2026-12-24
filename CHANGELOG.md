@@ -3,6 +3,28 @@
 Alle wesentlichen Aenderungen an diesem Projekt werden in dieser Datei dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [5.0.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.3.0...v5.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* PHP 8.4 wird nicht mehr unterstützt.
+
+### Added
+
+* PHP 8.5 als Minimum, CI testet auf 8.6 wie das Docker-Image ([#1381](https://github.com/moag1000/Little-ISMS-Helper/issues/1381)) ([1864846](https://github.com/moag1000/Little-ISMS-Helper/commit/18648460ea945fe7d152c1aab8cc2a21755343df))
+
+
+### Fixed
+
+* **deps:** Twig 3.32.1, phpseclib 3.0.60, pki-framework 1.7.0 for open advisories ([#1408](https://github.com/moag1000/Little-ISMS-Helper/issues/1408)) ([5d3740f](https://github.com/moag1000/Little-ISMS-Helper/commit/5d3740fc5b57fd6d1c79ae8857571e98e73b57dc))
+
+
+### Documentation
+
+* **dora:** back Level-2 acts and ESA oversight statements with filed primary texts ([#1410](https://github.com/moag1000/Little-ISMS-Helper/issues/1410)) ([f54e334](https://github.com/moag1000/Little-ISMS-Helper/commit/f54e33488c649825e81b51b070b08656eb9e43fe))
+* **plesk:** Composer-Aufruf, der auf Plesk wirklich installiert ([#1400](https://github.com/moag1000/Little-ISMS-Helper/issues/1400)) ([14afd9f](https://github.com/moag1000/Little-ISMS-Helper/commit/14afd9f3bf74b3e1f943ef8b7a072d4f2bd09224))
+
 ## [4.3.0](https://github.com/moag1000/Little-ISMS-Helper/compare/v4.2.1...v4.3.0) (2026-12-20)
 
 

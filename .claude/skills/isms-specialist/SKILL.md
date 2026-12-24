@@ -250,7 +250,7 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 - **Published**: Official Journal L 333, December 27, 2022
 - **Application Date**: January 17, 2025 (✅ **IN FORCE since January 2025**)
 - **Official Text**: https://eur-lex.europa.eu/eli/reg/2022/2554/oj
-- **Current Status (August 2026)**: Fully enforced. ESA oversight of critical ICT third-party providers became operational in 2026 (Joint Examination Teams, on-site inspections, annual risk analyses).
+- **Current Status**: see `DORA_REFERENCE.md` (one place; sources in `docs/compliance/rechtstexte/`). Full oversight operation in 2026 is the ESAs' plan of May 2025, not a verified fact.
 
 **Scope**:
 - Banks, insurance companies, investment firms
@@ -261,8 +261,8 @@ Keep only enough to recognise a user's legacy vocabulary and redirect:
 **Enforcement Status (Stand 2026-12, Quellen: ESAs/EBA-Pressemeldungen; Sekundärliteratur nicht gegen Primärtexte geprüft):**
 - DORA gilt voll seit 17.01.2025.
 - 18.11.2025: ESAs benennen die ersten kritischen IKT-Drittdienstleister (CTPP, Art. 31), 19 Anbieter (Liste der ESAs nach Art. 31(9), am Dokument gelesen, `docs/compliance/rechtstexte/DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf`): Accenture plc, Amazon Web Services EMEA Sarl, Bloomberg L.P., Capgemini SE, Colt Technology Services, Deutsche Telekom AG, Equinix (EMEA) B.V., Fidelity National Information Services, Inc., Google Cloud EMEA Limited, International Business Machine Corporation, InterXion HeadQuarters B.V., Kyndryl Inc., LSEG Data and Risk Limited, Microsoft Ireland Operations Limited, NTT DATA Inc., Oracle Nederland B.V., Orange SA, SAP SE, Tata Consultancy Services Limited. Weitere Angaben nur aus der Liste, nicht aus dem Gedächtnis.
-- 2026: erster Aufsichtszyklus der CTPP (Lead Overseer, Joint Examination Teams). Die ESAs-Agenda 2027 nennt Update der CTPP-Liste und zweiten Zyklus.
-- Informationsregister (RoI): jährlicher Zyklus, zweite Erhebung Stichtag 31.12.2025, nationale Meldung an ESAs bis 31.03.2026. Nächster Stichtag 31.12.2026. Hinweis auf eine mögliche ITS-/RTS-Ablehnung durch die Kommission (nur Sekundärquelle, Juli 2026) beobachten, nicht als Tatsache nennen.
+- 2026: erster Aufsichtszyklus der CTPP war geplant (ESAs-Workshop 14.05.2025, `docs/compliance/rechtstexte/DORA_ESAs_Workshop_Ueberwachung_CTPP_2025-05-14_EN.pdf`). Tatsächlicher Start und eine „ESAs-Agenda 2027“: nicht am Primärtext belegt.
+- Informationsregister (RoI): jährlich, Stichtag 31.12. des Vorjahres, Meldung der Behörden an die ESAs bis 31.03. (erste Erhebung 2025: Stichtag 31.03.2025, bis 30.04.2025). Quelle: Beschluss ESA 2024 22, Art. 4 und 5, `docs/compliance/rechtstexte/DORA_ESAs_Beschluss_2024-22_Meldung_Informationsregister_EN.pdf`. Daraus: Erhebung 2026 mit Stichtag 31.12.2025 bis 31.03.2026, nächster Stichtag 31.12.2026. Hinweis auf eine mögliche ITS-/RTS-Ablehnung durch die Kommission (nur Sekundärquelle, Juli 2026) beobachten, nicht als Tatsache nennen.
 - 03.06.2026: erster ESAs-Bericht zu schweren IKT-Vorfällen (3.383 Meldungen laut Pressemeldung).
 - 18.09.2026: EBA/GL/2026/09 Drittparteien-Risikomanagement für **Nicht-IKT**-Dienste (löst Outsourcing-Leitlinien 2019 ab, noch nicht anwendbar). IKT-Dienste bleiben DORA. Betrifft MaRisk AT 9 / Nicht-IKT-Auslagerung.
 - 19.11.2025: Digital-Omnibus-Vorschlag der Kommission (zentrale Meldestelle bei ENISA für NIS2/DSGVO/DORA u. a.), in Verhandlung; bis zur Annahme ändern sich die DORA-Meldepflichten nicht. Status vor Aussagen neu prüfen.

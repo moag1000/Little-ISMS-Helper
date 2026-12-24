@@ -10,7 +10,7 @@
 - **Entry into Force**: January 16, 2023
 - **Application Date**: ✅ **January 17, 2025** (fully applicable)
 - **Official Text**: https://eur-lex.europa.eu/eli/reg/2022/2554/oj
-- **Current Status (August 2026)**: Fully enforced. ESA oversight of critical ICT third-party providers became operational in 2026 — Joint Examination Teams (ESA staff + national authorities), on-site inspections, annual risk analyses. Operational responsibility stays with the outsourcing institution.
+- **Current Status (2026-12)**: Applicable since 17 Jan 2025 (Art. 64). 19 CTPPs designated (see *Enforcement Status*). The ESAs planned full oversight operation for 2026 (risk assessment and planning, examinations by Joint Examination Teams, recommendations; `docs/compliance/rechtstexte/DORA_ESAs_Workshop_Ueberwachung_CTPP_2025-05-14_EN.pdf`, slide "First year of the CTPPs oversight – envisaged roadmap"). That is a plan of May 2025; that oversight actually started is **nicht am Primärtext belegt**. Operational responsibility stays with the financial entity (DORA Art. 28(1)(a)).
 
 ## Scope of Application
 
@@ -184,20 +184,19 @@ Must include:
 **Section II: Oversight Framework (Articles 31-44)**
 
 **Article 31: Designation of Critical ICT Third-Party Providers**
-- ESAs jointly designate CTPPs
-- Criteria: systemic importance, substitutability, number of financial entities served
-- **Current Status (August 2026)**: 19 CTPPs designated on 18 November 2025; oversight operational since 2026
+- ESAs designate CTPPs through the Joint Committee on recommendation of the Oversight Forum and appoint a Lead Overseer per CTPP (Art. 31(1)(a), (b))
+- Criteria (Art. 31(2)): systemic impact, systemic character of the financial entities relying on the provider, reliance for critical or important functions, degree of substitutability; detailed in CDR 2024/1502 (`docs/compliance/rechtstexte/DORA_DelVO_2024-1502_Kriterien_kritische_IKT-DL_DE.pdf`)
+- **Status**: 19 CTPPs designated, list under Art. 31(9) dated 18 Nov 2025 (see *Enforcement Status*)
 
 **Article 32: Structure of Oversight Framework**
-- Lead Overseer appointed by ESAs
-- Oversight activities coordinated
+- Oversight Forum under the Joint Committee prepares decisions and recommendations
+- Joint Examination Teams (Art. 40(1)): composition and tasks in CDR 2025/420 (`docs/compliance/rechtstexte/DORA_DelVO_2025-420_RTS_Gemeinsames_Untersuchungsteam_DE.pdf`)
 
 **Article 33-44: Oversight Mechanisms**
-- General requests for information (Art. 35)
-- On-site inspections (Art. 37)
-- Off-site supervision
-- Recommendations (Art. 42)
-- Penalties up to €5M or 1% of total worldwide turnover (Art. 35)
+- Tasks of the Lead Overseer (Art. 33), powers (Art. 35, incl. recommendations under Art. 35(1)(d))
+- Requests for information (Art. 37), general investigations (Art. 38), inspections incl. on-site (Art. 39), ongoing oversight (Art. 40)
+- Follow-up by competent authorities (Art. 42), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
+- Periodic penalty payment on a CTPP (Art. 35(6)–(8)): daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most six months. DORA sets **no** fixed euro maximum for CTPPs.
 
 ### Chapter VI: Information Sharing Arrangements (Articles 45-49)
 
@@ -205,52 +204,32 @@ Must include:
 - Financial entities may exchange cyber threat intelligence
 - Effective mechanisms for sharing
 
-**Article 46: Conditions**
-- Trust frameworks
-- Legitimate interest
-
-**Article 47: Participants**
-- Financial entities, public authorities, service providers
+(Chapter VI has this one article; Art. 46 ff. belong to Chapter VII.)
 
 ### Chapter VII: Competent Authorities (Articles 50-54)
 
-**Article 50: Competent Authorities**
-- Designation by Member States
-- Powers and responsibilities
+**Article 46: Competent Authorities** — the sectoral supervisors of each kind of financial entity
 
-**Article 51: Lead Overseer**
-- Appointed by ESAs for each CTPP
-- Coordination of oversight activities
+**Article 47–49**: cooperation with NIS 2 structures (Art. 47), between authorities (Art. 48), cross-sector exercises (Art. 49)
 
-## Enforcement Status (August 2026)
+**Article 50–54: Administrative and criminal penalties** — Member States lay down the penalties (Art. 50(3)), see *Penalties* below; exercise of the powers (Art. 51), criminal penalties (Art. 52), publication (Art. 54)
 
-### Active Enforcement
-- ✅ DORA fully applicable since **January 17, 2025**
-- ✅ Penalties active:
-  - Financial entities: Up to **2% of total annual worldwide turnover**
-  - CTPPs: Up to **€5 million** or **1% of average daily worldwide turnover**
-- ✅ Supervisory authorities conducting inspections
+## Enforcement Status (2026-12, belegt nur, was eine Datei in `docs/compliance/rechtstexte/` nennt)
 
-### Critical Third-Party Providers Designated (November 18, 2025)
-**19 CTPPs identified**, including:
-1. Amazon Web Services (AWS)
-2. Google Cloud Platform
-3. Microsoft Azure
-4. Oracle Cloud
-5. SAP
-6. Deutsche Telekom
-7. IBM Cloud
-8. Salesforce
-9. Other major cloud/platform providers
+### Applicable
+- ✅ DORA applies from **17 January 2025** (Art. 64, `docs/compliance/rechtstexte/DORA_VO_2022-2554_DE.pdf`)
+- Penalties: see *Penalties (Article 50)* below. DORA itself sets no percentage or euro maximum for financial entities; the figures live in national law (for Germany not checked here, **nicht am Primärtext belegt**).
+- Supervisory inspections by competent authorities: **nicht am Primärtext belegt** (no ESA or authority report in the folder)
 
-### Register of Information Deadline
-- **April 30, 2025**: Competent authorities must report registers to ESAs
-- Financial entities must maintain current register of ICT contractual arrangements
+### Critical ICT Third-Party Providers designated (list of 18 November 2025)
+**19 CTPPs**, list under Art. 31(9) (`docs/compliance/rechtstexte/DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf`, alphabetical, verbatim): Accenture plc, Amazon Web Services EMEA Sarl, Bloomberg L.P., Capgemini SE, Colt Technology Services, Deutsche Telekom AG, Equinix (EMEA) B.V., Fidelity National Information Services, Inc., Google Cloud EMEA Limited, International Business Machine Corporation, InterXion HeadQuarters B.V., Kyndryl Inc., LSEG Data and Risk Limited, Microsoft Ireland Operations Limited, NTT DATA Inc., Oracle Nederland B.V., Orange SA, SAP SE, Tata Consultancy Services Limited. The ESAs update the list; check the source address in the folder README for a newer version before quoting it.
 
-### EU Commission Infringement Procedures
-- **March 27, 2025**: 13 Member States notified for incomplete transposition:
-  - Belgium, Bulgaria, Denmark, Greece, Spain, France, Latvia, Lithuania, Malta, Poland, Portugal, Romania, Slovenia
-- Formal notice letters sent
+### Register of Information
+- Financial entities maintain the register of all ICT contractual arrangements (Art. 28(3)); templates in CIR 2024/2956 (`docs/compliance/rechtstexte/DORA_DVO_2024-2956_ITS_Informationsregister_DE.pdf`)
+- Competent authorities report the registers to the ESAs annually by **31 March**, reference date 31 December of the previous year; first submission 2025: by **30 April 2025**, reference date 31 March 2025 (Decision ESA 2024 22 of 8 Nov 2024, Art. 4 and 5, `docs/compliance/rechtstexte/DORA_ESAs_Beschluss_2024-22_Meldung_Informationsregister_EN.pdf`)
+
+### Infringement procedures against Member States
+- A Commission package of 27 March 2025 against 13 Member States for incomplete transposition: **nicht am Primärtext belegt** (no Commission document in the folder; DORA itself is a regulation, a transposition procedure could only concern the amending Directive (EU) 2022/2556). Do not cite until a source is filed.
 
 ## ISO 27001:2022 Mapping
 
@@ -299,13 +278,11 @@ Must include:
 ## Penalties (Article 50)
 
 ### Financial Entities
-- **Serious breaches**: Up to 2% of total annual worldwide turnover
-- **Other breaches**: Up to 1% of total annual worldwide turnover
-- **Minimum**: €500,000 (for breaches of reporting obligations)
+- Member States lay down effective, proportionate and dissuasive administrative penalties and remedial measures (Art. 50(3)); the minimum toolbox of the authorities is in Art. 50(4) (orders to cease, measures "including of a pecuniary nature", public notices). **DORA sets no percentage of turnover and no euro amount** for financial entities.
+- Criteria for type and level of a penalty: Art. 51(2). A Member State may use criminal instead of administrative penalties for the same breaches (Art. 52(1)).
 
 ### Critical ICT Third-Party Providers
-- **Maximum**: €5 million or 1% of average daily worldwide turnover
-- **Factors**: Severity, duration, cooperation, intentional/negligent
+- Periodic penalty payment by the Lead Overseer (Art. 35(6)–(8)): after at least 30 days of non-compliance, daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most **six months**; criteria: gravity and duration, intent or negligence, cooperation (Art. 35(8)(a)–(c)). No euro maximum.
 
 ## Transitional Provisions (Article 57)
 
@@ -392,10 +369,9 @@ Must include:
 ## Updates Log
 
 - **November 18, 2025**: 19 Critical ICT Third-Party Providers designated
-- **March 27, 2025**: EU Commission infringement procedures against 13 Member States
 - **January 17, 2025**: DORA application date - full enforcement begins
 - **December 2, 2024**: ITS 2024/2956 on register templates published
-- **July 2024**: First batch of RTS/ITS published
+- **30 May 2024**: CDR 2024/1502 and 2024/1505 published in the Official Journal; **25 June 2024**: CDR 2024/1772, 2024/1773, 2024/1774 (dates on page 1 of the files in `docs/compliance/rechtstexte/`)
 - **2025**: Second wave of Level-2 acts — CDR 2025/295 + 2025/420 (oversight conditions / JET composition,
   Art. 41), CDR 2025/301 + CIR 2025/302 (incident reporting content and templates, Art. 20),
   CDR 2025/532 (subcontracting, Art. 30(5)), CDR 2025/1190 (threat-led penetration testing, Art. 26(11))
@@ -403,7 +379,7 @@ Must include:
 **Level-2 acts carried in the application catalogue** (12 acts; machine-readable binding table `config/dora_level2_acts.yaml`,
 checked by `DoraLevel2CatalogueConsistencyTest`): 2024/1502, 2024/1505, 2024/1772, 2024/1773,
 2024/1774, 2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190.
-Article numbers of the catalogue rows were read at the primary text (EUR-Lex / Publications Office, 2026-12-04) for all twelve acts. 2025/420 addresses the authorities only
+Article numbers of the catalogue rows were read at the primary text for all twelve acts (2026-12-04; 2024/1505, 2024/1772, 2024/1773, 2025/295 and 2025/532 compared again on 2026-12-24 with the official German PDFs). Each act's file is named in `config/dora_level2_acts.yaml` (`file`) and lies in `docs/compliance/rechtstexte/`. All twelve delegations in DORA (Art. 15, 16(3), 18(3), 20(a), 20(b), 26(11), 28(9), 28(10), 30(5), 31(6), 41(1), 43(2)) have an adopted act in this list; there is no mandate without an act. 2025/420 addresses the authorities only
 (joint examination team: Art. 1 tasks, 2 establishment, 3 members, 4 change of membership, 5 working arrangements, 6 entry into force) and has no catalogue rows. 2024/1774 is read in full (Art. 1–41, Art. 42 entry into force); the official German PDFs are in `docs/compliance/rechtstexte/`.
 Article spine, second wave — 2024/1774: Title I Art. 1; Title II Chapter I Art. 2 (general), 3 risk management, 4–5 asset management, 6–7 cryptography, 8–12 operations (10 vulnerabilities/patches, 12 logging), 13–14 network, 15–17 project/acquisition/change, 18 physical, Chapter II Art. 19 HR, 20 identity, 21 access control, Chapter III Art. 22–23 incident detection, Chapter IV Art. 24–26 business continuity, 27 review report; Title III (simplified framework) Art. 28–41, Art. 42 entry into force.
 2025/1190 (TLPT): Art. 1 definitions, 2 who must test, 3 TCT, 4–6 organisation and risk, 7 providers, 8 pooled tests, 9 preparation (3 + 6 months), 10 threat intelligence, 11 red team (12 weeks active), 12 closure, 13 remediation plan, 14 attestation, 15 internal testers, 16 cooperation, 17 entry into force.

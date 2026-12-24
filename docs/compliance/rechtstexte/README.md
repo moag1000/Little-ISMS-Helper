@@ -10,12 +10,19 @@ Publications-Office-Cellar (`http://publications.europa.eu/resource/celex/<CELEX
 | `DORA_DelVO_2024-1774_RTS_IKT-Risikomanagement_DE.pdf` | Delegierte Verordnung (EU) 2024/1774 (RTS IKT-Risikomanagementrahmen) | 32024R1774 | 37 | `87d6e36daec41b0bb400837e36cbb4a8676a71129d2208dc9152622e1f8f8e5c` |
 | `DORA_DelVO_2024-1502_Kriterien_kritische_IKT-DL_DE.pdf` | Delegierte Verordnung (EU) 2024/1502 (Kriterien kritische IKT-Drittdienstleister) | 32024R1502 | 6 | `25b54ceea156069a0703eb764576f47844a7d03b1bbfa9aca65aa66000bfee28` |
 | `DORA_DVO_2024-2956_ITS_Informationsregister_DE.pdf` | Durchführungsverordnung (EU) 2024/2956 (ITS Informationsregister) | 32024R2956 | 43 | `63473da6482d1ebc385014b6078b251ec2f701c00af2c752bf3c1110f43943cb` |
+| `DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf` | Delegierte Verordnung (EU) 2024/1505 (Überwachungsgebühren für kritische IKT-Drittdienstleister) | 32024R1505 | 4 | `26066f9e126c7af82abf542711cef6e9e531b2b4d8b351e9422f7835c21a14ec` |
+| `DORA_DelVO_2024-1772_RTS_Klassifizierung_Vorfaelle_DE.pdf` | Delegierte Verordnung (EU) 2024/1772 (RTS Klassifizierung IKT-bezogener Vorfälle und Cyberbedrohungen) | 32024R1772 | 9 | `badd3139bed89f42555fd4c050bf9dd91db4d789f7090f78fb9360438141b064` |
+| `DORA_DelVO_2024-1773_RTS_Leitlinie_Vertragsvereinbarungen_DE.pdf` | Delegierte Verordnung (EU) 2024/1773 (RTS Leitlinie für vertragliche Vereinbarungen über IKT-Dienstleistungen für kritische oder wichtige Funktionen) | 32024R1773 | 9 | `599651eb67f6e43424950f56ebac1de10b278813d44f220ba40383a4799b21d0` |
+| `DORA_DelVO_2025-295_RTS_Ueberwachungstaetigkeiten_DE.pdf` | Delegierte Verordnung (EU) 2025/295 (RTS Harmonisierung der Voraussetzungen für die Überwachungstätigkeiten) | 32025R0295 | 10 | `2b373efd549be5a881644db60c007c4b2e37f0a46741e48a49ba1c203473707d` |
+| `DORA_DelVO_2025-532_RTS_Unterauftragsvergabe_DE.pdf` | Delegierte Verordnung (EU) 2025/532 (RTS Unterauftragsvergabe bei IKT-Dienstleistungen für kritische oder wichtige Funktionen) | 32025R0532 | 7 | `f9abc6f79d3b084f9e0e2c7a73455936f2bc208258d3764fd68fa2496c974744` |
 | `DORA_DelVO_2025-420_RTS_Gemeinsames_Untersuchungsteam_DE.pdf` | Delegierte Verordnung (EU) 2025/420 (RTS Gemeinsames Untersuchungsteam) | 32025R0420 | 6 | `2e0c25594215877946336e63a96d828e27c6eadc650da699d6e5f7619ebd4cd0` |
 | `DORA_DelVO_2025-1190_RTS_TLPT_DE.pdf` | Delegierte Verordnung (EU) 2025/1190 (RTS bedrohungsorientierte Penetrationstests, TLPT) | 32025R1190 | 29 | `b07d6552ce1a9f73c6996d9e188291ab8052e178cdf40d1229b81c49442d3e10` |
 | `DORA_DelVO_2025-301_RTS_Meldeinhalt_Fristen_DE.pdf` | Delegierte Verordnung (EU) 2025/301 (RTS Inhalt und Fristen der Vorfallmeldungen) | 32025R0301 | 5 | `7bdbbc2df61c8bb3f93a6ae23c5b4bd5eda8f7c4572dab8e3b14bcc271e821a3` |
 | `DORA_DVO_2025-302_ITS_Meldeformulare_DE.pdf` | Durchführungsverordnung (EU) 2025/302 (ITS Formulare und Verfahren der Vorfallmeldung) | 32025R0302 | 44 | `137dcf1317685e51fd4148e271bcbfe9c5acb2d8aa67a02102bb7bfbbf950272` |
 | `DSGVO_VO_2016-679_DE.pdf` | Verordnung (EU) 2016/679 (DSGVO), Fassung ABl. L 119 vom 4.5.2016 | 32016R0679 | 88 | `27b720c812be1bdf1462ff468ad6410fe94da80b48f6d10fa7e2269b9e5a1597` |
 | `DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf` | Liste der benannten kritischen IKT-Drittdienstleister nach DORA Art. 31 Abs. 9 (EBA/EIOPA/ESMA, 18.11.2025, englisch) | – | 1 | `51f2abe25b9315ac4f6341d1f2c6ccb0ad169531bdd09656e72c4ea3ea16813e` |
+| `DORA_ESAs_Beschluss_2024-22_Meldung_Informationsregister_EN.pdf` | Beschluss ESA 2024 22 von EBA/EIOPA/ESMA vom 08.11.2024 über die Meldung der Informationsregister durch die zuständigen Behörden (konsolidierte Fassung, englisch) | – | 8 | `eb5cea7cef937ea15dbb35cac8a9541f02ccfb1cde93c8e7525328041c91fcdf` |
+| `DORA_ESAs_Workshop_Ueberwachung_CTPP_2025-05-14_EN.pdf` | ESAs-Workshop „Preparing for the DORA Oversight Framework: CTPP Designation and Next Steps“, 14.05.2025 (Folien, englisch; Planungsstand, keine Rechtsquelle) | – | 31 | `3aba4048d4a46f645ebb045b7e1cf0a4993919199f257faddcfd693cff4df5ee` |
 | `NIS2_RL_2022-2555_DE.pdf` | Richtlinie (EU) 2022/2555 (NIS-2) | 32022L2555 | 73 | `b15fc30be2d1cd6dbc78aa927206d52ac2f44e685106339f942f4932ce82aea3` |
 | `NIS2_DVO_2024-2690_DE.pdf` | Durchführungsverordnung (EU) 2024/2690 (technische und methodische Anforderungen, digitale Anbieter) | 32024R2690 | 34 | `8f760a5f0ba0c112a4c8ec2b6d68154742383378b5374905341ae9b18dbd41a0` |
 
@@ -26,10 +33,16 @@ curl -sL -H "Accept: application/pdf" -H "Accept-Language: deu" \
   -o DORA_VO_2022-2554_DE.pdf http://publications.europa.eu/resource/celex/32022R2554
 ```
 
-Neuere Rechtsakte (2024/2956, 2025/301, 2025/302, 2025/420, 2025/1190) haben im Cellar nur eine PDF/A-Fassung: dort `Accept: application/pdf;type=pdfa2a` verwenden; die DSGVO nur als `type=pdfa1a`. Alle Dateien wurden am 04.12.2026 byte-genau gegen den Cellar geprüft.
+Neuere Rechtsakte (2024/2956, 2025/295, 2025/301, 2025/302, 2025/420, 2025/532, 2025/1190) haben im Cellar nur eine PDF/A-Fassung: dort `Accept: application/pdf;type=pdfa2a` verwenden; die DSGVO nur als `type=pdfa1a`. Alle Dateien wurden am 04.12.2026 byte-genau gegen den Cellar geprüft.
 
 Die DSGVO-Datei ist die Originalfassung im Amtsblatt. Die Berichtigungen (u. a. ABl. L 127 vom 23.5.2018, ABl. L 074 vom 4.3.2021) sind nicht eingearbeitet. Vor einem Zitat von Art. 33/83 prüfen, ob die Stelle berichtigt wurde.
-Die CTPP-Liste stammt von https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf. Sie wird von den ESAs fortgeschrieben, deshalb vor Verwendung prüfen, ob es eine neuere Fassung gibt.
+Die CTPP-Liste stammt von https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf. Sie wird von den ESAs fortgeschrieben, deshalb vor Verwendung prüfen, ob es eine neuere Fassung gibt. Am 24.12.2026 byte-gleich mit der Datei unter dieser Adresse.
+2024/1505, 2024/1772, 2024/1773, 2025/295 und 2025/532 wurden am 24.12.2026 aus dem Cellar geladen.
+Die ESA-Dokumente stammen von ESMA:
+- Beschluss ESA 2024 22: https://www.esma.europa.eu/sites/default/files/2024-11/ESA_2024_22_Decision_on_reporting_of_information_for_CTPP_designation.pdf
+- Workshop-Folien: https://www.esma.europa.eu/sites/default/files/2025-05/Preparing_for_DORA_OVS_framework_CTPP_designation_and_next_steps.pdf
+
+Beide wurden am 24.12.2026 abgerufen.
 
 ## Deutsches Recht (gesetze-im-internet.de)
 
