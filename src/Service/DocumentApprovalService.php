@@ -31,7 +31,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  *
  * Prerequisites:
  * - Workflow definition must exist in database with entityType='Document'
- * - Workflow should be created via: php bin/console app:seed-workflow-definitions
+ * - Workflow rows are written by Quick-Fix "Workflow-Definitionen abgleichen" (RegulatoryWorkflowMirror)
  *
  * Usage:
  * - Automatically triggered by WorkflowAutoTriggerListener on Document postPersist
@@ -127,7 +127,7 @@ class DocumentApprovalService
                     'approval_level' => $approvalLevel,
                     'workflow_started' => false,
                     'reason' => 'no_workflow_definition',
-                    'message' => 'Workflow definition for Document not found. Please run: php bin/console app:seed-workflow-definitions',
+                    'message' => 'Workflow definition for Document not found. Run Quick-Fix "Workflow-Definitionen abgleichen".',
                 ];
             }
 
