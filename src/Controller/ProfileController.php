@@ -23,6 +23,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Security\StepUp\CredentialStepUp;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -40,6 +41,7 @@ class ProfileController extends AbstractController
         private readonly LoggerInterface $logger,
         private readonly AuditLogger $auditLogger,
         private readonly TranslatorInterface $translator,
+        private readonly CredentialStepUp $stepUp,
         private readonly string $uploadsDirectory = 'uploads/users',
     ) {
     }
@@ -81,12 +83,14 @@ class ProfileController extends AbstractController
         ];
 
         $oldAvatarPath = $user->getProfilePicture();
+        $passwordChanged = false;
 
         $form = $this->createForm(UserType::class, $user, [
             'is_edit' => true,
             'is_profile_edit' => true,
         ]);
         $form->handleRequest($request);
+        $this->stepUp->guardPasswordChangeForm($form, $user);
 
         if ($form->isSubmitted() && $form->isValid()) {
             // Handle password change
@@ -94,6 +98,7 @@ class ProfileController extends AbstractController
             if (!empty($plainPassword) && trim((string) $plainPassword) !== '') {
                 $hashedPassword = $userPasswordHasher->hashPassword($user, $plainPassword);
                 $user->setPassword($hashedPassword);
+                $passwordChanged = true;
 
                 $this->addFlash('success', $translator->trans('profile.success.password_changed', [], 'user'));
             }
@@ -138,6 +143,12 @@ class ProfileController extends AbstractController
                 $newValues,
                 sprintf('User "%s %s" updated their profile', $user->getFirstName(), $user->getLastName())
             );
+
+            if ($passwordChanged) {
+                // Other sessions end on their next request (the session token carries the old hash);
+                // remember-me cookies and OAuth grants end with it (signature, S41 listener).
+                $this->stepUp->auditPasswordChange($user, true);
+            }
 
             $this->addFlash('success', $translator->trans('profile.success.updated', [], 'user'));
 

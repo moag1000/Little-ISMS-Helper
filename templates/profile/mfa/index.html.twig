@@ -184,6 +184,7 @@
                                                   data-ui-actions-message-param="{{ 'mfa.confirm.disable'|trans({}, 'mfa') }}">
                                                 <input type="hidden" name="_token"
                                                        value="{{ csrf_token('disable_' ~ token.id) }}">
+                                                {% include 'profile/mfa/_step_up_fields.html.twig' %}
                                                 <button type="submit"
                                                         class="fa-cyber-btn fa-cyber-btn--warning fa-cyber-btn--sm"
                                                         title="{{ 'mfa.action.disable'|trans({}, 'mfa') }}">
@@ -199,6 +200,7 @@
                                               data-ui-actions-message-param="{{ 'mfa.confirm.delete'|trans({}, 'mfa') }}">
                                             <input type="hidden" name="_token"
                                                    value="{{ csrf_token('delete_' ~ token.id) }}">
+                                            {% include 'profile/mfa/_step_up_fields.html.twig' %}
                                             <button type="submit"
                                                     class="fa-cyber-btn fa-cyber-btn--danger fa-cyber-btn--sm"
                                                     title="{{ 'common.delete'|trans({}, 'messages') }}">

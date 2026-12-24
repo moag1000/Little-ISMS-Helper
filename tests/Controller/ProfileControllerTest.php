@@ -270,6 +270,7 @@ class ProfileControllerTest extends WebTestCase
 
         $newPassword = 'NewSecurePassword123!';
         $form['user[plainPassword]'] = $newPassword;
+        $form['user[currentPassword]'] = 'TestPassword123!';
 
         $this->client->submit($form);
 
@@ -286,6 +287,28 @@ class ProfileControllerTest extends WebTestCase
             $passwordHasher->isPasswordValid($updatedUser, $newPassword),
             'New password should be valid'
         );
+    }
+
+    /** S45: a session alone (stolen cookie) must not set a new password. */
+    #[Test]
+    public function testChangePasswordWithoutCurrentPasswordIsRefused(): void
+    {
+        $this->loginAsUser($this->testUser);
+        $oldPasswordHash = $this->testUser->getPassword();
+
+        foreach (['', 'WrongPassword123!'] as $proof) {
+            $crawler = $this->client->request('GET', '/en/profile/edit');
+            $form = $crawler->filter('form[name="user"]')->form();
+            $form['user[plainPassword]'] = 'NewSecurePassword123!';
+            $form['user[currentPassword]'] = $proof;
+            $this->client->submit($form);
+
+            $this->assertResponseStatusCodeSame(422);
+        }
+
+        $this->entityManager->clear();
+        $stored = $this->entityManager->find(User::class, $this->testUser->getId());
+        $this->assertSame($oldPasswordHash, $stored->getPassword());
     }
 
     #[Test]
@@ -643,6 +666,7 @@ class ProfileControllerTest extends WebTestCase
         $form = $crawler->filter('form[name="user"]')->form();
 
         $form['user[plainPassword]'] = 'NewPassword123!';
+        $form['user[currentPassword]'] = 'TestPassword123!';
 
         $this->client->submit($form);
         $this->client->followRedirect();

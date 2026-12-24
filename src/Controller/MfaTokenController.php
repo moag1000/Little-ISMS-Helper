@@ -8,6 +8,7 @@ use App\Controller\Trait\LocalizedFlashTrait;
 use App\Entity\MfaToken;
 use App\Entity\User;
 use App\Repository\MfaTokenRepository;
+use App\Security\StepUp\CredentialStepUp;
 use App\Security\Voter\TenantScopedAdminVoter;
 use App\Security\Voter\UserVoter;
 use App\Service\AuditLogger;
@@ -55,6 +56,7 @@ class MfaTokenController extends AbstractController
         private readonly LoggerInterface $logger,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
+        private readonly CredentialStepUp $stepUp,
     ) {
     }
 
@@ -129,6 +131,12 @@ class MfaTokenController extends AbstractController
     {
         $this->assertTokenInScope($mfaToken);
 
+        if ($this->stepUp->isOwnFactor($this->getUser(), $mfaToken)) {
+            // S45: an admin resets other people's factors; the own one needs the proof of the profile page
+            $this->flashError('mfa.token.error.own_factor');
+            return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
+        }
+
         if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->get('_token'))) {
             $this->flashError('mfa.token.error.invalid_csrf');
             return $this->redirectToRoute('admin_mfa_show', ['id' => $mfaToken->getId()]);
@@ -152,6 +160,12 @@ class MfaTokenController extends AbstractController
     public function delete(MfaToken $mfaToken, Request $request): Response
     {
         $this->assertTokenInScope($mfaToken);
+
+        if ($this->stepUp->isOwnFactor($this->getUser(), $mfaToken)) {
+            // S45: an admin resets other people's factors; the own one needs the proof of the profile page
+            $this->flashError('mfa.token.error.own_factor');
+            return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
+        }
 
         if (!$this->isCsrfTokenValid('delete_' . $mfaToken->getId(), $request->request->get('_token'))) {
             $this->flashError('mfa.token.error.invalid_csrf');

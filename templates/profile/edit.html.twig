@@ -49,7 +49,7 @@
                                 },
                                 'security': {
                                     'label': 'user.profile.section.security'|trans({}, 'user'),
-                                    'fields': ['plainPassword']
+                                    'fields': ['plainPassword', 'currentPassword', 'mfaCode']
                                 }
                             },
                             'col_widths': {
@@ -64,7 +64,9 @@
                                 'timezone': 6,
                                 'previousQmsBackground': 12,
                                 'competencies': 12,
-                                'plainPassword': 12
+                                'plainPassword': 12,
+                                'currentPassword': 6,
+                                'mfaCode': 6
                             },
                             'translation_domain': 'user'
                         } %}

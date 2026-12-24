@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\MfaToken;
+use App\Entity\User;
 use App\Repository\MfaTokenRepository;
 use App\Service\AuditLogger;
 use App\Service\MfaService;
@@ -14,6 +15,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use App\Security\StepUp\CredentialStepUp;
+use App\Security\StepUp\StepUpOutcome;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -32,7 +35,8 @@ class ProfileMfaController extends AbstractController
         private readonly MfaService $mfaService,
         private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
-        private readonly TranslatorInterface $translator
+        private readonly TranslatorInterface $translator,
+        private readonly CredentialStepUp $stepUp,
     ) {
     }
 
@@ -59,6 +63,7 @@ class ProfileMfaController extends AbstractController
             'active_tokens_count' => count($activeTokens),
             'tokens_by_type' => $tokensByType,
             'mfa_enabled' => count($activeTokens) > 0,
+            'step_up' => $this->stepUpFields(),
         ]);
     }
 
@@ -182,6 +187,12 @@ class ProfileMfaController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_index');
         }
 
+        $stepUpOutcome = $this->stepUp->verifyRequest($this->getUser(), $request);
+        if ($stepUpOutcome !== StepUpOutcome::Ok) {
+            $this->addFlash('danger', $this->translator->trans($stepUpOutcome->flashKey(), [], 'mfa'));
+            return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
+        }
+
         $backupCodes = $this->mfaService->regenerateBackupCodes($mfaToken);
 
         $this->addFlash('success', $this->translator->trans('mfa.success.backup_codes_regenerated', [], 'mfa'));
@@ -211,6 +222,7 @@ class ProfileMfaController extends AbstractController
         return $this->render('profile/mfa/show.html.twig', [
             'mfa_token' => $mfaToken,
             'remaining_backup_codes' => $remainingBackupCodes,
+            'step_up' => $this->stepUpFields(),
         ]);
     }
 
@@ -226,6 +238,12 @@ class ProfileMfaController extends AbstractController
         if (!$this->isCsrfTokenValid('disable_' . $mfaToken->getId(), $request->request->get('_token'))) {
             $this->addFlash('danger', $this->translator->trans('common.error.invalid_csrf', [], 'messages'));
             return $this->redirectToRoute('app_profile_mfa_index');
+        }
+
+        $stepUpOutcome = $this->stepUp->verifyRequest($this->getUser(), $request);
+        if ($stepUpOutcome !== StepUpOutcome::Ok) {
+            $this->addFlash('danger', $this->translator->trans($stepUpOutcome->flashKey(), [], 'mfa'));
+            return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
         }
 
         $this->mfaService->disableMfaToken($mfaToken);
@@ -254,6 +272,12 @@ class ProfileMfaController extends AbstractController
             return $this->redirectToRoute('app_profile_mfa_index');
         }
 
+        $stepUpOutcome = $this->stepUp->verifyRequest($this->getUser(), $request);
+        if ($stepUpOutcome !== StepUpOutcome::Ok) {
+            $this->addFlash('danger', $this->translator->trans($stepUpOutcome->flashKey(), [], 'mfa'));
+            return $this->redirectToRoute('app_profile_mfa_show', ['id' => $mfaToken->getId()]);
+        }
+
         $tokenType = $mfaToken->getTokenType();
         $tokenId = $mfaToken->getId();
 
@@ -277,5 +301,18 @@ class ProfileMfaController extends AbstractController
         $this->addFlash('success', $this->translator->trans('mfa.success.deleted', [], 'mfa'));
 
         return $this->redirectToRoute('app_profile_mfa_index');
+    }
+
+    /**
+     * @return array{password: bool, code: bool}
+     */
+    private function stepUpFields(): array
+    {
+        $user = $this->getUser();
+
+        return [
+            'password' => $user instanceof User && $this->stepUp->acceptsPassword($user),
+            'code' => $user instanceof User && $this->stepUp->acceptsCode($user),
+        ];
     }
 }
