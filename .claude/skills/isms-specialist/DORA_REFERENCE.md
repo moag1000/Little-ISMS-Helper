@@ -195,7 +195,7 @@ Must include:
 **Article 33-44: Oversight Mechanisms**
 - Tasks of the Lead Overseer (Art. 33), powers (Art. 35, incl. recommendations under Art. 35(1)(d))
 - Requests for information (Art. 37), general investigations (Art. 38), inspections incl. on-site (Art. 39), ongoing oversight (Art. 40)
-- Follow-up by competent authorities (Art. 42), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
+- Follow-up by competent authorities (Art. 42; as a last resort they may require financial entities to suspend the use of a CTPP's service temporarily until the risks are removed and to terminate the contract in whole or in part, 42(6)), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
 - Periodic penalty payment on a CTPP (Art. 35(6)–(8)): daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most six months. DORA sets **no** fixed euro maximum for CTPPs.
 
 ### Chapter VI: Information Sharing Arrangements (Article 45)
@@ -391,5 +391,5 @@ Article spine, second wave — 2024/1774: Title I Art. 1; Title II Chapter I Art
 Article spine of the verified acts: 2025/301 — Art. 1 general data, 2 initial, 3 intermediate, 4 final, 5 deadlines (4 h after classification and 24 h after
 awareness; 72 h; 1 month), 6 voluntary cyber-threat notification. 2025/302 — Art. 1 template, 2 combined submission, 3 recurring incidents, 4 channels,
 5 downgrading, 6 outsourced reporting, 7 aggregated reporting by a provider, 8 voluntary template. 2024/1772 — Art. 1–7 criteria, 8 major incident,
-9 thresholds, 10 significant cyber threats, 11–12 other authorities.
+9 thresholds, 10 significant cyber threats, 11–12 other authorities, 13 entry into force. 2024/1773 (contractual arrangements policy, Art. 28(10); adopted 13 Mar 2024) — Art. 1 risk profile, 2 group application, 3 governance, 4 life-cycle phases, 5 ex-ante risk assessment, 6 due diligence, 7 conflicts of interest, 8 contractual clauses, 9 monitoring, 10 exit and termination, 11 entry into force. 2025/295 (oversight information, Art. 41; adopted 24 Oct 2024) — Art. 1 information in the designation application, 2 content/structure/format of CTPP information, 3 information after recommendations, 4 structure and format, 5 subcontracting template, 6 assessment by competent authorities of the risks addressed in recommendations, 7 entry into force. 2025/532 (subcontracting, Art. 30(5); adopted 24 Mar 2025) — Art. 1 risk profile and complexity, 2 group application, 3 due diligence and risk assessment, 4 conditions for subcontracting, 5 material changes, 6 termination, 7 entry into force. (Article lists of 1773, 295 and 532 re-read on EUR-Lex 2026-12-24; wording of the articles not compared.)
 - **December 14, 2022**: DORA adopted
