@@ -54,6 +54,7 @@ mcp:
         oauth: 'Allow connections from claude.ai and other apps (OAuth)'
         oauth_help: 'An app registers itself; every person consents on a page of this instance and can disconnect under Profile > API tokens. Rights equal those of a token of their own.'
         write_help: 'The person also has to tick "Assistant may write" on the token. Reviewer roles stay read-only; the assistant cannot delete.'
+        needs_dpo: 'Only the assigned data protection officer or the super admin may switch on the assistant connection, writing or OAuth. Nothing saved.'
         to_tokens: 'To the API tokens'
     tokens:
         oauth_hint: 'claude.ai: Settings > Connectors > Add custom connector, enter this address. Sign-in runs through this instance; connected apps appear in the list below and are disconnected with "Revoke".'

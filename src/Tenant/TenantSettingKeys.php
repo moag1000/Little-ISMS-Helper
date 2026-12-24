@@ -8,7 +8,7 @@ namespace App\Tenant;
  * The one list of top-level keys in Tenant.settings, and who decides each of them (S42, N10-03).
  *
  * A key is either a SWITCH (where personal data goes, who may write, which online service is
- * called — a decision of the organisation's admin/DPO with an audit trail) or DATA (values the
+ * called, from which threshold an incident counts as significant (S47) — a decision of the organisation's admin/DPO with an audit trail) or DATA (values the
  * organisation keeps). An organisation restore takes DATA from the file and keeps the live
  * SWITCH blocks; a key in neither list is dropped (allowlist, not denylist).
  * `TenantSettingKeysContractTest` finds every key the code reads or writes and fails on one
@@ -21,14 +21,13 @@ final class TenantSettingKeys
     public const string LOCATION_MAP = 'location_map';
     public const string MRIS = 'mris';
     public const string ORGANISATION = 'organisation';
-    public const string ORG = 'org';
     public const string NIS2_SIGNIFICANCE = 'nis2_significance';
 
     /** Blocks that carry a switch with effect outside the organisation: never taken from a restore file. */
-    public const array SWITCHES = [self::AI, self::MCP, self::LOCATION_MAP];
+    public const array SWITCHES = [self::AI, self::MCP, self::LOCATION_MAP, self::NIS2_SIGNIFICANCE];
 
     /** Blocks of plain organisation data: taken from the file. */
-    public const array DATA = [self::MRIS, self::ORGANISATION, self::ORG, self::NIS2_SIGNIFICANCE];
+    public const array DATA = [self::MRIS, self::ORGANISATION];
 
     /** @return list<string> */
     public static function all(): array

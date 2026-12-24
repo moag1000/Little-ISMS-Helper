@@ -659,6 +659,14 @@ class Tenant
         return $this->settings;
     }
 
+    /** Switches the MRIS KPIs, keeping every other settings key. */
+    public function setMrisKpisEnabled(bool $enabled): self
+    {
+        $this->settings['mris'] = array_merge($this->settings['mris'] ?? [], ['kpis_enabled' => $enabled]);
+
+        return $this;
+    }
+
     /** MRIS KPI toggle (Admin > Organisationen): on unless switched off — KPI page, snapshot, SoA filter. */
     public function isMrisKpisEnabled(): bool
     {

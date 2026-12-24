@@ -15,6 +15,7 @@ use App\Lifecycle\EventListener\FourEyesValidator;
 use App\Lifecycle\Exception\FourEyesRequiredException;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\DocumentSectionRepository;
+use App\Repository\TenantPolicySettingRepository;
 use App\Repository\UserRepository;
 use App\Service\AuditLogger;
 use App\Service\EmailNotificationService;
@@ -75,6 +76,8 @@ final class PolicySectionApprovalService
         // in the container; null only in unit fixtures that do not exercise
         // the host release — then the refusal surfaces from the transition.
         private readonly ?FourEyesValidator $fourEyesValidator = null,
+        // The one store of `org.is_gdpr_subject` (S47); null only in unit fixtures → "not a GDPR subject".
+        private readonly ?TenantPolicySettingRepository $policySettings = null,
     ) {
     }
 
@@ -954,21 +957,13 @@ final class PolicySectionApprovalService
     }
 
     /**
-     * Read the `org.is_gdpr_subject` flag out of
-     * the tenant settings JSON. Returns false on missing / non-boolean
-     * values so a misconfigured tenant defaults to the safe fallback.
+     * Read the `org.is_gdpr_subject` flag from the tenant policy settings (the one store, S47;
+     * `Tenant.settings` never held it). Missing = false, so a misconfigured tenant takes the
+     * safe fallback.
      */
     private function isGdprSubject(Tenant $tenant): bool
     {
-        $settings = $tenant->getSettings();
-        if (!is_array($settings)) {
-            return false;
-        }
-        // Support both flat `is_gdpr_subject` and nested `org.is_gdpr_subject`
-        // (current TenantSettingResolver convention) for forward-compat.
-        $flag = $settings[self::SETTING_GDPR_SUBJECT]
-            ?? ($settings['org']['is_gdpr_subject'] ?? null);
-        return $flag === true;
+        return $this->policySettings?->isFlagSet($tenant, self::SETTING_GDPR_SUBJECT) ?? false;
     }
 
     /**

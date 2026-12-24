@@ -149,7 +149,7 @@
 - **Testers**: Qualified and certified
 - **Methodology**: Intelligence-led, mimicking real attack tactics
 - **Cooperation**: Involvement of internal ICT staff
-- **Detailed in**: Commission Delegated Regulation (EU) 2024/1774
+- **Detailed in**: Commission Delegated Regulation (EU) 2025/1190 (Art. 26(11), `docs/compliance/rechtstexte/DORA_DelVO_2025-1190_RTS_TLPT_DE.pdf`); 2024/1774 regulates ICT risk management, not TLPT
 
 **Article 27: Requirements for Testers**
 - Expertise, integrity, independence
@@ -195,10 +195,10 @@ Must include:
 **Article 33-44: Oversight Mechanisms**
 - Tasks of the Lead Overseer (Art. 33), powers (Art. 35, incl. recommendations under Art. 35(1)(d))
 - Requests for information (Art. 37), general investigations (Art. 38), inspections incl. on-site (Art. 39), ongoing oversight (Art. 40)
-- Follow-up by competent authorities (Art. 42), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
+- Follow-up by competent authorities (Art. 42; as a last resort they may require financial entities to suspend the use of a CTPP's service temporarily until the risks are removed and to terminate the contract in whole or in part, 42(6)), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
 - Periodic penalty payment on a CTPP (Art. 35(6)–(8)): daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most six months. DORA sets **no** fixed euro maximum for CTPPs.
 
-### Chapter VI: Information Sharing Arrangements (Articles 45-49)
+### Chapter VI: Information Sharing Arrangements (Article 45)
 
 **Article 45: Information Sharing Arrangements**
 - Financial entities may exchange cyber threat intelligence
@@ -206,13 +206,17 @@ Must include:
 
 (Chapter VI has this one article; Art. 46 ff. belong to Chapter VII.)
 
-### Chapter VII: Competent Authorities (Articles 50-54)
+### Chapter VII: Competent Authorities (Articles 46-56)
 
 **Article 46: Competent Authorities** — the sectoral supervisors of each kind of financial entity
 
 **Article 47–49**: cooperation with NIS 2 structures (Art. 47), between authorities (Art. 48), cross-sector exercises (Art. 49)
 
-**Article 50–54: Administrative and criminal penalties** — Member States lay down the penalties (Art. 50(3)), see *Penalties* below; exercise of the powers (Art. 51), criminal penalties (Art. 52), publication (Art. 54)
+**Article 50–54: Administrative and criminal penalties** — Member States lay down the penalties (Art. 50(3)), see *Penalties* below; exercise of the powers (Art. 51), criminal penalties (Art. 52), notification duties (Art. 53), publication (Art. 54)
+
+**Article 55–56**: professional secrecy (Art. 55), data protection (Art. 56)
+
+(Chapter VIII is Art. 57, exercise of the delegation; Chapter IX, transitional and final provisions, is Art. 58–64.)
 
 ## Enforcement Status (2026-12, belegt nur, was eine Datei in `docs/compliance/rechtstexte/` nennt)
 
@@ -248,7 +252,7 @@ Must include:
 | Art. 17-23 | Incident reporting | A.5.24, A.5.26, A.6.8 | 60% (DORA-specific timelines) |
 | Art. 24-27 | Resilience testing | A.5.7, A.8.8 | 75% (TLPT is DORA-specific) |
 | Art. 28-30 | Third-party risk | A.5.19-A.5.23 | 80% |
-| Art. 45-49 | Information sharing | A.5.7 | 90% |
+| Art. 45 | Information sharing | A.5.7 | 90% |
 
 **Overall ISO 27001 → DORA Coverage: ~70%**
 
@@ -284,10 +288,10 @@ Must include:
 ### Critical ICT Third-Party Providers
 - Periodic penalty payment by the Lead Overseer (Art. 35(6)–(8)): after at least 30 days of non-compliance, daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most **six months**; criteria: gravity and duration, intent or negligence, cooperation (Art. 35(8)(a)–(c)). No euro maximum.
 
-## Transitional Provisions (Article 57)
+## Application (Article 64)
 
-- **No general transitional period**: Full application from January 17, 2025
-- **Exception**: TLPT (Article 26) - First test to be performed within 3 years of application date
+- **No general transitional period**: applies from 17 January 2025 (Art. 64)
+- TLPT: at least every three years for the entities identified (Art. 26(1)); the text sets no separate deadline for the first test
 
 ## Related EU Legislation
 
@@ -387,5 +391,5 @@ Article spine, second wave — 2024/1774: Title I Art. 1; Title II Chapter I Art
 Article spine of the verified acts: 2025/301 — Art. 1 general data, 2 initial, 3 intermediate, 4 final, 5 deadlines (4 h after classification and 24 h after
 awareness; 72 h; 1 month), 6 voluntary cyber-threat notification. 2025/302 — Art. 1 template, 2 combined submission, 3 recurring incidents, 4 channels,
 5 downgrading, 6 outsourced reporting, 7 aggregated reporting by a provider, 8 voluntary template. 2024/1772 — Art. 1–7 criteria, 8 major incident,
-9 thresholds, 10 significant cyber threats, 11–12 other authorities.
+9 thresholds, 10 significant cyber threats, 11–12 other authorities, 13 entry into force. 2024/1773 (contractual arrangements policy, Art. 28(10); adopted 13 Mar 2024) — Art. 1 risk profile, 2 group application, 3 governance, 4 life-cycle phases, 5 ex-ante risk assessment, 6 due diligence, 7 conflicts of interest, 8 contractual clauses, 9 monitoring, 10 exit and termination, 11 entry into force. 2025/295 (oversight information, Art. 41; adopted 24 Oct 2024) — Art. 1 information in the designation application, 2 content/structure/format of CTPP information, 3 information after recommendations, 4 structure and format, 5 subcontracting template, 6 assessment by competent authorities of the risks addressed in recommendations, 7 entry into force. 2025/532 (subcontracting, Art. 30(5); adopted 24 Mar 2025) — Art. 1 risk profile and complexity, 2 group application, 3 due diligence and risk assessment, 4 conditions for subcontracting, 5 material changes, 6 termination, 7 entry into force. (Article lists of 1773, 295 and 532 re-read on EUR-Lex 2026-12-24; wording of the articles not compared.)
 - **December 14, 2022**: DORA adopted

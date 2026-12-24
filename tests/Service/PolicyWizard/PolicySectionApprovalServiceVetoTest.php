@@ -9,6 +9,7 @@ use App\Entity\DocumentSection;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\DocumentSectionRepository;
+use App\Repository\TenantPolicySettingRepository;
 use App\Repository\UserRepository;
 use App\Service\AuditLogger;
 use App\Service\PolicyWizard\LockedSectionException;
@@ -42,6 +43,7 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
     private DocumentSectionRepository $sectionRepo;
     private AuditLogger $auditLogger;
     private UserRepository $userRepo;
+    private TenantPolicySettingRepository $policySettings;
     private PolicySectionApprovalService $service;
 
     protected function setUp(): void
@@ -50,6 +52,7 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
         $this->sectionRepo = $this->createMock(DocumentSectionRepository::class);
         $this->auditLogger = $this->createMock(AuditLogger::class);
         $this->userRepo = $this->createMock(UserRepository::class);
+        $this->policySettings = $this->createMock(TenantPolicySettingRepository::class);
 
         // No host workflow lookup — keeps maybeAdvanceHostWorkflow a no-op.
         $hostRepo = $this->createMock(EntityRepository::class);
@@ -63,6 +66,7 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
             new YamlWorkflowLifecycle(),
             $this->userRepo,
             new NullLogger(),
+            policySettings: $this->policySettings,
         );
     }
 
@@ -279,7 +283,7 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
         // BSI-pure path: DPO request must fall back to CISO.
         $tenant = $this->createMock(Tenant::class);
         $tenant->method('getId')->willReturn(91);
-        $tenant->method('getSettings')->willReturn(['org' => ['is_gdpr_subject' => false]]);
+        $this->policySettings->method('isFlagSet')->willReturn(false);
 
         // No users carrying ROLE_DPO at all.
         $this->userRepo->method('findByRoleInTenant')->willReturn([]);
@@ -303,7 +307,10 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
         // before the gate releases — never silently degrade a GDPR tenant.
         $tenant = $this->createMock(Tenant::class);
         $tenant->method('getId')->willReturn(92);
-        $tenant->method('getSettings')->willReturn(['org' => ['is_gdpr_subject' => true]]);
+        // The flag lives only in the tenant policy settings (S47), the same store the wizard reads.
+        $this->policySettings->expects(self::atLeastOnce())->method('isFlagSet')
+            ->with($tenant, 'org.is_gdpr_subject')
+            ->willReturn(true);
         $this->userRepo->method('findByRoleInTenant')->willReturn([]);
 
         $this->auditLogger->expects(self::never())->method('logCustom');
@@ -315,6 +322,22 @@ class PolicySectionApprovalServiceVetoTest extends TestCase
         );
 
         self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $resolved);
+    }
+
+    #[Test]
+    public function aGdprFlagInTenantSettingsJsonIsIgnored(): void
+    {
+        // S47: Tenant.settings (and a backup file's `org` block) is not a second store of the flag.
+        $tenant = $this->createMock(Tenant::class);
+        $tenant->method('getId')->willReturn(93);
+        $tenant->method('getSettings')->willReturn(['org' => ['is_gdpr_subject' => true], 'org.is_gdpr_subject' => true]);
+        $this->policySettings->method('isFlagSet')->willReturn(false);
+        $this->userRepo->method('findByRoleInTenant')->willReturn([]);
+
+        self::assertSame(
+            DocumentSection::APPROVAL_ROLE_CISO,
+            $this->service->resolveApprovalRole($tenant, 'privacy_addendum', DocumentSection::APPROVAL_ROLE_DPO),
+        );
     }
 
     #[Test]

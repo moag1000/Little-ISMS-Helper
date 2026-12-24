@@ -127,7 +127,7 @@
                             <label class="form-check-label" for="mcp_enabled">{{ 'mcp.admin.enabled'|trans({}, 'mcp') }}</label>
                         </div>
                         <div class="form-check form-switch mb-1">
-                            <input class="form-check-input" type="checkbox" role="switch" name="mcp_write" value="1" id="mcp_write" {{ mcp_write_enabled or not mcp_enabled ? 'checked' : '' }}>
+                            <input class="form-check-input" type="checkbox" role="switch" name="mcp_write" value="1" id="mcp_write" {{ mcp_write_enabled ? 'checked' : '' }}>
                             <label class="form-check-label" for="mcp_write">{{ 'mcp.admin.write'|trans({}, 'mcp') }}</label>
                         </div>
                         <p class="small text-muted-color mb-3">{{ 'mcp.admin.write_help'|trans({}, 'mcp') }}</p>
@@ -137,6 +137,9 @@
                         </div>
                         <p class="small text-muted-color mb-3">{{ 'mcp.admin.oauth_help'|trans({}, 'mcp') }}</p>
                         <p class="small text-muted-color">{{ 'mcp.admin.privacy'|trans({}, 'mcp') }}</p>
+                        {% if not may_switch_on_flows %}
+                            <p class="small text-muted-color">{{ 'mcp.admin.needs_dpo'|trans({}, 'mcp') }}</p>
+                        {% endif %}
                         <div class="d-flex gap-2">
                             <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
                                 <i class="fa-icon fa-icon--ui-save" aria-hidden="true"></i> {{ 'common.save'|trans({}, 'messages') }}

@@ -1,0 +1,14 @@
+{# S45: proof of the current credential for every change of the own second factor.
+   step_up = {password: bool, code: bool} from the controller; field names = CredentialStepUp. #}
+{% if step_up.password %}
+    <input type="password" name="current_password" autocomplete="current-password"
+           class="form-control form-control-sm mb-1"
+           placeholder="{{ 'mfa.step_up.password'|trans({}, 'mfa') }}"
+           aria-label="{{ 'mfa.step_up.password'|trans({}, 'mfa') }}">
+{% endif %}
+{% if step_up.code %}
+    <input type="text" name="mfa_code" inputmode="numeric" autocomplete="one-time-code"
+           class="form-control form-control-sm mb-1"
+           placeholder="{{ (step_up.password ? 'mfa.step_up.code_alternative' : 'mfa.step_up.code')|trans({}, 'mfa') }}"
+           aria-label="{{ 'mfa.step_up.code'|trans({}, 'mfa') }}">
+{% endif %}
