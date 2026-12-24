@@ -149,7 +149,7 @@
 - **Testers**: Qualified and certified
 - **Methodology**: Intelligence-led, mimicking real attack tactics
 - **Cooperation**: Involvement of internal ICT staff
-- **Detailed in**: Commission Delegated Regulation (EU) 2024/1774
+- **Detailed in**: Commission Delegated Regulation (EU) 2025/1190 (Art. 26(11), `docs/compliance/rechtstexte/DORA_DelVO_2025-1190_RTS_TLPT_DE.pdf`); 2024/1774 regulates ICT risk management, not TLPT
 
 **Article 27: Requirements for Testers**
 - Expertise, integrity, independence
@@ -198,7 +198,7 @@ Must include:
 - Follow-up by competent authorities (Art. 42), oversight fees (Art. 43, CDR 2024/1505 `docs/compliance/rechtstexte/DORA_DelVO_2024-1505_Aufsichtsgebuehren_DE.pdf`)
 - Periodic penalty payment on a CTPP (Art. 35(6)–(8)): daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most six months. DORA sets **no** fixed euro maximum for CTPPs.
 
-### Chapter VI: Information Sharing Arrangements (Articles 45-49)
+### Chapter VI: Information Sharing Arrangements (Article 45)
 
 **Article 45: Information Sharing Arrangements**
 - Financial entities may exchange cyber threat intelligence
@@ -206,13 +206,17 @@ Must include:
 
 (Chapter VI has this one article; Art. 46 ff. belong to Chapter VII.)
 
-### Chapter VII: Competent Authorities (Articles 50-54)
+### Chapter VII: Competent Authorities (Articles 46-56)
 
 **Article 46: Competent Authorities** — the sectoral supervisors of each kind of financial entity
 
 **Article 47–49**: cooperation with NIS 2 structures (Art. 47), between authorities (Art. 48), cross-sector exercises (Art. 49)
 
-**Article 50–54: Administrative and criminal penalties** — Member States lay down the penalties (Art. 50(3)), see *Penalties* below; exercise of the powers (Art. 51), criminal penalties (Art. 52), publication (Art. 54)
+**Article 50–54: Administrative and criminal penalties** — Member States lay down the penalties (Art. 50(3)), see *Penalties* below; exercise of the powers (Art. 51), criminal penalties (Art. 52), notification duties (Art. 53), publication (Art. 54)
+
+**Article 55–56**: professional secrecy (Art. 55), data protection (Art. 56)
+
+(Chapter VIII is Art. 57, exercise of the delegation; Chapter IX, transitional and final provisions, is Art. 58–64.)
 
 ## Enforcement Status (2026-12, belegt nur, was eine Datei in `docs/compliance/rechtstexte/` nennt)
 
@@ -248,7 +252,7 @@ Must include:
 | Art. 17-23 | Incident reporting | A.5.24, A.5.26, A.6.8 | 60% (DORA-specific timelines) |
 | Art. 24-27 | Resilience testing | A.5.7, A.8.8 | 75% (TLPT is DORA-specific) |
 | Art. 28-30 | Third-party risk | A.5.19-A.5.23 | 80% |
-| Art. 45-49 | Information sharing | A.5.7 | 90% |
+| Art. 45 | Information sharing | A.5.7 | 90% |
 
 **Overall ISO 27001 → DORA Coverage: ~70%**
 
@@ -284,10 +288,10 @@ Must include:
 ### Critical ICT Third-Party Providers
 - Periodic penalty payment by the Lead Overseer (Art. 35(6)–(8)): after at least 30 days of non-compliance, daily, up to **1 % of the average daily worldwide turnover** of the preceding business year, for at most **six months**; criteria: gravity and duration, intent or negligence, cooperation (Art. 35(8)(a)–(c)). No euro maximum.
 
-## Transitional Provisions (Article 57)
+## Application (Article 64)
 
-- **No general transitional period**: Full application from January 17, 2025
-- **Exception**: TLPT (Article 26) - First test to be performed within 3 years of application date
+- **No general transitional period**: applies from 17 January 2025 (Art. 64)
+- TLPT: at least every three years for the entities identified (Art. 26(1)); the text sets no separate deadline for the first test
 
 ## Related EU Legislation
 
