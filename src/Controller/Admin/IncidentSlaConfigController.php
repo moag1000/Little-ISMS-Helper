@@ -12,6 +12,7 @@ use App\Repository\IncidentSlaConfigRepository;
 use App\Security\Voter\TenantScopedAdminVoter;
 use App\Service\AuditLogger;
 use App\Service\IncidentSlaConfigResolver;
+use App\Service\Incident\Nis2SignificanceCriteria;
 use App\Service\Incident\Nis2SignificanceSettings;
 use App\Service\TenantContext;
 use App\Util\ListPage;
@@ -140,11 +141,15 @@ class IncidentSlaConfigController extends AbstractController
     {
         $tenant = $this->requireTenant($request);
         $current = Nis2SignificanceSettings::values($tenant);
-        $this->significanceSettings->update(
-            $tenant,
-            $request->request->getInt('financial_loss_eur', $current['financial_loss_eur']),
-            $request->request->getInt('affected_persons', $current['affected_persons']),
-        );
+        $financialLoss = $request->request->getInt('financial_loss_eur', $current['financial_loss_eur']);
+        $persons = $request->request->getInt('affected_persons', $current['affected_persons']);
+        if (!Nis2SignificanceCriteria::isInRange($financialLoss, $persons)) {
+            // Fail loudly: a threshold nobody can reach switches the pre-check off.
+            $this->addFlash('danger', 'incident_sla.significance_out_of_range');
+
+            return $this->redirectToRoute('app_admin_incident_sla_config', ['_fragment' => 'nis2-significance']);
+        }
+        $this->significanceSettings->update($tenant, $financialLoss, $persons);
         $this->addFlash('success', 'incident_sla.saved_significance');
 
         return $this->redirectToRoute('app_admin_incident_sla_config', ['_fragment' => 'nis2-significance']);

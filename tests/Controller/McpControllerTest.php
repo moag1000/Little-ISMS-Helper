@@ -313,7 +313,7 @@ final class McpControllerTest extends WebTestCase
     {
         $tenant = $this->em->find(Tenant::class, $this->tenant->getId());
         self::assertInstanceOf(Tenant::class, $tenant);
-        static::getContainer()->get(McpSettings::class)->setEnabled($tenant, true);
+        static::getContainer()->get(McpSettings::class)->save($tenant, true, true, false);
     }
 
     /** The client reboots the kernel per request: read through the current container's entity manager. */

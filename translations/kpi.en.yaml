@@ -7,6 +7,7 @@ kpi:
         no_tenant_short: "No organization assigned."
         disabled: "MRIS KPIs are disabled for this organization. Activate via organization settings."
         saved: "Manual MRIS KPI values saved."
+        manual_invalid: "Manual KPI values not saved: unknown KPI or value outside the allowed range."
     # Core KPIs
     control_compliance: 'Controls implemented'
     controls_implemented: "Controls Implemented"

@@ -21,6 +21,7 @@ final class TenantSettingKeysContractTest extends TestCase
     public function everySettingsKeyInSourceIsClassified(): void
     {
         $found = [];
+        $written = [];
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(dirname(__DIR__, 2) . '/src', \FilesystemIterator::SKIP_DOTS));
         foreach ($files as $file) {
             if ($file->getExtension() !== 'php' || str_ends_with($file->getFilename(), 'TenantSettingKeys.php')) {
@@ -31,6 +32,16 @@ final class TenantSettingKeysContractTest extends TestCase
                 continue;
             }
             $constants = $this->constantValues($code);
+            if (str_contains($code, 'setSettings(')) {
+                foreach (TenantSettingKeys::all() as $candidate) {
+                    $name = array_search($candidate, $constants, true);
+                    if (preg_match('/\[\s*\'' . $candidate . '\'\s*\]/', $code) === 1
+                        || ($name !== false && preg_match('/\[\s*(?:self|static)::' . $name . '\s*\]/', $code) === 1)
+                        || preg_match('/\[\s*\\?(?:App\\Tenant\\)?TenantSettingKeys::' . strtoupper($candidate) . '\s*\]/', $code) === 1) {
+                        $written[$candidate] = true;
+                    }
+                }
+            }
             $rel = substr($file->getPathname(), strlen(dirname(__DIR__, 2)) + 1);
             foreach ($this->keysIn($code, $constants) as $key) {
                 $found[$key][] = $rel;
@@ -44,6 +55,11 @@ final class TenantSettingKeysContractTest extends TestCase
                 TenantSettingKeys::all(),
                 sprintf("Tenant.settings['%s'] (%s) is not in TenantSettingKeys::SWITCHES or ::DATA — decide whether a restore file may set it.", $key, implode(', ', $found[$key])),
             );
+        }
+        // S47 (F-01): a key somebody reads must have a writer — `org.is_gdpr_subject` was read from
+        // Tenant.settings for months while the UI wrote another store.
+        foreach (TenantSettingKeys::all() as $key) {
+            self::assertArrayHasKey($key, $written, sprintf("Tenant.settings['%s'] is classified but no file that calls setSettings() writes it — a reader without a writer (second store?).", $key));
         }
         // Every classified key is used somewhere (no stale entry).
         foreach (TenantSettingKeys::all() as $key) {

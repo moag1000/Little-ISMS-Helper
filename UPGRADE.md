@@ -269,6 +269,19 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Einstellungen der Organisation: ein Speicher, DPO-Freigabe für Weitergaben (S47, keine Migration).**
+  „Die Organisation unterliegt der DSGVO“ (`org.is_gdpr_subject`) liegt nur noch in den Richtlinien-Einstellungen; die
+  Freigabe-Rolle der Richtlinienabschnitte las bisher ein zweites, nie beschriebenes Feld, sodass DSGVO-Abschnitte
+  ohne Datenschutzbeauftragte an die CISO gingen. Wer das Kennzeichen gesetzt hat, behält die DSB-Freigabe jetzt wirklich;
+  der Block `org` in den Mandanten-Einstellungen und in Backup-Dateien wird ignoriert. Assistent-Verbindung (MCP),
+  Schreiben, OAuth und Online-Geocoding (samt Adresse) schalten nur noch die zugewiesene Datenschutzbeauftragte bzw. der
+  Datenschutzbeauftragte oder der Super-Admin ein, wie beim externen KI-Endpunkt; Ausschalten bleibt jedem Admin. Das
+  Schreiben über MCP ist standardmäßig aus (bereits gespeicherte Auswahl bleibt). Die NIS-2-Schwellen
+  (Admin > Incident-SLAs) sind auf 100 Mio. EUR und 1 Mio. Personen begrenzt und kommen nicht mehr aus einer
+  Backup-Datei; manuelle MRIS-Kennzahlen nehmen nur bekannte KPIs mit Werten im Bereich (Prozent 0–100) und stehen im
+  Audit-Log; der Datenexport enthält keine Schlüsselfelder aus JSON-Spalten (`ai.api_key`). Der MRIS-Schalter der
+  Organisationsbearbeitung steht im Audit-Log und ändert sich nicht, wenn die Anfrage das Feld nicht mitschickt.
+
 - **DORA-Erstmeldung zählt ab der Einstufung als schwerwiegend (S44, Migration
   `Version20261204200000_DoraMajorClassifiedAt`).** Bisher rechnete das Tool die Erstmeldung immer 24 Stunden ab
   Erkennung. Nach der Delegierten Verordnung (EU) 2025/301 Art. 5 ist sie 4 Stunden nach der Einstufung als

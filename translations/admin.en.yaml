@@ -1248,6 +1248,7 @@ admin:
 
     # ── Location Map ──────────────────────────────────────────────────────────
     location_map:
+        needs_dpo: 'Online lookup can be switched on or its address changed only by the assigned data protection officer or the super admin. Nothing saved.'
         title: 'Location map'
         geocoding_title: 'Location positions'
         offline_note: 'Positions are derived offline from postal code, city and country (DE, AT, CH by postal code, other countries by city). Nothing leaves the server.'

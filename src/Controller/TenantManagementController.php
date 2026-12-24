@@ -266,6 +266,7 @@ class TenantManagementController extends AbstractController
             'is_active' => $tenant->isActive(),
             'azure_tenant_id' => $tenant->getAzureTenantId(),
             'has_logo' => $tenant->getLogoPath() !== null,
+            'mris_kpis_enabled' => $tenant->isMrisKpisEnabled(),
         ];
 
         $oldLogoPath = $tenant->getLogoPath();
@@ -301,14 +302,9 @@ class TenantManagementController extends AbstractController
 
                 // MRIS-KPI-Toggle (inline checkbox, gated to ROLE_ADMIN). Merge
                 // statt überschreiben, damit andere Settings-Keys erhalten bleiben.
-                if ($this->isGranted('ROLE_ADMIN')) {
-                    $settings = $tenant->getSettings() ?? [];
-                    $mrisEnabled = $request->request->getBoolean('mris_kpis_enabled');
-                    $settings['mris'] = array_merge(
-                        $settings['mris'] ?? [],
-                        ['kpis_enabled' => $mrisEnabled]
-                    );
-                    $tenant->setSettings($settings);
+                // A request without the field (API-like client) leaves the switch alone.
+                if ($this->isGranted('ROLE_ADMIN') && $request->request->has('mris_kpis_enabled')) {
+                    $tenant->setMrisKpisEnabled($request->request->getBoolean('mris_kpis_enabled'));
                 }
 
                 $this->entityManager->flush();
@@ -329,6 +325,7 @@ class TenantManagementController extends AbstractController
                     'is_active' => $tenant->isActive(),
                     'azure_tenant_id' => $tenant->getAzureTenantId(),
                     'has_logo' => $tenant->getLogoPath() !== null,
+                    'mris_kpis_enabled' => $tenant->isMrisKpisEnabled(),
                 ];
 
                 $this->auditLogger->logCustom(
