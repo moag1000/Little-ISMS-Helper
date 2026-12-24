@@ -191,15 +191,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Direkt nach dem Update
 
-- **`APP_AUDIT_HMAC_KEY` setzen (S46).** Ohne den Schlüssel signiert das Audit-Log nichts und die Kettenprüfung
-  hat nichts zu prüfen; in Produktion zeigt sich das jetzt als roter Hinweis für Super-Admins, bisher blieb es still.
-  Den Schlüssel einmal erzeugen (mindestens 32 zufällige Zeichen), in `.env.local` bzw. der Umgebung eintragen und
-  **nie wieder ändern** (ein anderer Schlüssel macht alle bisherigen Signaturen ungültig). Sonst nichts zu tun: Die
-  Migration `Version20261224230000_AuditLogChainId` (Quick-Fix, wiederholbar) ordnet jeden Eintrag seiner
-  Organisation zu; neue Einträge sind strenge Kettenglieder (Version 2), ältere bleiben „nur Verkettung prüfbar“.
-  Die Kettenprüfung läuft jetzt jede Nacht um 03:20 von selbst; ein Bruch erscheint als Hinweis oben für die
-  Admins der betroffenen Organisation (Super-Admin: jede Kette). Wer die Prüfung trotzdem sofort will: Audit-Log >
-  „HMAC-Kette verifizieren“.
+- **Audit-Log-Schlüssel (S46): nichts Pflichtiges.** Ohne `APP_AUDIT_HMAC_KEY` leitet die Anwendung den Schlüssel aus
+  `APP_SECRET` ab, das Audit-Log wird also auf jeder Instanz signiert und geprüft. Ein eigener Schlüssel
+  (mindestens 32 zufällige Zeichen in `.env.local`, danach nie ändern) ist besser, weil `APP_SECRET` sonst bei einer Rotation
+  alle Signaturen ungültig macht; ein Wechsel des Schlüssels braucht `app:audit-log:resign --accept-breaks`. Die Migration
+  `Version20261224230000_AuditLogChainId` (Quick-Fix, wiederholbar) ordnet jeden Eintrag seiner Organisation zu; neue
+  Einträge sind strenge Kettenglieder, ältere bleiben „nur Verkettung prüfbar“. Die Kettenprüfung läuft jede Nacht um
+  03:20 von selbst; ein Bruch erscheint als Hinweis oben für die Admins der betroffenen Organisation (Super-Admin: jede
+  Kette).
 
 - **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
   Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese

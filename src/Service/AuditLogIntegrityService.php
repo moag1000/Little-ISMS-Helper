@@ -51,8 +51,15 @@ final class AuditLogIntegrityService
         private readonly EntityManagerInterface $entityManager,
         ?string $hmacSecret,
         private readonly ?SystemSettingsRepository $settings = null,
+        ?string $appSecret = null,
     ) {
-        $this->hmacSecret = (string) $hmacSecret;
+        $secret = (string) $hmacSecret;
+        // No handgrip for operators (S46): without APP_AUDIT_HMAC_KEY the key is derived from the installation's
+        // APP_SECRET; an own key stays possible and is better when APP_SECRET is ever rotated.
+        if ($secret === '' && $appSecret !== null && $appSecret !== '') {
+            $secret = hash_hmac('sha256', 'audit-log-chain', $appSecret);
+        }
+        $this->hmacSecret = $secret;
     }
 
     public function isEnabled(): bool

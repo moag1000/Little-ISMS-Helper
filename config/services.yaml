@@ -378,6 +378,7 @@ services:
     App\Service\AuditLogIntegrityService:
         arguments:
             $hmacSecret: '%app.audit_log_hmac_key%'
+            $appSecret: '%kernel.secret%'
 
     # File-Upload for Training.materialFiles
     # lands under public/uploads/training-materials/. Nullable optional param
