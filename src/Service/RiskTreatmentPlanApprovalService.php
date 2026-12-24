@@ -28,7 +28,7 @@ use Psr\Log\LoggerInterface;
  *
  * Prerequisites:
  * - Workflow definition must exist in database with entityType='RiskTreatmentPlan'
- * - Workflow should be created via: php bin/console app:seed-workflow-definitions
+ * - Workflow rows are written by Quick-Fix "Workflow-Definitionen abgleichen" (RegulatoryWorkflowMirror)
  *
  * Usage:
  * - Automatically triggered by WorkflowAutoTriggerListener on RiskTreatmentPlan postPersist
@@ -105,7 +105,7 @@ class RiskTreatmentPlanApprovalService
                     'approval_level' => $approvalLevel,
                     'workflow_started' => false,
                     'reason' => 'no_workflow_definition',
-                    'message' => 'Workflow definition for RiskTreatmentPlan not found. Please run: php bin/console app:seed-workflow-definitions',
+                    'message' => 'Workflow definition for RiskTreatmentPlan not found. Run Quick-Fix "Workflow-Definitionen abgleichen".',
                 ];
             }
 
