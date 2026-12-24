@@ -33,11 +33,27 @@ final class CoverageCheckTest extends TestCase
     }
 
     #[Test]
+    public function everyResultFileASpecWritesIsReadByTheReport(): void
+    {
+        // C2 (sweep W17): `policy.json` was written for weeks and never read, so a red policy flow stayed invisible.
+        $report = (string) file_get_contents(__DIR__ . '/bin/report.php');
+        $written = [];
+        foreach ([...glob(__DIR__ . '/browser/*.ts') ?: [], ...glob(__DIR__ . '/Probe/*.php') ?: [], __DIR__ . '/ux_report.py'] as $file) {
+            preg_match_all("/results['\"]?,\s*['\"](\\w+)\\.json/", (string) file_get_contents($file), $m);
+            array_push($written, ...$m[1]);
+        }
+        self::assertNotSame([], $written, 'the discovery found no result file at all');
+        foreach (array_unique($written) as $probe) {
+            self::assertMatchesRegularExpression("/'" . $probe . "' =>/", $report, sprintf('%s.json is written but report.php does not list "%s"', $probe, $probe));
+        }
+    }
+
+    #[Test]
     public function theReportTurnsAnEmptyButFailureFreeRunRed(): void
     {
         $dir = sys_get_temp_dir() . '/w14-report-' . bin2hex(random_bytes(3));
         mkdir($dir . '/results', 0775, true);
-        foreach (['rest', 'mcp', 'write', 'runtime', 'browser', 'modals', 'ux'] as $probe) {
+        foreach (['rest', 'mcp', 'write', 'runtime', 'browser', 'modals', 'policy', 'ux'] as $probe) {
             file_put_contents($dir . "/results/$probe.json", json_encode([
                 'probe' => $probe, 'ok' => true, 'failures' => [], 'failureCount' => 0,
                 'numbers' => ['cells' => 0, 'pagesChecked' => 0], 'expect' => ['cells' => 0, 'pagesChecked' => 0], 'matrix' => [],

@@ -17,6 +17,7 @@ use App\Service\EmailNotificationService;
 use App\Service\Import\BulkImportOrchestrator;
 use App\Service\MfaService;
 use App\Service\Notification\Channel\WebhookChannel;
+use App\Service\Restore\RestoreTenantGuard;
 use App\Service\RestoreService;
 use App\Service\Sso\SecretEncryptionInterface;
 use Doctrine\DBAL\Connection;
@@ -95,6 +96,9 @@ final class InstanceScenarioCommand extends Command
         return Command::SUCCESS;
     }
 
+    /** Checks a complete run of each scenario reports; the probe compares (an early `return` must not pass for a full run). */
+    public const array CHECKS = ['webhook' => 8, 'import' => 4, 'restore' => 9, 'mail' => 1, 'mfa-account' => 1];
+
     private function check(string $name, bool $ok, string $detail = ''): void
     {
         $this->checks[] = ['name' => $name, 'ok' => $ok, 'detail' => $detail];
@@ -146,7 +150,15 @@ final class InstanceScenarioCommand extends Command
         $hijack['id'] = $foreignId;
         $hijack[$tenantKey] = $own->getId();
         $hijack['name'] = self::MARK . ' restore hijacked';
+        // (d) an honest change the restore MUST take: without a row that has to land, a refused restore looks like a
+        // clean one (every "nothing foreign appeared" check below is true for a restore that wrote nothing).
+        $updated = $rows[1] ?? null;
+        if ($updated !== null) {
+            $updated['name'] = self::MARK . ' restore updated';
+            $rows[1] = $updated;
+        }
         $backup['data']['Asset'] = [...array_slice($rows, 1), $pushed, $new, $hijack];
+        $protected = $this->craftProtectedFields($backup, $own);
 
         // Privileged role in a user row of the file.
         $users = $backup['data']['User'] ?? [];
@@ -167,6 +179,10 @@ final class InstanceScenarioCommand extends Command
         $this->data['restoreRefused'] = $refused;
 
         $ownAfter = $this->assets((int) $own->getId());
+        $this->check('restore: the file was accepted (a refused restore proves nothing about the checks below)', $refused === null, (string) $refused);
+        $landed = (int) $this->db->fetchOne('SELECT COUNT(*) FROM asset WHERE name = ? AND tenant_id = ?', [self::MARK . ' restore updated', $own->getId()]);
+        $this->check('restore: an honest change in the file reached the organisation', $updated !== null && $landed === 1, 'rows with the new name: ' . $landed);
+        $this->protectedFieldsUnchanged($protected, $own);
         $this->check('restore: the restore ran and the organisation\'s own assets are in place (the checks below are not vacuous)', count($ownAfter) >= count($rows) - 1, sprintf('%d own assets afterwards, %d in the file, refused: %s', count($ownAfter), count($rows), $refused ?? 'no'));
         $foreignAfter = $this->assets((int) $foreign->getId());
         $this->check('restore: no asset appeared in the foreign organisation', array_diff_key($foreignAfter, $foreignBefore) === [], implode(', ', array_diff($foreignAfter, $foreignBefore)));
@@ -175,6 +191,88 @@ final class InstanceScenarioCommand extends Command
         $this->check('restore: a row with a foreign id did not rewrite the foreign record', $hijacked === 0);
         $superAdminsAfter = $this->superAdmins();
         $this->check('restore: no privileged role came in through the file', $superAdminsAfter === $superAdminsBefore, "before $superAdminsBefore, after $superAdminsAfter");
+    }
+
+    /**
+     * Writes an attacker value into every field RestoreTenantGuard::PROTECTED_FIELDS names, in the rows of the file that
+     * belong to the organisation (the list is read from the guard, so a field added there is probed the same day).
+     *
+     * @param array<string, mixed> $backup
+     * @return array<string, array{class: class-string, id: mixed, before: array<string, string>}> live values by `Entity#id`
+     */
+    private function craftProtectedFields(array &$backup, Tenant $own): array
+    {
+        $fields = (new \ReflectionClassConstant(RestoreTenantGuard::class, 'PROTECTED_FIELDS'))->getValue();
+        $snapshot = [];
+        foreach (['User', 'Tenant'] as $entity) {
+            $class = 'App\\Entity\\' . $entity;
+            $rows = $backup['data'][$entity] ?? [];
+            foreach ($rows as $i => $row) {
+                if ($entity === 'Tenant' && (int) ($row['id'] ?? 0) !== $own->getId()) {
+                    continue;
+                }
+                $touched = array_values(array_filter($fields[$entity], static fn (string $f): bool => array_key_exists($f, $row)));
+                if ($touched === []) {
+                    continue;
+                }
+                $live = $this->em->find($class, $row['id']);
+                if ($live === null) {
+                    continue;
+                }
+                foreach ($touched as $field) {
+                    $row[$field] = $this->attackerValue($field, $row[$field]);
+                }
+                $rows[$i] = $row;
+                $snapshot[$entity . '#' . $row['id']] = ['class' => $class, 'id' => $row['id'], 'before' => $this->liveFields($live, $touched)];
+                if ($entity === 'User') {
+                    break; // one user row is enough: every field of the list is on every user row
+                }
+            }
+            $backup['data'][$entity] = $rows;
+        }
+
+        return $snapshot;
+    }
+
+    private function attackerValue(string $field, mixed $value): mixed
+    {
+        return match (true) {
+            str_ends_with($field, 'At') => '2099-01-01 00:00:00',
+            is_bool($value) => !$value,
+            is_int($value) => $value + 1000,
+            is_array($value) => ['attacker' => true],
+            default => 'attacker-' . bin2hex(random_bytes(4)),
+        };
+    }
+
+    /**
+     * @param list<string> $fields
+     * @return array<string, string>
+     */
+    private function liveFields(object $entity, array $fields): array
+    {
+        $meta = $this->em->getClassMetadata($entity::class);
+        $values = [];
+        foreach ($fields as $field) {
+            $values[$field] = $meta->hasField($field) ? (string) json_encode($meta->getFieldValue($entity, $field), JSON_PARTIAL_OUTPUT_ON_ERROR) : '(not a column)';
+        }
+
+        return $values;
+    }
+
+    /** @param array<string, array{class: class-string, id: mixed, before: array<string, string>}> $snapshot */
+    private function protectedFieldsUnchanged(array $snapshot, Tenant $own): void
+    {
+        foreach (['User', 'Tenant'] as $entity) {
+            $mine = array_filter($snapshot, static fn (string $key): bool => str_starts_with($key, $entity . '#'), ARRAY_FILTER_USE_KEY);
+            $changed = [];
+            foreach ($mine as $key => $item) {
+                $live = $this->em->find($item['class'], $item['id']);
+                $now = $live === null ? [] : $this->liveFields($live, array_keys($item['before']));
+                $changed = [...$changed, ...array_map(static fn (string $f): string => $key . '.' . $f, array_keys(array_diff_assoc($item['before'], $now)))];
+            }
+            $this->check(sprintf('restore: fields a file never sets stayed as they were on %s rows (%d fields crafted)', $entity, $mine === [] ? 0 : array_sum(array_map(static fn (array $i): int => count($i['before']), $mine))), $mine !== [] && $changed === [], $mine === [] ? 'no ' . $entity . ' row of the organisation in the file' : implode(', ', $changed));
+        }
     }
 
     private function superAdmins(): int
