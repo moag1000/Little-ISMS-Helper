@@ -322,7 +322,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             domains?: list<scalar|Param|null>,
  *             locales?: list<scalar|Param|null>,
  *         }>,
- *         globals?: array<Param|string|array{ // Default: []
+ *         globals?: array<Param|int|string|array{ // Default: []
  *             value?: mixed,
  *             message?: string|Param,
  *             parameters?: array<scalar|Param|null>,
@@ -974,6 +974,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type TwigExtraConfig = array{
  *     cache?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *     },
+ *     clock?: bool|array{
  *         enabled?: bool|Param, // Default: false
  *     },
  *     html?: bool|array{
@@ -1653,6 +1656,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     mcp?: bool|array{
  *         enabled?: bool|Param, // Default: true
  *         format?: scalar|Param|null, // The serialization format used for MCP tool input/output. Must be a format registered in api_platform.formats (e.g. "jsonld", "json", "jsonapi"). // Default: "jsonld"
+ *         servers?: list<scalar|Param|null>,
  *     },
  *     exception_to_status?: array<int|Param>,
  *     formats?: array<array{ // Default: {"jsonld":{"mime_types":["application/ld+json"]}}
