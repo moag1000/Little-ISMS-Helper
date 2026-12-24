@@ -659,12 +659,12 @@ Group inputs into **6 wizard steps**:
 
 ### 9.4 Penalties
 
-- Art. 50.3: administrative penalties up to **1 % of average daily
-  worldwide turnover** of the preceding business year, **per day**, for
-  ongoing breach (NCA-imposed, capped per national law).
-- CTPPs (Art. 35.6 + Art. 36): periodic penalty payments up to **1 % of
-  average daily worldwide turnover** of preceding year per day, for up to
-  6 months.
+- Financial entities (Art. 50(3), (4)): Member States lay down the
+  administrative penalties; DORA itself names no amount or percentage.
+- CTPPs (Art. 35(6)–(8)): periodic penalty payments up to **1 % of
+  average daily worldwide turnover** of the preceding business year per
+  day, for at most 6 months.
+- Details and sources: `.claude/skills/isms-specialist/DORA_REFERENCE.md`, *Penalties*.
 - This is a strong incentive for evidentiary depth — generated policies
   must be defensible end-to-end.
 
