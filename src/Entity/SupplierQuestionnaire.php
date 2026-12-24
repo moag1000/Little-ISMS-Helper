@@ -161,6 +161,14 @@ class SupplierQuestionnaire
         return $token;
     }
 
+    /** Stores a hash no token has: the link no longer works (restore, revocation). */
+    public function revokePublicToken(): static
+    {
+        $this->publicToken = PublicLinkToken::unusable();
+
+        return $this;
+    }
+
     public function matchesPublicToken(#[\SensitiveParameter] string $token): bool
     {
         return isset($this->publicToken) && PublicLinkToken::matches($this->publicToken, $token);

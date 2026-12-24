@@ -1073,6 +1073,10 @@ class RestoreEntityWriter
             // Credentials, identity links and the organisation's place in the instance
             // are never taken from the file of an organisation restore.
             if (RestoreTenantGuard::isProtectedField($entityName, $fieldName, $scopeIds)) {
+                // A questionnaire created by the restore gets a link that works for nobody (S48, Z-10).
+                if ($existingEntity === null && $entity instanceof \App\Entity\SupplierQuestionnaire) {
+                    $entity->revokePublicToken();
+                }
                 continue;
             }
             // A refused file path: an existing record keeps its file, a new one gets none.

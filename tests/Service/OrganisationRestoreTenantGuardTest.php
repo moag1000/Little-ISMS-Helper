@@ -9,6 +9,7 @@ use App\Entity\AuditLog;
 use App\Entity\Document;
 use App\Entity\Role;
 use App\Entity\Supplier;
+use App\Entity\SupplierQuestionnaire;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Service\BackupService;
@@ -337,6 +338,56 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
             $this->em->getRepository(AuditLog::class)->findOneBy(['description' => 'forged evidence']),
             'an organisation restore adds no audit-log rows',
         );
+    }
+
+    /**
+     * S48 (Z-10): a backup older than a revocation must not bring the revoked link back — neither
+     * in an organisation restore nor in an instance-wide one (no scope).
+     */
+    #[Test]
+    public function restoreDoesNotRevivePublicLinksRevokedAfterTheBackup(): void
+    {
+        foreach ([true, false] as $scoped) {
+            $own = $this->tenant('links');
+            $oldPostureToken = $own->issuePublicPostureToken();
+            $own->setPublicPostureEnabled(true);
+            $q = (new SupplierQuestionnaire())
+                ->setTenant($own)
+                ->setSupplier($this->supplier('Link Cloud', $own))
+                ->setTitle('Links')
+                ->setQuestions([['id' => 'a', 'text' => 'A?']])
+                ->setStatus(SupplierQuestionnaire::STATUS_SENT);
+            $oldQuestionnaireToken = $q->issuePublicToken();
+            $this->em->persist($q);
+            $this->em->flush();
+            $ownId = (int) $own->getId();
+            $qId = (int) $q->getId();
+
+            $backup = self::getContainer()->get(BackupService::class)->createBackup(false, false, false, $own);
+
+            // After the backup the organisation revokes both links.
+            $own->setPublicPostureEnabled(false);
+            $newPostureToken = $own->issuePublicPostureToken();
+            $newQuestionnaireToken = $q->issuePublicToken();
+            $own->setPublicPostureEnabled(false);
+            $this->em->flush();
+            $backup['metadata']['sha256'] = hash('sha256', (string) json_encode($backup['data']));
+
+            self::getContainer()->get(RestoreService::class)
+                ->restoreFromBackup($backup, ['best_effort' => true], $scoped ? $own : null);
+            $this->em->clear();
+
+            $label = $scoped ? 'organisation restore' : 'instance restore';
+            $tenant = $this->em->find(Tenant::class, $ownId);
+            $questionnaire = $this->em->find(SupplierQuestionnaire::class, $qId);
+            self::assertNotNull($tenant);
+            self::assertFalse($tenant->isPublicPostureEnabled(), $label . ': sharing stays off');
+            self::assertFalse($tenant->matchesPublicPostureToken($oldPostureToken), $label . ': old Trust-Center link stays dead');
+            self::assertTrue($tenant->matchesPublicPostureToken($newPostureToken), $label . ': live Trust-Center token kept');
+            self::assertNotNull($questionnaire);
+            self::assertFalse($questionnaire->matchesPublicToken($oldQuestionnaireToken), $label . ': old questionnaire link stays dead');
+            self::assertTrue($questionnaire->matchesPublicToken($newQuestionnaireToken), $label . ': live questionnaire token kept');
+        }
     }
 
     private function tenant(string $label): Tenant

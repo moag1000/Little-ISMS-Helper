@@ -32,7 +32,10 @@ supplier:
         action:
             send: 'Send questionnaire'
             review: 'Review answers'
+            reissue_link: 'Replace link'
             save_review: 'Apply rating'
+        confirm:
+            reissue_link: 'The current link stops working. Create a new link?'
         field:
             supplier: Supplier
             title: Title

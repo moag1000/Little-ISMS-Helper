@@ -77,6 +77,30 @@ final class PublicPostureControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    /** S48 (Z-06): a link of a switched-off organisation answers like an unknown one. */
+    #[Test]
+    public function linkOfASwitchedOffOrganisationReturns404AndOfAnActiveOneStillWorks(): void
+    {
+        $client = static::createClient();
+        $this->skipIfNoDatabaseConnection($client);
+
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        $uid = str_replace('.', '', uniqid('pq', true));
+        $tenant = (new Tenant())->setName('Posture ' . $uid)->setCode('pq_' . $uid)->setIsActive(true);
+        $token = $tenant->issuePublicPostureToken();
+        $tenant->setPublicPostureEnabled(true);
+        $em->persist($tenant);
+        $em->flush();
+
+        $client->request('GET', '/trust/' . $token);
+        self::assertResponseIsSuccessful();
+
+        $tenant->setIsActive(false);
+        $em->flush();
+        $client->request('GET', '/trust/' . $token);
+        self::assertResponseStatusCodeSame(404);
+    }
+
     // ── Guard-logic unit tests (no kernel) ────────────────────────────────────
 
     #[Test]

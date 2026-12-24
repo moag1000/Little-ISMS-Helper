@@ -71,6 +71,30 @@ final class SupplierQuestionnaireService
     }
 
     /**
+     * Replaces the link of a questionnaire that is still waiting for answers: the old link stops
+     * working at once (wrong address, forwarded mail), the answer window starts again. Returns
+     * the new link token — the only copy; null when nothing is waiting for answers any more.
+     */
+    public function reissueLink(SupplierQuestionnaire $questionnaire): ?string
+    {
+        if ($questionnaire->getStatus() !== SupplierQuestionnaire::STATUS_SENT) {
+            return null;
+        }
+        $token = $questionnaire->issuePublicToken();
+        $questionnaire->setSentAt(new DateTimeImmutable());
+        $this->entityManager->flush();
+
+        $this->auditLogger->logCustom(
+            action: 'supplier_questionnaire.link_reissued',
+            entityType: 'SupplierQuestionnaire',
+            entityId: $questionnaire->getId(),
+            description: sprintf('Link of questionnaire "%s" replaced; the old link no longer works', $questionnaire->getTitle()),
+        );
+
+        return $token;
+    }
+
+    /**
      * Record the supplier's answers (public submission). Idempotent-safe: only
      * accepts a response while the questionnaire is open.
      *

@@ -1076,6 +1076,22 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   (Super-Admin-Reparaturen ausgenommen).
 - Kennzahlen umbenannt, Werte unverändert: „Gesamtkonformität“ heißt jetzt „Anforderungen erfüllt“ (Durchschnitt über die Rahmenwerke), „Control-Compliance“ und die Kachel „Compliance“ im Executive-Bericht heißen „Maßnahmen umgesetzt“. Die Mapping-Abdeckung zählt nur noch freigegebene Zuordnungen, Entwürfe stehen daneben; der Wert kann dadurch sinken. Migration `Version20261220120000_SampleDataScales` rechnet BIA-Bewertungen über 5 (nur aus alten Beispieldaten möglich) auf die Skala 1–5 um.
 
+- **S48 (Links ohne Anmeldung, keine Migration):**
+  - **Installer-Token:** Der Token in `var/setup-token` gilt 90 Tage ab Schreiben der Datei, danach öffnet er nichts mehr.
+    Ein älterer Token ist mit diesem Update sofort abgelaufen: als Super-Admin unter Administration → System →
+    Quick-Fix-Settings „Link erzeugen“ drücken und den neuen Link **vor dem nächsten Update** aufbewahren; „Token erneuern“
+    ersetzt ihn jederzeit. Jede Benutzung des Tokens für eine schreibende Quick-Fix-Aktion steht im Audit-Log
+    (`quick_fix.token_used`, Erneuern: `quick_fix.installer_token_rotated`). Der Link mit `?token=` setzt das Cookie und
+    leitet auf `/quick-fix` ohne Token um; ein Proxy kann den Token zusätzlich im Header `X-Quick-Fix-Token` mitgeben.
+  - **Trust-Center- und Fragebogen-Link** antworten 404, wenn die Organisation abgeschaltet ist oder das Modul fehlt
+    (Trust Center: `compliance`, Fragebogen: `suppliers`); jeder Zugriff steht als Zeile `public_link.access` im Anwendungslog
+    (ohne IP und Token). Ein offener Fragebogen hat die Aktion „Link ersetzen“: der alte Link gilt sofort nicht mehr, die
+    90 Tage beginnen neu.
+  - **Wiederherstellung** übernimmt nie einen Link aus der Datei, auch nicht die instanzweite: Trust-Center-Freigabe, Token
+    und Ablauf sowie Fragebogen-Token bleiben live; ein von der Wiederherstellung neu angelegter Fragebogen hat einen toten
+    Link („Link ersetzen“) und ein neu angelegtes Trust Center ist aus. Nach einer Komplettwiederherstellung auf leere
+    Datenbank Links neu ausgeben.
+
 ### SSO (Azure, SAML, OIDC)
 
 - `DEFAULT_URI` muss die öffentliche Adresse tragen, sonst bricht SAML ab (Entity-ID `<DEFAULT_URI>/saml/metadata`).

@@ -26,6 +26,15 @@ final class PublicLinkToken
         return bin2hex(random_bytes($bytes));
     }
 
+    /**
+     * A hash no token produces: stored in place of a link that must not work (revoked, or
+     * restored from a file — a backup never brings a link back to life).
+     */
+    public static function unusable(): string
+    {
+        return self::hash(random_bytes(32));
+    }
+
     public static function hash(#[\SensitiveParameter] string $token): string
     {
         return hash('sha256', $token);

@@ -268,7 +268,9 @@ Migrationen.
 **Wenn die Anmeldung nach einem Update scheitert:** den Installer-Token benutzen. Unter **Administration → System →
 Quick-Fix-Settings** sieht der Super-Admin den „Quick-Fix-Link mit Installer-Token“ (fehlt die Datei
 `var/setup-token`, etwa bei Docker, erzeugt „Link erzeugen“ sie). Den Link **vor** dem Update kopieren und
-aufbewahren; er öffnet den Quick-Fix ohne Anmeldung, das Token wird als Sitzungs-Cookie gemerkt. Ohne Link:
+aufbewahren; er öffnet den Quick-Fix ohne Anmeldung, das Token wird als Cookie gemerkt und aus der Adresse genommen. Der
+Token gilt 90 Tage (Ablaufdatum steht dort), „Token erneuern“ ersetzt ihn sofort, jede Benutzung steht im Audit-Log
+(`quick_fix.token_used`). Ohne Link:
 Datei `var/setup-token` im Dateimanager des Hosters öffnen und das Token im Feld der Quick-Fix-Seite eingeben.
 
 Die erste Stufe lässt sich unter **Administration → System → Quick-Fix-Settings**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Repository\TenantRepository;
+use App\Security\Token\PublicLinkAccess;
 use App\Service\PostureSnapshotService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +23,8 @@ use Symfony\Component\Routing\Attribute\Route;
  *     constant time. A link past `publicPostureTokenExpiresAt` answers 404.
  *  3. publicPostureEnabled must be true — disabled tenants return 404, giving
  *     no information about whether a tenant exists.
- *  4. PostureSnapshotService returns ONLY §4-safe data (framework compliance %).
+ *  4. PublicLinkAccess: the organisation must be active and have the compliance module; the access is logged.
+ *  5. PostureSnapshotService returns ONLY §4-safe data (framework compliance %).
  *
  * TENANT-DISCLOSURE-SAFE: this is the ONLY unauthenticated tenant-data surface.
  */
@@ -31,6 +33,7 @@ class PublicPostureController extends AbstractController
     public function __construct(
         private readonly TenantRepository $tenantRepository,
         private readonly PostureSnapshotService $postureSnapshotService,
+        private readonly PublicLinkAccess $linkAccess,
     ) {
     }
 
@@ -48,6 +51,9 @@ class PublicPostureController extends AbstractController
         if (!$tenant->isPublicPostureEnabled()) {
             throw $this->createNotFoundException();
         }
+
+        // An organisation switched off or without the compliance module answers like an unknown link (Z-06).
+        $this->linkAccess->admit($tenant, 'compliance', 'trust_center');
 
         $snapshot = $this->postureSnapshotService->getSnapshot($tenant);
 
