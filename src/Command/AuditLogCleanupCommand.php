@@ -6,9 +6,8 @@ namespace App\Command;
 
 use App\Repository\AuditLogRepository;
 use App\Repository\SystemSettingsRepository;
-use App\Service\AuditLogger;
+use App\Service\Audit\AuditLogPurger;
 use DateTimeImmutable;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
@@ -70,9 +69,8 @@ class AuditLogCleanupCommand
 
     public function __construct(
         private readonly AuditLogRepository $auditLogRepository,
-        private readonly EntityManagerInterface $entityManager,
         private readonly SystemSettingsRepository $systemSettingsRepository,
-        private readonly AuditLogger $auditLogger,
+        private readonly AuditLogPurger $purger,
     ) {
     }
 
@@ -155,24 +153,9 @@ class AuditLogCleanupCommand
         }
         $symfonyStyle->section('Deletion in Progress');
         $startTime = microtime(true);
-        $deletedCount = $this->auditLogRepository->deleteOldLogs($cutoffDate);
-        $this->entityManager->flush();
+        // Deleting and the meta entry `audit_log_purge` are one step in the purger (S46).
+        $deletedCount = $this->purger->purge($cutoffDate, $retentionDays, 'system:audit-log:cleanup');
         $duration = round(microtime(true) - $startTime, 2);
-
-        // Meta-Evidence: den Lösch-Vorgang selbst in den Audit-Log schreiben.
-        $this->auditLogger->logCustom(
-            action: 'audit_log_purge',
-            entityType: 'AuditLog',
-            entityId: null,
-            newValues: [
-                'deleted_count' => $deletedCount,
-                'cutoff_date' => $cutoffDate->format('Y-m-d H:i:s'),
-                'retention_days' => $retentionDays,
-                'duration_seconds' => $duration,
-            ],
-            description: sprintf('Purged %d audit log entries older than %s (retention: %d days)', $deletedCount, $cutoffDate->format('Y-m-d'), $retentionDays),
-            userName: 'system:audit-log:cleanup',
-        );
 
         $symfonyStyle->section('Results');
         $symfonyStyle->success([

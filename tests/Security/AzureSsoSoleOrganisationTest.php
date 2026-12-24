@@ -11,6 +11,8 @@ use App\Repository\TenantRepository;
 use App\Repository\UserRepository;
 use App\Security\AzureOAuthAuthenticator;
 use App\Security\AzureSamlAuthenticator;
+use App\Service\AuditLogger;
+use App\Service\Sso\AzureAccountAudit;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use KnpU\OAuth2ClientBundle\Client\OAuth2ClientInterface;
@@ -81,6 +83,31 @@ final class AzureSsoSoleOrganisationTest extends TestCase
         self::assertNull($user->getTenant());
     }
 
+    #[Test]
+    public function aNewAccountFromAzureLeavesAnAuditEntryOnBothPaths(): void
+    {
+        foreach (['oauth', 'saml'] as $path) {
+            $logger = $this->createMock(AuditLogger::class);
+            $logger->expects(self::once())->method('logCustom')
+                ->with(self::identicalTo(AuditLogger::ACTION_SSO_JIT_PROVISIONED), 'User');
+            $audit = new AzureAccountAudit($logger);
+
+            $path === 'oauth'
+                ? $this->oauthLogin($this->tenantRepository(null), null, $audit)
+                : $this->samlLogin($this->tenantRepository(null), $audit);
+        }
+    }
+
+    #[Test]
+    public function aReturningAzureLoginWritesNoAccountEntry(): void
+    {
+        $existing = (new User())->setEmail('jane@example.com');
+        $logger = $this->createMock(AuditLogger::class);
+        $logger->expects(self::never())->method('logCustom');
+
+        $this->oauthLogin($this->tenantRepository(null), $existing, new AzureAccountAudit($logger), byObjectId: true);
+    }
+
     private function tenantRepository(?Tenant $sole): TenantRepository
     {
         $tenants = $this->createStub(TenantRepository::class);
@@ -89,16 +116,16 @@ final class AzureSsoSoleOrganisationTest extends TestCase
         return $tenants;
     }
 
-    private function users(?User $existing): UserRepository
+    private function users(?User $existing, bool $byObjectId = true): UserRepository
     {
         $users = $this->createStub(UserRepository::class);
-        $users->method('findByAzureObjectId')->willReturn($existing);
+        $users->method('findByAzureObjectId')->willReturn($byObjectId ? $existing : null);
         $users->method('findOneBy')->willReturn($existing);
 
         return $users;
     }
 
-    private function oauthLogin(TenantRepository $tenants, ?User $existing): User
+    private function oauthLogin(TenantRepository $tenants, ?User $existing, ?AzureAccountAudit $audit = null, bool $byObjectId = true): User
     {
         $token = new AccessToken(['access_token' => 'token-123'], $this->createStub(Azure::class));
         $client = $this->createStub(OAuth2ClientInterface::class);
@@ -117,10 +144,11 @@ final class AzureSsoSoleOrganisationTest extends TestCase
         $authenticator = new AzureOAuthAuthenticator(
             $registry,
             $this->createStub(EntityManagerInterface::class),
-            $this->users($existing),
+            $this->users($existing, $byObjectId),
             $this->createStub(RouterInterface::class),
             $tenants,
             azureTenantId: SsoTestKit::AZURE_TENANT,
+            accountAudit: $audit,
         );
 
         $user = $authenticator->authenticate(new Request())->getBadge(UserBadge::class)->getUser();
@@ -129,7 +157,7 @@ final class AzureSsoSoleOrganisationTest extends TestCase
         return $user;
     }
 
-    private function samlLogin(TenantRepository $tenants): User
+    private function samlLogin(TenantRepository $tenants, ?AzureAccountAudit $audit = null): User
     {
         $auth = $this->createStub(Auth::class);
         $auth->method('isAuthenticated')->willReturn(true);
@@ -148,6 +176,7 @@ final class AzureSsoSoleOrganisationTest extends TestCase
             $tenants,
             SsoTestKit::samlFactory(),
             $guard,
+            accountAudit: $audit,
         );
         // The OneLogin Auth is built from env config on first use; inject a stub instead.
         SsoTestKit::injectAuth($authenticator, $auth);

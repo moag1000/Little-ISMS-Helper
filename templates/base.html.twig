@@ -395,6 +395,7 @@
                     {# Worker-down banner (admin-only, RED state only) #}
                     {% if not is_setup_route %}
                         {% include '_components/_worker_status_banner.html.twig' %}
+                        {% include '_components/_audit_chain_banner.html.twig' %}
                     {% endif %}
 
                     {# Flash Messages — rendered inline as Aurora alerts (works without JS).

@@ -6,6 +6,7 @@ namespace App\Security;
 
 use DateTimeImmutable;
 use App\Entity\User;
+use App\Service\Sso\AzureAccountAudit;
 use App\Service\Sso\SsoAccountLinkPolicy;
 use App\Service\Sso\SsoClaimPolicy;
 use Psr\Log\LoggerInterface;
@@ -46,6 +47,7 @@ class AzureSamlAuthenticator extends AbstractAuthenticator
         private readonly ?string $azureTenantId = null,
         #[Autowire('%env(default::AZURE_ALLOWED_TENANT_IDS)%')]
         private readonly ?string $azureAllowedTenantIds = null,
+        private readonly ?AzureAccountAudit $accountAudit = null,
     ) {
     }
 
@@ -98,6 +100,8 @@ class AzureSamlAuthenticator extends AbstractAuthenticator
                         $user = $this->userRepository->findByAzureObjectId($objectId);
                     }
 
+                    $linkedByEmail = false;
+                    $previousProvider = null;
                     if (!$user && $email) {
                         $user = $this->userRepository->findOneBy(['email' => $email]);
                         // Without an objectidentifier claim no object id is ever
@@ -109,9 +113,12 @@ class AzureSamlAuthenticator extends AbstractAuthenticator
                             // SAML_IDP_CERT (one directory per enterprise app), so it
                             // counts as verified; linking still needs the opt-in.
                             SsoAccountLinkPolicy::assertMayLinkAzureByEmail($user, $this->allowEmailLinking, $this->logger, emailVerified: true);
+                            $linkedByEmail = true;
+                            $previousProvider = $user->getAuthProvider();
                         }
                     }
 
+                    $created = !$user;
                     if (!$user) {
                         // Create new user
                         $user = new User();
@@ -152,6 +159,11 @@ class AzureSamlAuthenticator extends AbstractAuthenticator
 
                     $this->entityManager->persist($user);
                     $this->entityManager->flush();
+                    if ($created) {
+                        $this->accountAudit?->provisioned($user, 'azure_saml');
+                    } elseif ($linkedByEmail) {
+                        $this->accountAudit?->linked($user, 'azure_saml', $previousProvider);
+                    }
 
                     return $user;
                 })

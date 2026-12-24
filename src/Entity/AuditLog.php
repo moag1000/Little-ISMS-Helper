@@ -22,6 +22,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Index(name: 'idx_audit_tenant_created', columns: ['tenant_id', 'created_at'])]
 #[ORM\Index(name: 'idx_audit_tenant_action', columns: ['tenant_id', 'action'])]
 #[ORM\Index(name: 'idx_audit_tenant_entity_type', columns: ['tenant_id', 'entity_type'])]
+#[ORM\Index(name: 'idx_audit_chain', columns: ['chain_id', 'id'])]
 class AuditLog
 {
     #[ORM\Id]
@@ -89,6 +90,17 @@ class AuditLog
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $previousHmac = null;
 
+    /**
+     * The chain this row belongs to: the organisation id, 0 = instance chain. A plain number, not
+     * the tenant relation: deleting an organisation sets tenant_id to NULL, the chain must not move (S46).
+     */
+    #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
+    private int $chainId = 0;
+
+    /** 1 = signed before S46 (loose payload, loose links), 2 = canonical payload, strict chain. */
+    #[ORM\Column(type: Types::SMALLINT, options: ['default' => 1])]
+    private int $hmacVersion = 1;
+
     public function __construct()
     {
         $this->createdAt = self::wholeSeconds(new DateTimeImmutable());
@@ -107,6 +119,7 @@ class AuditLog
     public function setTenant(?Tenant $tenant): static
     {
         $this->tenant = $tenant;
+        $this->chainId = $tenant?->getId() ?? 0;
         return $this;
     }
 
@@ -261,6 +274,25 @@ class AuditLog
         return $this;
     }
 
+    public function getChainId(): int
+    {
+        return $this->chainId;
+    }
+
+    public function getHmacVersion(): int
+    {
+        return $this->hmacVersion;
+    }
+
+    /** Called only by AuditLogIntegrityService when it signs the row. */
+    public function startChainV2(int $chainId): static
+    {
+        $this->chainId = $chainId;
+        $this->hmacVersion = 2;
+
+        return $this;
+    }
+
     public function getPreviousHmac(): ?string
     {
         return $this->previousHmac;
@@ -277,6 +309,26 @@ class AuditLog
      */
     public function getSigningPayload(): string
     {
+        if ($this->hmacVersion >= 2) {
+            // Canonical JSON: no separator ambiguity, covers chain, IP and agent too (S46).
+            return (string) json_encode([
+                2,
+                $this->chainId,
+                $this->entityType,
+                $this->entityId,
+                $this->action,
+                $this->userName,
+                $this->actorRole,
+                $this->ipAddress,
+                $this->userAgent,
+                $this->oldValues,
+                $this->newValues,
+                $this->description,
+                $this->createdAt?->format('Y-m-d\TH:i:s'),
+                $this->previousHmac,
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+        }
+
         return implode('|', [
             (string) $this->entityType,
             (string) $this->entityId,

@@ -8,6 +8,17 @@ audit_log:
         job_running: 'Prüfe die HMAC-Kette …'
         job_label: 'HMAC-Kette verifizieren'
         job_subtitle: 'Prüft jede Signatur und jedes Kettenglied der eigenen Organisation.'
+    chain_alert:
+        link: 'Audit-Log öffnen'
+        chain_broken:
+            title: 'Audit-Log-Kette gebrochen.'
+            message: '%count% Verstöße in der Kette Ihrer Organisation, erste Einträge: %entries%. Die nächtliche Prüfung hat sie gefunden.'
+        key_missing:
+            title: 'Audit-Log ohne Signaturschlüssel.'
+            message: 'APP_AUDIT_HMAC_KEY fehlt, neue Einträge werden nicht signiert und die Kette wird nicht geprüft.'
+        check_overdue:
+            title: 'Kettenprüfung läuft nicht.'
+            message: 'Die nächtliche Prüfung des Audit-Logs hat seit über drei Tagen kein Ergebnis geliefert.'
     page:
         title: 'Audit Log'
         subtitle: 'Vollständige Protokollierung aller Aktivitäten im ISMS zur Sicherstellung der Revisionssicherheit'

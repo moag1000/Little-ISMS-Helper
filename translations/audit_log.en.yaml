@@ -8,6 +8,17 @@ audit_log:
         job_running: 'Checking the HMAC chain …'
         job_label: 'Verify HMAC chain'
         job_subtitle: 'Checks every signature and chain link of your organisation.'
+    chain_alert:
+        link: 'Open audit log'
+        chain_broken:
+            title: 'Audit-log chain broken.'
+            message: '%count% violations in the chain of your organisation, first entries: %entries%. The nightly check found them.'
+        key_missing:
+            title: 'Audit log without signing key.'
+            message: 'APP_AUDIT_HMAC_KEY is missing, new entries are not signed and the chain is not checked.'
+        check_overdue:
+            title: 'Chain check not running.'
+            message: 'The nightly audit-log check has produced no result for more than three days.'
     page:
         title: 'Audit Log'
         subtitle: 'Complete logging of all activities in the ISMS to ensure auditability'
