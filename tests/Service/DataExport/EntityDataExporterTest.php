@@ -95,6 +95,22 @@ final class EntityDataExporterTest extends KernelTestCase
     }
 
     #[Test]
+    public function tenantSettingsExportCarriesNoSecretFromTheJsonColumn(): void
+    {
+        $tenant = $this->tenant('settings');
+        $tenant->setSettings(['ai' => ['mode' => 'external', 'api_key' => 'CIPHERTEXT-123', 'model' => 'm'], 'mris' => ['kpis_enabled' => true]]);
+        $this->em->flush();
+
+        $data = $this->exporter->export([Tenant::class], $tenant);
+
+        $json = json_encode($data['Tenant'][0]['settings']);
+        self::assertStringNotContainsString('CIPHERTEXT-123', (string) $json);
+        self::assertStringNotContainsString('api_key', (string) $json);
+        self::assertSame('m', $data['Tenant'][0]['settings']['ai']['model']);
+        self::assertTrue($data['Tenant'][0]['settings']['mris']['kpis_enabled']);
+    }
+
+    #[Test]
     #[DataProvider('sensitiveFields')]
     public function secretFieldsAreRecognised(string $field, bool $sensitive): void
     {

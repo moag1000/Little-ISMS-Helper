@@ -148,6 +148,7 @@
                                   data-action="submit->ui-actions#confirm"
                                   data-ui-actions-message-param="{{ 'mfa.backup_codes.regenerate_confirm'|trans({}, 'mfa') }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('regenerate_backup_' ~ mfa_token.id) }}">
+                                {% include 'profile/mfa/_step_up_fields.html.twig' %}
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--warning fa-cyber-btn--sm">
                                     <i class="fa-icon fa-icon--ui-refresh" aria-hidden="true"></i>
                                     {{ 'mfa.backup_codes.regenerate'|trans({}, 'mfa') }}
@@ -188,6 +189,7 @@
                                   data-action="submit->ui-actions#confirm"
                                   data-ui-actions-message-param="{{ 'mfa.confirm.disable'|trans({}, 'mfa') }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('disable_' ~ mfa_token.id) }}">
+                                {% include 'profile/mfa/_step_up_fields.html.twig' %}
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--warning w-100">
                                     <i class="fa-icon fa-icon--status-pending" aria-hidden="true"></i>
                                     {{ 'mfa.action.disable'|trans({}, 'mfa') }}
@@ -200,6 +202,7 @@
                               data-action="submit->ui-actions#confirm"
                               data-ui-actions-message-param="{{ 'mfa.confirm.delete'|trans({}, 'mfa') }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete_' ~ mfa_token.id) }}">
+                            {% include 'profile/mfa/_step_up_fields.html.twig' %}
                             <button type="submit" class="fa-cyber-btn fa-cyber-btn--danger w-100">
                                 <i class="fa-icon fa-icon--ui-trash" aria-hidden="true"></i>
                                 {{ 'common.delete'|trans({}, 'messages') }}

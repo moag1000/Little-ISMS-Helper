@@ -17,6 +17,7 @@ mfa:
             disabled: MFA-Token deaktiviert.
             deleted: MFA-Token gelöscht.
         error:
+            own_factor: 'Den eigenen zweiten Faktor ändern Sie im Profil, mit Nachweis des aktuellen Passworts oder eines Codes.'
             invalid_csrf: 'Ungültiges CSRF-Token.'
     device_name: Gerätename
     enrolled_at: 'Registriert am'
@@ -235,3 +236,13 @@ mfa_token:
         verify_instructions: 'Geben Sie den 6-stelligen Code ein'
         code_help: 'Code wird alle 30 Sekunden aktualisiert'
         verify_button: 'Verifizieren'
+    step_up:
+        title: 'Nachweis für Änderungen am Zugang'
+        password: 'Aktuelles Passwort'
+        code: 'Code des zweiten Faktors'
+        code_alternative: 'oder Code des zweiten Faktors'
+        error:
+            missing: 'Bitte aktuelles Passwort oder Code des zweiten Faktors angeben.'
+            invalid: 'Passwort oder Code stimmt nicht. Es wurde nichts geändert.'
+            throttled: 'Zu viele Versuche. Bitte später erneut versuchen.'
+            unavailable: 'Für dieses Konto gibt es weder ein lokales Passwort noch einen zweiten Faktor. Änderungen an Passwort und zweitem Faktor laufen über den Administrator oder den Anmeldedienst.'

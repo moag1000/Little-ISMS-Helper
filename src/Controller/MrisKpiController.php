@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Exception\InvalidArgument\InvalidArgumentException;
 use App\Attribute\RequiresModule;
 use App\Controller\Trait\LocalizedFlashTrait;
 use App\Repository\KpiSnapshotRepository;
@@ -123,7 +124,13 @@ final class MrisKpiController extends AbstractController
             $values = [];
         }
 
-        $this->kpiService->setManualKpis($tenant, $values);
+        try {
+            $this->kpiService->setManualKpis($tenant, $values);
+        } catch (InvalidArgumentException) {
+            $this->flashWarning('kpi.mris.manual_invalid');
+
+            return $this->redirectToRoute('app_mris_kpis');
+        }
         $this->flashSuccess('kpi.mris.saved');
         return $this->redirectToRoute('app_mris_kpis');
     }

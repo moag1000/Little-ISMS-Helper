@@ -29,6 +29,7 @@ incident_sla:
     hint:
         regulatory: 'Regulatory deadlines (GDPR Art. 33, NIS2 Art. 23, DORA Art. 19) apply additionally and remain fixed. Values set here are internal business SLAs.'
     saved_significance: 'Thresholds saved.'
+    significance_out_of_range: 'Thresholds outside the allowed range (loss 1 to 100,000,000 EUR, persons 1 to 1,000,000), nothing saved.'
     significance:
         title: 'NIS-2 pre-check: thresholds for significant incidents'
         hint: 'From these values the pre-check on an incident suggests the reporting duty (NIS-2 Art. 23 (3)). Default: EUR 500,000 and 100 persons per Implementing Regulation (EU) 2024/2690 Art. 3. The entity decides.'

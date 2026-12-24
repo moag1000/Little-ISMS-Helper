@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard\CategoryProvider;
 
+use App\Service\PolicyWizard\PolicySectionApprovalService;
 use App\Entity\BusinessContinuityPlan;
 use App\Entity\ComplianceFramework;
 use App\Entity\Incident;
@@ -1226,15 +1227,7 @@ final class EuRegulatoryFrameworkCategoryProvider
         if ($tenant === null || $this->tenantPolicySettingRepository === null) {
             return false;
         }
-        $setting = $this->tenantPolicySettingRepository->findOneByTenantAndKey(
-            $tenant,
-            'org.is_gdpr_subject',
-        );
-        if ($setting === null) {
-            return false;
-        }
-        $value = $setting->getValue();
-        return $value === true || $value === 'true' || $value === 1 || $value === '1';
+        return $this->tenantPolicySettingRepository->isFlagSet($tenant, PolicySectionApprovalService::SETTING_GDPR_SUBJECT);
     }
 
     /**

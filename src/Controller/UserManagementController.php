@@ -11,6 +11,7 @@ use App\Entity\MfaToken;
 use App\Entity\User;
 use App\Entity\Role;
 use App\Form\UserType;
+use App\Security\StepUp\CredentialStepUp;
 use App\Repository\UserRepository;
 use App\Repository\RoleRepository;
 use App\Repository\AuditLogRepository;
@@ -53,6 +54,7 @@ class UserManagementController extends AbstractController
         private readonly AuditLogger $auditLogger,
         private readonly InitialAdminService $initialAdminService,
         private readonly UserAdministrationGuard $userAdministrationGuard,
+        private readonly CredentialStepUp $credentialStepUp,
         private readonly string $uploadsDirectory = 'uploads/users',
     ) {
     }
@@ -458,10 +460,10 @@ class UserManagementController extends AbstractController
 
         $oldAvatarPath = $user->getProfilePicture();
         $guardSnapshot = $this->userAdministrationGuard->snapshot($user);
-        $form = $this->createForm(UserType::class, $user, [
-            'is_edit' => true,
-        ]);
+        $isEditingSelf = $this->getUser() instanceof UserInterface && $this->getUser()->getId() === $user->getId();
+        $form = $this->createForm(UserType::class, $user, ['is_edit' => true, 'self_edit' => $isEditingSelf]);
         $form->handleRequest($request);
+        $this->credentialStepUp->guardPasswordChangeForm($form, $user);
 
         // Security hotfix (admin scope): privileged roles + tenant scope.
         $violations = $form->isSubmitted()
@@ -473,9 +475,6 @@ class UserManagementController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Check if user is editing themselves
-            $isEditingSelf = $this->getUser() instanceof UserInterface && $this->getUser()->getId() === $user->getId();
-
             // Protect initial setup admin from being deactivated
             if ($isInitialAdmin && !$user->isActive()) {
                 $user->setIsActive(true);
@@ -510,6 +509,7 @@ class UserManagementController extends AbstractController
             if (!empty($plainPassword) && trim((string) $plainPassword) !== '') {
                 $hashedPassword = $userPasswordHasher->hashPassword($user, $plainPassword);
                 $user->setPassword($hashedPassword);
+                $this->credentialStepUp->auditPasswordChange($user, $isEditingSelf);
 
                 // Warn user if they changed their own password
                 if ($isEditingSelf) {

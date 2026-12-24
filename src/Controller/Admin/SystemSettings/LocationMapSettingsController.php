@@ -6,16 +6,19 @@ namespace App\Controller\Admin\SystemSettings;
 
 use App\Entity\Tenant;
 use App\Attribute\RequiresModule;
+use App\Security\Authority\ExternalFlowApproval;
 use App\Service\Location\LocationCoordinateUpdater;
 use App\Service\Location\LocationMapSettings;
 use App\Service\Location\LocationPostureService;
 use App\Service\Location\OnlineGeocoder;
 use App\Service\TenantContext;
+use App\Validator\Constraint\NoInternalIp;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -36,6 +39,8 @@ class LocationMapSettingsController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly LocationCoordinateUpdater $coordinateUpdater,
         private readonly TranslatorInterface $translator,
+        private readonly ExternalFlowApproval $externalFlow,
+        private readonly ValidatorInterface $validator,
     ) {
     }
 
@@ -53,14 +58,24 @@ class LocationMapSettingsController extends AbstractController
                 return $this->redirectToRoute('admin_settings_location_map');
             }
             $endpoint = trim((string) $request->request->get('endpoint', ''));
-            if ($endpoint !== '' && !self::isValidEndpoint($endpoint)) {
+            if ($endpoint !== '' && (!self::isValidEndpoint($endpoint) || \count($this->validator->validate($endpoint, [new NoInternalIp()])) > 0)) {
                 $this->addFlash('danger', $this->translator->trans('admin.location_map.endpoint_invalid', [], 'admin'));
+                return $this->redirectToRoute('admin_settings_location_map');
+            }
+            $onlineGeocoding = $request->request->getBoolean('online_geocoding');
+            $endpoint = $endpoint !== '' ? $endpoint : OnlineGeocoder::DEFAULT_ENDPOINT;
+            // Location data (postal code, city, country) goes to a third party: switching it on or pointing
+            // it elsewhere is the DPO's / super admin's decision, like the external AI endpoint (S47).
+            $current = OnlineGeocoder::settings($tenant);
+            $widens = $onlineGeocoding && (!$current['enabled'] || $endpoint !== $current['endpoint']);
+            if ($widens && !$this->externalFlow->maySwitchOn()) {
+                $this->addFlash('danger', $this->translator->trans('admin.location_map.needs_dpo', [], 'admin'));
                 return $this->redirectToRoute('admin_settings_location_map');
             }
             $this->coordinateUpdater->saveSettings(
                 $tenant,
-                $request->request->getBoolean('online_geocoding'),
-                $endpoint !== '' ? $endpoint : OnlineGeocoder::DEFAULT_ENDPOINT,
+                $onlineGeocoding,
+                $endpoint,
                 LocationMapSettings::fromArray([
                     'peer_mode' => $request->request->get('peer_mode'),
                     'precision' => $request->request->get('precision'),
