@@ -86,6 +86,16 @@ je Verbindung statt je Token. Registrierungen: IPv6 wird auf das /64-Netz zusamm
 verdrängen neue die ältesten, statt mit 503 zu antworten. Audit-Einträge `oauth.token_issued`, `oauth.token_refreshed` und
 `oauth.exchange_failed` tragen jetzt die Organisation der Person.
 
+**Zugangsänderungen mit Nachweis (S45, ohne Migration).** Ein neues Passwort im Profil (und bei der eigenen Bearbeitung unter
+Benutzerverwaltung) verlangt das **aktuelle Passwort** oder einen **Code des zweiten Faktors** (Authenticator- oder Backup-Code);
+ebenso „MFA-Token deaktivieren“, „löschen“ und „Backup-Codes neu erzeugen“ im Profil. Eine gestohlene Sitzung kann das Konto
+dadurch nicht mehr übernehmen. Konten, die sich nur per SSO anmelden und weder lokales Passwort noch zweiten Faktor haben,
+können ihr Passwort/ihren Faktor nicht selbst setzen (Administrator oder Anmeldedienst). Administratoren setzen weiter Passwörter
+anderer Personen; der eigene zweite Faktor wird nicht mehr über „Administration > MFA“ zurückgesetzt, sondern im Profil. Fehlversuche
+sind je Person gedrosselt (5 je 15 Minuten, gemeinsam mit der erneuten Anmeldung) und stehen als `credential_step_up_failed` im
+Audit-Log; neu: Audit-Eintrag `password_changed`. Andere Sitzungen enden mit dem neuen Passwort (Sitzung trägt den alten Hash),
+Remember-me-Cookies und OAuth-Verbindungen ebenfalls. Kein Betreiberhandgriff nötig.
+
 **Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
 NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den
 Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventar prüfen“ und je eine Wizard-Prüfung
