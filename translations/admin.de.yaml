@@ -1264,6 +1264,7 @@ admin:
 
     # ── Location Map ──────────────────────────────────────────────────────────
     location_map:
+        needs_dpo: 'Online-Nachschlagen nur mit zugewiesener Rolle Datenschutzbeauftragte oder als Super-Admin einschaltbar oder in der Adresse änderbar. Nichts gespeichert.'
         title: Standortkarte
         geocoding_title: 'Lage der Standorte'
         offline_note: 'Die Lage wird offline aus Postleitzahl, Ort und Land bestimmt (DE, AT, CH nach Postleitzahl, übrige Länder nach Ort). Es verlässt dabei nichts den Server.'

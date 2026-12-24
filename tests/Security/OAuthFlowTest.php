@@ -43,6 +43,7 @@ final class OAuthFlowTest extends WebTestCase
         $this->user = $this->makeUser($id, ['ROLE_ISB']);
         $settings = static::getContainer()->get(McpSettings::class);
         $settings->setEnabled($this->tenant, true);
+        $settings->setWriteEnabled($this->tenant, true);
         $settings->setOauthEnabled($this->tenant, true);
     }
 

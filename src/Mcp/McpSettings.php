@@ -11,7 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
  * Opt-in of an organisation for the assistant connection (MCP). Off by
  * default: an admin switches it on under Admin > Einstellungen > KI. While
  * it is off, /mcp answers every token of the organisation with 403.
- * Writing (save_record) is a second switch, on by default once the
+ * Writing (save_record) is a second switch, off by default (S47), once the
  * connection is on; it still needs a token that may write.
  * Stored in Tenant.settings['mcp'].
  */
@@ -30,7 +30,7 @@ class McpSettings
 
     public function isWriteEnabled(Tenant $tenant): bool
     {
-        return $this->isEnabled($tenant) && ($this->settings($tenant)['write'] ?? true) !== false;
+        return $this->isEnabled($tenant) && ($this->settings($tenant)['write'] ?? false) === true;
     }
 
     /**
@@ -41,6 +41,12 @@ class McpSettings
     public function isOauthEnabled(Tenant $tenant): bool
     {
         return $this->isEnabled($tenant) && ($this->settings($tenant)['oauth'] ?? false) === true;
+    }
+
+    /** The one write path of the admin page: all three switches in one flush (no half-saved state). */
+    public function save(Tenant $tenant, bool $enabled, bool $write, bool $oauth): void
+    {
+        $this->store($tenant, ['enabled' => $enabled, 'write' => $enabled && $write, 'oauth' => $enabled && $oauth]);
     }
 
     public function setOauthEnabled(Tenant $tenant, bool $enabled): void

@@ -32,6 +32,7 @@ final class MrisKpiServiceTest extends TestCase
             $em,
             $this->createStub(IncidentRepository::class),
             $this->createStub(BCExerciseRepository::class),
+            $this->createStub(\App\Service\AuditLogger::class),
         );
     }
 
@@ -189,6 +190,7 @@ final class MrisKpiServiceTest extends TestCase
             $em,
             $this->createStub(\App\Repository\IncidentRepository::class),
             $this->createStub(\App\Repository\BCExerciseRepository::class),
+            $this->createStub(\App\Service\AuditLogger::class),
         );
 
         $tenant = $this->makeTenant();
@@ -204,5 +206,46 @@ final class MrisKpiServiceTest extends TestCase
         self::assertSame(14.0, $stored['kev_patch_latency']);
         self::assertArrayNotHasKey('ccm_coverage', $stored);
         self::assertArrayNotHasKey('crypto_inventory_coverage', $stored);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function refusedManualKpis(): iterable
+    {
+        yield 'unknown id' => [['evil_key' => 5]];
+        yield 'infinite (1e999 is numeric)' => [['sbom_coverage' => '1e999']];
+        yield 'percent above 100' => [['sbom_coverage' => 101]];
+        yield 'negative' => [['kev_patch_latency' => -1]];
+        yield 'not a number' => [['ccm_coverage' => 'abc']];
+    }
+
+    /** @param array<string, mixed> $values */
+    #[Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('refusedManualKpis')]
+    public function testSetManualKpisRefusesUnknownIdsAndOutOfRangeValues(array $values): void
+    {
+        $tenant = $this->makeTenant();
+        $this->expectException(\App\Exception\InvalidArgument\InvalidArgumentException::class);
+        try {
+            $this->makeService()->setManualKpis($tenant, $values);
+        } finally {
+            self::assertArrayNotHasKey('mris', $tenant->getSettings() ?? [], 'nothing is stored when a value is refused');
+        }
+    }
+
+    #[Test]
+    public function testSetManualKpisWritesAnAuditEntryWithBeforeAndAfter(): void
+    {
+        $audit = $this->createMock(\App\Service\AuditLogger::class);
+        $audit->expects(self::once())->method('logUpdate')->with(
+            'Tenant',
+            self::anything(),
+            ['mris_manual_kpis' => []],
+            ['mris_manual_kpis' => ['sbom_coverage' => 50.0]],
+            self::anything(),
+        );
+        $em = $this->createStub(EntityManagerInterface::class);
+        $service = new MrisKpiService($em, $this->createStub(IncidentRepository::class), $this->createStub(BCExerciseRepository::class), $audit);
+
+        $service->setManualKpis($this->makeTenant(), ['sbom_coverage' => 50]);
     }
 }

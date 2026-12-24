@@ -19,6 +19,15 @@ final class Nis2SignificanceCriteria
     public const string SETTINGS_KEY = \App\Tenant\TenantSettingKeys::NIS2_SIGNIFICANCE;
     public const int DEFAULT_FINANCIAL_LOSS_EUR = 500000;
     public const int DEFAULT_AFFECTED_PERSONS = 100;
+    /** Upper bounds: a threshold beyond them means "no incident is ever significant" and is refused. */
+    public const int MAX_FINANCIAL_LOSS_EUR = 100_000_000;
+    public const int MAX_AFFECTED_PERSONS = 1_000_000;
+
+    public static function isInRange(int $financialLossEur, int $affectedPersons): bool
+    {
+        return $financialLossEur >= 1 && $financialLossEur <= self::MAX_FINANCIAL_LOSS_EUR
+            && $affectedPersons >= 1 && $affectedPersons <= self::MAX_AFFECTED_PERSONS;
+    }
 
     public static function financialLossEur(?Tenant $tenant): int
     {
@@ -34,8 +43,8 @@ final class Nis2SignificanceCriteria
     {
         $settings = $tenant->getSettings() ?? [];
         $settings[self::SETTINGS_KEY] = [
-            'financial_loss_eur' => max(1, $financialLossEur),
-            'affected_persons' => max(1, $affectedPersons),
+            'financial_loss_eur' => min(self::MAX_FINANCIAL_LOSS_EUR, max(1, $financialLossEur)),
+            'affected_persons' => min(self::MAX_AFFECTED_PERSONS, max(1, $affectedPersons)),
         ];
         $tenant->setSettings($settings);
     }
@@ -43,7 +52,9 @@ final class Nis2SignificanceCriteria
     private static function value(?Tenant $tenant, string $key, int $default): int
     {
         $value = (int) (($tenant?->getSettings() ?? [])[self::SETTINGS_KEY][$key] ?? $default);
+        // A value from an old backup file or hand-edited JSON beyond the bound counts as the bound.
+        $max = $key === 'financial_loss_eur' ? self::MAX_FINANCIAL_LOSS_EUR : self::MAX_AFFECTED_PERSONS;
 
-        return $value > 0 ? $value : $default;
+        return $value > 0 ? min($value, $max) : $default;
     }
 }

@@ -30,6 +30,22 @@ class TenantPolicySettingRepository extends ServiceEntityRepository
     }
 
     /**
+     * A boolean policy setting of the organisation; missing or non-true = false.
+     * The one reader of flags like `org.is_gdpr_subject` (scope of the compliance wizard AND
+     * the approval role of policy sections), so the two cannot disagree.
+     */
+    public function isFlagSet(Tenant $tenant, string $key): bool
+    {
+        $setting = $this->findOneByTenantAndKey($tenant, $key);
+        if ($setting === null) {
+            return false;
+        }
+        $value = $setting->getValue();
+
+        return $value === true || $value === 'true' || $value === 1 || $value === '1';
+    }
+
+    /**
      * @return TenantPolicySetting[]
      */
     public function findByTenant(Tenant $tenant): array

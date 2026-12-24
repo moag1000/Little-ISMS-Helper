@@ -14,6 +14,8 @@
     {% set mrisKpisEnabled = (tenant.settings['mris']['kpis_enabled'] ?? true) is same as(false) ? false : true %}
     <div class="form-group mb-3">
         <div class="form-check form-switch">
+            {# Unchecked sends "0" (checkbox after it wins when checked): a request without the field leaves the switch alone (S47). #}
+            <input type="hidden" name="mris_kpis_enabled" value="0">
             <input type="checkbox"
                    class="form-check-input"
                    role="switch"
