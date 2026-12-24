@@ -88,7 +88,8 @@ class AiSettingsController extends AbstractController
         $endpoint = trim((string) $request->request->get('endpoint', '')) ?: AiSettings::DEFAULT_EXTERNAL_ENDPOINT;
         $model = trim((string) $request->request->get('model', '')) ?: AiSettings::DEFAULT_EXTERNAL_MODEL;
 
-        if ($mode === AiSettings::MODE_EXTERNAL && !$this->isPublicHttps($endpoint)) {
+        if (mb_strlen($endpoint) > 255 || mb_strlen($model) > 255
+            || ($mode === AiSettings::MODE_EXTERNAL && !$this->isPublicHttps($endpoint))) {
             $this->addFlash('danger', 'suggestions.ai.flash.endpoint_invalid');
 
             return $this->redirectToRoute('admin_settings_ai');
@@ -123,7 +124,7 @@ class AiSettingsController extends AbstractController
         $this->auditLogger->logUpdate(
             entityType: 'Tenant',
             entityId: $tenant->getId(),
-            oldValues: [],
+            oldValues: ['ai' => array_diff_key($current, ['has_key' => true])],
             newValues: ['ai' => $stored],
             description: 'AI suggestion settings updated',
         );

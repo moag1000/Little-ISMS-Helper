@@ -33,6 +33,8 @@ class OpenAiCompatibleClient
         try {
             $response = $client->request('POST', $endpoint->chatUrl(), [
                 'headers' => $headers,
+                // The bearer key must never follow a redirect to another host.
+                'max_redirects' => 0,
                 'timeout' => $endpoint->timeoutSeconds,
                 'max_duration' => $endpoint->timeoutSeconds,
                 'json' => [
