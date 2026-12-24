@@ -269,7 +269,10 @@ final class InstanceScenarioCommand extends Command
             foreach ($mine as $key => $item) {
                 $live = $this->em->find($item['class'], $item['id']);
                 $now = $live === null ? [] : $this->liveFields($live, array_keys($item['before']));
-                $changed = [...$changed, ...array_map(static fn (string $f): string => $key . '.' . $f, array_keys(array_diff_assoc($item['before'], $now)))];
+                // Name field, value before and value after: a red check must be readable without a second run.
+                foreach (array_diff_assoc($item['before'], $now) as $field => $was) {
+                    $changed[] = sprintf('%s.%s %s → %s', $key, $field, $was, $now[$field] ?? '(row gone)');
+                }
             }
             $this->check(sprintf('restore: fields a file never sets stayed as they were on %s rows (%d fields crafted)', $entity, $mine === [] ? 0 : array_sum(array_map(static fn (array $i): int => count($i['before']), $mine))), $mine !== [] && $changed === [], $mine === [] ? 'no ' . $entity . ' row of the organisation in the file' : implode(', ', $changed));
         }
