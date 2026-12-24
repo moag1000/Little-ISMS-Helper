@@ -348,7 +348,7 @@ global:
         action: 'SSO einrichten'
     missed_sla_deadline:
         title: '%count% SLA-Frist(en) versäumt — regulatorische Haftung'
-        body: '%count% Meldefrist(en) ohne Erfüllung abgelaufen (DSGVO Art. 33 / DORA Art. 19 / NIS2 Art. 23). Bußgeld bis 10 Mio. € / 2 % möglich.'
+        body: '%count% Meldefrist(en) ohne Erfüllung abgelaufen (DSGVO Art. 33 / DORA Art. 19 / NIS2 Art. 23). Sanktionen möglich.'
         action: 'Benachrichtigungsregeln prüfen'
     nis2_registration_overdue:
         title: 'NIS-2 BSI-Portal-Registrierung überfällig'

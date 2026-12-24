@@ -348,7 +348,7 @@ global:
         action: 'Set up SSO'
     missed_sla_deadline:
         title: '%count% SLA deadline(s) missed — regulatory exposure'
-        body: '%count% reporting deadline(s) passed unfulfilled (GDPR Art. 33 / DORA Art. 19 / NIS2 Art. 23). Fines up to €10M / 2% turnover possible.'
+        body: '%count% reporting deadline(s) passed unfulfilled (GDPR Art. 33 / DORA Art. 19 / NIS2 Art. 23). Penalties possible.'
         action: 'Review notification rules'
     nis2_registration_overdue:
         title: 'NIS-2 BSI Portal Registration Overdue'
