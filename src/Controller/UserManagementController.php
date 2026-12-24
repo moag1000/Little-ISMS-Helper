@@ -12,6 +12,7 @@ use App\Entity\User;
 use App\Entity\Role;
 use App\Form\UserType;
 use App\Security\StepUp\CredentialStepUp;
+use App\Service\MfaService;
 use App\Repository\UserRepository;
 use App\Repository\RoleRepository;
 use App\Repository\AuditLogRepository;
@@ -55,6 +56,7 @@ class UserManagementController extends AbstractController
         private readonly InitialAdminService $initialAdminService,
         private readonly UserAdministrationGuard $userAdministrationGuard,
         private readonly CredentialStepUp $credentialStepUp,
+        private readonly MfaService $mfaService,
         private readonly string $uploadsDirectory = 'uploads/users',
     ) {
     }
@@ -756,15 +758,13 @@ class UserManagementController extends AbstractController
     ): Response {
 
         $token = $mfaTokenRepository->find($tokenId);
-
-        if (!$token || $token->getUser()->getId() !== $user->getId()) {
+        if (!$token || $token->getUser()->getId() !== $user->getId() || $this->credentialStepUp->isOwnFactor($this->getUser(), $token)) {
             $this->addFlash('error', $translator->trans('mfa.error.token_not_found', [], 'mfa'));
             return $this->redirectToRoute('user_management_mfa', ['id' => $user->getId()]);
         }
 
         if ($this->isCsrfTokenValid('mfa_reset_' . $tokenId, $request->request->get('_token'))) {
-            $entityManager->remove($token);
-            $entityManager->flush();
+            $this->mfaService->resetByAdmin($token, $this->getUser());
 
             $this->addFlash('success', $translator->trans('mfa.success.token_reset', [], 'mfa'));
         }

@@ -95,6 +95,12 @@ anderer Personen; der eigene zweite Faktor wird nicht mehr über „Administrati
 sind je Person gedrosselt (5 je 15 Minuten, gemeinsam mit der erneuten Anmeldung) und stehen als `credential_step_up_failed` im
 Audit-Log; neu: Audit-Eintrag `password_changed`. Andere Sitzungen enden mit dem neuen Passwort (Sitzung trägt den alten Hash),
 Remember-me-Cookies und OAuth-Verbindungen ebenfalls. Kein Betreiberhandgriff nötig.
+Nachtrag zu S45: „Sitzung beenden“ (Administration, Sitzungsgrenze) meldet jetzt wirklich ab und löscht dabei das Remember-me-Cookie;
+bisher meldete das Cookie die Person beim nächsten Aufruf neu an. **Neue API-Tokens und MCP-Tokens** (Profil > API-Tokens) werden nur
+noch mit aktuellem Passwort oder Faktor-Code ausgestellt (CI-Skripte, die Tokens per Formular-POST anlegen, brauchen das Feld
+`current_password`). Von Hand angelegte Tokens bleiben bei Passwortwechsel bestehen (höchstens 365 Tage, einzeln widerrufbar, bewusst
+unverändert). Der MFA-Reset durch SUPER_ADMIN (Benutzerverwaltung) und der auf der MFA-Admin-Seite laufen über denselben Schreibweg
+und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den eigenen Faktor setzt niemand dort zurück.
 
 **Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
 NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den

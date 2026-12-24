@@ -10,6 +10,8 @@ use App\EventSubscriber\ReadOnlyRoleSubscriber;
 use App\Mcp\McpClientConfig;
 use App\Mcp\McpSettings;
 use App\Repository\ApiTokenRepository;
+use App\Security\StepUp\CredentialStepUp;
+use App\Security\StepUp\StepUpOutcome;
 use App\Service\ApiTokenManager;
 use App\Util\ListPage;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,6 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Self-service read-only API token management for the logged-in user.
@@ -31,6 +34,8 @@ final class ApiTokenController extends AbstractController
         private readonly ApiTokenManager $manager,
         private readonly McpSettings $mcpSettings,
         private readonly ReadOnlyRoleSubscriber $readOnlyRoles,
+        private readonly CredentialStepUp $stepUp,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -50,6 +55,14 @@ final class ApiTokenController extends AbstractController
     public function create(Request $request): Response
     {
         $user = $this->currentUser();
+        // S45 (Z-02): a token outlives a password change, so it is minted only with proof of the current
+        // credential — a stolen session must not leave a token behind
+        $outcome = $this->stepUp->verifyRequest($user, $request);
+        if ($outcome !== StepUpOutcome::Ok) {
+            $this->addFlash('danger', $this->translator->trans($outcome->flashKey(), [], 'mfa'));
+
+            return $this->redirectToRoute('app_api_tokens', ['_locale' => $request->getLocale()]);
+        }
         $label = trim((string) $request->request->get('label')) ?: 'API token';
         $expiresRaw = $request->request->get('expires_days');
         $expiresDays = is_numeric($expiresRaw) ? (int) $expiresRaw : null;
@@ -88,6 +101,7 @@ final class ApiTokenController extends AbstractController
         return $this->render('api_token/index.html.twig', [
             'page'        => ListPage::fromRequest($this->repository->findBy(['user' => $user, 'refreshConsumed' => false], ['createdAt' => 'DESC']), $request), // @bounded-load: the person's own tokens
             'new_token'   => $newToken,
+            'step_up'     => ['password' => $this->stepUp->acceptsPassword($user), 'code' => $this->stepUp->acceptsCode($user)],
             'mcp_enabled' => $tenant !== null && $this->mcpSettings->isEnabled($tenant),
             'mcp_write_enabled' => $tenant !== null && $this->mcpSettings->isWriteEnabled($tenant)
                 && !$this->readOnlyRoles->isReadOnlyUser(),

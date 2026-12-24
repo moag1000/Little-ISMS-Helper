@@ -22,6 +22,7 @@ final class CredentialStepUpContractTest extends TestCase
         '->disableMfaToken(',
         '->regenerateBackupCodes(',
         '->remove($mfaToken)',
+        '->resetByAdmin(',
     ];
 
     /** Class::method => reason why no step-up is needed. */
