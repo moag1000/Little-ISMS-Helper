@@ -93,6 +93,8 @@ user:
         access: 'Rollen & Zugriff'
         security: 'Sicherheit & Kompetenzen'
     field:
+        current_password: 'Aktuelles Passwort'
+        mfa_code: 'Code des zweiten Faktors'
         first_name: Vorname
         last_name: Nachname
         email: E-Mail-Adresse
@@ -129,6 +131,8 @@ user:
         other: 'Andere QM-System-Erfahrung'
         none: 'Keine QM-System-Erfahrung'
     help:
+        current_password: 'Zum Ändern des Passworts nötig: aktuelles Passwort oder ein Code Ihres zweiten Faktors.'
+        mfa_code: 'Alternativ zum aktuellen Passwort (Authenticator- oder Backup-Code).'
         first_name: 'Geben Sie den Vornamen des Benutzers ein'
         last_name: 'Geben Sie den Nachnamen des Benutzers ein'
         email: 'Geben Sie eine gültige E-Mail-Adresse ein (wird für Anmeldung und Benachrichtigungen verwendet)'
