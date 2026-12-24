@@ -93,6 +93,8 @@ user:
         access: 'Roles & Access'
         security: 'Security & Competencies'
     field:
+        current_password: 'Current password'
+        mfa_code: 'Second-factor code'
         first_name: 'First Name'
         last_name: 'Last Name'
         email: 'Email Address'
@@ -129,6 +131,8 @@ user:
         other: 'Other QM-System experience'
         none: 'No QM-System experience'
     help:
+        current_password: 'Needed to change the password: current password or a code from your second factor.'
+        mfa_code: 'Alternative to the current password (authenticator or backup code).'
         first_name: "Enter the user's first name"
         last_name: "Enter the user's last name"
         email: 'Enter a valid email address (used for login and notifications)'

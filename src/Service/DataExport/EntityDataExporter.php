@@ -231,7 +231,7 @@ final readonly class EntityDataExporter
                 } elseif ($value instanceof \UnitEnum) {
                     $value = $value->name;
                 }
-                $row[$field] = $value;
+                $row[$field] = is_array($value) ? self::scrubSensitiveKeys($value) : $value;
             } catch (\Throwable) {
                 // Skip inaccessible fields silently.
             }
@@ -251,6 +251,27 @@ final readonly class EntityDataExporter
         }
 
         return CsvSanitizer::sanitize($value);
+    }
+
+    /**
+     * JSON columns (e.g. Tenant.settings with `ai.api_key`) hold secrets one level down:
+     * the field name test above sees only the column, so strip matching keys recursively.
+     *
+     * @param array<mixed> $value
+     *
+     * @return array<mixed>
+     */
+    public static function scrubSensitiveKeys(array $value): array
+    {
+        $clean = [];
+        foreach ($value as $key => $item) {
+            if (is_string($key) && self::isSensitiveField($key)) {
+                continue;
+            }
+            $clean[$key] = is_array($item) ? self::scrubSensitiveKeys($item) : $item;
+        }
+
+        return $clean;
     }
 
     public static function isSensitiveField(string $field): bool

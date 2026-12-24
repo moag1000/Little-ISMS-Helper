@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\Tenant;
+use App\Exception\InvalidArgument\InvalidArgumentException;
 use App\Repository\BCExerciseRepository;
+use App\Service\AuditLogger;
 use App\Repository\IncidentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -26,6 +28,7 @@ final class MrisKpiService
         private readonly EntityManagerInterface $entityManager,
         private readonly IncidentRepository $incidentRepository,
         private readonly BCExerciseRepository $bcExerciseRepository,
+        private readonly AuditLogger $auditLogger,
     ) {
     }
 
@@ -200,26 +203,50 @@ final class MrisKpiService
         ];
     }
 
+    /** Manual KPIs with their allowed range (id => [min, max]); the only ids a request may write. */
+    public const array MANUAL_KPI_RANGES = [
+        'sbom_coverage' => [0.0, 100.0],
+        'kev_patch_latency' => [0.0, 3650.0],
+        'ccm_coverage' => [0.0, 100.0],
+        'crypto_inventory_coverage' => [0.0, 100.0],
+        'tlpt_findings_closure' => [0.0, 100.0],
+    ];
+
     /**
      * Persistiert manuelle KPI-Werte unter tenant.settings.mris.manual_kpis.
+     * Nur bekannte KPI-IDs, endliche Zahlen im Wertebereich; sonst Ausnahme (nichts gespeichert).
+     * Mit Audit-Eintrag (Vorher/Nachher): die Werte gehen als Nachweis in den MRIS-Bericht.
      *
      * @param array<string, float|int|string|null> $values keyed by KPI-ID
+     *
+     * @throws InvalidArgumentException unknown id or value out of range
      */
     public function setManualKpis(Tenant $tenant, array $values): void
     {
         $settings = $tenant->getSettings() ?? [];
         $settings['mris'] ??= [];
         $existing = $settings['mris']['manual_kpis'] ?? [];
+        $old = $existing;
 
         foreach ($values as $id => $val) {
+            if (!isset(self::MANUAL_KPI_RANGES[$id])) {
+                throw new \App\Exception\InvalidArgument\InvalidArgumentException(sprintf('Unknown manual KPI "%s".', (string) $id));
+            }
             if ($val === '' || $val === null) {
                 unset($existing[$id]);
-            } elseif (is_numeric($val)) {
-                $existing[$id] = (float) $val;
+                continue;
             }
+            [$min, $max] = self::MANUAL_KPI_RANGES[$id];
+            if (!is_numeric($val) || !is_finite((float) $val) || (float) $val < $min || (float) $val > $max) {
+                throw new \App\Exception\InvalidArgument\InvalidArgumentException(sprintf('Value for manual KPI "%s" is outside %s..%s.', $id, $min, $max));
+            }
+            $existing[$id] = (float) $val;
         }
         $settings['mris']['manual_kpis'] = $existing;
         $tenant->setSettings($settings);
         $this->entityManager->flush();
+        if ($old !== $existing) {
+            $this->auditLogger->logUpdate('Tenant', $tenant->getId(), ['mris_manual_kpis' => $old], ['mris_manual_kpis' => $existing], 'MRIS manual KPIs updated');
+        }
     }
 }

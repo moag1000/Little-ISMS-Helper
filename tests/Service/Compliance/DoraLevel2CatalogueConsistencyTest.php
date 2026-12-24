@@ -87,6 +87,28 @@ final class DoraLevel2CatalogueConsistencyTest extends TestCase
     }
 
     #[Test]
+    public function every_act_has_its_primary_text_in_the_source_folder(): void
+    {
+        $folder = self::ROOT . '/docs/compliance/rechtstexte';
+        $readme = (string) file_get_contents($folder . '/README.md');
+        $problems = [];
+        foreach (Yaml::parseFile(self::ROOT . '/config/dora_level2_acts.yaml')['acts'] as $number => $act) {
+            $file = (string) ($act['file'] ?? '');
+            if ($file === '') {
+                $problems[] = "{$number}: no `file`";
+                continue;
+            }
+            if (!is_file($folder . '/' . $file)) {
+                $problems[] = "{$number}: {$file} is not in docs/compliance/rechtstexte/";
+            }
+            if (!str_contains($readme, '`' . $file . '`')) {
+                $problems[] = "{$number}: {$file} is not listed in docs/compliance/rechtstexte/README.md";
+            }
+        }
+        self::assertSame([], $problems, 'A Level-2 act needs its primary text in the source folder (README lists it with CELEX and SHA-256)');
+    }
+
+    #[Test]
     public function every_mapped_source_is_a_catalogue_row(): void
     {
         $ids = $this->catalogueIds();

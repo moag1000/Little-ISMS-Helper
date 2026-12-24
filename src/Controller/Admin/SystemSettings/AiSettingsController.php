@@ -8,7 +8,7 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\SuggestionOrigin;
 use App\Mcp\McpSettings;
-use App\Security\Authority\ExplicitRole;
+use App\Security\Authority\ExternalFlowApproval;
 use App\Service\Ai\AiAssistant;
 use App\Service\Ai\AiSettings;
 use App\Service\AuditLogger;
@@ -52,7 +52,7 @@ class AiSettingsController extends AbstractController
         private readonly ValidatorInterface $validator,
         private readonly TranslatorInterface $translator,
         private readonly McpSettings $mcpSettings,
-        private readonly ExplicitRole $explicitRole,
+        private readonly ExternalFlowApproval $externalFlow,
     ) {
     }
 
@@ -69,9 +69,10 @@ class AiSettingsController extends AbstractController
             'instance' => $this->settings->instance(),
             'org' => $this->settings->tenant($tenant),
             'use_cases' => array_map(static fn ($k): string => $k->key(), $useCases),
-            'may_approve_external' => $this->mayApproveExternalAi(),
+            'may_approve_external' => $this->externalFlow->maySwitchOn(),
             'default_local_endpoint' => AiSettings::DEFAULT_LOCAL_ENDPOINT,
             'default_external_endpoint' => AiSettings::DEFAULT_EXTERNAL_ENDPOINT,
+            'may_switch_on_flows' => $this->externalFlow->maySwitchOn(),
             'mcp_enabled' => $this->mcpSettings->isEnabled($tenant),
             'mcp_write_enabled' => $this->mcpSettings->isWriteEnabled($tenant),
             'mcp_oauth_enabled' => $this->mcpSettings->isOauthEnabled($tenant),
@@ -98,7 +99,7 @@ class AiSettingsController extends AbstractController
                 && ($current['mode'] !== AiSettings::MODE_EXTERNAL || $endpoint !== $current['endpoint']
                     || (string) $request->request->get('api_key', '') !== ''))
             || ($allowPersonal && !$current['allow_personal_data']);
-        if ($widens && !$this->mayApproveExternalAi()) {
+        if ($widens && !$this->externalFlow->maySwitchOn()) {
             $this->addFlash('danger', 'suggestions.ai.flash.external_needs_dpo');
 
             return $this->redirectToRoute('admin_settings_ai');
@@ -186,7 +187,7 @@ class AiSettingsController extends AbstractController
     /**
      * Assistant connection (MCP): the organisation's opt-in. Off by default;
      * while off, /mcp refuses every token of the organisation. Writing is a
-     * second switch (on by default once the connection is on).
+     * second switch (off by default, like OAuth).
      */
     #[Route('/mcp', name: 'admin_settings_ai_mcp', methods: ['POST'])]
     #[IsCsrfTokenValid('admin_settings_ai_mcp')]
@@ -197,28 +198,28 @@ class AiSettingsController extends AbstractController
         $write = $request->request->getBoolean('mcp_write');
         $oauth = $request->request->getBoolean('mcp_oauth');
         $before = ['mcp_enabled' => $this->mcpSettings->isEnabled($tenant), 'mcp_write' => $this->mcpSettings->isWriteEnabled($tenant), 'mcp_oauth' => $this->mcpSettings->isOauthEnabled($tenant)];
-        $this->mcpSettings->setEnabled($tenant, $enabled);
-        $this->mcpSettings->setWriteEnabled($tenant, $write);
-        $this->mcpSettings->setOauthEnabled($tenant, $oauth);
+        $after = ['mcp_enabled' => $enabled, 'mcp_write' => $enabled && $write, 'mcp_oauth' => $enabled && $oauth];
+        // Switching a flow ON (or write / OAuth on) sends organisation data to the person's own assistant:
+        // like the external AI endpoint, that is the DPO's or the super admin's decision. Narrowing is free.
+        $widens = ($after['mcp_enabled'] && !$before['mcp_enabled'])
+            || ($after['mcp_write'] && !$before['mcp_write'])
+            || ($after['mcp_oauth'] && !$before['mcp_oauth']);
+        if ($widens && !$this->externalFlow->maySwitchOn()) {
+            $this->addFlash('danger', 'mcp.admin.needs_dpo');
+
+            return $this->redirectToRoute('admin_settings_ai');
+        }
+        $this->mcpSettings->save($tenant, $after['mcp_enabled'], $after['mcp_write'], $after['mcp_oauth']);
         $this->auditLogger->logUpdate(
             entityType: 'Tenant',
             entityId: $tenant->getId(),
             oldValues: $before,
-            newValues: ['mcp_enabled' => $enabled, 'mcp_write' => $enabled && $write, 'mcp_oauth' => $enabled && $oauth],
+            newValues: $after,
             description: 'Assistant connection (MCP) ' . ($enabled ? 'enabled' : 'disabled'),
         );
         $this->addFlash('success', 'suggestions.ai.flash.saved');
 
         return $this->redirectToRoute('admin_settings_ai');
-    }
-
-    /** The instance super admin, or a person who holds ROLE_DPO as assigned role (not via ROLE_ADMIN). */
-    private function mayApproveExternalAi(): bool
-    {
-        $user = $this->getUser();
-
-        return $this->isGranted('ROLE_SUPER_ADMIN')
-            || ($user instanceof User && $this->explicitRole->holdsAssigned($user, 'ROLE_DPO'));
     }
 
     /** External endpoints: https, no credentials in the URL, public address (SSRF). */

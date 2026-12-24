@@ -17,6 +17,7 @@ mfa:
             disabled: MFA token disabled.
             deleted: MFA token deleted.
         error:
+            own_factor: 'Change your own second factor in your profile, with proof of the current password or a code.'
             invalid_csrf: 'Invalid CSRF token.'
     device_name: 'Device Name'
     enrolled_at: 'Enrolled At'
@@ -235,3 +236,13 @@ mfa_token:
         verify_instructions: 'Enter the 6-digit code'
         code_help: 'Code refreshes every 30 seconds'
         verify_button: Verify
+    step_up:
+        title: 'Proof for changes to sign-in'
+        password: 'Current password'
+        code: 'Second-factor code'
+        code_alternative: 'or second-factor code'
+        error:
+            missing: 'Please enter the current password or a second-factor code.'
+            invalid: 'Password or code is wrong. Nothing was changed.'
+            throttled: 'Too many attempts. Please try again later.'
+            unavailable: 'This account has neither a local password nor a second factor. Changes to password and second factor go through the administrator or the sign-in provider.'

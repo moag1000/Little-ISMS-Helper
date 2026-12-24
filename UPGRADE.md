@@ -86,6 +86,16 @@ je Verbindung statt je Token. Registrierungen: IPv6 wird auf das /64-Netz zusamm
 verdrängen neue die ältesten, statt mit 503 zu antworten. Audit-Einträge `oauth.token_issued`, `oauth.token_refreshed` und
 `oauth.exchange_failed` tragen jetzt die Organisation der Person.
 
+**Zugangsänderungen mit Nachweis (S45, ohne Migration).** Ein neues Passwort im Profil (und bei der eigenen Bearbeitung unter
+Benutzerverwaltung) verlangt das **aktuelle Passwort** oder einen **Code des zweiten Faktors** (Authenticator- oder Backup-Code);
+ebenso „MFA-Token deaktivieren“, „löschen“ und „Backup-Codes neu erzeugen“ im Profil. Eine gestohlene Sitzung kann das Konto
+dadurch nicht mehr übernehmen. Konten, die sich nur per SSO anmelden und weder lokales Passwort noch zweiten Faktor haben,
+können ihr Passwort/ihren Faktor nicht selbst setzen (Administrator oder Anmeldedienst). Administratoren setzen weiter Passwörter
+anderer Personen; der eigene zweite Faktor wird nicht mehr über „Administration > MFA“ zurückgesetzt, sondern im Profil. Fehlversuche
+sind je Person gedrosselt (5 je 15 Minuten, gemeinsam mit der erneuten Anmeldung) und stehen als `credential_step_up_failed` im
+Audit-Log; neu: Audit-Eintrag `password_changed`. Andere Sitzungen enden mit dem neuen Passwort (Sitzung trägt den alten Hash),
+Remember-me-Cookies und OAuth-Verbindungen ebenfalls. Kein Betreiberhandgriff nötig.
+
 **Kryptoinventar (ohne Migration).** Neues Register „Kryptoinventar“ (ISMS > Register, ISO 27001 A.8.24,
 NIS-2 Art. 21 (2) h, DORA Art. 9 (4) d) mit Vorschlägen aus dem Protokoll der Schlüsseloperationen und den
 Cloud-Diensten, dazu die jährliche Pflicht „Kryptostrategie und Kryptoinventar prüfen“ und je eine Wizard-Prüfung
@@ -268,6 +278,19 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   `limit` der Monitoring- und Aktivitätsseiten liegt zwischen 1 und 1000.
 
 ### Geändertes Verhalten
+
+- **Einstellungen der Organisation: ein Speicher, DPO-Freigabe für Weitergaben (S47, keine Migration).**
+  „Die Organisation unterliegt der DSGVO“ (`org.is_gdpr_subject`) liegt nur noch in den Richtlinien-Einstellungen; die
+  Freigabe-Rolle der Richtlinienabschnitte las bisher ein zweites, nie beschriebenes Feld, sodass DSGVO-Abschnitte
+  ohne Datenschutzbeauftragte an die CISO gingen. Wer das Kennzeichen gesetzt hat, behält die DSB-Freigabe jetzt wirklich;
+  der Block `org` in den Mandanten-Einstellungen und in Backup-Dateien wird ignoriert. Assistent-Verbindung (MCP),
+  Schreiben, OAuth und Online-Geocoding (samt Adresse) schalten nur noch die zugewiesene Datenschutzbeauftragte bzw. der
+  Datenschutzbeauftragte oder der Super-Admin ein, wie beim externen KI-Endpunkt; Ausschalten bleibt jedem Admin. Das
+  Schreiben über MCP ist standardmäßig aus (bereits gespeicherte Auswahl bleibt). Die NIS-2-Schwellen
+  (Admin > Incident-SLAs) sind auf 100 Mio. EUR und 1 Mio. Personen begrenzt und kommen nicht mehr aus einer
+  Backup-Datei; manuelle MRIS-Kennzahlen nehmen nur bekannte KPIs mit Werten im Bereich (Prozent 0–100) und stehen im
+  Audit-Log; der Datenexport enthält keine Schlüsselfelder aus JSON-Spalten (`ai.api_key`). Der MRIS-Schalter der
+  Organisationsbearbeitung steht im Audit-Log und ändert sich nicht, wenn die Anfrage das Feld nicht mitschickt.
 
 - **DORA-Erstmeldung zählt ab der Einstufung als schwerwiegend (S44, Migration
   `Version20261204200000_DoraMajorClassifiedAt`).** Bisher rechnete das Tool die Erstmeldung immer 24 Stunden ab

@@ -142,6 +142,25 @@ final class UserType extends AbstractType implements SectionMapInterface
             ])
         ;
 
+        // S45: changing the own password needs the current password or a second-factor code
+        if ($isEdit && ($isProfileEdit || $options['self_edit'])) {
+            $builder
+                ->add('currentPassword', PasswordType::class, [
+                    'label' => 'user.field.current_password',
+                    'mapped' => false,
+                    'required' => false,
+                    'attr' => ['autocomplete' => 'current-password', 'spellcheck' => 'false'],
+                    'help' => 'user.help.current_password',
+                ])
+                ->add('mfaCode', TextType::class, [
+                    'label' => 'user.field.mfa_code',
+                    'mapped' => false,
+                    'required' => false,
+                    'attr' => ['autocomplete' => 'one-time-code', 'inputmode' => 'numeric'],
+                    'help' => 'user.help.mfa_code',
+                ]);
+        }
+
         // Only add admin fields if not in profile edit mode
         if (!$isProfileEdit) {
             // Role descriptions for tooltips (translated)
@@ -320,6 +339,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             'data_class' => User::class,
             'is_edit' => false,
             'is_profile_edit' => false,
+            'self_edit' => false,
             'attr' => ['novalidate' => 'novalidate'], // Use HTML5 validation
             'translation_domain' => 'user',
         ]);
@@ -348,7 +368,7 @@ final class UserType extends AbstractType implements SectionMapInterface
             'organisation'     => ['department', 'jobTitle', 'tenant'],
             'contact'          => ['phoneNumber'],
             'branding'         => ['avatarFile'],
-            'access_control'   => ['plainPassword', 'roles', 'customRoles'],
+            'access_control'   => ['plainPassword', 'currentPassword', 'mfaCode', 'roles', 'customRoles'],
             'lifecycle_status' => ['isActive', 'isVerified'],
             'details'          => ['competencies', 'previousQmsBackground'],
         ];
