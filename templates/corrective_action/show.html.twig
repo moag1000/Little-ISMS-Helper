@@ -28,9 +28,9 @@
     {{ _fa_page_header.render({
         title:    action.title,
         subtitle: action.finding ? 'corrective_action.message.for_finding'|trans({}, 'audits') ~ ': ' ~ (action.finding.findingNumber ?? ('#' ~ action.finding.id)) ~ ' — ' ~ action.finding.title : null,
-        actions: [
-            { label: 'common.edit'|trans({}, 'messages'), variant: 'ghost', icon: 'ui-edit', href: path('app_corrective_action_edit', {id: action.id}) }
-        ]
+        actions: (is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', action))
+            ? [{ label: 'common.edit'|trans({}, 'messages'), variant: 'ghost', icon: 'ui-edit', href: path('app_corrective_action_edit', {id: action.id}) }]
+            : []
     }) }}
 
     {% set _status %}{{ _fa_status_chip.render({ entity_class: 'App\\Entity\\CorrectiveAction', status_key: action.status }) }}{% endset %}
