@@ -159,7 +159,7 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         self::assertSame('policy', $access->getDocumentType());
         self::assertSame('A.5.15', $access->getNormRef());
         self::assertSame(
-            ['A.5.15', 'A.5.16', 'A.5.17', 'A.5.18', 'A.8.2', 'A.8.3', 'A.8.4', 'A.8.5'],
+            ['A.5.15', 'A.5.16', 'A.5.17', 'A.5.18', 'A.8.2', 'A.8.3', 'A.8.4', 'A.8.5', 'A.8.18'],
             $access->getLinkedAnnexAControls(),
         );
         self::assertSame(12, $access->getReviewIntervalMonths());

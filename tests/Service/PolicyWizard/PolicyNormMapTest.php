@@ -132,6 +132,42 @@ final class PolicyNormMapTest extends TestCase
         }
     }
 
+    /**
+     * A control the table names must be carried by the section it names. The six controls below were in no policy,
+     * and the staff policy named five network controls that its section only points to other policies for.
+     */
+    #[Test]
+    public function aNamedControlIsCarriedByItsSection(): void
+    {
+        $map = (new PolicyNormMap(self::ROOT . '/config/policy_norm_map.yaml'))->all();
+        $templates = array_column(SeedIsoPolicyTemplatesCommand::TEMPLATES, null, 'topic');
+        $carried = [
+            ['top_level', 'A.5.35', 'unabhängig ist'],
+            ['top_level', 'A.5.36', 'Führungskräfte prüfen regelmäßig'],
+            ['access_control', 'A.8.18', 'Dienstprogramme'],
+            ['secure_configuration', 'A.8.6', 'Die Auslastung von Speicher'],
+            ['secure_configuration', 'A.8.34', 'mit den Verantwortlichen der Systeme'],
+            ['secure_configuration', 'A.5.37', 'Betriebsabläufe, die die Sicherheit berühren'],
+        ];
+        foreach ($carried as [$topic, $control, $phrase]) {
+            $sections = $map[$topic]['iso27001'][$control] ?? [];
+            self::assertNotSame([], $sections, "{$topic} names {$control}");
+            $text = '';
+            foreach ($sections as $number) {
+                $body = self::body($templates[$topic]['translation_topic'] ?? $topic, 'de');
+                preg_match('/^## ' . $number . '\. .*?(?=^## \d+\. |\z)/ms', $body, $m);
+                $text .= $m[0] ?? '';
+            }
+            self::assertStringContainsString($phrase, $text, "{$topic} section(s) " . implode(',', $sections) . " carry {$control}");
+        }
+        foreach (['A.8.20', 'A.8.21', 'A.8.22', 'A.8.23', 'A.8.24'] as $control) {
+            self::assertArrayNotHasKey($control, $map['acceptable_use']['iso27001'], "{$control} is carried by the IT operations and cryptography policies");
+        }
+        foreach (['A.5.7', 'A.5.28'] as $control) {
+            self::assertArrayNotHasKey($control, $map['secure_configuration']['iso27001'], "{$control} is carried by the incident policy");
+        }
+    }
+
     private static function body(string $topic, string $locale): string
     {
         $strings = Yaml::parseFile(self::ROOT . "/translations/policy_iso27001.{$locale}.yaml");
