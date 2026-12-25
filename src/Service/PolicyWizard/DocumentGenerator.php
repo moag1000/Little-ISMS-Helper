@@ -1009,7 +1009,10 @@ final class DocumentGenerator implements DocumentGeneratorInterface
                     'template_key' => $template->getKey(),
                 ]);
             }
-            $existing->setSubstitutionVariables(array_merge($variables, ['_hash' => $hash]));
+            $existing->setSubstitutionVariables(array_merge($variables, [
+                '_hash' => $hash,
+                '_text_hash' => PolicyTextFingerprint::of($this->translator, $template, array_values($run->getStandardsAdopted() ?? [])),
+            ]));
             PolicyReviewInterval::apply($existing, $run, $template);
             $existing->setGeneratedFromWizardRun($run);
             $existing->setUpdatedAt(new DateTimeImmutable());
@@ -1065,6 +1068,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             '_hash' => $hash,
             '_template_version' => $version,
             '_title' => $title,
+            '_text_hash' => PolicyTextFingerprint::of($this->translator, $template, array_values($run->getStandardsAdopted() ?? [])),
         ]));
         $doc->setIsImmutable(false);
         return $doc;

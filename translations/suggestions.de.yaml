@@ -262,8 +262,9 @@ suggestions:
             archive_reason: 'In %into% aufgegangen.'
         policy_revision:
             title: '%policy% überarbeiten'
-            rationale: 'Ein Wert, den die Richtlinie nennt, ist geändert: %changes%. Annehmen erzeugt einen neuen Entwurf; die freigegebene Fassung gilt, bis er freigegeben ist.'
+            rationale: 'Die Richtlinie ist nicht mehr auf dem Stand: %changes%. Annehmen erzeugt einen neuen Entwurf; die freigegebene Fassung gilt, bis er freigegeben ist.'
             change: '%value%: %from% → %to%'
+            text_changed: 'Der Wortlaut der Vorlage wurde überarbeitet'
         risk_residual:
             title: 'Restrisiko für %risk% eintragen'
             rationale: 'Inhärent %inherent%, Restrisiko %from% → %to%. %basis%'

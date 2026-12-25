@@ -44,7 +44,7 @@ final class PolicyNormMapTest extends TestCase
                     }
                 }
                 preg_match_all('/\{\{#([a-z0-9_]+)\}\}/', $body, $woven);
-                foreach (array_diff(array_unique($woven[1]), array_keys($norms)) as $norm) {
+                foreach (array_diff(array_unique($woven[1]), array_keys($norms), [WovenPolicyText::NIS2_REPORTING]) as $norm) {
                     $problems[] = "{$topic} {$locale}: a sentence is woven in for {$norm}, the map has no row for it";
                 }
                 self::assertDoesNotMatchRegularExpression('/\(A\.\d+\.\d+/', $body, "{$topic} {$locale}: norm references belong in the table");
@@ -74,6 +74,51 @@ final class PolicyNormMapTest extends TestCase
 
         self::assertSame(['iso27001'], array_keys($map->rowsFor('access_control', [])));
         self::assertSame(['iso27001', 'dora'], array_keys($map->rowsFor('access_control', ['dora', 'bcm'])));
+    }
+
+    /**
+     * Reporting chains of the incident policy (primary texts read 2026-12-25: BSIG § 28 Abs. 6 Nr. 1, § 32, § 35 at
+     * gesetze-im-internet.de; DSGVO Art. 33, 34; delegated regulation (EU) 2025/301 Art. 5 in docs/compliance/rechtstexte):
+     * a financial undertaking under DORA is outside §§ 30–39 BSIG, so its text carries the DORA chain only — never both.
+     */
+    #[Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('locales')]
+    public function theIncidentTextCarriesOneReportingChainPerNormSet(string $locale, string $nis2Chain, string $doraChain, string $gdprChain): void
+    {
+        $body = self::body('incident_management', $locale);
+
+        $nis2 = WovenPolicyText::resolveBlocks($body, ['nis2']);
+        self::assertStringContainsString($nis2Chain, $nis2);
+        self::assertStringNotContainsString($doraChain, $nis2);
+
+        $both = WovenPolicyText::resolveBlocks($body, ['nis2', 'dora']);
+        self::assertStringContainsString($doraChain, $both);
+        self::assertStringNotContainsString($nis2Chain, $both, 'a DORA entity does not report twice');
+
+        self::assertStringNotContainsString($nis2Chain, WovenPolicyText::resolveBlocks($body, []));
+        self::assertStringNotContainsString($gdprChain, WovenPolicyText::resolveBlocks($body, ['nis2', 'dora']));
+        self::assertStringContainsString($gdprChain, WovenPolicyText::resolveBlocks($body, ['gdpr']));
+    }
+
+    /** @return iterable<string, array{string, string, string, string}> */
+    public static function locales(): iterable
+    {
+        yield 'de' => ['de', 'Fortschrittsmeldung', 'Zwischenmeldung spätestens 72 Stunden nach der Erstmeldung', 'binnen 72 Stunden nach Kenntnis gemeldet'];
+        yield 'en' => ['en', 'progress report', 'intermediate report no later than 72 hours after the initial notification', 'within 72 hours of becoming aware'];
+    }
+
+    #[Test]
+    public function theTableDropsTheNationalNis2ReportingRowsForADoraEntity(): void
+    {
+        $map = new PolicyNormMap(self::ROOT . '/config/policy_norm_map.yaml');
+
+        self::assertArrayHasKey('BSIG § 32', $map->rowsFor('incident_management', ['nis2'])['nis2']);
+        self::assertArrayHasKey('Art. 23', $map->rowsFor('incident_management', ['nis2'])['nis2']);
+        $withDora = $map->rowsFor('incident_management', ['nis2', 'dora']);
+        self::assertArrayNotHasKey('BSIG § 32', $withDora['nis2']);
+        self::assertArrayNotHasKey('Art. 23', $withDora['nis2']);
+        self::assertArrayHasKey('Art. 21(2)(b)', $withDora['nis2'], 'the rest of NIS-2 stays');
+        self::assertArrayHasKey('Art. 33, 34', $map->rowsFor('incident_management', ['gdpr'])['gdpr']);
     }
 
     private static function body(string $topic, string $locale): string
