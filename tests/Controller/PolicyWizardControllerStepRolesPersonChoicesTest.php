@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use App\Controller\PolicyWizardController;
+use App\Service\PolicyWizard\WizardStepViewData;
 use App\Service\PolicyWizard\WizardStepKeys;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Person-Rollout (2026-05-08) — verifies the new Person-picker
- * wiring on {@see PolicyWizardController::buildStepExtras()} for
+ * wiring on {@see WizardStepViewData::stepExtras()} for
  * Step 4 Roles is in place + dependency-injected.
  *
  * Behaviour-level coverage (HTTP roundtrip + DB) lives in the
@@ -22,9 +22,9 @@ use PHPUnit\Framework\TestCase;
 final class PolicyWizardControllerStepRolesPersonChoicesTest extends TestCase
 {
     #[Test]
-    public function controllerConstructorAcceptsPersonRepository(): void
+    public function viewDataConstructorAcceptsPersonRepository(): void
     {
-        $reflection = new \ReflectionClass(PolicyWizardController::class);
+        $reflection = new \ReflectionClass(WizardStepViewData::class);
         $ctor = $reflection->getConstructor();
         self::assertNotNull($ctor);
 
@@ -36,14 +36,14 @@ final class PolicyWizardControllerStepRolesPersonChoicesTest extends TestCase
         self::assertContains(
             'personRepository',
             $paramNames,
-            'PolicyWizardController must inject PersonRepository for Step-4 person-pickers.',
+            'WizardStepViewData must inject PersonRepository for Step-4 person-pickers.',
         );
     }
 
     #[Test]
-    public function buildStepExtrasMethodHasRolesBranchKeys(): void
+    public function stepExtrasMethodHasRolesBranchKeys(): void
     {
-        $source = file_get_contents((new \ReflectionClass(PolicyWizardController::class))->getFileName());
+        $source = file_get_contents((new \ReflectionClass(WizardStepViewData::class))->getFileName());
         self::assertNotFalse($source);
 
         // Sanity check: STEP_ROLES branch surfaces every picker key the
@@ -60,7 +60,7 @@ final class PolicyWizardControllerStepRolesPersonChoicesTest extends TestCase
             self::assertStringContainsString(
                 $expectedKey,
                 $source,
-                sprintf('PolicyWizardController must emit %s in buildStepExtras().', $expectedKey),
+                sprintf('WizardStepViewData must emit %s in stepExtras().', $expectedKey),
             );
         }
 
@@ -68,7 +68,7 @@ final class PolicyWizardControllerStepRolesPersonChoicesTest extends TestCase
         self::assertStringContainsString(
             'WizardStepKeys::STEP_ROLES',
             $source,
-            'buildStepExtras() must branch on WizardStepKeys::STEP_ROLES.',
+            'stepExtras() must branch on WizardStepKeys::STEP_ROLES.',
         );
     }
 
