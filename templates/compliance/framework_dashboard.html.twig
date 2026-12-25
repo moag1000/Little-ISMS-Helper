@@ -42,9 +42,9 @@
             {% set baseline_candidates = (all_frameworks|default(get_compliance_frameworks_quick()))|filter(fw => fw.id != framework.id) %}
             {% if is_granted('ROLE_MANAGER') %}
                 {% if baseline_candidates|length > 0 %}
-                    {# Comparison base: ISO 27001 when it is another active framework (the example of the help text), else the first; the choice is open and the button names it. #}
-                    {% set _iso = baseline_candidates|filter(fw => fw.code == 'ISO27001')|first %}
-                    {% set _default_baseline = _iso ?: baseline_candidates|first %}
+                    {# Comparison base preset by the controller (ISO 27001, else the furthest implemented); the choice stays open. #}
+                    {% set _preset = baseline_candidates|filter(fw => fw.code == delta_baseline_code|default(''))|first %}
+                    {% set _default_baseline = _preset ?: baseline_candidates|first %}
                     <form method="get" action="{{ path('app_delta_assessment_excel', {targetFrameworkCode: framework.code}) }}"
                           class="d-flex flex-wrap align-items-center gap-2" data-turbo="false">
                         <label for="delta-baseline" class="small text-muted mb-0">{{ 'compliance_wizard.delta.action.baseline_label'|trans({}, 'compliance_wizard') }}</label>
