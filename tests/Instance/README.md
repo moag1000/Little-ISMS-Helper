@@ -75,7 +75,7 @@ runter). Die Probe schweigt nicht über das, was sie nicht kann: Ressourcen ohne
 ## Seitenliste für die Barrierefreiheit (W15)
 
 `browser/pages.json` ist die eine Liste der Seiten. Neue Seite oder mehr Rollen = eine Zeile; die Erwartung der Probe
-(`pagesChecked`) folgt daraus. Heute 32 Seiten, die 30 angemeldeten mit **allen 16 Rollen** (eine Seite, die eine Rolle nicht sehen
+(`pagesChecked`) folgt daraus. Heute 34 Seiten, die 32 angemeldeten mit **allen 16 Rollen** (eine Seite, die eine Rolle nicht sehen
 darf, antwortet 403 und zählt als besucht, axe läuft nur auf Seiten mit Antwort < 400 oder `axeAnyStatus`). Pro Seite und Rolle:
 
 - **Laufzeit:** jede Rolle lädt jede Seite (Status, Weiterleitung zum Login, Abfragen). Axe und Reflow laufen für die Personaseiten

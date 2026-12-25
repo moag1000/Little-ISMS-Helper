@@ -26,6 +26,8 @@
         { "key": "admin-queue", "path": "/de/admin/queue-status", "kind": "admin", "roles": "all" },
         { "key": "admin-trust-center", "path": "/de/admin/trust-center", "kind": "admin", "roles": "all" },
         { "key": "admin-quick-fix-settings", "path": "/de/admin/quick-fix-settings", "kind": "admin", "roles": "all" },
+        { "key": "portfolio-report", "path": "/de/reports/management/portfolio", "kind": "report", "roles": "all", "axeRoles": "all" },
+        { "key": "compliance-cross-framework", "path": "/de/compliance/cross-framework", "kind": "report", "roles": "all", "axeRoles": "all" },
         { "key": "compliance-wizard", "path": "/de/compliance-wizard", "kind": "wizard", "roles": "all" },
         { "key": "policy-wizard", "path": "/de/policy-wizard", "kind": "wizard", "roles": "all" },
         { "key": "not-found", "path": "/de/zz-no-such-page", "kind": "error", "roles": "all", "axeAnyStatus": true },
