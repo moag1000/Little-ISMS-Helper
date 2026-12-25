@@ -19,7 +19,7 @@ audit:
     conclusion: 'Conclusion'
     iso_27001_requirement: 'ISO 27001: Internal Audit (Clause 9.2)'
     iso_27001_clause_info: 'Internal audits must be conducted at planned intervals to check whether the ISMS meets the requirements and is effectively implemented and maintained.'
-    # S3 P0-26 — Audit report 4-eyes approval workflow (ISO 27001 Cl. 9.2.2 d)
+    # S3 P0-26 — Audit report 4-eyes approval workflow (tool rule, supports ISO 27001 9.2.2)
     action:
         submit_report: 'Submit Report'
         approve_report: 'Approve Report'
@@ -34,7 +34,7 @@ audit:
         audit_closed: 'Audit cycle closed and archived.'
     error:
         invalid_transition: 'Status transition not allowed in the current lifecycle state.'
-        same_user_approve: 'Four-eyes principle: the approver must differ from the person who submitted the report (ISO 27001 Cl. 9.2.2 d).'
+        same_user_approve: 'Four-eyes principle: the approver must differ from the person who submitted the report (a rule of the tool that supports impartiality under ISO 27001 9.2.2).'
         rejection_reason_required: 'A rejection reason is required.'
         lead_auditor_required: 'Please pick a lead auditor — user, master-data person, or free text (at least one).'
     section:
@@ -158,7 +158,7 @@ audit:
         findings: 'Deprecated — please create structured Audit Findings via the finding list.'
         recommendations: 'Deprecated — please create structured Audit Findings via the finding list.'
         conclusion: 'Deprecated — please create structured Audit Findings via the finding list.'
-        approval_workflow: 'ISO 27001 Cl. 9.2.2 d requires a documented approval process for audit reports. The approver must differ from the person who submitted the report.'
+        approval_workflow: 'A rule of the tool (four-eyes principle) that supports impartiality under ISO 27001 9.2.2: the approver must differ from the person who submitted the report.'
         rejection_reason: 'Describe which points need rework before the report can be resubmitted.'
         title: 'Short description of the audit purpose'
         scope: 'Defines the scope of the audit (e.g. entire ISMS, specific department)'

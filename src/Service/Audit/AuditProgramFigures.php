@@ -15,6 +15,9 @@ use App\Entity\InternalAudit;
  */
 final class AuditProgramFigures
 {
+    /** Statuses of an audit that has taken place (today's flow after "in_progress", plus the legacy "completed"). */
+    private const CONDUCTED_STATUSES = ['conducted', 'reported', 'approved', 'rejected', 'closed', 'completed'];
+
     /**
      * @param iterable<InternalAudit> $audits
      * @param \DateTimeInterface|null $now Clock for the year window (default: now); injectable for tests
@@ -37,8 +40,8 @@ final class AuditProgramFigures
     }
 
     /**
-     * Audits completed in the current calendar year: status "completed" and the
-     * year of the completion date. InternalAudit records no completion
+     * Audits conducted in the current calendar year: a status from {@see CONDUCTED_STATUSES}
+     * (the audit took place; a rejected report still counts) and the year of the completion date. InternalAudit records no completion
      * timestamp; `actualDate` (the date the audit was conducted) is the
      * completion date, falling back to the planned date when it is unset.
      *
@@ -50,7 +53,7 @@ final class AuditProgramFigures
         $thisYear = ($now ?? new \DateTimeImmutable())->format('Y');
         $count = 0;
         foreach ($audits as $audit) {
-            if ($audit->getStatus() !== 'completed') {
+            if (!in_array($audit->getStatus(), self::CONDUCTED_STATUSES, true)) {
                 continue;
             }
             $date = $audit->getActualDate() ?? $audit->getPlannedDate();

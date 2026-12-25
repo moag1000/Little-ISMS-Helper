@@ -247,7 +247,10 @@
                 {# Overdue reviews: jump to the filtered list, where "Review bestätigen" confirms several at once. #}
                 {% set _reviewList = { risk_review_overdue: 'app_risk_index', control_review_due: 'app_soa_index', documents_review_overdue: 'app_document_index', supplier_reassessment_due: 'app_supplier_index' }[c.key] ?? null %}
                 {# Everybody reminded confirms their own records there (PeriodicReviewService::mayConfirm()). #}
-                {% if _reviewList %}
+                {# The list shows only what is overdue today (or has no date); an advance reminder has nothing there yet, so no button. #}
+                {% set _reviewOverdue = false %}
+                {% for _it in c.items|default([]) %}{% if not _it.due_date or _it.due_date|date('U') < 'today'|date('U') %}{% set _reviewOverdue = true %}{% endif %}{% endfor %}
+                {% if _reviewList and _reviewOverdue %}
                     <div class="mt-2 d-grid d-sm-block">
                         <a href="{{ path(_reviewList, { review_overdue: '1' }) }}" class="fa-cyber-btn fa-cyber-btn--ghost">{{ 'my_day.action.review_in_list'|trans({}, 'my_day') }}</a>
                     </div>

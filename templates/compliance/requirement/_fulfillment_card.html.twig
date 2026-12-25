@@ -63,8 +63,12 @@
 
 {# Why: the data the value comes from #}
 {% if fulfillment.derivationBasis is not empty %}
+    {# "Aus N Controls und Prüfungen": N counts the controls, the record-check row is no control. #}
+    {% set _basisCount = fulfillment.derivationKind in ['controls', 'controls_records']
+        ? (fulfillment.derivationBasis|filter(r => r.type == 'control')|length)
+        : (fulfillment.derivationBasis|length) %}
     <details class="mb-3" {% if not fulfillment.overridden %}open{% endif %}>
-        <summary class="fw-bold small">{{ ('compliance.fulfillment_rule.why.' ~ fulfillment.derivationKind)|trans({'%count%': fulfillment.derivationBasis|length}, 'compliance') }}</summary>
+        <summary class="fw-bold small">{{ ('compliance.fulfillment_rule.why.' ~ fulfillment.derivationKind)|trans({'%count%': _basisCount}, 'compliance') }}</summary>
         <ul class="list-unstyled small mt-2 mb-0">
             {% for row in fulfillment.derivationBasis %}
                 <li class="d-flex justify-content-between gap-2 py-1 border-bottom">

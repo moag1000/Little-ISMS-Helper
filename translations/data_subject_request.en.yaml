@@ -159,7 +159,7 @@ dsr:
         view: "View"
         complete: "Mark as Completed"
         mark_complete: "Complete Request"
-        export_personal_data: "Export personal data (Art. 15/20)"
+        export_personal_data: "Export personal data"
         erase_persons: "Anonymise persons without an account (Art. 17)"
         erase_persons_confirm: "Anonymise the matching person records? The access log stays without names; this cannot be undone."
         reject: "Reject Request"

@@ -32,9 +32,10 @@
     {{ _fa_page_header.render({
         title: business_process.name,
         actions: [
-            { label: 'business_process.action.bia_view'|trans({}, 'bcm'), variant: 'primary', icon: 'nav-bar-chart', href: path('app_business_process_bia', {'id': business_process.id}) },
+            { label: 'business_process.action.bia_view'|trans({}, 'bcm'), variant: 'primary', icon: 'nav-bar-chart', href: path('app_business_process_bia', {'id': business_process.id}) }
+        ]|merge(is_granted('ROLE_MANAGER') ? [
             { label: 'common.edit'|trans({}, 'messages'), variant: 'ghost', icon: 'ui-edit', href: path('app_business_process_edit', {'id': business_process.id}) }
-        ]
+        ] : [])
     }) }}
 
     {{ _fa_status_band.render({
@@ -65,6 +66,7 @@
     }) }}
 
     {# Inline POST-delete kept below header (cannot be expressed via _fa_page_header GET-only actions) #}
+    {% if is_granted('ROLE_ADMIN') %}
     <div class="d-flex justify-content-end mb-3">
         <form method="post" action="{{ path('app_business_process_delete', {'id': business_process.id}) }}" class="d-inline-block"
               data-controller="ui-actions"
@@ -76,6 +78,7 @@
             </button>
         </form>
     </div>
+    {% endif %}
 
     {# KPI Cards with Data Reuse #}
     <div class="row mb-4 fa-show-section" id="details">

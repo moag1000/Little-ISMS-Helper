@@ -27,8 +27,8 @@ help:
                 module: "Risk-Modul"
             capa:
                 from: "CAPA (Korrekturmassnahmen)"
-                to: "Risikobehandlungsplan"
-                module: "Treatment Plans"
+                to: "Korrekturmaßnahme"
+                module: "Korrekturmaßnahmen"
             audit:
                 from: "Internes Audit (9.2)"
                 to: "Internes ISMS-Audit"
@@ -55,8 +55,8 @@ help:
                 module: "Supplier-Modul"
             nonconformity:
                 from: "Nichtkonformität (10.2)"
-                to: "Sicherheitsvorfall"
-                module: "Incident-Modul"
+                to: "Audit-Feststellung"
+                module: "Audit-Feststellungen"
 
         new_title: "Was ist NEU in ISO 27001?"
         new_intro: "Diese Konzepte gibt es so in ISO 9001 nicht — sie sind spezifisch für die Informationssicherheit."

@@ -151,4 +151,26 @@ final class MyDayControllerTest extends WebTestCase
         $this->em->clear();
         self::assertSame('rejected', $this->em->find(WorkflowInstance::class, $this->instance->getId())?->getStatus());
     }
+
+    /**
+     * The reminder comes days ahead, the list filter only shows what is overdue: the button belongs to overdue ones.
+     */
+    #[Test]
+    public function reviewListButtonShowsOnlyForAnOverdueReview(): void
+    {
+        $this->risk->setStatus(RiskStatus::Assessed)->setRiskOwner($this->owner);
+        $this->risk->setReviewDate(new DateTimeImmutable('+4 days'));
+        $this->em->flush();
+        $this->client->loginUser($this->owner);
+
+        $ahead = $this->client->request('GET', '/en/my-day');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString($this->risk->getTitle(), $ahead->text(), 'the reminder is there');
+        self::assertCount(0, $ahead->filter('a[href*="review_overdue=1"]'), 'nothing overdue yet: no button into an empty list');
+
+        $this->risk->setReviewDate(new DateTimeImmutable('-2 days'));
+        $this->em->flush();
+        $overdue = $this->client->request('GET', '/en/my-day');
+        self::assertCount(1, $overdue->filter('a[href*="review_overdue=1"]'));
+    }
 }

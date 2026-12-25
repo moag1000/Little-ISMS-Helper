@@ -104,7 +104,7 @@ class EntityLinks
 
     /**
      * @return list<array{type: string, total: int, via: ?string, route: string,
-     *     items: list<array{id: int, label: string, code: ?string, tone: string, meta: ?string}>,
+     *     items: list<array{id: int, label: string, code: ?string, tone: string, meta: ?string, meta_key: ?array{string, string}}>,
      *     derive: ?array{route: ?string, params: array<string, int>, anchor: ?string}}>
      */
     public function for(object $entity): array
@@ -334,7 +334,7 @@ class EntityLinks
         return $out;
     }
 
-    /** @return array{id: int, label: string, code: ?string, tone: string, meta: ?string} */
+    /** @return array{id: int, label: string, code: ?string, tone: string, meta: ?string, meta_key: ?array{string, string}} */
     private static function item(object $record): array
     {
         [$label, $code, $tone, $meta] = match (true) {
@@ -381,12 +381,21 @@ class EntityLinks
             default => ['', null, 'neutral', null],
         };
 
+        // A stored value (severity, category) is shown translated: the template reads [key, domain] when it is set.
+        $metaKey = $meta === null ? null : match (true) {
+            $record instanceof Incident => ['incident.severity.' . $meta, 'incident'],
+            $record instanceof Vulnerability => ['vulnerability.severity.' . $meta, 'vulnerabilities'],
+            $record instanceof Document => ['document.type.' . $meta, 'document'],
+            default => null,
+        };
+
         return [
             'id' => (int) $record->getId(),
             'label' => $label,
             'code' => $code,
             'tone' => $tone,
             'meta' => $meta,
+            'meta_key' => $metaKey,
         ];
     }
 

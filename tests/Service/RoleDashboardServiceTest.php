@@ -279,9 +279,10 @@ class RoleDashboardServiceTest extends TestCase
     #[Test]
     public function testGetAuditorDashboardEvidenceStatus(): void
     {
+        // Evidence is a stored document; a review date alone (control 1) is no evidence.
         $control1 = $this->createControlMock(1, 'Control 1', new \DateTime());
         $control2 = $this->createControlMock(2, 'Control 2', null);
-        $control3 = $this->createControlMock(3, 'Control 3', new \DateTime('-30 days'));
+        $control3 = $this->createControlMock(3, 'Control 3', new \DateTime('-30 days'), 1);
 
         $this->controlRepository->method('findApplicableControls')
             ->willReturn([$control1, $control2, $control3]);
@@ -292,8 +293,8 @@ class RoleDashboardServiceTest extends TestCase
         $result = $service->getAuditorDashboard();
 
         $this->assertEquals(3, $result['evidence_status']['total_controls']);
-        $this->assertEquals(2, $result['evidence_status']['with_evidence']);
-        $this->assertEquals(67, $result['evidence_status']['coverage_percentage']);
+        $this->assertEquals(1, $result['evidence_status']['with_evidence']);
+        $this->assertEquals(33, $result['evidence_status']['coverage_percentage']);
     }
 
     // ==================== getBoardDashboard() Tests ====================
@@ -761,9 +762,10 @@ class RoleDashboardServiceTest extends TestCase
         return $risk;
     }
 
-    private function createControlMock(int $id, string $name, ?\DateTime $lastReviewDate): Control
+    private function createControlMock(int $id, string $name, ?\DateTime $lastReviewDate, int $documents = 0): Control
     {
         $control = $this->createMock(Control::class);
+        $control->method('getEvidenceDocuments')->willReturn(new \Doctrine\Common\Collections\ArrayCollection(array_fill(0, $documents, new \App\Entity\Document())));
         $control->method('getId')->willReturn($id);
         $control->method('getName')->willReturn($name);
         $control->method('getLastReviewDate')->willReturn(\App\Util\ImmutableDate::of($lastReviewDate));

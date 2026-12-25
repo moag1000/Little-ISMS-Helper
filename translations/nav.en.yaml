@@ -1,4 +1,13 @@
 nav:
+    persona_switcher:
+        label: 'Persona preview'
+        revert: '↩ Own view'
+        revert_hint: 'Back to your own compliance manager view'
+        ciso_hint: 'CISO view'
+        risk_hint: 'Risk manager view'
+        dpo_hint: 'DPO view'
+        isb_hint: 'ISO view'
+        bcm_hint: 'BCM officer view'
     home: Home
     dashboard: Dashboard
     planning: 'Resource Planning'

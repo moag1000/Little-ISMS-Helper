@@ -13,6 +13,7 @@ use App\Form\RoleType;
 use App\Repository\RoleRepository;
 use App\Repository\PermissionRepository;
 use App\Security\RoleNames;
+use App\Service\User\UserListScope;
 use App\Service\AuditLogger;
 use App\Security\Voter\RoleVoter;
 use App\Security\Voter\UserVoter;
@@ -28,14 +29,21 @@ class RoleManagementController extends AbstractController
 {
     #[Route('/admin/roles', name: 'role_management_index', methods: ['GET'])]
     #[IsGranted(RoleVoter::VIEW)]
-    public function index(Request $request, RoleRepository $roleRepository): Response
+    public function index(Request $request, RoleRepository $roleRepository, UserListScope $userListScope): Response
     {
         $roles = $roleRepository->getRolesWithUserCount();
 
-        // Security hotfix: roles are global — count only holders the actor may see.
+        // Roles are global: count only the accounts the actor may see (the user list's scope). System roles sit in the
+        // account's role field, custom ones in its role assignments; User::getRoles() reads both.
+        $holdersByRole = [];
+        foreach ($userListScope->visibleUsers() as $holder) {
+            foreach ($holder->getRoles() as $roleName) {
+                $holdersByRole[$roleName] = ($holdersByRole[$roleName] ?? 0) + 1;
+            }
+        }
         $visibleHolderCounts = [];
         foreach ($roles as $role) {
-            $visibleHolderCounts[$role->getId()] = count($this->visibleHolders($role));
+            $visibleHolderCounts[$role->getId()] = $holdersByRole[$role->getName()] ?? 0;
         }
 
         return $this->render('role_management/index.html.twig', [
