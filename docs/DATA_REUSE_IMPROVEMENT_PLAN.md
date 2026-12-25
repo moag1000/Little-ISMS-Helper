@@ -13,8 +13,6 @@
 
 Das Tool hat **architektonisch das Fundament** für Cross-Framework-Data-Reuse (Mapping-Entity mit Confidence & Rationale, saubere Definition-Fulfillment-Trennung, 20+ Framework-Loader, Wizard-Compare-Route). Es **verschwendet dieses Fundament** an drei kritischen Stellen:
 
-![Data-Reuse-Heatmap als Effektivitäts-KPI](sichtwechsel/img/compliance-manager/data-reuse-heatmap.png)
-
 1. **Mappings werden im Fulfillment nicht ausgenutzt** → Mapping-basierter Ableitungsvorschlag (mit Review-Pflicht) fehlt.
 2. **Externe Artefakte (Consultant-Vorlagen, Verinice-XML) haben keinen Import-Pfad** → Medienbruch beim Onboarding.
 3. **Reports sind framework-siloed** → keine Portfolio-Sicht für CISO-Reporting.

@@ -5,7 +5,7 @@
 ## Szenario
 Du hast ISO 27001 umgesetzt und möchtest jetzt auch NIS2 erfüllen. Ziel: möglichst viel über bestehende Controls abdecken und nur die Lücken neu bearbeiten.
 
-![Compliance-Wizard für Framework-Onboarding](sichtwechsel/img/compliance-manager/compliance-wizard.png)
+![Compliance-Wizard für Framework-Onboarding](sichtwechsel/img/guides/compliance-wizard.png)
 
 Die Anforderungs-IDs und Prozentwerte unten sind Beispiele. Die echten Werte siehst du in deiner Organisation.
 
@@ -55,7 +55,7 @@ Für den Vergleich ISO 27001 → NIS2 als Bericht: **Compliance Frameworks** > S
 
 **Navigation:** Compliance > **Mapping-Hub** > Tab **Mappings** (`/compliance/mapping`).
 
-![Mapping-Hub](sichtwechsel/img/compliance-manager/mapping-hub.png)
+![Reiter Mappings im Mapping-Hub](sichtwechsel/img/compliance-manager/05-mapping.png)
 
 1. Nach Quell-Framework ISO 27001 und Ziel-Framework NIS2 filtern.
 2. Prüfen, welche Anforderungen schon über Mappings abgedeckt sind.

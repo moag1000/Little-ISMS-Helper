@@ -8,7 +8,7 @@ Little ISMS Helper bringt über 30 Anforderungskataloge mit (ISO 27001, BSI IT-G
 
 Voraussetzung: Das Modul `compliance` ist aktiv (Administration > Module). Jedes Framework nennt auf seiner Karte die Module, die es zusätzlich braucht, mit Link zur Aktivierung.
 
-![Compliance-Übersicht mit aktiven Frameworks](sichtwechsel/img/compliance-manager/compliance-overview.png)
+![Compliance-Übersicht mit aktiven Frameworks](sichtwechsel/img/compliance-manager/02-rahmenwerke.png)
 
 ## Wer darf laden?
 
@@ -106,7 +106,7 @@ Das Dashboard eines Frameworks (`/compliance/framework/{id}`) zeigt Erfüllungsg
 
 ### Cross-Framework-Mappings
 
-![Cross-Framework-Matrix](sichtwechsel/img/compliance-manager/compliance-cross-framework.png)
+![Cross-Framework-Matrix](sichtwechsel/img/guides/frameworks-vergleichen.png)
 
 Seitenleiste **Compliance** > **Mapping-Hub** (`/compliance/mapping/hub`) ist der Einstieg. Reiter: **Übersicht**, **Mappings**, **Qualität**, **Vergleich**.
 

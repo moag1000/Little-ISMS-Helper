@@ -9,12 +9,15 @@
 //
 // Output: var/screenshots/<persona>/<theme>/<screen>.png
 //
-// --docs refreshes the pictures the documentation uses: every PNG that exists under
-// docs/sichtwechsel/img/ is taken again in place (light theme, window size instead of the
-// full page). A page that answers an error or redirects is reported and its picture kept.
+// --docs takes the pictures of the documentation instead: the walkthroughs of walkthroughs.yaml, each
+// signed in as its own person of the demo organisation (scripts/screenshots/demo), written to
+// docs/sichtwechsel/img/<persona>/<step>.png (light theme, window size instead of the full page).
+//
+// A page that answers an error or redirects is reported and no picture is taken (exit code 1).
+// Pages of the setup wizard (open_setup in personas.yaml) are taken by capture-setup.mjs.
 
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load as yamlLoad } from 'js-yaml';
@@ -48,11 +51,11 @@ function ensureDir(path) {
     if (!existsSync(path)) mkdirSync(path, { recursive: true });
 }
 
-async function login(context) {
+async function login(context, user, storageState) {
     const page = await context.newPage();
     const loginUrl = new URL('/de/login', BASE_URL).toString();
     await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
-    await page.fill('input[name="_username"]', USER);
+    await page.fill('input[name="_username"]', user);
     await page.fill('input[name="_password"]', PASS);
     // Wait for the POST response so we can check the actual auth result
     // (Turbo/CSRF JS sometimes leaves the URL bar on /login even though the
@@ -72,15 +75,15 @@ async function login(context) {
     if (page.url().includes('/login') || page.url().includes('/mfa')) {
         throw new Error(`Post-login navigation failed: still on ${page.url()}. MFA may be required for this user.`);
     }
-    await context.storageState({ path: STORAGE_STATE });
+    await context.storageState({ path: storageState });
     await page.close();
-    console.log(`  → logged in as ${USER}, session stored at ${STORAGE_STATE}`);
+    console.log(`  → logged in as ${user}`);
 }
 
-async function captureOne(browser, persona, theme, screen, viewport, docsFile = null) {
+async function captureOne(browser, persona, theme, screen, viewport, docsFile = null, storageState = STORAGE_STATE) {
     const context = await browser.newContext({
         viewport,
-        storageState: STORAGE_STATE,
+        storageState,
         locale: 'de-DE',
     });
     await context.addInitScript((t) => {
@@ -97,12 +100,13 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
         const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
         status = resp ? resp.status() : 'no-response';
         const landed = new URL(page.url()).pathname.replace(/\/$/, '');
-        if (docsFile && (status !== 200 || landed !== new URL(url).pathname.replace(/\/$/, ''))) {
-            throw new Error(`picture kept: ${url} answered ${status} at ${landed}`);
+        if (status !== 200 || (!screen.redirects && landed !== new URL(url).pathname.replace(/\/$/, ''))) {
+            throw new Error(`no picture taken: ${url} answered ${status} at ${landed}`);
         }
         await page.waitForSelector(screen.wait || 'body', { timeout: 10_000 }).catch(() => {});
         // give async charts/turbo a moment
         await page.waitForTimeout(800);
+        if (docsFile) await followStep(page, screen);
         // Hide Symfony Web Debug Toolbar + any dev-overlay before screenshot.
         await page.addStyleTag({
             content: `
@@ -179,7 +183,7 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
             }
         }).catch(() => {});
         // Forms focus their first field, which scrolls the header out of view.
-        if (docsFile) await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+        if (docsFile && !screen.click) await scrollToStep(page, screen);
         await page.screenshot({
             path: outFile,
             fullPage: !docsFile && screen.full_page !== false,
@@ -195,26 +199,54 @@ async function captureOne(browser, persona, theme, screen, viewport, docsFile = 
 
 let failures = 0;
 
-/** One task per picture in docs/sichtwechsel/img, matched to the catalogue by screen name. */
-function docsTasks(config) {
-    const byName = new Map();
-    for (const [personaKey, persona] of Object.entries(config.personas)) {
-        for (const screen of persona.screens) {
-            byName.set(`${personaKey}/${screen.name}`, screen);
-            if (!byName.has(screen.name)) byName.set(screen.name, screen);
-        }
+/** One task per step of the walkthroughs, taken as the person the walkthrough belongs to. */
+function docsTasks() {
+    const walkthroughs = yamlLoad(readFileSync(resolve(__dirname, 'walkthroughs.yaml'), 'utf8'));
+    return Object.entries(walkthroughs)
+        .filter(([persona]) => !args.persona || persona === args.persona)
+        .flatMap(([persona, { user, steps }]) => steps
+            .filter((step) => !args.screen || step.name === args.screen)
+            .map((screen) => ({ persona, user, screen })));
+}
+
+/** Follows a step to its record and place on the page; anything missing is an error, never a wrong picture. */
+async function followStep(page, step) {
+    for (const text of [step.open ?? []].flat()) {
+        const href = await page.locator('main a[href]').evaluateAll((all, { pattern, last }) => {
+            const links = last ? all.reverse() : all;
+            const wanted = new RegExp(pattern);
+            const text = (node) => (node?.textContent ?? '').replace(/\s+/g, ' ').trim();
+            const record = (a) => /\/\d+$/.test(a.pathname);
+            return (links.find((a) => wanted.test(text(a)) && !a.getAttribute('href').startsWith('#'))
+                ?? links.find((a) => record(a) && wanted.test(text(a.closest('tr, .fa-entity-card, .card')))))?.href;
+        }, { pattern: text, last: step.last === true });
+        if (!href) throw new Error(`no link "${text}" on ${page.url()}`);
+        const response = await page.goto(href, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+        if (response?.status() !== 200) throw new Error(`${href} answered ${response?.status()}`);
+        await page.waitForTimeout(800);
     }
-    return readdirSync(DOCS_ROOT, { recursive: true })
-        .filter((file) => file.endsWith('.png'))
-        .map((file) => file.slice(0, -4))
-        .filter((key) => !args.screen || key.endsWith(`/${args.screen}`))
-        .flatMap((key) => {
-            const screen = byName.get(key) ?? byName.get(key.split('/').pop());
-            if (screen) return [{ key, screen }];
-            failures += 1;
-            console.log(`  ✗ ${key}: not in personas.yaml, picture kept`);
-            return [];
-        });
+    if (step.click) {
+        await page.locator(`main ${step.click}`).first().click({ timeout: 5_000 });
+        await page.waitForTimeout(600);
+    }
+}
+
+async function scrollToStep(page, step) {
+    const found = await page.evaluate((show) => {
+        document.activeElement?.blur();
+        if (!show) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            return true;
+        }
+        let target = null;
+        try { target = document.querySelector(`main ${show}`); } catch { /* a heading text, not a selector */ }
+        target ??= [...document.querySelectorAll('main h2, main h3, main h4')].find((h) => h.offsetParent && h.textContent.includes(show));
+        if (!target) return false;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 140, behavior: 'instant' });
+        return true;
+    }, step.show ?? null);
+    if (!found) throw new Error(`nothing to show for "${step.show}" on ${page.url()}`);
+    await page.waitForTimeout(200);
 }
 
 function filterPersonas(config) {
@@ -229,59 +261,58 @@ function filterPersonas(config) {
     return personas.flatMap(([personaKey, personaDef]) =>
         themes.flatMap(theme =>
             personaDef.screens
-                .filter(s => !wantedScreen || s.name === wantedScreen)
+                .filter(s => !s.open_setup && (!wantedScreen || s.name === wantedScreen))
                 .map(screen => ({ personaKey, personaDef, theme, screen })),
         ),
     );
 }
 
+async function inParallel(tasks, capture) {
+    const queue = [...tasks];
+    await Promise.all(Array.from({ length: 4 }, async () => {
+        for (let t = queue.shift(); t; t = queue.shift()) await capture(t);
+    }));
+}
+
 async function main() {
     const config = loadConfig();
     const viewport = config.config.viewport;
-    const docs = args.docs ? docsTasks(config) : [];
+    const docs = args.docs ? docsTasks() : [];
     const tasks = args.docs ? docs : filterPersonas(config);
     if (tasks.length === 0) {
         console.error('No matching screens. Check --persona / --theme / --screen filters.');
         process.exit(1);
     }
 
-    console.log(`Capturing ${tasks.length} screens (base: ${BASE_URL}, user: ${USER}).`);
+    console.log(`Capturing ${tasks.length} screens (base: ${BASE_URL}).`);
     ensureDir(dirname(STORAGE_STATE));
 
     const browser = await chromium.launch({ headless: HEADLESS });
-    const authContext = await browser.newContext({ viewport, locale: 'de-DE' });
-    try {
-        await login(authContext);
-    } finally {
-        await authContext.close();
+    const stateOf = (user) => (user === USER ? STORAGE_STATE : resolve(dirname(STORAGE_STATE), `.auth-${user}.json`));
+    for (const user of new Set(tasks.map((t) => t.user ?? USER))) {
+        const authContext = await browser.newContext({ viewport, locale: 'de-DE' });
+        try {
+            await login(authContext, user, stateOf(user));
+        } finally {
+            await authContext.close();
+        }
     }
 
     if (args.docs) {
-        const queue = [...docs];
-        await Promise.all(Array.from({ length: 4 }, async () => {
-            for (let t = queue.shift(); t; t = queue.shift()) {
-                await captureOne(browser, t.key.split('/')[0], 'light', t.screen, { ...viewport, height: 1100 }, resolve(DOCS_ROOT, `${t.key}.png`));
-            }
-        }));
+        await inParallel(docs, (t) => captureOne(
+            browser, t.persona, 'light', t.screen, { ...viewport, height: 1100 },
+            resolve(DOCS_ROOT, t.persona, `${t.screen.name}.png`), stateOf(t.user),
+        ));
         await browser.close();
         console.log(`\nDone. ${docs.length} pictures, ${failures} problem(s).`);
         process.exit(failures > 0 ? 1 : 0);
     }
 
-    const grouped = tasks.reduce((acc, t) => {
-        (acc[t.personaKey] ??= []).push(t);
-        return acc;
-    }, {});
-
-    for (const [personaKey, personaTasks] of Object.entries(grouped)) {
-        console.log(`\n— ${personaKey} (${personaTasks[0].personaDef.label})`);
-        for (const t of personaTasks) {
-            await captureOne(browser, t.personaKey, t.theme, t.screen, viewport);
-        }
-    }
+    await inParallel(tasks, (t) => captureOne(browser, t.personaKey, t.theme, t.screen, viewport));
 
     await browser.close();
-    console.log(`\nDone. Output: ${OUTPUT_ROOT}`);
+    console.log(`\nDone. ${tasks.length} pictures, ${failures} problem(s). Output: ${OUTPUT_ROOT}`);
+    process.exit(failures > 0 ? 1 : 0);
 }
 
 main().catch(err => {

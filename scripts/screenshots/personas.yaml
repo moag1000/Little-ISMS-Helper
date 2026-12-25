@@ -11,6 +11,9 @@
 #   path           — URL path (locale-prefixed where applicable)
 #   wait           — CSS selector to wait for before screenshot (defaults to body)
 #   full_page      — true = capture full scroll height, false = viewport only (default true)
+#   open_setup     — true = wizard page, only reachable before setup is finished; taken by
+#                    capture-setup.mjs, skipped by capture.mjs
+#   redirects      — true = the path is meant to redirect (a redirect is an error otherwise)
 
 config:
   themes: [light, dark]
@@ -67,7 +70,6 @@ personas:
     label: "CISO / Executive"
     description: "C-Level-Sicht, Heatmap, Reifegrad-Trend, NIS2-Geschäftsleiter-Nachweis"
     screens:
-      - { name: dashboard-selector,    path: /de/dashboards }
       - { name: ciso-dashboard,        path: /de/dashboards/ciso }
       - { name: board-dashboard,       path: /de/dashboards/board }
       - { name: analytics-advanced,    path: /de/analytics/advanced }
@@ -115,7 +117,6 @@ personas:
       - { name: cm-dashboard,           path: /de/dashboards/compliance-manager, full_page: false }
       - { name: compliance-overview,    path: /de/compliance/ }
       - { name: framework-list,         path: /de/compliance/framework/ }
-      - { name: framework-manage,       path: /de/compliance/frameworks/manage }
       - { name: compliance-wizard,      path: /de/compliance-wizard }
       - { name: compliance-wizard-compare, path: /de/compliance-wizard/compare }
       - { name: compliance-compare,     path: /de/compliance/compare }
@@ -137,10 +138,9 @@ personas:
       - { name: industry-presets,       path: /de/admin/industry-presets }
       - { name: gstool-import,          path: /de/admin/import/gstool }
       - { name: import-history,         path: /de/admin/import/history }
-      - { name: tenant-compliance-settings, path: /de/admin/tenant-compliance-settings }
+      - { name: tenant-compliance-settings, path: /de/admin/tenant-compliance-settings, redirects: true }
       # Library importer — control catalogue YAML import/export (admin role required)
       - { name: library-catalogue,      path: /de/admin/library }
-      - { name: library-import,         path: /de/admin/library/import }
       # Compliance-policy settings (tenant-level compliance policy defaults)
       - { name: compliance-policy-settings, path: /de/admin/compliance/settings }
       - { name: bcm-data-reuse-insights, path: /de/bcm/data-reuse-insights }
@@ -151,6 +151,7 @@ personas:
       # NIS2-Compliance-Cockpit (§30 BSIG / Art. 21)
       - { name: nis2-compliance,       path: /de/nis2-compliance }
       - { name: nis2-requirements,     path: /de/nis2-compliance/requirements }
+      - { name: access-review,         path: /de/access-review }
       # Branchen-Baselines (Compliance-Reuse)
       - { name: industry-baselines,    path: /de/industry-baselines }
 
@@ -167,18 +168,19 @@ personas:
       - { name: help-tour,             path: /de/help/tour }
       - { name: asset-new,             path: /de/asset/new }
       - { name: risk-new,              path: /de/risk/new }
-      - { name: setup-wizard,          path: /de/setup/ }
-      - { name: setup-step0-welcome,   path: /de/setup/step0-welcome }
-      - { name: setup-step1-requirements, path: /de/setup/step1-requirements }
-      - { name: setup-step2-database-config, path: /de/setup/step2-database-config }
-      - { name: setup-step6-organisation-info, path: /de/setup/step6-organisation-info }
-      - { name: setup-step7-modules,   path: /de/setup/step7-modules }
-      - { name: setup-step8-compliance-frameworks, path: /de/setup/step8-compliance-frameworks }
-      - { name: setup-step10-sample-data, path: /de/setup/step10-sample-data }
-      - { name: setup-step11-complete, path: /de/setup/step11-complete }
-      - { name: setup-industry-preset, path: /de/setup/industry-preset }
+      - { name: setup-wizard,          path: /de/setup/, open_setup: true }
+      - { name: setup-step0-welcome,   path: /de/setup/step0-welcome, open_setup: true }
+      - { name: setup-step1-requirements, path: /de/setup/step1-requirements, open_setup: true }
+      - { name: setup-step2-database-config, path: /de/setup/step2-database-config, open_setup: true }
+      - { name: setup-step6-organisation-info, path: /de/setup/step6-organisation-info, open_setup: true }
+      - { name: setup-step7-modules,   path: /de/setup/step7-modules, open_setup: true }
+      - { name: setup-step8-compliance-frameworks, path: /de/setup/step8-compliance-frameworks, open_setup: true }
+      - { name: setup-step10-sample-data, path: /de/setup/step10-sample-data, open_setup: true }
+      - { name: setup-step11-complete, path: /de/setup/step11-complete, open_setup: true }
+      - { name: setup-industry-preset, path: /de/setup/industry-preset, open_setup: true }
       - { name: profile-mfa,           path: /de/profile/mfa }
       - { name: change-requests,       path: /de/change-request/ }
+      - { name: answer-library,        path: /de/answer-library }
 
   # ─────────────────────────────────────────────────────────────────
   # Risk-Owner / Business — mobile, simple approval flows
@@ -227,13 +229,9 @@ personas:
       - { name: admin-settings,        path: /de/admin/settings }
       - { name: admin-settings-application, path: /de/admin/settings/application }
       - { name: admin-settings-security, path: /de/admin/settings/security }
-      # New admin/settings/* sub-pages (added during settings expansion sprint)
-      - { name: admin-settings-api-rate-limits, path: /de/admin/settings/api-rate-limits }
-      - { name: admin-settings-backups, path: /de/admin/settings/backups }
       - { name: admin-settings-data-retention, path: /de/admin/settings/data-retention }
-      - { name: admin-settings-fiscal-year, path: /de/admin/settings/fiscal-year }
-      - { name: admin-settings-notifications, path: /de/admin/settings/notifications }
-      - { name: admin-settings-workflow-slas, path: /de/admin/settings/workflow-slas }
+      - { name: admin-settings-ai,     path: /de/admin/settings/ai }
+      - { name: admin-settings-location-map, path: /de/admin/settings/location-map }
       # Lifecycle overrides (admin role; requires at least one workflow definition)
       - { name: lifecycle-overrides,   path: /de/admin/lifecycle-overrides }
       # Supplier criticality config

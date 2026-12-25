@@ -1,6 +1,6 @@
 # Workflow Auto-Progression
 
-> User-facing workflow inbox view (Risk-Owner perspective): [Sichtwechsel — Risk-Owner](sichtwechsel/risk-owner-business.md)
+> How a waiting approval looks to the person who decides: [Sichtwechsel — CISO](sichtwechsel/ciso-executive.md)
 
 Two mechanisms move work forward without an explicit click. They are separate:
 
@@ -13,7 +13,7 @@ Changes the tool derives itself (residual risk, protection need, effectiveness, 
 not written automatically; they are proposed in the suggestion queue and applied after a person accepts —
 see [SUGGESTION_QUEUE.md](features/SUGGESTION_QUEUE.md).
 
-![Workflows-Inbox](sichtwechsel/img/risk-owner-business/workflows-inbox.png)
+![My Day: the approval step waiting for the CISO](sichtwechsel/img/ciso-executive/02-freigabe-vorfall.png)
 
 ## 1. Lifecycle auto-transitions (`FieldCompletionAutoTransition`)
 

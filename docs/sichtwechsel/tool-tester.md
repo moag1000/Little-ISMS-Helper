@@ -1,195 +1,119 @@
-# Tool-Tester-Sicht — Reale Umsetzung, i18n, UX-Konsistenz
+# Administration: vor dem Audit Benutzer, Rollen, Module, Fristen, Protokoll und die englische Fassung prüfen
 
-> **Wer:** QA-Engineer mit 3–7 Jahren Erfahrung, davon 1–2 Jahre in GRC-Umfeld. ISMS-Basics: liest Klauseln + Artikel, kennt Annex-A-Controls als Konzept, Risiko-Behandlung in groben Zügen.
-> **Denkweise:** "Funktioniert es WIRKLICH?" — Tool benutzen, Edge-Cases provozieren, Effizienz messen. Kein Berater-Tiefe — bei Norm-Auslegung fragt er den Compliance-Manager.
-> **Frust-Trigger:** Hardcoded Text, Übersetzungs-Drift, Aurora-Inkonsistenzen, Empty-States ohne CTA, Dashboard-Drift (KPI ≠ Liste), Permissions-Lücken.
->
-> Berichtsweg: Compliance-Manager (Test-Charters rein, strukturierte Bug-Listen raus). Schnittstellen: UX-Specialist, ISB.
->
-> Volle Persona-Definition: [`.claude/skills/persona-tool-tester`](../../.claude/skills/persona-tool-tester/)
+Mira Lindner betreut die Anwendung und testet sie. In knapp zwei Wochen kommt das Überwachungsaudit nach ISO 27001,
+und die Feststellung F-01 betrifft Konten ausgeschiedener Mitarbeitender; deshalb lohnt der Blick in Benutzer und
+Rollen. Gestern ist im Vertrieb ein Phishing-Vorfall gemeldet worden. Lindner ist mit `ROLE_ADMIN` angemeldet und
+prüft, was die Verwaltung zeigt, was sie ändern darf und ob die englische Fassung trägt.
 
-[← Zurück zur Übersicht](README.md)
+## 1. Lindner beginnt im Admin-Dashboard
 
-Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen, darunter Super-Admin. Fast alle Seiten dieser Sicht öffnen nur Admins. Jedes Bild ist ein Fensterausschnitt.
+Vier Kacheln fassen den Stand zusammen: 13 Benutzer (alle aktiv), 10 aktive Sitzungen in den letzten 24 Stunden,
+Frameworks 5 aktiv von 34 im Katalog mit 132 Cross-Framework-Mappings, 9 ungeprüfte Seed-Mappings. Darunter zählt die
+Tabelle „Module Übersicht“ Assets (16), Risiken (17), Controls (93), Vorfälle (7), Audits (7) und Schulungen (9),
+jeweils für „Nur eigene“, „Inkl. Geerbte“ und „Inkl. Tochtergesellschaften“. Rechts stehen Schnellaktionen. Die zwei
+orangen („9 Seed-Mappings prüfen“, „29 Frameworks fehlen — jetzt laden“) betreffen die Compliance-Arbeit, nicht die
+Verwaltung.
 
----
+Das Banner nennt „36 Module in 8 Bereichen“; die Modul-Verwaltung in Schritt 4 zählt 45
+([#1460](https://github.com/moag1000/Little-ISMS-Helper/issues/1460)).
 
-## Aurora-Design-System (Komponenten-Showcase)
+![Admin-Dashboard mit Kacheln für Benutzer, Sitzungen, Frameworks und Seed-Mappings, dazu Modul-Tabelle und Schnellaktionen](img/tool-tester/01-admin-hub.png)
 
-Seite `/dev/design-system`, nur in der Dev-Umgebung erreichbar. Der „Aurora v4 Living Styleguide“ zeigt die Aurora-Komponenten mit Live-Vorschau und kopierbarem Twig-Snippet. Oben steht eine Sprungleiste (Page-Header, Section, Feature-Card, Empty-State, Hero, Filter-Chip, Entity-Card und weitere), darunter die Oberflächen-Varianten.
+## 2. Die Benutzerliste zeigt, wer welche Rolle hat
 
-![Aurora Design System](img/tool-tester/design-system.png)
+Die Liste führt „Alle Benutzer (13)“ mit Name, E-Mail, Rollen, Auth-Provider, Status und letzter Anmeldung. Jeder
+sichtbare Benutzer trägt `ROLE_USER` und dazu die eigene Fachrolle, etwa `ROLE_COMPLIANCE_MANAGER`, `ROLE_MANAGER`,
+`ROLE_TOP_MGMT`, `ROLE_FUNCTION_OWNER`, `ROLE_CISO` oder `ROLE_DPO`; Jonas Keller hat nur `ROLE_USER`. In den
+sichtbaren Zeilen steht als Auth-Provider „Lokal“ und als Status „Aktiv“. Über der Liste stehen „Benutzer
+importieren“, „CSV-Export“ und „Neuer Benutzer“.
 
-> *"Ich klicke jede Komponente durch — wenn die Live-Verwendung im Modul anders aussieht als hier, ist das Drift."*
+Lindner darf Benutzer der eigenen Organisation ansehen, anlegen und bearbeiten (`UserVoter`). Konten mit Rollen
+oberhalb der eigenen Rolle, etwa `ROLE_SUPER_ADMIN` oder Konzernrollen, kann Lindner nicht bearbeiten
+(Rollen-Obergrenze im `UserVoter`). Ob ein zweiter Faktor eingerichtet ist, zeigt die Liste nicht.
 
-Referenzdoku: [`docs/design_system/`](../design_system/), [`templates/_components/`](../../templates/_components/) und [_CARD_GUIDE.md](../../templates/_components/_CARD_GUIDE.md).
+![Benutzerverwaltung mit 13 aktiven Benutzern, Rollen als Kürzel, Auth-Provider Lokal und letzter Anmeldung](img/tool-tester/02-benutzer.png)
 
----
+## 3. Die Rollenliste ist nur zum Ansehen
 
-## Mapping-Qualität
+„Rollen & Berechtigungen“ listet 13 Systemrollen mit Beschreibung, Zahl der Berechtigungen (`ROLE_ADMIN` 81,
+`ROLE_AUDITOR` 10, `ROLE_CISO` 33, `ROLE_DPO` 44, `ROLE_FUNCTION_OWNER` 1) und einer Spalte „Benutzer“. Jede Zeile hat
+nur „Ansehen“. Rollen anlegen, ändern oder löschen darf nur `ROLE_SUPER_ADMIN` (`RoleVoter`). Die Spalte „Benutzer“
+steht bei jeder Rolle auf 0, obwohl die Benutzerliste Inhaber ausweist. Gezählt werden
+nur eigene Rollen, nicht die Systemrollen ([#1460](https://github.com/moag1000/Little-ISMS-Helper/issues/1460)).
+Für die Prüfung der Zugriffsrechte zählt deshalb die Benutzerliste. Die Beschreibungen sind teils englisch.
 
-Seite `/admin/mapping-quality`, Menü *Administration*. Je Cross-Framework-Mapping ein Qualitätswert (MQS 0–100) mit sechs Dimensionen: Provenance, Methodology, Confidence, Coverage, Bidirectional Coherence, Lifecycle. Die Liste zeigt Quelle → Ziel, Beziehung, Konfidenz, Lifecycle-Status und MQS. Oben rechts: „Coverage-Übersicht“ und „Alle MQS neu berechnen“. Der Chip „172 mit MQS < 60“ zählt die Mappings unter dem Schwellwert.
+![Rollen & Berechtigungen mit 13 Systemrollen, Zahl der Berechtigungen und der Spalte Benutzer mit lauter Nullen](img/tool-tester/03-rollen.png)
 
-![Mapping-Qualität](img/tool-tester/mapping-quality.png)
+## 4. Die Module sind alle aktiv
 
-> *"Mappings unter Konfidenz X — wer reviewt? Welche haben keinen Provenance-Block?"*
+Die Modul-Verwaltung gilt nur für die Organisation „Musterwerk GmbH“, das Etikett „Folgt noch der
+Instanz-Voreinstellung“ sagt, dass noch keine eigene Auswahl gespeichert ist. 45 Module gesamt, 45 aktiv, 0 inaktiv,
+13 erforderlich. Jede Karte nennt Abhängigkeiten und „Benötigt von“: Risk Management hängt an Asset Management und
+wird von NIS2, Schwachstellen, Risikobehandlungsplänen und weiteren gebraucht. Die drei Karten im Bild tragen
+„Erforderlich“. Ein abgeschaltetes optionales Modul sperrt seine Seiten für die Organisation; wer sie öffnet, landet
+im Dashboard mit einem Hinweis (siehe [Modul-Aktivierung](../user-guide/MODULE_AKTIVIERUNG.md)). `ROLE_ADMIN` darf
+Module ein- und ausschalten (`MODULE_MANAGE`).
 
-In der Demo stehen alle 172 Mappings im Lifecycle „Draft“ und haben noch keinen MQS (Strich in der Spalte). Der Tester findet die Lücken, der Compliance-Manager steuert die Korrektur.
+![Modul-Verwaltung mit 45 aktiven Modulen und den Karten Core ISMS, Asset Management und Risk Management](img/tool-tester/04-module.png)
 
----
+## 5. In den Einstellungen sieht Lindner Werte, die nur der Super-Admin ändert
 
-## Coverage-Übersicht
+Die Seite gruppiert in Systemkonfiguration (Anwendungs-, Sicherheits-, Quick-Fix-Einstellungen), Benutzer & Zugriff
+(SSO-Identity-Provider) und Plattform-Konfiguration (E-Mail-Branding, Berichtsdarstellung, Richtliniendarstellung).
+Die Karte „Sicherheitseinstellungen“ nennt „Min. Passwortlänge: 12“ und „MFA-Pflicht: Nein“. Das bedeutet: Die Liste
+der Rollen mit MFA-Pflicht ist leer (`templates/admin/settings/index.html.twig`).
 
-Je Framework-Paar: Abdeckung der Quell-Anforderungen, Verteilung der Konfidenz (high, medium, low) und die Lücke ohne Mapping. Die Seite beantwortet die Frage „Wie viel von Y ist durch X abgedeckt — und wie sicher sind wir uns dabei?“. Gezählt wird, was mindestens ein veröffentlichtes oder freigegebenes Mapping hat.
+Ändern darf Lindner hier nichts an den Anwendungs- und Sicherheitseinstellungen: Speichern verlangt `ROLE_SUPER_ADMIN`
+(`SystemSettingsController.php`), die Speichern-Schaltfläche fehlt dort (`security.html.twig`).
 
-![Coverage-Übersicht](img/tool-tester/mapping-quality-coverage.png)
+![Systemeinstellungen mit Sicherheitseinstellungen: Min. Passwortlänge 12, MFA-Pflicht Nein](img/tool-tester/05-einstellungen.png)
 
-Wenn ein Framework-Stamm-Control ohne Cross-Mapping bleibt, ist Data-Reuse kaputt: Das ist eine Befundquelle.
+## 6. Die Fristtypen zeigen, welche Pflichten das Tool überwacht
 
----
+Die Liste führt 68 Fristtypen, davon 28 aus der Konfiguration, die übrigen aus Code. Spalten sind Fristtyp, Norm,
+Datumsfeld, Vorlauf, „Wer handelt“ und Modul. Beispiele: „Audit-Feststellung“ (ISO 27001 10.2, 14 Tage Vorlauf),
+„Auditprogramm“ (9.2.2, 30 Tage), „Aufgabe aus der Managementbewertung“ (9.3.3, 14 Tage) und „BC-Plan-Review“ (ISO
+22301 8.4 / 9.1, 30 Tage, Datumsfeld `nextReviewDate`). „4-Augen-Freigabe“ hat keine Norm und kein Datumsfeld, nur
+„solange offen“. Die Seite ist nur lesend; die Route kennt nur GET (`DeadlineTypeController.php`). Erklärt ist das
+Modell in [Fristen und Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md).
 
-## Data-Repair und Schema-Drift
+![Fristtypen mit Norm, Datumsfeld, Vorlauf und „Wer handelt“, 68 Fristtypen, 28 aus Konfiguration](img/tool-tester/06-fristarten.png)
 
-Admin-Werkzeug für Schema-Drift, verwaiste Datensätze, Organisations-Zuordnungen und Duplikate. Der Tester provoziert Inkonsistenzen und prüft den Fix.
+## 7. Das Audit-Log belegt, was im System passiert ist
 
-Testschwerpunkte:
+Der Audit Log zählt 23 Einträge, alle in den letzten 24 Stunden. Aktionen: Login_success 9, Update 7, View 3,
+Field.access.denied 2, Create 1, Admin.audit_freeze.created 1. Der Stichtag für das Audit steht also als Eintrag im
+Protokoll. Die zwei Einträge „Field.access.denied“ sind verweigerte Feldzugriffe und lohnen den Blick in die Liste
+(Filter Entitätstyp, Aktion, Benutzer, Zeitraum). „HMAC-Kette verifizieren“ prüft als Hintergrundauftrag, ob das
+Protokoll unverändert ist; ist die Prüfung abgeschaltet, kommt eine Warnung (`AuditLogController.php`). Die
+Seite verlangt `ROLE_ADMIN`.
 
-- Schema-Reconcile (Dry-Run und echt)
-- Zuordnung verwaister Assets
-- Korrektur falscher Organisations-Zuordnung (Isolation zwischen Organisationen)
-- Duplikat-Bereinigung je Entität
+Die Aktionsnamen stehen als Rohwerte („Login_success“, „Admin.audit_freeze.created“). Das Menü hebt auf dieser Seite
+„Tägliche Arbeit“ statt „Administration“ hervor.
 
-Die Seite „System-Gesundheit“ (siehe unten) zeigt Schema-Abweichungen als „offene DDL-Statements“. Ein Schema-Exception-Subscriber fängt Admin-Pfade mit Schema-Abweichung ab; ein Lauf von `php bin/console app:schema:reconcile` vor der Aufnahme von Bildern verhindert, dass nur die Hinweisseite erscheint.
+![Audit Log mit Statistik: 23 Einträge, Aktionen und Entitätstypen, Schaltfläche HMAC-Kette verifizieren](img/tool-tester/07-audit-log.png)
 
----
+## 8. Die SoA in der englischen Fassung
 
-## Loader-Fixer
+Lindner schaltet auf EN und öffnet die Anwendbarkeitserklärung. Menü, Titel, Kategorien („Organizational Controls“,
+„People Controls“, „Physical Controls“) und Kennzahlen sind englisch: 37 Controls organisatorisch, davon 24 umgesetzt
+(65 %), 8 personenbezogen mit 6 umgesetzten, 14 physisch mit 9 umgesetzten. Der Block
+„Persona-Vorschau“ im Menü bleibt deutsch ([#1460](https://github.com/moag1000/Little-ISMS-Helper/issues/1460)).
+Das Freigabedatum folgt dem eingestellten Datumsformat, nicht der Sprache.
 
-Seite `/admin/loader-fixer`. Führt die Framework-Loader idempotent aus und ergänzt fehlende Anforderungen aus aktualisierten Katalog-Versionen, ohne bestehende Einträge zu ändern. Je Zeile: Framework-Code, Name, aktuell geladene Anforderungen, Status (geladen oder nicht geladen) und „Nachziehen“. Oben löst „Alle Loader nachziehen“ alle Loader aus.
+![Anwendbarkeitserklärung (SoA) auf Englisch mit Menü, Kategorien und Kennzahlen zu Controls](img/tool-tester/08-englisch.png)
 
-![Loader-Fixer](img/tool-tester/loader-fixer.png)
+## Was diese Rolle nicht darf oder nicht sieht
 
-Der Tester prüft: Läuft jeder Loader einzeln durch? Ist er idempotent? Geht bei einem zweiten Lauf nichts verloren?
+- Rollen anlegen, ändern, löschen: `ROLE_SUPER_ADMIN` (`RoleVoter`).
+- Anwendungs- und Sicherheitseinstellungen speichern: `ROLE_SUPER_ADMIN` (`SystemSettingsController.php`).
+- Monitoring und Wiederherstellung eines Backups: Instanz-Berechtigungen, nur Super-Admin
+  (`PermissionVoter::INSTANCE_PERMISSIONS`).
+- Konten oberhalb der eigenen Rolle bearbeiten, etwa Super-Admins und Konzernrollen (`UserVoter`).
 
----
+## Weiter
 
-## Admin-Panel
-
-Seite `/admin`. Das Admin-Panel bündelt die Module in Bereichen (laut Seitenkopf: 65 Module in 8 Bereichen) mit Suchfeld „Modul suchen“. Im Bild der Bereich „Organisation“ (Organisationen, Konzernstruktur, Standorte, Organisations-Branding, Compliance-Einstellungen, Trust Center, Policy-Optik, Report-Optik), darunter beginnt „Zugriff & Identität“.
-
-![Admin-Panel](img/tool-tester/admin-hub.png)
-
----
-
-## Systemeinstellungen
-
-Seite `/admin/settings`. Gruppen: Systemkonfiguration (Anwendungs-, Sicherheits- und Quick-Fix-Einstellungen), Benutzer & Zugriff (SSO-Identity-Provider) und Plattform-Konfiguration (E-Mail-Branding, Berichtsdarstellung, Richtliniendarstellung). Die Sicherheitskachel zeigt die aktuellen Werte, zum Beispiel Mindestlänge des Passworts und MFA-Pflicht.
-
-![Systemeinstellungen](img/tool-tester/admin-settings.png)
-
-Die Seite „Anwendungseinstellungen“ (`/admin/settings/application`) hält Zeitzone, Datumsformat und Datums-/Zeitformat. Die Einstellungen gelten für alle Organisationen und Benutzer.
-
-![Anwendungseinstellungen](img/tool-tester/admin-settings-application.png)
-
-Der Tester prüft: Ändert sich die Anzeige wirklich, wenn er das Format wechselt? Module schaltet man nicht hier, sondern in der Modul-Verwaltung (`/admin/modules`), siehe [Compliance-Manager-Sicht](compliance-manager.md).
-
----
-
-## Monitoring (Gesundheit, Performance, Fehler)
-
-Die **Gesundheit** zeigt Systemstatus, Datenbank (Status, Antwortzeit, Treiber), Doctrine-Schema-Validierung (Entity-Mapping, offene DDL-Statements), Festplatte, PHP, Symfony-Version, Umgebung und Cache mit „Cache leeren“. Im Bild steht der Status „Warnung“, weil das Datenbank-Schema der Demo-Instanz 289 offene DDL-Statements hat.
-
-![Monitoring Gesundheit](img/tool-tester/monitoring-health.png)
-
-Die **Performance** zeigt Anfragen und aktive Benutzer der letzten 24 Stunden, Speichernutzung, Top-Aktionen und aktivste Entitäten.
-
-![Monitoring Performance](img/tool-tester/monitoring-performance.png)
-
-Das **Fehlerprotokoll** zeigt die letzten Einträge der Log-Datei mit Filtern nach Menge, Stufe, Channel, Zeitraum und Text.
-
-![Monitoring Fehler](img/tool-tester/monitoring-errors.png)
-
-Der Tester provoziert einen Fehler und prüft, ob er hier erscheint.
-
----
-
-## Sitzungen
-
-Seite `/admin/sessions`: aktive Sitzungen mit Benutzer, IP-Adresse, User-Agent, letzter Aktivität, Beginn und Dauer, je Sitzung eine Schaltfläche zum Beenden. Chips zählen aktive Sitzungen, Sitzungen der letzten 24 Stunden, Benutzer und die Obergrenze gleichzeitiger Sitzungen (hier 5).
-
-![Sitzungen](img/tool-tester/sessions.png)
-
-Der Tester prüft: Beendet „Beenden“ die Sitzung sofort? Wirkt die Obergrenze?
-
----
-
-## Benutzer und Rollenvorlagen
-
-Die **Benutzerverwaltung** (`/admin/users`) listet Name, E-Mail, Rollen, Auth-Provider, Status und letzte Anmeldung. Oben: CSV-Export und „Neuer Benutzer“.
-
-![Benutzer](img/tool-tester/users.png)
-
-Die **Rollenvorlagen** (`/admin/roles/templates`) sind vordefinierte Berechtigungssätze (Auditor, Risk Manager, Compliance Officer, Incident Manager, Asset Manager, Read-Only User). „Vorlage verwenden“ legt eine Rolle daraus an. Die Beschreibungen und Berechtigungsnamen stehen noch auf Englisch.
-
-![Rollenvorlagen](img/tool-tester/roles-templates.png)
-
-Der Tester prüft die Berechtigungs-Matrix je Rolle.
-
----
-
-## Alva-Hint-Statistik
-
-Seite `/admin/alva-hint/stats`: je Hint-Schlüssel die Zahl der Anzeigen (Renders), Verwerfungen (Dismissals), Snooze, Nutzer und die Dismiss-Rate. Das Diagramm darüber stellt Renders und Dismissals gegenüber.
-
-![Alva-Hint-Statistik](img/tool-tester/alva-hint-stats.png)
-
-Der Tester misst, ob Hinweise sinnvoll auslösen: viele Renders bei null Verwerfungen heißt in der Demo schlicht, dass niemand sie weggeklickt hat.
-
----
-
-## Tour-Texte anpassen
-
-Seite `/admin/tours/content`. Die Standardtexte der Touren liegen in `translations/guided_tour.*.yaml`; Admins können je Tour, Schritt und Sprache einen organisationsspezifischen Override setzen. Ein leeres Feld heißt: Standardtext. Im Bild die Liste der Touren (Neu-Nutzer, Compliance-Manager, CISO, ISB, Risk-Owner, Auditoren, Leitung, Risikomanagement, BCM, Datenschutz, MRIS, Mapping).
-
-![Tour-Texte anpassen](img/tool-tester/tour-content-admin.png)
-
-Der Tester prüft die Parität DE/EN und den Ablauf.
-
----
-
-## Prüfung der englischen Oberfläche
-
-Der Sprachumschalter (DE/EN, oben rechts) stellt die Oberfläche um. Jede deutsche Seite braucht ein übersetztes englisches Gegenstück, ohne deutsche Reste.
-
-![EN-Dashboard](img/tool-tester/en-locale-dashboard.png)
-
-![EN-SoA](img/tool-tester/en-locale-soa.png)
-
-> *"In `translations/risk.de.yaml` heißt es 'Eintrittswahrscheinlichkeit', im EN-Form-Label 'Likelihood'. Konsistent? Ja. Aber EN-Tooltip sagt 'Probability' — Drift."*
-
-Werkzeug: [`scripts/quality/check_translation_issues.py`](../../scripts/quality/check_translation_issues.py) findet hartcodierten Text und fehlende Domains.
-
----
-
-## Querverweise
-
-- **Aurora-Komponenten-Doku**: [`docs/design_system/`](../design_system/)
-- **Translation-Quality-Tool**: [`scripts/quality/check_translation_issues.py`](../../scripts/quality/check_translation_issues.py)
-- **Common Pitfalls (Aurora-Specificity)**: [`CLAUDE.md`](../../CLAUDE.md), Abschnitt „Common Pitfalls“
-- **Compliance-Manager** (Vorgesetzter, Test-Charters): [Compliance-Manager-Sicht](compliance-manager.md)
-- **UX-Specialist-Skill**: `.claude/skills/ux-specialist/`
-
----
-
-## Auffälligkeiten in den Bildern
-
-Beim Durchgehen dieser Bilder sind dem Tester diese Stellen aufgefallen (Datenstand der Demo, nicht alles ist ein Fehler):
-
-- Die Kennzahl „Gesamtkonformität“ im CISO-Dashboard (3,2 %) und „Compliance“ im Executive Summary Bericht (52,2 %) sind verschiedene Größen mit ähnlichem Namen.
-- Die Seite „Transitive Compliance“ zählt 0 Beziehungen, der Mapping-Hub 172 Mappings (alle im Status „Draft“).
-- Der Impact-Score der Geschäftsprozesse steht als „8/5“ in der Liste.
-- Die Anforderungs-Liste mischt englische Spaltenköpfe und Rohwerte („not_started“) mit deutschem Text.
-
----
-
-[← Externer Auditor](auditor-external.md) · [Zurück zur Sichtwechsel-Übersicht](README.md)
+- Dieselben Protokolle und den Stichtag aus Sicht der Prüferin: [Externe Auditorin](auditor-external.md)
+- Rahmenwerke, Seed-Mappings und Katalog: [Compliance](compliance-manager.md)
+- Die SoA im Alltag der ISB: [ISB](isb-practitioner.md)
+- Betrieb und Module: [Admin-Handbuch](../ADMIN_GUIDE.md), [Modul-Aktivierung](../user-guide/MODULE_AKTIVIERUNG.md)
