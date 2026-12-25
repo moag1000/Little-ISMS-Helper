@@ -1739,6 +1739,6 @@ wizard:
 
 compliance_check:
     policy_approval_chain_completed:
-        fail_message: 'Mindestens eine veröffentlichte Richtlinie hat keine vollständige Approval-Chain (CISO + Top-Management) — Approval-Inbox prüfen.'
+        fail_message: 'Mindestens eine Richtlinie ist noch nicht freigegeben — Entwürfe und Richtlinien in Prüfung freigeben.'
     policy_acknowledgement_coverage:
         fail_message: 'Mindestens eine Richtlinie liegt unter 95 % Acknowledgement-Quote — Awareness-Erinnerung anstoßen.'

@@ -1650,10 +1650,10 @@ compliance_check:
         pass_message: 'Physische-Sicherheits-Richtlinie ist veröffentlicht.'
         fail_message: 'Physische-Sicherheits-Richtlinie fehlt — Policy-Wizard für dieses Thema starten.'
     policy_approval_chain_completed:
-        title: 'Approval-Chain (CISO + Top-Management) für jede Policy abgeschlossen'
-        description: 'Bestätigt, dass jede veröffentlichte Policy-Wizard-Richtlinie eine ROLE_CISO- und eine ROLE_TOP_MGMT-Freigabe in der Workflow-Approval-History trägt.'
-        pass_message: 'Alle veröffentlichten Richtlinien wurden ordnungsgemäß freigegeben.'
-        fail_message: 'Mindestens eine veröffentlichte Richtlinie hat keine vollständige Approval-Chain — Approval-Inbox prüfen.'
+        title: 'Jede Richtlinie ist freigegeben'
+        description: 'Bestätigt, dass jede mit dem Richtlinien-Assistenten erzeugte Richtlinie freigegeben oder veröffentlicht ist; die Freigabe erteilen CISO oder Leitung im Dokument-Lebenszyklus.'
+        pass_message: 'Alle Richtlinien sind freigegeben.'
+        fail_message: 'Mindestens eine Richtlinie ist noch nicht freigegeben — Entwürfe und Richtlinien in Prüfung freigeben.'
     policy_acknowledgement_coverage:
         title: 'Acknowledgement-Quote ≥ 95 % je veröffentlichter Policy'
         description: 'Bestätigt, dass mindestens 95 % der aktiven Organisations-Nutzer jede veröffentlichte Richtlinie quittiert haben (PolicyAcknowledgement-Entity).'

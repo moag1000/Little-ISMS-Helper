@@ -1739,6 +1739,6 @@ wizard:
 
 compliance_check:
     policy_approval_chain_completed:
-        fail_message: 'At least one published policy is missing a full approval chain (CISO + Top Management) — check the approval inbox.'
+        fail_message: 'At least one policy is not approved yet — approve drafts and policies in review.'
     policy_acknowledgement_coverage:
         fail_message: 'At least one policy is below the 95% acknowledgement threshold — send an awareness reminder.'

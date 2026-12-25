@@ -210,7 +210,7 @@ workflow:
         document: Dokument
         audit: Audit
     # Step-Namen — humanisierte Klartext-Bezeichnungen für snake_case-Step-Namen
-    # aus den Seed-Commands (SeedPolicyApprovalWorkflowCommand, GenerateRegulatoryWorkflowsCommand).
+    # aus den Workflow-Definitionen (GenerateRegulatoryWorkflowsCommand).
     # Verwendet vom |workflow_step_label-Filter und in instance_show.html.twig.
     step_label:
         prepared: 'Vorbereitet (Entwurf eingereicht)'

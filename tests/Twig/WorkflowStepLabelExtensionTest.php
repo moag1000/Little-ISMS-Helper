@@ -14,8 +14,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Persona-Walkthrough Risk-Owner-Business (Task #124, KRITISCH).
  *
  * Verifies the workflow_step_label / workflow_step_description filters
- * humanise the snake_case step names emitted by SeedPolicyApprovalWorkflowCommand
- * + GenerateRegulatoryWorkflowsCommand into the German plain-language labels
+ * humanise the snake_case step names emitted by the workflow definitions
+ * (GenerateRegulatoryWorkflowsCommand) into the German plain-language labels
  * shown in the approval UI and approver emails.
  */
 #[AllowMockObjectsWithoutExpectations]
