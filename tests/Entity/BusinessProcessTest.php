@@ -216,6 +216,23 @@ class BusinessProcessTest extends TestCase
     }
 
     #[Test]
+    public function testDownstreamIsDerivedFromTheConsumersUpstreamList(): void
+    {
+        $feeder = new BusinessProcess();
+        $consumer = new BusinessProcess();
+
+        $consumer->addUpstreamProcess($feeder);
+        $this->assertTrue($feeder->getDownstreamProcesses()->contains($consumer), 'inverse side follows');
+
+        $consumer->removeUpstreamProcess($feeder);
+        $this->assertCount(0, $feeder->getDownstreamProcesses());
+
+        // adding from the feeder's side writes the consumer's upstream list, the only place the pair lives
+        $feeder->addDownstreamProcess($consumer);
+        $this->assertTrue($consumer->getUpstreamProcesses()->contains($feeder));
+    }
+
+    #[Test]
     public function testCannotAddSelfAsUpstreamOrDownstream(): void
     {
         $process = new BusinessProcess();

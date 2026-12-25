@@ -161,7 +161,7 @@ class BusinessProcess
      *
      * @var Collection<int, BusinessProcess>
      */
-    #[ORM\ManyToMany(targetEntity: self::class)]
+    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'downstreamProcesses')]
     #[ORM\JoinTable(
         name: 'business_process_dependencies_upstream',
         joinColumns: [new ORM\JoinColumn(name: 'process_id', referencedColumnName: 'id', onDelete: 'CASCADE')],
@@ -171,18 +171,13 @@ class BusinessProcess
     private Collection $upstreamProcesses;
 
     /**
-     * Typed downstream-process dependencies — processes that consume this one's
-     * output. Replaces the legacy free-text `$dependenciesDownstream` field.
+     * Processes that consume this one's output — derived, read-only: the inverse of their `upstreamProcesses`.
+     * A dependency is written once, on the consumer (its upstream list); this side never stores its own pairs.
      *
      * @var Collection<int, BusinessProcess>
      */
-    #[ORM\ManyToMany(targetEntity: self::class)]
-    #[ORM\JoinTable(
-        name: 'business_process_dependencies_downstream',
-        joinColumns: [new ORM\JoinColumn(name: 'process_id', referencedColumnName: 'id', onDelete: 'CASCADE')],
-        inverseJoinColumns: [new ORM\JoinColumn(name: 'downstream_process_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
-    )]
-    #[Groups(['business_process:read', 'business_process:write'])]
+    #[ORM\ManyToMany(targetEntity: self::class, mappedBy: 'upstreamProcesses')]
+    #[Groups(['business_process:read'])]
     private Collection $downstreamProcesses;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -404,13 +399,16 @@ class BusinessProcess
     {
         if ($process !== $this && !$this->upstreamProcesses->contains($process)) {
             $this->upstreamProcesses->add($process);
+            $process->downstreamProcesses->add($this);
         }
         return $this;
     }
 
     public function removeUpstreamProcess(self $process): static
     {
-        $this->upstreamProcesses->removeElement($process);
+        if ($this->upstreamProcesses->removeElement($process)) {
+            $process->downstreamProcesses->removeElement($this);
+        }
         return $this;
     }
 
@@ -424,15 +422,13 @@ class BusinessProcess
 
     public function addDownstreamProcess(self $process): static
     {
-        if ($process !== $this && !$this->downstreamProcesses->contains($process)) {
-            $this->downstreamProcesses->add($process);
-        }
+        $process->addUpstreamProcess($this); // written on the consumer, the one place the pair lives
         return $this;
     }
 
     public function removeDownstreamProcess(self $process): static
     {
-        $this->downstreamProcesses->removeElement($process);
+        $process->removeUpstreamProcess($this);
         return $this;
     }
 

@@ -327,6 +327,11 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
   verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
   Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
+- **Geschäftsprozess: Nachfolger werden aus den Vorgängern abgeleitet (Migration, automatisch nach dem Deploy).** Eine
+  Abhängigkeit wird nur noch einmal erfasst, beim abhängigen Prozess unter „Vorgänger“; die Nachfolger-Anzeige am
+  Vorgänger folgt daraus und ist nur lesbar. Die Migration überträgt Paare, die bisher nur auf der Nachfolger-Seite
+  standen, in die Vorgänger-Liste des abhängigen Prozesses und entfernt die alte Tabelle. REST: `downstreamProcesses`
+  ist nur noch lesbar (Schreiben über `upstreamProcesses` am abhängigen Prozess).
 - **Geschäftsprozess: eine Vorgänger-Liste statt zwei (Migration, automatisch nach dem Deploy).** Neben der Liste, die
   Formular und Prozessseite nutzen (`business_process_dependencies_upstream`), gab es eine zweite, nirgends gelesene
   (`business_process_dependencies`). Die Migration übernimmt ihre Paare in die genutzte Liste und entfernt sie.

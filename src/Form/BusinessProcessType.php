@@ -62,7 +62,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
             'owner'           => ['processOwnerUser', 'processOwnerPerson', 'processOwnerDeputyPersons'],
             'criticality'     => ['reputationalImpact', 'regulatoryImpact', 'operationalImpact', 'financialImpactPerHour', 'financialImpactPerDay'],
             'recovery_targets' => ['rto', 'rpo', 'mtpd'],
-            'dependencies'    => ['upstreamProcesses', 'downstreamProcesses', 'dependenciesUpstream', 'dependenciesDownstream', 'recoveryStrategy'],
+            'dependencies'    => ['upstreamProcesses', 'dependenciesUpstream', 'dependenciesDownstream', 'recoveryStrategy'],
             'resources'       => ['supportingAssets', 'identifiedRisks'],
         ];
     }
@@ -223,29 +223,6 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
                 'required' => false,
                 'choice_label' => fn (BusinessProcess $p) => $p->getName(),
                 'help' => 'business_process.help.upstream_processes',
-                'attr' => ['data-controller' => 'tom-select'],
-                'query_builder' => function (BusinessProcessRepository $r) use ($options) {
-                    $qb = $r->createQueryBuilder('p');
-                    $selfId = isset($options['data']) && $options['data']?->getId() !== null
-                        ? $options['data']->getId()
-                        : null;
-                    if ($selfId !== null) {
-                        $qb->andWhere('p.id != :selfId')->setParameter('selfId', $selfId);
-                    }
-                    $tenant = $this->tenantContext->getCurrentTenant();
-                    if ($tenant !== null) {
-                        $qb->andWhere('p.tenant = :tenant')->setParameter('tenant', $tenant);
-                    }
-                    return $qb->orderBy('p.name', \SortDirection::Ascending);
-                },
-            ])
-            ->add('downstreamProcesses', EntityType::class, [
-                'label' => 'business_process.field.downstream_processes',
-                'class' => BusinessProcess::class,
-                'multiple' => true,
-                'required' => false,
-                'choice_label' => fn (BusinessProcess $p) => $p->getName(),
-                'help' => 'business_process.help.downstream_processes',
                 'attr' => ['data-controller' => 'tom-select'],
                 'query_builder' => function (BusinessProcessRepository $r) use ($options) {
                     $qb = $r->createQueryBuilder('p');
