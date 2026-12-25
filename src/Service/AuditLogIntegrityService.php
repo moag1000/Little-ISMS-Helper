@@ -100,14 +100,13 @@ final class AuditLogIntegrityService
     private function storeHead(int $chainId, int $rowId, string $hmac): void
     {
         $this->entityManager->getConnection()->executeStatement(
-            'UPDATE system_settings SET value = :value WHERE category = :category AND setting_key = :key',
+            "UPDATE system_settings SET value = :value WHERE category = 'audit_log' AND setting_key = :key",
             [
                 'value' => json_encode([
                     'id' => $rowId,
                     'hmac' => $hmac,
                     'sig' => $this->headSignature($chainId, $rowId, $hmac),
                 ], JSON_THROW_ON_ERROR),
-                'category' => 'audit_log',
                 'key' => 'chain_lock_' . $chainId,
             ],
         );
