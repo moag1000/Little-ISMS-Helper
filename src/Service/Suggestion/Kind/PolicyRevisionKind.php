@@ -14,6 +14,7 @@ use App\Enum\SuggestionOrigin;
 use App\Repository\DocumentRepository;
 use App\Service\PolicyParameter\PolicyParameterCatalog;
 use App\Service\PolicyWizard\NormMap\WovenPolicyText;
+use App\Service\PolicyWizard\PolicyTextFingerprint;
 use App\Service\PolicyWizard\PolicyTranslationDomains;
 use App\Service\PolicyWizard\PolicyValueSources;
 use App\Service\PolicyWizard\SingleTopicPolicyRun;
@@ -35,6 +36,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final class PolicyRevisionKind extends AbstractSuggestionKind
 {
+    /** The change entry for "the template wording changed" (the stored fingerprint of the text, see PolicyTextFingerprint). */
+    private const string TEXT_CHANGE = '_text_hash';
+
     public const string KEY = 'policy.revision';
 
     public function __construct(
@@ -85,11 +89,13 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
             }
             $title = (string) ($document->getSubstitutionVariables()['_title'] ?? $document->getOriginalFilename());
             $lines = array_map(
-                fn (array $c): string => $this->text->t($tenant, 'suggestions.text.policy_revision.change', [
-                    '%value%' => $c['label'],
-                    '%from%' => $c['from'],
-                    '%to%' => $c['to'],
-                ]),
+                fn (array $c): string => $c['variable'] === self::TEXT_CHANGE
+                    ? $this->text->t($tenant, 'suggestions.text.policy_revision.text_changed')
+                    : $this->text->t($tenant, 'suggestions.text.policy_revision.change', [
+                        '%value%' => $c['label'],
+                        '%from%' => $c['from'],
+                        '%to%' => $c['to'],
+                    ]),
                 $changes,
             );
 
@@ -163,6 +169,19 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
                     'to' => (string) $current[$variable],
                 ];
             }
+        }
+
+        // The template wording was reworked since the policy was generated (no fingerprint = generated before it existed).
+        $fingerprint = $template !== null
+            ? PolicyTextFingerprint::of($this->translator, $template, array_values($run->getStandardsAdopted() ?? []))
+            : null;
+        if ($fingerprint !== null && ($stored[self::TEXT_CHANGE] ?? null) !== $fingerprint) {
+            $changes[] = [
+                'variable' => self::TEXT_CHANGE,
+                'label' => '',
+                'from' => (string) ($stored[self::TEXT_CHANGE] ?? ''),
+                'to' => $fingerprint,
+            ];
         }
 
         return $changes;

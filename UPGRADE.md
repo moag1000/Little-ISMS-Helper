@@ -302,6 +302,15 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 - **Sieben veraltete Seeder entfallen** (`app:policy-wizard:seed-bcm|bsi|c5|iso27701|nis2|soc2|tisax`). Sie waren seit 3.11 als
   ersetzt markiert (die verwobenen ISO-Richtlinien liefern die Normabschnitte zur Laufzeit); bereits angelegte Vorlagen
   bleiben unverändert. Eine Handlung ist nicht nötig; Skripte, die diese Befehle aufrufen, entfernen sie.
+- **Richtlinie zu Sicherheitsvorfällen: eine Meldekette je Normenauswahl, DSGVO-Fristen im Text (keine Migration, kein Befehl).**
+  Gelesen am 2026-12-25 bei gesetze-im-internet.de (BSIG vom 2.12.2025, BGBl. 2025 I Nr. 301, zuletzt geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I Nr. 364): § 28 Abs. 6 Nr. 1 nimmt Finanzunternehmen nach DORA aus §§ 30, 31, 32, 35, 36, 38 und 39 BSIG aus.
+  Wer im Assistenten NIS-2 **und** DORA wählt, bekommt deshalb nur noch die DORA-Meldekette (Fristen nach der Delegierten Verordnung (EU) 2025/301 Art. 5); die NIS-2-Kette gibt es nur noch ohne DORA und folgt dem Wortlaut von § 32 BSIG
+  (frühe Erstmeldung binnen 24 Stunden, Meldung mit Bewertung binnen 72 Stunden, Zwischenmeldung auf Ersuchen, Abschlussmeldung nach einem Monat oder Fortschrittsmeldung; Unterrichtung der Empfänger nach § 35 nur auf Anordnung bzw. in den dort genannten Sektoren).
+  Mit der DSGVO-Auswahl nennt der Text Art. 33 und 34 mit ihren Fristen (unverzüglich und möglichst binnen 72 Stunden, Benachrichtigung der Betroffenen bei hohem Risiko, Auftragsverarbeiter melden „sofort“).
+  „Unverzüglich“ bleibt ein Rechtsbegriff ohne Stundenzahl; Beschäftigte, Lieferanten und Auftragsverarbeiter melden „sofort“ (wie schon im Meldeweg-Paket).
+  Nicht bewiesen und deshalb nicht im Text: ob eine Organisation mit DORA-Auswahl in der Praxis auch außerhalb des Finanzteils NIS-2-Pflichten hat (der Fußtext zum Vorrang der DORA weist darauf hin), und die Risikomanagement-Abschnitte nach NIS-2 (§ 30 BSIG), die für DORA-Unternehmen ebenfalls entfallen — sie stehen weiter in den Richtlinien.
+  Bereits erzeugte Richtlinien ändern sich nicht von selbst. Jede erzeugte Richtlinie merkt sich jetzt, aus welchem Wortlaut der Vorlage sie stammt; weicht er ab, erscheint ein Vorschlag „Wortlaut der Vorlage überarbeitet“ (Vorschläge). Richtlinien, die vor dieser Version erzeugt wurden, bekommen ihn einmal; ein Annehmen erzeugt einen neuen Entwurf, die freigegebene Fassung gilt bis zur Freigabe weiter.
+
 - **Richtlinien: ein Meldeweg aus dem Sicherheitsprofil, „sofort“ statt „unverzüglich“ bei Meldungen von Beschäftigten (keine Migration, kein Befehl).**
   Unter „Sicherheitsprofil“ (`/policy-profile`) gibt es den Wert „Meldeweg für Sicherheitsereignisse“ (Rufnummer, Postfach oder Seite; eine Zeile, höchstens 200 Zeichen).
   Die ISO-Richtlinientexte nennen ihn überall gleich, statt von „bekannten Meldewegen“ zu sprechen. Ist er nicht gesetzt, steht „[zu ergänzen: isms.report.channel]“

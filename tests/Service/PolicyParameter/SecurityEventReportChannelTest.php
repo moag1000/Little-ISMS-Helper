@@ -69,7 +69,8 @@ final class SecurityEventReportChannelTest extends TestCase
     {
         $file = \dirname(__DIR__, 3) . '/translations/policy_iso27001.' . $lang . '.yaml';
         $out = [];
-        foreach (file($file, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+        $lines = (string) preg_replace('~\{\{#(dora|nis2|nis2_reporting|gdpr)\}\}.*?\{\{/\1\}\}~su', '', (string) file_get_contents($file));
+        foreach (explode("\n", $lines) as $line) {
             // Labels and placeholders of the tailoring fields are form text, not policy text.
             if (preg_match('/^\s*(label|placeholder):/', $line) === 1) {
                 continue;

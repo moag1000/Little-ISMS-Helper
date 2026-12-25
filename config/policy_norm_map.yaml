@@ -484,6 +484,7 @@ incident_management:
         'Art. 21(2)(b)': [5, 6, 8, 9, 12]
         'Art. 21(2)(c)': [13, 15, 18, 19]
         'Art. 23': [5, 10]
+        'BSIG § 32': [10]
         'Art. 29': [4]
         'DVO (EU) 2024/2690 Anhang Nr. 3.1': [5, 6, 19]
         'DVO (EU) 2024/2690 Anhang Nr. 3.3': [7]
@@ -506,6 +507,8 @@ incident_management:
         'RTS (EU) 2024/1774 Art. 25': [19]
         'RTS (EU) 2024/1774 Art. 26': [14, 15, 20]
         'RTS (EU) 2025/301 Art. 5': [10]
+    gdpr:
+        'Art. 33, 34': [10]
     bcm:
         'ISO 22301 Cl. 8.4': [9, 15, 18]
         'ISO 22301 Cl. 8.2': [13]
