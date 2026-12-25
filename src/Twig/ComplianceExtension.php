@@ -80,16 +80,19 @@ final class ComplianceExtension
             return [];
         }
 
-        return $this->cache->get('compliance_nav_frameworks', function (ItemInterface $item): array {
+        $tenant = $this->tenantContext->getCurrentTenant();
+
+        return $this->cache->get('compliance_nav_frameworks', function (ItemInterface $item) use ($tenant): array {
             $item->expiresAfter(300); // Cache for 5 minutes
 
             $frameworks = $this->complianceFrameworkRepository->findActiveFrameworks();
-            $tenant = $this->tenantContext->getCurrentTenant();
             $result = [];
+            // One query for all frameworks instead of four per framework (a cold cache cost ~11 reads per framework).
+            $all = $tenant === null ? [] : $this->complianceRequirementRepository->getFrameworkStatisticsForTenantBulk($frameworks, $tenant);
 
             foreach ($frameworks as $framework) {
                 // Calculate tenant-specific compliance percentage
-                $stats = $this->complianceRequirementRepository->getFrameworkStatisticsForTenant($framework, $tenant);
+                $stats = $all[(int) $framework->id] ?? ['total' => 0, 'applicable' => 0, 'fulfilled' => 0, 'critical_gaps' => 0];
                 $compliancePercentage = $stats['applicable'] > 0
                     ? round(($stats['fulfilled'] / $stats['applicable']) * 100, 2)
                     : 0;

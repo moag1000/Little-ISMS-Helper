@@ -1,6 +1,6 @@
 # check_currentuser_test_args.py baseline
 # Format: <relative-path>:<line>
-tests/Controller/ComplianceControllerTest.php:178
+tests/Controller/ComplianceControllerTest.php:179
 tests/Controller/Dashboard/ComplianceManagerDashboardControllerTest.php:139
 tests/Controller/Dashboard/ComplianceManagerDashboardControllerTest.php:169
 tests/Controller/Dashboard/ComplianceManagerDashboardControllerTest.php:194

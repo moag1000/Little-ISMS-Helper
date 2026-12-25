@@ -63,6 +63,7 @@ class ComplianceController extends AbstractController
         private readonly MappingOnboardingService $mappingOnboarding,
         private readonly \App\Service\Compliance\MappingStatistics $mappingStatistics,
         private readonly \App\Repository\ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
+        private readonly \App\Service\Compliance\Pairs\CrossFrameworkOverview $crossFrameworkOverview,
     ) {
     }
 
@@ -245,39 +246,9 @@ class ComplianceController extends AbstractController
         }
 
         $frameworks = $this->complianceFrameworkRepository->findActiveFrameworks();
-        $crossMappings = [];
-        $coverageMatrix = [];
-
-        // Generate cross-framework coverage matrix
-        foreach ($frameworks as $framework) {
-            foreach ($frameworks as $targetFramework) {
-                if ($framework->id === $targetFramework->id) {
-                    continue;
-                }
-
-                $coverage = $this->complianceMappingRepository->calculateFrameworkCoverage(
-                    $framework,
-                    $targetFramework
-                );
-
-                $coverageMatrix[$framework->getCode()][$targetFramework->getCode()] = $coverage;
-
-                // Get detailed mappings
-                $mappings = $this->complianceMappingRepository->findCrossFrameworkMappings(
-                    $framework,
-                    $targetFramework
-                );
-
-                if ($mappings !== []) {
-                    $crossMappings[] = [
-                        'source' => $framework,
-                        'target' => $targetFramework,
-                        'mappings' => $mappings,
-                        'coverage' => $coverage,
-                    ];
-                }
-            }
-        }
+        $overview = $this->crossFrameworkOverview->build($frameworks);
+        $crossMappings = $overview['cross_mappings'];
+        $coverageMatrix = $overview['coverage_matrix'];
 
         return $this->render('compliance/cross_framework.html.twig', [
             'frameworks' => $frameworks,
