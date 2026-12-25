@@ -150,6 +150,32 @@ final class PolicyTopicControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    #[Test]
+    public function theReportChannelIsSavedAsOneBoundedLineWithoutTemplateBraces(): void
+    {
+        $this->client->loginUser($this->user(['ROLE_USER', 'ROLE_CISO']));
+        $this->client->request('POST', '/de/policy-profile/save', [
+            '_token' => $this->csrf('policy_profile_save'),
+            'param' => ['security_event_report_channel' => "  {{ x }}\n security@example.org " . str_repeat('a', 300)],
+        ]);
+
+        self::assertResponseRedirects();
+        $this->em->clear();
+        $profile = static::getContainer()->get(\App\Repository\OrganizationSecurityProfileRepository::class)
+            ->findForTenant((int) $this->tenant->getId());
+        $value = (string) $profile?->getValue('security_event_report_channel');
+        self::assertStringStartsWith('x security@example.org', $value);
+        self::assertStringNotContainsString('{', $value);
+        self::assertStringNotContainsString("\n", $value);
+        self::assertSame(200, mb_strlen($value));
+        // the repository row belongs to the test tenant: removed with it below
+        $managed = $profile !== null ? $this->em->find(\App\Entity\OrganizationSecurityProfile::class, $profile->getId()) : null;
+        if ($managed !== null) {
+            $this->em->remove($managed);
+            $this->em->flush();
+        }
+    }
+
     /** @param list<string> $roles */
     private function user(array $roles): User
     {

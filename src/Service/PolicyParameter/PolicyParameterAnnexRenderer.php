@@ -64,6 +64,10 @@ final readonly class PolicyParameterAnnexRenderer
             if (!\is_string($interpolate) || !PolicyValueSources::uses($templateBody, $interpolate)) {
                 continue;
             }
+            // A value nobody set stands in the text as an open marker; the table does not repeat it as a blank.
+            if ($row->value === null) {
+                continue;
+            }
             $requirement = $row->authority !== null
                 ? $t('annex.authority.' . $row->authority) . ($row->source !== null ? ': ' . $row->source : '')
                 : $dash;
