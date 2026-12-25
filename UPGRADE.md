@@ -205,6 +205,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Einträge sind strenge Kettenglieder, ältere bleiben „nur Verkettung prüfbar“. Die Kettenprüfung läuft jede Nacht um
   03:20 von selbst; ein Bruch erscheint als Hinweis oben für die Admins der betroffenen Organisation (Super-Admin: jede
   Kette).
+- **Audit-Log: IP und Browserkennung (S46): nichts zu tun.** Beides bleibt wie bisher vollständig im Eintrag. Wer weniger speichern will, setzt je Organisation den Haken „IP-Adresse im Audit-Log kürzen, Browserkennung weglassen“ (Organisationseinstellungen › Standards); er gilt nur für neue Einträge, alte Zeilen und die Signaturkette bleiben unverändert.
 
 - **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
   Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
