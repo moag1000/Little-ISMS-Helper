@@ -64,7 +64,10 @@ jobs:
           else
             echo "tier=3" >> "$GITHUB_OUTPUT"
           fi
-          if echo "$files" | grep -qE '^(migrations/|src/Entity/|src/Doctrine/|config/packages/doctrine|composer\.lock|scripts/deployment/|fixtures/installation_defaults\.json|\.github/workflows/ci\.yml)'; then
+          # Also: any src file a migration names (use/FQCN/constant) — deleting or changing it breaks a fresh install.
+          refs=$(grep -rhoE 'App\\[A-Za-z0-9_\\]+' migrations | sort -u | sed -E 's#\\#/#g; s#^App/#src/#; s#$#.php#')
+          if echo "$files" | grep -qE '^(migrations/|src/Entity/|src/Doctrine/|config/packages/doctrine|composer\.lock|scripts/deployment/|fixtures/installation_defaults\.json|\.github/workflows/ci\.yml)' \
+             || echo "$files" | grep -qxFf <(echo "$refs"); then
             echo "migrations=true" >> "$GITHUB_OUTPUT"
           else
             echo "migrations=false" >> "$GITHUB_OUTPUT"
