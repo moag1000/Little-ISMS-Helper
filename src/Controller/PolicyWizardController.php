@@ -1011,13 +1011,6 @@ final class PolicyWizardController extends AbstractController
         $org = $inputs[WizardStepKeys::STEP_ORG_SCOPE] ?? [];
         if (is_array($org) && $org !== []) {
             $rows = [];
-            if (!empty($org['legal_name'])) {
-                $rows[] = [
-                    'label_key' => 'policy_wizard.review.org.legal_name',
-                    'value' => (string) $org['legal_name'],
-                    'value_type' => 'text',
-                ];
-            }
             if (!empty($org['scope_statement'])) {
                 $rows[] = [
                     'label_key' => 'policy_wizard.review.org.scope_statement',
@@ -1025,19 +1018,6 @@ final class PolicyWizardController extends AbstractController
                     'value_type' => 'text',
                 ];
             }
-            if (!empty($org['primary_address'])) {
-                $rows[] = [
-                    'label_key' => 'policy_wizard.review.org.primary_address',
-                    'value' => (string) $org['primary_address'],
-                    'value_type' => 'text',
-                ];
-            }
-            $siteIds = is_array($org['site_ids'] ?? null) ? $org['site_ids'] : [];
-            $rows[] = [
-                'label_key' => 'policy_wizard.review.org.site_count',
-                'value' => count($siteIds),
-                'value_type' => 'count',
-            ];
             $rows[] = [
                 'label_key' => 'policy_wizard.review.org.climate_change_wording',
                 'value' => (bool) ($org['climate_change_wording'] ?? false),

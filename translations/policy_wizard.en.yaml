@@ -250,9 +250,9 @@ policy_wizard:
                 footer_in_doc: 'This policy satisfies NIS-2 Art. 21 + Art. 23 via DORA Art. 6 + Art. 17-23 (lex specialis per DORA Art. 1(2) and NIS-2 recital 16).'
         organisation_scope:
             title: 'Organisation & scope'
-            subtitle: 'Legal name, scope statement and in-scope sites.'
-            legal_name_label: 'Legal name'
-            legal_name_help: 'Full legal name of the organisation.'
+            subtitle: 'Name of the organisation and scope statement.'
+            organisation_name_label: 'Organisation'
+            organisation_name_help: 'The name comes from the organisation record and is changed there.'
             scope_statement_label: 'Scope statement'
             scope_statement_help: 'Concrete description of the in-scope perimeter (min. 30 chars). Auditor-grade, no boilerplate.'
             scope_statement:
@@ -261,21 +261,7 @@ policy_wizard:
                     e1: '"All business processes, IT systems and sites of ABC GmbH at the Bonn headquarters (data centre included) that process personal customer data."'
                     e2: '"ICT Operations + Platform Engineering of DEF AG; Frankfurt + Milan sites; excluding external cloud providers that are separately SOC 2 certified."'
                     e3: '"Mechanical-engineering production sites in Stuttgart + Karlsruhe; OT networks + ERP + engineering workstations; excluding the Berlin admin office."'
-            primary_address_label: 'Primary address (optional)'
-            sites_label: 'In-scope sites'
-            sites_help: 'Pick the sites that fall inside the scope. Only locations visible within your tenant are listed.'
             climate_note: 'ISO 27001:2024 Clause 4.1 climate-change wording is enabled by default (audit defang).'
-            field:
-                legal_name:
-                    prefilled_hint: 'Loaded from tenant — editable'
-                headquarters_address:
-                    prefilled_hint: 'Loaded from tenant — editable'
-                in_scope_locations:
-                    placeholder: 'Select locations…'
-                    empty_state:
-                        title: 'No locations defined yet'
-                        body: 'Create at least one tenant Location to make it pickable here.'
-                        cta_label: 'Create location'
             help:
                 title: 'What belongs in scope?'
                 body: 'The scope defines which parts of your organisation are covered by the ISMS. Auditors read every word literally — no boilerplate.'
@@ -1205,10 +1191,7 @@ policy_wizard:
             preset_bundle: 'Industry preset'
             preset_bundles: 'Industry presets'
         org:
-            legal_name: 'Legal name'
             scope_statement: 'Scope statement'
-            primary_address: 'Primary address'
-            site_count: 'Number of sites'
             climate_change_wording: 'Climate-change clause (ISO 27001:2024)'
         roles:
             role:
@@ -1246,8 +1229,6 @@ policy_wizard:
         confirmation_required: 'Confirm the generation.'
         data_classification_invalid: 'Number of classification levels is invalid (3 or 4).'
         iso27001_required: 'ISO 27001 is the base of every policy and must stay selected.'
-        legal_name_required: 'Legal name of the organisation is missing.'
-        legal_name_too_long: 'Legal name is too long (191 characters at most).'
         logging_retention_invalid: 'Log retention must be between 1 and 120 months.'
         mode_invalid: 'Wizard mode is invalid.'
         risk_appetite_invalid: 'Risk appetite is invalid.'
@@ -1256,7 +1237,6 @@ policy_wizard:
         schutzbedarf_levels_invalid: 'Protection-need levels are invalid.'
         scope_statement_required: 'Scope statement is missing.'
         scope_statement_too_short: 'Scope statement is too short (30 characters at least).'
-        site_ids_invalid: 'At least one site does not belong to the organisation.'
         standard_unknown: 'Unknown standard selected.'
         standards_required: 'Select at least one standard.'
         topics_invalid: 'At least one topic is unknown.'

@@ -370,7 +370,7 @@ policy:
                     - Authentication information is personal and confidential; it is kept only in approved password managers or secret stores. Anyone who suspects that it has become known to others changes or blocks it immediately and reports it immediately as a security event.
                     - Initial and reset authentication information is individual, sent over a secure channel and changed on first use. A reset happens only after the identity of the requester has been verified. Default passwords of systems and devices are replaced before going live.
                     - Passwords have at least {{ policy.auth.password_min_length }} characters and are checked against lists of compromised passwords. A password is changed when there is a suspicion that it has become known to others.{{#nis2}} It is also changed at the latest after {{ policy.auth.password_max_age_months }} months.{{/nis2}}
-                    - After at most {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset. Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
+                    - At the latest after {{ policy.auth.lockout_attempts }} failed login attempts the account is locked or the login is delayed; it is unlocked after verification or a reset. Inactive sessions end after at most {{ policy.auth.session_idle_minutes }} minutes.
                     - Systems store passwords only as salted hashes using methods from the cryptography policy.
 
                     ## 11. Remote access and third parties

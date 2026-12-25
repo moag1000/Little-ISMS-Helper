@@ -84,10 +84,9 @@ class VariableCollector
         $vars = [];
 
         // ── Tenant slot ─────────────────────────────────────────────
-        $vars['tenant.legal_name'] = $this->stringFromInput(
-            $inputs,
-            [WizardStepKeys::STEP_ORG_SCOPE, 'legal_name'],
-        ) ?? ($tenant?->getLegalName() ?? $tenant?->getName());
+        // The organisation record names the organisation; a name typed in an older run only fills in when it has none.
+        $vars['tenant.legal_name'] = ($tenant?->getLegalName() ?: $tenant?->getName())
+            ?? $this->stringFromInput($inputs, [WizardStepKeys::STEP_ORG_SCOPE, 'legal_name']);
 
         $vars['tenant.scope_statement'] = $this->stringFromInput(
             $inputs,

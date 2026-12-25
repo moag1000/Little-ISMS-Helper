@@ -176,7 +176,7 @@ final class VariableCollectorTest extends TestCase
     }
 
     #[Test]
-    public function collectsTenantLegalNameFromInputThenFromTenant(): void
+    public function theOrganisationRecordNamesTheOrganisationNotAnOlderTypedName(): void
     {
         $tenant = $this->makeTenant(legalName: 'TenantFallbackName GmbH');
         $run = $this->makeRun($tenant, [
@@ -189,7 +189,7 @@ final class VariableCollectorTest extends TestCase
 
         $vars = $collector->collectFor($run);
 
-        self::assertSame('WizardOverride GmbH', $vars['tenant.legal_name']);
+        self::assertSame('TenantFallbackName GmbH', $vars['tenant.legal_name'], 'the record wins; a name typed in an older run only fills in when the record has none');
         self::assertSame('All HQ operations and the Berlin DC.', $vars['tenant.scope_statement']);
         self::assertSame(7, $vars['tenant.id']);
     }

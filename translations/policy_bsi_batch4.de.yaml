@@ -1499,7 +1499,7 @@ policy:
                     Eine DSFA wird zwingend durchgeführt bei: Profiling mit erheblichen Auswirkungen, Verarbeitung besonderer Kategorien gemäß Art. 9 in grossem Umfang, systematischer umfangreicher Überwachung öffentlich zugänglicher Bereiche sowie bei Verarbeitungen der Positivliste der Aufsichtsbehörde. Die Methodik orientiert sich an BSI 200-3 (Risikoanalyse) und ist im DSFA-Verfahren dokumentiert. Bei verbleibendem hohem Risiko ist die Aufsichtsbehörde nach Art. 36 zu konsultieren.
 
                     ## 7. Technisch-organisatorische Maßnahmen (Art. 32)
-                    Die TOM-Auswahl basiert auf dem aktuellen Stand der Technik und berücksichtigt das Risikoappetit-Niveau {{ risk.appetite_tier }}. Verbindliche Mindeststandards:
+                    Die TOM-Auswahl basiert auf dem aktuellen Stand der Technik und berücksichtigt den Risikoappetit, wie er im Risikoregister festgelegt ist. Verbindliche Mindeststandards:
 
                     - **Kryptographie:** Verfahren {{ crypto.algorithms }} gemäß CON.1 und BSI TR-02102.
                     - **Zugriffskontrolle:** Rollenbasiert nach Need-to-Know, MFA für privilegierte Zugriffe (ORP.4).
@@ -1560,7 +1560,7 @@ policy:
                     | **Hoch** | Schadensauswirkungen können beträchtlich sein. | Finanzschaden bis {{ org.hoch_threshold }}, regionale Reputationswirkung, Verstöße gegen DSGVO mit Bußgeldrisiko, Beeinträchtigung kritischer Geschäftsprozesse. |
                     | **Sehr hoch** | Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmass erreichen. | Existenzbedrohung, schwere Verletzung Schutzgütern Betroffener, KRITIS-Ausfall, Verlust amtlicher Verschlusssachen. |
 
-                    Die quantitativen Schwellwerte sind tenant-spezifisch in der Risk-Appetite-Erklärung verankert ({{ risk.appetite_tier }}).
+                    Die quantitativen Schwellwerte sind tenant-spezifisch in der Risk-Appetite-Erklärung im Risikoregister verankert.
 
                     ## 4. Schadensszenarien (Pflicht-Kategorien)
                     Bei jeder Bewertung sind die folgenden Szenarien-Kategorien zu prüfen (BSI 200-2 Kap. 6.2):
@@ -1713,7 +1713,7 @@ policy:
 
                     ## 4. Rollen und Verantwortlichkeiten
                     ### 4.1 Leitungsebene
-                    Gesamtverantwortung gemäß ISMS.1.A1 und ISO/IEC 27001 Klausel 5.1. Genehmigt Leitlinien, Risikoappetit ({{ risk.appetite_tier }}), Ressourcen, führt jährliche Managementbewertung durch.
+                    Gesamtverantwortung gemäß ISMS.1.A1 und ISO/IEC 27001 Klausel 5.1. Genehmigt Leitlinien, Risikoappetit (im Risikoregister), Ressourcen, führt jährliche Managementbewertung durch.
 
                     ### 4.2 Informationssicherheitsbeauftragter (ISB) {{ roles.isb.fullName }}
                     Direkt der Leitung unterstellt. Nicht weisungsgebunden in Sicherheitsfragen, ausgestattet mit Veto-Recht bei sicherheitsgefährdenden Entscheidungen, vollständiger Einsicht in alle sicherheitsrelevanten Sachverhalte. Aufgaben: Steuerung des ISMS, Prüfung der Wirksamkeit, Bericht an Leitung mind. quartalsweise, Vertretung bei Aufsicht und Prüfern.
