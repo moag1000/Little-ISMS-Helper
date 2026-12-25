@@ -294,6 +294,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Risikoakzeptanz verlangt einen freigegebenen Risikoappetit (keine Migration, kein Befehl).**
+  Ist das Modul „Risikoappetit & Toleranz“ aktiv und gibt es für den Mandanten keinen aktiven Appetit, wird ein
+  Akzeptanzantrag abgelehnt (bisher galt das Risiko still als akzeptabel). Wer schon Annahmen hat, behält sie und ihre
+  Nachweise unverändert. Abhilfe: unter Risiken > Risikoappetit einen Appetit anlegen und von Leitung oder CISO
+  freigeben lassen; ohne das Modul ändert sich nichts.
+
 - **Richtlinien-Assistent: eine Freigabe über den Dokument-Lebenszyklus (keine Migration, kein Befehl).**
   Ein Lauf über alle Themen reicht jede erzeugte Richtlinie jetzt zur Prüfung ein (`draft` → `in_review`); freigeben
   (CISO oder Leitung) und veröffentlichen (zweite Person) läuft wie bei Einzelrichtlinien. Die zweite Kette

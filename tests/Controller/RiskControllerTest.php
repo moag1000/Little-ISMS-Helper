@@ -553,6 +553,10 @@ class RiskControllerTest extends WebTestCase
         $manager->setIsActive(true);
         $this->entityManager->persist($manager);
         $this->testRisk->setTreatmentStrategy(\App\Enum\TreatmentStrategy::Accept);
+        // Acceptance is judged against an approved appetite; without one the request is refused.
+        $appetite = (new \App\Entity\RiskAppetite())->setTenant($this->testTenant)->setMaxAcceptableRisk(25)
+            ->setDescription('Test')->setIsActive(true)->setApprovedBy($manager)->setApprovedAt(new \DateTimeImmutable());
+        $this->entityManager->persist($appetite);
         $this->entityManager->flush();
         $this->loginAsUser($this->testUser);
 

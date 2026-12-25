@@ -17,6 +17,7 @@ use App\Service\AuditLogger;
 use App\Service\EmailNotificationService;
 use App\Service\ManagementDecision\ManagementDecisionService;
 use App\Service\RiskAcceptanceWorkflowService;
+use App\Service\ModuleConfigurationService;
 use App\Service\RiskAppetitePrioritizationService;
 use App\Service\WorkflowService;
 use App\Tests\Stub\PersonaResolverFactory;
@@ -33,6 +34,7 @@ class RiskAcceptanceWorkflowServiceTest extends TestCase
 {
     private MockObject $entityManager;
     private MockObject $riskAppetiteService;
+    private MockObject $moduleConfiguration;
     private MockObject $workflowService;
     private MockObject $emailNotificationService;
     private MockObject $userRepository;
@@ -72,6 +74,7 @@ class RiskAcceptanceWorkflowServiceTest extends TestCase
             $this->lifecycleService,
             $this->managementDecisions = $this->createMock(ManagementDecisionService::class),
             PersonaResolverFactory::create(),
+            $this->moduleConfiguration = $this->createMock(ModuleConfigurationService::class),
         );
     }
 
@@ -234,6 +237,18 @@ class RiskAcceptanceWorkflowServiceTest extends TestCase
         $this->expectExceptionMessage('Risk is already formally accepted');
 
         $this->service->requestAcceptance($risk, $user, 'Test justification');
+    }
+
+    #[Test]
+    public function testRequestAcceptanceRefusedWithoutAppetiteWhenModuleActive(): void
+    {
+        $risk = $this->createValidRiskForAcceptance();
+        $this->riskAppetiteService->method('getApplicableAppetite')->willReturn(null);
+        $this->moduleConfiguration->method('isModuleActive')->with('risk_appetite')->willReturn(true);
+
+        $this->expectException(BusinessRuleException::class);
+        $this->expectExceptionMessage('No risk appetite defined');
+        $this->service->requestAcceptance($risk, $this->createUser(), 'Justified');
     }
 
     #[Test]
