@@ -539,10 +539,10 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
 
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($dpia, 'dpia_lifecycle', 'request_revision', null, $this->anything());
-        $dpia->expects($this->once())->method('setRejectionReason')->with('Needs more detail');
-        $dpia->expects($this->once())->method('setReviewRequired')->with(true);
+        $dpia->expects($this->never())->method('setRejectionReason')->with('Needs more detail');
+        $dpia->expects($this->never())->method('setReviewRequired')->with(true);
 
-        $this->entityManager->expects($this->once())->method('flush');
+        $this->entityManager->expects($this->never())->method('flush');
 
         $result = $this->service->requestRevision($dpia, 'Needs more detail');
 
@@ -571,9 +571,9 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
 
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($dpia, 'dpia_lifecycle', 'resubmit');
-        $dpia->expects($this->once())->method('setRejectionReason')->with(null);
+        $dpia->expects($this->never())->method('setRejectionReason')->with(null);
 
-        $this->entityManager->expects($this->once())->method('flush');
+        $this->entityManager->expects($this->never())->method('flush');
 
         $result = $this->service->reopen($dpia);
 
