@@ -141,6 +141,13 @@ final class LifecycleEvidenceStamper
                     $dpia->setNextReviewDate($now->modify('+' . $dpia->getReviewFrequencyMonths() . ' months'));
                 }
                 break;
+            case 'request_revision':
+                $dpia->setRejectionReason($reason);
+                $dpia->setReviewRequired(true);
+                break;
+            case 'resubmit':
+                $dpia->setRejectionReason(null);
+                break;
             case 'reject':
                 $dpia->setApprover(self::actor($context));
                 $dpia->setRejectionReason($reason);

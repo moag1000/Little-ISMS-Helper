@@ -84,6 +84,17 @@ final class LifecycleEvidenceStamperTest extends KernelTestCase
     }
 
     #[Test]
+    public function dpiaRevisionStampsReasonAndResubmitClearsIt(): void
+    {
+        $dpia = new DataProtectionImpactAssessment();
+        $this->complete($dpia, 'request_revision', ['reason' => 'Risiko unklar']);
+        self::assertSame('Risiko unklar', $dpia->getRejectionReason());
+        self::assertTrue($dpia->getReviewRequired());
+        $this->complete($dpia, 'resubmit', []);
+        self::assertNull($dpia->getRejectionReason());
+    }
+
+    #[Test]
     public function dataSubjectRequestStepsStampTimesAndText(): void
     {
         $done = new DataSubjectRequest();
