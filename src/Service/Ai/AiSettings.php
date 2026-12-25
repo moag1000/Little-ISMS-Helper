@@ -101,8 +101,9 @@ class AiSettings
         $old = (array) ($settings[self::TENANT_KEY] ?? []);
         $new = [
             'mode' => in_array($mode, self::MODES, true) ? $mode : self::MODE_OFF,
-            'endpoint' => $endpoint,
-            'model' => $model,
+            // Only an external endpoint is used; keep no leftover address/model in local or off mode.
+            'endpoint' => $mode === self::MODE_EXTERNAL ? $endpoint : '',
+            'model' => $mode === self::MODE_EXTERNAL ? $model : '',
             'api_key' => $clearKey ? '' : (($apiKey !== null && $apiKey !== '') ? (string) $this->encryption->encrypt($apiKey) : (string) ($old['api_key'] ?? '')),
             'allow_personal_data' => $allowPersonalData,
             'disabled_use_cases' => array_values(array_unique($disabledUseCases)),
@@ -137,7 +138,12 @@ class AiSettings
         }
         if ($cfg['mode'] === self::MODE_EXTERNAL) {
             $raw = (array) (($tenant->getSettings() ?? [])[self::TENANT_KEY] ?? []);
-            $key = $this->encryption->decrypt((string) ($raw['api_key'] ?? '') ?: null);
+            try {
+                $key = $this->encryption->decrypt((string) ($raw['api_key'] ?? '') ?: null);
+            } catch (\Throwable) {
+                // Key sealed under another instance secret (restored backup): "not configured", not a 500.
+                return null;
+            }
 
             return new AiEndpoint($cfg['endpoint'], $cfg['model'], $key, true, !$cfg['allow_personal_data'], 60);
         }

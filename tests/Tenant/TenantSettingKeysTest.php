@@ -54,4 +54,16 @@ final class TenantSettingKeysTest extends TestCase
     {
         self::assertSame([], array_intersect(TenantSettingKeys::SWITCHES, TenantSettingKeys::DATA));
     }
+
+    #[Test]
+    public function restoreKeepsOnlyKnownSubKeysOfTheDataBlocks(): void
+    {
+        $result = TenantSettingKeys::forRestore([
+            'organisation' => ['employee_count' => 12, 'evil' => 'x', 'selected_modules' => ['a', 'b'], 'description' => ['nested' => ['deep']]],
+            'mris' => ['kpis_enabled' => false, 'manual_kpis' => ['sbom_coverage' => 5.0], 'junk' => 1],
+        ], null);
+
+        self::assertSame(['employee_count' => 12, 'selected_modules' => ['a', 'b']], $result['organisation']);
+        self::assertSame(['kpis_enabled' => false, 'manual_kpis' => ['sbom_coverage' => 5.0]], $result['mris']);
+    }
 }

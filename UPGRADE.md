@@ -291,6 +291,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Backup-Datei; manuelle MRIS-Kennzahlen nehmen nur bekannte KPIs mit Werten im Bereich (Prozent 0–100) und stehen im
   Audit-Log; der Datenexport enthält keine Schlüsselfelder aus JSON-Spalten (`ai.api_key`). Der MRIS-Schalter der
   Organisationsbearbeitung steht im Audit-Log und ändert sich nicht, wenn die Anfrage das Feld nicht mitschickt.
+  Nachtrag: KI-Adresse und -Modell werden nur im Modus „extern“ gespeichert (höchstens 255 Zeichen), der Audit-Eintrag der
+  KI-Einstellung zeigt Vorher und Nachher, ein nach einem Restore nicht entschlüsselbarer KI-Schlüssel gilt als „nicht
+  konfiguriert“, der externe KI-Abruf folgt keinen Weiterleitungen, und eine Backup-Datei bringt nur bekannte
+  Unterschlüssel der Blöcke `organisation` und `mris` mit.
 
 - **DORA-Erstmeldung zählt ab der Einstufung als schwerwiegend (S44, Migration
   `Version20261204200000_DoraMajorClassifiedAt`).** Bisher rechnete das Tool die Erstmeldung immer 24 Stunden ab

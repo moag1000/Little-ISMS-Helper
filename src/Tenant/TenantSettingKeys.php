@@ -29,6 +29,33 @@ final class TenantSettingKeys
     /** Blocks of plain organisation data: taken from the file. */
     public const array DATA = [self::MRIS, self::ORGANISATION];
 
+    /** Sub-keys of the DATA blocks a restore file may carry (writer: setup, organisation form, MRIS pages). */
+    private const array DATA_SUBKEYS = [
+        self::ORGANISATION => ['employee_count', 'industries', 'country', 'description', 'selected_modules', 'selected_frameworks', 'setup_completed_at', 'last_modified_at'],
+        self::MRIS => ['kpis_enabled', 'manual_kpis'],
+    ];
+
+    /**
+     * @param array<mixed>  $block
+     * @param list<string>  $known
+     * @return array<mixed>
+     */
+    private static function onlyKnown(array $block, array $known): array
+    {
+        $clean = [];
+        foreach ($block as $key => $value) {
+            if (!in_array($key, $known, true)) {
+                continue;
+            }
+            if (is_scalar($value) || $value === null
+                || (is_array($value) && array_filter($value, static fn ($v): bool => !is_scalar($v) && $v !== null) === [])) {
+                $clean[$key] = $value;
+            }
+        }
+
+        return $clean;
+    }
+
     /** @return list<string> */
     public static function all(): array
     {
@@ -46,6 +73,12 @@ final class TenantSettingKeys
     public static function forRestore(array $fromFile, ?array $live): array
     {
         $result = array_intersect_key($fromFile, array_flip(self::DATA));
+        // A file brings only the sub-keys the code knows, scalars or lists of scalars (no free structure).
+        foreach (self::DATA_SUBKEYS as $block => $known) {
+            if (isset($result[$block])) {
+                $result[$block] = self::onlyKnown((array) $result[$block], $known);
+            }
+        }
         foreach (self::SWITCHES as $key) {
             if (isset($live[$key])) {
                 $result[$key] = $live[$key];
