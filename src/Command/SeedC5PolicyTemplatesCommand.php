@@ -124,7 +124,7 @@ final class SeedC5PolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['C5:HR-01', 'C5:HR-02', 'C5:HR-03', 'C5:HR-04', 'C5:HR-05', 'C5:HR-06', 'ORP.2.A1', 'ORP.3.A1'],
             'linked_annex_a_controls' => ['A.6.1', 'A.6.2', 'A.6.3', 'A.6.5', 'A.6.6'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_HR', 'ROLE_CISO'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => true,
         ],
         // 4 — Asset-Management (AM)
@@ -246,7 +246,7 @@ final class SeedC5PolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['C5:PI-01', 'C5:PI-02', 'C5:PI-03', 'C5:PI-04', 'OPS.2.2.A12'],
             'linked_annex_a_controls' => ['A.5.23', 'A.5.30'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 11 — Beschaffung + Lieferanten-Mgmt (BPM — combines DEV+DLL)
@@ -264,7 +264,7 @@ final class SeedC5PolicyTemplatesCommand extends Command
             ],
             'linked_annex_a_controls' => ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => true,
         ],
         // 12 — Compliance + Audit (COM)

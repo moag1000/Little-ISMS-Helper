@@ -137,7 +137,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.6.1', 'A.6.2', 'A.6.3', 'A.6.4', 'A.6.5', 'A.6.6'],
             'affected_functions' => ['HR', 'CISO'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_HR', 'ROLE_CISO', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
         // 4 — Physische + umgebungsbezogene Sicherheit (ISA 4.x)
@@ -155,7 +155,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             ],
             'affected_functions' => ['FACILITIES', 'CISO', 'PRODUCTION'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_FACILITIES'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 5 — IAM (ISA 5.x)
@@ -204,7 +204,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23'],
             'affected_functions' => ['PROCUREMENT', 'CISO', 'LEGAL'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 8 — Compliance-Management (ISA 8.x)
@@ -218,7 +218,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.5.31', 'A.5.32', 'A.5.33', 'A.5.34', 'A.5.35', 'A.5.36'],
             'affected_functions' => ['LEGAL', 'CISO', 'TOP_MGMT', 'COMPLIANCE'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_LEGAL', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
         // 9 — Prototypenschutz (PSx — Pflicht bei Prototypen-Schutzbedarf hoch)
@@ -236,7 +236,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             ],
             'affected_functions' => ['ENGINEERING', 'PRODUCTION', 'CISO', 'FACILITIES', 'PROCUREMENT'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_ENGINEERING', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => false,
         ],
         // 10 — Datenschutz-Anhang TISAX (DSx — Pflicht bei pers.bez. Daten)
@@ -250,7 +250,7 @@ final class SeedTisaxPolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.5.34', 'A.8.10', 'A.8.11', 'A.8.12'],
             'affected_functions' => ['DPO', 'CISO', 'LEGAL', 'PROCUREMENT', 'HR'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_DPO', 'ROLE_CISO', 'ROLE_LEGAL'],
+            'approval_chain' => ['ROLE_DPO', 'ROLE_CISO'],
             'dpo_section_required' => true,
         ],
     ];

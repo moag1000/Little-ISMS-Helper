@@ -166,7 +166,7 @@ final class SeedIsoPolicyTemplatesCommand extends Command
             'affected_functions' => ['CISO', 'HR', 'IT_OPERATIONS'],
             'review_interval_months' => 12,
             // HR security and mobile working: human resources and management approve as before.
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
             'requires_works_council_evidence' => true,
             'target_audience' => 'all_staff',

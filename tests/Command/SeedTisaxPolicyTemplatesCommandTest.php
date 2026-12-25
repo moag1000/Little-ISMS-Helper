@@ -184,7 +184,7 @@ final class SeedTisaxPolicyTemplatesCommandTest extends TestCase
             'HR policy touches employee data → DSGVO/BDSG § 26 → DPO section required',
         );
         self::assertSame(
-            ['ROLE_HR', 'ROLE_CISO', 'ROLE_TOP_MGMT'],
+            ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             $hr->getApprovalChain(),
         );
 
@@ -235,7 +235,7 @@ final class SeedTisaxPolicyTemplatesCommandTest extends TestCase
         self::assertSame('VDA ISA DSx', $dsx->getNormRef());
         self::assertTrue($dsx->isDpoSectionRequired());
         self::assertSame(
-            ['ROLE_DPO', 'ROLE_CISO', 'ROLE_LEGAL'],
+            ['ROLE_DPO', 'ROLE_CISO'],
             $dsx->getApprovalChain(),
             'DSx is DPO-led — approval chain begins with DPO',
         );

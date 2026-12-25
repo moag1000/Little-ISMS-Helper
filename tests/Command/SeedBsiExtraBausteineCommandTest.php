@@ -184,7 +184,6 @@ final class SeedBsiExtraBausteineCommandTest extends TestCase
         self::assertContains('IND.1.A15', $ot->getLinkedBsiBausteine() ?? []);
         self::assertContains('A.5.7', $ot->getLinkedAnnexAControls() ?? []);
         self::assertContains('A.8.32', $ot->getLinkedAnnexAControls() ?? []);
-        self::assertContains('ROLE_OT_LEAD', $ot->getApprovalChain() ?? []);
         self::assertContains('ROLE_BCM_OFFICER', $ot->getApprovalChain() ?? []);
 
         // Spot-check: SYS.4.5 Removable Media → DPO required (data exfil risk).

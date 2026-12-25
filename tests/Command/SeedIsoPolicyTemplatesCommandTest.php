@@ -256,7 +256,7 @@ final class SeedIsoPolicyTemplatesCommandTest extends TestCase
         foreach (['A.5.9', 'A.5.12', 'A.5.14', 'A.6.1', 'A.6.7', 'A.7.9', 'A.8.12'] as $control) {
             self::assertContains($control, $staff->getLinkedAnnexAControls() ?? []);
         }
-        self::assertSame(['ROLE_CISO', 'ROLE_HR', 'ROLE_TOP_MGMT'], $staff->getApprovalChain());
+        self::assertSame(['ROLE_CISO', 'ROLE_TOP_MGMT'], $staff->getApprovalChain());
         self::assertTrue($staff->isRequiresWorksCouncilEvidence());
         self::assertArrayNotHasKey('iso27001.mobile_device', $byKey, 'merged into the staff policy');
 

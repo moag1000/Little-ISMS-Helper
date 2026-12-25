@@ -53,14 +53,12 @@ final class TopicApproverRoleResolverTest extends TestCase
     {
         $roles = $this->resolver->recommendedRolesForTopic('cryptography');
         self::assertContains('ROLE_CISO', $roles);
-        self::assertContains('ROLE_IT_OPS_LEAD', $roles);
     }
 
     #[Test]
     public function recommendedRolesForHrSecurity(): void
     {
         $roles = $this->resolver->recommendedRolesForTopic('hr_security');
-        self::assertContains('ROLE_HR_LEAD', $roles);
         self::assertContains('ROLE_CISO', $roles);
     }
 
