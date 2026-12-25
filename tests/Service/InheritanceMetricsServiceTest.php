@@ -253,6 +253,7 @@ final class InheritanceMetricsServiceTest extends TestCase
         $qb->method('innerJoin')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('andWhere')->willReturnSelf();
+        $qb->method('groupBy')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
         $query->method('getSingleScalarResult')->willReturn($count);
