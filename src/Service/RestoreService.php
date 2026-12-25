@@ -647,6 +647,11 @@ class RestoreService
                         $totalRestored += $statistic['created'] + ($statistic['updated'] ?? 0);
                     }
                 }
+                // S46: backups from before the strict audit chain carry neither chain_id nor hmac_version;
+                // their rows follow their organisation's chain again (rows with both columns stay as they are).
+                $this->entityManager->getConnection()->executeStatement(
+                    'UPDATE audit_log SET chain_id = tenant_id WHERE hmac_version = 1 AND chain_id = 0 AND tenant_id IS NOT NULL',
+                );
                 $evidenceTrail->write($this->auditLogger, (string) ($backup['metadata']['created_at'] ?? 'unknown'));
                 $this->auditLogger->logImport(
                     'Backup',

@@ -411,8 +411,7 @@ class AuditLogger
         // Persist and flush the audit log immediately
         // This is necessary because we're in a Doctrine event listener (postPersist, postUpdate, etc.)
         // which runs AFTER the main flush(). Without this flush(), the audit log would never be saved.
-        // AUD-02: sign before persist (no-op if hmac secret not configured)
-        $this->integrityService?->sign($auditLog);
+        // AUD-02: signed under a chain lock together with the insert (S46), a no-op without hmac secret.
 
         // EM may be closed after a prior persistence error (e.g. constraint
         // violation in an isolated mark-all loop iteration). Persisting on a
@@ -431,11 +430,18 @@ class AuditLogger
         // "SAVEPOINT DOCTRINE_N does not exist". Audit log is best-effort
         // here — swallow rather than crash the operator UI.
         try {
-            $this->entityManager->persist($auditLog);
-            $this->entityManager->flush();
-            // Written rows are append-only (signed): keeping them managed only lets
-            // a later flush trip over their organisation once it is deleted.
-            $this->entityManager->detach($auditLog);
+            $write = function () use ($auditLog): void {
+                $this->entityManager->persist($auditLog);
+                $this->entityManager->flush();
+                // Written rows are append-only (signed): keeping them managed only lets
+                // a later flush trip over their organisation once it is deleted.
+                $this->entityManager->detach($auditLog);
+            };
+            if ($this->integrityService !== null) {
+                $this->integrityService->writeSigned($auditLog, $write);
+            } else {
+                $write();
+            }
         } catch (\Throwable $e) {
             // Strict callers (bulk delete inside its transaction) must abort
             // and roll back: the trail is part of the change.
@@ -568,8 +574,8 @@ class AuditLogger
             && in_array($this->getShortEntityName($entityType), self::PII_ENTITIES, true);
 
         foreach ($values as $key => $value) {
-            // Skip password fields (global, all entities)
-            if (stripos((string) $key, 'password') !== false || stripos((string) $key, 'token') !== false) {
+            // Secrets by name, at every depth (S46, AL-18): never their value in the log.
+            if (self::isSecretKey((string) $key)) {
                 $sanitized[$key] = '***';
                 continue;
             }
@@ -588,7 +594,7 @@ class AuditLogger
 
             // Convert arrays and objects to JSON
             if (is_array($value) || is_object($value)) {
-                $sanitized[$key] = json_encode($value);
+                $sanitized[$key] = json_encode(self::maskSecretsDeep($value));
                 continue;
             }
 
@@ -604,6 +610,31 @@ class AuditLogger
         }
 
         return $sanitized;
+    }
+
+    /** Field names whose value is a secret or credential (password, token, API key, signature, encrypted blob, …). */
+    private const string SECRET_KEY_PATTERN = '/pass(word|wd)?|secret|token|api_?key|private_?key|credential|authorization|signature|dsn|cookie|encrypted|webhook/i';
+
+    /** Nested structures keep their shape; only values under a secret-looking key become '***'. */
+    private static function maskSecretsDeep(mixed $value): mixed
+    {
+        if (is_object($value)) {
+            $value = json_decode((string) json_encode($value), true);
+        }
+        if (!is_array($value)) {
+            return $value;
+        }
+        $masked = [];
+        foreach ($value as $key => $item) {
+            $masked[$key] = self::isSecretKey((string) $key) ? '***' : self::maskSecretsDeep($item);
+        }
+
+        return $masked;
+    }
+
+    public static function isSecretKey(string $key): bool
+    {
+        return preg_match(self::SECRET_KEY_PATTERN, $key) === 1;
     }
 
     /**

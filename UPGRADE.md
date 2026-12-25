@@ -31,12 +31,12 @@ dazugekommen sind (Stichwort unten). Die Abschnitte sind in der Reihenfolge ange
 | SSO | wenn Single Sign-on genutzt wird | `DEFAULT_URI`, Rollen-Mappings, Azure, SAML, OIDC |
 
 Einträge nach Version: bis 4.0.0 sind es 35 Migrationen, bis 4.1.0 weitere 5, seitdem weitere 3
-(Mandanten-Kontakt, gehashte öffentliche Token, OAuth-Anschluss); insgesamt **43 neue Migrationen**, alle über `/quick-fix`
+(Mandanten-Kontakt, gehashte öffentliche Token, OAuth-Anschluss); insgesamt **44 neue Migrationen**, alle über `/quick-fix`
 oder automatisch nach dem Deploy (siehe „Update-Schritte laufen jetzt von selbst“).
 
 ### Überblick und Automatik
 
-43 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
+44 neue Migrationen, alle über `/quick-fix`. Vier davon verändern Daten: Freitext-Verantwortliche
 werden Personen (`Version20261108100000_OwnerTextToPersons`, danach entfallen die Textspalten),
 Nachweisdateien ziehen aus dem Web-Root (`Version20261108140000_ProtectUploads`);
 `Version20261109020000_DropWorkflowStepOverlays` löscht die nie angewendeten Schritt-Overrides
@@ -196,6 +196,15 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   pgAdmin ist entfallen.
 
 ### Direkt nach dem Update
+
+- **Audit-Log-Schlüssel (S46): nichts Pflichtiges.** Ohne `APP_AUDIT_HMAC_KEY` leitet die Anwendung den Schlüssel aus
+  `APP_SECRET` ab, das Audit-Log wird also auf jeder Instanz signiert und geprüft. Ein eigener Schlüssel
+  (mindestens 32 zufällige Zeichen in `.env.local`, danach nie ändern) ist besser, weil `APP_SECRET` sonst bei einer Rotation
+  alle Signaturen ungültig macht; ein Wechsel des Schlüssels braucht `app:audit-log:resign --accept-breaks`. Die Migration
+  `Version20261224230000_AuditLogChainId` (Quick-Fix, wiederholbar) ordnet jeden Eintrag seiner Organisation zu; neue
+  Einträge sind strenge Kettenglieder, ältere bleiben „nur Verkettung prüfbar“. Die Kettenprüfung läuft jede Nacht um
+  03:20 von selbst; ein Bruch erscheint als Hinweis oben für die Admins der betroffenen Organisation (Super-Admin: jede
+  Kette).
 
 - **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
   Migrationen die Spalte `lock_version` bei Geschäftsprozessen, Frameworks, Anforderungen und Risikoappetit; diese
@@ -842,6 +851,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   nie speichert — „HMAC-Kette verifizieren“ meldete deshalb jeden Eintrag als manipuliert. Neue Einträge sind voll
   prüfbar, ältere nur in ihrer Verkettung; die Prüfung nennt ihre Anzahl. Jede Organisation hat jetzt ihre eigene
   Kette, die Prüfung läuft als Hintergrundjob mit Fortschrittsseite. Nichts zu tun.
+  **S46:** Zwei Schreiber derselben Organisation können die Kette nicht mehr gabeln (Sperre je Kette, Signieren und
+  Einfügen in einer Transaktion), die Prüfung toleriert Verknüpfungen auf irgendeine ältere Zeile nur noch für Einträge
+  von vor S46, meldet Einträge ohne Signatur inmitten einer signierten Kette (`unsigned_row`), und Rollen- und
+  Rechteänderungen, Konto-Anlage und -Verknüpfung per Azure-Anmeldung sowie jede Löschung durch die Aufbewahrung
+  (`audit_log_purge`) stehen im Audit-Log. `app:audit-log:resign` prüft vorher die Ketten und bricht bei Brüchen ab;
+  nach einem Schlüsselwechsel mit `--accept-breaks` aufrufen (der Lauf steht als `audit_log_resigned` im Log). Geheime
+  Werte (Schlüssel, Secrets, verschlüsselte Felder, Webhook-Ziele) stehen auch in verschachtelten Feldern nur als `***`
+  im Log.
 
 - **Nachweise bleiben (S29):** Ein Datensatz in einem Endzustand (Audit berichtet/abgeschlossen, Vorfall
   gelöst/geschlossen, Datenpanne gemeldet, Risiko behandelt/akzeptiert, Dokument freigegeben/veröffentlicht,

@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\MessageHandler\Schedule;
 
 use App\Message\Schedule\EnforceRetentionMessage;
-use App\Repository\AuditLogRepository;
+use App\Service\Audit\AuditLogPurger;
 use App\Repository\SystemSettingsRepository;
 use App\Service\RetentionEnforcementService;
 use DateTimeImmutable;
-use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
@@ -31,9 +30,8 @@ class EnforceRetentionHandler
 
     public function __construct(
         private readonly RetentionEnforcementService $retentionEnforcementService,
-        private readonly AuditLogRepository $auditLogRepository,
+        private readonly AuditLogPurger $auditLogPurger,
         private readonly SystemSettingsRepository $systemSettingsRepository,
-        private readonly EntityManagerInterface $entityManager,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -52,8 +50,8 @@ class EnforceRetentionHandler
         $days = max(self::AUDIT_MIN_DAYS, $this->resolveAuditRetentionDays());
         $cutoff = new DateTimeImmutable(sprintf('-%d days', $days));
         try {
-            $deletedLogs = $this->auditLogRepository->deleteOldLogs($cutoff);
-            $this->entityManager->flush();
+            // The same step as the cleanup command: deleting evidence leaves the entry `audit_log_purge` (S46).
+            $deletedLogs = $this->auditLogPurger->purge($cutoff, $days, 'system:retention');
             $this->logger->info('Retention: audit logs purged', [
                 'deleted' => $deletedLogs,
                 'retention_days' => $days,

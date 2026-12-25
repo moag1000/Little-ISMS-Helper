@@ -1,0 +1,14 @@
+{# Audit-log chain banner (S46): broken chain of the administrator's organisation, missing signing key in production,
+ # or a nightly check that stopped running. Decision and wording data come from AuditChainAlertExtension. #}
+{% set _chainAlert = audit_chain_alert() %}
+{% if _chainAlert %}
+    <div class="container mt-3" role="alert" aria-live="polite">
+        {% import '_components/_fa_alert.html.twig' as _fa_alert %}
+        {% set _chain_body %}<strong>{{ ('audit_log.chain_alert.' ~ _chainAlert.reason ~ '.title')|trans({}, 'audit_log') }}</strong> {{ ('audit_log.chain_alert.' ~ _chainAlert.reason ~ '.message')|trans({'%count%': _chainAlert.count, '%entries%': _chainAlert.sample}, 'audit_log') }} <a href="{{ path('app_audit_log_index') }}" class="alert-link">{{ 'audit_log.chain_alert.link'|trans({}, 'audit_log') }}</a>{% endset %}
+        {{ _fa_alert.render({
+            variant: 'danger',
+            dismissible: false,
+            body: _chain_body
+        }) }}
+    </div>
+{% endif %}

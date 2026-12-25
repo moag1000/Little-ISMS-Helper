@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Repository\SystemSettingsRepository;
+use App\Service\Audit\AuditChainMonitor;
+use App\Service\AuditLogger;
 use App\Service\AuditLogIntegrityService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -19,8 +22,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class AuditLogVerifyCommand
 {
-    public function __construct(private readonly AuditLogIntegrityService $integrityService)
-    {
+    public function __construct(
+        private readonly AuditLogIntegrityService $integrityService,
+        private readonly AuditChainMonitor $monitor,
+        private readonly AuditLogger $auditLogger,
+        private readonly SystemSettingsRepository $settings,
+    ) {
     }
 
     public function __invoke(SymfonyStyle $symfonyStyle): int
@@ -29,30 +36,47 @@ class AuditLogVerifyCommand
 
         if (!$this->integrityService->isEnabled()) {
             $symfonyStyle->warning('APP_AUDIT_HMAC_KEY is not set — signing is disabled.');
+            $this->monitor->run();
+
             return Command::FAILURE;
         }
 
-        // Every chain: one per organisation plus the instance chain (B3).
-        $report = $this->integrityService->verifyChain(allChains: true);
-        $issues = $report->issues;
-        if ($report->unverifiable > 0) {
-            $symfonyStyle->note(sprintf(
-                '%d older rows were signed with microseconds the database never stored: their content cannot be '
-                . 're-checked, their chain links were (B3).',
-                $report->unverifiable,
-            ));
-        }
+        $wasBroken = $this->wasBroken();
+        // Every chain: one per organisation plus the instance chain; the result is kept for the banner (S46).
+        $status = $this->monitor->run();
+        $broken = $status['chains'];
 
-        if ($report->isIntact()) {
-            $symfonyStyle->success(sprintf('Audit-log chain intact — %d rows checked, no tampering detected.', $report->checked));
+        if ($broken === []) {
+            $symfonyStyle->success(sprintf('Audit-log chain intact — %d rows checked, no tampering detected.', $status['checked']));
+
             return Command::SUCCESS;
         }
 
-        $symfonyStyle->error(sprintf('Integrity violations detected: %d', count($issues)));
-        $symfonyStyle->table(
-            ['AuditLog ID', 'Reason'],
-            array_map(static fn (array $i): array => [$i['id'], $i['reason']], $issues)
-        );
+        $rows = [];
+        foreach ($broken as $chainId => $chain) {
+            $rows[] = [$chainId === 0 ? 'instance' : 'organisation ' . $chainId, $chain['issues'], implode(' ', $chain['sample'])];
+        }
+        $symfonyStyle->error(sprintf('Integrity violations in %d chain(s)', count($broken)));
+        $symfonyStyle->table(['Chain', 'Violations', 'First entries'], $rows);
+        if (!$wasBroken) {
+            // The first night the break is seen: leave a trace in the log itself, once.
+            $this->auditLogger->logCustom(
+                action: 'audit_log_chain_broken',
+                entityType: 'AuditLog',
+                entityId: null,
+                newValues: ['chains' => array_map(static fn (array $c): int => $c['issues'], $broken)],
+                description: 'The nightly check found a broken audit-log chain',
+                userName: 'system:audit-log:verify',
+            );
+        }
+
         return Command::FAILURE;
+    }
+
+    private function wasBroken(): bool
+    {
+        $status = $this->settings->getSetting(AuditChainMonitor::SETTING_CATEGORY, AuditChainMonitor::SETTING_KEY);
+
+        return is_array($status) && (array) ($status['chains'] ?? []) !== [];
     }
 }

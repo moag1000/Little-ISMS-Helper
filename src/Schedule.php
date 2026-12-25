@@ -50,6 +50,8 @@ class Schedule implements ScheduleProviderInterface
         ['0 2 * * *', 'app:backup:create'],
         ['30 2 * * *', 'app:backup:prune'],
         ['45 2 * * *', 'app:audit-log:cleanup --force'],
+        // The chain check runs by itself; a break shows as a banner for the administrators (S46).
+        ['20 3 * * *', 'app:audit-log:verify'],
         ['0 3 * * *', 'app:four-eyes:cleanup-expired'],
         // Evidence that still (or again) lies in public/uploads/ moves outside the web root.
         ['10 4 * * *', 'app:uploads:protect'],

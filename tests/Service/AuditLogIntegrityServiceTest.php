@@ -54,6 +54,10 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
         $ids = [(int) $this->a->getId(), (int) $this->b->getId()];
         $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id IN (?, ?)', $ids);
         $connection->executeStatement('DELETE FROM tenant WHERE id IN (?, ?)', $ids);
+        $connection->executeStatement(
+            "DELETE FROM system_settings WHERE category = 'audit_log' AND setting_key IN (?, ?)",
+            ['chain_lock_' . $ids[0], 'chain_lock_' . $ids[1]],
+        );
         $where = "category = 'audit_log' AND setting_key = 'hmac_legacy_until_id'";
         if ($this->legacySetting === false) {
             $connection->executeStatement('DELETE FROM system_settings WHERE ' . $where);
@@ -150,6 +154,95 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
             [['id' => $legacy->getId(), 'reason' => 'previous_hmac_mismatch']],
             $this->integrity->verifyChain($this->a)->issues,
         );
+    }
+
+    #[Test]
+    public function aForkedChainIsReported(): void
+    {
+        $this->row($this->a);
+        // Two writers read the same predecessor before either wrote (S46, AL-09).
+        $first = $this->log($this->a);
+        $second = $this->log($this->a);
+        $this->integrity->sign($first);
+        $this->integrity->sign($second);
+        $this->em->persist($first);
+        $this->em->flush();
+        $this->em->persist($second);
+        $this->em->flush();
+
+        self::assertSame(
+            [['id' => $second->getId(), 'reason' => 'previous_hmac_mismatch']],
+            $this->integrity->verifyChain($this->a)->issues,
+        );
+    }
+
+    #[Test]
+    public function aStrictRowMayNotLinkToAnotherChain(): void
+    {
+        $this->row($this->a);
+        $b1 = $this->row($this->b);
+        $a2 = $this->log($this->a);
+        $this->integrity->sign($a2);
+        $a2->setPreviousHmac($b1->getHmac());
+        $this->integrity->signWithPrevious($a2, $b1->getHmac());
+        $this->em->persist($a2);
+        $this->em->flush();
+
+        self::assertSame(
+            [['id' => $a2->getId(), 'reason' => 'previous_hmac_mismatch']],
+            $this->integrity->verifyChain($this->a)->issues,
+        );
+    }
+
+    #[Test]
+    public function aRowWithoutSignatureInsideASignedChainIsReported(): void
+    {
+        $this->row($this->a);
+        $plain = $this->log($this->a);
+        $this->em->persist($plain);
+        $this->em->flush();
+        $this->row($this->a);
+
+        self::assertSame(
+            [['id' => $plain->getId(), 'reason' => 'unsigned_row']],
+            $this->integrity->verifyChain($this->a)->issues,
+        );
+    }
+
+    #[Test]
+    public function aRowMovedToAnotherOrganisationIsReported(): void
+    {
+        $this->row($this->a);
+        $a2 = $this->row($this->a);
+        $this->em->getConnection()->executeStatement(
+            'UPDATE audit_log SET tenant_id = ?, chain_id = ? WHERE id = ?',
+            [$this->b->getId(), $this->b->getId(), $a2->getId()],
+        );
+        $this->em->clear();
+
+        $reasons = array_column($this->integrity->verifyChain($this->b)->issues, 'reason');
+        self::assertContains('hmac_invalid', $reasons);
+    }
+
+    #[Test]
+    public function writeSignedSignsAndInsertsInsideOneTransactionUnderTheChainLock(): void
+    {
+        $this->row($this->a);
+        $log = $this->log($this->a);
+        $inTransaction = null;
+        $this->integrity->writeSigned($log, function () use ($log, &$inTransaction): void {
+            $inTransaction = $this->em->getConnection()->isTransactionActive();
+            $this->em->persist($log);
+            $this->em->flush();
+        });
+
+        self::assertTrue($inTransaction);
+        self::assertSame([], $this->integrity->verifyChain($this->a)->issues);
+        self::assertSame(2, $this->integrity->countSigned($this->a));
+        self::assertSame(1, (int) $this->em->getConnection()->fetchOne(
+            "SELECT COUNT(*) FROM system_settings WHERE category = 'audit_log' AND setting_key = ?",
+            ['chain_lock_' . $this->a->getId()],
+        ));
     }
 
     #[Test]
@@ -288,7 +381,13 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
     {
         $tenant = $this->em->contains($tenant) ? $tenant : $this->em->getReference(Tenant::class, $tenant->getId());
         $log = $this->log($tenant);
-        $previous === null ? $this->integrity->sign($log) : $this->integrity->signWithPrevious($log, $previous);
+        if ($previous === null) {
+            $this->integrity->sign($log);
+        } else {
+            // A row signed before S46: loose payload, links tolerated.
+            (new \ReflectionProperty(AuditLog::class, 'hmacVersion'))->setValue($log, 1);
+            $this->integrity->signWithPrevious($log, $previous);
+        }
         $this->em->persist($log);
         $this->em->flush();
 

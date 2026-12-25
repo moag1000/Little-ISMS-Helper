@@ -13,6 +13,7 @@ use App\Form\RoleType;
 use App\Repository\RoleRepository;
 use App\Repository\PermissionRepository;
 use App\Security\RoleNames;
+use App\Service\AuditLogger;
 use App\Security\Voter\RoleVoter;
 use App\Security\Voter\UserVoter;
 use Doctrine\ORM\EntityManagerInterface;
@@ -54,7 +55,8 @@ class RoleManagementController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         PermissionRepository $permissionRepository,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        AuditLogger $auditLogger,
     ): Response {
 
         $role = new Role();
@@ -66,6 +68,7 @@ class RoleManagementController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($role);
             $entityManager->flush();
+            $this->auditRole($auditLogger, 'create', $role, [], $this->snapshot($role));
 
             $this->addFlash('success', $translator->trans('role.success.created', [], 'messages'));
 
@@ -140,7 +143,8 @@ class RoleManagementController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         PermissionRepository $permissionRepository,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        AuditLogger $auditLogger,
     ): Response {
 
         // Define role templates
@@ -188,6 +192,7 @@ class RoleManagementController extends AbstractController
 
                 $entityManager->persist($role);
                 $entityManager->flush();
+                $this->auditRole($auditLogger, 'create', $role, [], $this->snapshot($role));
 
                 $this->addFlash('success', $translator->trans('role.success.created_from_template', [
                     '%role%' => $role->getName(),
@@ -222,10 +227,12 @@ class RoleManagementController extends AbstractController
         Request $request,
         EntityManagerInterface $entityManager,
         PermissionRepository $permissionRepository,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        AuditLogger $auditLogger,
     ): Response {
         $this->denyRoleChangeUnlessGranted(RoleVoter::EDIT, $role, $translator);
 
+        $before = $this->snapshot($role);
         $form = $this->createForm(RoleType::class, $role);
         $permissions = $permissionRepository->findAllGroupedByCategory();
 
@@ -239,6 +246,7 @@ class RoleManagementController extends AbstractController
 
             $role->setUpdatedAt(new DateTimeImmutable());
             $entityManager->flush();
+            $this->auditRole($auditLogger, 'update', $role, $before, $this->snapshot($role));
 
             $this->addFlash('success', $translator->trans('role.success.updated', [], 'messages'));
 
@@ -260,19 +268,55 @@ class RoleManagementController extends AbstractController
         Role $role,
         Request $request,
         EntityManagerInterface $entityManager,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        AuditLogger $auditLogger,
     ): Response {
         $this->denyRoleChangeUnlessGranted(RoleVoter::DELETE, $role, $translator);
 
         if ($this->isCsrfTokenValid('delete' . $role->getId(), $request->request->get('_token'))) {
+            $before = $this->snapshot($role);
+            $roleId = $role->getId();
             $entityManager->remove($role);
             $entityManager->flush();
+            $auditLogger->logDelete('Role', $roleId, $before, sprintf('Role "%s" deleted', $before['name']));
 
             $this->addFlash('success', $translator->trans('role.success.deleted', [], 'messages'));
         }
 
         return $this->redirectToRoute('role_management_index');
     }
+    /**
+     * Name, description and the NAMES of the permissions: what the audit entry of a rights change shows (S46, AL-26).
+     *
+     * @return array{name: string, description: string, system: bool, permissions: list<string>}
+     */
+    private function snapshot(Role $role): array
+    {
+        $names = array_map(static fn (Permission $p): string => (string) $p->getName(), $role->getPermissions()->toArray());
+        sort($names);
+
+        return [
+            'name' => (string) $role->getName(),
+            'description' => (string) $role->getDescription(),
+            'system' => $role->isSystemRole(),
+            'permissions' => $names,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $before
+     * @param array<string, mixed> $after
+     */
+    private function auditRole(AuditLogger $auditLogger, string $action, Role $role, array $before, array $after): void
+    {
+        $description = sprintf('Role "%s" %s', (string) $role->getName(), $action === 'create' ? 'created' : 'changed');
+        if ($action === 'create') {
+            $auditLogger->logCreate('Role', $role->getId(), $after, $description);
+        } else {
+            $auditLogger->logUpdate('Role', $role->getId(), $before, $after, $description);
+        }
+    }
+
     /**
      * Security hotfix: custom roles are global, so their holder list spans
      * all tenants. Only holders the actor may VIEW (UserVoter) are exposed.

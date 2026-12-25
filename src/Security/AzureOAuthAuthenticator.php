@@ -8,6 +8,7 @@ use App\Http\PublicUrlGenerator;
 use DateTimeImmutable;
 use TheNetworg\OAuth2\Client\Provider\AzureResourceOwner;
 use App\Entity\User;
+use App\Service\Sso\AzureAccountAudit;
 use App\Service\Sso\SsoAccountLinkPolicy;
 use App\Service\Sso\SsoClaimPolicy;
 use Psr\Log\LoggerInterface;
@@ -46,6 +47,7 @@ class AzureOAuthAuthenticator extends OAuth2Authenticator implements Authenticat
         #[Autowire('%env(default::AZURE_ALLOWED_TENANT_IDS)%')]
         private readonly ?string $azureAllowedTenantIds = null,
         private readonly ?PublicUrlGenerator $publicUrls = null,
+        private readonly ?AzureAccountAudit $accountAudit = null,
     ) {
     }
 
@@ -96,6 +98,8 @@ class AzureOAuthAuthenticator extends OAuth2Authenticator implements Authenticat
 
                 // Find or create user
                 $user = $this->userRepository->findByAzureObjectId($azureObjectId);
+                $linkedByEmail = false;
+                $previousProvider = null;
 
                 if (!$user instanceof User) {
                     $user = $this->userRepository->findOneBy(['email' => $email]);
@@ -106,9 +110,12 @@ class AzureOAuthAuthenticator extends OAuth2Authenticator implements Authenticat
                             $this->logger,
                             SsoClaimPolicy::isEmailVerified(['xms_edov' => $resourceOwner->claim('xms_edov'), 'email_verified' => $resourceOwner->claim('email_verified')]),
                         );
+                        $linkedByEmail = true;
+                        $previousProvider = $user->getAuthProvider();
                     }
                 }
 
+                $created = !$user;
                 if (!$user) {
                     // Create new user
                     $user = new User();
@@ -146,6 +153,11 @@ class AzureOAuthAuthenticator extends OAuth2Authenticator implements Authenticat
 
                 $this->entityManager->persist($user);
                 $this->entityManager->flush();
+                if ($created) {
+                    $this->accountAudit?->provisioned($user, 'azure_oauth');
+                } elseif ($linkedByEmail) {
+                    $this->accountAudit?->linked($user, 'azure_oauth', $previousProvider);
+                }
 
                 return $user;
             })
