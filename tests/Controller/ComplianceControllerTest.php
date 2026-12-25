@@ -104,6 +104,7 @@ class ComplianceControllerTest extends TestCase
             $this->mappingOnboarding,
             $this->mappingStatistics,
             $this->createMock(\App\Repository\ComplianceRequirementFulfillmentRepository::class),
+            new \App\Service\Compliance\Pairs\CrossFrameworkOverview($this->complianceMappingRepository, $this->complianceRequirementRepository),
         );
 
         // Setup container for rendering
@@ -312,17 +313,14 @@ class ComplianceControllerTest extends TestCase
             $this->createFramework(1, 'ISO 27001', 'ISO27001'),
             $this->createFramework(2, 'NIST CSF', 'NIST_CSF')
         ];
-        $coverage = ['coverage_percentage' => 75, 'mapped_requirements' => 30];
-        $mappings = [$this->createMock(ComplianceMapping::class)];
-
         $this->complianceFrameworkRepository->method('findActiveFrameworks')
             ->willReturn($frameworks);
 
-        $this->complianceMappingRepository->method('calculateFrameworkCoverage')
-            ->willReturn($coverage);
-
-        $this->complianceMappingRepository->method('findCrossFrameworkMappings')
-            ->willReturn($mappings);
+        // plain rows for every pair in one read (id, target requirement, percentage), entities only for the listed ones
+        $this->complianceMappingRepository->method('findCrossFrameworkPairRows')
+            ->willReturn([1 => [2 => [['id' => 10, 'target' => 20, 'pct' => 75]]]]);
+        $this->complianceMappingRepository->method('findWithRequirementsByIds')
+            ->willReturn([]);
 
         $response = $this->controller->crossFrameworkMappings(new Request());
 

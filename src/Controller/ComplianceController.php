@@ -52,7 +52,6 @@ class ComplianceController extends AbstractController
     public function __construct(
         private readonly ComplianceFrameworkRepository $complianceFrameworkRepository,
         private readonly ComplianceRequirementRepository $complianceRequirementRepository,
-        private readonly \App\Service\Compliance\Pairs\CrossFrameworkOverview $crossFrameworkOverview,
         private readonly ComplianceMappingRepository $complianceMappingRepository,
         private readonly ComplianceAssessmentService $complianceAssessmentService,
         private readonly ComplianceMappingService $complianceMappingService,
@@ -64,6 +63,7 @@ class ComplianceController extends AbstractController
         private readonly MappingOnboardingService $mappingOnboarding,
         private readonly \App\Service\Compliance\MappingStatistics $mappingStatistics,
         private readonly \App\Repository\ComplianceRequirementFulfillmentRepository $fulfillmentRepository,
+        private readonly \App\Service\Compliance\Pairs\CrossFrameworkOverview $crossFrameworkOverview,
     ) {
     }
 
