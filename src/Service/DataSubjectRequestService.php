@@ -175,13 +175,9 @@ final class DataSubjectRequestService
             );
         }
 
-        $request->setCompletedAt(new DateTimeImmutable());
-        // S22: the response time (Art. 12(3) evidence) is written by this step, not typed in.
-        $request->setResponseAt($request->getCompletedAt());
-        $request->setResponseDescription($responseDescription);
-
-        $this->entityManager->flush();
-        $this->lifecycleService->transition($request, 'data_subject_request_lifecycle', 'complete');
+        // S22: completion time and response time (Art. 12(3) evidence) and the response text are
+        // written by the step itself (LifecycleEvidenceStamper), so a refused step leaves nothing behind.
+        $this->lifecycleService->transition($request, 'data_subject_request_lifecycle', 'complete', null, $responseDescription);
 
         $this->auditLogger->logCustom(
             'data_subject_request.completed',
@@ -210,12 +206,7 @@ final class DataSubjectRequestService
             throw new \App\Exception\BusinessRule\BusinessRuleException('Request is already in a terminal state', 'terminal_state');
         }
 
-        $request->setRejectionReason($reason);
-        $request->setCompletedAt(new DateTimeImmutable());
-        // S22: a rejection is the response (Art. 12(4)); its time comes from this step.
-        $request->setResponseAt($request->getCompletedAt());
-
-        $this->entityManager->flush();
+        // S22: a rejection is the response (Art. 12(4)); reason and times are stamped by the step.
         $this->lifecycleService->transition($request, 'data_subject_request_lifecycle', 'reject', null, $reason);
 
         $this->auditLogger->logCustom(

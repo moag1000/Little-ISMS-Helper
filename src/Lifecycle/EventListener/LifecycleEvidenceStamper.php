@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Lifecycle\EventListener;
 
+use App\Entity\AccessReviewCampaign;
 use App\Entity\AuditFinding;
 use App\Entity\BCExercise;
 use App\Entity\ChangeRequest;
 use App\Entity\CorrectiveAction;
+use App\Entity\DataProtectionImpactAssessment;
+use App\Entity\DataSubjectRequest;
 use App\Entity\Incident;
 use App\Entity\InternalAudit;
 use App\Entity\ManagementReview;
@@ -31,6 +34,10 @@ use Symfony\Component\Workflow\Event\CompletedEvent;
  *   implementer; verify → verifier and date; close → closing date. With four
  *   eyes, the second person is the approver / implementer — once they
  *   confirmed in their own session (S27, counter-sign request).
+ * - DPIA (GDPR Art. 35): approve → approver, approval date, comment, next review date;
+ *   reject → approver and reason.
+ * - data subject request (GDPR Art. 12): complete → completion + response time and text;
+ *   reject → reason and times. UAR campaign close → closing time.
  * - incident: close / false_positive → closing time.
  * - BC exercise (ISO 22301 8.5): complete → each tested plan counts as tested
  *   on the exercise date ("report completed" is derived by the exercise itself,
@@ -66,6 +73,9 @@ final class LifecycleEvidenceStamper
         match (true) {
             $subject instanceof ChangeRequest => $this->changeRequest($subject, $transition, $context, $now),
             $subject instanceof Incident => $this->incident($subject, $transition, $now),
+            $subject instanceof DataProtectionImpactAssessment => $this->dpia($subject, $transition, $context, $now),
+            $subject instanceof DataSubjectRequest => $this->dataSubjectRequest($subject, $transition, $context, $now),
+            $subject instanceof AccessReviewCampaign => $transition === 'close' ? $subject->setClosedAt($now) : null,
             $subject instanceof BCExercise => $this->exercise($subject, $transition, $now),
             $subject instanceof InternalAudit => $this->internalAudit($subject, $transition, $context, $now),
             $subject instanceof CorrectiveAction => match ($transition) {
@@ -112,6 +122,45 @@ final class LifecycleEvidenceStamper
                 break;
             case 'close':
                 $change->setClosedDate($today);
+                break;
+        }
+    }
+
+    /** @param array<string, mixed> $context */
+    private function dpia(DataProtectionImpactAssessment $dpia, string $transition, array $context, DateTimeImmutable $now): void
+    {
+        $reason = $context['reason'] ?? null;
+        $reason = is_string($reason) && trim($reason) !== '' ? trim($reason) : null;
+        switch ($transition) {
+            case 'approve':
+                $dpia->setApprover(self::actor($context));
+                $dpia->setApprovalDate($now);
+                $dpia->setApprovalComments($reason);
+                $dpia->setRejectionReason(null);
+                if ($dpia->getReviewFrequencyMonths() > 0) {
+                    $dpia->setNextReviewDate($now->modify('+' . $dpia->getReviewFrequencyMonths() . ' months'));
+                }
+                break;
+            case 'reject':
+                $dpia->setApprover(self::actor($context));
+                $dpia->setRejectionReason($reason);
+                break;
+        }
+    }
+
+    /** @param array<string, mixed> $context */
+    private function dataSubjectRequest(DataSubjectRequest $request, string $transition, array $context, DateTimeImmutable $now): void
+    {
+        $reason = $context['reason'] ?? null;
+        $reason = is_string($reason) && trim($reason) !== '' ? $reason : null;
+        switch ($transition) {
+            case 'complete':
+                $request->setCompletedAt($now)->setResponseAt($now);
+                $request->setResponseDescription($reason);
+                break;
+            case 'reject':
+                $request->setRejectionReason($reason);
+                $request->setCompletedAt($now)->setResponseAt($now);
                 break;
         }
     }
