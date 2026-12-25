@@ -9,3 +9,17 @@ approval_model:
   template_slot: { interpolate: policy.governance.approval }
   wizard_step: governance_controls
   labels: { de: "Freigabemodell", en: "Approval model" }
+
+# The one place staff and suppliers report security events: a phone number, a mailbox, a ticket page. Free text,
+# no default — an organisation that has not named it gets "[zu ergänzen: isms.report.channel]" in every text that
+# mentions it, and the policy cannot be approved until it is filled (PolicyOpenValuesGuard). The legal reporting
+# chain towards authorities is a different thing and stays in the incident text.
+security_event_report_channel:
+  category: governance
+  type: string
+  default: null
+  iso_clauses: [A.6.8, A.5.24]
+  framework_constraints: {}
+  template_slot: { interpolate: isms.report.channel }
+  wizard_step: none
+  labels: { de: "Meldeweg für Sicherheitsereignisse (Rufnummer, Postfach oder Seite)", en: "Reporting channel for security events (phone, mailbox or page)" }

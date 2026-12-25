@@ -15,10 +15,10 @@ Fertigung für 48.000 € und eine zweite Entscheidung zu NIS-2.
 Links steht „Zu entscheiden“: das Budget für die Netztrennung und die „Risikomanagementmaßnahmen nach NIS-2 Art. 21“,
 beide mit „Billigen“ und „Ablehnen“. Rechts stehen die letzten Entscheidungen, alle „von mir“ gebilligt: die Erklärung
 zur Anwendbarkeit, die Informationssicherheitsziele für zwölf Monate, die Risikokriterien mit der Schwelle „kritisch“
-ab 20 und Leitlinie 3.0. Darunter stehen vier Kacheln und eine Kennzahlenreihe: 65,5 % Anforderungen erfüllt, 17
-Risiken, 8 hoch oder kritisch, 66 % Maßnahmen. „Vorfälle (YTD)“, „Audits“ und der Trend „+6“ bei den hohen Risiken stimmen
-derzeit nicht ([#1457](https://github.com/moag1000/Little-ISMS-Helper/issues/1457)); die Kachel „Betrieb“ mit einem offenen
-Vorfall stimmt. Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung.
+ab 20 und Leitlinie 3.0. Darunter stehen vier Kacheln mit der Lage in Kürze, unter
+„Betrieb“ ein offener Vorfall. Die Kennzahlenreihe nennt 65,5 % Anforderungen erfüllt, 17
+Risiken, 8 hoch oder kritisch, 66 % Maßnahmen und 7 Vorfälle in diesem Jahr. „Audits“ zeigt dort
+0 von 4, obwohl drei abgeschlossen sind ([#1479](https://github.com/moag1000/Little-ISMS-Helper/issues/1479)). Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung.
 
 ## 2. Claudia Brandt liest die Vorlage zum Budget
 
@@ -63,16 +63,15 @@ exportieren.
 
 Das „Führungskräfte-Briefing: NIS2 und CISO-Reporting-Pflichten“ ist geplant, Trainerin ist Sabine Wagner. Es ist eine
 Pflichtschulung und muss von allen zugewiesenen Personen absolviert werden. Laut Beschreibung richtet es sich an
-Geschäftsführung und Bereichsleitung. Auf der Seite stehen „Bearbeiten“ und „Duplizieren“. Claudia Brandt darf beides
-nicht: Bearbeiten verlangt Manager-Rechte oder die Trainerrolle (`src/Security/Voter/TrainingVoter.php`). Die
-Schaltflächen erscheinen dennoch ([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)).
+Geschäftsführung und Bereichsleitung. Unter „Aktionen“ steht nur „Zurück zur Liste“: Bearbeiten verlangt
+Manager-Rechte oder die Trainerrolle (`src/Security/Voter/TrainingVoter.php`).
 
 ## Was diese Rolle nicht darf oder nicht sieht
 
 - Betrieblich ändern: Managementbewertungen, Audit-Freezes und Vorlagen anlegen oder ändern verlangt `ROLE_MANAGER`
-  (`src/Controller/ManagementReviewController.php`, `src/Controller/ManagementDecisionController.php`). Die Rolle
+  (`src/Controller/ManagementReviewController.php`, `ManagementDecisionController.php`, `AuditFreezeController.php`). Die Rolle
   schließt nur `ROLE_AUDITOR` ein und liest.
-- Eine Vorlage zurückziehen: Das ist Sache dessen, der sie vorgelegt hat (`ROLE_MANAGER`).
+- Eine Vorlage zurückziehen: Das verlangt `ROLE_MANAGER`.
 - Das CISO-Dashboard öffnen: Es ist `ROLE_CISO` vorbehalten. Das Leitungs-Dashboard dagegen steht der Leitung offen.
 - Ohne zugewiesene Leitung bleiben Entscheidungen liegen. Sie fallen nie an Admins zurück
   ([Leitungsentscheidungen](../user-guide/LEITUNGSENTSCHEIDUNGEN.md)).

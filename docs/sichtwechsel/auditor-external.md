@@ -20,8 +20,9 @@ Konformitätslücken.
 
 ![Auditor-Dashboard mit Audit-Zeitplan, Nachweis-Status und Downloads](img/auditor-external/01-auditor-dashboard.png)
 
-Die „Nachweisabdeckung“ zählt Maßnahmen mit hinterlegtem Nachweis, nicht den Umsetzungsstand. Den prüft Dr. Vogel
-in der SoA.
+Die „Nachweisabdeckung“ zählt derzeit Maßnahmen, die ein Datum der letzten Überprüfung haben, nicht hinterlegte
+Nachweise ([#1475](https://github.com/moag1000/Little-ISMS-Helper/issues/1475)). Ob es Nachweise gibt und wie weit die Umsetzung ist, prüft Dr. Vogel deshalb in der SoA und in
+Stichproben.
 
 ## 2. Geltungsbereich und Kontext
 
@@ -61,9 +62,9 @@ hängt noch nicht an diesem Control. Als Nächstes sucht Dr. Vogel, was die inte
 ## 6. Das interne Audit dazu
 
 Das interne Audit „Zugriffsrechte und Lieferantenzugänge (ISO 27001 A.5, A.8)“ hat einen eingereichten Bericht,
-Status „Gemeldet“, leitende Auditorin ist Nina Albrecht. Die Seite weist auf die Berichtsfreigabe im Vier-Augen-Prinzip
-hin: ISO 27001 Kl. 9.2.2 d verlangt, dass die freigebende Person von der einreichenden abweicht. Eingereicht hat
-n.albrecht@example.com. Freigeben darf laut Ablauf nur die Rolle CISO. Dr. Vogel kann
+Status „Gemeldet“, leitende Auditorin ist Nina Albrecht. Den Bericht muss eine andere Person
+freigeben als die einreichende. Das ist eine Vorgabe des Tools; der Hinweis auf der Seite schreibt sie zu Unrecht
+ISO 27001 9.2.2 zu ([#1476](https://github.com/moag1000/Little-ISMS-Helper/issues/1476)). Eingereicht hat n.albrecht@example.com. Freigeben darf laut Ablauf die Rolle CISO. Dr. Vogel kann
 Feststellungen erfassen und die Checkliste öffnen.
 
 ![Internes Audit zu Zugriffsrechten mit Berichtsfreigabe nach dem Vier-Augen-Prinzip](img/auditor-external/06-internes-audit.png)
@@ -112,10 +113,9 @@ wer hat an den Managementbewertungen teilgenommen, und wann ist die Korrekturma�
 - Schreiben außerhalb der Prüfarbeit: `ReadOnlyRoleSubscriber` lässt für ROLE_AUDITOR nur Prüfarbeit, Kommentare,
   eigenes Profil und Exporte durch. Schaltflächen wie „Bearbeiten“, „Löschen“ oder „Neue Schulung“ sind im Bild zu
   sehen, schlagen für diese Rolle aber mit 403 fehl.
-- Audits anlegen oder abschließen und Managementbewertungen pflegen: ROLE_MANAGER (`AuditController`,
-  `ManagementReviewController`).
-- Den Bericht des internen Audits freigeben: Der Ablauf `internal_audit_lifecycle` nennt dafür ROLE_CISO mit
-  Vier-Augen-Prinzip.
+- Audits anlegen und Managementbewertungen pflegen: ROLE_MANAGER (`AuditController`, `ManagementReviewController`).
+- Den Bericht des internen Audits freigeben und das Audit abschließen: Der Ablauf `internal_audit_lifecycle` nennt dafür
+  ROLE_CISO, bei der Freigabe mit Vier-Augen-Prinzip.
 - Einen eingefrorenen Stand anlegen: ROLE_MANAGER (`AuditFreezeController`). Ansehen und Prüfen darf ROLE_AUDITOR.
 
 ## Weiter

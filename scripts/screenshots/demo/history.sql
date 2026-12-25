@@ -18,6 +18,8 @@ FROM portfolio_snapshot p JOIN (SELECT CAST(seq AS SIGNED) AS n FROM seq_1_to_12
 -- The last three days of work: spread over the time in which people did it.
 SET @n = (SELECT MAX(id) FROM audit_log);
 UPDATE audit_log SET created_at = NOW() - INTERVAL (12 + (@n - id) * 53) MINUTE;
+-- The snapshot shows its own creation time next to its log entry.
+UPDATE audit_log SET created_at = (SELECT MAX(created_at) FROM audit_freeze) WHERE entity_type LIKE '%AuditFreeze';
 UPDATE comments SET created_at = NOW() - INTERVAL (190 - id * 35) MINUTE;
 -- Nobody runs a queue worker behind the pictures.
 DELETE FROM messenger_messages;

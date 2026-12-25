@@ -14,7 +14,8 @@ Automobilkunden fordern TISAX. Die Frage des Tages: Wo deckt ein Nachweis mehrer
 Nina Albrecht öffnet das Compliance-Manager-Dashboard. Fünf Frameworks sind aktiv, die durchschnittliche
 Erfüllung liegt bei 65.5 %, 4 Feststellungen sind offen, 3 Audits stehen in den nächsten 90 Tagen an. Die
 Heatmap darunter listet je Framework die Abdeckung: DSGVO 76.3 %, ISO 22301 75 %, ISO/IEC 27001:2022 72.5 %,
-NIS2 67.2 %, TISAX 36.3 %. Nur TISAX trägt den Status „Lücke“, die übrigen vier „At risk“.
+NIS2 67.2 %, TISAX 36.3 %. Nur TISAX trägt den Status „Lücke“, die übrigen vier „At risk“. Die
+Kachel „Frameworks At-Risk“ zählt nur Pflicht-Rahmenwerke unter 80 % und zeigt deshalb 2.
 
 ![Compliance-Manager-Dashboard mit Kennzahlen und Coverage-Heatmap je Framework](img/compliance-manager/01-cm-dashboard.png)
 
@@ -23,11 +24,11 @@ aller Frameworks.
 
 ## 2. Das Reifegrad-Portfolio
 
-Die Seite „Compliance-Management“ zeigt je Framework Reifegrad, Abdeckung und Zahl der Cross-Mappings. In der
-Spalte „Nächste Stufe verlangt“ steht, was zur nächsten Stufe fehlt: Bei TISAX ist es eine Abdeckung von
+Die Seite „Compliance-Management“ zeigt je Framework Reifegrad, mittleren Erfüllungsgrad und Zahl der Cross-Mappings. In der
+Spalte „Nächste Stufe verlangt“ steht, was zur nächsten Stufe fehlt: Bei TISAX ist es ein Erfüllungsgrad von
 mindestens 80 % (aktuell 77 %). ISO 22301 hat 0 Cross-Mappings.
 
-![Reifegrad-Portfolio mit Abdeckung und Cross-Mappings je Framework](img/compliance-manager/02-rahmenwerke.png)
+![Reifegrad-Portfolio mit Erfüllungsgrad und Cross-Mappings je Framework](img/compliance-manager/02-rahmenwerke.png)
 
 ISO/IEC 27001:2022 steht hier bei 87 %, auf dem Dashboard bei 72.5 %. Beides stimmt: Das Portfolio zeigt den mittleren
 Erfüllungsgrad, das Dashboard den Anteil der voll erfüllten Anforderungen. Für ein Audit zählt die zweite Zahl. Welche
@@ -35,7 +36,7 @@ Anforderungen offen sind, zeigt die Seite des einzelnen Frameworks.
 
 ## 3. NIS2 im Detail
 
-Die Framework-Seite nennt für NIS2: 116 Anforderungen, alle geprüft, 78 erfüllt, 21 Lücken, Erfüllung 67.24 %. Die
+Die Framework-Seite nennt für NIS2: 116 Anforderungen, alle geprüft, 78 erfüllt, 21 Lücken, 67.24 % voll erfüllt. Die
 Kachel „Zeitersparnis“ steht bei 32.5 Tagen. Mit „Delta-Assessment exportieren (Excel)“ lässt sich die Lücke gegenüber
 einem Baseline-Framework, etwa ISO 27001, als Datei ausgeben. „21 Lücken anzeigen“ führt zur Liste der offenen Punkte.
 
@@ -46,15 +47,16 @@ einem Baseline-Framework, etwa ISO 27001, als Datei ausgeben. „21 Lücken anze
 Nina Albrecht öffnet NIS2-21.2.b „Incident Handling“, die Anforderung, die zum Phishing-Fall passt. Der Fortschritt
 liegt bei 48 %. Verknüpft sind vier Controls, A.5.24 bis A.5.27, und ein Nachweis, die Verfahrensanweisung
 „VA_Incident_Response_v2.0.docx“. A.5.25 bis A.5.27 stehen bei 100 %, A.5.24 bei 80 %. Die Erfüllung ist das Mittel
-aus Controls und Prüfungen der Datensätze, die Seite zeigt die Herleitung darunter. Die Controls stammen aus
+aus Controls und Prüfungen der Datensätze, die Seite zeigt die Herleitung darunter. Dort steht
+„Aus 5 Controls“, weil die Prüfung der Datensätze mitgezählt wird ([#1480](https://github.com/moag1000/Little-ISMS-Helper/issues/1480)). Die Controls stammen aus
 ISO 27001 und zählen hier für NIS2. Die Bezeichnungen auf der Seite sind teilweise noch englisch.
 
 ![Anforderung NIS2-21.2.b mit vier verknüpften Controls, einem Nachweis und 48 % Erfüllung](img/compliance-manager/04-anforderung.png)
 
 ## 5. Mappings zwischen den Normen
 
-Im Compliance-Mapping stehen 132 Zuordnungen, hier von ISO 27001 Anhang A nach TISAX, übernommen aus dem
-VDA-ISA-Katalog Version 6.0. Jede Zeile nennt Typ (voll oder teilweise), Prozentwert, Konfidenz und
+Im Compliance-Mapping stehen 132 Zuordnungen: 79 zu NIS2, 39 zur DSGVO, 14 zu TISAX. Oben in der Liste stehen die von
+ISO 27001 Anhang A nach TISAX, übernommen aus dem VDA-ISA-Katalog Version 6.0. Jede Zeile nennt Typ (voll oder teilweise), Prozentwert, Konfidenz und
 Beziehung. A.8.8 deckt zum Beispiel TISAX 5.2.6 vollständig ab, A.7.4 deckt TISAX 3.1.4 nur teilweise ab. Die
 Mappings bestimmen, was ein einmal geführter Nachweis in der zweiten Norm bringt.
 
@@ -62,11 +64,11 @@ Mappings bestimmen, was ein einmal geführter Nachweis in der zweiten Norm bring
 
 ## 6. TISAX: der Rückstand
 
-Die TISAX-Seite zeigt 36.25 % Erfüllung bei 80 Anforderungen, 29 erfüllt, 29 Lücken. Die Zeitersparnis steht bei
+Die TISAX-Seite zeigt 80 Anforderungen, 29 voll erfüllt (36.25 %), 29 Lücken. Die Zeitersparnis steht bei
 0 Tagen, bei NIS2 waren es 32.5. Die Mappings aus dem vorigen Schritt verbinden TISAX mit ISO 27001; in der
 Zeitersparnis kommen sie hier nicht an.
 
-![TISAX-Framework mit 36.25 % Erfüllung und 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
+![TISAX-Framework mit 36.25 % voll erfüllt und 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
 
 ## 7. Ein Lieferant, mehrere Normen
 
@@ -90,8 +92,8 @@ sie an. Die Korrekturmaßnahme lässt sich direkt hier anlegen.
 Der Portfolio-Bericht zeigt die Abdeckung jedes Frameworks nach den sechs NIST-CSF-Funktionen. Grün ab 80 %, gelb
 von 50 bis 79 %, rot darunter. TISAX ist nur bei „Identify“ belegt (77 %, 51 offene Anforderungen), die übrigen
 Funktionen stehen auf „N/A“. Bei ISO 27001 fällt „Recover“ mit 55 % auf. Darunter zeigt die Inheritance-Rate, wie
-viele Erfüllungen aus einer anderen Norm übernommen sind: bei allen Frameworks 0 %. Die Spalte „Manuell“ enthält auch
-die vom Tool berechneten Werte (https://github.com/moag1000/Little-ISMS-Helper/issues/1456).
+viele Erfüllungen jemand aus einer anderen Norm übernommen und bestätigt hat: bei allen Frameworks 0 %. Von 492 Bewertungen hat das Tool
+222 aus Daten berechnet, 270 sind von Hand gesetzt. Bei ISO 27001 sind es nur 3 von Hand, bei ISO 22301 alle 36.
 
 ![Abdeckungsmatrix nach NIST-CSF-Funktion und Inheritance-Rate je Framework](img/compliance-manager/09-portfolio.png)
 
