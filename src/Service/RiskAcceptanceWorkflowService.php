@@ -19,6 +19,7 @@ use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\UserRepository;
 use App\Security\Persona\PersonaResolver;
 use App\Service\ManagementDecision\ManagementDecisionService;
+use App\Service\ModuleConfigurationService;
 use App\Service\RiskApprovalConfigResolver;
 use App\Service\RiskApprovalConfigView;
 use Doctrine\ORM\EntityManagerInterface;
@@ -66,6 +67,7 @@ class RiskAcceptanceWorkflowService
         private readonly LifecycleTransitionInterface $lifecycleService,
         private readonly ManagementDecisionService $managementDecisions,
         private readonly PersonaResolver $personaResolver,
+        private readonly ModuleConfigurationService $moduleConfiguration,
     ) {
     }
 
@@ -92,7 +94,7 @@ class RiskAcceptanceWorkflowService
         $appetiteCheck = $this->validateRiskAppetite($risk);
 
         if (!$appetiteCheck['acceptable']) {
-            throw new \App\Exception\BusinessRule\BusinessRuleException($appetiteCheck['reason'], 'risk_appetite_exceeded');
+            throw new \App\Exception\BusinessRule\BusinessRuleException($appetiteCheck['reason'], $appetiteCheck['code'] ?? 'risk_appetite_exceeded');
         }
 
         // 3. Determine required approval level
@@ -222,11 +224,22 @@ class RiskAcceptanceWorkflowService
         $appetite = $this->riskAppetitePrioritizationService->getApplicableAppetite($risk);
 
         if (!$appetite instanceof RiskAppetite) {
-            // No appetite defined - log warning but allow
             $this->logger->warning('No risk appetite defined for tenant', [
                 'tenant_id' => $risk->getTenant()->getId(),
                 'risk_id' => $risk->getId()
             ]);
+
+            // "No data" is not "acceptable": with the appetite module on, a risk
+            // is accepted only against an approved appetite (Leitung/CISO release it).
+            // Without the module there is no appetite to configure, so nothing blocks.
+            if ($this->moduleConfiguration->isModuleActive('risk_appetite')) {
+                return [
+                    'acceptable' => false,
+                    'reason' => 'No risk appetite defined. Define and approve the risk appetite (Risikoappetit) first, then request the acceptance again.',
+                    'appetite' => null,
+                    'code' => 'risk_appetite_missing',
+                ];
+            }
 
             return [
                 'acceptable' => true,
