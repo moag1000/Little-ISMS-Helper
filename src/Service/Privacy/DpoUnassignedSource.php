@@ -19,7 +19,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * for the data protection officer (breach review, DPIA, data subject requests; GDPR Art. 37–39,
  * BDSG § 38) reach no one who may take them — the 72 h breach mail still goes to CISO and
  * top management ({@see \App\Service\IncidentEscalationWorkflowService}). Admins assign the
- * role (user management); admins do not inherit ROLE_DPO and are not asked to act in its
+ * role (user management) or state why no DPO has to be appointed (organisation settings); admins do not inherit ROLE_DPO and are not asked to act in its
  * place. Ends on its own once the role is held. Sibling of {@see \App\Service\ManagementDecision\BoardUnassignedSource}.
  */
 final class DpoUnassignedSource implements DeadlineSource
@@ -50,6 +50,12 @@ final class DpoUnassignedSource implements DeadlineSource
     /** @return list<DpoUnassigned> */
     public function findOpen(Tenant $tenant): iterable
     {
+        // A reason why no DPO has to be appointed (BDSG § 38), confirmed within a year, ends the entry;
+        // after a year it comes back so the reason is looked at again.
+        if ($tenant->isDpoNotRequiredCurrent(new \DateTimeImmutable('today'))) {
+            return [];
+        }
+
         return $this->responsibility->usersHolding($tenant, 'ROLE_DPO') === [] ? [new DpoUnassigned($tenant)] : [];
     }
 
@@ -87,7 +93,7 @@ final class DpoUnassignedSource implements DeadlineSource
 
     public function linkOf(object $item): RecordLink
     {
-        return new RecordLink('user_management_index', []);
+        return new RecordLink('admin_tenant_compliance_settings_current', []);
     }
 
     public function profile(): DeadlineProfile

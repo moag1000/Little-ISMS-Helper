@@ -6,6 +6,7 @@ namespace App\Tests\Service;
 
 use App\Entity\User;
 use App\Service\GuidedTourService;
+use App\Service\ModuleConfigurationService;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use App\Tests\Stub\PersonaResolverFactory;
@@ -188,6 +189,19 @@ class GuidedTourServiceTest extends TestCase
         $ids = array_map(static fn (array $m): string => $m['id'], $all);
         foreach (GuidedTourService::ALL_TOURS as $tourId) {
             $this->assertContains($tourId, $ids);
+        }
+    }
+
+    #[Test]
+    public function theMrisTourIsOfferedOnlyWithItsModule(): void
+    {
+        foreach ([0 => 0, 1 => 8] as $active => $expected) {
+            $modules = $this->createStub(ModuleConfigurationService::class);
+            $modules->method('isModuleActive')->willReturnCallback(static fn (string $key): bool => $key !== 'mris' || (bool) $active);
+            $service = new GuidedTourService(PersonaResolverFactory::create(), $modules);
+
+            self::assertCount($expected, $service->stepsFor(GuidedTourService::TOUR_MRIS), 'module mris ' . ($active ? 'on' : 'off'));
+            self::assertSame($expected, $service->metaFor(GuidedTourService::TOUR_MRIS)['step_count']);
         }
     }
 }

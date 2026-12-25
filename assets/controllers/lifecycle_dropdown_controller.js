@@ -14,6 +14,7 @@ import { faToast, faPrompt } from '../js/fa-alerts.js';
  *   transition-url POST /lifecycle/{type}/{id}/transition
  *   csrf          CSRF token string (lifecycle_transition intention)
  *   reason-label  Prompt text for reason_required transitions
+ *   offline-label Prompt text where nobody else could countersign (the reason names who did, outside the system)
  *   workflow      Workflow name (informational)
  *   no-transitions-text / load-error-text / conflict-text
  *                 Translated UI strings (see _lifecycle_actions.html.twig);
@@ -26,6 +27,7 @@ export default class extends Controller {
         transitionUrl: String,
         csrf:          String,
         reasonLabel:   String,
+        offlineLabel:  String,
         workflow:      String,
         noTransitionsText: String,
         loadErrorText:     String,
@@ -107,6 +109,7 @@ export default class extends Controller {
                             role="menuitem"
                             data-transition="${this._esc(t.name)}"
                             data-reason-required="${t.reason_required ? '1' : '0'}"
+                            data-offline-signature="${t.offline_signature ? '1' : '0'}"
                             data-action="click->lifecycle-dropdown#applyTransition">
                         ${this._esc(label)}${hint}
                     </button>`;
@@ -131,7 +134,8 @@ export default class extends Controller {
         let reason = null;
 
         if (needsReason) {
-            reason = await faPrompt(this.reasonLabelValue, { required: true, maxlength: 1000 });
+            const offline = btn.dataset.offlineSignature === '1' && this.offlineLabelValue !== '';
+            reason = await faPrompt(offline ? this.offlineLabelValue : this.reasonLabelValue, { required: true, maxlength: 1000 });
             if (reason === null || reason.trim() === '') {
                 // User cancelled or empty — abort silently
                 this._close();

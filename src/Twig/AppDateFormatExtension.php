@@ -21,6 +21,7 @@ use Twig\TwigFilter;
  *
  * Usage:
  *   {{ entity.createdAt|fa_date }}      → "31.12.2024" (default 'd.m.Y')
+ *   {{ item.dueDate|fa_day }}           → day of a deadline that may be a date or a timestamp (timestamps zoned)
  *   {{ entity.createdAt|fa_datetime }}  → "31.12.2024 23:59" (default 'd.m.Y H:i')
  *   {{ log.createdAt|fa_datetime(true) }} → "31.12.2024 23:59:58" (seconds, audit trails)
  *   {{ log.createdAt|fa_time }}         → "23:59" (time of a timestamp, zone applied; fa_time(true) with seconds)
@@ -58,6 +59,7 @@ final class AppDateFormatExtension extends AbstractExtension implements ResetInt
         return [
             new TwigFilter('fa_date', $this->formatDate(...)),
             new TwigFilter('fa_datetime', $this->formatDateTime(...)),
+            new TwigFilter('fa_day', $this->formatDay(...)),
             new TwigFilter('fa_time', $this->formatTime(...)),
             new TwigFilter('fa_month', $this->formatMonth(...)),
         ];
@@ -68,6 +70,24 @@ final class AppDateFormatExtension extends AbstractExtension implements ResetInt
         $date = $this->toDate($date);
         if ($date === null) {
             return self::EMPTY;
+        }
+
+        return $date->format($this->format('date_format', self::DEFAULT_DATE_FORMAT));
+    }
+
+    /**
+     * The day of a value that may be a date or a point in time (deadlines of every source in one list):
+     * a midnight value is a date column and keeps its day, any other value is a timestamp and is
+     * zoned first, so the day matches the one fa_datetime shows next to it.
+     */
+    public function formatDay(mixed $value): string
+    {
+        $date = $this->toDate($value);
+        if ($date === null) {
+            return self::EMPTY;
+        }
+        if ($date->format('H:i:s') !== '00:00:00') {
+            $date = $this->zoned($date) ?? $date;
         }
 
         return $date->format($this->format('date_format', self::DEFAULT_DATE_FORMAT));

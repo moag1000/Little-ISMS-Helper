@@ -19,6 +19,15 @@ final class ComplianceMappingHeuristicTest extends TestCase
     }
 
     #[Test]
+    public function expertReviewSupplementPairsAreHeuristicUntilApproved(): void
+    {
+        $mapping = (new ComplianceMapping())->setProvenanceSource('derived_expert_review');
+
+        self::assertTrue($mapping->isHeuristic());
+        self::assertFalse($mapping->setReviewStatus('approved')->isHeuristic());
+    }
+
+    #[Test]
     public function aPivotPairStopsBeingHeuristicOnceApproved(): void
     {
         $mapping = (new ComplianceMapping())->setProvenanceSource('derived_iso27001_pivot')->setReviewStatus('approved');

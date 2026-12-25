@@ -6469,6 +6469,8 @@ html[data-theme="dark"] .fa-drawer {
    ═══════════════════════════════════════════════════════════════════ */
 
 .fa-menu-anchor { position: relative; display: inline-block; }
+/* An open menu lies above sticky bars (section bar of detail pages, z-sticky), not below them. */
+.fa-menu-anchor:has(.fa-menu.is-open) { z-index: calc(var(--z-sticky) + 1); }
 
 .fa-menu {
     position: absolute;
@@ -6480,7 +6482,7 @@ html[data-theme="dark"] .fa-drawer {
     border-radius: var(--r-md);
     box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.18), 0 2px 8px -2px rgb(0 0 0 / 0.08);
     padding: 6px;
-    z-index: var(--z-dropdown, 1080);
+    z-index: calc(var(--z-sticky) + 1);
     opacity: 0;
     transform: translateY(-4px);
     pointer-events: none;

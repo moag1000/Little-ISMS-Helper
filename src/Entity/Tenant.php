@@ -673,6 +673,57 @@ class Tenant
         return ($this->settings['mris']['kpis_enabled'] ?? true) !== false;
     }
 
+    /**
+     * BDSG § 38: why no data protection officer has to be appointed (kept in the settings; the date is set when
+     * the reason is written or confirmed again). A reason younger than a year ends "DSB nicht bestellt" in My Day.
+     */
+    public function getDpoNotRequiredReason(): ?string
+    {
+        $reason = $this->settings['privacy']['dpo_not_required']['reason'] ?? null;
+
+        return is_string($reason) && $reason !== '' ? $reason : null;
+    }
+
+    public function getDpoNotRequiredConfirmedAt(): ?\DateTimeImmutable
+    {
+        $at = $this->settings['privacy']['dpo_not_required']['confirmed_at'] ?? null;
+
+        return is_string($at) ? (\DateTimeImmutable::createFromFormat('!Y-m-d', $at) ?: null) : null;
+    }
+
+    public function setDpoNotRequiredReason(?string $reason): static
+    {
+        $reason = trim((string) $reason);
+        if ($reason === '') {
+            unset($this->settings['privacy']['dpo_not_required']);
+
+            return $this;
+        }
+        if ($reason !== $this->getDpoNotRequiredReason()) {
+            $this->settings['privacy']['dpo_not_required'] = ['reason' => $reason, 'confirmed_at' => (new \DateTimeImmutable('today'))->format('Y-m-d')];
+        }
+
+        return $this;
+    }
+
+    /** Ticking it confirms the reason again today (the yearly check); it always reads back unticked. */
+    public function setDpoNotRequiredReconfirmed(bool $reconfirmed): static
+    {
+        if ($reconfirmed && $this->getDpoNotRequiredReason() !== null) {
+            $this->settings['privacy']['dpo_not_required']['confirmed_at'] = (new \DateTimeImmutable('today'))->format('Y-m-d');
+        }
+
+        return $this;
+    }
+
+    /** True while a stated reason, confirmed within the last twelve months, replaces the appointment. */
+    public function isDpoNotRequiredCurrent(\DateTimeImmutable $today): bool
+    {
+        $at = $this->getDpoNotRequiredConfirmedAt();
+
+        return $this->getDpoNotRequiredReason() !== null && $at !== null && $at > $today->modify('-12 months');
+    }
+
     /** Audit-log privacy switch (Admin > Organisation): off by default, new entries only. */
     public function setAuditMinimizeClientData(bool $enabled): self
     {

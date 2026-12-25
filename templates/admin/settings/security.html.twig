@@ -34,10 +34,15 @@
                                 'password_policy': {
                                     'label': 'admin.settings.security.password_settings'|trans({}, 'admin'),
                                     fields: ['password_min_length']
+                                },
+                                'mfa': {
+                                    'label': 'admin.settings.security.mfa_policy_title'|trans({}, 'admin'),
+                                    fields: ['mfa_required_roles']
                                 }
                             },
                             'col_widths': {
-                                'password_min_length': 12
+                                'password_min_length': 12,
+                                'mfa_required_roles': 12
                             },
                             'translation_domain': 'admin'
                         } %}
@@ -57,9 +62,6 @@
 
         <div class="col-lg-4">
             {{ _fa_alert.render({ variant: 'info', title: 'admin.settings.security.mfa_policy_title'|trans({}, 'admin'), body: 'admin.settings.security.mfa_policy_hint'|trans({}, 'admin') }) }}
-            <p class="mb-4">
-                <a href="{{ path('admin_tenant_compliance_settings_current') }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'admin.settings.security.mfa_policy_link'|trans({}, 'admin') }}</a>
-            </p>
             {{ _fa_alert.render({ variant: 'warning', title: 'common.warning'|trans({}, 'messages'), body: 'admin.settings.security.warning'|trans({}, 'admin') }) }}
         </div>
     </div>

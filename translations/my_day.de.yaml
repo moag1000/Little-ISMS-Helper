@@ -9,7 +9,7 @@ my_day:
         standard_dashboard: 'Standard-Dashboard'
 
     board_unassigned_title: 'Keine Leitung zugewiesen: Rolle „Leitung“ (ROLE_TOP_MGMT) in der Benutzerverwaltung vergeben, sonst bleiben Leitungsentscheidungen liegen'
-    dpo_unassigned_title: 'Kein DSB bestellt: Rolle „DSB“ (ROLE_DPO) in der Benutzerverwaltung vergeben, sonst bleiben DSB-Schritte liegen und Datenpannen gehen nur an CISO und Leitung'
+    dpo_unassigned_title: 'DSB nicht bestellt: Rolle „DSB“ (ROLE_DPO) in der Benutzerverwaltung vergeben, sonst bleiben DSB-Schritte liegen und Datenpannen gehen nur an CISO und Leitung. Besteht keine Benennungspflicht (§ 38 BDSG), die Begründung in den Organisationseinstellungen festhalten.'
     retention_title: '%count% × %type% werden gelöscht'
 
     kpi:

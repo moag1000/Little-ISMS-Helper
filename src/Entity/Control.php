@@ -16,6 +16,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Attribute\ApiReadOnlyEvidence;
+use App\Service\Control\SmallBusinessEssentials;
 use App\Util\ImmutableDate;
 use App\Attribute\ModuleField;
 use App\Entity\Trait\ControlResponsiblePersonTrait;
@@ -712,23 +713,11 @@ class Control
         return 'training_incomplete';
     }
 
-    /**
-     * Flag indicating this control is essential for small businesses (SME/KMU).
-     * Derived from the Generic Starter baseline (~31 controls out of 93).
-     */
-    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
-    #[Groups(['control:read', 'control:write'])]
-    private bool $essentialForSmallBusiness = false;
-
+    /** Essential for small organisations (SME/KMU) — by its id, see {@see SmallBusinessEssentials}. */
+    #[Groups(['control:read'])]
     public function isEssentialForSmallBusiness(): bool
     {
-        return $this->essentialForSmallBusiness;
-    }
-
-    public function setEssentialForSmallBusiness(bool $essentialForSmallBusiness): static
-    {
-        $this->essentialForSmallBusiness = $essentialForSmallBusiness;
-        return $this;
+        return SmallBusinessEssentials::includes($this->controlId);
     }
 
     /**

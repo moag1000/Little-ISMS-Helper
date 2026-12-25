@@ -35,7 +35,7 @@
     {% if document.category == 'dpa' and is_module_active('privacy') %}
         {% set _show_actions = _show_actions|merge([{ label: 'document.export.pdf'|trans({}, 'document'), variant: 'ghost', href: path('app_dpa_pdf', {id: document.id}), attrs: {'data-turbo': 'false'} }]) %}
     {% endif %}
-    {% if canEdit is defined and canEdit %}
+    {% if canEdit is defined and canEdit and (is_granted('edit', document) and (is_granted('ROLE_MANAGER') or not is_granted('ROLE_AUDITOR'))) %}
         {% set _show_actions = _show_actions|merge([{ label: 'common.edit'|trans({}, 'messages'), variant: 'ghost', icon: 'ui-edit', href: path('app_document_edit', {id: document.id}) }]) %}
     {% endif %}
     {% set _show_actions = _show_actions|merge([{ label: 'common.back_to_list'|trans({}, 'messages'), variant: 'ghost', icon: 'util-arrow-left', href: path('app_document_index') }]) %}
@@ -321,7 +321,7 @@
                         brand_name: currentTenant ? currentTenant.legalName|default(currentTenant.name)|default('') : '',
                         brand_meta: 'policy_wizard.export.cover.brand_meta'|trans({}, 'policy_wizard'),
                     }) }}
-                    {% if canEdit is defined and canEdit %}
+                    {% if canEdit is defined and canEdit and (is_granted('edit', document) and (is_granted('ROLE_MANAGER') or not is_granted('ROLE_AUDITOR'))) %}
                         <div class="mt-2">
                             <a href="{{ path('app_document_edit', {id: document.id}) }}#policy-body"
                                class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">

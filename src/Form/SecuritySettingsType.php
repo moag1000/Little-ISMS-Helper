@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Form;
 
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -18,6 +19,12 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class SecuritySettingsType extends AbstractType
 {
+    /** Roles an organisation may require a second factor for (MfaEnrollmentEnforcerSubscriber reads them with the role hierarchy). */
+    public const array MFA_ROLE_CHOICES = [
+        'ROLE_SUPER_ADMIN', 'ROLE_ADMIN', 'ROLE_GROUP_CISO', 'ROLE_CISO', 'ROLE_ISB', 'ROLE_DPO',
+        'ROLE_RISK_MANAGER', 'ROLE_COMPLIANCE_MANAGER', 'ROLE_BCM_OFFICER', 'ROLE_TOP_MGMT', 'ROLE_MANAGER', 'ROLE_AUDITOR', 'ROLE_USER',
+    ];
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -35,7 +42,17 @@ final class SecuritySettingsType extends AbstractType
                     new Assert\Range(min: 8, max: 128),
                 ],
             ])
-
+            // Second factor: who has to enrol one at the next sign-in (NIS2 Art. 21.2 j, ISO 27001 A.8.5)
+            ->add('mfa_required_roles', ChoiceType::class, [
+                'label' => 'admin.settings.security.mfa_roles',
+                'help' => 'admin.settings.security.mfa_roles_help',
+                'choices' => array_combine(self::MFA_ROLE_CHOICES, self::MFA_ROLE_CHOICES),
+                'choice_label' => static fn (string $role): string => 'admin.settings.security.mfa_role.' . $role,
+                'choice_translation_domain' => 'admin',
+                'multiple' => true,
+                'expanded' => true,
+                'required' => false,
+            ])
         ;
     }
 

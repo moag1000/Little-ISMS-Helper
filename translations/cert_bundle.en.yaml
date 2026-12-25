@@ -38,8 +38,8 @@ cert_bundle:
             open_major_findings_hint: 'Major nonconformities must be closed or accepted (ISO 27001 Clause 10.1).'
             no_risks: 'No risk assessment found'
             no_risks_hint: 'At least one documented risk assessment is required (ISO 27001 Clause 6.1.2).'
-            risk_assessment_outdated: 'Last risk assessment older than 12 months'
-            risk_assessment_outdated_hint: 'The risk assessment must be updated regularly (ISO 27001 Clause 8.2).'
+            risk_assessment_outdated: '%count% risk(s) not assessed for over 12 months'
+            risk_assessment_outdated_hint: 'An assessment is the last confirmed review of the risk, otherwise the date it was created (ISO 27001 Clause 8.2).'
             management_review_outdated: 'No management review in the last 12 months'
             management_review_outdated_hint: 'A management review must be held at least annually (ISO 27001 Clause 9.3).'
         warning:

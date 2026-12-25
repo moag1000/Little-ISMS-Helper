@@ -200,7 +200,7 @@
                                     {% else %}
                                         {% set daysAbs = (secsLeft / 86400)|abs|round(0, 'floor') %}
                                         <small class="d-block {{ overdue ? 'text-danger fw-semibold' : 'text-muted' }}">
-                                            {{ item.due_date|fa_date }} —
+                                            {{ item.due_date|fa_day }} —
                                             {% if overdue %}{{ 'my_day.item.overdue_by'|trans({'%days%': daysAbs}, 'my_day') }}
                                             {% else %}{{ 'my_day.item.due_in'|trans({'%days%': daysAbs}, 'my_day') }}{% endif %}
                                         </small>
@@ -282,10 +282,10 @@
 /* My-Day accordion — collapsed sections show only the summary (title + count).
    Density-aware spacing comes from the global body[data-density] tokens. */
 .my-day-section { border: 1px solid var(--border); border-radius: var(--radius-md, .5rem); overflow: hidden; scroll-margin-top: 4.5rem; }
-.my-day-section__summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; min-height: 44px; }
+.my-day-section__summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: flex-start; gap: .5rem; padding: .75rem 1rem; min-height: 44px; }
 .my-day-section__summary::-webkit-details-marker { display: none; }
-.my-day-section__summary::after { content: '\203A'; font-size: 1.25rem; line-height: 1; color: var(--fg-2); transition: transform .15s ease; }
-.my-day-section[open] > .my-day-section__summary::after { transform: rotate(90deg); }
+.my-day-section__summary::before { content: '\203A'; font-size: 1.25rem; line-height: 1; color: var(--fg-2); transition: transform .15s ease; flex: 0 0 auto; }
+.my-day-section[open] > .my-day-section__summary::before { transform: rotate(90deg); }
 .my-day-section__summary:hover { background: var(--surface-2); }
 .my-day-section__hint-icon { font-size: .8em; }
 body[data-density='compact'] .my-day-section__summary { padding: .4rem .75rem; }

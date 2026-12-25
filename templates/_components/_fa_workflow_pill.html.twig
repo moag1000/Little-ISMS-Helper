@@ -15,7 +15,7 @@
     {% import '_components/_status_pill.html.twig' as _pill %}
     {% set _stuck = wf.stuck|default(false) %}
     <a href="{{ path('app_workflow_instance_show', {id: wf.id}) }}" class="text-decoration-none" data-testid="list-workflow-pill"
-       title="{{ wf.step_name|default(wf.title|default('')) }}{% if wf.due_date|default(null) %} · {{ wf.due_date|fa_date }}{% endif %}">
+       title="{{ wf.step_name|default(wf.title|default('')) }}{% if wf.due_date|default(null) %} · {{ wf.due_date|fa_day }}{% endif %}">
         {{- _pill.render(
             (_stuck ? 'ui.list_workflow.overdue' : 'ui.list_workflow.running')|trans({}, 'ui'),
             _stuck ? 'danger' : 'primary',

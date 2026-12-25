@@ -210,6 +210,10 @@ class HomeController extends AbstractController
             && !$user->hasCompletedTour(GuidedTourService::TOUR_MRIS)
         ) {
             $suggestedMrisTour = $this->guidedTourService->metaFor(GuidedTourService::TOUR_MRIS);
+            // Module off: no steps are left, so nothing is offered.
+            if ($suggestedMrisTour['step_count'] === 0) {
+                $suggestedMrisTour = null;
+            }
         }
 
         return $this->render('home/dashboard.html.twig', [

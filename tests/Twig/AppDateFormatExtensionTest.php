@@ -97,7 +97,7 @@ final class AppDateFormatExtensionTest extends TestCase
     {
         $names = array_map(static fn ($f) => $f->getName(), $this->extension([])->getFilters());
 
-        self::assertSame(['fa_date', 'fa_datetime', 'fa_time', 'fa_month'], $names);
+        self::assertSame(['fa_date', 'fa_datetime', 'fa_day', 'fa_time', 'fa_month'], $names);
     }
 
     #[Test]
@@ -154,5 +154,19 @@ final class AppDateFormatExtensionTest extends TestCase
             }
         }
         self::assertSame('—', $ext->formatMonth(null));
+    }
+
+    #[Test]
+    public function dayOfAMixedDeadlineZonesTimestampsAndKeepsDateColumns(): void
+    {
+        $ext = $this->extension(['application' => ['timezone' => 'Europe/Berlin']]);
+
+        // 23:50 UTC is 00:50 the next day in Berlin: the day must match fa_datetime's.
+        $timestamp = new \DateTimeImmutable('2027-01-27 23:50:00', new \DateTimeZone('UTC'));
+        self::assertSame('28.01.2027', $ext->formatDay($timestamp));
+        self::assertStringStartsWith('28.01.2027', $ext->formatDateTime($timestamp));
+        // A date column (midnight) keeps its day.
+        self::assertSame('27.01.2027', $ext->formatDay(new \DateTimeImmutable('2027-01-27 00:00:00', new \DateTimeZone('UTC'))));
+        self::assertSame('—', $ext->formatDay(null));
     }
 }
