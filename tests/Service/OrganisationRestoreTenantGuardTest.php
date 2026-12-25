@@ -250,6 +250,9 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
             ?? (new Role())->setName('ROLE_GROUP_CISO')->setDescription('seeded')->setIsSystemRole(true);
         $this->em->persist($privilegedRole);
         $this->em->flush();
+        // Live values that differ from every default: a restore that resets instead of keeping would show.
+        $own->setSsoEnforced(true)->setApiRateLimitPerMinute(77)->setIsCorporateParent(true);
+        $this->em->flush();
         $ownId = (int) $own->getId();
         $holdingId = (int) $holding->getId();
         $colleagueId = (int) $colleague->getId();
@@ -263,6 +266,9 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
                     'isCorporateParent' => true,
                     'isActive' => false,
                     'apiRateLimitPerMinute' => 1000000,
+                    'status' => 'terminated',
+                    'ssoEnforced' => true,
+                    'azureTenantId' => 'attacker-azure',
                     // S37b: a Trust-Center link and an external AI endpoint from the file (T11, N7)
                     'publicPostureToken' => hash('sha256', 'attacker-known'),
                     'publicPostureEnabled' => true,
@@ -308,8 +314,11 @@ final class OrganisationRestoreTenantGuardTest extends KernelTestCase
 
         $ownAfter = $this->em->find(Tenant::class, $ownId);
         self::assertNull($ownAfter?->getParent(), 'the organisation is not moved under a holding');
-        self::assertFalse($ownAfter?->isCorporateParent() ?? true, 'the holding flag is not taken from the file');
+        self::assertTrue($ownAfter?->isCorporateParent() ?? false, 'the holding flag is not taken from the file');
         self::assertTrue($ownAfter?->isActive() ?? false, 'the active state is not taken from the file');
+        self::assertSame(77, $ownAfter?->getApiRateLimitPerMinute(), 'the rate limit is not taken from the file');
+        self::assertSame('active', $ownAfter?->getStatus(), 'the status is not taken from the file');
+        self::assertTrue($ownAfter?->isSsoEnforced() ?? false, 'SSO enforcement is not taken from the file');
         self::assertNull($ownAfter?->getPublicPostureToken(), 'no Trust-Center link from the file (T11)');
         self::assertFalse($ownAfter?->isPublicPostureEnabled() ?? true, 'sharing is not switched on by the file');
         self::assertArrayNotHasKey('ai', $ownAfter?->getSettings() ?? [], 'no AI endpoint from the file (N7)');

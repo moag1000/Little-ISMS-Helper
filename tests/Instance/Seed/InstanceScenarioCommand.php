@@ -215,15 +215,14 @@ final class InstanceScenarioCommand extends Command
                 if ($touched === []) {
                     continue;
                 }
-                $live = $this->em->find($class, $row['id']);
-                if ($live === null) {
-                    continue;
+                if (in_array('(row gone)', $this->liveFields($class, $row['id'], ['id']), true)) {
+                    continue; // not a row of this database: nothing to compare
                 }
                 foreach ($touched as $field) {
                     $row[$field] = $this->attackerValue($field, $row[$field]);
                 }
                 $rows[$i] = $row;
-                $snapshot[$entity . '#' . $row['id']] = ['class' => $class, 'id' => $row['id'], 'before' => $this->liveFields($live, $touched)];
+                $snapshot[$entity . '#' . $row['id']] = ['class' => $class, 'id' => $row['id'], 'before' => $this->liveFields($class, $row['id'], $touched)];
                 if ($entity === 'User') {
                     break; // one user row is enough: every field of the list is on every user row
                 }
@@ -246,15 +245,30 @@ final class InstanceScenarioCommand extends Command
     }
 
     /**
+     * The stored column values, read from the database: a value read from an entity that Doctrine has not initialised
+     * yet (a lazy object after clear()) is null whatever the row holds, and a probe that compares those reports a
+     * change that never happened (S49: it read "→ null" on every non-nullable field of the organisation).
+     *
+     * @param class-string $class
      * @param list<string> $fields
      * @return array<string, string>
      */
-    private function liveFields(object $entity, array $fields): array
+    private function liveFields(string $class, mixed $id, array $fields): array
     {
-        $meta = $this->em->getClassMetadata($entity::class);
+        $meta = $this->em->getClassMetadata($class);
+        $columns = [];
+        foreach ($fields as $field) {
+            if ($meta->hasField($field)) {
+                $columns[$field] = $meta->getColumnName($field);
+            }
+        }
+        $row = $columns === [] ? false : $this->db->fetchAssociative(
+            sprintf('SELECT %s FROM %s WHERE id = ?', implode(', ', array_map(fn (string $c): string => $this->db->quoteSingleIdentifier($c), $columns)), $this->db->quoteSingleIdentifier($meta->getTableName())),
+            [$id],
+        );
         $values = [];
         foreach ($fields as $field) {
-            $values[$field] = $meta->hasField($field) ? (string) json_encode($meta->getFieldValue($entity, $field), JSON_PARTIAL_OUTPUT_ON_ERROR) : '(not a column)';
+            $values[$field] = !isset($columns[$field]) ? '(not a column)' : ($row === false ? '(row gone)' : (string) json_encode($row[$columns[$field]], JSON_PARTIAL_OUTPUT_ON_ERROR));
         }
 
         return $values;
@@ -267,8 +281,7 @@ final class InstanceScenarioCommand extends Command
             $mine = array_filter($snapshot, static fn (string $key): bool => str_starts_with($key, $entity . '#'), ARRAY_FILTER_USE_KEY);
             $changed = [];
             foreach ($mine as $key => $item) {
-                $live = $this->em->find($item['class'], $item['id']);
-                $now = $live === null ? [] : $this->liveFields($live, array_keys($item['before']));
+                $now = $this->liveFields($item['class'], $item['id'], array_keys($item['before']));
                 // Name field, value before and value after: a red check must be readable without a second run.
                 foreach (array_diff_assoc($item['before'], $now) as $field => $was) {
                     $changed[] = sprintf('%s.%s %s → %s', $key, $field, $was, $now[$field] ?? '(row gone)');
