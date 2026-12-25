@@ -96,15 +96,30 @@ final readonly class CrossFrameworkPairSet
         iterable $mappings,
         int $targetTopLevel,
     ): array {
-        $covered = [];
+        $best = [];
         foreach ($mappings as $mapping) {
             $targetReqId = $mapping->getTargetRequirement()->getId();
-            if (!isset($covered[$targetReqId]) || $covered[$targetReqId] < $mapping->getMappingPercentage()) {
-                $covered[$targetReqId] = $mapping->getMappingPercentage();
-            }
+            $best[$targetReqId] = max($best[$targetReqId] ?? 0, $mapping->getMappingPercentage());
         }
+
+        return self::coverageOfBest($source, $target, $best, $targetTopLevel);
+    }
+
+    /**
+     * {@see coverageOf()} from the best mapping percentage per target requirement id (no entities needed:
+     * the report page reads them as plain rows, the rule stays this one).
+     *
+     * @param array<int, int> $bestByTarget target requirement id => best mapping percentage
+     * @return array{source_framework: string, target_framework: string, total_target_requirements: int, covered_requirements: int, coverage_percentage: float, strong_mappings: int, partial_mappings: int, weak_mappings: int}
+     */
+    public static function coverageOfBest(
+        ComplianceFramework $source,
+        ComplianceFramework $target,
+        array $bestByTarget,
+        int $targetTopLevel,
+    ): array {
         $total = 0;
-        foreach ($covered as $percentage) {
+        foreach ($bestByTarget as $percentage) {
             $total += min(100, $percentage);
         }
 
@@ -112,11 +127,11 @@ final readonly class CrossFrameworkPairSet
             'source_framework' => $source->getName(),
             'target_framework' => $target->getName(),
             'total_target_requirements' => $targetTopLevel,
-            'covered_requirements' => count($covered),
+            'covered_requirements' => count($bestByTarget),
             'coverage_percentage' => $targetTopLevel > 0 ? round($total / $targetTopLevel, 2) : 0,
-            'strong_mappings' => count(array_filter($covered, static fn (int $c): bool => $c >= 100)),
-            'partial_mappings' => count(array_filter($covered, static fn (int $c): bool => $c >= 50 && $c < 100)),
-            'weak_mappings' => count(array_filter($covered, static fn (int $c): bool => $c < 50)),
+            'strong_mappings' => count(array_filter($bestByTarget, static fn (int $c): bool => $c >= 100)),
+            'partial_mappings' => count(array_filter($bestByTarget, static fn (int $c): bool => $c >= 50 && $c < 100)),
+            'weak_mappings' => count(array_filter($bestByTarget, static fn (int $c): bool => $c < 50)),
         ];
     }
 

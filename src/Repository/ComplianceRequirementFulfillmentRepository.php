@@ -92,6 +92,7 @@ class ComplianceRequirementFulfillmentRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('f')
             ->join('f.requirement', 'r')
+            ->addSelect('r')
             ->where('r.framework = :framework')
             ->andWhere('f.tenant = :tenant')
             ->setParameter('framework', $complianceFramework)

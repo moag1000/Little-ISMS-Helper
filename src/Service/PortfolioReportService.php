@@ -109,11 +109,19 @@ final class PortfolioReportService
             ];
         }
 
+        // One query per framework, not one per framework and category.
+        $fulfillmentsByFramework = [];
+        foreach ($frameworks as $framework) {
+            $fulfillmentsByFramework[(string) $framework->getCode()]
+                = $this->fulfillmentRepository->findByFrameworkAndTenant($framework, $tenant);
+        }
+
         $rows = [];
         foreach (self::CATEGORIES as $category) {
             $cells = [];
             foreach ($frameworks as $framework) {
-                $cells[(string) $framework->getCode()] = $this->computeCell($framework, $tenant, $category);
+                $code = (string) $framework->getCode();
+                $cells[$code] = $this->computeCell($fulfillmentsByFramework[$code], $category);
             }
             $rows[] = [
                 'category' => $category,
@@ -179,12 +187,11 @@ final class PortfolioReportService
      * Compute a single matrix cell: average fulfillment for requirements of a
      * given NIST-CSF category within a framework for a tenant.
      *
+     * @param list<ComplianceRequirementFulfillment> $fulfillments of the framework and tenant
      * @return array{pct: int, delta: int, count: int, gaps: int}
      */
-    private function computeCell(ComplianceFramework $framework, Tenant $tenant, string $category): array
+    private function computeCell(array $fulfillments, string $category): array
     {
-        $fulfillments = $this->fulfillmentRepository->findByFrameworkAndTenant($framework, $tenant);
-
         // Non-applicable fulfilments are excluded from numerator and denominator
         // (same rule as CoverageCheckService), never counted as 100 %.
         $matching = array_values(array_filter(
@@ -235,7 +242,10 @@ final class PortfolioReportService
      */
     public function computeCellAggregate(ComplianceFramework $framework, Tenant $tenant, string $category): array
     {
-        $cell = $this->computeCell($framework, $tenant, $category);
+        $cell = $this->computeCell(
+            $this->fulfillmentRepository->findByFrameworkAndTenant($framework, $tenant),
+            $category,
+        );
         return [
             'pct' => $cell['pct'],
             'count' => $cell['count'],

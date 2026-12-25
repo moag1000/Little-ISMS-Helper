@@ -18,22 +18,42 @@ final class IsoAccessPolicyTemplate
     /** @return PolicyTemplate|null the row this call created (to remove in tearDown), null when it existed */
     public static function ensure(EntityManagerInterface $em): ?PolicyTemplate
     {
-        $existing = $em->getRepository(PolicyTemplate::class)->findOneBy(['key' => 'iso27001.access_control']);
+        return self::ensureTopic($em, 'access_control');
+    }
+
+    /**
+     * The row of any topic, built from the seed catalogue itself ({@see SeedIsoPolicyTemplatesCommand::TEMPLATES}) so a
+     * test on another topic does not depend on what an earlier test or a seed left in the table.
+     *
+     * @return PolicyTemplate|null the row this call created (to remove in tearDown), null when it existed
+     */
+    public static function ensureTopic(EntityManagerInterface $em, string $topic): ?PolicyTemplate
+    {
+        $row = null;
+        foreach (SeedIsoPolicyTemplatesCommand::TEMPLATES as $candidate) {
+            if ($candidate['topic'] === $topic) {
+                $row = $candidate;
+            }
+        }
+        if ($row === null) {
+            throw new \LogicException(sprintf('No seed template for topic "%s".', $topic));
+        }
+        $existing = $em->getRepository(PolicyTemplate::class)->findOneBy(['key' => $row['key']]);
         if ($existing instanceof PolicyTemplate) {
             return null;
         }
         $template = (new PolicyTemplate())
-            ->setKey('iso27001.access_control')
+            ->setKey($row['key'])
             ->setStandard(SeedIsoPolicyTemplatesCommand::STANDARD)
-            ->setTopic('access_control')
-            ->setDocumentType('policy')
-            ->setNormRef('A.5.15')
-            ->setTitleTranslationKey(SeedIsoPolicyTemplatesCommand::titleTranslationKey('access_control'))
-            ->setBodyTranslationKey(SeedIsoPolicyTemplatesCommand::bodyTranslationKey('access_control'))
-            ->setLinkedAnnexAControls(['A.5.15', 'A.5.16', 'A.5.17', 'A.5.18', 'A.8.2', 'A.8.3', 'A.8.4', 'A.8.5'])
-            ->setAffectedFunctions(['CISO', 'IT_OPERATIONS'])
-            ->setReviewIntervalMonths(12)
-            ->setApprovalChain(['ROLE_CISO'])
+            ->setTopic($row['topic'])
+            ->setDocumentType($row['document_type'])
+            ->setNormRef($row['norm_ref'])
+            ->setTitleTranslationKey(SeedIsoPolicyTemplatesCommand::titleTranslationKey($row['translation_topic']))
+            ->setBodyTranslationKey(SeedIsoPolicyTemplatesCommand::bodyTranslationKey($row['translation_topic']))
+            ->setLinkedAnnexAControls($row['linked_annex_a_controls'])
+            ->setAffectedFunctions($row['affected_functions'])
+            ->setReviewIntervalMonths($row['review_interval_months'])
+            ->setApprovalChain($row['approval_chain'])
             ->setIsActive(true)
             ->setVersion(1);
         $em->persist($template);
