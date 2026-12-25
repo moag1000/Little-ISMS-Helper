@@ -13,6 +13,7 @@ use App\Service\RiskAcceptanceWorkflowService;
 use App\Util\InputDate;
 use DateTimeInterface;
 use DateTimeImmutable;
+use App\Exception\BusinessRule\BusinessRuleException;
 use DomainException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -100,7 +101,7 @@ final class RiskAcceptanceRequestController extends AbstractController
                     }
 
                     return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
-                } catch (DomainException $e) {
+                } catch (DomainException | BusinessRuleException $e) {
                     $this->addFlash('error', $e->getMessage());
                 }
             }
