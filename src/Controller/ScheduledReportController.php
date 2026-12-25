@@ -38,6 +38,7 @@ class ScheduledReportController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
         private readonly ScheduledReportRunner $runner,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -220,6 +221,7 @@ class ScheduledReportController extends AbstractController
             $this->addFlash('warning', $e->getMessage());
             return $this->redirectToRoute('app_scheduled_report_show', ['id' => $report->getId()]);
         } catch (\Throwable $e) {
+            $this->logger?->warning('Scheduled report preview failed: {msg}', ['msg' => $e->getMessage()]);
             $this->addFlash('error', 'scheduled_report.flash.preview_failed');
             return $this->redirectToRoute('app_scheduled_report_show', ['id' => $report->getId()]);
         }

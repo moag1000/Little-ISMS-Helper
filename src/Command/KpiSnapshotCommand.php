@@ -301,8 +301,9 @@ class KpiSnapshotCommand
                         $data['mris_' . $kpi['id']] = $kpi['value'];
                     }
                 }
-            } catch (\Throwable) {
-                // MRIS-Tabellen evtl. nicht migriert — Snapshot bleibt ohne MRIS-Daten.
+            } catch (\Throwable $e) {
+                // MRIS tables maybe not migrated — snapshot continues without MRIS KPIs.
+                $this->logger?->warning('KPI snapshot: MRIS KPIs skipped: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 

@@ -54,7 +54,7 @@ final class MappingLibraryLoader
         foreach (glob($dir . '/*.yaml') ?: [] as $absPath) {
             try {
                 $payload = Yaml::parseFile($absPath);
-            } catch (\Throwable) {
+            } catch (\Symfony\Component\Yaml\Exception\ParseException) {
                 continue;
             }
             $library = $payload['library'] ?? null;

@@ -261,11 +261,7 @@ class AuditController extends AbstractController
         $plannedDate = null;
         $plannedDateRaw = trim((string) $request->request->get('planned_date', ''));
         if ($plannedDateRaw !== '') {
-            try {
-                $plannedDate = new \DateTimeImmutable($plannedDateRaw);
-            } catch (\Throwable) {
-                $plannedDate = null;
-            }
+            $plannedDate = \App\Util\InputDate::parse($plannedDateRaw);
         }
 
         $titleOverride = trim((string) $request->request->get('title', ''));

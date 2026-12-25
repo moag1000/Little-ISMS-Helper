@@ -32,6 +32,7 @@ class SecurityController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly LandingRoute $landingRoute,
         private readonly PublicUrlGenerator $publicUrls,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -103,7 +104,8 @@ class SecurityController extends AbstractController
                 ['openid', 'email', 'profile'],
                 AzureOAuthAuthenticator::redirectOptions($this->publicUrls),
             );
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Azure login redirect failed: {msg}', ['msg' => $e->getMessage()]);
             $this->addFlash('error', $this->translator->trans('security.error.azure_login_error', [], 'messages'));
 
             return $this->redirectToRoute('app_login');

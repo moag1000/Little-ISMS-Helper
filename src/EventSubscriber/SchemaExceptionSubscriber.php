@@ -92,9 +92,11 @@ final class SchemaExceptionSubscriber
             $pending = (int) ($status['migration_status']['pending'] ?? 0);
             $drift = (int) ($status['schema_drift']['count'] ?? 0);
             $destructive = $status['schema_drift']['destructive'] ?? [];
-        } catch (\Throwable) {
-            // If even reading status fails, the schema is presumably very
-            // broken — keep the redirect to give the user a recovery path.
+        } catch (\Throwable $e) {
+            // Schema presumably very broken — keep the redirect as a recovery path.
+            $this->logger->warning('SchemaExceptionSubscriber: maintenance status unavailable: {msg}', [
+                'msg' => $e->getMessage(),
+            ]);
             $pending = 1;
             $drift = 0;
             $destructive = [];

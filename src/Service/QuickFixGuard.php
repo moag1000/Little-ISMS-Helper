@@ -95,8 +95,8 @@ class QuickFixGuard
         }
         try {
             return $this->security?->isGranted('ROLE_SUPER_ADMIN') ?? false;
-        } catch (\Throwable) {
-            // Broken user table / session: fall back to the token path only.
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Super-admin check unavailable: {msg}', ['msg' => $e->getMessage()]);
             return false;
         }
     }
@@ -254,7 +254,8 @@ class QuickFixGuard
         // Failing-closed to defaults keeps the guard usable.
         try {
             return $this->settings->getSetting('quick_fix', $key, $default);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Quick-Fix setting unavailable: {msg}', ['msg' => $e->getMessage()]);
             return $default;
         }
     }

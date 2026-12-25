@@ -349,7 +349,7 @@ final class DataImportService
                 }
                 try {
                     $loaded[$key] = Yaml::parseFile($path);
-                } catch (\Throwable) {
+                } catch (\Symfony\Component\Yaml\Exception\ParseException) {
                     $loaded[$key] = null;
                 }
             }

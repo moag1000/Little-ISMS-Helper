@@ -66,6 +66,7 @@ class FrameworkMaturityService
         private readonly ?InternalAuditRepository $auditRepository = null,
         private readonly ?KpiSnapshotRepository $kpiSnapshotRepository = null,
         private readonly ?ComplianceRequirementFulfillmentRepository $fulfillmentRepository = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -104,7 +105,9 @@ class FrameworkMaturityService
         }
         try {
             return $this->countAudits($tenant);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Framework maturity audit count unavailable: {msg}', ['msg' => $e->getMessage()]);
+
             return 0;
         }
     }
@@ -243,7 +246,9 @@ class FrameworkMaturityService
             $qb = $this->kpiSnapshotRepository->createQueryBuilder('s')
                 ->select('MIN(s.snapshotDate) AS firstSnap, MAX(s.snapshotDate) AS lastSnap');
             $row = $qb->getQuery()->getOneOrNullResult();
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Framework maturity audit count unavailable: {msg}', ['msg' => $e->getMessage()]);
+
             return 0;
         }
         if (!is_array($row) || empty($row['firstSnap']) || empty($row['lastSnap'])) {

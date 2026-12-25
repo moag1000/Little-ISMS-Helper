@@ -74,8 +74,9 @@ class PostUpdateRunner
     {
         try {
             return (bool) $this->settings->getSetting(self::SETTING_CATEGORY, self::SETTING_KEY, true);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
             // Settings table may be the thing that is behind: default is on.
+            $this->logger->warning('Post-update setting unavailable: {msg}', ['msg' => $e->getMessage()]);
             return true;
         }
     }

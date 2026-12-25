@@ -32,6 +32,7 @@ class SuggestionResponsibility
         #[AutowireIterator('app.suggestion_kind')] private readonly iterable $kindIterator,
         private readonly EntityManagerInterface $entityManager,
         private readonly ?SuggestionTargetAccess $targetAccess = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -57,7 +58,8 @@ class SuggestionResponsibility
 
         try {
             $record = $this->entityManager->find($class, $id);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Suggestion subject unavailable: {msg}', ['msg' => $e->getMessage()]);
             return null;
         }
 

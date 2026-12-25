@@ -37,6 +37,7 @@ class SchemaMaintenanceService
         private readonly AuditLogger $auditLogger,
         private readonly \Doctrine\Persistence\ManagerRegistry $managerRegistry,
         private readonly ?\App\Doctrine\EntityManagerRecovery $entityManagerRecovery = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -116,8 +117,8 @@ class SchemaMaintenanceService
         $entityDriftStatements = [];
         try {
             $entityDriftStatements = $this->getEntityVsDbDrift();
-        } catch (\Throwable) {
-            // Non-fatal — entity_drift.count stays 0.
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Entity drift unavailable: {msg}', ['msg' => $e->getMessage()]);
         }
 
         return [
@@ -147,7 +148,8 @@ class SchemaMaintenanceService
             return count(
                 $this->migrationsDependencyFactory->getMetadataStorage()->getExecutedMigrations()->getItems(),
             );
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Executed migrations unavailable: {msg}', ['msg' => $e->getMessage()]);
             return 0;
         }
     }
@@ -875,7 +877,8 @@ class SchemaMaintenanceService
         try {
             $latest = $this->migrationsDependencyFactory->getVersionAliasResolver()->resolveVersionAlias('latest');
             $plan = $this->migrationsDependencyFactory->getMigrationPlanCalculator()->getPlanUntilVersion($latest);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Pending migrations unavailable: {msg}', ['msg' => $e->getMessage()]);
             return [];
         }
 

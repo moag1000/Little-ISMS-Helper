@@ -81,7 +81,7 @@ final class ActivityFeed
     {
         try {
             return $this->urlGenerator->generate($route, $params);
-        } catch (\Throwable) {
+        } catch (\Symfony\Component\Routing\Exception\ExceptionInterface) {
             return null;
         }
     }

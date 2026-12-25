@@ -172,8 +172,9 @@ final class SampleDataPurgeCommand
         if ($orphanRows > 0) {
             try {
                 $this->entityManager->flush();
-            } catch (\Throwable) {
-                // Best-effort cleanup: tracking rows that could not be flushed are picked up by the next purge run.
+            } catch (\Throwable $e) {
+                // Best-effort cleanup: the next purge run picks up unflushed tracking rows.
+                $io->warning('Orphan tracking-row cleanup failed: ' . $e->getMessage());
             }
             $io->writeln(sprintf('  Cleaned %d orphan tracking-row(s) pointing at non-existent entities.', $orphanRows));
         }
