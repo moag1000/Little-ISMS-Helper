@@ -146,6 +146,24 @@ class AuditLogger
         $this->callerLoggedDeletes = max(0, $this->callerLoggedDeletes - 1);
     }
 
+    /**
+     * Runs $work (remove + flush) while the caller writes the trail of the deletes itself, so the Doctrine
+     * subscriber stays silent and the entry the caller writes (with its domain snapshot) is the only one.
+     *
+     * @template T
+     * @param callable(): T $work
+     * @return T
+     */
+    public function withDeletesLoggedByCaller(callable $work): mixed
+    {
+        $this->beginCallerLoggedDeletes();
+        try {
+            return $work();
+        } finally {
+            $this->endCallerLoggedDeletes();
+        }
+    }
+
     public function areDeletesLoggedByCaller(): bool
     {
         return $this->callerLoggedDeletes > 0;
@@ -547,6 +565,8 @@ class AuditLogger
         'Consent',
         'Person',
         'DataProtectionImpactAssessment',
+        'User',
+        'TrainingParticipation',
     ];
 
     /**

@@ -393,6 +393,20 @@ final class AuditLogSubscriber implements ResetInterface
         'UnavailabilityCalendar',
         'RoadmapGroup',
         'RoadmapTask',
+        // S46 Folge 4: records the UI path used to log by hand (now every writer is audited, once)
+        'DataProtectionImpactAssessment',
+        'ProcessingActivity',
+        'CorrectiveAction',
+        'AuditFinding',
+        'AuditProgram',
+        'SupplierCriticalityLevel',
+        'IncidentSlaConfig',
+        'RiskApprovalConfig',
+        'ManagementDecision',
+        'Person',
+        'ThreatLedPenetrationTest',
+        'Location',
+        'ActionItem',
     ];
 
     /**

@@ -118,7 +118,7 @@ final class BulkDeleteServiceTransactionTest extends KernelTestCase
         self::assertSame(
             4,
             (int) $this->conn->fetchOne(
-                "SELECT COUNT(*) FROM audit_log WHERE id > ? AND entity_type = 'ProcessingActivity'",
+                "SELECT COUNT(*) FROM audit_log WHERE id > ? AND entity_type = 'ProcessingActivity' AND action <> 'create'",
                 [$this->auditLogHighWater],
             ),
             'one logBulk batch: 1 batch entry + 3 per-entity entries',
@@ -381,7 +381,7 @@ final class BulkDeleteServiceTransactionTest extends KernelTestCase
     private function countNewAuditRows(): int
     {
         return (int) $this->conn->fetchOne(
-            "SELECT COUNT(*) FROM audit_log WHERE id > ? AND entity_type = 'ProcessingActivity'",
+            "SELECT COUNT(*) FROM audit_log WHERE id > ? AND entity_type = 'ProcessingActivity' AND action <> 'create'",
             [$this->auditLogHighWater],
         );
     }

@@ -9,7 +9,6 @@ use App\Entity\ProcessingActivity;
 use App\Enum\DpiaStatus;
 use App\Repository\DataProtectionImpactAssessmentRepository;
 use App\Repository\UserRepository;
-use App\Service\AuditLogger;
 use App\Service\AutoReactionService;
 use App\Service\EmailNotificationService;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
@@ -77,7 +76,6 @@ final class AutoReactionDpiaSuggestListener implements ResetInterface
         private readonly ?EmailNotificationService $emailNotifier = null,
         private readonly ?UserRepository $userRepository = null,
         private readonly ?DataProtectionImpactAssessmentRepository $dpiaRepository = null,
-        private readonly ?AuditLogger $auditLogger = null,
         private readonly ?EntityManagerRecovery $entityManagerRecovery = null,
     ) {
     }
@@ -183,16 +181,6 @@ final class AutoReactionDpiaSuggestListener implements ResetInterface
             'processing_activity_id' => $activity->getId(),
             'dpia_id' => $dpia->getId(),
         ]);
-        $this->auditLogger?->logCreate(
-            'DataProtectionImpactAssessment',
-            $dpia->getId(),
-            [
-                'reference_number' => $dpia->getReferenceNumber(),
-                'title' => $dpia->getTitle(),
-                'processing_activity_id' => $activity->getId(),
-            ],
-            'DPIA auto-suggested: ' . $dpia->getReferenceNumber(),
-        );
 
         // (ISO 27001 Cl.7.4 / GDPR Art.35): Notify DPO so the
         // auto-suggested skeleton enters the DPO's queue immediately.

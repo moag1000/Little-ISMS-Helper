@@ -352,8 +352,10 @@ final class DataSubjectRequestService
             null
         );
 
-        $this->entityManager->remove($request);
-        $this->entityManager->flush();
+        $this->auditLogger->withDeletesLoggedByCaller(function () use ($request): void {
+            $this->entityManager->remove($request);
+            $this->entityManager->flush();
+        });
 
         $this->logger->info('Data subject request deleted', ['id' => $id]);
     }

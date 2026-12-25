@@ -11,7 +11,6 @@ use App\Entity\User;
 use App\Form\PersonType;
 use App\Repository\PersonRepository;
 use App\Repository\UserRepository;
-use App\Service\AuditLogger;
 use App\Util\ListQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,7 +30,6 @@ class PersonController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
         private readonly Security $security,
-        private readonly AuditLogger $auditLogger,
     ) {
     }
     #[Route('/person', name: 'app_person_index', methods: ['GET'])]
@@ -176,13 +174,6 @@ class PersonController extends AbstractController
         if ($after === $before) {
             return;
         }
-        $this->auditLogger->logUpdate(
-            'Person',
-            $person->getId(),
-            ['linkedUser' => $before],
-            ['linkedUser' => $after],
-            'Person linked to user account changed',
-        );
     }
 
     #[Route('/person/{id}/delete', name: 'app_person_delete', requirements: ['id' => '\d+'], methods: ['POST'])]

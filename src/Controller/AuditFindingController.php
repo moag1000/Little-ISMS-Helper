@@ -15,7 +15,6 @@ use App\Repository\CommentRepository;
 use App\Repository\InternalAuditRepository;
 use App\Repository\UserRepository;
 use App\Security\Voter\AuditWorkVoter;
-use App\Service\AuditLogger;
 use App\Controller\Trait\InPageFormTrait;
 use App\Service\Clone\AuditFindingCloner;
 use App\Service\Nonconformity\AutoTaskCreator;
@@ -46,7 +45,6 @@ class AuditFindingController extends AbstractController
         private readonly AuditFindingRepository $repository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
-        private readonly AuditLogger $auditLogger,
         private readonly AutoTaskCreator $autoTaskCreator,
         private readonly Security $security,
         private readonly UserRepository $userRepository,
@@ -161,12 +159,6 @@ class AuditFindingController extends AbstractController
             // Auto-create CorrectiveAction tasks for linked requirements.
             $this->autoTaskCreator->createTasksForLinkedRequirements($finding);
 
-            $this->auditLogger->logCreate(
-                'AuditFinding',
-                $finding->getId(),
-                ['title' => $finding->getTitle(), 'severity' => $finding->getSeverity()],
-                'AuditFinding created'
-            );
 
             $this->addFlash('success', 'audit_finding.flash.created');
 
@@ -273,13 +265,6 @@ class AuditFindingController extends AbstractController
         $this->entityManager->persist($finding);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate(
-            'AuditFinding',
-            $finding->getId(),
-            ['title' => $finding->getTitle(), 'severity' => $finding->getSeverity(), 'source' => 'quick-capture'],
-            'AuditFinding created via quick-capture modal'
-        );
-
         $this->addFlash('success', 'audit_finding.flash.created');
         return $this->redirectToRoute('app_audit_show', ['id' => $audit->getId()]);
     }
@@ -361,13 +346,6 @@ class AuditFindingController extends AbstractController
         );
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate(
-            entityType: 'AuditFinding',
-            entityId: $clone->getId(),
-            newValues: ['cloned_from_id' => $finding->getId(), 'title' => $clone->getTitle()],
-            description: 'Cloned from AuditFinding #' . $finding->getId(),
-        );
-
         $this->addFlash('success', 'audit_finding.clone.success');
         return $this->redirectToRoute('app_audit_finding_edit', ['id' => $clone->getId()]);
     }
@@ -387,13 +365,6 @@ class AuditFindingController extends AbstractController
             // Auto-create CorrectiveAction tasks for linked requirements (idempotent).
             $this->autoTaskCreator->createTasksForLinkedRequirements($finding);
 
-            $this->auditLogger->logUpdate(
-                'AuditFinding',
-                $finding->getId(),
-                [],
-                ['status' => $finding->getStatus(), 'severity' => $finding->getSeverity()],
-                'AuditFinding updated'
-            );
 
             $this->addFlash('success', 'audit_finding.flash.updated');
 
@@ -442,7 +413,6 @@ class AuditFindingController extends AbstractController
         }
 
         $id = $finding->getId();
-        $this->auditLogger->logDelete('AuditFinding', $id, ['title' => $finding->getTitle()], 'AuditFinding deleted');
 
         $this->entityManager->remove($finding);
         $this->entityManager->flush();

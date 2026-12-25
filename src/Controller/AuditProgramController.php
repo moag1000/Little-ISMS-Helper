@@ -15,7 +15,6 @@ use App\Lifecycle\InvalidTransitionException;
 use App\Lifecycle\LifecycleService;
 use App\Repository\AuditProgramRepository;
 use App\Security\Voter\RecordResponsibleVoter;
-use App\Service\AuditLogger;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
 use App\Util\ListQuery;
@@ -50,7 +49,6 @@ class AuditProgramController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
-        private readonly AuditLogger $auditLogger,
         private readonly ModuleConfigurationService $moduleService,
         private readonly LifecycleService $lifecycleService,
     ) {
@@ -139,12 +137,6 @@ class AuditProgramController extends AbstractController
             $this->entityManager->persist($program);
             $this->entityManager->flush();
 
-            $this->auditLogger->logCreate(
-                'AuditProgram',
-                $program->getId(),
-                ['name' => $program->getName()],
-            );
-
             $this->flashSuccess('audit_program.success.created');
 
             if ($this->isTurboFrameRequest($request)) {
@@ -190,13 +182,6 @@ class AuditProgramController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $auditProgram->setUpdatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
-
-            $this->auditLogger->logUpdate(
-                'AuditProgram',
-                $auditProgram->getId(),
-                [],
-                ['name' => $auditProgram->getName()],
-            );
 
             $this->flashSuccess('audit_program.success.updated');
 
@@ -311,7 +296,6 @@ class AuditProgramController extends AbstractController
         $this->entityManager->remove($auditProgram);
         $this->entityManager->flush();
 
-        $this->auditLogger->logDelete('AuditProgram', $id, ['name' => $name]);
         $this->flashSuccess('audit_program.success.deleted');
 
         return $this->redirectToRoute('app_audit_program_index', ['_locale' => $request->getLocale()]);

@@ -18,7 +18,6 @@ final class CorrectiveActionService
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly AuditLogger $auditLogger,
     ) {
     }
 
@@ -30,16 +29,6 @@ final class CorrectiveActionService
         $this->entityManager->persist($action);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate(
-            'CorrectiveAction',
-            $action->getId(),
-            [
-                'title'          => $action->getTitle(),
-                'status'         => $action->getStatus(),
-                'previousCapaId' => $action->getPreviousCapa()?->getId(),
-            ],
-            'CorrectiveAction created'
-        );
     }
 
     /**
@@ -49,13 +38,6 @@ final class CorrectiveActionService
     {
         $this->entityManager->flush();
 
-        $this->auditLogger->logUpdate(
-            'CorrectiveAction',
-            $action->getId(),
-            [],
-            ['status' => $action->getStatus()],
-            'CorrectiveAction updated'
-        );
     }
 
     /**
@@ -64,12 +46,6 @@ final class CorrectiveActionService
      */
     public function delete(CorrectiveAction $action): void
     {
-        $this->auditLogger->logDelete(
-            'CorrectiveAction',
-            $action->getId(),
-            ['title' => $action->getTitle()],
-            'CorrectiveAction deleted'
-        );
         $this->entityManager->remove($action);
         $this->entityManager->flush();
     }
