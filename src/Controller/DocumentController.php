@@ -425,7 +425,7 @@ class DocumentController extends AbstractController
         );
         $response->headers->set('Content-Type', 'application/zip');
         if ($result['failed'] !== []) {
-            $response->headers->set('X-Documents-Skipped', (string) count($result['failed']));
+            $response->headers->set('X-Documents-Skipped', implode(',', $result['failed']));
         }
         $response->deleteFileAfterSend(true);
         return $response;

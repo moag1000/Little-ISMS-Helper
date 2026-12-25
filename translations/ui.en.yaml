@@ -209,6 +209,7 @@ ui:
             delete_error: 'Deleting failed'
             delete_success: '%count% %entity% deleted.'
             export_error: 'Export failed'
+            export_skipped: '%count% document(s) skipped because the PDF could not be generated: %names%'
             export_success: Exported.
             items: 'items'
             no_tags_selected: 'No tags selected.'
