@@ -370,6 +370,7 @@ lifecycle:
 
     confirm:
         reason_required: 'Bitte Begründung angeben'
+        offline_signature: 'Wer hat außerhalb des Systems gegengezeichnet? (Name und Datum)'
     dropdown:
         no_transitions: 'Keine Statuswechsel verfügbar.'
         load_error: 'Statuswechsel konnten nicht geladen werden.'

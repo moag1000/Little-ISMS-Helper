@@ -112,6 +112,7 @@ class SystemSettingsController extends AbstractController
         }
         $settings = [
             'password_min_length' => $this->systemSettingsRepository->getSetting('security', 'password_min_length', 8),
+            'mfa_required_roles' => $this->mfaRequiredRoles(),
         ];
 
         $form = $this->createForm(SecuritySettingsType::class, $settings);
@@ -130,6 +131,16 @@ class SystemSettingsController extends AbstractController
                 $user
             );
 
+            // One list, one writer: MfaEnrollmentEnforcerSubscriber reads exactly this key.
+            $this->systemSettingsRepository->setSetting(
+                'security',
+                'mfa_required_roles',
+                array_values(array_intersect(SecuritySettingsType::MFA_ROLE_CHOICES, (array) ($formData['mfa_required_roles'] ?? []))),
+                false,
+                'Roles that must enrol a second factor',
+                $user
+            );
+
             $this->addFlash('success', 'admin.settings.saved');
             return $this->redirectToRoute('admin_settings_security');
         }
@@ -141,5 +152,14 @@ class SystemSettingsController extends AbstractController
         return $this->render('admin/settings/security.html.twig', [
             'form' => $form,
         ], new Response(status: $status));
+    }
+
+    /** @return list<string> the stored roles (array or JSON string, as the enforcer decodes it) */
+    private function mfaRequiredRoles(): array
+    {
+        $raw = $this->systemSettingsRepository->getSetting('security', 'mfa_required_roles', []);
+        $decoded = is_array($raw) ? $raw : json_decode((string) $raw, true);
+
+        return is_array($decoded) ? array_values(array_filter($decoded, 'is_string')) : [];
     }
 }

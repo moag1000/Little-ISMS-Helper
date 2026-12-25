@@ -28,7 +28,6 @@ control:
     last_review_date: Letzte Überprüfung
     next_review_date: Nächste Überprüfung
     protected_assets: Geschützte Assets
-    essential_for_small_business: Wesentlich für KMU
     effectiveness: Wirksamkeit
     control_type: Maßnahmentyp (NIST)
     automation_level: Automatisierungsgrad

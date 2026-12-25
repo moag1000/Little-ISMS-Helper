@@ -172,7 +172,8 @@ final class GuidedTourService
             self::TOUR_RISK_MANAGER => $this->riskManagerSteps(),
             self::TOUR_BCM => $this->bcmSteps(),
             self::TOUR_DPO => $this->dpoSteps(),
-            self::TOUR_MRIS => $this->mrisSteps(),
+            // The whole tour belongs to the module: a step that forgot its `module` key must not stay behind.
+            self::TOUR_MRIS => array_map(static fn (array $step): array => $step + ['module' => 'mris'], $this->mrisSteps()),
             self::TOUR_MAPPING => $this->mappingSteps(),
             default => [],
         };

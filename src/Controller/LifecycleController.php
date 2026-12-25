@@ -146,7 +146,11 @@ class LifecycleController extends AbstractController
         } catch (ReasonRequiredException $e) {
             return $this->jsonError(422, 'reason_required', $e->getMessage());
         } catch (FourEyesRequiredException $e) {
-            return $this->jsonError(422, 'four_eyes_required', $e->getMessage(), [
+            $known = in_array($e->reasonCode, ['same_user', 'missing_approver', 'approver_lacks_role'], true);
+
+            return $this->jsonError(422, 'four_eyes_required', $known
+                ? $this->translator->trans('approval.error.four_eyes.' . $e->reasonCode, [], 'workflows')
+                : $e->getMessage(), [
                 'reason_code' => $e->reasonCode,
             ]);
         } catch (InvalidTransitionException $e) {
@@ -316,13 +320,20 @@ class LifecycleController extends AbstractController
                 continue;
             }
             $effective = $this->resolver->resolve($entity, $mapping['workflow'], $t->getName());
+            $fourEyes = (bool) ($effective['four_eyes'] ?? false);
+            // Nobody else could countersign here (one-person organisation): the actor signs alone and
+            // names, in the reason, who countersigned outside the system — the dropdown has to ask for it.
+            $actor = $this->getUser();
+            $offline = $fourEyes && $actor instanceof User
+                && !$this->countersign->needsCountersign($entity, $mapping['workflow'], $t->getName(), $actor);
             $allowed[] = [
                 'name' => $t->getName(),
                 'to' => $t->getTos()[0] ?? null,
                 'label' => $this->label('lifecycle.transition.' . $t->getName()),
                 'to_label' => isset($t->getTos()[0]) ? $this->label('lifecycle.' . $t->getTos()[0]) : null,
-                'reason_required' => (bool) ($effective['reason_required'] ?? false),
-                'four_eyes_required' => (bool) ($effective['four_eyes'] ?? false),
+                'reason_required' => (bool) ($effective['reason_required'] ?? false) || $offline,
+                'offline_signature' => $offline,
+                'four_eyes_required' => $fourEyes,
                 'roles' => $effective['roles'] ?? [],
             ];
         }

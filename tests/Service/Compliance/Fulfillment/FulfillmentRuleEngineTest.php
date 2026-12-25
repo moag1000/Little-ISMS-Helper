@@ -129,6 +129,17 @@ final class FulfillmentRuleEngineTest extends TestCase
     }
 
     #[Test]
+    public function aSupplementaryPairOfTheExpertReviewIsAHintToo(): void
+    {
+        $this->control('5.1', 'implemented');
+        $source = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
+        $target = $this->requirement('BSI-GSPP', 'GS.1');
+        $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_EXPERT_REVIEW);
+
+        self::assertNull($this->engine()->derive($target, $this->tenant), 'proposals for review do not count until confirmed');
+    }
+
+    #[Test]
     public function aDerivedPairTheCatalogueApprovedCounts(): void
     {
         $this->control('5.1', 'implemented');

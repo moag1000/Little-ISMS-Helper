@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use App\Controller\Admin\SystemSettings\DataRetentionController;
 use App\Form\Type\JsonBuilderType;
 use App\Service\Reminder\ReminderSettings;
@@ -194,6 +195,20 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
                 'translation_domain' => 'admin',
                 'constraints' => [new Assert\Length(max: 255)],
             ])
+            ->add('dpoNotRequiredReason', TextareaType::class, [
+                'label' => 'admin.tenant_settings.dpo_not_required_reason',
+                'help' => 'admin.tenant_settings.dpo_not_required_reason_help',
+                'required' => false,
+                'translation_domain' => 'admin',
+                'attr' => ['rows' => 3],
+                'constraints' => [new Assert\Length(max: 2000)],
+            ])
+            ->add('dpoNotRequiredReconfirmed', CheckboxType::class, [
+                'getter' => static fn (Tenant $tenant): bool => false,
+                'label' => 'admin.tenant_settings.dpo_not_required_reconfirmed',
+                'required' => false,
+                'translation_domain' => 'admin',
+            ])
             ->add('riskMethodology', ChoiceType::class, [
                 'label' => 'admin.tenant_settings.risk_methodology',
                 'help' => 'admin.tenant_settings.risk_methodology_help',
@@ -332,7 +347,7 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
         return [
             'defaults'              => ['locale', 'timezone', 'reminderDigestHour', 'tlpDefault', 'auditMinimizeClientData'],
             'address'               => ['addressStreet', 'addressPostalCode', 'addressCity', 'addressCountry', 'controllerEmail', 'controllerPhone', 'legalRepresentative'],
-            'privacy'               => ['dpoContactName', 'dpoContactEmail', 'dpoAppointmentDate', 'dpoIsExternal', 'dpoAuthorityNotifiedAt', 'dpoDeputyName', 'representativeName', 'representativeContact'],
+            'privacy'               => ['dpoContactName', 'dpoContactEmail', 'dpoAppointmentDate', 'dpoIsExternal', 'dpoAuthorityNotifiedAt', 'dpoDeputyName', 'dpoNotRequiredReason', 'dpoNotRequiredReconfirmed', 'representativeName', 'representativeContact'],
             'risk_assessment'       => ['riskMethodology', 'wizardMaturityTarget'],
             'entity_classification' => ['doraEntityCategory'],
             'advanced'              => ['supervisoryAuthorities', 'dataRetentionPolicies', 'csirtEndpoints', 'crisisTeamOnCall'],

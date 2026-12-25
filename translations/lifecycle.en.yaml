@@ -368,6 +368,7 @@ lifecycle:
 
     confirm:
         reason_required: 'Please provide a reason'
+        offline_signature: 'Who countersigned outside the system? (name and date)'
     dropdown:
         no_transitions: 'No transitions available.'
         load_error: 'Could not load transitions.'

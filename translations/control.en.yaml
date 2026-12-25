@@ -28,7 +28,6 @@ control:
     last_review_date: Last Review Date
     next_review_date: Next Review Date
     protected_assets: Protected Assets
-    essential_for_small_business: Essential for SME
     effectiveness: Effectiveness
     control_type: Control Type (NIST)
     automation_level: Automation Level

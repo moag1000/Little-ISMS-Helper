@@ -27,6 +27,12 @@ class ComplianceMapping
      */
     public const string PROVENANCE_DERIVED_PIVOT = 'derived_iso27001_pivot';
 
+    /**
+     * Provenance of the supplementary pairs Kompendium → Grundschutz++ (two reviews plus an arbitration, published
+     * by this project, not by the BSI): proposals for review like the pivot pairs, never counted unconfirmed.
+     */
+    public const string PROVENANCE_DERIVED_EXPERT_REVIEW = 'derived_expert_review';
+
     /** Allowed `mappingType` values (form choices, mapping wizard, CSV import). */
     public const MAPPING_TYPES = ['weak', 'partial', 'full', 'exceeds'];
 
@@ -798,7 +804,7 @@ class ComplianceMapping
 
     public function isHeuristic(): bool
     {
-        return $this->provenanceSource === self::PROVENANCE_DERIVED_PIVOT
+        return \in_array($this->provenanceSource, [self::PROVENANCE_DERIVED_PIVOT, self::PROVENANCE_DERIVED_EXPERT_REVIEW], true)
             && $this->reviewStatus !== 'approved';
     }
     public function setProvenanceSource(?string $v): static
