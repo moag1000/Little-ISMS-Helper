@@ -96,6 +96,15 @@ final class AdminHubCatalog
                         'route' => 'app_location_index',
                         'requiredAttribute' => 'ADMIN_OWN_TENANT',
                     ],
+                    // scope: own tenant departments (master data behind processing activities and assets)
+                    [
+                        'key' => 'departments',
+                        'icon' => 'fa-icon--nav-people',
+                        'label' => 'admin.hub.module.departments.label',
+                        'description' => 'admin.hub.module.departments.desc',
+                        'route' => 'admin_department_index',
+                        'requiredAttribute' => 'ADMIN_OWN_TENANT',
+                    ],
                     // scope: own-tenant brand assets (logo, colors, e-mail header)
                     [
                         'key' => 'tenant_branding',
