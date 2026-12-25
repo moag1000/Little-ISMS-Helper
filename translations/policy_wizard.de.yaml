@@ -1,4 +1,5 @@
 policy_wizard:
+    annex_a_not_applicable_reason: 'Richtlinien-Assistent, Lauf #%run%: bei der Risikoklassifizierung als nicht anwendbar markiert. Begründung im SoA ergänzen.'
     topic_generate:
         title: 'Einzelne Richtlinie erzeugen'
         intro: 'Erzeugt eine Richtlinie aus den Angaben Ihres letzten Laufs, dem Sicherheitsprofil und dem Pflichtenkalender, ohne die Schritte des Assistenten. Danach folgen auf der Dokumentseite „Zur Prüfung“ und „Freigeben“.'

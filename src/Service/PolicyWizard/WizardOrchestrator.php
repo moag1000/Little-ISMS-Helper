@@ -18,6 +18,7 @@ use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Policy-Wizard — public façade that drives a wizard run.
@@ -59,6 +60,7 @@ final class WizardOrchestrator
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?CrossStepConsistencyValidator $consistencyValidator = null,
         private readonly ?AnnexAApplicabilityApplierInterface $annexAApplicabilityApplier = null,
+        private readonly ?TranslatorInterface $translator = null,
     ) {
     }
 
@@ -232,20 +234,6 @@ final class WizardOrchestrator
 
         $step->persist($run, $result['normalised_input']);
 
-        // Early-apply Annex-A applicability: when the user
-        // submits STEP_RISK_CLASSIFICATION we immediately flip Control.applicable
-        // so the SoA reflects their intent without waiting for wizard-complete.
-        // Wizard's explicit submit IS authoritative — see AnnexAApplicabilityApplier.
-        if ($stepKey === WizardStepKeys::STEP_RISK_CLASSIFICATION
-            && $this->annexAApplicabilityApplier !== null
-            && $run->getTenant() !== null
-        ) {
-            $annexMap = $result['normalised_input']['annex_a_applicability'] ?? [];
-            if (is_array($annexMap) && $annexMap !== []) {
-                $this->annexAApplicabilityApplier->applyToTenant($run->getTenant(), $annexMap);
-            }
-        }
-
         // Form-Audit (May 2026): when the user picked an existing
         // AuditFinding via the TomSelect picker on STEP_TARGETED_FINDING,
         // emit a structured audit-log entry linking this WizardRun to
@@ -334,6 +322,12 @@ final class WizardOrchestrator
             $isSandbox ? WizardStepKeys::STATUS_SANDBOX : WizardStepKeys::STATUS_COMPLETED,
         );
 
+        // Annex-A applicability: written to the SoA only when a real run finishes, not at the step and not for a
+        // preview (a run that is abandoned or only previewed changes nothing there).
+        if (!$isSandbox) {
+            $this->applyAnnexAApplicability($run);
+        }
+
         $this->entityManager->flush();
 
         // Dispatch one `policy-approval` WorkflowInstance
@@ -356,6 +350,22 @@ final class WizardOrchestrator
             'wizard_run' => $run,
             'sandbox_preview' => $sandboxPreview,
         ];
+    }
+
+    private function applyAnnexAApplicability(WizardRun $run): void
+    {
+        $tenant = $run->getTenant();
+        if ($this->annexAApplicabilityApplier === null || $tenant === null) {
+            return;
+        }
+        $risk = $run->getInputs()[WizardStepKeys::STEP_RISK_CLASSIFICATION] ?? [];
+        $map = is_array($risk) ? ($risk['annex_a_applicability'] ?? []) : [];
+        if (!is_array($map) || $map === []) {
+            return;
+        }
+        $reason = $this->translator?->trans('policy_wizard.annex_a_not_applicable_reason', ['%run%' => (string) $run->getId()], 'policy_wizard')
+            ?? sprintf('Policy wizard run #%s: marked not applicable; add the reason in the SoA', (string) $run->getId());
+        $this->annexAApplicabilityApplier->applyToTenant($tenant, $map, $reason);
     }
 
     /**
