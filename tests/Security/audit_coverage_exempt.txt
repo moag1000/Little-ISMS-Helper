@@ -28,3 +28,13 @@ WizardSession | Zwischenstand des Assistenten
 Workflow | veraltet (Y.4), nur noch Spiegel der YAML-Definition
 WorkflowInstance | Freigabelauf: der WorkflowService schreibt Schritt und Entscheidung als eigenen Nachweis
 WorkflowStep | Freigabelauf: der WorkflowService schreibt Schritt und Entscheidung als eigenen Nachweis
+AuditFinding | Controller schreibt Create/Update/Delete selbst (auch Schnellerfassung, Klon)
+AuditProgram | Controller schreibt Create/Update/Delete selbst
+CorrectiveAction | Dienst schreibt Create/Update/Delete selbst
+DataProtectionImpactAssessment | Dienst schreibt Create/Update/Delete selbst mit Fachsnapshot (Löschregister); Umstellung auf den Subscriber verlangt, die Handaufrufe samt Tests zu ersetzen
+IncidentSlaConfig | Controller schreibt das Update selbst mit Werten vorher/nachher
+ManagementDecision | ManagementDecisionService schreibt jede Entscheidung selbst; Status nur über Lifecycle (Nachweis vom Schritt)
+Person | Controller schreibt die Kontoverknüpfung selbst (S20); der Subscriber würde das Benutzerkonto in den Eintrag kopieren
+ProcessingActivity | Dienst schreibt Create/Update/Delete selbst mit Fachsnapshot (Löschregister, Bulk-Löschung liest ihn)
+RiskApprovalConfig | Controller schreibt Create/Update selbst mit Werten vorher/nachher
+SupplierCriticalityLevel | Controller schreibt Create/Update/Delete selbst mit Werten vorher/nachher

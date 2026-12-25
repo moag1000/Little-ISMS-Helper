@@ -224,6 +224,10 @@ final class AuditLogSubscriber implements ResetInterface
             return;
         }
 
+        if ($audited && $this->auditLogger->areDeletesLoggedByCaller()) {
+            return; // the caller's logBulk batch is the trail, not one more row per record
+        }
+
         $entityType = $this->auditLogger->getEntityTypeName($entity);
         $entityId = $this->getEntityId($entity);
         $values = array_diff_key(
@@ -334,16 +338,13 @@ final class AuditLogSubscriber implements ResetInterface
         'IsmsRegisterEntry',
         // S46 Folge 2: rights, approvals, settings, personal data and norm records
         'User',
-        'Person',
         'FourEyesApprovalRequest',
-        'ManagementDecision',
         'ApiToken',
         'SsoUserApproval',
         'IdentityProviderRoleMapping',
         'IdentityProviderUserMapping',
         'LifecycleConfig',
         'RiskAppetite',
-        'RiskApprovalConfig',
         'TenantPolicySetting',
         'TenantBranding',
         'NotificationChannel',
@@ -352,21 +353,14 @@ final class AuditLogSubscriber implements ResetInterface
         'CorporateGovernance',
         'PlanningSettings',
         'KpiThresholdConfig',
-        'IncidentSlaConfig',
         'SourceConversionConfig',
-        'SupplierCriticalityLevel',
         'TisaxLicenseConfirmation',
         'Nis2RegistrationProfile',
         'WizardManualConfirmation',
         'AuditFreeze',
-        'AuditProgram',
-        'AuditFinding',
-        'CorrectiveAction',
         'Consent',
         'DataBreach',
         'DataSubjectRequest',
-        'ProcessingActivity',
-        'DataProtectionImpactAssessment',
         'TransferImpactAssessment',
         'PolicyAcknowledgement',
         'AccessReviewCampaign',
