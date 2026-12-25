@@ -25,6 +25,7 @@ final class DocumentReuseAnalyticsService
         private readonly EntityManagerInterface $entityManager,
         private readonly ControlRepository $controlRepository,
         private readonly ?FteRecorderService $fteRecorder = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -149,7 +150,9 @@ final class DocumentReuseAnalyticsService
                 ['docId' => $document->getId()],
             );
             return (int) $result;
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Document reuse count unavailable: {msg}', ['msg' => $e->getMessage()]);
+
             return 0;
         }
     }
@@ -175,7 +178,9 @@ final class DocumentReuseAnalyticsService
             );
             // framework_references is a JSON column — rough approximation
             return min(1, (int) $result);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Document reuse count unavailable: {msg}', ['msg' => $e->getMessage()]);
+
             return 0;
         }
     }

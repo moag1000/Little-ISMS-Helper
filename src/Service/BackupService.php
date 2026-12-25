@@ -953,7 +953,9 @@ class BackupService
             }
 
             return $decoded['metadata'];
-        } catch (\Exception) {
+        } catch (\Exception $e) {
+            $this->logger->warning('Backup metadata unreadable: {msg}', ['msg' => $e->getMessage()]);
+
             return null;
         }
     }

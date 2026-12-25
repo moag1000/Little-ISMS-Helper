@@ -104,7 +104,7 @@ final class GuidedTourService
         $locale = $this->requestStack?->getCurrentRequest()?->getLocale() ?? 'de';
         try {
             return $this->urlGenerator->generate($routeName, array_merge(['_locale' => $locale], $params));
-        } catch (\Throwable $e) {
+        } catch (\Symfony\Component\Routing\Exception\ExceptionInterface) {
             return null;
         }
     }

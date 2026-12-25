@@ -69,7 +69,8 @@ final class ExportKonzernCertificationBundleJob implements AsyncJobInterface
         if (is_string($rawAsOf) && $rawAsOf !== '') {
             try {
                 $asOfDate = new DateTimeImmutable($rawAsOf);
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                $ctx->message('Ignoring invalid asOfDate: ' . $e->getMessage());
                 $asOfDate = null;
             }
         }

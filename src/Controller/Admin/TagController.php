@@ -56,6 +56,7 @@ final class TagController extends AbstractController
         private readonly BulkTagService $bulkTagService,
         private readonly TenantContext $tenantContext,
         private readonly TranslatorInterface $translator,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -216,7 +217,8 @@ final class TagController extends AbstractController
             $result = $this->bulkTagService->applyTags($entities, $tagIds, $actor);
         } catch (AppException | \InvalidArgumentException $e) {
             return new JsonResponse(['ok' => false, 'error' => $e->getMessage()], Response::HTTP_BAD_REQUEST);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Bulk tag apply failed: {msg}', ['msg' => $e->getMessage()]);
             return new JsonResponse(['ok' => false, 'error' => 'bulk_apply_failed'], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 

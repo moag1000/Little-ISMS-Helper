@@ -245,7 +245,7 @@ final class SeedBcmPolicyTemplatesCommand extends Command
             'linked_bausteine' => null,
             'affected_functions' => ['BCM', 'INTERNAL_AUDIT'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_BCM_OFFICER', 'ROLE_INTERNAL_AUDIT'],
+            'approval_chain' => ['ROLE_BCM_OFFICER'],
             'dpo_section_required' => false,
         ],
         [

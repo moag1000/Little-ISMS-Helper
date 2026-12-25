@@ -29,6 +29,7 @@ final class PublicAddressController extends AbstractController
     public function __construct(
         private readonly EnvironmentWriter $environmentWriter,
         private readonly AuditLogger $auditLogger,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -53,7 +54,8 @@ final class PublicAddressController extends AbstractController
                 'DEFAULT_URI / SYMFONY_TRUSTED_HOSTS set from the health page',
             );
             $this->addFlash('success', 'monitoring.public_address.flash.saved');
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Setting the public address failed: {msg}', ['msg' => $e->getMessage()]);
             $this->addFlash('danger', 'monitoring.public_address.flash.failed');
         }
 

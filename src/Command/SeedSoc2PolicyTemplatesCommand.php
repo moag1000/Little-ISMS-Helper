@@ -159,7 +159,7 @@ final class SeedSoc2PolicyTemplatesCommand extends Command
             'linked_annex_a_controls' => ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23'],
             'affected_functions' => ['RISK_MANAGEMENT', 'PROCUREMENT', 'LEGAL'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 6 — Availability (A1.x — RTO/RPO/Capacity)

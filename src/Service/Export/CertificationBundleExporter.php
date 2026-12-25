@@ -329,8 +329,8 @@ final class CertificationBundleExporter
                         substr($sha256, 0, 16) . '...'
                     ),
                 );
-            } catch (\Throwable) {
-                // Audit log failure must not block the export.
+            } catch (\Throwable $e) {
+                $this->logger?->warning('Export audit-log entry failed: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 
@@ -595,8 +595,8 @@ final class CertificationBundleExporter
                         substr($sha256, 0, 16) . '...',
                     ),
                 );
-            } catch (\Throwable) {
-                // Audit failure must not abort the export — surface logged.
+            } catch (\Throwable $e) {
+                $this->logger?->warning('Export audit entry failed: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 

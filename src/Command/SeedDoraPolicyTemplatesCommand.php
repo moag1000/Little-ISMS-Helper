@@ -132,7 +132,7 @@ final class SeedDoraPolicyTemplatesCommand extends Command
             'linked_dora_articles' => ['Art. 13'],
             'affected_functions' => ['IT_OPERATIONS', 'HR', 'TOP_MGMT'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         [

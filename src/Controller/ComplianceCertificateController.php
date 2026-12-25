@@ -65,6 +65,7 @@ class ComplianceCertificateController extends AbstractController
         private readonly TenantContext $tenantContext,
         private readonly EntityManagerInterface $em,
         private readonly TranslatorInterface $translator,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -115,6 +116,7 @@ class ComplianceCertificateController extends AbstractController
                     $this->currentUser(),
                 );
             } catch (\Throwable $e) {
+                $this->logger?->warning('Certificate upload failed: {msg}', ['msg' => $e->getMessage()]);
                 $this->addFlash('danger', $this->trans('compliance.certificate.flash.upload_failed'));
 
                 return $this->redirectToRoute('app_compliance_certificate_new', [
@@ -347,10 +349,6 @@ class ComplianceCertificateController extends AbstractController
             return null;
         }
 
-        try {
-            return new \DateTimeImmutable($raw);
-        } catch (\Exception) {
-            return null;
-        }
+        return \App\Util\InputDate::parse($raw);
     }
 }

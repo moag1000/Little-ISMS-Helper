@@ -156,7 +156,7 @@ final class SeedBsiPolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['ORP.2.A1', 'ORP.2.A2', 'ORP.2.A3', 'ORP.2.A4', 'ORP.2.A5'],
             'linked_annex_a_controls' => ['A.6.1', 'A.6.2', 'A.6.5'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_HR', 'ROLE_CISO', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
         // 6 — Awareness-Richtlinie
@@ -264,7 +264,7 @@ final class SeedBsiPolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['CON.7.A1', 'CON.7.A2', 'CON.7.A3', 'CON.7.A4', 'CON.7.A5', 'CON.7.A6'],
             'linked_annex_a_controls' => ['A.6.7', 'A.7.9', 'A.8.1'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 13 — Software-Entwicklungsrichtlinie
@@ -405,7 +405,7 @@ final class SeedBsiPolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['OPS.1.2.4.A1', 'OPS.1.2.4.A2', 'OPS.1.2.4.A3'],
             'linked_annex_a_controls' => ['A.6.7'],
             'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 22 — Fernwartungs-Richtlinie
@@ -450,7 +450,7 @@ final class SeedBsiPolicyTemplatesCommand extends Command
             'linked_bsi_bausteine' => ['OPS.2.3.A1', 'OPS.2.3.A2', 'OPS.2.3.A3', 'OPS.2.3.A4', 'OPS.2.3.A5'],
             'linked_annex_a_controls' => ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 25 — Detektionsrichtlinie

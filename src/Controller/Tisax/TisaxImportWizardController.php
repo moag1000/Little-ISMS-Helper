@@ -83,6 +83,7 @@ final class TisaxImportWizardController extends AbstractController
         private readonly TisaxCatalogueProvider $catalogueProvider,
         private readonly string $uploadDir,
         private readonly ?RequirementLevelMetadataLoader $metadataLoader = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -224,6 +225,7 @@ final class TisaxImportWizardController extends AbstractController
         try {
             $parsed = $this->parser->parse($workbookPath);
         } catch (\Throwable $e) {
+            $this->logger?->warning('TISAX workbook parse failed: {msg}', ['msg' => $e->getMessage()]);
             $this->addFlash('danger', $this->transTisax('tisax.import.validate.parse_failed'));
             return $this->redirectToRoute('app_tisax_import_upload', ['_locale' => $request->getLocale()]);
         }

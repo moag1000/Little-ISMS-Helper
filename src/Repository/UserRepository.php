@@ -266,8 +266,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     /**
      * Find active users in a tenant who can serve as policy approvers.
      *
-     * Approver pool = users carrying any of: ROLE_GROUP_CISO, ROLE_DPO,
-     * ROLE_ADMIN. Mirrors LifecycleStep approver-per-template selection.
+     * Approver pool = the users who may approve a policy in the document lifecycle
+     * ({@see \App\Service\PolicyWizard\PolicyApproverRoles::POOL}: CISO, top management and the
+     * admin roles that inherit the CISO), so nobody is offered who could not sign.
      *
      * @param \App\Entity\Tenant|int|null $tenant Tenant entity, id or null for global
      *
@@ -275,7 +276,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
      */
     public function findApproversInTenant(mixed $tenant = null): array
     {
-        $approverRoles = ['ROLE_GROUP_CISO', 'ROLE_DPO', 'ROLE_ADMIN'];
+        $approverRoles = \App\Service\PolicyWizard\PolicyApproverRoles::POOL;
 
         $tenantId = null;
         if ($tenant instanceof \App\Entity\Tenant) {
