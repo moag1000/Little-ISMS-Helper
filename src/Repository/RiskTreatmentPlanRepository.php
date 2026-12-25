@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\Risk;
 use App\Entity\RiskTreatmentPlan;
 use App\Entity\Tenant;
@@ -45,7 +45,7 @@ class RiskTreatmentPlanRepository extends ServiceEntityRepository
      */
     public function findOverdueForTenant(?Tenant $tenant): array
     {
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
 
         return $this->createQueryBuilder('rtp')
             ->where('rtp.targetCompletionDate < :now')
@@ -111,8 +111,8 @@ class RiskTreatmentPlanRepository extends ServiceEntityRepository
      */
     public function findDueWithinDays(int $days, ?Tenant $tenant): array
     {
-        $now = new DateTime();
-        $futureDate = new DateTime()->modify("+{$days} days");
+        $now = new DateTimeImmutable();
+        $futureDate = new DateTimeImmutable()->modify("+{$days} days");
 
         return $this->createQueryBuilder('rtp')
             ->where('rtp.targetCompletionDate BETWEEN :now AND :future')
@@ -167,7 +167,7 @@ class RiskTreatmentPlanRepository extends ServiceEntityRepository
             ->setParameter('high_priorities', ['high', 'critical'])
             ->setParameter('completed_statuses', ['completed', 'cancelled'])
             ->setParameter('tenant', $tenant)
-            ->setParameter('future', new DateTime()->modify('+14 days'))
+            ->setParameter('future', new DateTimeImmutable()->modify('+14 days'))
             ->orderBy('rtp.priority', \SortDirection::Descending)
             ->addOrderBy('rtp.targetCompletionDate', \SortDirection::Ascending)
             ->getQuery()

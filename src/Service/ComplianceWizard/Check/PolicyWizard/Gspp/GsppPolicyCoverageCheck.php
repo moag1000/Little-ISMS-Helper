@@ -54,7 +54,7 @@ final class GsppPolicyCoverageCheck implements PolicyWizardCheckInterface
         $covered = $this->documentRepository->createQueryBuilder('d')
             ->select('DISTINCT t.topic')
             ->innerJoin('d.generatedFromTemplate', 't')
-            ->innerJoin(EntityTag::class, 'et', 'WITH', 'et.entityClass = :class AND et.entityId = d.id')
+            ->innerJoin(EntityTag::class, 'et', 'ON', 'et.entityClass = :class AND et.entityId = d.id')
             ->innerJoin('et.tag', 'tag')
             ->where('d.tenant = :tenant')
             ->andWhere('d.status IN (:statuses)')

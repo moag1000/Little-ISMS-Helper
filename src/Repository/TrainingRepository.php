@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\Tenant;
 use App\Entity\Training;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -40,7 +40,7 @@ class TrainingRepository extends ServiceEntityRepository
             ->where('t.status IN (:statuses)')
             ->andWhere('t.scheduledDate >= :today')
             ->setParameter('statuses', ['planned', 'scheduled'])
-            ->setParameter('today', new DateTime())
+            ->setParameter('today', new DateTimeImmutable())
             ->orderBy('t.scheduledDate', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();

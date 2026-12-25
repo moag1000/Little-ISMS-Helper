@@ -6,7 +6,6 @@ namespace App\Controller;
 
 use App\Controller\Trait\BulkActionTrait;
 use App\Service\BulkDeleteService;
-use DateTime;
 use DateTimeImmutable;
 use App\Controller\Trait\InPageFormTrait;
 use App\Entity\ISMSObjective;
@@ -53,7 +52,7 @@ class ISMSObjectiveController extends AbstractController
             'achieved_count' => $list->countWhere('o.status = :achieved', ['achieved' => ISMSObjectiveStatus::Achieved->value]),
             'delayed_count' => $list->countWhere(
                 'o.status = :inProgress AND o.targetDate < :now AND o.achievedDate IS NULL',
-                ['inProgress' => ISMSObjectiveStatus::InProgress->value, 'now' => new DateTime()],
+                ['inProgress' => ISMSObjectiveStatus::InProgress->value, 'now' => new DateTimeImmutable()],
             ),
             'page' => $list->page($request),
         ]);
@@ -125,7 +124,7 @@ class ISMSObjectiveController extends AbstractController
 
             // Automatically set achieved date when status changes to achieved
             if ($ismsObjective->getStatus() === ISMSObjectiveStatus::Achieved->value && !$ismsObjective->getAchievedDate()) {
-                $ismsObjective->setAchievedDate(new DateTime());
+                $ismsObjective->setAchievedDate(new DateTimeImmutable());
             }
 
             $this->entityManager->flush();

@@ -429,7 +429,7 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
             ->addSelect('COUNT(DISTINCT CASE WHEN crf.applicable = true THEN cr.id ELSE NULL END) AS applicable')
             ->addSelect('COUNT(DISTINCT CASE WHEN crf.applicable = true AND crf.fulfillmentPercentage >= 100 THEN cr.id ELSE NULL END) AS fulfilled')
             ->addSelect("COUNT(DISTINCT CASE WHEN crf.applicable = true AND cr.priority = 'critical' AND crf.fulfillmentPercentage < 100 THEN cr.id ELSE NULL END) AS critical_gaps")
-            ->leftJoin(ComplianceRequirementFulfillment::class, 'crf', 'WITH', 'crf.requirement = cr AND crf.tenant = :tenant')
+            ->leftJoin(ComplianceRequirementFulfillment::class, 'crf', 'ON', 'crf.requirement = cr AND crf.tenant = :tenant')
             ->where('cr.framework IN (:frameworks)')
             ->andWhere("cr.parentRequirement IS NULL AND cr.requirementType IN ('core', 'detailed')")
             ->groupBy('cr.framework')

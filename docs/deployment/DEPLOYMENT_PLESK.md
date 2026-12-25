@@ -200,6 +200,7 @@ Logs: `var/log/prod.log`, Apache-Log in Plesk unter **Logs**.
 | Konsole: CSP blockiert `data:application/javascript` | Ein JS-Modul importiert CSS (AssetMapper macht daraus einen `data:`-Loader, den die CSP verbietet). Stylesheets gehören ins Layout, nicht in JS-Module (Gate 67). `.map`-Warnungen für Vendor-Dateien sind harmlos |
 | `composer install` endet mit 255, „Allowed memory size exhausted“ | `COMPOSER_MEMORY_LIMIT=1G` davorsetzen (Abschnitt 2) |
 | Nach dem Update alte Paketversionen | Composer lief nicht wirklich, siehe „Aufruf über PHP“ in Abschnitt 2 |
+| Log: `Untrusted Host "www.…"`, Besucher bekommen 400 | Jemand ruft die Seite mit `www.` auf. Einmal in Plesk unter **Hosting & DNS > Apache & nginx** (oder **Hosting-Einstellungen**) „Von www. auf die Adresse ohne www. weiterleiten“ (301) setzen. Das Zertifikat muss `www.` abdecken, sonst scheitert schon der TLS-Aufbau vor der Weiterleitung. Das Aufnehmen von `^www\.…$` in `SYMFONY_TRUSTED_HOSTS` dient nur als Notlösung: dann gäbe es zwei Adressen für dieselbe Instanz |
 | 500 sonst | `var/log/prod.log` lesen; `chmod -R 775 var`; `memory_limit` erhöhen |
 | „Permission denied“ | Besitzer und Rechte setzen (Abschnitt 5) |
 | „Database connection failed“ | `DB_*` prüfen, `php bin/console dbal:run-sql "SELECT 1"`, Datenbankserver erreichbar? |

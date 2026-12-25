@@ -6,7 +6,6 @@ namespace App\Controller;
 
 use App\Controller\Trait\BulkActionTrait;
 use App\Service\BulkDeleteService;
-use DateTime;
 use DateTimeImmutable;
 use App\Controller\Trait\InPageFormTrait;
 use App\Entity\ManagementReview;
@@ -62,7 +61,7 @@ class ManagementReviewController extends AbstractController
             'planned_count' => $list->countWhere('r.status = :planned', ['planned' => ManagementReviewStatus::Planned->value]),
             'year_count' => $list->countWhere(
                 'r.reviewDate >= :yearStart AND r.reviewDate < :yearEnd',
-                ['yearStart' => new DateTime($thisYear . '-01-01'), 'yearEnd' => new DateTime(($thisYear + 1) . '-01-01')],
+                ['yearStart' => new DateTimeImmutable($thisYear . '-01-01'), 'yearEnd' => new DateTimeImmutable(($thisYear + 1) . '-01-01')],
             ),
             'page' => $list->page($request),
         ]);

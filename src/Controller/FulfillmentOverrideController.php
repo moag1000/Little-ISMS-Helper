@@ -167,7 +167,7 @@ final class FulfillmentOverrideController extends AbstractController
         $today = new DateTimeImmutable('today');
         $next = InputDate::ymd($request->request->get('next_review'));
         $next = $next instanceof \DateTimeInterface && $next > new \DateTimeImmutable('today')
-            ? DateTimeImmutable::createFromInterface($next)
+            ? $next
             : $today->modify(sprintf('+%d months', self::REVIEW_CADENCE_MONTHS));
         $fulfillment->setLastReviewDate($today);
         $fulfillment->setNextReviewDate($next);

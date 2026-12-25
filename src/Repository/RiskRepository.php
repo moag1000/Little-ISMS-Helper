@@ -7,7 +7,6 @@ namespace App\Repository;
 use App\Entity\Tenant;
 use App\Entity\Risk;
 use App\Entity\User;
-use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -270,7 +269,7 @@ class RiskRepository extends ServiceEntityRepository
      * @return Risk[] Array of risks with nextReviewDate <= asOf that require
      *                periodic review ({@see \App\Enum\RiskStatus::requiresPeriodicReview()})
      */
-    public function findDueForReview(?Tenant $tenant = null, DateTimeInterface $asOf = new DateTime()): array
+    public function findDueForReview(?Tenant $tenant = null, DateTimeInterface $asOf = new DateTimeImmutable()): array
     {
         $qb = $this->createQueryBuilder('r')
             ->where('r.reviewDate IS NOT NULL')
@@ -303,7 +302,7 @@ class RiskRepository extends ServiceEntityRepository
         int $withinDays = 30,
         ?DateTimeInterface $asOf = null,
     ): array {
-        $asOf ??= new DateTime('today');
+        $asOf ??= new DateTimeImmutable('today');
         $deadline = DateTimeImmutable::createFromInterface($asOf)->modify(sprintf('+%d days', max(0, $withinDays)));
 
         return $this->createQueryBuilder('r')

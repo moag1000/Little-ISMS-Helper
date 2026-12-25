@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use App\Entity\DataBreach;
 use App\Entity\Tenant;
@@ -104,7 +104,7 @@ class DataBreachRepository extends ServiceEntityRepository
      */
     public function findAuthorityNotificationOverdue(Tenant $tenant): array
     {
-        $deadline = new DateTime('-72 hours');
+        $deadline = new DateTimeImmutable('-72 hours');
 
         return $this->createQueryBuilder('db')
             ->leftJoin('db.incident', 'i')
@@ -391,8 +391,8 @@ class DataBreachRepository extends ServiceEntityRepository
      */
     public function findAuthorityNotification72hTicking(Tenant $tenant): array
     {
-        $now = new DateTime();
-        $deadline = new DateTime('-72 hours');
+        $now = new DateTimeImmutable();
+        $deadline = new DateTimeImmutable('-72 hours');
 
         return $this->createQueryBuilder('db')
             ->where('db.tenant = :tenant')
@@ -436,7 +436,7 @@ class DataBreachRepository extends ServiceEntityRepository
      */
     public function findRecent(Tenant $tenant, int $days = 30): array
     {
-        $since = new DateTime(sprintf('-%d days', $days));
+        $since = new DateTimeImmutable(sprintf('-%d days', $days));
 
         return $this->createQueryBuilder('db')
             ->where('db.tenant = :tenant')

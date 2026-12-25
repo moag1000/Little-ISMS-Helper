@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use App\Entity\Tenant;
 use App\Entity\InternalAudit;
@@ -44,7 +44,7 @@ class InternalAuditRepository extends ServiceEntityRepository
             ->where('a.status = :status')
             ->andWhere('a.plannedDate >= :today')
             ->setParameter('status', InternalAuditStatus::Planned->value)
-            ->setParameter('today', new DateTime())
+            ->setParameter('today', new DateTimeImmutable())
             ->orderBy('a.plannedDate', \SortDirection::Ascending);
 
         if ($tenant instanceof Tenant) {

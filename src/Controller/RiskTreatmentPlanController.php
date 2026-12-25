@@ -59,7 +59,7 @@ class RiskTreatmentPlanController extends AbstractController
         $list->contains(["CONCAT(pu.firstName, ' ', pu.lastName)", 'pp.fullName'], $responsiblePerson);
         $list->search($request, ['p.title', 'pr.title', "CONCAT(pu.firstName, ' ', pu.lastName)", 'pp.fullName']);
 
-        $now = new \DateTime();
+        $now = new DateTimeImmutable();
         $overdueDql = "p.status NOT IN ('completed', 'cancelled') AND p.targetCompletionDate < :overdue_now";
         if ($overdueOnly === '1') {
             $list->where($overdueDql, ['overdue_now' => $now]);
@@ -68,7 +68,7 @@ class RiskTreatmentPlanController extends AbstractController
         // Filter to approaching deadlines (due within N days, not overdue)
         $approachingDays = $request->query->get('approaching');
         if ($approachingDays !== null && is_numeric($approachingDays)) {
-            $futureDate = (new \DateTime())->modify('+' . \App\Util\BoundedQuery::clamp($approachingDays, 0, 3650) . ' days');
+            $futureDate = (new DateTimeImmutable())->modify('+' . \App\Util\BoundedQuery::clamp($approachingDays, 0, 3650) . ' days');
             $list->where('p.targetCompletionDate >= :approach_from AND p.targetCompletionDate <= :approach_to', [
                 'approach_from' => $now,
                 'approach_to' => $futureDate,

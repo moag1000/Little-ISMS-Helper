@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Util\LikePattern;
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\Person;
 use App\Entity\Tenant;
 use App\Entity\User;
@@ -65,7 +65,7 @@ class PersonRepository extends ServiceEntityRepository
      */
     public function findWithExpiringAccess(int $days = 30): array
     {
-        $futureDate = new DateTime()->modify("+$days days");
+        $futureDate = new DateTimeImmutable()->modify("+$days days");
 
         return $this->createQueryBuilder('p')
             ->andWhere('p.active = :active')
@@ -74,7 +74,7 @@ class PersonRepository extends ServiceEntityRepository
             ->andWhere('p.accessValidUntil >= :now')
             ->setParameter('active', true)
             ->setParameter('futureDate', $futureDate)
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->orderBy('p.accessValidUntil', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
@@ -88,7 +88,7 @@ class PersonRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->andWhere('p.accessValidUntil IS NOT NULL')
             ->andWhere('p.accessValidUntil < :now')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->orderBy('p.accessValidUntil', \SortDirection::Descending)
             ->getQuery()
             ->getResult();

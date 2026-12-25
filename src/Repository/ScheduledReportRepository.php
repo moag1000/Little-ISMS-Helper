@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use DateTimeImmutable;
 use App\Entity\ScheduledReport;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -46,7 +47,7 @@ class ScheduledReportRepository extends ServiceEntityRepository
             ->andWhere('sr.isActive = :active')
             ->andWhere('sr.nextRunAt <= :now')
             ->setParameter('active', true)
-            ->setParameter('now', new \DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->orderBy('sr.nextRunAt', \SortDirection::Ascending);
         if ($tenantId !== null) {
             $qb->andWhere('sr.tenantId = :tenantId')->setParameter('tenantId', $tenantId);

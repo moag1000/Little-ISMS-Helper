@@ -119,7 +119,7 @@ class IsmsRegisterEntryRepository extends ServiceEntityRepository
     public function findLinkingTo(Tenant $tenant, string $field, int $refId): array
     {
         return $this->createQueryBuilder('e')
-            ->innerJoin(IsmsRegisterLink::class, 'l', 'WITH', 'l.entry = e')
+            ->innerJoin(IsmsRegisterLink::class, 'l', 'ON', 'l.entry = e')
             ->where('e.tenant = :tenant')
             ->andWhere('l.field = :field')
             ->andWhere('l.refId = :refId')

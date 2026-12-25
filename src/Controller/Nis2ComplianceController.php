@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Attribute\RequiresModule;
-use DateTime;
+use DateTimeImmutable;
 use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\ComplianceRequirementRepository;
 use App\Repository\IncidentRepository;
@@ -115,7 +115,7 @@ class Nis2ComplianceController extends AbstractController
         $overdueVulnerabilities = $this->vulnerabilityRepository->createQueryBuilder('v')
             ->where('v.remediationDeadline < :now')
             ->andWhere('v.status NOT IN (:closedStatuses)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('closedStatuses', ['closed', 'false_positive'])
             ->getQuery()
             ->getResult();
