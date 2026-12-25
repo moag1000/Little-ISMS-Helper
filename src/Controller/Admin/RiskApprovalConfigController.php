@@ -11,7 +11,6 @@ use App\Entity\User;
 use App\Form\Admin\RiskApprovalConfigType;
 use App\Repository\RiskApprovalConfigRepository;
 use App\Security\Voter\TenantScopedAdminVoter;
-use App\Service\AuditLogger;
 use App\Service\ManagementDecision\ManagementDecisionService;
 use App\Service\RiskApprovalConfigResolver;
 use App\Service\TenantContext;
@@ -41,7 +40,6 @@ class RiskApprovalConfigController extends AbstractController
         private readonly RiskApprovalConfigRepository $repository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
-        private readonly AuditLogger $auditLogger,
         private readonly RiskApprovalConfigResolver $resolver,
         private readonly ManagementDecisionService $managementDecisions,
     ) {
@@ -90,9 +88,7 @@ class RiskApprovalConfigController extends AbstractController
             $newValues = self::auditValues($config);
 
             if ($isNew) {
-                $this->auditLogger->logCreate('RiskApprovalConfig', $config->getId(), $newValues, 'Risikokriterien initial gesetzt.');
             } else {
-                $this->auditLogger->logUpdate('RiskApprovalConfig', $config->getId(), $oldValues, $newValues, 'Risikokriterien aktualisiert.');
             }
 
             $this->addFlash('success', 'risk_approval_config.saved');

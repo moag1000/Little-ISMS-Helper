@@ -12,7 +12,6 @@ use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\ActionItemRepository;
 use App\Repository\ManagementDecisionRepository;
-use App\Service\AuditLogger;
 use App\Service\Planning\ActionItemStatusService;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -28,7 +27,6 @@ final class ReviewOutcomeService
         private readonly ManagementDecisionRepository $decisionRepository,
         private readonly ActionItemStatusService $statusService,
         private readonly EntityManagerInterface $entityManager,
-        private readonly AuditLogger $auditLogger,
     ) {
     }
 
@@ -69,11 +67,6 @@ final class ReviewOutcomeService
         $this->entityManager->persist($task);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate('ActionItem', $task->getId(), [
-            'title' => $task->getTitle(),
-            'dueDate' => $task->getDueDate()?->format('Y-m-d'),
-            'managementReview' => $review->getId(),
-        ], 'Action from management review');
     }
 
     /** Marks a review action done (open/planned pass through in progress). */

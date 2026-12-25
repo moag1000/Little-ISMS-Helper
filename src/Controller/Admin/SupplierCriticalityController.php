@@ -10,7 +10,6 @@ use App\Entity\Tenant;
 use App\Form\Admin\SupplierCriticalityLevelType;
 use App\Repository\SupplierCriticalityLevelRepository;
 use App\Security\Voter\TenantScopedAdminVoter;
-use App\Service\AuditLogger;
 use App\Service\TenantContext;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -36,7 +35,6 @@ class SupplierCriticalityController extends AbstractController
         private readonly SupplierCriticalityLevelRepository $repository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
-        private readonly AuditLogger $auditLogger,
     ) {
     }
 
@@ -65,13 +63,6 @@ class SupplierCriticalityController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->persist($level);
             $this->entityManager->flush();
-
-            $this->auditLogger->logCreate(
-                'SupplierCriticalityLevel',
-                $level->getId(),
-                ['code' => $level->getCode(), 'label_de' => $level->getLabelDe()],
-                'Neue Kritikalitätsstufe angelegt.'
-            );
 
             $this->addFlash('success', 'supplier_criticality.flash.created');
             return $this->redirectToRoute('app_admin_supplier_criticality_index');
@@ -119,13 +110,6 @@ class SupplierCriticalityController extends AbstractController
                 'is_active' => $level->isActive(),
             ];
 
-            $this->auditLogger->logUpdate(
-                'SupplierCriticalityLevel',
-                $level->getId(),
-                $oldValues,
-                $newValues,
-                'Kritikalitätsstufe aktualisiert.'
-            );
 
             $this->addFlash('success', 'supplier_criticality.flash.updated');
             return $this->redirectToRoute('app_admin_supplier_criticality_index');
@@ -155,12 +139,6 @@ class SupplierCriticalityController extends AbstractController
             return $this->redirectToRoute('app_admin_supplier_criticality_index');
         }
 
-        $this->auditLogger->logDelete(
-            'SupplierCriticalityLevel',
-            $level->getId(),
-            ['code' => $level->getCode()],
-            'Kritikalitätsstufe gelöscht.'
-        );
 
         $this->entityManager->remove($level);
         $this->entityManager->flush();

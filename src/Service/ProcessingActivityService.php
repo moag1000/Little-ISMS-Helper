@@ -51,16 +51,6 @@ final class ProcessingActivityService
         $this->entityManager->persist($processingActivity);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate(
-            'ProcessingActivity',
-            $processingActivity->getId(),
-            [
-                'name' => $processingActivity->getName(),
-                'legal_basis' => $processingActivity->getLegalBasis(),
-            ],
-            'processing_activity.created'
-        );
-
         return $processingActivity;
     }
 
@@ -73,17 +63,6 @@ final class ProcessingActivityService
         $processingActivity->setUpdatedBy($user);
 
         $this->entityManager->flush();
-
-        $this->auditLogger->logUpdate(
-            'ProcessingActivity',
-            $processingActivity->getId(),
-            [], // oldValues not tracked here
-            [
-                'name' => $processingActivity->getName(),
-                'completeness' => $processingActivity->getCompletenessPercentage(),
-            ],
-            'processing_activity.updated'
-        );
 
         return $processingActivity;
     }
@@ -121,8 +100,10 @@ final class ProcessingActivityService
         $id = $processingActivity->getId();
         $auditValues = $this->deletionAuditValues($processingActivity);
 
-        $this->entityManager->remove($processingActivity);
-        $this->entityManager->flush();
+        $this->auditLogger->withDeletesLoggedByCaller(function () use ($processingActivity): void {
+            $this->entityManager->remove($processingActivity);
+            $this->entityManager->flush();
+        });
 
         $this->auditLogger->logDelete(
             'ProcessingActivity',

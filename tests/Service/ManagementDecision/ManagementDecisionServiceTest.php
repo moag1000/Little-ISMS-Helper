@@ -11,7 +11,6 @@ use App\Enum\ManagementDecisionStatus;
 use App\Enum\ManagementDecisionType;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\ManagementDecisionRepository;
-use App\Service\AuditLogger;
 use App\Service\ManagementDecision\DecisionProposalBuilder;
 use App\Service\ManagementDecision\ManagementDecisionService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -43,7 +42,6 @@ final class ManagementDecisionServiceTest extends TestCase
             $this->builder,
             $this->entityManager,
             $this->lifecycle,
-            $this->createMock(AuditLogger::class),
             new NullLogger(),
         );
         $this->builder->method('criteriaSnapshot')->willReturn(['automatic' => 3, 'manager' => 7, 'executive' => 25]);

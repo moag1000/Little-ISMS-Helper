@@ -291,8 +291,10 @@ final class DataBreachService
             $this->deletionAuditValues($dataBreach)
         );
 
-        $this->entityManager->remove($dataBreach);
-        $this->entityManager->flush();
+        $this->auditLogger->withDeletesLoggedByCaller(function () use ($dataBreach): void {
+            $this->entityManager->remove($dataBreach);
+            $this->entityManager->flush();
+        });
 
         $this->logger->info('Data breach deleted', [
             'reference_number' => $referenceNumber,

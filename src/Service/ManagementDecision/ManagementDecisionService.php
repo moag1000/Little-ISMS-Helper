@@ -14,7 +14,6 @@ use App\Enum\ManagementDecisionType;
 use App\Lifecycle\LifecycleTransitionInterface;
 use App\Repository\ManagementDecisionRepository;
 use App\Risk\RiskMatrixThresholds;
-use App\Service\AuditLogger;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -55,7 +54,6 @@ class ManagementDecisionService
         private readonly DecisionProposalBuilder $proposalBuilder,
         private readonly EntityManagerInterface $entityManager,
         private readonly LifecycleTransitionInterface $lifecycle,
-        private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -112,11 +110,6 @@ class ManagementDecisionService
         $this->entityManager->persist($decision);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate('ManagementDecision', $decision->getId(), [
-            'type' => $decision->getType()->value,
-            'title' => $decision->getTitle(),
-            'dueDate' => $decision->getDueDate()?->format('Y-m-d'),
-        ], 'Proposal put before top management');
     }
 
     /**
@@ -160,13 +153,6 @@ class ManagementDecisionService
         $this->entityManager->persist($decision);
         $this->entityManager->flush();
         $this->supersedeOlder($decision, $decidedBy);
-
-        $this->auditLogger->logCreate('ManagementDecision', $decision->getId(), [
-            'type' => $type->value,
-            'title' => $decision->getTitle(),
-            'subject' => $subjectType !== null ? $subjectType . '#' . $subjectId : null,
-            'basis' => $basis?->getId(),
-        ], 'Top-management decision recorded');
 
         return $decision;
     }

@@ -45,6 +45,8 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $this->tenantContext = $this->createMock(TenantContext::class);
         $this->security = $this->createMock(Security::class);
         $this->auditLogger = $this->createMock(AuditLogger::class);
+        // The single delete runs remove + flush inside the logger's "caller logs the delete" scope.
+        $this->auditLogger->method('withDeletesLoggedByCaller')->willReturnCallback(static fn (callable $work): mixed => $work());
         $this->lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
 
         $this->tenant = $this->createMock(Tenant::class);

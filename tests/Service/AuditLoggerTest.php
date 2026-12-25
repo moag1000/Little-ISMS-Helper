@@ -247,7 +247,7 @@ class AuditLoggerTest extends TestCase
                     && str_contains($json, '"name":"User"');
             }));
 
-        $this->logger->logCreate('User', 1, $newValues);
+        $this->logger->logCreate('Asset', 1, $newValues);
     }
 
     #[Test]

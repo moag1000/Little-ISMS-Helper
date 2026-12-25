@@ -10,7 +10,6 @@ use App\Entity\User;
 use App\Form\Admin\IncidentSlaConfigType;
 use App\Repository\IncidentSlaConfigRepository;
 use App\Security\Voter\TenantScopedAdminVoter;
-use App\Service\AuditLogger;
 use App\Service\IncidentSlaConfigResolver;
 use App\Service\Incident\Nis2SignificanceCriteria;
 use App\Service\Incident\Nis2SignificanceSettings;
@@ -42,7 +41,6 @@ class IncidentSlaConfigController extends AbstractController
         private readonly IncidentSlaConfigRepository $repository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
-        private readonly AuditLogger $auditLogger,
         private readonly IncidentSlaConfigResolver $resolver,
         private readonly Nis2SignificanceSettings $significanceSettings,
     ) {
@@ -109,13 +107,6 @@ class IncidentSlaConfigController extends AbstractController
                 'resolution_hours' => $config->getResolutionHours(),
             ];
 
-            $this->auditLogger->logUpdate(
-                'IncidentSlaConfig',
-                $config->getId(),
-                $oldValues,
-                $newValues,
-                sprintf('SLA für Severity "%s" aktualisiert.', $config->getSeverity()),
-            );
 
             $this->addFlash('success', 'incident_sla.saved');
             return $this->redirectToRoute('app_admin_incident_sla_config');

@@ -45,6 +45,8 @@ class DataSubjectRequestServiceTest extends TestCase
         $this->repository = $this->createMock(DataSubjectRequestRepository::class);
         $this->tenantContext = $this->createMock(TenantContext::class);
         $this->auditLogger = $this->createMock(AuditLogger::class);
+        // The single delete runs remove + flush inside the logger's "caller logs the delete" scope.
+        $this->auditLogger->method('withDeletesLoggedByCaller')->willReturnCallback(static fn (callable $work): mixed => $work());
         $this->logger = $this->createMock(LoggerInterface::class);
         $this->lifecycleService = $this->createMock(LifecycleTransitionInterface::class);
 

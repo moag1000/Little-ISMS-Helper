@@ -59,17 +59,6 @@ final class DataProtectionImpactAssessmentService
         $this->entityManager->persist($dataProtectionImpactAssessment);
         $this->entityManager->flush();
 
-        $this->auditLogger->logCreate(
-            'DataProtectionImpactAssessment',
-            $dataProtectionImpactAssessment->getId(),
-            [
-                'reference_number' => $dataProtectionImpactAssessment->getReferenceNumber(),
-                'title' => $dataProtectionImpactAssessment->getTitle(),
-                'processing_activity_id' => $dataProtectionImpactAssessment->getProcessingActivity()?->getId(),
-            ],
-            'DPIA created: ' . $dataProtectionImpactAssessment->getReferenceNumber()
-        );
-
         return $dataProtectionImpactAssessment;
     }
 
@@ -82,17 +71,6 @@ final class DataProtectionImpactAssessmentService
         $dataProtectionImpactAssessment->setUpdatedBy($user);
 
         $this->entityManager->flush();
-
-        $this->auditLogger->logUpdate(
-            'DataProtectionImpactAssessment',
-            $dataProtectionImpactAssessment->getId(),
-            [],
-            [
-                'reference_number' => $dataProtectionImpactAssessment->getReferenceNumber(),
-                'status' => $dataProtectionImpactAssessment->getStatus(),
-                'completeness' => $dataProtectionImpactAssessment->getCompletenessPercentage(),
-            ]
-        );
 
         return $dataProtectionImpactAssessment;
     }
@@ -133,8 +111,10 @@ final class DataProtectionImpactAssessmentService
         $referenceNumber = $dataProtectionImpactAssessment->getReferenceNumber();
         $auditValues = $this->deletionAuditValues($dataProtectionImpactAssessment);
 
-        $this->entityManager->remove($dataProtectionImpactAssessment);
-        $this->entityManager->flush();
+        $this->auditLogger->withDeletesLoggedByCaller(function () use ($dataProtectionImpactAssessment): void {
+            $this->entityManager->remove($dataProtectionImpactAssessment);
+            $this->entityManager->flush();
+        });
 
         $this->auditLogger->logDelete(
             'DataProtectionImpactAssessment',

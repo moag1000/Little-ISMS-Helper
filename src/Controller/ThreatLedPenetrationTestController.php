@@ -9,7 +9,6 @@ use App\Controller\Trait\LocalizedFlashTrait;
 use App\Entity\ThreatLedPenetrationTest;
 use App\Form\ThreatLedPenetrationTestType;
 use App\Repository\ThreatLedPenetrationTestRepository;
-use App\Service\AuditLogger;
 use App\Service\TenantContext;
 use App\Util\ListQuery;
 use DateTimeImmutable;
@@ -50,7 +49,6 @@ class ThreatLedPenetrationTestController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
         private readonly TranslatorInterface $translator,
-        private readonly AuditLogger $auditLogger,
     ) {
     }
 
@@ -100,7 +98,6 @@ class ThreatLedPenetrationTestController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->persist($test);
             $this->entityManager->flush();
-            $this->auditLogger->logCreate('ThreatLedPenetrationTest', $test->getId(), $this->auditValues($test));
             $this->flashSuccess('dora.tlpt.flash.created');
 
             return $this->redirectToRoute('app_tlpt_show', ['id' => $test->getId()], Response::HTTP_SEE_OTHER);
@@ -139,7 +136,6 @@ class ThreatLedPenetrationTestController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $tlpt->setUpdatedAt(new DateTimeImmutable());
             $this->entityManager->flush();
-            $this->auditLogger->logUpdate('ThreatLedPenetrationTest', $tlpt->getId(), $before, $this->auditValues($tlpt));
             $this->flashSuccess('dora.tlpt.flash.updated');
 
             return $this->redirectToRoute('app_tlpt_show', ['id' => $tlpt->getId()], Response::HTTP_SEE_OTHER);
@@ -168,7 +164,6 @@ class ThreatLedPenetrationTestController extends AbstractController
         $values = $this->auditValues($tlpt);
         $this->entityManager->remove($tlpt);
         $this->entityManager->flush();
-        $this->auditLogger->logDelete('ThreatLedPenetrationTest', $id, $values);
         $this->flashSuccess('dora.tlpt.flash.deleted');
 
         return $this->redirectToRoute('app_tlpt_index', [], Response::HTTP_SEE_OTHER);
