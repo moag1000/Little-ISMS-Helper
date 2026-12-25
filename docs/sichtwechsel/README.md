@@ -1,86 +1,87 @@
-# Sichtwechsel — Sieben Perspektiven auf dasselbe ISMS
+# Sichtwechsel: ein Arbeitstag, neun Rollen
 
-> Ein ISMS sieht für jede Rolle anders aus. Der CISO braucht die Lage in wenigen Minuten, der Auditor Nachweise zum Stichtag, der Junior-Implementer geführte Schritte, der Fachbereichsleiter eine klare Aufgabe, der Tester die Antwort auf die Frage, ob es wirklich funktioniert. Diese Doku führt durch **Little ISMS Helper aus sieben Blickwinkeln** — mit echten Screenshots aus einer Demo-Organisation.
+Musterwerk GmbH, ein Zulieferer mit eigener Fertigung. Gestern Nachmittag hat jemand im Vertrieb Zugangsdaten auf einer
+gefälschten Anmeldeseite eingegeben. Heute laufen die Meldefristen, in zwei Wochen kommt das Überwachungsaudit, und die
+Netztrennung zwischen Büro und Fertigung wartet auf eine Entscheidung der Leitung.
+
+Jeder Rundgang zeigt diesen Tag aus einer Rolle, angemeldet mit deren eigenem Konto. Menü, Kacheln und Schaltflächen sind
+die, die diese Rolle wirklich sieht.
+
+| Rolle | Person | Was heute ansteht | Rundgang |
+|---|---|---|---|
+| Informationssicherheitsbeauftragte (ISB) | Sabine Wagner | Frühwarnung nach NIS-2, Risiko und Maßnahme dahinter, Stand für das Audit | [ISB](isb-practitioner.md) |
+| CISO | Dr. Markus Hoffmann | Freigabe zum Vorfall, Ransomware-Risiko, Vorlage für die Leitung | [CISO](ciso-executive.md) |
+| Geschäftsführung | Claudia Brandt | 48.000 € billigen oder ablehnen | [Leitung](top-management.md) |
+| Compliance-Manager | Nina Albrecht | Fünf Rahmenwerke, Lieferantenbewertung, TISAX-Aufbau | [Compliance](compliance-manager.md) |
+| Datenschutzbeauftragte | Prof. Dr. Andrea Kleinschmidt | Meldung nach Art. 33 DSGVO, Betroffenenanfrage, DSFA | [Datenschutz](data-protection.md) |
+| Risiko-Eigner im Fachbereich | Michael Schweiger | Ein Risiko überprüfen, den eigenen Prozess kennen | [Fachbereich](risk-owner-business.md) |
+| Neu im ISMS | Jonas Keller | Erster Tag, Begriffe, erste eigene Maßnahme | [Einstieg](implementer-junior.md) |
+| Externe Auditorin | Dr. Renate Vogel | Stichproben gegen den eingefrorenen Stand | [Audit](auditor-external.md) |
+| Administration | Mira Lindner | Konten, Rollen, Module, Protokoll | [Administration](tool-tester.md) |
+
+**Demselben Vorgang folgen:** der Vorfall über [ISB](isb-practitioner.md), [CISO](ciso-executive.md),
+[Datenschutz](data-protection.md) und [Audit](auditor-external.md); die Netztrennung über [CISO](ciso-executive.md) und
+[Leitung](top-management.md); die Konten ausgeschiedener Mitarbeitender über [ISB](isb-practitioner.md),
+[Einstieg](implementer-junior.md) und [Audit](auditor-external.md).
+
+Personen, Zahlen und Vorgänge sind erfunden. Die Bilder zeigen jeweils ein Fenster (1440 × 1100 Pixel), nicht die ganze Seite.
 
 ---
 
-## Die sieben Perspektiven
+## Bilder neu aufnehmen
 
-| Persona | Was sie/er im Tool sucht | Walkthrough |
-|---|---|---|
-| **ISB / Security Officer** | Mein Tag, SoA, Risikoregister, Audit-Feststellungen, Managementbewertung | [→ ISB-Sicht](isb-practitioner.md) |
-| **CISO / Executive** | Kennzahlen, Risikoprognose, Management-Berichte, Leitungsansicht | [→ CISO-Sicht](ciso-executive.md) |
-| **Compliance-Manager / Head of GRC** | Framework-Portfolio, Cross-Mapping, Policy-Wizard, Branchen-Presets | [→ Compliance-Sicht](compliance-manager.md) |
-| **Junior-Implementer (neu in InfoSec)** | Setup-Wizard, Branchen-Preset, Formulare mit Abschnitten, Einweisungs-Touren | [→ Junior-Sicht](implementer-junior.md) |
-| **Risk-Owner / Fachbereichsleiter** | Eigene Aufgaben, Geschäftsprozesse, BC-Pläne, Behandlungspläne | [→ Risk-Owner-Sicht](risk-owner-business.md) |
-| **Externer Auditor (ISO 19011)** | Auditor-Dashboard, Audit-Freeze, Audit-Log, Managementbewertung | [→ Auditor-Sicht](auditor-external.md) |
-| **Tool-Tester / QA mit ISMS-Basics** | Admin-Werkzeuge, Monitoring, Mapping-Qualität, DE/EN-Parität | [→ Tester-Sicht](tool-tester.md) |
-
----
-
-## Warum dieser Aufbau?
-
-Das Projekt pflegt acht Persona-Definitionen unter [`.claude/skills/persona-*`](../../.claude/skills/) — versionierte Rollen-Briefings für Realismus in Reviews und Designentscheidungen. Sieben davon haben eigene Tool-Sichten (der `persona-consultant-senior` ist ein abstrakter Reviewer und arbeitet auf dieselben Screens wie ISB/CISO). Diese Doku spiegelt die sieben UI-Personas 1:1 in echten Screens. Das hat drei Effekte:
-
-1. **Feature-Diskussionen werden konkret**: Die Seiten zeigen, was eine Rolle tatsächlich vor sich hat.
-2. **Keine Stockfotos**: Alle Bilder sind echte Seiten der Anwendung.
-3. **Schneller Überblick für Prüfer**: Der [Auditor-Walkthrough](auditor-external.md) zeigt, welche Nachweise das Tool liefert.
-
----
-
-## Wie die Screenshots entstehen
-
-Die Bilder in `img/` entstehen automatisiert mit [`scripts/screenshots/capture.mjs`](../../scripts/screenshots/capture.mjs) (Playwright) und dem Seitenkatalog [`personas.yaml`](../../scripts/screenshots/personas.yaml). Sie zeigen die Demo-Organisation „Musterwerk GmbH“, Light-Theme, Fenstergröße 1440 × 1100 Pixel. Ein Bild zeigt **ein Fenster, nicht die ganze Seite**: was weiter unten steht, ist nicht zu sehen.
-
-Alle Bilder entstehen mit einem Demo-Benutzer, der alle Rollen hält (Super-Admin, Manager, Auditor, DSB, Leitung). Menü, Kacheln und Schaltflächen einer einzelnen Rolle können davon abweichen. Wo eine Seite nur für bestimmte Rollen offen ist, steht das im Text.
-
-### Bilder aktualisieren
-
-Voraussetzung: Die Anwendung läuft mit Demo-Daten (Beispieldaten im Setup-Wizard oder per Fixtures geladen), erreichbar unter `http://127.0.0.1:8000` oder einer anderen URL.
+Es braucht eine **leere Datenbank nur für die Bilder**. Ihr Name muss `shots` enthalten; jede andere und jede nicht leere
+Datenbank lehnt das Ladeskript ab. Alle Daten in der Demo-Organisation rechnen vom heutigen Tag aus.
 
 ```bash
-# 1. Demo-Benutzer anlegen (idempotent, nur dev/test).
-#    Die Organisation mit den Beispieldaten wählt --tenant-code, z. B. default.
-php bin/console app:create-screenshot-user --tenant-code=default
+# 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
 
-# 2. Anwendung starten, falls sie noch nicht läuft
+# 2. Demo-Organisation laden: Kataloge, Personen, Vorgänge, zwölf Monate Verlauf (unter einer Minute)
+php -d memory_limit=3G scripts/screenshots/demo/load.php
+
+# 3. Skripte und Styles bereitstellen, Anwendung starten
+php bin/console asset-map:compile
 symfony server:start --daemon --port=8000
 
-# 3. Alle vorhandenen Bilder in docs/sichtwechsel/img neu aufnehmen
-SCREENSHOT_BASE_URL=http://127.0.0.1:8000 \
-SCREENSHOT_USER='screenshots@local.test' \
-SCREENSHOT_PASS='Screenshots-Aurora-2026!' \
-npm run screenshots -- --docs
+# 4. Alle Rundgänge aufnehmen
+SCREENSHOT_BASE_URL=http://127.0.0.1:8000 npm run screenshots -- --docs
+
+# Nur eine Rolle oder ein Bild
+npm run screenshots -- --docs --persona=ciso-executive --screen=05-risikomatrix
+
+# 5. Bilder verkleinern
+find docs/sichtwechsel/img -name '*.png' -print0 | xargs -0 pngquant --quality 70-90 --skip-if-larger --force --ext .png
 ```
 
-Wichtig dabei:
+`public/assets/` nach dem Lauf wieder löschen, sonst liefert die Entwicklungsumgebung veraltete Skripte aus.
 
-- `--docs` nimmt **jede vorhandene PNG-Datei** unter `docs/sichtwechsel/img/` an Ort und Stelle neu auf. Eine neue Datei entsteht so nicht: erst den Eintrag in `personas.yaml` anlegen (Bildname = `name` der Seite), dann eine beliebige Platzhalter-PNG an den Zielpfad legen.
-- Antwortet eine Seite mit einem Fehler oder leitet um, meldet das Skript das Bild als „picture kept“ und lässt die alte Datei stehen. Der Lauf endet dann mit Exit-Code 1. Die Meldungen vollständig lesen, nicht nur das Ende.
-- Die Bilder in `img/setup/` brauchen eine Instanz **ohne abgeschlossenes Setup**. Ist das Setup fertig, leitet der Wizard um und die Setup-Bilder bleiben unverändert („kept“).
-- Umgebungsvariablen: `SCREENSHOT_BASE_URL`, `SCREENSHOT_USER`, `SCREENSHOT_PASS`, `SCREENSHOT_HEADED=1` (Browser sichtbar). Weitere Optionen stehen im Kopf von `capture.mjs`.
-- Einzelne Seite: `npm run screenshots -- --docs --screen=soa`.
-- Nach dem Lauf jedes geänderte Bild ansehen. Typische Fehler: Fehlermeldungen oder Hinweise vom Vorlauf im Bild, leere Seiten wegen fehlender Demo-Daten, ein Benutzer ohne die nötige Rolle.
+| Datei | Inhalt |
+|---|---|
+| [`walkthroughs.yaml`](../../scripts/screenshots/walkthroughs.yaml) | Welche Person welche Seite öffnet, Schritt für Schritt. Ein neuer Schritt ist eine neue Zeile. |
+| [`demo/story.sql`](../../scripts/screenshots/demo/story.sql) | Personen und Vorgänge der Musterwerk GmbH |
+| [`demo/everyday.php`](../../scripts/screenshots/demo/everyday.php) | Was die Personen in der Anwendung selbst getan haben: Entscheidungen, Kommentare, eingefrorener Stand |
+| [`demo/assessments.sql`](../../scripts/screenshots/demo/assessments.sql) | Von Hand bewertete Anforderungen |
+| [`demo/history.sql`](../../scripts/screenshots/demo/history.sql) | Verlauf der Kennzahlen |
+| [`capture-setup.mjs`](../../scripts/screenshots/capture-setup.mjs) | Bilder des Setup-Assistenten (`img/setup/`); braucht eine Instanz ohne abgeschlossenes Setup |
 
-Ohne `--docs` schreibt das Skript alle Seiten des Katalogs als Vollseiten-Bilder in beiden Themes nach `var/screenshots/<persona>/<theme>/<screen>.png` (Git ignoriert den Ordner). Das ist für die Doku nicht nötig.
+- Fehlt eine Seite, ein Link oder ein Datensatz, entsteht kein Bild und der Lauf endet mit Exit-Code 1. Die Meldungen
+  vollständig lesen.
+- Nach dem Lauf jedes Bild ansehen und die Zahlen im Text des Rundgangs vergleichen.
+- Alle Demo-Konten haben das Passwort von `app:create-screenshot-user`; ein anderes setzt `SCREENSHOT_PASS`.
+- Ohne `--docs` nimmt das Skript alle Seiten aus [`personas.yaml`](../../scripts/screenshots/personas.yaml) in beiden Themes
+  als Vollseiten nach `var/screenshots/` auf, angemeldet mit einem Konto, das alle Rollen hält. Das dient der
+  Kontrolle, nicht der Doku. DORA- und Konzernseiten meldet es
+  dabei als Fehler, weil die Demo-Organisation beides nicht nutzt.
 
 ---
 
-## Was nicht abgedeckt ist
+## Nicht abgedeckt
 
-- **Holding/Konzern-Struktur** — keine eigene Sicht. Der Konzern-Roll-Up erscheint im [Compliance-Walkthrough](compliance-manager.md) nur als leere Seite, weil die Demo-Organisation keine Holding ist.
-- **DPO / Datenschutzbeauftragter** — keine eigene Sicht in dieser Doku.
-- **Senior-Consultant** — `persona-consultant-senior` ist Review-/Vergleichsrolle ohne eigene Tool-Sicht; nutzt CISO- und Compliance-Manager-Walkthroughs als Baseline.
-- **Mobile-Ansichten** — alle Bilder sind Desktop (1440 Pixel Breite).
-- **Englische Oberfläche** — nur zwei Beispiele im [Tool-Tester-Walkthrough](tool-tester.md). Alle anderen Bilder sind deutsch.
-
----
-
-## Auch interessant
-
-- [Junior-Implementer-Walkthrough (textuell, vor Sichtwechsel)](../JUNIOR_IMPLEMENTER_WALKTHROUGH.md)
-- [Compliance-Frameworks-Guide](../COMPLIANCE_FRAMEWORKS_GUIDE.md)
-- [Architektur-README](../../README.md)
+- **Konzern:** Die Demo-Organisation ist keine Holding.
+- **BCM-Beauftragte und Risikomanagement:** eigene Dashboards, hier ohne Rundgang; siehe
+  [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md).
+- **Telefon und dunkles Theme:** Alle Bilder sind Desktop, helles Theme.
+- **Englische Oberfläche:** ein Beispiel im Rundgang [Administration](tool-tester.md).
 
 ---
 

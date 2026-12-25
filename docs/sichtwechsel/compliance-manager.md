@@ -1,152 +1,117 @@
-# Compliance-Manager-Sicht — Framework-Portfolio + Reuse
+# Compliance-Manager: Wie weit sind die Normen vor dem Audit?
 
-> **Wer:** Head of GRC oder Leiter IT-Compliance, 6–12 Jahre Erfahrung, dem CISO unterstellt, leitet 2–6-köpfiges Compliance-Team.
-> **Denkweise:** Effizienz + Effektivität. Data-Reuse obsessiv. Frameworks als Venn-Diagramm, nicht als Stapel.
-> **Frust-Trigger:** Jede Form von Dateneingabe-Redundanz. Framework-spezifische Silos ohne Brücken. Fehlende Mappings, wo der Markt sie hat.
->
-> Volle Persona-Definition: [`.claude/skills/persona-compliance-manager`](../../.claude/skills/persona-compliance-manager/)
+Nina Albrecht leitet bei der Musterwerk GmbH die Compliance und ist mit ROLE_COMPLIANCE_MANAGER angemeldet. Gestern
+ist im Vertrieb ein Phishing-Fall passiert, die ISB bereitet die NIS-2-Frühwarnung vor. Für Nina Albrecht ist das
+der Anlass, den Stand der Normen zu prüfen: In zwei Wochen kommt das Überwachungsaudit nach ISO 27001, und die
+Automobilkunden fordern TISAX. Die Frage des Tages: Wo deckt ein Nachweis mehrere Normen ab, und wo fehlt etwas?
 
 [← Zurück zur Übersicht](README.md)
 
-Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. In dieser Demo sind die Mappings noch nicht freigegeben und die meisten Frameworks nicht bewertet; viele Werte stehen deshalb auf 0 %. Das ist der Datenstand, nicht das Normalbild eines gepflegten Portfolios.
-
 ---
 
-## Compliance-Management
+## 1. Das Dashboard als Ausgangspunkt
 
-Seite `/compliance`, Menü *Compliance*. Oben die Einstiege: Mapping Quality Dashboard, Framework-Mappings, Transitive Mappings, Frameworks vergleichen und „Frameworks verwalten“. Darunter das „Reifegrad-Portfolio“: je Framework die Reifestufe von L0 (nicht erfasst) bis L5, die Abdeckung, die Zahl der Cross-Mappings und die Bedingung für die nächste Stufe.
+Nina Albrecht öffnet das Compliance-Manager-Dashboard. Fünf Frameworks sind aktiv, die durchschnittliche
+Erfüllung liegt bei 65.5 %, 4 Feststellungen sind offen, 3 Audits stehen in den nächsten 90 Tagen an. Die
+Heatmap darunter listet je Framework die Abdeckung: DSGVO 76.3 %, ISO 22301 75 %, ISO/IEC 27001:2022 72.5 %,
+NIS2 67.2 %, TISAX 36.3 %. Nur TISAX trägt den Status „Lücke“, die übrigen vier „At risk“.
 
-![Compliance-Management](img/compliance-manager/compliance-overview.png)
+![Compliance-Manager-Dashboard mit Kennzahlen und Coverage-Heatmap je Framework](img/compliance-manager/01-cm-dashboard.png)
 
-> *"Wir sind 27001-zertifiziert und jetzt NIS2-pflichtig geworden. Welche NIS2-Art.-21-Anforderungen sind durch bestehende 27001-Controls bereits erfüllt?"*
+TISAX ist der größte Rückstand und kommt später noch einmal vor. Zuerst schaut Nina Albrecht in die Übersicht
+aller Frameworks.
 
-Die Demo-Organisation hat 18 aktive Frameworks. Welche Frameworks im Katalog stehen und welche geladen sind, zeigt der [Loader-Fixer](tool-tester.md) in der Tester-Sicht.
+## 2. Das Reifegrad-Portfolio
 
----
+Die Seite „Compliance-Management“ zeigt je Framework Reifegrad, Abdeckung und Zahl der Cross-Mappings. In der
+Spalte „Nächste Stufe verlangt“ steht, was zur nächsten Stufe fehlt: Bei TISAX ist es eine Abdeckung von
+mindestens 80 % (aktuell 77 %). ISO 22301 hat 0 Cross-Mappings.
 
-## Compliance-Wizards
+![Reifegrad-Portfolio mit Abdeckung und Cross-Mappings je Framework](img/compliance-manager/02-rahmenwerke.png)
 
-Seite „Compliance Wizards“: geführte Prüfungen je Norm, jede Karte mit den benötigten und empfohlenen Modulen und der Zahl der Prüfbereiche. Im Bild: ISO 27001:2022 Readiness, NIS2 Compliance, DORA Readiness; weiter unten TISAX, DSGVO und ISO 22301.
+ISO/IEC 27001:2022 steht hier bei 87 %, auf dem Dashboard bei 72.5 %. Beides stimmt: Das Portfolio zeigt den mittleren
+Erfüllungsgrad, das Dashboard den Anteil der voll erfüllten Anforderungen. Für ein Audit zählt die zweite Zahl. Welche
+Anforderungen offen sind, zeigt die Seite des einzelnen Frameworks.
 
-![Compliance-Wizards](img/compliance-manager/compliance-wizard.png)
+## 3. NIS2 im Detail
 
-Die Karten nennen, welche ISMS-Module ein Wizard braucht (zum Beispiel Controls, Incidents, Assets). Ohne diese Module lässt sich die Prüfung nicht sinnvoll durchführen.
+Die Framework-Seite nennt für NIS2: 116 Anforderungen, alle geprüft, 78 erfüllt, 21 Lücken, Erfüllung 67.24 %. Die
+Kachel „Zeitersparnis“ steht bei 32.5 Tagen. Mit „Delta-Assessment exportieren (Excel)“ lässt sich die Lücke gegenüber
+einem Baseline-Framework, etwa ISO 27001, als Datei ausgeben. „21 Lücken anzeigen“ führt zur Liste der offenen Punkte.
 
----
+![NIS2-Framework mit Erfüllung, Lücken und Compliance-Ablauf in vier Schritten](img/compliance-manager/03-nis2.png)
 
-## Cross-Framework-Mapping
+## 4. Eine Anforderung bis zum Nachweis verfolgen
 
-Seite „Framework-übergreifende-Mappings“, Reiter *Vergleich → Cross-Framework*. Die Abdeckungsmatrix zeigt für jedes Paar aus Quell- und Ziel-Framework, welcher Anteil der Anforderungen über Mappings abgedeckt ist.
+Nina Albrecht öffnet NIS2-21.2.b „Incident Handling“, die Anforderung, die zum Phishing-Fall passt. Der Fortschritt
+liegt bei 48 %. Verknüpft sind vier Controls, A.5.24 bis A.5.27, und ein Nachweis, die Verfahrensanweisung
+„VA_Incident_Response_v2.0.docx“. A.5.25 bis A.5.27 stehen bei 100 %, A.5.24 bei 80 %. Die Erfüllung ist das Mittel
+aus Controls und Prüfungen der Datensätze, die Seite zeigt die Herleitung darunter. Die Controls stammen aus
+ISO 27001 und zählen hier für NIS2. Die Bezeichnungen auf der Seite sind teilweise noch englisch.
 
-![Cross-Framework-Matrix](img/compliance-manager/compliance-cross-framework.png)
+![Anforderung NIS2-21.2.b mit vier verknüpften Controls, einem Nachweis und 48 % Erfüllung](img/compliance-manager/04-anforderung.png)
 
-Die Reiter *Übersicht, Mappings, Qualität, Vergleich* sind dieselben wie im Mapping-Hub. Unter *Vergleich* liegen außerdem Framework-Vergleich, Transitiv und Abdeckung.
+## 5. Mappings zwischen den Normen
 
----
+Im Compliance-Mapping stehen 132 Zuordnungen, hier von ISO 27001 Anhang A nach TISAX, übernommen aus dem
+VDA-ISA-Katalog Version 6.0. Jede Zeile nennt Typ (voll oder teilweise), Prozentwert, Konfidenz und
+Beziehung. A.8.8 deckt zum Beispiel TISAX 5.2.6 vollständig ab, A.7.4 deckt TISAX 3.1.4 nur teilweise ab. Die
+Mappings bestimmen, was ein einmal geführter Nachweis in der zweiten Norm bringt.
 
-## Transitive Compliance
+![Liste der Mappings von ISO 27001 nach TISAX mit Typ, Prozent und Konfidenz](img/compliance-manager/05-mapping.png)
 
-Die Seite wertet aus, wie Frameworks sich über Mappings gegenseitig abdecken: gesamte Beziehungen, transitive Abdeckung, Hebelrate und genutzte Frameworks. Exporte als PDF, Excel und CSV. „Fehlende Mappings ergänzen“ führt zur Mapping-Arbeit.
+## 6. TISAX: der Rückstand
 
-![Transitive Compliance](img/compliance-manager/compliance-transitive.png)
+Die TISAX-Seite zeigt 36.25 % Erfüllung bei 80 Anforderungen, 29 erfüllt, 29 Lücken. Die Zeitersparnis steht bei
+0 Tagen, bei NIS2 waren es 32.5. Die Mappings aus dem vorigen Schritt verbinden TISAX mit ISO 27001; in der
+Zeitersparnis kommen sie hier nicht an.
 
-Control A erfüllt Anforderung B, B entspricht Anforderung C: Die Kette macht sichtbar, was ein einmal erfüllter Nachweis in anderen Frameworks bringt. In der Demo steht die Seite auf „Noch keine Framework-Mappings vorhanden“.
+![TISAX-Framework mit 36.25 % Erfüllung und 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
 
----
+## 7. Ein Lieferant, mehrere Normen
 
-## Reuse-Heatmap
+Der Lieferant Equinix ist als kritisch eingestuft. Die Seite weist ihn den Anforderungen ISO 27001
+A.5.19 bis A.5.22 und DSGVO Art. 28 zu. Ein Hinweis oben sagt, das letzte Sicherheits-Assessment liege zwölf
+Monate zurück. Verknüpfte Assets, Risiken und Nachweise gibt es keine.
 
-Seite *Data-Reuse-Hub → Reuse-Heatmap*. Welche Dokumente und welche Lieferanten stützen mehrere Anforderungen? Helle Kacheln bedeuten wenig Wiederverwendung, rote viel. Ein Hinweis warnt vor Monokultur: Fällt ein einzelnes Artefakt weg, bricht die Abdeckung vieler Frameworks ein.
+![Lieferant Equinix mit Hinweis auf fehlendes aktuelles Assessment](img/compliance-manager/07-lieferant.png)
 
-![Reuse-Heatmap](img/compliance-manager/data-reuse-heatmap.png)
+## 8. Die offene Feststellung dazu
 
-In der Demo ist noch kein Dokument als Evidence an eine Anforderung gehängt; die Kacheln sind deshalb leer. Evidence ordnet man auf der Seite der einzelnen Anforderung zu.
+Zu diesem Thema gibt es die Feststellung F-02 „Jahresbewertung eines kritischen Lieferanten fehlt“, eine
+geringfügige Nichtkonformität zu A.5.22. Für einen von fünf kritischen Lieferanten lag keine Bewertung der letzten
+zwölf Monate vor. Nina Albrecht ist selbst verantwortlich. Die Ursachenanalyse fehlt noch, ein Hinweis oben mahnt
+sie an. Die Korrekturmaßnahme lässt sich direkt hier anlegen.
 
----
+![Audit-Feststellung F-02 zu Lieferantenbewertung mit Hinweis auf fehlende Ursachenanalyse](img/compliance-manager/08-auditfeststellung.png)
 
-## Mapping-Hub
+## 9. Das Portfolio auf einen Blick
 
-Der Einstieg für alle Mapping-Arbeit: Kennzahlen (Mappings insgesamt, noch zu prüfen, bidirektional, aktive Frameworks), „Neues Mapping (Wizard)“, „Seed-Kataloge“ (fertige Mapping-Pakete) und „Mapping-Qualität“. Die Mapping-Bibliothek liegt als YAML unter [`fixtures/library/mappings/`](../../fixtures/library/mappings/), git-versioniert und diff-fähig.
+Der Portfolio-Bericht zeigt die Abdeckung jedes Frameworks nach den sechs NIST-CSF-Funktionen. Grün ab 80 %, gelb
+von 50 bis 79 %, rot darunter. TISAX ist nur bei „Identify“ belegt (77 %, 51 offene Anforderungen), die übrigen
+Funktionen stehen auf „N/A“. Bei ISO 27001 fällt „Recover“ mit 55 % auf. Darunter zeigt die Inheritance-Rate, wie
+viele Erfüllungen aus einer anderen Norm übernommen sind: bei allen Frameworks 0 %. Die Spalte „Manuell“ enthält auch
+die vom Tool berechneten Werte (https://github.com/moag1000/Little-ISMS-Helper/issues/1456).
 
-![Mapping-Hub](img/compliance-manager/mapping-hub.png)
+![Abdeckungsmatrix nach NIST-CSF-Funktion und Inheritance-Rate je Framework](img/compliance-manager/09-portfolio.png)
 
----
+Damit steht die Reihenfolge: zuerst F-02 und die Lieferantenbewertung vor dem Audit, dann die
+TISAX-Lücken, dann die Übernahme zwischen den Normen.
 
-## Mapping-Assistent
+## Was diese Rolle nicht darf oder nicht sieht
 
-Der Assistent legt ein Cross-Framework-Mapping in vier Schritten an: Framework-Paar wählen, Anforderungs-Paar wählen (Schritt 2 erscheint erst nach Schritt 1, die Auswahl ist auf die gewählten Frameworks gefiltert), Mapping-Typ (vollständig 100 %, teilweise 70 %, schwach 30 %, übertrifft 120 %) mit Konfidenz, dann Begründung und Richtung. Der Typ füllt Prozent (0–150 %) und Konfidenz vor; beides bleibt änderbar. Wer lieber ein Formular will, nutzt „Klassisches Formular“.
+- Frameworks laden und verwalten: die Seite „Frameworks verwalten“ verlangt ROLE_ADMIN
+  (`ComplianceController::manageFrameworks`), auch wenn der Knopf auf der Übersicht sichtbar ist.
+- Mappings freigeben und veröffentlichen: Entwurf und Prüfung gehen mit ROLE_MANAGER, die Stufen „freigegeben“
+  und „veröffentlicht“ verlangt ROLE_ADMIN (`ComplianceMappingController`, Sammel-Statusänderung).
+- Branchen-Presets anwenden: Administrationsseite hinter `TenantScopedAdminVoter::ADMIN_OWN_TENANT`.
+- Das DSB-Dashboard und die Schritte der Datenschutzbeauftragten: ROLE_COMPLIANCE_MANAGER erbt ROLE_DPO nicht
+  (`config/packages/security.yaml`).
 
-![Mapping-Assistent](img/compliance-manager/mapping-wizard.png)
+## Weiter
 
----
-
-## Anforderungs-Liste
-
-Seite „Compliance-Anforderungen“: alle Anforderungen aller geladenen Frameworks in einer Tabelle mit Suche und Filtern, Spalten ID, Titel, Framework, Kategorie, Priorität, Erfüllung und Anwendbarkeit. Im Bild stehen 1051 Anforderungen.
-
-![Anforderungs-Liste](img/compliance-manager/requirements-list.png)
-
-Die Spaltenköpfe und der Status „not_started“ erscheinen im Bild noch in Englisch beziehungsweise als technischer Wert.
-
----
-
-## Lieferanten
-
-Seite „Lieferantenmanagement“. Oben die Exporte (LkSG-Jahresbericht, Register of Information, ITS-konform) und die ICT-Provider-Bibliothek, darunter die Liste mit Leistung, Kritikalität, Status, Risiko-Score und ISO-27001-Spalte.
-
-![Lieferanten](img/compliance-manager/suppliers.png)
-
-Ein Lieferant, einmal gepflegt, dient mehreren Normen: dem Register der IKT-Drittdienstleister nach DORA, den Lieferanten-Controls aus ISO 27001 Anhang A und der Auftragsverarbeitung nach DSGVO Art. 28.
-
----
-
-## Policy-Wizard
-
-Seite `/policy-wizard`. Drei Modi: „Vollständiger Lauf“ (sieben Schritte bis zur Generierungsphase), „Gezielter Re-Run“ (einzelne Abschnitte nach einem Audit-Finding oder einer Rechtsänderung neu erzeugen) und „Sandbox-Vorschau“ (Probelauf ohne Speichern). Darüber erzeugt „Einzelne Richtlinie erzeugen“ eine Richtlinie aus den Angaben des letzten Laufs. Oben rechts liegen die Konzern-Defaults.
-
-![Policy-Wizard](img/compliance-manager/policy-wizard.png)
-
-Der **Konzern-Roll-Up** zeigt die Policy-Abdeckung über alle Tochtergesellschaften der Holding und erzeugt einen One-Pager für den Vorstand. Er ist den Konzern-Rollen vorbehalten. Die Demo-Organisation ist keine Holding und zeigt deshalb nur den Hinweis darauf.
-
-![Konzern-Roll-Up](img/compliance-manager/policy-wizard-konzern-rollup.png)
-
----
-
-## Branchen-Presets
-
-Seite `/admin/industry-presets`, nur für Admins. Branchen-Bündel als YAML unter [`fixtures/library/presets/`](../../fixtures/library/presets/): Deutscher Mittelstand mit NIS2, Health-Care mit DORA-Exposure, KRITIS Energie-Sektor und SaaS-Startup ISO 27001. Jede Karte nennt, wie viele Module, Frameworks, Initial-Controls und Dokumente sie mitbringt. „Preview“ zeigt vorab, was passiert; „Anwenden“ ergänzt Module und Frameworks und legt die Initial-Controls und Dokument-Entwürfe an. Vorhandene Datensätze bleiben unverändert. Mappings kommen getrennt aus der Mapping-Bibliothek.
-
-![Branchen-Presets](img/compliance-manager/industry-presets.png)
-
----
-
-## GSTOOL-XML-Import
-
-Seite für Admins unter *Administration → GSTOOL XML-Import*. Fünf Phasen: Zielobjekte als Assets mit Schutzbedarf, Modellierungs-Beziehungen als Abhängigkeiten, dann Bausteine, Maßnahmen und Risikoanalyse. Der Import erwartet ein einfaches XML-Zwischenformat (Schema `gstool_xml_v1`); echte GSTOOL-Exporte müssen zuerst dorthin umgewandelt werden. „Vorschau“ ist vorausgewählt und schreibt nichts in die Datenbank, empfohlen für den ersten Test.
-
-![GSTOOL-Import](img/compliance-manager/gstool-import.png)
-
----
-
-## Daten-Wiederverwendungs-Insights (BCM)
-
-Die Seite zeigt, wie BCM-Daten die Schutzbedarfsanforderungen von Assets verbessern. Die Business Impact Analysis liefert die Wiederanlaufzeit (RTO) je Geschäftsprozess; daraus leitet das Tool einen Vorschlag für die Verfügbarkeitsanforderung der unterstützenden Assets ab (RTO ≤ 1 Stunde: Stufe 5, ≤ 4 Stunden: Stufe 4, ≤ 24 Stunden: Stufe 3, ≤ 72 Stunden: Stufe 2). Die Kennzahlen zeigen Geschäftsprozesse, beeinflusste Assets, Empfehlungen und die Reuse-Rate.
-
-![BCM-Data-Reuse-Insights](img/compliance-manager/bcm-data-reuse-insights.png)
-
-Der Text der Seite ist teilweise noch Englisch.
-
----
-
-## Querverweise
-
-- **Modul-Aktivierung**: Admin → Modul-Verwaltung (`/admin/modules`); im Bild sind alle 45 Module aktiv.
-
-  ![Modul-Verwaltung](img/admin/modules-overview.png)
-
-- **Leitungs- und CISO-Sicht**: [CISO-Sicht](ciso-executive.md)
-- **Audit-Beweissammlung**: [Auditor-Sicht](auditor-external.md)
-
----
-
-[← CISO](ciso-executive.md) · [Übersicht](README.md) · [Nächste: Junior-Implementer →](implementer-junior.md)
+- Dieselbe Phishing-Lage aus Sicht der ISB: [ISB](isb-practitioner.md)
+- Was die externe Auditorin vom selben Stand sieht: [Externe Auditorin](auditor-external.md)
+- Die Lage aus Sicht der Leitung der Informationssicherheit: [CISO](ciso-executive.md)
+- Erfüllung aus Controls und Datensätzen: [Erfüllung aus Daten](../user-guide/ERFUELLUNG_AUS_DATEN.md)
+- Geführte Prüfung je Norm: [Compliance-Wizard](../user-guide/COMPLIANCE_WIZARD.md)
