@@ -195,7 +195,7 @@
                 'dashboard.stats.security_controls'|trans({}, 'dashboard'),
                 stats.controls_implemented|default(0) ~ '/' ~ stats.controls_total|default(0),
                 'fa-icon fa-icon--status-ok',
-                stats.compliance_percentage|default(0) ~ '% ' ~ 'dashboard.stats.implemented'|trans({}, 'dashboard'),
+                stats.compliancePercentage ~ '% ' ~ 'dashboard.stats.implemented'|trans({}, 'dashboard'),
                 'positive'
             ) }}
             </a>

@@ -67,7 +67,7 @@ management_reviews:
 
   - title: 'Management Review Q3/2025 - Pre-Rezertifizierung'
     reviewDate: '2025-09-25'
-    status: 'in_progress'
+    status: 'planned'
     summary: 'Sonder-Review zur finalen Abstimmung vor externem Rezertifizierungsaudit in 10/2025. Prüfung: Sind alle Findings aus Pre-Assessment abgearbeitet, ISMS-Dokumentation aktuell, Management-Commitment dokumentiert.'
     contextChanges: 'NIS2-Umsetzung in Deutschland politisch weiter in Bewegung, Inkrafttreten für Q1/2026 wahrscheinlich. TISAX-Audit bestanden (AL 3), 12.09.2025.'
     changesRelevantToISMS: 'SIEM-Vollbetrieb seit 30.09.2025 (alle kritischen Systeme). ISMS-Scope erweitert um Produktionsstandort Leipzig, Dokumentation im SoA aktualisiert.'

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Entity\Control;
 use App\Entity\Tenant;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
@@ -113,6 +114,29 @@ class HomeControllerTest extends WebTestCase
         $this->client->loginUser($this->testUser);
         $this->client->request('GET', '/en/dashboard');
         $this->assertResponseIsSuccessful();
+    }
+
+    #[Test]
+    public function dashboardControlTileShowsTheRealImplementedPercentage(): void
+    {
+        foreach (['implemented', 'planned'] as $i => $status) {
+            $control = (new Control())->setControlId('H' . $i . '.' . uniqid())->setName('Control ' . $i)
+                ->setDescription('Dashboard tile fixture.')->setCategory('organizational')->setApplicable(true)
+                ->setImplementationStatus($status)->setTenant($this->testTenant);
+            $this->entityManager->persist($control);
+        }
+        $this->entityManager->flush();
+
+        $this->client->loginUser($this->testUser);
+        $crawler = $this->client->request('GET', '/de/dashboard');
+
+        $this->assertResponseIsSuccessful();
+        self::assertStringContainsString('50% implementiert', $crawler->filter('body')->text());
+
+        foreach ($this->entityManager->getRepository(Control::class)->findBy(['tenant' => $this->testTenant]) as $control) {
+            $this->entityManager->remove($control);
+        }
+        $this->entityManager->flush();
     }
 
     #[Test]

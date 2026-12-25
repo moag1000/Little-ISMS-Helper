@@ -12,7 +12,6 @@ use App\Entity\User;
 use App\Entity\WizardSession;
 use App\Entity\WorkflowInstance;
 use App\Repository\DocumentRepository;
-use App\Repository\PolicyAcknowledgementRepository;
 use App\Repository\WizardSessionRepository;
 use App\Repository\WorkflowInstanceRepository;
 use App\Security\Persona\PersonaResolver;
@@ -60,7 +59,7 @@ final class MyDayAggregator
     public function __construct(
         private readonly TenantContext $tenantContext,
         private readonly WorkflowInstanceRepository $workflowInstances,
-        private readonly PolicyAcknowledgementRepository $policyAckRepo,
+        private readonly PolicyAcknowledgementService $policyAcks,
         private readonly DocumentRepository $documentRepo,
         private readonly WizardSessionRepository $wizardSessionRepo,
         private readonly ComplianceAnalyticsService $complianceAnalytics,
@@ -97,7 +96,7 @@ final class MyDayAggregator
         $deadlineBuckets = array_keys($buckets);
 
         $buckets['workflows_overdue'] = $this->buildWorkflowsOverdue($user, $tenant);
-        $buckets['acknowledgements'] = $this->buildAcknowledgements($user, $tenant);
+        $buckets['acknowledgements'] = $this->buildAcknowledgements($user);
         if ($this->isComplianceManager($user)) {
             $buckets['documents_pending_approval_for_me'] = $this->buildDocumentsPendingApproval($tenant);
             $buckets['wizard_overdue'] = $this->buildWizardOverdue($tenant);
@@ -212,33 +211,12 @@ final class MyDayAggregator
     /**
      * @return array<int, array<string, mixed>>
      */
-    private function buildAcknowledgements(User $user, Tenant $tenant): array
+    private function buildAcknowledgements(User $user): array
     {
-        // Find approved Documents requiring ack that user has NOT acknowledged.
+        // The one question "which policies wait for this person" is the inbox's (audience included).
         $items = [];
-        $allApproved = $this->documentRepo->createQueryBuilder('d')
-            ->andWhere('d.tenant = :tenant')
-            ->andWhere('d.status = :status')
-            ->setParameter('tenant', $tenant)
-            ->setParameter('status', 'approved')
-            ->getQuery()
-            ->getResult();
-
-        $acknowledged = $allApproved === [] ? [] : $this->policyAckRepo->acknowledgedKeysFor($tenant, $user);
-        foreach ($allApproved as $document) {
-            /** @var Document $document */
-            // Only documents that require ack (best-effort field check)
-            if (!PolicyAcknowledgementService::needsAcknowledgement($document)) {
-                continue;
-            }
-            // PENDING rows (created by Auto-Acknowledgement-Campaign) keep
-            // the document on the user's My-Day list — only ACKNOWLEDGED
-            // rows of this version close the item. One query for all documents (S31).
+        foreach ($this->policyAcks->pendingDocumentsForUser($user) as $document) {
             $version = $document->getVersion();
-            if (isset($acknowledged[$document->getId() . '|' . PolicyAcknowledgementService::versionOf($document)])) {
-                continue;
-            }
-
             $items[] = [
                 'priority'    => 'medium',
                 'due_date'    => null,
