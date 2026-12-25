@@ -8,10 +8,10 @@ prüft, was die Verwaltung zeigt, was sie ändern darf und ob die englische Fass
 ## 1. Lindner beginnt im Admin-Dashboard
 
 Vier Kacheln fassen den Stand zusammen: 13 Benutzer (alle aktiv), 10 aktive Sitzungen in den letzten 24 Stunden,
-Frameworks 5 aktiv von 34 im Katalog mit 132 Cross-Framework-Mappings, 9 ungeprüfte Seed-Mappings. Darunter zählt die
+Frameworks 5 aktiv von 35 im Katalog mit 132 Cross-Framework-Mappings, 9 ungeprüfte Seed-Mappings. Darunter zählt die
 Tabelle „Module Übersicht“ Assets (16), Risiken (17), Controls (93), Vorfälle (7), Audits (7) und Schulungen (9),
 jeweils für „Nur eigene“, „Inkl. Geerbte“ und „Inkl. Tochtergesellschaften“. Rechts stehen Schnellaktionen. Die zwei
-orangen („9 Seed-Mappings prüfen“, „29 Frameworks fehlen — jetzt laden“) betreffen die Compliance-Arbeit, nicht die
+orangen („9 Seed-Mappings prüfen“, „30 Frameworks fehlen — jetzt laden“) betreffen die Compliance-Arbeit, nicht die
 Verwaltung.
 
 Das Banner nennt „36 Module in 8 Bereichen“; die Modul-Verwaltung in Schritt 4 zählt 45

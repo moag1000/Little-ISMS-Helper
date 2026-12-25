@@ -10,27 +10,27 @@ Weitere Rechte entstehen durch die Verantwortung für einen Datensatz.
 
 Die Seite zeigt eine Kachel „Risiko-Reviews“ mit der Zahl 1 und darunter „31 weitere Kategorien ohne offene Punkte“.
 Fällig ist „Unbefugter Zugriff auf Finanzdaten“ mit der Norm-Angabe ISO 27001 6.1.3 / 8.2, in 3 Tagen. „In der Liste
-bestätigen“ führt in die Risikoliste, gefiltert auf überfällige Reviews. Dort lässt sich die Review bestätigen, ohne
-den Datensatz zu bearbeiten.
+bestätigen“ öffnet die Risikoliste, zeigt dort aber nur Reviews, deren Termin schon vorbei ist; dieses Risiko fehlt
+darin ([#1477](https://github.com/moag1000/Little-ISMS-Helper/issues/1477)). Schweiger klickt deshalb auf das Risiko selbst.
 
 ![Mein Tag mit der Kachel „Risiko-Reviews“ und dem fälligen Risiko „Unbefugter Zugriff auf Finanzdaten“](img/risk-owner-business/01-mein-tag.png)
 
 ## 2. Vor dem Bestätigen schaut Schweiger in das Risiko selbst
 
-Das Risiko steht auf „Bewertet“, das Restrisiko ist „Mittleres Risiko (6)“, der Ausgangswert im Detail „HIGH (12)“.
+Das Risiko steht auf „Bewertet“, das Restrisiko ist „Mittleres Risiko (6)“, der Ausgangswert im Detail „Hohes Risiko (12)“.
 Der Block „Verknüpfungen“ zeigt, woran das hängt: das Asset ERP-System (SAP) mit CIA 5/5, fünf Controls und eine
 Richtlinie als Nachweis. Vier Controls stehen auf 100 %, A.8.5 „Secure authentication“ auf 70 %. Vorfälle gibt es
 keine. „Review bestätigen“ und „Bearbeiten“ stehen auf der Seite, weil Schweiger für das Risiko verantwortlich ist.
 
-Unter „Letzte Überprüfung“ steht dasselbe Datum wie bei „Nächste Überprüfung“, und der Status heißt englisch
-„ASSESSED“. Das ist ein bekannter Mangel: [#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448).
+Unter „Letzte Überprüfung“ steht „Noch nicht überprüft“. Mit „Review bestätigen“ hält Schweiger fest, dass die
+Bewertung noch stimmt, ohne den Datensatz zu bearbeiten.
 
 ![Risiko „Unbefugter Zugriff auf Finanzdaten“ mit Restrisiko, Asset, fünf Controls und einem Nachweis](img/risk-owner-business/02-mein-risiko.png)
 
 ## 3. Der Behandlungsplan zeigt, was gegen die 70 % getan wird
 
 Der Plan „Berechtigungen im ERP neu schneiden“ steht auf „Geplant“, Verantwortlicher ist Schweiger, Priorität
-„Mittel“. Die Fertigstellung ist leer, bis zum Zieltermin sind es gut vier Monate. Die Verknüpfungen nennen dasselbe
+„Mittel“. Die Fertigstellung ist leer, bis zum Zieltermin sind es knapp vier Monate. Die Verknüpfungen nennen dasselbe
 Risiko und dieselben fünf Controls wie die Risikoseite; die Controls werden nur am Risiko gepflegt (siehe [Eine Liste,
 nicht zwei](../user-guide/EINE_LISTE.md)). Nachweise sind noch keine verknüpft. Bearbeiten darf Schweiger den Plan,
 löschen nur `ROLE_ADMIN`.
@@ -46,9 +46,8 @@ ein hohes oder kritisches Prozess-Risikolevel, hier steht es auf „Mittel“ (`
 Entweder ist der Prozess zu hoch eingestuft oder die Risiken sind zu niedrig bewertet.
 
 „Bearbeiten“ und „Löschen“ stehen auf der Seite, verlangen aber `ROLE_MANAGER` und `ROLE_ADMIN`
-(`BusinessProcessController.php`). Schweiger landet dort auf einer Fehlerseite ([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)). Die Reiter unter
-den Kacheln öffnen nicht ([#1451](https://github.com/moag1000/Little-ISMS-Helper/issues/1451)); die BIA steht hinter
-„BIA Ansicht“.
+(`BusinessProcessController.php`). Schweiger landet dort auf einer Fehlerseite ([#1478](https://github.com/moag1000/Little-ISMS-Helper/issues/1478)). Die BIA
+steht im Reiter „BIA Daten“ und ausführlich hinter „BIA Ansicht“.
 
 ![Geschäftsprozess „Kundenauftragsabwicklung“ mit drei Assets, zwei Risiken und „Alignment-Status“](img/risk-owner-business/04-mein-prozess.png)
 
