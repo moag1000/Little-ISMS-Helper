@@ -200,10 +200,33 @@ Logs: `var/log/prod.log`, Apache-Log in Plesk unter **Logs**.
 | Konsole: CSP blockiert `data:application/javascript` | Ein JS-Modul importiert CSS (AssetMapper macht daraus einen `data:`-Loader, den die CSP verbietet). Stylesheets gehören ins Layout, nicht in JS-Module (Gate 67). `.map`-Warnungen für Vendor-Dateien sind harmlos |
 | `composer install` endet mit 255, „Allowed memory size exhausted“ | `COMPOSER_MEMORY_LIMIT=1G` davorsetzen (Abschnitt 2) |
 | Nach dem Update alte Paketversionen | Composer lief nicht wirklich, siehe „Aufruf über PHP“ in Abschnitt 2 |
-| Log: `Untrusted Host "www.…"`, Besucher bekommen 400 | Jemand ruft die Seite mit `www.` auf. Einmal in Plesk unter **Hosting & DNS > Apache & nginx** (oder **Hosting-Einstellungen**) „Von www. auf die Adresse ohne www. weiterleiten“ (301) setzen. Das Zertifikat muss `www.` abdecken, sonst scheitert schon der TLS-Aufbau vor der Weiterleitung. Das Aufnehmen von `^www\.…$` in `SYMFONY_TRUSTED_HOSTS` dient nur als Notlösung: dann gäbe es zwei Adressen für dieselbe Instanz |
+| Log: `Untrusted Host "www.…"`, Besucher bekommen 400 | Jemand ruft die Seite mit `www.` auf. Einmal in Plesk unter **Hosting & DNS > Apache & nginx** (oder **Hosting-Einstellungen**) „Von www. auf die Adresse ohne www. weiterleiten“ (301) setzen. Ist die Instanz in Plesk als Subdomain angelegt, kann die Einstellung wirkungslos bleiben, siehe „`www.` bei einer Subdomain“ unten. Das Zertifikat muss `www.` abdecken, sonst scheitert schon der TLS-Aufbau vor der Weiterleitung. Das Aufnehmen von `^www\.…$` in `SYMFONY_TRUSTED_HOSTS` dient nur als Notlösung: dann gäbe es zwei Adressen für dieselbe Instanz |
 | 500 sonst | `var/log/prod.log` lesen; `chmod -R 775 var`; `memory_limit` erhöhen |
 | „Permission denied“ | Besitzer und Rechte setzen (Abschnitt 5) |
 | „Database connection failed“ | `DB_*` prüfen, `php bin/console dbal:run-sql "SELECT 1"`, Datenbankserver erreichbar? |
+
+### `www.` bei einer Subdomain
+
+Ist die Instanz in Plesk eine Subdomain (`isms.example.org`), kann die Einstellung zur bevorzugten Domain
+wirkungslos bleiben: `plesk bin subdomain --update … -seo-redirect non-www` meldet `SUCCESS`, ändert die
+nginx-Konfiguration aber nicht. Prüfen:
+
+```bash
+curl -sI 'https://www.isms.example.org/de/login?x=1' | grep -iE '^(HTTP|location)'
+```
+
+Erwartet: `301` und `location: https://isms.example.org/de/login?x=1`. Kommt stattdessen 400, unter
+*Apache & nginx-Einstellungen → Zusätzliche nginx-Anweisungen* eintragen (Hostnamen anpassen):
+
+```nginx
+set $www_redirect "";
+if ($host = "www.isms.example.org") { set $www_redirect 1; }
+if ($uri ~ "^/\.well-known/acme-challenge/") { set $www_redirect ""; }
+if ($www_redirect) { return 301 https://isms.example.org$request_uri; }
+```
+
+Die Ausnahme für `acme-challenge` hält die Zertifikatsverlängerung für `www.` am Laufen. `http://www.…` braucht
+zwei Weiterleitungen, weil Plesk den Schritt auf HTTPS selbst erzeugt; das ist in Ordnung.
 
 ## Prüfung
 
