@@ -7,7 +7,6 @@ namespace App\Service\Authority;
 use App\Entity\AuditLog;
 use App\Entity\DataBreach;
 use App\Entity\Tenant;
-use App\Entity\User;
 use App\Repository\DataBreachRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -73,8 +72,8 @@ class OverdueAuthorityNotificationResolver
         $result = $this->entityManager->createQueryBuilder()
             ->select('COUNT(a.id)')
             ->from(AuditLog::class, 'a')
-            ->innerJoin(User::class, 'u', 'ON', 'u.email = a.userName')
-            ->andWhere('u.tenant = :tenant')
+            // The organisation the row was written for (audit_log.tenant_id), not the e-mail of whoever acted (S46, AL-01).
+            ->andWhere('a.tenant = :tenant')
             ->andWhere('a.action = :action')
             ->andWhere('a.entityId = :breachId OR a.entityId IS NULL')
             ->andWhere('a.createdAt >= :cutoff')

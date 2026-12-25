@@ -859,6 +859,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   nach einem Schlüsselwechsel mit `--accept-breaks` aufrufen (der Lauf steht als `audit_log_resigned` im Log). Geheime
   Werte (Schlüssel, Secrets, verschlüsselte Felder, Webhook-Ziele) stehen auch in verschachtelten Feldern nur als `***`
   im Log.
+  **S46 (Folge):** Das Audit-Log ist append-only (ein Eintrag wird nie geändert, nur durch die Aufbewahrung gelöscht);
+  Kontaktfelder von Lieferanten, Interessierten Parteien und Schulungsteilnehmern stehen nicht mehr im Log; die
+  Lifecycle-Historie von Datenschutzvorfällen und Betroffenenanfragen sehen nur noch, die den Datensatz selbst sehen
+  dürfen; der Schnellfilter „kritisch“ im Monitoring funktioniert wieder.
 
 - **Nachweise bleiben (S29):** Ein Datensatz in einem Endzustand (Audit berichtet/abgeschlossen, Vorfall
   gelöst/geschlossen, Datenpanne gemeldet, Risiko behandelt/akzeptiert, Dokument freigegeben/veröffentlicht,

@@ -369,6 +369,10 @@ class LifecycleController extends AbstractController
         if ($entity === null || !$this->isRecordInScope($entity)) {
             return $this->jsonError(404, 'not_found', 'Entity nicht gefunden.');
         }
+        // The history of a record about a person is read like the record itself (S46, AL-20).
+        if (!$this->isGranted(\App\Security\Voter\PersonalDataRecordVoter::VIEW, $entity)) {
+            return $this->jsonError(403, 'forbidden', 'Keine Berechtigung für diesen Datensatz.');
+        }
 
         // Derive audit log entity type from FQCN short name (e.g. "Document", "ProcessingActivity")
         $shortName = (new \ReflectionClass($mapping['class']))->getShortName();

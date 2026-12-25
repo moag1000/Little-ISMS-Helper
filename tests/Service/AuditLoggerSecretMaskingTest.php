@@ -46,4 +46,27 @@ final class AuditLoggerSecretMaskingTest extends KernelTestCase
         self::assertStringContainsString('Jane', $stored, 'an author is not a secret');
         self::assertStringContainsString('model', $stored, 'the rest of the nested block stays readable');
     }
+
+    /** S46 / AL-19: contact fields of a record marked #[PersonalDataResource(fields: …)] stay out of the log. */
+    #[Test]
+    public function markedPersonalFieldsOfAnAutoAuditedRecordAreRedacted(): void
+    {
+        self::bootKernel();
+        $container = static::getContainer();
+        $marker = 'pii-probe-' . bin2hex(random_bytes(4));
+        $container->get(AuditLogger::class)->logCustom(
+            action: 'update',
+            entityType: 'Supplier',
+            entityId: 1,
+            newValues: ['name' => 'Acme', 'email' => 'jane@acme.example', 'phone' => '+49 123', 'status' => 'active'],
+            description: $marker,
+        );
+        $connection = $container->get(EntityManagerInterface::class)->getConnection();
+        $stored = (string) $connection->fetchOne('SELECT new_values FROM audit_log WHERE description = ?', [$marker]);
+        $connection->executeStatement('DELETE FROM audit_log WHERE description = ?', [$marker]);
+
+        self::assertStringNotContainsString('jane@acme.example', $stored);
+        self::assertStringNotContainsString('+49 123', $stored);
+        self::assertStringContainsString('Acme', $stored, 'the business name stays readable');
+    }
 }

@@ -572,11 +572,18 @@ class AuditLogger
         $sanitized = [];
         $redactPii = $entityType !== null
             && in_array($this->getShortEntityName($entityType), self::PII_ENTITIES, true);
+        // S46 (AL-19): a record marked #[PersonalDataResource] with a field list loses exactly these fields' values.
+        $markedFields = $entityType !== null ? $this->markedPersonalFields($entityType) : [];
 
         foreach ($values as $key => $value) {
             // Secrets by name, at every depth (S46, AL-18): never their value in the log.
             if (self::isSecretKey((string) $key)) {
                 $sanitized[$key] = '***';
+                continue;
+            }
+
+            if ($markedFields !== [] && in_array((string) $key, $markedFields, true)) {
+                $sanitized[$key] = '[pii-redacted]';
                 continue;
             }
 
@@ -610,6 +617,23 @@ class AuditLogger
         }
 
         return $sanitized;
+    }
+
+    /**
+     * Fields named by `#[PersonalDataResource(fields: [...])]` on the entity class (contact data of suppliers,
+     * interested parties, participants of trainings …): their values never reach the audit log.
+     *
+     * @return list<string>
+     */
+    private function markedPersonalFields(string $entityType): array
+    {
+        $class = str_contains($entityType, '\\') ? $entityType : 'App\\Entity\\' . $entityType;
+        if (!class_exists($class)) {
+            return [];
+        }
+        $attributes = (new \ReflectionClass($class))->getAttributes(\App\Attribute\PersonalDataResource::class);
+
+        return $attributes === [] ? [] : $attributes[0]->newInstance()->fields;
     }
 
     /** Field names whose value is a secret or credential (password, token, API key, signature, encrypted blob, …). */

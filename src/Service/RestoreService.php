@@ -242,6 +242,24 @@ class RestoreService
         ?Tenant $targetTenantScope = null,
         ?string $archivePath = null,
     ): array {
+        // A restore may rewrite audit rows of the backup; every other writer may not (S46, AL-34).
+        return \App\EventListener\AuditLogWriteGuard::rewriting(
+            fn (): array => $this->doRestoreFromBackup($backup, $options, $targetTenantScope, $archivePath),
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $backup
+     * @param array<string, mixed> $options
+     *
+     * @return array<string, mixed>
+     */
+    private function doRestoreFromBackup(
+        array $backup,
+        array $options,
+        ?Tenant $targetTenantScope,
+        ?string $archivePath,
+    ): array {
         $this->statistics = [];
         $this->warnings   = [];
         $this->failures   = [];

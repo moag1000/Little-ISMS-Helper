@@ -290,6 +290,37 @@ final class AuditLogSubscriber implements ResetInterface
         return true;
     }
 
+    /** Short class names of the records whose create/update/delete the Doctrine subscriber logs by itself. */
+    public const array AUDITED_ENTITIES = [
+        'Asset',
+        'Risk',
+        'Control',
+        'Incident',
+        'InternalAudit',
+        'ManagementReview',
+        'ISMSContext',
+        'ISMSObjective',
+        'Training',
+        'BusinessProcess',
+        'AuditChecklist',
+        'ComplianceRequirement',
+        'ComplianceFramework',
+        'ComplianceMapping',
+        // New entities for 100% ISO compliance
+        'Supplier',
+        'InterestedParty',
+        'BusinessContinuityPlan',
+        'BCExercise',
+        'RecurringDuty',
+        'ChangeRequest',
+        // SSO — config changes emit ACTION_SSO_CONFIG_CHANGED via postUpdate
+        'IdentityProvider',
+        // ISO 27001 Cl. 7.5.3 — vulnerability tracking is a documented information asset
+        'Vulnerability',
+        // ISO 27001 4.1/5.3/7.2/7.4 — norm registers (Paket 9)
+        'IsmsRegisterEntry',
+            ];
+
     /**
      * Determine if an entity should be audited
      */
@@ -298,36 +329,7 @@ final class AuditLogSubscriber implements ResetInterface
         // Get the class name without namespace
         $className = $this->auditLogger->getEntityTypeName($entity);
 
-        // List of entities to audit
-        $auditedEntities = [
-            'Asset',
-            'Risk',
-            'Control',
-            'Incident',
-            'InternalAudit',
-            'ManagementReview',
-            'ISMSContext',
-            'ISMSObjective',
-            'Training',
-            'BusinessProcess',
-            'AuditChecklist',
-            'ComplianceRequirement',
-            'ComplianceFramework',
-            'ComplianceMapping',
-            // New entities for 100% ISO compliance
-            'Supplier',
-            'InterestedParty',
-            'BusinessContinuityPlan',
-            'BCExercise',
-            'RecurringDuty',
-            'ChangeRequest',
-            // SSO — config changes emit ACTION_SSO_CONFIG_CHANGED via postUpdate
-            'IdentityProvider',
-            // ISO 27001 Cl. 7.5.3 — vulnerability tracking is a documented information asset
-            'Vulnerability',
-            // ISO 27001 4.1/5.3/7.2/7.4 — norm registers (Paket 9)
-            'IsmsRegisterEntry',
-        ];
+        $auditedEntities = self::AUDITED_ENTITIES;
 
         return in_array($className, $auditedEntities);
     }
