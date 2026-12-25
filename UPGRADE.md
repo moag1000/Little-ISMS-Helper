@@ -298,6 +298,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Richtlinien-Freigabe: eine Wahrheit, nur definierte Rollen (Migration `Version20261225120000_PolicyTemplateApproverRolesDefined`, läuft automatisch).**
+  Freigeben und Veröffentlichen einer Richtlinie bleibt bei CISO oder Leitung (ROLE_CISO, ROLE_TOP_MGMT; Admins über den CISO).
+  Die Auswahl „Freigabe“ im Richtlinien-Assistenten bot bisher Konzern-CISO, DSB und Admins an, also Personen, die nicht
+  freigeben konnten, und nicht den CISO und die Leitung. Sie bietet jetzt genau die an, die freigeben dürfen. Die
+  Freigabeketten der Richtlinienvorlagen nannten Rollen, die es nicht gibt (HR, Recht, Einkauf, Facility, OT, Technik,
+  Revision); die Migration entfernt sie, ist keine Rolle übrig, steht der CISO da. Freigegebene Richtlinien ändern sich nicht.
+
 - **Richtlinien-Assistent: keine Freigabe mit offenen Werten, kein „A.5.34-Verweisdokument“ mehr (Migration `Version20261225100000_RetireThinA534HostTemplate`, läuft automatisch).**
   Eine erzeugte Richtlinie, in der noch „[zu ergänzen: …]“ steht, lässt sich nicht freigeben; die Meldung nennt die
   fehlenden Werte. Abhilfe: Wert im Organisationsprofil oder am Datensatz eintragen und die Richtlinie neu erzeugen,

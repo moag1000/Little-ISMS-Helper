@@ -156,7 +156,7 @@ final class SeedNis2PolicyTemplatesCommand extends Command
             'linked_dora_articles' => [],
             'affected_functions' => ['PROCUREMENT', 'IT_OPERATIONS', 'RISK_MANAGEMENT'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_PROCUREMENT'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 6 — Sicherheit bei Beschaffung/Entwicklung/Wartung (Art. 21 Abs. 2 lit. e)
@@ -201,7 +201,7 @@ final class SeedNis2PolicyTemplatesCommand extends Command
             'linked_dora_articles' => [],
             'affected_functions' => ['HR', 'IT_OPERATIONS'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_HR'],
+            'approval_chain' => ['ROLE_CISO'],
             'dpo_section_required' => false,
         ],
         // 9 — Kryptographie + Schluesselmanagement (Art. 21 Abs. 2 lit. h)
@@ -261,7 +261,7 @@ final class SeedNis2PolicyTemplatesCommand extends Command
             'linked_dora_articles' => [],
             'affected_functions' => ['IT_OPERATIONS', 'LEGAL', 'TOP_MGMT'],
             'review_interval_months' => 12,
-            'approval_chain' => ['ROLE_CISO', 'ROLE_LEGAL', 'ROLE_TOP_MGMT'],
+            'approval_chain' => ['ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
     ];

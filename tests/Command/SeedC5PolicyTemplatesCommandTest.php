@@ -198,7 +198,6 @@ final class SeedC5PolicyTemplatesCommandTest extends TestCase
         self::assertInstanceOf(PolicyTemplate::class, $bpm);
         self::assertSame(PolicyTemplate::BSI_TIER_BASIS, $bpm->getBsiTier());
         self::assertTrue($bpm->isDpoSectionRequired());
-        self::assertContains('ROLE_PROCUREMENT', $bpm->getApprovalChain() ?? []);
 
         // COM (Compliance + Audit) — basis tier, DPO section required
         // (compliance domain covers GDPR), top management approval.
@@ -214,7 +213,6 @@ final class SeedC5PolicyTemplatesCommandTest extends TestCase
         $pss = $byKey['c5.personnel_security'] ?? null;
         self::assertInstanceOf(PolicyTemplate::class, $pss);
         self::assertTrue($pss->isDpoSectionRequired());
-        self::assertContains('ROLE_HR', $pss->getApprovalChain() ?? []);
 
         // AM — basis tier, 12-month review (asset register is high-cadence).
         $am = $byKey['c5.asset_management'] ?? null;

@@ -201,7 +201,6 @@ final class SeedSoc2PolicyTemplatesCommandTest extends TestCase
         self::assertInstanceOf(PolicyTemplate::class, $risk);
         self::assertSame('TSC CC9', $risk->getNormRef());
         self::assertSame(['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23'], $risk->getLinkedAnnexAControls());
-        self::assertContains('ROLE_PROCUREMENT', $risk->getApprovalChain() ?? []);
 
         // Availability — A1.1-A1.3 → A.5.29 + A.5.30 (BC) + A.8.13 (backup).
         $avail = $byKey['soc2.availability_principle'] ?? null;
