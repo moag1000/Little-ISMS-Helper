@@ -372,6 +372,27 @@ final class AuditLogSubscriber implements ResetInterface
         'ComplianceCertificate',
         'AuthorityTemplate',
         'CrisisTeam',
+        // S46 Folge 3: remaining operational and norm records
+        'AppliedBaseline',
+        'AssetSubType',
+        'Department',
+        'DoraDataFlow',
+        'DoraExitPlan',
+        'DoraRegisterOfInformation',
+        'DoraSubcontractor',
+        'FteCalibrationConstant',
+        'Patch',
+        'PrototypeProtectionAssessment',
+        'RiskIncidentLink',
+        'SupplierQuestionnaire',
+        'Tag',
+        'Team',
+        'ThreatIntelligence',
+        'TisaxCrosswalkEntry',
+        'TrainingParticipation',
+        'UnavailabilityCalendar',
+        'RoadmapGroup',
+        'RoadmapTask',
     ];
 
     /**

@@ -880,6 +880,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   dürfen; der Schnellfilter „kritisch“ im Monitoring funktioniert wieder.
   **S46 (Kettenende):** Die Nachtprüfung erkennt auch, wenn die neuesten Einträge einer Kette gelöscht wurden (Kopfmarke je
   Kette, kein Betreiberschritt). Ketten ohne Marke bekommen sie bei der ersten sauberen Nachtprüfung nach dem Update.
+  **S46 (Abdeckung):** Änderungen an Benutzern, Rechte-Zuordnungen, API-Token, Benachrichtigungsregeln, Einstellungen,
+  Datenschutz-, Audit- und Dokumentakten stehen jetzt im Audit-Log (Passwörter, Token und Geheimnisse maskiert, beim Anmelden
+  entsteht kein Eintrag). Bei Sammellöschung schreibt nur noch der Stapel-Eintrag.
 
 - **Nachweise bleiben (S29):** Ein Datensatz in einem Endzustand (Audit berichtet/abgeschlossen, Vorfall
   gelöst/geschlossen, Datenpanne gemeldet, Risiko behandelt/akzeptiert, Dokument freigegeben/veröffentlicht,
