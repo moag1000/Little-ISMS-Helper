@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\Dashboard;
 
+use App\Service\Kpi\KpiCatalog;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Entity\AuditFinding;
 use App\Entity\CorrectiveAction;
 use App\Entity\Tenant;
@@ -27,9 +29,11 @@ class DashboardMetricsProvider
 {
     public function __construct(
         private readonly ControlRepository $controlRepository,
+        private readonly TranslatorInterface $translator,
         private readonly ?AuditFindingRepository $auditFindingRepository = null,
         private readonly ?CorrectiveActionRepository $correctiveActionRepository = null,
         private readonly ?KpiSnapshotRepository $kpiSnapshotRepository = null,
+        private readonly ?KpiCatalog $kpiCatalog = null,
     ) {
     }
 
@@ -149,7 +153,8 @@ class DashboardMetricsProvider
         return [
             'compliance' => $this->trendDelta($tenant, 'average_compliance', '-30 days', $currentCompliance),
             'risks' => $riskVelocity['last_30_days']['net_change'] ?? 0,
-            'critical' => $this->trendDelta($tenant, 'critical_risks', '-30 days', (float) $currentCritical),
+            // $currentCritical counts high AND critical risks: compare with the same two figures of the snapshot.
+            'critical' => $this->trendDeltaOfSum($tenant, ['high_risks', 'critical_risks'], '-30 days', (float) $currentCritical),
             // Board shows incidents YTD (cumulative); the snapshot stores
             // currently-open incidents — not comparable, so no honest delta.
             'incidents' => null,
@@ -177,8 +182,8 @@ class DashboardMetricsProvider
                 target: 80,
             ),
             $this->quarterlyRow(
-                'Kritische Risiken',
-                $this->historicalKpiValue($tenant, 'critical_risks', '-90 days'),
+                'Hohe und kritische Risiken',
+                $this->historicalKpiSum($tenant, ['high_risks', 'critical_risks'], '-90 days'),
                 (float) $criticalRisks,
                 '',
                 positiveIsGood: false,
@@ -199,6 +204,33 @@ class DashboardMetricsProvider
         }
 
         return round($current - $previous, 1);
+    }
+
+    /** @param list<string> $keys */
+    private function trendDeltaOfSum(?Tenant $tenant, array $keys, string $ago, float $current): ?float
+    {
+        $previous = $this->historicalKpiSum($tenant, $keys, $ago);
+
+        return $previous === null ? null : round($current - $previous, 1);
+    }
+
+    /**
+     * Sum of several KPI values of one snapshot; null unless every value is there.
+     *
+     * @param list<string> $keys
+     */
+    private function historicalKpiSum(?Tenant $tenant, array $keys, string $ago): ?float
+    {
+        $sum = 0.0;
+        foreach ($keys as $key) {
+            $value = $this->historicalKpiValue($tenant, $key, $ago);
+            if ($value === null) {
+                return null;
+            }
+            $sum += $value;
+        }
+
+        return $sum;
     }
 
     /**
@@ -243,6 +275,49 @@ class DashboardMetricsProvider
             'positive_is_good' => $positiveIsGood,
             'target' => $target,
             'on_target' => $positiveIsGood ? $current >= $target : $current <= $target,
+        ];
+    }
+
+    /** Value of one management KPI from the catalogue (calendar-year figures), null when it has no value. */
+    public function kpiValue(string $key): int|float|null
+    {
+        $value = $this->kpiCatalog?->get($key)['value'] ?? null;
+
+        return is_int($value) || is_float($value) ? $value : null;
+    }
+
+    public function executiveSummary(float $compliance, int $criticalRisks, array $stats): array
+    {
+        $achievements = [];
+        $concerns = [];
+
+        // Achievements
+        if ($compliance >= 80) {
+            $achievements[] = $this->translator->trans('board.summary.compliance_goal_reached', [], 'dashboards');
+        }
+        if (($stats['controls_implemented'] ?? 0) > 90) {
+            $achievements[] = $this->translator->trans('board.summary.controls_over_90', [], 'dashboards');
+        }
+
+        // Concerns
+        if ($criticalRisks > 0) {
+            $concerns[] = $this->translator->trans('board.summary.high_and_critical_risks', ['%count%' => $criticalRisks], 'dashboards');
+        }
+        if (($stats['incidents_open'] ?? 0) > 5) {
+            $concerns[] = $this->translator->trans('board.summary.many_open_incidents', [], 'dashboards');
+        }
+
+        // Security posture description
+        $postureLevel = $this->translator->trans(
+            'board.summary.posture.' . ($compliance >= 80 ? 'good' : ($compliance >= 60 ? 'acceptable' : 'needs_work')),
+            [],
+            'dashboards',
+        );
+
+        return [
+            'security_posture' => $this->translator->trans('board.summary.posture_text', ['%level%' => $postureLevel, '%compliance%' => $compliance], 'dashboards'),
+            'achievements' => $achievements,
+            'concerns' => $concerns,
         ];
     }
 }

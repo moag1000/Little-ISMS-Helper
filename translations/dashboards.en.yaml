@@ -260,6 +260,15 @@ board:
         security_posture: 'Security Posture'
         key_achievements: 'Key Achievements'
         key_concerns: 'Key Concerns'
+        compliance_goal_reached: 'Compliance goal of 80% reached'
+        controls_over_90: 'Over 90% of the controls implemented'
+        high_and_critical_risks: '%count% high and critical risks need attention'
+        many_open_incidents: 'Elevated number of open incidents'
+        posture_text: 'The current security posture is %level% with an overall conformity of %compliance%%.'
+        posture:
+            good: good
+            acceptable: acceptable
+            needs_work: in need of improvement
     no_achievements: 'No notable achievements this period'
     no_concerns: 'No critical concerns'
     no_milestones: 'No upcoming milestones'

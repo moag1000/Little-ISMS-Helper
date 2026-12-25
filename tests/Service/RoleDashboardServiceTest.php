@@ -76,6 +76,7 @@ class RoleDashboardServiceTest extends TestCase
     ): RoleDashboardService {
         $metrics = new DashboardMetricsProvider(
             $this->controlRepository,
+            $this->createStub(\Symfony\Contracts\Translation\TranslatorInterface::class),
             $auditFindingRepository,
             $correctiveActionRepository,
             $kpiSnapshotRepository,
@@ -465,7 +466,8 @@ class RoleDashboardServiceTest extends TestCase
         $snapshot = $this->createMock(KpiSnapshot::class);
         $snapshot->method('getKpiData')->willReturn([
             'average_compliance' => 50,
-            'critical_risks' => 5,
+            'high_risks' => 3,
+            'critical_risks' => 2,
             'control_compliance' => 40,
         ]);
         $snapshotRepo = $this->createMock(KpiSnapshotRepository::class);
@@ -478,13 +480,26 @@ class RoleDashboardServiceTest extends TestCase
 
         // current(0) - previous → real signed deltas
         self::assertSame(-50.0, $result['trends']['compliance']);
-        self::assertSame(-5.0, $result['trends']['critical']);
+        self::assertSame(-5.0, $result['trends']['critical'], 'high + critical now (0) against high + critical then (3 + 2)');
         self::assertSame(-40.0, $result['trends']['controls']);
         self::assertNull($result['trends']['incidents']); // no comparable snapshot key
 
         $compliance = $result['quarterly']['metrics'][0];
         self::assertSame(50.0, $compliance['previous']);
         self::assertSame(-50.0, $compliance['change']);
+    }
+
+    #[Test]
+    public function testBoardCountsIncidentsOfTheYearAndShowsNothingForMissingAuditFigures(): void
+    {
+        $this->setupAllMocks();
+        $this->incidentRepository->method('countDetectedSince')->willReturn(7);
+
+        $metrics = $this->createService()->getBoardDashboard()['metrics'];
+
+        self::assertSame(7, $metrics['incidents_ytd']);
+        self::assertNull($metrics['audits_completed'], 'no figure is "—", not a reassuring 0');
+        self::assertNull($metrics['audits_planned']);
     }
 
     // ==================== Helper Methods ====================

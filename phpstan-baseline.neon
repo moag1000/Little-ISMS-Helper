@@ -2551,24 +2551,6 @@ parameters:
 			path: src/Service/RoleDashboardService.php
 
 		-
-			message: '#^Offset ''audits_completed'' on array\{assetCount\: int, riskCount\: int, openIncidentCount\: int, compliancePercentage\: int, assets_total\: int, assets_critical\: int, risks_total\: int, risks_high\: int, \.\.\.\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/RoleDashboardService.php
-
-		-
-			message: '#^Offset ''audits_planned'' on array\{assetCount\: int, riskCount\: int, openIncidentCount\: int, compliancePercentage\: int, assets_total\: int, assets_critical\: int, risks_total\: int, risks_high\: int, \.\.\.\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/RoleDashboardService.php
-
-		-
-			message: '#^Offset ''incidents_total'' on array\{assetCount\: int, riskCount\: int, openIncidentCount\: int, compliancePercentage\: int, assets_total\: int, assets_critical\: int, risks_total\: int, risks_high\: int, \.\.\.\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/RoleDashboardService.php
-
-		-
 			message: '#^Property App\\Service\\ScheduledReportService\:\:\$userRepository is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1

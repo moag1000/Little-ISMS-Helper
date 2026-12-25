@@ -299,6 +299,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Risiko: „Letzte Überprüfung“ (Migration läuft automatisch).** Neue Spalte `risk.last_review_date`; sie wird nur von
+  „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
+  verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
+  Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
 - **Krisenteam und BC-Pläne: eine Liste statt zwei (Migration, automatisch nach dem Deploy).**
   Das Krisenteam-Formular schrieb die Pläne in eine eigene Tabelle (`crisis_team_bcp`), die Planseite las eine andere
   (`bc_plan_crisis_team`); ein dort gesetztes Team war auf dem Plan nicht zu sehen. Die Migration übernimmt alle Paare

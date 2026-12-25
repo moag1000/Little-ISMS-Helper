@@ -44,24 +44,27 @@ export default class extends Controller {
         }
     }
 
-    // Switch tabs
+    // Switch tabs. The triggers and the panes may sit in different parts of one card
+    // (tabs in the card header, panes in its body), so look in the surrounding card,
+    // not only below the controller element. Inactive panes are hidden with d-none.
     switchTab(event) {
-        const targetTab = event.currentTarget.dataset.tab;
+        event.preventDefault?.();
+        const trigger = event.currentTarget;
+        const targetTab = trigger.dataset.tab;
+        const scope = this.element.closest('.card') || this.element;
 
-        // Update tab buttons
-        this.element.querySelectorAll('.tab-button').forEach(button => {
+        scope.querySelectorAll('[data-action~="click->toggle#switchTab"]').forEach(button => {
             button.classList.remove('active');
+            button.removeAttribute('aria-current');
         });
-        event.currentTarget.classList.add('active');
+        trigger.classList.add('active');
+        trigger.setAttribute('aria-current', 'true');
 
-        // Update tab content
-        this.element.querySelectorAll('.tab-content').forEach(content => {
-            content.classList.remove('active');
+        scope.querySelectorAll('[data-tab-content]').forEach(content => {
+            const isTarget = content.dataset.tabContent === targetTab;
+            content.classList.toggle('active', isTarget);
+            content.classList.toggle('d-none', !isTarget);
         });
-        const activeContent = this.element.querySelector(`[data-tab-content="${targetTab}"]`);
-        if (activeContent) {
-            activeContent.classList.add('active');
-        }
     }
 
     // Toggle filter panel
