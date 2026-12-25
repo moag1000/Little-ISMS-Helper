@@ -34,6 +34,11 @@ final class AuditChainMonitorTest extends KernelTestCase
         $this->a = $this->tenant('a');
         $this->b = $this->tenant('b');
         $this->em->flush();
+        // Ids of removed organisations are reused in this suite and their audit rows keep their chain_id: start empty.
+        $this->em->getConnection()->executeStatement(
+            'DELETE FROM audit_log WHERE chain_id IN (?, ?)',
+            [(int) $this->a->getId(), (int) $this->b->getId()],
+        );
         $this->previousStatus = $this->em->getConnection()->fetchOne(
             "SELECT value FROM system_settings WHERE category = 'audit_log' AND setting_key = 'chain_status'",
         );
@@ -44,7 +49,7 @@ final class AuditChainMonitorTest extends KernelTestCase
     {
         $connection = $this->em->getConnection();
         $ids = [(int) $this->a->getId(), (int) $this->b->getId()];
-        $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id IN (?, ?)', $ids);
+        $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id IN (?, ?) OR chain_id IN (?, ?)', [...$ids, ...$ids]);
         $connection->executeStatement('DELETE FROM tenant WHERE id IN (?, ?)', $ids);
         $connection->executeStatement(
             "DELETE FROM system_settings WHERE category = 'audit_log' AND setting_key IN (?, ?)",
