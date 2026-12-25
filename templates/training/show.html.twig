@@ -231,7 +231,7 @@
                 {% endblock %}
                 {% block card_body %}
                     <div class="d-grid gap-2">
-                        {% if is_granted('ROLE_USER') %}
+                        {% if is_granted('edit', training) %}
                         <a href="{{ path('app_training_edit', {id: training.id}) }}"
                            class="fa-cyber-btn fa-cyber-btn--primary"
                            data-turbo-action="advance">

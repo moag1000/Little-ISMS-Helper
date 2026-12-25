@@ -28,9 +28,9 @@
         title:    processing_activity.name,
         subtitle: 'processing_activity.show.subtitle'|trans({}, 'privacy'),
         actions: [
-            { label: 'Edit',         variant: 'primary', icon: 'ui-edit',     href: path('app_processing_activity_edit', {id: processing_activity.id}) },
-            { label: 'Clone',        variant: 'ghost',   icon: 'files',      href: '#', attrs: { 'data-pa-action': 'clone' } },
-            { label: 'Back to List', variant: 'ghost',   icon: 'util-arrow-left', href: path('app_processing_activity_index') }
+            { label: 'common.edit'|trans({}, 'messages'), variant: 'primary', icon: 'ui-edit',     href: path('app_processing_activity_edit', {id: processing_activity.id}) },
+            { label: 'common.clone.label'|trans({}, 'messages'), variant: 'ghost',   icon: 'files',      href: '#', attrs: { 'data-pa-action': 'clone' } },
+            { label: 'common.back_to_list'|trans({}, 'messages'), variant: 'ghost',   icon: 'util-arrow-left', href: path('app_processing_activity_index') }
         ]
     }) }}
 
@@ -128,7 +128,7 @@
     <ul class="nav nav-tabs" id="processingActivityTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
-                <i class="fa-icon fa-icon--ui-info" aria-hidden="true"></i> Overview
+                <i class="fa-icon fa-icon--ui-info" aria-hidden="true"></i> {{ 'processing_activity.show.tab.overview'|trans({}, 'privacy') }}
             </button>
         </li>
         <li class="nav-item" role="presentation">

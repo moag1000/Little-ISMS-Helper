@@ -298,6 +298,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Risiko: „Letzte Überprüfung“ (Migration läuft automatisch).** Neue Spalte `risk.last_review_date`; sie wird nur von
+  „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
+  verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
+  Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
 - **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
   Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
   Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll

@@ -136,6 +136,24 @@ final class PeriodicReviewServiceTest extends TestCase
         self::assertSame('not_reviewable', $manager['rejected'][0]['reason']);
     }
 
+    #[Test]
+    public function confirmingARiskReviewStampsTheLastReviewDate(): void
+    {
+        $em = $this->createStub(EntityManagerInterface::class);
+        $service = new PeriodicReviewService(
+            new RiskReviewService($this->createStub(RiskRepository::class), $em, new NullLogger()),
+            $em,
+            $this->createStub(AuditLogger::class),
+            $this->checker(['edit']),
+        );
+        $risk = (new Risk())->setStatus(RiskStatus::Assessed);
+        self::assertNull($risk->getLastReviewDate());
+
+        $service->confirm('Risk', [$risk]);
+
+        self::assertSame((new \DateTimeImmutable('today'))->format('Y-m-d'), $risk->getLastReviewDate()?->format('Y-m-d'));
+    }
+
     /** @param list<string> $granted */
     private function checker(array $granted): AuthorizationCheckerInterface
     {

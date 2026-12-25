@@ -71,7 +71,7 @@ risk:
     filter_options: Filteroptionen
     empty:
       title: Noch keine Risiken erfasst
-      description: 'Beginnen Sie mit der Erfassung Ihres ersten Risikos. Tipp: Legen Sie zuerst Assets an, dann koennen Sie Risiken direkt zuordnen.'
+      description: 'Beginnen Sie mit der Erfassung Ihres ersten Risikos. Tipp: Legen Sie zuerst Assets an, dann können Sie Risiken direkt zuordnen.'
       action: Erstes Risiko erfassen
     all_risks: Alle Risiken
     table:

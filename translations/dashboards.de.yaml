@@ -260,6 +260,15 @@ board:
         security_posture: 'Sicherheitslage'
         key_achievements: 'Wichtige Errungenschaften'
         key_concerns: 'Wichtige Bedenken'
+        compliance_goal_reached: 'Compliance-Ziel von 80 % erreicht'
+        controls_over_90: 'Über 90 % der Maßnahmen umgesetzt'
+        high_and_critical_risks: '%count% hohe und kritische Risiken erfordern Aufmerksamkeit'
+        many_open_incidents: 'Erhöhte Anzahl offener Vorfälle'
+        posture_text: 'Die aktuelle Sicherheitslage ist %level% mit einer Gesamtkonformität von %compliance% %.'
+        posture:
+            good: gut
+            acceptable: akzeptabel
+            needs_work: verbesserungswürdig
     no_achievements: 'Keine besonderen Errungenschaften in diesem Zeitraum'
     no_concerns: 'Keine kritischen Bedenken'
     no_milestones: 'Keine anstehenden Meilensteine'

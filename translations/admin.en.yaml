@@ -1660,6 +1660,7 @@ admin:
         banner:
             title: 'Async worker offline.'
             message: 'No heartbeat for %age% s, %depth% messages queued. Admin jobs (backup, data repair, exports) are stuck until the worker resumes.'
+            message_no_heartbeat: 'The worker has not sent a heartbeat yet, %depth% messages queued. Admin jobs (backup, data repair, exports) are stuck until the worker runs.'
             mails_stuck: '%count% e-mails have been waiting in the queue for more than 15 minutes: reminders, approvals and incident mails reach nobody until the worker runs. The queue status page can process the queue right away.'
             title_mails_failed: 'E-mails not delivered.'
             mails_failed: '%count% e-mail(s) could not be delivered even after several attempts (the recipient''s mailbox or the mail server rejects them). The queue status page shows recipients and reasons.'
