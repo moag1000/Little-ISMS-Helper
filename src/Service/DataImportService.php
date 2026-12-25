@@ -39,6 +39,7 @@ use App\Entity\User;
 use App\Entity\Vulnerability;
 use App\Repository\SampleDataImportRepository;
 use App\Repository\TenantRepository;
+use App\Service\Import\SampleDateShifter;
 use DateTime;
 use ReflectionClass;
 use Doctrine\ORM\EntityManagerInterface;
@@ -279,7 +280,7 @@ final class DataImportService
                     'tenant' => $boundTenant,
                     'importedBy' => $importedBy,
                 ];
-                $result = $this->importFromFile($data['file']);
+                $result = $this->importFromFile($data['file'], shiftDates: true);
                 $this->activeImportContext = null;
                 $results[] = [
                     'name' => $data['name'],
@@ -477,7 +478,7 @@ final class DataImportService
     /**
      * Importiert Daten aus YAML-Datei
      */
-    private function importFromFile(string $file): array
+    private function importFromFile(string $file, bool $shiftDates = false): array
     {
         try {
             $filePath = $this->projectDir . '/' . $file;
@@ -491,7 +492,11 @@ final class DataImportService
                 ];
             }
 
+            // Sample files carry fixed dates; move them to the day of loading (no overdue flood after a demo load).
             $data = Yaml::parseFile($filePath);
+            if ($shiftDates) {
+                $data = SampleDateShifter::shift($data, new \DateTimeImmutable('today'));
+            }
             $this->addLog("Loaded data from {$filePath}");
 
             // Reset Ref-Tracker pro Sample, sonst summieren sich Werte aus
@@ -574,7 +579,8 @@ final class DataImportService
                     $existing = $this->entityManager->getRepository($entityClass)->findOneBy($criteria);
                     if ($existing !== null) {
                         $this->createEntity($entityClass, $entityData, $existing);
-                        $this->addLog("Refreshed existing {$entityClass} where {$naturalKeyField}={$keyValue}");
+                        $keyLabel = is_scalar($keyValue) ? (string) $keyValue : '#' . (method_exists($keyValue, 'getId') ? (string) $keyValue->getId() : '?');
+                        $this->addLog("Refreshed existing {$entityClass} where {$naturalKeyField}={$keyLabel}");
 
                         return $existing;
                     }
@@ -957,7 +963,8 @@ final class DataImportService
             'crisis_team' => 'teamName',
             'compliance_framework' => 'code',
             'compliance_requirement' => 'identifier',
-            'dpia' => 'title',
+            // One DPIA per processing activity: the skeleton the activity import already created is filled in, not duplicated.
+            'dpia' => 'processingActivity',
             'data_breach' => 'referenceNumber',
             'consent' => 'dataSubjectIdentifier',
             'data_subject_request' => 'referenceNumber',

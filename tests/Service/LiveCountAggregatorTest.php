@@ -90,7 +90,6 @@ final class LiveCountAggregatorTest extends TestCase
         // Create a real-but-useless MyDayAggregator whose aggregate() returns total=0.
         // We test getMyDayCount separately by checking null-tenant short-circuit.
         $workflowRepo       = $this->createMock(\App\Repository\WorkflowInstanceRepository::class);
-        $policyAckRepo      = $this->createMock(\App\Repository\PolicyAcknowledgementRepository::class);
         $docRepo            = $this->createMock(\App\Repository\DocumentRepository::class);
         $wizardRepo         = $this->createMock(\App\Repository\WizardSessionRepository::class);
         $complianceAnalytics = $this->createMock(\App\Service\ComplianceAnalyticsService::class);
@@ -100,7 +99,6 @@ final class LiveCountAggregatorTest extends TestCase
         // All repos return empty arrays → total = 0
         $workflowRepo->method('findPendingForUser')->willReturn([]);
         $workflowRepo->method('findOverdueForTenant')->willReturn([]);
-        $policyAckRepo->method('findOneFor')->willReturn(null);
         $docRepo->method('findPendingApprovalForTenant')->willReturn([]);
         // buildAcknowledgements uses createQueryBuilder on DocumentRepository.
         // Doctrine\ORM\Query is final — use getMockBuilder with disabling final class checks.
@@ -124,7 +122,7 @@ final class LiveCountAggregatorTest extends TestCase
         return new MyDayAggregator(
             $tenantContext,
             $workflowRepo,
-            $policyAckRepo,
+            \App\Tests\Stub\PolicyAckServiceFactory::create($this),
             $docRepo,
             $wizardRepo,
             $complianceAnalytics,

@@ -7,6 +7,7 @@
 {% import '_components/_fa_feature_card.html.twig' as _fa_feature_card %}
 {% import '_components/_fa_empty_state.html.twig' as _fa_empty_state %}
 {% import '_components/_status_pill.html.twig' as pill %}
+{% import '_components/_fa_status_chip.html.twig' as _fa_status_chip %}
 
 {% block body %}
 <div class="fa-aurora-surface role-dashboard dpo-dashboard">
@@ -83,7 +84,7 @@
                                     {{ breach.detectedAt|fa_datetime }}
                                 </small>
                             </div>
-                            {{ pill.render(breach.status|default('open'), pill_tone_severity(breach.severity|default('medium')), {size: 'sm'}) }}
+                            {{ _fa_status_chip.render({ entity_class: 'App\\Entity\\DataBreach', status_key: breach.status, size: 'sm' }) }}
                         </a>
                     {% endfor %}
                 </div>
@@ -110,9 +111,11 @@
                            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                             <div>
                                 <strong>{{ dpia.title|default('DPIA #' ~ dpia.id) }}</strong>
-                                <small class="d-block text-muted">{{ dpia.status|default('draft') }}</small>
                             </div>
-                            {{ pill.render(dpia.riskLevel|default('medium'), pill_tone_severity(dpia.riskLevel|default('medium')), {size: 'sm'}) }}
+                            <span class="d-flex align-items-center gap-2">
+                                {{ _fa_status_chip.render({ entity_class: 'App\\Entity\\DataProtectionImpactAssessment', status_key: dpia.status, size: 'sm' }) }}
+                                {{ pill.render(('dpia.risk_level.' ~ dpia.riskLevel)|trans({}, 'privacy'), pill_tone_severity(dpia.riskLevel|default('medium')), {size: 'sm'}) }}
+                            </span>
                         </a>
                     {% endfor %}
                 </div>
