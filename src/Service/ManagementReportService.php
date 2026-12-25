@@ -96,8 +96,9 @@ final class ManagementReportService
         ]);
 
         // Compliance calculation (implemented / applicable to match getComplianceStatusReport)
+        // Whole percent like the board dashboard (DashboardStatisticsService): one figure, one rounding.
         $compliancePercentage = $controls['applicable'] > 0
-            ? round(($controls['implemented'] / $controls['applicable']) * 100, 1)
+            ? (int) round(($controls['implemented'] / $controls['applicable']) * 100)
             : 0;
 
         // Same tenant-scoped source and calendar-year definition as the audit KPI.
