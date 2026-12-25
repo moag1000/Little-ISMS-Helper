@@ -673,6 +673,20 @@ class Tenant
         return ($this->settings['mris']['kpis_enabled'] ?? true) !== false;
     }
 
+    /** Audit-log privacy switch (Admin > Organisation): off by default, new entries only. */
+    public function setAuditMinimizeClientData(bool $enabled): self
+    {
+        $this->settings['audit'] = array_merge($this->settings['audit'] ?? [], ['minimize_client_data' => $enabled]);
+
+        return $this;
+    }
+
+    /** When on, new audit entries keep a shortened IP address and no user agent; the default keeps both in full. */
+    public function isAuditMinimizeClientData(): bool
+    {
+        return ($this->settings['audit']['minimize_client_data'] ?? false) === true;
+    }
+
     public function setSettings(?array $settings): static
     {
         $this->settings = $settings;

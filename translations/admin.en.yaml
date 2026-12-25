@@ -1168,6 +1168,8 @@ admin:
         tlp_default: 'TLP default for incident sharing'
         reminder_digest_hour: 'Daily digest at'
         reminder_digest_hour_help: 'Time of the daily digest with each person''s open deadlines (organisation local time). Statutory hour deadlines (GDPR 72 h, NIS-2 24/72 h) are sent immediately.'
+        audit_minimize_client_data: 'Shorten IP address in the audit log, omit user agent'
+        audit_minimize_client_data_help: 'Applies to new entries only: the last octet of the IP is zeroed and the user agent is dropped. Existing entries and the signature chain stay unchanged. Unchecked keeps both in full (evidence under ISO 27001 A.8.15).'
         tlp_default_help: 'Traffic Light Protocol — preselects the TLP classification for new threat intelligence entries (NIS2 Art. 29). CLEAR is preselected as WHITE, AMBER+STRICT as AMBER.'
         dpo_name: 'DPO contact (name)'
         dpo_email: 'DPO contact (email)'
