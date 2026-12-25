@@ -166,6 +166,9 @@
                                         <div class="strength-fill" style="width: {{ _bar_pct }}%; background: {{ mapping.mappingPercentage >= 100 ? 'var(--success)' : (mapping.mappingPercentage >= 50 ? 'var(--warning)' : 'var(--primary)') }};"></div>
                                     </div>
                                     <span class="strength-value">{{ mapping.mappingPercentage }}%</span>
+                                    {% if mapping.heuristic %}
+                                        <span class="fa-status-pill fa-status-pill--warning ms-1" title="{{ 'compliance.mapping.heuristic.hint'|trans({}, 'compliance') }}">{{ 'compliance.mapping.heuristic.label'|trans({}, 'compliance') }}</span>
+                                    {% endif %}
                                 </div>
                             </td>
                             <td class="text-center">

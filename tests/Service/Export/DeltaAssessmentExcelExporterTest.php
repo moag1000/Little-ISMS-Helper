@@ -129,6 +129,26 @@ final class DeltaAssessmentExcelExporterTest extends TestCase
     }
 
     #[Test]
+    public function testMappingSheetMarksDerivedPairsAsHeuristic(): void
+    {
+        $this->stubFixture();
+
+        $mapping = $this->exporter()->export(
+            $this->tenant,
+            $this->targetFramework,
+            $this->baselineFramework,
+        )->getSheet(2);
+
+        self::assertSame('delta.mapping.col.heuristic', $mapping->getCell('F1')->getValue());
+        $marks = [];
+        for ($row = 2; $row <= 7; ++$row) {
+            $marks[] = $mapping->getCell('F' . $row)->getValue();
+        }
+        self::assertSame(1, count(array_filter($marks, static fn ($m): bool => $m === 'Y')), 'only the derived pair is marked');
+        self::assertSame(5, count(array_filter($marks, static fn ($m): bool => $m === 'N')));
+    }
+
+    #[Test]
     public function testSummaryContainsTenantAndFrameworkMetadata(): void
     {
         $this->stubFixture();
@@ -222,6 +242,9 @@ final class DeltaAssessmentExcelExporterTest extends TestCase
                     500 + $i,
                 );
                 $mapping = $this->buildMapping($sourceRequirement, $requirement);
+                if ($i === 2) {
+                    $mapping->setProvenanceSource(ComplianceMapping::PROVENANCE_DERIVED_PIVOT);
+                }
                 $log = new FulfillmentInheritanceLog();
                 $log->setTenant($this->tenant);
                 $log->setFulfillment($fulfillment);
