@@ -108,17 +108,28 @@ final class PolicyNormMapTest extends TestCase
     }
 
     #[Test]
-    public function theTableDropsTheNationalNis2ReportingRowsForADoraEntity(): void
+    public function aDoraEntityHasNoNis2RowsAndNoNis2SentencesBecauseTheBsigExcludesIt(): void
     {
         $map = new PolicyNormMap(self::ROOT . '/config/policy_norm_map.yaml');
 
-        self::assertArrayHasKey('BSIG § 32', $map->rowsFor('incident_management', ['nis2'])['nis2']);
-        self::assertArrayHasKey('Art. 23', $map->rowsFor('incident_management', ['nis2'])['nis2']);
-        $withDora = $map->rowsFor('incident_management', ['nis2', 'dora']);
-        self::assertArrayNotHasKey('BSIG § 32', $withDora['nis2']);
-        self::assertArrayNotHasKey('Art. 23', $withDora['nis2']);
-        self::assertArrayHasKey('Art. 21(2)(b)', $withDora['nis2'], 'the rest of NIS-2 stays');
+        $nis2 = $map->rowsFor('incident_management', ['nis2'])['nis2'];
+        self::assertArrayHasKey('BSIG § 32', $nis2);
+        self::assertArrayHasKey('Art. 23', $nis2);
+        self::assertArrayNotHasKey('nis2', $map->rowsFor('incident_management', ['nis2', 'dora']), '§ 28 Abs. 6 Nr. 1 BSIG: no NIS-2 rows for DORA');
+        self::assertArrayHasKey('dora', $map->rowsFor('incident_management', ['nis2', 'dora']));
         self::assertArrayHasKey('Art. 33, 34', $map->rowsFor('incident_management', ['gdpr'])['gdpr']);
+
+        $templates = array_column(SeedIsoPolicyTemplatesCommand::TEMPLATES, null, 'topic');
+        foreach (array_keys($map->all()) as $topic) {
+            foreach (['de', 'en'] as $locale) {
+                $body = self::body($templates[$topic]['translation_topic'] ?? $topic, $locale);
+                self::assertSame(
+                    WovenPolicyText::resolveBlocks($body, ['dora']),
+                    WovenPolicyText::resolveBlocks($body, ['nis2', 'dora']),
+                    "{$topic} {$locale}: NIS-2 sentences must not stand in a DORA entity's text",
+                );
+            }
+        }
     }
 
     private static function body(string $topic, string $locale): string
