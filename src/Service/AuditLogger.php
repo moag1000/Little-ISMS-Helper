@@ -410,8 +410,15 @@ class AuditLogger
         // is still identifiable via user_name ("system" for CLI) plus
         // actor_role. For HTTP-triggered actions IP and UA are captured.
         if ($request instanceof Request) {
-            $auditLog->setIpAddress($request->getClientIp());
-            $auditLog->setUserAgent($request->headers->get('User-Agent'));
+            $ip = $request->getClientIp();
+            $userAgent = $request->headers->get('User-Agent');
+            // Opt-in per organisation (default off): new entries only, old rows and the chain stay as signed.
+            if ($tenant instanceof \App\Entity\Tenant && $tenant->isAuditMinimizeClientData()) {
+                $ip = $ip !== null ? \Symfony\Component\HttpFoundation\IpUtils::anonymize($ip, 1, 10) : null;
+                $userAgent = null;
+            }
+            $auditLog->setIpAddress($ip);
+            $auditLog->setUserAgent($userAgent);
             // DownloadAuditSubscriber writes a generic entry only for requests
             // whose controller logged nothing itself.
             $request->attributes->set(self::REQUEST_LOGGED_ATTRIBUTE, true);

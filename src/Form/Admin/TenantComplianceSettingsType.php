@@ -70,6 +70,14 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
                 'required' => true,
                 'translation_domain' => 'admin',
             ])
+            // Stored in Tenant::settings['audit'], see the listeners below. Default off: IP and user agent stay in full.
+            ->add('auditMinimizeClientData', CheckboxType::class, [
+                'mapped' => false,
+                'required' => false,
+                'label' => 'admin.tenant_settings.audit_minimize_client_data',
+                'help' => 'admin.tenant_settings.audit_minimize_client_data_help',
+                'translation_domain' => 'admin',
+            ])
             ->add('tlpDefault', ChoiceType::class, [
                 'label' => 'admin.tenant_settings.tlp_default',
                 'help' => 'admin.tenant_settings.tlp_default_help',
@@ -293,6 +301,7 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
             $tenant = $event->getData();
             if ($tenant instanceof Tenant) {
                 $event->getForm()->get('reminderDigestHour')->setData(ReminderSettings::digestHour($tenant));
+                $event->getForm()->get('auditMinimizeClientData')->setData($tenant->isAuditMinimizeClientData());
             }
         });
         $builder->addEventListener(FormEvents::POST_SUBMIT, static function (FormEvent $event): void {
@@ -300,6 +309,9 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
             $hour = $event->getForm()->get('reminderDigestHour')->getData();
             if ($tenant instanceof Tenant && is_int($hour)) {
                 ReminderSettings::setDigestHour($tenant, $hour);
+            }
+            if ($tenant instanceof Tenant) {
+                $tenant->setAuditMinimizeClientData((bool) $event->getForm()->get('auditMinimizeClientData')->getData());
             }
         });
     }
@@ -318,7 +330,7 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
     public static function getSectionMap(): array
     {
         return [
-            'defaults'              => ['locale', 'timezone', 'reminderDigestHour', 'tlpDefault'],
+            'defaults'              => ['locale', 'timezone', 'reminderDigestHour', 'tlpDefault', 'auditMinimizeClientData'],
             'address'               => ['addressStreet', 'addressPostalCode', 'addressCity', 'addressCountry', 'controllerEmail', 'controllerPhone', 'legalRepresentative'],
             'privacy'               => ['dpoContactName', 'dpoContactEmail', 'dpoAppointmentDate', 'dpoIsExternal', 'dpoAuthorityNotifiedAt', 'dpoDeputyName', 'representativeName', 'representativeContact'],
             'risk_assessment'       => ['riskMethodology', 'wizardMaturityTarget'],
