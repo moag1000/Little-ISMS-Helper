@@ -17,7 +17,7 @@ beide mit „Billigen“ und „Ablehnen“. Rechts stehen die letzten Entscheid
 zur Anwendbarkeit, die Informationssicherheitsziele für zwölf Monate, die Risikokriterien mit der Schwelle „kritisch“
 ab 20 und Leitlinie 3.0. Darunter stehen vier Kacheln mit der Lage in Kürze, unter
 „Betrieb“ ein offener Vorfall. Die Kennzahlenreihe nennt 65,5 % Anforderungen erfüllt, 17
-Risiken, 8 hoch oder kritisch, 66 % Maßnahmen, und 7 Vorfälle in diesem Jahr. „Audits“ zeigt dort
+Risiken, 8 hoch oder kritisch, 66 % Maßnahmen und 7 Vorfälle in diesem Jahr. „Audits“ zeigt dort
 0 von 4, obwohl drei abgeschlossen sind ([#1479](https://github.com/moag1000/Little-ISMS-Helper/issues/1479)). Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung.
 
 ## 2. Claudia Brandt liest die Vorlage zum Budget
