@@ -44,7 +44,12 @@ class PersonalDataExportServiceTest extends TestCase
         $dsrRepository = $this->createMock(DataSubjectRequestRepository::class);
         $dsrRepository->method('findBy')->willReturn([$collectedRequest]);
 
-        $service = new PersonalDataExportService($consentRepository, $dsrRepository);
+        $service = new PersonalDataExportService(
+            $consentRepository,
+            $dsrRepository,
+            $this->createMock(\App\Repository\PersonRepository::class),
+            $this->createMock(\App\Repository\UserRepository::class),
+        );
 
         $source = $this->createMock(DataSubjectRequest::class);
         $source->method('getId')->willReturn(1);
@@ -78,6 +83,8 @@ class PersonalDataExportServiceTest extends TestCase
         $service = new PersonalDataExportService(
             $this->createMock(ConsentRepository::class),
             $this->createMock(DataSubjectRequestRepository::class),
+            $this->createMock(\App\Repository\PersonRepository::class),
+            $this->createMock(\App\Repository\UserRepository::class),
         );
 
         $source = $this->createMock(DataSubjectRequest::class);
@@ -93,5 +100,57 @@ class PersonalDataExportServiceTest extends TestCase
         $this->assertIsArray($decoded);
         $this->assertSame('a@b.de', $decoded['data_subject']['email']);
         $this->assertSame(JSON_ERROR_NONE, json_last_error());
+    }
+    #[Test]
+    public function testExportIncludesPersonAndUserAccountOnlyWithinTheRequestTenant(): void
+    {
+        $tenant = new \App\Entity\Tenant();
+        $person = (new \App\Entity\Person())->setFullName('Max Mustermann')->setEmail('max@example.com')->setCompany('ACME');
+        $user = (new \App\Entity\User())->setEmail('max@example.com')->setFirstName('Max')->setLastName('Mustermann');
+
+        $personRepository = $this->createMock(\App\Repository\PersonRepository::class);
+        $personRepository->expects($this->once())->method('findBy')
+            ->with(['email' => 'max@example.com', 'tenant' => $tenant], null, 50)->willReturn([$person]);
+        $userRepository = $this->createMock(\App\Repository\UserRepository::class);
+        $userRepository->expects($this->once())->method('findBy')
+            ->with(['email' => 'max@example.com', 'tenant' => $tenant], null, 50)->willReturn([$user]);
+
+        $service = new PersonalDataExportService(
+            $this->createMock(ConsentRepository::class),
+            $this->createMock(DataSubjectRequestRepository::class),
+            $personRepository,
+            $userRepository,
+        );
+
+        $source = $this->createMock(DataSubjectRequest::class);
+        $source->method('getTenant')->willReturn($tenant);
+        $source->method('getDataSubjectEmail')->willReturn('max@example.com');
+
+        $export = $service->buildExport($source);
+
+        $this->assertSame('ACME', $export['records_held_in_tool']['persons'][0]['company']);
+        $this->assertSame([], $export['records_held_in_tool']['persons'][0]['access_log']);
+        $this->assertSame('Max Mustermann', $export['records_held_in_tool']['user_accounts'][0]['name']);
+    }
+
+    #[Test]
+    public function testExportCollectsNoPersonsWithoutTenant(): void
+    {
+        $personRepository = $this->createMock(\App\Repository\PersonRepository::class);
+        $personRepository->expects($this->never())->method('findBy');
+
+        $service = new PersonalDataExportService(
+            $this->createMock(ConsentRepository::class),
+            $this->createMock(DataSubjectRequestRepository::class),
+            $personRepository,
+            $this->createMock(\App\Repository\UserRepository::class),
+        );
+        $source = $this->createMock(DataSubjectRequest::class);
+        $source->method('getTenant')->willReturn(null);
+        $source->method('getDataSubjectEmail')->willReturn('max@example.com');
+
+        $export = $service->buildExport($source);
+
+        $this->assertSame([], $export['records_held_in_tool']['persons']);
     }
 }

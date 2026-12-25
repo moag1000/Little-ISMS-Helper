@@ -212,7 +212,12 @@ final class DataProtectionSmokeTest extends TestCase
         $source->method('getDataSubjectIdentifier')->willReturn('cust-1');
         $source->method('getDataSubjectName')->willReturn(null);
 
-        $export = (new PersonalDataExportService($consentRepo, $dsrRepo))->buildExport($source);
+        $export = (new PersonalDataExportService(
+            $consentRepo,
+            $dsrRepo,
+            $this->createMock(\App\Repository\PersonRepository::class),
+            $this->createMock(\App\Repository\UserRepository::class),
+        ))->buildExport($source);
 
         self::assertSame('max@example.com', $export['data_subject']['email']);
         self::assertCount(1, $export['records_held_in_tool']['consents']);
