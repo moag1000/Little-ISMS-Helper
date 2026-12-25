@@ -248,25 +248,29 @@ class ComplianceController extends AbstractController
         $crossMappings = [];
         $coverageMatrix = [];
 
-        // Generate cross-framework coverage matrix
+        // One query for every pair (was two per pair, each loading all mappings of the pair: with the real
+        // catalogues that is hundreds of full loads); the same bulk read as the transitive page.
+        $allMappings = $this->complianceMappingRepository->findAllCrossFrameworkMappingsBulk($frameworks);
+        $topLevelCounts = [];
+        foreach ($frameworks as $framework) {
+            $topLevelCounts[$framework->getId()] = $this->complianceRequirementRepository->countTopLevelByFramework($framework);
+        }
+
         foreach ($frameworks as $framework) {
             foreach ($frameworks as $targetFramework) {
                 if ($framework->id === $targetFramework->id) {
                     continue;
                 }
 
-                $coverage = $this->complianceMappingRepository->calculateFrameworkCoverage(
+                $mappings = $allMappings[$framework->getId()][$targetFramework->getId()] ?? [];
+                $coverage = \App\Service\Compliance\Pairs\CrossFrameworkPairSet::coverageOf(
                     $framework,
-                    $targetFramework
+                    $targetFramework,
+                    $mappings,
+                    $topLevelCounts[$targetFramework->getId()] ?? 0,
                 );
 
                 $coverageMatrix[$framework->getCode()][$targetFramework->getCode()] = $coverage;
-
-                // Get detailed mappings
-                $mappings = $this->complianceMappingRepository->findCrossFrameworkMappings(
-                    $framework,
-                    $targetFramework
-                );
 
                 if ($mappings !== []) {
                     $crossMappings[] = [
