@@ -22,6 +22,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Note: attribute strings are used directly in controller IsGranted checks
  * as 'risk_incident_link_view', 'risk_incident_link_create',
  * 'risk_incident_link_delete'.
+ * @extends Voter<string, mixed>
  */
 final class RiskIncidentLinkVoter extends Voter
 {

@@ -33,6 +33,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * - Implements OWASP A1: Broken Access Control prevention
  * - Tenant validation on all operations
  * - Prevents horizontal privilege escalation
+ * @extends Voter<string, mixed>
  */
 final class AssetVoter extends Voter
 {

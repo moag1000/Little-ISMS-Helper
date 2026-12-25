@@ -21,6 +21,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Module gate: authentication module must be active. The controller
  * enforces this via ModuleGatedControllerTrait; the voter only checks
  * ownership/role.
+ * @extends Voter<string, mixed>
  */
 final class IdentityProviderVoter extends Voter
 {

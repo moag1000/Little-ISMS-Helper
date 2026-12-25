@@ -36,6 +36,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *   API_EDIT   — update entity
  *   API_DELETE — remove entity
  *   API_CREATE — create entity (tenant set by TenantAwareStateProcessor)
+ * @extends Voter<string, mixed>
  */
 final class ApiTenantVoter extends Voter
 {

@@ -29,6 +29,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  * framework catalogue into the instance) or a ComplianceMapping. The Doctrine backstop
  * GlobalMappingWriteGuard asks the same question on every flush; jobs that run without a
  * request (starter pack) ask {@see userMayWrite()} for the user who dispatched them.
+ * @extends Voter<string, mixed>
  */
 final class GlobalCatalogueVoter extends Voter
 {

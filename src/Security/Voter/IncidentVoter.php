@@ -37,6 +37,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Incident Response:
  * - Supports ISO 27001 A.16: Information security incident management
  * - Enables proper access control for incident lifecycle tracking
+ * @extends Voter<string, mixed>
  */
 final class IncidentVoter extends Voter
 {

@@ -154,6 +154,7 @@ final class RestoreEvidencePolicy
         return $discarded;
     }
 
+    /** @param ClassMetadata<object> $meta */
     private static function read(ClassMetadata $meta, ?object $entity, string $field): mixed
     {
         if ($entity === null) {

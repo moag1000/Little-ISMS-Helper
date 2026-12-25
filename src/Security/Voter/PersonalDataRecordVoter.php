@@ -37,6 +37,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  * included), the responsible, and the person's own record (`Person::linkedUser`). Templates ask
  * `is_granted('PERSONAL_FIELDS_VIEW', record)`, REST and MCP answers lose the fields through
  * {@see \App\Serializer\PersonalFieldsNormalizer} — the same rule on every path, read from the attribute.
+ * @extends Voter<string, mixed>
  */
 final class PersonalDataRecordVoter extends Voter
 {

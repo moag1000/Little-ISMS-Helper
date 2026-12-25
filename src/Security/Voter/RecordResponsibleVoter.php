@@ -26,6 +26,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  * member of top management named as task holder marks it done), because this
  * voter has checked the assignment. The record's organisation is part of the
  * answer: the resolver only returns accounts of the record's own tenant.
+ * @extends Voter<string, mixed>
  */
 final class RecordResponsibleVoter extends Voter
 {

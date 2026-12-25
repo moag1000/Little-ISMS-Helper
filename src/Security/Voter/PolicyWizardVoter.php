@@ -40,6 +40,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *   POLICY_WIZARD_DPO_SECTION_VETO      — Document oder PolicyTemplate
  *                                          (nur wenn Template
  *                                          dpoSectionRequired = true)
+ * @extends Voter<string, mixed>
  */
 final class PolicyWizardVoter extends Voter
 {

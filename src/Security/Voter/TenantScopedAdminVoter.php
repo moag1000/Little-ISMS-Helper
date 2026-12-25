@@ -57,6 +57,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  *
  * This voter intentionally does NOT modify TenantContext / Security
  * state. It is read-only from a session standpoint.
+ * @extends Voter<string, mixed>
  */
 final class TenantScopedAdminVoter extends Voter
 {

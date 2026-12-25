@@ -19,6 +19,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * - VIEW:        same tenant OR holding-tree access (group-CISO/Konzern-ISB)
  * - EDIT/DELETE: same tenant (ROLE_USER baseline — controller IsGranted enforces minimum role)
  * - SUPER_ADMIN: full bypass
+ * @extends Voter<string, mixed>
  */
 final class ActionItemVoter extends Voter
 {

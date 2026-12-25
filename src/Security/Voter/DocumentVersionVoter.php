@@ -20,6 +20,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  *
  * SUPER_ADMIN force-delete (exceptional data-correction) must bypass the
  * voter via a CLI command, never through the HTTP layer.
+ * @extends Voter<string, mixed>
  */
 final class DocumentVersionVoter extends Voter
 {

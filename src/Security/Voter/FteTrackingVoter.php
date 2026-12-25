@@ -20,6 +20,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *
  * Subject may be an FteTrackingMetric or null (for non-entity checks).
  * When subject is null, tenant isolation is enforced by TenantContext in the controller.
+ * @extends Voter<string, mixed>
  */
 final class FteTrackingVoter extends Voter
 {

@@ -953,6 +953,7 @@ class RestoreEntityWriter
      * restore them after the loop. Both values are null when no swap was performed.
      *
      * @return array{0: AbstractIdGenerator|null, 1: ClassMetadata::GENERATOR_TYPE_*|null}
+     * @param ClassMetadata<object> $meta
      */
     private function applyIdGeneratorSwap(
         ClassMetadata $meta,
@@ -1045,6 +1046,7 @@ class RestoreEntityWriter
      * Handles: ID injection for clear-before-restore, FK _id field skipping,
      * missing-field strategies, Risk backward-compat defaults, JSON null-protection,
      * and DateTime string coercion.
+     * @param ClassMetadata<object> $meta
      */
     private function hydrateScalarFields(
         object $entity,
@@ -1256,6 +1258,7 @@ class RestoreEntityWriter
      * Handles both the ORM 3.x FieldMapping object and the legacy array shape.
      *
      * @return class-string<\BackedEnum>|null
+     * @param ClassMetadata<object> $meta
      */
     private function resolveEnumType(ClassMetadata $meta, string $fieldName): ?string
     {
@@ -1272,6 +1275,7 @@ class RestoreEntityWriter
      * Restore ManyToOne and OneToOne associations from backup data.
      *
      * ManyToMany is handled in the second-pass via restoreManyToManyAssociations().
+     * @param ClassMetadata<object> $meta
      */
     private function resolveAssociations(
         object $entity,

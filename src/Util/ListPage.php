@@ -142,6 +142,7 @@ final readonly class ListPage implements \IteratorAggregate, \Countable
         return $this->total === 0;
     }
 
+    /** @return \ArrayIterator<int, T> */
     public function getIterator(): \ArrayIterator
     {
         return new \ArrayIterator($this->items);

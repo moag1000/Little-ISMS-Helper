@@ -16,6 +16,7 @@ use Symfony\Component\Form\DataTransformerInterface;
  *
  * Empty / non-array inputs round-trip as `null`.
  */
+/** @implements DataTransformerInterface<mixed, string> */
 final class CommaOrLinesListTransformer implements DataTransformerInterface
 {
     /**

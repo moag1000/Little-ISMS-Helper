@@ -10,10 +10,12 @@ parameters:
     paths:
         - src/
 
-    # Raised from 1 → 5 (with a baseline for the existing backlog). Level 5 adds
+    # Raised from 1 → 5 (with a baseline for the existing backlog), 5 → 6 on 2026-12-25. Level 5 adds
     # undefined method/property detection on resolved types and argument-type
-    # checks — the class of static bug that previously slipped through.
-    level: 5
+    # checks — the class of static bug that previously slipped through. Level 6 adds missing
+    # parameter/return/generic types (1,756 findings when measured, 1,667 of them
+    # missingType.iterableValue, ignored below; the other 89 were fixed, none went into the baseline).
+    level: 6
 
     # Analysed as PHP 8.5, the minimum, on every machine (the prod image runs 8.6), so a baseline entry matches
     # or is stale regardless of the PHP that runs PHPStan. An entry that no longer matches fails the build:
@@ -27,6 +29,14 @@ parameters:
     # App\Lifecycle itself (OnlyCalledFromRule), so no path exclusion is needed.
 
     ignoreErrors:
+        # Level 6: "array" without a value type. Array shapes are documented where they carry
+        # information (array{...} in docblocks); a blanket `array<mixed>` everywhere would only be noise.
+        -
+            identifier: missingType.iterableValue
+        # Level 6: the class-string of find()/getRepository()/readable() is a variable by design
+        # (generic import/restore/visibility code), so T cannot be resolved there.
+        -
+            identifier: argument.templateType
         # Doctrine assigns generated ids (#[ORM\GeneratedValue]) via
         # reflection, which PHPStan cannot see without phpstan/phpstan-doctrine
         # (not installed). Without it every `?int $id` reports "is never

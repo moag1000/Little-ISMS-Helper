@@ -28,6 +28,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *   DOCUMENT_SECTION_VIEW    — read access to the section
  *   DOCUMENT_SECTION_APPROVE — DPO sign-off / approved transition
  *   DOCUMENT_SECTION_REJECT  — DPO veto / rejected transition
+ * @extends Voter<string, mixed>
  */
 final class DocumentSectionVoter extends Voter
 {

@@ -753,7 +753,10 @@ final class ManagementReportService
 
     // ===================== SQL AGGREGATES =====================
 
-    /** @param array<string, mixed> $params */
+    /**
+     * @param array<string, mixed> $params
+     * @param EntityRepository<covariant object> $repository
+     */
     private function countOf(EntityRepository $repository, string $where = '', array $params = []): int
     {
         $qb = $repository->createQueryBuilder('e')->select('COUNT(e.id)');
@@ -775,6 +778,7 @@ final class ManagementReportService
      * Row counts per value of a string column; no value is the key ''.
      *
      * @return array<string, int>
+     * @param EntityRepository<covariant object> $repository
      */
     private function countsBy(EntityRepository $repository, string $field): array
     {

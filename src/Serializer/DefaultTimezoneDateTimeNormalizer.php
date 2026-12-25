@@ -32,6 +32,7 @@ final class DefaultTimezoneDateTimeNormalizer implements NormalizerInterface, De
         return $this->inner->getSupportedTypes($format);
     }
 
+    /** @return array<string, mixed>|string|int|float|bool|\ArrayObject<string, mixed>|null */
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         return $this->inner->normalize($data, $format, $context);

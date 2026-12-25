@@ -18,6 +18,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
  * until RestoreTenantGuard stripped it) could become the super admin. Here the target
  * is never a super admin, and a caller other than the super admin may only become a user
  * who reaches no role the caller does not reach.
+ * @extends Voter<string, mixed>
  */
 final class SwitchUserVoter extends Voter
 {

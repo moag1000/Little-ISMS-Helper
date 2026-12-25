@@ -31,6 +31,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  * subject only the role part applies. `LifecycleVoter` and
  * `WorkflowService::canUserApprove()` read a ROLE_AUDITOR requirement as this
  * attribute. Durable test: tests/Security/AuditWorkPathsTest.php.
+ * @extends Voter<string, mixed>
  */
 final class AuditWorkVoter extends Voter
 {

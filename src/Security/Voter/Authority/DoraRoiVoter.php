@@ -22,6 +22,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *
  * Tenant isolation is enforced via TenantContext — the controller resolves
  * the record from the current tenant before calling this voter.
+ * @extends Voter<string, mixed>
  */
 final class DoraRoiVoter extends Voter
 {

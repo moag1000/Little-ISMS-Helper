@@ -55,6 +55,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *   when the multi-tenant assignment lands
  *   (docs/superpowers/specs/2026-05-26-multi-tenant-user-assignment.md),
  *   extend the scope check here.
+ * @extends Voter<string, mixed>
  */
 final class UserVoter extends Voter
 {
