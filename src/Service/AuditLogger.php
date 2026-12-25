@@ -643,7 +643,12 @@ class AuditLogger
     private static function maskSecretsDeep(mixed $value): mixed
     {
         if (is_object($value)) {
-            $value = json_decode((string) json_encode($value), true);
+            try {
+                $value = json_decode((string) json_encode($value), true);
+            } catch (\Throwable) {
+                // A relation whose row is gone (removed by plain SQL meanwhile): the entry says so, the flush goes on.
+                return '[unavailable]';
+            }
         }
         if (!is_array($value)) {
             return $value;

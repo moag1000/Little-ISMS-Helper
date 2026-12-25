@@ -42,6 +42,14 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
         $this->a = $this->tenant('a');
         $this->b = $this->tenant('b');
         $this->em->flush();
+        // Ids of removed organisations are reused in this suite: rows of an earlier tenant keep their chain_id
+        // (the tenant FK is set to NULL), so the chains of the two new organisations start empty.
+        $ids = [(int) $this->a->getId(), (int) $this->b->getId()];
+        $this->em->getConnection()->executeStatement('DELETE FROM audit_log WHERE chain_id IN (?, ?)', $ids);
+        $this->em->getConnection()->executeStatement(
+            "DELETE FROM system_settings WHERE category = 'audit_log' AND setting_key IN (?, ?)",
+            ['chain_lock_' . $ids[0], 'chain_lock_' . $ids[1]],
+        );
         $this->legacySetting = $this->em->getConnection()->fetchOne(
             "SELECT value FROM system_settings WHERE category = 'audit_log' AND setting_key = 'hmac_legacy_until_id'",
         );
@@ -52,7 +60,7 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
     {
         $connection = $this->em->getConnection();
         $ids = [(int) $this->a->getId(), (int) $this->b->getId()];
-        $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id IN (?, ?)', $ids);
+        $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id IN (?, ?) OR chain_id IN (?, ?)', [...$ids, ...$ids]);
         $connection->executeStatement('DELETE FROM tenant WHERE id IN (?, ?)', $ids);
         $connection->executeStatement(
             "DELETE FROM system_settings WHERE category = 'audit_log' AND setting_key IN (?, ?)",
