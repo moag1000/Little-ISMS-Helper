@@ -428,8 +428,14 @@ class AuditLogRepository extends ServiceEntityRepository
         }
 
         if (!empty($criteria['action'])) {
-            $queryBuilder->andWhere('a.action = :action')
-               ->setParameter('action', $criteria['action']);
+            // A list of actions ("critical" quick filter) is IN (...), a single one stays equal (S46, AL-02).
+            if (is_array($criteria['action'])) {
+                $queryBuilder->andWhere('a.action IN (:action)')
+                   ->setParameter('action', array_values($criteria['action']));
+            } else {
+                $queryBuilder->andWhere('a.action = :action')
+                   ->setParameter('action', $criteria['action']);
+            }
         }
 
         if (!empty($criteria['userName'])) {

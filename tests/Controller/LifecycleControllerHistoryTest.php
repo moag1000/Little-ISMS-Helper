@@ -100,4 +100,50 @@ final class LifecycleControllerHistoryTest extends WebTestCase
             $em->flush();
         }
     }
+
+    /**
+     * S46 / AL-20: the history of a record about a person (data breach) is read like the record itself —
+     * a plain user of the organisation is refused, a manager gets it.
+     */
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function historyOfAPersonalDataRecordNeedsTheRecordRight(): void
+    {
+        $client = static::createClient();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $uid = bin2hex(random_bytes(4));
+        $tenant = (new Tenant())->setName('Hist ' . $uid)->setCode('hist_' . $uid);
+        $em->persist($tenant);
+        $users = [];
+        foreach (['ROLE_USER', 'ROLE_MANAGER'] as $role) {
+            $user = (new User())->setEmail(strtolower($role) . '_' . $uid . '@example.com')->setFirstName('H')->setLastName('T')
+                ->setRoles([$role])->setPassword('x')->setIsActive(true)->setTenant($tenant);
+            $em->persist($user);
+            $users[$role] = $user;
+        }
+        $breach = (new \App\Entity\DataBreach())->setSeverity('high')->setDetectedAt(new \DateTimeImmutable())
+            ->setReferenceNumber('HIST-' . $uid)->setTitle('History probe')->setBreachNature('x')->setLikelyConsequences('x')
+            ->setMeasuresTaken('x')->setDataCategories(['PII'])->setDataSubjectCategories(['employees']);
+        $breach->setTenant($tenant);
+        $em->persist($breach);
+        $em->flush();
+
+        try {
+            $client->loginUser($users['ROLE_USER']);
+            $client->request('GET', '/lifecycle/data-breach/' . $breach->getId() . '/history');
+            self::assertResponseStatusCodeSame(403);
+
+            $client->loginUser($users['ROLE_MANAGER']);
+            $client->request('GET', '/lifecycle/data-breach/' . $breach->getId() . '/history');
+            self::assertResponseIsSuccessful();
+        } finally {
+            $em->clear();
+            foreach ([[\App\Entity\DataBreach::class, $breach->getId()], [User::class, $users['ROLE_USER']->getId()], [User::class, $users['ROLE_MANAGER']->getId()], [Tenant::class, $tenant->getId()]] as [$class, $id]) {
+                $row = $em->find($class, $id);
+                if ($row !== null) {
+                    $em->remove($row);
+                    $em->flush();
+                }
+            }
+        }
+    }
 }

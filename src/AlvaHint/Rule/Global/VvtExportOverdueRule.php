@@ -119,8 +119,8 @@ final class VvtExportOverdueRule extends AbstractGlobalAlvaHintRule
         $result = $this->entityManager->createQueryBuilder()
             ->select('MAX(a.createdAt)')
             ->from(AuditLog::class, 'a')
-            ->innerJoin(User::class, 'u', 'ON', 'u.email = a.userName')
-            ->andWhere('u.tenant = :tenant')
+            // The organisation the row was written for (audit_log.tenant_id), not the e-mail of whoever acted (S46, AL-01).
+            ->andWhere('a.tenant = :tenant')
             ->andWhere('a.entityType = :entityType')
             ->andWhere('a.action = :action')
             ->setParameter('tenant', $tenant)

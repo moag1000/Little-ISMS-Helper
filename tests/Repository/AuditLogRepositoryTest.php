@@ -41,10 +41,12 @@ class AuditLogRepositoryTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        foreach ($this->repo->findBy(['entityType' => $this->probe]) as $log) {
-            $this->em->remove($log);
-        }
-        $this->em->flush();
+        \App\EventListener\AuditLogWriteGuard::rewriting(function (): void {
+            foreach ($this->repo->findBy(['entityType' => $this->probe]) as $log) {
+                $this->em->remove($log);
+            }
+            $this->em->flush();
+        });
         parent::tearDown();
     }
 

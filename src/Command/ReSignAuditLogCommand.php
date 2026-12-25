@@ -80,9 +80,24 @@ final class ReSignAuditLogCommand
         // otherwise every chain starts fresh (anchor null). ISB MINOR finding —
         // sign() would pull the chain's newest row, which is the terminal row,
         // not the predecessor of the row being re-signed.
+        return \App\EventListener\AuditLogWriteGuard::rewriting(
+            fn (): int => $this->resign($io, $qb, $after, $dryRun, $batchSize, $breaks),
+        );
+    }
+
+    /**
+     * @param list<array{id:int,reason:string}> $breaks
+     */
+    private function resign(
+        SymfonyStyle $io,
+        \Doctrine\ORM\QueryBuilder $qb,
+        int $after,
+        bool $dryRun,
+        int $batchSize,
+        array $breaks,
+    ): int {
         /** @var array<string, ?string> $previousByChain */
         $previousByChain = [];
-
         $iter = $qb->getQuery()->toIterable();
         $processed = 0;
         $changed = 0;
