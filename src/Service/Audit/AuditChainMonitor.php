@@ -40,6 +40,9 @@ final class AuditChainMonitor
             foreach ($this->integrity->chainScopes() as $chainId) {
                 $report = $this->integrity->verifyChainById($chainId);
                 $checked += $report->checked;
+                if ($report->issues === []) {
+                    $this->integrity->adoptHeadIfMissing($chainId);
+                }
                 if ($report->issues !== []) {
                     $chains[$chainId] = [
                         'issues' => count($report->issues),

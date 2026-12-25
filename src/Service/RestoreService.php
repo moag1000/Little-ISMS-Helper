@@ -65,6 +65,7 @@ class RestoreService
         private readonly ?RestoreSecretsHandler $secretsHandler = null,
         private readonly ?BackupService $backupService = null,
         private readonly ?FulfillmentDerivationService $fulfillmentDerivation = null,
+        private readonly ?AuditLogIntegrityService $auditIntegrity = null,
     ) {
     }
 
@@ -670,6 +671,8 @@ class RestoreService
                 $this->entityManager->getConnection()->executeStatement(
                     'UPDATE audit_log SET chain_id = tenant_id WHERE hmac_version = 1 AND chain_id = 0 AND tenant_id IS NOT NULL',
                 );
+                // The restored log is the new reference of each chain's head mark (S46, tail truncation).
+                $this->auditIntegrity?->resetAllHeads();
                 $evidenceTrail->write($this->auditLogger, (string) ($backup['metadata']['created_at'] ?? 'unknown'));
                 $this->auditLogger->logImport(
                     'Backup',

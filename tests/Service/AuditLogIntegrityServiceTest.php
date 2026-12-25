@@ -353,6 +353,68 @@ final class AuditLogIntegrityServiceTest extends KernelTestCase
         $job->run(new JobContext($statusService->create('test.audit_chain'), $statusService, ['locale' => 'en']));
     }
 
+    #[Test]
+    public function cuttingAwayTheNewestRowsIsReportedAsTailTruncation(): void
+    {
+        $a1 = $this->written($this->a);
+        $a2 = $this->written($this->a);
+        $a3 = $this->written($this->a);
+        self::assertSame([], $this->integrity->verifyChain($this->a)->issues);
+
+        $this->em->getConnection()->executeStatement('DELETE FROM audit_log WHERE id IN (?, ?)', [$a2->getId(), $a3->getId()]);
+
+        self::assertSame(
+            [['id' => $a3->getId(), 'reason' => 'tail_truncated']],
+            $this->integrity->verifyChain($this->a)->issues,
+        );
+        self::assertSame([], $this->integrity->verifyChain($this->b)->issues);
+        self::assertNotNull($a1->getId());
+    }
+
+    #[Test]
+    public function aForgedHeadMarkIsReportedAndLegitimateRewritesMoveIt(): void
+    {
+        $this->written($this->a);
+        $a2 = $this->written($this->a);
+        $connection = $this->em->getConnection();
+        $key = 'chain_lock_' . $this->a->getId();
+        $connection->executeStatement(
+            "UPDATE system_settings SET value = ? WHERE category = 'audit_log' AND setting_key = ?",
+            [json_encode(['id' => (int) $a2->getId() - 1, 'hmac' => 'x', 'sig' => 'y']), $key],
+        );
+        self::assertSame('head_mark_invalid', $this->integrity->verifyChain($this->a)->issues[0]['reason']);
+
+        // A resign or restore re-points the mark; a purge that removed the marked row releases it.
+        $this->integrity->resetAllHeads();
+        self::assertSame([], $this->integrity->verifyChain($this->a)->issues);
+        $connection->executeStatement('DELETE FROM audit_log WHERE tenant_id = ?', [$this->a->getId()]);
+        $this->integrity->releaseHeadsAfterPurge();
+        self::assertSame([], $this->integrity->verifyChain($this->a)->issues);
+    }
+
+    #[Test]
+    public function aChainWithoutMarkAdoptsOneWhenTheNightlyCheckIsClean(): void
+    {
+        $this->row($this->a);
+        $a2 = $this->row($this->a);
+        $this->integrity->adoptHeadIfMissing((int) $this->a->getId());
+        $this->em->getConnection()->executeStatement('DELETE FROM audit_log WHERE id = ?', [$a2->getId()]);
+
+        self::assertSame('tail_truncated', $this->integrity->verifyChain($this->a)->issues[0]['reason']);
+    }
+
+    private function written(Tenant $tenant): AuditLog
+    {
+        $tenant = $this->em->contains($tenant) ? $tenant : $this->em->getReference(Tenant::class, $tenant->getId());
+        $log = $this->log($tenant);
+        $this->integrity->writeSigned($log, function () use ($log): void {
+            $this->em->persist($log);
+            $this->em->flush();
+        });
+
+        return $log;
+    }
+
     private function tenant(string $suffix): Tenant
     {
         $tenant = new Tenant();

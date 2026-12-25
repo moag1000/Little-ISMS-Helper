@@ -86,7 +86,132 @@ final class AuditLogIntegrityService
             $this->lockChain($chainId);
             $this->sign($log, true);
             $persist();
+            if ($log->getId() !== null && $log->getHmac() !== null) {
+                $this->storeHead($chainId, (int) $log->getId(), $log->getHmac());
+            }
         });
+    }
+
+    /**
+     * Head mark of a chain (S46, tail truncation): the newest signed row's id and hmac, written in the same
+     * transaction as the row and signed with the chain key, kept in the chain's lock row. Deleting the newest rows
+     * leaves a mark that points at a row that is gone; the verification reports that as `tail_truncated`.
+     */
+    private function storeHead(int $chainId, int $rowId, string $hmac): void
+    {
+        $this->entityManager->getConnection()->executeStatement(
+            'UPDATE system_settings SET value = :value WHERE category = :category AND setting_key = :key',
+            [
+                'value' => json_encode([
+                    'id' => $rowId,
+                    'hmac' => $hmac,
+                    'sig' => $this->headSignature($chainId, $rowId, $hmac),
+                ], JSON_THROW_ON_ERROR),
+                'category' => 'audit_log',
+                'key' => 'chain_lock_' . $chainId,
+            ],
+        );
+    }
+
+    private function headSignature(int $chainId, int $rowId, string $hmac): string
+    {
+        return hash_hmac(self::ALGO, 'head|' . $chainId . '|' . $rowId . '|' . $hmac, $this->hmacSecret);
+    }
+
+    /**
+     * @return array{id:int,hmac:string,sig:string}|null
+     */
+    private function readHead(int $chainId): ?array
+    {
+        $raw = $this->entityManager->getConnection()->fetchOne(
+            'SELECT value FROM system_settings WHERE category = :category AND setting_key = :key',
+            ['category' => 'audit_log', 'key' => 'chain_lock_' . $chainId],
+        );
+        $data = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($data) || !isset($data['id'], $data['hmac'], $data['sig'])) {
+            return null;
+        }
+
+        return ['id' => (int) $data['id'], 'hmac' => (string) $data['hmac'], 'sig' => (string) $data['sig']];
+    }
+
+    /**
+     * Sets the head mark of a chain to its newest signed row (or removes it when none is left). Called where the
+     * log is legitimately rewritten (resign, restore), after the retention purge removed the marked row, and by
+     * the nightly check for a chain that has no mark yet (first run after the upgrade).
+     */
+    public function resetHead(int $chainId): void
+    {
+        if (!$this->isEnabled()) {
+            return;
+        }
+        $row = $this->entityManager->getConnection()->fetchAssociative(
+            'SELECT id, hmac FROM audit_log WHERE hmac IS NOT NULL AND chain_id = :chain ORDER BY id DESC LIMIT 1',
+            ['chain' => $chainId],
+        );
+        if ($row === false) {
+            $this->entityManager->getConnection()->executeStatement(
+                'UPDATE system_settings SET value = NULL WHERE category = :category AND setting_key = :key',
+                ['category' => 'audit_log', 'key' => 'chain_lock_' . $chainId],
+            );
+
+            return;
+        }
+        $this->wrapLock($chainId, fn () => $this->storeHead($chainId, (int) $row['id'], (string) $row['hmac']));
+    }
+
+    /** Re-points the head marks of every chain; used after restore and resign. */
+    public function resetAllHeads(): void
+    {
+        foreach ($this->chainScopes() as $chainId) {
+            $this->resetHead($chainId);
+        }
+    }
+
+    /**
+     * Drops the head mark of a chain whose marked row is gone because the retention purge removed it
+     * (the whole chain was older than the cut-off), then re-points the rest. Marks of chains whose rows were
+     * cut away from the tail stay and are reported.
+     */
+    public function releaseHeadsAfterPurge(): void
+    {
+        if (!$this->isEnabled()) {
+            return;
+        }
+        $keys = $this->entityManager->getConnection()->fetchFirstColumn(
+            "SELECT setting_key FROM system_settings WHERE category = 'audit_log' AND setting_key LIKE 'chain_lock\_%' AND value IS NOT NULL",
+        );
+        foreach ($keys as $key) {
+            $chainId = (int) substr((string) $key, strlen('chain_lock_'));
+            $head = $this->readHead($chainId);
+            if ($head === null) {
+                continue;
+            }
+            $exists = $this->entityManager->getConnection()->fetchOne(
+                'SELECT 1 FROM audit_log WHERE id = :id',
+                ['id' => $head['id']],
+            );
+            if ($exists === false) {
+                $this->resetHead($chainId);
+            }
+        }
+    }
+
+    /** Runs $work under the chain's lock row (own transaction when none is open). */
+    private function wrapLock(int $chainId, callable $work): void
+    {
+        $this->entityManager->wrapInTransaction(function () use ($chainId, $work): void {
+            $this->lockChain($chainId);
+            $work();
+        });
+    }
+
+    /** Nightly check: a chain without a mark (written before this check existed) gets one when it is clean. */
+    public function adoptHeadIfMissing(int $chainId): void
+    {
+        if ($this->readHead($chainId) === null) {
+            $this->resetHead($chainId);
+        }
     }
 
     /**
@@ -334,6 +459,7 @@ final class AuditLogIntegrityService
             }
             $this->entityManager->clear();
             array_push($issues, ...$this->resolveLinks($unresolved));
+            array_push($issues, ...$this->checkHead($chainId));
             if ($onProgress !== null) {
                 $onProgress($checked);
             }
@@ -342,6 +468,31 @@ final class AuditLogIntegrityService
         };
 
         return TenantFilterState::suspended($this->entityManager, $walk);
+    }
+
+    /**
+     * The chain's head mark must still point at its row: a missing row means the newest entries were cut away.
+     *
+     * @return list<array{id:int,reason:string}>
+     */
+    private function checkHead(int $chainId): array
+    {
+        $head = $this->readHead($chainId);
+        if ($head === null) {
+            return [];
+        }
+        if (!hash_equals($this->headSignature($chainId, $head['id'], $head['hmac']), $head['sig'])) {
+            return [['id' => $head['id'], 'reason' => 'head_mark_invalid']];
+        }
+        $hmac = $this->entityManager->getConnection()->fetchOne(
+            'SELECT hmac FROM audit_log WHERE id = :id AND chain_id = :chain',
+            ['id' => $head['id'], 'chain' => $chainId],
+        );
+        if ($hmac === false) {
+            return [['id' => $head['id'], 'reason' => 'tail_truncated']];
+        }
+
+        return $hmac === $head['hmac'] ? [] : [['id' => $head['id'], 'reason' => 'hmac_invalid']];
     }
 
     /**

@@ -127,6 +127,7 @@ final class ReSignAuditLogCommand
 
         if (!$dryRun) {
             $this->entityManager->flush();
+            $this->integrity->resetAllHeads();
         }
 
         if (!$dryRun) {
