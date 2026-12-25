@@ -1,6 +1,6 @@
 # BSI — IT-Grundschutz, Grundschutz++ und C5
 
-Stand: v3.5 (2026-05), Grundschutz++ ergänzt 2026-10. Betrifft die Module `bsi_grundschutz` und `bsi_c5` (`config/modules.yaml`).
+Stand: v3.5 (2026-05), Grundschutz++ ergänzt 2026-10. Betrifft das Modul `bsi_grundschutz`; C5 hängt am Modul `cloud_security` (`config/modules.yaml`).
 
 > **MRIS-Hinweis:** MRIS (Mythos-Resistant Information Security, Custom-Framework v1.5)
 > ist ein internes Bewertungsrahmenwerk des Tools und hat KEINEN Bezug zu MaRisk

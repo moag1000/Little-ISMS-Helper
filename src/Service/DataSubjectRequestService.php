@@ -19,7 +19,7 @@ use Psr\Log\LoggerInterface;
  * Service for managing Data Subject Requests per GDPR Art. 15-22
  *
  * Handles the full lifecycle: receive, verify identity, process, complete/reject/extend.
- * Art. 12(3): 30-day deadline, extendable to 90 days for complex requests.
+ * Art. 12(3): one-month deadline, extendable by two further months for complex requests.
  */
 final class DataSubjectRequestService
 {
@@ -235,7 +235,7 @@ final class DataSubjectRequestService
     }
 
     /**
-     * Extend deadline to 90 days from received date (Art. 12(3) GDPR)
+     * Extend deadline to three months from received date (Art. 12(3) GDPR)
      */
     public function extend(DataSubjectRequest $request, string $reason): void
     {
@@ -252,7 +252,7 @@ final class DataSubjectRequestService
             throw new \App\Exception\BusinessRule\BusinessRuleException('Deadline has already been extended', 'already_extended');
         }
 
-        $extendedDeadline = $request->getReceivedAt()->modify('+90 days');
+        $extendedDeadline = \App\Util\LegalPeriod::addMonths($request->getReceivedAt(), 3);
         $request->setExtendedDeadlineAt($extendedDeadline);
         $request->setExtensionReason($reason);
         // S22: informing the data subject of the extension (Art. 12(3)) is this step.

@@ -56,7 +56,7 @@ eingeschaltet.
 - ISO 27018-Felder (Cloud-Datenschutz)
 - ISO 27701 PIMS-Referenz
 - Shared-Responsibility-Dokumentation (Customer vs. Provider)
-- BSI C5 / AIC4 Compliance-Tracking
+- BSI C5 Compliance-Tracking
 
 ---
 
