@@ -4240,12 +4240,6 @@ table.table-borderless td {
     border-left: 4px solid var(--danger);
 }
 
-.legend-item {
-    width: 30px;
-    height: 20px;
-    border-radius: var(--r-sm);
-}
-
 .legend-success {
     width: 30px;
     height: 20px;
