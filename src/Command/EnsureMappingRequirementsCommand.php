@@ -45,7 +45,8 @@ final class EnsureMappingRequirementsCommand extends Command
         foreach ($files as $f) {
             try {
                 $data = Yaml::parseFile($f);
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                $io->warning(sprintf('Skipping %s: %s', basename($f), $e->getMessage()));
                 continue;
             }
             $lib = $data['library'] ?? null;

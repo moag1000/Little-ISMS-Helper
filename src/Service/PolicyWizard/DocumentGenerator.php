@@ -615,7 +615,8 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $vars = $doc->getSubstitutionVariables() ?? [];
         try {
             $body = WovenPolicyText::resolveBlocks($this->renderBody($template, $vars), []);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->warning('Body backfill render failed: {msg}', ['msg' => $e->getMessage()]);
             return null;
         }
         return $body !== '' ? $body : null;

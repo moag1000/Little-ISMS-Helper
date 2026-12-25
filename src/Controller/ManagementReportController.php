@@ -957,19 +957,11 @@ class ManagementReportController extends AbstractController
         $toStr = $request->query->get('to');
 
         if ($fromStr) {
-            try {
-                $from = (new DateTimeImmutable($fromStr))->setTime(0, 0, 0);
-            } catch (\Exception) {
-                $from = null;
-            }
+            $from = \App\Util\InputDate::parse($fromStr)?->setTime(0, 0, 0);
         }
 
         if ($toStr) {
-            try {
-                $to = (new DateTimeImmutable($toStr))->setTime(23, 59, 59);
-            } catch (\Exception) {
-                $to = null;
-            }
+            $to = \App\Util\InputDate::parse($toStr)?->setTime(23, 59, 59);
         }
 
         return [$from, $to];

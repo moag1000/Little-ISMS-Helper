@@ -236,9 +236,9 @@ final class AssignOrphansJob implements AsyncJobInterface
                     $this->entityManager->getFilters()->restore('tenant_filter');
                 }
             }
-        } catch (\Throwable) {
-            // Best-effort: the repair completed, just the post-cache refresh
-            // failed. The operator can hit "Refresh now" manually.
+        } catch (\Throwable $e) {
+            // Best-effort: repair completed; operator can hit "Refresh now".
+            $ctx->message('Orphan cache refresh skipped: ' . $e->getMessage());
         }
     }
 

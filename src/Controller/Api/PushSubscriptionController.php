@@ -33,6 +33,7 @@ class PushSubscriptionController extends AbstractController
     public function __construct(
         private readonly WebPushService $webPushService,
         private readonly TenantContext $tenantContext,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -123,7 +124,8 @@ class PushSubscriptionController extends AbstractController
             return $this->json([
                 'error' => 'Endpoint is registered to another account',
             ], Response::HTTP_CONFLICT);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Push subscription creation failed: {msg}', ['msg' => $e->getMessage()]);
             return $this->json([
                 'error' => 'Failed to create subscription',
             ], Response::HTTP_INTERNAL_SERVER_ERROR);

@@ -63,6 +63,7 @@ class HomeController extends AbstractController
         private readonly ?GuidedTourService $guidedTourService = null,
         private readonly ?ImplementationJourneyService $journeyService = null,
         private readonly ?WorkflowService $workflowService = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -185,8 +186,8 @@ class HomeController extends AbstractController
         if ($this->crossFrameworkControlReuse !== null && $tenant instanceof Tenant) {
             try {
                 $crossFrameworkData = $this->crossFrameworkControlReuse->forTenant($tenant);
-            } catch (\Throwable) {
-                // Compliance module may not be fully set up
+            } catch (\Throwable $e) {
+                $this->logger?->warning('Cross-framework reuse data unavailable: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 
@@ -195,7 +196,8 @@ class HomeController extends AbstractController
         if ($this->inheritanceMetricsService !== null && $tenant instanceof Tenant) {
             try {
                 $reuseFteSaved = $this->inheritanceMetricsService->fteSavedForTenant($tenant);
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                $this->logger?->warning('Data-reuse FTE metric unavailable: {msg}', ['msg' => $e->getMessage()]);
                 $reuseFteSaved = null;
             }
         }

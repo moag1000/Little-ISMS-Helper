@@ -44,6 +44,7 @@ final class BulkReviewController extends AbstractController
         private readonly PeriodicReviewService $periodicReviewService,
         private readonly EntityManagerInterface $entityManager,
         private readonly TenantContext $tenantContext,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -161,7 +162,8 @@ final class BulkReviewController extends AbstractController
 
         try {
             $result = $this->periodicReviewService->confirm($entityType, $entities, $rejected);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger?->warning('Periodic review confirmation failed: {msg}', ['msg' => $e->getMessage()]);
             return $this->json(
                 ['ok' => false, 'changed' => 0, 'error' => 'review_failed'],
                 Response::HTTP_INTERNAL_SERVER_ERROR,

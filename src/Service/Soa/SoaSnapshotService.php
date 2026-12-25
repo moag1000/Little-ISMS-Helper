@@ -54,6 +54,7 @@ final class SoaSnapshotService
         private readonly WorkflowInstanceRepository $workflowInstanceRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly ?AuditLogger $auditLogger = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -496,8 +497,9 @@ final class SoaSnapshotService
                     substr($snapshot->getChecksumSha256(), 0, 16) . '...',
                 ),
             );
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
             // Audit log failure must not break the freeze.
+            $this->logger?->warning('SoA freeze audit log failed: {msg}', ['msg' => $e->getMessage()]);
         }
     }
 
