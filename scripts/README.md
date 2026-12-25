@@ -1002,7 +1002,7 @@ Einstellungsformulare, Statusseiten), stehen mit Begründung in
 
 ### quality/check_copy_slop.py (Gate 71)
 
-**Zweck:** UI-Texte ohne Füllstoff (Copy-Regeln in CLAUDE.md, Abschnitt
+**Zweck:** UI-Texte ohne Füllstoff (Copy-Regeln in .claude/rules/development-patterns.md, Abschnitt
 „UI copy“). Prüft jeden Wert in `translations/*.{de,en}.yaml` auf
 „erfolgreich“ / „successful(ly)“, Ausrufezeichen und Füllwörter („nahtlos“,
 „seamlessly“ …) sowie jeden `{% block title %}` auf einen hart kodierten
