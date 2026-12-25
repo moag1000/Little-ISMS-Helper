@@ -262,8 +262,9 @@ suggestions:
             archive_reason: 'Merged into %into%.'
         policy_revision:
             title: 'Revise %policy%'
-            rationale: 'A value the policy states has changed: %changes%. Accepting creates a new draft; the approved version applies until the draft is approved.'
+            rationale: 'The policy is no longer up to date: %changes%. Accepting creates a new draft; the approved version applies until the draft is approved.'
             change: '%value%: %from% → %to%'
+            text_changed: 'The wording of the template was revised'
         risk_residual:
             title: 'Enter residual risk for %risk%'
             rationale: 'Inherent %inherent%, residual %from% → %to%. %basis%'

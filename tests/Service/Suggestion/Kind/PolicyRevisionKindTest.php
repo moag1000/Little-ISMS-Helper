@@ -115,6 +115,33 @@ final class PolicyRevisionKindTest extends KernelTestCase
     }
 
     #[Test]
+    public function aReworkedTemplateTextYieldsARevisionAndOnlyOnce(): void
+    {
+        $container = self::getContainer();
+        $kind = $container->get(PolicyRevisionKind::class);
+        $ids = $container->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'access_control');
+        $document = $this->em->find(Document::class, $ids[0]);
+        self::assertInstanceOf(Document::class, $document);
+        $stored = $document->getSubstitutionVariables() ?? [];
+        self::assertArrayHasKey('_text_hash', $stored, 'a generated policy records which wording it was made from');
+
+        // The template wording moved on since: the stored fingerprint is another one (or missing: generated before it existed).
+        $document->setSubstitutionVariables(array_merge($stored, ['_text_hash' => 'older-wording']));
+        $this->em->flush();
+
+        $drafts = iterator_to_array($kind->generate($this->tenant), false);
+        self::assertCount(1, $drafts);
+        self::assertStringContainsString('Wortlaut der Vorlage', $drafts[0]->rationale);
+
+        $suggestion = $container->get(SuggestionQueue::class)->offer($this->tenant, $kind, $drafts[0]);
+        self::assertInstanceOf(Suggestion::class, $suggestion);
+        $draft = $kind->apply($suggestion, $this->user, null);
+
+        self::assertSame($stored['_text_hash'], ($draft->getSubstitutionVariables() ?? [])['_text_hash']);
+        self::assertSame([], iterator_to_array($kind->generate($this->tenant), false), 'the new draft carries the current wording');
+    }
+
+    #[Test]
     public function aPolicyInReviewIsNeitherOverwrittenNorProposed(): void
     {
         $container = self::getContainer();

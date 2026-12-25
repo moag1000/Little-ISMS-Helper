@@ -15,6 +15,9 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class PolicyNormMap
 {
+    /** References of the national NIS-2 reporting chain (rows of `nis2` that go with the `nis2_reporting` block). */
+    public const array NIS2_REPORTING_REFERENCES = ['Art. 23', 'BSIG § 32'];
+
     /** @var array<string, array<string, array<string, list<int>>>>|null */
     private ?array $map = null;
 
@@ -37,11 +40,21 @@ final class PolicyNormMap
      */
     public function rowsFor(string $topic, array $adopted): array
     {
-        return array_filter(
+        $rows = array_filter(
             $this->all()[$topic] ?? [],
             static fn (string $norm): bool => $norm === 'iso27001' || \in_array($norm, $adopted, true),
             ARRAY_FILTER_USE_KEY,
         );
+        // The national NIS-2 reporting chain is not in a DORA entity's text ({@see WovenPolicyText::withDerived()}),
+        // so its rows are not in the table either.
+        if (isset($rows['nis2']) && !\in_array(WovenPolicyText::NIS2_REPORTING, WovenPolicyText::withDerived($adopted), true)) {
+            $rows['nis2'] = array_diff_key($rows['nis2'], array_flip(self::NIS2_REPORTING_REFERENCES));
+            if ($rows['nis2'] === []) {
+                unset($rows['nis2']);
+            }
+        }
+
+        return $rows;
     }
 
     /**
