@@ -2,7 +2,8 @@
 
 Für IT-Admins, QM-Beauftragte (ISO 9001) und alle, die ein ISMS nach ISO 27001 nebenher aufbauen sollen, ohne ISB oder CISO im Haus. Die Anleitung folgt dem Weg, den das Tool selbst vorgibt, und zieht die Parallelen zu ISO 9001.
 
-> Visuelle Sicht aus Junior-Perspektive: [Sichtwechsel — Junior-Implementer](sichtwechsel/implementer-junior.md)
+> Dasselbe in Bildern: [kleine GmbH, eine Person für alles](sichtwechsel/small-company.md) und
+> [QM-Beauftragter, neu im ISMS](sichtwechsel/quality-manager.md)
 
 ## 1. Nach dem Login
 

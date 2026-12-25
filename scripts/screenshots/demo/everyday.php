@@ -100,7 +100,7 @@ $services->get(TenantContext::class)->runAs($tenant, static function () use ($se
         $one(DataBreach::class, ['status' => 'under_assessment'])->setMeasuresTaken('Zugang gesperrt. Umfang der abgerufenen Nachrichten wird aus den Protokollen ermittelt.');
     });
     $as('a.kleinschmidt', static function () use ($one): void {
-        $one(DataSubjectRequest::class, ['status' => 'in_progress'])->setNotes('Export aus dem CRM liegt vor, Prüfung auf Daten Dritter läuft.');
+        $one(DataSubjectRequest::class, ['status' => 'in_progress'])->setNotes('Identität geprüft. Export aus dem Ersatzteil-Shop liegt vor, Prüfung auf Daten Dritter läuft.');
     });
     $as('t.becker', static function () use ($one): void {
         $one(Control::class, ['controlId' => 'A.8.5'])->setImplementationNotes('MFA für Administratoren und VPN aktiv. Webmail nach dem Vorfall vorgezogen: Vertrieb ab Montag, alle bis Ende Januar.');

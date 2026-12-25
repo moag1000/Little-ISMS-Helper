@@ -1,86 +1,68 @@
-# Risiko-Eigner im Fachbereich: das eigene Risiko, den Plan und den Prozess prüfen
+# Fachbereich: Was hat Informationssicherheit mit meinem Budget zu tun?
 
-Michael Schweiger (CFO) hat in „Mein Tag“ eine Pflicht: die Review des Risikos „Unbefugter Zugriff auf Finanzdaten“,
-fällig in drei Tagen. Schweiger ist außerdem Verantwortlicher des Geschäftsprozesses „Kundenauftragsabwicklung“ und
-Ansprechpartner des Lieferanten Salesforce. In knapp zwei Wochen kommt das Überwachungsaudit nach ISO 27001.
-Angemeldet ist Schweiger mit `ROLE_FUNCTION_OWNER`; die Rolle erbt nur `ROLE_USER` (`config/packages/security.yaml`).
-Weitere Rechte entstehen durch die Verantwortung für einen Datensatz.
+**Anlass.** Michael Schweiger ist CFO der Musterwerk GmbH und verantwortet ein Risiko, einen Maßnahmenplan und den Prozess
+„Kundenauftragsabwicklung“. Mit Normen hat das Tagesgeschäft wenig zu tun. Im Kalender steht eine einzige Aufgabe, und die
+Frage dahinter lautet: Stimmt die Einschätzung noch, und was kostet es, wenn nicht?
 
-## 1. Schweiger öffnet „Mein Tag“ und sieht eine einzige Pflicht
+[← Übersicht](README.md)
 
-Die Seite zeigt eine Kachel „Risiko-Reviews“ mit der Zahl 1 und darunter „31 weitere Kategorien ohne offene Punkte“.
-Fällig ist „Unbefugter Zugriff auf Finanzdaten“ mit der Norm-Angabe ISO 27001 6.1.3 / 8.2, in 3 Tagen. „In der Liste
-bestätigen“ öffnet die Risikoliste, zeigt dort aber nur Reviews, deren Termin schon vorbei ist; dieses Risiko fehlt
-darin ([#1477](https://github.com/moag1000/Little-ISMS-Helper/issues/1477)). Schweiger klickt deshalb auf das Risiko selbst.
+## 1. Was will das System von mir?
 
-![Mein Tag mit der Kachel „Risiko-Reviews“ und dem fälligen Risiko „Unbefugter Zugriff auf Finanzdaten“](img/risk-owner-business/01-mein-tag.png)
+![Mein Tag mit einer Aufgabe: Risiko-Review, fällig in drei Tagen](img/risk-owner-business/01-mein-tag.png)
 
-## 2. Vor dem Bestätigen schaut Schweiger in das Risiko selbst
+Genau eine Sache: das Risiko „Unbefugter Zugriff auf Finanzdaten“ ansehen und bestätigen, fällig in drei Tagen. Alles andere
+ist leer. Pflicht sind heute nur die Schritte 1 und 2. Den Rest sieht sich Michael Schweiger an, weil es um eigenes Geld
+geht.
 
-Das Risiko steht auf „Bewertet“, das Restrisiko ist „Mittleres Risiko (6)“, der Ausgangswert im Detail „Hohes Risiko (12)“.
-Der Block „Verknüpfungen“ zeigt, woran das hängt: das Asset ERP-System (SAP) mit CIA 5/5, fünf Controls und eine
-Richtlinie als Nachweis. Vier Controls stehen auf 100 %, A.8.5 „Secure authentication“ auf 70 %. Vorfälle gibt es
-keine. „Review bestätigen“ und „Bearbeiten“ stehen auf der Seite, weil Schweiger für das Risiko verantwortlich ist.
+## 2. Stimmt das noch?
 
-Unter „Letzte Überprüfung“ steht „Noch nicht überprüft“. Mit „Review bestätigen“ hält Schweiger fest, dass die
-Bewertung noch stimmt, ohne den Datensatz zu bearbeiten.
+![Risiko „Unbefugter Zugriff auf Finanzdaten“, Restrisiko mittel, fünf Maßnahmen](img/risk-owner-business/02-mein-risiko.png)
 
-![Risiko „Unbefugter Zugriff auf Finanzdaten“ mit Restrisiko, Asset, fünf Controls und einem Nachweis](img/risk-owner-business/02-mein-risiko.png)
+Es geht um das ERP-System: Wer unbefugt hineinkommt, sieht Zahlen oder verändert Buchungen. Ohne Maßnahmen wäre das Risiko
+hoch (12), mit ihnen bleibt ein mittleres übrig (6), das „Restrisiko“. Vier der fünf Maßnahmen sind umgesetzt, die sichere
+Anmeldung steht bei 70 %. Am ERP selbst hat sich nichts geändert, aber gestern wurden im Vertrieb Zugangsdaten gestohlen.
+Michael Schweiger fragt kurz bei der IT nach, ob das betroffene Konto Zugriff auf das ERP hatte. Die Antwort lautet nein.
+Damit bleibt es bei der Bewertung, „Review bestätigen“ genügt. Wäre die Antwort ja, ginge das Risiko an die ISB.
 
-## 3. Der Behandlungsplan zeigt, was gegen die 70 % getan wird
+## 3. Und was ist mein Teil daran?
 
-Der Plan „Berechtigungen im ERP neu schneiden“ steht auf „Geplant“, Verantwortlicher ist Schweiger, Priorität
-„Mittel“. Die Fertigstellung ist leer, bis zum Zieltermin sind es knapp vier Monate. Die Verknüpfungen nennen dasselbe
-Risiko und dieselben fünf Controls wie die Risikoseite; die Controls werden nur am Risiko gepflegt (siehe [Eine Liste,
-nicht zwei](../user-guide/EINE_LISTE.md)). Nachweise sind noch keine verknüpft. Bearbeiten darf Schweiger den Plan,
-löschen nur `ROLE_ADMIN`.
+![Plan „Berechtigungen im ERP neu schneiden“, geplant, 119 Tage bis zum Ziel](img/risk-owner-business/03-massnahmenplan.png)
 
-![Behandlungsplan „Berechtigungen im ERP neu schneiden“, Status Geplant, Fertigstellung leer, fünf Controls](img/risk-owner-business/03-massnahmenplan.png)
+Die Berechtigungen im ERP. Wer darf buchen, wer nur ansehen, wer freigeben? Das weiß die IT nicht, das weiß nur der
+Fachbereich. Der Plan ist angelegt, begonnen ist er nicht, 119 Tage bleiben. Michael Schweiger setzt für die erste Runde
+einen Termin mit der Buchhaltung an.
 
-## 4. Der Geschäftsprozess hängt an denselben Systemen
+## 4. Welche Systeme brauche ich, damit Aufträge laufen?
 
-„Kundenauftragsabwicklung“ ist kritisch, im ISMS-Geltungsbereich und hat ein RTO von 4 Stunden. Verknüpft sind drei
-Assets (CRM-System, ERP-System (SAP), Fertigungssteuerung MES) und zwei Risiken mit Score 8, beide Ransomware. Die
-Kachel „Alignment-Status“ meldet „Überprüfung erforderlich“. Der Grund steht im Code: Ein kritischer Prozess braucht
-ein hohes oder kritisches Prozess-Risikolevel, hier steht es auf „Mittel“ (`BusinessProcess::isCriticalityAligned()`).
-Entweder ist der Prozess zu hoch eingestuft oder die Risiken sind zu niedrig bewertet.
+![Prozess „Kundenauftragsabwicklung“, kritisch, drei Systeme, zwei Risiken](img/risk-owner-business/04-mein-prozess.png)
 
-„Bearbeiten“ und „Löschen“ stehen auf der Seite, verlangen aber `ROLE_MANAGER` und `ROLE_ADMIN`
-(`BusinessProcessController.php`). Schweiger landet dort auf einer Fehlerseite ([#1478](https://github.com/moag1000/Little-ISMS-Helper/issues/1478)). Die BIA
-steht im Reiter „BIA Daten“ und ausführlich hinter „BIA Ansicht“.
+Drei: CRM, ERP und die Fertigungssteuerung. Fällt eines aus, steht der Prozess, und nach vier Stunden muss er wieder laufen.
+Das Programm meldet „Überprüfung erforderlich“: Der Prozess gilt als kritisch, seine Risiken sind nur als mittel bewertet.
+Die Frage an die ISB liegt damit auf der Hand: „Reicht mittel, wenn ein Tag Stillstand 210.000 € kostet?“
 
-![Geschäftsprozess „Kundenauftragsabwicklung“ mit drei Assets, zwei Risiken und „Alignment-Status“](img/risk-owner-business/04-mein-prozess.png)
+## 5. Was kostet ein Tag Stillstand?
 
-## 5. Die BIA nennt Ausfallgrenzen, aber keinen Schaden in Euro
+![Business Impact Analysis: 26.000 € je Stunde, 210.000 € je Tag](img/risk-owner-business/05-ausfall-in-euro.png)
 
-Die Seite zeigt RTO 4h, RPO 1h und MTPD 8h. „Schaden pro Stunde“ und „Schaden pro Tag“ stehen auf „Nicht angegeben“.
-Bewertet sind Reputationsschaden mit 80 %, regulatorischer Impact mit 60 % und operationaler Impact mit 100 %. Ein
-Euro-Betrag fehlt. Die Überschriften „Recovery Objectives“ und „Business Impact Analysis“ sind auf der deutschen Seite
-englisch.
+26.000 € in der Stunde, 210.000 € am Tag. Nach acht Stunden ist der Ausfall für das Haus nicht mehr tragbar; auf der Seite
+heißt das MTPD. Diese Zahlen kommen aus dem Fachbereich, nicht aus der IT, und sie tragen die Entscheidungen der anderen:
+Ein einziger Tag Stillstand kostet mehr als das Vierfache der 48.000 €, die für die Netztrennung beantragt sind. Den
+Monatswert rechnet das Programm stur hoch, als Planungszahl taugt er nicht.
 
-![Business Impact Analysis mit RTO 4h, RPO 1h, MTPD 8h, ohne Schaden pro Stunde, mit drei Impact-Balken](img/risk-owner-business/05-business-impact.png)
+## Ergebnis
 
-## 6. Der Lieferant Salesforce hängt an keinem Asset und keinem Risiko
+- **Erledigt:** Review bestätigt, nach einer Rückfrage bei der IT.
+- **Angestoßen:** erster Termin zu den Berechtigungen im ERP.
+- **Offen:** mit der ISB klären, ob der Prozess zu hoch oder das Risiko zu niedrig eingestuft ist.
 
-Salesforce.com Germany GmbH ist aktiv, kritisch und im Geltungsbereich; Ansprechpartner ist Schweiger. Als Frameworks
-stehen „ISO 27001 A.5.19–A.5.22“ und „GDPR Art. 28“ daneben. Unter „Verknüpfungen“ steht dreimal 0: keine Assets,
-keine Risiken, keine Nachweise. Das CRM-System aus dem vorigen Schritt ist nicht mit dem Anbieter verbunden. Für das
-Audit ist das eine offene Stelle bei einem kritischen Lieferanten. Bearbeiten darf Schweiger den Lieferanten
-(`SupplierController.php`, `ROLE_USER`).
+## Rechte dieser Rolle
 
-![Lieferant Salesforce.com Germany GmbH, kritisch, Verknüpfungen Assets 0, Risiken 0, Nachweise 0](img/risk-owner-business/06-mein-lieferant.png)
-
-## Was diese Rolle nicht darf oder nicht sieht
-
-- Geschäftsprozesse anlegen oder bearbeiten: `ROLE_MANAGER` (`BusinessProcessController.php`).
-- Prozesse, Behandlungspläne und Lieferanten löschen: `ROLE_ADMIN`.
-- Review bestätigen und Risiken bearbeiten nur, wo Schweiger verantwortlich ist (`RiskVoter::EDIT`,
-  `PeriodicReviewService`).
+- Michael Schweiger arbeitet mit `ROLE_FUNCTION_OWNER`. Die Rolle kann wenig mehr als ein normales Konto; bearbeiten lässt
+  sich, wofür jemand verantwortlich ist: das Risiko und der Plan.
+- Den Geschäftsprozess ändern Personen mit `ROLE_MANAGER`. Neue Zahlen gibt der Fachbereich an die ISB.
 
 ## Weiter
 
-- Das Phishing-Risiko und die Maßnahmen aus Sicht der ISB: [ISB](isb-practitioner.md)
-- Der Behandlungsplan für die Netztrennung und die Entscheidung der Leitung: [CISO](ciso-executive.md)
-- Lieferanten im Zusammenhang der Rahmenwerke: [Compliance](compliance-manager.md)
-- Wie „Mein Tag“ entsteht: [Mein Tag](../user-guide/MEIN_TAG.md), [Fristen und
-  Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)
+- Was aus den Zahlen wird: [CISO](ciso-executive.md) und [Leitung](top-management.md)
+- Wer die sichere Anmeldung einführt: [IT-Leitung](it-lead.md)
+- Doku: [Mein Tag](../user-guide/MEIN_TAG.md), [Fristen und Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)

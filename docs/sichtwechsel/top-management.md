@@ -1,85 +1,74 @@
-# Leitung: Das Budget für die Netztrennung entscheiden
+# Leitung: Worüber muss ich persönlich entscheiden?
 
-Claudia Brandt führt als Geschäftsführerin die Musterwerk GmbH. Die Geschäftsführung ist angemeldet mit
-`ROLE_TOP_MGMT`: Die Rolle liest alles, ändert nichts im Betrieb und entscheidet, was die Norm der obersten Leitung
-zuweist. Admins erben sie nicht, sie wird in der Benutzerverwaltung vergeben. Gestern ist im Vertrieb ein
-Phishing-Vorfall passiert, die Fachleute bearbeiten ihn. Auf Claudia Brandt wartet die Netztrennung zwischen Büro und
-Fertigung für 48.000 € und eine zweite Entscheidung zu NIS-2.
+**Anlass.** Claudia Brandt führt die Geschäfte der Musterwerk GmbH. Zum Vorfall von gestern hat die Datenschutzbeauftragte
+angerufen: Sie empfiehlt die Meldung an die Aufsicht, Claudia Brandt stimmt zu. Zwei Vorlagen warten außerdem auf eine
+Entscheidung, die der Leitung vorbehalten ist. Die Frage des Tages: Was muss ich entscheiden, was kostet es, und was habe
+ich danach in der Hand?
 
 [← Übersicht](README.md)
 
-## 1. Claudia Brandt öffnet das Leitungs-Dashboard
+## 1. Was will man von mir?
 
-![Leitungs-Dashboard mit zwei offenen Entscheidungen und Kennzahlen](img/top-management/01-leitungs-dashboard.png)
+![Leitungs-Dashboard mit zwei offenen Entscheidungen und der Lage in vier Kacheln](img/top-management/01-leitungs-dashboard.png)
 
-Links steht „Zu entscheiden“: das Budget für die Netztrennung und die „Risikomanagementmaßnahmen nach NIS-2 Art. 21“,
-beide mit „Billigen“ und „Ablehnen“. Rechts stehen die letzten Entscheidungen, alle „von mir“ gebilligt: die Erklärung
-zur Anwendbarkeit, die Informationssicherheitsziele für zwölf Monate, die Risikokriterien mit der Schwelle „kritisch“
-ab 20 und Leitlinie 3.0. Darunter stehen vier Kacheln mit der Lage in Kürze, unter
-„Betrieb“ ein offener Vorfall. Die Kennzahlenreihe nennt 65,5 % Anforderungen erfüllt, 17
-Risiken, 8 hoch oder kritisch, 66 % Maßnahmen und 7 Vorfälle in diesem Jahr. „Audits“ zeigt dort
-0 von 4, obwohl drei abgeschlossen sind ([#1479](https://github.com/moag1000/Little-ISMS-Helper/issues/1479)). Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung.
+Zwei Entscheidungen, beide links oben: das Budget für die Netztrennung (48.000 €) und das Maßnahmenpaket nach NIS-2. Rechts
+steht, was in den letzten Monaten schon gebilligt wurde. Darunter die Lage in Kürze: ein offener Vorfall, 17 Risiken, davon
+8 hoch oder kritisch. „One-Pager (PDF)“ macht daraus eine Seite für die Gesellschafter.
 
-## 2. Claudia Brandt liest die Vorlage zum Budget
+## 2. Wofür sind die 48.000 €?
 
-![Leitungsentscheidung Budget Netztrennung mit Billigen und Ablehnen](img/top-management/02-entscheidung.png)
+![Vorlage „Budget Netztrennung Fertigung: 48.000 €“ mit Begründung, Frist und zwei Knöpfen](img/top-management/02-entscheidung.png)
 
-Die Vorlage hat Dr. Markus Hoffmann vorgelegt. Normbezug ist ISO 27001 5.1 c und 7.1. Der Text sagt, was die Ausgabe
-bringt: Sie senkt den erwarteten Jahresschaden durch Ransomware (212.500 €) deutlich, Umsetzung bis Ende Februar. Die
-Frist für die Entscheidung steht im Kopf. Im Gegensatz zur Ansicht des CISO stehen hier „Billigen“ und „Ablehnen“
-bereit. Die „Historie“ ist leer, es ist noch nichts entschieden.
+Damit ein Angriff im Büro nicht bis in die Fertigung durchschlägt. Die Vorlage kommt vom CISO und passt in zwei Sätze: Sie
+senkt den erwarteten Jahresschaden durch Ransomware, heute 212.500 €, und ist bis Ende Februar umgesetzt. Die Frist für die
+Entscheidung steht im Kopf. Fehlt etwas, ruft Claudia Brandt den CISO an oder lehnt mit Begründung ab.
 
-## 3. Claudia Brandt öffnet den Dialog zum Billigen
+## 3. Was passiert, wenn ich auf „Billigen“ drücke?
 
-![Dialog „Billigen“ mit Hinweis auf Name und Zeitpunkt und einem Kommentarfeld](img/top-management/03-billigen.png)
+![Dialog „Billigen“ mit Hinweis auf Name und Zeitpunkt und einem Feld für einen Kommentar](img/top-management/03-billigen.png)
 
-Der Dialog sagt: Die Leitung billigt diese Vorlage, die Entscheidung wird mit Namen und Zeitpunkt festgehalten. Ein
-Kommentar ist freiwillig. Beim Ablehnen verlangt das Programm eine Begründung
-(`config/workflows/management_decision.yaml`, `reason_required`). Das Bild zeigt den Dialog vor dem Absenden.
+Die Entscheidung wird mit Name und Zeitpunkt festgehalten. Ein Kommentar ist freiwillig. Beim Ablehnen ist eine Begründung
+Pflicht, damit der CISO weiß, woran es lag.
 
-## 4. Claudia Brandt behält den Überblick über alle Entscheidungen
+## 4. Muss ich wirklich selbst in eine Schulung?
 
-![Liste der Leitungsentscheidungen, zwei offen, vier gebilligt](img/top-management/04-entscheidungen.png)
+![Schulung „Führungskräfte-Briefing: NIS2“, geplant, Pflichtschulung](img/top-management/04-schulung.png)
 
-Die Liste „Leitungsentscheidungen“ hält fest, was die Leitung billigt, ablehnt und entschieden hat. Sie führt sechs
-Einträge: zwei offen, mit Frist, und vier gebilligt, jeweils mit Datum und „Claudia Brandt“ als Entscheidende. Das
-Bild zeigt den Stand vor dem Absenden aus Schritt 3. Die Liste ist der Nachweis für die Norm (ISO 27001 5.1, NIS-2
-Art. 20), dass die Leitung die Maßnahmen billigt und überwacht.
+Ja. NIS-2 (Art. 20, in Deutschland § 38 BSIG) verlangt von Leitungsorganen, dass sie die Maßnahmen billigen, ihre Umsetzung
+überwachen und selbst an Schulungen teilnehmen. Das Briefing für Geschäftsführung und Bereichsleitung ist angesetzt und
+behandelt Anforderungen, Haftung und Berichtswege.
 
-## 5. Claudia Brandt liest die letzte Managementbewertung
+## 5. Was haben wir zuletzt besprochen?
 
-![Managementbewertung 4. Quartal 2026, abgeschlossen, mit Eingaben](img/top-management/05-managementbewertung.png)
+![Managementbewertung 4. Quartal, abgeschlossen, mit den Eingaben nach 9.3.2](img/top-management/05-managementbewertung.png)
 
-Die Managementbewertung des vierten Quartals ist abgeschlossen. Als Nächstes steht ein weiterer Termin im Kopf.
-„Anwesenheit Top-Management“ ist mit „Ja“ angegeben. „Teilnehmende“ und „Protokoll-Dokument“ sind leer. Unter den
-Eingaben nach 9.3.2 steht, dass die Schwelle „kritisch“ ab 20 festgelegt wurde, dass NIS-2-Pflichten gelten und Kunden
-einen Nachweis nach TISAX fordern. Zu den Nichtkonformitäten nennt die Bewertung die Konten ausgeschiedener
-Mitarbeitender und die fehlende Jahresbewertung eines Lieferanten. Rechts lässt sich die Bewertung als PDF
-exportieren.
+Die Managementbewertung des letzten Quartals ist abgeschlossen. Sie nennt, was sich geändert hat (NIS-2 gilt, Kunden fordern
+TISAX), und was offen ist: Konten Ausgeschiedener und eine fehlende Lieferantenbewertung. Eine Lücke fällt auf:
+„Teilnehmende“ und „Protokoll-Dokument“ sind leer. Dass die Leitung dabei war, ist nur angekreuzt. Claudia Brandt bittet den
+CISO, beides vor dem Audit nachzutragen.
 
-## 6. Claudia Brandt prüft die Schulung für Führungskräfte
+## 6. Womit belege ich das alles?
 
-![Schulung Führungskräfte-Briefing NIS2, geplant, Pflichtschulung](img/top-management/06-schulung.png)
+![Liste mit sechs Leitungsentscheidungen, zwei offen, vier gebilligt](img/top-management/06-entscheidungen.png)
 
-Das „Führungskräfte-Briefing: NIS2 und CISO-Reporting-Pflichten“ ist geplant, Trainerin ist Sabine Wagner. Es ist eine
-Pflichtschulung und muss von allen zugewiesenen Personen absolviert werden. Laut Beschreibung richtet es sich an
-Geschäftsführung und Bereichsleitung. Unter „Aktionen“ steht nur „Zurück zur Liste“: Bearbeiten verlangt
-Manager-Rechte oder die Trainerrolle (`src/Security/Voter/TrainingVoter.php`).
+Mit dieser Liste. Sie zeigt jede Entscheidung mit Datum und Namen, vier gebilligte und zwei offene. Fragt eine Aufsicht oder
+die Auditorin, ob die Leitung ihrer Pflicht nachkommt, ist das die Antwort. Das Bild entstand vor dem Klick auf „Billigen“.
 
-## Was diese Rolle nicht darf oder nicht sieht
+## Ergebnis
 
-- Betrieblich ändern: Managementbewertungen, Audit-Freezes und Vorlagen anlegen oder ändern verlangt `ROLE_MANAGER`
-  (`src/Controller/ManagementReviewController.php`, `ManagementDecisionController.php`, `AuditFreezeController.php`). Die Rolle
-  schließt nur `ROLE_AUDITOR` ein und liest.
-- Eine Vorlage zurückziehen: Das verlangt `ROLE_MANAGER`.
-- Das CISO-Dashboard öffnen: Es ist `ROLE_CISO` vorbehalten. Das Leitungs-Dashboard dagegen steht der Leitung offen.
-- Ohne zugewiesene Leitung bleiben Entscheidungen liegen. Sie fallen nie an Admins zurück
-  ([Leitungsentscheidungen](../user-guide/LEITUNGSENTSCHEIDUNGEN.md)).
+- **Entschieden:** Budget Netztrennung, gebilligt. Der CISO kann beauftragen.
+- **Bis zur Frist:** Maßnahmenpaket nach NIS-2 entscheiden. Es umfasst den zweiten Faktor für alle Postfächer, die
+  Lieferantenbewertung und dieselbe Netztrennung, deren Budget eben gebilligt wurde.
+- **Im Kalender:** Führungskräfte-Briefing, nächste Managementbewertung.
+
+## Rechte dieser Rolle
+
+- Claudia Brandt arbeitet mit `ROLE_TOP_MGMT`: alles lesen, nichts am Tagesgeschäft ändern, Leitungsentscheidungen treffen.
+- Administratoren erben die Rolle nicht, und niemand kann sie sich selbst geben. Ist sie nicht vergeben, bleiben
+  Entscheidungen liegen ([Leitungsentscheidungen](../user-guide/LEITUNGSENTSCHEIDUNGEN.md)).
+- In kleinen Firmen ist das oft das zweite von zwei Konten: [Kleine GmbH](small-company.md).
 
 ## Weiter
 
-- Die Vorlage aus Sicht des CISO, der sie vorlegt: [CISO-Sicht](ciso-executive.md)
-- Die Managementbewertung aus Sicht der externen Auditorin: [Auditor-Sicht](auditor-external.md)
-- Die Pflichten dahinter aus Sicht der ISB: [ISB-Sicht](isb-practitioner.md)
-- Doku: [Leitungsentscheidungen und Managementbewertung](../user-guide/LEITUNGSENTSCHEIDUNGEN.md),
-  [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md)
+- Wer die Vorlage geschrieben hat und warum: [CISO](ciso-executive.md)
+- Wie die Auditorin die Managementbewertung liest: [Externe Auditorin](auditor-external.md)

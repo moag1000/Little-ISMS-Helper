@@ -1,42 +1,79 @@
-# Sichtwechsel: ein Arbeitstag, neun Rollen
+# Sichtwechsel: ein Arbeitstag, elf Rollen
 
-Musterwerk GmbH, ein Zulieferer mit eigener Fertigung. Gestern Nachmittag hat jemand im Vertrieb Zugangsdaten auf einer
-gefälschten Anmeldeseite eingegeben. Heute laufen die Meldefristen, in zwei Wochen kommt das Überwachungsaudit, und die
+Wie fühlt sich ein ISMS an, wenn man nur seinen eigenen Teil davon sieht? Jeder Rundgang begleitet eine Person durch einen
+Arbeitstag: mit deren Konto, deren Menü und deren Fragen. Jeder Rundgang ist in unter zehn Minuten gelesen.
+
+**Unter 50 Beschäftigte?** Mit der kleinen GmbH anfangen. **Darüber?** Mit IT-Leitung oder ISB, der oder dem Beauftragten für
+Informationssicherheit.
+
+**Musterwerk GmbH**, ein Zulieferer mit eigener Fertigung und rund 240 Beschäftigten. Gestern hat jemand im Vertrieb Zugangsdaten
+auf einer gefälschten Anmeldeseite eingegeben. Heute laufen Meldefristen, in zwölf Tagen kommt das Überwachungsaudit, und die
 Netztrennung zwischen Büro und Fertigung wartet auf eine Entscheidung der Leitung.
 
-Jeder Rundgang zeigt diesen Tag aus einer Rolle, angemeldet mit deren eigenem Konto. Menü, Kacheln und Schaltflächen sind
-die, die diese Rolle wirklich sieht.
+**Deichblick Software GmbH**, zwölf Beschäftigte, seit vier Wochen dabei. Eine Person macht alles, die Geschäftsführung
+entscheidet. Der größte Kunde, die Musterwerk GmbH, hat gerade einen Fragebogen zur Sicherheit geschickt.
 
-| Rolle | Person | Was heute ansteht | Rundgang |
+## Wer das ISMS führt
+
+| Rolle | Person | Die Frage des Tages | Rundgang |
 |---|---|---|---|
-| Informationssicherheitsbeauftragte (ISB) | Sabine Wagner | Frühwarnung nach NIS-2, Risiko und Maßnahme dahinter, Stand für das Audit | [ISB](isb-practitioner.md) |
-| CISO | Dr. Markus Hoffmann | Freigabe zum Vorfall, Ransomware-Risiko, Vorlage für die Leitung | [CISO](ciso-executive.md) |
-| Geschäftsführung | Claudia Brandt | 48.000 € billigen oder ablehnen | [Leitung](top-management.md) |
-| Compliance-Manager | Nina Albrecht | Fünf Rahmenwerke, Lieferantenbewertung, TISAX-Aufbau | [Compliance](compliance-manager.md) |
-| Datenschutzbeauftragte | Prof. Dr. Andrea Kleinschmidt | Meldung nach Art. 33 DSGVO, Betroffenenanfrage, DSFA | [Datenschutz](data-protection.md) |
-| Risiko-Eigner im Fachbereich | Michael Schweiger | Ein Risiko überprüfen, den eigenen Prozess kennen | [Fachbereich](risk-owner-business.md) |
-| Neu im ISMS | Jonas Keller | Erster Tag, Begriffe, erste eigene Maßnahme | [Einstieg](implementer-junior.md) |
-| Externe Auditorin | Dr. Renate Vogel | Stichproben gegen den eingefrorenen Stand | [Audit](auditor-external.md) |
-| Administration | Mira Lindner | Konten, Rollen, Module, Protokoll | [Administration](tool-tester.md) |
+| **Eine Person für alles**, kleine GmbH | Toni Carstens | Was können wir dem Kunden ehrlich antworten? | [Kleine GmbH](small-company.md) |
+| **IT-Leitung** | Thomas Becker | Was muss heute gemacht werden, und was davon ist Papier? | [IT-Leitung](it-lead.md) |
+| **ISB** | Sabine Wagner | Was muss sofort hinaus, was darf bis zum Audit nicht liegen bleiben? | [ISB](isb-practitioner.md) |
+| **QM-Beauftragter**, neu im ISMS | Jonas Keller | Ich kenne ISO 9001. Was ist hier anders? | [Qualität](quality-manager.md) |
 
-**Demselben Vorgang folgen:** der Vorfall über [ISB](isb-practitioner.md), [CISO](ciso-executive.md),
-[Datenschutz](data-protection.md) und [Audit](auditor-external.md); die Netztrennung über [CISO](ciso-executive.md) und
-[Leitung](top-management.md); die Konten ausgeschiedener Mitarbeitender über [ISB](isb-practitioner.md),
-[Einstieg](implementer-junior.md) und [Audit](auditor-external.md).
+## Wer mitmachen muss
+
+| Rolle | Person | Die Frage des Tages | Rundgang |
+|---|---|---|---|
+| **Geschäftsführung** | Claudia Brandt | Worüber muss ich persönlich entscheiden? | [Leitung](top-management.md) |
+| **Fachbereich** | Michael Schweiger | Stimmt die Einschätzung noch, und was kostet es, wenn nicht? | [Fachbereich](risk-owner-business.md) |
+| **Datenschutzbeauftragte** | Prof. Dr. Andrea Kleinschmidt | Müssen wir melden? | [Datenschutz](data-protection.md) |
+| **Administration** | Mira Lindner | Wer kommt noch hinein, der nicht mehr soll? | [Administration](administration.md) |
+
+## Wer prüft
+
+| Rolle | Person | Die Frage des Tages | Rundgang |
+|---|---|---|---|
+| **Externe Auditorin** | Dr. Renate Vogel | Wirksam oder nur dokumentiert? | [Audit](auditor-external.md) |
+
+## Zusätzlich in größeren Häusern
+
+| Rolle | Person | Die Frage des Tages | Rundgang |
+|---|---|---|---|
+| **CISO** | Dr. Markus Hoffmann | Wo setze ich das nächste Budget ein? | [CISO](ciso-executive.md) |
+| **Compliance** | Nina Albrecht | Wie viel Arbeit ist TISAX, wenn ISO 27001 schon steht? | [Compliance](compliance-manager.md) |
+
+**Bei Ihnen macht das alles eine Person, oder zwei?** Das ist der Normalfall. Ein Konto kann mehrere Rollen tragen; nur die
+Entscheidungen der Leitung bleiben bei der Leitung. Wie das aussieht, zeigt [Kleine GmbH](small-company.md).
+
+**Noch kein ISMS?** Zuerst den [Quickstart](../QUICKSTART.md), dann
+[Schritt für Schritt für Einsteiger](../JUNIOR_IMPLEMENTER_WALKTHROUGH.md).
+
+**Einem Vorgang durch das Haus folgen:**
+
+- der Vorfall: [IT-Leitung](it-lead.md) → [ISB](isb-practitioner.md) → [CISO](ciso-executive.md) →
+  [Datenschutz](data-protection.md) → [Audit](auditor-external.md)
+- die 48.000 € für die Netztrennung: [Fachbereich](risk-owner-business.md) → [CISO](ciso-executive.md) →
+  [Leitung](top-management.md)
+- das vergessene Konto: [Audit](auditor-external.md) → [Qualität](quality-manager.md) → [Administration](administration.md)
 
 Personen, Zahlen und Vorgänge sind erfunden. Die Bilder zeigen jeweils ein Fenster (1440 × 1100 Pixel), nicht die ganze Seite.
+Sie halten den Stand vor dem beschriebenen Klick fest.
 
 ---
 
 ## Bilder neu aufnehmen
 
 Es braucht eine **leere Datenbank nur für die Bilder**. Ihr Name muss `shots` enthalten; jede andere und jede nicht leere
-Datenbank lehnt das Ladeskript ab. Alle Daten in der Demo-Organisation rechnen vom heutigen Tag aus.
+Datenbank lehnt das Ladeskript ab. Alle Daten in den Demo-Organisationen rechnen vom heutigen Tag aus. Der Vorfall liegt immer 20
+Stunden zurück: Zwischen 9 und 12 Uhr geladen und aufgenommen, ist das der Nachmittag des Vortags. Abends passt die
+Uhrzeit nicht mehr zur Geschichte.
 
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
 
-# 2. Demo-Organisation laden: Kataloge, Personen, Vorgänge, zwölf Monate Verlauf (ein bis zwei Minuten)
+# 2. Beide Demo-Organisationen laden: Kataloge, Personen, Vorgänge, zwölf Monate Verlauf (ein bis zwei Minuten)
 php -d memory_limit=3G scripts/screenshots/demo/load.php
 
 # 3. Skripte und Styles bereitstellen, Anwendung starten
@@ -65,10 +102,11 @@ ffmpeg -y -i docs/sichtwechsel/img/ciso-executive/01-ciso-dashboard.png -pix_fmt
 
 | Datei | Inhalt |
 |---|---|
-| [`walkthroughs.yaml`](../../scripts/screenshots/walkthroughs.yaml) | Welche Person welche Seite öffnet, Schritt für Schritt. Ein neuer Schritt ist eine neue Zeile. |
+| [`walkthroughs.yaml`](../../scripts/screenshots/walkthroughs.yaml) | Welche Person welche Seite öffnet, Schritt für Schritt. Ein neuer Schritt ist eine neue Zeile; `user` am Schritt wechselt das Konto. |
 | [`demo/story.sql`](../../scripts/screenshots/demo/story.sql) | Personen und Vorgänge der Musterwerk GmbH |
 | [`demo/everyday.php`](../../scripts/screenshots/demo/everyday.php) | Was die Personen in der Anwendung selbst getan haben: Entscheidungen, Kommentare, eingefrorener Stand |
 | [`demo/assessments.sql`](../../scripts/screenshots/demo/assessments.sql) | Von Hand bewertete Anforderungen |
+| [`demo/small.php`](../../scripts/screenshots/demo/small.php) | Die Deichblick Software GmbH: Startpaket, zwei Konten, vier Wochen Arbeit |
 | [`demo/history.sql`](../../scripts/screenshots/demo/history.sql) | Verlauf der Kennzahlen |
 | [`capture-setup.mjs`](../../scripts/screenshots/capture-setup.mjs) | Bilder des Setup-Assistenten (`img/setup/`); braucht eine Instanz ohne abgeschlossenes Setup |
 
@@ -85,11 +123,11 @@ ffmpeg -y -i docs/sichtwechsel/img/ciso-executive/01-ciso-dashboard.png -pix_fmt
 
 ## Nicht abgedeckt
 
-- **Konzern:** Die Demo-Organisation ist keine Holding.
+- **Konzern:** Keine der Demo-Organisationen ist eine Holding.
 - **BCM-Beauftragte und Risikomanagement:** eigene Dashboards, hier ohne Rundgang; siehe
   [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md).
 - **Telefon und dunkles Theme:** Alle Bilder sind Desktop, helles Theme.
-- **Englische Oberfläche:** ein Beispiel im Rundgang [Administration](tool-tester.md).
+- **Englische Oberfläche:** Alle Rundgänge zeigen die deutsche.
 
 ---
 
