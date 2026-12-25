@@ -108,6 +108,7 @@ class QuickFixSettingsController extends AbstractController
         return $this->render('admin/quick_fix_settings/edit.html.twig', [
             'current' => $current,
             'quick_fix_link' => $this->quickFixLink(),
+            'quick_fix_token_expires_at' => $this->isGranted('ROLE_SUPER_ADMIN') ? $this->guard->installerTokenExpiresAt() : null,
         ]);
     }
 
@@ -131,6 +132,31 @@ class QuickFixSettingsController extends AbstractController
                 null,
                 null,
                 'Quick-Fix installer token created',
+            );
+        }
+
+        return $this->redirectToRoute('app_admin_quick_fix_settings');
+    }
+
+    /**
+     * Z-09: a new installer token replaces the running one at once (a link that leaked or an
+     * employee who left); every rotation is audit-logged.
+     */
+    #[Route('/token/rotate', name: 'app_admin_quick_fix_token_rotate', methods: ['POST'])]
+    #[IsGranted('ROLE_SUPER_ADMIN')]
+    #[IsCsrfTokenValid('quick_fix_token')]
+    public function rotateToken(): Response
+    {
+        if ($this->guard->rotateInstallerToken() === null) {
+            $this->addFlash('danger', 'quick_fix.settings.token.write_failed');
+        } else {
+            $this->auditLogger->logCustom(
+                'quick_fix.installer_token_rotated',
+                'SystemSettings',
+                null,
+                null,
+                null,
+                'Quick-Fix installer token rotated',
             );
         }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Repository\SupplierQuestionnaireRepository;
+use App\Security\Token\PublicLinkAccess;
 use App\Service\SupplierQuestionnaireService;
 use App\Service\TenantContext;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -20,14 +21,15 @@ use Symfony\Component\Routing\Attribute\Route;
  * constant time (hash_equals) against the stored value; an unknown/closed token
  * 404s. Mirrors the Trust-Center disclosure-safety pattern.
  */
-// @no-module-gate-required: anonymous token portal without tenant context — the
-// `suppliers` gate applies where questionnaires are issued (SupplierQuestionnaireController).
+// @no-module-gate-required: anonymous token portal without tenant context — the `suppliers` gate
+// is checked per link by PublicLinkAccess::admit() (the link's organisation, not the request's).
 final class PublicSupplierQuestionnaireController extends AbstractController
 {
     public function __construct(
         private readonly SupplierQuestionnaireRepository $repository,
         private readonly SupplierQuestionnaireService $service,
         private readonly TenantContext $tenantContext,
+        private readonly PublicLinkAccess $linkAccess,
     ) {
     }
 
@@ -76,6 +78,13 @@ final class PublicSupplierQuestionnaireController extends AbstractController
         if ($questionnaire === null || !$questionnaire->matchesPublicToken($token)) {
             throw $this->createNotFoundException('Questionnaire not found.');
         }
+
+        // Organisation switched off or without the suppliers module: like an unknown link (Z-06).
+        $tenant = $questionnaire->getTenant();
+        if ($tenant === null) {
+            throw $this->createNotFoundException('Questionnaire not found.');
+        }
+        $this->linkAccess->admit($tenant, 'suppliers', 'supplier_questionnaire');
 
         return $questionnaire;
     }

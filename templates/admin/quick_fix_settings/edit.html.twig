@@ -97,6 +97,13 @@
                                 {{ 'quick_fix.settings.token.copy'|trans({}, 'quick_fix') }}
                             </button>
                         </div>
+                        <p class="small text-muted mt-2">{{ 'quick_fix.settings.token.expires'|trans({'%date%': quick_fix_token_expires_at|fa_date}, 'quick_fix') }}</p>
+                        <form method="post" action="{{ path('app_admin_quick_fix_token_rotate') }}"
+                              data-controller="ui-actions" data-action="submit->ui-actions#confirm"
+                              data-ui-actions-message-param="{{ 'quick_fix.settings.token.rotate_confirm'|trans({}, 'quick_fix') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('quick_fix_token') }}">
+                            <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost">{{ 'quick_fix.settings.token.rotate'|trans({}, 'quick_fix') }}</button>
+                        </form>
                     {% else %}
                         <form method="post" action="{{ path('app_admin_quick_fix_token') }}">
                             <input type="hidden" name="_token" value="{{ csrf_token('quick_fix_token') }}">

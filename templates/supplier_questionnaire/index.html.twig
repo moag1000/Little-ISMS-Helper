@@ -83,6 +83,13 @@
                                             <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--primary align-self-start">{{ 'supplier.questionnaire.action.save_review'|trans({}, 'suppliers') }}</button>
                                         </form>
                                     </details>
+                                {% elseif q.status == 'sent' %}
+                                    <form method="post" action="{{ path('supplier_questionnaire_reissue_link', {id: q.id, _locale: app.request.locale}) }}"
+                                          data-controller="ui-actions" data-action="submit->ui-actions#confirm"
+                                          data-ui-actions-message-param="{{ 'supplier.questionnaire.confirm.reissue_link'|trans({}, 'suppliers') }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('supplier_questionnaire_reissue_' ~ q.id) }}">
+                                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">{{ 'supplier.questionnaire.action.reissue_link'|trans({}, 'suppliers') }}</button>
+                                    </form>
                                 {% elseif q.status == 'reviewed' and q.supplier and q.supplier.securityScore is not null %}
                                     {{ q.supplier.securityScore }} / 100
                                 {% else %}

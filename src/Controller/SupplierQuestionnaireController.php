@@ -103,6 +103,25 @@ final class SupplierQuestionnaireController extends AbstractController
         return $this->redirectToRoute('supplier_questionnaire_index', ['_locale' => $request->getLocale()]);
     }
 
+    /** Wrong address or forwarded mail: the old link dies, a new one is shown once (Z-07). */
+    #[Route('/supplier-questionnaire/{id}/reissue-link', name: 'supplier_questionnaire_reissue_link', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsCsrfTokenValid(new Expression('"supplier_questionnaire_reissue_" ~ args["questionnaire"].getId()'))]
+    public function reissueLink(Request $request, SupplierQuestionnaire $questionnaire): Response
+    {
+        $tenant = $this->tenantContext->getCurrentTenant();
+        if ($tenant === null || $questionnaire->getTenant()?->getId() !== $tenant->getId()) {
+            throw $this->createNotFoundException('Questionnaire not found.');
+        }
+
+        $token = $this->service->reissueLink($questionnaire);
+        if ($token === null) {
+            throw $this->createNotFoundException('Only questionnaires waiting for answers have a link.');
+        }
+        $this->addFlash('success', $this->publicUrls->generate('public_supplier_questionnaire_show', ['token' => $token]));
+
+        return $this->redirectToRoute('supplier_questionnaire_index', ['_locale' => $request->getLocale()]);
+    }
+
     #[Route('/supplier-questionnaire/{id}/review', name: 'supplier_questionnaire_review', requirements: ['id' => '\d+'], methods: ['POST'])]
     #[IsCsrfTokenValid(new Expression('"supplier_questionnaire_review_" ~ args["questionnaire"].getId()'))]
     public function review(Request $request, SupplierQuestionnaire $questionnaire): Response

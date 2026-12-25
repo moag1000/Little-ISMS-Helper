@@ -168,6 +168,9 @@ quick_fix:
             link_label: 'Quick-Fix-Link mit Token'
             copy: 'Kopieren'
             create: 'Link erzeugen'
+            expires: 'Gültig bis %date%. Danach neuen Link erzeugen.'
+            rotate: 'Token erneuern'
+            rotate_confirm: 'Der bisherige Link funktioniert danach nicht mehr. Token erneuern?'
             write_failed: 'Token nicht geschrieben: var/ ist nicht beschreibbar.'
     super_admin_missing:
         title: 'Kein aktiver Instanz-Betreiber (ROLE_SUPER_ADMIN)'

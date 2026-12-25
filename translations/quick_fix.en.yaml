@@ -168,6 +168,9 @@ quick_fix:
             link_label: 'Quick Fix link with token'
             copy: 'Copy'
             create: 'Create link'
+            expires: 'Valid until %date%. Create a new link afterwards.'
+            rotate: 'Rotate token'
+            rotate_confirm: 'The current link stops working. Rotate the token?'
             write_failed: 'Token not written: var/ is not writable.'
     super_admin_missing:
         title: 'No active instance operator (ROLE_SUPER_ADMIN)'

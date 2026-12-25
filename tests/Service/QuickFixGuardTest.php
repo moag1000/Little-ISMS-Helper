@@ -10,6 +10,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
+use App\Service\AuditLogger;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\KernelInterface;
@@ -259,5 +261,86 @@ class QuickFixGuardTest extends TestCase
         $this->assertFalse($this->guard->mayRunPrivileged(
             Request::create('/quick-fix/reconcile', 'POST', [], ['quick_fix_token' => 'wrong'])
         ));
+    }
+
+    private function openSettings(): void
+    {
+        $this->settings->method('getSetting')->willReturnCallback(
+            fn (string $cat, string $key, mixed $default) => $default
+        );
+    }
+
+    /** S48 (Z-09): a token older than its lifetime opens nothing, and the settings page issues a new one. */
+    #[Test]
+    public function anExpiredInstallerTokenOpensNothingAndIsReplacedOnDemand(): void
+    {
+        $this->openSettings();
+        $path = $this->tempDir . '/var/setup-token';
+        file_put_contents($path, 'old-secret');
+        touch($path, time() - (QuickFixGuard::INSTALLER_TOKEN_DAYS + 1) * 86400);
+
+        self::assertNull($this->guard->installerToken());
+        self::assertNull($this->guard->installerTokenExpiresAt());
+        self::assertFalse($this->guard->mayRunPrivileged(
+            Request::create('/quick-fix/reconcile', 'POST', [], ['quick_fix_token' => 'old-secret'])
+        ));
+
+        $fresh = $this->guard->ensureInstallerToken();
+        self::assertNotSame('old-secret', $fresh);
+        self::assertSame($fresh, $this->guard->installerToken());
+        self::assertNotNull($this->guard->installerTokenExpiresAt());
+    }
+
+    #[Test]
+    public function rotatingReplacesTheRunningTokenAtOnce(): void
+    {
+        $this->openSettings();
+        $old = $this->guard->ensureInstallerToken();
+        $new = $this->guard->rotateInstallerToken();
+
+        self::assertNotSame($old, $new);
+        self::assertFalse($this->guard->mayRunPrivileged(Request::create('/x', 'POST', [], ['quick_fix_token' => $old])));
+        self::assertTrue($this->guard->mayRunPrivileged(Request::create('/x', 'POST', [], ['quick_fix_token' => $new])));
+    }
+
+    #[Test]
+    public function theTokenCanTravelInAHeaderInsteadOfTheUrl(): void
+    {
+        $this->openSettings();
+        file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
+        $request = Request::create('/quick-fix/reconcile', 'POST');
+        $request->headers->set(QuickFixGuard::TOKEN_HEADER, 'secret123');
+
+        self::assertTrue($this->guard->mayRunPrivileged($request));
+    }
+
+    /** S48 (Z-09): using the token for a data-changing action leaves a trace, once per request. */
+    #[Test]
+    public function tokenUseIsAuditLoggedOncePerRequestAndAFailingLogNeverBlocksTheRecovery(): void
+    {
+        $this->openSettings();
+        file_put_contents($this->tempDir . '/var/setup-token', 'secret123');
+        $audit = $this->createMock(AuditLogger::class);
+        $audit->expects(self::once())->method('logCustom')
+            ->with(self::callback(static fn (string $action): bool => $action === 'quick_fix.token_used'))
+            ->willThrowException(new \RuntimeException('database is what is broken'));
+        $guard = new QuickFixGuard($this->settings, $this->kernel, null, $audit, $this->createMock(LoggerInterface::class));
+        $request = Request::create('/quick-fix/reconcile', 'POST', [], ['quick_fix_token' => 'secret123']);
+
+        self::assertTrue($guard->mayRunPrivileged($request));
+        self::assertTrue($guard->mayRunPrivileged($request), 'second check of the same request is not logged again');
+    }
+
+    #[Test]
+    public function aSuperAdminSessionWithoutTokenIsNotLoggedAsTokenUse(): void
+    {
+        $this->openSettings();
+        $audit = $this->createMock(AuditLogger::class);
+        $audit->expects(self::never())->method('logCustom');
+        $security = $this->createMock(Security::class);
+        $security->method('isGranted')->willReturn(true);
+        $guard = new QuickFixGuard($this->settings, $this->kernel, $security, $audit);
+
+        self::assertTrue($guard->mayRunPrivileged(Request::create('/x', 'POST')));
     }
 }

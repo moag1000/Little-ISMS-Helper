@@ -32,7 +32,10 @@ supplier:
         action:
             send: 'Fragebogen senden'
             review: 'Antworten prüfen'
+            reissue_link: 'Link ersetzen'
             save_review: 'Bewertung übernehmen'
+        confirm:
+            reissue_link: 'Der bisherige Link funktioniert danach nicht mehr. Neuen Link erzeugen?'
         field:
             supplier: Lieferant
             title: Titel

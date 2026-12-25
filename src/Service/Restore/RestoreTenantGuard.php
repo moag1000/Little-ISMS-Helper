@@ -44,7 +44,7 @@ use Doctrine\ORM\EntityManagerInterface;
  *    would otherwise be read, zipped into the next backup or deleted for this one (S19).
  *
  * A restore without scope (SUPER_ADMIN, instance-wide) is not restricted, except that it
- * takes no stored file path of the wrong shape either.
+ * takes no stored file path of the wrong shape and no link secret (LINK_SECRET_FIELDS) either.
  */
 final class RestoreTenantGuard
 {
@@ -62,10 +62,20 @@ final class RestoreTenantGuard
         'User' => ['password', 'authProvider', 'azureObjectId', 'azureTenantId', 'azureMetadata', 'ssoExternalId'],
         'Tenant' => [
             'isActive', 'status', 'isCorporateParent', 'azureTenantId', 'apiRateLimitPerMinute', 'ssoEnforced',
-            // Trust-Center link: a token from a file would publish the organisation under a link the file's author knows (T11).
-            'publicPostureToken', 'publicPostureEnabled', 'publicPostureTokenExpiresAt',
         ],
         'TenantBranding' => ['headerHtml', 'footerHtml'],
+    ];
+
+    /**
+     * Link secrets no restore takes from a file, instance-wide included (S48, Z-10): a token from
+     * a file would publish the organisation under a link the file's author knows (T11), and a
+     * backup older than a revocation would bring the revoked link back. An existing record keeps
+     * its live value, a record created by the restore gets no working link (the writer sets it
+     * to nothing / a hash no token has) — an admin issues a new link.
+     */
+    public const array LINK_SECRET_FIELDS = [
+        'Tenant' => ['publicPostureToken', 'publicPostureEnabled', 'publicPostureTokenExpiresAt'],
+        'SupplierQuestionnaire' => ['publicToken'],
     ];
 
     /** Key under which the writer receives the path fields refused for a row. */
@@ -205,7 +215,8 @@ final class RestoreTenantGuard
      */
     public static function isProtectedField(string $entityName, string $fieldName, array $scopeIds): bool
     {
-        return $scopeIds !== [] && in_array($fieldName, self::PROTECTED_FIELDS[$entityName] ?? [], true);
+        return in_array($fieldName, self::LINK_SECRET_FIELDS[$entityName] ?? [], true)
+            || ($scopeIds !== [] && in_array($fieldName, self::PROTECTED_FIELDS[$entityName] ?? [], true));
     }
 
     /**

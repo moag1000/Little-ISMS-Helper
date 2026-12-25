@@ -53,10 +53,19 @@ class QuickFixController extends AbstractController
             return $this->lockedResponse($guard, $request);
         }
 
-        // A matching ?token= is kept as a session cookie, so the POST forms need no URL parameter.
-        $cookieToSet = null;
-        if ($request->query->has('token') && $guard->mayAccess($request)) {
-            $cookieToSet = (string) $request->query->get('token');
+        // A matching ?token= is kept as a session cookie and taken off the URL at once, so the
+        // token neither stays in the address bar and Referer nor reaches the POST forms (Z-09).
+        if ($request->query->has('token') && $guard->hasValidToken($request)) {
+            $redirect = $this->redirectToRoute('app_quick_fix_index');
+            $redirect->headers->setCookie(
+                \Symfony\Component\HttpFoundation\Cookie::create('quick_fix_token')
+                    ->withValue((string) $request->query->get('token'))
+                    ->withHttpOnly(true)
+                    ->withSecure($request->isSecure())
+                    ->withSameSite(\Symfony\Component\HttpFoundation\Cookie::SAMESITE_LAX),
+            );
+
+            return $redirect;
         }
 
         // The page is open to anyone (a broken login must stay recoverable), so without a
@@ -192,16 +201,6 @@ class QuickFixController extends AbstractController
             'error_diagnosis' => $errorDiagnosis,
             'apply_failure' => $applyFailure,
         ] + $integrity);
-
-        if ($cookieToSet !== null) {
-            $response->headers->setCookie(
-                \Symfony\Component\HttpFoundation\Cookie::create('quick_fix_token')
-                    ->withValue($cookieToSet)
-                    ->withHttpOnly(true)
-                    ->withSecure($request->isSecure())
-                    ->withSameSite(\Symfony\Component\HttpFoundation\Cookie::SAMESITE_LAX),
-            );
-        }
 
         return $response;
     }
