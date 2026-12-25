@@ -6,6 +6,7 @@ namespace App\Service\Audit;
 
 use App\Repository\AuditLogRepository;
 use App\Service\AuditLogger;
+use App\Service\AuditLogIntegrityService;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -19,6 +20,7 @@ final class AuditLogPurger
         private readonly AuditLogRepository $auditLogRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly AuditLogger $auditLogger,
+        private readonly AuditLogIntegrityService $integrity,
     ) {
     }
 
@@ -30,6 +32,7 @@ final class AuditLogPurger
         $deleted = $this->auditLogRepository->deleteOldLogs($cutoff);
         $this->entityManager->flush();
         if ($deleted > 0) {
+            $this->integrity->releaseHeadsAfterPurge();
             $this->auditLogger->logCustom(
                 action: 'audit_log_purge',
                 entityType: 'AuditLog',

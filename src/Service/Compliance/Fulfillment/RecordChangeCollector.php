@@ -119,6 +119,9 @@ final class RecordChangeCollector implements ResetInterface
         }
         $uow = $args->getObjectManager()->getUnitOfWork();
         foreach ([...$uow->getScheduledEntityInsertions(), ...$uow->getScheduledEntityUpdates(), ...$uow->getScheduledEntityDeletions()] as $entity) {
+            if ($entity instanceof \App\Entity\AuditLog) {
+                continue; // the trail is no record of a duty; skipping it keeps every audit write from loading the deadline sources
+            }
             if ($entity instanceof SupplierCriticalityLevel || $entity instanceof IncidentSlaConfig) {
                 continue; // an organisation's default rows (TenantDefaultsListener): no record of any duty or check
             }

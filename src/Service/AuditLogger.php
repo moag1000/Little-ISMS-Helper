@@ -599,6 +599,19 @@ class AuditLogger
                 continue;
             }
 
+            // A related record is named, never copied into the entry (its fields are its own audit trail, and a
+            // removed row behind a lazy proxy must not fail the write).
+            if (is_object($value) && (str_starts_with($value::class, 'App\\Entity\\') || str_contains($value::class, '__CG__\\App\\Entity\\'))) {
+                $short = substr($value::class, (int) strrpos($value::class, '\\') + 1);
+                try {
+                    $id = is_callable([$value, 'getId']) ? $value->getId() : null;
+                } catch (\Throwable) {
+                    $id = null;
+                }
+                $sanitized[$key] = $short . ($id !== null ? '#' . (is_scalar($id) ? $id : '?') : '');
+                continue;
+            }
+
             // Convert arrays and objects to JSON
             if (is_array($value) || is_object($value)) {
                 $sanitized[$key] = json_encode(self::maskSecretsDeep($value));
@@ -643,7 +656,12 @@ class AuditLogger
     private static function maskSecretsDeep(mixed $value): mixed
     {
         if (is_object($value)) {
-            $value = json_decode((string) json_encode($value), true);
+            try {
+                $value = json_decode((string) json_encode($value), true);
+            } catch (\Throwable) { // @phpstan-ignore catch.neverThrown (json_encode loads a lazy Doctrine proxy, which throws)
+                // A relation whose row is gone (removed by plain SQL meanwhile): the entry says so, the flush goes on.
+                return '[unavailable]';
+            }
         }
         if (!is_array($value)) {
             return $value;

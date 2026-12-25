@@ -151,6 +151,9 @@ final class WriteSpy
             if ($table !== null && isset($this->noOpTables[$table]) && !isset($this->changedTables[$table]) && str_starts_with(strtoupper(substr($write, 4)), 'UPDATE')) {
                 continue;
             }
+            if ($table === 'system_settings' && str_contains($write, "category = 'audit_log'")) {
+                continue; // the chain's head mark, written with every audit entry (S46)
+            }
             if ($table === 'audit_log') {
                 continue; // judged by the entity's action below (a write verb may leave the audit entry of a refused call)
             }

@@ -878,6 +878,8 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Kontaktfelder von Lieferanten, Interessierten Parteien und Schulungsteilnehmern stehen nicht mehr im Log; die
   Lifecycle-Historie von Datenschutzvorfällen und Betroffenenanfragen sehen nur noch, die den Datensatz selbst sehen
   dürfen; der Schnellfilter „kritisch“ im Monitoring funktioniert wieder.
+  **S46 (Kettenende):** Die Nachtprüfung erkennt auch, wenn die neuesten Einträge einer Kette gelöscht wurden (Kopfmarke je
+  Kette, kein Betreiberschritt). Ketten ohne Marke bekommen sie bei der ersten sauberen Nachtprüfung nach dem Update.
 
 - **Nachweise bleiben (S29):** Ein Datensatz in einem Endzustand (Audit berichtet/abgeschlossen, Vorfall
   gelöst/geschlossen, Datenpanne gemeldet, Risiko behandelt/akzeptiert, Dokument freigegeben/veröffentlicht,

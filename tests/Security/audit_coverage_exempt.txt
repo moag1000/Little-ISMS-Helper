@@ -1,0 +1,40 @@
+# Organisation-owned entities that stay without Doctrine audit on create/update, with the reason (S46, AL-27). Deletes are logged anyway (S29).
+AlvaHintDismissal | Bedienzustand einer Person (Hinweis weggeklickt), keine Entscheidung
+AlvaHintRenderCount | Zähler der Hinweisanzeige, Rauschen
+AnswerLibraryEntry | Antwortbibliothek, redaktioneller Inhalt
+AuditLog | ist selbst das Protokoll
+BulkImportBatch | Zwischenstand des Imports; der Stapel schreibt logBulk
+Comment | Kommentare haben einen eigenen Verlauf (CommentController); Löschen nur durch Admin mit Grund (CommentDeletion)
+ComplianceRequirementFulfillment | vom FulfillmentDerivationService abgeleitet (nächtlich); Überschreibungen schreibt dieser Dienst mit Grund
+DashboardLayout | persönliche Ansicht, keine Entscheidung
+FteTrackingMetric | Messreihe
+FulfillmentInheritanceLog | ist selbst ein Protokoll der Herleitung
+GuidedTourStepOverride | Texte der Tour, keine Entscheidung
+ImportSession | Zwischenstand des Imports; die Import-Einträge schreibt der Import selbst
+KpiSnapshot | Messreihe vom Job, unveränderlich
+NotificationDelivery | Zustellprotokoll, selbst ein Nachweis
+OAuthAuthorizationCode | Einmalcode von Minuten Lebensdauer; der Token (ApiToken) ist geloggt
+ObligationNotice | Mail- und Glockenverlauf, selbst der Nachweis des Versands
+PhysicalAccessLog | ist selbst ein Zutrittsprotokoll
+PortfolioSnapshot | Messreihe vom Job, unveränderlich
+PushSubscription | Geräteanmeldung der Person; Löschen wird ohnehin nicht geloggt (flüchtig)
+ReuseTrendSnapshot | Messreihe vom Job, unveränderlich
+SampleDataImport | Demo-Daten-Lauf, schreibt selbst Import-Eintrag
+SlaDeadlineMonitor | vom Job abgeleiteter Zustand
+Suggestion | Vorschlagswarteschlange; die Annahme schreibt über den besitzenden Dienst und wird dort geloggt
+TenantPolicySettingChangeAttempt | ist selbst ein Protokoll der Versuche
+WizardRun | Lauf des Assistenten, abgeleitet; Bestätigungen (WizardManualConfirmation) sind geloggt
+WizardSession | Zwischenstand des Assistenten
+Workflow | veraltet (Y.4), nur noch Spiegel der YAML-Definition
+WorkflowInstance | Freigabelauf: der WorkflowService schreibt Schritt und Entscheidung als eigenen Nachweis
+WorkflowStep | Freigabelauf: der WorkflowService schreibt Schritt und Entscheidung als eigenen Nachweis
+AuditFinding | Controller schreibt Create/Update/Delete selbst (auch Schnellerfassung, Klon)
+AuditProgram | Controller schreibt Create/Update/Delete selbst
+CorrectiveAction | Dienst schreibt Create/Update/Delete selbst
+DataProtectionImpactAssessment | Dienst schreibt Create/Update/Delete selbst mit Fachsnapshot (Löschregister); Umstellung auf den Subscriber verlangt, die Handaufrufe samt Tests zu ersetzen
+IncidentSlaConfig | Controller schreibt das Update selbst mit Werten vorher/nachher
+ManagementDecision | ManagementDecisionService schreibt jede Entscheidung selbst; Status nur über Lifecycle (Nachweis vom Schritt)
+Person | Controller schreibt die Kontoverknüpfung selbst (S20); der Subscriber würde das Benutzerkonto in den Eintrag kopieren
+ProcessingActivity | Dienst schreibt Create/Update/Delete selbst mit Fachsnapshot (Löschregister, Bulk-Löschung liest ihn)
+RiskApprovalConfig | Controller schreibt Create/Update selbst mit Werten vorher/nachher
+SupplierCriticalityLevel | Controller schreibt Create/Update/Delete selbst mit Werten vorher/nachher
