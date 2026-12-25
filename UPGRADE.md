@@ -294,6 +294,15 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Richtlinien-Assistent: eine Freigabe über den Dokument-Lebenszyklus (keine Migration, kein Befehl).**
+  Ein Lauf über alle Themen reicht jede erzeugte Richtlinie jetzt zur Prüfung ein (`draft` → `in_review`); freigeben
+  (CISO oder Leitung) und veröffentlichen (zweite Person) läuft wie bei Einzelrichtlinien. Die zweite Kette
+  „Policy Approval (W3)“ und der Befehl `app:seed-policy-approval-workflow` entfallen, ebenso
+  `app:seed-incident-workflows`; auf einer Instanz ohne diesen Seed wurde die Freigabe bisher still übersprungen.
+  Bereits laufende oder abgeschlossene W3-Ketten und ihr Verlauf bleiben unverändert und laufen über
+  Admin > Workflows weiter. Die Prüfung „Jede Richtlinie ist freigegeben“ im Compliance-Assistenten zählt
+  Entwürfe und Richtlinien in Prüfung als offen und verlangt nicht mehr beide Rollen (CISO und Leitung).
+
 - **Einstellungen der Organisation: ein Speicher, DPO-Freigabe für Weitergaben (S47, keine Migration).**
   „Die Organisation unterliegt der DSGVO“ (`org.is_gdpr_subject`) liegt nur noch in den Richtlinien-Einstellungen; die
   Freigabe-Rolle der Richtlinienabschnitte las bisher ein zweites, nie beschriebenes Feld, sodass DSGVO-Abschnitte

@@ -56,9 +56,8 @@ class IncidentEscalationWorkflowService
 
     /**
      * Regulatory approval chain per escalation level (config/workflows/regulatory). Until S15 the
-     * service started chains by legacy names ('Critical Incident Response', …) that only the CLI
-     * seeder `app:seed-incident-workflows` ever wrote: on an instance without that seed no response
-     * approval started. The data breach itself (GDPR Art. 33) runs its own chain on the DataBreach
+     * service started chains by legacy names ('Critical Incident Response', …) that only a CLI
+     * seeder (removed since) wrote: on an instance without that seed no response approval started. The data breach itself (GDPR Art. 33) runs its own chain on the DataBreach
      * record; the incident's response follows the high/critical chain.
      */
     private const array ESCALATION_WORKFLOWS = [

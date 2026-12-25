@@ -6,9 +6,7 @@ namespace App\Tests\Service\ComplianceWizard\Check\PolicyWizard;
 
 use App\Entity\Document;
 use App\Entity\Tenant;
-use App\Entity\WorkflowInstance;
 use App\Repository\DocumentRepository;
-use App\Repository\WorkflowInstanceRepository;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyApprovalChainCompletedCheck;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -21,91 +19,70 @@ use PHPUnit\Framework\TestCase;
 final class PolicyApprovalChainCompletedCheckTest extends TestCase
 {
     private DocumentRepository&MockObject $documentRepository;
-    private WorkflowInstanceRepository&MockObject $workflowRepository;
     private PolicyApprovalChainCompletedCheck $check;
 
     protected function setUp(): void
     {
         $this->documentRepository = $this->createMock(DocumentRepository::class);
-        $this->workflowRepository = $this->createMock(WorkflowInstanceRepository::class);
-        $this->check = new PolicyApprovalChainCompletedCheck(
-            $this->documentRepository,
-            $this->workflowRepository,
-        );
+        $this->check = new PolicyApprovalChainCompletedCheck($this->documentRepository);
     }
 
     #[Test]
     public function scoresZeroWhenNoPoliciesYet(): void
     {
-        $tenant = $this->createMock(Tenant::class);
-        $this->documentRepository->method('createQueryBuilder')->willReturn(
-            $this->stubResultQueryBuilder([]),
-        );
+        $this->documentRepository->method('createQueryBuilder')->willReturn($this->stubResultQueryBuilder([]));
 
-        $result = $this->check->run($tenant);
+        $result = $this->check->run($this->createMock(Tenant::class));
 
         self::assertFalse($result->passed);
         self::assertSame(0.0, $result->score);
         self::assertSame('no_data', $result->details['reason']);
-        self::assertSame(0, $result->details['policies_total']);
         self::assertNotNull($result->gap);
     }
 
     #[Test]
-    public function passesWhenEveryPolicyHasBothCisoAndTopMgmtSignoff(): void
+    public function passesWhenEveryPolicyIsApprovedOrPublished(): void
     {
-        $tenant = $this->createMock(Tenant::class);
-        $policy = $this->createMock(Document::class);
-        $policy->method('getId')->willReturn(42);
+        $this->documentRepository->method('createQueryBuilder')->willReturn($this->stubResultQueryBuilder([
+            $this->policy(1, 'approved'),
+            $this->policy(2, 'published'),
+        ]));
 
-        $this->documentRepository->method('createQueryBuilder')->willReturn(
-            $this->stubResultQueryBuilder([$policy]),
-        );
-
-        $instance = $this->createMock(WorkflowInstance::class);
-        $instance->method('getApprovalHistory')->willReturn([
-            ['action' => 'approved', 'approver_role' => 'ROLE_CISO'],
-            ['action' => 'approved', 'approver_role' => 'ROLE_TOP_MGMT'],
-        ]);
-        // Plain stub (no `with()` / `expects()`) — PHPUnit 14 deprecates
-        // bare `with()` on stubs. The test asserts behaviour through the
-        // returned PolicyWizardCheckResult below.
-        $this->workflowRepository->method('findByEntity')->willReturn([$instance]);
-
-        $result = $this->check->run($tenant);
+        $result = $this->check->run($this->createMock(Tenant::class));
 
         self::assertTrue($result->passed);
         self::assertSame(100.0, $result->score);
-        self::assertSame(1, $result->details['policies_signed']);
+        self::assertSame(2, $result->details['policies_signed']);
+        self::assertNull($result->gap);
     }
 
     #[Test]
-    public function failsWhenAnyPolicyIsMissingARoleSignoff(): void
+    public function aDraftAndAPolicyInReviewCountAgainstTheScore(): void
     {
-        $tenant = $this->createMock(Tenant::class);
-        $policy = $this->createMock(Document::class);
-        $policy->method('getId')->willReturn(7);
-        $policy->method('getOriginalFilename')->willReturn('access-control-v1.pdf');
+        $this->documentRepository->method('createQueryBuilder')->willReturn($this->stubResultQueryBuilder([
+            $this->policy(1, 'published'),
+            $this->policy(2, 'draft'),
+            $this->policy(3, 'in_review'),
+            $this->policy(4, 'approved'),
+        ]));
 
-        $this->documentRepository->method('createQueryBuilder')->willReturn(
-            $this->stubResultQueryBuilder([$policy]),
-        );
-
-        $instance = $this->createMock(WorkflowInstance::class);
-        $instance->method('getApprovalHistory')->willReturn([
-            // ROLE_TOP_MGMT signoff missing on purpose.
-            ['action' => 'approved', 'approver_role' => 'ROLE_CISO'],
-        ]);
-        $this->workflowRepository->method('findByEntity')->willReturn([$instance]);
-
-        $result = $this->check->run($tenant);
+        $result = $this->check->run($this->createMock(Tenant::class));
 
         self::assertFalse($result->passed);
-        self::assertSame(0.0, $result->score);
-        self::assertSame(1, $result->details['policies_unsigned']);
-        self::assertNotNull($result->gap);
+        self::assertSame(50.0, $result->score);
+        self::assertSame(2, $result->details['policies_unsigned']);
         self::assertSame('critical', $result->gap['priority']);
-        self::assertSame(['ROLE_CISO', 'ROLE_TOP_MGMT'], $result->details['required_roles']);
+        self::assertSame([2, 3], array_column($result->gap['items'], 'document_id'));
+    }
+
+    private function policy(int $id, string $status): Document
+    {
+        $policy = $this->createMock(Document::class);
+        $policy->method('getId')->willReturn($id);
+        $policy->method('getStatus')->willReturn($status);
+        $policy->method('getOriginalFilename')->willReturn('policy-' . $id . '.pdf');
+
+        return $policy;
     }
 
     /**
@@ -124,6 +101,7 @@ final class PolicyApprovalChainCompletedCheckTest extends TestCase
             $qb->method($method)->willReturnSelf();
         }
         $qb->method('getQuery')->willReturn($query);
+
         return $qb;
     }
 }

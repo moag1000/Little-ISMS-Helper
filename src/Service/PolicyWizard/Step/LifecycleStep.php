@@ -89,8 +89,7 @@ final class LifecycleStep extends AbstractStep
         // Per-document approver mapping (template_key => user_id INT).
         // Form-Audit (May 2026): plain role strings ('ROLE_CISO') are no
         // longer accepted — the picker must yield concrete user-ids so
-        // ApprovalKickoffService can route the WorkflowInstance to a
-        // real assignee. Strings get rejected here to surface the
+        // the approver is a concrete person. Strings get rejected here to surface the
         // mismatch instead of silently dropping.
         $approvers = $input['approver_per_template'] ?? [];
         if (!is_array($approvers)) {

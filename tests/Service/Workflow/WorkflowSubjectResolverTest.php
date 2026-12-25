@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\Workflow;
 
-use App\Command\SeedPolicyApprovalWorkflowCommand;
 use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Entity\WorkflowInstance;
@@ -33,7 +32,7 @@ final class WorkflowSubjectResolverTest extends KernelTestCase
         self::bootKernel();
         $loader = self::getContainer()->get(RegulatoryWorkflowLoader::class);
         $resolver = $this->resolver();
-        $types = [SeedPolicyApprovalWorkflowCommand::WORKFLOW_ENTITY_TYPE, 'Incident', 'RiskTreatmentPlan'];
+        $types = ['Document', 'Incident', 'RiskTreatmentPlan'];
         foreach ($loader->getRegisteredRegulatoryWorkflowNames() as $name) {
             $types[] = (string) ($loader->getRegulatoryMetadata($name)['entity_type'] ?? '');
         }

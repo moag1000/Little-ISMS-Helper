@@ -10,8 +10,7 @@ use Twig\TwigFilter;
 
 /**
  * Humanises snake_case workflow-step names emitted by the regulatory
- * workflow seed commands ({@see \App\Command\SeedPolicyApprovalWorkflowCommand},
- * {@see \App\Command\GenerateRegulatoryWorkflowsCommand}) into plain-language
+ * workflow definitions ({@see \App\Command\GenerateRegulatoryWorkflowsCommand}) into plain-language
  * labels and descriptions for the approval-screen and approver-emails.
  *
  * German
