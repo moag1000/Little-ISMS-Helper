@@ -401,34 +401,36 @@ final class PolicyAcknowledgementService
             ->getQuery()
             ->getResult();
 
+        // One query for the person's rows instead of an audience and a row lookup per document (S50: every
+        // approved policy cost a full audience load on each page that shows the inbox).
+        $rows = $this->repository->statusByKeyFor($tenant, $user);
         $pending = [];
         foreach ($documents as $document) {
             if (!$document instanceof Document || !self::needsAcknowledgement($document)) {
                 continue;
             }
-            $audience = $this->audienceResolver->resolveAudience($document);
-            $isInAudience = false;
-            foreach ($audience as $candidate) {
-                if ($candidate->getId() === $user->getId()) {
-                    $isInAudience = true;
-                    break;
+            $status = $rows[$document->getId() . '|' . self::versionOf($document)] ?? null;
+            if ($status === PolicyAcknowledgement::STATUS_ACKNOWLEDGED) {
+                continue;
+            }
+            // A pending row is the campaign's snapshot of the audience at approval ("user X was in scope"):
+            // the person is asked without resolving the audience again. Without a row (joined later, new
+            // version before the nightly sweep) the audience decides as before.
+            if ($status === null) {
+                $isInAudience = false;
+                foreach ($this->audienceResolver->resolveAudience($document) as $candidate) {
+                    if ($candidate->getId() === $user->getId()) {
+                        $isInAudience = true;
+                        break;
+                    }
                 }
-            }
-            if (!$isInAudience) {
-                continue;
-            }
-            $version = self::versionOf($document);
-            $existing = $this->repository->findOneFor($tenant, $document, $user, $version);
-            // PENDING rows still count as "pending"
-            // (auto-campaign created an audit-trail row but the user
-            // hasn't clicked through). Only ACKNOWLEDGED rows close
-            // the loop.
-            if ($existing instanceof PolicyAcknowledgement
-                && $existing->getStatus() === PolicyAcknowledgement::STATUS_ACKNOWLEDGED) {
-                continue;
+                if (!$isInAudience) {
+                    continue;
+                }
             }
             $pending[] = $document;
         }
+
         return $pending;
     }
 }
