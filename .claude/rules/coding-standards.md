@@ -14,6 +14,9 @@ paths:
 - JSON/AJAX callers always get JSON, also for an uncaught `\Error`: `EventSubscriber\JsonErrorSubscriber` answers
   Accept/XHR/JSON-body requests and actions declared `: JsonResponse` (no Gate 64 any more); an action that wants its own
   error envelope still catches `\Throwable`.
+- PHPStan runs at level 6 (since 2026-12-25). A new voter carries `/** @extends Voter<string, mixed> */`; a repository or
+  `ClassMetadata` parameter is typed in the docblock (`EntityRepository<covariant object>`, `ClassMetadata<object>`).
+  `missingType.iterableValue` and `argument.templateType` are ignored by identifier in `phpstan.dist.neon`, nothing else is baselined.
 - Doctrine ORM sort directions are `\SortDirection::Ascending` / `\SortDirection::Descending`, never `'ASC'`/`'DESC'`
   strings — `orderBy()`, `addOrderBy()` and `#[ORM\OrderBy]` (doctrine/orm 3.7 deprecation, Gate 81).
 - No `method_exists()` on a typed entity: call the getter. Always-false calls silently disabled features
