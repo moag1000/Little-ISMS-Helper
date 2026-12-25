@@ -122,7 +122,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h2>{{ 'risk.section.details'|trans({}, 'risk') }}</h2>
                 <span class="{{ badge_risk(riskClass) }}">
-                    {{ riskClass|upper }} ({{ risk.inherentRiskLevel }})
+                    {{ risk_level_label(riskClass) }} ({{ risk.inherentRiskLevel }})
                 </span>
             </div>
         {% endblock %}
@@ -133,9 +133,9 @@
             {# Standardised via _detail_group component #}
             {% include '_components/_detail_group.html.twig' with {
                 items: [
-                    { label: 'risk.field.status'|trans({}, 'risk'), value: (risk.status ? risk.status.value : '')|upper|replace({'_': ' '}) },
+                    { label: 'risk.field.status'|trans({}, 'risk'), value: risk.status ? ('lifecycle.' ~ risk.status.value)|trans({}, 'lifecycle') : '—' },
                     { label: 'risk.field.created'|trans({}, 'risk'), value: risk.createdAt|fa_date },
-                    { label: 'risk.field.last_review'|trans({}, 'risk'), value: risk.reviewDate ? risk.reviewDate|fa_date : ('risk.not_reviewed'|trans({}, 'risk')) }
+                    { label: 'risk.field.last_review'|trans({}, 'risk'), value: risk.lastReviewDate ? risk.lastReviewDate|fa_date : ('risk.not_reviewed'|trans({}, 'risk')) }
                 ]
             } only %}
 
@@ -252,7 +252,7 @@
 
             <div class="detail-section">
                 <h3>{{ 'risk.section.treatment_strategy'|trans({}, 'risk') }}</h3>
-                <p><strong>{{ (risk.treatmentStrategy ? risk.treatmentStrategy.value : '')|upper|replace({'_': ' '}) }}</strong></p>
+                <p><strong>{{ risk.treatmentStrategy ? ('risk.treatment.' ~ risk.treatmentStrategy.value)|trans({}, 'risk') : '—' }}</strong></p>
 
                 {% if risk.reviewDate %}
                     <p>{{ 'risk.field.next_review'|trans({}, 'risk') }}: {{ risk.reviewDate|fa_date }}</p>

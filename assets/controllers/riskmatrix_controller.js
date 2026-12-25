@@ -28,7 +28,7 @@ export default class extends Controller {
         if (!grid) return;
 
         // Clear existing dots before re-render.
-        grid.querySelectorAll('.isms-risk-dot').forEach(el => el.remove());
+        grid.querySelectorAll('.isms-risk-cell__risks').forEach(el => el.remove());
 
         risks.forEach(risk => {
             const probability = risk.probability || risk.inherentProbability || 1;
@@ -39,17 +39,21 @@ export default class extends Controller {
             );
             if (!cell) return;
 
-            const dot = document.createElement('span');
+            // One real link per risk, side by side in the cell (keyboard-reachable, nothing hidden underneath).
+            let strip = cell.querySelector('.isms-risk-cell__risks');
+            if (!strip) {
+                strip = document.createElement('span');
+                strip.className = 'isms-risk-cell__risks';
+                cell.appendChild(strip);
+            }
+            const locale = window.location.pathname.match(/^\/([a-z]{2})\//)?.[1] || 'de';
+            const name = risk.name || risk.title || '';
+            const dot = document.createElement('a');
             dot.className = 'isms-risk-dot';
-            dot.title = risk.name || risk.title || '';
-
-            dot.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const locale = window.location.pathname.match(/^\/([a-z]{2})\//)?.[1] || 'de';
-                window.location.href = `/${locale}/risk/${risk.id}`;
-            });
-
-            cell.appendChild(dot);
+            dot.href = `/${locale}/risk/${encodeURIComponent(risk.id)}`;
+            dot.title = name;
+            dot.setAttribute('aria-label', name);
+            strip.appendChild(dot);
         });
     }
 }

@@ -76,7 +76,7 @@
                             <i class="fa-icon fa-icon--ui-clock" aria-hidden="true"></i>
                             {{ training.scheduledDate|fa_date }}
                         </td>
-                        <td>{{ ('training.delivery.' ~ training.deliveryMethod)|trans({}, 'training') }}</td>
+                        <td>{{ training.deliveryMethod ? ('training.delivery.' ~ training.deliveryMethod)|trans({}, 'training') : '—' }}</td>
                         <td>
                             {% if training.mandatory %}
                             <span class="text-warning"><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'common.yes'|trans({}, 'messages') }}</span>

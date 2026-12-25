@@ -148,7 +148,7 @@
                 <div class="workflow-info-grid">
                     <div class="workflow-info-item">
                         <span class="label">{{ 'workflow.field.status'|trans({}, 'workflows') }}:</span>
-                        <span class="value">{{ workflowStatus.workflow_status|upper }}</span>
+                        <span class="value">{{ ('workflow.status.' ~ workflowStatus.workflow_status)|trans({}, 'workflows') }}</span>
                     </div>
                     <div class="workflow-info-item">
                         <span class="label">{{ 'workflow.field.current_step'|trans({}, 'workflows') }}:</span>
@@ -193,8 +193,8 @@
             <div class="card-header">
                 <h2 class="h5">Incident #{{ incident.incidentNumber }}</h2>
                 <div class="badges">
-                    {{ pill.render(incident.severity.value|upper, pill_tone_severity(incident.severity)) }}
-                    {{ pill.render(incident.status.value|upper|replace({'_': ' '}), pill_tone_status(incident.status)) }}
+                    {{ pill.render(('incident.severity.' ~ incident.severity.value)|trans({}, 'incident'), pill_tone_severity(incident.severity)) }}
+                    {{ pill.render(('incident.status.' ~ incident.status.value)|trans({}, 'incident'), pill_tone_status(incident.status)) }}
                     {% if is_nis2_active() and incident.requiresNis2Reporting %}
                         {% set nis2Status = incident.nis2ComplianceStatus %}
                         {{ pill.render(('incident.nis2_compliance.' ~ nis2Status)|trans({}, 'incident'), pill_tone_nis2(nis2Status), { icon: 'certificate' }) }}
@@ -632,6 +632,7 @@
 <style>
 /* Workflow Status Alert Styles */
 .workflow-status-alert {
+    display: block; /* .fa-alert is a flex row: header and content would sit side by side */
     margin-bottom: 1.5rem;
     border-left: 4px solid currentColor;
     padding: 1.25rem;

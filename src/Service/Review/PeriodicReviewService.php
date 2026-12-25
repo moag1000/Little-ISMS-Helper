@@ -271,9 +271,10 @@ final class PeriodicReviewService
 
         switch (true) {
             case $entity instanceof Risk:
-                $old = ['review_date' => $fmt($entity->getReviewDate())];
+                $old = ['last_review_date' => $fmt($entity->getLastReviewDate()), 'review_date' => $fmt($entity->getReviewDate())];
+                $entity->setLastReviewDate($today);
                 $entity->setReviewDate($next);
-                $new = ['reviewed_on' => $fmt($today), 'review_date' => $fmt($next)];
+                $new = ['last_review_date' => $fmt($today), 'review_date' => $fmt($next)];
                 break;
             case $entity instanceof Document:
                 $old = ['next_review_date' => $fmt($entity->getNextReviewDate())];

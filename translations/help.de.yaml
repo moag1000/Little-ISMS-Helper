@@ -4,7 +4,7 @@ help:
         title: "Von ISO 9001 zu ISO 27001 — Ihr Wegweiser"
         subtitle: "Nutzen Sie Ihr QM-Wissen für den Einstieg in die Informationssicherheit"
         intro_title: 'Sie kennen ISO 9001? Dann kennen Sie schon vieles'
-        intro_text: "ISO 27001 baut auf aehnlichen Prinzipien auf. Beide Normen teilen die High-Level Structure (HLS) und folgen dem PDCA-Zyklus. Hier sehen Sie, wo Ihr vorhandenes Wissen direkt anwendbar ist."
+        intro_text: "ISO 27001 baut auf ähnlichen Prinzipien auf. Beide Normen teilen die High-Level Structure (HLS) und folgen dem PDCA-Zyklus. Hier sehen Sie, wo Ihr vorhandenes Wissen direkt anwendbar ist."
 
         mapping_title: "Konzept-Mapping: 9001 → 27001"
         col_9001: "Was Sie aus 9001 kennen"
@@ -19,7 +19,7 @@ help:
                 module: "Context-Modul"
             process_map:
                 from: "Prozesslandkarte"
-                to: "Anwendbarkeitserklaerung (SoA)"
+                to: "Anwendbarkeitserklärung (SoA)"
                 module: "SoA-Modul"
             risks:
                 from: "Risiken & Chancen (6.1)"
@@ -54,7 +54,7 @@ help:
                 to: "Lieferantensicherheit"
                 module: "Supplier-Modul"
             nonconformity:
-                from: "Nichtkonformitaet (10.2)"
+                from: "Nichtkonformität (10.2)"
                 to: "Sicherheitsvorfall"
                 module: "Incident-Modul"
 
@@ -63,36 +63,36 @@ help:
 
         new:
             cia:
-                title: "Vertraulichkeit, Integritaet, Verfuegbarkeit (CIA)"
-                description: "Bei 9001 geht es um Qualitaet, bei 27001 um Informationssicherheit. Jede Information wird nach diesen drei Schutzzielen bewertet."
+                title: "Vertraulichkeit, Integrität, Verfügbarkeit (CIA)"
+                description: "Bei 9001 geht es um Qualität, bei 27001 um Informationssicherheit. Jede Information wird nach diesen drei Schutzzielen bewertet."
             controls:
                 title: "93 Controls (Annex A)"
                 description: "Wie ein Massnahmenkatalog mit Best Practices — von Zugangskontrollen bis zur Kryptografie. In 9001 gibt es kein Pendant dazu."
             protection:
                 title: "Schutzbedarf"
-                description: "Wie wichtig ist welche Information? Jedes Asset wird nach Vertraulichkeit, Integritaet und Verfuegbarkeit bewertet."
+                description: "Wie wichtig ist welche Information? Jedes Asset wird nach Vertraulichkeit, Integrität und Verfügbarkeit bewertet."
             bcm:
                 title: "Business Continuity"
-                description: "Was tun, wenn alles ausfaellt? Notfallplaene, Wiederherstellungszeiten und Uebungen — für den Ernstfall vorbereitet."
+                description: "Was tun, wenn alles ausfällt? Notfallpläne, Wiederherstellungszeiten und Übungen — für den Ernstfall vorbereitet."
             gdpr:
                 title: "Datenschutz (DSGVO)"
-                description: "Ergaenzt ISO 27001 um den Schutz personenbezogener Daten. Besonders relevant für Unternehmen in der EU."
+                description: "Ergänzt ISO 27001 um den Schutz personenbezogener Daten. Besonders relevant für Unternehmen in der EU."
 
         tip_title: "Tipp für den Einstieg"
         tip_text: "Beginnen Sie mit dem Context-Modul und den Assets — diese Bereiche kennen Sie aus 9001 am besten. Von dort aus erschliessen sich die neuen 27001-Konzepte Schritt für Schritt."
 
     glossary:
         title: ISMS-Glossar — Begriffe erklärt
-        subtitle: "Fachbegriffe der Informationssicherheit verstaendlich erklaert"
+        subtitle: "Fachbegriffe der Informationssicherheit verständlich erklärt"
         intro_title: "Fachbegriffe schnell nachschlagen"
-        intro_text: "Dieses Glossar erklaert die wichtigsten Begriffe der Informationssicherheit. Wo moeglich, finden Sie Analogien zu ISO 9001, damit der Einstieg leichter faellt."
+        intro_text: "Dieses Glossar erklärt die wichtigsten Begriffe der Informationssicherheit. Wo möglich, finden Sie Analogien zu ISO 9001, damit der Einstieg leichter fällt."
         search_placeholder: "Begriff suchen..."
         all_categories: "Alle Kategorien"
-        reset: "Zuruecksetzen"
+        reset: "Zurücksetzen"
         no_results: "Kein Begriff gefunden. Bitte versuchen Sie einen anderen Suchbegriff."
         analogy_label: "9001-Analogie:"
         tip_title: "Tipp"
-        tip_text: "Nutzen Sie die Suchfunktion oben, um schnell den gesuchten Begriff zu finden. Mit dem Kategorie-Filter koennen Sie nach Themenbereichen filtern."
+        tip_text: "Nutzen Sie die Suchfunktion oben, um schnell den gesuchten Begriff zu finden. Mit dem Kategorie-Filter können Sie nach Themenbereichen filtern."
 
         category:
             basics: "Grundbegriffe"
@@ -108,7 +108,7 @@ help:
             isms:
                 name: "ISMS"
                 definition: "Informationssicherheits-Managementsystem. Das Gesamtsystem aus Regeln, Prozessen und Massnahmen zum Schutz von Informationen."
-                analogy: "Wie Ihr QMS, aber für Informationssicherheit statt Qualitaet."
+                analogy: "Wie Ihr QMS, aber für Informationssicherheit statt Qualität."
             asset:
                 name: "Asset"
                 definition: "Informationswert. Alles was für die Organisation schuetzenswert ist: IT-Systeme, Daten, Software, aber auch Personen und Standorte."
@@ -118,11 +118,11 @@ help:
                 definition: "Massnahme/Sicherheitskontrolle. Eine konkrete Schutzaktion (z.B. \"Zugangssteuerung\"). ISO 27001 Annex A definiert 93 davon."
             soa:
                 name: "SoA (Statement of Applicability)"
-                definition: "Anwendbarkeitserklaerung. Liste aller 93 Controls mit Begruendung warum anwendbar oder nicht."
-                analogy: "Aehnlich wie die Prozesslandkarte — zeigt was im Scope ist."
+                definition: "Anwendbarkeitserklärung. Liste aller 93 Controls mit Begründung warum anwendbar oder nicht."
+                analogy: "Ähnlich wie die Prozesslandkarte — zeigt was im Scope ist."
             cia:
-                name: "CIA (Vertraulichkeit, Integritaet, Verfuegbarkeit)"
-                definition: "Vertraulichkeit (Confidentiality), Integritaet (Integrity), Verfuegbarkeit (Availability). Die drei Schutzziele der Informationssicherheit."
+                name: "CIA (Vertraulichkeit, Integrität, Verfügbarkeit)"
+                definition: "Vertraulichkeit (Confidentiality), Integrität (Integrity), Verfügbarkeit (Availability). Die drei Schutzziele der Informationssicherheit."
             risk:
                 name: "Risiko"
                 definition: "Kombination aus Eintrittswahrscheinlichkeit und Schadensauswirkung."
@@ -135,7 +135,7 @@ help:
                 definition: "Restrisiko NACH Umsetzung der Massnahmen."
             treatment_strategy:
                 name: "Treatment Strategy (Risikobehandlung)"
-                definition: "Risikobehandlung: accept (akzeptieren), mitigate (Massnahmen ergreifen), transfer (uebertragen, z.B. Versicherung), avoid (vermeiden)."
+                definition: "Risikobehandlung: accept (akzeptieren), mitigate (Massnahmen ergreifen), transfer (übertragen, z.B. Versicherung), avoid (vermeiden)."
             risk_appetite:
                 name: "Risk Appetite (Risikobereitschaft)"
                 definition: "Risikobereitschaft. Wie viel Risiko ist die Organisation bereit zu tragen?"
@@ -144,37 +144,37 @@ help:
                 definition: "BSI-Begriff: Wie schuetzenswert ist eine Information? Kategorien: normal, hoch, sehr hoch."
             compliance_framework:
                 name: "Compliance Framework"
-                definition: "Regelwerk/Standard dem man genuegen muss (z.B. ISO 27001, TISAX, DORA, NIS2)."
+                definition: "Regelwerk/Standard dem man genügen muss (z.B. ISO 27001, TISAX, DORA, NIS2)."
             mapping:
                 name: "Mapping (Zuordnung)"
-                definition: "Ein Mapping ist eine Bruecke zwischen zwei Frameworks: Es verbindet eine Anforderung aus Framework A (z.B. ISO 27001) mit einer aus Framework B (z.B. NIS2) und sagt, in welchem Verhaeltnis sie stehen (equivalent, subset, superset, partial_overlap, related). So muss eine Anforderung nicht doppelt abgearbeitet werden."
+                definition: "Ein Mapping ist eine Brücke zwischen zwei Frameworks: Es verbindet eine Anforderung aus Framework A (z.B. ISO 27001) mit einer aus Framework B (z.B. NIS2) und sagt, in welchem Verhältnis sie stehen (equivalent, subset, superset, partial_overlap, related). So muss eine Anforderung nicht doppelt abgearbeitet werden."
                 analogy: "Wie die Querverweistabelle eines QMS — ein Nachweis deckt mehrere Normpunkte ab."
             coverage:
                 name: "Coverage (Abdeckung)"
-                definition: "Coverage ist der Prozentsatz eines Frameworks, der bereits durch Ihre erfuellten Controls abgedeckt ist. Die fehlenden Prozente sind Ihre To-do-Liste: ungemappte oder noch nicht erfuellte Anforderungen (ISO 27001 Cl. 6.1.3)."
+                definition: "Coverage ist der Prozentsatz eines Frameworks, der bereits durch Ihre erfüllten Controls abgedeckt ist. Die fehlenden Prozente sind Ihre To-do-Liste: ungemappte oder noch nicht erfüllte Anforderungen (ISO 27001 Cl. 6.1.3)."
             inheritance:
                 name: "Vererbung / Data-Reuse"
-                definition: "Vererbung ist der Mechanismus hinter dem Mapping: Erfuellen Sie eine Anforderung in Framework A einmal, zaehlt sie ueber das Mapping automatisch auch fuer das verknuepfte Framework B. Ein Nachweis, mehrere Haekchen."
+                definition: "Vererbung ist der Mechanismus hinter dem Mapping: Erfüllen Sie eine Anforderung in Framework A einmal, zählt sie über das Mapping automatisch auch für das verknüpfte Framework B. Ein Nachweis, mehrere Häkchen."
                 analogy: "Wie eine 9001-CAPA, die gleich mehrere Prozesse abdeckt."
             confidence_mqs:
                 name: "Confidence vs. MQS"
-                definition: "Zwei Zahlen, zwei Fragen: Confidence sagt, wie sicher die inhaltliche Aussage des Mappings ist. Der MQS (Mapping-Qualitaets-Score) sagt, wie gut das Mapping belegt und gepflegt ist (Herkunft, Methodik, Lebenszyklus). Hohe Confidence bei niedrigem MQS heisst: inhaltlich plausibel, aber duenn dokumentiert."
+                definition: "Zwei Zahlen, zwei Fragen: Confidence sagt, wie sicher die inhaltliche Aussage des Mappings ist. Der MQS (Mapping-Qualitäts-Score) sagt, wie gut das Mapping belegt und gepflegt ist (Herkunft, Methodik, Lebenszyklus). Hohe Confidence bei niedrigem MQS heisst: inhaltlich plausibel, aber dünn dokumentiert."
             mapping_lifecycle:
                 name: "Mapping-Lifecycle (draft / published)"
-                definition: "Ein Mapping im Status 'draft' (Entwurf) ist noch nicht geprueft und zaehlt NICHT in der Coverage. Erst nach dem Review-Gate, also 'published', wird es operativ wirksam. Viele Entwuerfe = Ihr Review-Stapel."
+                definition: "Ein Mapping im Status 'draft' (Entwurf) ist noch nicht geprüft und zählt NICHT in der Coverage. Erst nach dem Review-Gate, also 'published', wird es operativ wirksam. Viele Entwürfe = Ihr Review-Stapel."
             audit:
                 name: "Audit"
-                definition: "Systematische Pruefung ob Anforderungen erfuellt sind."
-                analogy: "Internes Audit aus Klausel 9.2 — gleiche Methodik, andere Pruefkriterien."
+                definition: "Systematische Prüfung ob Anforderungen erfüllt sind."
+                analogy: "Internes Audit aus Klausel 9.2 — gleiche Methodik, andere Prüfkriterien."
             management_review:
                 name: "Management Review"
-                definition: "Regelmaessige Bewertung des ISMS durch die Leitung."
+                definition: "Regelmäßige Bewertung des ISMS durch die Leitung."
                 analogy: "Managementbewertung aus Klausel 9.3 — praktisch identisch."
             dpia:
                 name: "DPIA / DSFA"
-                definition: "Datenschutz-Folgenabschaetzung. Pflicht bei hohem Risiko für personenbezogene Daten (GDPR Art. 35)."
+                definition: "Datenschutz-Folgenabschätzung. Pflicht bei hohem Risiko für personenbezogene Daten (GDPR Art. 35)."
             vvt:
-                name: "VVT (Verzeichnis von Verarbeitungstaetigkeiten)"
+                name: "VVT (Verzeichnis von Verarbeitungstätigkeiten)"
                 definition: "Pflichtdokumentation nach GDPR Art. 30. Dokumentiert welche personenbezogenen Daten wie und warum verarbeitet werden."
             rto:
                 name: "RTO (Recovery Time Objective)"
@@ -187,7 +187,7 @@ help:
                 definition: "Absolute Schmerzgrenze für einen Ausfall."
             bia:
                 name: "BIA (Business Impact Analysis)"
-                definition: "Analyse welche Geschaeftsprozesse wie kritisch sind."
+                definition: "Analyse welche Geschäftsprozesse wie kritisch sind."
             scope:
                 name: "Scope (Anwendungsbereich)"
                 definition: "Der Anwendungsbereich des ISMS. Definiert welche Standorte, Abteilungen, Prozesse und IT-Systeme abgedeckt werden (Klausel 4.3)."
@@ -206,18 +206,18 @@ help:
                 name: "Modul"
                 definition: "Funktional abgegrenzter Baustein des Tools der unabhängig aktiviert/deaktiviert werden kann. Beispiele: Asset Management, Risk Management, BCM, Multi-Framework Compliance. Pflichtmodule (Core ISMS, Benutzerverwaltung, Audit-Log, Dokumente, Ziele, Benachrichtigungen, Workflows) immer aktiv. Optionale Module je nach Bedarf."
             guided_tour:
-                name: "Gefuehrte Tour"
-                definition: "Interaktive Einfuehrung die wichtige Bereiche Schritt für Schritt erklaert. Highlight-Rahmen zeigt auf UI-Elemente mit Erklaertext. Verschiedene Touren je Rolle (Junior, ISB, CISO, Auditor). Jederzeit ueber Benutzermenue neu startbar."
+                name: "Geführte Tour"
+                definition: "Interaktive Einführung die wichtige Bereiche Schritt für Schritt erklärt. Highlight-Rahmen zeigt auf UI-Elemente mit Erklaertext. Verschiedene Touren je Rolle (Junior, ISB, CISO, Auditor). Jederzeit über Benutzermenü neu startbar."
                 analogy: "Wie Erstschulung für neue QMS-Software — digital und jederzeit wiederholbar."
             threat:
                 name: "Bedrohung (Threat)"
                 definition: "Eine potenzielle Ursache für einen Sicherheitsvorfall. Beispiele: Hackerangriff, Feuer, Mitarbeiterfehler. Bedrohungen nutzen Schwachstellen aus."
             vulnerability:
                 name: "Schwachstelle (Vulnerability)"
-                definition: "Eine Schwaeche in einem System oder Prozess, die von einer Bedrohung ausgenutzt werden kann. Beispiele: fehlende Patches, schwache Passwoerter. Risiko = Bedrohung x Schwachstelle x Auswirkung."
+                definition: "Eine Schwäche in einem System oder Prozess, die von einer Bedrohung ausgenutzt werden kann. Beispiele: fehlende Patches, schwache Passwörter. Risiko = Bedrohung x Schwachstelle x Auswirkung."
             risk_tolerance:
                 name: "Risikotoleranz (Risk Tolerance)"
-                definition: "Konkrete Schwellenwerte, ab denen ein Risiko nicht mehr akzeptabel ist. Waehrend Risk Appetite die generelle Bereitschaft beschreibt, definiert Risk Tolerance die messbare Grenze (z.B. 'kein Einzelrisiko ueber 15 Punkte')."
+                definition: "Konkrete Schwellenwerte, ab denen ein Risiko nicht mehr akzeptabel ist. Während Risk Appetite die generelle Bereitschaft beschreibt, definiert Risk Tolerance die messbare Grenze (z.B. 'kein Einzelrisiko über 15 Punkte')."
             nis2:
                 name: "NIS2"
                 definition: "EU-Richtlinie zur Cybersicherheit, in Deutschland umgesetzt durch das NIS2UmsuCG. Betrifft Betreiber wesentlicher und wichtiger Einrichtungen. Verlangt Sicherheitsmassnahmen, Meldepflichten und Risikomanagement."
@@ -226,60 +226,60 @@ help:
                 definition: "EU-Verordnung für die digitale Betriebsstabilitaet des Finanzsektors. Verlangt IT-Risikomanagement, Incident-Meldewesen, Resilienztests und Lieferantensteuerung. Seit Januar 2025 verpflichtend."
             tisax:
                 name: "TISAX"
-                definition: "Branchenstandard der Automobilindustrie für Informationssicherheit, basierend auf dem VDA ISA-Fragebogen. Baut auf ISO 27001 auf, ergaenzt automobilspezifische Anforderungen wie Prototypenschutz."
+                definition: "Branchenstandard der Automobilindustrie für Informationssicherheit, basierend auf dem VDA ISA-Fragebogen. Baut auf ISO 27001 auf, ergänzt automobilspezifische Anforderungen wie Prototypenschutz."
             bsi_grundschutz:
                 name: "BSI IT-Grundschutz"
                 definition: "Deutscher Standard des BSI mit einem Massnahmenkatalog (IT-Grundschutz-Kompendium) für typische IT-Szenarien. Komplementaer zu ISO 27001 — viele Massnahmen lassen sich 1:1 mappen."
             audit_finding:
                 name: "Audit-Feststellung (Audit Finding)"
-                definition: "Ergebnis einer Auditueberpruefung: schwere Nichtkonformitaet (Major NC), leichte Nichtkonformitaet (Minor NC), Beobachtung (Observation) oder Verbesserungsmoeglichkeit."
+                definition: "Ergebnis einer Auditueberpruefung: schwere Nichtkonformität (Major NC), leichte Nichtkonformität (Minor NC), Beobachtung (Observation) oder Verbesserungsmoeglichkeit."
                 analogy: "Auditfeststellungen aus 9001 Klausel 9.2 — gleiche Typen, gleiche Methodik."
             nonconformity:
-                name: "Nichtkonformitaet (Nonconformity)"
-                definition: "Nichterfuellung einer Anforderung. Major NC = systematisches Versagen. Minor NC = einzelne Abweichung. Bei Zertifizierungsaudits koennen Major NCs das Zertifikat verhindern."
-                analogy: "Identisch zu Nichtkonformitaet in 9001 (Klausel 10.2) — gleiche Terminologie."
+                name: "Nichtkonformität (Nonconformity)"
+                definition: "Nichterfuellung einer Anforderung. Major NC = systematisches Versagen. Minor NC = einzelne Abweichung. Bei Zertifizierungsaudits können Major NCs das Zertifikat verhindern."
+                analogy: "Identisch zu Nichtkonformität in 9001 (Klausel 10.2) — gleiche Terminologie."
             corrective_action:
                 name: "Korrekturmassnahme (Corrective Action)"
-                definition: "Massnahme zur Beseitigung der Ursache einer Nichtkonformitaet. Muss geplant, umgesetzt und auf Wirksamkeit ueberprueft werden (Klausel 10.1)."
+                definition: "Massnahme zur Beseitigung der Ursache einer Nichtkonformität. Muss geplant, umgesetzt und auf Wirksamkeit überprüft werden (Klausel 10.1)."
                 analogy: "CAPA aus ISO 9001 (Klausel 10.2) — fast identisches Konzept."
             gdpr_dsgvo:
                 name: "DSGVO / GDPR"
-                definition: "EU-Datenschutz-Grundverordnung. Regelt den Schutz personenbezogener Daten. Zentrale Pflichten: Rechtmaessigkeit, Zweckbindung, Datenminimierung, Betroffenenrechte, Meldepflichten. Bussgelder bis 20 Mio. EUR oder 4% Jahresumsatz."
+                definition: "EU-Datenschutz-Grundverordnung. Regelt den Schutz personenbezogener Daten. Zentrale Pflichten: Rechtmäßigkeit, Zweckbindung, Datenminimierung, Betroffenenrechte, Meldepflichten. Bussgelder bis 20 Mio. EUR oder 4% Jahresumsatz."
             data_breach:
                 name: "Datenschutzvorfall (Data Breach)"
-                definition: "Verletzung des Schutzes personenbezogener Daten (DSGVO Art. 4 Nr. 12). Muss innerhalb von 72 Stunden an die Aufsichtsbehoerde gemeldet werden. Nicht jeder Sicherheitsvorfall ist ein Data Breach — nur wenn personenbezogene Daten betroffen sind."
+                definition: "Verletzung des Schutzes personenbezogener Daten (DSGVO Art. 4 Nr. 12). Muss innerhalb von 72 Stunden an die Aufsichtsbehörde gemeldet werden. Nicht jeder Sicherheitsvorfall ist ein Data Breach — nur wenn personenbezogene Daten betroffen sind."
             processing_activity:
-                name: "Verarbeitungstaetigkeit"
-                definition: "Jeder Vorgang der Verarbeitung personenbezogener Daten: Erheben, Speichern, Uebermitteln, Loeschen. Alle müssen im VVT dokumentiert werden (DSGVO Art. 30)."
+                name: "Verarbeitungstätigkeit"
+                definition: "Jeder Vorgang der Verarbeitung personenbezogener Daten: Erheben, Speichern, Übermitteln, Löschen. Alle müssen im VVT dokumentiert werden (DSGVO Art. 30)."
             data_subject_request:
                 name: "Betroffenenanfrage (DSR)"
-                definition: "Anfrage einer betroffenen Person gemaess DSGVO Art. 15-22: Auskunft, Berichtigung, Loeschung, Einschraenkung, Datenuebertragbarkeit oder Widerspruch. Frist: ein Monat."
+                definition: "Anfrage einer betroffenen Person gemäss DSGVO Art. 15-22: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit oder Widerspruch. Frist: ein Monat."
             incident:
                 name: "Sicherheitsvorfall (Incident)"
-                definition: "Ereignis das die Vertraulichkeit, Integritaet oder Verfuegbarkeit von Informationen beeintraechtigt. Unterschied zum Data Breach: Incidents betreffen Informationssicherheit allgemein, Data Breaches spezifisch personenbezogene Daten."
-                analogy: "Vergleichbar mit Nichtkonformitaet aus 9001 — aber reaktiv auf Sicherheitsereignisse."
+                definition: "Ereignis das die Vertraulichkeit, Integrität oder Verfügbarkeit von Informationen beeinträchtigt. Unterschied zum Data Breach: Incidents betreffen Informationssicherheit allgemein, Data Breaches spezifisch personenbezogene Daten."
+                analogy: "Vergleichbar mit Nichtkonformität aus 9001 — aber reaktiv auf Sicherheitsereignisse."
             patch_management:
                 name: "Patch-Management"
                 definition: "Systematischer Prozess zum Identifizieren, Bewerten und Einspielen von Software-Updates und Sicherheitspatches. Reduziert technische Schwachstellen (Annex A.8.8)."
             change_request:
-                name: "Aenderungsantrag (Change Request)"
-                definition: "Formaler Antrag zur Aenderung eines IT-Systems, Prozesses oder einer Konfiguration. Muss vor Umsetzung auf Sicherheitsauswirkungen geprueft werden (Annex A.8.32)."
-                analogy: "Wie Aenderungsantrag in 9001 (Klausel 6.3) — formalisiert mit Auswirkungsbewertung."
+                name: "Änderungsantrag (Change Request)"
+                definition: "Formaler Antrag zur Änderung eines IT-Systems, Prozesses oder einer Konfiguration. Muss vor Umsetzung auf Sicherheitsauswirkungen geprüft werden (Annex A.8.32)."
+                analogy: "Wie Änderungsantrag in 9001 (Klausel 6.3) — formalisiert mit Auswirkungsbewertung."
             awareness_training:
                 name: "Sensibilisierung & Schulung"
-                definition: "Massnahmen für Mitarbeiter-Wissen ueber Informationssicherheit: Awareness-Schulungen, Phishing-Tests, Richtlinien-Einweisungen. Pflicht nach Klausel 7.2/7.3, operationalisiert durch Annex A.6.3."
+                definition: "Massnahmen für Mitarbeiter-Wissen über Informationssicherheit: Awareness-Schulungen, Phishing-Tests, Richtlinien-Einweisungen. Pflicht nach Klausel 7.2/7.3, operationalisiert durch Annex A.6.3."
                 analogy: "Kompetenz und Bewusstsein aus 9001 (Klausel 7.2/7.3) — identische HLS-Anforderung."
             document_control:
                 name: "Dokumentenlenkung"
-                definition: "Verwaltung der ISMS-Dokumente: Erstellung, Pruefung, Freigabe, Versionierung und Archivierung. Stellt sicher, dass immer die aktuelle Version verwendet wird (Klausel 7.5)."
+                definition: "Verwaltung der ISMS-Dokumente: Erstellung, Prüfung, Freigabe, Versionierung und Archivierung. Stellt sicher, dass immer die aktuelle Version verwendet wird (Klausel 7.5)."
                 analogy: "Dokumentierte Information aus 9001 (Klausel 7.5) — praktisch identisch."
             supplier_security:
                 name: "Lieferantensicherheit"
-                definition: "Bewertung und Steuerung der Informationssicherheit bei Lieferanten. Umfasst Sicherheitsanforderungen in Vertraegen und regelmaessige Bewertung (Annex A.5.19-5.22)."
+                definition: "Bewertung und Steuerung der Informationssicherheit bei Lieferanten. Umfasst Sicherheitsanforderungen in Verträgen und regelmäßige Bewertung (Annex A.5.19-5.22)."
                 analogy: "Lieferantenbewertung aus 9001 (Klausel 8.4) — gleiche Logik, erweitert um Sicherheitsaspekte."
             pdca:
                 name: "PDCA-Zyklus"
-                definition: "Plan-Do-Check-Act: Grundlegendes Verbesserungsmodell. Bildet die ISMS-Struktur — von Risikoanalyse (Plan) ueber Massnahmenumsetzung (Do) und Audits (Check) bis Verbesserung (Act)."
+                definition: "Plan-Do-Check-Act: Grundlegendes Verbesserungsmodell. Bildet die ISMS-Struktur — von Risikoanalyse (Plan) über Massnahmenumsetzung (Do) und Audits (Check) bis Verbesserung (Act)."
                 analogy: "Identisch mit dem PDCA-Zyklus in 9001 — das gleiche Grundprinzip."
             hls:
                 name: "HLS (High Level Structure)"
@@ -291,22 +291,22 @@ help:
                 analogy: "QMS-Kennzahlen aus 9001 (Klausel 9.1) — gleiches Konzept, andere Metriken."
             maturity:
                 name: "Reifegrad (Maturity Level)"
-                definition: "Bewertung wie ausgereift ein Prozess umgesetzt ist, typischerweise 0 (nicht vorhanden) bis 5 (optimiert). Hilft dem CISO, den ISMS-Gesamtzustand einzuschaetzen und Prioritaeten zu setzen."
+                definition: "Bewertung wie ausgereift ein Prozess umgesetzt ist, typischerweise 0 (nicht vorhanden) bis 5 (optimiert). Hilft dem CISO, den ISMS-Gesamtzustand einzuschaetzen und Prioritäten zu setzen."
             four_eyes_principle:
                 name: "Vier-Augen-Prinzip"
-                definition: "Sicherheitsprinzip: kritische Aktionen benoetigen die Genehmigung einer zweiten Person. Im Tool als Freigabe-Workflow implementiert, z.B. für Risikoakzeptanz oder Control-Aenderungen."
+                definition: "Sicherheitsprinzip: kritische Aktionen benötigen die Genehmigung einer zweiten Person. Im Tool als Freigabe-Workflow implementiert, z.B. für Risikoakzeptanz oder Control-Änderungen."
             segregation_of_duties:
                 name: "Funktionstrennung (SoD)"
-                definition: "Keine einzelne Person soll alle Schritte eines kritischen Prozesses allein durchführen koennen. Beispiel: Wer eine Aenderung beantragt, darf sie nicht selbst genehmigen (Annex A.5.3)."
+                definition: "Keine einzelne Person soll alle Schritte eines kritischen Prozesses allein durchführen können. Beispiel: Wer eine Änderung beantragt, darf sie nicht selbst genehmigen (Annex A.5.3)."
             least_privilege:
                 name: "Minimale Berechtigung (Least Privilege)"
-                definition: "Jeder Benutzer erhaelt nur die minimal notwendigen Berechtigungen. Zugang zu Informationen nur bei dienstlicher Notwendigkeit (Annex A.5.15, A.8.2)."
+                definition: "Jeder Benutzer erhält nur die minimal notwendigen Berechtigungen. Zugang zu Informationen nur bei dienstlicher Notwendigkeit (Annex A.5.15, A.8.2)."
             defense_in_depth:
                 name: "Verteidigung in der Tiefe"
-                definition: "Sicherheitsstrategie mit mehreren ueberlagerten Schutzschichten. Wenn eine Massnahme versagt, greifen die naechsten. Kein einzelner Control ist allein ausreichend."
+                definition: "Sicherheitsstrategie mit mehreren ueberlagerten Schutzschichten. Wenn eine Massnahme versagt, greifen die nächsten. Kein einzelner Control ist allein ausreichend."
             cross_framework_mapping:
                 name: "Cross-Framework-Mapping"
-                definition: "Zuordnung der Anforderungen verschiedener Frameworks zueinander (z.B. ISO 27001 A.5.1 ↔ NIS2 Art. 21). Ermoeglicht Wiederverwendung bereits erfuellter Nachweise — eine Massnahme deckt mehrere Frameworks ab."
+                definition: "Zuordnung der Anforderungen verschiedener Frameworks zueinander (z.B. ISO 27001 A.5.1 ↔ NIS2 Art. 21). Ermöglicht Wiederverwendung bereits erfüllter Nachweise — eine Massnahme deckt mehrere Frameworks ab."
             transitive_compliance:
                 name: "Transitive Compliance"
                 definition: "Wenn Framework A auf B gemappt ist und B auf C, ergibt sich eine transitive Abdeckung von A nach C. Das Tool berechnet diese Ketten automatisch."
@@ -315,16 +315,16 @@ help:
                 definition: "Kernprinzip des Tools: Einmal erfasste Informationen (Assets, Risiken, Controls) werden automatisch in allen relevanten Kontexten wiederverwendet — ohne doppelte Erfassung."
             industry_baseline:
                 name: "Branchen-Baseline"
-                definition: "Vorkonfiguriertes Starter-Paket für eine Organisation basierend auf ihrer Branche. Enthaelt typische Assets, Risiken, Controls und Framework-Empfehlungen. ISMS nicht von null aufbauen."
+                definition: "Vorkonfiguriertes Starter-Paket für eine Organisation basierend auf ihrer Branche. Enthält typische Assets, Risiken, Controls und Framework-Empfehlungen. ISMS nicht von null aufbauen."
             mttr:
                 name: "MTTR (Mean Time to Resolve)"
                 definition: "Durchschnittliche Zeit von Erkennung eines Vorfalls bis Behebung. Wichtige Management-Kennzahl — zeigt Reaktionsgeschwindigkeit der Organisation."
             compliance_gap:
-                name: "Compliance-Luecke (Gap)"
+                name: "Compliance-Lücke (Gap)"
                 definition: "Differenz zwischen Soll (Framework-Anforderungen) und Ist (umgesetzte Massnahmen). Grundlage für Priorisierung und Budgetplanung."
             encryption:
-                name: "Verschluesselung (Encryption)"
-                definition: "Umwandlung von Klartext in unlesbaren Chiffretext. Schuetzt Vertraulichkeit bei Speicherung (at rest) und Uebertragung (in transit). Annex A.8.24."
+                name: "Verschlüsselung (Encryption)"
+                definition: "Umwandlung von Klartext in unlesbaren Chiffretext. Schützt Vertraulichkeit bei Speicherung (at rest) und Übertragung (in transit). Annex A.8.24."
             mfa:
                 name: "MFA (Multi-Faktor-Authentifizierung)"
                 definition: "Authentifizierung durch mindestens zwei verschiedene Faktoren: Wissen (Passwort), Besitz (Token/Smartphone) oder Biometrie. Im Tool als TOTP implementiert."
@@ -333,179 +333,179 @@ help:
                 definition: "Aufteilung eines Netzwerks in isolierte Zonen, um Angriffsausbreitung zu begrenzen. Teil der Defense-in-Depth-Strategie."
             siem:
                 name: "SIEM (Security Information and Event Management)"
-                definition: "System zur zentralen Sammlung, Korrelation und Analyse von Sicherheitsereignissen. Ermoeglicht Echtzeit-Erkennung von Angriffen und Anomalien (Annex A.8.16)."
+                definition: "System zur zentralen Sammlung, Korrelation und Analyse von Sicherheitsereignissen. Ermöglicht Echtzeit-Erkennung von Angriffen und Anomalien (Annex A.8.16)."
             access_control:
                 name: "Zugriffskontrolle (Access Control)"
                 definition: "Regeln und Mechanismen, die bestimmen wer auf welche Informationen zugreifen darf. Unterscheide: Zutritt (physisch), Zugang (logisch zum System), Zugriff (auf Daten/Funktionen)."
             information_classification:
                 name: "Informationsklassifizierung"
-                definition: "Einstufung von Informationen nach Schutzbedarf: oeffentlich, intern, vertraulich, streng vertraulich. Bestimmt welche Schutzmassnahmen anzuwenden sind (Annex A.5.12)."
+                definition: "Einstufung von Informationen nach Schutzbedarf: öffentlich, intern, vertraulich, streng vertraulich. Bestimmt welche Schutzmassnahmen anzuwenden sind (Annex A.5.12)."
             backup_recovery:
                 name: "Datensicherung & Wiederherstellung"
-                definition: "Regelmaessige Sicherungskopien und getestete Wiederherstellungsverfahren. Best Practice: 3-2-1-Regel (3 Kopien, 2 Medien, 1 extern)."
+                definition: "Regelmäßige Sicherungskopien und getestete Wiederherstellungsverfahren. Best Practice: 3-2-1-Regel (3 Kopien, 2 Medien, 1 extern)."
             logging_monitoring:
-                name: "Protokollierung & Ueberwachung"
-                definition: "Aufzeichnung sicherheitsrelevanter Ereignisse und laufende Ueberwachung auf Anomalien. Im Tool als Audit-Log implementiert. Unverzichtbar für Incident Detection."
+                name: "Protokollierung & Überwachung"
+                definition: "Aufzeichnung sicherheitsrelevanter Ereignisse und laufende Überwachung auf Anomalien. Im Tool als Audit-Log implementiert. Unverzichtbar für Incident Detection."
                 analogy: "Vergleichbar mit Lenkung von Aufzeichnungen in 9001 (Klausel 7.5) — nur deutlich umfangreicher."
             baustein:
                 name: "Baustein (BSI IT-Grundschutz)"
-                definition: "Modularer Sicherheitsbaustein im BSI IT-Grundschutz-Kompendium. Deckt ein spezifisches Thema ab (z.B. SYS.1.1 Allgemeiner Server). Jeder Baustein enthaelt Anforderungen (MUSS/SOLLTE/KANN)."
+                definition: "Modularer Sicherheitsbaustein im BSI IT-Grundschutz-Kompendium. Deckt ein spezifisches Thema ab (z.B. SYS.1.1 Allgemeiner Server). Jeder Baustein enthält Anforderungen (MUSS/SOLLTE/KANN)."
             elementare_gefaehrdung:
-                name: "Elementare Gefaehrdung (BSI)"
+                name: "Elementare Gefährdung (BSI)"
                 definition: "Eine der 47 grundlegenden Bedrohungen im BSI-Modell (G 0.1 bis G 0.47). Beispiele: G 0.14 Ausspaehen, G 0.28 Software-Schwachstellen. Werden für die Risikoanalyse nach BSI 200-3 verwendet."
             absicherungsstufe:
                 name: "Absicherungsstufe (BSI)"
-                definition: "Drei Stufen im BSI IT-Grundschutz: Basis-Absicherung (nur MUSS), Standard-Absicherung (MUSS + SOLLTE), Kern-Absicherung (hoechster Schutz für kritische Assets). Das Tool zeigt Compliance pro Stufe."
+                definition: "Drei Stufen im BSI IT-Grundschutz: Basis-Absicherung (nur MUSS), Standard-Absicherung (MUSS + SOLLTE), Kern-Absicherung (höchster Schutz für kritische Assets). Das Tool zeigt Compliance pro Stufe."
             schutzbedarfsfeststellung:
                 name: "Schutzbedarfsfeststellung"
                 definition: "Systematische Ermittlung des Schutzbedarfs aller Assets anhand der Grundwerte (C/I/A). Ergebnis: normal, hoch oder sehr hoch. Basis für Auswahl passender Bausteine."
                 analogy: "Wie Risikoanalyse in 9001 (Klausel 6.1) — nur formalisierter mit dreistufiger Bewertung pro Grundwert."
             modellierung:
                 name: "Modellierung (BSI IT-Grundschutz)"
-                definition: "Zuordnung von BSI-Bausteinen zu den tatsächlichen Zielobjekten (Server, Netze, Anwendungen). Ergibt die individuelle Soll-Konfiguration. Das Tool automatisiert dies teilweise ueber Asset-Typen."
+                definition: "Zuordnung von BSI-Bausteinen zu den tatsächlichen Zielobjekten (Server, Netze, Anwendungen). Ergibt die individuelle Soll-Konfiguration. Das Tool automatisiert dies teilweise über Asset-Typen."
             interested_parties:
                 name: "Interessierte Parteien (Stakeholder)"
-                definition: "Personen oder Organisationen die das ISMS beeinflussen oder davon betroffen sind: Kunden, Regulierer, Mitarbeiter, Lieferanten, Gesellschafter. Deren Anforderungen müssen beruecksichtigt werden (Klausel 4.2)."
+                definition: "Personen oder Organisationen die das ISMS beeinflussen oder davon betroffen sind: Kunden, Regulierer, Mitarbeiter, Lieferanten, Gesellschafter. Deren Anforderungen müssen berücksichtigt werden (Klausel 4.2)."
                 analogy: "Identisch mit 'interessierte Parteien' aus 9001 Klausel 4.2."
             continual_improvement:
                 name: "Kontinuierliche Verbesserung (KVP)"
-                definition: "Fortlaufende Steigerung der ISMS-Wirksamkeit durch Analyse von Auditergebnissen, KPIs, Vorfaellen und Management Reviews. Der PDCA-Zyklus ist das Werkzeug dafuer (Klausel 10.2)."
+                definition: "Fortlaufende Steigerung der ISMS-Wirksamkeit durch Analyse von Auditergebnissen, KPIs, Vorfällen und Management Reviews. Der PDCA-Zyklus ist das Werkzeug dafür (Klausel 10.2)."
                 analogy: "KVP aus 9001 (Klausel 10.3) — identisches Prinzip."
             risk_owner:
                 name: "Risikoeigentuemer (Risk Owner)"
-                definition: "Person mit der Befugnis und Verantwortung, ein Risiko zu managen. Typischerweise der Fachbereichsleiter, nicht der ISB. Entscheidet ueber Behandlungsstrategie und akzeptiert das Restrisiko."
+                definition: "Person mit der Befugnis und Verantwortung, ein Risiko zu managen. Typischerweise der Fachbereichsleiter, nicht der ISB. Entscheidet über Behandlungsstrategie und akzeptiert das Restrisiko."
             asset_owner:
-                name: "Asset-Eigentuemer (Asset Owner)"
+                name: "Asset-Eigentümer (Asset Owner)"
                 definition: "Person die für den Schutz eines Informationswerts verantwortlich ist. Bestimmt Klassifizierung und Zugriffsregeln. Muss nicht der technische Betreiber sein (Annex A.5.9)."
             c5:
                 name: "C5 (Cloud Computing Compliance Criteria Catalogue)"
-                definition: "BSI-Standard für Cloud-Sicherheit. 17 Bereiche mit Mindestanforderungen an sichere Cloud-Dienste. Fuer oeffentliche Auftraggeber in Deutschland oft verpflichtend."
+                definition: "BSI-Standard für Cloud-Sicherheit. 17 Bereiche mit Mindestanforderungen an sichere Cloud-Dienste. Für öffentliche Auftraggeber in Deutschland oft verpflichtend."
             fulfillment_percentage:
-                name: "Erfuellungsgrad"
+                name: "Erfüllungsgrad"
                 definition: "Prozentualer Fortschritt (0-100%) der Umsetzung einer Compliance-Anforderung. Im Tool pro Anforderung erfasst und aggregiert zum Framework-Gesamtfortschritt auf dem Dashboard."
             compliance_requirement:
                 name: "Compliance-Anforderung"
                 definition: "Eine einzelne normative Forderung innerhalb eines Frameworks, z.B. ISO 27001 A.8.1 oder DORA Art. 6. Im Tool global definiert, organisationsspezifischer Umsetzungsstand separat verfolgt. Verknuepfbar mit Controls und Nachweisdokumenten."
             confidence_score:
-                name: "Konfidenzwert (Mapping-Qualitaet)"
-                definition: "Qualitaetsindikator (low/medium/high) für Cross-Framework-Mappings. Algorithmisch berechnet aus textueller Aehnlichkeit und Keyword-Ueberlappung. Niedrige Konfidenz → Mapping landet in Review-Queue zur manuellen Pruefung."
+                name: "Konfidenzwert (Mapping-Qualität)"
+                definition: "Qualitaetsindikator (low/medium/high) für Cross-Framework-Mappings. Algorithmisch berechnet aus textueller Ähnlichkeit und Keyword-Überlappung. Niedrige Konfidenz → Mapping landet in Review-Queue zur manuellen Prüfung."
             seed_catalog:
                 name: "Seed-Katalog (vorgefertigte Mappings)"
-                definition: "Vorgefertigte Cross-Framework-Zuordnungen die per Knopfdruck geladen werden. 8 verfuegbar: GDPR, NIS2, DORA, TISAX, BSI, C5:2026, SOC 2, GDPR-ISO27701 — jeweils zu ISO 27001. Idempotent: bereits vorhandene Paare werden uebersprungen. Nach Laden müssen Mappings in der Review-Queue freigegeben werden."
+                definition: "Vorgefertigte Cross-Framework-Zuordnungen die per Knopfdruck geladen werden. 8 verfügbar: GDPR, NIS2, DORA, TISAX, BSI, C5:2026, SOC 2, GDPR-ISO27701 — jeweils zu ISO 27001. Idempotent: bereits vorhandene Paare werden übersprungen. Nach Laden müssen Mappings in der Review-Queue freigegeben werden."
             gap_analysis:
                 name: "Gap-Analyse (automatisiert)"
-                definition: "Systematische Identifikation von Luecken: fehlende Controls, Teilabdeckung, Scope-Unterschiede, zusätzliche Anforderungen, fehlende Nachweise. Jede Luecke erhaelt Prioritaet, geschaetzten Aufwand in Stunden und Handlungsempfehlung."
+                definition: "Systematische Identifikation von Lücken: fehlende Controls, Teilabdeckung, Scope-Unterschiede, zusätzliche Anforderungen, fehlende Nachweise. Jede Lücke erhält Priorität, geschätzten Aufwand in Stunden und Handlungsempfehlung."
             surveillance_audit:
                 name: "Ueberwachungsaudit"
-                definition: "Jaehrliches Audit durch Zertifizierungsstelle zwischen drejaehrigen Re-Zertifizierungen. Im Tool als Audit-Freeze-Snapshot gesichert: SoA-Stand, Erfuellungsgrade, Risiken und KPIs werden tamper-evident mit SHA-256-Hash fixiert."
+                definition: "Jährliches Audit durch Zertifizierungsstelle zwischen drejaehrigen Re-Zertifizierungen. Im Tool als Audit-Freeze-Snapshot gesichert: SoA-Stand, Erfuellungsgrade, Risiken und KPIs werden tamper-evident mit SHA-256-Hash fixiert."
             audit_program:
                 name: "Auditprogramm"
-                definition: "Geplanter Zeitplan interner Audits ueber ein Jahr (ISO 27001 Klausel 9.2). Im Tool mit Status-Lifecycle (geplant, in Durchfuehrung, abgeschlossen, berichtet) und Scope-Typen (ISMS-weit, Framework, Asset, Standort, Abteilung)."
+                definition: "Geplanter Zeitplan interner Audits über ein Jahr (ISO 27001 Klausel 9.2). Im Tool mit Status-Lifecycle (geplant, in Durchführung, abgeschlossen, berichtet) und Scope-Typen (ISMS-weit, Framework, Asset, Standort, Abteilung)."
             evidence:
                 name: "Nachweis (Evidence)"
-                definition: "Dokumentierter Beleg dass eine Anforderung erfuellt ist. Im Tool auf zwei Ebenen: (1) strukturiert ueber Dokumentenverknuepfung, (2) als Freitext-Beschreibung. Fehlende Nachweise werden automatisch als evidence_gap in der Gap-Analyse markiert — haeufiges Audit-Finding."
+                definition: "Dokumentierter Beleg dass eine Anforderung erfüllt ist. Im Tool auf zwei Ebenen: (1) strukturiert über Dokumentenverknuepfung, (2) als Freitext-Beschreibung. Fehlende Nachweise werden automatisch als evidence_gap in der Gap-Analyse markiert — haeufiges Audit-Finding."
             compliance_inheritance:
                 name: "Compliance-Vererbung"
-                definition: "Mechanismus durch den Erfuellungsnachweise eines Basis-Frameworks automatisch als Vorschlaege für ein Ziel-Framework uebernommen werden. Basiert auf Cross-Framework-Mappings. Vorschlaege landen in Review-Queue — nie automatisch, immer Vier-Augen-Prinzip."
+                definition: "Mechanismus durch den Erfuellungsnachweise eines Basis-Frameworks automatisch als Vorschläge für ein Ziel-Framework übernommen werden. Basiert auf Cross-Framework-Mappings. Vorschläge landen in Review-Queue — nie automatisch, immer Vier-Augen-Prinzip."
             vulnerability_scan:
                 name: "Schwachstellenscan (Vulnerability Scan)"
-                definition: "Automatisierte Pruefung von Systemen auf bekannte Sicherheitsluecken (CVEs). Regelmaessig und nach Aenderungen durchführen. Ergebnisse fliessen ins Patch-Management."
+                definition: "Automatisierte Prüfung von Systemen auf bekannte Sicherheitslücken (CVEs). Regelmäßig und nach Änderungen durchführen. Ergebnisse fliessen ins Patch-Management."
             penetration_test:
                 name: "Penetrationstest (Pentest)"
                 definition: "Gezielter, autorisierter Angriffsversuch auf IT-Systeme. Manuell und tiefergehend als Vulnerability Scans. Unter DORA als TLPT formalisiert (Art. 26)."
             escalation:
                 name: "Eskalation"
-                definition: "Strukturierte Weiterleitung an eine hoehere Entscheidungsebene bei Fristueberschreitung oder hohem Schweregrad. Im Tool automatisiert: Severity + Data Breach → Workflow-Eskalation."
+                definition: "Strukturierte Weiterleitung an eine höhere Entscheidungsebene bei Fristueberschreitung oder hohem Schweregrad. Im Tool automatisiert: Severity + Data Breach → Workflow-Eskalation."
             sla_ops:
                 name: "SLA (Service Level Agreement)"
-                definition: "Vereinbarung ueber Leistungskennzahlen: Verfuegbarkeit, Reaktionszeiten, Wiederherstellungszeiten. Im ISMS besonders relevant für Cloud-Dienste und ausgelagerte IT (Annex A.5.20)."
+                definition: "Vereinbarung über Leistungskennzahlen: Verfügbarkeit, Reaktionszeiten, Wiederherstellungszeiten. Im ISMS besonders relevant für Cloud-Dienste und ausgelagerte IT (Annex A.5.20)."
             bulk_actions:
                 name: "Massenaktionen (Bulk Actions)"
-                definition: "Mehrere Eintraege per Checkbox markieren und eine Aktion auf alle gleichzeitig ausfuehren: Loeschen, Exportieren, Tag zuweisen. Die Aktionsleiste erscheint erst bei Auswahl."
-                analogy: "Wie Sammelkorrektur im QMS: statt 30 Dokumente einzeln aendern, alle markieren und in einem Schritt."
+                definition: "Mehrere Einträge per Checkbox markieren und eine Aktion auf alle gleichzeitig ausführen: Löschen, Exportieren, Tag zuweisen. Die Aktionsleiste erscheint erst bei Auswahl."
+                analogy: "Wie Sammelkorrektur im QMS: statt 30 Dokumente einzeln ändern, alle markieren und in einem Schritt."
             command_palette:
                 name: "Suche und Befehle (Cmd+K / Strg+K)"
                 definition: "Ein Fenster für Datensätze, Seiten und Befehle, geöffnet mit Cmd+K, Cmd+P oder „/“. Ab zwei Zeichen erscheinen passende Risiken, Assets, Controls und weitere Datensätze."
                 analogy: "Wie Spotlight auf dem Mac — aber für alle Tool-Funktionen."
             audit_trail:
                 name: "Pruefprotokoll (Audit Trail)"
-                definition: "Automatisches lueckenloses Protokoll aller Aenderungen: Wer hat wann was erstellt, geaendert oder geloescht? NICHT zu verwechseln mit einem Audit (= geplante Pruefung nach Klausel 9.2). Kryptographisch gesichert (HMAC-Kette) gegen Manipulation."
+                definition: "Automatisches lueckenloses Protokoll aller Änderungen: Wer hat wann was erstellt, geändert oder gelöscht? NICHT zu verwechseln mit einem Audit (= geplante Prüfung nach Klausel 9.2). Kryptographisch gesichert (HMAC-Kette) gegen Manipulation."
                 analogy: "Wie das Aenderungsprotokoll gelenkter Dokumente im QMS — aber automatisch für ALLES im System."
             idempotent:
                 name: "Idempotent"
-                definition: "Eigenschaft einer Admin-Funktion (z.B. Loader-Fixer): Beliebig oft ausfuehrbar, immer gleiches Ergebnis. Erstes Mal ergaenzt fehlende Daten, danach passiert nichts. Keine Angst vor versehentlichem Doppelklick."
-                analogy: "Wie ein Lichtschalter der bereits an ist — nochmal druecken aendert nichts."
+                definition: "Eigenschaft einer Admin-Funktion (z.B. Loader-Fixer): Beliebig oft ausführbar, immer gleiches Ergebnis. Erstes Mal ergänzt fehlende Daten, danach passiert nichts. Keine Angst vor versehentlichem Doppelklick."
+                analogy: "Wie ein Lichtschalter der bereits an ist — nochmal drücken ändert nichts."
             workflow_auto_progression:
                 name: "Automatische Workflow-Weiterleitung"
-                definition: "Der Status eines Datensatzes rueckt automatisch weiter, sobald die noetigen Felder ausgefuellt sind. Beispiel: DSB traegt Schweregrad, Betroffene und Datenkategorien ein → Datenpanne geht in 'In Bewertung'. Freigabeschritte entscheiden Personen; zeitgesteuerte Schritte ruecken nach Ablauf selbst vor, Vier-Augen-Freigaben nie automatisch."
-                analogy: "Wie ein Pruefplan im QMS der automatisch zum naechsten Schritt springt wenn der vorherige vollstaendig ist."
+                definition: "Der Status eines Datensatzes rückt automatisch weiter, sobald die nötigen Felder ausgefüllt sind. Beispiel: DSB trägt Schweregrad, Betroffene und Datenkategorien ein → Datenpanne geht in 'In Bewertung'. Freigabeschritte entscheiden Personen; zeitgesteuerte Schritte ruecken nach Ablauf selbst vor, Vier-Augen-Freigaben nie automatisch."
+                analogy: "Wie ein Pruefplan im QMS der automatisch zum nächsten Schritt springt wenn der vorherige vollständig ist."
             workflow_template_instance:
                 name: "Workflow-Vorlage vs. Workflow-Instanz"
                 definition: "Vorlage definiert Schritte, Rollen, Bedingungen (z.B. 'DSGVO-Datenpanne 6 Schritte'). Instanz ist ein konkreter Durchlauf an einem bestimmten Objekt (z.B. Datenpanne #42) mit eigenem Status, Fristen und Historie."
             completeness_score:
                 name: "Vollstaendigkeits-Score"
-                definition: "Prozentwert (0-100%) der anzeigt wie viele Pflichtfelder eines Objekts ausgefuellt sind. Berechnet für ISMS-Kontext, BC-Plaene, DPIAs und VVT. Ergaenzend zum Readiness-Score: Vollstaendigkeit allein bedeutet nicht Einsatzbereitschaft."
+                definition: "Prozentwert (0-100%) der anzeigt wie viele Pflichtfelder eines Objekts ausgefüllt sind. Berechnet für ISMS-Kontext, BC-Pläne, DPIAs und VVT. Ergänzend zum Readiness-Score: Vollständigkeit allein bedeutet nicht Einsatzbereitschaft."
             data_reuse_hub:
                 name: "Wiederverwendungs-Zentrale (Data Reuse Hub)"
-                definition: "Uebersichtsseite die zeigt welche Dokumente und Lieferanten am meisten 'Last tragen' — als Nachweis für Anforderungen aus mehreren Frameworks. Zeigt FTE-Einsparung, Top-10 Dokumente/Lieferanten und Heatmap für Klumpenrisiken."
+                definition: "Übersichtsseite die zeigt welche Dokumente und Lieferanten am meisten 'Last tragen' — als Nachweis für Anforderungen aus mehreren Frameworks. Zeigt FTE-Einsparung, Top-10 Dokumente/Lieferanten und Heatmap für Klumpenrisiken."
                 analogy: "Wie ein QM-Handbuch das gleichzeitig ISO 9001, 14001 und 45001 abdeckt — der Hub zeigt welche Dokumente diese Mehrfachnutzung leisten."
             information_security_policy:
                 name: "Informationssicherheitsleitlinie"
-                definition: "Oberstes ISMS-Dokument — von der Geschaeftsleitung verabschiedet. Definiert Ziele, Geltungsbereich und Grundsaetze der Informationssicherheit. Muss für alle Mitarbeiter zugaenglich sein."
+                definition: "Oberstes ISMS-Dokument — von der Geschäftsleitung verabschiedet. Definiert Ziele, Geltungsbereich und Grundsätze der Informationssicherheit. Muss für alle Mitarbeiter zugänglich sein."
                 analogy: "Wie die Qualitaetspolitik in 9001 (Klausel 5.2) — gleiche Anforderung, anderer Inhalt."
             certification_audit:
                 name: "Zertifizierungsaudit"
-                definition: "Externes Audit durch akkreditierte Stelle (z.B. TUEV, DEKRA). Stage 1: Dokumentenpruefung, Stage 2: Vor-Ort-Pruefung. Zertifikat gilt 3 Jahre mit jaehrlichen Ueberwachungsaudits."
+                definition: "Externes Audit durch akkreditierte Stelle (z.B. TÜV, DEKRA). Stage 1: Dokumentenprüfung, Stage 2: Vor-Ort-Prüfung. Zertifikat gilt 3 Jahre mit jährlichen Ueberwachungsaudits."
             risk_assessment:
                 name: "Risikobewertung (Risk Assessment)"
-                definition: "Systematischer Prozess: Risiken identifizieren → Eintrittswahrscheinlichkeit und Auswirkung bewerten → priorisieren. Muss regelmaessig und bei wesentlichen Aenderungen wiederholt werden (Klausel 6.1.2)."
+                definition: "Systematischer Prozess: Risiken identifizieren → Eintrittswahrscheinlichkeit und Auswirkung bewerten → priorisieren. Muss regelmäßig und bei wesentlichen Änderungen wiederholt werden (Klausel 6.1.2)."
                 analogy: "Risiken und Chancen aus 9001 (Klausel 6.1) — gleicher Ansatz, aber mit formaler Bewertungsmatrix."
             corporate_structure:
                 name: "Konzernstruktur (Holding / Tochtergesellschaft)"
-                definition: "Hierarchische Organisations-Beziehung: Mutter-Organisation (Holding) mit Tochter-Organisationen (Subsidiaries). Drei Governance-Modelle: Hierarchisch, Geteilte Verantwortung, Unabhängig. Konzern-ISB kann uebergreifend lesen. Richtlinien und Incidents koennen als 'sichtbar für Holding' markiert werden."
+                definition: "Hierarchische Organisations-Beziehung: Mutter-Organisation (Holding) mit Tochter-Organisationen (Subsidiaries). Drei Governance-Modelle: Hierarchisch, Geteilte Verantwortung, Unabhängig. Konzern-ISB kann übergreifend lesen. Richtlinien und Incidents können als 'sichtbar für Holding' markiert werden."
             delta_assessment:
                 name: "Delta-Bewertung"
                 definition: "Analyse wie weit ein Basis-Framework (z.B. ISO 27001) ein neues Ziel-Framework (z.B. NIS2) bereits abdeckt. Berechnet automatisch: vorhandene Mappings, offene Gaps, FTE-Einsparung. Excel-Export für Management-Review."
             bcms:
                 name: "BCMS (Business Continuity Management System)"
-                definition: "Managementsystem für Geschaeftskontinuitaet — analog zum ISMS, aber fokussiert auf Aufrechterhaltung kritischer Prozesse bei Stoerungen. Kann eigenstaendig (ISO 22301) oder als Teil des ISMS betrieben werden."
-                analogy: "Wie das QMS für Qualitaet ist, ist das BCMS für Geschaeftskontinuitaet — gleiche HLS-Struktur."
+                definition: "Managementsystem für Geschäftskontinuität — analog zum ISMS, aber fokussiert auf Aufrechterhaltung kritischer Prozesse bei Störungen. Kann eigenständig (ISO 22301) oder als Teil des ISMS betrieben werden."
+                analogy: "Wie das QMS für Qualität ist, ist das BCMS für Geschäftskontinuität — gleiche HLS-Struktur."
             mbco:
                 name: "MBCO (Minimum Business Continuity Objective)"
                 definition: "Minimal akzeptables Leistungsniveau im Notbetrieb. Beispiel: 'Kundenservice muss mindestens 30% der Anfragen bearbeiten.' Definiert die Untergrenze zwischen tragbar und nicht mehr akzeptabel."
             bc_strategy:
-                name: "Kontinuitaetsstrategie (BC Strategy)"
-                definition: "Uebergeordneter Ansatz zum Schutz kritischer Prozesse: Massnahmen VOR einem Ausfall (Praevention), WAEHREND (Notbetrieb) und DANACH (Wiederherstellung). Leitet sich aus der BIA ab."
+                name: "Kontinuitätsstrategie (BC Strategy)"
+                definition: "Übergeordneter Ansatz zum Schutz kritischer Prozesse: Massnahmen VOR einem Ausfall (Prävention), WÄHREND (Notbetrieb) und DANACH (Wiederherstellung). Leitet sich aus der BIA ab."
             notbetrieb:
                 name: "Notbetrieb (Emergency Operations)"
-                definition: "Eingeschraenkter Betrieb nach BC-Plan-Aktivierung. Nur kritischste Funktionen laufen — mit reduzierten Ressourcen oder Workarounds. Ziel: MBCO sicherstellen bis Normalbetrieb wiederhergestellt."
+                definition: "Eingeschränkter Betrieb nach BC-Plan-Aktivierung. Nur kritischste Funktionen laufen — mit reduzierten Ressourcen oder Workarounds. Ziel: MBCO sicherstellen bis Normalbetrieb wiederhergestellt."
             wiederanlauf:
                 name: "Wiederanlauf (Recovery)"
-                definition: "Phase nach dem Notbetrieb: schrittweise Rueckkehr zum Normalbetrieb. Unterscheide: Wiederanlauf (Systeme hochfahren), Geschaeftsfortfuehrung (Prozesse aufnehmen), Normalbetrieb (alles wie vorher). RTO misst Zeit bis Wiederanlauf."
+                definition: "Phase nach dem Notbetrieb: schrittweise Rückkehr zum Normalbetrieb. Unterscheide: Wiederanlauf (Systeme hochfahren), Geschäftsfortführung (Prozesse aufnehmen), Normalbetrieb (alles wie vorher). RTO misst Zeit bis Wiederanlauf."
             crisis_management:
                 name: "Krisenmanagement"
-                definition: "Fuehrung und Koordination in einer Krisensituation. Der Krisenstab uebernimmt Entscheidungsbefugnis, koordiniert Kommunikation und steuert Ressourcen. Aktivierung ueber definierte Eskalationskriterien."
+                definition: "Führung und Koordination in einer Krisensituation. Der Krisenstab übernimmt Entscheidungsbefugnis, koordiniert Kommunikation und steuert Ressourcen. Aktivierung über definierte Eskalationskriterien."
             crisis_team:
                 name: "Krisenstab (Crisis Team)"
-                definition: "Vordefiniertes Team das bei Krisen die Steuerung uebernimmt. BSI 200-4 unterscheidet: strategischer Krisenstab (Geschaeftsleitung), operativer Krisenstab (ISB, IT-Leiter) und technisches Notfallteam (Hands-on)."
+                definition: "Vordefiniertes Team das bei Krisen die Steuerung übernimmt. BSI 200-4 unterscheidet: strategischer Krisenstab (Geschäftsleitung), operativer Krisenstab (ISB, IT-Leiter) und technisches Notfallteam (Hands-on)."
             crisis_communication:
                 name: "Krisenkommunikation"
-                definition: "Strukturierte interne und externe Kommunikation waehrend einer Krise. Vorgefertigte Textbausteine und klare Freigabeprozesse beschleunigen die Reaktion erheblich."
+                definition: "Strukturierte interne und externe Kommunikation während einer Krise. Vorgefertigte Textbausteine und klare Freigabeprozesse beschleunigen die Reaktion erheblich."
             tabletop_exercise:
                 name: "Planspiel (Tabletop Exercise)"
-                definition: "Diskussionsbasierte BC-Uebung: Szenario wird am Tisch durchgesprochen ohne Systemaktivierung. Kosteneffizient, identifiziert Luecken in Plaenen. Empfohlen als Einstieg."
+                definition: "Diskussionsbasierte BC-Übung: Szenario wird am Tisch durchgesprochen ohne Systemaktivierung. Kosteneffizient, identifiziert Lücken in Plänen. Empfohlen als Einstieg."
             full_scale_exercise:
-                name: "Volluebung (Full-Scale Exercise)"
-                definition: "Realitaetsnahe Uebung mit Aktivierung von BC-Plaenen, Krisenstab und ggf. Ausweichstandort. Hoechster Aufwand und Erkenntnisgewinn. DORA verlangt aehnliche Tests (TLPT)."
+                name: "Vollübung (Full-Scale Exercise)"
+                definition: "Realitaetsnahe Übung mit Aktivierung von BC-Plänen, Krisenstab und ggf. Ausweichstandort. Höchster Aufwand und Erkenntnisgewinn. DORA verlangt ähnliche Tests (TLPT)."
             supply_chain_continuity:
-                name: "Lieferketten-Kontinuitaet"
-                definition: "Geschaeftskontinuitaet bei Ausfall kritischer Lieferanten sicherstellen: Kritische Lieferanten identifizieren, deren RTO/RPO bewerten, Alternativlieferanten dokumentieren."
+                name: "Lieferketten-Kontinuität"
+                definition: "Geschäftskontinuität bei Ausfall kritischer Lieferanten sicherstellen: Kritische Lieferanten identifizieren, deren RTO/RPO bewerten, Alternativlieferanten dokumentieren."
             single_point_of_failure:
                 name: "Single Point of Failure (SPOF)"
                 definition: "Komponente deren Ausfall den gesamten Prozess zum Stillstand bringt — ohne Redundanz. SPOFs zu identifizieren und beseitigen ist Kernziel der BIA."
             notfallvorsorge:
                 name: "Notfallvorsorge (Emergency Preparedness)"
-                definition: "Alle vorbeugenden Massnahmen VOR einem Notfall: BC-Plaene, Krisenstab, Uebungen, Ausweichstandorte, Backup-Tests. BSI 200-4 spricht vom 'Notfallvorsorgekonzept'."
+                definition: "Alle vorbeugenden Massnahmen VOR einem Notfall: BC-Pläne, Krisenstab, Übungen, Ausweichstandorte, Backup-Tests. BSI 200-4 spricht vom 'Notfallvorsorgekonzept'."
             tlpt:
                 name: "TLPT (Threat-Led Penetration Testing)"
                 definition: "Bedrohungsgesteuerter Penetrationstest, verpflichtend unter DORA für systemrelevante Finanzinstitute. Simuliert realistische Angriffsszenarien. Alle 3 Jahre durch externe Tester."
@@ -514,42 +514,42 @@ help:
                 definition: "Vordefinierte Bedingungen bei deren Eintreten ein BC-Plan aktiviert wird (z.B. 'Serverausfall > 4h'). Im Tool Pflichtfeld jedes BC-Plans — ohne Kriterien weiss im Ernstfall niemand ob der Plan greift."
             alternative_site:
                 name: "Alternativstandort"
-                definition: "Ausweichstandort für Notbetrieb. Im Tool wird pro BC-Plan Standort, Adresse und Kapazitaet dokumentiert. Varianten: Cold Site (leer, guenstig), Warm Site (teilweise ausgestattet), Hot Site (sofort betriebsbereit)."
+                definition: "Ausweichstandort für Notbetrieb. Im Tool wird pro BC-Plan Standort, Adresse und Kapazität dokumentiert. Varianten: Cold Site (leer, guenstig), Warm Site (teilweise ausgestattet), Hot Site (sofort betriebsbereit)."
             process_criticality:
-                name: "Geschaeftsprozess-Kritikalitaet"
+                name: "Geschäftsprozess-Kritikalität"
                 definition: "Einstufung: Critical, High, Medium, Low. Ergebnis der BIA — bestimmt RTO/RPO-Vorgaben und Wiederanlaufreihenfolge. Im Tool als farbkodierter Filter (Rot = Critical, Gelb = High)."
             dependency_analysis:
-                name: "Abhaengigkeitsanalyse"
-                definition: "Systematische Erfassung der Upstream- und Downstream-Abhaengigkeiten zwischen Prozessen. Im Tool als Prozess-zu-Prozess-Verknuepfung. Zeigt Dominoeffekte bei Ausfaellen und identifiziert Single Points of Failure."
+                name: "Abhängigkeitsanalyse"
+                definition: "Systematische Erfassung der Upstream- und Downstream-Abhängigkeiten zwischen Prozessen. Im Tool als Prozess-zu-Prozess-Verknüpfung. Zeigt Dominoeffekte bei Ausfaellen und identifiziert Single Points of Failure."
             exercise_report:
-                name: "Uebungsbericht"
-                definition: "Strukturierte Dokumentation einer BC-Uebung: Was lief gut, Verbesserungsbereiche, Feststellungen, Massnahmen, Lessons Learned. Gilt erst als vollstaendig wenn alle Abschnitte befuellt und 'Bericht abgeschlossen' gesetzt ist."
+                name: "Übungsbericht"
+                definition: "Strukturierte Dokumentation einer BC-Übung: Was lief gut, Verbesserungsbereiche, Feststellungen, Massnahmen, Lessons Learned. Gilt erst als vollständig wenn alle Abschnitte befüllt und 'Bericht abgeschlossen' gesetzt ist."
             readiness_score:
                 name: "Bereitschafts-Score"
                 definition: "Automatisch berechneter Wert (0-100) für BC-Plan-Einsatzbereitschaft: Pflichtabschnitte (40%), aktuelle Tests (30%), aktuelle Reviews (20%), Status Aktiv (10%). Unter 60% signalisiert dringenden Handlungsbedarf."
 
             personal_data:
                 name: "Personenbezogene Daten"
-                definition: "Alle Informationen die sich auf eine identifizierte oder identifizierbare natuerliche Person beziehen (DSGVO Art. 4 Nr. 1). Dazu gehoeren Name, E-Mail, IP-Adresse, auch pseudonymisierte Daten wenn Zuordnung moeglich."
+                definition: "Alle Informationen die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen (DSGVO Art. 4 Nr. 1). Dazu gehören Name, E-Mail, IP-Adresse, auch pseudonymisierte Daten wenn Zuordnung möglich."
             legal_basis:
                 name: "Rechtsgrundlage (Legal Basis)"
-                definition: "Jede Verarbeitung personenbezogener Daten braucht eine Rechtsgrundlage aus Art. 6(1) DSGVO: (a) Einwilligung, (b) Vertragerfuellung, (c) rechtliche Verpflichtung, (d) lebenswichtige Interessen, (e) oeffentliches Interesse, (f) berechtigtes Interesse."
+                definition: "Jede Verarbeitung personenbezogener Daten braucht eine Rechtsgrundlage aus Art. 6(1) DSGVO: (a) Einwilligung, (b) Vertragerfuellung, (c) rechtliche Verpflichtung, (d) lebenswichtige Interessen, (e) öffentliches Interesse, (f) berechtigtes Interesse."
             consent_privacy:
                 name: "Einwilligung (Consent)"
-                definition: "Freiwillige, informierte und unmissverstaendliche Willensbekundung für einen bestimmten Verarbeitungszweck (DSGVO Art. 7). Muss jederzeit widerrufbar sein. Fuer besondere Datenkategorien (Art. 9) ist ausdrueckliche Einwilligung erforderlich."
+                definition: "Freiwillige, informierte und unmissverstaendliche Willensbekundung für einen bestimmten Verarbeitungszweck (DSGVO Art. 7). Muss jederzeit widerrufbar sein. Für besondere Datenkategorien (Art. 9) ist ausdrückliche Einwilligung erforderlich."
             data_minimization:
                 name: "Datenminimierung"
                 definition: "DSGVO-Grundsatz: Nur personenbezogene Daten erheben die für den Zweck tatsächlich erforderlich sind (Art. 5(1)(c)). Keine Vorratsdatenspeicherung. Eng verbunden mit Zweckbindung."
             tom:
                 name: "TOM (Technische und Organisatorische Massnahmen)"
-                definition: "Schutzmassnahmen nach DSGVO Art. 32: Verschluesselung, Pseudonymisierung, Zugriffskontrolle, Backup, Schulung. Im Tool mit ISO 27001 Controls verknüpft (Data Reuse — keine doppelte Pflege)."
+                definition: "Schutzmassnahmen nach DSGVO Art. 32: Verschlüsselung, Pseudonymisierung, Zugriffskontrolle, Backup, Schulung. Im Tool mit ISO 27001 Controls verknüpft (Data Reuse — keine doppelte Pflege)."
                 analogy: "Vergleichbar mit Infrastrukturmassnahmen aus 9001 (Klausel 7.1.3/7.1.4) — nur formalisierter und datenschutzspezifisch."
             pseudonymization:
                 name: "Pseudonymisierung"
-                definition: "Verarbeitung so dass Daten ohne zusätzliche Informationen nicht mehr einer Person zugeordnet werden koennen (DSGVO Art. 4 Nr. 5). Beispiel: Name durch User-ID ersetzen. Unterschied zur Anonymisierung: Pseudonymisierte Daten bleiben personenbezogen."
+                definition: "Verarbeitung so dass Daten ohne zusätzliche Informationen nicht mehr einer Person zugeordnet werden können (DSGVO Art. 4 Nr. 5). Beispiel: Name durch User-ID ersetzen. Unterschied zur Anonymisierung: Pseudonymisierte Daten bleiben personenbezogen."
             anonymization:
                 name: "Anonymisierung"
-                definition: "Irreversible Veraenderung personenbezogener Daten sodass Zuordnung auch mit Zusatzwissen nicht mehr moeglich ist. Anonymisierte Daten fallen NICHT unter die DSGVO. Echte Anonymisierung ist technisch schwierig — oft nur Pseudonymisierung erreichbar."
+                definition: "Irreversible Veränderung personenbezogener Daten sodass Zuordnung auch mit Zusatzwissen nicht mehr möglich ist. Anonymisierte Daten fallen NICHT unter die DSGVO. Echte Anonymisierung ist technisch schwierig — oft nur Pseudonymisierung erreichbar."
             privacy_by_design:
                 name: "Privacy by Design / Privacy by Default"
                 definition: "Datenschutz muss von Anfang an in Systeme eingebaut werden (by Design) und datenschutzfreundliche Voreinstellungen müssen Standard sein (by Default). Beispiel: Opt-In statt Opt-Out, Datensparsamkeit als Default."
@@ -558,52 +558,52 @@ help:
                 definition: "Organisation die personenbezogene Daten im Auftrag des Verantwortlichen verarbeitet (DSGVO Art. 28). Beispiele: Cloud-Anbieter, Lohnbuero. Braucht einen Auftragsverarbeitungsvertrag (AVV/DPA) mit definierten Weisungen und TOMs."
             data_controller:
                 name: "Verantwortlicher (Data Controller)"
-                definition: "Die Organisation die ueber Zwecke und Mittel der Verarbeitung personenbezogener Daten entscheidet (DSGVO Art. 4 Nr. 7). Traegt die Hauptverantwortung für DSGVO-Compliance."
+                definition: "Die Organisation die über Zwecke und Mittel der Verarbeitung personenbezogener Daten entscheidet (DSGVO Art. 4 Nr. 7). Trägt die Hauptverantwortung für DSGVO-Compliance."
             joint_controller:
                 name: "Gemeinsam Verantwortliche (Joint Controllers)"
-                definition: "Zwei oder mehr Verantwortliche die gemeinsam ueber Zwecke und Mittel entscheiden (DSGVO Art. 26). Muessen Vereinbarung treffen wer welche Pflichten erfuellt. Betroffene koennen Rechte gegen jeden geltend machen."
+                definition: "Zwei oder mehr Verantwortliche die gemeinsam über Zwecke und Mittel entscheiden (DSGVO Art. 26). Müssen Vereinbarung treffen wer welche Pflichten erfüllt. Betroffene können Rechte gegen jeden geltend machen."
             third_country_transfer:
                 name: "Drittlandtransfer"
-                definition: "Uebermittlung personenbezogener Daten ausserhalb des EWR (DSGVO Art. 44-49). Nur zulaessig mit Garantien: Angemessenheitsbeschluss (Art. 45), Standardvertragsklauseln/SCCs (Art. 46), Binding Corporate Rules (Art. 47)."
+                definition: "Übermittlung personenbezogener Daten ausserhalb des EWR (DSGVO Art. 44-49). Nur zulässig mit Garantien: Angemessenheitsbeschluss (Art. 45), Standardvertragsklauseln/SCCs (Art. 46), Binding Corporate Rules (Art. 47)."
             scc:
                 name: "SCC (Standardvertragsklauseln)"
                 definition: "Von der EU-Kommission vorgegebene Vertragsklauseln für Drittlandtransfers (Art. 46(2)(c)). Seit Juni 2021 neue Fassung mit 4 Modulen (C2C, C2P, P2C, P2P). Haeufigstes Instrument für US-Transfers seit Schrems II."
             retention_period:
-                name: "Aufbewahrungsfrist / Loeschfrist"
-                definition: "Zeitraum wie lange personenbezogene Daten gespeichert werden duerfen (Art. 5(1)(e)). Nach Ablauf muss geloescht werden. Oft gesetzlich vorgegeben: 10 Jahre HGB, 6 Jahre AO."
+                name: "Aufbewahrungsfrist / Löschfrist"
+                definition: "Zeitraum wie lange personenbezogene Daten gespeichert werden dürfen (Art. 5(1)(e)). Nach Ablauf muss gelöscht werden. Oft gesetzlich vorgegeben: 10 Jahre HGB, 6 Jahre AO."
             deletion_concept:
-                name: "Loeschkonzept"
-                definition: "Dokumentiertes Verfahren wann und wie personenbezogene Daten geloescht werden. Definiert Loeschfristen pro Datenart, Loeschmethoden (logisch vs. physisch), Verantwortlichkeiten und Ausnahmen."
+                name: "Löschkonzept"
+                definition: "Dokumentiertes Verfahren wann und wie personenbezogene Daten gelöscht werden. Definiert Löschfristen pro Datenart, Loeschmethoden (logisch vs. physisch), Verantwortlichkeiten und Ausnahmen."
             dpo_role:
                 name: "DSB / DPO (Datenschutzbeauftragter)"
-                definition: "Unabhängige Kontrollinstanz für Datenschutz. Pflicht ab 20 Personen mit automatisierter Verarbeitung (§38 BDSG) oder bei umfangreicher Verarbeitung besonderer Kategorien. Beraet, ueberwacht und ist Anlaufstelle für Betroffene und Aufsichtsbehoerden."
+                definition: "Unabhängige Kontrollinstanz für Datenschutz. Pflicht ab 20 Personen mit automatisierter Verarbeitung (§38 BDSG) oder bei umfangreicher Verarbeitung besonderer Kategorien. Berät, überwacht und ist Anlaufstelle für Betroffene und Aufsichtsbehörden."
             supervisory_authority:
-                name: "Datenschutz-Aufsichtsbehoerde"
-                definition: "Staatliche Behoerde die DSGVO-Einhaltung ueberwacht: BfDI (Bund) und 16 Landesdatenschutzbeauftragte (Laender). Zustaendig für Beschwerden, Untersuchungen, Bussgelder bis 20 Mio. EUR oder 4% Umsatz."
+                name: "Datenschutz-Aufsichtsbehörde"
+                definition: "Staatliche Behörde die DSGVO-Einhaltung überwacht: BfDI (Bund) und 16 Landesdatenschutzbeauftragte (Länder). Zuständig für Beschwerden, Untersuchungen, Bussgelder bis 20 Mio. EUR oder 4% Umsatz."
             pims:
                 name: "PIMS (Privacy Information Management System)"
-                definition: "Erweiterung des ISMS um datenschutzspezifische Anforderungen nach ISO 27701. Ergaenzt ISO 27001 Controls um Privacy-Controls. Seit ISO 27701:2025 eigenstaendig zertifizierbar."
+                definition: "Erweiterung des ISMS um datenschutzspezifische Anforderungen nach ISO 27701. Ergänzt ISO 27001 Controls um Privacy-Controls. Seit ISO 27701:2025 eigenständig zertifizierbar."
             special_categories:
                 name: "Besondere Kategorien personenbezogener Daten (Art. 9)"
-                definition: "Besonders schuetzenswerte Daten: Gesundheit, Biometrie, Genetik, Religion, politische Meinung, Gewerkschaftszugehoerigkeit, Sexualleben. Verarbeitung nur mit Ausnahme nach Art. 9(2). Im Tool als Checkbox bei VVT, Data Breach und DSFA — aktiviert automatisch Hochrisiko-Flag."
+                definition: "Besonders schützenswerte Daten: Gesundheit, Biometrie, Genetik, Religion, politische Meinung, Gewerkschaftszugehörigkeit, Sexualleben. Verarbeitung nur mit Ausnahme nach Art. 9(2). Im Tool als Checkbox bei VVT, Data Breach und DSFA — aktiviert automatisch Hochrisiko-Flag."
             data_subject_rights:
                 name: "Betroffenenrechte (Art. 15-22 DSGVO)"
-                definition: "Rechte natuerlicher Personen: Auskunft (15), Berichtigung (16), Loeschung (17), Einschraenkung (18), Datenuebertragbarkeit (20), Widerspruch (21), Schutz vor automatisierten Entscheidungen (22). Frist: 1 Monat. Im Tool als eigenes Modul mit Fristenueberwachung."
+                definition: "Rechte natürlicher Personen: Auskunft (15), Berichtigung (16), Löschung (17), Einschränkung (18), Datenübertragbarkeit (20), Widerspruch (21), Schutz vor automatisierten Entscheidungen (22). Frist: 1 Monat. Im Tool als eigenes Modul mit Fristenueberwachung."
             avv_dpa:
                 name: "Auftragsverarbeitungsvertrag (AVV / DPA)"
                 definition: "Vertrag zwischen Verantwortlichem und Auftragsverarbeiter nach Art. 28(3). Regelt Gegenstand, Dauer, Datenkategorien, TOMs, Unterauftragsverarbeiter. Im Tool Pflichtfeld bei Lieferanten mit DSGVO-Rolle Auftragsverarbeiter."
             breach_notification_deadline:
                 name: "72-Stunden-Meldefrist (Art. 33 DSGVO)"
-                definition: "Nach Bekanntwerden einer Datenschutzverletzung muss die Aufsichtsbehoerde innerhalb von 72 Stunden informiert werden. Das Tool berechnet die Frist automatisch, zeigt verbleibende Stunden und eskaliert bei Ueberschreitung."
+                definition: "Nach Bekanntwerden einer Datenschutzverletzung muss die Aufsichtsbehörde innerhalb von 72 Stunden informiert werden. Das Tool berechnet die Frist automatisch, zeigt verbleibende Stunden und eskaliert bei Überschreitung."
             purpose_limitation:
                 name: "Zweckbindung (Art. 5(1)(b))"
-                definition: "Personenbezogene Daten duerfen nur für festgelegte, eindeutige und legitime Zwecke erhoben und nicht zweckwidrig weiterverarbeitet werden. Jede VVT muss mindestens einen Zweck angeben."
+                definition: "Personenbezogene Daten dürfen nur für festgelegte, eindeutige und legitime Zwecke erhoben und nicht zweckwidrig weiterverarbeitet werden. Jede VVT muss mindestens einen Zweck angeben."
             accountability:
                 name: "Rechenschaftspflicht (Art. 5(2))"
-                definition: "Der Verantwortliche muss DSGVO-Einhaltung nicht nur einhalten, sondern belegen koennen. Das Tool unterstuetzt durch Audit-Logs, versionierte Dokumente, exportierbare PDFs und Genehmigungsworkflows."
+                definition: "Der Verantwortliche muss DSGVO-Einhaltung nicht nur einhalten, sondern belegen können. Das Tool unterstützt durch Audit-Logs, versionierte Dokumente, exportierbare PDFs und Genehmigungsworkflows."
             legitimate_interest_assessment:
-                name: "Interessenabwaegung (LIA)"
-                definition: "Dreistufige Pruefung bei Art. 6(1)(f): (1) Berechtigtes Interesse? (2) Verarbeitung erforderlich? (3) Ueberwiegen Betroffeneninteressen? Im Tool wird bei Auswahl 'Berechtigtes Interesse' das Begruendungsfeld Pflicht."
+                name: "Interessenabwägung (LIA)"
+                definition: "Dreistufige Prüfung bei Art. 6(1)(f): (1) Berechtigtes Interesse? (2) Verarbeitung erforderlich? (3) Überwiegen Betroffeneninteressen? Im Tool wird bei Auswahl 'Berechtigtes Interesse' das Begruendungsfeld Pflicht."
             automated_decision_making:
                 name: "Automatisierte Entscheidungsfindung / Profiling (Art. 22)"
                 definition: "Entscheidungen die ausschliesslich auf automatisierter Verarbeitung beruhen und rechtliche Wirkung entfalten (z.B. Kreditscoring). Im Tool als Pflichtfeld bei VVT und DSFA."
@@ -613,10 +613,10 @@ help:
                 definition: "5x5-Bewertungsraster: Eintrittswahrscheinlichkeit (Y) gegen Schadensauswirkung (X). Risk Score 1-25, eingestuft in niedrig, mittel, hoch und kritisch. Die Grenzen legt die Organisation unter Admin > Risikokriterien fest (Vorgabe: mittel ab 6, hoch ab 12, kritisch ab 20). Im Tool als interaktive Heatmap mit klickbaren Zellen."
             likelihood:
                 name: "Eintrittswahrscheinlichkeit (Likelihood)"
-                definition: "Wie wahrscheinlich tritt das Risiko ein? Skala 1-5: Selten (1), Unwahrscheinlich (2), Moeglich (3), Wahrscheinlich (4), Fast sicher (5). Nach einem verknüpften Vorfall schlägt das Tool eine neue Bewertung vor; uebernommen wird sie erst nach Bestaetigung."
+                definition: "Wie wahrscheinlich tritt das Risiko ein? Skala 1-5: Selten (1), Unwahrscheinlich (2), Möglich (3), Wahrscheinlich (4), Fast sicher (5). Nach einem verknüpften Vorfall schlägt das Tool eine neue Bewertung vor; übernommen wird sie erst nach Bestätigung."
             impact_risk:
                 name: "Schadensauswirkung (Impact)"
-                definition: "Wie schwer ist der Schaden bei Risikoeintritt? Skala 1-5: Vernachlaessigbar (1), Gering (2), Moderat (3), Erheblich (4), Kritisch (5). Der Schutzbedarf verknüpfter Assets dient als Vorschlag fuer den Impact."
+                definition: "Wie schwer ist der Schaden bei Risikoeintritt? Skala 1-5: Vernachlässigbar (1), Gering (2), Moderat (3), Erheblich (4), Kritisch (5). Der Schutzbedarf verknüpfter Assets dient als Vorschlag für den Impact."
             risk_score:
                 name: "Risikobewertungszahl (Risk Score)"
                 definition: "Produkt aus Wahrscheinlichkeit x Auswirkung (1-25). Bestimmt die Position in der Risikomatrix und Dringlichkeit der Behandlung. Wird für Brutto- (vor Massnahmen) und Netto-Risiko (nach Massnahmen) berechnet."
@@ -625,37 +625,37 @@ help:
                 definition: "Zentrale Dokumentation aller identifizierten Risiken mit Bewertung, Behandlungsstatus, Verantwortlichen und Review-Terminen. Im Tool die Hauptansicht unter /risk/ — filterbar nach Status, Kategorie und Schweregrad."
             treatment_plan:
                 name: "Risikobehandlungsplan"
-                definition: "Konkreter Massnahmenplan: Was wird getan, wer ist verantwortlich, bis wann, mit welchem Budget. Enthaelt verknüpfte ISO 27001 Controls. Status: Geplant → In Umsetzung → Abgeschlossen → Verifiziert."
+                definition: "Konkreter Massnahmenplan: Was wird getan, wer ist verantwortlich, bis wann, mit welchem Budget. Enthält verknüpfte ISO 27001 Controls. Status: Geplant → In Umsetzung → Abgeschlossen → Verifiziert."
             risk_acceptance_formal:
                 name: "Formale Risikoakzeptanz"
-                definition: "Dokumentierte Entscheidung ein Restrisiko bewusst zu tragen — mit Begruendung, Bedingungen und Genehmigung auf passender Managementebene. Im Tool ueber „Akzeptanz anfordern“: bis zur Manager-Schwelle entscheidet das Risikomanagement, darueber die Leitung (ROLE_TOP_MGMT). Wer wann akzeptiert hat, schreibt nur die Freigabe. Muss mindestens jaehrlich ueberprueft werden."
+                definition: "Dokumentierte Entscheidung ein Restrisiko bewusst zu tragen — mit Begründung, Bedingungen und Genehmigung auf passender Managementebene. Im Tool über „Akzeptanz anfordern“: bis zur Manager-Schwelle entscheidet das Risikomanagement, darüber die Leitung (ROLE_TOP_MGMT). Wer wann akzeptiert hat, schreibt nur die Freigabe. Muss mindestens jährlich überprüft werden."
             risk_category:
                 name: "Risikokategorie"
-                definition: "Gruppierung: Strategisch (Geschaeftsmodell), Operativ (Betriebsunterbrechungen), Finanziell (Verluste, Bussgelder), Compliance (Normverstoesse), Technisch (IT-Ausfaelle, Cyberangriffe), Reputational (Imageschaeden). Hilft bei Aggregation und Reporting."
+                definition: "Gruppierung: Strategisch (Geschäftsmodell), Operativ (Betriebsunterbrechungen), Finanziell (Verluste, Bussgelder), Compliance (Normverstoesse), Technisch (IT-Ausfälle, Cyberangriffe), Reputational (Imageschaeden). Hilft bei Aggregation und Reporting."
             risk_aggregation:
                 name: "Risikoaggregation (Portfolio-Sicht)"
-                definition: "Zusammenfassende Betrachtung aller Risiken: Verteilung ueber Kategorien, Klumpenrisiken, Trends. Im Tool als Dashboard-Heatmap und Portfolio-Report mit 12-Monats-Trend."
+                definition: "Zusammenfassende Betrachtung aller Risiken: Verteilung über Kategorien, Klumpenrisiken, Trends. Im Tool als Dashboard-Heatmap und Portfolio-Report mit 12-Monats-Trend."
             schutzbedarfsvererbung:
                 name: "Schutzbedarfsvererbung (Maximumprinzip)"
-                definition: "BSI-Prinzip: Wenn Asset A von Asset B abhaengt, erbt A mindestens den Schutzbedarf von B. Das Tool schlaegt eine Anhebung vor, wenn Abhaengigkeiten oder die BIA mehr verlangen; abgesenkt wird nur von Hand."
+                definition: "BSI-Prinzip: Wenn Asset A von Asset B abhängt, erbt A mindestens den Schutzbedarf von B. Das Tool schlägt eine Anhebung vor, wenn Abhängigkeiten oder die BIA mehr verlangen; abgesenkt wird nur von Hand."
             asset_risk_link:
-                name: "Asset-Risiko-Verknuepfung"
-                definition: "Assets werden direkt mit Risiken verknüpft. Liefert Vorschlaege fuer Impact und Schutzbedarf und zeigt im Asset-Detail welche Risiken darauf lasten. Data Reuse: einmal erfasst, ueberall sichtbar."
+                name: "Asset-Risiko-Verknüpfung"
+                definition: "Assets werden direkt mit Risiken verknüpft. Liefert Vorschläge für Impact und Schutzbedarf und zeigt im Asset-Detail welche Risiken darauf lasten. Data Reuse: einmal erfasst, überall sichtbar."
             kri:
                 name: "KRI (Key Risk Indicator)"
-                definition: "Fruehwarnindikatoren die auf steigende Risiken hinweisen BEVOR sie eintreten. Beispiele: fehlgeschlagene Logins, Patch-Rueckstand, ueberfaellige Behandlungen. Im Tool als Dashboard-Metriken mit Ampelfarben und Trend-Pfeilen."
+                definition: "Fruehwarnindikatoren die auf steigende Risiken hinweisen BEVOR sie eintreten. Beispiele: fehlgeschlagene Logins, Patch-Rueckstand, überfällige Behandlungen. Im Tool als Dashboard-Metriken mit Ampelfarben und Trend-Pfeilen."
             risk_review:
-                name: "Risikoueberpruefung (Risk Review)"
-                definition: "Regelmaessige Pruefung ob Bewertung und Behandlung noch aktuell sind. Ausloser: planmaessig (mind. jaehrlich), nach Vorfaellen, nach wesentlichen Aenderungen. Das Tool zeigt ueberfaellige Reviews im Dashboard."
+                name: "Risikoüberprüfung (Risk Review)"
+                definition: "Regelmäßige Prüfung ob Bewertung und Behandlung noch aktuell sind. Ausloser: planmäßig (mind. jährlich), nach Vorfällen, nach wesentlichen Änderungen. Das Tool zeigt überfällige Reviews im Dashboard."
             control_effectiveness:
                 name: "Massnahmenwirksamkeit (Control Effectiveness)"
-                definition: "Wie gut reduziert eine Massnahme das Risiko (0-100%)? Aus den umgesetzten und wirksamen Controls schlaegt das Tool das Restrisiko vor; der Risikoverantwortliche bestaetigt. Muss nach jedem Vorfall und Audit ueberprueft werden."
+                definition: "Wie gut reduziert eine Massnahme das Risiko (0-100%)? Aus den umgesetzten und wirksamen Controls schlägt das Tool das Restrisiko vor; der Risikoverantwortliche bestätigt. Muss nach jedem Vorfall und Audit überprüft werden."
             risk_appetite_statement:
-                name: "Risikoappetit-Erklaerung"
-                definition: "Formales Dokument der Geschaeftsleitung: Wie viel Risiko pro Kategorie tragbar? Definiert Schwellenwerte auf der Risikomatrix. Im Tool pro Organisation konfigurierbar mit automatischer Pruefung bei jeder Bewertung."
+                name: "Risikoappetit-Erklärung"
+                definition: "Formales Dokument der Geschäftsleitung: Wie viel Risiko pro Kategorie tragbar? Definiert Schwellenwerte auf der Risikomatrix. Im Tool pro Organisation konfigurierbar mit automatischer Prüfung bei jeder Bewertung."
             risk_lifecycle_status:
                 name: "Risikostatus (Lebenszyklus)"
-                definition: "Jedes Risiko durchlaeuft sechs Status: Identifiziert → Bewertet → Behandelt → Ueberwacht → Geschlossen oder Akzeptiert. Bestimmt welche Aktionen moeglich sind. Im Risikoregister filterbar."
+                definition: "Jedes Risiko durchläuft sechs Status: Identifiziert → Bewertet → Behandelt → Überwacht → Geschlossen oder Akzeptiert. Bestimmt welche Aktionen möglich sind. Im Risikoregister filterbar."
             gross_net_risk:
                 name: "Bruttobewertung vs. Nettobewertung"
                 definition: "Brutto (Inherent Risk) = Wahrscheinlichkeit x Auswirkung OHNE Massnahmen. Netto (Residual Risk) = NACH Wirkung der Controls. Das Tool berechnet die Risikoreduktion automatisch in Prozent."
@@ -664,13 +664,13 @@ help:
                 definition: "Gesamtansicht aller Risiken — aggregiert nach Kategorie, Behandlungsstrategie, Status und Schweregrad. Im Tool als 5x5-Heatmap und Portfolio-Report mit 12-Monats-Trend. Unverzichtbar für Management Reviews."
             correlated_risks:
                 name: "Korrelierte Risiken (Risikokonzentration)"
-                definition: "Risiken die dasselbe Asset betreffen und sich gegenseitig verstaerken koennen. Faellt ein Asset aus, materialisieren sich alle verknüpften Risiken gleichzeitig. Das Tool erkennt Korrelationen automatisch und berechnet einen kombinierten Score."
+                definition: "Risiken die dasselbe Asset betreffen und sich gegenseitig verstaerken können. Fällt ein Asset aus, materialisieren sich alle verknüpften Risiken gleichzeitig. Das Tool erkennt Korrelationen automatisch und berechnet einen kombinierten Score."
             appetite_exceedance:
                 name: "Schwellenwertuberschreitung"
-                definition: "Wenn das Residualrisiko den Risk-Appetite-Schwellenwert uebersteigt. Das Tool berechnet Ueberschreitung in Punkten/Prozent und blockiert die formale Risikoakzeptanz automatisch — weitere Massnahmen erforderlich."
+                definition: "Wenn das Residualrisiko den Risk-Appetite-Schwellenwert übersteigt. Das Tool berechnet Überschreitung in Punkten/Prozent und blockiert die formale Risikoakzeptanz automatisch — weitere Massnahmen erforderlich."
             risk_prioritization:
                 name: "Risikopriorisierung"
-                definition: "Automatische Rangfolge nach Dringlichkeit aus drei Faktoren: Residualrisiko-Hoehe, Grad der Appetite-Ueberschreitung und Prioritaetsstufe. Dashboard zeigt Top-10."
+                definition: "Automatische Rangfolge nach Dringlichkeit aus drei Faktoren: Residualrisiko-Höhe, Grad der Appetite-Überschreitung und Prioritaetsstufe. Dashboard zeigt Top-10."
 
     tour:
         steps: "Schritte"

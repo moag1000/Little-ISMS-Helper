@@ -222,8 +222,7 @@ final class AccessReviewCampaignService
             return; // idempotent
         }
 
-        $campaign->setClosedAt(new DateTimeImmutable());
-        // open → closed through access_review_campaign_lifecycle; flushes.
+        // open → closed through access_review_campaign_lifecycle; the step stamps closedAt; flushes.
         $this->lifecycle->transition($campaign, 'access_review_campaign_lifecycle', 'close', $closer);
 
         $this->auditLogger->logCustom(

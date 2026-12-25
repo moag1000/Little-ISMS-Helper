@@ -110,16 +110,22 @@
                     </a>
                 {% endif %}
 
-                {% if is_granted('ROLE_MANAGER') and dpia.status == 'in_review' %}
+                {% if dpia.status == 'in_review' %}
+                    {% if lifecycle_can(dpia, 'dpia_lifecycle', 'approve') %}
                     <button type="button" class="fa-cyber-btn fa-cyber-btn--success" data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="approveModal">
                         <i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'dpia.action.approve'|trans({}, 'privacy') }}
                     </button>
+                    {% endif %}
+                    {% if lifecycle_can(dpia, 'dpia_lifecycle', 'reject') %}
                     <button type="button" class="fa-cyber-btn fa-cyber-btn--danger" data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="rejectModal">
                         <i class="fa-icon fa-icon--status-critical" aria-hidden="true"></i> {{ 'dpia.action.reject'|trans({}, 'privacy') }}
                     </button>
+                    {% endif %}
+                    {% if lifecycle_can(dpia, 'dpia_lifecycle', 'request_revision') %}
                     <button type="button" class="fa-cyber-btn fa-cyber-btn--warning" data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="revisionModal">
                         <i class="fa-icon fa-icon--ui-refresh" aria-hidden="true"></i> {{ 'dpia.action.request_revision'|trans({}, 'privacy') }}
                     </button>
+                    {% endif %}
                 {% endif %}
 
                 {% if dpia.status == 'requires_revision' %}

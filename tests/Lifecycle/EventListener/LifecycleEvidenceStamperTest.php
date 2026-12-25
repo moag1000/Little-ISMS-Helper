@@ -7,6 +7,9 @@ namespace App\Tests\Lifecycle\EventListener;
 use App\Entity\BCExercise;
 use App\Entity\BusinessContinuityPlan;
 use App\Entity\ChangeRequest;
+use App\Entity\AccessReviewCampaign;
+use App\Entity\DataProtectionImpactAssessment;
+use App\Entity\DataSubjectRequest;
 use App\Entity\Incident;
 use App\Entity\InternalAudit;
 use App\Entity\User;
@@ -51,6 +54,60 @@ final class LifecycleEvidenceStamperTest extends KernelTestCase
         self::assertSame('Alex Approver', $change->getApprovedBy(), 'with four eyes the second person approves');
         self::assertSame('Passt.', $change->getApprovalComments());
         self::assertSame('Alex Approver', $change->getEffectiveApprovedBy());
+    }
+
+    #[Test]
+    public function dpiaApprovalStampsApproverDateCommentAndNextReview(): void
+    {
+        $dpia = new DataProtectionImpactAssessment();
+        $dpia->setReviewFrequencyMonths(12);
+        $dpia->setRejectionReason('alt');
+        $this->complete($dpia, 'approve', ['user' => $this->user('Ina', 'Initiator'), 'four_eyes_approver' => $this->user('Alex', 'Approver'), 'four_eyes_confirmed' => true, 'reason' => ' Passt. ']);
+
+        self::assertSame('alex@example.test', $dpia->getApprover()?->getEmail(), 'with confirmed four eyes the second person approves');
+        self::assertSame((new DateTime('today'))->format('Y-m-d'), $dpia->getApprovalDate()?->format('Y-m-d'));
+        self::assertSame('Passt.', $dpia->getApprovalComments());
+        self::assertNull($dpia->getRejectionReason());
+        self::assertSame((new DateTime('today'))->modify('+12 months')->format('Y-m-d'), $dpia->getNextReviewDate()?->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function dpiaRejectionStampsApproverAndReasonButNoApprovalDate(): void
+    {
+        $dpia = new DataProtectionImpactAssessment();
+        $this->complete($dpia, 'reject', ['user' => $this->user('Uwe', 'User'), 'reason' => 'Unvollständig']);
+
+        self::assertSame('uwe@example.test', $dpia->getApprover()?->getEmail());
+        self::assertSame('Unvollständig', $dpia->getRejectionReason());
+        self::assertNull($dpia->getApprovalDate());
+        self::assertNull($dpia->getNextReviewDate());
+    }
+
+    #[Test]
+    public function dataSubjectRequestStepsStampTimesAndText(): void
+    {
+        $done = new DataSubjectRequest();
+        $this->complete($done, 'complete', ['reason' => 'Auskunft erteilt']);
+        self::assertNotNull($done->getCompletedAt());
+        self::assertEquals($done->getCompletedAt(), $done->getResponseAt());
+        self::assertSame('Auskunft erteilt', $done->getResponseDescription());
+
+        $rejected = new DataSubjectRequest();
+        $this->complete($rejected, 'reject', ['reason' => 'Offenkundig unbegründet']);
+        self::assertSame('Offenkundig unbegründet', $rejected->getRejectionReason());
+        self::assertNotNull($rejected->getResponseAt());
+
+        $untouched = new DataSubjectRequest();
+        $this->complete($untouched, 'verify_identity', []);
+        self::assertNull($untouched->getCompletedAt());
+    }
+
+    #[Test]
+    public function campaignCloseStampsClosingTime(): void
+    {
+        $campaign = new AccessReviewCampaign();
+        $this->complete($campaign, 'close', []);
+        self::assertNotNull($campaign->getClosedAt());
     }
 
     #[Test]

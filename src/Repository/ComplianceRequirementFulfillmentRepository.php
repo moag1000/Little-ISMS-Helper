@@ -468,4 +468,38 @@ class ComplianceRequirementFulfillmentRepository extends ServiceEntityRepository
 
         return $map;
     }
+
+    /**
+     * Fulfilments the tool computes (rule engine wrote a derivation kind), without a hand
+     * override and without a confirmed/overridden inheritance log: those count as inherited.
+     * Reads the stored derivation kind, never re-derives.
+     *
+     * @return array<int, int> framework id => count
+     */
+    public function countDerivedByFramework(Tenant $tenant): array
+    {
+        $rows = $this->createQueryBuilder('f')
+            ->select('IDENTITY(r.framework) AS fw, COUNT(f.id) AS cnt')
+            ->innerJoin('f.requirement', 'r')
+            ->where('f.tenant = :tenant')
+            ->andWhere('f.derivationKind IS NOT NULL')
+            ->andWhere('f.overrideSource IS NULL')
+            ->andWhere('NOT EXISTS (SELECT l.id FROM App\Entity\FulfillmentInheritanceLog l '
+                . 'WHERE l.fulfillment = f AND l.reviewStatus IN (:inherited))')
+            ->groupBy('r.framework')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('inherited', [
+                \App\Entity\FulfillmentInheritanceLog::STATUS_CONFIRMED,
+                \App\Entity\FulfillmentInheritanceLog::STATUS_OVERRIDDEN,
+            ])
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(int) $row['fw']] = (int) $row['cnt'];
+        }
+
+        return $counts;
+    }
 }

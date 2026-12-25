@@ -93,11 +93,11 @@ class DataSubjectRequestServiceTest extends TestCase
         $request->method('getReceivedAt')->willReturn($now);
         $request->method('getCompletedAt')->willReturn($now);
 
-        $request->expects($this->once())->method('setCompletedAt');
-        $request->expects($this->once())->method('setResponseDescription')->with('Here is your data export');
+        $request->expects($this->never())->method('setCompletedAt'); // stamped by the step (LifecycleEvidenceStamper)
+        $request->expects($this->never())->method('setResponseDescription');
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($request, 'data_subject_request_lifecycle', 'complete');
-        $this->entityManager->expects($this->once())->method('flush');
+        $this->entityManager->expects($this->never())->method('flush');
 
         $this->service->complete($request, 'Here is your data export');
     }
@@ -119,7 +119,7 @@ class DataSubjectRequestServiceTest extends TestCase
 
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($request, 'data_subject_request_lifecycle', 'complete');
-        $this->entityManager->expects($this->once())->method('flush');
+        $this->entityManager->expects($this->never())->method('flush');
 
         $this->service->complete($request, 'Objection upheld, processing stopped');
     }

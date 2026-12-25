@@ -328,16 +328,58 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getProcessingActivity')->willReturn(null);
 
         $this->lifecycleService->expects($this->once())->method('transition')
-            ->with($dpia, 'dpia_lifecycle', 'approve', $this->user);
-        $dpia->expects($this->once())->method('setApprover')->with($this->user);
-        $dpia->expects($this->once())->method('setApprovalDate');
-        $dpia->expects($this->once())->method('setNextReviewDate');
-
-        $this->entityManager->expects($this->once())->method('flush');
+            ->with($dpia, 'dpia_lifecycle', 'approve', $this->user, 'Approved');
+        // S12: the evidence is stamped by the step (LifecycleEvidenceStamperTest), never by the service.
+        $dpia->expects($this->never())->method('setApprover');
+        $dpia->expects($this->never())->method('setApprovalDate');
+        $dpia->expects($this->never())->method('setNextReviewDate');
 
         $result = $this->service->approve($dpia, $this->user, 'Approved');
 
         $this->assertSame($dpia, $result);
+    }
+
+    #[Test]
+    public function testRefusedApproveWritesNoEvidence(): void
+    {
+        $dpia = new DataProtectionImpactAssessment();
+        $dpia->setStatus('in_review');
+        $dpia->setDpoConsultationDate(new \DateTimeImmutable());
+        $dpia->setReviewFrequencyMonths(12);
+
+        $this->lifecycleService->method('transition')
+            ->willThrowException(new \RuntimeException('role missing'));
+        $this->entityManager->expects($this->never())->method('flush');
+
+        try {
+            $this->service->approve($dpia, $this->user, 'ok');
+            $this->fail('refused step must throw');
+        } catch (\RuntimeException) {
+        }
+
+        $this->assertNull($dpia->getApprover());
+        $this->assertNull($dpia->getApprovalDate());
+        $this->assertNull($dpia->getNextReviewDate());
+        $this->assertNull($dpia->getApprovalComments());
+    }
+
+    #[Test]
+    public function testRefusedRejectWritesNoEvidence(): void
+    {
+        $dpia = new DataProtectionImpactAssessment();
+        $dpia->setStatus('in_review');
+
+        $this->lifecycleService->method('transition')
+            ->willThrowException(new \RuntimeException('role missing'));
+
+        try {
+            $this->service->reject($dpia, $this->user, 'no');
+            $this->fail('refused step must throw');
+        } catch (\RuntimeException) {
+        }
+
+        $this->assertNull($dpia->getApprover());
+        $this->assertNull($dpia->getRejectionReason());
     }
 
     #[Test]
@@ -356,7 +398,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
         $dpia->method('getDpoConsultationDate')->willReturn(new \DateTimeImmutable()); // Art. 35(2) gate satisfied
         $dpia->method('getProcessingActivity')->willReturn($processingActivity);
 
-        $this->entityManager->expects($this->exactly(2))->method('flush');
+        $this->entityManager->expects($this->once())->method('flush');
 
         $this->service->approve($dpia, $this->user);
     }
@@ -438,8 +480,7 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
 
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($dpia, 'dpia_lifecycle', 'approve', $this->user);
-        $dpia->expects($this->once())->method('setApprover')->with($this->user);
-        $this->entityManager->expects($this->once())->method('flush');
+        $this->entityManager->expects($this->never())->method('flush');
 
         $result = $this->service->approve($dpia, $this->user);
 
@@ -468,10 +509,8 @@ class DataProtectionImpactAssessmentServiceTest extends TestCase
 
         $this->lifecycleService->expects($this->once())->method('transition')
             ->with($dpia, 'dpia_lifecycle', 'reject', $this->user, $this->anything());
-        $dpia->expects($this->once())->method('setApprover')->with($this->user);
-        $dpia->expects($this->once())->method('setRejectionReason')->with('Insufficient analysis');
-
-        $this->entityManager->expects($this->once())->method('flush');
+        $dpia->expects($this->never())->method('setApprover');
+        $dpia->expects($this->never())->method('setRejectionReason');
 
         $result = $this->service->reject($dpia, $this->user, 'Insufficient analysis');
 

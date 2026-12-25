@@ -317,19 +317,9 @@ final class DataProtectionImpactAssessmentService
             );
         }
 
-        $dataProtectionImpactAssessment->setApprover($user);
-        $dataProtectionImpactAssessment->setApprovalDate(new DateTime());
-        $dataProtectionImpactAssessment->setApprovalComments($comments);
-
-        // Set next review date
-        if ($dataProtectionImpactAssessment->getReviewFrequencyMonths() > 0) {
-            $nextReview = new DateTime();
-            $nextReview->modify('+' . $dataProtectionImpactAssessment->getReviewFrequencyMonths() . ' months');
-            $dataProtectionImpactAssessment->setNextReviewDate($nextReview);
-        }
-
-        $this->entityManager->flush();
-        $this->lifecycleService->transition($dataProtectionImpactAssessment, 'dpia_lifecycle', 'approve', $user);
+        // S12: approver, approval date, comment and next review date are written by the
+        // lifecycle step itself (LifecycleEvidenceStamper) — only after the role check passed.
+        $this->lifecycleService->transition($dataProtectionImpactAssessment, 'dpia_lifecycle', 'approve', $user, $comments);
 
         $this->auditLogger->logCustom(
             'dpia.approved',
@@ -366,10 +356,8 @@ final class DataProtectionImpactAssessmentService
             );
         }
 
-        $dataProtectionImpactAssessment->setApprover($user);
-        $dataProtectionImpactAssessment->setRejectionReason($reason);
-
-        $this->entityManager->flush();
+        // S12: approver and rejection reason are stamped by the step (LifecycleEvidenceStamper),
+        // so a refused step leaves no evidence behind.
         $this->lifecycleService->transition($dataProtectionImpactAssessment, 'dpia_lifecycle', 'reject', $user, $reason);
 
         $this->auditLogger->logCustom(

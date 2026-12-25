@@ -7,7 +7,7 @@ library:
   subtitle: 'BSI IT-Grundschutz und TISAX VDA ISA via YAML importieren und rund-triphaft exportieren.'
 
   section:
-    available: 'Verfuegbare Library-YAMLs'
+    available: 'Verfügbare Library-YAMLs'
     imported: 'Importierte Frameworks'
 
   table:
@@ -20,12 +20,12 @@ library:
 
   action:
     import: 'Importieren'
-    import_super_admin_only: 'Import nur fuer Super-Admins verfuegbar (systemweite Operation).'
+    import_super_admin_only: 'Import nur für Super-Admins verfügbar (systemweite Operation).'
     export_yaml: 'Als YAML exportieren'
     export_csv: 'Als CSV exportieren'
-    back: 'Zurueck zur Uebersicht'
+    back: 'Zurück zur Übersicht'
     file: 'Datei'
-    open_byo_wizard: 'BYO-Import-Assistent oeffnen'
+    open_byo_wizard: 'BYO-Import-Assistent öffnen'
 
   status_badge:
     skeleton_only: 'Nur Skelett'
@@ -37,7 +37,7 @@ library:
     no_yamls: 'Keine Library-YAMLs gefunden'
     no_yamls_desc: 'Bitte YAML-Dateien unter fixtures/library/frameworks/ ablegen.'
     no_imports: 'Noch keine Frameworks importiert'
-    no_imports_desc: 'Importieren Sie ein Framework ueber die verfuegbaren Library-YAMLs.'
+    no_imports_desc: 'Importieren Sie ein Framework über die verfügbaren Library-YAMLs.'
 
   import_result:
     title: 'Import-Ergebnis: %type%'
@@ -64,6 +64,6 @@ library:
 
   error:
     file_not_found: 'YAML-Datei nicht gefunden: %path%'
-    invalid_metadata: 'Ungueltige Metadaten im YAML-File.'
+    invalid_metadata: 'Ungültige Metadaten im YAML-File.'
     framework_not_found: 'Framework nicht gefunden.'
     import_failed: 'Import fehlgeschlagen: %message%'

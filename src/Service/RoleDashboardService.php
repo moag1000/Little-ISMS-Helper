@@ -301,7 +301,7 @@ class RoleDashboardService
         $attentionItems = $this->buildAttentionItems($tenant);
 
         // Build executive summary text
-        $executiveSummaryData = $this->buildExecutiveSummary($overallCompliance, $highCriticalRisks, $stats);
+        $executiveSummaryData = $this->metrics->executiveSummary($overallCompliance, $highCriticalRisks, $stats);
 
         // Current quarter info
         $currentQuarter = (int) ceil((int) date('n') / 3);
@@ -317,10 +317,13 @@ class RoleDashboardService
                 'overall_compliance' => $overallCompliance,
                 'total_risks' => count($this->tenantRecords->all($this->riskRepository, null)),
                 'critical_risks' => $highCriticalRisks,
-                'incidents_ytd' => $stats['incidents_total'] ?? 0,
+                // null = not counted (no tenant / no data source): the board shows "—", never a good-looking 0.
+                'incidents_ytd' => $tenant instanceof Tenant
+                    ? $this->incidentRepository->countDetectedSince($tenant, new \DateTimeImmutable('first day of january this year'))
+                    : null,
                 'controls_implemented' => $stats['compliancePercentage'],
-                'audits_completed' => $stats['audits_completed'] ?? 0,
-                'audits_planned' => $stats['audits_planned'] ?? 0,
+                'audits_completed' => $this->metrics->kpiValue('audits_completed_ytd'),
+                'audits_planned' => $this->metrics->kpiValue('planned_audits'),
             ],
 
             // Trend indicators
@@ -420,37 +423,6 @@ class RoleDashboardService
     /**
      * Build executive summary data
      */
-    private function buildExecutiveSummary(float $compliance, int $criticalRisks, array $stats): array
-    {
-        $achievements = [];
-        $concerns = [];
-
-        // Achievements
-        if ($compliance >= 80) {
-            $achievements[] = 'Compliance-Ziel von 80% erreicht';
-        }
-        if (($stats['controls_implemented'] ?? 0) > 90) {
-            $achievements[] = 'Über 90% der Maßnahmen implementiert';
-        }
-
-        // Concerns
-        if ($criticalRisks > 0) {
-            $concerns[] = $criticalRisks . ' kritische Risiken erfordern Aufmerksamkeit';
-        }
-        if (($stats['incidents_open'] ?? 0) > 5) {
-            $concerns[] = 'Erhöhte Anzahl offener Vorfälle';
-        }
-
-        // Security posture description
-        $postureLevel = $compliance >= 80 ? 'gut' : ($compliance >= 60 ? 'akzeptabel' : 'verbesserungswürdig');
-
-        return [
-            'security_posture' => "Die aktuelle Sicherheitslage ist {$postureLevel} mit einer Gesamtkonformität von {$compliance}%.",
-            'achievements' => $achievements,
-            'concerns' => $concerns,
-        ];
-    }
-
     // ==================== Private Helper Methods ====================
 
     private function getCriticalRisks(int $limit): array

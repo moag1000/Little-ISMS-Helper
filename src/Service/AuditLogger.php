@@ -433,6 +433,13 @@ class AuditLogger
             $auditLog->setNewValues(json_encode($this->sanitizeValues($newValues, $entityType), JSON_UNESCAPED_UNICODE));
         }
 
+        // Inside batched(): the row is complete, it is written with its siblings (S50).
+        if ($this->batch !== null && !$strict) {
+            $this->batch[] = $auditLog;
+
+            return;
+        }
+
         // Persist and flush the audit log immediately
         // This is necessary because we're in a Doctrine event listener (postPersist, postUpdate, etc.)
         // which runs AFTER the main flush(). Without this flush(), the audit log would never be saved.
@@ -485,6 +492,70 @@ class AuditLogger
             $this->logger?->warning('Audit log row not written', [
                 'action' => $action,
                 'entity_type' => $entityType,
+                'error' => $e::class . ': ' . $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Rows of the running {@see batched()} call, null outside of one.
+     *
+     * @var list<AuditLog>|null
+     */
+    private ?array $batch = null;
+
+    /**
+     * Runs $work and writes every non-strict row it logs together after it: one transaction, one chain lock, one
+     * flush (S50). Callers that log rows for many records at once (the Doctrine subscriber after a flush that
+     * created hundreds of audited rows) otherwise flush once per row, each flush scanning the whole unit of work.
+     * A strict row is still written at once, inside the caller's transaction.
+     */
+    public function batched(callable $work): void
+    {
+        if ($this->batch !== null) {
+            $work();
+
+            return;
+        }
+        $this->batch = [];
+        try {
+            $work();
+        } finally {
+            $rows = $this->batch;
+            $this->batch = null;
+            $this->writeRows($rows);
+        }
+    }
+
+    /** @param list<AuditLog> $rows */
+    private function writeRows(array $rows): void
+    {
+        if ($rows === [] || !$this->entityManager->isOpen()) {
+            return;
+        }
+        try {
+            $write = function () use ($rows): void {
+                foreach ($rows as $row) {
+                    $this->entityManager->persist($row);
+                }
+                $this->entityManager->flush();
+                foreach ($rows as $row) {
+                    $this->entityManager->detach($row);
+                }
+            };
+            if ($this->integrityService !== null) {
+                $this->integrityService->writeSignedBatch($rows, $write);
+            } else {
+                $write();
+            }
+        } catch (\Throwable $e) {
+            foreach ($rows as $row) {
+                if ($this->entityManager->isOpen() && $this->entityManager->contains($row)) {
+                    $this->entityManager->detach($row);
+                }
+            }
+            $this->logger?->warning('Audit log rows not written', [
+                'rows' => count($rows),
                 'error' => $e::class . ': ' . $e->getMessage(),
             ]);
         }
