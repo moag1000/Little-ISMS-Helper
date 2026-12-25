@@ -645,7 +645,7 @@ class AuditLogger
         if (is_object($value)) {
             try {
                 $value = json_decode((string) json_encode($value), true);
-            } catch (\Throwable) {
+            } catch (\Throwable) { // @phpstan-ignore catch.neverThrown (json_encode loads a lazy Doctrine proxy, which throws)
                 // A relation whose row is gone (removed by plain SQL meanwhile): the entry says so, the flush goes on.
                 return '[unavailable]';
             }
