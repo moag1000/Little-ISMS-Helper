@@ -1402,7 +1402,7 @@ policy_wizard:
                 gspp: 'BSI Grundschutz++'
                 c5: 'BSI C5:2020'
                 gdpr: 'GDPR (Regulation (EU) 2016/679)'
-                iso27701: 'ISO/IEC 27701'
+                iso27701: 'ISO/IEC 27701:2019 (clause numbers not checked against the standard)'
                 soc2: 'SOC 2 (Trust Services Criteria)'
                 tisax: 'TISAX (VDA ISA)'
                 bcm: 'ISO 22301 (business continuity)'

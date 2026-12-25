@@ -142,6 +142,24 @@ final class PolicyRevisionKindTest extends KernelTestCase
     }
 
     #[Test]
+    public function aHandEditedPolicyNamesTheEditInTheProposalAndTheSuccessorKeepsTheTrace(): void
+    {
+        $container = self::getContainer();
+        $kind = $container->get(PolicyRevisionKind::class);
+        $ids = $container->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'access_control');
+        $document = $this->em->find(Document::class, $ids[0]);
+        self::assertInstanceOf(Document::class, $document);
+        $document->setSubstitutionVariables(array_merge($document->getSubstitutionVariables() ?? [], ['_text_hash' => 'older-wording']));
+        $document->setPolicyBodyEditedAt(new \DateTimeImmutable('2026-12-01'));
+        $this->em->flush();
+
+        $drafts = iterator_to_array($kind->generate($this->tenant), false);
+        self::assertCount(1, $drafts);
+        self::assertStringContainsString('01.12.2026', $drafts[0]->rationale, 'the hand edit is named before anyone accepts');
+        self::assertStringContainsString('von Hand', $drafts[0]->rationale);
+    }
+
+    #[Test]
     public function aNormTheOrganisationIsSubjectToSinceTheRunYieldsARevisionWithThatNorm(): void
     {
         $container = self::getContainer();

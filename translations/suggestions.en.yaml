@@ -265,6 +265,8 @@ suggestions:
             rationale: 'The policy is no longer up to date: %changes%. Accepting creates a new draft; the approved version applies until the draft is approved.'
             change: '%value%: %from% → %to%'
             text_changed: 'The wording of the template was revised'
+            hand_edited_approved: 'The text of the approved version was changed by hand on %date%. The new draft does not carry these changes; the changed version is kept as its predecessor and applies until the draft is approved. Please re-apply the changes in the draft by hand.'
+            hand_edited_draft: 'The draft was changed by hand on %date%. Accepting leaves your text as it is; new values and new wording are not in it and have to be re-applied by hand.'
         risk_residual:
             title: 'Enter residual risk for %risk%'
             rationale: 'Inherent %inherent%, residual %from% → %to%. %basis%'

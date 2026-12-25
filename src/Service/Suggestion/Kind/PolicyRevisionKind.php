@@ -99,12 +99,25 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
                 $changes,
             );
 
+            $rationale = $this->text->t($tenant, 'suggestions.text.policy_revision.rationale', [
+                '%changes%' => implode('; ', $lines),
+            ]);
+            if ($document->hasPostGenerationEdits()) {
+                // Hand edits never vanish unseen: the text says what happens to them before anyone accepts.
+                $edited = $document->getPolicyBodyEditedAt();
+                $rationale .= ' ' . $this->text->t(
+                    $tenant,
+                    $document->getStatus() === DocumentStatus::Draft->value
+                        ? 'suggestions.text.policy_revision.hand_edited_draft'
+                        : 'suggestions.text.policy_revision.hand_edited_approved',
+                    ['%date%' => $edited?->format('d.m.Y') ?? ''],
+                );
+            }
+
             yield new SuggestionDraft(
                 subject: $document,
                 title: $this->text->t($tenant, 'suggestions.text.policy_revision.title', ['%policy%' => $title]),
-                rationale: $this->text->t($tenant, 'suggestions.text.policy_revision.rationale', [
-                    '%changes%' => implode('; ', $lines),
-                ]),
+                rationale: $rationale,
                 payload: ['changes' => array_column($changes, 'to', 'variable')],
             );
         }
