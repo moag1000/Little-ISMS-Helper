@@ -299,6 +299,13 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Richtlinien: ein Meldeweg aus dem Sicherheitsprofil, „sofort“ statt „unverzüglich“ bei Meldungen von Beschäftigten (keine Migration, kein Befehl).**
+  Unter „Sicherheitsprofil“ (`/policy-profile`) gibt es den Wert „Meldeweg für Sicherheitsereignisse“ (Rufnummer, Postfach oder Seite; eine Zeile, höchstens 200 Zeichen).
+  Die ISO-Richtlinientexte nennen ihn überall gleich, statt von „bekannten Meldewegen“ zu sprechen. Ist er nicht gesetzt, steht „[zu ergänzen: isms.report.channel]“
+  im Text, und die Richtlinie lässt sich nicht freigeben, bis er gesetzt und der Text neu erzeugt ist. Meldungen von Beschäftigten und Lieferanten gelten „sofort“
+  (Leitlinie, Abschnitt Zeitbegriffe), weil mit ihrer Kenntnis die gesetzlichen Fristen laufen; „unverzüglich“ bleibt für das, was die Organisation Behörden schuldet.
+  Bereits freigegebene Richtlinien ändern sich nicht von selbst: Wert setzen, Richtlinie neu erzeugen (Überarbeitungsvorschlag) und freigeben.
+
 - **Richtlinien-Freigabe: eine Wahrheit, nur definierte Rollen (Migration `Version20261225120000_PolicyTemplateApproverRolesDefined`, läuft automatisch).**
   Freigeben und Veröffentlichen einer Richtlinie bleibt bei CISO oder Leitung (ROLE_CISO, ROLE_TOP_MGMT; Admins über den CISO).
   Die Auswahl „Freigabe“ im Richtlinien-Assistenten bot bisher Konzern-CISO, DSB und Admins an, also Personen, die nicht

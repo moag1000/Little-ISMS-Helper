@@ -90,7 +90,14 @@ class PolicyProfileController extends AbstractController
             if (\array_key_exists($key, $values) && $values[$key] !== '') {
                 $def = $this->catalog->get($key);
                 $raw = $values[$key];
-                $profile->setValue($key, $def->type === 'int' ? (int) $raw : (string) $raw);
+                $value = match ($def->type) {
+                    'int' => (int) $raw,
+                    'string' => $this->cleanText((string) $raw),
+                    default => (string) $raw,
+                };
+                if ($value !== '') {
+                    $profile->setValue($key, $value);
+                }
             }
         }
         // "sofort" longer than "zeitnah" would contradict itself in every policy: refused, nothing saved.
@@ -118,6 +125,16 @@ class PolicyProfileController extends AbstractController
             'rows' => $rows,
             'frameworks' => $frameworks,
         ]);
+    }
+
+    /**
+     * A free-text value goes into policy texts: one line, no template braces, bounded (R7: input is hostile).
+     */
+    private function cleanText(string $raw): string
+    {
+        $one = trim((string) preg_replace('/\s+/u', ' ', str_replace(['{', '}'], '', $raw)));
+
+        return mb_substr($one, 0, 200);
     }
 
     private function loadOrCreate(): OrganizationSecurityProfile
