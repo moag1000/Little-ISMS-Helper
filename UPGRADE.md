@@ -302,6 +302,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
   verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
   Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
+- **Krisenteam und BC-Pläne: eine Liste statt zwei (Migration, automatisch nach dem Deploy).**
+  Das Krisenteam-Formular schrieb die Pläne in eine eigene Tabelle (`crisis_team_bcp`), die Planseite las eine andere
+  (`bc_plan_crisis_team`); ein dort gesetztes Team war auf dem Plan nicht zu sehen. Die Migration übernimmt alle Paare
+  in die Liste des Plans und entfernt die alte Tabelle; es geht nichts verloren. Im Krisenteam-Formular steht das Feld
+  „BC-Pläne“ jetzt auf dieser einen Liste.
+
 - **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
   Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
   Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll

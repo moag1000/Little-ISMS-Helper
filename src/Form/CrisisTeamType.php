@@ -218,7 +218,8 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
             ])
-            ->add('businessContinuityPlans', EntityType::class, [
+            ->add('bcPlans', EntityType::class, [
+                'by_reference' => false,
                 'label' => 'crisis_team.field.business_continuity_plans',
                 'class' => BusinessContinuityPlan::class,
                 'choice_label' => 'name',
@@ -321,7 +322,7 @@ final class CrisisTeamType extends AbstractType implements SectionMapInterface
                 'escalationMatrix',
             ],
             'activation' => [
-                'businessContinuityPlans',
+                'bcPlans',
                 'activationCount',
                 'lastActivatedAt',
                 'notes',

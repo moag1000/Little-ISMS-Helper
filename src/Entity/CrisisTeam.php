@@ -217,16 +217,7 @@ class CrisisTeam
     private ?DateTimeImmutable $nextTrainingAt = null;
 
     /**
-     * Related business continuity plans (legacy unidirectional — kept for backward compat)
-     *
-     * @var Collection<int, BusinessContinuityPlan>
-     */
-    #[ORM\ManyToMany(targetEntity: BusinessContinuityPlan::class)]
-    #[ORM\JoinTable(name: 'crisis_team_bcp')]
-    private Collection $businessContinuityPlans;
-
-    /**
-     * BC Plans that have assigned this team (inverse side of BCP.crisisTeams)
+     * BC Plans that have assigned this team (inverse side of BCP.crisisTeams — the one list of a plan's teams; the form writes it through the owning side)
      *
      * @var Collection<int, BusinessContinuityPlan>
      */
@@ -272,7 +263,6 @@ class CrisisTeam
 
     public function __construct()
     {
-        $this->businessContinuityPlans = new ArrayCollection();
         $this->bcPlans = new ArrayCollection();
         $this->teamLeaderDeputyPersons = new ArrayCollection();
         $this->deputyLeaderDeputyPersons = new ArrayCollection();
@@ -678,29 +668,6 @@ class CrisisTeam
         return $this;
     }
 
-    /**
-     * @return Collection<int, BusinessContinuityPlan>
-     */
-    public function getBusinessContinuityPlans(): Collection
-    {
-        return $this->businessContinuityPlans;
-    }
-
-    public function addBusinessContinuityPlan(BusinessContinuityPlan $businessContinuityPlan): static
-    {
-        if (!$this->businessContinuityPlans->contains($businessContinuityPlan)) {
-            $this->businessContinuityPlans->add($businessContinuityPlan);
-        }
-
-        return $this;
-    }
-
-    public function removeBusinessContinuityPlan(BusinessContinuityPlan $businessContinuityPlan): static
-    {
-        $this->businessContinuityPlans->removeElement($businessContinuityPlan);
-        return $this;
-    }
-
     public function getDocumentation(): ?array
     {
         return $this->documentation;
@@ -820,13 +787,16 @@ class CrisisTeam
     {
         if (!$this->bcPlans->contains($bcPlan)) {
             $this->bcPlans->add($bcPlan);
+            $bcPlan->addCrisisTeam($this);
         }
         return $this;
     }
 
     public function removeBcPlan(BusinessContinuityPlan $bcPlan): static
     {
-        $this->bcPlans->removeElement($bcPlan);
+        if ($this->bcPlans->removeElement($bcPlan)) {
+            $bcPlan->removeCrisisTeam($this);
+        }
         return $this;
     }
 
