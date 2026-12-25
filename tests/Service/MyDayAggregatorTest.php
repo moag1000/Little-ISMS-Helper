@@ -9,7 +9,7 @@ use App\Entity\Document;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\DocumentRepository;
-use App\Repository\PolicyAcknowledgementRepository;
+use App\Tests\Stub\PolicyAckServiceFactory;
 use App\Repository\UserRepository;
 use App\Repository\WizardSessionRepository;
 use App\Repository\WorkflowInstanceRepository;
@@ -43,7 +43,8 @@ final class MyDayAggregatorTest extends TestCase
 {
     private MockObject $tenantContext;
     private MockObject $workflowInstances;
-    private MockObject $policyAckRepo;
+    /** @var list<Document> */
+    private array $ackDocuments = [];
     private MockObject $documentRepo;
     private MockObject $wizardSessionRepo;
     private MockObject $complianceAnalytics;
@@ -57,7 +58,6 @@ final class MyDayAggregatorTest extends TestCase
     {
         $this->tenantContext = $this->createMock(TenantContext::class);
         $this->workflowInstances = $this->createMock(WorkflowInstanceRepository::class);
-        $this->policyAckRepo = $this->createMock(PolicyAcknowledgementRepository::class);
         $this->documentRepo = $this->createMock(DocumentRepository::class);
         $this->wizardSessionRepo = $this->createMock(WizardSessionRepository::class);
         $this->complianceAnalytics = $this->createMock(ComplianceAnalyticsService::class);
@@ -73,7 +73,7 @@ final class MyDayAggregatorTest extends TestCase
         return new MyDayAggregator(
             $this->tenantContext,
             $this->workflowInstances,
-            $this->policyAckRepo,
+            PolicyAckServiceFactory::create($this, $this->ackDocuments, $this->users),
             $this->documentRepo,
             $this->wizardSessionRepo,
             $this->complianceAnalytics,
@@ -142,6 +142,24 @@ final class MyDayAggregatorTest extends TestCase
 
         self::assertSame(0, $result['summary']['acknowledgements']);
         self::assertSame([], $result['deadline_buckets']);
+    }
+
+    #[Test]
+    public function publishedPolicyForAudienceMemberIsListedOthersDoNotSeeIt(): void
+    {
+        $tenant = $this->createTenant(1);
+        $user = $this->createUser(11, $tenant, ['ROLE_USER']);
+        $outsider = $this->createUser(12, $this->createTenant(2), ['ROLE_USER']);
+        $this->users = [$user, $outsider];
+        $document = (new Document())->setTenant($tenant)->setStatus('published');
+        $document->setRequiresAcknowledgement(true);
+        $this->ackDocuments = [$document];
+        $this->tenantContext->method('getCurrentTenant')->willReturn($tenant);
+        $this->urls->method('generate')->willReturn('/policy-ack/inbox');
+        $this->stubEmpty();
+
+        self::assertSame(1, $this->aggregator()->aggregate($user)['summary']['acknowledgements']);
+        self::assertSame(0, $this->aggregator()->aggregate($outsider)['summary']['acknowledgements'], 'Not in the audience of this tenant.');
     }
 
     #[Test]
@@ -244,7 +262,6 @@ final class MyDayAggregatorTest extends TestCase
                 $mock->method($method)->willReturn([]);
             }
         }
-        $this->stubEmptyDocumentQuery();
     }
 
     private function createTenant(int $id): Tenant
@@ -267,16 +284,5 @@ final class MyDayAggregatorTest extends TestCase
             $user->setTenant($tenant);
         }
         return $user;
-    }
-
-    private function stubEmptyDocumentQuery(): void
-    {
-        $qb = $this->createMock(QueryBuilder::class);
-        $qb->method('andWhere')->willReturnSelf();
-        $qb->method('setParameter')->willReturnSelf();
-        $query = $this->createMock(Query::class);
-        $query->method('getResult')->willReturn([]);
-        $qb->method('getQuery')->willReturn($query);
-        $this->documentRepo->method('createQueryBuilder')->willReturn($qb);
     }
 }

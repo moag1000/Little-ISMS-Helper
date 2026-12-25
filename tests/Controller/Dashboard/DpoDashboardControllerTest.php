@@ -9,6 +9,7 @@ use App\Entity\DataBreach;
 use App\Entity\DataProtectionImpactAssessment;
 use App\Entity\ProcessingActivity;
 use App\Entity\Tenant;
+use App\Lifecycle\DeletionPolicy;
 use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\DataBreachRepository;
 use App\Repository\DataProtectionImpactAssessmentRepository;
@@ -105,6 +106,7 @@ class DpoDashboardControllerTest extends TestCase
             $this->frameworkRepository,
             $this->moduleConfiguration,
             $this->createStub(DataSubjectRequestRepository::class),
+            $this->createConfiguredStub(DeletionPolicy::class, ['endStatesOf' => ['closed']]),
         );
         $this->controller->setContainer($this->container);
     }
