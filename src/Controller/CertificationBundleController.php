@@ -14,6 +14,7 @@ use App\Service\CertBundleReadinessService;
 use App\Service\Export\CertificationBundleExporter;
 use App\Service\TenantContext;
 use DateTimeImmutable;
+use App\Util\InputDate;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -388,15 +389,7 @@ class CertificationBundleController extends AbstractController
         $activeFrameworks = $this->frameworkRepository->findActiveFrameworks();
         $selectedCodes = $this->resolveFrameworkCodes($request, $activeFrameworks);
 
-        $asOfDate = null;
-        $asOfRaw = (string) $request->request->get('as_of_date', '');
-        if ($asOfRaw !== '') {
-            try {
-                $asOfDate = new DateTimeImmutable($asOfRaw);
-            } catch (\Throwable) {
-                $asOfDate = null;
-            }
-        }
+        $asOfDate = InputDate::parse($request->request->get('as_of_date', ''));
 
         $includeOnly = null;
         $rawSubsidiaryIds = $request->request->all('subsidiary_ids');
@@ -478,15 +471,7 @@ class CertificationBundleController extends AbstractController
         $activeFrameworks = $this->frameworkRepository->findActiveFrameworks();
         $selectedCodes = $this->resolveFrameworkCodes($request, $activeFrameworks);
 
-        $asOfRaw = (string) $request->request->get('as_of_date', '');
-        $asOfDate = null;
-        if ($asOfRaw !== '') {
-            try {
-                $asOfDate = (new DateTimeImmutable($asOfRaw))->format('Y-m-d');
-            } catch (\Throwable) {
-                $asOfDate = null;
-            }
-        }
+        $asOfDate = InputDate::parse($request->request->get('as_of_date', ''))?->format('Y-m-d');
 
         $subsidiaryIds = null;
         $rawSubsidiaryIds = $request->request->all('subsidiary_ids');

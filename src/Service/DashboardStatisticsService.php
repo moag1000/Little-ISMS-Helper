@@ -856,8 +856,8 @@ class DashboardStatisticsService
                     'unit' => '',
                     'status' => $high === 0 ? 'good' : ($high > 10 ? 'warning' : 'info'),
                 ];
-            } catch (\Throwable) {
-                // gap analysis optional
+            } catch (\Throwable $e) {
+                $this->logger?->warning('Dashboard gap-count KPIs (optional) unavailable: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 
