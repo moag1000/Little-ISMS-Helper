@@ -754,12 +754,13 @@ class CrisisTeam
     }
 
     /**
-     * Check if team is properly configured
+     * Check if team is properly configured. The roster counts as present with either list: the form edits only
+     * the typed Person roster, so a team made there must not stay "unconfigured" because the legacy JSON is empty.
      */
     public function isProperlyConfigured(): bool
     {
         return $this->teamLeader instanceof User
-            && $this->members !== []
+            && $this->getEffectiveMemberCount() > 0
             && $this->primaryPhone !== null
             && $this->primaryEmail !== null;
     }

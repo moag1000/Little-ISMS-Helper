@@ -38,7 +38,7 @@ use App\Service\Import\Schema\ImportSchemaProviderInterface;
  * Excluded by design: id, tenant, timestamps (createdAt/updatedAt), lifecycle-
  * owned status, computed fields (businessImpactScore, processRiskLevel, …), and
  * M:N collections without a single human lookup field — upstreamProcesses,
- * downstreamProcesses, upstreamDependencies, dependentProcesses, supportingAssets,
+ * downstreamProcesses, supportingAssets,
  * identifiedRisks, incidents, processOwnerDeputyPersons.
  */
 final class BusinessProcessImportSchemaProvider implements ImportSchemaProviderInterface

@@ -49,7 +49,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *   php bin/console app:policy-wizard:seed-privacy --dry-run
  *
  * Mirrors {@see SeedDoraPolicyTemplatesCommand} and
- * {@see SeedBsiPolicyTemplatesCommand} in shape so downstream
+ * the removed SeedBsiPolicyTemplatesCommand in shape so downstream
  * wizard tooling can treat all standards uniformly.
  */
 #[AsCommand(

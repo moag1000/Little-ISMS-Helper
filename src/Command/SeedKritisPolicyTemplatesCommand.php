@@ -55,7 +55,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *   php bin/console app:policy-wizard:seed-kritis --force
  *   php bin/console app:policy-wizard:seed-kritis --dry-run
  *
- * Spiegelt {@see SeedBsiPolicyTemplatesCommand} in der Form,
+ * Spiegelt the removed SeedBsiPolicyTemplatesCommand in der Form,
  * sodass Wizard-Tooling beide Standards uniform behandeln kann.
  * Trennung als eigener Standard `kritis` (statt BSI-Sub-Standard) waehlt
  * klare Sektor-Aktivierung via IndustryPresetBundle (z.B. preset

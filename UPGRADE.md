@@ -303,6 +303,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Die „Richtlinie zum Umgang mit Informationen und Werten“ hat jetzt Teil A „Was für alle Beschäftigten gilt“ (Abschnitte 4 bis 19, ohne Normbausteine rund 1320 Wörter) und Teil B „Verfahren und Verantwortlichkeiten“ (Abschnitte 20 bis 35, rund 1200 Wörter) hinter dem gemeinsamen Anfang (Abschnitte 1 bis 3, rund 290 Wörter). Die Abschnitte sind umsortiert und neu nummeriert, kein Satz wurde gekürzt; die Normtabelle führt die neuen Nummern. Bestätigen müssen alle Beschäftigten Teil A; wer eine in Teil B genannte Rolle innehat, nimmt Teil B für diese Rolle zur Kenntnis. Das System führt weiter eine Bestätigung je Dokument und Version, einen eigenen Nachweis für Teil B gibt es nicht, weil die Rollen dort Verantwortungen und keine Systemrollen sind. Bereits erzeugte und freigegebene Fassungen bleiben unverändert und gelten mit ihren Bestätigungen weiter; sie bekommen einmal den Vorschlag „Wortlaut der Vorlage überarbeitet“.
   Wer im Assistenten **DORA** wählt (gemeint: Finanzunternehmen), bekommt keine NIS-2-Sätze und keine NIS-2-Zeilen in der Normtabelle mehr: § 28 Abs. 6 Nr. 1 BSIG (gelesen am 2026-12-25, Stand BGBl. 2026 I Nr. 364) nimmt solche Unternehmen von §§ 30, 31, 32, 35, 36, 38 und 39 BSIG aus, DORA ist lex specialis zur Richtlinie (EU) 2022/2555 (Erwägungsgrund 16 der Verordnung (EU) 2022/2554, Art. 4 Abs. 1 der Richtlinie), und die Durchführungsverordnung (EU) 2024/2690 betrifft nur andere Einrichtungsarten. Wer zugleich Pflichten außerhalb des Finanzteils hat, steht hier nicht belegt da und muss das fachlich entscheiden.
 
+- **Sieben veraltete Seeder entfallen** (`app:policy-wizard:seed-bcm|bsi|c5|iso27701|nis2|soc2|tisax`). Sie waren seit 3.11 als
+  ersetzt markiert (die verwobenen ISO-Richtlinien liefern die Normabschnitte zur Laufzeit); bereits angelegte Vorlagen
+  bleiben unverändert. Eine Handlung ist nicht nötig; Skripte, die diese Befehle aufrufen, entfernen sie.
 - **Richtlinie zu Sicherheitsvorfällen: eine Meldekette je Normenauswahl, DSGVO-Fristen im Text (keine Migration, kein Befehl).**
   Gelesen am 2026-12-25 bei gesetze-im-internet.de (BSIG vom 2.12.2025, BGBl. 2025 I Nr. 301, zuletzt geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I Nr. 364): § 28 Abs. 6 Nr. 1 nimmt Finanzunternehmen nach DORA aus §§ 30, 31, 32, 35, 36, 38 und 39 BSIG aus.
   Wer im Assistenten NIS-2 **und** DORA wählt, bekommt deshalb nur noch die DORA-Meldekette (Fristen nach der Delegierten Verordnung (EU) 2025/301 Art. 5); die NIS-2-Kette gibt es nur noch ohne DORA und folgt dem Wortlaut von § 32 BSIG
@@ -331,6 +334,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
   verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
   Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
+- **Geschäftsprozess: eine Vorgänger-Liste statt zwei (Migration, automatisch nach dem Deploy).** Neben der Liste, die
+  Formular und Prozessseite nutzen (`business_process_dependencies_upstream`), gab es eine zweite, nirgends gelesene
+  (`business_process_dependencies`). Die Migration übernimmt ihre Paare in die genutzte Liste und entfernt sie.
+  Krisenteam: „Ausreichend konfiguriert“ zählt jetzt auch die Personen-Liste (das Formular schreibt nur sie).
 - **Krisenteam und BC-Pläne: eine Liste statt zwei (Migration, automatisch nach dem Deploy).**
   Das Krisenteam-Formular schrieb die Pläne in eine eigene Tabelle (`crisis_team_bcp`), die Planseite las eine andere
   (`bc_plan_crisis_team`); ein dort gesetztes Team war auf dem Plan nicht zu sehen. Die Migration übernimmt alle Paare

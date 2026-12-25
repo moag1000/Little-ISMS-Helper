@@ -105,9 +105,8 @@ src/Service/BsiGrundschutzCheckService.php
 
 8 Policy-Koerper (policy bodies) sind in v3.5 verfasst und seeded.
 
-Ladebefehl: `php bin/console app:policy-wizard:seed-bsi`
-
-Datei: `src/Command/SeedBsiPolicyTemplatesCommand.php`
+Der Seeder `app:policy-wizard:seed-bsi` ist entfallen; die BSI-Abschnitte kommen zur Laufzeit aus den verwobenen
+ISO-Richtlinien (`config/policy_norm_map.yaml`). Bereits angelegte Vorlagen bleiben gültig.
 
 | Key | Thema |
 |---|---|

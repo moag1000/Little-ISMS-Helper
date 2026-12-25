@@ -268,18 +268,6 @@ parameters:
 			message: '#^Comparison operation "\>\=" between int\<2, max\> and 2 is always true\.$#'
 			identifier: greaterOrEqual.alwaysTrue
 			count: 1
-			path: src/Command/SeedBsiPolicyTemplatesCommand.php
-
-		-
-			message: '#^Comparison operation "\>\=" between int\<2, max\> and 2 is always true\.$#'
-			identifier: greaterOrEqual.alwaysTrue
-			count: 1
-			path: src/Command/SeedC5PolicyTemplatesCommand.php
-
-		-
-			message: '#^Comparison operation "\>\=" between int\<2, max\> and 2 is always true\.$#'
-			identifier: greaterOrEqual.alwaysTrue
-			count: 1
 			path: src/Command/SeedKritisPolicyTemplatesCommand.php
 
 		-
