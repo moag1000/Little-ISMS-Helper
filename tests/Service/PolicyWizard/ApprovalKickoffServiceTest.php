@@ -47,12 +47,14 @@ final class ApprovalKickoffServiceTest extends TestCase
     }
 
     #[Test]
-    public function aSandboxRunSubmitsNothing(): void
+    public function aSandboxOrTargetedRunSubmitsNothing(): void
     {
         $this->lifecycle->expects(self::never())->method('transition');
         $this->auditLogger->expects(self::never())->method('logCustom');
 
-        self::assertFalse($this->service->kickoff($this->document(102, WizardStepKeys::MODE_SANDBOX), $this->createStub(User::class)));
+        foreach ([WizardStepKeys::MODE_SANDBOX, WizardStepKeys::MODE_TARGETED] as $mode) {
+            self::assertFalse($this->service->kickoff($this->document(102, $mode), $this->createStub(User::class)));
+        }
     }
 
     #[Test]

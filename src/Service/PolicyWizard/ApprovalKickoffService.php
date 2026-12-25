@@ -15,11 +15,11 @@ use Throwable;
 /**
  * Policy wizard — approval kickoff for bulk runs.
  *
- * Every freshly generated policy of a (non-sandbox) run is submitted for review in the one
+ * Every freshly generated policy of a full run is submitted for review in the one
  * document lifecycle (`document_lifecycle`: draft → in_review). Who approves and publishes is
  * decided there: a policy document is approved by the CISO or top management
  * ({@see \App\Entity\Document::transitionRoles()}), publishing needs the second person
- * (four eyes). A single-topic run ends as a draft and takes the same steps by hand.
+ * (four eyes). A single-topic (targeted) run ends as a draft and takes the same steps by hand.
  *
  * Until 2026-12 a second, hand-written approval chain ("Policy Approval (W3)", a workflow row
  * only the CLI seeder `app:seed-policy-approval-workflow` wrote) ran beside it, and a run on an
@@ -42,14 +42,15 @@ final class ApprovalKickoffService
     }
 
     /**
-     * Submits the policy for review. Returns false when nothing was submitted (sandbox run,
+     * Submits the policy for review. Returns false when nothing was submitted (sandbox or targeted run,
      * policy no longer a draft, or the transition was refused).
      */
     public function kickoff(Document $document, User $initiator): bool
     {
         $run = $document->getGeneratedFromWizardRun();
-        if ($run !== null && $run->getMode() === WizardStepKeys::MODE_SANDBOX) {
-            // §6.4: a sandbox run never persists approval state.
+        if ($run !== null && $run->getMode() !== WizardStepKeys::MODE_FULL) {
+            // Sandbox (§6.4) never persists approval state; a targeted run (one topic) hands the
+            // person a draft to read first and submit themselves.
             return false;
         }
         if ($document->getStatus() !== 'draft') {

@@ -280,7 +280,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 ### Geändertes Verhalten
 
 - **Richtlinien-Assistent: eine Freigabe über den Dokument-Lebenszyklus (keine Migration, kein Befehl).**
-  Ein Mehrfach-Lauf reicht jede erzeugte Richtlinie jetzt zur Prüfung ein (`draft` → `in_review`); freigeben
+  Ein Lauf über alle Themen reicht jede erzeugte Richtlinie jetzt zur Prüfung ein (`draft` → `in_review`); freigeben
   (CISO oder Leitung) und veröffentlichen (zweite Person) läuft wie bei Einzelrichtlinien. Die zweite Kette
   „Policy Approval (W3)“ und der Befehl `app:seed-policy-approval-workflow` entfallen, ebenso
   `app:seed-incident-workflows`; auf einer Instanz ohne diesen Seed wurde die Freigabe bisher still übersprungen.
