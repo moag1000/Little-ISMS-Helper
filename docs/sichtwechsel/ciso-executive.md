@@ -1,107 +1,109 @@
-# CISO-Sicht — Executive in 30 Sekunden
+# CISO: Die Lage prüfen, den Vorfall freigeben und das Budget für die Leitung vorlegen
 
-> **Wer:** CISO mit 10+ Jahren Security-Verantwortung, Vorstandsberichterstattung, Budget- und Personalverantwortung.
-> **Denkweise:** Risk/Cost/Benefit vor Compliance-Perfektion. Business-Enabler, nicht Blockierer.
-> **Frust-Trigger:** Detailtiefe ohne Aggregation, fehlende Vergleiche (YoY, Benchmark), nicht quantifizierte Risiken.
->
-> Volle Persona-Definition: [`.claude/skills/persona-ciso-executive`](../../.claude/skills/persona-ciso-executive/)
+Dr. Markus Hoffmann ist CISO der Musterwerk GmbH, angemeldet mit `ROLE_CISO` (schließt `ROLE_MANAGER` ein). Gestern
+hat jemand im Vertrieb Zugangsdaten auf einer gefälschten Anmeldeseite eingegeben. Sabine Wagner bereitet die
+NIS-2-Frühwarnung vor, und der CISO muss die Sofortreaktion freigeben. Daneben wartet die Netztrennung zwischen Büro
+und Fertigung (48.000 €) auf die Leitung, und in knapp zwei Wochen kommt das Überwachungsaudit.
 
-[← Zurück zur Übersicht](README.md)
+[← Übersicht](README.md)
 
-Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Zahlen und leere Bereiche sind der Stand der Demo-Daten.
+## 1. Dr. Hoffmann verschafft sich einen Überblick
 
----
+![CISO-Dashboard mit Kennzahlen, Risiko in Euro und den fünf größten Risiken](img/ciso-executive/01-ciso-dashboard.png)
 
-## CISO-Dashboard
+Das CISO-Dashboard zeigt 65,5 % erfüllte Anforderungen, 66 % umgesetzte Maßnahmen, 8 hohe Risiken und den Trend
+„Stabil“. Unter „Risiko in Euro“ steht ein erwarteter Jahresschaden von 717.150 €. Alle 17 offenen Risiken sind mit
+Schadenshöhe und Häufigkeit bewertet. Die Top 5 führt „Ransomware verschlüsselt Fertigungs- und Dateiserver“ mit
+212.500 € an, gefolgt von „Phishing-Angriff auf Mitarbeiter“ mit 120.000 €. Ein Alva-Tipp meldet ein kritisches Asset
+ohne Risiko-Eintrag. Oben rechts wechselt „Leitungsansicht“ auf das Dashboard der Leitung.
 
-Seite `/dashboards/ciso`, Menü *Mein Cockpit*. Strategische Übersicht zur Informationssicherheit.
+## 2. Dr. Hoffmann gibt die Sofortreaktion frei
 
-![CISO-Dashboard](img/ciso-executive/ciso-dashboard.png)
+![Mein Tag mit Freigabe zum Phishing-Vorfall und vier Meldepflichten](img/ciso-executive/02-freigabe-vorfall.png)
 
-> *"Wo steht unser Reifegrad? Wie viele offene Top-Risiken trage ich aktuell im Report an den Vorstand? Kann ich das ohne ISB-Zuarbeit selbst ziehen?"*
+Unter „Freigaben für mich“ wartet der Phishing-Vorfall: Schritt „Immediate Response (CISO)“ des Ablaufs für Vorfälle
+mit hoher Schwere, mit „Genehmigen“ und „Ablehnen“. Darunter stehen dieselben vier Meldepflichten wie bei der ISB, die
+Frühwarnung mit „noch 3 h“. Das Etikett „72h-Frist“ steht auch an den Pflichten mit 24 Stunden und einem Monat
+([#1441](https://github.com/moag1000/Little-ISMS-Helper/issues/1441)).
 
-Im Bild: Alva-Tipps mit Handlungsbedarf (versäumte Meldefristen, genehmigte Richtlinien ohne Bestätigung, kritische Assets ohne Risiko-Eintrag), vier Kennzahlen (Gesamtkonformität, Control-Compliance, hohe Risiken, Risikotrend) und der Block „Risiko in Euro“ mit dem erwarteten Jahresschaden. Er braucht Schadenshöhe und Häufigkeit am Risiko. Die Demo hat dafür keine Werte („0 von 12 offenen Risiken“ bewertet), deshalb steht dort ein Strich. Darunter folgt die Standortkarte.
+## 3. Dr. Hoffmann prüft das größte Risiko
 
-Oben rechts wechselt die Schaltfläche „Leitungsansicht“ ins Leitungs-Dashboard.
+![Risiko Ransomware mit Asset, fünf Controls und zwei Nachweisen](img/ciso-executive/03-risiko-ransomware.png)
 
----
+Das Risiko ist in Behandlung, Verantwortlicher ist Thomas Becker. Vor Maßnahmen steht es bei „Critical (20)“, das
+Restrisiko bei „Mittleres Risiko (8)“. Fünf Controls sind verknüpft, ihr Umsetzungsgrad liegt zwischen 40 % und 100 %.
+Zwei Nachweise hängen daran, verknüpfte Vorfälle gibt es keine. Unter „Letzte Überprüfung“ steht der nächste Termin
+([#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448)).
 
-## Leitungs-Dashboard
+## 4. Dr. Hoffmann prüft den Plan, der das Risiko senken soll
 
-Seite `/dashboards/board` für die Rolle Leitung (`ROLE_TOP_MGMT`). Admins erben diese Rolle nicht; sie wird in der Benutzerverwaltung vergeben.
+![Behandlungsplan Netztrennung bei 60 % mit 61 Tagen bis zum Ziel](img/ciso-executive/04-behandlungsplan.png)
 
-![Leitungs-Dashboard](img/ciso-executive/board-dashboard.png)
+Der Behandlungsplan „Netz zwischen Büro und Fertigung trennen“ hat Priorität „Kritisch“, Thomas Becker ist
+verantwortlich. Er steht bei 60 % und hat noch 61 Tage bis zum Zieltermin. Verknüpft sind dasselbe Risiko und
+dieselben fünf Controls, darunter A.8.22 „Segregation of networks“. Der Plan steht schon auf „In Bearbeitung“, die
+Freigabe des Budgets liegt noch bei der Leitung.
 
-Links „Zu entscheiden“: Dinge, die die Leitung billigen muss, etwa Informationssicherheitsleitlinie, Risikokriterien, Erklärung zur Anwendbarkeit, Sicherheitsziele, Ressourcen und die Risikomanagementmaßnahmen nach NIS-2 (Art. 20 Abs. 1). Je Punkt gibt es „Vorlage erstellen“. Rechts „Letzte Entscheidungen“ (in der Demo leer). Oben rechts erzeugt „One-Pager (PDF)“ die Vorlage für die Sitzung. Darunter folgt „Was bei dir ansteht“.
+## 5. Dr. Hoffmann ordnet das Risiko in der Matrix ein
 
-NIS-2 Art. 20 verlangt, dass die Leitung die Risikomanagementmaßnahmen billigt und überwacht. Diese Seite hält fest, was gebilligt ist und was noch fehlt.
+![Risikomatrix nach ISO 27005, Wahrscheinlichkeit gegen Schadensauswirkung](img/ciso-executive/05-risikomatrix.png)
 
----
+Die Risikomatrix legt alle Risiken auf ein Raster aus Wahrscheinlichkeit und Schadensauswirkung. Die Zahl im Feld ist
+das Produkt beider Werte, die Farbe folgt den Schwellen der Organisation. Felder mit Risiken tragen einen Punkt, ein
+Klick darauf öffnet das Risiko. Mehrere Risiken im selben Feld liegen derzeit übereinander
+([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)); vollständig ist die Risikoliste.
 
-## Erweiterte Analytics
+## 6. Dr. Hoffmann legt die Entscheidung der Leitung vor
 
-Seite `/analytics/advanced`. Vier Kennzahlen (Gesamt-Compliance, Maßnahmenwirksamkeit, Umsetzungsrate, Risiko-Geschwindigkeit) und Kacheln, die zu den Analyse-Dashboards führen: Multi-Framework-Compliance, Maßnahmenwirksamkeit, Risiko-Prognose, Asset-Kritikalität und Basis-Analytics.
+![Entscheidung Budget Netztrennung, offen, mit Vorlage](img/ciso-executive/06-entscheidungsvorlage.png)
 
-![Erweiterte Analytics](img/ciso-executive/analytics-advanced.png)
+Die Vorlage „Budget Netztrennung Fertigung: 48.000 €“ ist vom CISO vorgelegt und steht auf „Offen“, mit einer Frist
+für die Entscheidung. Normbezug ist ISO 27001 5.1 c und 7.1. Der Begründungstext nennt den Nutzen: Die Maßnahme senkt
+den erwarteten Jahresschaden durch Ransomware (212.500 €) deutlich. Der Abschnitt „Entscheidung“ sagt, dass die
+Leitung noch entscheidet. „Zurückziehen“ steht dem CISO offen, billigen kann der CISO nicht. Das tut Claudia Brandt
+([Leitungs-Sicht](top-management.md)).
 
-> *"Was kostet uns Nicht-Umsetzung von Control X?"*
+## 7. Dr. Hoffmann schaut auf den Verlauf der Quartale
 
-Die Analytics liefern Compliance, Umsetzungsrate und Wirksamkeit der Maßnahmen. Eine Kostenrechnung je Control gibt es dort nicht. Euro-Werte entstehen nur aus Schadenshöhe und Häufigkeit am einzelnen Risiko (siehe „Risiko in Euro“ im CISO-Dashboard).
+![Quartalsvergleich mit sechs Kennzahlen, Vorquartal gegen aktuelles Quartal](img/ciso-executive/07-quartalstrend.png)
 
-Die Seite „Multi-Framework Compliance Analytics“ (`/analytics/compliance/frameworks`) vergleicht die Frameworks mit Balkendiagramm, Zusammenfassung je Framework und, auf eigenen Reitern, Überlappung und Roadmap:
+Der Quartalsvergleich stellt sechs Kennzahlen gegenüber. Compliance steigt von 57 % auf 66 %, die hohen und kritischen
+Risiken sinken von 9 auf 8, die Schulungen steigen von 72 % auf 78 %. Die Gesamtzahl der Risiken wächst von 16 auf 17.
+Der „Behandlungsplan-Abschluss“ fällt von 100 % auf 50 % und ist als „Verschlechtert“ markiert. Der einzelne Plan aus
+Schritt 4 steht bei 60 %, die Kennzahl rechnet also anders als die Planseite. Der Bericht lässt sich als PDF laden.
 
-![Multi-Framework-Compliance-Analytics](img/ciso-executive/compliance-frameworks-radar.png)
+## 8. Dr. Hoffmann prüft das Verzeichnis der KI-Agenten
 
----
+![AI-Agent-Inventar mit zwei Agenten, Risikoklasse und Vollständigkeit](img/ciso-executive/08-ki-agenten.png)
 
-## Risiko-Prognose
+Das Verzeichnis ist ein anderes Thema als der Vorfall. Es führt zwei KI-Agenten: den „Service-Assistent Kundenportal“
+mit Risikoklasse „Begrenzt“ und den „Coding-Assistent Entwicklung“ mit „Minimal“. Die Dokumentation ist im Schnitt zu
+77,8 % vollständig. Pro Agent verlangt das Programm neun Pflichtfelder, etwa Risikoklassifikation, Zweckbestimmung und
+Human Oversight. Auf der Seite stehen EU AI Act, ISO 42001 und ISO 27001 A.5.16/A.8.27 als Bezüge.
 
-Seite `/analytics/risk/forecast`: Risikoniveau-Prognose über die nächsten Monate, Risiko-Geschwindigkeit der letzten 30 Tage, Reiter für Risikoappetit und Anomalien.
+## 9. Dr. Hoffmann holt den Bericht für die Leitung
 
-![Risiko-Prognose](img/ciso-executive/risk-forecast.png)
+![Executive Summary Bericht mit Kennzahlen, Risikoverteilung, Umsetzung](img/ciso-executive/09-management-bericht.png)
 
-Das Diagramm zeigt die Zahl der Risiken je Stufe und die Prognose daraus. Es ist eine Zählung, keine Euro-Rechnung. In den Demo-Daten steigt die Kurve erst im Dezember 2026 von 0 auf 12. Die Zahlen unter „Prognose-Details“ („+11 (1100 %)“) sind ein Effekt davon, nicht ein Befund über die Organisation.
+Der Executive Summary Bericht fasst zusammen: 16 Assets, 17 Risiken, 66,3 % Maßnahmen umgesetzt von 93 Maßnahmen. Die
+Risiken verteilen sich auf 2 kritische, 6 hohe und 9 mittlere. Von den 93 Maßnahmen sind 61 umgesetzt, 12 in
+Bearbeitung und 20 nicht gestartet. Weiter unten stehen Vorfälle der letzten zwölf Monate (7 gesamt, 1 offen, 6
+gelöst), Audits und Schulungen. Ein Zeitraum lässt sich einschränken, „PDF herunterladen“ erzeugt die Fassung für die
+Sitzung.
 
----
+## Was diese Rolle nicht darf oder nicht sieht
 
-## Executive Summary Bericht
+- Leitungsentscheidungen billigen oder ablehnen: das ist `ROLE_TOP_MGMT` vorbehalten, `ROLE_CISO` und Admins erben es
+  nicht (`config/workflows/management_decision.yaml`). Der CISO legt vor und kann zurückziehen.
+- Die Freigaben eines anderen Schritts der Kette geben: Die Sofortreaktion ist `ROLE_CISO`, die Technische Reaktion
+  `ROLE_ISB`, die Rechtsprüfung `ROLE_DPO` (`config/workflows/regulatory/incident_high_severity.yaml`).
+- Das Leitungs-Dashboard darf der CISO öffnen (`PERSONA_BOARD`). „Billigen“ und „Ablehnen“ zeigt das Panel dort nur
+  der Leitung (`templates/management_decision/_board_panel.html.twig`).
 
-Seite `/reports/management/executive`. Kennzahlen zu Assets, Risiken, Compliance und Maßnahmen, Risikoverteilung, Umsetzungsstatus der Maßnahmen, danach Vorfälle (12 Monate), Audits und Schulungen. Ein Zeitraum lässt sich über „Von“ und „Bis“ eingrenzen.
+## Weiter
 
-![Executive Summary Bericht](img/ciso-executive/executive-report.png)
-
-Die Schaltfläche „PDF herunterladen“ erzeugt den Bericht als PDF, ein Link daneben die englische Fassung.
-
----
-
-## Management-Berichte
-
-Seite `/reports/management` (Breadcrumb: Berichte → Management-Berichte). Vier Kennzahlen und darunter Berichtskategorien: Executive Summary, Risikomanagement, Business Continuity, Compliance, Audit-Management, Asset-Management und weitere. Jede Kategorie führt über „Berichte anzeigen“ zu den Einzelberichten, viele davon auch als PDF oder Excel.
-
-![Management-Berichte](img/ciso-executive/management-reports.png)
-
-Berichte, die automatisch per Mail kommen sollen, richtet man unter `/reports/scheduled` ein (Geplante Berichte). Die Hub-Seite selbst verlinkt sie nicht.
-
----
-
-## AI-Agent-Inventar
-
-Seite `/ai-agents`: Verzeichnis der KI-Agenten der Organisation. Ein AI-Agent ist ein Asset mit dem Subtyp `ai_agent` (zum Beispiel ein Coding-Assistent oder ein eigener MCP-Server). Die Seite verweist auf die Anforderungen, die so erfasst werden: EU AI Act Art. 6/9–16, ISO 42001 Anhang A, MRIS MHC-13 und ISO 27001 A.5.16/A.8.27.
-
-![AI-Agent-Inventar](img/ciso-executive/ai-agents.png)
-
-Je Agent verlangt das Tool neun Pflichtfelder (unter anderem Risikoklassifikation, Zweckbestimmung, Datengovernance, Human Oversight und Anbieter). In der Demo sind keine Agenten angelegt. Kosten oder Budget-Verbrauch zeigt die Seite nicht.
-
----
-
-## Was in dieser Sicht nicht belegt ist
-
-Bilder und Seiten zeigen für diese Rolle nicht:
-
-- Szenario-Simulation („was wenn wir Control Y nicht umsetzen?“).
-- Branchen-Benchmarks (Vergleich mit einer Peer-Group).
-- Eine Verknüpfung von Controls mit Budget und Personalaufwand.
-
----
-
-[← ISB-Sicht](isb-practitioner.md) · [Übersicht](README.md) · [Nächste Persona: Compliance-Manager →](compliance-manager.md)
+- Dieselbe Entscheidung aus Sicht der Leitung: [Leitungs-Sicht](top-management.md)
+- Dieselbe Lage in der Praxis der ISB: [ISB-Sicht](isb-practitioner.md)
+- Der Prozess hinter dem Risiko aus Sicht des Eigners: [Risiko-Eigner-Sicht](risk-owner-business.md)
+- Doku: [Leitungsentscheidungen](../user-guide/LEITUNGSENTSCHEIDUNGEN.md),
+  [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md)

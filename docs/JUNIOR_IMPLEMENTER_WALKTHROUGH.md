@@ -16,7 +16,7 @@ Wohin Sie nach dem Login kommen, hängt von Ihrer Rolle ab:
 
 Rufen Sie `/` direkt auf, erscheint zunächst die **Willkommensseite** mit dringenden Aufgaben, offenen Compliance-Wizards und den aktiven Modulen. Mit dem Haken „Begrüßungsseite nicht mehr anzeigen“ überspringen Sie sie künftig.
 
-![Welcome-Screen](sichtwechsel/img/implementer-junior/welcome.png)
+![Welcome-Screen](sichtwechsel/img/guides/startseite.png)
 
 ### Der geführte Weg: die ISMS-Reise
 
@@ -71,7 +71,7 @@ Assets > **Neu**. Wichtige Felder:
 - **Anschaffungswert** und **Aktueller Wert**: optional.
 - **Abhängigkeiten (Upstream)**: legt Abhängigkeiten zwischen Assets fest. Der Schutzbedarf vererbt sich nach dem Maximumprinzip.
 
-![Asset-Anlage-Form](sichtwechsel/img/implementer-junior/asset-new.png)
+![Asset-Anlage-Form](sichtwechsel/img/implementer-junior/08-asset-anlegen.png)
 
 ### Lieferanten
 
@@ -88,7 +88,7 @@ Risiken > **Neu**. Das Formular führt durch Risikogegenstand, Beschreibung, Bew
 - **Behandlungsstrategie** und **Behandlungspläne**: Maßnahmen eines Risikos hängen am Risiko (eine Liste); der Plan übernimmt sie.
 - **Akzeptanz**: Wer ein Restrisiko akzeptiert, stellt einen Akzeptanzantrag; ihn genehmigt die zuständige Stufe. Die Felder dazu setzt der Ablauf, nicht Sie von Hand.
 
-![Risiko-Anlage-Form](sichtwechsel/img/implementer-junior/risk-new.png)
+![Risiko-Anlage-Form](sichtwechsel/img/guides/risiko-anlegen.png)
 
 ### Schwachstellen und Vorfälle
 
@@ -119,7 +119,7 @@ Geschäftsprozesse (mit BIA und RTO/RPO), BC-Pläne, BC-Übungen und Krisenstab.
 
 Compliance > **Compliance Frameworks** zeigt je geladenem Framework Erfüllungsgrad und Lücken. Ein neues Framework laden Sie wie in [Compliance-Frameworks laden](COMPLIANCE_FRAMEWORKS_GUIDE.md) beschrieben; auf neuen Instanzen genügt der Schnellstart-Button. Der **Compliance Wizard** prüft Ihre Daten gegen die Normen und nennt konkrete Lücken, siehe [Compliance-Wizard](user-guide/COMPLIANCE_WIZARD.md).
 
-![Compliance-Wizard](sichtwechsel/img/compliance-manager/compliance-wizard.png)
+![Compliance-Wizard](sichtwechsel/img/guides/compliance-wizard.png)
 
 ## 4. Beispiel: Neuer Laptop für den CFO
 

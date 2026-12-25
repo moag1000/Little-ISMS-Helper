@@ -13,9 +13,9 @@
   },
   {
     "source": "TKG-§164-Abs3",
-    "target": "ISO22301-8.4.4",
+    "target": "ISO22301-8.4.5",
     "relationship": "partial_overlap",
-    "rationale": "§164 Abs.3 mandates caller-location accuracy for emergency services; ISO 22301 cl.8.4.4 addresses recovery activities and restoring normal operations, only partially related to mandatory emergency-service capabilities."
+    "rationale": "§164 Abs.3 mandates caller-location accuracy for emergency services; ISO 22301 cl.8.4.5 (Recovery) addresses recovery activities and restoring normal operations, only partially related to mandatory emergency-service capabilities."
   },
   {
     "source": "TKG-§164a-Abs1",
@@ -31,9 +31,9 @@
   },
   {
     "source": "TKG-§164a-Abs3",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.4",
     "relationship": "related",
-    "rationale": "§164a Abs.3 requires technical readiness of systems to distribute warnings; ISO 22301 cl.8.3.3 covers resource requirements for continuity strategies, which encompasses technical capability maintenance, though not specifically for public alerting."
+    "rationale": "§164a Abs.3 requires technical readiness of systems to distribute warnings; ISO 22301 cl.8.3.4 (Resource requirements) covers resource requirements for continuity strategies, which encompasses technical capability maintenance, though not specifically for public alerting."
   },
   {
     "source": "TKG-§165-Abs1-S1",
@@ -61,21 +61,21 @@
   },
   {
     "source": "TKG-§165-Abs2-S1",
-    "target": "ISO22301-8.3.1",
+    "target": "ISO22301-8.3.2",
     "relationship": "subset",
-    "rationale": "The availability obligation in §165 Abs.2 S.1 requires identifying strategies to sustain services; ISO 22301 cl.8.3.1 (determination of business continuity strategies) directly captures the selection and documentation of those strategies."
+    "rationale": "The availability obligation in §165 Abs.2 S.1 requires identifying strategies to sustain services; ISO 22301 cl.8.3.2 (Identification of strategies and solutions) directly captures the selection and documentation of those strategies."
   },
   {
     "source": "TKG-§165-Abs2-S2",
-    "target": "ISO22301-8.3.2",
+    "target": "ISO22301-8.3.4",
     "relationship": "subset",
-    "rationale": "§165 Abs.2 S.2 requires measures against significant disruptions to TK networks and services (risk management); ISO 22301 cl.8.3.2 (resource requirements) defines how resource capacity underpins continuity strategies, directly addressing disruption-prevention resources."
+    "rationale": "§165 Abs.2 S.2 requires measures against significant disruptions to TK networks and services (risk management); ISO 22301 cl.8.3.4 (Resource requirements) defines how resource capacity underpins continuity strategies, directly addressing disruption-prevention resources."
   },
   {
     "source": "TKG-§165-Abs2-Nr1",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.5",
     "relationship": "equivalent",
-    "rationale": "§165 Abs.2 Nr.1 mandates measures to ensure adequate network integrity and availability including encryption of network systems; ISO 22301 cl.8.3.3 (protection and mitigation measures) equivalently requires implementing technical and organisational measures to protect prioritised activities."
+    "rationale": "§165 Abs.2 Nr.1 mandates measures to ensure adequate network integrity and availability including encryption of network systems; ISO 22301 cl.8.3.5 (Implementation of solutions) equivalently requires implementing technical and organisational measures to protect prioritised activities."
   },
   {
     "source": "TKG-§165-Abs2-Nr2",
@@ -85,15 +85,15 @@
   },
   {
     "source": "TKG-§165-Abs3-S1",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.5",
     "relationship": "subset",
-    "rationale": "§165 Abs.3 S.1 permits (and for high-risk operators mandates) intrusion detection systems as a protective measure; ISO 22301 cl.8.3.3 requires implementing protection and mitigation measures as part of continuity strategies, encompassing technical monitoring controls."
+    "rationale": "§165 Abs.3 S.1 permits (and for high-risk operators mandates) intrusion detection systems as a protective measure; ISO 22301 cl.8.3.5 (Implementation of solutions) requires implementing protection and mitigation measures as part of continuity strategies, encompassing technical monitoring controls."
   },
   {
     "source": "TKG-§165-Abs3-S2",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.5",
     "relationship": "subset",
-    "rationale": "§165 Abs.3 S.2 mandates that IDS systems automatically detect threats, avert dangers and remediate disruptions; ISO 22301 cl.8.3.3 covers mitigation measures and remediation actions within the continuity strategy framework."
+    "rationale": "§165 Abs.3 S.2 mandates that IDS systems automatically detect threats, avert dangers and remediate disruptions; ISO 22301 cl.8.3.5 (Implementation of solutions) covers mitigation measures and remediation actions within the continuity strategy framework."
   },
   {
     "source": "TKG-§165-Abs4",
@@ -157,9 +157,9 @@
   },
   {
     "source": "TKG-§166-Abs1-Nr3-c",
-    "target": "ISO22301-8.3.1",
+    "target": "ISO22301-8.3.3",
     "relationship": "equivalent",
-    "rationale": "§166 Abs.1 Nr.3(c) requires the security concept to document which technical and organisational protective measures are taken or planned to fulfil §165 obligations; ISO 22301 cl.8.3.1 equivalently requires selecting and documenting business continuity strategies and solutions."
+    "rationale": "§166 Abs.1 Nr.3(c) requires the security concept to document which technical and organisational protective measures are taken or planned to fulfil §165 obligations; ISO 22301 cl.8.3.3 (Selection of strategies and solutions) equivalently requires selecting and documenting business continuity strategies and solutions."
   },
   {
     "source": "TKG-§166-Abs2-S1",
@@ -193,9 +193,9 @@
   },
   {
     "source": "TKG-§167-Abs1-S2",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.5",
     "relationship": "superset",
-    "rationale": "§167 Abs.1 S.2 defines critical functions realised by critical components under BSI law, with specific requirements for high-risk operators; ISO 22301 cl.8.3.3 (protection and mitigation) requires implementing protective measures for critical activities, but the TKG/Katalog adds mandatory certification and supply-chain requirements that go beyond cl.8.3.3."
+    "rationale": "§167 Abs.1 S.2 defines critical functions realised by critical components under BSI law, with specific requirements for high-risk operators; ISO 22301 cl.8.3.5 (Implementation of solutions) requires implementing protective measures for critical activities, but the TKG/Katalog adds mandatory certification and supply-chain requirements that go beyond cl.8.3.3."
   },
   {
     "source": "TKG-§167-Abs2",
@@ -223,9 +223,9 @@
   },
   {
     "source": "TKG-§167-Kat-Redundanz",
-    "target": "ISO22301-8.3.2",
+    "target": "ISO22301-8.3.4",
     "relationship": "equivalent",
-    "rationale": "The Katalog specifies redundancy requirements for network elements to maintain availability; ISO 22301 cl.8.3.2 requires identifying resource requirements (including redundant systems) to support continuity strategies."
+    "rationale": "The Katalog specifies redundancy requirements for network elements to maintain availability; ISO 22301 cl.8.3.4 (Resource requirements) requires identifying resource requirements (including redundant systems) to support continuity strategies."
   },
   {
     "source": "TKG-§167-Kat-ISMS",
@@ -259,15 +259,15 @@
   },
   {
     "source": "TKG-§168-Abs1-S3",
-    "target": "ISO22301-8.4.4",
+    "target": "ISO22301-8.4.5",
     "relationship": "subset",
-    "rationale": "§168 Abs.1 S.3 requires a final incident report (Abschlussmeldung) within one month documenting resolution; ISO 22301 cl.8.4.4 addresses restoration and return-to-normal activities, which provides the operational framework for the post-incident closure this report documents."
+    "rationale": "§168 Abs.1 S.3 requires a final incident report (Abschlussmeldung) within one month documenting resolution; ISO 22301 cl.8.4.5 (Recovery) addresses restoration and return-to-normal activities, which provides the operational framework for the post-incident closure this report documents."
   },
   {
     "source": "TKG-§168-Abs2",
-    "target": "ISO22301-8.4.4",
+    "target": "ISO22301-8.4.5",
     "relationship": "subset",
-    "rationale": "§168 Abs.2 requires a progress report (Fortschrittsmeldung) when an incident is still ongoing at the one-month mark; ISO 22301 cl.8.4.4 (restoration and return to normal) covers the ongoing recovery operations that this progress report would reflect."
+    "rationale": "§168 Abs.2 requires a progress report (Fortschrittsmeldung) when an incident is still ongoing at the one-month mark; ISO 22301 cl.8.4.5 (Recovery) covers the ongoing recovery operations that this progress report would reflect."
   },
   {
     "source": "TKG-§168-Abs3",
@@ -289,9 +289,9 @@
   },
   {
     "source": "TKG-§169-Abs1",
-    "target": "ISO22301-8.3.3",
+    "target": "ISO22301-8.3.5",
     "relationship": "partial_overlap",
-    "rationale": "§169 Abs.1 requires providers to report personal data breaches to supervisory authorities; ISO 22301 cl.8.3.3 includes protective measures for critical information assets, but the primary mapping for data breach reporting is to GDPR Art.33/ISO 27701 rather than 22301."
+    "rationale": "§169 Abs.1 requires providers to report personal data breaches to supervisory authorities; ISO 22301 cl.8.3.5 (Implementation of solutions) includes protective measures for critical information assets, but the primary mapping for data breach reporting is to GDPR Art.33/ISO 27701 rather than 22301."
   },
   {
     "source": "TKG-§169-Abs2",
@@ -343,9 +343,9 @@
   },
   {
     "source": "TKG-§167-Kat-Lieferkette",
-    "target": "ISO22301-8.3.2",
+    "target": "ISO22301-8.3.4",
     "relationship": "partial_overlap",
-    "rationale": "The Katalog addresses supply-chain security requirements for critical components and third-party dependencies; ISO 22301 cl.8.3.2 requires identifying resource requirements including those sourced from suppliers, but BCMS coverage of supply chain is less prescriptive than the Katalog's certification/vetting obligations."
+    "rationale": "The Katalog addresses supply-chain security requirements for critical components and third-party dependencies; ISO 22301 cl.8.3.4 (Resource requirements) requires identifying resource requirements including those sourced from suppliers, but BCMS coverage of supply chain is less prescriptive than the Katalog's certification/vetting obligations."
   },
   {
     "source": "TKG-§167-Kat-Schulung",
@@ -373,9 +373,9 @@
   },
   {
     "source": "TKG-§165-Abs2-Nr2-Wiederherstellung",
-    "target": "ISO22301-8.4.4",
+    "target": "ISO22301-8.4.5",
     "relationship": "equivalent",
-    "rationale": "§165 Abs.2 Nr.2 requires minimising impact of security incidents and restoring affected networks/services; ISO 22301 cl.8.4.4 covers restoration and return to normal operations, which is the equivalent BCMS requirement for post-disruption recovery."
+    "rationale": "§165 Abs.2 Nr.2 requires minimising impact of security incidents and restoring affected networks/services; ISO 22301 cl.8.4.5 (Recovery) covers restoration and return to normal operations, which is the equivalent BCMS requirement for post-disruption recovery."
   },
   {
     "source": "TKG-§168-Abs1-Klassifizierung",
@@ -397,9 +397,9 @@
   },
   {
     "source": "TKG-§165-Abs2-Netzintegrität",
-    "target": "ISO22301-8.3.1",
+    "target": "ISO22301-8.3.3",
     "relationship": "subset",
-    "rationale": "§165 Abs.2 requires maintaining network integrity as a prerequisite for service availability; ISO 22301 cl.8.3.1 covers selection of strategies to maintain critical activities including infrastructure integrity strategies, providing the BC planning layer for this technical requirement."
+    "rationale": "§165 Abs.2 requires maintaining network integrity as a prerequisite for service availability; ISO 22301 cl.8.3.3 (Selection of strategies and solutions) covers selection of strategies to maintain critical activities including infrastructure integrity strategies, providing the BC planning layer for this technical requirement."
   },
   {
     "source": "TKG-§167-Kat-Risikomanagement",

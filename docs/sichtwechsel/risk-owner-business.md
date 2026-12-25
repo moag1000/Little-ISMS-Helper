@@ -1,87 +1,87 @@
-# Risk-Owner-Sicht — Business-Pfade, knapp
+# Risiko-Eigner im Fachbereich: das eigene Risiko, den Plan und den Prozess prüfen
 
-> **Wer:** Abteilungsleiter oder Prozessverantwortlicher (Vertrieb, Einkauf, HR, Produktion). Kein InfoSec-Hintergrund. Tool öffnet er/sie nur wenn er/sie muss.
-> **Denkweise:** Geschäftsprozess steht über Security. Denkt in Umsatz, Kunden, Mitarbeitern, Lieferketten, Reputation. Risiko in € und Ausfalltagen.
-> **Frust-Trigger:** Mehrseitige Formulare, InfoSec-Jargon, "Was soll ich hier entscheiden?".
->
-> Volle Persona-Definition: [`.claude/skills/persona-risk-owner-business`](../../.claude/skills/persona-risk-owner-business/)
+Michael Schweiger (CFO) hat in „Mein Tag“ eine Pflicht: die Review des Risikos „Unbefugter Zugriff auf Finanzdaten“,
+fällig in drei Tagen. Schweiger ist außerdem Verantwortlicher des Geschäftsprozesses „Kundenauftragsabwicklung“ und
+Ansprechpartner des Lieferanten Salesforce. In knapp zwei Wochen kommt das Überwachungsaudit nach ISO 27001.
+Angemeldet ist Schweiger mit `ROLE_FUNCTION_OWNER`; die Rolle erbt nur `ROLE_USER` (`config/packages/security.yaml`).
+Weitere Rechte entstehen durch die Verantwortung für einen Datensatz.
 
-[← Zurück zur Übersicht](README.md)
+## 1. Schweiger öffnet „Mein Tag“ und sieht eine einzige Pflicht
 
-Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Ein Risk-Owner sieht weniger Menüeinträge und weniger Kacheln. Jedes Bild ist ein Fensterausschnitt.
+Die Seite zeigt eine Kachel „Risiko-Reviews“ mit der Zahl 1 und darunter „31 weitere Kategorien ohne offene Punkte“.
+Fällig ist „Unbefugter Zugriff auf Finanzdaten“ mit der Norm-Angabe ISO 27001 6.1.3 / 8.2, in 3 Tagen. „In der Liste
+bestätigen“ führt in die Risikoliste, gefiltert auf überfällige Reviews. Dort lässt sich die Review bestätigen, ohne
+den Datensatz zu bearbeiten.
 
----
+![Mein Tag mit der Kachel „Risiko-Reviews“ und dem fälligen Risiko „Unbefugter Zugriff auf Finanzdaten“](img/risk-owner-business/01-mein-tag.png)
 
-## Mein Tag — die eigene Aufgabenliste
+## 2. Vor dem Bestätigen schaut Schweiger in das Risiko selbst
 
-Seite `/my-day`, Menü *Mein Tag*. Hier steht, was die Person selbst tun muss: Freigaben, Korrekturmaßnahmen, Reviews, Fristen. Eine Kachel je Art von Pflicht, mit Zahl.
+Das Risiko steht auf „Bewertet“, das Restrisiko ist „Mittleres Risiko (6)“, der Ausgangswert im Detail „HIGH (12)“.
+Der Block „Verknüpfungen“ zeigt, woran das hängt: das Asset ERP-System (SAP) mit CIA 5/5, fünf Controls und eine
+Richtlinie als Nachweis. Vier Controls stehen auf 100 %, A.8.5 „Secure authentication“ auf 70 %. Vorfälle gibt es
+keine. „Review bestätigen“ und „Bearbeiten“ stehen auf der Seite, weil Schweiger für das Risiko verantwortlich ist.
 
-![Mein Tag](img/isb-practitioner/my-day.png)
+Unter „Letzte Überprüfung“ steht dasselbe Datum wie bei „Nächste Überprüfung“, und der Status heißt englisch
+„ASSESSED“. Das ist ein bekannter Mangel: [#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448).
 
-Freigabe-Schritte mit `approver_role: owner` landen beim Verantwortlichen des Datensatzes in „Mein Tag“ und in der Sammelmail (siehe [Workflow-Auto-Progression](../WORKFLOW_AUTO_PROGRESSION.md)).
+![Risiko „Unbefugter Zugriff auf Finanzdaten“ mit Restrisiko, Asset, fünf Controls und einem Nachweis](img/risk-owner-business/02-mein-risiko.png)
 
-Die Seite „Workflows“ (Menü *Tägliche Arbeit*) zeigt dazu den Überblick: laufend, ausstehend, überfällig.
+## 3. Der Behandlungsplan zeigt, was gegen die 70 % getan wird
 
-> *"Ich hab 5 Minuten — was muss ich wissen?"*
+Der Plan „Berechtigungen im ERP neu schneiden“ steht auf „Geplant“, Verantwortlicher ist Schweiger, Priorität
+„Mittel“. Die Fertigstellung ist leer, bis zum Zieltermin sind es gut vier Monate. Die Verknüpfungen nennen dasselbe
+Risiko und dieselben fünf Controls wie die Risikoseite; die Controls werden nur am Risiko gepflegt (siehe [Eine Liste,
+nicht zwei](../user-guide/EINE_LISTE.md)). Nachweise sind noch keine verknüpft. Bearbeiten darf Schweiger den Plan,
+löschen nur `ROLE_ADMIN`.
 
----
+![Behandlungsplan „Berechtigungen im ERP neu schneiden“, Status Geplant, Fertigstellung leer, fünf Controls](img/risk-owner-business/03-massnahmenplan.png)
 
-## Risiken
+## 4. Der Geschäftsprozess hängt an denselben Systemen
 
-Menü *Assets & Risiken → Risikomanagement*. Die Liste zeigt Titel, Bedrohung, Risikoscore, Restrisiko, Behandlung und das betroffene Asset. Das Suchfeld sucht auch nach Verantwortlichen. Die Chips über der Liste zählen kritische und hohe Risiken und fällige Reviews.
+„Kundenauftragsabwicklung“ ist kritisch, im ISMS-Geltungsbereich und hat ein RTO von 4 Stunden. Verknüpft sind drei
+Assets (CRM-System, ERP-System (SAP), Fertigungssteuerung MES) und zwei Risiken mit Score 8, beide Ransomware. Die
+Kachel „Alignment-Status“ meldet „Überprüfung erforderlich“. Der Grund steht im Code: Ein kritischer Prozess braucht
+ein hohes oder kritisches Prozess-Risikolevel, hier steht es auf „Mittel“ (`BusinessProcess::isCriticalityAligned()`).
+Entweder ist der Prozess zu hoch eingestuft oder die Risiken sind zu niedrig bewertet.
 
-![Risiken](img/isb-practitioner/risk-register.png)
+„Bearbeiten“ und „Löschen“ stehen auf der Seite, verlangen aber `ROLE_MANAGER` und `ROLE_ADMIN`
+(`BusinessProcessController.php`). Schweiger landet dort auf einer Fehlerseite ([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)). Die Reiter unter
+den Kacheln öffnen nicht ([#1451](https://github.com/moag1000/Little-ISMS-Helper/issues/1451)); die BIA steht hinter
+„BIA Ansicht“.
 
-> *"Was passiert wenn ich 'ablehne'? Mein ISB kümmert sich drum, warum bin ich hier?"*
+![Geschäftsprozess „Kundenauftragsabwicklung“ mit drei Assets, zwei Risiken und „Alignment-Status“](img/risk-owner-business/04-mein-prozess.png)
 
-Die Spalte „Behandlung“ zeigt, was für das Risiko entschieden ist (im Bild „Mindern“).
+## 5. Die BIA nennt Ausfallgrenzen, aber keinen Schaden in Euro
 
----
+Die Seite zeigt RTO 4h, RPO 1h und MTPD 8h. „Schaden pro Stunde“ und „Schaden pro Tag“ stehen auf „Nicht angegeben“.
+Bewertet sind Reputationsschaden mit 80 %, regulatorischer Impact mit 60 % und operationaler Impact mit 100 %. Ein
+Euro-Betrag fehlt. Die Überschriften „Recovery Objectives“ und „Business Impact Analysis“ sind auf der deutschen Seite
+englisch.
 
-## Geschäftsprozesse
+![Business Impact Analysis mit RTO 4h, RPO 1h, MTPD 8h, ohne Schaden pro Stunde, mit drei Impact-Balken](img/risk-owner-business/05-business-impact.png)
 
-Menü *Geschäftskontinuität → Geschäftsprozesse*. Der Bereich aus Prozess-Sicht statt aus Asset- und Control-Sicht. Die Liste zeigt je Prozess Kritikalität, RTO (Wiederanlaufzeit), RPO (tolerierbarer Datenverlust), MTPD (maximal tolerierbare Ausfallzeit) und einen Impact-Score. Chips zählen kritische Prozesse und Prozesse mit Risiken.
+## 6. Der Lieferant Salesforce hängt an keinem Asset und keinem Risiko
 
-![Geschäftsprozesse](img/risk-owner-business/business-processes.png)
+Salesforce.com Germany GmbH ist aktiv, kritisch und im Geltungsbereich; Ansprechpartner ist Schweiger. Als Frameworks
+stehen „ISO 27001 A.5.19–A.5.22“ und „GDPR Art. 28“ daneben. Unter „Verknüpfungen“ steht dreimal 0: keine Assets,
+keine Risiken, keine Nachweise. Das CRM-System aus dem vorigen Schritt ist nicht mit dem Anbieter verbunden. Für das
+Audit ist das eine offene Stelle bei einem kritischen Lieferanten. Bearbeiten darf Schweiger den Lieferanten
+(`SupplierController.php`, `ROLE_USER`).
 
-Die Werte der BIA (Business Impact Analysis) stehen in Stunden, nicht in CIA-Buchstaben. Die Seite „Daten-Wiederverwendungs-Insights“ leitet daraus die Verfügbarkeitsanforderung der unterstützenden Assets ab (siehe [Compliance-Manager-Sicht](compliance-manager.md)).
+![Lieferant Salesforce.com Germany GmbH, kritisch, Verknüpfungen Assets 0, Risiken 0, Nachweise 0](img/risk-owner-business/06-mein-lieferant.png)
 
----
+## Was diese Rolle nicht darf oder nicht sieht
 
-## BC-Pläne
+- Geschäftsprozesse anlegen oder bearbeiten: `ROLE_MANAGER` (`BusinessProcessController.php`).
+- Prozesse, Behandlungspläne und Lieferanten löschen: `ROLE_ADMIN`.
+- Review bestätigen und Risiken bearbeiten nur, wo Schweiger verantwortlich ist (`RiskVoter::EDIT`,
+  `PeriodicReviewService`).
 
-Menü *Geschäftskontinuität → BC-Pläne* (`/business-continuity-plan`). Die Seite listet die Business-Continuity-Pläne. Darüber stehen Hinweise: ein Alva-Tipp, dass in den letzten 12 Monaten keine BCM-Übung dokumentiert wurde, die überfälligen Plan-Tests und die überfälligen Plan-Reviews, jeweils mit dem nächsten Termin.
+## Weiter
 
-![BC-Pläne](img/risk-owner-business/bcm-overview.png)
-
-Im selben Menü liegen BC-Übungen und Krisenstab (falls der Risk-Owner dort eingetragen ist). Das Bild zeigt die Listenansicht; was weiter unten steht, ist hier nicht zu sehen.
-
----
-
-## Risikobehandlungspläne
-
-Menü *Assets & Risiken → Behandlungspläne*. Die Seite plant und verfolgt die Maßnahmen zur Risikobehandlung. Die Demo hat noch keine Pläne, daher die leere Liste. Ein Plan entsteht über „Neuer Behandlungsplan“.
-
-![Behandlungspläne](img/isb-practitioner/risk-treatment-plan.png)
-
----
-
-## Einwilligungen
-
-Für Fachbereiche mit personenbezogenen Daten: Menü *Datenschutz & DSGVO → Einwilligungen*. Die Liste zeigt betroffene Person, Verarbeitungstätigkeit, Status (aktiv, ausstehend, widerrufen), Erteilungsdatum und ob die Einwilligung verifiziert ist.
-
-![Einwilligungen](img/risk-owner-business/consent-list.png)
-
-Die Demo zeigt Muster-Adressen.
-
----
-
-## Was in dieser Doku nicht belegt ist
-
-- Bilder der Smartphone-Ansicht. Alle Bilder hier sind Desktop.
-- Eine Ein-Klick-Freigabe aus der Mail heraus.
-- Eine Übersicht „Was habe ich in den letzten 12 Monaten freigegeben?“.
-
----
-
-[← Junior-Implementer](implementer-junior.md) · [Übersicht](README.md) · [Nächste Persona: Externer Auditor →](auditor-external.md)
+- Das Phishing-Risiko und die Maßnahmen aus Sicht der ISB: [ISB](isb-practitioner.md)
+- Der Behandlungsplan für die Netztrennung und die Entscheidung der Leitung: [CISO](ciso-executive.md)
+- Lieferanten im Zusammenhang der Rahmenwerke: [Compliance](compliance-manager.md)
+- Wie „Mein Tag“ entsteht: [Mein Tag](../user-guide/MEIN_TAG.md), [Fristen und
+  Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)

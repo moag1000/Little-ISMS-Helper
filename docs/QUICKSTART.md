@@ -197,7 +197,7 @@ Die Einrichtung ist gespeichert. Ab jetzt ist `/setup` nur noch für `ROLE_SUPER
 Melden Sie sich mit dem Konto aus Schritt 4 an. Verlangt die Instanz für Ihre Rolle einen zweiten Faktor, richten Sie ihn
 jetzt ein; sonst empfiehlt sich das für das Admin-Konto trotzdem (im Profil).
 
-![Startseite](sichtwechsel/img/implementer-junior/welcome.png)
+![Startseite](sichtwechsel/img/guides/startseite.png)
 
 Die **Startseite** zeigt dringende Aufgaben, offene Compliance-Wizards und die aktiven Module.
 

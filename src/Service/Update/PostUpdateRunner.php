@@ -9,6 +9,7 @@ use App\Service\AuditLogger;
 use App\Service\Backup\BackupVersionInfo;
 use App\Service\SchemaMaintenanceService;
 use App\Service\SchemaSnapshotService;
+use App\Service\Compliance\Iso22301RequirementCatalogueRefresh;
 use App\Service\Compliance\KritisRequirementCatalogueRefresh;
 use App\Service\PolicyWizard\KritisTemplateCatalogueSync;
 use App\Service\Setup\InstallationDefaults;
@@ -34,6 +35,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  5. legal anchors of the seeded KRITIS sector templates ({@see KritisTemplateCatalogueSync}),
  *  6. templates and system roles an installation made by the setup wizard never got ({@see InstallationDefaults}),
  *  7. KRITIS requirement catalogue, only where the framework is loaded ({@see KritisRequirementCatalogueRefresh}).
+ *  8. ISO 22301 requirement catalogue, only where the framework is loaded ({@see Iso22301RequirementCatalogueRefresh}).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -63,6 +65,7 @@ class PostUpdateRunner
         private readonly TenantDefaults $defaults,
         private readonly KritisTemplateCatalogueSync $kritisTemplates,
         private readonly KritisRequirementCatalogueRefresh $kritisCatalogue,
+        private readonly Iso22301RequirementCatalogueRefresh $iso22301Catalogue,
         private readonly InstallationDefaults $installationDefaults,
     ) {
     }
@@ -187,6 +190,7 @@ class PostUpdateRunner
                 $this->step($state, 'installation_defaults', $this->installationDefaults(...));
                 $this->step($state, 'policy_templates', $this->policyTemplates(...));
                 $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
+                $this->step($state, 'iso22301_catalogue', $this->iso22301Catalogue(...));
             }
         });
 
@@ -316,5 +320,12 @@ class PostUpdateRunner
         return $this->kritisCatalogue->refresh()
             ? ['ok', 'KRITIS requirement catalogue refreshed']
             : ['skipped', 'KRITIS framework not loaded'];
+    }
+
+    protected function iso22301Catalogue(): array
+    {
+        return $this->iso22301Catalogue->refresh()
+            ? ['ok', 'ISO 22301 requirement catalogue refreshed']
+            : ['skipped', 'ISO 22301 framework not loaded'];
     }
 }

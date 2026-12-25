@@ -190,8 +190,8 @@
                                 {% if item.due_date %}
                                     {% set secsLeft = item.due_date|date('U') - 'now'|date('U') %}
                                     {% set overdue = secsLeft < 0 %}
-                                    {% if item.hours_countdown ?? false %}
-                                        {# Statutory hour deadlines (GDPR Art. 33, NIS-2 24/72 h) count hours. #}
+                                    {% if (item.hours_countdown ?? false) and secsLeft < 259200 %}
+                                        {# Statutory hour deadlines (GDPR Art. 33, NIS-2 24/72 h, DORA 4 h) count hours, from three days out they count days like every duty. #}
                                         {% set hoursLeft = (secsLeft / 3600)|round(0, 'floor') %}
                                         <small class="d-block fw-semibold {{ overdue ? 'text-danger' : (hoursLeft < 24 ? 'text-danger' : 'text-warning') }}">
                                             {% if overdue %}{{ 'my_day.item.sla_breached'|trans({}, 'my_day') }}

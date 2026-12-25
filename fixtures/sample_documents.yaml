@@ -80,7 +80,7 @@ documents:
     filePath: '/uploads/review/backup-konzept-review.pdf'
     category: 'concept'
     description: 'Technisches Backup- und Wiederherstellungskonzept (ISO 27001 A.8.13). Aktuell im Review durch IT-Leitung und CISO, geplanter Freigabetermin nächster Monat.'
-    status: 'review'
+    status: 'in_review'
     isPublic: false
     isArchived: false
     tisaxInformationClassification: 'confidential'

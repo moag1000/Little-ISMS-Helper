@@ -77,7 +77,7 @@
    - **Legal/Regulatory**: Non-compliance, license loss, legal action
    - **Operational**: Productivity loss, capability degradation, safety issues
 
-3. **Time Frames**
+3. **Time Frames** (Klausel 8.2.2 verlangt, den Zeitrahmen zu bestimmen, in dem die Tätigkeiten wieder aufgenommen sein müssen; die Kenngrößen sind Fachpraxis, keine Begriffe der Ausgabe 2019, siehe „Key Definitions“)
    - **MTPD (Maximum Tolerable Period of Disruption)**: Time after which impacts become unacceptable
    - **RTO (Recovery Time Objective)**: Target time to restore activity
    - **RPO (Recovery Point Objective)**: Maximum acceptable data loss
@@ -105,7 +105,7 @@
 7. **Validation**: Review with stakeholders
 8. **Maintenance**: Update regularly (minimum annually, or after significant changes)
 
-### Clause 8.3: Business Continuity Strategy - Detailed Requirements
+### Clause 8.3: Business Continuity Strategies and Solutions - Detailed Requirements
 
 **Purpose**: Establish strategy to continue/resume critical activities
 
@@ -207,7 +207,9 @@
     - Version control
     - Distribution and training
 
-### Clause 8.5: Exercising and Testing - Detailed Requirements
+### Clause 8.5: Exercise Programme - Detailed Requirements
+
+> Der Titel der Ausgabe 2019 lautet „Exercise programme“; „Exercising and Testing“ war der Titel von ISO 22301:2012.
 
 **Purpose**: Validate BC plans and capabilities, identify improvements
 
@@ -266,7 +268,7 @@
    - Was coordination effective?
    - Were communications effective?
 
-### Clause 8.6: Evaluation of BC Procedures and Capabilities
+### Clause 8.6: Evaluation of Business Continuity Documentation and Capabilities
 
 **Ongoing Evaluation Must Include:**
 
@@ -297,25 +299,16 @@
    - Exercise or incident findings
    - Changes in legal/regulatory requirements
 
-### Key Definitions (ISO 22301)
+### Key Definitions (ISO 22301:2019, Klausel 3)
 
-**Business Continuity**: Capability to continue delivery of products/services at acceptable predefined levels following a disruptive incident
+> **Belegstand 2026-12-25:** Nummern und Begriffsnamen der Ausgabe 2019 stehen im Inhaltsverzeichnis der Verlagsvorschau (3.3 business continuity, 3.4 business continuity plan, 3.5 business impact analysis, 3.14 incident). Die Sätze unten sind **eigene sinngemäße Fassungen, kein Normwortlaut**. Die früheren Wortlaute dieses Abschnitts stammten aus der Ausgabe 2012 und sind entfernt.
 
-**Business Continuity Plan**: Documented procedures that guide organizations to respond, recover, resume, and restore to a predefined level
+- **3.3 Business continuity** (Geschäftsfortführung): Fähigkeit der Organisation, Produkte und Dienstleistungen während einer Störung innerhalb akzeptabler Zeiträume in einem vorab festgelegten Umfang weiterzuliefern.
+- **3.4 Business continuity plan**: dokumentierte Information, die die Organisation anleitet, auf eine Störung zu reagieren und Produkte und Dienstleistungen im Sinne ihrer Fortführungsziele wieder aufzunehmen, herzustellen und zurückzuführen.
+- **3.5 Business impact analysis**: Prozess, die Auswirkung einer Störung auf die Organisation über die Zeit zu analysieren.
+- **3.14 Incident**: Ereignis, das zu einer Störung, einem Verlust, einer Notlage oder einer Krise führen kann oder führt.
 
-**Business Impact Analysis (BIA)**: Process of analyzing activities and the effect that a disruption might have upon them
-
-**Disaster**: Sudden unplanned calamitous event causing great damage or loss
-
-**Exercise**: Process to train, test, and evaluate plans and capabilities through discussion or operations
-
-**Incident**: Situation that might or could lead to a disruption, loss, emergency, or crisis
-
-**Maximum Tolerable Period of Disruption (MTPD)**: Time after which the viability of the organization will be irrevocably threatened if normal operations cannot be resumed
-
-**Recovery Point Objective (RPO)**: Point to which information used by an activity must be restored to enable the activity to operate on resumption
-
-**Recovery Time Objective (RTO)**: Period of time following an incident within which a product, service, or activity must be resumed
+**MTPD, RTO, RPO sind keine Begriffe der Ausgabe 2019 (sekundär belegt).** Der NQA-Übergangsleitfaden 2012→2019 (gelesen 2026-12-25) führt in seiner Begriffstabelle „MAO, MTPD, MBCO: removed“ und „RPO, RTO: now Recovery“; er sagt nicht, ob RTO/RPO in 2019 noch irgendwo definiert sind. Das BSI führt sie in BSI-Standard 200-4 als eigene Kenngrößen des Notfallmanagements. Hier gelten sie als **Fachpraxis**, um den Zeitrahmen aus 8.2.2 auszudrücken. Das Primärdokument der Norm wurde dazu nicht gelesen (kostenpflichtig); `brivellis/bcms-starter-kit-iso22301` als zweite Quelle wurde nicht geprüft.
 
 ### Common Implementation Mistakes
 
@@ -372,9 +365,8 @@
 - [ ] Resources allocated?
 
 **Clause 6 (Planning)**
-- [ ] BIA completed for all critical activities?
-- [ ] RTO/RPO/MTPD defined?
-- [ ] BC objectives established?
+- [ ] BC objectives established (6.2)?
+- [ ] Changes to the BCMS planned (6.3)?
 
 **Clause 7 (Support)**
 - [ ] Competence requirements defined?
@@ -383,6 +375,8 @@
 - [ ] Documentation maintained?
 
 **Clause 8 (Operation)**
+- [ ] BIA completed for all critical activities (8.2.2) and time frames set (RTO/RPO/MTPD are common practice, not defined terms)?
+- [ ] Risk assessment of disruptions (8.2.3)?
 - [ ] BC strategy documented?
 - [ ] BC plans exist for all critical activities?
 - [ ] Activation criteria defined?

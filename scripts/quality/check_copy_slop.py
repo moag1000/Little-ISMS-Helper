@@ -262,7 +262,7 @@ def main() -> int:
         for entry in stale:
             print(f"  {entry}")
     if new:
-        print("UI copy against the copy rules (CLAUDE.md 'UI copy'):")
+        print("UI copy against the copy rules (.claude/rules/development-patterns.md 'UI copy'):")
         for entry in new:
             print(f"  {entry}")
         print("\nFix the text, or baseline `<file>::<key>  # reason` if the wording is required.")

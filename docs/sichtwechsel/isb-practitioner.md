@@ -1,131 +1,121 @@
-# ISB-Sicht — Operative ISO-27001-Praxis
+# ISB: Die NIS-2-Frühwarnung vorbereiten und das Überwachungsaudit absichern
 
-> **Wer:** Informationssicherheitsbeauftragte mit 5–10 Jahren Praxis, mehrere Zertifizierungen begleitet.
-> **Denkweise:** Compliance first, Pragmatismus zweite. Jedes Feld muss "auditfest" sein.
-> **Frust-Trigger:** Medienbrüche, fehlende Evidenzverknüpfung, nicht exportierbare Berichte, Audit-Log-Lücken.
->
-> Volle Persona-Definition: [`.claude/skills/persona-isb-practitioner`](../../.claude/skills/persona-isb-practitioner/)
+Sabine Wagner ist Informationssicherheitsbeauftragte der Musterwerk GmbH und arbeitet dem CISO zu. Die ISB ist
+angemeldet mit `ROLE_ISB`, das die Rechte von `ROLE_MANAGER` einschließt. Gestern hat jemand im Vertrieb Zugangsdaten
+auf einer gefälschten Anmeldeseite eingegeben. Heute früh hat Thomas Becker aus der IT die Anmeldungen geprüft. Sabine
+Wagner bereitet die NIS-2-Frühwarnung vor und hält nebenbei den Stand für das Überwachungsaudit in knapp zwei Wochen
+zusammen.
 
-[← Zurück zur Übersicht](README.md)
+[← Übersicht](README.md)
 
-Die Bilder zeigen die Demo-Organisation „Musterwerk GmbH“ und stammen von einem Benutzer mit allen Rollen. Jedes Bild ist ein Fensterausschnitt; was weiter unten auf der Seite steht, ist nicht zu sehen.
+## 1. Sabine Wagner sieht, was heute Frist hat
 
----
+![Mein Tag mit vier Meldepflichten und der NIS-2-Frühwarnung, noch 3 Stunden](img/isb-practitioner/01-mein-tag.png)
 
-## Erster Anlauf: Dashboard
+„Mein Tag“ sammelt die Pflichten aus allen Modulen. Oben stehen vier Meldepflichten zum Phishing-Vorfall, die erste
+ist die NIS-2-Frühwarnung mit „noch 3 h“. Dazu kommen eine Änderung zur Freigabe, zwei wiederkehrende Pflichten und
+fünf Vorschläge. Alle Meldepflichten tragen das Etikett „72h-Frist“, auch die 24-Stunden-Frühwarnung und der
+Abschlussbericht nach einem Monat. Gemeint ist die jeweilige Restzeit
+([#1441](https://github.com/moag1000/Little-ISMS-Helper/issues/1441)).
 
-Das **Dashboard** (`/dashboard`) beginnt mit dem Band „ISMS-Implementierung“: sieben Schritte von „Kontext verstehen“ bis „Verbessern“ mit Fortschritt in Prozent und dem nächsten Schritt als Link. Darunter stehen dringende Punkte (im Bild: 17, davon 10 überfällige Bewertungen und 7 ausstehende Lifecycles) und die ausstehenden Workflow-Genehmigungen. Weitere Kennzahlen folgen unter dem Bildausschnitt. Über „Rollen-Dashboards“ wechselt die ISB in ihre eigene Sicht.
+## 2. Sabine Wagner öffnet den Vorfall und prüft den Meldezeitplan
 
-![ISB-Dashboard](img/isb-practitioner/dashboard.png)
+![Vorfall, Reiter NIS2 Meldezeitplan mit drei Stufen und Restzeit](img/isb-practitioner/02-vorfall-meldefristen.png)
 
-> *"Was muss ich heute anschauen?"*
+Der Reiter „NIS2 Meldezeitplan (Artikel 23)“ führt drei Stufen: Frühwarnung (24 h), detaillierte Meldung (72 h) und
+Abschlussbericht (1 Monat). Je Stufe steht die Restzeit, darunter ein Feld für den Meldezeitpunkt, die Portal-Referenz
+und „Als gemeldet markieren“. Ohne Zeitpunkt gilt die Serverzeit. Liegt der Zeitpunkt deutlich zurück, verlangt das
+Programm die Portal-Referenz als Begründung. Das darf, wer Manager oder für den Vorfall verantwortlich ist. Die
+Bewertung „Meldepflichtig“ steht schon darüber.
 
----
+## 3. Sabine Wagner liest, was die Beteiligten schon festgehalten haben
 
-## Mein Tag — zentrale Aufgaben-Inbox
+![Vorfall: Historie und drei Kommentare zum Vorfall](img/isb-practitioner/03-vorfall-abstimmung.png)
 
-Seite `/my-day`, Menü *Mein Tag*. Der Aggregator über alle Module zeigt je Art von Pflicht eine Kachel mit Zahl. Im Bildausschnitt: Freigaben für mich, Meldepflichten, Alva-Empfehlungen, Betroffenenanfragen, Korrekturmaßnahmen, Risiko-Akzeptanz ohne Ablauf, Lieferanten-Reassessment, BC-Plan-Reviews, offene Trainings, offene Datenpannen, fällige Schwachstellen, anstehende Managementbewertung, wiederkehrende Pflichten, kritische Framework-Lücken und fällige Changes. Unter dem Ausschnitt folgen weitere Kacheln. Die Kacheln sind Links auf die jeweilige Liste.
+Am Ende des Vorfalls stehen die Kommentare. Thomas Becker hat geschrieben, dass es nach den geprüften Anmeldungen
+einen fremden Zugriff am Nachmittag gab und danach keinen mehr. Sabine Wagner hat darunter vermerkt, dass die
+Frühwarnung in Vorbereitung ist und ein Protokollauszug als Nachweis abgelegt werden soll. Prof. Dr. Andrea
+Kleinschmidt prüft die Meldung nach Art. 33. Die „Statushistorie“ ist noch leer, die „Historie“ zeigt einen Eintrag.
 
-![Mein Tag](img/isb-practitioner/my-day.png)
+## 4. Sabine Wagner sieht, welches Risiko dahinter steht
 
-> *"Vor Mein Tag musste ich drei Module manuell durchklicken, um den Stand des Tages zu kennen."*
+![Risiko Phishing-Angriff mit Asset, fünf Controls, Nachweis und Vorfall](img/isb-practitioner/04-risiko-phishing.png)
 
-Der Demo-Benutzer hat alle Rollen, deshalb sind viele Kacheln gefüllt. Eine einzelne Rolle sieht nur die Pflichten, für die sie zuständig ist.
+Das Risiko „Phishing-Angriff auf Mitarbeiter“ ist in Behandlung, Verantwortlicher ist Thomas Becker. Das Restrisiko
+steht bei „Mittleres Risiko (9)“, das Risiko vor Maßnahmen bei „Critical (20)“. Unter „Verknüpfungen“ hängen ein
+Asset, fünf Controls mit ihrem Umsetzungsgrad (zwischen 40 % und 100 %), ein Nachweis und der Vorfall. Unter „Letzte
+Überprüfung“ steht der nächste Termin, die Status- und Stufenwerte sind englisch
+([#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448)).
 
----
+## 5. Sabine Wagner prüft die Maßnahme, die den Angriff abfangen soll
 
-## Aktivität
+![Control A.8.5 Secure authentication, in Arbeit, ohne Nachweis](img/isb-practitioner/05-massnahme-mfa.png)
 
-Seite `/activity-feed`, Menü *Aktivität*: die letzten Ereignisse aus Audit-Log, Workflows, Dokumenten und Risiken, chronologisch. Zwei Filter: „Alle Events“ und „Nur Compliance“.
+A.8.5 „Secure authentication“ ist „In Arbeit“, verantwortlich ist Thomas Becker. Verknüpft sind drei Assets und drei
+Risiken, darunter das Phishing-Risiko. Nachweise gibt es keine, „Nachweis hochladen“ steht bereit. Ein Alva-Tipp weist
+darauf hin, dass das Control mit Risiken keiner Anforderung eines Rahmenwerks zugeordnet ist („Anforderungs-Mappings
+ergänzen“).
 
-![Aktivität](img/isb-practitioner/activity-feed.png)
+## 6. Sabine Wagner prüft die Anwendbarkeitserklärung
 
----
+![SoA mit Exporten, Leitungsfreigabe, Geltungsbereich und Zahlen je Kategorie](img/isb-practitioner/06-soa.png)
 
-## SoA — Anwendbarkeitserklärung
+Die SoA ist von der Leitung freigegeben. Im Geltungsbereich stehen 16 Werte, 5 Standorte, 11 Geschäftsprozesse und 10
+Lieferanten. Bei den organisatorischen Controls sind 37 von 37 anwendbar und 24 umgesetzt, bei den personenbezogenen 6
+von 8 und bei den physischen 9 von 14 (jeweils alle anwendbar). Oben liegen die Exporte, darunter das Audit-Workbook
+als Excel, und der Link „Eingefrorene Stände“. Die jährliche Überprüfung läuft über den Pflichtenkalender.
 
-Menü *ISMS Kern*. Die SoA zeigt die Controls aus ISO 27001:2022 Anhang A, gruppiert nach Kategorie (organisatorisch, personenbezogen, physisch und technologisch), mit den Zahlen je Kategorie: gesamt, anwendbar, implementiert. Oben stehen die Exporte (HTML, PDF, Audit-Workbook als Excel, gefilterte Liste), der Status „Freigabe durch die Leitung“, der Geltungsbereich und der Link „Eingefrorene Stände“.
+## 7. Sabine Wagner verschafft sich einen Überblick über die Audit-Feststellungen
 
-![SoA](img/isb-practitioner/soa.png)
+![Liste der Audit-Feststellungen mit Typ, Schweregrad, Status, Fälligkeit](img/isb-practitioner/07-feststellungen.png)
 
-> *"Kann ich den SoA-Stand zum Audit-Stichtag einfrieren?"*
+Die Liste zählt fünf Feststellungen, eine davon mit Schweregrad „Hoch“: „Webmail ohne zweiten Faktor“, eine
+Beobachtung in Bearbeitung. Die beiden geringfügigen Nichtkonformitäten sind „Konten ausgeschiedener Mitarbeitender
+noch aktiv“ und „Jahresbewertung eines kritischen Lieferanten fehlt“. Die sichtbaren Zeilen gehören alle zum Audit
+„Zugriffsrechte und Lieferantenzugänge“ und haben eine Fälligkeit.
 
-Den Stichtags-Snapshot legt man im Menü *Compliance → Audit-Freeze (SoA-Stichtag)* an (ab `ROLE_MANAGER`). Der Freeze sichert SoA, Anforderungsabdeckung, KPIs und Top-Risiken, versiegelt sie mit einem SHA-256-Hash und erzeugt auf Wunsch ein PDF. Die Werte entsprechen dem Zeitpunkt der Erzeugung (siehe [Auditor-Sicht](auditor-external.md)).
+## 8. Sabine Wagner öffnet die Feststellung zu den Konten
 
----
+![Feststellung F-01 mit Beschreibung, Nachweis und CAPA-Abschnitt](img/isb-practitioner/08-feststellung.png)
 
-## Assets
+F-01 bezieht sich auf A.5.18. Beschrieben ist, dass zwei von 25 geprüften Konten 19 und 34 Tage nach dem Austritt noch
+aktiv waren. Als Nachweis steht die Austrittsliste der Personalabteilung gegen Active Directory. Die Ursache im
+CAPA-Abschnitt: Austritte kamen per E-Mail statt über das Ticketsystem in die IT. „Frist Korrekturmaßnahme“ und
+„Wirksamkeitsprüfung am“ sind in diesem Abschnitt leer. Die Korrekturmaßnahmen selbst stehen auf einem eigenen Reiter.
 
-Menü *Assets & Risiken*. Die Liste zeigt Name, Typ, Eigentümer, Klassifizierung, CIA-Bewertung, Zahl der Risiken und Status. Chips über der Liste zählen kritische Assets. Der Alva-Tipp weist auf kritische Assets ohne Risiko-Eintrag hin und bietet „Risiko anlegen“ an.
+## 9. Sabine Wagner prüft, welche wiederkehrenden Pflichten anstehen
 
-![Assets](img/isb-practitioner/assets.png)
+![Pflichtenkalender mit zwölf Pflichten, die erste überfällig](img/isb-practitioner/09-pflichtenkalender.png)
 
----
+Der Pflichtenkalender führt Normpflichten, für die kein Datensatz ein Datum trägt. Die erste, „Privilegierte
+Zugriffsrechte prüfen“ (ISO 27001 A.8.2), ist überfällig und liegt bei Sabine Wagner. Die zweite,
+„NIS-2-Risikomanagementmaßnahmen überprüfen“, liegt bei ISB und CISO und verlangt die Billigung durch die Leitung.
+„Erledigt“ mit Nachweis schiebt die nächste Fälligkeit um das Intervall. Die Leitung entscheidet darüber auf ihrer
+eigenen Seite ([Leitungs-Sicht](top-management.md)).
 
-## Risikoregister
+## 10. Sabine Wagner hält den Stand für das Audit fest
 
-Menü *Assets & Risiken → Risikomanagement*. Die Liste zeigt Titel, Bedrohung, Risikoscore (Wahrscheinlichkeit × Auswirkung), Restrisiko, Behandlung und Risikosubjekt. Chips zählen kritische und hohe Risiken und die fälligen Reviews. Oben stehen „Neues Risiko“, „Schnell erfassen“, die Risikomatrix, der Audit-Workbook-Export und der PDF-Report.
+![Audit-Freeze Stand für das Überwachungsaudit mit Hash und Integritätsprüfung](img/isb-practitioner/10-stichtag.png)
 
-![Risikoregister](img/isb-practitioner/risk-register.png)
+Der Audit-Freeze „Stand für das Überwachungsaudit“ gehört zum Rahmenwerk ISO 27001. Die Notiz sagt, dass der Stichtag
+mit der Zertifizierungsstelle vereinbart ist. Der Inhalt ist versiegelt, der SHA-256-Hash steht auf der Seite, und das
+Programm meldet „Integrität verifiziert“. „PDF erzeugen“ macht daraus eine PDF-Datei. Neue Freezes legen Manager an,
+lesen dürfen Auditoren ([Auditor-Sicht](auditor-external.md)).
 
-Suche und erweiterte Filter stehen über der Liste. Mehrere Risiken lassen sich markieren und gemeinsam bearbeiten, zum Beispiel für die Review-Bestätigung.
+## Was diese Rolle nicht darf oder nicht sieht
 
----
+- Leitungsentscheidungen billigen oder ablehnen: das kann nur `ROLE_TOP_MGMT`, auch Admins erben die Rolle nicht
+  (`src/Controller/ManagementDecisionController.php`).
+- Das CISO- und das Leitungs-Dashboard öffnen: `ROLE_ISB` erreicht `ROLE_CISO` nicht, die Leitungsansicht gilt für
+  Leitung, CISO, Compliance-Manager und Konzern-CISO (`src/Security/Voter/TenantScopedAdminVoter.php`).
+- Die Freigabe der Sofortreaktion beim Vorfall mit hoher Schwere erteilen: Der Schritt ist `ROLE_CISO` zugewiesen
+  (`config/workflows/regulatory/incident_high_severity.yaml`) und steht in Sabine Wagners „Mein Tag“ nicht.
 
-## Behandlungspläne
+## Weiter
 
-Menü *Assets & Risiken → Behandlungspläne*: Planung und Nachverfolgung von Maßnahmen zur Risikobehandlung. Die Demo hat noch keine Pläne, daher die leere Liste mit der Schaltfläche „Neuer Behandlungsplan“.
-
-![Behandlungspläne](img/isb-practitioner/risk-treatment-plan.png)
-
----
-
-## Audit-Feststellungen
-
-Menü *Compliance → Audit-Findings*. Eine Feststellung hat einen Typ (wesentliche Nichtkonformität, geringfügige Nichtkonformität, Beobachtung, Verbesserungspotenzial), eine Kritikalität und einen Status (offen → in Bearbeitung → behoben → verifiziert → geschlossen). Die Demo hat noch keine Feststellungen; die leere Liste verweist auf „Neue Feststellung“.
-
-![Audit-Feststellungen](img/isb-practitioner/audit-findings.png)
-
----
-
-## Audit-Log
-
-Seite `/admin/audit-log`, nur für Admins. Ein Eintrag je Änderung; Filter nach Entitätstyp, Aktion, Benutzer und Datum. Die Schaltfläche „HMAC-Kette verifizieren“ prüft, ob die Einträge unverändert verkettet sind. Klausel 9.1 (Überwachung) und 7.5 (dokumentierte Information).
-
-![Audit-Log](img/auditor-external/audit-log.png)
-
-> *"Ist das Audit-Log manipulationssicher? Wer hat das freigegeben und wann?"*
-
-Die Seite „Statistiken“ zählt die Aktivität nach Aktion und Entitätstyp, ein Datenpunkt für die Managementbewertung.
-
----
-
-## Managementbewertung
-
-Menü *Compliance → Managementbewertungen*, Klausel 9.3. Der Alva-Tipp „Aus aktueller Datenlage generieren“ füllt eine neue Bewertung mit Risiken, Audit-Ergebnissen, KPIs und Behandlungsplänen vor. Die Liste zeigt Titel, Datum und Status.
-
-![Managementbewertung](img/isb-practitioner/management-review.png)
-
-Die Bewertung wird im Tool vorbereitet und muss nicht in einer parallelen Tabelle gepflegt werden.
-
----
-
-## Wirksamkeit der Maßnahmen
-
-Seite `/analytics/controls/effectiveness`. Vier Kennzahlen (93 Maßnahmen, Umsetzungsrate, durchschnittliche Wirksamkeit, Risikoabdeckung) und je Kategorie eine Tabelle mit Umsetzungsrate und Wirksamkeit.
-
-![Maßnahmenwirksamkeit](img/isb-practitioner/control-effectiveness.png)
-
----
-
-## Compliance-Übersicht
-
-Seite `/compliance`: das Reifegrad-Portfolio über alle aktiven Frameworks mit Abdeckung, Cross-Mappings und der Bedingung für die nächste Stufe.
-
-![Compliance-Management](img/compliance-manager/compliance-overview.png)
-
-Ein Cross-Mapping verbindet zum Beispiel ISO 27001 mit NIS-2: Ein Control kann mehrere Anforderungen decken. Details dazu in der [Compliance-Manager-Sicht](compliance-manager.md).
-
----
-
-[← Zurück zur Sichtwechsel-Übersicht](README.md) · [Nächste Persona: CISO →](ciso-executive.md)
+- Dieselbe Lage aus Sicht des CISO, der den Vorfall freigibt: [CISO-Sicht](ciso-executive.md)
+- Dieselbe Lage aus Sicht der Datenschutzbeauftragten, die die Meldung nach Art. 33 prüft:
+  [Datenschutz-Sicht](data-protection.md)
+- Wer den Stichtag später prüft: [Auditor-Sicht](auditor-external.md)
+- Doku: [Mein Tag](../user-guide/MEIN_TAG.md), [Fristen und Zuständigkeit](../DEADLINES_AND_RESPONSIBILITY.md),
+  [NIS-2](../NIS2.md)

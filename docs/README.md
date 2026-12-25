@@ -19,7 +19,7 @@ Verzeichnis der Dokumente zum Little ISMS Helper. Was das Tool ist und wie man e
 
 | Dokument | Inhalt |
 |---|---|
-| [Sichtwechsel](sichtwechsel/README.md) | Rundgänge aus sieben Rollen |
+| [Sichtwechsel](sichtwechsel/README.md) | Ein Arbeitstag in derselben Organisation, aus neun Rollen |
 | [Junior-Walkthrough](JUNIOR_IMPLEMENTER_WALKTHROUGH.md) | Einstieg ohne InfoSec-Vorwissen |
 | [Mein Tag](user-guide/MEIN_TAG.md) | Posteingang für Aufgaben und Freigaben |
 | [Fristen und Zuständigkeit](DEADLINES_AND_RESPONSIBILITY.md) | Wer erinnert wird und handeln darf |

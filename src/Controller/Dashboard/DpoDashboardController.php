@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controller\Dashboard;
 
 use App\Attribute\RequiresModule;
+use App\Entity\DataBreach;
+use App\Lifecycle\DeletionPolicy;
 use App\Repository\ComplianceFrameworkRepository;
 use App\Repository\DataBreachRepository;
 use App\Repository\DataProtectionImpactAssessmentRepository;
@@ -51,6 +53,7 @@ final class DpoDashboardController extends AbstractController
         private readonly ComplianceFrameworkRepository $frameworkRepository,
         private readonly ModuleConfigurationService $moduleConfiguration,
         private readonly DataSubjectRequestRepository $dsrRepo,
+        private readonly DeletionPolicy $lifecycleEnds,
     ) {
     }
 
@@ -61,8 +64,12 @@ final class DpoDashboardController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        // Open data breaches (not yet completed)
-        $openBreaches = $this->dataBreachRepo->findIncomplete($tenant);
+        // Open data breaches: documentation incomplete AND not in an end state (closed ones are history).
+        $endStates = $this->lifecycleEnds->endStatesOf(DataBreach::class);
+        $openBreaches = array_values(array_filter(
+            $this->dataBreachRepo->findIncomplete($tenant),
+            static fn (DataBreach $breach): bool => !in_array($breach->getStatus(), $endStates, true),
+        ));
 
         // Breaches with 72 h authority-notification clock ticking
         $ticking72h = $this->dataBreachRepo->findAuthorityNotification72hTicking($tenant);

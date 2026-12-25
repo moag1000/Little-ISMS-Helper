@@ -193,8 +193,8 @@ my_day:
         due: 'Due'
         overdue_by: '%days% d overdue'
         due_in: 'due in %days% d'
-        hours_left: '%hours% h left (72h deadline)'
-        sla_breached: 72h deadline missed.
+        hours_left: '%hours% h left'
+        sla_breached: Deadline missed.
 
     hint:
         suggestions: 'The tool prepared something. You accept or reject it; nothing changes before that.'

@@ -120,50 +120,60 @@ VDA-ISA-Workbook (ISA 6 oder ISA 2027, [Einstieg](docs/user-guide/TISAX_ONBOARDI
 
 ## Screenshots
 
-Sieben Rollen blicken auf dasselbe ISMS. Komplette Rundgänge: [**Sichtwechsel**](docs/sichtwechsel/README.md).
+Ein Arbeitstag in der Demo-Organisation „Musterwerk GmbH“: Gestern wurden Zugangsdaten abgegriffen, in zwei Wochen kommt das
+Überwachungsaudit. Neun Rollen, jede mit ihrem eigenen Konto angemeldet. Alle Rundgänge:
+[**Sichtwechsel**](docs/sichtwechsel/README.md).
 
 <table>
 <tr>
-<td width="50%" align="center">
-<a href="docs/sichtwechsel/isb-practitioner.md"><img src="docs/sichtwechsel/img/isb-practitioner/dashboard.png" alt="ISB-Dashboard" /></a><br/>
-<b>ISB / Security Officer</b><br/>
-<sub>Dashboard mit offenen Maßnahmen, Reviews, Audit-Trail</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/isb-practitioner.md"><img src="docs/sichtwechsel/img/isb-practitioner/01-mein-tag.png" alt="ISB: Der Vorfall von gestern: Frist, Risiko, Maßnahme, Audit" /></a><br/>
+<b>ISB</b><br/>
+<sub>Der Vorfall von gestern: Frist, Risiko, Maßnahme, Audit</sub>
 </td>
-<td width="50%" align="center">
-<a href="docs/sichtwechsel/ciso-executive.md"><img src="docs/sichtwechsel/img/ciso-executive/ciso-dashboard.png" alt="CISO-Dashboard" /></a><br/>
-<b>CISO / Executive</b><br/>
-<sub>Heatmap, Reifegrad-Trend, Vorstands-One-Pager</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/ciso-executive.md"><img src="docs/sichtwechsel/img/ciso-executive/01-ciso-dashboard.png" alt="CISO: Risiko in Euro, Freigaben, Vorlage für die Leitung" /></a><br/>
+<b>CISO</b><br/>
+<sub>Risiko in Euro, Freigaben, Vorlage für die Leitung</sub>
 </td>
-</tr>
-<tr>
-<td align="center">
-<a href="docs/sichtwechsel/compliance-manager.md"><img src="docs/sichtwechsel/img/compliance-manager/compliance-overview.png" alt="Compliance-Übersicht" /></a><br/>
-<b>Compliance-Manager / Head of GRC</b><br/>
-<sub>Frameworks, Cross-Mapping, Data-Reuse</sub>
-</td>
-<td align="center">
-<a href="docs/sichtwechsel/implementer-junior.md"><img src="docs/sichtwechsel/img/implementer-junior/welcome.png" alt="Welcome-Screen" /></a><br/>
-<b>Junior-Implementer (neu in InfoSec)</b><br/>
-<sub>Setup-Wizard, geführte Pfade, Empty-States mit CTA</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/top-management.md"><img src="docs/sichtwechsel/img/top-management/02-entscheidung.png" alt="Geschäftsführung: 48.000 € für die Netztrennung: billigen oder ablehnen" /></a><br/>
+<b>Geschäftsführung</b><br/>
+<sub>48.000 € für die Netztrennung: billigen oder ablehnen</sub>
 </td>
 </tr>
 <tr>
-<td align="center">
-<a href="docs/sichtwechsel/risk-owner-business.md"><img src="docs/sichtwechsel/img/risk-owner-business/workflows-inbox.png" alt="Risk-Owner-Inbox" /></a><br/>
-<b>Risk-Owner / Fachbereichsleiter</b><br/>
-<sub>Aufgaben-Inbox, Ein-Klick-Freigaben, Business-Sprache</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/compliance-manager.md"><img src="docs/sichtwechsel/img/compliance-manager/02-rahmenwerke.png" alt="Compliance: Fünf Rahmenwerke, eine Datenbasis" /></a><br/>
+<b>Compliance</b><br/>
+<sub>Fünf Rahmenwerke, eine Datenbasis</sub>
 </td>
-<td align="center">
-<a href="docs/sichtwechsel/auditor-external.md"><img src="docs/sichtwechsel/img/auditor-external/auditor-dashboard.png" alt="Auditor-Dashboard" /></a><br/>
-<b>Externer Auditor (ISO 19011)</b><br/>
-<sub>Stichtag-Snapshot, Audit-Log, NC-Detail</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/data-protection.md"><img src="docs/sichtwechsel/img/data-protection/02-datenpanne.png" alt="Datenschutz: Meldung nach Art. 33 DSGVO unter laufender Frist" /></a><br/>
+<b>Datenschutz</b><br/>
+<sub>Meldung nach Art. 33 DSGVO unter laufender Frist</sub>
+</td>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/risk-owner-business.md"><img src="docs/sichtwechsel/img/risk-owner-business/02-mein-risiko.png" alt="Risiko-Eigner im Fachbereich: Ein Risiko, ein Plan, ein Prozess" /></a><br/>
+<b>Risiko-Eigner im Fachbereich</b><br/>
+<sub>Ein Risiko, ein Plan, ein Prozess</sub>
 </td>
 </tr>
 <tr>
-<td align="center" colspan="2">
-<a href="docs/sichtwechsel/tool-tester.md"><img src="docs/sichtwechsel/img/tool-tester/design-system.png" alt="Aurora Design System (Tool-Tester)" width="50%" /></a><br/>
-<b>Tool-Tester / QA mit ISMS-Basics</b><br/>
-<sub>Reale Umsetzung, i18n-Parität, Aurora-Konformität, Mapping-Qualität — meldet Bugs an Compliance-Manager</sub>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/implementer-junior.md"><img src="docs/sichtwechsel/img/implementer-junior/05-bruecke-9001.png" alt="Neu im ISMS: Mit ISO-9001-Wissen in den ersten Tag" /></a><br/>
+<b>Neu im ISMS</b><br/>
+<sub>Mit ISO-9001-Wissen in den ersten Tag</sub>
+</td>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/auditor-external.md"><img src="docs/sichtwechsel/img/auditor-external/03-stichtag.png" alt="Externe Auditorin: Eingefrorener Stand und Stichproben" /></a><br/>
+<b>Externe Auditorin</b><br/>
+<sub>Eingefrorener Stand und Stichproben</sub>
+</td>
+<td width="33%" align="center">
+<a href="docs/sichtwechsel/tool-tester.md"><img src="docs/sichtwechsel/img/tool-tester/02-benutzer.png" alt="Administration: Konten, Rollen, Module, Protokoll" /></a><br/>
+<b>Administration</b><br/>
+<sub>Konten, Rollen, Module, Protokoll</sub>
 </td>
 </tr>
 </table>

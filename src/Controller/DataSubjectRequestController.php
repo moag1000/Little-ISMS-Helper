@@ -68,6 +68,7 @@ class DataSubjectRequestController extends AbstractController
         private readonly ?DataSubjectRequestRepository $dataSubjectRequestRepository = null,
         private readonly ?AuditLogger $auditLogger = null,
         private readonly ?PersonalDataExportService $personalDataExportService = null,
+        private readonly ?\App\Service\Privacy\PersonErasure $personErasure = null,
     ) {
     }
 
@@ -325,6 +326,45 @@ class DataSubjectRequestController extends AbstractController
         );
 
         return $response;
+    }
+
+    /**
+     * Art. 17 for people without an account: anonymise the matching person records
+     * (never deletes, the access log stays as security evidence). Identity-gated
+     * like the export; accounts are erased through the user administration.
+     */
+    #[Route('/{id}/erase-persons', name: 'erase_persons', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'dsr')]
+    public function erasePersons(Request $request, DataSubjectRequest $dsr): Response
+    {
+        if ($redirect = $this->checkModuleActive('privacy')) {
+            return $redirect;
+        }
+
+        $back = $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
+        if (!$this->isCsrfTokenValid('erase_persons' . $dsr->getId(), $request->request->get('_token'))) {
+            $this->flashError('dsr.flash.invalid_csrf');
+            return $back;
+        }
+        if ($dsr->getRequestType() !== 'erasure' || !$dsr->isIdentityVerified()) {
+            $this->flashError('dsr.flash.identity_required_for_export');
+            return $back;
+        }
+        $tenant = $dsr->getTenant();
+        $email = $dsr->getDataSubjectEmail();
+        if ($this->personErasure === null || $tenant === null || $email === null || $email === '') {
+            $this->flashError('dsr.flash.erase_persons_no_match');
+            return $back;
+        }
+
+        $result = $this->personErasure->eraseByEmail($tenant, $email);
+        if ($result['erased'] === 0 && $result['skipped_linked'] === 0) {
+            $this->flashError('dsr.flash.erase_persons_no_match');
+            return $back;
+        }
+        $this->flashSuccess('dsr.flash.erase_persons_done', ['%erased%' => $result['erased'], '%linked%' => $result['skipped_linked']]);
+
+        return $back;
     }
 
     /**

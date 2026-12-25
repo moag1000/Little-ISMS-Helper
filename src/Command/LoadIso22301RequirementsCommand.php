@@ -15,6 +15,11 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/**
+ * Clause numbers and titles follow ISO 22301:2019 (Edition 2); the outline is pinned in
+ * fixtures/frameworks/iso22301-2019-outline.json and checked by Iso22301CatalogueOutlineTest. The descriptions
+ * are our own wording, not the standard's text. Renumbering of releases up to 5.1: {@see \App\Service\Compliance\Iso22301Rekey}.
+ */
 #[AsCommand(
     name: 'app:load-iso22301-requirements',
     description: 'Load ISO 22301:2019 (Business Continuity) requirements with ISO 27001 mappings'
@@ -124,7 +129,7 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-4.2',
-                'title' => 'Needs and Expectations of Interested Parties',
+                'title' => 'Understanding the Needs and Expectations of Interested Parties',
                 'description' => 'The organization shall determine relevant interested parties and their requirements relevant to the BCMS.',
                 'category' => 'Context',
                 'priority' => 'high',
@@ -134,7 +139,7 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-4.3',
-                'title' => 'BCMS Scope',
+                'title' => 'Determining the Scope of the BCMS',
                 'description' => 'The organization shall determine the boundaries and applicability of the BCMS.',
                 'category' => 'Context',
                 'priority' => 'critical',
@@ -201,8 +206,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-6.2',
-                'title' => 'Business Continuity Objectives',
-                'description' => 'The organization shall establish business continuity objectives at relevant functions and levels.',
+                'title' => 'Business Continuity Objectives and Planning to Achieve Them',
+                'description' => 'The organization shall establish business continuity objectives at relevant functions and levels and plan how to achieve them: what will be done, with which resources, who is responsible, when it will be completed and how results are evaluated.',
                 'category' => 'Planning',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -211,8 +216,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-6.3',
-                'title' => 'Planning to Achieve Objectives',
-                'description' => 'The organization shall plan how to achieve its business continuity objectives.',
+                'title' => 'Planning Changes to the Business Continuity Management System',
+                'description' => 'Where the organization determines the need for changes to the BCMS, including changes to the scope, the changes shall be carried out in a planned manner.',
                 'category' => 'Planning',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -303,8 +308,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-8.2.2',
-                'title' => 'Activities and Resources',
-                'description' => 'The BIA process shall identify activities that support products and services and assess impacts over time.',
+                'title' => 'Business Impact Analysis',
+                'description' => 'The organization shall establish and use a process to analyse the impact of disruptions over time on its prioritized activities, determine the time frame within which those activities must resume and identify their dependencies. Maximum tolerable period of disruption, RTO and RPO are common BCM practice to express these time frames; they are not defined terms of the 2019 edition.',
                 'category' => 'Business Impact Analysis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -313,19 +318,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-8.2.3',
-                'title' => 'Time Frames for Recovery',
-                'description' => 'The BIA shall determine RTO, RPO and MTPD for critical activities.',
-                'category' => 'Business Impact Analysis',
-                'priority' => 'critical',
-                'data_source_mapping' => [
-                    'bcm_required' => true,
-                ],
-            ],
-
-            [
-                'id' => 'ISO22301-8.2.4',
-                'title' => 'Risk Assessment (BIA Context)',
-                'description' => 'The organization shall identify and assess risks to the prioritized activities and supporting resources identified in the BIA, providing the basis for strategy selection.',
+                'title' => 'Risk Assessment',
+                'description' => 'The organization shall implement and maintain a risk assessment process that identifies, analyses and evaluates the risk of disruption to its prioritized activities and their dependencies and decides which risks need treatment.',
                 'category' => 'Business Impact Analysis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -333,6 +327,7 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
                     'iso_27001_controls' => ['6.1'],
                 ],
             ],
+
 
             // Clause 8.3: Business Continuity Strategy
             [
@@ -347,8 +342,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-8.3.2',
-                'title' => 'Selection of Strategy',
-                'description' => 'The organization shall select appropriate strategies based on BIA results and risk assessment.',
+                'title' => 'Identification of Strategies and Solutions',
+                'description' => 'Based on the outcome of the business impact analysis and risk assessment, the organization shall identify strategies and solutions that protect prioritized activities, stabilize, continue, resume and recover them, and mitigate, respond to and manage impacts.',
                 'category' => 'BC Strategy',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -358,8 +353,18 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
 
             [
                 'id' => 'ISO22301-8.3.3',
+                'title' => 'Selection of Strategies and Solutions',
+                'description' => 'The organization shall select business continuity strategies and solutions based on how well they meet the required time frames and capacity, the level and duration of risk they accept, and their costs and benefits.',
+                'category' => 'BC Strategy',
+                'priority' => 'critical',
+                'data_source_mapping' => [
+                    'bcm_required' => true,
+                ],
+            ],
+            [
+                'id' => 'ISO22301-8.3.4',
                 'title' => 'Resource Requirements',
-                'description' => 'The organization shall identify and document the resources required to implement the selected BC strategies, including people, information, technology, premises, and supplies.',
+                'description' => 'The organization shall determine the resources required to implement the selected solutions, including people, information and data, buildings and facilities, equipment, technology, transport, finance and suppliers.',
                 'category' => 'BC Strategy',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -367,9 +372,9 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
                 ],
             ],
             [
-                'id' => 'ISO22301-8.3.4',
-                'title' => 'Protection and Mitigation',
-                'description' => 'Where identified as a strategy option, the organization shall implement measures to reduce the likelihood or impact of a disruption on its prioritized activities.',
+                'id' => 'ISO22301-8.3.5',
+                'title' => 'Implementation of Solutions',
+                'description' => 'The organization shall implement and maintain the selected business continuity solutions so that they can be activated when needed, including measures that reduce the likelihood or impact of a disruption.',
                 'category' => 'BC Strategy',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -392,8 +397,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-8.4.2',
-                'title' => 'Incident Response Structure',
-                'description' => 'The organization shall establish and implement an incident response structure.',
+                'title' => 'Response Structure',
+                'description' => 'The organization shall establish a response structure that identifies the responsible people, authorities and competence for responding to a disruption and enables timely, effective response.',
                 'category' => 'BC Plans',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -415,8 +420,8 @@ class LoadIso22301RequirementsCommand extends Command implements FrameworkLoader
             ],
             [
                 'id' => 'ISO22301-8.4.4',
-                'title' => 'Business Continuity Procedures',
-                'description' => 'The organization shall document procedures to continue and recover prioritized activities.',
+                'title' => 'Business Continuity Plans',
+                'description' => 'The organization shall document business continuity plans and procedures that guide the response to a disruption and the continuation and recovery of prioritized activities, including roles, activation criteria and the resources needed.',
                 'category' => 'BC Plans',
                 'priority' => 'critical',
                 'data_source_mapping' => [

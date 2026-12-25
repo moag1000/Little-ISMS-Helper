@@ -305,6 +305,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Freigabeketten der Richtlinienvorlagen nannten Rollen, die es nicht gibt (HR, Recht, Einkauf, Facility, OT, Technik,
   Revision); die Migration entfernt sie, ist keine Rolle übrig, steht der CISO da. Freigegebene Richtlinien ändern sich nicht.
 
+- **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
+  Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
+  Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll
+  bleiben Zeit, Ort und Art des Zutritts. Nichts wird gelöscht; Personen mit Benutzerkonto werden übersprungen (Konto
+  über die Benutzerverwaltung löschen).
+
 - **Richtlinien-Assistent: keine Freigabe mit offenen Werten, kein „A.5.34-Verweisdokument“ mehr (Migration `Version20261225100000_RetireThinA534HostTemplate`, läuft automatisch).**
   Eine erzeugte Richtlinie, in der noch „[zu ergänzen: …]“ steht, lässt sich nicht freigeben; die Meldung nennt die
   fehlenden Werte. Abhilfe: Wert im Organisationsprofil oder am Datensatz eintragen und die Richtlinie neu erzeugen,
@@ -1207,3 +1213,4 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   mehr ab, der Menülink schon. Der Lieferanten-Fragebogen-Link gilt 90 Tage.
 - KRITIS-Sektorprofile (Richtlinien-Generator): Paragrafen der BSI-KritisV, Schwellenwerte und das Prüfintervall (36 Monate nach BSIG § 39) sind am Gesetzestext korrigiert. Die rechtlichen Anker (Normverweis, Prüfintervall) bereits angelegter Vorlagen gleicht der automatische Update-Lauf nach dem Deploy an (Schritt „policy_templates“); die Texte kommen mit dem Code. Bereits erzeugte Richtlinien-Dokumente bleiben unberührt.
 - KRITIS-Anforderungskatalog und seine Zuordnungen zu ISO 27005 / ISO 22301 zitieren jetzt BSIG 2025 (§§ 30, 31, 32, 39, 65) statt der aufgehobenen §§ 8a, 8b, 14. Die Kennungen (`KRITIS-8a-*`) bleiben, bestehende Erfüllungsdaten bleiben erhalten. Nachweisintervall drei Jahre (§ 39), Meldestufen 24 h / 72 h / ein Monat (§ 32). Der automatische Update-Lauf nach dem Deploy liest den Katalog neu ein (Schritt „kritis_catalogue“), aber nur dort, wo das Rahmenwerk KRITIS bereits geladen ist; keine Kommandozeile nötig.
+- ISO-22301-Katalog folgt der Gliederung von ISO 22301:2019: 6.2/6.3, 8.2.2 (Business-Impact-Analyse), 8.2.3 (Risikobewertung), 8.3.2–8.3.5 (Identifikation, Auswahl, Ressourcen, Umsetzung der Lösungen), 8.4.2 und 8.4.4 tragen jetzt die Titel der Norm. Eine Migration verschiebt bestehende Zeilen samt Bewertung, Nachweis und Zuordnung auf die neue Nummer (alt 8.2.4 → 8.2.3, alt 8.3.2 → 8.3.3, alt 8.3.3 → 8.3.4, alt 8.3.4 → 8.3.5); die neue Klausel 8.3.2 legt der automatische Update-Lauf an (Schritt „iso22301_catalogue“), keine Kommandozeile nötig. Die alte Zeile 8.2.3 „Time Frames for Recovery“ gibt es in der Norm nicht: sie bleibt als „LEGACY-ISO22301-8.2.3“ erhalten, wenn daran Bewertung oder Nachweis hängt (RTO/RPO/MTPD gehören zur Business-Impact-Analyse 8.2.2), sonst entfällt sie. Bitte Bewertungen von 8.2.2 prüfen, sie umfassen jetzt auch die Zeitrahmen.

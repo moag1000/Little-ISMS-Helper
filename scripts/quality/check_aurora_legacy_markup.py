@@ -179,7 +179,7 @@ def main() -> int:
         for k, v, b in regressions:
             print(f"FAIL {k}: {v} (baseline {b})")
         print("\nUse the Aurora component instead (see the pattern list at the top of this script"
-              " and CLAUDE.md 'Aurora v4 Components').")
+              " and .claude/rules/aurora-ui.md 'Aurora v4 Components').")
         return 1
 
     print(f"check_aurora_legacy_markup: OK ({summary})")
