@@ -390,7 +390,7 @@ final class DataImportService
                 $entityKeyVal = $entity->{'get' . ucfirst($keyField)}();
             }
             $row = null;
-            foreach ($rows as $r) {
+            foreach ($keyField === null ? [] : $rows as $r) {
                 if (is_array($r) && isset($r[$keyField]) && $r[$keyField] === $entityKeyVal) {
                     $row = $r;
                     break;
@@ -926,8 +926,8 @@ final class DataImportService
             lcfirst(str_replace(' ', '', ucwords(str_replace('_', ' ', $property)))),
         ];
         foreach ($candidates as $field) {
-            if (isset($metadata->fieldMappings[$field]['type'])) {
-                return (string) $metadata->fieldMappings[$field]['type'];
+            if (isset($metadata->fieldMappings[$field])) {
+                return (string) $metadata->fieldMappings[$field]->type;
             }
         }
         return null;
