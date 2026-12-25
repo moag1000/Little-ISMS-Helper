@@ -156,3 +156,4 @@ guides:
     - { name: compliance-wizard, path: /de/compliance-wizard }
     - { name: frameworks-vergleichen, path: /de/compliance/cross-framework }
     - { name: risiko-anlegen, path: /de/risk/new }
+    - { name: asset-anlegen, path: /de/asset/new }

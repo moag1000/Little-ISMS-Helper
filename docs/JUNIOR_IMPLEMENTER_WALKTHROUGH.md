@@ -72,7 +72,7 @@ Assets > **Neu**. Wichtige Felder:
 - **Anschaffungswert** und **Aktueller Wert**: optional.
 - **Abhängigkeiten (Upstream)**: legt Abhängigkeiten zwischen Assets fest. Der Schutzbedarf vererbt sich nach dem Maximumprinzip.
 
-![Asset-Anlage-Form](sichtwechsel/img/implementer-junior/08-asset-anlegen.png)
+![Asset-Anlage-Form](sichtwechsel/img/guides/asset-anlegen.png)
 
 ### Lieferanten
 
