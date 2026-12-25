@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Attribute\RequiresModule;
 use App\Controller\Trait\LocalizedFlashTrait;
+use App\Entity\ComplianceFramework;
 use App\Entity\ComplianceMapping;
 use App\Entity\ComplianceRequirement;
 use App\Entity\Tenant;
@@ -152,7 +153,30 @@ class ComplianceController extends AbstractController
             'fulfillments' => $fulfillments,
             'all_modules' => $allModules,
             'active_modules' => $activeModules,
+            'delta_baseline_code' => $this->deltaBaselineCode($framework),
         ]);
+    }
+
+    /**
+     * Comparison base the delta export is preset to: ISO 27001 (the example of the help text) when it is another
+     * active framework, else the active framework the organisation has implemented furthest.
+     */
+    private function deltaBaselineCode(ComplianceFramework $target): ?string
+    {
+        $best = null;
+        foreach ($this->complianceFrameworkRepository->getComplianceOverview() as $row) {
+            if ($row['code'] === $target->getCode()) {
+                continue;
+            }
+            if ($row['code'] === 'ISO27001') {
+                return 'ISO27001';
+            }
+            if ($best === null || $row['compliance_percentage'] > $best['compliance_percentage']) {
+                $best = $row;
+            }
+        }
+
+        return $best['code'] ?? null;
     }
 
     #[Route('/compliance/framework/{id}/gaps', name: 'app_compliance_gaps', requirements: ['id' => '\d+'], methods: ['GET'])]
