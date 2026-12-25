@@ -160,6 +160,8 @@ dsr:
         complete: "Mark as Completed"
         mark_complete: "Complete Request"
         export_personal_data: "Export personal data (Art. 15/20)"
+        erase_persons: "Anonymise persons without an account (Art. 17)"
+        erase_persons_confirm: "Anonymise the matching person records? The access log stays without names; this cannot be undone."
         reject: "Reject Request"
         reject_request: "Reject (Art. 12(5))"
         extend: "Extend Deadline"
@@ -195,6 +197,8 @@ dsr:
         cannot_edit_terminal: "Cannot edit a completed or rejected request."
         response_required: "Response description is required to complete the request."
         identity_required_for_export: "Identity must be verified before personal data may be exported (Art. 12(6) GDPR)."
+        erase_persons_done: "%erased% person records anonymised, %linked% with a user account skipped (erase the account in user administration)."
+        erase_persons_no_match: "No matching person records found."
         rejection_reason_required: "A reason is required to reject the request."
         extension_reason_required: "A reason is required to extend the deadline."
 

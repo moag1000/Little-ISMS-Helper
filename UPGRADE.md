@@ -298,6 +298,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
+  Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
+  Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll
+  bleiben Zeit, Ort und Art des Zutritts. Nichts wird gelöscht; Personen mit Benutzerkonto werden übersprungen (Konto
+  über die Benutzerverwaltung löschen).
+
 - **Richtlinien-Assistent: keine Freigabe mit offenen Werten, kein „A.5.34-Verweisdokument“ mehr (Migration `Version20261225100000_RetireThinA534HostTemplate`, läuft automatisch).**
   Eine erzeugte Richtlinie, in der noch „[zu ergänzen: …]“ steht, lässt sich nicht freigeben; die Meldung nennt die
   fehlenden Werte. Abhilfe: Wert im Organisationsprofil oder am Datensatz eintragen und die Richtlinie neu erzeugen,

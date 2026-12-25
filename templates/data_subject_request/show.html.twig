@@ -263,6 +263,16 @@
                             </a>
                         {% endif %}
 
+                        {# Art. 17 for people without an account: anonymise matching person records #}
+                        {% if dsr.requestType == 'erasure' and dsr.identityVerified %}
+                            <form method="post" action="{{ path('app_data_subject_request_erase_persons', {id: dsr.id}) }}" data-controller="ui-actions" data-action="submit->ui-actions#confirm" data-ui-actions-message-param="{{ 'dsr.action.erase_persons_confirm'|trans({}, 'data_subject_request') }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('erase_persons' ~ dsr.id) }}">
+                                <button type="submit" class="fa-cyber-btn fa-cyber-btn--danger w-100 mb-2">
+                                    <i class="fa-icon fa-icon--ui-trash" aria-hidden="true"></i> {{ 'dsr.action.erase_persons'|trans({}, 'data_subject_request') }}
+                                </button>
+                            </form>
+                        {% endif %}
+
                         {# Complete Action #}
                         <hr>
                         <h6>{{ 'dsr.action.mark_complete'|trans({}, 'data_subject_request') }}</h6>
