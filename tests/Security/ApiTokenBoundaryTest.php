@@ -255,7 +255,8 @@ final class ApiTokenBoundaryTest extends WebTestCase
     public function aReviewerGetsNoWritingToken(): void
     {
         $auditor = (new User())->setEmail(uniqid('aud_', true) . '@example.test')->setFirstName('Au')->setLastName('Ditor')
-            ->setRoles(['ROLE_AUDITOR'])->setPassword('hashed')->setTenant($this->tenant)->setIsActive(true);
+            ->setRoles(['ROLE_AUDITOR'])->setTenant($this->tenant)->setIsActive(true);
+        $auditor->setPassword(static::getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($auditor, 'Pruefer-Passwort-1!'));
         $this->em->persist($auditor);
         $this->em->flush();
 
@@ -263,7 +264,12 @@ final class ApiTokenBoundaryTest extends WebTestCase
         $crawler = $this->client->request('GET', '/de/profile/api-tokens');
         self::assertResponseIsSuccessful();
         $csrf = (string) $crawler->filter('form[action$="/profile/api-tokens/create"] input[name="_token"]')->attr('value');
-        $this->client->request('POST', '/de/profile/api-tokens/create', ['label' => 'Pruefer', 'can_write' => '1', '_token' => $csrf]);
+
+        // S45: without the current password (a stolen session) no token is minted
+        $this->client->request('POST', '/de/profile/api-tokens/create', ['label' => 'Pruefer', '_token' => $csrf]);
+        self::assertCount(0, static::getContainer()->get(ApiTokenRepository::class)->findBy(['user' => $auditor->getId()]));
+
+        $this->client->request('POST', '/de/profile/api-tokens/create', ['label' => 'Pruefer', 'can_write' => '1', 'current_password' => 'Pruefer-Passwort-1!', '_token' => $csrf]);
 
         $tokens = static::getContainer()->get(ApiTokenRepository::class)->findBy(['user' => $auditor->getId()]);
         self::assertCount(1, $tokens);

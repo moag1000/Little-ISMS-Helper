@@ -11,10 +11,8 @@ use App\Repository\MfaTokenRepository;
 use App\Security\StepUp\CredentialStepUp;
 use App\Security\Voter\TenantScopedAdminVoter;
 use App\Security\Voter\UserVoter;
-use App\Service\AuditLogger;
 use App\Service\MfaService;
 use App\Service\TenantContext;
-use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -50,9 +48,7 @@ class MfaTokenController extends AbstractController
 
     public function __construct(
         private readonly MfaTokenRepository $mfaTokenRepository,
-        private readonly EntityManagerInterface $entityManager,
         private readonly MfaService $mfaService,
-        private readonly AuditLogger $auditLogger,
         private readonly LoggerInterface $logger,
         private readonly TranslatorInterface $translator,
         private readonly TenantContext $tenantContext,
@@ -172,28 +168,7 @@ class MfaTokenController extends AbstractController
             return $this->redirectToRoute('admin_mfa_index');
         }
 
-        $mfaToken->getUser()->getId();
-        $userEmail = $mfaToken->getUser()->getEmail();
-        $tokenType = $mfaToken->getTokenType();
-        $tokenId = $mfaToken->getId();
-
-        $this->entityManager->remove($mfaToken);
-        $this->entityManager->flush();
-
-        $this->logger->warning('MFA token deleted by admin', [
-            'admin_user' => $this->getUser()?->getUserIdentifier(),
-            'target_user' => $userEmail,
-            'token_type' => $tokenType,
-        ]);
-
-        $this->auditLogger->logCustom(
-            'mfa_token_deleted',
-            'MfaToken',
-            $tokenId,
-            ['user_email' => $userEmail, 'token_type' => $tokenType],
-            null,
-            sprintf('MFA token deleted for user %s by admin', $userEmail)
-        );
+        $this->mfaService->resetByAdmin($mfaToken, $this->getUser());
 
         $this->flashSuccess('mfa.token.success.deleted');
 

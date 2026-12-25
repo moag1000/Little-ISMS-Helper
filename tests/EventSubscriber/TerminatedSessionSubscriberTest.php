@@ -13,6 +13,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -82,8 +83,18 @@ final class TerminatedSessionSubscriberTest extends TestCase
         $urls = $this->createStub(UrlGeneratorInterface::class);
         $urls->method('generate')->willReturn('/login');
 
+        // the real logout clears the token and the remember-me cookie; the double records that it ran
+        $security = $this->createMock(Security::class);
+        $security->expects($endReason === 'forced' || $endReason === 'limit_exceeded' ? self::once() : self::never())
+            ->method('logout')
+            ->willReturnCallback(static function () use ($tokens): null {
+                $tokens->setToken(null);
+
+                return null;
+            });
+
         $event = new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
-        (new TerminatedSessionSubscriber($this->createStub(EntityManagerInterface::class), $tokens, $repository, $urls, new NullLogger()))
+        (new TerminatedSessionSubscriber($this->createStub(EntityManagerInterface::class), $tokens, $repository, $urls, new NullLogger(), $security))
             ->onKernelRequest($event);
 
         return [$event, $tokens];

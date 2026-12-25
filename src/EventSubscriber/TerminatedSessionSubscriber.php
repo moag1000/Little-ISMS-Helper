@@ -9,6 +9,7 @@ use App\Entity\UserSession;
 use App\Repository\UserSessionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -22,7 +23,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  * deactivation) only marks the `user_sessions` row inactive; the browser
  * kept its cookie and stayed signed in. This listener closes that gap: on
  * every main request of a signed-in browser session whose row is no longer
- * active, the session is invalidated and the person is sent to the login.
+ * active, the session is logged out (remember-me cookie cleared too) and the person is sent to the login.
  *
  * Only an ending somebody decided counts (`forced` by an administrator or
  * deactivation, `limit_exceeded` by the concurrent-session limit). A row the
@@ -49,6 +50,7 @@ final readonly class TerminatedSessionSubscriber
         private UserSessionRepository $sessions,
         private UrlGeneratorInterface $urls,
         private LoggerInterface $logger,
+        private Security $security,
     ) {
     }
 
@@ -82,8 +84,9 @@ final readonly class TerminatedSessionSubscriber
             return;
         }
 
-        $session->invalidate();
-        $this->tokenStorage->setToken(null);
+        // a real logout, not only an invalidated session: it also clears the remember-me cookie, which
+        // would otherwise sign the person in again on the next request (S45, Z-01)
+        $this->security->logout(false);
 
         $wantsJson = $request->getPreferredFormat() === 'json'
             || str_starts_with($request->getPathInfo(), '/api')

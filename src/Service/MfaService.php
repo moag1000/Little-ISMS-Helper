@@ -333,6 +333,29 @@ final class MfaService
     }
 
     /**
+     * An administrator removes another person's second factor (lost device). The one writer for
+     * that: every admin path calls it, so the audit entry names admin and person (S45, Z-05).
+     */
+    public function resetByAdmin(MfaToken $mfaToken, ?object $admin): void
+    {
+        $owner = $mfaToken->getUser();
+        $tokenId = $mfaToken->getId();
+        $type = $mfaToken->getTokenType();
+        $this->entityManager->remove($mfaToken);
+        $this->entityManager->flush();
+
+        $this->logger->warning('MFA token reset by administrator', ['user_id' => $owner->getId(), 'token_type' => $type]);
+        $this->auditLogger->logCustom(
+            'mfa_token_deleted',
+            'MfaToken',
+            $tokenId,
+            ['user_email' => $owner->getEmail(), 'token_type' => $type],
+            ['reset_by' => $admin instanceof \Symfony\Component\Security\Core\User\UserInterface ? $admin->getUserIdentifier() : null],
+            sprintf('MFA token of user %s reset by administrator', $owner->getEmail())
+        );
+    }
+
+    /**
      * Get decrypted TOTP secret, auto-encrypting plaintext on first access.
      */
     public function getDecryptedSecret(MfaToken $mfaToken): string

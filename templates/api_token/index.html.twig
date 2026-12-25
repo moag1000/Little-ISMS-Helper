@@ -34,6 +34,9 @@
                     <label class="form-label" for="expires_days">{{ 'api_token.field.expires_days'|trans({}, 'api_token') }}</label>
                     <input type="number" min="1" max="{{ constant('App\\Entity\\ApiToken::MAX_LIFETIME_DAYS') }}" class="form-control" id="expires_days" name="expires_days" placeholder="{{ constant('App\\Entity\\ApiToken::MAX_LIFETIME_DAYS') }}">
                 </div>
+                <div class="col-12">
+                    {% include 'profile/mfa/_step_up_fields.html.twig' with { step_up: step_up } %}
+                </div>
                 {% if mcp_write_enabled %}
                     <div class="col-12">
                         <div class="form-check">
