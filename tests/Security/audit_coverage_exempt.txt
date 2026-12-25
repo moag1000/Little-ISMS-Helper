@@ -38,3 +38,13 @@ Person | Controller schreibt die Kontoverknüpfung selbst (S20); der Subscriber 
 ProcessingActivity | Dienst schreibt Create/Update/Delete selbst mit Fachsnapshot (Löschregister, Bulk-Löschung liest ihn)
 RiskApprovalConfig | Controller schreibt Create/Update selbst mit Werten vorher/nachher
 SupplierCriticalityLevel | Controller schreibt Create/Update/Delete selbst mit Werten vorher/nachher
+ActionItem | ReviewOutcomeService schreibt die Anlage selbst; Aufgaben haben einen eigenen Verlauf
+ActionItemReference | Verknüpfungszeile einer Aufgabe, die Aufgabe selbst hat den Verlauf
+Bsi2004ExerciseLog | ist selbst ein Übungsprotokoll
+CryptographicOperation | ist selbst ein Betriebsprotokoll der Schlüsselvorgänge
+EvidenceReverificationTask | vom Job erzeugte Wiedervorlage, abgeleitet
+Location | LocationCoordinateUpdater und Controller schreiben selbst; Koordinaten kommen aus einem Dienst
+MappingGapItem | abgeleitete Warteschlange der Zuordnungslücken
+RoadmapAllocation | Planungsraster mit hoher Änderungsrate; die Aufgabe (RoadmapTask) ist geloggt
+SoaSnapshot | unveränderlicher Stand, der Auslöser (Freigabe der SoA) steht im Verlauf der SoA
+ThreatLedPenetrationTest | Controller schreibt Create/Update selbst (TLPT-Nachweis)
