@@ -18,7 +18,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Seeds 15 additional BSI IT-Grundschutz Bausteine as PolicyTemplates,
  * complementing the 29 Pflicht-Richtlinien handled by
- * {@see SeedBsiPolicyTemplatesCommand}.
+ * the removed SeedBsiPolicyTemplatesCommand.
  *
  * Scope: technical layer Bausteine from APP / SYS / NET / INF / IND that
  * are common touch-points in real-world ISMS implementations

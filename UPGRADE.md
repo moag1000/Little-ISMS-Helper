@@ -299,6 +299,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Sieben veraltete Seeder entfallen** (`app:policy-wizard:seed-bcm|bsi|c5|iso27701|nis2|soc2|tisax`). Sie waren seit 3.11 als
+  ersetzt markiert (die verwobenen ISO-Richtlinien liefern die Normabschnitte zur Laufzeit); bereits angelegte Vorlagen
+  bleiben unverändert. Eine Handlung ist nicht nötig; Skripte, die diese Befehle aufrufen, entfernen sie.
 - **Richtlinien-Freigabe: eine Wahrheit, nur definierte Rollen (Migration `Version20261225120000_PolicyTemplateApproverRolesDefined`, läuft automatisch).**
   Freigeben und Veröffentlichen einer Richtlinie bleibt bei CISO oder Leitung (ROLE_CISO, ROLE_TOP_MGMT; Admins über den CISO).
   Die Auswahl „Freigabe“ im Richtlinien-Assistenten bot bisher Konzern-CISO, DSB und Admins an, also Personen, die nicht

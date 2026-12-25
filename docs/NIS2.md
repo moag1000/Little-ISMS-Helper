@@ -34,9 +34,6 @@ php bin/console app:load-nis2-umsucg-full
 
 # Seed NIS2 ↔ ISO 27001:2022 Mappings
 php bin/console app:seed-nis2-iso27001-mappings
-
-# Seed NIS2 Policy-Templates (12 Pflichtrichtlinien)
-php bin/console app:policy-wizard:seed-nis2
 ```
 
 ---
