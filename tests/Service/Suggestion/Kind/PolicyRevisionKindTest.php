@@ -164,6 +164,17 @@ final class PolicyRevisionKindTest extends KernelTestCase
     {
         $container = self::getContainer();
         $kind = $container->get(PolicyRevisionKind::class);
+        // The catalogue of the test database may be empty: this test brings the topic it generates.
+        $incidentTemplate = \App\Tests\Support\IsoAccessPolicyTemplate::ensureTopic($this->em, 'incident_management');
+        try {
+            $this->generateIncidentRevision($container, $kind);
+        } finally {
+            \App\Tests\Support\IsoAccessPolicyTemplate::remove($this->em, $incidentTemplate);
+        }
+    }
+
+    private function generateIncidentRevision(\Psr\Container\ContainerInterface $container, PolicyRevisionKind $kind): void
+    {
         $container->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'incident_management');
         self::assertSame([], iterator_to_array($kind->generate($this->tenant), false), 'nothing changed yet');
 

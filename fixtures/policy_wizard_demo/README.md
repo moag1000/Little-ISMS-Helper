@@ -29,15 +29,13 @@ needed; current wizard supports manual entry from these YAMLs).
 ## Manual setup walkthrough
 
 ```bash
-# 1. Create the demo tenant
-php bin/console app:tenant:create \
-    --name="Demo Industrial Holding" \
-    --short-name=demo-industrial \
-    --legal-name="Demo Industrial Holding GmbH"
+# 1. Create the demo organisation in the UI (admin area > organisations)
+#    with the values from demo_tenant.yaml
 
 # 2. Seed required PolicyTemplate rows (one-time per environment)
-php bin/console app:policy-wizard:seed-bsi
-php bin/console app:policy-wizard:seed-bcm
+#    BSI, BCM, NIS2, C5, SOC 2, TISAX and ISO 27701 have no seeder of their own:
+#    their sections are woven into the ISO policies (config/policy_norm_map.yaml)
+php bin/console app:policy-wizard:seed-iso27001
 php bin/console app:policy-wizard:seed-dora
 php bin/console app:policy-wizard:seed-privacy
 php bin/console app:policy-wizard:seed-bundles
