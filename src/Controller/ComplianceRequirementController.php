@@ -285,6 +285,7 @@ class ComplianceRequirementController extends AbstractController
             // mappedControls / evidenceDocuments hold every organisation's rows).
             'rule_controls' => $tenant instanceof Tenant ? $this->fulfillmentRuleEngine->controlsFor($complianceRequirement, $tenant) : [],
             'evidence' => $tenant instanceof Tenant ? $this->requirementEvidence->for($complianceRequirement, $tenant, $fulfillment) : [],
+            'derived_hint_count' => $tenant instanceof Tenant ? $this->fulfillmentRuleEngine->derivedHintCount($complianceRequirement, $tenant) : 0,
             'is_mris' => $isMris,
             'mris' => $mrisData,
             // Users of the current organisation only — never all users of

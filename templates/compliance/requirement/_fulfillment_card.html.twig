@@ -5,7 +5,7 @@
  # override for a requirement a rule computes, hand value for one without.
  #
  # Vars: requirement, fulfillment, is_inherited, can_edit, identity_control,
- #       available_users, available_persons
+ #       available_users, available_persons, derived_hint_count
  #}
 {% import '_components/_fa_progress.html.twig' as _fa_progress %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
@@ -90,6 +90,10 @@
     </details>
 {% elseif not fulfillment.derived %}
     <p class="small text-body-secondary">{{ 'compliance.fulfillment_rule.no_rule'|trans({}, 'compliance') }}</p>
+{% endif %}
+
+{% if (derived_hint_count ?? 0) > 0 and not fulfillment.overridden %}
+    {{ _fa_alert.render({ variant: 'info', icon: 'status-info', body: 'compliance.fulfillment_rule.derived_hint'|trans({'%count%': derived_hint_count}, 'compliance') }) }}
 {% endif %}
 
 {% if fulfillment.fulfillmentNotes %}

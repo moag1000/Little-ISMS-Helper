@@ -219,7 +219,7 @@ compliance:
             provenance_link: 'Open source'
         heuristic:
             label: 'Heuristic'
-            hint: 'Derived via ISO 27001, no official source: a proposal for review, not evidence.'
+            hint: 'Derived via ISO 27001, no official source and not centrally reviewed: a hint only, it does not count towards fulfilment.'
         tour:
             start: 'Start mapping tour'
         # Relationship-type explanations (glossary tooltip + mapping detail page)
@@ -1195,6 +1195,7 @@ compliance:
     fulfillment_rule:
         card_title: 'Fulfilment'
         no_rule: 'No rule: this requirement is assessed by hand.'
+        derived_hint: '{1} One derived mapping points at this requirement; it does not count towards fulfilment (hint only, not centrally reviewed). A value once computed from it no longer applies.|]1,Inf[ %count% derived mappings point at this requirement; they do not count towards fulfilment (hints only, not centrally reviewed). A value once computed from them no longer applies.'
         notes: 'Notes'
         applicability_from_soa: 'Applicability comes from the SoA:'
         inherited_from_parent: 'Taken over from the parent organisation, read-only here.'

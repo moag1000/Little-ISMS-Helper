@@ -10,7 +10,6 @@ use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Control;
 use App\Entity\Tenant;
 use App\Repository\ComplianceMappingRepository;
-use App\Repository\FulfillmentInheritanceLogRepository;
 use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Repository\ControlRepository;
 use App\Repository\ComplianceRequirementRepository;
@@ -72,7 +71,6 @@ class FulfillmentRuleEngine implements ResetInterface
         private readonly ?AuditResultRule $auditRule = null,
         ?RequestMemo $memo = null,
         private readonly ?ComplianceRequirementRepository $requirementRepository = null,
-        private readonly ?FulfillmentInheritanceLogRepository $inheritanceLogs = null,
     ) {
         $this->memo = $memo ?? new RequestMemo();
     }
@@ -382,13 +380,13 @@ class FulfillmentRuleEngine implements ResetInterface
         $sources = [];
         foreach ($this->mappingRepository->findMappingsToRequirement($requirement) as $mapping) {
             $source = $mapping->getSourceRequirement();
-            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && $this->counts($mapping, $tenant)) {
+            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && !$mapping->isHeuristic()) {
                 $sources[] = [$source, $mapping];
             }
         }
         foreach ($this->mappingRepository->findMappingsFromRequirement($requirement) as $mapping) {
             $target = $mapping->getTargetRequirement();
-            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && $this->counts($mapping, $tenant)) {
+            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && !$mapping->isHeuristic()) {
                 $sources[] = [$target, $mapping];
             }
         }
@@ -397,24 +395,24 @@ class FulfillmentRuleEngine implements ResetInterface
     }
 
     /**
-     * A pair derived over ISO 27001 (heuristic) is a proposal: it counts only once this organisation has accepted it
-     * in the suggestion queue. Without the log repository nothing is known to be accepted, so it does not count.
+     * Derived pairs that point at this requirement but do not count (hint only): the number the page names when
+     * a value is missing or lower than the old derived one.
      */
-    private function counts(ComplianceMapping $mapping, Tenant $tenant): bool
+    public function derivedHintCount(ComplianceRequirement $requirement, Tenant $tenant): int
     {
-        if (!$mapping->isHeuristic()) {
-            return true;
+        $count = 0;
+        foreach ($this->mappingRepository->findMappingsToRequirement($requirement) as $mapping) {
+            if ($mapping->isHeuristic() && $this->visibleTo($mapping, $tenant)) {
+                ++$count;
+            }
         }
-        if (!$this->inheritanceLogs instanceof FulfillmentInheritanceLogRepository) {
-            return false;
+        foreach ($this->mappingRepository->findMappingsFromRequirement($requirement) as $mapping) {
+            if ($mapping->isBidirectional() && $mapping->isHeuristic() && $this->visibleTo($mapping, $tenant)) {
+                ++$count;
+            }
         }
-        /** @var array<int, true> $accepted */
-        $accepted = $this->memo->remember(
-            'fulfillment.accepted_mappings.' . $tenant->getId(),
-            fn (): array => $this->inheritanceLogs->confirmedMappingIds($tenant),
-        );
 
-        return isset($accepted[(int) $mapping->getId()]);
+        return $count;
     }
 
     /** A mapping owned by another organisation (tenant-uploaded requirement) never counts. */

@@ -70,7 +70,6 @@ final class ComplianceInheritanceKind extends AbstractSuggestionKind
 
     public function generate(Tenant $tenant): iterable
     {
-        $this->inheritance->proposeDerivedPairs($tenant);
         foreach ($this->logs->findBy(['tenant' => $tenant, 'reviewStatus' => FulfillmentInheritanceLog::STATUS_PENDING_REVIEW]) as $log) {
             $target = $log->getFulfillment()?->getRequirement();
             $mapping = $log->getDerivedFromMapping();

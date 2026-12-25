@@ -66,8 +66,8 @@ class FulfillmentDerivationService
 
         $derivation = $this->engine->derive($requirement, $tenant);
         if (!$derivation instanceof FulfillmentDerivation) {
-            // A value the mapping rule computed and that no longer counts (a pair waiting for acceptance) does not
-            // stay behind as if somebody had assessed it: back to "no data"; it returns as a suggestion.
+            // A value the mapping rule computed and that no longer counts (a derived pair, shown as a hint
+            // only) does not stay behind as if somebody had assessed it: back to "no data".
             $wasMappingValue = $fulfillment->getDerivationKind() === FulfillmentRuleEngine::KIND_MAPPING
                 && !$fulfillment->isOverridden()
                 && $fulfillment->getFulfillmentPercentage() === $fulfillment->getDerivedPercentage();

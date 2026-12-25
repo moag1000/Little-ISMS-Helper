@@ -219,7 +219,7 @@ compliance:
             provenance_link: 'Quelle öffnen'
         heuristic:
             label: 'Heuristisch'
-            hint: 'Abgeleitet über ISO 27001, keine amtliche Quelle: nur ein Vorschlag zur Prüfung, kein Nachweis.'
+            hint: 'Abgeleitet über ISO 27001, keine amtliche Quelle und nicht zentral geprüft: nur ein Hinweis, zählt nicht in der Erfüllung.'
         tour:
             start: 'Mapping-Tour starten'
         # Beziehungstyp-Erklärungen (Glossar-Tooltip + Mapping-Detailseite)
@@ -1195,6 +1195,7 @@ compliance:
     fulfillment_rule:
         card_title: 'Erfüllung'
         no_rule: 'Keine Regel: Diese Anforderung wird von Hand bewertet.'
+        derived_hint: '{1} Eine abgeleitete Zuordnung verweist auf diese Anforderung, sie zählt nicht in der Erfüllung (nur ein Hinweis, nicht zentral geprüft). Ein früher daraus berechneter Wert entfällt.|]1,Inf[ %count% abgeleitete Zuordnungen verweisen auf diese Anforderung, sie zählen nicht in der Erfüllung (nur Hinweise, nicht zentral geprüft). Ein früher daraus berechneter Wert entfällt.'
         notes: 'Notizen'
         applicability_from_soa: 'Anwendbarkeit kommt aus der SoA:'
         inherited_from_parent: 'Von der Muttergesellschaft übernommen, hier nur lesbar.'

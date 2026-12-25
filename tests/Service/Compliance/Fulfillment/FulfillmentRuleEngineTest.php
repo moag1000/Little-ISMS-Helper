@@ -36,8 +36,6 @@ final class FulfillmentRuleEngineTest extends TestCase
     private ?FulfillmentDerivation $records = null;
     /** Records next to controls (checks that only restate controls left out). */
     private ?FulfillmentDerivation $recordsBesideControls = null;
-    /** @var array<int, true> mapping ids the organisation has accepted */
-    private array $acceptedMappings = [];
 
     protected function setUp(): void
     {
@@ -120,21 +118,18 @@ final class FulfillmentRuleEngineTest extends TestCase
     }
 
     #[Test]
-    public function aPairDerivedOverIso27001IsOnlyAProposalUntilTheOrganisationAcceptsIt(): void
+    public function aPairDerivedOverIso27001NeverCountsUntilTheCatalogueApprovesIt(): void
     {
         $this->control('5.1', 'implemented');
         $source = $this->requirement('ISO27001', 'A.5.1');
         $target = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
-        $mapping = $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT);
+        $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT);
 
-        self::assertNull($this->engine()->derive($target, $this->tenant), 'unaccepted heuristic pair must not count');
-
-        $this->acceptedMappings[(int) $mapping->getId()] = true;
-        self::assertSame(80, $this->engine()->derive($target, $this->tenant)?->percentage);
+        self::assertNull($this->engine()->derive($target, $this->tenant), 'a derived pair is a hint, it must not count');
     }
 
     #[Test]
-    public function aPairTheCatalogueApprovedCountsWithoutAcceptance(): void
+    public function aDerivedPairTheCatalogueApprovedCounts(): void
     {
         $this->control('5.1', 'implemented');
         $source = $this->requirement('ISO27001', 'A.5.1');
@@ -306,10 +301,7 @@ final class FulfillmentRuleEngineTest extends TestCase
             fn (ComplianceRequirement $r, Tenant $t, bool $besideControls = false): ?FulfillmentDerivation => $besideControls ? $this->recordsBesideControls : $this->records,
         );
 
-        $logs = $this->createStub(\App\Repository\FulfillmentInheritanceLogRepository::class);
-        $logs->method('confirmedMappingIds')->willReturnCallback(fn (): array => $this->acceptedMappings);
-
-        return new FulfillmentRuleEngine($controls, $mappings, $fulfillments, $records, inheritanceLogs: $logs);
+        return new FulfillmentRuleEngine($controls, $mappings, $fulfillments, $records);
     }
 
     private function control(string $id, string $status, ?bool $applicable = true, ?string $justification = null): Control

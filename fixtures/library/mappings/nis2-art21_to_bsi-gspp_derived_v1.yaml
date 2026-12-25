@@ -20,7 +20,8 @@ library:
     description: 'Kein amtliches Mapping NIS2 Art. 21 ↔ Grundschutz++ verfügbar. Paare entstehen aus der Verkettung
       NIS2 Art. 21 → ISO/IEC 27001:2022 (nis2-art21_to_iso27001-2022_v1.0.yaml) und dem amtlichen BSI-Mapping ISO
       27001 → Grundschutz++. Schwache Glieder (related, low) entfallen; Konfidenz höchstens medium. Provenienz derived_iso27001_pivot
-      = heuristisch: Vererbung schlägt diese Paare zur Prüfung vor und übernimmt sie nicht ungeprüft.'
+      = heuristisch: zählt nicht in der Erfüllung, nur als Hinweis; es zählen allein zentral geprüfte Paare (review_status
+      approved, mit Beleg).'
   lifecycle:
     state: published
 mappings:
@@ -28,7 +29,12 @@ mappings:
   target: GC.5.1.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): NIS2 Art. 21 Art.21.2.a → ISO → Grundschutz++ GC.5.1.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein übergeordnetes
+    Sicherheitskonzept beziehungsweise eine Leitlinie; die Risikoanalyse aus A fehlt in B, daher nur Teilüberdeckung.
+    Beleg NIS2 Art. 21: „Konzepte in Bezug auf die Risikoanalyse und Sicherheit für Informationssysteme“ Beleg Grundschutz++:
+    „Sicherheitsleitlinie dient als zentrale Weisung“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.1): NIS2
+    Art. 21 Art.21.2.a → ISO → Grundschutz++ GC.5.1.3.)'
+  review_status: approved
 - source: Art.21.2.a
   target: GC.5.1.4
   relationship: partial_overlap
@@ -48,7 +54,11 @@ mappings:
   target: DET.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.24): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ DET.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Gemeinsame Pflicht: erkannte Sicherheitsereignisse
+    geregelt erfassen, weiterleiten und bearbeiten; Meldeverfahren ist Teil der Vorfallsbewältigung. Beleg NIS2
+    Art. 21: „Bewältigung von Sicherheitsvorfällen“ Beleg Grundschutz++: „SOLLTE ein Meldeverfahren verankern“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.5.24): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ DET.2.1.)'
+  review_status: approved
 - source: Art.21.2.b
   target: DET.6.1
   relationship: subset
@@ -58,7 +68,11 @@ mappings:
   target: REA.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.24): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen die geregelte
+    Behandlung von Sicherheitsvorfällen; B liefert die Verfahren dafür. Beleg NIS2 Art. 21: „Bewältigung von Sicherheitsvorfällen“
+    Beleg Grundschutz++: „Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.5.24): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.1.1.)'
+  review_status: approved
 - source: Art.21.2.b
   target: REA.1.3
   relationship: subset
@@ -68,17 +82,29 @@ mappings:
   target: REA.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Priorisierung und Erstreaktion
+    sind unmittelbarer Teilschritt der Bewältigung von Sicherheitsvorfällen. Beleg NIS2 Art. 21: „Bewältigung von
+    Sicherheitsvorfällen“ Beleg Grundschutz++: „SOLLTE Meldungen einer Priorität zuweisen“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.1.)'
+  review_status: approved
 - source: Art.21.2.b
   target: REA.2.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Automatische Erstreaktion ist
+    ein Teil der Reaktion auf Vorfälle, wenn auch nur optional und technisch eng. Beleg NIS2 Art. 21: „Bewältigung
+    von Sicherheitsvorfällen“ Beleg Grundschutz++: „automatische Erstreaktion aktivieren“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.2.)'
+  review_status: approved
 - source: Art.21.2.b
   target: REA.2.5
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.28): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.5.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Forensische Analyse bestimmter
+    Vorfälle ist ein Teilschritt der Vorfallsbewältigung. Beleg NIS2 Art. 21: „Bewältigung von Sicherheitsvorfällen“
+    Beleg Grundschutz++: „SOLLTE eine forensische Analyse bei Vorfällen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.28): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.5.)'
+  review_status: approved
 - source: Art.21.2.b
   target: REA.2.5.1
   relationship: subset
@@ -93,7 +119,11 @@ mappings:
   target: REA.2.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Ursachenanalyse und Behebung von
+    Vorfällen sind Kern der Vorfallsbewältigung. Beleg NIS2 Art. 21: „Bewältigung von Sicherheitsvorfällen“ Beleg
+    Grundschutz++: „Vorgehensweise zur Ursachenanalyse und Behandlung“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.26): NIS2 Art. 21 Art.21.2.b → ISO → Grundschutz++ REA.2.6.)'
+  review_status: approved
 - source: Art.21.2.b
   target: REA.3.1
   relationship: subset
@@ -128,22 +158,42 @@ mappings:
   target: NOT.1.1.4
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.1.1.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorsorge zur Aufrechterhaltung
+    des Betriebs bei Störungen und Krisen; B liefert den Managementrahmen. Beleg NIS2 Art. 21: „Aufrechterhaltung
+    des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement“ Beleg Grundschutz++:
+    „Business Continuity Management System“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30): NIS2 Art. 21
+    Art.21.2.c → ISO → Grundschutz++ NOT.1.1.4.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.2.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen organisiertes
+    Krisenmanagement; B regelt die Aufbauorganisation für Notfälle und Krisen. Beleg NIS2 Art. 21: „Aufrechterhaltung
+    des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement“ Beleg Grundschutz++:
+    „Notfällen und Krisen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.29): NIS2 Art. 21 Art.21.2.c → ISO
+    → Grundschutz++ NOT.2.1.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.3.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorsorge für die
+    Wiederherstellung ausgefallener Systeme im Notfall; B liefert den Wiederanlaufplan. Beleg NIS2 Art. 21: „Aufrechterhaltung
+    des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement“ Beleg Grundschutz++:
+    „Wiederanlaufplan für zeitkritische Systeme und Anwendungen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30):
+    NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.3.1.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.3.2
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide zielen auf Aufrechterhaltung
+    des Betriebs im Notfall; B dokumentiert den Notbetrieb zeitkritischer Prozesse. Beleg NIS2 Art. 21: „Aufrechterhaltung
+    des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement“ Beleg Grundschutz++:
+    „Geschäftsfortführungsplan für zeitkritische Geschäftsprozesse“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.29): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.3.2.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.3.6
   relationship: partial_overlap
@@ -153,51 +203,84 @@ mappings:
   target: NOT.4.10
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.10.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Getrennte Aufbewahrung von Datensicherungen
+    ist Teil des Backup-Managements und sichert die Wiederherstellbarkeit. Beleg NIS2 Art. 21: „Aufrechterhaltung
+    des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement“ Beleg Grundschutz++:
+    „Datensicherung getrennt von den Originaldaten“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2
+    Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.10.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.14
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.14.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Regelmäßige Offline-Kopien sind
+    Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++: „Datensicherung, die
+    physisch oder logisch von produktiven Systemen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2
+    Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.14.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.15
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++
-    NOT.4.15.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geregelte Wiederherstellung
+    im Notfall; B dokumentiert die Vorgehensweise dazu. Beleg NIS2 Art. 21: „Wiederherstellung nach einem Notfall“
+    Beleg Grundschutz++: „Vorgehensweise zur Wiederherstellung dokumentieren“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.15.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.16
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++
-    NOT.4.16.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Regelmäßige Prüfung der Datensicherung
+    ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++: „den Erfolg der
+    Datensicherung [regelmäßig] überprüfen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2
+    Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.16.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++
-    NOT.4.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Regelmäßige Sicherung der IT-Systeme
+    ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++: „deren Datensicherung
+    [regelmäßig] ausführen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c
+    → ISO → Grundschutz++ NOT.4.2.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++
-    NOT.4.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Regelmäßige Sicherung der Anwendungen
+    ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++: „deren Datensicherung
+    [regelmäßig] ausführen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): NIS2 Art. 21 Art.21.2.c
+    → ISO → Grundschutz++ NOT.4.3.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Automatisierte Ausführung der
+    Datensicherung ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++:
+    „die Datensicherung durch [einen automatisierten Mechanismus] ausführen“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.4.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Schutz der Sicherungen vor Verlust
+    und Manipulation ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++:
+    „geschützte Aufbewahrung von Datensicherungen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2
+    Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.6.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.7
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO → Grundschutz++ NOT.4.7.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Versionierung der Datensicherung
+    ist Teil des Backup-Managements. Beleg NIS2 Art. 21: „Backup-Management“ Beleg Grundschutz++: „Versionierung
+    der Datensicherung“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): NIS2 Art. 21 Art.21.2.c → ISO →
+    Grundschutz++ NOT.4.7.)'
+  review_status: approved
 - source: Art.21.2.c
   target: NOT.4.8
   relationship: subset
@@ -217,12 +300,21 @@ mappings:
   target: BES.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.19): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Lieferantenbeziehungen
+    unter Sicherheitsaspekten zu behandeln; Klassifizierung ist ein Teil davon. Beleg NIS2 Art. 21: „sicherheitsbezogener
+    Aspekte der Beziehungen“ Beleg Grundschutz++: „Lieferantenbeziehungen einer Klasse zuweisen“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.5.19): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.3.1.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.4.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.4.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Vertragskriterien für Outsourcing
+    regeln Sicherheitsaspekte der Beziehung zu Diensteanbietern; Teilmenge der Lieferkettensicherheit. Beleg NIS2
+    Art. 21: „sicherheitsbezogener Aspekte der Beziehungen“ Beleg Grundschutz++: „Kriterien für Outsourcing-Dienstleistungen
+    in einer standardisierten Richtlinie für Verträge“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.20): NIS2
+    Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.4.4.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.4.5
   relationship: subset
@@ -237,18 +329,31 @@ mappings:
   target: BES.4.8
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.4.8.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Vereinbarte Sicherheitsnachweise
+    des Lieferanten sind eine konkrete Maßnahme der Lieferkettensicherheit. Beleg NIS2 Art. 21: „sicherheitsbezogener
+    Aspekte der Beziehungen“ Beleg Grundschutz++: „Nachweise des Lieferanten zur Erfüllung der Sicherheitskriterien“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.21): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.4.8.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.5.11
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20, A.5.22): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++
-    BES.5.11.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Vertragliches Prüfrecht gegenüber
+    Dienstleistern ist ein sicherheitsbezogener Aspekt der Anbieterbeziehung. Beleg NIS2 Art. 21: „sicherheitsbezogener
+    Aspekte der Beziehungen“ Beleg Grundschutz++: „Recht des Auftraggebers zur Überprüfung der Sicherheitsprozesse“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.20, A.5.22): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++
+    BES.5.11.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.5.12
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.5.12.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Berichtspflicht des Lieferanten
+    über Wirksamkeit der Sicherheitsmaßnahmen regelt die Sicherheit in der Anbieterbeziehung. Beleg NIS2 Art. 21:
+    „sicherheitsbezogener Aspekte der Beziehungen“ Beleg Grundschutz++: „Pflicht des Lieferanten, den Auftraggeber
+    regelmäßig über die Wirksamkeit der Sicherheitsmaßnahmen zu informieren“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.5.20): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.5.12.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.5.2
   relationship: subset
@@ -263,8 +368,11 @@ mappings:
   target: BES.5.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.19, A.5.20): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++
-    BES.5.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Mit Lieferanten vereinbarte Sicherheitskontrollen
+    sind Teil der Lieferkettensicherheit. Beleg NIS2 Art. 21: „sicherheitsbezogener Aspekte der Beziehungen“ Beleg
+    Grundschutz++: „Informationssicherheitskontrollmechanismen vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.19, A.5.20): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ BES.5.4.)'
+  review_status: approved
 - source: Art.21.2.d
   target: BES.5.6.3
   relationship: subset
@@ -289,7 +397,11 @@ mappings:
   target: DLS.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.22): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ DLS.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Regelmäßige Überprüfung der Sicherheitsvorgaben
+    beim Dienstleister ist Teil der Lieferkettensicherheit. Beleg NIS2 Art. 21: „sicherheitsbezogener Aspekte der
+    Beziehungen“ Beleg Grundschutz++: „Einhaltung der Sicherheitsvorgaben durch den Dienstleister [regelmäßig] überprüfen“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.22): NIS2 Art. 21 Art.21.2.d → ISO → Grundschutz++ DLS.3.1.)'
+  review_status: approved
 - source: Art.21.2.d
   target: DLS.3.2
   relationship: subset
@@ -309,18 +421,29 @@ mappings:
   target: BES.4.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Dokumentierte Beschaffungskriterien
+    mit Sicherheitsanforderungen sind eine Sicherheitsmaßnahme beim Erwerb. Beleg NIS2 Art. 21: „Sicherheitsmaßnahmen
+    bei Erwerb“ Beleg Grundschutz++: „[Kriterien] für die Beschaffung dokumentieren“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.8.26): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.2.)'
+  review_status: approved
 - source: Art.21.2.e
   target: BES.4.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beschaffung nach festgelegten
+    Kriterien zur Vermeidung von Sicherheitslücken ist eine Sicherheitsmaßnahme beim Erwerb. Beleg NIS2 Art. 21:
+    „Sicherheitsmaßnahmen bei Erwerb“ Beleg Grundschutz++: „die Beschaffung anhand der festgelegten Kriterien verankern“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.26): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.3.)'
+  review_status: approved
 - source: Art.21.2.e
   target: BES.4.5
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26, A.8.27): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++
-    BES.4.5.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Security by Design als Vertragsbestandteil
+    ist eine Sicherheitsmaßnahme beim Erwerb. Beleg NIS2 Art. 21: „Sicherheitsmaßnahmen bei Erwerb“ Beleg Grundschutz++:
+    „Security by Design vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.26, A.8.27): NIS2 Art. 21
+    Art.21.2.e → ISO → Grundschutz++ BES.4.5.)'
+  review_status: approved
 - source: Art.21.2.e
   target: BES.4.5.1
   relationship: subset
@@ -330,7 +453,11 @@ mappings:
   target: BES.4.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Security by Default im Einkauf
+    zu vereinbaren ist eine Sicherheitsmaßnahme beim Erwerb. Beleg NIS2 Art. 21: „Sicherheitsmaßnahmen bei Erwerb“
+    Beleg Grundschutz++: „Security by Default vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.26):
+    NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ BES.4.6.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.1.1
   relationship: subset
@@ -340,8 +467,11 @@ mappings:
   target: DEV.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.25, A.8.26, A.8.27): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++
-    DEV.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Sicherheitsprinzipien in der Architektur
+    zu verankern ist eine Sicherheitsmaßnahme bei der Entwicklung. Beleg NIS2 Art. 21: „Entwicklung“ Beleg Grundschutz++:
+    „die Architektur nach dem Prinzip "Security by Design" verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.8.25, A.8.26, A.8.27): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.2.1.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.2.2
   relationship: subset
@@ -351,17 +481,29 @@ mappings:
   target: DEV.2.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.27): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.2.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Schutzfunktionen gegen gängige
+    Angriffe sind eine Sicherheitsmaßnahme bei der Entwicklung. Beleg NIS2 Art. 21: „Entwicklung“ Beleg Grundschutz++:
+    „Schutzfunktionen gegen gängige Angriffsmuster installieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.27):
+    NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.2.6.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.2.6.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.2.6.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Eingabevalidierung ist eine konkrete,
+    enge Sicherheitsmaßnahme bei der Entwicklung. Beleg NIS2 Art. 21: „Entwicklung“ Beleg Grundschutz++: „Eingabedaten
+    auf eingeschleuste Befehle testen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.28): NIS2 Art. 21 Art.21.2.e
+    → ISO → Grundschutz++ DEV.2.6.1.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.2.6.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.2.6.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Ausgabekodierung gegen XSS ist
+    eine konkrete, enge Sicherheitsmaßnahme bei der Entwicklung. Beleg NIS2 Art. 21: „Entwicklung“ Beleg Grundschutz++:
+    „eine Ausgabekodierung ausführen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.28): NIS2 Art. 21 Art.21.2.e
+    → ISO → Grundschutz++ DEV.2.6.2.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.3.2
   relationship: subset
@@ -381,7 +523,11 @@ mappings:
   target: DEV.4.11
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ DEV.4.11.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Tests von Quellcodeänderungen
+    decken Schwachstellen in Entwicklung und Wartung auf. Beleg NIS2 Art. 21: „Wartung“ Beleg Grundschutz++: „Änderungen
+    am Quellcode“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.29): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++
+    DEV.4.11.)'
+  review_status: approved
 - source: Art.21.2.e
   target: DEV.6.1
   relationship: subset
@@ -392,7 +538,12 @@ mappings:
   target: TEST.1.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ TEST.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Geregeltes Änderungsmanagement
+    betrifft Einführung und Wartung samt Sicherheitsaktualisierungen; Überdeckung nur teilweise, wie behauptet.
+    Beleg NIS2 Art. 21: „Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung“ Beleg Grundschutz++: „formalisierten
+    Abläufe, nach denen Änderungen an informationstechnischen Komponenten“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.8.32): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ TEST.1.1.)'
+  review_status: approved
 - source: Art.21.2.e
   target: TEST.1.3
   relationship: partial_overlap
@@ -412,7 +563,12 @@ mappings:
   target: TEST.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++ TEST.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Sicherheitstests vor wesentlichen
+    Änderungen sind eine Sicherheitsmaßnahme bei Entwicklung und Wartung. Beleg NIS2 Art. 21: „Sicherheitsmaßnahmen
+    bei Erwerb, Entwicklung und Wartung“ Beleg Grundschutz++: „vor wesentlichen Änderungen die Einhaltung der Sicherheitsanforderungen
+    testen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.29): NIS2 Art. 21 Art.21.2.e → ISO → Grundschutz++
+    TEST.3.1.)'
+  review_status: approved
 - source: Art.21.2.e
   target: TEST.3.1.1
   relationship: subset
@@ -472,7 +628,12 @@ mappings:
   target: PERF.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (9.2.1, 9.2.2): NIS2 Art. 21 Art.21.2.f → ISO → Grundschutz++ PERF.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Auditprogramm prüft die Wirksamkeit
+    von Maßnahmen und ist ein Verfahren der Wirksamkeitsbewertung. Beleg NIS2 Art. 21: „Konzepte und Verfahren zur
+    Bewertung der Wirksamkeit“ Beleg Grundschutz++: „Verfahren zum Aufbau und zur Pflege eines oder mehrerer Auditprogramme“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (9.2.1, 9.2.2): NIS2 Art. 21 Art.21.2.f → ISO → Grundschutz++
+    PERF.3.1.)'
+  review_status: approved
 - source: Art.21.2.f
   target: PERF.3.1.1
   relationship: subset
@@ -532,17 +693,29 @@ mappings:
   target: PERS.4.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.3): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ PERS.4.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Sicherheitsschulungen;
+    B regelt den rollenspezifischen Teil. Beleg NIS2 Art. 21: „Schulungen im Bereich der Cybersicherheit“ Beleg
+    Grundschutz++: „rollenspezifische Schulungen und Sensibilisierungen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.6.3): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ PERS.4.2.)'
+  review_status: approved
 - source: Art.21.2.g
   target: SENS.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.3): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ SENS.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Schulungen zur
+    Cybersicherheit; B verankert dafür Verfahren. Beleg NIS2 Art. 21: „Schulungen im Bereich der Cybersicherheit“
+    Beleg Grundschutz++: „Verfahren und Regelungen zur rollenspezifischen Schulung und Sensibilisierung“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.6.3): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ SENS.1.1.)'
+  review_status: approved
 - source: Art.21.2.g
   target: SENS.4.1
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ SENS.4.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Sensibilisierung zu Passwörtern
+    und Token ist Teil von Cyberhygiene und Schulung; nur ein Themenausschnitt. Beleg NIS2 Art. 21: „grundlegende
+    Verfahren im Bereich der Cyberhygiene und Schulungen“ Beleg Grundschutz++: „zum Umgang mit Authentisierungsmitteln“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.17): NIS2 Art. 21 Art.21.2.g → ISO → Grundschutz++ SENS.4.1.)'
+  review_status: approved
 - source: Art.21.2.g
   target: SENS.4.1.4
   relationship: partial_overlap
@@ -577,17 +750,32 @@ mappings:
   target: KONF.10.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.h → ISO → Grundschutz++ KONF.10.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Kryptografie nach anerkannten
+    Standards in Anwendungen ist Teil des geregelten Kryptografieeinsatzes; Konzeptebene fehlt. Beleg NIS2 Art.
+    21: „Konzepte und Verfahren für den Einsatz von Kryptografie“ Beleg Grundschutz++: „kryptographische Verfahren
+    nach [anerkannten Standards]“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.h
+    → ISO → Grundschutz++ KONF.10.2.)'
+  review_status: approved
 - source: Art.21.2.h
   target: KONF.14.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.h → ISO → Grundschutz++ KONF.14.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Transportverschlüsselung nach
+    anerkanntem Standard ist Teil des geregelten Einsatzes von Verschlüsselung. Beleg NIS2 Art. 21: „Einsatz von
+    Kryptografie und gegebenenfalls Verschlüsselung“ Beleg Grundschutz++: „Kommunikation beim Transport über Netze
+    nach [einem anerkannten Standard] verschlüsseln“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2
+    Art. 21 Art.21.2.h → ISO → Grundschutz++ KONF.14.1.)'
+  review_status: approved
 - source: Art.21.2.h
   target: KONF.2.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.h → ISO → Grundschutz++ KONF.2.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Kryptografie nach anerkannten
+    Standards in IT-Systemen ist Teil des geregelten Kryptografieeinsatzes; Konzeptebene fehlt. Beleg NIS2 Art.
+    21: „Konzepte und Verfahren für den Einsatz von Kryptografie“ Beleg Grundschutz++: „kryptographische Verfahren
+    nach [anerkannten Standards]“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.h
+    → ISO → Grundschutz++ KONF.2.2.)'
+  review_status: approved
 - source: Art.21.2.i
   target: ARCH.2.4
   relationship: subset
@@ -602,7 +790,11 @@ mappings:
   target: ASST.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ ASST.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Inventar der Informationen und
+    Assets ist Kernbestandteil des Managements von Anlagen. Beleg NIS2 Art. 21: „Management von Anlagen“ Beleg Grundschutz++:
+    „Inventar der Informationen und damit verbundener Assets“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.9):
+    NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ ASST.2.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: ASST.2.1.1
   relationship: subset
@@ -613,12 +805,20 @@ mappings:
   target: ASST.2.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ ASST.2.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Inventar der IT-Systeme ist Kernbestandteil
+    des Managements von Anlagen. Beleg NIS2 Art. 21: „Management von Anlagen“ Beleg Grundschutz++: „Inventar der
+    IT-Systeme“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.9): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++
+    ASST.2.2.)'
+  review_status: approved
 - source: Art.21.2.i
   target: ASST.2.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ ASST.2.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Inventar der Anwendungen ist Teil
+    des Managements von Anlagen (Software-Assets). Beleg NIS2 Art. 21: „Management von Anlagen“ Beleg Grundschutz++:
+    „Inventar der Anwendungen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.9): NIS2 Art. 21 Art.21.2.i →
+    ISO → Grundschutz++ ASST.2.3.)'
+  review_status: approved
 - source: Art.21.2.i
   target: ASST.3.1
   relationship: subset
@@ -628,17 +828,29 @@ mappings:
   target: BER.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Eindeutige Identitätszuordnung
+    ist ein grundlegender Teil der Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die Zugriffskontrolle“ Beleg
+    Grundschutz++: „eindeutige Identität zu genau einer natürlichen Person“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.2.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.2.5
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.2.5.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Deaktivierung von Identitäten
+    bei Weggang ist Teil von Zugriffskontrolle und Personalsicherheit. Beleg NIS2 Art. 21: „Konzepte für die Zugriffskontrolle“
+    Beleg Grundschutz++: „Identität bei Weggang von Nutzenden deaktivieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.2.5.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Zentrale Verwaltung von Konten
+    und Zugriffsrechten ist Teil der Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die Zugriffskontrolle“
+    Beleg Grundschutz++: „zentrales Managementsystem für Zugangskonten“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.16): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.3.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.3.13
   relationship: subset
@@ -653,19 +865,29 @@ mappings:
   target: BER.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++
-    BER.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Geregelte Ausgabe und Zuordnung
+    von Authentifizierungsmitteln zu Konten ist Teil der Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die
+    Zugriffskontrolle“ Beleg Grundschutz++: „kontrollierten Bereitstellung von Mitteln“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.5.15, A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.5.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.5.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.5.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Geregelte Zurücksetzung von Authentifizierungsmitteln
+    verhindert unberechtigten Zugriff und ist Teil der Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die
+    Zugriffskontrolle“ Beleg Grundschutz++: „Zurücksetzung oder Ersetzung von Authentifizierungsmitteln“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.5.2.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.5.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++
-    BER.5.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Geregelter Widerruf von Authentifizierungsmitteln
+    entzieht Zugang und ist Teil der Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die Zugriffskontrolle“
+    Beleg Grundschutz++: „Widerruf von Authentifizierungsmitteln“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.15, A.5.18): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ BER.5.3.)'
+  review_status: approved
 - source: Art.21.2.i
   target: BER.5.8
   relationship: subset
@@ -685,17 +907,30 @@ mappings:
   target: PERS.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.2, A.6.6): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Vertraulichkeitsverpflichtung
+    der Mitarbeitenden ist eine Maßnahme der Personalsicherheit. Beleg NIS2 Art. 21: „Sicherheit des Personals“
+    Beleg Grundschutz++: „vertrauliche Behandlung von Betriebs- und Geschäftsgeheimnissen vereinbaren“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.6.2, A.6.6): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.3.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.2): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Verpflichtung neuer Mitarbeitender
+    auf Sicherheitsanweisungen ist eine Maßnahme der Personalsicherheit. Beleg NIS2 Art. 21: „Sicherheit des Personals“
+    Beleg Grundschutz++: „explizit zur Einhaltung von Verfahrensanweisungen bei Neuzugang anweisen“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.6.2): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.3.2.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.3.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.2, A.6.6): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.3.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Anweisung neuer Mitarbeitender
+    zum Geheimnisschutz ist eine Maßnahme der Personalsicherheit. Beleg NIS2 Art. 21: „Sicherheit des Personals“
+    Beleg Grundschutz++: „zum Umgang mit definierten Betriebs- und Geschäftsgeheimnissen bei Neuzugang anweisen“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.2, A.6.6): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++
+    PERS.3.3.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.3.5
   relationship: equivalent
@@ -715,18 +950,29 @@ mappings:
   target: PERS.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.4): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Maßregelungsverfahren bei Verstößen
+    ist ein Teilaspekt der Personalsicherheit. Beleg NIS2 Art. 21: „Sicherheit des Personals“ Beleg Grundschutz++:
+    „Verfahren zur Maßregelung verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.4): NIS2 Art. 21 Art.21.2.i
+    → ISO → Grundschutz++ PERS.5.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.6.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11, A.5.16, A.6.5): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++
-    PERS.6.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Geregelter Weggang mit Rückgabe
+    von Geräten und Zutrittsberechtigungen ist Teil der Personalsicherheit. Beleg NIS2 Art. 21: „Sicherheit des
+    Personals“ Beleg Grundschutz++: „Vorgehensweise für den Weggang verankern“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.5.11, A.5.16, A.6.5): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.6.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.6.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.5): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.6.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Entzug aller Zugriffsrechte beim
+    Weggang ist Teil von Personalsicherheit und Zugriffskontrolle. Beleg NIS2 Art. 21: „Konzepte für die Zugriffskontrolle“
+    Beleg Grundschutz++: „unverzüglichen Entzug aller Zugriffsrechte“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.6.5): NIS2 Art. 21 Art.21.2.i → ISO → Grundschutz++ PERS.6.1.1.)'
+  review_status: approved
 - source: Art.21.2.i
   target: PERS.6.1.2
   relationship: subset
@@ -743,11 +989,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ ARCH.4.1.'
 - source: Art.21.2.j
-  target: BER.3.19
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.3.19.'
-- source: Art.21.2.j
   target: BER.6.1
   relationship: subset
   confidence: medium
@@ -763,36 +1004,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.6.5.'
-- source: Art.21.2.j
-  target: BER.7.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.7.1.'
-- source: Art.21.2.j
-  target: BER.7.15
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.7.15.'
-- source: Art.21.2.j
-  target: BER.7.6
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.7.6.'
-- source: Art.21.2.j
-  target: BER.7.8
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BER.7.8.'
-- source: Art.21.2.j
-  target: BES.5.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ BES.5.2.'
-- source: Art.21.2.j
-  target: DLS.3.1.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ DLS.3.1.1.'
 - source: Art.21.2.j
   target: KONF.10.2
   relationship: partial_overlap
@@ -823,11 +1034,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ SENS.4.1.'
-- source: Art.21.2.j
-  target: SENS.4.1.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): NIS2 Art. 21 Art.21.2.j → ISO → Grundschutz++ SENS.4.1.4.'
 - source: Art.21.2.j
   target: SENS.4.1.6
   relationship: subset

@@ -111,7 +111,7 @@ class ComplianceInheritanceService
     public function createInheritanceSuggestions(
         Tenant $tenant,
         ComplianceFramework $targetFramework,
-        ?User $triggeredBy,
+        User $triggeredBy,
         bool $dryRun = false,
     ): array {
         $targetRequirements = $this->requirementRepository->findBy([
@@ -182,8 +182,6 @@ class ComplianceInheritanceService
 
         if (!$dryRun) {
             $this->entityManager->flush();
-        }
-        if (!$dryRun && ($created > 0 || $triggeredBy instanceof User)) {
             $this->auditLogger->logCustom(
                 'compliance.inheritance.batch_created',
                 'FulfillmentInheritanceLog',
@@ -194,33 +192,13 @@ class ComplianceInheritanceService
                     'framework' => $targetFramework->getCode(),
                     'created' => $created,
                     'skipped' => $skipped,
-                    'triggered_by' => $triggeredBy?->getId(),
+                    'triggered_by' => $triggeredBy->getId(),
                 ],
                 sprintf('Batch created %d inheritance suggestions for %s', $created, $targetFramework->getCode()),
             );
         }
 
         return ['created' => $created, 'skipped' => $skipped, 'logs' => $logs];
-    }
-
-    /**
-     * Pairs derived over ISO 27001 are proposals, not rule input (FulfillmentRuleEngine::counts()): for every
-     * framework they point at, the organisation gets its pending suggestions here, so the pairs reach the queue
-     * without a framework having to be activated again. Nothing happens with the feature switched off.
-     *
-     * @return int suggestions created
-     */
-    public function proposeDerivedPairs(Tenant $tenant): int
-    {
-        if (!$this->policy->getBool(CompliancePolicyService::KEY_INHERITANCE_ENABLED)) {
-            return 0;
-        }
-        $created = 0;
-        foreach ($this->inheritanceRepository->frameworksTargetedByHeuristicPairs() as $framework) {
-            $created += $this->createInheritanceSuggestions($tenant, $framework, null)['created'];
-        }
-
-        return $created;
     }
 
     public function confirmInheritance(

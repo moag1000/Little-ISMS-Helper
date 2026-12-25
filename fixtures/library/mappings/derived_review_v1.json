@@ -1,0 +1,2514 @@
+{
+ "description": "Zentral geprüfte Paare der abgeleiteten Zuordnungen (derive_gspp_pivot_mappings.py). approved = zwei unabhängige inhaltliche Urteile auf Volltext, Beziehung wie angegeben, nur in Richtung Quelle -> Grundschutz++. rejected = anderes Thema, Paar entfällt in beiden Richtungen. Alles andere bleibt Hinweis. Prüfdatum 2026-12-25.",
+ "reviewed": "2026-12-25",
+ "pairs": [
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-02",
+   "target": "ASST.2.2",
+   "status": "approved",
+   "basis": "Beide verlangen ein gepflegtes Inventar der IT-Systeme; B deckt den Hardware-/Systemteil von A ab.",
+   "quote_source": "maintains an asset inventory of hardware and software assets",
+   "quote_target": "Inventar der IT-Systeme einschließlich Identifikationsbezeichnung"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-02",
+   "target": "ASST.2.3",
+   "status": "approved",
+   "basis": "Beide verlangen ein Softwareinventar; B deckt den Softwareteil von A ab.",
+   "quote_source": "asset inventory of hardware and software assets",
+   "quote_target": "Inventar der Anwendungen einschließlich Produktname, Versionsstand"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-05",
+   "target": "ASST.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen, Nutzungsregeln für Assets den Nutzenden verbindlich bekannt zu machen; B deckt den Kommunikationsteil.",
+   "quote_source": "Policies and procedures for the proper and secure use of assets",
+   "quote_target": "Regelungen der Nutzung von Informationen und anderen Assets anweisen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-05",
+   "target": "ASST.3.3",
+   "status": "approved",
+   "basis": "Beide verlangen geregelte Kennzeichnung nach Schutzbedarf; B deckt den Kennzeichnungsteil von Punkt 2.",
+   "quote_source": "Classification and labelling based on the protection need",
+   "quote_target": "Kennzeichnung von Informationen verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-05",
+   "target": "ASST.7.3.2",
+   "status": "approved",
+   "basis": "Beide verlangen ein geregeltes Verfahren zur Datenlöschung; B entspricht Punkt 11 von A.",
+   "quote_source": "Deletion of cloud service customer data, cloud service derived data",
+   "quote_target": "Verfahren zur endgültigen Löschung verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-05",
+   "target": "ASST.7.6",
+   "status": "approved",
+   "basis": "Beide verlangen Freigabe der Abgabe von Assets durch autorisierte Personen; B deckt den Entsorgungsteil von Punkt 1.",
+   "quote_source": "Approval procedures for acquisition, commissioning, maintenance, decommissioning, and disposal",
+   "quote_target": "Veräußerungen von Assets durch [eine zuständige Person oder Rolle] autorisieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-05",
+   "target": "NOT.4.9",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-07",
+   "target": "ASST.7.3",
+   "status": "approved",
+   "basis": "Beide verlangen unwiederbringliche Löschung oder Vernichtung der Datenträger bei Aussonderung beziehungsweise Veräußerung.",
+   "quote_source": "complete and permanent deletion of all cloud service customer data",
+   "quote_target": "kryptografisches löschen, überschreiben oder vernichten des Speichermediums"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-07",
+   "target": "ASST.7.3.2",
+   "status": "approved",
+   "basis": "Beide verlangen ein dokumentiertes Verfahren zur endgültigen Datenlöschung; B deckt den Löschteil der Hardware-Aussonderung.",
+   "quote_source": "complete and permanent deletion of all cloud service customer data",
+   "quote_target": "Verfahren zur endgültigen Löschung verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-07",
+   "target": "ASST.7.6",
+   "status": "approved",
+   "basis": "Beide verlangen Freigabe durch Befugte, bevor Hardware ausgesondert oder abgegeben wird.",
+   "quote_source": "approval by authorised personnel of the cloud service provider",
+   "quote_target": "Veräußerungen von Assets durch [eine zuständige Person oder Rolle] autorisieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-08",
+   "target": "PERS.6.1",
+   "status": "approved",
+   "basis": "Beide verlangen Rückgabe ausgehändigter Assets beim Ausscheiden von Personal; B deckt den Rückgabeteil.",
+   "quote_source": "Any assets handed over are provably returned upon termination of employment",
+   "quote_target": "von ausscheidenden Mitarbeitenden alle im Rahmen ihrer Tätigkeit erhaltenen Unterlagen, Schlüssel und Geräte"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-08",
+   "target": "SENS.8.6",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "AM-09",
+   "target": "ASST.3.3",
+   "status": "approved",
+   "basis": "Beide verlangen Kennzeichnung nach Schutzbedarf; die Klassifizierung mit Schema und Review fehlt in B, daher Teilüberschneidung.",
+   "quote_source": "Assets are classified and, if possible, labelled",
+   "quote_target": "Kennzeichnung von Informationen verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-01",
+   "target": "NOT.3.2",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Geschäftsfortführungspläne; B deckt nur Punkt 9 des umfassenden BCM-Systems, passend zur Teilüberschneidung.",
+   "quote_source": "Business Continuity Plan (BCP)",
+   "quote_target": "Geschäftsfortführungsplan für zeitkritische Geschäftsprozesse dokumentieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-02",
+   "target": "NOT.4.16",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-02",
+   "target": "NOT.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-02",
+   "target": "NOT.4.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-03",
+   "target": "NOT.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Wiederanlaufverfahren für priorisierte Ressourcen; B deckt Punkt 5 von A.",
+   "quote_source": "Recovery procedures, manual interim solutions",
+   "quote_target": "Wiederanlaufplan für zeitkritische Systeme und Anwendungen dokumentieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-03",
+   "target": "NOT.3.2",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Geschäftsfortführungspläne auf Basis zeitkritischer Prozesse; A stellt zusätzliche Inhaltsanforderungen.",
+   "quote_source": "manual interim solutions",
+   "quote_target": "Notbetrieb durchgeführt wird ... wieder analog durchgeführt wird"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-03",
+   "target": "NOT.4.15",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Wiederherstellungsverfahren mit Reihenfolge und Rollen; B deckt Punkt 5 von A.",
+   "quote_source": "Recovery procedures",
+   "quote_target": "Vorgehensweise zur Wiederherstellung dokumentieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-03",
+   "target": "NOT.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-03",
+   "target": "NOT.4.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "ARCH.8.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "ARCH.8.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "ARCH.8.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "GEB.10.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "GEB.9.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "NOT.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "BCM-04",
+   "target": "NOT.4.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COM-01",
+   "target": "GC.3.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen Ermittlung und Dokumentation vertraglicher Pflichten zur Informationsverarbeitung; B deckt den vertraglichen Teil von A.",
+   "quote_source": "contractual requirements relevant to the information security of the cloud service",
+   "quote_target": "Vertragliche Verpflichtungen, welche die Verarbeitung von Informationen durch die Institution betreffen, sind dokumentiert"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COM-01",
+   "target": "GC.7.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COM-03",
+   "target": "PERF.3.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen fachkundige und vom geprüften Bereich unabhängige Auditoren; B deckt diesen Teil von A.",
+   "quote_source": "Subject matter experts conducting internal audits are not in the line of authority",
+   "quote_target": "ohne in die zu prüfenden Prozesse direkt involviert zu sein"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-02",
+   "target": "ARCH.5.1",
+   "status": "approved",
+   "basis": "Beide verlangen Beschränkung der Netzverbindungen auf zugelassene Kommunikation; A fordert Vorgaben, B die Beschränkung selbst.",
+   "quote_source": "Which communication relationships and which network and application protocols are permitted",
+   "quote_target": "Verbindungen zwischen IT-Systemen einschränken"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-02",
+   "target": "BES.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-02",
+   "target": "DLS.3.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "ARCH.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "ARCH.5.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "ARCH.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "ARCH.6.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "BES.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-07",
+   "target": "DLS.3.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "COS-08",
+   "target": "ASST.4.2",
+   "status": "approved",
+   "basis": "Beide verlangen geregelten Schutz übertragener Daten gegen Abhören und Manipulation, abhängig vom Schutzbedarf.",
+   "quote_source": "protect the transmission of cloud service customer data",
+   "quote_target": "Vertraulichkeit und Integrität beim Transport verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-01",
+   "target": "BER.7.1",
+   "status": "approved",
+   "basis": "Beide verlangen Vorgaben zur sicheren Schlüsselerzeugung mit anerkannten Verfahren; B deckt einen Teil von Punkt 5.",
+   "quote_source": "encryption procedures and secure network protocols that correspond to the state of the art",
+   "quote_target": "ausschließliche Verwendung etablierter kryptografischer Algorithmen bei der Schlüsselerzeugung"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-01",
+   "target": "BER.7.15",
+   "status": "approved",
+   "basis": "Beide verlangen Vorgaben zu Außerbetriebnahme und Löschung von Schlüsseln; B deckt einen Teil von Punkt 5.",
+   "quote_source": "withdrawal, backup, restoration and deletion of the keys",
+   "quote_target": "Außerbetriebnahme geheimer Schlüssel"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-01",
+   "target": "BER.7.6",
+   "status": "approved",
+   "basis": "Beide verlangen Vorgaben zur sicheren Verteilung von Schlüsseln; B deckt den Transportteil von Punkt 5.",
+   "quote_source": "secure generation, storage, archiving, retrieval, distribution",
+   "quote_target": "Verwendung etablierter kryptografischer Algorithmen beim Transport geheimer Schlüssel"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-01",
+   "target": "BER.7.8",
+   "status": "approved",
+   "basis": "Beide verlangen Vorgaben, nur dem Stand der Technik entsprechende kryptografische Verfahren zu verwenden.",
+   "quote_source": "correspond to the state of the art",
+   "quote_target": "ausschließliche Verwendung etablierter Algorithmen bei der Schlüsselnutzung"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-04",
+   "target": "BER.7.15",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-04",
+   "target": "KONF.14.1",
+   "status": "approved",
+   "basis": "Beide verlangen Verschlüsselung der Datenübertragung über Netze nach anerkanntem Stand; Fernzugriff auf Produktion bleibt in B offen.",
+   "quote_source": "state of the art encryption and authentication for the transmission",
+   "quote_target": "Kommunikation beim Transport über Netze nach [einem anerkannten Standard] verschlüsseln"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-05",
+   "target": "BER.7.15",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-05",
+   "target": "KONF.14.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-06",
+   "target": "BER.7.15",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-06",
+   "target": "KONF.14.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "CRY-19",
+   "target": "KONF.14.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-01",
+   "target": "DEV.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen festgelegte Verfahren und Regelungen für die Entwicklung; A nennt zusätzliche Inhalte.",
+   "quote_source": "Policies and procedures with technical and organisational measures for the secure development",
+   "quote_target": "Verfahren und Regelungen zur Entwicklung von IT-Produkten verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-01",
+   "target": "DEV.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen Security by Design als Entwicklungsprinzip; B deckt diesen Teil von Punkt 1.",
+   "quote_source": "security by design principle",
+   "quote_target": "Architektur nach dem Prinzip \"Security by Design\" verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-02",
+   "target": "BES.5.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-02",
+   "target": "DEV.6.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-03",
+   "target": "TEST.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen Verfahren und Regelungen zum Änderungsmanagement für Systemkomponenten; A ist inhaltlich detaillierter.",
+   "quote_source": "Policies and procedures with procedures and technical safeguards for change management of system components",
+   "quote_target": "Verfahren und Regelungen zum Management von Neueinführungen, Änderungen oder der Entfernung von Komponenten"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-03",
+   "target": "TEST.2.2",
+   "status": "approved",
+   "basis": "Beide verlangen Risiko-/Folgenbewertung und Einstufung von Änderungen mit abgeleiteter Prüftiefe; B deckt Punkt 1 teilweise.",
+   "quote_source": "Criteria for risk assessment, categorisation and prioritisation of changes",
+   "quote_target": "Änderungen je nach Abschätzung der Folgen in Klassen einzusortieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-03",
+   "target": "TEST.4.1",
+   "status": "approved",
+   "basis": "Beide verlangen Freigabe von Änderungen nach Kriterien durch Befugte; B deckt den Genehmigungsteil von Punkt 1.",
+   "quote_source": "necessary approvals for the development/implementation of the change and releases for deployment",
+   "quote_target": "SOLLTE kritische Änderungen anhand von Kriterien einschließlich der Sicherheitsanforderungen autorisieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-03",
+   "target": "TEST.4.4",
+   "status": "approved",
+   "basis": "B regelt Notfalländerungen mit Vorgehen und Prüfschritten; das ist Teilaspekt 6 der Änderungsrichtlinie in A.",
+   "quote_source": "Requirements for the implementation and documentation of emergency changes",
+   "quote_target": "SOLLTE Regelungen für Notfalländerungen einschließlich Vorgehensweise, Zuständigkeiten, erforderlicher Ressourcen und minimaler Prüfschritte verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-05",
+   "target": "BES.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-05",
+   "target": "BES.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-05",
+   "target": "BES.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-05",
+   "target": "BES.4.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-05",
+   "target": "BES.4.6",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "DEV.2.6.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "DEV.3.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "DEV.3.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "DEV.3.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "DEV.4.11",
+   "status": "approved",
+   "basis": "Beide verlangen, Änderungen nach festgelegten Verfahren zu testen; B beschränkt auf Quellcode, also Teilmenge.",
+   "quote_source": "Changes to the cloud service are subject to appropriate testing according to documented test procedures",
+   "quote_target": "SOLLTE Änderungen am Quellcode im Einklang mit den Verfahren und Regelungen für Änderungen und Tests testen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "TEST.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen Tests von Änderungen vor Einsatz; B deckt den Sicherheitsanteil ab.",
+   "quote_source": "The security features of the cloud service are subject to tests",
+   "quote_target": "SOLLTE vor wesentlichen Änderungen die Einhaltung der Sicherheitsanforderungen testen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "TEST.3.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen Testdokumentation mit Prüfschritten und Ergebnissen; B ist Teil von A.",
+   "quote_source": "The documentation of these tests covers at least the following aspects",
+   "quote_target": "SOLLTE Tests einschließlich Prüfschritte, Ergebnissen und ggf. vorgenommenen Korrekturen dokumentieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-07",
+   "target": "TEST.3.1.4",
+   "status": "approved",
+   "basis": "Beide verhindern, dass schützenswerte echte Daten in Tests gelangen; Teilaspekt von A, Kundenfreigabe fehlt in B.",
+   "quote_source": "anonymises the cloud service customer data",
+   "quote_target": "unkritische Testdaten verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-11",
+   "target": "KONF.6.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-11",
+   "target": "TEST.3.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-12",
+   "target": "ARCH.2.2.8",
+   "status": "approved",
+   "basis": "Beide verlangen Trennung von Test- und Produktivumgebung; B deckt den Netzanteil ab, nicht Daten und Schlüssel.",
+   "quote_source": "Production environments are physically or logically separated from test or development environments",
+   "quote_target": "Eine saubere Trennung zwischen Test- und Produktivumgebung verhindert Übergriffe auf das Produktivsystem"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-12",
+   "target": "KONF.6.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-12",
+   "target": "TEST.3.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "DEV-14",
+   "target": "BES.4.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-02",
+   "target": "PERS.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen Vertraulichkeitsverpflichtung im Beschäftigungsverhältnis; B ist Teilaspekt der Vertragsbedingungen in A.",
+   "quote_source": "ensures that a non-disclosure provision is included in the terms",
+   "quote_target": "die vertrauliche Behandlung von Betriebs- und Geschäftsgeheimnissen vereinbaren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-02",
+   "target": "PERS.3.2",
+   "status": "approved",
+   "basis": "Beide verlangen Einweisung neuen Personals in einzuhaltende Sicherheitsanweisungen; Kenntnisnahmebestätigung fehlt in B.",
+   "quote_source": "instructs its personnel on the code of ethics and the information security policy",
+   "quote_target": "explizit zur Einhaltung von Verfahrensanweisungen bei Neuzugang anweisen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-03",
+   "target": "PERS.4.2",
+   "status": "approved",
+   "basis": "Beide verlangen regelmäßige rollenbezogene Schulung; Erfolgsmessung und Aktualisierung fehlen in B, daher Teilmenge.",
+   "quote_source": "role-based training programme regularly and when changing job function",
+   "quote_target": "rollenspezifische Schulungen und Sensibilisierungen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-03",
+   "target": "SENS.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen ein geregeltes rollenbezogenes Schulungs- und Sensibilisierungsprogramm; B ohne Erfolgsmessung.",
+   "quote_source": "operates a target group-oriented security awareness and training programme",
+   "quote_target": "Verfahren und Regelungen zur rollenspezifischen Schulung und Sensibilisierung"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-06",
+   "target": "PERS.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen Vertraulichkeitsvereinbarungen mit eigenem Personal; Dienstleister und jährliche Überprüfung fehlen in B.",
+   "quote_source": "non-disclosure or confidentiality agreements to be agreed with internal personnel",
+   "quote_target": "die vertrauliche Behandlung von Betriebs- und Geschäftsgeheimnissen vereinbaren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "HR-07",
+   "target": "SENS.9.3",
+   "status": "approved",
+   "basis": "Beide verlangen Vorgaben an Personal zur sicheren Aufbewahrung beim mobilen Arbeiten; Teil von Aspekt 1 in A.",
+   "quote_source": "safe handling and storage of sensitive information",
+   "quote_target": "Verwahrung von IT-Systemen und Datenträgern beim mobilen Arbeiten"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-01",
+   "target": "ARCH.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-01",
+   "target": "GEB.3.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-02",
+   "target": "BER.3.13",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-02",
+   "target": "BER.5.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-03",
+   "target": "BER.5.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-04",
+   "target": "BER.3.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-04",
+   "target": "BER.5.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-04",
+   "target": "BER.6.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-04",
+   "target": "SENS.10.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-05",
+   "target": "BER.5.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-05",
+   "target": "BER.6.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-05",
+   "target": "SENS.10.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-06",
+   "target": "BER.4.1.2",
+   "status": "approved",
+   "basis": "Beide verlangen zeitlich und inhaltlich begrenzte privilegierte Rechte; B ist eine Umsetzungsform dieses Teilaspekts.",
+   "quote_source": "limited in time according to a risk assessment",
+   "quote_target": "zeitlich und inhaltlich begrenzte Vergabe von Rechten"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-06",
+   "target": "BER.6.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-06",
+   "target": "BER.6.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-06",
+   "target": "BER.6.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-06",
+   "target": "SENS.4.1.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "ASST.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "ASST.3.7",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "ASST.3.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "BER.6.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "BER.6.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "BES.2.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "BES.2.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "GC.7.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "GC.7.1.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-07",
+   "target": "PERF.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-08",
+   "target": "KONF.11.1",
+   "status": "approved",
+   "basis": "Beide verlangen Authentifizierung vor Zugriff; B nur für Anwendungen, ohne MFA-Pflicht und Richtlinie.",
+   "quote_source": "authenticate users of the cloud service provider",
+   "quote_target": "Zugriffe auf schützenswerte Daten ... authentifizieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-08",
+   "target": "KONF.5.1",
+   "status": "approved",
+   "basis": "Beide verlangen Authentifizierung beim Zugriff auf Systeme; B ohne MFA-Pflicht und Richtlinie, daher Teilmenge.",
+   "quote_source": "authenticate users of the cloud service provider",
+   "quote_target": "den Zugriff auf das System ... authentifizieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-09",
+   "target": "ARCH.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-09",
+   "target": "BER.4.1.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-09",
+   "target": "BER.5.1",
+   "status": "approved",
+   "basis": "Beide verlangen ein geordnetes, geschütztes Verfahren zur Ausgabe von Authentifizierungsmitteln; Passwortregeln und Speicherung fehlen in B.",
+   "quote_source": "allocation of authentication information",
+   "quote_target": "initialen Ausgabe oder Registrierung von Authentifizierungsmitteln"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-09",
+   "target": "GEB.3.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "IAM-09",
+   "target": "SENS.10.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-02",
+   "target": "GC.5.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen eine Sicherheitsleitlinie mit Zielen, Strategie und Organisation; Bekanntgabe an Kunden fehlt in B.",
+   "quote_source": "Top management of the cloud service provider has adopted an information security policy",
+   "quote_target": "MUSS eine für die Institution passende Sicherheitsleitlinie festlegen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-02",
+   "target": "GC.5.1.4",
+   "status": "approved",
+   "basis": "Beide verlangen Verabschiedung der Sicherheitsleitlinie durch die oberste Leitung; B ist genau dieser Teil.",
+   "quote_source": "Top management of the cloud service provider has adopted an information security policy",
+   "quote_target": "durch die Institutionsleitung autorisieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-03",
+   "target": "BES.1.7",
+   "status": "approved",
+   "basis": "Beide verlangen klar geregelte geteilte Verantwortung zwischen Cloud-Anbieter und Kunde; B aus Kundensicht, daher nur Teilüberdeckung.",
+   "quote_source": "clearly defines the responsibilities between both parties",
+   "quote_target": "die geteilte Verantwortung vereinbaren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-05",
+   "target": "DET.5.8",
+   "status": "approved",
+   "basis": "Beide verlangen Auswertung von Bedrohungsinformationen auf Relevanz; Einbindung ins Risikomanagement ist in B nur optional.",
+   "quote_source": "collects information from selected internal and external sources",
+   "quote_target": "Bedrohungsinformationen ... in die Risikomanagementprozesse einzubeziehen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-05",
+   "target": "GC.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-05",
+   "target": "GC.9.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-06",
+   "target": "GC.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OIS-06",
+   "target": "GC.9.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-01",
+   "target": "KONF.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-01",
+   "target": "KONF.9.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-04",
+   "target": "KONF.7.1",
+   "status": "approved",
+   "basis": "Beide verlangen Betrieb von Schadcodeschutz auf Systemen; B setzt einen Teil um, die Richtlinie selbst fehlt.",
+   "quote_source": "Operating protection programmes on system components",
+   "quote_target": "automatische Prüfung auf Schadcode bei Installation oder Öffnung von Dateien"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-04",
+   "target": "SENS.3.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-06",
+   "target": "NOT.4.6",
+   "status": "approved",
+   "basis": "Beide verlangen geschützte Aufbewahrung von Sicherungen; entspricht Teilaspekt 3 in A.",
+   "quote_source": "Secure storage, transfer, management and disposal of backup data",
+   "quote_target": "vor Verlust, Manipulation, versehentlicher Löschung oder unbefugtem Zugriff bewahrt"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-06",
+   "target": "NOT.4.8",
+   "status": "approved",
+   "basis": "Beide verlangen Verschlüsselung der Datensicherung nach anerkanntem Stand; Teilaspekt 2 in A.",
+   "quote_source": "Data is backed up in encrypted, state of the art form",
+   "quote_target": "SOLLTE die Datensicherung durch [einen anerkannten kryptographischen Algorithmus] verschlüsseln"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-13",
+   "target": "DET.4.12",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-13",
+   "target": "DET.4.13",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-13",
+   "target": "DET.4.14",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-18",
+   "target": "DET.5.1",
+   "status": "approved",
+   "basis": "Beide verlangen Verfahren und Regelungen zur Erkennung und Behandlung von Schwachstellen; A ist detaillierter.",
+   "quote_source": "Regular (proactive) identification of vulnerabilities through suitable measures, including vulnerability scans and penetration tests",
+   "quote_target": "Verfahren und Regelungen zur Erkennung und Behandlung von Schwachstellen verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-18",
+   "target": "DET.5.10",
+   "status": "approved",
+   "basis": "Beide verlangen geregeltes Einspielen von Sicherheitspatches; Teilaspekt 4 in A.",
+   "quote_source": "Deployment of Security Patches",
+   "quote_target": "zeitnahes Patchmanagement verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-18",
+   "target": "DET.5.3",
+   "status": "approved",
+   "basis": "Beide verlangen geregelte Schwachstellenscans mit Behandlung der Funde; Teilaspekt 1 in A.",
+   "quote_source": "vulnerability scans and penetration tests",
+   "quote_target": "Vorgehensweise zum Scan nach Schwachstellen einschließlich deren Auswertung und Behandlung verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-18",
+   "target": "DET.5.4",
+   "status": "approved",
+   "basis": "Beide sehen regelmäßige Penetrationstests zur Schwachstellenerkennung vor; Teilaspekt 1 in A, B regelt Durchführung statt Richtlinie.",
+   "quote_source": "vulnerability scans and penetration tests",
+   "quote_target": "die tatsächliche Abwehrfähigkeit nach [einer anerkannten Vorgehensweise] [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-22",
+   "target": "DET.5.4",
+   "status": "approved",
+   "basis": "Beide verlangen regelmäßige Penetrationstests nach festgelegter Vorgehensweise; Qualifikation, Testpläne und CVSS-Bewertung fehlen in B.",
+   "quote_source": "performs penetration tests by qualified internal personnel or external penetration testers at least once a year",
+   "quote_target": "die tatsächliche Abwehrfähigkeit nach [einer anerkannten Vorgehensweise] [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-26",
+   "target": "KONF.10.5",
+   "status": "approved",
+   "basis": "Beide verlangen Überwachung der Konfiguration gegen dokumentierte Vorgaben; B nur für Anwendungen, ohne Meldepflicht.",
+   "quote_source": "monitoring measures to ensure system components comply with hardening specifications",
+   "quote_target": "Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-26",
+   "target": "KONF.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Härtungs- bzw. Grundkonfiguration je System; Überwachung und Umsetzung fehlen in B.",
+   "quote_source": "The hardening requirements for each system component are documented",
+   "quote_target": "dokumentierten Ausgangszustand, der alle sicherheitsrelevanten Einstellungen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-26",
+   "target": "KONF.2.5",
+   "status": "approved",
+   "basis": "Beide verlangen, die tatsächliche Konfiguration laufend gegen dokumentierte Vorgaben zu prüfen; B deckt den Überwachungsteil der Härtung ab.",
+   "quote_source": "monitoring measures to ensure system components comply with hardening specifications",
+   "quote_target": "Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-30",
+   "target": "ASST.2.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-30",
+   "target": "ASST.3.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "OPS-30",
+   "target": "ASST.3.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PI-03",
+   "target": "ASST.7.3",
+   "status": "approved",
+   "basis": "Beide fordern forensisch nicht rekonstruierbares Löschen; Vertragsende und Löschnachweis für den Kunden deckt B nicht ab, passt zu subset.",
+   "quote_source": "deletion procedures prevent recovery by forensic means",
+   "quote_target": "Daten so zu entfernen, dass sie mit vertretbarem Aufwand (auch forensisch) nicht mehr rekonstruierbar sind"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PI-03",
+   "target": "ASST.7.3.2",
+   "status": "approved",
+   "basis": "Beide fordern ein Verfahren zur endgültigen, nicht wiederherstellbaren Löschung; Nachweis an den Kunden fehlt in B.",
+   "quote_source": "The deletion of the cloud service customer data",
+   "quote_target": "nachvollziehbarer, dokumentierter technischer und prozessualer Ablauf zur endgültigen Entfernung"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-04",
+   "target": "GEB.3.3",
+   "status": "approved",
+   "basis": "Beide verlangen Authentifizierung vor physischem Zutritt; B deckt diesen Teilaspekt der Zutrittskontrolle ab.",
+   "quote_source": "Authentication with at least one factor for access to any non-public area",
+   "quote_target": "Zutritte im Einklang mit den Festlegungen des Identitäts- und Berechtigungsmanagements authentifizieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-04",
+   "target": "GEB.3.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen Authentifizierung beim Zutritt; B konkretisiert sie als automatisierte Zugangskontrollanlage, Teilaspekt von A.",
+   "quote_source": "Authentication with at least one factor for access to any non-public area",
+   "quote_target": "Zutritte durch [einen automatiserten Mechanismus] im Einklang mit den Festlegungen des Identitäts- und Berechtigungsmanagements authentifizieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-04",
+   "target": "GEB.3.3.3",
+   "status": "approved",
+   "basis": "Beide regeln kontrollierten Zutritt externer Personen; B leistet Autorisierung und Nachvollziehbarkeit, einen Teil des Besucheraspekts in A.",
+   "quote_source": "measures that ensure identification and tracking of every indi",
+   "quote_target": "nachvollziehbar bleibt, wer sich wann und aus welchem Grund im Gebäude aufgehalten hat"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.10.2",
+   "status": "approved",
+   "basis": "Beide verlangen baulichen und technischen Brandschutz für Gebäude; B deckt den Brandteil von A ab.",
+   "quote_source": "protected from fire, smoke, lightning and unwanted water",
+   "quote_target": "Brandschutz nach den entsprechenden Normen verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.10.3",
+   "status": "approved",
+   "basis": "Beide verlangen physische Schutzmaßnahmen gegen Überflutung und Regen; B deckt den Wasserteil von A ab.",
+   "quote_source": "protect against flooding",
+   "quote_target": "physische Schutzmaßnahme vor Wasser nach den entsprechenden Normen installieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.10.4",
+   "status": "approved",
+   "basis": "Beide verlangen umgesetzten Blitzschutz für Gebäude; B deckt den Blitzteil von A ab.",
+   "quote_source": "protect against lightning and overvoltage damage",
+   "quote_target": "Blitzschutzeinrichtungen nach [einem anerkannten Standard] installieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.6.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.6.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-05",
+   "target": "GEB.9.4",
+   "status": "approved",
+   "basis": "Beide verlangen Schutz vor Überspannungsschäden; B deckt diesen Teil ab, allerdings nur als KANN und ohne Blitzschutz.",
+   "quote_source": "protect against lightning and overvoltage damage",
+   "quote_target": "Überspannungsschutzeinrichtungen installieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-06",
+   "target": "GEB.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-06",
+   "target": "GEB.6.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-06",
+   "target": "GEB.6.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-06",
+   "target": "GEB.9.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen redundante Stromversorgung, etwa per USV; Kühlung, Leitungsschutz und Tests aus A fehlen, passt zu subset.",
+   "quote_source": "uninterruptible power supplies (UPSes) and emergency power supplies",
+   "quote_target": "redundante Stromversorgung für [eine Stützzeit] installieren"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-07",
+   "target": "GEB.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-07",
+   "target": "GEB.6.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-07",
+   "target": "GEB.6.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-07",
+   "target": "GEB.8.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-07",
+   "target": "GEB.9.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PS-08",
+   "target": "ARCH.3.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "ASST.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "ASST.3.7",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "ASST.3.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "GC.7.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "GC.7.1.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "PSS-12",
+   "target": "PERF.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-01",
+   "target": "REA.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen festgelegte Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen; CSIRT und Kundeninformation gehen über B hinaus.",
+   "quote_source": "ensure a fast, effective and proper response to all known security incidents",
+   "quote_target": "Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen verankern"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.11",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.12",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.13",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.14",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-02",
+   "target": "DET.4.6",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-04",
+   "target": "DET.6.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-04",
+   "target": "REA.2.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-05",
+   "target": "REA.2.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SIM-05",
+   "target": "REA.2.6",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-01",
+   "target": "PERF.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-02",
+   "target": "GC.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-03",
+   "target": "GC.5.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-03",
+   "target": "GC.5.1.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-03",
+   "target": "GC.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-03",
+   "target": "PERF.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SP-03",
+   "target": "PERF.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-02",
+   "target": "BES.4.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-02",
+   "target": "BES.5.11",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-02",
+   "target": "BES.5.12",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-02",
+   "target": "BES.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-03",
+   "target": "BES.4.5",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-03",
+   "target": "BES.4.5.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-03",
+   "target": "BES.7.4.12",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-03",
+   "target": "BES.7.4.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "bsi-c5-2026",
+   "source": "SSO-05",
+   "target": "DLS.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen regelmäßige Überprüfung, ob Dienstleister Sicherheitsvorgaben einhalten; A ist detaillierter, passt zu subset.",
+   "quote_source": "monitors compliance with information security requirements",
+   "quote_target": "SOLLTE die Einhaltung der Sicherheitsvorgaben durch den Dienstleister [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.a",
+   "target": "GC.5.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen ein übergeordnetes Sicherheitskonzept beziehungsweise eine Leitlinie; die Risikoanalyse aus A fehlt in B, daher nur Teilüberdeckung.",
+   "quote_source": "Konzepte in Bezug auf die Risikoanalyse und Sicherheit für Informationssysteme",
+   "quote_target": "Sicherheitsleitlinie dient als zentrale Weisung"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "DET.2.1",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: erkannte Sicherheitsereignisse geregelt erfassen, weiterleiten und bearbeiten; Meldeverfahren ist Teil der Vorfallsbewältigung.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "SOLLTE ein Meldeverfahren verankern"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "REA.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen die geregelte Behandlung von Sicherheitsvorfällen; B liefert die Verfahren dafür.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "REA.2.1",
+   "status": "approved",
+   "basis": "Priorisierung und Erstreaktion sind unmittelbarer Teilschritt der Bewältigung von Sicherheitsvorfällen.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "SOLLTE Meldungen einer Priorität zuweisen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "REA.2.2",
+   "status": "approved",
+   "basis": "Automatische Erstreaktion ist ein Teil der Reaktion auf Vorfälle, wenn auch nur optional und technisch eng.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "automatische Erstreaktion aktivieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "REA.2.5",
+   "status": "approved",
+   "basis": "Forensische Analyse bestimmter Vorfälle ist ein Teilschritt der Vorfallsbewältigung.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "SOLLTE eine forensische Analyse bei Vorfällen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.b",
+   "target": "REA.2.6",
+   "status": "approved",
+   "basis": "Ursachenanalyse und Behebung von Vorfällen sind Kern der Vorfallsbewältigung.",
+   "quote_source": "Bewältigung von Sicherheitsvorfällen",
+   "quote_target": "Vorgehensweise zur Ursachenanalyse und Behandlung"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.1.1.4",
+   "status": "approved",
+   "basis": "Beide verlangen Vorsorge zur Aufrechterhaltung des Betriebs bei Störungen und Krisen; B liefert den Managementrahmen.",
+   "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+   "quote_target": "Business Continuity Management System"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen organisiertes Krisenmanagement; B regelt die Aufbauorganisation für Notfälle und Krisen.",
+   "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+   "quote_target": "Notfällen und Krisen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen Vorsorge für die Wiederherstellung ausgefallener Systeme im Notfall; B liefert den Wiederanlaufplan.",
+   "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+   "quote_target": "Wiederanlaufplan für zeitkritische Systeme und Anwendungen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.3.2",
+   "status": "approved",
+   "basis": "Beide zielen auf Aufrechterhaltung des Betriebs im Notfall; B dokumentiert den Notbetrieb zeitkritischer Prozesse.",
+   "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+   "quote_target": "Geschäftsfortführungsplan für zeitkritische Geschäftsprozesse"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.10",
+   "status": "approved",
+   "basis": "Getrennte Aufbewahrung von Datensicherungen ist Teil des Backup-Managements und sichert die Wiederherstellbarkeit.",
+   "quote_source": "Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung nach einem Notfall, und Krisenmanagement",
+   "quote_target": "Datensicherung getrennt von den Originaldaten"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.14",
+   "status": "approved",
+   "basis": "Regelmäßige Offline-Kopien sind Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "Datensicherung, die physisch oder logisch von produktiven Systemen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.15",
+   "status": "approved",
+   "basis": "Beide verlangen geregelte Wiederherstellung im Notfall; B dokumentiert die Vorgehensweise dazu.",
+   "quote_source": "Wiederherstellung nach einem Notfall",
+   "quote_target": "Vorgehensweise zur Wiederherstellung dokumentieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.16",
+   "status": "approved",
+   "basis": "Regelmäßige Prüfung der Datensicherung ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "den Erfolg der Datensicherung [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.2",
+   "status": "approved",
+   "basis": "Regelmäßige Sicherung der IT-Systeme ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "deren Datensicherung [regelmäßig] ausführen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.3",
+   "status": "approved",
+   "basis": "Regelmäßige Sicherung der Anwendungen ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "deren Datensicherung [regelmäßig] ausführen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.4",
+   "status": "approved",
+   "basis": "Automatisierte Ausführung der Datensicherung ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "die Datensicherung durch [einen automatisierten Mechanismus] ausführen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.6",
+   "status": "approved",
+   "basis": "Schutz der Sicherungen vor Verlust und Manipulation ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "geschützte Aufbewahrung von Datensicherungen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.c",
+   "target": "NOT.4.7",
+   "status": "approved",
+   "basis": "Versionierung der Datensicherung ist Teil des Backup-Managements.",
+   "quote_source": "Backup-Management",
+   "quote_target": "Versionierung der Datensicherung"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen, Lieferantenbeziehungen unter Sicherheitsaspekten zu behandeln; Klassifizierung ist ein Teil davon.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Lieferantenbeziehungen einer Klasse zuweisen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.4.4",
+   "status": "approved",
+   "basis": "Vertragskriterien für Outsourcing regeln Sicherheitsaspekte der Beziehung zu Diensteanbietern; Teilmenge der Lieferkettensicherheit.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Kriterien für Outsourcing-Dienstleistungen in einer standardisierten Richtlinie für Verträge"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.4.8",
+   "status": "approved",
+   "basis": "Vereinbarte Sicherheitsnachweise des Lieferanten sind eine konkrete Maßnahme der Lieferkettensicherheit.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Nachweise des Lieferanten zur Erfüllung der Sicherheitskriterien"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.5.11",
+   "status": "approved",
+   "basis": "Vertragliches Prüfrecht gegenüber Dienstleistern ist ein sicherheitsbezogener Aspekt der Anbieterbeziehung.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Recht des Auftraggebers zur Überprüfung der Sicherheitsprozesse"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.5.12",
+   "status": "approved",
+   "basis": "Berichtspflicht des Lieferanten über Wirksamkeit der Sicherheitsmaßnahmen regelt die Sicherheit in der Anbieterbeziehung.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Pflicht des Lieferanten, den Auftraggeber regelmäßig über die Wirksamkeit der Sicherheitsmaßnahmen zu informieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "BES.5.4",
+   "status": "approved",
+   "basis": "Mit Lieferanten vereinbarte Sicherheitskontrollen sind Teil der Lieferkettensicherheit.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Informationssicherheitskontrollmechanismen vereinbaren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.d",
+   "target": "DLS.3.1",
+   "status": "approved",
+   "basis": "Regelmäßige Überprüfung der Sicherheitsvorgaben beim Dienstleister ist Teil der Lieferkettensicherheit.",
+   "quote_source": "sicherheitsbezogener Aspekte der Beziehungen",
+   "quote_target": "Einhaltung der Sicherheitsvorgaben durch den Dienstleister [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "BES.4.2",
+   "status": "approved",
+   "basis": "Dokumentierte Beschaffungskriterien mit Sicherheitsanforderungen sind eine Sicherheitsmaßnahme beim Erwerb.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb",
+   "quote_target": "[Kriterien] für die Beschaffung dokumentieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "BES.4.3",
+   "status": "approved",
+   "basis": "Beschaffung nach festgelegten Kriterien zur Vermeidung von Sicherheitslücken ist eine Sicherheitsmaßnahme beim Erwerb.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb",
+   "quote_target": "die Beschaffung anhand der festgelegten Kriterien verankern"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "BES.4.5",
+   "status": "approved",
+   "basis": "Security by Design als Vertragsbestandteil ist eine Sicherheitsmaßnahme beim Erwerb.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb",
+   "quote_target": "Security by Design vereinbaren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "BES.4.6",
+   "status": "approved",
+   "basis": "Security by Default im Einkauf zu vereinbaren ist eine Sicherheitsmaßnahme beim Erwerb.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb",
+   "quote_target": "Security by Default vereinbaren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "DEV.2.1",
+   "status": "approved",
+   "basis": "Sicherheitsprinzipien in der Architektur zu verankern ist eine Sicherheitsmaßnahme bei der Entwicklung.",
+   "quote_source": "Entwicklung",
+   "quote_target": "die Architektur nach dem Prinzip \"Security by Design\" verankern"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "DEV.2.6",
+   "status": "approved",
+   "basis": "Schutzfunktionen gegen gängige Angriffe sind eine Sicherheitsmaßnahme bei der Entwicklung.",
+   "quote_source": "Entwicklung",
+   "quote_target": "Schutzfunktionen gegen gängige Angriffsmuster installieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "DEV.2.6.1",
+   "status": "approved",
+   "basis": "Eingabevalidierung ist eine konkrete, enge Sicherheitsmaßnahme bei der Entwicklung.",
+   "quote_source": "Entwicklung",
+   "quote_target": "Eingabedaten auf eingeschleuste Befehle testen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "DEV.2.6.2",
+   "status": "approved",
+   "basis": "Ausgabekodierung gegen XSS ist eine konkrete, enge Sicherheitsmaßnahme bei der Entwicklung.",
+   "quote_source": "Entwicklung",
+   "quote_target": "eine Ausgabekodierung ausführen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "DEV.4.11",
+   "status": "approved",
+   "basis": "Tests von Quellcodeänderungen decken Schwachstellen in Entwicklung und Wartung auf.",
+   "quote_source": "Wartung",
+   "quote_target": "Änderungen am Quellcode"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "TEST.1.1",
+   "status": "approved",
+   "basis": "Geregeltes Änderungsmanagement betrifft Einführung und Wartung samt Sicherheitsaktualisierungen; Überdeckung nur teilweise, wie behauptet.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung",
+   "quote_target": "formalisierten Abläufe, nach denen Änderungen an informationstechnischen Komponenten"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.e",
+   "target": "TEST.3.1",
+   "status": "approved",
+   "basis": "Sicherheitstests vor wesentlichen Änderungen sind eine Sicherheitsmaßnahme bei Entwicklung und Wartung.",
+   "quote_source": "Sicherheitsmaßnahmen bei Erwerb, Entwicklung und Wartung",
+   "quote_target": "vor wesentlichen Änderungen die Einhaltung der Sicherheitsanforderungen testen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.f",
+   "target": "PERF.3.1",
+   "status": "approved",
+   "basis": "Auditprogramm prüft die Wirksamkeit von Maßnahmen und ist ein Verfahren der Wirksamkeitsbewertung.",
+   "quote_source": "Konzepte und Verfahren zur Bewertung der Wirksamkeit",
+   "quote_target": "Verfahren zum Aufbau und zur Pflege eines oder mehrerer Auditprogramme"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.g",
+   "target": "PERS.4.2",
+   "status": "approved",
+   "basis": "Beide verlangen Sicherheitsschulungen; B regelt den rollenspezifischen Teil.",
+   "quote_source": "Schulungen im Bereich der Cybersicherheit",
+   "quote_target": "rollenspezifische Schulungen und Sensibilisierungen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.g",
+   "target": "SENS.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen Schulungen zur Cybersicherheit; B verankert dafür Verfahren.",
+   "quote_source": "Schulungen im Bereich der Cybersicherheit",
+   "quote_target": "Verfahren und Regelungen zur rollenspezifischen Schulung und Sensibilisierung"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.g",
+   "target": "SENS.4.1",
+   "status": "approved",
+   "basis": "Sensibilisierung zu Passwörtern und Token ist Teil von Cyberhygiene und Schulung; nur ein Themenausschnitt.",
+   "quote_source": "grundlegende Verfahren im Bereich der Cyberhygiene und Schulungen",
+   "quote_target": "zum Umgang mit Authentisierungsmitteln"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.h",
+   "target": "KONF.10.2",
+   "status": "approved",
+   "basis": "Kryptografie nach anerkannten Standards in Anwendungen ist Teil des geregelten Kryptografieeinsatzes; Konzeptebene fehlt.",
+   "quote_source": "Konzepte und Verfahren für den Einsatz von Kryptografie",
+   "quote_target": "kryptographische Verfahren nach [anerkannten Standards]"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.h",
+   "target": "KONF.14.1",
+   "status": "approved",
+   "basis": "Transportverschlüsselung nach anerkanntem Standard ist Teil des geregelten Einsatzes von Verschlüsselung.",
+   "quote_source": "Einsatz von Kryptografie und gegebenenfalls Verschlüsselung",
+   "quote_target": "Kommunikation beim Transport über Netze nach [einem anerkannten Standard] verschlüsseln"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.h",
+   "target": "KONF.2.2",
+   "status": "approved",
+   "basis": "Kryptografie nach anerkannten Standards in IT-Systemen ist Teil des geregelten Kryptografieeinsatzes; Konzeptebene fehlt.",
+   "quote_source": "Konzepte und Verfahren für den Einsatz von Kryptografie",
+   "quote_target": "kryptographische Verfahren nach [anerkannten Standards]"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "ASST.2.1",
+   "status": "approved",
+   "basis": "Inventar der Informationen und Assets ist Kernbestandteil des Managements von Anlagen.",
+   "quote_source": "Management von Anlagen",
+   "quote_target": "Inventar der Informationen und damit verbundener Assets"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "ASST.2.2",
+   "status": "approved",
+   "basis": "Inventar der IT-Systeme ist Kernbestandteil des Managements von Anlagen.",
+   "quote_source": "Management von Anlagen",
+   "quote_target": "Inventar der IT-Systeme"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "ASST.2.3",
+   "status": "approved",
+   "basis": "Inventar der Anwendungen ist Teil des Managements von Anlagen (Software-Assets).",
+   "quote_source": "Management von Anlagen",
+   "quote_target": "Inventar der Anwendungen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.2.1",
+   "status": "approved",
+   "basis": "Eindeutige Identitätszuordnung ist ein grundlegender Teil der Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "eindeutige Identität zu genau einer natürlichen Person"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.2.5",
+   "status": "approved",
+   "basis": "Deaktivierung von Identitäten bei Weggang ist Teil von Zugriffskontrolle und Personalsicherheit.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "Identität bei Weggang von Nutzenden deaktivieren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.3.1",
+   "status": "approved",
+   "basis": "Zentrale Verwaltung von Konten und Zugriffsrechten ist Teil der Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "zentrales Managementsystem für Zugangskonten"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.5.1",
+   "status": "approved",
+   "basis": "Geregelte Ausgabe und Zuordnung von Authentifizierungsmitteln zu Konten ist Teil der Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "kontrollierten Bereitstellung von Mitteln"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.5.2",
+   "status": "approved",
+   "basis": "Geregelte Zurücksetzung von Authentifizierungsmitteln verhindert unberechtigten Zugriff und ist Teil der Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "Zurücksetzung oder Ersetzung von Authentifizierungsmitteln"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "BER.5.3",
+   "status": "approved",
+   "basis": "Geregelter Widerruf von Authentifizierungsmitteln entzieht Zugang und ist Teil der Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "Widerruf von Authentifizierungsmitteln"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.3.1",
+   "status": "approved",
+   "basis": "Vertraulichkeitsverpflichtung der Mitarbeitenden ist eine Maßnahme der Personalsicherheit.",
+   "quote_source": "Sicherheit des Personals",
+   "quote_target": "vertrauliche Behandlung von Betriebs- und Geschäftsgeheimnissen vereinbaren"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.3.2",
+   "status": "approved",
+   "basis": "Verpflichtung neuer Mitarbeitender auf Sicherheitsanweisungen ist eine Maßnahme der Personalsicherheit.",
+   "quote_source": "Sicherheit des Personals",
+   "quote_target": "explizit zur Einhaltung von Verfahrensanweisungen bei Neuzugang anweisen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.3.3",
+   "status": "approved",
+   "basis": "Anweisung neuer Mitarbeitender zum Geheimnisschutz ist eine Maßnahme der Personalsicherheit.",
+   "quote_source": "Sicherheit des Personals",
+   "quote_target": "zum Umgang mit definierten Betriebs- und Geschäftsgeheimnissen bei Neuzugang anweisen"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.5.1",
+   "status": "approved",
+   "basis": "Maßregelungsverfahren bei Verstößen ist ein Teilaspekt der Personalsicherheit.",
+   "quote_source": "Sicherheit des Personals",
+   "quote_target": "Verfahren zur Maßregelung verankern"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.6.1",
+   "status": "approved",
+   "basis": "Geregelter Weggang mit Rückgabe von Geräten und Zutrittsberechtigungen ist Teil der Personalsicherheit.",
+   "quote_source": "Sicherheit des Personals",
+   "quote_target": "Vorgehensweise für den Weggang verankern"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.i",
+   "target": "PERS.6.1.1",
+   "status": "approved",
+   "basis": "Entzug aller Zugriffsrechte beim Weggang ist Teil von Personalsicherheit und Zugriffskontrolle.",
+   "quote_source": "Konzepte für die Zugriffskontrolle",
+   "quote_target": "unverzüglichen Entzug aller Zugriffsrechte"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BER.3.19",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BER.7.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BER.7.15",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BER.7.6",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BER.7.8",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "BES.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "DLS.3.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "nis2-art21",
+   "source": "Art.21.2.j",
+   "target": "SENS.4.1.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-10.1",
+   "target": "DET.4.11",
+   "status": "approved",
+   "basis": "Beide verlangen, Anomalien im Netz zu erkennen; B deckt nur Netzverkehr ab.",
+   "quote_source": "anomale Aktivitäten",
+   "quote_target": "Netzwerkverkehr auf Anomalien überwachen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-10.1",
+   "target": "DET.4.12",
+   "status": "approved",
+   "basis": "Beide verlangen, Netzprobleme zu erkennen; B nur Verfügbarkeit per Schwellwert.",
+   "quote_source": "Probleme bei der Leistung von IKT-Netzwerken",
+   "quote_target": "Verfügbarkeit des Netzes anhand von [Schwellwerten] überwachen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-10.1",
+   "target": "DET.4.2",
+   "status": "approved",
+   "basis": "Beide verlangen Mechanismen zur Erkennung von Angriffen beziehungsweise IKT-Vorfällen; B nur für IT-Systeme.",
+   "quote_source": "anomale Aktivitäten",
+   "quote_target": "auf Anzeichen für Angriffe durch [einen automatisierten Mechanismus] überwachen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-10.1",
+   "target": "DET.4.6",
+   "status": "approved",
+   "basis": "Beide verlangen, anomale Aktivitäten zu erkennen; B nur für die Anwendungsnutzung.",
+   "quote_source": "Nutzeraktivitäten, das Auftreten von IKT-Anomalien",
+   "quote_target": "Nutzung der Anwendung auf Anomalien überwachen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "ARCH.8.1",
+   "status": "approved",
+   "basis": "Beide verlangen redundante IKT-Ressourcen (Abs. 4); B nur für das Kernnetz.",
+   "quote_source": "unterhalten redundante IKT- Kapazitäten",
+   "quote_target": "redundante Netzkomponenten installieren"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "ARCH.8.3",
+   "status": "approved",
+   "basis": "Beide verlangen redundante IKT-Ressourcen (Abs. 4); B nur für Hostsysteme von Anwendungen.",
+   "quote_source": "unterhalten redundante IKT- Kapazitäten",
+   "quote_target": "Hostsysteme redundant installieren"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.3.1",
+   "status": "approved",
+   "basis": "Beide verlangen dokumentierte Verfahren, ausgefallene Systeme wieder verfügbar zu machen; B ohne Datensicherung.",
+   "quote_source": "Wiedergewinnungs- und Wiederherstellungsverfahren und -methoden",
+   "quote_target": "Wiederanlaufplan für zeitkritische Systeme und Anwendungen dokumentieren"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.4.15",
+   "status": "approved",
+   "basis": "Beide verlangen, Wiederherstellungsverfahren für Systeme und Daten zu dokumentieren.",
+   "quote_source": "entwickeln und dokumentieren Finanzunternehmen",
+   "quote_target": "Vorgehensweise zur Wiederherstellung dokumentieren"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.4.16",
+   "status": "approved",
+   "basis": "Beide verlangen regelmäßige Prüfung der Datensicherung; B ohne ausdrücklichen Wiederherstellungstest.",
+   "quote_source": "sind regelmäßig zu testen",
+   "quote_target": "den Erfolg der Datensicherung [regelmäßig] überprüfen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.4.2",
+   "status": "approved",
+   "basis": "Beide verlangen Datensicherung in festgelegter Häufigkeit; B nur für IT-Systeme.",
+   "quote_source": "Datensicherungssysteme ein",
+   "quote_target": "deren Datensicherung [regelmäßig] ausführen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.4.3",
+   "status": "approved",
+   "basis": "Beide verlangen Datensicherung in festgelegter Häufigkeit; B nur für Anwendungen.",
+   "quote_source": "Datensicherungssysteme ein",
+   "quote_target": "deren Datensicherung [regelmäßig] ausführen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-12",
+   "target": "NOT.4.4",
+   "status": "approved",
+   "basis": "Beide verlangen eingerichtete Datensicherung; B konkretisiert sie als automatisierten Mechanismus.",
+   "quote_source": "Datensicherungssysteme ein",
+   "quote_target": "Datensicherung durch [einen automatisierten Mechanismus] ausführen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-14.1",
+   "target": "BES.5.7",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-14.1",
+   "target": "PERS.4.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-14.1",
+   "target": "PERS.4.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-14.1",
+   "target": "SENS.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-15.1",
+   "target": "PERF.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.1",
+   "target": "DET.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen einen festgelegten Ablauf, um Vorfälle beziehungsweise Sicherheitsereignisse zu melden und zu bearbeiten.",
+   "quote_source": "Vorfälle zu erkennen, zu behandeln und zu melden",
+   "quote_target": "SOLLTE ein Meldeverfahren verankern"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.1",
+   "target": "REA.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen einen festgelegten Prozess zur Behandlung von Vorfällen.",
+   "quote_source": "Prozess für die Behandlung IKT-bezogener Vorfälle",
+   "quote_target": "Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen verankern"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.2",
+   "target": "DET.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen, Vorfälle geregelt zu erfassen und weiterzuverfolgen; Ursachenermittlung fehlt in B.",
+   "quote_source": "erfassen alle IKT-bezogenen Vorfälle",
+   "quote_target": "Erfassung, Weiterleitung und Bearbeitung erkannter sicherheitsrelevanter Ereignisse"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.2",
+   "target": "REA.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen Verfahren zur Handhabung von Vorfällen; Erfassung und Ursachenbeseitigung nennt B kaum.",
+   "quote_source": "richten angemessene Verfahren und Prozesse ein",
+   "quote_target": "Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.3",
+   "target": "DET.2.1",
+   "status": "approved",
+   "basis": "Beide verlangen geregelte interne Melde- und Eskalationswege für Vorfälle; die übrigen Buchstaben deckt B nicht.",
+   "quote_source": "Verfahren zur Ermittlung, Nachverfolgung, Protokollierung",
+   "quote_target": "Erfassung, Weiterleitung und Bearbeitung erkannter sicherheitsrelevanter Ereignisse"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-17.3",
+   "target": "REA.1.1",
+   "status": "approved",
+   "basis": "Beide verlangen Verfahren zur Reaktion auf Vorfälle, um Schäden zu mindern; Einzelinhalte des Absatzes 3 fehlen in B.",
+   "quote_source": "Verfahren für Reaktionsmaßnahmen bei IKT-bezogenen Vorfällen",
+   "quote_target": "Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-28.3",
+   "target": "BES.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen ein Verzeichnis der Dienstleisterbeziehungen; B erfasst Dienstleister und Leistungen, A die Verträge. A-Text bricht ab.",
+   "quote_source": "führen und aktualisieren",
+   "quote_target": "alle direkten Zulieferer und Dienstleister inklusive der jeweiligen Kontaktdaten"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-30.1",
+   "target": "BES.5.2",
+   "status": "approved",
+   "basis": "Beide verlangen, die Dienstgüte mit dem Dienstleister vertraglich zu vereinbaren.",
+   "quote_source": "Der vollständige Vertrag umfasst die Vereinbarung über die Dienstleistungsgüte",
+   "quote_target": "Einhaltung einer bestimmten Dienstgüte"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.1",
+   "target": "GC.9.1",
+   "status": "approved",
+   "basis": "Beide verlangen einen internen Organisationsrahmen zur Steuerung; B nur Rollen, Zuständigkeiten und Gremien, kein Kontrollrahmen.",
+   "quote_source": "legt klare Aufgaben und Verantwortlichkeiten",
+   "quote_target": "Rollen, Zuständigkeiten sowie Gremien"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.1",
+   "target": "PERF.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.2",
+   "target": "GC.5.1.3",
+   "status": "approved",
+   "basis": "Beide verlangen eine Leitlinie zur Informationssicherheit samt Gesamtverantwortung der Leitung und Zuständigkeiten.",
+   "quote_source": "führt Leitlinien ein",
+   "quote_target": "Sicherheitsleitlinie festlegen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.2",
+   "target": "GC.5.1.4",
+   "status": "approved",
+   "basis": "Beide verlangen, dass die Leitung Sicherheitsvorgaben formell genehmigt; B nur für die Leitlinie.",
+   "quote_source": "genehmigt, überwacht",
+   "quote_target": "durch die Institutionsleitung autorisieren"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.2",
+   "target": "GC.9.1",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Rollen, Zuständigkeiten und Governance für IKT-/Informationssicherheit festlegen (Buchst. c); übrige Leitungspflichten deckt B nicht, daher Teilüberdeckung.",
+   "quote_source": "klare Aufgaben und Verantwortlichkeiten",
+   "quote_target": "Rollen, Zuständigkeiten"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-5.2",
+   "target": "PERF.1.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-6.2",
+   "target": "GC.5.1.3",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Strategie und Leitlinie zum Schutz der Informationen festlegen; Verfahren, Protokolle, Tools und physischer Schutz fehlen in B.",
+   "quote_source": "Strategien, Leit- und Richtlinien",
+   "quote_target": "Sicherheitsleitlinie"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ARCH.2.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ARCH.9.1",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: ausreichend dimensionierte Kapazität für den Geschäftsbetrieb; B deckt nur die Netzanbindung, daher Teilüberdeckung.",
+   "quote_source": "ausreichenden Kapazitäten",
+   "quote_target": "Engpässe erkennen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ARCH.9.2",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Systeme sollen Lastspitzen ohne Ausfall bewältigen; B ist eine einzelne optionale Technik für Anwendungen.",
+   "quote_source": "Auftragsspitzen",
+   "quote_target": "plötzlicher Anstieg von Benutzeranfragen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ARCH.9.3",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: zusätzlichen Verarbeitungsbedarf durch mehr Kapazität auffangen; B nur für Anwendungsinstanzen und optional.",
+   "quote_source": "Auftragsspitzen",
+   "quote_target": "Anzahl der Serverinstanzen dynamisch"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ASST.2.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ASST.2.1.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "ASST.2.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "KONF.9.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-7",
+   "target": "KONF.9.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "ARCH.2.4",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: IKT-Assets ermitteln und dokumentieren; B nur für Netze samt Verwendungszweck, ohne Funktionen, Rollen und Klassifizierung.",
+   "quote_source": "Netzwerkressourcen",
+   "quote_target": "Inventar der Netze"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "ASST.2.1",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Informationen und zugehörige Assets ermitteln und dokumentieren; Klassifizierung, Rollen und jährliche Überprüfung fehlen in B.",
+   "quote_source": "ermitteln alle Informations- und IKT-Assets",
+   "quote_target": "Inventar der Informationen und damit verbundener Assets"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "ASST.2.2",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: IKT-Assets ermitteln und dokumentieren; B nur für IT-Systeme, ohne Funktionszuordnung und Klassifizierung.",
+   "quote_source": "Hardware",
+   "quote_target": "Inventar der IT-Systeme"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "ASST.2.3",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: IKT-Assets ermitteln und dokumentieren; B nur für Anwendungen, ohne Funktionszuordnung und Klassifizierung.",
+   "quote_source": "Computer-Software",
+   "quote_target": "Inventar der Anwendungen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "DET.5.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "DET.5.10",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "DET.5.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "DET.5.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.1",
+   "target": "DET.5.9",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.2",
+   "target": "DET.5.1",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Schwachstellen der eigenen IT erkennen und bewerten; Risikoquellen, Bedrohungen und Risikoszenarien deckt B nicht.",
+   "quote_source": "bewerten Cyberbedrohungen und IKT-Schwachstellen",
+   "quote_target": "Verfahren und Regelungen zur Erkennung und Behandlung von Schwachstellen"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.2",
+   "target": "DET.5.3",
+   "status": "approved",
+   "basis": "Gemeinsame Pflicht: Schwachstellen ermitteln und auswerten; B nur per Scan, ohne Bedrohungen und Risikoszenarien.",
+   "quote_source": "ermitteln kontinuierlich alle Quellen für IKT-Risiken, insbesondere",
+   "quote_target": "Scan nach Schwachstellen einschließlich deren Auswertung und Behandlung"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.10",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.2",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.3",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.4",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-8.3",
+   "target": "DET.5.9",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-9.1",
+   "target": "SENS.3.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-9.2",
+   "target": "SENS.3.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-9.3",
+   "target": "SENS.3.1",
+   "status": "rejected"
+  },
+  {
+   "framework": "dora",
+   "source": "DORA-9.4",
+   "target": "SENS.3.1",
+   "status": "rejected"
+  }
+ ]
+}
