@@ -48,7 +48,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *   php bin/console app:policy-wizard:seed-iso27001 --force
  *   php bin/console app:policy-wizard:seed-iso27001 --dry-run
  *
- * Mirrors {@see SeedBsiPolicyTemplatesCommand} / {@see SeedDoraPolicyTemplatesCommand}
+ * Mirrors the removed SeedBsiPolicyTemplatesCommand / {@see SeedDoraPolicyTemplatesCommand}
  * in shape so downstream wizard tooling treats all standards uniformly.
  */
 #[AsCommand(

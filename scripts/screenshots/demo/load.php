@@ -97,7 +97,7 @@ foreach ([
     'app:load-iso27001-requirements', 'app:load-iso27001-clauses', 'app:load-nis2-requirements', 'app:load-nis2-full',
     'app:load-gdpr-requirements', 'app:load-gdpr-full', 'app:load-tisax-requirements', 'app:load-iso22301-requirements',
     'app:load-industry-baselines', 'isms:load-annex-a-controls', 'app:setup-permissions', 'app:generate-regulatory-workflows',
-    'app:policy-wizard:seed-iso27001', 'app:policy-wizard:seed-nis2', 'app:policy-wizard:seed-privacy',
+    'app:policy-wizard:seed-iso27001', 'app:policy-wizard:seed-privacy',
     'app:policy-wizard:seed-bundles', 'app:seed-nis2-iso27001-mappings', 'app:seed-gdpr-iso27001-mappings',
 ] as $command) {
     $run($command);

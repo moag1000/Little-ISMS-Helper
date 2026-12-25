@@ -299,6 +299,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Sieben veraltete Seeder entfallen** (`app:policy-wizard:seed-bcm|bsi|c5|iso27701|nis2|soc2|tisax`). Sie waren seit 3.11 als
+  ersetzt markiert (die verwobenen ISO-Richtlinien liefern die Normabschnitte zur Laufzeit); bereits angelegte Vorlagen
+  bleiben unverändert. Eine Handlung ist nicht nötig; Skripte, die diese Befehle aufrufen, entfernen sie.
 - **Richtlinie zu Sicherheitsvorfällen: eine Meldekette je Normenauswahl, DSGVO-Fristen im Text (keine Migration, kein Befehl).**
   Gelesen am 2026-12-25 bei gesetze-im-internet.de (BSIG vom 2.12.2025, BGBl. 2025 I Nr. 301, zuletzt geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I Nr. 364): § 28 Abs. 6 Nr. 1 nimmt Finanzunternehmen nach DORA aus §§ 30, 31, 32, 35, 36, 38 und 39 BSIG aus.
   Wer im Assistenten NIS-2 **und** DORA wählt, bekommt deshalb nur noch die DORA-Meldekette (Fristen nach der Delegierten Verordnung (EU) 2025/301 Art. 5); die NIS-2-Kette gibt es nur noch ohne DORA und folgt dem Wortlaut von § 32 BSIG
