@@ -55,6 +55,8 @@ final class DeltaBaselineChoiceTest extends WebTestCase
             self::assertSame('ISO27001', $selected->attr('value'));
             self::assertGreaterThan(1, $page->filter('select[name="baseline"] option')->count(), 'the base can be chosen');
         } finally {
+            // Do not leave the navigation list cached with this test's frameworks for later tests.
+            static::getContainer()->get('cache.app')->clear();
             $conn = $em->getConnection();
             $conn->delete('users', ['id' => $user->getId()]);
             $conn->delete('tenant', ['id' => $tenant->getId()]);
@@ -106,6 +108,8 @@ final class DeltaBaselineChoiceTest extends WebTestCase
             self::assertResponseIsSuccessful();
             self::assertSame('BBB' . $uid, $page->filter('select[name="baseline"] option[selected]')->attr('value'));
         } finally {
+            // Do not leave the navigation list cached with this test's frameworks for later tests.
+            static::getContainer()->get('cache.app')->clear();
             $conn = $em->getConnection();
             $conn->executeStatement('DELETE FROM compliance_requirement_fulfillment WHERE tenant_id = ?', [$tenant->getId()]);
             foreach (['AAA' . $uid, 'BBB' . $uid] as $code) {
