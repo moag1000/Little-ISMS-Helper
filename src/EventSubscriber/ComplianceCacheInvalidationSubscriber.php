@@ -43,7 +43,6 @@ final class ComplianceCacheInvalidationSubscriber
         if (in_array($route, $invalidationRoutes, true)
             && $request->isMethod('POST')
             && $response->isSuccessful()) {
-            $this->cache->delete('compliance_nav_frameworks');
             $this->cache->delete('compliance_nav_quick');
         }
     }

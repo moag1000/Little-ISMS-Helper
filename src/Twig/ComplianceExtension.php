@@ -7,9 +7,7 @@ namespace App\Twig;
 use Twig\Attribute\AsTwigFunction;
 use Exception;
 use App\Repository\ComplianceFrameworkRepository;
-use App\Repository\ComplianceRequirementRepository;
 use App\Service\ModuleConfigurationService;
-use App\Service\TenantContext;
 use Psr\Cache\InvalidArgumentException;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -24,9 +22,7 @@ final class ComplianceExtension
 {
     public function __construct(
         private readonly ComplianceFrameworkRepository $complianceFrameworkRepository,
-        private readonly ComplianceRequirementRepository $complianceRequirementRepository,
         private readonly ModuleConfigurationService $moduleConfigurationService,
-        private readonly TenantContext $tenantContext,
         private readonly CacheInterface $cache
     ) {
     }
@@ -63,51 +59,6 @@ final class ComplianceExtension
             $nis2Framework = $this->complianceFrameworkRepository->findOneBy(['code' => 'NIS2']);
             return $nis2Framework && $nis2Framework->isActive();
         }
-    }
-
-    /**
-     * Get all active compliance frameworks for navigation
-     * Note: This is heavier than getComplianceFrameworksQuick() as it calculates compliance %
-     *
-     * @return array Array of frameworks with id, code, name, and mandatory status
-     * @throws Exception|InvalidArgumentException If cache fails
-     */
-    #[AsTwigFunction('get_compliance_frameworks')]
-    public function getComplianceFrameworks(): array
-    {
-        // Return empty if compliance module is not active
-        if (!$this->moduleConfigurationService->isModuleActive('compliance')) {
-            return [];
-        }
-
-        $tenant = $this->tenantContext->getCurrentTenant();
-
-        return $this->cache->get('compliance_nav_frameworks', function (ItemInterface $item) use ($tenant): array {
-            $item->expiresAfter(300); // Cache for 5 minutes
-
-            $frameworks = $this->complianceFrameworkRepository->findActiveFrameworks();
-            $result = [];
-            // One query for all frameworks instead of four per framework (a cold cache cost ~11 reads per framework).
-            $all = $tenant === null ? [] : $this->complianceRequirementRepository->getFrameworkStatisticsForTenantBulk($frameworks, $tenant);
-
-            foreach ($frameworks as $framework) {
-                // Calculate tenant-specific compliance percentage
-                $stats = $all[(int) $framework->id] ?? ['total' => 0, 'applicable' => 0, 'fulfilled' => 0, 'critical_gaps' => 0];
-                $compliancePercentage = $stats['applicable'] > 0
-                    ? round(($stats['fulfilled'] / $stats['applicable']) * 100, 2)
-                    : 0;
-
-                $result[] = [
-                    'id' => $framework->id ?? 0,
-                    'code' => $framework->getCode() ?? 'N/A',
-                    'name' => $framework->getName() ?? 'Unknown',
-                    'mandatory' => $framework->isMandatory() ?? false,
-                    'compliance_percentage' => $compliancePercentage,
-                ];
-            }
-
-            return $result;
-        });
     }
 
     /**
