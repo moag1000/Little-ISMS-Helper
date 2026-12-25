@@ -8,7 +8,7 @@ src/Service/DashboardStatisticsService.php:LOC=1510 deps=24
 src/Entity/Risk.php:LOC=1468 deps=0
 src/Repository/ComplianceMappingRepository.php:LOC=1303 deps=0
 src/Service/Export/CertificationBundleExporter.php:LOC=1297 deps=18
-src/Controller/PolicyWizardController.php:LOC=1221 deps=0
+src/Controller/PolicyWizardController.php:LOC=1203 deps=0
 src/Entity/ProcessingActivity.php:LOC=1181 deps=0
 src/Entity/Incident.php:LOC=1154 deps=0
 src/Entity/Supplier.php:LOC=1073 deps=0
