@@ -1269,29 +1269,17 @@ Appendices:
 
 ---
 
-## Key Definitions (ISO 31000)
+## Key Definitions (ISO 31000:2018, Klausel 3)
 
-**Risk**: Effect of uncertainty on objectives
-- Can be positive (opportunity) or negative (threat)
-- Characterized by impact and likelihood
+> **Belegstand 2026-12-25:** ISO 31000:2018 definiert **acht** Begriffe (Fassung 2009: 29; sekundär belegt durch den ASSP-Artikel „ISO 31000:2018 – five things to know“ und den IRM-Bericht zu ISO 31000:2018; beide nennen die Begriffe nicht einzeln). Die Begriffsliste der Verlagsvorschau (Vergleichsfassung) enthielt das Klauselverzeichnis, aber keine Begriffsliste. Die Namen unten sind nach gängiger Darstellung der Ausgabe 2018 genannt, **nicht am Normtext gelesen**; die Sätze sind eigene sinngemäße Fassungen, kein Normwortlaut. Die früheren Begriffe Risk Attitude, Risk Owner, Risk Appetite, Risk Tolerance, Residual Risk und Risk Criteria standen hier fälschlich als Begriffe der Norm und sind entfernt.
 
-**Risk Management**: Coordinated activities to direct and control an organization with regard to risk
+- **Risk**: Auswirkung von Unsicherheit auf Ziele (positiv wie negativ; wird meist über Auswirkung und Wahrscheinlichkeit beschrieben). Der IRM-Bericht zitiert diese Kurzdefinition.
+- **Risk management**: aufeinander abgestimmte Tätigkeiten zur Lenkung und Steuerung einer Organisation in Bezug auf Risiko.
+- **Stakeholder**: Person oder Organisation, die eine Entscheidung oder Tätigkeit beeinflussen kann, davon betroffen sein kann oder sich betroffen fühlt.
+- **Risk source, event, consequence, likelihood**: die vier Grundbegriffe der Risikobeschreibung.
+- **Control**: Maßnahme, die Risiko aufrechterhält oder verändert.
 
-**Risk Appetite**: Amount and type of risk an organization is willing to pursue or retain
-
-**Risk Tolerance**: Acceptable deviation around risk appetite
-
-**Risk Attitude**: Organization's approach to assess and eventually pursue, retain, take, or turn away from risk
-
-**Risk Owner**: Person or entity with accountability and authority to manage a risk
-
-**Stakeholder**: Person or organization that can affect, be affected by, or perceive themselves to be affected by a decision or activity
-
-**Control**: Measure that maintains and/or modifies risk (also called "treatment")
-
-**Residual Risk**: Risk remaining after risk treatment
-
-**Risk Criteria**: Terms of reference against which the significance of a risk is evaluated
+**Nicht Begriffe von ISO 31000:2018:** Risk appetite (der IRM-Bericht vermerkt, dass ISO 31000 den Begriff nicht verwendet und ihn im ISO Guide 73:2009 verortet), Risk tolerance, Risk attitude, Risk owner, Residual risk, Risk criteria. „Risk criteria“ kommt als Tätigkeit vor (Unterklausel 6.3.4 „Defining risk criteria“, am Inhaltsverzeichnis belegt), nicht als definierter Begriff. Risk attitude und risk owner sind Begriffe der Ausgabe 2009 (nicht an der Norm gelesen). Als Fachvokabular nutzbar, aber nicht als „ISO 31000“ zitieren; Quelle dafür ist das Vokabular ISO Guide 73:2009 bzw. dessen Nachfolger ISO 31073 (nicht gelesen).
 
 ---
 

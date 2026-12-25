@@ -1,7 +1,18 @@
 # ISO 22313:2020 - Business Continuity Management Systems
 
-> **Ausgabe (iso.org, gelesen 2026-12-19):** ISO 22313:2020 (Edition 2, 2020-02-20), gültig, 2025 bestätigt; ISO 22313:2012 ist zurückgezogen. Keine Änderungen gelistet. Status „zu überarbeiten“ (Stufe 90.92, 2026-04-28), Nachfolger ISO/AWI 22313 in Entwicklung. Die Gliederung dieser Datei ist **nicht** am Normtext oder Verlagsinhaltsverzeichnis geprüft; sie gehört zur Ausgabe 2020 und ist mit der Ausgabe 22301:2019 abzugleichen, nicht mit der Fassung 2012.
+> **Ausgabe (iso.org, gelesen 2026-12-19):** ISO 22313:2020 (Edition 2, 2020-02-20), gültig, 2025 bestätigt; ISO 22313:2012 ist zurückgezogen. Keine Änderungen gelistet. Status „zu überarbeiten“ (Stufe 90.92, 2026-04-28), Nachfolger ISO/AWI 22313 in Entwicklung. Die Gliederung (Klauseln 4–10 mit Unterklauseln) ist seit 2026-12-25 am Inhaltsverzeichnis der Verlagsvorschau der Ausgabe 2020 (Second edition, 2020-02) abgeglichen, siehe unten. Die Leitfadeninhalte darunter (Schritte, Beispiele, Checklisten) sind **nicht am Normtext belegt** (kostenpflichtig) und als Fachwissen zu lesen. Mit der Ausgabe 22301:2019 abgleichen, nicht mit der Fassung 2012.
 ## Guidance on the Use of ISO 22301 - Quick Reference
+
+### Gliederung ISO 22313:2020 (Inhaltsverzeichnis der Verlagsvorschau, gelesen 2026-12-25)
+
+Die Hauptklauseln und ihre Titel entsprechen ISO 22301:2019; 22313 hat zusätzliche Unterklauseln:
+- 4: 4.1 Context; 4.2 Interested parties (4.2.1 General, 4.2.2 Legal and regulatory requirements); 4.3 Scope (4.3.1 General, 4.3.2 Scope of the BCMS, 4.3.3 Exclusions to scope); 4.4 BCMS
+- 5: 5.1 Leadership and commitment (5.1.1 General, 5.1.2 Top management, 5.1.3 Other managerial roles); 5.2 Policy (5.2.1 Establishing, 5.2.2 Communicating); 5.3 Roles, responsibilities and authorities
+- 6: 6.1 Risks and opportunities (6.1.1, 6.1.2); 6.2 Objectives and planning to achieve them (6.2.1, 6.2.2); 6.3 Planning changes to the BCMS
+- 7: 7.1 Resources (7.1.1 General, 7.1.2 BCMS resources); 7.2 Competence; 7.3 Awareness; 7.4 Communication; 7.5 Documented information (7.5.1–7.5.3)
+- 8: 8.1 Operational planning and control (8.1.1 General, 8.1.2 Business continuity management, 8.1.3 Maintaining business continuity); 8.2 BIA and risk assessment (8.2.1 General, 8.2.2 Business impact analysis, 8.2.3 Risk assessment); 8.3 Strategies and solutions (8.3.1 General, 8.3.2 Identification, 8.3.3 Selection, 8.3.4 Resource requirements, 8.3.5 Implementation of solutions); 8.4 Plans and procedures (8.4.1 General, 8.4.2 Response structure, 8.4.3 Warning and communication, 8.4.4 Business continuity plans, 8.4.5 Recovery); 8.5 Exercise programme (8.5.1 General, 8.5.2 Design of the exercise programme, 8.5.3 Exercising business continuity plans); 8.6 Evaluation of business continuity documentation and capabilities (8.6.1 General, 8.6.2 Measuring effectiveness, 8.6.3 Outcomes)
+- 9: 9.1 Monitoring, measurement, analysis and evaluation (9.1.1 General, 9.1.2 Retention of evidence, 9.1.3 Performance evaluation); 9.2 Internal audit (9.2.1, 9.2.2 Audit programme(s)); 9.3 Management review (9.3.1–9.3.3)
+- 10: 10.1 Nonconformity and corrective action (10.1.1 General, 10.1.2 Occurrence of nonconformity, 10.1.3 Retention of documented information); 10.2 Continual improvement
 
 ### Purpose of ISO 22313
 
@@ -596,12 +607,12 @@ Plan Tested: [BC Plan Name]
 | ISO 27001 Control | ISO 22301 Clause | Integration Point |
 |-------------------|------------------|-------------------|
 | A.5.29 Information Security during Disruption | 8.4.4 BC Plans | Security procedures in BC plans |
-| A.5.30 ICT Readiness for Business Continuity | 8.3 BC Strategy | IT recovery strategy |
+| A.5.30 ICT readiness for business continuity | 8.3 BC strategies and solutions | IT recovery strategy |
 | A.8.13 Information Backup | 8.4.4 BC Plans | Backup procedures in BC plans |
-| A.8.14 Redundancy | 8.3 BC Strategy | Redundancy as BC strategy |
+| A.8.14 Redundancy of information processing facilities | 8.3 BC strategies and solutions | Redundancy as BC strategy |
 | Clause 6 Risk Assessment | 8.2.3 Risk Assessment | BCM risks in risk register |
-| A.6.8 Capacity Management | 8.2.2 BIA | Capacity as resource requirement |
-| A.5.24 Security Incident Management | 8.4.2 Incident Response | Incident response integration |
+| A.8.6 Capacity management | 8.3.4 Resource requirements | Capacity as resource requirement |
+| A.5.24 Information security incident management planning and preparation | 8.4.2 Response structure | Incident response integration |
 
 **Practical Integration Tips:**
 
