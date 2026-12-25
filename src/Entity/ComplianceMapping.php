@@ -798,7 +798,8 @@ class ComplianceMapping
 
     public function isHeuristic(): bool
     {
-        return $this->provenanceSource === self::PROVENANCE_DERIVED_PIVOT;
+        return $this->provenanceSource === self::PROVENANCE_DERIVED_PIVOT
+            && $this->reviewStatus !== 'approved';
     }
     public function setProvenanceSource(?string $v): static
     {

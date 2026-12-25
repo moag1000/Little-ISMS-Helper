@@ -36,6 +36,8 @@ final class FulfillmentRuleEngineTest extends TestCase
     private ?FulfillmentDerivation $records = null;
     /** Records next to controls (checks that only restate controls left out). */
     private ?FulfillmentDerivation $recordsBesideControls = null;
+    /** @var array<int, true> mapping ids the organisation has accepted */
+    private array $acceptedMappings = [];
 
     protected function setUp(): void
     {
@@ -115,6 +117,31 @@ final class FulfillmentRuleEngineTest extends TestCase
         self::assertSame(FulfillmentRuleEngine::KIND_MAPPING, $derivation->kind);
         self::assertSame(80, $derivation->percentage);
         self::assertSame('A.5.1', $derivation->basis[0]['ref']);
+    }
+
+    #[Test]
+    public function aPairDerivedOverIso27001IsOnlyAProposalUntilTheOrganisationAcceptsIt(): void
+    {
+        $this->control('5.1', 'implemented');
+        $source = $this->requirement('ISO27001', 'A.5.1');
+        $target = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
+        $mapping = $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT);
+
+        self::assertNull($this->engine()->derive($target, $this->tenant), 'unaccepted heuristic pair must not count');
+
+        $this->acceptedMappings[(int) $mapping->getId()] = true;
+        self::assertSame(80, $this->engine()->derive($target, $this->tenant)?->percentage);
+    }
+
+    #[Test]
+    public function aPairTheCatalogueApprovedCountsWithoutAcceptance(): void
+    {
+        $this->control('5.1', 'implemented');
+        $source = $this->requirement('ISO27001', 'A.5.1');
+        $target = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
+        $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT)->setReviewStatus('approved');
+
+        self::assertSame(80, $this->engine()->derive($target, $this->tenant)?->percentage);
     }
 
     #[Test]
@@ -279,7 +306,10 @@ final class FulfillmentRuleEngineTest extends TestCase
             fn (ComplianceRequirement $r, Tenant $t, bool $besideControls = false): ?FulfillmentDerivation => $besideControls ? $this->recordsBesideControls : $this->records,
         );
 
-        return new FulfillmentRuleEngine($controls, $mappings, $fulfillments, $records);
+        $logs = $this->createStub(\App\Repository\FulfillmentInheritanceLogRepository::class);
+        $logs->method('confirmedMappingIds')->willReturnCallback(fn (): array => $this->acceptedMappings);
+
+        return new FulfillmentRuleEngine($controls, $mappings, $fulfillments, $records, inheritanceLogs: $logs);
     }
 
     private function control(string $id, string $status, ?bool $applicable = true, ?string $justification = null): Control
@@ -309,15 +339,18 @@ final class FulfillmentRuleEngineTest extends TestCase
             ->setDataSourceMapping($dataSource));
     }
 
-    private function mapping(ComplianceRequirement $source, ComplianceRequirement $target, int $pct, bool $bidirectional = false): void
+    private function mapping(ComplianceRequirement $source, ComplianceRequirement $target, int $pct, bool $bidirectional = false, ?string $provenance = null): ComplianceMapping
     {
-        $mapping = (new ComplianceMapping())
+        $mapping = $this->withId((new ComplianceMapping())
+            ->setProvenanceSource($provenance))
             ->setSourceRequirement($source)
             ->setTargetRequirement($target)
             ->setMappingPercentage($pct)
             ->setBidirectional($bidirectional);
         $this->inbound[(int) $target->getId()][] = $mapping;
         $this->outbound[(int) $source->getId()][] = $mapping;
+
+        return $mapping;
     }
 
     /**

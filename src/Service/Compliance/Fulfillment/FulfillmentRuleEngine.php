@@ -10,6 +10,7 @@ use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\Control;
 use App\Entity\Tenant;
 use App\Repository\ComplianceMappingRepository;
+use App\Repository\FulfillmentInheritanceLogRepository;
 use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Repository\ControlRepository;
 use App\Repository\ComplianceRequirementRepository;
@@ -71,6 +72,7 @@ class FulfillmentRuleEngine implements ResetInterface
         private readonly ?AuditResultRule $auditRule = null,
         ?RequestMemo $memo = null,
         private readonly ?ComplianceRequirementRepository $requirementRepository = null,
+        private readonly ?FulfillmentInheritanceLogRepository $inheritanceLogs = null,
     ) {
         $this->memo = $memo ?? new RequestMemo();
     }
@@ -380,18 +382,39 @@ class FulfillmentRuleEngine implements ResetInterface
         $sources = [];
         foreach ($this->mappingRepository->findMappingsToRequirement($requirement) as $mapping) {
             $source = $mapping->getSourceRequirement();
-            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant)) {
+            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && $this->counts($mapping, $tenant)) {
                 $sources[] = [$source, $mapping];
             }
         }
         foreach ($this->mappingRepository->findMappingsFromRequirement($requirement) as $mapping) {
             $target = $mapping->getTargetRequirement();
-            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant)) {
+            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && $this->counts($mapping, $tenant)) {
                 $sources[] = [$target, $mapping];
             }
         }
 
         return $sources;
+    }
+
+    /**
+     * A pair derived over ISO 27001 (heuristic) is a proposal: it counts only once this organisation has accepted it
+     * in the suggestion queue. Without the log repository nothing is known to be accepted, so it does not count.
+     */
+    private function counts(ComplianceMapping $mapping, Tenant $tenant): bool
+    {
+        if (!$mapping->isHeuristic()) {
+            return true;
+        }
+        if (!$this->inheritanceLogs instanceof FulfillmentInheritanceLogRepository) {
+            return false;
+        }
+        /** @var array<int, true> $accepted */
+        $accepted = $this->memo->remember(
+            'fulfillment.accepted_mappings.' . $tenant->getId(),
+            fn (): array => $this->inheritanceLogs->confirmedMappingIds($tenant),
+        );
+
+        return isset($accepted[(int) $mapping->getId()]);
     }
 
     /** A mapping owned by another organisation (tenant-uploaded requirement) never counts. */

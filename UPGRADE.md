@@ -337,6 +337,16 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
   verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
   Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
+- **Erfüllung: über ISO 27001 abgeleitete Zuordnungen zählen erst nach Bestätigung.** 4174 Paare (C5:2020 928, C5:2026
+  559, TISAX 265, DORA 176, NIS-2 Art. 21 159, je Richtung; Herkunft `derived_iso27001_pivot`, Konfidenz mittel) flossen
+  bisher still in die berechnete Erfüllung ein, obwohl der Katalog sie nur als Vorschlag beschreibt. Jetzt zählen sie
+  nur, wenn die Organisation den Vorschlag in der Vorschlags-Queue („Vererbung“) bestätigt hat oder das Paar im Katalog
+  freigegeben ist (Prüfstatus `approved`). Über Nacht legt `app:suggestions:generate` die offenen Vorschläge an
+  (nur mit eingeschalteter Vererbung, Richtlinie `mapping_inheritance.enabled`). Folge nach dem Deploy: Anforderungen
+  der Frameworks C5, TISAX, DORA und NIS-2, deren Wert nur aus solchen Paaren kam, stehen wieder auf „nicht begonnen“
+  und erscheinen als Vorschlag; Handbewertungen, Overrides und Werte aus Kontrollen, Datensätzen oder amtlichen
+  Zuordnungen ändern sich nicht. Es gibt dafür keine Migration, der Nachtlauf `app:compliance:refresh-fulfillments`
+  setzt die Werte zurück.
 - **Geschäftsprozess: Nachfolger werden aus den Vorgängern abgeleitet (Migration, automatisch nach dem Deploy).** Eine
   Abhängigkeit wird nur noch einmal erfasst, beim abhängigen Prozess unter „Vorgänger“; die Nachfolger-Anzeige am
   Vorgänger folgt daraus und ist nur lesbar. Die Migration überträgt Paare, die bisher nur auf der Nachfolger-Seite

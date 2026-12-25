@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\ComplianceFramework;
+use App\Entity\ComplianceMapping;
 use App\Entity\ComplianceRequirementFulfillment;
 use App\Entity\FulfillmentInheritanceLog;
 use App\Entity\Tenant;
@@ -41,6 +42,62 @@ class FulfillmentInheritanceLogRepository extends ServiceEntityRepository
         }
 
         return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Mappings this organisation has accepted (a confirmed suggestion, or one already implemented).
+     *
+     * @return array<int, true> mapping id => true
+     */
+    public function confirmedMappingIds(Tenant $tenant): array
+    {
+        $rows = $this->createQueryBuilder('l')
+            ->select('DISTINCT IDENTITY(l.derivedFromMapping) AS id')
+            ->where('l.tenant = :tenant')
+            ->andWhere('l.reviewStatus IN (:accepted)')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('accepted', [FulfillmentInheritanceLog::STATUS_CONFIRMED, FulfillmentInheritanceLog::STATUS_IMPLEMENTED])
+            ->getQuery()
+            ->getScalarResult();
+
+        $ids = [];
+        foreach ($rows as $row) {
+            $ids[(int) $row['id']] = true;
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Active frameworks that operational pairs derived over ISO 27001 (not yet approved) point at.
+     *
+     * @return list<\App\Entity\ComplianceFramework>
+     */
+    public function frameworksTargetedByHeuristicPairs(): array
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder()
+            ->from(ComplianceMapping::class, 'cm')
+            ->select('DISTINCT IDENTITY(r.framework) AS fid')
+            ->innerJoin('cm.targetRequirement', 'r')
+            ->where('cm.provenanceSource = :pivot')
+            ->andWhere('cm.reviewStatus <> :approved')
+            ->setParameter('pivot', ComplianceMapping::PROVENANCE_DERIVED_PIVOT)
+            ->setParameter('approved', 'approved');
+        $qb->andWhere('cm.lifecycleState IN (:operationalStates)')->setParameter('operationalStates', ComplianceMapping::OPERATIONAL_STATES);
+        $ids = array_map('intval', array_column($qb->getQuery()->getScalarResult(), 'fid'));
+        if ($ids === []) {
+            return [];
+        }
+
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('f')
+            ->from(\App\Entity\ComplianceFramework::class, 'f')
+            ->where('f.id IN (:ids)')
+            ->andWhere('f.active = true')
+            ->setParameter('ids', $ids)
+            ->setMaxResults(20)
+            ->getQuery()
+            ->getResult();
     }
 
     /**

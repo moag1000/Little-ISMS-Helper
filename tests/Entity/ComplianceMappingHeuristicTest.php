@@ -19,6 +19,14 @@ final class ComplianceMappingHeuristicTest extends TestCase
     }
 
     #[Test]
+    public function aPivotPairStopsBeingHeuristicOnceApproved(): void
+    {
+        $mapping = (new ComplianceMapping())->setProvenanceSource('derived_iso27001_pivot')->setReviewStatus('approved');
+
+        self::assertFalse($mapping->isHeuristic());
+    }
+
+    #[Test]
     public function officialAndUnknownProvenanceIsNotHeuristic(): void
     {
         self::assertFalse((new ComplianceMapping())->setProvenanceSource('official_bsi_crosswalk')->isHeuristic());
