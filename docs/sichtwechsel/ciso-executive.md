@@ -23,17 +23,16 @@ ohne Risiko-Eintrag. Oben rechts wechselt „Leitungsansicht“ auf das Dashboar
 
 Unter „Freigaben für mich“ wartet der Phishing-Vorfall: Schritt „Immediate Response (CISO)“ des Ablaufs für Vorfälle
 mit hoher Schwere, mit „Genehmigen“ und „Ablehnen“. Darunter stehen dieselben vier Meldepflichten wie bei der ISB, die
-Frühwarnung mit „noch 3 h“. Das Etikett „72h-Frist“ steht auch an den Pflichten mit 24 Stunden und einem Monat
-([#1441](https://github.com/moag1000/Little-ISMS-Helper/issues/1441)).
+Frühwarnung mit „noch 3 h“.
 
 ## 3. Dr. Hoffmann prüft das größte Risiko
 
 ![Risiko Ransomware mit Asset, fünf Controls und zwei Nachweisen](img/ciso-executive/03-risiko-ransomware.png)
 
-Das Risiko ist in Behandlung, Verantwortlicher ist Thomas Becker. Vor Maßnahmen steht es bei „Critical (20)“, das
+Das Risiko ist in Behandlung, Verantwortlicher ist Thomas Becker. Vor Maßnahmen steht es bei „Kritisches Risiko (20)“, das
 Restrisiko bei „Mittleres Risiko (8)“. Fünf Controls sind verknüpft, ihr Umsetzungsgrad liegt zwischen 40 % und 100 %.
-Zwei Nachweise hängen daran, verknüpfte Vorfälle gibt es keine. Unter „Letzte Überprüfung“ steht der nächste Termin
-([#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448)).
+Zwei Nachweise hängen daran, verknüpfte Vorfälle gibt es keine. Unter „Letzte Überprüfung“ steht
+„Noch nicht überprüft“.
 
 ## 4. Dr. Hoffmann prüft den Plan, der das Risiko senken soll
 
@@ -49,9 +48,8 @@ Freigabe des Budgets liegt noch bei der Leitung.
 ![Risikomatrix nach ISO 27005, Wahrscheinlichkeit gegen Schadensauswirkung](img/ciso-executive/05-risikomatrix.png)
 
 Die Risikomatrix legt alle Risiken auf ein Raster aus Wahrscheinlichkeit und Schadensauswirkung. Die Zahl im Feld ist
-das Produkt beider Werte, die Farbe folgt den Schwellen der Organisation. Felder mit Risiken tragen einen Punkt, ein
-Klick darauf öffnet das Risiko. Mehrere Risiken im selben Feld liegen derzeit übereinander
-([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)); vollständig ist die Risikoliste.
+das Produkt beider Werte, die Farbe folgt den Schwellen der Organisation. Jedes Risiko ist ein Punkt, ein Klick
+darauf öffnet es. Alle 17 sind zu sehen, die meisten im Feld 10; in den beiden Feldern mit 20 liegt je eines.
 
 ## 6. Dr. Hoffmann legt die Entscheidung der Leitung vor
 
@@ -85,9 +83,9 @@ Human Oversight. Auf der Seite stehen EU AI Act, ISO 42001 und ISO 27001 A.5.16/
 
 ![Executive Summary Bericht mit Kennzahlen, Risikoverteilung, Umsetzung](img/ciso-executive/09-management-bericht.png)
 
-Der Executive Summary Bericht fasst zusammen: 16 Assets, 17 Risiken, 66,3 % Maßnahmen umgesetzt von 93 Maßnahmen. Die
-Risiken verteilen sich auf 2 kritische, 6 hohe und 9 mittlere. Von den 93 Maßnahmen sind 61 umgesetzt, 12 in
-Bearbeitung und 20 nicht gestartet. Weiter unten stehen Vorfälle der letzten zwölf Monate (7 gesamt, 1 offen, 6
+Der Executive Summary Bericht fasst zusammen: 16 Assets, 17 Risiken, 66,3 % der anwendbaren Maßnahmen umgesetzt. Die
+Risiken verteilen sich auf 2 kritische, 6 hohe und 9 mittlere. Von allen 93 Maßnahmen sind 61 umgesetzt, 12 in
+Bearbeitung und 20 nicht gestartet; eine davon ist nicht anwendbar und zählt im Prozentwert nicht mit. Weiter unten stehen Vorfälle der letzten zwölf Monate (7 gesamt, 1 offen, 6
 gelöst), Audits und Schulungen. Ein Zeitraum lässt sich einschränken, „PDF herunterladen“ erzeugt die Fassung für die
 Sitzung.
 

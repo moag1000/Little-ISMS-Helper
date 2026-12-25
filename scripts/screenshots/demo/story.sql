@@ -172,6 +172,8 @@ DELETE FROM data_protection_impact_assessment WHERE title LIKE 'DPIA: %' AND tit
 UPDATE data_protection_impact_assessment SET title = 'DSFA: Videoüberwachung Betriebsgelände' WHERE title LIKE '%Video%';
 UPDATE data_protection_impact_assessment SET data_protection_officer_id = @dpo, last_review_date = @d - INTERVAL 40 DAY, next_review_date = @d + INTERVAL 325 DAY, dpo_consultation_date = @d - INTERVAL 45 DAY;
 UPDATE consent SET granted_at = @d - INTERVAL (60 + id * 40) DAY, documented_at = @d - INTERVAL (60 + id * 40) DAY, verified_at = IF(verified_at IS NULL, NULL, @d - INTERVAL (58 + id * 40) DAY), revoked_at = IF(revoked_at IS NULL, NULL, @d - INTERVAL 33 DAY), expires_at = IF(expires_at IS NULL, NULL, @d + INTERVAL (500 + id * 60) DAY);
+-- The sample data marks consents as verified without naming who did it.
+UPDATE consent SET verified_by_id = @dpo WHERE is_verified_by_dpo = 1;
 
 -- ── Audits, findings, corrective actions ──────────────────────────────────────────────────────────────
 UPDATE internal_audit SET planned_date = @d + INTERVAL CASE RIGHT(audit_number, 1) WHEN 1 THEN -310 WHEN 2 THEN -215 WHEN 3 THEN -120 WHEN 4 THEN -45 WHEN 5 THEN 33 ELSE 82 END DAY, lead_auditor_user_id = @cm;

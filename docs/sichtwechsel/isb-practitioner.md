@@ -14,9 +14,7 @@ zusammen.
 
 „Mein Tag“ sammelt die Pflichten aus allen Modulen. Oben stehen vier Meldepflichten zum Phishing-Vorfall, die erste
 ist die NIS-2-Frühwarnung mit „noch 3 h“. Dazu kommen eine Änderung zur Freigabe, zwei wiederkehrende Pflichten und
-fünf Vorschläge. Alle Meldepflichten tragen das Etikett „72h-Frist“, auch die 24-Stunden-Frühwarnung und der
-Abschlussbericht nach einem Monat. Gemeint ist die jeweilige Restzeit
-([#1441](https://github.com/moag1000/Little-ISMS-Helper/issues/1441)).
+fünf Vorschläge. Der Abschlussbericht ist erst in gut einem Monat fällig und steht mit Datum statt Stunden da.
 
 ## 2. Sabine Wagner öffnet den Vorfall und prüft den Meldezeitplan
 
@@ -42,10 +40,9 @@ Kleinschmidt prüft die Meldung nach Art. 33. Die „Statushistorie“ ist noch 
 ![Risiko Phishing-Angriff mit Asset, fünf Controls, Nachweis und Vorfall](img/isb-practitioner/04-risiko-phishing.png)
 
 Das Risiko „Phishing-Angriff auf Mitarbeiter“ ist in Behandlung, Verantwortlicher ist Thomas Becker. Das Restrisiko
-steht bei „Mittleres Risiko (9)“, das Risiko vor Maßnahmen bei „Critical (20)“. Unter „Verknüpfungen“ hängen ein
+steht bei „Mittleres Risiko (9)“, das Risiko vor Maßnahmen bei „Kritisches Risiko (20)“. Unter „Verknüpfungen“ hängen ein
 Asset, fünf Controls mit ihrem Umsetzungsgrad (zwischen 40 % und 100 %), ein Nachweis und der Vorfall. Unter „Letzte
-Überprüfung“ steht der nächste Termin, die Status- und Stufenwerte sind englisch
-([#1448](https://github.com/moag1000/Little-ISMS-Helper/issues/1448)).
+Überprüfung“ steht „Noch nicht überprüft“, die nächste ist für Mai vorgesehen.
 
 ## 5. Sabine Wagner prüft die Maßnahme, die den Angriff abfangen soll
 

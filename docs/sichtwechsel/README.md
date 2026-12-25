@@ -36,7 +36,7 @@ Datenbank lehnt das Ladeskript ab. Alle Daten in der Demo-Organisation rechnen v
 ```bash
 # 1. Datenbank in .env.local eintragen, z. B. DATABASE_URL="mysql://…/shots?…", dazu APP_ENV=dev und APP_DEBUG=0
 
-# 2. Demo-Organisation laden: Kataloge, Personen, Vorgänge, zwölf Monate Verlauf (unter einer Minute)
+# 2. Demo-Organisation laden: Kataloge, Personen, Vorgänge, zwölf Monate Verlauf (ein bis zwei Minuten)
 php -d memory_limit=3G scripts/screenshots/demo/load.php
 
 # 3. Skripte und Styles bereitstellen, Anwendung starten

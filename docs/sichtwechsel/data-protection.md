@@ -3,7 +3,7 @@
 Prof. Dr. Andrea Kleinschmidt ist Datenschutzbeauftragte der Musterwerk GmbH und mit ROLE_DPO angemeldet. Gestern hat
 jemand im Vertrieb Zugangsdaten auf einer gefälschten Anmeldeseite eingegeben. Die IT hat die Anmeldungen geprüft,
 jetzt liegt bei Prof. Dr. Kleinschmidt die Frage, ob und bis wann die Aufsichtsbehörde informiert werden muss. Daneben
-laufen eine Betroffenenanfrage und zwei Datenschutz-Folgenabschätzungen.
+laufen eine Betroffenenanfrage und eine Datenschutz-Folgenabschätzung.
 
 [← Zurück zur Übersicht](README.md)
 
@@ -11,15 +11,12 @@ laufen eine Betroffenenanfrage und zwei Datenschutz-Folgenabschätzungen.
 
 ## 1. Das DSB-Dashboard
 
-Prof. Dr. Kleinschmidt öffnet das DSB-Dashboard. Zwei Datenpannen sind als offen gezählt, bei einer läuft die
-72-Stunden-Frist. Zwei Folgenabschätzungen sind in Bearbeitung, ein Verfahren hat keine, eine Drittlandübermittlung
-ist erfasst. Unter „Offene Datenpannen“ stehen zwei Einträge: „Zugriff auf ein Vertriebspostfach nach Phishing“
-(Status UNDER_ASSESSMENT) und ein älterer Fall mit Status CLOSED. Der erste ist der von gestern.
+Prof. Dr. Kleinschmidt öffnet das DSB-Dashboard. Eine Datenpanne ist offen, ihre 72-Stunden-Frist läuft:
+„Zugriff auf ein Vertriebspostfach nach Phishing“ von gestern, Status „In Bewertung“. Eine Folgenabschätzung ist in
+Prüfung, eine Drittlandübermittlung ist erfasst. Für „Mitarbeiter-Stammdaten und Personalakte“ fehlt eine
+Folgenabschätzung, „DSFA anlegen“ steht direkt daneben.
 
 ![DSB-Dashboard mit Datenpannen, DSFAs und Verfahren ohne DSFA](img/data-protection/01-dsb-dashboard.png)
-
-Das Dashboard zeigt Status und Schweregrade noch als Rohwerte und zählt den geschlossenen Fall unter „Offene“:
-https://github.com/moag1000/Little-ISMS-Helper/issues/1443
 
 ## 2. Die Datenpanne mit laufender Frist
 
@@ -45,8 +42,7 @@ Prof. Dr. Kleinschmidt prüft diese Angaben, bevor die Meldung erfolgt.
 Neben der Panne liegt eine Anfrage auf Datenübertragbarkeit nach Art. 20 von Sandra Fischer. Gewünscht sind Profil,
 Bestellungen und Adressen aus dem Ersatzteil-Shop. Zuständig ist Prof. Dr. Kleinschmidt, die Frist läuft in elf
 Tagen ab. Rechts stehen die Aktionen: Daten exportieren (Art. 15/20), die Anfrage mit Vermerk abschließen oder nach
-Art. 12 Abs. 5 ablehnen. Der Typ erscheint mit „ue“ statt „ü“
-(https://github.com/moag1000/Little-ISMS-Helper/issues/1449).
+Art. 12 Abs. 5 ablehnen.
 
 ![Betroffenenanfrage nach Art. 20 mit Frist, Zuständigkeit und Aktionen](img/data-protection/04-betroffenenanfrage.png)
 
@@ -63,9 +59,7 @@ vollständig. Für die Aufsicht lässt sich das Verzeichnis als BfDI-Export in X
 
 Auf der Seite der CRM-Verarbeitung steht oben ein Hinweis: Ein Auftragsverarbeiter ist beteiligt, aber kein Lieferant
 verknüpft, Art. 28 verlangt einen schriftlichen AVV. Vollständigkeit 100 %, Restrisiko mittel, DSFA „nicht
-erforderlich“. Verantwortlich ist der Vertrieb. Es gibt einen Reiter „TIA“ für die Drittlandübermittlung. Teile der
-Seite sind englisch beschriftet („Edit“, „Clone“, „Overview“); siehe
-https://github.com/moag1000/Little-ISMS-Helper/issues/1449.
+erforderlich“. Verantwortlich ist der Vertrieb. Es gibt einen Reiter „TIA“ für die Drittlandübermittlung.
 
 ![Verarbeitung CRM mit Hinweis auf fehlenden Auftragsverarbeiter und DSFA-Status](img/data-protection/06-verarbeitung.png)
 
@@ -74,17 +68,15 @@ https://github.com/moag1000/Little-ISMS-Helper/issues/1449.
 Die DSFA „KI-gestütztes Bewerber-Screening (Resume Parser)“ steht „In Prüfung“. Das Ausgangsrisiko ist hoch, das
 Restrisiko mittel. Die Konsultation der Datenschutzbeauftragten ist eingetragen, eine Konsultation der Aufsichtsbehörde
 nicht erforderlich. Ein Hinweis meldet, die Abdeckung der Gewährleistungsziele des Standard-Datenschutzmodells liege
-bei 0 %. Die Schaltflächen „Genehmigen“, „Ablehnen“ und „Überarbeitung anfordern“ sind sichtbar. Genehmigen
-darf laut Ablauf nur die Rolle CISO; der Knopf lehnt hier ab
-(https://github.com/moag1000/Little-ISMS-Helper/issues/1455).
+bei 0 %. Schaltflächen zum Genehmigen oder Ablehnen fehlen hier: Das ist laut Ablauf Sache der Rolle CISO.
 
-![DSFA zum Bewerber-Screening mit Status, Risiko, Konsultationen und Freigabeschaltflächen](img/data-protection/07-dsfa.png)
+![DSFA zum Bewerber-Screening mit Status, Risiko und Konsultationen](img/data-protection/07-dsfa.png)
 
 ## 8. Einwilligungen
 
 Zuletzt die Einwilligungsverwaltung: sechs Einwilligungen, vier aktiv, eine ausstehend, eine widerrufen. Zu jeder steht,
-für welche Verarbeitung sie gilt und wie lange sie her ist. In der Spalte „Verifiziert“ steht überall „Nein“. Das
-Verifizieren ist der Datenschutzbeauftragten vorbehalten.
+für welche Verarbeitung sie gilt und wie lange sie her ist. Fünf sind verifiziert. Die sechste
+wartet noch darauf; das Verifizieren ist der Datenschutzbeauftragten vorbehalten.
 
 ![Einwilligungsverwaltung mit Status, Verarbeitungstätigkeit und Verifizierung](img/data-protection/08-einwilligungen.png)
 

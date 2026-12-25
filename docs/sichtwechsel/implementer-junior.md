@@ -8,10 +8,11 @@ sein, wo was im Tool steht.
 ## 1. Keller öffnet „Mein Tag“ und findet die Einweisung
 
 Oben steht ein Banner „Einweisung für Neu-Nutzer“ mit „10 Schritte · ca. 5 Min · jederzeit überspringbar“, dazu „Tour
-starten“ und „Nicht wieder fragen“. Darunter steht eine einzige Pflicht: das Training „Einstieg ins ISMS für neue
-Mitarbeitende“ (ISO 27001 7.2 / 7.3), in 5 Tagen fällig. Alle anderen 31 Kategorien melden keine offenen Punkte.
+starten“ und „Nicht wieder fragen“. Darunter stehen zwei Pflichten: die ISMS-Leitlinie zur Kenntnis nehmen und das
+Training „Einstieg ins ISMS für neue Mitarbeitende“ (ISO 27001 7.2 / 7.3), dessen Gruppe zugeklappt ist. Die anderen
+30 Kategorien melden keine offenen Punkte.
 
-![Mein Tag mit Banner „Einweisung für Neu-Nutzer“ und der Kachel „Trainings offen“ mit einem Eintrag](img/implementer-junior/01-erster-login.png)
+![Mein Tag mit Banner „Einweisung für Neu-Nutzer“ und den Kacheln „Policy-Ack ausstehend“ und „Trainings offen“, je 1](img/implementer-junior/01-erster-login.png)
 
 ## 2. Die Tour-Übersicht zeigt, was es sonst noch gibt
 
@@ -29,17 +30,12 @@ Unter „Offene Richtlinien-Quittierungen“ wartet „ISMS-Leitlinie_v3.0.pdf�
 ohne die Richtlinie geöffnet zu haben; der Controller verlangt das Ansehen nicht
 (`PolicyAcknowledgementController.php`). Gespeichert wird der Weg („Klick im Browser“) und die IP-Adresse.
 
-„Mein Tag“ hat diese offene Bestätigung nicht gezeigt, nur das Training. Das ist ein bekannter Mangel:
-[#1440](https://github.com/moag1000/Little-ISMS-Helper/issues/1440).
-
 ![Offene Richtlinien-Quittierungen mit „ISMS-Leitlinie_v3.0.pdf“ und der Schaltfläche „Kenntnisnahme bestätigen“](img/implementer-junior/03-richtlinie-bestaetigen.png)
 
 ## 4. Im Glossar schlägt Keller Begriffe nach
 
 Das „ISMS-Glossar“ hat ein Suchfeld, einen Kategorie-Filter und aufklappbare Begriffe: ISMS, Asset, Control, SoA, CIA,
-Scope, Kontext der Organisation, Annex A. Der Einleitungstext verspricht Analogien zu ISO 9001, wo es sie gibt. Die
-Texte sind teils in Ersatzschreibung gesetzt („Verfuegbarkeit“, „Zuruecksetzen“); das gehört zu
-[#1449](https://github.com/moag1000/Little-ISMS-Helper/issues/1449).
+Scope, Kontext der Organisation, Annex A. Der Einleitungstext verspricht Analogien zu ISO 9001, wo es sie gibt.
 
 ![ISMS-Glossar mit Suchfeld, Kategorie-Filter und den Grundbegriffen ISMS, Asset, Control, SoA, CIA](img/implementer-junior/04-glossar.png)
 
@@ -48,7 +44,7 @@ Texte sind teils in Ersatzschreibung gesetzt („Verfuegbarkeit“, „Zurueckse
 „Von ISO 9001 zu ISO 27001“ stellt in einer Tabelle gegenüber, was Keller aus 9001 kennt, wie es in 27001 heißt, wo es
 im Tool liegt und welche Norm-Stelle gilt. Beispiel: „Internes Audit (9.2)“ wird „Internes ISMS-Audit“, Modul „Audit“,
 ISO 27001 9.2. Zwei Zeilen führen in die falsche Richtung ([#1460](https://github.com/moag1000/Little-ISMS-Helper/issues/1460)). „CAPA (Korrekturmassnahmen)“ führt zum
-Risikobehandlungsplan, „Nichtkonformitaet (10.2)“ zum Sicherheitsvorfall. Die Korrekturmaßnahme aus Schritt 7 hängt
+Risikobehandlungsplan, „Nichtkonformität (10.2)“ zum Sicherheitsvorfall. Die Korrekturmaßnahme aus Schritt 7 hängt
 aber an einer Audit-Feststellung und liegt in keinem der beiden Module. Die Modulnamen in der Spalte „Wo im Tool“ sind
 teils englisch („Treatment Plans“, „Supplier-Modul“).
 
@@ -83,7 +79,7 @@ leer, Kommentare gibt es noch keine. Einen Reiter „Wirksamkeitsbewertung“ gi
 · 0 %“. Der erste Abschnitt „Grundinformationen“ verlangt Name, Asset-Typ (vorgewählt: „Information“) und
 Beschreibung. Ein Platzhalter nennt als Beispiel „Server-001 oder Laptop Marketing“. Weitere Abschnitte sind
 Zuordnung, Finanzielle Informationen, Klassifizierung, Verknüpfte Verarbeitungstätigkeiten (VVT), CIA-Bewertung,
-Richtlinien & Anweisungen und AI-Agent (EU AI Act). „Asset anlegen“ steht dauerhaft am unteren Rand. Die Seite ist mit
+Richtlinien & Anweisungen, AI-Agent (EU AI Act) und „Weitere Felder“. „Asset anlegen“ steht dauerhaft am unteren Rand. Die Seite ist mit
 ISO 27001 A.5.9 überschrieben.
 
 ![Formular „Neues Asset“ mit Abschnittsnavigation, Abschnitt Grundinformationen und der Schaltfläche „Asset anlegen“](img/implementer-junior/08-asset-anlegen.png)
@@ -93,7 +89,7 @@ ISO 27001 A.5.9 überschrieben.
 - Controls bearbeiten, für die Keller nicht verantwortlich ist: `ControlVoter::EDIT` verlangt `ROLE_MANAGER`, die
   Berechtigung `control.edit` oder die Verantwortung.
 - Korrekturmaßnahmen löschen: `ROLE_MANAGER` (`CorrectiveActionController.php`). Die Schaltfläche „Löschen“
-  steht trotzdem auf der Seite ([#1458](https://github.com/moag1000/Little-ISMS-Helper/issues/1458)).
+  steht trotzdem auf der Seite ([#1478](https://github.com/moag1000/Little-ISMS-Helper/issues/1478)).
 - Die Verwaltung (`/admin`), Rollen und Module: `ROLE_ADMIN`.
 
 ## Weiter
