@@ -35,6 +35,9 @@ final class PersonalDataExportService
      * External systems the controller must check manually — the tool cannot
      * reach them, so the Art. 15 response is only complete once these are swept.
      */
+    /** Upper bound per source; a person has a handful of records, not thousands. */
+    private const int MAX_RECORDS = 50;
+
     private const array MANUAL_SOURCES = [
         'crm' => 'Customer-relationship / sales system',
         'erp_hr' => 'ERP / HR / payroll system (employee data, BDSG § 26)',
@@ -158,7 +161,7 @@ final class PersonalDataExportService
             return [];
         }
 
-        return $this->personRepository->findBy(['email' => $email, 'tenant' => $tenant]);
+        return $this->personRepository->findBy(['email' => $email, 'tenant' => $tenant], null, self::MAX_RECORDS);
     }
 
     /**
@@ -170,7 +173,7 @@ final class PersonalDataExportService
             return [];
         }
 
-        return array_values($this->userRepository->findBy(['email' => $email, 'tenant' => $tenant]));
+        return array_values($this->userRepository->findBy(['email' => $email, 'tenant' => $tenant], null, self::MAX_RECORDS));
     }
 
     /**

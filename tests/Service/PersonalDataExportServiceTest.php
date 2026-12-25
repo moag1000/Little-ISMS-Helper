@@ -110,10 +110,10 @@ class PersonalDataExportServiceTest extends TestCase
 
         $personRepository = $this->createMock(\App\Repository\PersonRepository::class);
         $personRepository->expects($this->once())->method('findBy')
-            ->with(['email' => 'max@example.com', 'tenant' => $tenant])->willReturn([$person]);
+            ->with(['email' => 'max@example.com', 'tenant' => $tenant], null, 50)->willReturn([$person]);
         $userRepository = $this->createMock(\App\Repository\UserRepository::class);
         $userRepository->expects($this->once())->method('findBy')
-            ->with(['email' => 'max@example.com', 'tenant' => $tenant])->willReturn([$user]);
+            ->with(['email' => 'max@example.com', 'tenant' => $tenant], null, 50)->willReturn([$user]);
 
         $service = new PersonalDataExportService(
             $this->createMock(ConsentRepository::class),
