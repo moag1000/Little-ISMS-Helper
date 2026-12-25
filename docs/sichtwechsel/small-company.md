@@ -90,8 +90,8 @@ Maßnahmen. Ein internes Audit und die begründeten Ausschlüsse aus Schritt 4 k
 - **Das Konto aus der Einrichtung ist ein drittes.** Es betreibt die Installation und gehört zu keiner Organisation. Zum
   Arbeiten braucht es ein eigenes Konto ([Quickstart, Schritt 6](../QUICKSTART.md#6-erste-anmeldung)).
 - **Veröffentlichen der Leitlinie:** Das ist ein eigener Schritt am Dokument, nach der Entscheidung der Geschäftsführung.
-  Er verlangt eine zweite Person oder eine schriftliche Begründung. Die Oberfläche fragt
-  die Begründung derzeit nicht ab ([#1517](https://github.com/moag1000/Little-ISMS-Helper/issues/1517)).
+  Er verlangt eine Gegenzeichnung. Hat im Haus sonst niemand die nötigen Rechte, fragt das Programm: „Wer hat außerhalb des
+  Systems gegengezeichnet?“ Toni Carstens trägt Namen und Datum ein; beides steht danach im Protokoll.
 - **Module:** Deichblick hat nur eingeschaltet, was gebraucht wird. Alles andere erscheint nicht im Menü
   ([Modul-Aktivierung](../user-guide/MODULE_AKTIVIERUNG.md)).
 

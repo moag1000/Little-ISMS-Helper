@@ -41,11 +41,12 @@ bekommen eine der 13 vorhandenen Rollen; eigene Rollen sind selten nötig.
 
 ## 5. Reicht ein Passwort?
 
-![Sicherheitseinstellungen mit Mindestlänge 12 und Hinweis zur MFA-Pflicht](img/administration/05-sicherheit.png)
+![Sicherheitseinstellungen mit Mindestlänge 12 und Auswahl der Rollen mit MFA-Pflicht](img/administration/05-sicherheit.png)
 
 Seit gestern stellt diese Frage niemand mehr. Die Mindestlänge steht auf zwölf Zeichen, ändern kann sie nur, wer die
 Installation betreibt. Einen zweiten Faktor richtet jede Person im eigenen Profil ein. Mira Lindner beginnt beim eigenen
-Konto und bittet alle mit Schreibrechten, es bis zum Audit ebenso zu machen. Erzwingen lässt es sich hier noch nicht.
+Konto und bittet alle mit Schreibrechten, es bis zum Audit ebenso zu machen. Danach soll der Betrieb die Pflicht für diese
+Rollen einschalten. Das wirkt sofort: Wer dann noch keinen zweiten Faktor hat, kommt erst nach dem Einrichten weiter.
 
 ## 6. Und wenn morgen alles weg ist?
 
@@ -74,16 +75,15 @@ etwas verändert hat. Die Auditorin wird danach fragen, also lässt Mira Lindner
 
 - **Erledigt:** ein vergessenes Konto deaktiviert, Sicherung erstellt, Protokoll geprüft.
 - **Gemeldet:** Sperrung mit Zeitpunkt an Thomas Becker, der F-01 verantwortet, und an die ISB.
-- **Angestoßen:** zweiter Faktor für alle mit Schreibrechten.
+- **Angestoßen:** zweiter Faktor für alle mit Schreibrechten, Pflicht je Rolle beim Betrieb beantragt.
 - **Offen:** Liste der Module, die niemand braucht.
 
 ## Rechte dieser Rolle
 
 - Mira Lindner arbeitet mit `ROLE_ADMIN`: Konten, Module und Sicherung der eigenen Organisation. Rollen lassen sich ansehen,
   ändern kann sie nur `ROLE_SUPER_ADMIN`.
-- Instanzweite Einstellungen wie die Passwortlänge und die Überwachung des Servers gehören `ROLE_SUPER_ADMIN`.
-- Eine Pflicht zum zweiten Faktor je Rolle kennt das Programm, sie lässt sich derzeit aber nicht in der Oberfläche festlegen
-  ([#1522](https://github.com/moag1000/Little-ISMS-Helper/issues/1522)).
+- Instanzweite Einstellungen wie die Passwortlänge, die Rollen mit MFA-Pflicht und die Überwachung des Servers gehören
+  `ROLE_SUPER_ADMIN`.
 - Eine Wiederherstellung durch die Organisation lässt Nachweise und Freigaben unverändert; das vollständige Zurückspielen
   kann nur der Betrieb der Instanz ([Admin-Handbuch](../ADMIN_GUIDE.md)).
 - Administration ersetzt weder die Leitung noch den Datenschutz: Beide Rollen müssen eigens vergeben werden.
