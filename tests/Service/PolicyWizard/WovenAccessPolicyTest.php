@@ -82,7 +82,8 @@ final class WovenAccessPolicyTest extends KernelTestCase
         // Open words refer to the Leitlinie; the number stands there only.
         self::assertStringContainsString('„unverzüglich“', $body);
         self::assertStringNotContainsString('umgehend', $body);
-        self::assertStringContainsString('| NIS-2 (Richtlinie (EU) 2022/2555) | Art. 21(2)(i) |', $body);
+        self::assertStringNotContainsString('NIS-2 (Richtlinie', $body, 'a DORA entity is outside the NIS-2 duties (§ 28 Abs. 6 Nr. 1 BSIG)');
+        self::assertStringContainsString('| NIS-2 (Richtlinie (EU) 2022/2555) | Art. 21(2)(i) |', $this->generate(['iso27001', 'nis2']));
         self::assertStringContainsString('keine dauerhaften privilegierten Rechte', $body, 'the DORA rule sits in section 8');
         self::assertStringNotContainsString('Ergänzung', $body);
         self::assertStringNotContainsString('Norm-Anker', $body);

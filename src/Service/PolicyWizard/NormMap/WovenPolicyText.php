@@ -60,17 +60,23 @@ final readonly class WovenPolicyText
     }
 
     /**
-     * `nis2_reporting` = the national NIS-2 reporting chain applies: NIS-2 adopted, DORA not. Financial undertakings
-     * under DORA are excluded from §§ 30, 31, 32, 35, 36, 38 and 39 BSIG (§ 28 Abs. 6 Nr. 1 BSIG, read at
-     * gesetze-im-internet.de, Stand: BSIG v. 2.12.2025, zuletzt geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I
-     * Nr. 364), so their text carries the DORA chain only; stacking both would tell them to report twice.
+     * The norm sets that apply to the text. Financial undertakings under DORA are excluded from §§ 30, 31, 32, 35, 36,
+     * 38 and 39 BSIG (§ 28 Abs. 6 Nr. 1 BSIG, read at gesetze-im-internet.de, Stand: BSIG v. 2.12.2025, zuletzt
+     * geändert durch Art. 2 G v. 30.11.2026, BGBl. 2026 I Nr. 364); DORA is lex specialis to Directive (EU) 2022/2555
+     * (recital 16 of Regulation (EU) 2022/2554, Art. 4(1) of the Directive), and implementing regulation (EU) 2024/2690
+     * covers other kinds of entities only. So with DORA adopted the NIS-2 blocks and rows are not in the text at all:
+     * stacking them would give a financial entity duties it does not have (two reporting chains, § 30 measures).
+     * `nis2_reporting` is derived for the NIS-2 text that holds the national reporting chain.
      *
      * @param list<string> $adopted
      * @return list<string>
      */
     public static function withDerived(array $adopted): array
     {
-        if (\in_array('nis2', $adopted, true) && !\in_array('dora', $adopted, true)) {
+        if (\in_array('dora', $adopted, true)) {
+            $adopted = array_values(array_diff($adopted, ['nis2', self::NIS2_REPORTING]));
+        }
+        if (\in_array('nis2', $adopted, true)) {
             $adopted[] = self::NIS2_REPORTING;
         }
 
