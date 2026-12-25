@@ -112,6 +112,26 @@ final class InheritanceMetricsServiceTest extends TestCase
     }
 
     #[Test]
+    public function testComputedFulfillmentsAreNotCountedAsManual(): void
+    {
+        $tenant = $this->createStub(Tenant::class);
+        $framework = $this->mockFramework('ISO27001');
+
+        $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
+        $this->stubFulfillmentCount(100);
+        $this->stubLogStatusCounts([]);
+        $this->fulfillmentRepository->method('countDerivedByFramework')->willReturn([$this->frameworkIds['ISO27001'] => 60]);
+        $this->stubPolicyFactor(0.3);
+
+        $result = $this->service()->metricsForTenant($tenant);
+
+        $this->assertSame(60, $result['per_framework'][0]['fulfillments_derived']);
+        $this->assertSame(40, $result['per_framework'][0]['fulfillments_manual']);
+        $this->assertSame(60, $result['total']['fulfillments_derived']);
+        $this->assertSame(40, $result['total']['fulfillments_manual']);
+    }
+
+    #[Test]
     public function testFteSavedWithTenInheritedYieldsThreeDays(): void
     {
         $tenant = $this->createStub(Tenant::class);
@@ -233,6 +253,7 @@ final class InheritanceMetricsServiceTest extends TestCase
         $qb->method('innerJoin')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('andWhere')->willReturnSelf();
+        $qb->method('groupBy')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
         $query->method('getSingleScalarResult')->willReturn($count);
