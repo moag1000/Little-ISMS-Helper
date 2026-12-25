@@ -66,22 +66,56 @@ class ComplianceExportControllerTest extends TestCase
         // Return the key itself so tests don't depend on specific translated strings
         $this->translator->method('trans')->willReturnArgument(0);
 
+        $fulfillmentRepository = $this->createMock(\App\Repository\ComplianceRequirementFulfillmentRepository::class);
+        $dateFormat = new \App\Twig\AppDateFormatExtension($this->createStub(\App\Repository\SystemSettingsRepository::class));
+        $pairLoader = new \App\Service\Compliance\Pairs\CrossFrameworkPairLoader(
+            $this->complianceMappingRepository,
+            $this->complianceRequirementRepository,
+            $fulfillmentRepository,
+        );
+        $authChecker = $this->createMock(\Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface::class);
+        $authChecker->method('isGranted')->willReturn(true);
+
         $this->controller = new ComplianceExportController(
             $this->complianceFrameworkRepository,
-            $this->complianceRequirementRepository,
-            $this->complianceMappingRepository,
-            $this->complianceAssessmentService,
-            $this->complianceMappingService,
-            $this->excelExportService,
-            $this->pdfExportService,
-            $this->complianceRequirementFulfillmentService,
-            $this->tenantContext,
-            $this->createMock(\App\Repository\ComplianceRequirementFulfillmentRepository::class),
-            new \App\Twig\AppDateFormatExtension($this->createStub(\App\Repository\SystemSettingsRepository::class)),
-            new \App\Service\Compliance\Pairs\CrossFrameworkPairLoader(
-                $this->complianceMappingRepository,
+            new \App\Service\Compliance\Export\DataReuseExportService(
                 $this->complianceRequirementRepository,
-                $this->createMock(\App\Repository\ComplianceRequirementFulfillmentRepository::class),
+                $this->complianceMappingService,
+                $this->excelExportService,
+                $this->pdfExportService,
+                $dateFormat,
+                $this->translator,
+            ),
+            new \App\Service\Compliance\Export\GapsExportService(
+                $this->complianceRequirementRepository,
+                $this->complianceMappingRepository,
+                $this->complianceAssessmentService,
+                $this->excelExportService,
+                $this->pdfExportService,
+                $this->complianceRequirementFulfillmentService,
+                $this->tenantContext,
+                $fulfillmentRepository,
+                $dateFormat,
+                $authChecker,
+                $this->translator,
+            ),
+            new \App\Service\Compliance\Export\TransitiveExportService(
+                $this->complianceFrameworkRepository,
+                $this->complianceMappingRepository,
+                $this->excelExportService,
+                $this->pdfExportService,
+                $this->tenantContext,
+                $dateFormat,
+                $pairLoader,
+                $this->translator,
+            ),
+            new \App\Service\Compliance\Export\ComparisonExportService(
+                $this->complianceMappingRepository,
+                $this->excelExportService,
+                $this->pdfExportService,
+                $dateFormat,
+                $pairLoader,
+                $this->translator,
             ),
             $this->translator
         );
