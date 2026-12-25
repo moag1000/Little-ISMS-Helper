@@ -1,0 +1,333 @@
+schema_version: '1.1'
+library:
+  type: mapping
+  id: 'bsi-c5-2020_to_bsi-aic4_v1.0'
+  source_framework: 'BSI-C5'
+  target_framework: 'BSI-AIC4'
+  version: 1
+  effective_from: '2026-12-25'
+  effective_until: null
+
+  provenance:
+    primary_source: 'BSI AI Cloud Service Compliance Criteria Catalogue (AIC4), Januar 2021, Kapitel 6 — Verweise auf C5-Kriterien im Text der AIC4-Kriterien und ihrer Zusatzinformationen'
+    primary_source_url: 'https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/AIC4/AI-Cloud-Service-Compliance-Criteria-Catalogue_AIC4.pdf?__blob=publicationFile&v=4'
+    secondary_sources:
+      - 'fixtures/library/catalogues/bsi-aic4-2021-en/catalogue.json (Feld c5_refs)'
+    publisher: 'Little ISMS Helper Maintainers'
+    license_note: 'Mapping is original derivative work (AGPL-3.0). Nur die vom BSI selbst genannten Verweise; keine abgeleiteten Zuordnungen.'
+
+  methodology:
+    type: 'published_official_mapping'
+    description: |
+      Aufgenommen sind ausschließlich die C5-Kriterien, die der AIC4-Text
+      selbst nennt (z. B. „C5-OIS-06 und C5-OIS-07 müssen gelten"). Es gibt
+      keine Zuordnung zu ISO 27001, NIS-2 oder anderen Normen: dafür liegt
+      kein BSI-Beleg vor. 'related' heißt: das C5-Kriterium ist ein Teil der
+      AIC4-Anforderung, nicht ihr Ersatz.
+
+      AIC4 PC-01 verlangt einen C5-Bericht für den KI-Dienst insgesamt; das ist
+      kein Kriterienpaar und steht deshalb nicht in dieser Datei.
+
+  lifecycle:
+    state: 'published'
+    state_history:
+      - { state: 'draft',     date: '2026-12-25', actor: 'maintainer' }
+      - { state: 'published', date: '2026-12-25', actor: 'maintainer' }
+
+mappings:
+  - source: 'SP-01'
+    target: 'PC-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 SP-01 „Dokumentation, Kommunikation und Bereitstellung von Richtlinien und Anweisungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PC-02 „Standard for Documentation of the AI Service Provider").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PC-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PC-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OIS-06'
+    target: 'SR-01'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OIS-06 „Richtlinie für den Umgang mit Risiken" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-01 „Continuous Assessment of Security Threats and Countermeasures").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-01 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-01 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OIS-07'
+    target: 'SR-01'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OIS-07 „Anwendung des Verfahrens für den Umgang mit Risiken" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-01 „Continuous Assessment of Security Threats and Countermeasures").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-01 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-01 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OIS-06'
+    target: 'SR-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OIS-06 „Richtlinie für den Umgang mit Risiken" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-02 „Risk Exposure Assessment").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OIS-07'
+    target: 'SR-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OIS-07 „Anwendung des Verfahrens für den Umgang mit Risiken" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-02 „Risk Exposure Assessment").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-19'
+    target: 'SR-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-19 „Umgang mit Schwachstellen, Störungen und Fehlern – Penetrationstests" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-02 „Risk Exposure Assessment").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-18'
+    target: 'SR-06'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-18 „Umgang mit Schwachstellen, Störungen und Fehlern – Konzept" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-06 „Implementation of Countermeasures").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-06 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-06 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-20'
+    target: 'SR-06'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-20 „Umgang mit Schwachstellen, Störungen und Fehlern – Messungen, Analysen und Bewertungen der Verfahren" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (SR-06 „Implementation of Countermeasures").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von SR-06 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt SR-06 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'DEV-06'
+    target: 'PF-06'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 DEV-06 „Testen der Änderungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PF-06 „Business Testing").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PF-06 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PF-06 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-18'
+    target: 'PF-10'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-18 „Umgang mit Schwachstellen, Störungen und Fehlern – Konzept" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PF-10 „Regular Service Review").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PF-10 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PF-10 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-20'
+    target: 'PF-10'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-20 „Umgang mit Schwachstellen, Störungen und Fehlern – Messungen, Analysen und Bewertungen der Verfahren" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PF-10 „Regular Service Review").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PF-10 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PF-10 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-21'
+    target: 'PF-10'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-21 „Einbindung des Cloud-Kunden bei Störungen (Incidents)" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PF-10 „Regular Service Review").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PF-10 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PF-10 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'PSS-04'
+    target: 'PF-10'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 PSS-04 „Fehlerbehandlungs- und Protokollierungsmechanismen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (PF-10 „Regular Service Review").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von PF-10 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt PF-10 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-01'
+    target: 'RE-01'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-01 „Kapazitätsmanagement – Planung" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-01 „Resource Planning for Development").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-01 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-01 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-11'
+    target: 'RE-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-11 „Protokollierung und Überwachung – Konzept zum Umgang mit Metadaten" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-02 „Logging of Model Requests").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-12'
+    target: 'RE-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-12 „Protokollierung und Überwachung – Zugriff, Speicherung und Löschung" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-02 „Logging of Model Requests").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-13'
+    target: 'RE-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-13 „Protokollierung und Überwachung – Erkennung von Ereignissen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-02 „Logging of Model Requests").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-13'
+    target: 'RE-03'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-13 „Protokollierung und Überwachung – Erkennung von Ereignissen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-03 „Monitoring of Model Requests").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-03 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-03 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'IDM-01'
+    target: 'RE-04'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 IDM-01 „Richtlinie für Zugangs- und Zugriffsberechtigungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-04 „Corrective Measures to the Output").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-04 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-04 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'SIM-01'
+    target: 'RE-05'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 SIM-01 „Richtlinie für den Umgang mit Sicherheitsvorfällen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-05 „Handling of AI specific Security Incidents").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-05 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-05 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'OPS-06'
+    target: 'RE-06'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 OPS-06 „Vorgaben zur Datensicherung und Wiederherstellung – Konzept" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (RE-06 „Backup and Disaster Recovery").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von RE-06 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt RE-06 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'IDM-01'
+    target: 'DM-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 IDM-01 „Richtlinie für Zugangs- und Zugriffsberechtigungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-02 „Data Access Management").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'IDM-02'
+    target: 'DM-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 IDM-02 „Vergabe und Änderung von Zugangs- und Zugriffsberechtigungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-02 „Data Access Management").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'IDM-04'
+    target: 'DM-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 IDM-04 „Entzug oder Anpassung von Zugriffsberechtigungen bei Veränderungen des Aufgabengebiets" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-02 „Data Access Management").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'IDM-05'
+    target: 'DM-02'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 IDM-05 „Regelmäßige Überprüfung der Zugriffsberechtigungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-02 „Data Access Management").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-02 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-02 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'SSO-02'
+    target: 'DM-04'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 SSO-02 „Risikobeurteilung der Dienstleister und Lieferanten" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-04 „Credibility of Data Sources").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-04 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-04 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'
+
+  - source: 'COM-01'
+    target: 'DM-04'
+    relationship: 'related'
+    confidence: 'medium'
+    rationale: |
+      Der AIC4-Text nennt C5:2020 COM-01 „Identifizierung anwendbarer gesetzlicher, regulatorischer, selbstauferlegter oder vertraglicher Anforderungen" ausdrücklich als
+      Grundsatz, der für das KI-Modell gilt (DM-04 „Credibility of Data Sources").
+      Das C5-Kriterium deckt nur den allgemeinen Teil ab; die KI-spezifischen
+      Anforderungen von DM-04 kommen hinzu.
+    gap_warning: 'Ein erfülltes C5-Kriterium erfüllt DM-04 nicht: die KI-spezifischen Anteile (Modelle, Lernpipeline, Trainingsdaten) müssen gesondert belegt werden.'

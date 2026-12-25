@@ -41,6 +41,7 @@ final class ComplianceLoaderFixerService
         'BSI-GSPP'        => 'BSI Grundschutz++ (300-1)',
         'BSI-C5'          => 'BSI C5:2020',
         'BSI-C5-2026'     => 'BSI C5:2026',
+        'BSI-AIC4'        => 'BSI AIC4 (2021)',
         'GDPR'            => 'GDPR (2016/679)',
         'BDSG'            => 'BDSG 2018/2024',
         'NIST-CSF-2.0'    => 'NIST CSF 2.0',

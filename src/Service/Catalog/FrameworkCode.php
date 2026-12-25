@@ -48,6 +48,7 @@ final class FrameworkCode
         'ISO-22301',
         'BSI-C5',
         'BSI-C5-2026',
+        'BSI-AIC4',
         'KRITIS',
         'KRITIS-HEALTH',
         'DIGAV',

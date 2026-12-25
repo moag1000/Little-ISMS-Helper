@@ -60,6 +60,7 @@ Die Liste ist der Katalog in `ComplianceFrameworkLoaderService`. Der Code steht 
 | `BSI_GRUNDSCHUTZ` | BSI IT-Grundschutz |
 | `BSI-GSPP` | BSI Grundschutz++ (BSI-Standard 300-1) |
 | `BSI-C5` / `BSI-C5-2026` | BSI C5:2020 / C5:2026 |
+| `BSI-AIC4` | BSI AIC4 (Januar 2021), KI-Erweiterung von C5: 41 Kriterien, Quelle und Ausgabe in `fixtures/library/catalogues/bsi-aic4-2021-en/catalogue.json` |
 | `TISAX` / `TISAX-2027` | TISAX (VDA ISA 6 / ISA 2027), siehe [TISAX-Onboarding](user-guide/TISAX_ONBOARDING.md) |
 | `GDPR`, `BDSG` | DSGVO, BDSG |
 | `NIS2`, `NIS2UMSUCG` | NIS2-Richtlinie, deutsches Umsetzungsgesetz |
