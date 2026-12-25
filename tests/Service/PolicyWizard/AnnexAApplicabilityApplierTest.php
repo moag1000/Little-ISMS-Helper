@@ -150,4 +150,31 @@ final class AnnexAApplicabilityApplierTest extends TestCase
 
         self::assertSame(0, $stats['updated']);
     }
+
+    #[Test]
+    public function aControlExcludedWithAReasonIsNotPutBackAndANewExclusionGetsTheRunAsReason(): void
+    {
+        $tenant = $this->makeTenant();
+
+        $excluded = $this->makeControl('5.3', false);
+        $excluded->method('getJustification')->willReturn('Keine Auslagerung vorgesehen');
+        $excluded->expects(self::never())->method('setApplicable');
+
+        $newlyExcluded = $this->makeControl('5.4', true);
+        $newlyExcluded->method('getJustification')->willReturn(null);
+        $newlyExcluded->expects(self::once())->method('setApplicable')->with(false);
+        $newlyExcluded->expects(self::once())->method('setJustification')->with('Lauf #7');
+
+        $repo = $this->createMock(ControlRepository::class);
+        $repo->method('findByControlIdAndTenant')->willReturnMap([
+            ['5.3', $tenant, $excluded],
+            ['5.4', $tenant, $newlyExcluded],
+        ]);
+
+        $stats = (new AnnexAApplicabilityApplier($repo, $this->createStub(EntityManagerInterface::class)))
+            ->applyToTenant($tenant, ['5.3' => true, '5.4' => false], 'Lauf #7');
+
+        self::assertSame(1, $stats['updated']);
+        self::assertSame(1, $stats['kept']);
+    }
 }

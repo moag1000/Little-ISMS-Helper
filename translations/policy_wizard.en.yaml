@@ -1,4 +1,5 @@
 policy_wizard:
+    annex_a_not_applicable_reason: 'Policy wizard, run #%run%: marked not applicable in the risk classification. Add the reason in the SoA.'
     topic_generate:
         title: 'Generate a single policy'
         intro: 'Generates one policy from the answers of your last run, the security profile and the duty calendar, without the wizard steps. The document page then offers "Submit for review" and "Approve".'

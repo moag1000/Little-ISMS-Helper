@@ -31,9 +31,8 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Integration test — verifies that WizardOrchestrator calls
- * AnnexAApplicabilityApplierInterface when STEP_RISK_CLASSIFICATION is processed
- * and the applicability map is non-empty.
+ * The Annex-A applicability map reaches the SoA only when a real run finishes: not when the step is submitted (an
+ * abandoned run must not change it) and not for a sandbox run.
  */
 #[AllowMockObjectsWithoutExpectations]
 final class WizardOrchestratorAnnexAHookTest extends TestCase
@@ -90,22 +89,12 @@ final class WizardOrchestratorAnnexAHookTest extends TestCase
         return $run;
     }
 
-    #[Test]
-    public function processStep_callsApplierWhenRiskClassificationStepSubmitted(): void
+    private function orchestrator(?AnnexAApplicabilityApplierInterface $applier): WizardOrchestrator
     {
-        $tenant = $this->makeTenant();
-        $run = $this->makeRunAtRiskClassification($tenant);
-
-        $applier = $this->createMock(AnnexAApplicabilityApplierInterface::class);
-        $applier->expects(self::once())
-            ->method('applyToTenant')
-            ->with($tenant, ['5.1' => true, '5.2' => false])
-            ->willReturn(['updated' => 1, 'not_found' => 0]);
-
         $validator = $this->createStub(HierarchyOverrideValidator::class);
         $validator->method('validate')->willReturn([]);
 
-        $orchestrator = new WizardOrchestrator(
+        return new WizardOrchestrator(
             entityManager: $this->createStub(EntityManagerInterface::class),
             wizardRunRepository: $this->createStub(WizardRunRepository::class),
             stepEvaluator: $this->makeStepEvaluator(),
@@ -113,65 +102,62 @@ final class WizardOrchestratorAnnexAHookTest extends TestCase
             hierarchyValidator: $validator,
             annexAApplicabilityApplier: $applier,
         );
+    }
 
-        $orchestrator->processStep($run, WizardStepKeys::STEP_RISK_CLASSIFICATION, [
+    private function runWithMap(Tenant $tenant, string $mode, array $map): WizardRun
+    {
+        $run = $this->makeRunAtRiskClassification($tenant);
+        $run->setMode($mode);
+        $run->setInputs($run->getInputs() + [WizardStepKeys::STEP_RISK_CLASSIFICATION => ['annex_a_applicability' => $map]]);
+
+        return $run;
+    }
+
+    #[Test]
+    public function submittingTheStepWritesNothingToTheSoa(): void
+    {
+        $tenant = $this->makeTenant();
+        $applier = $this->createMock(AnnexAApplicabilityApplierInterface::class);
+        $applier->expects(self::never())->method('applyToTenant');
+
+        $this->orchestrator($applier)->processStep($this->makeRunAtRiskClassification($tenant), WizardStepKeys::STEP_RISK_CLASSIFICATION, [
             'risk_appetite_tier' => 3,
             'annex_a_applicability' => ['5.1' => true, '5.2' => false],
         ]);
     }
 
     #[Test]
-    public function processStep_doesNotCallApplierWhenMapIsEmpty(): void
+    public function aFinishedRunAppliesTheMapOnce(): void
     {
         $tenant = $this->makeTenant();
-        $run = $this->makeRunAtRiskClassification($tenant);
-
         $applier = $this->createMock(AnnexAApplicabilityApplierInterface::class);
-        $applier->expects(self::never())->method('applyToTenant');
+        $applier->expects(self::once())
+            ->method('applyToTenant')
+            ->with($tenant, ['5.1' => true, '5.2' => false], self::stringContains('#'))
+            ->willReturn(['updated' => 1, 'not_found' => 0, 'kept' => 0]);
 
-        $validator = $this->createStub(HierarchyOverrideValidator::class);
-        $validator->method('validate')->willReturn([]);
-
-        $orchestrator = new WizardOrchestrator(
-            entityManager: $this->createStub(EntityManagerInterface::class),
-            wizardRunRepository: $this->createStub(WizardRunRepository::class),
-            stepEvaluator: $this->makeStepEvaluator(),
-            documentGenerator: new DocumentGeneratorStub(),
-            hierarchyValidator: $validator,
-            annexAApplicabilityApplier: $applier,
-        );
-
-        $orchestrator->processStep($run, WizardStepKeys::STEP_RISK_CLASSIFICATION, [
-            'risk_appetite_tier' => 3,
-            // annex_a_applicability absent → empty map → applier not called
-        ]);
+        $this->orchestrator($applier)->complete($this->runWithMap($tenant, WizardStepKeys::MODE_FULL, ['5.1' => true, '5.2' => false]));
     }
 
     #[Test]
-    public function processStep_worksWithoutApplierWired(): void
+    public function aSandboxRunAppliesNothing(): void
     {
-        // Ensures backward-compat: orchestrator with null applier does not break.
         $tenant = $this->makeTenant();
-        $run = $this->makeRunAtRiskClassification($tenant);
+        $applier = $this->createMock(AnnexAApplicabilityApplierInterface::class);
+        $applier->expects(self::never())->method('applyToTenant');
 
-        $validator = $this->createStub(HierarchyOverrideValidator::class);
-        $validator->method('validate')->willReturn([]);
+        $this->orchestrator($applier)->complete($this->runWithMap($tenant, WizardStepKeys::MODE_SANDBOX, ['5.1' => false]));
+    }
 
-        $orchestrator = new WizardOrchestrator(
-            entityManager: $this->createStub(EntityManagerInterface::class),
-            wizardRunRepository: $this->createStub(WizardRunRepository::class),
-            stepEvaluator: $this->makeStepEvaluator(),
-            documentGenerator: new DocumentGeneratorStub(),
-            hierarchyValidator: $validator,
-            // annexAApplicabilityApplier not passed → null
-        );
+    #[Test]
+    public function anEmptyMapAppliesNothingAndNoApplierWiredIsFine(): void
+    {
+        $tenant = $this->makeTenant();
+        $applier = $this->createMock(AnnexAApplicabilityApplierInterface::class);
+        $applier->expects(self::never())->method('applyToTenant');
+        $this->orchestrator($applier)->complete($this->runWithMap($tenant, WizardStepKeys::MODE_FULL, []));
 
-        // Should complete without exception.
-        $orchestrator->processStep($run, WizardStepKeys::STEP_RISK_CLASSIFICATION, [
-            'risk_appetite_tier' => 3,
-            'annex_a_applicability' => ['5.1' => true],
-        ]);
-
-        self::assertTrue(true); // If we get here, backward-compat is intact.
+        $run = $this->orchestrator(null)->complete($this->runWithMap($tenant, WizardStepKeys::MODE_FULL, ['5.1' => true]))['wizard_run'];
+        self::assertSame(WizardStepKeys::STATUS_COMPLETED, $run->getStatus());
     }
 }

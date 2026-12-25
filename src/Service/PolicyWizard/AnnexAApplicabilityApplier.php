@@ -16,19 +16,13 @@ use Psr\Log\NullLogger;
  * by {@see \App\Service\PolicyWizard\Step\RiskClassificationStep} to the
  * corresponding Control entities for the tenant.
  *
- * Hook point: called immediately after RiskClassificationStep validate
- * success inside {@see WizardOrchestrator::processStep} (early-apply on
- * step-validate, not waiting for wizard-complete). This ensures the SoA
- * reflects the user's intent as soon as they advance past Step 4.
+ * Hook point: {@see WizardOrchestrator::complete}, for a finished run that is not a sandbox run. An aborted run or a
+ * preview writes nothing to the SoA.
  *
- * Authoritativeness: the wizard's explicit submit IS the truth at that
- * moment. If a control was previously set to applicable=false via a manual
- * edit but the user leaves the wizard toggle as "applicable" (=true), the
- * wizard flips it back to true. Rationale: the user has consciously reviewed
- * the full control list and submitted — the resulting map is their deliberate
- * declaration.
- *
- * Controls absent from the map are left untouched (no change = no effect).
+ * A control that a person excluded with a justification in the SoA is not put back to "applicable" by the map: the
+ * wizard's toggles are pre-set, not decided one by one, so they must not undo a recorded decision. A control the
+ * wizard newly sets to "not applicable" gets the run as its justification, so the SoA never shows an exclusion
+ * without a reason. Controls absent from the map are left untouched.
  *
  * @see docs/plans/policy-wizard/05-architecture.md §4 (Annex-A applicability)
  */
@@ -51,12 +45,13 @@ final class AnnexAApplicabilityApplier implements AnnexAApplicabilityApplierInte
      *                                               Control.controlId ("5.1",
      *                                               "8.12", …). Values are
      *                                               the desired applicable state.
-     * @return array{updated: int, not_found: int}   Stats for the caller/logs.
+     * @return array{updated: int, not_found: int, kept: int}   Stats for the caller/logs.
      */
-    public function applyToTenant(Tenant $tenant, array $applicabilityMap): array
+    public function applyToTenant(Tenant $tenant, array $applicabilityMap, ?string $reason = null): array
     {
         $updated = 0;
         $notFound = 0;
+        $kept = 0;
 
         foreach ($applicabilityMap as $controlRef => $desiredApplicable) {
             if (!is_string($controlRef) || $controlRef === '') {
@@ -81,7 +76,15 @@ final class AnnexAApplicabilityApplier implements AnnexAApplicabilityApplierInte
                 continue;
             }
 
+            if ($desiredApplicable && trim((string) $control->getJustification()) !== '') {
+                ++$kept; // excluded by a person with a reason: not undone by a pre-set toggle
+                continue;
+            }
+
             $control->setApplicable($desiredApplicable);
+            if (!$desiredApplicable && $reason !== null && trim((string) $control->getJustification()) === '') {
+                $control->setJustification($reason);
+            }
             ++$updated;
 
             if ($this->auditLogger !== null) {
@@ -104,8 +107,9 @@ final class AnnexAApplicabilityApplier implements AnnexAApplicabilityApplierInte
             'tenant_id' => $tenant->getId(),
             'updated' => $updated,
             'not_found' => $notFound,
+            'kept' => $kept,
         ]);
 
-        return ['updated' => $updated, 'not_found' => $notFound];
+        return ['updated' => $updated, 'not_found' => $notFound, 'kept' => $kept];
     }
 }
