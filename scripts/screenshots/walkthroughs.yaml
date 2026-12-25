@@ -1,11 +1,11 @@
 # The walkthroughs of docs/sichtwechsel: one working day per role in the demo organisation
-# "Musterwerk GmbH" (scripts/screenshots/demo). Every picture is taken signed in as that person,
+# "Musterwerk GmbH", plus the twelve people of "Deichblick Software GmbH" (scripts/screenshots/demo). Every picture is taken signed in as that person,
 # with that person's roles only.
 #
 # Taken by:  node scripts/screenshots/capture.mjs --docs [--persona=<key>] [--screen=<name>]
 # Written to docs/sichtwechsel/img/<persona>/<name>.png
 #
-#   user    account of the demo organisation
+#   user    account of the demo organisation; a step may name another person
 #   path    page to open
 #   open    text (regular expression) of a link on that page, or of the table row or card that holds the
 #           link: the picture shows the record behind it; a list follows several links in turn
@@ -14,6 +14,31 @@
 #   show    CSS selector or text of a heading that is scrolled to the top
 #
 # A step whose link, selector or page is missing fails the run and takes no picture.
+
+# ── Who builds and runs the ISMS ──
+
+small-company:
+  user: t.carstens@example.com
+  steps:
+    - { name: 01-dashboard, path: /de/dashboard }
+    - { name: 02-startpaket, path: /de/industry-baselines/BL-GENERIC-v1 }
+    - { name: 03-risiken, path: /de/risk }
+    - { name: 04-soa, path: /de/soa }
+    - { name: 05-sicherung, path: '/de/soa?q=A.8.13', open: 'A.8.13 ' }
+    - { name: 06-geschaeftsfuehrung, user: w.johannsen@example.com, path: /de/management-decisions, open: 'Leitlinie' }
+    - { name: 07-antworten, path: /de/answer-library }
+    - { name: 08-wie-weit, path: /de/certification-bundle/preflight }
+
+it-lead:
+  user: t.becker@example.com
+  steps:
+    - { name: 01-mein-tag, path: /de/my-day }
+    - { name: 02-vorfall, path: /de/incident, open: 'Phishing: Zugangsdaten' }
+    - { name: 03-zweiter-faktor, path: '/de/soa?q=A.8.5', open: 'A.8.5 ' }
+    - { name: 04-plan, path: /de/risk-treatment-plan, open: 'Zweiter Faktor' }
+    - { name: 05-schwachstelle, path: /de/vulnerability, open: 'Moniker' }
+    - { name: 06-assets, path: /de/asset }
+    - { name: 07-import, path: /de/data-import }
 
 isb-practitioner:
   user: s.wagner@example.com
@@ -24,10 +49,79 @@ isb-practitioner:
     - { name: 04-risiko-phishing, path: /de/risk, open: 'Phishing-Angriff auf Mitarbeiter' }
     - { name: 05-massnahme-mfa, path: '/de/soa?q=A.8.5', open: 'A.8.5 ' }
     - { name: 06-soa, path: /de/soa }
-    - { name: 07-feststellungen, path: /de/audit-finding/ }
-    - { name: 08-feststellung, path: /de/audit-finding/, open: 'Konten ausgeschiedener' }
-    - { name: 09-pflichtenkalender, path: /de/recurring-duties }
-    - { name: 10-stichtag, path: /de/audit-freeze, open: 'Stand für das Überwachungsaudit' }
+    - { name: 07-feststellung, path: /de/audit-finding/, open: 'Konten ausgeschiedener' }
+    - { name: 08-pflichtenkalender, path: /de/recurring-duties }
+    - { name: 09-stichtag, path: /de/audit-freeze, open: 'Stand für das Überwachungsaudit' }
+
+quality-manager:
+  user: j.keller@example.com
+  steps:
+    - { name: 01-mein-tag, path: /de/my-day, click: '.my-day-section__summary' }
+    - { name: 02-bruecke-9001, path: /de/help/iso9001-bridge }
+    - { name: 03-glossar, path: /de/help/glossary }
+    - { name: 04-richtlinie-bestaetigen, path: /de/policy-ack/inbox }
+    - { name: 05-meine-massnahme, path: '/de/soa?q=A.5.37', open: 'A.5.37 ' }
+    - { name: 06-korrekturmassnahme, path: /de/corrective-action/, open: 'Austritte nur noch' }
+
+# ── Who has to take part ──
+
+top-management:
+  user: c.brandt@example.com
+  steps:
+    - { name: 01-leitungs-dashboard, path: /de/dashboards/board }
+    - { name: 02-entscheidung, path: /de/management-decisions, open: 'Budget Netztrennung' }
+    - { name: 03-billigen, path: /de/management-decisions, open: 'Budget Netztrennung', click: '[data-fa-modal-id^="mdApprove"]' }
+    - { name: 04-schulung, path: /de/training, open: 'Führungskräfte' }
+    - { name: 05-managementbewertung, path: /de/management-review, open: 'Managementbewertung', last: true }
+    - { name: 06-entscheidungen, path: /de/management-decisions }
+
+risk-owner-business:
+  user: m.schweiger@example.com
+  steps:
+    - { name: 01-mein-tag, path: /de/my-day, click: '.my-day-section__summary' }
+    - { name: 02-mein-risiko, path: /de/risk, open: 'Unbefugter Zugriff auf Finanzdaten' }
+    - { name: 03-massnahmenplan, path: /de/risk-treatment-plan, open: 'Berechtigungen im ERP' }
+    - { name: 04-mein-prozess, path: /de/bcm/business-process, open: 'Kundenauftrag' }
+    - { name: 05-ausfall-in-euro, path: /de/bcm/business-process, open: ['Kundenauftrag', 'BIA Ansicht'] }
+
+data-protection:
+  user: a.kleinschmidt@example.com
+  steps:
+    - { name: 01-dsb-dashboard, path: /de/dashboards/dpo }
+    - { name: 02-datenpanne, path: /de/data-breach, open: 'Vertriebspostfach' }
+    - { name: 03-datenpanne-meldung, path: /de/data-breach, open: 'Vertriebspostfach', show: 'Aufsichtsbehörde' }
+    - { name: 04-verarbeitung, path: /de/processing-activity, open: 'Kunden' }
+    - { name: 05-betroffenenanfrage, path: /de/data-subject-request, open: 'bertragbarkeit' }
+    - { name: 06-dsfa, path: /de/dpia, open: 'Bewerber' }
+
+administration:
+  user: m.lindner@example.com
+  steps:
+    - { name: 01-verwaltung, path: /de/admin }
+    - { name: 02-benutzer, path: /de/admin/users }
+    - { name: 03-ausgeschieden, path: '/de/admin/users?search=Pohl', open: 'Pohl' }
+    - { name: 04-rollen, path: /de/admin/roles }
+    - { name: 05-sicherheit, path: /de/admin/settings/security }
+    - { name: 06-sicherung, path: /de/admin/data/backup }
+    - { name: 07-module, path: /de/admin/modules }
+    - { name: 08-protokoll, path: /de/admin/audit-log }
+
+# ── Who audits ──
+
+auditor-external:
+  user: r.vogel@example.com
+  steps:
+    - { name: 01-auditor-dashboard, path: /de/dashboards/auditor }
+    - { name: 02-geltungsbereich, path: /de/context }
+    - { name: 03-stichtag, path: /de/audit-freeze, open: 'Stand für das Überwachungsaudit' }
+    - { name: 04-soa, path: /de/soa }
+    - { name: 05-stichprobe-zugang, path: '/de/soa?q=A.5.18', open: 'A.5.18 ' }
+    - { name: 06-feststellung, path: /de/audit-finding/, open: 'Konten ausgeschiedener' }
+    - { name: 07-korrektur, path: /de/corrective-action/, open: 'Austritte nur noch' }
+    - { name: 08-vorfallakte, path: /de/incident, open: 'Phishing: Zugangsdaten', show: 'Historie' }
+    - { name: 09-managementbewertung, path: /de/management-review }
+
+# ── Larger organisations ──
 
 ciso-executive:
   user: m.hoffmann@example.com
@@ -39,8 +133,7 @@ ciso-executive:
     - { name: 05-risikomatrix, path: /de/risk/matrix }
     - { name: 06-entscheidungsvorlage, path: /de/management-decisions, open: 'Budget Netztrennung' }
     - { name: 07-quartalstrend, path: /de/reports/management/quarterly-trend }
-    - { name: 08-ki-agenten, path: /de/ai-agents }
-    - { name: 09-management-bericht, path: /de/reports/management/executive }
+    - { name: 08-management-bericht, path: /de/reports/management/executive }
 
 compliance-manager:
   user: n.albrecht@example.com
@@ -51,79 +144,9 @@ compliance-manager:
     - { name: 04-anforderung, path: '/de/compliance/requirement?q=NIS2-21', open: '^Incident Handling' }
     - { name: 05-mapping, path: /de/compliance/mapping }
     - { name: 06-tisax-aufbau, path: /de/compliance/framework, open: '^TISAX \(VDA-ISA 6' }
-    - { name: 07-lieferant, path: /de/supplier, open: 'Equinix' }
+    - { name: 07-lieferant, path: /de/supplier, open: 'Mainkontor' }
     - { name: 08-auditfeststellung, path: /de/audit-finding/, open: 'Jahresbewertung' }
     - { name: 09-portfolio, path: /de/reports/management/portfolio, show: 'Abdeckungsmatrix' }
-
-data-protection:
-  user: a.kleinschmidt@example.com
-  steps:
-    - { name: 01-dsb-dashboard, path: /de/dashboards/dpo }
-    - { name: 02-datenpanne, path: /de/data-breach, open: 'Vertriebspostfach' }
-    - { name: 03-datenpanne-meldung, path: /de/data-breach, open: 'Vertriebspostfach', show: 'Aufsichtsbehörde' }
-    - { name: 04-betroffenenanfrage, path: /de/data-subject-request, open: 'bertragbarkeit' }
-    - { name: 05-verarbeitungen, path: /de/processing-activity }
-    - { name: 06-verarbeitung, path: /de/processing-activity, open: 'Kunden' }
-    - { name: 07-dsfa, path: /de/dpia, open: 'Bewerber' }
-    - { name: 08-einwilligungen, path: /de/consent/ }
-
-top-management:
-  user: c.brandt@example.com
-  steps:
-    - { name: 01-leitungs-dashboard, path: /de/dashboards/board }
-    - { name: 02-entscheidung, path: /de/management-decisions, open: 'Budget Netztrennung' }
-    - { name: 03-billigen, path: /de/management-decisions, open: 'Budget Netztrennung', click: '[data-fa-modal-id^="mdApprove"]' }
-    - { name: 04-entscheidungen, path: /de/management-decisions }
-    - { name: 05-managementbewertung, path: /de/management-review, open: 'Managementbewertung', last: true }
-    - { name: 06-schulung, path: /de/training, open: 'Führungskräfte' }
-
-risk-owner-business:
-  user: m.schweiger@example.com
-  steps:
-    - { name: 01-mein-tag, path: /de/my-day, click: '.my-day-section__summary' }
-    - { name: 02-mein-risiko, path: /de/risk, open: 'Unbefugter Zugriff auf Finanzdaten' }
-    - { name: 03-massnahmenplan, path: /de/risk-treatment-plan, open: 'Berechtigungen im ERP' }
-    - { name: 04-mein-prozess, path: /de/bcm/business-process, open: 'Kundenauftrag' }
-    - { name: 05-business-impact, path: /de/bcm/business-process, open: ['Kundenauftrag', 'BIA Ansicht'] }
-    - { name: 06-mein-lieferant, path: /de/supplier, open: 'Salesforce' }
-
-implementer-junior:
-  user: j.keller@example.com
-  steps:
-    - { name: 01-erster-login, path: /de/my-day, click: '.my-day-section__summary' }
-    - { name: 02-tour, path: /de/help/tour }
-    - { name: 03-richtlinie-bestaetigen, path: /de/policy-ack/inbox }
-    - { name: 04-glossar, path: /de/help/glossary }
-    - { name: 05-bruecke-9001, path: /de/help/iso9001-bridge }
-    - { name: 06-meine-massnahme, path: '/de/soa?q=A.8.9', open: 'A.8.9 ' }
-    - { name: 07-korrekturmassnahme, path: /de/corrective-action/, open: 'Austritte nur noch' }
-    - { name: 08-asset-anlegen, path: /de/asset/new }
-
-auditor-external:
-  user: r.vogel@example.com
-  steps:
-    - { name: 01-auditor-dashboard, path: /de/dashboards/auditor }
-    - { name: 02-geltungsbereich, path: /de/context }
-    - { name: 03-stichtag, path: /de/audit-freeze, open: 'Stand für das Überwachungsaudit' }
-    - { name: 04-soa, path: /de/soa }
-    - { name: 05-stichprobe-zugang, path: '/de/soa?q=A.5.18', open: 'A.5.18 ' }
-    - { name: 06-internes-audit, path: /de/audit, open: 'Zugriffsrechte' }
-    - { name: 07-korrektur, path: /de/corrective-action/, open: 'Austritte nur noch' }
-    - { name: 08-vorfallakte, path: /de/incident, open: 'Phishing: Zugangsdaten', show: 'Historie' }
-    - { name: 09-managementbewertung, path: /de/management-review }
-    - { name: 10-schulungen, path: /de/training }
-
-tool-tester:
-  user: m.lindner@example.com
-  steps:
-    - { name: 01-admin-hub, path: /de/admin }
-    - { name: 02-benutzer, path: /de/admin/users }
-    - { name: 03-rollen, path: /de/admin/roles }
-    - { name: 04-module, path: /de/admin/modules }
-    - { name: 05-einstellungen, path: /de/admin/settings }
-    - { name: 06-fristarten, path: /de/admin/deadline-types }
-    - { name: 07-audit-log, path: /de/admin/audit-log }
-    - { name: 08-englisch, path: /en/soa }
 
 # Pictures of the guides outside docs/sichtwechsel, not a walkthrough.
 guides:
@@ -133,3 +156,4 @@ guides:
     - { name: compliance-wizard, path: /de/compliance-wizard }
     - { name: frameworks-vergleichen, path: /de/compliance/cross-framework }
     - { name: risiko-anlegen, path: /de/risk/new }
+    - { name: asset-anlegen, path: /de/asset/new }

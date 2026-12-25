@@ -1,119 +1,98 @@
-# Compliance-Manager: Wie weit sind die Normen vor dem Audit?
+# Compliance: Wie viel Arbeit ist TISAX, wenn ISO 27001 schon steht?
 
-Nina Albrecht leitet bei der Musterwerk GmbH die Compliance und ist mit ROLE_COMPLIANCE_MANAGER angemeldet. Gestern
-ist im Vertrieb ein Phishing-Fall passiert, die ISB bereitet die NIS-2-Frühwarnung vor. Für Nina Albrecht ist das
-der Anlass, den Stand der Normen zu prüfen: In zwei Wochen kommt das Überwachungsaudit nach ISO 27001, und die
-Automobilkunden fordern TISAX. Die Frage des Tages: Wo deckt ein Nachweis mehrere Normen ab, und wo fehlt etwas?
+**Anlass.** Nina Albrecht verantwortet bei der Musterwerk GmbH alle Normen: ISO 27001, NIS-2, DSGVO, ISO 22301, und jetzt
+fordern die Automobilkunden TISAX. Fünfmal dieselbe Arbeit kommt nicht in Frage. Die Frage des Tages: Was ist schon durch
+vorhandene Nachweise abgedeckt, was fehlt wirklich, und was muss vor dem Audit in zwölf Tagen erledigt sein?
 
-[← Zurück zur Übersicht](README.md)
+[← Übersicht](README.md)
 
----
+## 1. Wo ist der größte Rückstand?
 
-## 1. Das Dashboard als Ausgangspunkt
+![Compliance-Dashboard mit fünf Rahmenwerken und ihrer Abdeckung](img/compliance-manager/01-cm-dashboard.png)
 
-Nina Albrecht öffnet das Compliance-Manager-Dashboard. Fünf Frameworks sind aktiv, die durchschnittliche
-Erfüllung liegt bei 65.5 %, 4 Feststellungen sind offen, 3 Audits stehen in den nächsten 90 Tagen an. Die
-Heatmap darunter listet je Framework die Abdeckung: DSGVO 76.3 %, ISO 22301 75 %, ISO/IEC 27001:2022 72.5 %,
-NIS2 67.2 %, TISAX 36.3 %. Nur TISAX trägt den Status „Lücke“, die übrigen vier „At risk“. Die
-Kachel „Frameworks At-Risk“ zählt nur Pflicht-Rahmenwerke unter 80 % und zeigt deshalb 2.
+Bei TISAX, mit Abstand. 36 % der Anforderungen sind ganz erfüllt, die vier anderen Normen liegen zwischen 67 und 76 %. Vier
+Feststellungen sind offen, drei Audits stehen in den nächsten 90 Tagen an.
 
-![Compliance-Manager-Dashboard mit Kennzahlen und Coverage-Heatmap je Framework](img/compliance-manager/01-cm-dashboard.png)
+## 2. Welche Zahl nenne ich, wenn jemand fragt?
 
-TISAX ist der größte Rückstand und kommt später noch einmal vor. Zuerst schaut Nina Albrecht in die Übersicht
-aller Frameworks.
+![Reifegrad-Portfolio mit Erfüllungsgrad und Zahl der Verknüpfungen je Rahmenwerk](img/compliance-manager/02-rahmenwerke.png)
 
-## 2. Das Reifegrad-Portfolio
+Die kleinere. Für TISAX stehen hier 77 %, auf dem Dashboard 36 %. Beides stimmt: 77 % ist der mittlere Fortschritt über alle
+Anforderungen, 36 % der Anteil, der ganz fertig ist. Ein Prüfer fragt nach fertig. Der Unterschied ist eine gute Nachricht:
+Vieles ist angefangen, wenig fehlt ganz.
 
-Die Seite „Compliance-Management“ zeigt je Framework Reifegrad, mittleren Erfüllungsgrad und Zahl der Cross-Mappings. In der
-Spalte „Nächste Stufe verlangt“ steht, was zur nächsten Stufe fehlt: Bei TISAX ist es ein Erfüllungsgrad von
-mindestens 80 % (aktuell 77 %). ISO 22301 hat 0 Cross-Mappings.
+## 3. Was hat ISO 27001 für NIS-2 gebracht?
 
-![Reifegrad-Portfolio mit Erfüllungsgrad und Cross-Mappings je Framework](img/compliance-manager/02-rahmenwerke.png)
+![NIS-2 mit 116 Anforderungen, 78 erfüllt, 32,5 Tage Zeitersparnis](img/compliance-manager/03-nis2.png)
 
-ISO/IEC 27001:2022 steht hier bei 87 %, auf dem Dashboard bei 72.5 %. Beides stimmt: Das Portfolio zeigt den mittleren
-Erfüllungsgrad, das Dashboard den Anteil der voll erfüllten Anforderungen. Für ein Audit zählt die zweite Zahl. Welche
-Anforderungen offen sind, zeigt die Seite des einzelnen Frameworks.
+78 von 116 Anforderungen sind erfüllt, und das Programm schätzt 32,5 gesparte Arbeitstage, weil vorhandene Maßnahmen
+mitzählen. Für die Arbeit zählen die 23 Lücken, nicht alle 116 Punkte. „23 Lücken anzeigen“ führt direkt dorthin.
 
-## 3. NIS2 im Detail
+## 4. Woraus besteht so ein Prozentwert?
 
-Die Framework-Seite nennt für NIS2: 116 Anforderungen, alle geprüft, 78 erfüllt, 21 Lücken, 67.24 % voll erfüllt. Die
-Kachel „Zeitersparnis“ steht bei 32.5 Tagen. Mit „Delta-Assessment exportieren (Excel)“ lässt sich die Lücke gegenüber
-einem Baseline-Framework, etwa ISO 27001, als Datei ausgeben. „21 Lücken anzeigen“ führt zur Liste der offenen Punkte.
+![NIS-2-Anforderung zur Bewältigung von Vorfällen mit vier Maßnahmen, einem Nachweis und 48 %](img/compliance-manager/04-anforderung.png)
 
-![NIS2-Framework mit Erfüllung, Lücken und Compliance-Ablauf in vier Schritten](img/compliance-manager/03-nis2.png)
+Aus nachprüfbaren Teilen. Die Anforderung zur Bewältigung von Vorfällen passt zum Fall von gestern. Vier Maßnahmen aus ISO
+27001 tragen sie, drei davon zu 100 %, dazu eine Verfahrensanweisung. Trotzdem stehen dort nur 48 %, weil auch die echten
+Vorfälle geprüft werden. Auf dem Papier ist der Prozess fertig, im Alltag noch nicht. Welche Prüfung fehlschlägt, steht in
+der Herleitung rechts.
 
-## 4. Eine Anforderung bis zum Nachweis verfolgen
+## 5. Wie zählt ein Nachweis zweimal?
 
-Nina Albrecht öffnet NIS2-21.2.b „Incident Handling“, die Anforderung, die zum Phishing-Fall passt. Der Fortschritt
-liegt bei 48 %. Verknüpft sind vier Controls, A.5.24 bis A.5.27, und ein Nachweis, die Verfahrensanweisung
-„VA_Incident_Response_v2.0.docx“. A.5.25 bis A.5.27 stehen bei 100 %, A.5.24 bei 80 %. Die Erfüllung ist das Mittel
-aus Controls und Prüfungen der Datensätze, die Seite zeigt die Herleitung darunter. Dort steht
-„Aus 5 Controls“, weil die Prüfung der Datensätze mitgezählt wird ([#1480](https://github.com/moag1000/Little-ISMS-Helper/issues/1480)). Die Controls stammen aus
-ISO 27001 und zählen hier für NIS2. Die Bezeichnungen auf der Seite sind teilweise noch englisch.
+![Zuordnungen von ISO 27001 zu TISAX mit Art, Prozent und Herkunft](img/compliance-manager/05-mapping.png)
 
-![Anforderung NIS2-21.2.b mit vier verknüpften Controls, einem Nachweis und 48 % Erfüllung](img/compliance-manager/04-anforderung.png)
+Über Zuordnungen. 132 gehen von ISO 27001 aus, 14 davon zu TISAX. Die Liste zeigt, welche Maßnahme welche Anforderung
+abdeckt und ob ganz oder nur teilweise. Die Herkunft steht daneben, hier der Katalog VDA ISA 6.0. Kommt vom Prüfer die Frage
+„Wer sagt das?“, ist das die Antwort.
 
-## 5. Mappings zwischen den Normen
+## 6. Wie viel bleibt für TISAX?
 
-Im Compliance-Mapping stehen 132 Zuordnungen: 79 zu NIS2, 39 zur DSGVO, 14 zu TISAX. Oben in der Liste stehen die von
-ISO 27001 Anhang A nach TISAX, übernommen aus dem VDA-ISA-Katalog Version 6.0. Jede Zeile nennt Typ (voll oder teilweise), Prozentwert, Konfidenz und
-Beziehung. A.8.8 deckt zum Beispiel TISAX 5.2.6 vollständig ab, A.7.4 deckt TISAX 3.1.4 nur teilweise ab. Die
-Mappings bestimmen, was ein einmal geführter Nachweis in der zweiten Norm bringt.
+![TISAX mit 80 Anforderungen, 29 erfüllt, 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
 
-![Liste der Mappings von ISO 27001 nach TISAX mit Typ, Prozent und Konfidenz](img/compliance-manager/05-mapping.png)
+29 von 80 Anforderungen sind fertig, 29 gelten als Lücke, 22 liegen dazwischen. Nina Albrecht beginnt mit den 22, denn dort
+fehlt am wenigsten. Eine Zeitersparnis weist das Programm für TISAX noch nicht aus. Erst 14 Zuordnungen führen dorthin.
+Weitere Zuordnungen zu prüfen lohnt sich also, bevor jemand neue Dokumente schreibt.
 
-## 6. TISAX: der Rückstand
+## 7. Was fällt mir im Audit auf die Füße?
 
-Die TISAX-Seite zeigt 80 Anforderungen, 29 voll erfüllt (36.25 %), 29 Lücken. Die Zeitersparnis steht bei
-0 Tagen, bei NIS2 waren es 32.5. Die Mappings aus dem vorigen Schritt verbinden TISAX mit ISO 27001; in der
-Zeitersparnis kommen sie hier nicht an.
+![Lieferant Rechenzentrum, kritisch, Bewertung überfällig, keine Nachweise](img/compliance-manager/07-lieferant.png)
 
-![TISAX-Framework mit 36.25 % voll erfüllt und 29 Lücken](img/compliance-manager/06-tisax-aufbau.png)
+Ein Lieferant. Das Rechenzentrum ist als kritisch eingestuft, die letzte Bewertung ist zwölf Monate alt, die nächste war vor
+vier Wochen fällig. Nachweise sind keine verknüpft. Ein Versäumnis, das ISO 27001 und DSGVO zugleich trifft.
 
-## 7. Ein Lieferant, mehrere Normen
+## 8. Weiß das schon jemand?
 
-Der Lieferant Equinix ist als kritisch eingestuft. Die Seite weist ihn den Anforderungen ISO 27001
-A.5.19 bis A.5.22 und DSGVO Art. 28 zu. Ein Hinweis oben sagt, das letzte Sicherheits-Assessment liege zwölf
-Monate zurück. Verknüpfte Assets, Risiken und Nachweise gibt es keine.
+![Feststellung F-02 „Jahresbewertung eines kritischen Lieferanten fehlt“, offen, ohne Ursachenanalyse](img/compliance-manager/08-auditfeststellung.png)
 
-![Lieferant Equinix mit Hinweis auf fehlendes aktuelles Assessment](img/compliance-manager/07-lieferant.png)
+Ja, das interne Audit. F-02 liegt bei Nina Albrecht selbst und ist am Tag des Audits fällig. Der Fragebogen an den
+Lieferanten ist verschickt. Es fehlt die Ursache, seit 30 Tagen: Warum hat niemand gemerkt, dass die Bewertung ausläuft? Der
+Termin stand beim Lieferanten, erinnert hat er niemanden. Nina Albrecht trägt das als Ursache ein und legt die jährliche
+Bewertung als wiederkehrende Pflicht an. Die Maßnahme A.5.22 steht trotz der Feststellung auf 100 %; auch das wird
+korrigiert.
 
-## 8. Die offene Feststellung dazu
+## 9. Was sage ich meiner Leitung?
 
-Zu diesem Thema gibt es die Feststellung F-02 „Jahresbewertung eines kritischen Lieferanten fehlt“, eine
-geringfügige Nichtkonformität zu A.5.22. Für einen von fünf kritischen Lieferanten lag keine Bewertung der letzten
-zwölf Monate vor. Nina Albrecht ist selbst verantwortlich. Die Ursachenanalyse fehlt noch, ein Hinweis oben mahnt
-sie an. Die Korrekturmaßnahme lässt sich direkt hier anlegen.
+![Portfolio-Bericht mit Abdeckung je Funktion und Anteil von Hand gesetzter Bewertungen](img/compliance-manager/09-portfolio.png)
 
-![Audit-Feststellung F-02 zu Lieferantenbewertung mit Hinweis auf fehlende Ursachenanalyse](img/compliance-manager/08-auditfeststellung.png)
+ISO 27001, NIS-2, DSGVO und Notfallplanung sind zu zwei Dritteln bis drei Vierteln ganz erfüllt, der Rest ist begonnen. Am
+schwächsten ist das Wiederherstellen, bei ISO 27001 mit 55 %. TISAX braucht Aufwand, aber keine zweite Dokumentation. Und:
+270 von 492 Bewertungen sind von Hand gesetzt, der Rest kommt aus Daten. Je mehr aus Daten kommt, desto weniger Pflege.
 
-## 9. Das Portfolio auf einen Blick
+## Ergebnis
 
-Der Portfolio-Bericht zeigt die Abdeckung jedes Frameworks nach den sechs NIST-CSF-Funktionen. Grün ab 80 %, gelb
-von 50 bis 79 %, rot darunter. TISAX ist nur bei „Identify“ belegt (77 %, 51 offene Anforderungen), die übrigen
-Funktionen stehen auf „N/A“. Bei ISO 27001 fällt „Recover“ mit 55 % auf. Darunter zeigt die Inheritance-Rate, wie
-viele Erfüllungen jemand aus einer anderen Norm übernommen und bestätigt hat: bei allen Frameworks 0 %. Von 492 Bewertungen hat das Tool
-222 aus Daten berechnet, 270 sind von Hand gesetzt. Bei ISO 27001 sind es nur 3 von Hand, bei ISO 22301 alle 36.
+- **Vor dem Audit:** Ursache zu F-02 eintragen, Antwort des Rechenzentrums ablegen, Bewertung abschließen.
+- **Diese Woche:** die 23 Lücken zu NIS-2 auf die Verantwortlichen verteilen.
+- **Nächstes Quartal:** die 22 angefangenen TISAX-Anforderungen fertigstellen, weitere Zuordnungen prüfen.
+- **Zu klären:** bis wann die Automobilkunden das TISAX-Label verlangen. Davon hängt ab, ob das Quartal reicht.
 
-![Abdeckungsmatrix nach NIST-CSF-Funktion und Inheritance-Rate je Framework](img/compliance-manager/09-portfolio.png)
+## Rechte dieser Rolle
 
-Damit steht die Reihenfolge: zuerst F-02 und die Lieferantenbewertung vor dem Audit, dann die
-TISAX-Lücken, dann die Übernahme zwischen den Normen.
-
-## Was diese Rolle nicht darf oder nicht sieht
-
-- Frameworks laden und verwalten: die Seite „Frameworks verwalten“ verlangt ROLE_ADMIN
-  (`ComplianceController::manageFrameworks`), auch wenn der Knopf auf der Übersicht sichtbar ist.
-- Mappings freigeben und veröffentlichen: Entwurf und Prüfung gehen mit ROLE_MANAGER, die Stufen „freigegeben“
-  und „veröffentlicht“ verlangt ROLE_ADMIN (`ComplianceMappingController`, Sammel-Statusänderung).
-- Branchen-Presets anwenden: Administrationsseite hinter `TenantScopedAdminVoter::ADMIN_OWN_TENANT`.
-- Das DSB-Dashboard und die Schritte der Datenschutzbeauftragten: ROLE_COMPLIANCE_MANAGER erbt ROLE_DPO nicht
-  (`config/packages/security.yaml`).
+- Nina Albrecht arbeitet mit `ROLE_COMPLIANCE_MANAGER`: Anforderungen bewerten, Zuordnungen vorbereiten, Feststellungen
+  bearbeiten.
+- Rahmenwerke laden und Zuordnungen veröffentlichen verlangt `ROLE_ADMIN`.
+- Mittlere Häuser haben selten eine eigene Stelle dafür. Dann übernimmt es die [ISB](isb-practitioner.md), mit denselben Seiten.
 
 ## Weiter
 
-- Dieselbe Phishing-Lage aus Sicht der ISB: [ISB](isb-practitioner.md)
-- Was die externe Auditorin vom selben Stand sieht: [Externe Auditorin](auditor-external.md)
-- Die Lage aus Sicht der Leitung der Informationssicherheit: [CISO](ciso-executive.md)
-- Erfüllung aus Controls und Datensätzen: [Erfüllung aus Daten](../user-guide/ERFUELLUNG_AUS_DATEN.md)
-- Geführte Prüfung je Norm: [Compliance-Wizard](../user-guide/COMPLIANCE_WIZARD.md)
+- Dieselben Zahlen aus Sicht der Prüfung: [Externe Auditorin](auditor-external.md)
+- Doku: [Erfüllung aus Daten](../user-guide/ERFUELLUNG_AUS_DATEN.md), [Compliance-Wizard](../user-guide/COMPLIANCE_WIZARD.md)

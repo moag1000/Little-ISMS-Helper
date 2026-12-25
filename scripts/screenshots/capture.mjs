@@ -206,7 +206,7 @@ function docsTasks() {
         .filter(([persona]) => !args.persona || persona === args.persona)
         .flatMap(([persona, { user, steps }]) => steps
             .filter((step) => !args.screen || step.name === args.screen)
-            .map((screen) => ({ persona, user, screen })));
+            .map((screen) => ({ persona, user: screen.user ?? user, screen })));
 }
 
 /** Follows a step to its record and place on the page; anything missing is an error, never a wrong picture. */
@@ -247,6 +247,8 @@ async function scrollToStep(page, step) {
     }, step.show ?? null);
     if (!found) throw new Error(`nothing to show for "${step.show}" on ${page.url()}`);
     await page.waitForTimeout(200);
+    // A frame that loads when it comes into view (status history) shows its content, not "loading".
+    await page.waitForFunction(() => !document.querySelector('turbo-frame[busy]'), null, { timeout: 5_000 }).catch(() => {});
 }
 
 function filterPersonas(config) {
