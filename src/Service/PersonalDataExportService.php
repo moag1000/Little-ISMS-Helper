@@ -158,7 +158,7 @@ final class PersonalDataExportService
             return [];
         }
 
-        return array_values($this->personRepository->findBy(['email' => $email, 'tenant' => $tenant]));
+        return $this->personRepository->findBy(['email' => $email, 'tenant' => $tenant]);
     }
 
     /**
