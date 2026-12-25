@@ -167,7 +167,7 @@ class AccessReviewCampaignServiceTest extends TestCase
         $this->service->close($campaign, $this->buildUser('mgr@example.com'));
 
         $this->assertSame(AccessReviewCampaign::STATUS_CLOSED, $campaign->getStatus());
-        $this->assertNotNull($campaign->getClosedAt());
+        // closedAt is stamped by the step itself (LifecycleEvidenceStamperTest), never before the role check
         $this->assertSame(['close'], $this->lifecycle->appliedTransitions());
         $this->assertSame('access_review_campaign_lifecycle', $this->lifecycle->applied[0]['workflow']);
     }

@@ -115,7 +115,7 @@ final class DataProtectionSmokeTest extends TestCase
         $dsr->method('getCompletedAt')->willReturn($now);
 
         $lifecycle->expects($this->once())->method('transition');
-        $em->expects($this->once())->method('flush');
+        $em->expects($this->never())->method('flush');
 
         $this->dsrService($em, $lifecycle)->complete($dsr, 'objection upheld');
     }
