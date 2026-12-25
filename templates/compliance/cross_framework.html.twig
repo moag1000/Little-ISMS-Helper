@@ -143,7 +143,7 @@
                     </tr>
                 {% endblock %}
                 {% block table_body %}
-                    {% for mapping in mapping_group.mappings|slice(0, 20) %}
+                    {% for mapping in mapping_group.mappings %}
                         <tr>
                             <td>
                                 <strong>{{ mapping.sourceRequirement.requirementId }}</strong><br>
@@ -185,9 +185,9 @@
 
             {% endblock %}
             {% block card_footer %}
-                {% if mapping_group.mappings|length > 20 %}
+                {% if mapping_group.total > 20 %}
                     <div class="card-footer text-center">
-                        {{ 'compliance.cross_framework.showing_of'|trans({'%current%': 20, '%total%': mapping_group.mappings|length}, 'compliance') }}
+                        {{ 'compliance.cross_framework.showing_of'|trans({'%current%': 20, '%total%': mapping_group.total}, 'compliance') }}
                     </div>
                 {% endif %}
             {% endblock %}

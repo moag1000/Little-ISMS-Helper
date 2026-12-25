@@ -52,6 +52,7 @@ class ComplianceController extends AbstractController
     public function __construct(
         private readonly ComplianceFrameworkRepository $complianceFrameworkRepository,
         private readonly ComplianceRequirementRepository $complianceRequirementRepository,
+        private readonly \App\Service\Compliance\Pairs\CrossFrameworkOverview $crossFrameworkOverview,
         private readonly ComplianceMappingRepository $complianceMappingRepository,
         private readonly ComplianceAssessmentService $complianceAssessmentService,
         private readonly ComplianceMappingService $complianceMappingService,
@@ -245,43 +246,9 @@ class ComplianceController extends AbstractController
         }
 
         $frameworks = $this->complianceFrameworkRepository->findActiveFrameworks();
-        $crossMappings = [];
-        $coverageMatrix = [];
-
-        // One query for every pair (was two per pair, each loading all mappings of the pair: with the real
-        // catalogues that is hundreds of full loads); the same bulk read as the transitive page.
-        $allMappings = $this->complianceMappingRepository->findAllCrossFrameworkMappingsBulk($frameworks);
-        $topLevelCounts = [];
-        foreach ($frameworks as $framework) {
-            $topLevelCounts[$framework->getId()] = $this->complianceRequirementRepository->countTopLevelByFramework($framework);
-        }
-
-        foreach ($frameworks as $framework) {
-            foreach ($frameworks as $targetFramework) {
-                if ($framework->id === $targetFramework->id) {
-                    continue;
-                }
-
-                $mappings = $allMappings[$framework->getId()][$targetFramework->getId()] ?? [];
-                $coverage = \App\Service\Compliance\Pairs\CrossFrameworkPairSet::coverageOf(
-                    $framework,
-                    $targetFramework,
-                    $mappings,
-                    $topLevelCounts[$targetFramework->getId()] ?? 0,
-                );
-
-                $coverageMatrix[$framework->getCode()][$targetFramework->getCode()] = $coverage;
-
-                if ($mappings !== []) {
-                    $crossMappings[] = [
-                        'source' => $framework,
-                        'target' => $targetFramework,
-                        'mappings' => $mappings,
-                        'coverage' => $coverage,
-                    ];
-                }
-            }
-        }
+        $overview = $this->crossFrameworkOverview->build($frameworks);
+        $crossMappings = $overview['cross_mappings'];
+        $coverageMatrix = $overview['coverage_matrix'];
 
         return $this->render('compliance/cross_framework.html.twig', [
             'frameworks' => $frameworks,
