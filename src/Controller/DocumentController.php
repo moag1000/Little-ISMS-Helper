@@ -380,7 +380,7 @@ class DocumentController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function bulkExport(
         Request $request,
-        \App\Service\PolicyWizard\Export\PolicyPdfExporter $pdfExporter,
+        \App\Service\Document\DocumentBulkZipExporter $zipExporter,
         ?\App\Repository\TenantBrandingRepository $brandingRepository = null,
     ): Response {
         $data = json_decode($request->getContent(), true);
@@ -399,47 +399,21 @@ class DocumentController extends AbstractController
             ? $brandingRepository->findOneBy(['tenant' => $tenant])
             : null;
 
-        $tmpZip = tempnam(sys_get_temp_dir(), 'doc_bulk_export_') . '.zip';
-        $zip = new \ZipArchive();
-        if ($zip->open($tmpZip, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-            return $this->json(['error' => 'Cannot create ZIP'], 500);
-        }
-
-        $packed = 0;
+        $docs = [];
         foreach ($ids as $id) {
             $doc = $this->documentRepository->find($id);
-            if (!$doc instanceof Document) {
-                continue;
-            }
             // Tenant scope guard.
-            if (!$this->isInBulkContextScope($doc, $this->tenantContext)) {
-                continue;
-            }
-            $safeName = preg_replace('/[^\w\.\-]+/', '_', (string) ($doc->getOriginalFilename() ?: 'document-' . $doc->getId()));
-
-            if ($doc->getGeneratedFromTemplate() !== null
-                || str_starts_with((string) $doc->getFilePath(), 'virtual:')) {
-                // Wizard-generated → render PDF on the fly.
-                try {
-                    $pdf = $pdfExporter->exportDocument($doc, $branding);
-                    $zip->addFromString($safeName . '.pdf', $pdf);
-                    $packed++;
-                } catch (\Throwable) {
-                    // skip on render error; never abort the whole ZIP
-                }
-                continue;
-            }
-
-            // Legacy uploaded file.
-            $path = (new ProtectedUploads($this->projectDir))->resolve($doc->getFilePath());
-            if ($path !== null) {
-                $zip->addFile($path, $safeName);
-                $packed++;
+            if ($doc instanceof Document && $this->isInBulkContextScope($doc, $this->tenantContext)) {
+                $docs[] = $doc;
             }
         }
-        $zip->close();
 
-        if ($packed === 0) {
+        $result = $zipExporter->build($docs, $branding);
+        if ($result === null) {
+            return $this->json(['error' => 'Cannot create ZIP'], 500);
+        }
+        $tmpZip = $result['path'];
+        if ($result['packed'] === 0) {
             @unlink($tmpZip);
             return $this->json(['error' => 'No exportable documents'], 404);
         }
@@ -450,6 +424,9 @@ class DocumentController extends AbstractController
             'documents-export-' . date('Y-m-d-His') . '.zip',
         );
         $response->headers->set('Content-Type', 'application/zip');
+        if ($result['failed'] !== []) {
+            $response->headers->set('X-Documents-Skipped', (string) count($result['failed']));
+        }
         $response->deleteFileAfterSend(true);
         return $response;
     }
