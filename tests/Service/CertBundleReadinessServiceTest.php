@@ -71,7 +71,7 @@ class CertBundleReadinessServiceTest extends TestCase
         $this->findingRepository->method('findOpenByTenant')->willReturn([]);
         // Recent risk
         $risk = $this->createMock(Risk::class);
-        $risk->method('getUpdatedAt')->willReturn(new DateTimeImmutable('-1 month'));
+        $risk->method('getCreatedAt')->willReturn(new DateTimeImmutable('-1 month'));
         $this->riskRepository->method('findByTenant')->willReturn([$risk]);
         // Recent management review
         $review = $this->createMock(ManagementReview::class);
@@ -88,6 +88,37 @@ class CertBundleReadinessServiceTest extends TestCase
     }
 
     #[Test]
+    public function riskAssessmentAgeCountsTheConfirmedReviewElseTheCreationDate(): void
+    {
+        $this->documentRepository->method('findByTenant')->willReturn([]);
+        $this->ackRepository->method('findBy')->willReturn([]);
+        $this->findingRepository->method('findOpenByTenant')->willReturn([]);
+        $review = $this->createMock(ManagementReview::class);
+        $review->method('getReviewDate')->willReturn(new DateTimeImmutable('-3 months'));
+        $review->method('getStatus')->willReturn('completed');
+        $this->reviewRepository->method('findBy')->willReturn([$review]);
+
+        // Entered four weeks ago, never edited (updatedAt stays empty): current.
+        $fresh = $this->createMock(Risk::class);
+        $fresh->method('getCreatedAt')->willReturn(new DateTimeImmutable('-4 weeks'));
+        // Entered long ago and only retitled recently (updatedAt fresh): still outdated.
+        $retitled = $this->createMock(Risk::class);
+        $retitled->method('getCreatedAt')->willReturn(new DateTimeImmutable('-3 years'));
+        $retitled->method('getUpdatedAt')->willReturn(new DateTimeImmutable('-1 day'));
+        // Entered long ago but its review was confirmed lately: current.
+        $confirmed = $this->createMock(Risk::class);
+        $confirmed->method('getCreatedAt')->willReturn(new DateTimeImmutable('-3 years'));
+        $confirmed->method('getLastReviewDate')->willReturn(new DateTimeImmutable('-2 months'));
+        $this->riskRepository->method('findByTenant')->willReturn([$fresh, $retitled, $confirmed]);
+
+        $result = $this->service->check($this->tenant, 'ISO27001');
+
+        $this->assertFalse($result['ready']);
+        $this->assertSame('risk_assessment_outdated', $result['blockers'][0]['type']);
+        $this->assertSame(1, $result['blockers'][0]['count']);
+    }
+
+    #[Test]
     public function blockedWhenOpenMajorFindingsExist(): void
     {
         $this->documentRepository->method('findByTenant')->willReturn([]);
@@ -98,7 +129,7 @@ class CertBundleReadinessServiceTest extends TestCase
         $this->findingRepository->method('findOpenByTenant')->willReturn([$majorFinding]);
 
         $risk = $this->createMock(Risk::class);
-        $risk->method('getUpdatedAt')->willReturn(new DateTimeImmutable('-1 month'));
+        $risk->method('getCreatedAt')->willReturn(new DateTimeImmutable('-1 month'));
         $this->riskRepository->method('findByTenant')->willReturn([$risk]);
 
         $review = $this->createMock(ManagementReview::class);
@@ -125,7 +156,7 @@ class CertBundleReadinessServiceTest extends TestCase
         $this->findingRepository->method('findOpenByTenant')->willReturn([$minorFinding]);
 
         $risk = $this->createMock(Risk::class);
-        $risk->method('getUpdatedAt')->willReturn(new DateTimeImmutable('-1 month'));
+        $risk->method('getCreatedAt')->willReturn(new DateTimeImmutable('-1 month'));
         $this->riskRepository->method('findByTenant')->willReturn([$risk]);
 
         $review = $this->createMock(ManagementReview::class);

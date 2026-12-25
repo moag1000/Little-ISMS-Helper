@@ -38,8 +38,8 @@ cert_bundle:
             open_major_findings_hint: 'Major Nonconformities müssen geschlossen oder akzeptiert sein (ISO 27001 Clause 10.1).'
             no_risks: 'Kein Risiko-Assessment vorhanden'
             no_risks_hint: 'Mindestens eine dokumentierte Risikobeurteilung ist erforderlich (ISO 27001 Clause 6.1.2).'
-            risk_assessment_outdated: 'Letzte Risikobeurteilung älter als 12 Monate'
-            risk_assessment_outdated_hint: 'Die Risikobeurteilung muss regelmäßig aktualisiert werden (ISO 27001 Clause 8.2).'
+            risk_assessment_outdated: '%count% Risiko/Risiken seit über 12 Monaten nicht beurteilt'
+            risk_assessment_outdated_hint: 'Als Beurteilung zählt die letzte bestätigte Überprüfung des Risikos, sonst sein Anlegedatum (ISO 27001 Clause 8.2).'
             management_review_outdated: 'Kein Management-Review in den letzten 12 Monaten'
             management_review_outdated_hint: 'Ein Management-Review muss mindestens jährlich stattfinden (ISO 27001 Clause 9.3).'
         warning:

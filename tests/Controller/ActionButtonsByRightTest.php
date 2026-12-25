@@ -6,6 +6,7 @@ namespace App\Tests\Controller;
 
 use App\Entity\BusinessProcess;
 use App\Entity\CorrectiveAction;
+use App\Entity\Document;
 use App\Entity\Tenant;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
@@ -89,6 +90,40 @@ final class ActionButtonsByRightTest extends WebTestCase
         $this->client->loginUser($this->user('ROLE_MANAGER'));
         $page = $this->client->request('GET', $url);
         self::assertCount(1, $page->filter($delete));
+    }
+
+    #[Test]
+    public function documentShowOffersEditOnlyToWhoMayEditIt(): void
+    {
+        $document = (new Document())->setTenant($this->organisation)->setFilename('p.md')->setOriginalFilename('p.md')
+            ->setMimeType('text/markdown')->setFileSize(1)->setFilePath('virtual:test')->setCategory('policy')
+            ->setStatus('draft')->setUploadedAt(new \DateTimeImmutable());
+        $this->em->persist($document);
+        $this->em->flush();
+        $id = $document->getId();
+        $edit = 'a[href$="/document/' . $id . '/edit"]';
+
+        try {
+            $this->client->loginUser($this->user('ROLE_TOP_MGMT'));
+            $page = $this->client->request('GET', '/de/document/' . $id);
+            self::assertResponseIsSuccessful();
+            self::assertCount(0, $page->filter($edit), "top management may not edit, so it gets no button");
+            $this->client->request('GET', '/de/document/' . $id . '/edit');
+            self::assertResponseStatusCodeSame(403);
+
+            // The voter: uploader or admin. A manager who did not upload it is refused, so no button either.
+            $this->client->loginUser($this->user('ROLE_MANAGER'));
+            $page = $this->client->request('GET', '/de/document/' . $id);
+            self::assertCount(0, $page->filter($edit));
+
+            $this->client->loginUser($this->user('ROLE_ADMIN'));
+            $page = $this->client->request('GET', '/de/document/' . $id);
+            self::assertGreaterThan(0, $page->filter($edit)->count());
+            $this->client->request('GET', '/de/document/' . $id . '/edit');
+            self::assertResponseIsSuccessful();
+        } finally {
+            $this->em->getConnection()->delete('document', ['id' => $id]);
+        }
     }
 
     #[Test]

@@ -244,23 +244,28 @@ class CertBundleReadinessService
             return [false, $blockers, $warnings];
         }
 
-        $latestDate = null;
+        // Date of the assessment of each risk: its last confirmed review, else when it was entered.
+        // An edit of the title or a "last changed" stamp is no assessment; one fresh risk does not
+        // make the old ones current.
+        $outdated = 0;
+        $oldest = null;
         foreach ($risks as $risk) {
-            $updated = $risk->getUpdatedAt();
-            if ($updated instanceof \DateTimeInterface) {
-                if ($latestDate === null || $updated > $latestDate) {
-                    $latestDate = $updated;
+            $assessed = $risk->getLastReviewDate() ?? $risk->getCreatedAt();
+            if ($assessed === null || $assessed < $threshold) {
+                $outdated++;
+                if ($assessed !== null && ($oldest === null || $assessed < $oldest)) {
+                    $oldest = $assessed;
                 }
             }
         }
 
-        if ($latestDate === null || $latestDate < $threshold) {
+        if ($outdated > 0) {
             $blockers[] = [
                 'type'        => 'risk_assessment_outdated',
                 'description' => 'cert_bundle.preflight.blockers.risk_assessment_outdated',
                 'severity'    => 'critical',
-                'count'       => 0,
-                'last_date'   => $latestDate?->format('Y-m-d'),
+                'count'       => $outdated,
+                'last_date'   => $oldest?->format('Y-m-d'),
             ];
             return [false, $blockers, $warnings];
         }

@@ -25,9 +25,10 @@
         {{ _status.pill('management_review', review.status, ('management_review.status.' ~ review.status)|trans({}, 'management_review')) }}
     </td>
     <td>
-        {% if review.participants|length > 0 %}
+        {% set _participantCount = review.participants|length + review.personParticipants|length %}
+        {% if _participantCount > 0 %}
             <i class="fa-icon fa-icon--group" aria-hidden="true"></i>
-            {% include '_components/_badge.html.twig' with { variant: 'primary', content: review.participants|length } %}
+            {% include '_components/_badge.html.twig' with { variant: 'primary', content: _participantCount } %}
         {% else %}
             <span class="text-muted">—</span>
         {% endif %}

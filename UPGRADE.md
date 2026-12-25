@@ -299,6 +299,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Pre-Audit-Check „Risikobeurteilung“ und Fristen in „Mein Tag“.** Als Datum der Beurteilung zählt je Risiko die letzte bestätigte Überprüfung, sonst das Anlegedatum (vorher: „zuletzt geändert“, bei neuen Risiken leer und damit „zu alt“). Der Check wird rot, sobald ein Risiko älter als 12 Monate ist, und nennt die Anzahl. Fristen mit Uhrzeit erscheinen in „Mein Tag“ und in der Workflow-Anzeige mit dem Tag der Organisations-Zeitzone, gleich der Detailseite. Keine Migration.
 - **Korrekturmaßnahmen bearbeiten (Entscheidung Michel, 25.12.):** Bearbeiten dürfen nur Manager (damit auch ISB, CISO, DSB, Risiko- und Compliance-Manager, Admins) und die verantwortliche Person der Maßnahme. Anlegen bleibt für alle offen. Eine Ein-Personen-Organisation braucht nichts einzustellen, weil ihre Rolle ohnehin Manager einschließt. Wer bisher mit der reinen Rolle Benutzer fremde Maßnahmen bearbeitet hat, sieht den Knopf nicht mehr; die Verantwortliche oder der Verantwortliche wird in der Maßnahme eingetragen. Keine Migration.
 - **Kennzahlen im Auditoren- und Leitungs-Dashboard.** „Nachweisabdeckung“ zählt Maßnahmen mit hinterlegtem Dokument (vorher:
   mit Überprüfungsdatum), „Audits“ zählt alle durchgeführten Audits des Jahres (vorher nur den Altstatus `completed`). Die
