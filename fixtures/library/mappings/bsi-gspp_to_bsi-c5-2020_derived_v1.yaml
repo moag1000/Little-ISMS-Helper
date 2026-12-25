@@ -20,8 +20,8 @@ library:
     description: 'Kein amtliches Mapping BSI C5:2020 ↔ Grundschutz++ verfügbar. Paare entstehen aus der Verkettung
       BSI C5:2020 → ISO/IEC 27001:2022 (bsi-c5-2020_to_iso27001-2022_official-crt_v1.yaml) und dem amtlichen BSI-Mapping
       ISO 27001 → Grundschutz++. Schwache Glieder (related, low) entfallen; Konfidenz höchstens medium. Provenienz
-      derived_iso27001_pivot = heuristisch: Vererbung schlägt diese Paare zur Prüfung vor und übernimmt sie nicht
-      ungeprüft.'
+      derived_iso27001_pivot = heuristisch: zählt nicht in der Erfüllung, nur als Hinweis; es zählen allein zentral
+      geprüfte Paare (review_status approved, mit Beleg).'
   lifecycle:
     state: published
 mappings:

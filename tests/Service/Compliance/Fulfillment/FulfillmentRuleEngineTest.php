@@ -118,6 +118,28 @@ final class FulfillmentRuleEngineTest extends TestCase
     }
 
     #[Test]
+    public function aPairDerivedOverIso27001NeverCountsUntilTheCatalogueApprovesIt(): void
+    {
+        $this->control('5.1', 'implemented');
+        $source = $this->requirement('ISO27001', 'A.5.1');
+        $target = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
+        $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT);
+
+        self::assertNull($this->engine()->derive($target, $this->tenant), 'a derived pair is a hint, it must not count');
+    }
+
+    #[Test]
+    public function aDerivedPairTheCatalogueApprovedCounts(): void
+    {
+        $this->control('5.1', 'implemented');
+        $source = $this->requirement('ISO27001', 'A.5.1');
+        $target = $this->requirement('BSI_GRUNDSCHUTZ', 'ISMS.1.A1');
+        $this->mapping($source, $target, 80, provenance: ComplianceMapping::PROVENANCE_DERIVED_PIVOT)->setReviewStatus('approved');
+
+        self::assertSame(80, $this->engine()->derive($target, $this->tenant)?->percentage);
+    }
+
+    #[Test]
     public function aStoredFulfilmentIsTheMappingSource(): void
     {
         $source = $this->requirement('NIS2', '21.2.b');
@@ -309,15 +331,18 @@ final class FulfillmentRuleEngineTest extends TestCase
             ->setDataSourceMapping($dataSource));
     }
 
-    private function mapping(ComplianceRequirement $source, ComplianceRequirement $target, int $pct, bool $bidirectional = false): void
+    private function mapping(ComplianceRequirement $source, ComplianceRequirement $target, int $pct, bool $bidirectional = false, ?string $provenance = null): ComplianceMapping
     {
-        $mapping = (new ComplianceMapping())
+        $mapping = $this->withId((new ComplianceMapping())
+            ->setProvenanceSource($provenance))
             ->setSourceRequirement($source)
             ->setTargetRequirement($target)
             ->setMappingPercentage($pct)
             ->setBidirectional($bidirectional);
         $this->inbound[(int) $target->getId()][] = $mapping;
         $this->outbound[(int) $source->getId()][] = $mapping;
+
+        return $mapping;
     }
 
     /**

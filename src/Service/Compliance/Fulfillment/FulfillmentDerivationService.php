@@ -66,8 +66,17 @@ class FulfillmentDerivationService
 
         $derivation = $this->engine->derive($requirement, $tenant);
         if (!$derivation instanceof FulfillmentDerivation) {
+            // A value the mapping rule computed and that no longer counts (a derived pair, shown as a hint
+            // only) does not stay behind as if somebody had assessed it: back to "no data".
+            $wasMappingValue = $fulfillment->getDerivationKind() === FulfillmentRuleEngine::KIND_MAPPING
+                && !$fulfillment->isOverridden()
+                && $fulfillment->getFulfillmentPercentage() === $fulfillment->getDerivedPercentage();
             $fulfillment->setDerivation(null, null, [], $now); // no rule: the hand value stays authoritative
-            return false;
+            if ($wasMappingValue) {
+                $this->setEffective($fulfillment, 0);
+            }
+
+            return $wasMappingValue && $before !== [$fulfillment->getFulfillmentPercentage(), $fulfillment->getStatus(), $fulfillment->isApplicable()];
         }
 
         $fulfillment->setDerivation($derivation->percentage, $derivation->kind, $derivation->basis, $now);

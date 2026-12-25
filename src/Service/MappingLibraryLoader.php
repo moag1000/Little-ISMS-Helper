@@ -20,6 +20,8 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class MappingLibraryLoader
 {
+    private const CENTRAL_REVIEW = 'Zentrale Prüfung (Bibliothek)';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly MappingValidatorService $validator,
@@ -162,6 +164,7 @@ final class MappingLibraryLoader
 
         $imported = 0;
         $updated = 0;
+        $keptPairs = [];
         $totalEntries = count($entries);
 
         // Entries the validator flagged as unusable are skipped, never fatal for the file.
@@ -210,6 +213,19 @@ final class MappingLibraryLoader
             if (isset($entry['rationale'])) {
                 $mapping->setMappingRationale($entry['rationale']);
             }
+            // Central content review (derived pivot pairs): only an explicit entry marker makes a
+            // pair count; a marker that disappeared from the library takes it back.
+            if (($entry['review_status'] ?? null) === 'approved') {
+                if ($mapping->getReviewStatus() !== 'approved') {
+                    $mapping->setReviewStatus('approved');
+                    $mapping->setReviewedBy(self::CENTRAL_REVIEW);
+                    $mapping->setReviewedAt(new \DateTimeImmutable());
+                }
+            } elseif ($existing !== null && $existing->getReviewedBy() === self::CENTRAL_REVIEW) {
+                $mapping->setReviewStatus('unreviewed');
+                $mapping->setReviewedBy(null);
+                $mapping->setReviewedAt(null);
+            }
             if (isset($entry['gap_warning'])) {
                 $mapping->setGapWarning($entry['gap_warning']);
             }
@@ -237,6 +253,7 @@ final class MappingLibraryLoader
             $mapping->setUpdatedAt(new \DateTimeImmutable());
             $this->entityManager->persist($mapping);
 
+            $keptPairs[] = $sourceReq->getId() . '>' . $targetReq->getId();
             if ($existing) {
                 $updated++;
             } else {
@@ -244,6 +261,7 @@ final class MappingLibraryLoader
             }
         }
 
+        $this->retireDroppedDerivedPairs($sourceTag, $libraryProvenanceSource, $keptPairs);
         $this->entityManager->flush();
 
         // MQS-Score für jedes geladene Mapping berechnen
@@ -272,6 +290,27 @@ final class MappingLibraryLoader
             'updated' => $updated,
             'skipped' => $skipped,
         ];
+    }
+
+    /**
+     * A derived pair the review dropped (different topics) leaves the library file; its row
+     * from an earlier import must not linger as a hint, so it is retired. Only the derived
+     * pivot libraries are pruned, curated libraries keep rows they no longer list.
+     *
+     * @param list<string> $keptPairs "sourceId>targetId" of every pair the file still lists
+     */
+    private function retireDroppedDerivedPairs(string $sourceTag, ?string $provenanceSource, array $keptPairs): void
+    {
+        if ($provenanceSource !== ComplianceMapping::PROVENANCE_DERIVED_PIVOT) {
+            return;
+        }
+        $kept = array_flip($keptPairs);
+        foreach ($this->mappingRepository->findBy(['source' => $sourceTag], null, 5000) as $row) {
+            $key = $row->getSourceRequirement()?->getId() . '>' . $row->getTargetRequirement()?->getId();
+            if (!isset($kept[$key]) && $row->getLifecycleState() !== 'deprecated') {
+                $row->setLifecycleState('deprecated');
+            }
+        }
     }
 
     /**

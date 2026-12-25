@@ -10,8 +10,10 @@ Composing the two gives a candidate X -> GS++ pair whenever both legs exist:
     X --(r1)--> ISO control --(r2)--> GS++ requirement
 
 The pairs are candidates, not facts: provenance `derived_iso27001_pivot` puts them
-in the heuristic tier, so inheritance proposes them for review and never applies
-them as confirmed. Weak legs are dropped (`related`, missing relationship on both
+in the heuristic tier: they never count towards fulfilment and show as a hint only.
+Pairs listed as `approved` in derived_review_v1.json (central content review with
+citations, both directions) carry `review_status: approved` and count;
+`rejected` pairs are dropped in both directions. Weak legs are dropped (`related`, missing relationship on both
 sides, low confidence); the derived confidence never exceeds `medium`.
 
 Reads fixtures only and is deterministic — rerun after any input mapping changes.
@@ -21,6 +23,8 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from pathlib import Path
+
+import json
 
 import yaml
 
@@ -38,6 +42,15 @@ SOURCES = OrderedDict([
     # VDA ISA 6 lists its ISO references without a relationship; a reference is an overlap.
     ('tisax', ('tisax_to_iso27001-2022_v1.0.yaml', 'TISAX', 'TISAX (VDA ISA 6)', 'partial_overlap')),
 ])
+
+REVIEW_FILE = MAPPINGS_DIR / 'derived_review_v1.json'
+
+
+def load_review() -> dict[tuple[str, str, str], dict]:
+    """Central review verdicts: (framework slug, source, GS++ id) -> entry."""
+    doc = json.loads(REVIEW_FILE.read_text(encoding='utf-8'))
+    return {(e['framework'], e['source'], e['target']): e for e in doc['pairs']}
+
 
 USABLE = {'equivalent', 'subset', 'superset', 'partial_overlap'}
 INVERSE = {'equivalent': 'equivalent', 'subset': 'superset', 'superset': 'subset', 'partial_overlap': 'partial_overlap'}
@@ -97,20 +110,36 @@ def derive(slug: str, legs: dict[str, list[tuple[str, str]]]) -> tuple[OrderedDi
                 pair['rels'].append(rel)
                 pair['via'].append(iso_key(iso))
 
+    review = load_review()
     forward, reverse = [], []
     for (source, gspp), pair in sorted(pairs.items()):
+        verdict = review.get((slug, source, gspp))
+        if verdict is not None and verdict['status'] == 'rejected':
+            continue  # different topics: dropped in both directions
         # Several ISO paths: keep the strongest relationship, cite every ISO control used.
         rel = max(pair['rels'], key=lambda r: STRENGTH[r])
         via = ', '.join(sorted(set(pair['via'])))
         rationale = f'Abgeleitet über ISO/IEC 27001:2022 ({via}): {display} {source} → ISO → Grundschutz++ {gspp}.'
-        forward.append(OrderedDict([
+        fwd = OrderedDict([
             ('source', source), ('target', gspp), ('relationship', rel), ('confidence', 'medium'),
             ('rationale', rationale),
-        ]))
-        reverse.append(OrderedDict([
+        ])
+        rev = OrderedDict([
             ('source', gspp), ('target', source), ('relationship', INVERSE[rel]), ('confidence', 'medium'),
             ('rationale', rationale),
-        ]))
+        ])
+        if verdict is not None and verdict['status'] == 'approved':
+            # The review judged topic, duty and relationship; the inverse relationship holds in the other direction.
+            checked = (
+                f"Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): {verdict['basis']} "
+                f"Beleg {display}: „{verdict['quote_source']}“ Beleg Grundschutz++: „{verdict['quote_target']}“ "
+                f'(Herkunft: {rationale})'
+            )
+            for entry in (fwd, rev):
+                entry['rationale'] = checked
+                entry['review_status'] = 'approved'
+        forward.append(fwd)
+        reverse.append(rev)
 
     def document(doc_id: str, src: str, tgt: str, mappings: list) -> OrderedDict:
         return OrderedDict([
@@ -134,8 +163,8 @@ def derive(slug: str, legs: dict[str, list[tuple[str, str]]]) -> tuple[OrderedDi
                         f'Kein amtliches Mapping {display} ↔ Grundschutz++ verfügbar. Paare entstehen aus der '
                         f'Verkettung {display} → ISO/IEC 27001:2022 ({file_name}) und dem amtlichen BSI-Mapping '
                         'ISO 27001 → Grundschutz++. Schwache Glieder (related, low) entfallen; Konfidenz höchstens '
-                        'medium. Provenienz derived_iso27001_pivot = heuristisch: Vererbung schlägt diese Paare '
-                        'zur Prüfung vor und übernimmt sie nicht ungeprüft.'
+                        'medium. Provenienz derived_iso27001_pivot = heuristisch: zählt nicht in der Erfüllung, '
+                        'nur als Hinweis; es zählen allein zentral geprüfte Paare (review_status approved, mit Beleg).'
                     )),
                 ])),
                 ('lifecycle', OrderedDict([('state', 'published')])),

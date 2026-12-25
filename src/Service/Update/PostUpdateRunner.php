@@ -9,6 +9,8 @@ use App\Service\AuditLogger;
 use App\Service\Backup\BackupVersionInfo;
 use App\Service\SchemaMaintenanceService;
 use App\Service\SchemaSnapshotService;
+use App\Service\Compliance\CatalogueRefreshes;
+use App\Service\Compliance\DerivedMappingLibraryRefresh;
 use App\Service\Compliance\Iso22301RequirementCatalogueRefresh;
 use App\Service\Compliance\KritisRequirementCatalogueRefresh;
 use App\Service\PolicyWizard\KritisTemplateCatalogueSync;
@@ -36,6 +38,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *  6. templates and system roles an installation made by the setup wizard never got ({@see InstallationDefaults}),
  *  7. KRITIS requirement catalogue, only where the framework is loaded ({@see KritisRequirementCatalogueRefresh}).
  *  8. ISO 22301 requirement catalogue, only where the framework is loaded ({@see Iso22301RequirementCatalogueRefresh}).
+ *  9. derived mapping libraries re-read, so the central review reaches existing rows ({@see DerivedMappingLibraryRefresh}).
  *
  * Triggers (no request parameter chooses anything): the scheduler command `app:update:run` and
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
@@ -64,8 +67,7 @@ class PostUpdateRunner
         private readonly string $projectDir,
         private readonly TenantDefaults $defaults,
         private readonly KritisTemplateCatalogueSync $kritisTemplates,
-        private readonly KritisRequirementCatalogueRefresh $kritisCatalogue,
-        private readonly Iso22301RequirementCatalogueRefresh $iso22301Catalogue,
+        private readonly CatalogueRefreshes $catalogues,
         private readonly InstallationDefaults $installationDefaults,
     ) {
     }
@@ -192,6 +194,7 @@ class PostUpdateRunner
                 $this->step($state, 'policy_templates', $this->policyTemplates(...));
                 $this->step($state, 'kritis_catalogue', $this->kritisCatalogue(...));
                 $this->step($state, 'iso22301_catalogue', $this->iso22301Catalogue(...));
+                $this->step($state, 'derived_mappings', $this->derivedMappings(...));
             }
         });
 
@@ -318,15 +321,23 @@ class PostUpdateRunner
     /** @return array{0: string, 1: string} */
     protected function kritisCatalogue(): array
     {
-        return $this->kritisCatalogue->refresh()
+        return $this->catalogues->kritis->refresh()
             ? ['ok', 'KRITIS requirement catalogue refreshed']
             : ['skipped', 'KRITIS framework not loaded'];
     }
 
     protected function iso22301Catalogue(): array
     {
-        return $this->iso22301Catalogue->refresh()
+        return $this->catalogues->iso22301->refresh()
             ? ['ok', 'ISO 22301 requirement catalogue refreshed']
             : ['skipped', 'ISO 22301 framework not loaded'];
+    }
+
+    /** @return array{0: string, 1: string} */
+    protected function derivedMappings(): array
+    {
+        $read = $this->catalogues->derivedMappings->refresh();
+
+        return $read > 0 ? ['ok', $read . ' derived mapping libraries re-read'] : ['skipped', 'no derived mapping library loadable'];
     }
 }

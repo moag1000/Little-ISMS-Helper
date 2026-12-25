@@ -343,6 +343,26 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
   verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
   Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
+- **Erfüllung: über ISO 27001 abgeleitete Zuordnungen zählen nur noch, wenn sie zentral geprüft sind (Wirkung je Framework unten).**
+  4174 Paare (Herkunft `derived_iso27001_pivot`, Konfidenz mittel) flossen bisher still in die berechnete Erfüllung ein,
+  obwohl der Katalog sie nur als Hinweis beschreibt. Jetzt zählt ein abgeleitetes Paar nie automatisch; es bleibt als
+  Hinweis sichtbar („abgeleitet, zählt nicht“ an der Anforderung und in der Zuordnungsliste). Es zählt nur, wenn es
+  geprüft ist (Prüfstatus `approved`, mit Belegstellen in der Begründung). Geprüft wurden alle C5:2026-, NIS-2-Art.-21-
+  und DORA-Paare auf den Volltexten (NIS-2-Richtlinie und DORA-Verordnung aus `docs/compliance/rechtstexte/`, C5:2026-
+  und Grundschutz++-Katalog aus `fixtures/library/catalogues/`): zwei unabhängige inhaltliche Urteile, nur bei beiden
+  „trägt“ ist das Paar bestätigt; „geht zu weit“ bleibt Hinweis; Paare mit anderem Thema sind entfallen
+  (`fixtures/library/mappings/derived_review_v1.json`, erzeugt durch `scripts/library/derive_gspp_pivot_mappings.py`).
+  Die Prüfung ist modellgestützt und eine Stichprobe nach Kenntnis der Prüfer wert, kein Gutachten.
+  - **C5:2026:** 72 von 559 Paaren je Richtung bestätigt, 133 entfallen, 354 bleiben Hinweis.
+  - **NIS-2 Art. 21:** 60 von 159 bestätigt, 8 entfallen, 91 bleiben Hinweis.
+  - **DORA:** 34 von 176 bestätigt, 28 entfallen, 114 bleiben Hinweis.
+  - **C5:2020 (928 Paare) und TISAX (265):** bleiben Hinweis, es liegt kein dokumentierter Volltext vor, gegen den man
+    prüfen könnte.
+  Folge nach dem Deploy: Anforderungen dieser fünf Frameworks, deren Wert nur aus nicht bestätigten Paaren kam, stehen
+  wieder auf „nicht begonnen“; Handbewertungen, Overrides und Werte aus Kontrollen, Datensätzen, Reifegrad oder
+  amtlichen Zuordnungen ändern sich nicht, die Quote der Frameworks sinkt entsprechend. Es gibt keine Migration: der
+  Mapping-Import (Admin > Compliance > Zuordnungen laden) setzt Prüfstatus und entfernt entfallene Paare, der Nachtlauf
+  `app:compliance:refresh-fulfillments` setzt die Werte zurück. Erst danach stimmen die Zahlen.
 - **Geschäftsprozess: Nachfolger werden aus den Vorgängern abgeleitet (Migration, automatisch nach dem Deploy).** Eine
   Abhängigkeit wird nur noch einmal erfasst, beim abhängigen Prozess unter „Vorgänger“; die Nachfolger-Anzeige am
   Vorgänger folgt daraus und ist nur lesbar. Die Migration überträgt Paare, die bisher nur auf der Nachfolger-Seite

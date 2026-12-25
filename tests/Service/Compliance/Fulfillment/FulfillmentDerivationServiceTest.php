@@ -113,6 +113,38 @@ final class FulfillmentDerivationServiceTest extends TestCase
         self::assertFalse($service->setManual($f, 70), 'A computed requirement takes an override, not a slider value.');
     }
 
+    #[Test]
+    public function aMappingValueThatNoLongerCountsDoesNotStayBehindAsAHandValue(): void
+    {
+        $service = $this->service();
+        $this->rule = new FulfillmentDerivation(80, FulfillmentRuleEngine::KIND_MAPPING, []);
+        $f = $this->fulfillment();
+        $this->evaluate($service, $f);
+        self::assertSame(80, $f->getFulfillmentPercentage());
+
+        $this->rule = null; // the pair is a proposal now
+        $this->evaluate($service, $f);
+
+        self::assertSame(0, $f->getFulfillmentPercentage());
+        self::assertFalse($f->isDerived());
+    }
+
+    #[Test]
+    public function aHandAssessmentSurvivesTheRuleGoingAway(): void
+    {
+        $service = $this->service();
+        $this->rule = new FulfillmentDerivation(80, FulfillmentRuleEngine::KIND_MAPPING, []);
+        $f = $this->fulfillment();
+        $this->evaluate($service, $f);
+        $this->rule = null;
+        $this->evaluate($service, $f);
+        $service->setManual($f, 55);
+
+        $this->evaluate($service, $f);
+
+        self::assertSame(55, $f->getFulfillmentPercentage());
+    }
+
     /** FulfillmentDerivationService::apply(), named apart from the controller actions of the same name. */
     private function evaluate(FulfillmentDerivationService $service, ComplianceRequirementFulfillment $f, ?DateTimeImmutable $now = null): bool
     {

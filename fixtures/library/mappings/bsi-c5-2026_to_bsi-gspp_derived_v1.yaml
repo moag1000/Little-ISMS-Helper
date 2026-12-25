@@ -20,7 +20,8 @@ library:
     description: 'Kein amtliches Mapping BSI C5:2026 ↔ Grundschutz++ verfügbar. Paare entstehen aus der Verkettung
       BSI C5:2026 → ISO/IEC 27001:2022 (bsi-c5-2026_to_iso27001-2022_v1.0.yaml) und dem amtlichen BSI-Mapping ISO
       27001 → Grundschutz++. Schwache Glieder (related, low) entfallen; Konfidenz höchstens medium. Provenienz derived_iso27001_pivot
-      = heuristisch: Vererbung schlägt diese Paare zur Prüfung vor und übernimmt sie nicht ungeprüft.'
+      = heuristisch: zählt nicht in der Erfüllung, nur als Hinweis; es zählen allein zentral geprüfte Paare (review_status
+      approved, mit Beleg).'
   lifecycle:
     state: published
 mappings:
@@ -68,12 +69,20 @@ mappings:
   target: ASST.2.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): BSI C5:2026 AM-02 → ISO → Grundschutz++ ASST.2.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein gepflegtes
+    Inventar der IT-Systeme; B deckt den Hardware-/Systemteil von A ab. Beleg BSI C5:2026: „maintains an asset inventory
+    of hardware and software assets“ Beleg Grundschutz++: „Inventar der IT-Systeme einschließlich Identifikationsbezeichnung“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.9): BSI C5:2026 AM-02 → ISO → Grundschutz++ ASST.2.2.)'
+  review_status: approved
 - source: AM-02
   target: ASST.2.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.9): BSI C5:2026 AM-02 → ISO → Grundschutz++ ASST.2.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein Softwareinventar;
+    B deckt den Softwareteil von A ab. Beleg BSI C5:2026: „asset inventory of hardware and software assets“ Beleg
+    Grundschutz++: „Inventar der Anwendungen einschließlich Produktname, Versionsstand“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.5.9): BSI C5:2026 AM-02 → ISO → Grundschutz++ ASST.2.3.)'
+  review_status: approved
 - source: AM-02
   target: ASST.2.4
   relationship: equivalent
@@ -88,7 +97,12 @@ mappings:
   target: ASST.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Nutzungsregeln
+    für Assets den Nutzenden verbindlich bekannt zu machen; B deckt den Kommunikationsteil. Beleg BSI C5:2026: „Policies
+    and procedures for the proper and secure use of assets“ Beleg Grundschutz++: „Regelungen der Nutzung von Informationen
+    und anderen Assets anweisen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.10): BSI C5:2026 AM-05 → ISO
+    → Grundschutz++ ASST.3.1.)'
+  review_status: approved
 - source: AM-05
   target: ASST.3.13
   relationship: partial_overlap
@@ -103,7 +117,11 @@ mappings:
   target: ASST.3.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.3.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geregelte Kennzeichnung
+    nach Schutzbedarf; B deckt den Kennzeichnungsteil von Punkt 2. Beleg BSI C5:2026: „Classification and labelling
+    based on the protection need“ Beleg Grundschutz++: „Kennzeichnung von Informationen verankern“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.7.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.3.3.)'
+  review_status: approved
 - source: AM-05
   target: ASST.7.2
   relationship: partial_overlap
@@ -119,7 +137,11 @@ mappings:
   target: ASST.7.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.7.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein geregeltes
+    Verfahren zur Datenlöschung; B entspricht Punkt 11 von A. Beleg BSI C5:2026: „Deletion of cloud service customer
+    data, cloud service derived data“ Beleg Grundschutz++: „Verfahren zur endgültigen Löschung verankern“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.7.3.2.)'
+  review_status: approved
 - source: AM-05
   target: ASST.7.5
   relationship: partial_overlap
@@ -129,7 +151,12 @@ mappings:
   target: ASST.7.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.14): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.7.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Freigabe der Abgabe
+    von Assets durch autorisierte Personen; B deckt den Entsorgungsteil von Punkt 1. Beleg BSI C5:2026: „Approval
+    procedures for acquisition, commissioning, maintenance, decommissioning, and disposal“ Beleg Grundschutz++:
+    „Veräußerungen von Assets durch [eine zuständige Person oder Rolle] autorisieren“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.7.14): BSI C5:2026 AM-05 → ISO → Grundschutz++ ASST.7.6.)'
+  review_status: approved
 - source: AM-05
   target: ASST.7.7
   relationship: subset
@@ -150,11 +177,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ GEB.8.1.'
-- source: AM-05
-  target: NOT.4.9
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.10): BSI C5:2026 AM-05 → ISO → Grundschutz++ NOT.4.9.'
 - source: AM-07
   target: ASST.7.2
   relationship: subset
@@ -164,17 +186,32 @@ mappings:
   target: ASST.7.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026 AM-07 → ISO → Grundschutz++ ASST.7.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen unwiederbringliche
+    Löschung oder Vernichtung der Datenträger bei Aussonderung beziehungsweise Veräußerung. Beleg BSI C5:2026: „complete
+    and permanent deletion of all cloud service customer data“ Beleg Grundschutz++: „kryptografisches löschen, überschreiben
+    oder vernichten des Speichermediums“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026
+    AM-07 → ISO → Grundschutz++ ASST.7.3.)'
+  review_status: approved
 - source: AM-07
   target: ASST.7.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026 AM-07 → ISO → Grundschutz++ ASST.7.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein dokumentiertes
+    Verfahren zur endgültigen Datenlöschung; B deckt den Löschteil der Hardware-Aussonderung. Beleg BSI C5:2026:
+    „complete and permanent deletion of all cloud service customer data“ Beleg Grundschutz++: „Verfahren zur endgültigen
+    Löschung verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.14, A.8.10): BSI C5:2026 AM-07 → ISO
+    → Grundschutz++ ASST.7.3.2.)'
+  review_status: approved
 - source: AM-07
   target: ASST.7.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.14): BSI C5:2026 AM-07 → ISO → Grundschutz++ ASST.7.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Freigabe durch
+    Befugte, bevor Hardware ausgesondert oder abgegeben wird. Beleg BSI C5:2026: „approval by authorised personnel
+    of the cloud service provider“ Beleg Grundschutz++: „Veräußerungen von Assets durch [eine zuständige Person
+    oder Rolle] autorisieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.14): BSI C5:2026 AM-07 → ISO →
+    Grundschutz++ ASST.7.6.)'
+  review_status: approved
 - source: AM-07
   target: ASST.7.7
   relationship: subset
@@ -199,12 +236,12 @@ mappings:
   target: PERS.6.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): BSI C5:2026 AM-08 → ISO → Grundschutz++ PERS.6.1.'
-- source: AM-08
-  target: SENS.8.6
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.11): BSI C5:2026 AM-08 → ISO → Grundschutz++ SENS.8.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Rückgabe ausgehändigter
+    Assets beim Ausscheiden von Personal; B deckt den Rückgabeteil. Beleg BSI C5:2026: „Any assets handed over are
+    provably returned upon termination of employment“ Beleg Grundschutz++: „von ausscheidenden Mitarbeitenden alle
+    im Rahmen ihrer Tätigkeit erhaltenen Unterlagen, Schlüssel und Geräte“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.5.11): BSI C5:2026 AM-08 → ISO → Grundschutz++ PERS.6.1.)'
+  review_status: approved
 - source: AM-09
   target: ARCH.2.4
   relationship: subset
@@ -239,7 +276,11 @@ mappings:
   target: ASST.3.3
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.13): BSI C5:2026 AM-09 → ISO → Grundschutz++ ASST.3.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Kennzeichnung
+    nach Schutzbedarf; die Klassifizierung mit Schema und Review fehlt in B, daher Teilüberschneidung. Beleg BSI
+    C5:2026: „Assets are classified and, if possible, labelled“ Beleg Grundschutz++: „Kennzeichnung von Informationen
+    verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.13): BSI C5:2026 AM-09 → ISO → Grundschutz++ ASST.3.3.)'
+  review_status: approved
 - source: AM-09
   target: ASST.3.4
   relationship: partial_overlap
@@ -309,7 +350,12 @@ mappings:
   target: NOT.3.2
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2026 BCM-01 → ISO → Grundschutz++ NOT.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
+    Geschäftsfortführungspläne; B deckt nur Punkt 9 des umfassenden BCM-Systems, passend zur Teilüberschneidung.
+    Beleg BSI C5:2026: „Business Continuity Plan (BCP)“ Beleg Grundschutz++: „Geschäftsfortführungsplan für zeitkritische
+    Geschäftsprozesse dokumentieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2026 BCM-01
+    → ISO → Grundschutz++ NOT.3.2.)'
+  review_status: approved
 - source: BCM-01
   target: NOT.3.6
   relationship: partial_overlap
@@ -330,21 +376,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-02 → ISO → Grundschutz++ NOT.4.15.'
-- source: BCM-02
-  target: NOT.4.16
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-02 → ISO → Grundschutz++ NOT.4.16.'
-- source: BCM-02
-  target: NOT.4.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-02 → ISO → Grundschutz++ NOT.4.2.'
-- source: BCM-02
-  target: NOT.4.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-02 → ISO → Grundschutz++ NOT.4.3.'
 - source: BCM-03
   target: NOT.1.1.4
   relationship: subset
@@ -359,12 +390,21 @@ mappings:
   target: NOT.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
+    Wiederanlaufverfahren für priorisierte Ressourcen; B deckt Punkt 5 von A. Beleg BSI C5:2026: „Recovery procedures,
+    manual interim solutions“ Beleg Grundschutz++: „Wiederanlaufplan für zeitkritische Systeme und Anwendungen dokumentieren“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.3.1.)'
+  review_status: approved
 - source: BCM-03
   target: NOT.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
+    Geschäftsfortführungspläne auf Basis zeitkritischer Prozesse; A stellt zusätzliche Inhaltsanforderungen. Beleg
+    BSI C5:2026: „manual interim solutions“ Beleg Grundschutz++: „Notbetrieb durchgeführt wird ... wieder analog
+    durchgeführt wird“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.29): BSI C5:2026 BCM-03 → ISO → Grundschutz++
+    NOT.3.2.)'
+  review_status: approved
 - source: BCM-03
   target: NOT.3.6
   relationship: subset
@@ -384,22 +424,16 @@ mappings:
   target: NOT.4.15
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.15.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
+    Wiederherstellungsverfahren mit Reihenfolge und Rollen; B deckt Punkt 5 von A. Beleg BSI C5:2026: „Recovery
+    procedures“ Beleg Grundschutz++: „Vorgehensweise zur Wiederherstellung dokumentieren“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.5.30, A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.15.)'
+  review_status: approved
 - source: BCM-03
   target: NOT.4.16
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.16.'
-- source: BCM-03
-  target: NOT.4.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.2.'
-- source: BCM-03
-  target: NOT.4.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30, A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.3.'
 - source: BCM-03
   target: NOT.4.4
   relationship: subset
@@ -421,31 +455,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2026 BCM-03 → ISO → Grundschutz++ NOT.4.8.'
 - source: BCM-04
-  target: ARCH.8.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2026 BCM-04 → ISO → Grundschutz++ ARCH.8.1.'
-- source: BCM-04
-  target: ARCH.8.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2026 BCM-04 → ISO → Grundschutz++ ARCH.8.2.'
-- source: BCM-04
-  target: ARCH.8.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2026 BCM-04 → ISO → Grundschutz++ ARCH.8.3.'
-- source: BCM-04
-  target: GEB.10.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2026 BCM-04 → ISO → Grundschutz++ GEB.10.1.3.'
-- source: BCM-04
-  target: GEB.9.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.14): BSI C5:2026 BCM-04 → ISO → Grundschutz++ GEB.9.1.3.'
-- source: BCM-04
   target: NOT.1.1.4
   relationship: subset
   confidence: medium
@@ -465,26 +474,17 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-04 → ISO → Grundschutz++ NOT.4.16.'
-- source: BCM-04
-  target: NOT.4.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-04 → ISO → Grundschutz++ NOT.4.2.'
-- source: BCM-04
-  target: NOT.4.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.30): BSI C5:2026 BCM-04 → ISO → Grundschutz++ NOT.4.3.'
 - source: COM-01
   target: GC.3.1.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2026 COM-01 → ISO → Grundschutz++ GC.3.1.3.'
-- source: COM-01
-  target: GC.7.1.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2026 COM-01 → ISO → Grundschutz++ GC.7.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Ermittlung und
+    Dokumentation vertraglicher Pflichten zur Informationsverarbeitung; B deckt den vertraglichen Teil von A. Beleg
+    BSI C5:2026: „contractual requirements relevant to the information security of the cloud service“ Beleg Grundschutz++:
+    „Vertragliche Verpflichtungen, welche die Verarbeitung von Informationen durch die Institution betreffen, sind
+    dokumentiert“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.31): BSI C5:2026 COM-01 → ISO → Grundschutz++
+    GC.3.1.3.)'
+  review_status: approved
 - source: COM-01
   target: PERF.2.1
   relationship: subset
@@ -514,7 +514,12 @@ mappings:
   target: PERF.3.1.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.35): BSI C5:2026 COM-03 → ISO → Grundschutz++ PERF.3.1.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen fachkundige und
+    vom geprüften Bereich unabhängige Auditoren; B deckt diesen Teil von A. Beleg BSI C5:2026: „Subject matter experts
+    conducting internal audits are not in the line of authority“ Beleg Grundschutz++: „ohne in die zu prüfenden
+    Prozesse direkt involviert zu sein“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.35): BSI C5:2026 COM-03
+    → ISO → Grundschutz++ PERF.3.1.3.)'
+  review_status: approved
 - source: COM-03
   target: PERF.4.1.4
   relationship: subset
@@ -564,7 +569,12 @@ mappings:
   target: ARCH.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI C5:2026 COS-02 → ISO → Grundschutz++ ARCH.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Beschränkung der
+    Netzverbindungen auf zugelassene Kommunikation; A fordert Vorgaben, B die Beschränkung selbst. Beleg BSI C5:2026:
+    „Which communication relationships and which network and application protocols are permitted“ Beleg Grundschutz++:
+    „Verbindungen zwischen IT-Systemen einschränken“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI
+    C5:2026 COS-02 → ISO → Grundschutz++ ARCH.5.1.)'
+  review_status: approved
 - source: COS-02
   target: ARCH.5.2
   relationship: subset
@@ -575,16 +585,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI C5:2026 COS-02 → ISO → Grundschutz++ ARCH.6.1.'
-- source: COS-02
-  target: BES.5.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): BSI C5:2026 COS-02 → ISO → Grundschutz++ BES.5.2.'
-- source: COS-02
-  target: DLS.3.1.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): BSI C5:2026 COS-02 → ISO → Grundschutz++ DLS.3.1.1.'
 - source: COS-06
   target: ARCH.2.1
   relationship: subset
@@ -600,36 +600,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.22): BSI C5:2026 COS-06 → ISO → Grundschutz++ ARCH.2.3.'
-- source: COS-07
-  target: ARCH.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20, A.8.21): BSI C5:2026 COS-07 → ISO → Grundschutz++ ARCH.4.1.'
-- source: COS-07
-  target: ARCH.5.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI C5:2026 COS-07 → ISO → Grundschutz++ ARCH.5.1.'
-- source: COS-07
-  target: ARCH.5.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI C5:2026 COS-07 → ISO → Grundschutz++ ARCH.5.2.'
-- source: COS-07
-  target: ARCH.6.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.20): BSI C5:2026 COS-07 → ISO → Grundschutz++ ARCH.6.1.'
-- source: COS-07
-  target: BES.5.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): BSI C5:2026 COS-07 → ISO → Grundschutz++ BES.5.2.'
-- source: COS-07
-  target: DLS.3.1.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.21): BSI C5:2026 COS-07 → ISO → Grundschutz++ DLS.3.1.1.'
 - source: COS-08
   target: ASST.4.1
   relationship: subset
@@ -639,7 +609,12 @@ mappings:
   target: ASST.4.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.14): BSI C5:2026 COS-08 → ISO → Grundschutz++ ASST.4.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geregelten Schutz
+    übertragener Daten gegen Abhören und Manipulation, abhängig vom Schutzbedarf. Beleg BSI C5:2026: „protect the
+    transmission of cloud service customer data“ Beleg Grundschutz++: „Vertraulichkeit und Integrität beim Transport
+    verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.14): BSI C5:2026 COS-08 → ISO → Grundschutz++
+    ASST.4.2.)'
+  review_status: approved
 - source: COS-08
   target: ASST.4.5
   relationship: subset
@@ -649,22 +624,40 @@ mappings:
   target: BER.7.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorgaben zur sicheren
+    Schlüsselerzeugung mit anerkannten Verfahren; B deckt einen Teil von Punkt 5. Beleg BSI C5:2026: „encryption
+    procedures and secure network protocols that correspond to the state of the art“ Beleg Grundschutz++: „ausschließliche
+    Verwendung etablierter kryptografischer Algorithmen bei der Schlüsselerzeugung“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.1.)'
+  review_status: approved
 - source: CRY-01
   target: BER.7.15
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.15.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorgaben zu Außerbetriebnahme
+    und Löschung von Schlüsseln; B deckt einen Teil von Punkt 5. Beleg BSI C5:2026: „withdrawal, backup, restoration
+    and deletion of the keys“ Beleg Grundschutz++: „Außerbetriebnahme geheimer Schlüssel“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.15.)'
+  review_status: approved
 - source: CRY-01
   target: BER.7.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorgaben zur sicheren
+    Verteilung von Schlüsseln; B deckt den Transportteil von Punkt 5. Beleg BSI C5:2026: „secure generation, storage,
+    archiving, retrieval, distribution“ Beleg Grundschutz++: „Verwendung etablierter kryptografischer Algorithmen
+    beim Transport geheimer Schlüssel“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01
+    → ISO → Grundschutz++ BER.7.6.)'
+  review_status: approved
 - source: CRY-01
   target: BER.7.8
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.8.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorgaben, nur
+    dem Stand der Technik entsprechende kryptografische Verfahren zu verwenden. Beleg BSI C5:2026: „correspond to
+    the state of the art“ Beleg Grundschutz++: „ausschließliche Verwendung etablierter Algorithmen bei der Schlüsselnutzung“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-01 → ISO → Grundschutz++ BER.7.8.)'
+  review_status: approved
 - source: CRY-01
   target: KONF.10.2
   relationship: subset
@@ -721,11 +714,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-04 → ISO → Grundschutz++ BER.7.1.'
 - source: CRY-04
-  target: BER.7.15
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-04 → ISO → Grundschutz++ BER.7.15.'
-- source: CRY-04
   target: BER.7.6
   relationship: subset
   confidence: medium
@@ -744,7 +732,12 @@ mappings:
   target: KONF.14.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-04 → ISO → Grundschutz++ KONF.14.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Verschlüsselung
+    der Datenübertragung über Netze nach anerkanntem Stand; Fernzugriff auf Produktion bleibt in B offen. Beleg
+    BSI C5:2026: „state of the art encryption and authentication for the transmission“ Beleg Grundschutz++: „Kommunikation
+    beim Transport über Netze nach [einem anerkannten Standard] verschlüsseln“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.8.24): BSI C5:2026 CRY-04 → ISO → Grundschutz++ KONF.14.1.)'
+  review_status: approved
 - source: CRY-04
   target: KONF.2.2
   relationship: subset
@@ -755,11 +748,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-05 → ISO → Grundschutz++ BER.7.1.'
-- source: CRY-05
-  target: BER.7.15
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-05 → ISO → Grundschutz++ BER.7.15.'
 - source: CRY-05
   target: BER.7.6
   relationship: subset
@@ -776,11 +764,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-05 → ISO → Grundschutz++ KONF.10.2.'
 - source: CRY-05
-  target: KONF.14.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-05 → ISO → Grundschutz++ KONF.14.1.'
-- source: CRY-05
   target: KONF.2.2
   relationship: subset
   confidence: medium
@@ -790,11 +773,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-06 → ISO → Grundschutz++ BER.7.1.'
-- source: CRY-06
-  target: BER.7.15
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-06 → ISO → Grundschutz++ BER.7.15.'
 - source: CRY-06
   target: BER.7.6
   relationship: subset
@@ -810,11 +788,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-06 → ISO → Grundschutz++ KONF.10.2.'
-- source: CRY-06
-  target: KONF.14.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-06 → ISO → Grundschutz++ KONF.14.1.'
 - source: CRY-06
   target: KONF.2.2
   relationship: subset
@@ -846,11 +819,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-19 → ISO → Grundschutz++ KONF.10.2.'
 - source: CRY-19
-  target: KONF.14.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.24): BSI C5:2026 CRY-19 → ISO → Grundschutz++ KONF.14.1.'
-- source: CRY-19
   target: KONF.2.2
   relationship: subset
   confidence: medium
@@ -864,12 +832,21 @@ mappings:
   target: DEV.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.25): BSI C5:2026 DEV-01 → ISO → Grundschutz++ DEV.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen festgelegte Verfahren
+    und Regelungen für die Entwicklung; A nennt zusätzliche Inhalte. Beleg BSI C5:2026: „Policies and procedures
+    with technical and organisational measures for the secure development“ Beleg Grundschutz++: „Verfahren und Regelungen
+    zur Entwicklung von IT-Produkten verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.25): BSI C5:2026
+    DEV-01 → ISO → Grundschutz++ DEV.1.1.)'
+  review_status: approved
 - source: DEV-01
   target: DEV.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.25): BSI C5:2026 DEV-01 → ISO → Grundschutz++ DEV.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Security by Design
+    als Entwicklungsprinzip; B deckt diesen Teil von Punkt 1. Beleg BSI C5:2026: „security by design principle“
+    Beleg Grundschutz++: „Architektur nach dem Prinzip "Security by Design" verankern“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.8.25): BSI C5:2026 DEV-01 → ISO → Grundschutz++ DEV.2.1.)'
+  review_status: approved
 - source: DEV-01
   target: DEV.6.1
   relationship: subset
@@ -901,11 +878,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 DEV-02 → ISO → Grundschutz++ BES.5.2.'
 - source: DEV-02
-  target: BES.5.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 DEV-02 → ISO → Grundschutz++ BES.5.3.'
-- source: DEV-02
   target: BES.5.4
   relationship: partial_overlap
   confidence: medium
@@ -925,16 +897,17 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.25): BSI C5:2026 DEV-02 → ISO → Grundschutz++ DEV.2.1.'
-- source: DEV-02
-  target: DEV.6.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.25): BSI C5:2026 DEV-02 → ISO → Grundschutz++ DEV.6.1.'
 - source: DEV-03
   target: TEST.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Verfahren und
+    Regelungen zum Änderungsmanagement für Systemkomponenten; A ist inhaltlich detaillierter. Beleg BSI C5:2026:
+    „Policies and procedures with procedures and technical safeguards for change management of system components“
+    Beleg Grundschutz++: „Verfahren und Regelungen zum Management von Neueinführungen, Änderungen oder der Entfernung
+    von Komponenten“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++
+    TEST.1.1.)'
+  review_status: approved
 - source: DEV-03
   target: TEST.1.3
   relationship: subset
@@ -949,12 +922,22 @@ mappings:
   target: TEST.2.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.2.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Risiko-/Folgenbewertung
+    und Einstufung von Änderungen mit abgeleiteter Prüftiefe; B deckt Punkt 1 teilweise. Beleg BSI C5:2026: „Criteria
+    for risk assessment, categorisation and prioritisation of changes“ Beleg Grundschutz++: „Änderungen je nach
+    Abschätzung der Folgen in Klassen einzusortieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI
+    C5:2026 DEV-03 → ISO → Grundschutz++ TEST.2.2.)'
+  review_status: approved
 - source: DEV-03
   target: TEST.4.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.4.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Freigabe von Änderungen
+    nach Kriterien durch Befugte; B deckt den Genehmigungsteil von Punkt 1. Beleg BSI C5:2026: „necessary approvals
+    for the development/implementation of the change and releases for deployment“ Beleg Grundschutz++: „SOLLTE kritische
+    Änderungen anhand von Kriterien einschließlich der Sicherheitsanforderungen autorisieren“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.4.1.)'
+  review_status: approved
 - source: DEV-03
   target: TEST.4.3
   relationship: subset
@@ -964,42 +947,22 @@ mappings:
   target: TEST.4.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.4.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): B regelt Notfalländerungen mit
+    Vorgehen und Prüfschritten; das ist Teilaspekt 6 der Änderungsrichtlinie in A. Beleg BSI C5:2026: „Requirements
+    for the implementation and documentation of emergency changes“ Beleg Grundschutz++: „SOLLTE Regelungen für Notfalländerungen
+    einschließlich Vorgehensweise, Zuständigkeiten, erforderlicher Ressourcen und minimaler Prüfschritte verankern“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.4.4.)'
+  review_status: approved
 - source: DEV-03
   target: TEST.5.5
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.32): BSI C5:2026 DEV-03 → ISO → Grundschutz++ TEST.5.5.'
 - source: DEV-05
-  target: BES.2.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.2.1.'
-- source: DEV-05
-  target: BES.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.4.1.'
-- source: DEV-05
-  target: BES.4.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.4.2.'
-- source: DEV-05
-  target: BES.4.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.4.3.'
-- source: DEV-05
   target: BES.4.5
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26, A.8.27): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.4.5.'
-- source: DEV-05
-  target: BES.4.6
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.26): BSI C5:2026 DEV-05 → ISO → Grundschutz++ BES.4.6.'
 - source: DEV-05
   target: DEV.2.1
   relationship: subset
@@ -1021,30 +984,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.2.6.1.'
 - source: DEV-07
-  target: DEV.2.6.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.2.6.2.'
-- source: DEV-07
-  target: DEV.3.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.3.2.'
-- source: DEV-07
-  target: DEV.3.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.3.3.'
-- source: DEV-07
-  target: DEV.3.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.28): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.3.4.'
-- source: DEV-07
   target: DEV.4.11
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.4.11.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, Änderungen nach
+    festgelegten Verfahren zu testen; B beschränkt auf Quellcode, also Teilmenge. Beleg BSI C5:2026: „Changes to
+    the cloud service are subject to appropriate testing according to documented test procedures“ Beleg Grundschutz++:
+    „SOLLTE Änderungen am Quellcode im Einklang mit den Verfahren und Regelungen für Änderungen und Tests testen“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ DEV.4.11.)'
+  review_status: approved
 - source: DEV-07
   target: DEV.6.1
   relationship: subset
@@ -1054,12 +1002,21 @@ mappings:
   target: TEST.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Tests von Änderungen
+    vor Einsatz; B deckt den Sicherheitsanteil ab. Beleg BSI C5:2026: „The security features of the cloud service
+    are subject to tests“ Beleg Grundschutz++: „SOLLTE vor wesentlichen Änderungen die Einhaltung der Sicherheitsanforderungen
+    testen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.)'
+  review_status: approved
 - source: DEV-07
   target: TEST.3.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Testdokumentation
+    mit Prüfschritten und Ergebnissen; B ist Teil von A. Beleg BSI C5:2026: „The documentation of these tests covers
+    at least the following aspects“ Beleg Grundschutz++: „SOLLTE Tests einschließlich Prüfschritte, Ergebnissen
+    und ggf. vorgenommenen Korrekturen dokumentieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI
+    C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.1.)'
+  review_status: approved
 - source: DEV-07
   target: TEST.3.1.10
   relationship: subset
@@ -1069,7 +1026,11 @@ mappings:
   target: TEST.3.1.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verhindern, dass schützenswerte
+    echte Daten in Tests gelangen; Teilaspekt von A, Kundenfreigabe fehlt in B. Beleg BSI C5:2026: „anonymises the
+    cloud service customer data“ Beleg Grundschutz++: „unkritische Testdaten verankern“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.8.29): BSI C5:2026 DEV-07 → ISO → Grundschutz++ TEST.3.1.4.)'
+  review_status: approved
 - source: DEV-07
   target: TEST.3.1.5
   relationship: subset
@@ -1085,46 +1046,26 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-11 → ISO → Grundschutz++ ARCH.7.3.'
-- source: DEV-11
-  target: KONF.6.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-11 → ISO → Grundschutz++ KONF.6.1.3.'
-- source: DEV-11
-  target: TEST.3.1.3
-  relationship: equivalent
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.33): BSI C5:2026 DEV-11 → ISO → Grundschutz++ TEST.3.1.3.'
 - source: DEV-12
   target: ARCH.2.2.8
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-12 → ISO → Grundschutz++ ARCH.2.2.8.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Trennung von Test-
+    und Produktivumgebung; B deckt den Netzanteil ab, nicht Daten und Schlüssel. Beleg BSI C5:2026: „Production
+    environments are physically or logically separated from test or development environments“ Beleg Grundschutz++:
+    „Eine saubere Trennung zwischen Test- und Produktivumgebung verhindert Übergriffe auf das Produktivsystem“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-12 → ISO → Grundschutz++ ARCH.2.2.8.)'
+  review_status: approved
 - source: DEV-12
   target: ARCH.7.3
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-12 → ISO → Grundschutz++ ARCH.7.3.'
-- source: DEV-12
-  target: KONF.6.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.31): BSI C5:2026 DEV-12 → ISO → Grundschutz++ KONF.6.1.3.'
-- source: DEV-12
-  target: TEST.3.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.33): BSI C5:2026 DEV-12 → ISO → Grundschutz++ TEST.3.1.3.'
 - source: DEV-14
   target: BES.1.3.1
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 DEV-14 → ISO → Grundschutz++ BES.1.3.1.'
-- source: DEV-14
-  target: BES.4.5
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 DEV-14 → ISO → Grundschutz++ BES.4.5.'
 - source: DEV-14
   target: BES.4.5.1
   relationship: partial_overlap
@@ -1169,12 +1110,22 @@ mappings:
   target: PERS.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.2): BSI C5:2026 HR-02 → ISO → Grundschutz++ PERS.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vertraulichkeitsverpflichtung
+    im Beschäftigungsverhältnis; B ist Teilaspekt der Vertragsbedingungen in A. Beleg BSI C5:2026: „ensures that
+    a non-disclosure provision is included in the terms“ Beleg Grundschutz++: „die vertrauliche Behandlung von Betriebs-
+    und Geschäftsgeheimnissen vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.2): BSI C5:2026 HR-02
+    → ISO → Grundschutz++ PERS.3.1.)'
+  review_status: approved
 - source: HR-02
   target: PERS.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.2): BSI C5:2026 HR-02 → ISO → Grundschutz++ PERS.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Einweisung neuen
+    Personals in einzuhaltende Sicherheitsanweisungen; Kenntnisnahmebestätigung fehlt in B. Beleg BSI C5:2026: „instructs
+    its personnel on the code of ethics and the information security policy“ Beleg Grundschutz++: „explizit zur
+    Einhaltung von Verfahrensanweisungen bei Neuzugang anweisen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.2):
+    BSI C5:2026 HR-02 → ISO → Grundschutz++ PERS.3.2.)'
+  review_status: approved
 - source: HR-02
   target: PERS.3.3
   relationship: subset
@@ -1194,12 +1145,21 @@ mappings:
   target: PERS.4.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.3): BSI C5:2026 HR-03 → ISO → Grundschutz++ PERS.4.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen regelmäßige rollenbezogene
+    Schulung; Erfolgsmessung und Aktualisierung fehlen in B, daher Teilmenge. Beleg BSI C5:2026: „role-based training
+    programme regularly and when changing job function“ Beleg Grundschutz++: „rollenspezifische Schulungen und Sensibilisierungen“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.3): BSI C5:2026 HR-03 → ISO → Grundschutz++ PERS.4.2.)'
+  review_status: approved
 - source: HR-03
   target: SENS.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.3): BSI C5:2026 HR-03 → ISO → Grundschutz++ SENS.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein geregeltes
+    rollenbezogenes Schulungs- und Sensibilisierungsprogramm; B ohne Erfolgsmessung. Beleg BSI C5:2026: „operates
+    a target group-oriented security awareness and training programme“ Beleg Grundschutz++: „Verfahren und Regelungen
+    zur rollenspezifischen Schulung und Sensibilisierung“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.3):
+    BSI C5:2026 HR-03 → ISO → Grundschutz++ SENS.1.1.)'
+  review_status: approved
 - source: HR-04
   target: PERS.5.1
   relationship: equivalent
@@ -1224,7 +1184,12 @@ mappings:
   target: PERS.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.6): BSI C5:2026 HR-06 → ISO → Grundschutz++ PERS.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vertraulichkeitsvereinbarungen
+    mit eigenem Personal; Dienstleister und jährliche Überprüfung fehlen in B. Beleg BSI C5:2026: „non-disclosure
+    or confidentiality agreements to be agreed with internal personnel“ Beleg Grundschutz++: „die vertrauliche Behandlung
+    von Betriebs- und Geschäftsgeheimnissen vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.6):
+    BSI C5:2026 HR-06 → ISO → Grundschutz++ PERS.3.1.)'
+  review_status: approved
 - source: HR-06
   target: PERS.3.3
   relationship: subset
@@ -1254,7 +1219,11 @@ mappings:
   target: SENS.9.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7): BSI C5:2026 HR-07 → ISO → Grundschutz++ SENS.9.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Vorgaben an Personal
+    zur sicheren Aufbewahrung beim mobilen Arbeiten; Teil von Aspekt 1 in A. Beleg BSI C5:2026: „safe handling and
+    storage of sensitive information“ Beleg Grundschutz++: „Verwahrung von IT-Systemen und Datenträgern beim mobilen
+    Arbeiten“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.6.7): BSI C5:2026 HR-07 → ISO → Grundschutz++ SENS.9.3.)'
+  review_status: approved
 - source: HR-07
   target: SENS.9.4
   relationship: subset
@@ -1311,11 +1280,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.7): BSI C5:2026 HR-08 → ISO → Grundschutz++ SENS.9.6.'
 - source: IAM-01
-  target: ARCH.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-01 → ISO → Grundschutz++ ARCH.4.1.'
-- source: IAM-01
   target: BER.5.1
   relationship: subset
   confidence: medium
@@ -1330,11 +1294,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15, A.8.3): BSI C5:2026 IAM-01 → ISO → Grundschutz++ BER.5.3.'
-- source: IAM-01
-  target: GEB.3.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-01 → ISO → Grundschutz++ GEB.3.3.'
 - source: IAM-01
   target: KONF.6.13
   relationship: subset
@@ -1361,11 +1320,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2026 IAM-02 → ISO → Grundschutz++ BER.3.1.'
 - source: IAM-02
-  target: BER.3.13
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.16): BSI C5:2026 IAM-02 → ISO → Grundschutz++ BER.3.13.'
-- source: IAM-02
   target: BER.3.4
   relationship: subset
   confidence: medium
@@ -1386,11 +1340,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-02 → ISO → Grundschutz++ BER.5.3.'
 - source: IAM-02
-  target: BER.5.8
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-02 → ISO → Grundschutz++ BER.5.8.'
-- source: IAM-02
   target: PERS.6.1
   relationship: subset
   confidence: medium
@@ -1410,16 +1359,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-03 → ISO → Grundschutz++ BER.5.3.'
-- source: IAM-03
-  target: BER.5.8
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-03 → ISO → Grundschutz++ BER.5.8.'
-- source: IAM-04
-  target: BER.3.5
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-04 → ISO → Grundschutz++ BER.3.5.'
 - source: IAM-04
   target: BER.4.1.2
   relationship: subset
@@ -1440,21 +1379,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-04 → ISO → Grundschutz++ BER.5.3.'
-- source: IAM-04
-  target: BER.5.8
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-04 → ISO → Grundschutz++ BER.5.8.'
-- source: IAM-04
-  target: BER.6.5
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-04 → ISO → Grundschutz++ BER.6.5.'
-- source: IAM-04
-  target: SENS.10.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-04 → ISO → Grundschutz++ SENS.10.2.'
 - source: IAM-05
   target: BER.3.5
   relationship: partial_overlap
@@ -1480,21 +1404,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-05 → ISO → Grundschutz++ BER.5.3.'
-- source: IAM-05
-  target: BER.5.8
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.18): BSI C5:2026 IAM-05 → ISO → Grundschutz++ BER.5.8.'
-- source: IAM-05
-  target: BER.6.5
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-05 → ISO → Grundschutz++ BER.6.5.'
-- source: IAM-05
-  target: SENS.10.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-05 → ISO → Grundschutz++ SENS.10.2.'
 - source: IAM-06
   target: BER.3.19
   relationship: subset
@@ -1509,22 +1418,11 @@ mappings:
   target: BER.4.1.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-06 → ISO → Grundschutz++ BER.4.1.2.'
-- source: IAM-06
-  target: BER.6.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2026 IAM-06 → ISO → Grundschutz++ BER.6.1.'
-- source: IAM-06
-  target: BER.6.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17, A.8.5): BSI C5:2026 IAM-06 → ISO → Grundschutz++ BER.6.4.'
-- source: IAM-06
-  target: BER.6.5
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2, A.8.5): BSI C5:2026 IAM-06 → ISO → Grundschutz++ BER.6.5.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen zeitlich und inhaltlich
+    begrenzte privilegierte Rechte; B ist eine Umsetzungsform dieses Teilaspekts. Beleg BSI C5:2026: „limited in
+    time according to a risk assessment“ Beleg Grundschutz++: „zeitlich und inhaltlich begrenzte Vergabe von Rechten“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-06 → ISO → Grundschutz++ BER.4.1.2.)'
+  review_status: approved
 - source: IAM-06
   target: KONF.11.1
   relationship: subset
@@ -1546,60 +1444,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2026 IAM-06 → ISO → Grundschutz++ SENS.4.1.'
 - source: IAM-06
-  target: SENS.4.1.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2026 IAM-06 → ISO → Grundschutz++ SENS.4.1.4.'
-- source: IAM-06
   target: SENS.4.1.6
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2026 IAM-06 → ISO → Grundschutz++ SENS.4.1.6.'
-- source: IAM-07
-  target: ASST.2.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ ASST.2.1.'
-- source: IAM-07
-  target: ASST.3.7
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ ASST.3.7.'
-- source: IAM-07
-  target: ASST.3.8
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ ASST.3.8.'
-- source: IAM-07
-  target: BER.6.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-07 → ISO → Grundschutz++ BER.6.4.'
-- source: IAM-07
-  target: BER.6.5
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-07 → ISO → Grundschutz++ BER.6.5.'
-- source: IAM-07
-  target: BES.2.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ BES.2.2.'
-- source: IAM-07
-  target: BES.2.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ BES.2.3.'
-- source: IAM-07
-  target: GC.7.1.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ GC.7.1.1.'
-- source: IAM-07
-  target: GC.7.1.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ GC.7.1.2.'
 - source: IAM-07
   target: KONF.11.1
   relationship: subset
@@ -1610,11 +1458,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-07 → ISO → Grundschutz++ KONF.5.1.'
-- source: IAM-07
-  target: PERF.2.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 IAM-07 → ISO → Grundschutz++ PERF.2.1.'
 - source: IAM-08
   target: BER.3.19
   relationship: subset
@@ -1639,12 +1482,20 @@ mappings:
   target: KONF.11.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-08 → ISO → Grundschutz++ KONF.11.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Authentifizierung
+    vor Zugriff; B nur für Anwendungen, ohne MFA-Pflicht und Richtlinie. Beleg BSI C5:2026: „authenticate users
+    of the cloud service provider“ Beleg Grundschutz++: „Zugriffe auf schützenswerte Daten ... authentifizieren“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-08 → ISO → Grundschutz++ KONF.11.1.)'
+  review_status: approved
 - source: IAM-08
   target: KONF.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-08 → ISO → Grundschutz++ KONF.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Authentifizierung
+    beim Zugriff auf Systeme; B ohne MFA-Pflicht und Richtlinie, daher Teilmenge. Beleg BSI C5:2026: „authenticate
+    users of the cloud service provider“ Beleg Grundschutz++: „den Zugriff auf das System ... authentifizieren“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-08 → ISO → Grundschutz++ KONF.5.1.)'
+  review_status: approved
 - source: IAM-08
   target: SENS.4.1
   relationship: subset
@@ -1661,11 +1512,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.17): BSI C5:2026 IAM-08 → ISO → Grundschutz++ SENS.4.1.6.'
 - source: IAM-09
-  target: ARCH.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-09 → ISO → Grundschutz++ ARCH.4.1.'
-- source: IAM-09
   target: BER.3.19
   relationship: subset
   confidence: medium
@@ -1676,15 +1522,15 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-09 → ISO → Grundschutz++ BER.3.5.'
 - source: IAM-09
-  target: BER.4.1.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-09 → ISO → Grundschutz++ BER.4.1.2.'
-- source: IAM-09
   target: BER.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-09 → ISO → Grundschutz++ BER.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen ein geordnetes,
+    geschütztes Verfahren zur Ausgabe von Authentifizierungsmitteln; Passwortregeln und Speicherung fehlen in B.
+    Beleg BSI C5:2026: „allocation of authentication information“ Beleg Grundschutz++: „initialen Ausgabe oder Registrierung
+    von Authentifizierungsmitteln“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-09 →
+    ISO → Grundschutz++ BER.5.1.)'
+  review_status: approved
 - source: IAM-09
   target: BER.5.3
   relationship: subset
@@ -1706,11 +1552,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2, A.8.5): BSI C5:2026 IAM-09 → ISO → Grundschutz++ BER.6.5.'
 - source: IAM-09
-  target: GEB.3.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.15): BSI C5:2026 IAM-09 → ISO → Grundschutz++ GEB.3.3.'
-- source: IAM-09
   target: KONF.11.1
   relationship: partial_overlap
   confidence: medium
@@ -1720,11 +1561,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.5): BSI C5:2026 IAM-09 → ISO → Grundschutz++ KONF.5.1.'
-- source: IAM-09
-  target: SENS.10.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.2): BSI C5:2026 IAM-09 → ISO → Grundschutz++ SENS.10.2.'
 - source: IAM-09
   target: SENS.4.1
   relationship: subset
@@ -1764,12 +1600,22 @@ mappings:
   target: GC.5.1.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 OIS-02 → ISO → Grundschutz++ GC.5.1.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen eine Sicherheitsleitlinie
+    mit Zielen, Strategie und Organisation; Bekanntgabe an Kunden fehlt in B. Beleg BSI C5:2026: „Top management
+    of the cloud service provider has adopted an information security policy“ Beleg Grundschutz++: „MUSS eine für
+    die Institution passende Sicherheitsleitlinie festlegen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.1):
+    BSI C5:2026 OIS-02 → ISO → Grundschutz++ GC.5.1.3.)'
+  review_status: approved
 - source: OIS-02
   target: GC.5.1.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 OIS-02 → ISO → Grundschutz++ GC.5.1.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Verabschiedung
+    der Sicherheitsleitlinie durch die oberste Leitung; B ist genau dieser Teil. Beleg BSI C5:2026: „Top management
+    of the cloud service provider has adopted an information security policy“ Beleg Grundschutz++: „durch die Institutionsleitung
+    autorisieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 OIS-02 → ISO → Grundschutz++
+    GC.5.1.4.)'
+  review_status: approved
 - source: OIS-02
   target: GC.9.1
   relationship: subset
@@ -1789,7 +1635,12 @@ mappings:
   target: BES.1.7
   relationship: partial_overlap
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.23): BSI C5:2026 OIS-03 → ISO → Grundschutz++ BES.1.7.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen klar geregelte
+    geteilte Verantwortung zwischen Cloud-Anbieter und Kunde; B aus Kundensicht, daher nur Teilüberdeckung. Beleg
+    BSI C5:2026: „clearly defines the responsibilities between both parties“ Beleg Grundschutz++: „die geteilte
+    Verantwortung vereinbaren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.23): BSI C5:2026 OIS-03 → ISO
+    → Grundschutz++ BES.1.7.)'
+  review_status: approved
 - source: OIS-03
   target: BES.2.2
   relationship: partial_overlap
@@ -1844,32 +1695,17 @@ mappings:
   target: DET.5.8
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.7): BSI C5:2026 OIS-05 → ISO → Grundschutz++ DET.5.8.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Auswertung von
+    Bedrohungsinformationen auf Relevanz; Einbindung ins Risikomanagement ist in B nur optional. Beleg BSI C5:2026:
+    „collects information from selected internal and external sources“ Beleg Grundschutz++: „Bedrohungsinformationen
+    ... in die Risikomanagementprozesse einzubeziehen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.7): BSI
+    C5:2026 OIS-05 → ISO → Grundschutz++ DET.5.8.)'
+  review_status: approved
 - source: OIS-05
   target: DET.5.8.1
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.7): BSI C5:2026 OIS-05 → ISO → Grundschutz++ DET.5.8.1.'
-- source: OIS-05
-  target: GC.9.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2026 OIS-05 → ISO → Grundschutz++ GC.9.1.'
-- source: OIS-05
-  target: GC.9.1.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2026 OIS-05 → ISO → Grundschutz++ GC.9.1.1.'
-- source: OIS-06
-  target: GC.9.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2026 OIS-06 → ISO → Grundschutz++ GC.9.1.'
-- source: OIS-06
-  target: GC.9.1.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.5): BSI C5:2026 OIS-06 → ISO → Grundschutz++ GC.9.1.1.'
 - source: OIS-10
   target: GC.10.1.2
   relationship: subset
@@ -1910,21 +1746,16 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2026 OPS-01 → ISO → Grundschutz++ DET.4.17.'
-- source: OPS-01
-  target: KONF.9.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2026 OPS-01 → ISO → Grundschutz++ KONF.9.1.'
-- source: OPS-01
-  target: KONF.9.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.6): BSI C5:2026 OPS-01 → ISO → Grundschutz++ KONF.9.2.'
 - source: OPS-04
   target: KONF.7.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.7): BSI C5:2026 OPS-04 → ISO → Grundschutz++ KONF.7.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Betrieb von Schadcodeschutz
+    auf Systemen; B setzt einen Teil um, die Richtlinie selbst fehlt. Beleg BSI C5:2026: „Operating protection programmes
+    on system components“ Beleg Grundschutz++: „automatische Prüfung auf Schadcode bei Installation oder Öffnung
+    von Dateien“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.7): BSI C5:2026 OPS-04 → ISO → Grundschutz++
+    KONF.7.1.)'
+  review_status: approved
 - source: OPS-04
   target: KONF.7.2
   relationship: subset
@@ -1945,11 +1776,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.7): BSI C5:2026 OPS-04 → ISO → Grundschutz++ KONF.7.6.'
-- source: OPS-04
-  target: SENS.3.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.7): BSI C5:2026 OPS-04 → ISO → Grundschutz++ SENS.3.1.'
 - source: OPS-06
   target: NOT.1.1.4
   relationship: partial_overlap
@@ -1999,7 +1825,12 @@ mappings:
   target: NOT.4.6
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2026 OPS-06 → ISO → Grundschutz++ NOT.4.6.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geschützte Aufbewahrung
+    von Sicherungen; entspricht Teilaspekt 3 in A. Beleg BSI C5:2026: „Secure storage, transfer, management and
+    disposal of backup data“ Beleg Grundschutz++: „vor Verlust, Manipulation, versehentlicher Löschung oder unbefugtem
+    Zugriff bewahrt“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2026 OPS-06 → ISO → Grundschutz++
+    NOT.4.6.)'
+  review_status: approved
 - source: OPS-06
   target: NOT.4.7
   relationship: subset
@@ -2009,7 +1840,12 @@ mappings:
   target: NOT.4.8
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2026 OPS-06 → ISO → Grundschutz++ NOT.4.8.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Verschlüsselung
+    der Datensicherung nach anerkanntem Stand; Teilaspekt 2 in A. Beleg BSI C5:2026: „Data is backed up in encrypted,
+    state of the art form“ Beleg Grundschutz++: „SOLLTE die Datensicherung durch [einen anerkannten kryptographischen
+    Algorithmus] verschlüsseln“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.13): BSI C5:2026 OPS-06 → ISO
+    → Grundschutz++ NOT.4.8.)'
+  review_status: approved
 - source: OPS-10
   target: DET.3.1
   relationship: subset
@@ -2040,21 +1876,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 OPS-13 → ISO → Grundschutz++ DET.4.11.'
-- source: OPS-13
-  target: DET.4.12
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 OPS-13 → ISO → Grundschutz++ DET.4.12.'
-- source: OPS-13
-  target: DET.4.13
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 OPS-13 → ISO → Grundschutz++ DET.4.13.'
-- source: OPS-13
-  target: DET.4.14
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 OPS-13 → ISO → Grundschutz++ DET.4.14.'
 - source: OPS-13
   target: DET.4.2
   relationship: subset
@@ -2114,12 +1935,21 @@ mappings:
   target: DET.5.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Verfahren und
+    Regelungen zur Erkennung und Behandlung von Schwachstellen; A ist detaillierter. Beleg BSI C5:2026: „Regular
+    (proactive) identification of vulnerabilities through suitable measures, including vulnerability scans and penetration
+    tests“ Beleg Grundschutz++: „Verfahren und Regelungen zur Erkennung und Behandlung von Schwachstellen verankern“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.1.)'
+  review_status: approved
 - source: OPS-18
   target: DET.5.10
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.10.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geregeltes Einspielen
+    von Sicherheitspatches; Teilaspekt 4 in A. Beleg BSI C5:2026: „Deployment of Security Patches“ Beleg Grundschutz++:
+    „zeitnahes Patchmanagement verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18
+    → ISO → Grundschutz++ DET.5.10.)'
+  review_status: approved
 - source: OPS-18
   target: DET.5.2
   relationship: subset
@@ -2129,12 +1959,21 @@ mappings:
   target: DET.5.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen geregelte Schwachstellenscans
+    mit Behandlung der Funde; Teilaspekt 1 in A. Beleg BSI C5:2026: „vulnerability scans and penetration tests“
+    Beleg Grundschutz++: „Vorgehensweise zum Scan nach Schwachstellen einschließlich deren Auswertung und Behandlung
+    verankern“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.3.)'
+  review_status: approved
 - source: OPS-18
   target: DET.5.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide sehen regelmäßige Penetrationstests
+    zur Schwachstellenerkennung vor; Teilaspekt 1 in A, B regelt Durchführung statt Richtlinie. Beleg BSI C5:2026:
+    „vulnerability scans and penetration tests“ Beleg Grundschutz++: „die tatsächliche Abwehrfähigkeit nach [einer
+    anerkannten Vorgehensweise] [regelmäßig] überprüfen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.8):
+    BSI C5:2026 OPS-18 → ISO → Grundschutz++ DET.5.4.)'
+  review_status: approved
 - source: OPS-18
   target: DET.5.9
   relationship: subset
@@ -2164,7 +2003,13 @@ mappings:
   target: DET.5.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-22 → ISO → Grundschutz++ DET.5.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen regelmäßige Penetrationstests
+    nach festgelegter Vorgehensweise; Qualifikation, Testpläne und CVSS-Bewertung fehlen in B. Beleg BSI C5:2026:
+    „performs penetration tests by qualified internal personnel or external penetration testers at least once a
+    year“ Beleg Grundschutz++: „die tatsächliche Abwehrfähigkeit nach [einer anerkannten Vorgehensweise] [regelmäßig]
+    überprüfen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 OPS-22 → ISO → Grundschutz++
+    DET.5.4.)'
+  review_status: approved
 - source: OPS-22
   target: DET.5.9
   relationship: subset
@@ -2179,12 +2024,22 @@ mappings:
   target: KONF.10.5
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.9): BSI C5:2026 OPS-26 → ISO → Grundschutz++ KONF.10.5.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Überwachung der
+    Konfiguration gegen dokumentierte Vorgaben; B nur für Anwendungen, ohne Meldepflicht. Beleg BSI C5:2026: „monitoring
+    measures to ensure system components comply with hardening specifications“ Beleg Grundschutz++: „Übereinstimmung
+    der tatsächlichen Konfiguration mit dem Referenzzustand [regelmäßig] überprüfen“ (Herkunft: Abgeleitet über
+    ISO/IEC 27001:2022 (A.8.9): BSI C5:2026 OPS-26 → ISO → Grundschutz++ KONF.10.5.)'
+  review_status: approved
 - source: OPS-26
   target: KONF.2.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.9): BSI C5:2026 OPS-26 → ISO → Grundschutz++ KONF.2.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen dokumentierte
+    Härtungs- bzw. Grundkonfiguration je System; Überwachung und Umsetzung fehlen in B. Beleg BSI C5:2026: „The
+    hardening requirements for each system component are documented“ Beleg Grundschutz++: „dokumentierten Ausgangszustand,
+    der alle sicherheitsrelevanten Einstellungen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.9): BSI C5:2026
+    OPS-26 → ISO → Grundschutz++ KONF.2.1.)'
+  review_status: approved
 - source: OPS-26
   target: KONF.2.1.1
   relationship: subset
@@ -2194,22 +2049,12 @@ mappings:
   target: KONF.2.5
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.9): BSI C5:2026 OPS-26 → ISO → Grundschutz++ KONF.2.5.'
-- source: OPS-30
-  target: ASST.2.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.12): BSI C5:2026 OPS-30 → ISO → Grundschutz++ ASST.2.4.'
-- source: OPS-30
-  target: ASST.3.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.13): BSI C5:2026 OPS-30 → ISO → Grundschutz++ ASST.3.3.'
-- source: OPS-30
-  target: ASST.3.4
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.13): BSI C5:2026 OPS-30 → ISO → Grundschutz++ ASST.3.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen, die tatsächliche
+    Konfiguration laufend gegen dokumentierte Vorgaben zu prüfen; B deckt den Überwachungsteil der Härtung ab. Beleg
+    BSI C5:2026: „monitoring measures to ensure system components comply with hardening specifications“ Beleg Grundschutz++:
+    „Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand [regelmäßig] überprüfen“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.8.9): BSI C5:2026 OPS-26 → ISO → Grundschutz++ KONF.2.5.)'
+  review_status: approved
 - source: PI-03
   target: ASST.7.2
   relationship: subset
@@ -2219,12 +2064,22 @@ mappings:
   target: ASST.7.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.10): BSI C5:2026 PI-03 → ISO → Grundschutz++ ASST.7.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide fordern forensisch nicht
+    rekonstruierbares Löschen; Vertragsende und Löschnachweis für den Kunden deckt B nicht ab, passt zu subset.
+    Beleg BSI C5:2026: „deletion procedures prevent recovery by forensic means“ Beleg Grundschutz++: „Daten so zu
+    entfernen, dass sie mit vertretbarem Aufwand (auch forensisch) nicht mehr rekonstruierbar sind“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.8.10): BSI C5:2026 PI-03 → ISO → Grundschutz++ ASST.7.3.)'
+  review_status: approved
 - source: PI-03
   target: ASST.7.3.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.10): BSI C5:2026 PI-03 → ISO → Grundschutz++ ASST.7.3.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide fordern ein Verfahren zur
+    endgültigen, nicht wiederherstellbaren Löschung; Nachweis an den Kunden fehlt in B. Beleg BSI C5:2026: „The
+    deletion of the cloud service customer data“ Beleg Grundschutz++: „nachvollziehbarer, dokumentierter technischer
+    und prozessualer Ablauf zur endgültigen Entfernung“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.8.10):
+    BSI C5:2026 PI-03 → ISO → Grundschutz++ ASST.7.3.2.)'
+  review_status: approved
 - source: PI-03
   target: BES.6.2
   relationship: subset
@@ -2269,47 +2124,60 @@ mappings:
   target: GEB.3.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++ GEB.3.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Authentifizierung
+    vor physischem Zutritt; B deckt diesen Teilaspekt der Zutrittskontrolle ab. Beleg BSI C5:2026: „Authentication
+    with at least one factor for access to any non-public area“ Beleg Grundschutz++: „Zutritte im Einklang mit den
+    Festlegungen des Identitäts- und Berechtigungsmanagements authentifizieren“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++ GEB.3.3.)'
+  review_status: approved
 - source: PS-04
   target: GEB.3.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++ GEB.3.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Authentifizierung
+    beim Zutritt; B konkretisiert sie als automatisierte Zugangskontrollanlage, Teilaspekt von A. Beleg BSI C5:2026:
+    „Authentication with at least one factor for access to any non-public area“ Beleg Grundschutz++: „Zutritte durch
+    [einen automatiserten Mechanismus] im Einklang mit den Festlegungen des Identitäts- und Berechtigungsmanagements
+    authentifizieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++
+    GEB.3.3.1.)'
+  review_status: approved
 - source: PS-04
   target: GEB.3.3.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++ GEB.3.3.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide regeln kontrollierten Zutritt
+    externer Personen; B leistet Autorisierung und Nachvollziehbarkeit, einen Teil des Besucheraspekts in A. Beleg
+    BSI C5:2026: „measures that ensure identification and tracking of every indi“ Beleg Grundschutz++: „nachvollziehbar
+    bleibt, wer sich wann und aus welchem Grund im Gebäude aufgehalten hat“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022
+    (A.7.2): BSI C5:2026 PS-04 → ISO → Grundschutz++ GEB.3.3.3.)'
+  review_status: approved
 - source: PS-05
   target: GEB.10.2
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.2.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen baulichen und
+    technischen Brandschutz für Gebäude; B deckt den Brandteil von A ab. Beleg BSI C5:2026: „protected from fire,
+    smoke, lightning and unwanted water“ Beleg Grundschutz++: „Brandschutz nach den entsprechenden Normen verankern“
+    (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.2.)'
+  review_status: approved
 - source: PS-05
   target: GEB.10.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen physische Schutzmaßnahmen
+    gegen Überflutung und Regen; B deckt den Wasserteil von A ab. Beleg BSI C5:2026: „protect against flooding“
+    Beleg Grundschutz++: „physische Schutzmaßnahme vor Wasser nach den entsprechenden Normen installieren“ (Herkunft:
+    Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.3.)'
+  review_status: approved
 - source: PS-05
   target: GEB.10.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.4.'
-- source: PS-05
-  target: GEB.5.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.5.2.'
-- source: PS-05
-  target: GEB.6.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.6.2.'
-- source: PS-05
-  target: GEB.6.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.6.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen umgesetzten Blitzschutz
+    für Gebäude; B deckt den Blitzteil von A ab. Beleg BSI C5:2026: „protect against lightning and overvoltage damage“
+    Beleg Grundschutz++: „Blitzschutzeinrichtungen nach [einem anerkannten Standard] installieren“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.10.4.)'
+  review_status: approved
 - source: PS-05
   target: GEB.8.3
   relationship: subset
@@ -2319,27 +2187,16 @@ mappings:
   target: GEB.9.4
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.9.4.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen Schutz vor Überspannungsschäden;
+    B deckt diesen Teil ab, allerdings nur als KANN und ohne Blitzschutz. Beleg BSI C5:2026: „protect against lightning
+    and overvoltage damage“ Beleg Grundschutz++: „Überspannungsschutzeinrichtungen installieren“ (Herkunft: Abgeleitet
+    über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-05 → ISO → Grundschutz++ GEB.9.4.)'
+  review_status: approved
 - source: PS-06
   target: GEB.10.1
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.11): BSI C5:2026 PS-06 → ISO → Grundschutz++ GEB.10.1.'
-- source: PS-06
-  target: GEB.5.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-06 → ISO → Grundschutz++ GEB.5.2.'
-- source: PS-06
-  target: GEB.6.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-06 → ISO → Grundschutz++ GEB.6.2.'
-- source: PS-06
-  target: GEB.6.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-06 → ISO → Grundschutz++ GEB.6.3.'
 - source: PS-06
   target: GEB.9.1
   relationship: subset
@@ -2349,7 +2206,12 @@ mappings:
   target: GEB.9.1.3
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.11): BSI C5:2026 PS-06 → ISO → Grundschutz++ GEB.9.1.3.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen redundante Stromversorgung,
+    etwa per USV; Kühlung, Leitungsschutz und Tests aus A fehlen, passt zu subset. Beleg BSI C5:2026: „uninterruptible
+    power supplies (UPSes) and emergency power supplies“ Beleg Grundschutz++: „redundante Stromversorgung für [eine
+    Stützzeit] installieren“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.7.11): BSI C5:2026 PS-06 → ISO → Grundschutz++
+    GEB.9.1.3.)'
+  review_status: approved
 - source: PS-07
   target: GEB.10.2
   relationship: subset
@@ -2365,36 +2227,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.10.4.'
-- source: PS-07
-  target: GEB.5.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.5.2.'
-- source: PS-07
-  target: GEB.6.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.6.2.'
-- source: PS-07
-  target: GEB.6.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.8): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.6.3.'
-- source: PS-07
-  target: GEB.8.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.8.3.'
-- source: PS-07
-  target: GEB.9.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.5): BSI C5:2026 PS-07 → ISO → Grundschutz++ GEB.9.4.'
-- source: PS-08
-  target: ARCH.3.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.7.6): BSI C5:2026 PS-08 → ISO → Grundschutz++ ARCH.3.2.'
 - source: PS-08
   target: GEB.4.2
   relationship: partial_overlap
@@ -2451,21 +2283,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.8): BSI C5:2026 PSS-02 → ISO → Grundschutz++ DET.5.9.'
 - source: PSS-12
-  target: ASST.2.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ ASST.2.1.'
-- source: PSS-12
-  target: ASST.3.7
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ ASST.3.7.'
-- source: PSS-12
-  target: ASST.3.8
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ ASST.3.8.'
-- source: PSS-12
   target: BES.2.2
   relationship: partial_overlap
   confidence: medium
@@ -2475,21 +2292,6 @@ mappings:
   relationship: partial_overlap
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ BES.2.3.'
-- source: PSS-12
-  target: GC.7.1.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ GC.7.1.1.'
-- source: PSS-12
-  target: GC.7.1.2
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ GC.7.1.2.'
-- source: PSS-12
-  target: PERF.2.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.34): BSI C5:2026 PSS-12 → ISO → Grundschutz++ PERF.2.1.'
 - source: SIM-01
   target: DET.2.1
   relationship: subset
@@ -2499,52 +2301,17 @@ mappings:
   target: REA.1.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.24): BSI C5:2026 SIM-01 → ISO → Grundschutz++ REA.1.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen festgelegte Verfahren
+    und Regelungen zur Behandlung von Sicherheitsvorfällen; CSIRT und Kundeninformation gehen über B hinaus. Beleg
+    BSI C5:2026: „ensure a fast, effective and proper response to all known security incidents“ Beleg Grundschutz++:
+    „Verfahren und Regelungen zur Behandlung von Sicherheitsvorfällen verankern“ (Herkunft: Abgeleitet über ISO/IEC
+    27001:2022 (A.5.24): BSI C5:2026 SIM-01 → ISO → Grundschutz++ REA.1.1.)'
+  review_status: approved
 - source: SIM-01
   target: REA.1.3
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.24): BSI C5:2026 SIM-01 → ISO → Grundschutz++ REA.1.3.'
-- source: SIM-02
-  target: DET.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.1.'
-- source: SIM-02
-  target: DET.4.11
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.11.'
-- source: SIM-02
-  target: DET.4.12
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.12.'
-- source: SIM-02
-  target: DET.4.13
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.13.'
-- source: SIM-02
-  target: DET.4.14
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.14.'
-- source: SIM-02
-  target: DET.4.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.2.'
-- source: SIM-02
-  target: DET.4.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.3.'
-- source: SIM-02
-  target: DET.4.6
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.8.16): BSI C5:2026 SIM-02 → ISO → Grundschutz++ DET.4.6.'
 - source: SIM-02
   target: REA.2.1
   relationship: subset
@@ -2576,11 +2343,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.6.8): BSI C5:2026 SIM-03 → ISO → Grundschutz++ SENS.2.8.'
 - source: SIM-04
-  target: DET.6.1
-  relationship: equivalent
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.25): BSI C5:2026 SIM-04 → ISO → Grundschutz++ DET.6.1.'
-- source: SIM-04
   target: REA.2.5
   relationship: subset
   confidence: medium
@@ -2590,11 +2352,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.28): BSI C5:2026 SIM-04 → ISO → Grundschutz++ REA.2.5.1.'
-- source: SIM-04
-  target: REA.2.5.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.28): BSI C5:2026 SIM-04 → ISO → Grundschutz++ REA.2.5.2.'
 - source: SIM-05
   target: DET.2.1
   relationship: equivalent
@@ -2605,16 +2362,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): BSI C5:2026 SIM-05 → ISO → Grundschutz++ REA.2.1.'
-- source: SIM-05
-  target: REA.2.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): BSI C5:2026 SIM-05 → ISO → Grundschutz++ REA.2.2.'
-- source: SIM-05
-  target: REA.2.6
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.26): BSI C5:2026 SIM-05 → ISO → Grundschutz++ REA.2.6.'
 - source: SIM-05
   target: SENS.2.8
   relationship: equivalent
@@ -2640,11 +2387,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-01 → ISO → Grundschutz++ GC.9.1.'
-- source: SP-01
-  target: PERF.1.3
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-01 → ISO → Grundschutz++ PERF.1.3.'
 - source: SP-02
   target: GC.5.1.3
   relationship: subset
@@ -2656,40 +2398,10 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-02 → ISO → Grundschutz++ GC.5.1.4.'
 - source: SP-02
-  target: GC.9.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-02 → ISO → Grundschutz++ GC.9.1.'
-- source: SP-02
   target: PERF.1.3
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-02 → ISO → Grundschutz++ PERF.1.3.'
-- source: SP-03
-  target: GC.5.1.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-03 → ISO → Grundschutz++ GC.5.1.3.'
-- source: SP-03
-  target: GC.5.1.4
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-03 → ISO → Grundschutz++ GC.5.1.4.'
-- source: SP-03
-  target: GC.9.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-03 → ISO → Grundschutz++ GC.9.1.'
-- source: SP-03
-  target: PERF.1.3
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.1): BSI C5:2026 SP-03 → ISO → Grundschutz++ PERF.1.3.'
-- source: SP-03
-  target: PERF.2.1
-  relationship: partial_overlap
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.36): BSI C5:2026 SP-03 → ISO → Grundschutz++ PERF.2.1.'
 - source: SSO-01
   target: BES.1.3
   relationship: subset
@@ -2706,26 +2418,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.19): BSI C5:2026 SSO-01 → ISO → Grundschutz++ BES.5.4.'
 - source: SSO-02
-  target: BES.4.4
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 SSO-02 → ISO → Grundschutz++ BES.4.4.'
-- source: SSO-02
-  target: BES.5.11
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 SSO-02 → ISO → Grundschutz++ BES.5.11.'
-- source: SSO-02
-  target: BES.5.12
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 SSO-02 → ISO → Grundschutz++ BES.5.12.'
-- source: SSO-02
-  target: BES.5.2
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.20): BSI C5:2026 SSO-02 → ISO → Grundschutz++ BES.5.2.'
-- source: SSO-02
   target: BES.5.3
   relationship: subset
   confidence: medium
@@ -2741,16 +2433,6 @@ mappings:
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.1.3.1.'
 - source: SSO-03
-  target: BES.4.5
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.4.5.'
-- source: SSO-03
-  target: BES.4.5.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.4.5.1.'
-- source: SSO-03
   target: BES.4.8
   relationship: subset
   confidence: medium
@@ -2760,16 +2442,6 @@ mappings:
   relationship: subset
   confidence: medium
   rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.5.6.3.'
-- source: SSO-03
-  target: BES.7.4.12
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.7.4.12.'
-- source: SSO-03
-  target: BES.7.4.4.1
-  relationship: subset
-  confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.21): BSI C5:2026 SSO-03 → ISO → Grundschutz++ BES.7.4.4.1.'
 - source: SSO-05
   target: BES.5.11
   relationship: subset
@@ -2784,7 +2456,12 @@ mappings:
   target: DLS.3.1
   relationship: subset
   confidence: medium
-  rationale: 'Abgeleitet über ISO/IEC 27001:2022 (A.5.22): BSI C5:2026 SSO-05 → ISO → Grundschutz++ DLS.3.1.'
+  rationale: 'Zentral geprüft 2026-12-25 (zwei unabhängige Urteile auf Volltext): Beide verlangen regelmäßige Überprüfung,
+    ob Dienstleister Sicherheitsvorgaben einhalten; A ist detaillierter, passt zu subset. Beleg BSI C5:2026: „monitors
+    compliance with information security requirements“ Beleg Grundschutz++: „SOLLTE die Einhaltung der Sicherheitsvorgaben
+    durch den Dienstleister [regelmäßig] überprüfen“ (Herkunft: Abgeleitet über ISO/IEC 27001:2022 (A.5.22): BSI
+    C5:2026 SSO-05 → ISO → Grundschutz++ DLS.3.1.)'
+  review_status: approved
 - source: SSO-05
   target: DLS.3.2
   relationship: subset

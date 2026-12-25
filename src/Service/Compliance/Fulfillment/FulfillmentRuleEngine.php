@@ -380,18 +380,39 @@ class FulfillmentRuleEngine implements ResetInterface
         $sources = [];
         foreach ($this->mappingRepository->findMappingsToRequirement($requirement) as $mapping) {
             $source = $mapping->getSourceRequirement();
-            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant)) {
+            if ($source instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && !$mapping->isHeuristic()) {
                 $sources[] = [$source, $mapping];
             }
         }
         foreach ($this->mappingRepository->findMappingsFromRequirement($requirement) as $mapping) {
             $target = $mapping->getTargetRequirement();
-            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant)) {
+            if ($mapping->isBidirectional() && $target instanceof ComplianceRequirement && $this->visibleTo($mapping, $tenant) && !$mapping->isHeuristic()) {
                 $sources[] = [$target, $mapping];
             }
         }
 
         return $sources;
+    }
+
+    /**
+     * Derived pairs that point at this requirement but do not count (hint only): the number the page names when
+     * a value is missing or lower than the old derived one.
+     */
+    public function derivedHintCount(ComplianceRequirement $requirement, Tenant $tenant): int
+    {
+        $count = 0;
+        foreach ($this->mappingRepository->findMappingsToRequirement($requirement) as $mapping) {
+            if ($mapping->isHeuristic() && $this->visibleTo($mapping, $tenant)) {
+                ++$count;
+            }
+        }
+        foreach ($this->mappingRepository->findMappingsFromRequirement($requirement) as $mapping) {
+            if ($mapping->isBidirectional() && $mapping->isHeuristic() && $this->visibleTo($mapping, $tenant)) {
+                ++$count;
+            }
+        }
+
+        return $count;
     }
 
     /** A mapping owned by another organisation (tenant-uploaded requirement) never counts. */
