@@ -91,6 +91,38 @@ final class ActionButtonsByRightTest extends WebTestCase
         self::assertCount(1, $page->filter($delete));
     }
 
+    #[Test]
+    public function correctiveActionEditIsForManagersAndTheResponsibleOnly(): void
+    {
+        $id = $this->action->getId();
+        $edit = '/de/corrective-action/' . $id . '/edit';
+        $button = 'a[href$="/' . $id . '/edit"]';
+
+        $this->client->loginUser($this->user('ROLE_USER'));
+        $page = $this->client->request('GET', '/de/corrective-action/' . $id);
+        self::assertCount(0, $page->filter($button));
+        $this->client->request('GET', $edit);
+        self::assertResponseStatusCodeSame(403);
+
+        // The one-person organisation: its ISB/CISO/DPO holds a manager role by the hierarchy.
+        foreach (['ROLE_MANAGER', 'ROLE_ISB', 'ROLE_CISO'] as $role) {
+            $this->client->loginUser($this->user($role));
+            $page = $this->client->request('GET', '/de/corrective-action/' . $id);
+            self::assertCount(1, $page->filter($button), $role);
+            $this->client->request('GET', $edit);
+            self::assertResponseIsSuccessful($role);
+        }
+
+        $responsible = $this->user('ROLE_USER');
+        $this->em->getRepository(CorrectiveAction::class)->find($id)->setResponsiblePersonUser($responsible);
+        $this->em->flush();
+        $this->client->loginUser($responsible);
+        $page = $this->client->request('GET', '/de/corrective-action/' . $id);
+        self::assertCount(1, $page->filter($button));
+        $this->client->request('GET', $edit);
+        self::assertResponseIsSuccessful();
+    }
+
     private function user(string $role): User
     {
         $user = (new User())->setEmail('btn_' . uniqid() . '@example.com')->setFirstName('Btn')->setLastName('Test')

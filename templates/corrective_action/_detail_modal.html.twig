@@ -75,7 +75,7 @@
                 data-action="fa-form-modal#close">
             <span class="fa-cyber-btn__label">{{ 'common.close'|trans({}, 'messages') }}</span>
         </button>
-        {% if is_granted('ROLE_USER') %}
+        {% if is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', action) %}
             <a href="{{ path('app_corrective_action_edit', {id: action.id}) }}"
                data-turbo-frame="fa-form-modal"
                class="fa-cyber-btn fa-cyber-btn--md">
