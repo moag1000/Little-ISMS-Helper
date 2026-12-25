@@ -33,7 +33,7 @@ use App\Attribute\ApiReadOnlyEvidence;
  * - Art. 21: Right to object
  * - Art. 22: Right not to be subject to automated decision-making
  *
- * Art. 12(3): Response deadline is 30 days, extendable to 90 days.
+ * Art. 12(3): Response deadline is one month, extendable by two further months (calendar months, App\Util\LegalPeriod).
  */
 #[ORM\Entity(repositoryClass: DataSubjectRequestRepository::class), \App\Attribute\ResponsibilityGrantsAuthority]
 #[ORM\Table(name: 'data_subject_request')]
@@ -170,7 +170,7 @@ class DataSubjectRequest
     private ?DateTimeImmutable $receivedAt = null;
 
     /**
-     * Legal deadline for response (Art. 12(3): receivedAt + 30 days)
+     * Legal deadline for response (Art. 12(3): receivedAt + 1 month)
      * Calculated automatically in PrePersist
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
@@ -224,7 +224,7 @@ class DataSubjectRequest
     private ?\DateTimeImmutable $responseAt = null;
 
     /**
-     * Extended deadline (Art. 12(3): receivedAt + 90 days max)
+     * Extended deadline (Art. 12(3): receivedAt + 3 months max)
      */
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $extendedDeadlineAt = null;
@@ -336,9 +336,9 @@ class DataSubjectRequest
     {
         $this->createdAt = new DateTimeImmutable();
 
-        // Calculate deadline: receivedAt + 30 days (Art. 12(3) GDPR)
+        // Calculate deadline: receivedAt + 1 month (Art. 12(3) GDPR)
         if ($this->receivedAt instanceof DateTimeImmutable && $this->deadlineAt === null) {
-            $this->deadlineAt = $this->receivedAt->modify('+30 days');
+            $this->deadlineAt = \App\Util\LegalPeriod::addMonths($this->receivedAt, 1);
         }
     }
 
