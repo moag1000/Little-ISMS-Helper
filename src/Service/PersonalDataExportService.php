@@ -6,9 +6,14 @@ namespace App\Service;
 
 use App\Entity\Consent;
 use App\Entity\DataSubjectRequest;
+use App\Entity\Person;
+use App\Entity\PhysicalAccessLog;
 use App\Entity\Tenant;
+use App\Entity\User;
 use App\Repository\ConsentRepository;
 use App\Repository\DataSubjectRequestRepository;
+use App\Repository\PersonRepository;
+use App\Repository\UserRepository;
 use DateTimeImmutable;
 
 /**
@@ -18,8 +23,8 @@ use DateTimeImmutable;
  *
  * The previous bulkExport() only dumped request-administration metadata — it
  * never produced the subject's actual data. This service aggregates the
- * personal data this ISMS tool genuinely holds about the subject (their consent
- * records and their data-subject requests) and ships a checklist of external
+ * personal data this ISMS tool genuinely holds about the subject (consent records,
+ * data-subject requests, person records with their access log, user account) and ships a checklist of external
  * sources a controller must still collect by hand, because the tool is not the
  * system of record for operational PII. Honest scope beats a false "complete"
  * claim.
@@ -44,6 +49,8 @@ final class PersonalDataExportService
     public function __construct(
         private readonly ConsentRepository $consentRepository,
         private readonly DataSubjectRequestRepository $dataSubjectRequestRepository,
+        private readonly PersonRepository $personRepository,
+        private readonly UserRepository $userRepository,
     ) {
     }
 
@@ -77,6 +84,14 @@ final class PersonalDataExportService
                 'data_subject_requests' => array_map(
                     $this->mapRequest(...),
                     $this->collectRequests($tenant, $email, $name),
+                ),
+                'persons' => array_map(
+                    $this->mapPerson(...),
+                    $this->collectPersons($tenant, $email),
+                ),
+                'user_accounts' => array_map(
+                    $this->mapUser(...),
+                    $this->collectUsers($tenant, $email),
                 ),
             ],
             'manual_sources_checklist' => self::MANUAL_SOURCES,
@@ -129,6 +144,78 @@ final class PersonalDataExportService
         }
 
         return array_values($byId);
+    }
+
+    /**
+     * Persons (visitors, staff, contractors) and their access log, matched by e-mail within the
+     * request's own organisation only — without a tenant nothing is collected here.
+     *
+     * @return list<Person>
+     */
+    private function collectPersons(?Tenant $tenant, ?string $email): array
+    {
+        if (!$tenant instanceof Tenant || $email === null || $email === '') {
+            return [];
+        }
+
+        return array_values($this->personRepository->findBy(['email' => $email, 'tenant' => $tenant]));
+    }
+
+    /**
+     * @return list<User>
+     */
+    private function collectUsers(?Tenant $tenant, ?string $email): array
+    {
+        if (!$tenant instanceof Tenant || $email === null || $email === '') {
+            return [];
+        }
+
+        return array_values($this->userRepository->findBy(['email' => $email, 'tenant' => $tenant]));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function mapPerson(Person $person): array
+    {
+        return [
+            'id' => $person->getId(),
+            'name' => $person->getFullName(),
+            'type' => $person->getPersonType(),
+            'email' => $person->getEmail(),
+            'phone' => $person->getPhone(),
+            'company' => $person->getCompany(),
+            'department' => $person->getDepartment(),
+            'job_title' => $person->getJobTitle(),
+            'badge_id' => $person->getBadgeId(),
+            'access_valid_from' => $person->getAccessValidFrom()?->format(DATE_ATOM),
+            'access_valid_until' => $person->getAccessValidUntil()?->format(DATE_ATOM),
+            'access_log' => array_map(
+                static fn (PhysicalAccessLog $log): array => [
+                    'time' => $log->getAccessTime()?->format(DATE_ATOM),
+                    'type' => $log->getAccessType(),
+                    'location' => $log->getLocation(),
+                    'purpose' => $log->getPurpose(),
+                    'exit_time' => $log->getExitTime()?->format(DATE_ATOM),
+                ],
+                $person->getAccessLogs()->toArray(),
+            ),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function mapUser(User $user): array
+    {
+        return [
+            'id' => $user->getId(),
+            'name' => $user->getFullName(),
+            'email' => $user->getEmail(),
+            'active' => $user->isActive(),
+            'created_at' => $user->getCreatedAt()?->format(DATE_ATOM),
+            'last_login_at' => $user->getLastLoginAt()?->format(DATE_ATOM),
+        ];
     }
 
     /**
