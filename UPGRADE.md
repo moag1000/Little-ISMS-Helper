@@ -305,6 +305,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Freigabeketten der Richtlinienvorlagen nannten Rollen, die es nicht gibt (HR, Recht, Einkauf, Facility, OT, Technik,
   Revision); die Migration entfernt sie, ist keine Rolle übrig, steht der CISO da. Freigegebene Richtlinien ändern sich nicht.
 
+- **Krisenteam und BC-Pläne: eine Liste statt zwei (Migration, automatisch nach dem Deploy).**
+  Das Krisenteam-Formular schrieb die Pläne in eine eigene Tabelle (`crisis_team_bcp`), die Planseite las eine andere
+  (`bc_plan_crisis_team`); ein dort gesetztes Team war auf dem Plan nicht zu sehen. Die Migration übernimmt alle Paare
+  in die Liste des Plans und entfernt die alte Tabelle; es geht nichts verloren. Im Krisenteam-Formular steht das Feld
+  „BC-Pläne“ jetzt auf dieser einen Liste.
+
 - **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
   Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
   Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll

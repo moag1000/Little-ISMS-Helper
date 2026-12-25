@@ -20,7 +20,7 @@ class CrisisTeamTest extends TestCase
 
         $this->assertNotNull($team->getCreatedAt());
         $this->assertInstanceOf(\DateTimeImmutable::class, $team->getCreatedAt());
-        $this->assertEquals(0, $team->getBusinessContinuityPlans()->count());
+        $this->assertEquals(0, $team->getBcPlans()->count());
         $this->assertEquals([], $team->getMembers());
         $this->assertEquals([], $team->getEmergencyContacts());
         $this->assertEquals([], $team->getAvailableResources());
@@ -300,24 +300,27 @@ class CrisisTeamTest extends TestCase
     }
 
     #[Test]
-    public function testAddAndRemoveBusinessContinuityPlan(): void
+    public function testAddAndRemoveBcPlanKeepsBothSidesInSync(): void
     {
         $team = new CrisisTeam();
         $plan = new BusinessContinuityPlan();
 
-        $this->assertEquals(0, $team->getBusinessContinuityPlans()->count());
+        $this->assertEquals(0, $team->getBcPlans()->count());
 
-        $team->addBusinessContinuityPlan($plan);
-        $this->assertEquals(1, $team->getBusinessContinuityPlans()->count());
-        $this->assertTrue($team->getBusinessContinuityPlans()->contains($plan));
+        $team->addBcPlan($plan);
+        $this->assertEquals(1, $team->getBcPlans()->count());
+        $this->assertTrue($team->getBcPlans()->contains($plan));
 
         // Adding the same plan again should not increase count
-        $team->addBusinessContinuityPlan($plan);
-        $this->assertEquals(1, $team->getBusinessContinuityPlans()->count());
+        $team->addBcPlan($plan);
+        $this->assertEquals(1, $team->getBcPlans()->count());
 
-        $team->removeBusinessContinuityPlan($plan);
-        $this->assertEquals(0, $team->getBusinessContinuityPlans()->count());
-        $this->assertFalse($team->getBusinessContinuityPlans()->contains($plan));
+        $this->assertTrue($plan->getCrisisTeams()->contains($team), 'owning side is written too');
+
+        $team->removeBcPlan($plan);
+        $this->assertEquals(0, $team->getBcPlans()->count());
+        $this->assertFalse($plan->getCrisisTeams()->contains($team));
+        $this->assertFalse($team->getBcPlans()->contains($plan));
     }
 
     #[Test]
