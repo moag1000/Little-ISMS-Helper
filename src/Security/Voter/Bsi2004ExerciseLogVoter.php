@@ -20,6 +20,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * DELETE  — ROLE_ADMIN (same tenant)
  *
  * ROLE_SUPER_ADMIN is the only role that crosses tenants.
+ * @extends Voter<string, mixed>
  */
 final class Bsi2004ExerciseLogVoter extends Voter
 {

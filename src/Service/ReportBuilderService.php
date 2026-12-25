@@ -593,6 +593,7 @@ final class ReportBuilderService
         return $count;
     }
 
+    /** @param ServiceEntityRepository<covariant object> $repository */
     private function countOf(ServiceEntityRepository $repository, string $where = '', array $params = []): int
     {
         $qb = $repository->createQueryBuilder('e')->select('COUNT(e.id)');

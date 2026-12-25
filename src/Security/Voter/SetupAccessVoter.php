@@ -14,6 +14,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  * Who may run a setup wizard action: everybody until the setup is complete, afterwards
  * only the super admin. Class-level #[IsGranted(SetupAccessChecker::ACCESS)] on every
  * wizard controller, so a new action is covered without remembering a guard call.
+ * @extends Voter<string, mixed>
  */
 final class SetupAccessVoter extends Voter
 {

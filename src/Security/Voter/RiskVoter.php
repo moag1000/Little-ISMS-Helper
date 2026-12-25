@@ -36,6 +36,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Multi-tenancy:
  * - Implements OWASP A1: Broken Access Control prevention
  * - Tenant validation on all operations
+ * @extends Voter<string, mixed>
  */
 final class RiskVoter extends Voter
 {

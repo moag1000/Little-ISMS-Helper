@@ -23,8 +23,13 @@ use Symfony\Bundle\SecurityBundle\Security;
  * PenTest Finding PT-005: Without this processor, a POST request could
  * set tenant_id to another tenant's ID, creating data in foreign tenants.
  */
+/** @implements ProcessorInterface<mixed, mixed> */
 final readonly class TenantAwareStateProcessor implements ProcessorInterface
 {
+    /**
+     * @param ProcessorInterface<mixed, mixed> $persistProcessor
+     * @param ProcessorInterface<mixed, mixed> $removeProcessor
+     */
     public function __construct(
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire(service: 'api_platform.doctrine.orm.state.persist_processor')]
         private ProcessorInterface $persistProcessor,

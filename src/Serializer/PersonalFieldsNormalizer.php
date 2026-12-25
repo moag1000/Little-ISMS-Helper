@@ -40,6 +40,7 @@ final class PersonalFieldsNormalizer implements NormalizerInterface, NormalizerA
     ) {
     }
 
+    /** @return array<string, mixed>|string|int|float|bool|\ArrayObject<string, mixed>|null */
     public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|ArrayObject|null
     {
         $context[self::ALREADY_CALLED . '_' . spl_object_id($object)] = true;

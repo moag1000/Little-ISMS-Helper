@@ -29,6 +29,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  *
  * A plain account without relation to the chain sees nothing of it; the lists of
  * {@see \App\Controller\WorkflowController} filter with the same attribute.
+ * @extends Voter<string, mixed>
  */
 final class WorkflowInstanceVoter extends Voter
 {

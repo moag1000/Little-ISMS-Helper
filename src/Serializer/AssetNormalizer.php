@@ -42,6 +42,7 @@ class AssetNormalizer implements NormalizerInterface, NormalizerAwareInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string, mixed>|string|int|float|bool|\ArrayObject<string, mixed>|null
      */
     public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|ArrayObject|null
     {

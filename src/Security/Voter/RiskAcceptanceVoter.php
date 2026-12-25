@@ -22,6 +22,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * applied): residual score up to the manager threshold → ROLE_MANAGER,
  * above it → ROLE_TOP_MGMT. Role hierarchy applies, and the approver must
  * belong to the risk's organisation.
+ * @extends Voter<string, mixed>
  */
 final class RiskAcceptanceVoter extends Voter
 {

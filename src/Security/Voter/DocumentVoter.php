@@ -41,6 +41,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * - Ownership tracking through uploadedBy relationship
  * - Tenant-based sharing within organization
  * - Future: Can be extended with document classification and access levels
+ * @extends Voter<string, mixed>
  */
 final class DocumentVoter extends Voter
 {

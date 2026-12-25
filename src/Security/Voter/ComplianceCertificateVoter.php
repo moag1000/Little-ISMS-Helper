@@ -20,6 +20,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *  - CERT_DELETE: ROLE_ADMIN and above.
  *
  * Cross-tenant access is never permitted regardless of role.
+ * @extends Voter<string, mixed>
  */
 final class ComplianceCertificateVoter extends Voter
 {

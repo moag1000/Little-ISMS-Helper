@@ -64,6 +64,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Best Practice:
  * - Use specific voters (AssetVoter, RiskVoter, etc.) for complex entity-specific logic
  * - Use this voter as a fallback for simple entities without special authorization rules
+ * @extends Voter<string, mixed>
  */
 final class EntityVoter extends Voter
 {

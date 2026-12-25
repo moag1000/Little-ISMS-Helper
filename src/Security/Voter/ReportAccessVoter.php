@@ -18,6 +18,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
  * Auditors get the audit package and the certification bundle themselves
  * (read-only exports); top management gets the board one-pager, review
  * output and trend report; every operational persona gets everything.
+ * @extends Voter<string, mixed>
  */
 final class ReportAccessVoter extends Voter
 {

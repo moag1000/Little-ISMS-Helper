@@ -210,6 +210,7 @@ final class OAuthController extends AbstractController
      * the endpoint is no open redirector. Stage 2 errors come back to be sent to the client.
      *
      * @return array{client: OAuthClient, redirect_uri: string, code_challenge: string, state: string, error: ?string}
+     * @param InputBag<string> $in
      */
     private function authorizationRequest(InputBag $in): array
     {

@@ -29,6 +29,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *   BULK_IMPORT_TRIGGER — ROLE_MANAGER+ for the current tenant (subject = null)
  *
  * Multi-tenancy: strict tenant equality check for all subject-bound attributes.
+ * @extends Voter<string, mixed>
  */
 final class BulkImportVoter extends Voter
 {

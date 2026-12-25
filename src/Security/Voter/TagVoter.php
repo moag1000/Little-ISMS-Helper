@@ -26,6 +26,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * manageable only inside its own tenant (only ROLE_SUPER_ADMIN crosses
  * tenants). A global tag (tenant NULL) may be applied/removed by every
  * tenant, but only ROLE_SUPER_ADMIN may manage it.
+ * @extends Voter<string, mixed>
  */
 final class TagVoter extends Voter
 {

@@ -233,7 +233,10 @@ final class ListQuery
         return (int) $count->getQuery()->getSingleScalarResult();
     }
 
-    /** One page of the list: a COUNT and one LIMIT/OFFSET query; a page past the end shows the last page. */
+    /**
+     * One page of the list: a COUNT and one LIMIT/OFFSET query; a page past the end shows the last page.
+     * @return ListPage<mixed>
+     */
     public function page(Request $request): ListPage
     {
         $total = $this->countWhere();

@@ -19,6 +19,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Attributes: VIEW | EDIT | DELETE
  * Gate:       notifications module active + tenant isolation
  * Requires:   ROLE_MANAGER for EDIT/DELETE
+ * @extends Voter<string, mixed>
  */
 final class NotificationRuleVoter extends Voter
 {

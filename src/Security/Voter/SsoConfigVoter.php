@@ -17,6 +17,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *
  * Controllers call:
  *   $this->denyAccessUnlessGranted(SsoConfigVoter::CONFIGURE, $provider)
+ * @extends Voter<string, mixed>
  */
 final class SsoConfigVoter extends Voter
 {

@@ -30,6 +30,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
  * Roles and responsibility are decided on the voted token, never on the
  * logged-in one, so `Security::isGrantedForUser()` answers for the person the
  * LifecycleService checks (S21, {@see \App\Lifecycle\TransitionAccess}).
+ * @extends Voter<string, mixed>
  */
 final class LifecycleVoter extends Voter
 {

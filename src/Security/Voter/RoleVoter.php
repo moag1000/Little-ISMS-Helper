@@ -33,6 +33,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * - A denied EDIT/DELETE that is due to the role being global carries
  *   {@see REASON_OUT_OF_SCOPE}, so the UI can tell it apart from a plain
  *   missing permission.
+ * @extends Voter<string, mixed>
  */
 final class RoleVoter extends Voter
 {

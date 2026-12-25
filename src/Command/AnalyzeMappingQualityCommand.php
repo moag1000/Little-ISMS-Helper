@@ -32,7 +32,7 @@ class AnalyzeMappingQualityCommand
     public function __invoke(#[Option(name: 'limit', shortcut: 'l', description: 'Limit number of mappings to analyze')]
         ?int $limit, #[Option(name: 'reanalyze', shortcut: 'r', description: 'Re-analyze all mappings (including already analyzed)')]
         bool $reanalyze = false, #[Option(name: 'framework', shortcut: 'f', description: 'Analyze only mappings for specific framework code')]
-        $framework = null, #[Option(name: 'low-quality', description: 'Only analyze mappings with current low quality scores')]
+        ?string $framework = null, #[Option(name: 'low-quality', description: 'Only analyze mappings with current low quality scores')]
         bool $lowQuality = false, #[Option(name: 'dry-run', description: 'Run analysis without saving results')]
         bool $dryRun = false, ?OutputInterface $output = null, ?SymfonyStyle $symfonyStyle = null): int
     {

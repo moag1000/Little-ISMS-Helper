@@ -22,6 +22,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * permission-based EntityVoter answered, which requires an explicit
  * `training.edit` permission no built-in role carries — so per-record checks
  * such as the bulk "assign" action rejected every manager.
+ * @extends Voter<string, mixed>
  */
 final class TrainingVoter extends Voter
 {

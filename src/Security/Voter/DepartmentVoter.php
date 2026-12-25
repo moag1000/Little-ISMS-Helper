@@ -18,6 +18,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  * Enforces tenant-isolation and role-hierarchy for Department master data.
  * - VIEW: same tenant OR holding-tree access for group-CISO/Konzern-ISB
  * - EDIT / DELETE: same tenant + ROLE_ADMIN minimum
+ * @extends Voter<string, mixed>
  */
 final class DepartmentVoter extends Voter
 {

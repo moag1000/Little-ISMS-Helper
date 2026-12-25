@@ -19,6 +19,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
  *  - COMPLETE: the assignee OR any MANAGER+ of the same tenant.
  *  - SKIP: same as COMPLETE.
  *  - DELETE: ADMIN+ of the same tenant.
+ * @extends Voter<string, mixed>
  */
 final class EvidenceReverificationTaskVoter extends Voter
 {
