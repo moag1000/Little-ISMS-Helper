@@ -82,6 +82,7 @@ delta:
             mapping_percentage: 'Mapping %'
             confidence: 'Confidence'
             bidirectional: 'Bidirectional'
+            heuristic: 'Heuristic (derived)'
             source: 'Source'
             valid_from: 'Valid From'
             valid_until: 'Valid Until'
