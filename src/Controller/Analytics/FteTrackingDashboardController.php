@@ -176,14 +176,8 @@ class FteTrackingDashboardController extends AbstractController
         $format = $request->query->get('format', 'html');
         $monthParam = $request->query->get('month', (new DateTimeImmutable())->format('Y-m'));
 
-        try {
-            $month = DateTimeImmutable::createFromFormat('Y-m', $monthParam);
-            if ($month === false) {
-                $month = new DateTimeImmutable();
-            }
-        } catch (\Throwable) {
-            $month = new DateTimeImmutable();
-        }
+        $month = (is_string($monthParam) ? DateTimeImmutable::createFromFormat('Y-m', $monthParam) : false)
+            ?: new DateTimeImmutable();
 
         $tenant = $this->tenantContext->getCurrentTenant();
         if ($tenant === null) {

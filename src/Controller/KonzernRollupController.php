@@ -13,6 +13,7 @@ use App\Service\PolicyWizard\Rollup\KonzernRollupAggregator;
 use App\Service\PolicyWizard\Rollup\KonzernTrendCalculator;
 use App\Service\TenantContext;
 use DateTimeImmutable;
+use App\Util\InputDate;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -136,15 +137,7 @@ final class KonzernRollupController extends AbstractController
 
         $this->denyAccessUnlessGranted(PolicyWizardVoter::KONZERN_DEFAULTS, $konzernRoot);
 
-        $asOf = null;
-        $asOfRaw = $request->query->get('as_of');
-        if (is_string($asOfRaw) && $asOfRaw !== '') {
-            try {
-                $asOf = new DateTimeImmutable($asOfRaw);
-            } catch (\Throwable) {
-                $asOf = null;
-            }
-        }
+        $asOf = InputDate::parse($request->query->get('as_of'));
 
         $pdfBinary = $this->holdingScope->read(fn (): string => $this->onePagerService->exportPdf($konzernRoot, $asOf));
 

@@ -19,7 +19,8 @@ final class MultiTenantCheckService
     private ?bool $cachedIsMultiTenant = null;
 
     public function __construct(
-        private readonly TenantRepository $tenantRepository
+        private readonly TenantRepository $tenantRepository,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -53,8 +54,9 @@ final class MultiTenantCheckService
         } catch (ConnectionException) {
             // Database connection not available
             $this->cachedCount = 0;
-        } catch (Exception) {
+        } catch (Exception $e) {
             // Any other database error during setup
+            $this->logger?->warning('Tenant count unavailable, assuming single tenant: {msg}', ['msg' => $e->getMessage()]);
             $this->cachedCount = 0;
         }
 

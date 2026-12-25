@@ -72,6 +72,7 @@ class KpiSnapshotCommand
         private readonly ?ComplianceAnalyticsService $complianceAnalyticsService = null,
         private readonly ?TenantContext $tenantContext = null,
         private readonly ?ModuleConfigurationService $moduleConfiguration = null,
+        private readonly ?\Psr\Log\LoggerInterface $logger = null,
     ) {
     }
 
@@ -344,8 +345,9 @@ class KpiSnapshotCommand
                         }
                     }
                 }
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
                 // TISAX tables not migrated or service error — snapshot continues without TISAX KPIs.
+                $this->logger?->warning('KPI snapshot: TISAX KPIs skipped: {msg}', ['msg' => $e->getMessage()]);
             }
         }
 
