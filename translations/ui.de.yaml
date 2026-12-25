@@ -209,6 +209,7 @@ ui:
             delete_error: 'Löschen fehlgeschlagen'
             delete_success: '%count% %entity% gelöscht.'
             export_error: 'Export fehlgeschlagen'
+            export_skipped: '%count% Dokument(e) übersprungen, weil sie sich nicht als PDF erzeugen ließen: %names%'
             export_success: Exportiert.
             items: 'Einträge'
             no_tags_selected: 'Keine Tags ausgewählt.'

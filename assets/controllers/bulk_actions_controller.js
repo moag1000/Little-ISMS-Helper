@@ -371,7 +371,13 @@ export default class extends Controller {
             window.URL.revokeObjectURL(url);
             a.remove();
 
-            this.showToast(this.label('exportSuccess'), 'success');
+            // The server skips documents whose PDF cannot be rendered and names them here.
+            const skipped = (response.headers.get('X-Documents-Skipped') || '').split(',').filter(Boolean);
+            if (skipped.length > 0) {
+                this.showToast(faT('bulk_actions.export_skipped', { '%count%': skipped.length, '%names%': skipped.join(', ') }), 'warning');
+            } else {
+                this.showToast(this.label('exportSuccess'), 'success');
+            }
 
         } catch (error) {
             this.showToast(this.label('exportError'), 'error');
