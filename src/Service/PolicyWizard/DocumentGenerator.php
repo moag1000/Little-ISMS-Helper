@@ -982,6 +982,9 @@ final class DocumentGenerator implements DocumentGeneratorInterface
                 $next = $this->makeFreshDocument($run, $tenant, $template, $title, $body, $variables);
                 $next->setSupersedes($existing);
                 if ($existing->hasPostGenerationEdits()) {
+                    $next->setSubstitutionVariables(array_merge($next->getSubstitutionVariables() ?? [], [
+                        '_predecessor_hand_edited_at' => $existing->getPolicyBodyEditedAt()?->format(DATE_ATOM),
+                    ]));
                     $this->logger->info('PolicyWizard: re-generation conflict — preserving edited policy body', [
                         'wizard_run_id' => $run->getId(),
                         'tenant_id' => $tenant->getId(),

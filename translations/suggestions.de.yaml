@@ -265,6 +265,8 @@ suggestions:
             rationale: 'Die Richtlinie ist nicht mehr auf dem Stand: %changes%. Annehmen erzeugt einen neuen Entwurf; die freigegebene Fassung gilt, bis er freigegeben ist.'
             change: '%value%: %from% → %to%'
             text_changed: 'Der Wortlaut der Vorlage wurde überarbeitet'
+            hand_edited_approved: 'Der Text der freigegebenen Fassung wurde am %date% von Hand geändert. Der neue Entwurf übernimmt diese Änderungen nicht; die geänderte Fassung bleibt als Vorgänger erhalten und gilt, bis der Entwurf freigegeben ist. Bitte die Änderungen im Entwurf von Hand nachziehen.'
+            hand_edited_draft: 'Der Entwurf wurde am %date% von Hand geändert. Annehmen lässt Ihren Text unverändert; neue Werte und neuer Wortlaut stehen dort nicht, sie müssen von Hand nachgezogen werden.'
         risk_residual:
             title: 'Restrisiko für %risk% eintragen'
             rationale: 'Inhärent %inherent%, Restrisiko %from% → %to%. %basis%'
