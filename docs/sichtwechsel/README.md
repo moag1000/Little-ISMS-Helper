@@ -53,6 +53,14 @@ npm run screenshots -- --docs --persona=ciso-executive --screen=05-risikomatrix
 find docs/sichtwechsel/img -name '*.png' -print0 | xargs -0 pngquant --quality 70-90 --skip-if-larger --force --ext .png
 ```
 
+Das Bild im Installationsdialog der App (`public/icons/screenshot-wide.png`, 1280 × 720) ist der obere Ausschnitt von
+`img/ciso-executive/01-ciso-dashboard.png` und wird mit erneuert.
+
+```bash
+ffmpeg -y -i docs/sichtwechsel/img/ciso-executive/01-ciso-dashboard.png -pix_fmt rgb24 -frames:v 1 -update 1 \
+  -vf "format=rgb24,crop=1440:810:0:0,scale=1280:720:flags=lanczos" public/icons/screenshot-wide.png
+```
+
 `public/assets/` nach dem Lauf wieder löschen, sonst liefert die Entwicklungsumgebung veraltete Skripte aus.
 
 | Datei | Inhalt |
