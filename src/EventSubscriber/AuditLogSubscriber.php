@@ -85,6 +85,15 @@ final class AuditLogSubscriber implements ResetInterface
         'ImportSession', 'BulkImportBatch', 'WizardSession', 'WizardRun', 'Suggestion', 'ApiToken', 'UserSession',
     ];
 
+    /**
+     * Fields that change on every use and say nothing about a decision: they alone leave no entry (a login or a
+     * token call would write a row each time; the login and token events are logged where they happen).
+     */
+    private const array NOISE_FIELDS = [
+        'User' => ['lastLoginAt', 'lastSeenNotifications'],
+        'ApiToken' => ['lastUsedAt'],
+    ];
+
     /** Fields whose text is the personal data a delete removes (Art. 17): the row is logged without them. */
     private const array NOT_LOGGED_ON_DELETE = [
         'Comment' => ['body'],
@@ -148,7 +157,11 @@ final class AuditLogSubscriber implements ResetInterface
         $oldValues = [];
         $newValues = [];
 
+        $noise = self::NOISE_FIELDS[$this->auditLogger->getEntityTypeName($entity)] ?? [];
         foreach ($preUpdateEventArgs->getEntityChangeSet() as $field => $changes) {
+            if (in_array($field, $noise, true)) {
+                continue;
+            }
             $oldValues[$field] = $changes[0];
             $newValues[$field] = $changes[1];
         }
@@ -319,7 +332,53 @@ final class AuditLogSubscriber implements ResetInterface
         'Vulnerability',
         // ISO 27001 4.1/5.3/7.2/7.4 — norm registers (Paket 9)
         'IsmsRegisterEntry',
-            ];
+        // S46 Folge 2: rights, approvals, settings, personal data and norm records
+        'User',
+        'Person',
+        'FourEyesApprovalRequest',
+        'ManagementDecision',
+        'ApiToken',
+        'SsoUserApproval',
+        'IdentityProviderRoleMapping',
+        'IdentityProviderUserMapping',
+        'LifecycleConfig',
+        'RiskAppetite',
+        'RiskApprovalConfig',
+        'TenantPolicySetting',
+        'TenantBranding',
+        'NotificationChannel',
+        'NotificationRule',
+        'NotificationTemplate',
+        'CorporateGovernance',
+        'PlanningSettings',
+        'KpiThresholdConfig',
+        'IncidentSlaConfig',
+        'SourceConversionConfig',
+        'SupplierCriticalityLevel',
+        'TisaxLicenseConfirmation',
+        'Nis2RegistrationProfile',
+        'WizardManualConfirmation',
+        'AuditFreeze',
+        'AuditProgram',
+        'AuditFinding',
+        'CorrectiveAction',
+        'Consent',
+        'DataBreach',
+        'DataSubjectRequest',
+        'ProcessingActivity',
+        'DataProtectionImpactAssessment',
+        'TransferImpactAssessment',
+        'PolicyAcknowledgement',
+        'AccessReviewCampaign',
+        'AccessReviewItem',
+        'Document',
+        'DocumentVersion',
+        'DocumentSection',
+        'RiskTreatmentPlan',
+        'ComplianceCertificate',
+        'AuthorityTemplate',
+        'CrisisTeam',
+    ];
 
     /**
      * Determine if an entity should be audited

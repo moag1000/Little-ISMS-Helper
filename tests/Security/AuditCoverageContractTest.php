@@ -39,16 +39,32 @@ final class AuditCoverageContractTest extends KernelTestCase
             static fn (string $line): bool => $line !== '' && !str_starts_with($line, '#'),
         ));
 
+        $exempt = [];
+        foreach (file(__DIR__ . '/audit_coverage_exempt.txt', FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+            if (trim($line) === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            [$name, $reason] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+            self::assertNotSame('', $reason, sprintf('%s in audit_coverage_exempt.txt needs a reason after "|".', $name));
+            $exempt[] = $name;
+        }
+
         $unaudited = array_values(array_diff($owned, AuditLogSubscriber::AUDITED_ENTITIES));
         self::assertSame(
             [],
-            array_values(array_diff($unaudited, $gaps)),
-            'These organisation-owned entities are not audited: add them to AuditLogSubscriber::AUDITED_ENTITIES (or, with a reason in the PR, to audit_coverage_gaps.txt).',
+            array_values(array_diff($unaudited, $gaps, $exempt)),
+            'These organisation-owned entities are not audited: add them to AuditLogSubscriber::AUDITED_ENTITIES (or, with a reason, to audit_coverage_exempt.txt).',
         );
         self::assertSame(
             [],
             array_values(array_diff($gaps, $unaudited)),
             'These entries of audit_coverage_gaps.txt are audited now or gone: remove them (the list only shrinks).',
         );
+        self::assertSame(
+            [],
+            array_values(array_diff($exempt, $unaudited)),
+            'These entries of audit_coverage_exempt.txt are audited now or gone: remove them.',
+        );
+        self::assertSame([], array_values(array_intersect($gaps, $exempt)), 'An entity is either a gap or exempt.');
     }
 }
