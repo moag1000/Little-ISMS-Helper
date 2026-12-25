@@ -336,16 +336,19 @@ GS++ genauso wie für die anderen Frameworks.
 | `iso27001-2022-clauses_to_bsi-gspp_v1.yaml` + Gegenrichtung | Expertenmapping Klauseln 4–10 → GS++-Methodik | 28 / 81 |
 | `bsi-it-grundschutz_to_bsi-gspp_official_v1.yaml` | BSI-Mapping Kompendium 2023 → GS++ (beim BSI noch **Entwurf**), von Teilanforderungen auf Anforderungen verdichtet | 1026 |
 | `bsi-it-grundschutz_to_bsi-gspp_derived_v1.yaml` | Ergänzung für die Kompendium-Anforderungen ohne BSI-Mapping, zwei unabhängige Reviews plus Obergutachten bei Uneinigkeit (siehe unten) | 1012 |
-| `{nis2-art21,bsi-c5-2020,bsi-c5-2026,dora,tisax}_to_bsi-gspp_derived_v1.yaml` + Gegenrichtung | über ISO 27001 abgeleitet (siehe unten) | 159 / 928 / 559 / 176 / 265 |
+| `{nis2-art21,bsi-c5-2020,bsi-c5-2026,dora,tisax}_to_bsi-gspp_derived_v1.yaml` + Gegenrichtung | über ISO 27001 abgeleitet (siehe unten) | 151 / 928 / 426 / 148 / 265 |
 
 **Über ISO abgeleitete Mappings.** Für NIS2, C5, DORA und TISAX gibt es kein amtliches
 Mapping auf Grundschutz++. `python3 scripts/library/derive_gspp_pivot_mappings.py` verkettet
 das gepflegte Mapping des Frameworks auf ISO 27001 mit dem amtlichen BSI-Mapping
 ISO 27001 → GS++. Glieder mit `related` oder `low` entfallen, die Konfidenz ist höchstens
 `medium`, die Begründung nennt die ISO-Controls des Pfads. Die Provenienz
-`derived_iso27001_pivot` stuft die Paare als heuristisch ein: Die Vererbung schlägt sie zur
-Prüfung vor und übernimmt sie nicht ungeprüft. Nach Änderungen an einem der Eingangs-Mappings
-das Skript erneut laufen lassen.
+`derived_iso27001_pivot` stuft die Paare als heuristisch ein: Sie zählen nicht in der Erfüllung,
+stehen aber als Hinweis an der Anforderung, und die Vererbung schlägt sie zur Prüfung vor.
+Ausgenommen sind Paare, die zentral am Volltext geprüft und bestätigt sind (`review_status: approved`,
+Urteile mit Belegstellen in `derived_review_v1.json`): je Richtung 60 von 151 bei NIS2, 72 von 426 bei C5:2026 und
+34 von 148 bei DORA. C5:2020 und TISAX sind nicht geprüft, dort liegt kein Volltext vor. Nach Änderungen an einem der
+Eingangs-Mappings das Skript erneut laufen lassen.
 
 **Ergänzung Kompendium → GS++.** Das BSI-Mapping deckt 510 der 1834 Kompendium-Anforderungen ab
 (Stand der BSI-Bibliothek geprüft am 2026-11-07, Commit `c3f3785`: Mapping unverändert seit 2026-07-21).
