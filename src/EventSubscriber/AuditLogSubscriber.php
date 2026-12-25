@@ -69,10 +69,17 @@ final class AuditLogSubscriber implements ResetInterface
      */
     private \WeakMap $pendingUpdates;
 
-    /** @var list<callable(): mixed> S29 delete entries, written after the flush */
-    private array $deferredDeletes = [];
+    /**
+     * Entries of the flush, written after it (S50): a write inside the running commit re-enters the UnitOfWork
+     * (every entry flushes), and when a listener creates many audited rows at once (acknowledgement campaign of a
+     * policy for every person) each nested flush commits the rest again: 200 people took 3 s, 800 took 50 s and
+     * ended in a server error. After the flush the unit of work is empty, an entry costs one small write.
+     *
+     * @var list<callable(): mixed>
+     */
+    private array $deferredWrites = [];
 
-    private bool $drainingDeletes = false;
+    private bool $draining = false;
 
     /**
      * Tenant-owned classes whose rows are operational, not records: reminders
@@ -126,7 +133,7 @@ final class AuditLogSubscriber implements ResetInterface
         $entityId = $this->getEntityId($entity);
         $values = $this->auditLogger->extractEntityValues($entity);
 
-        $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logCreate(
+        $this->deferredWrites[] = fn () => $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logCreate(
             $entityType,
             $entityId,
             $values,
@@ -193,7 +200,7 @@ final class AuditLogSubscriber implements ResetInterface
 
         $updateData = $this->pendingUpdates[$entity];
 
-        $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logUpdate(
+        $this->deferredWrites[] = fn () => $this->auditLogger->aboutRecord($entity, fn () => $this->auditLogger->logUpdate(
             $updateData['entityType'],
             $updateData['entityId'],
             $updateData['oldValues'],
@@ -241,40 +248,36 @@ final class AuditLogSubscriber implements ResetInterface
             sprintf('%s deleted', $entityType)
         ));
 
-        if ($audited) {
-            $write();
-
-            return;
-        }
-        // S29 rows are written after the flush: a write inside the running commit
-        // stays pending and would carry its organisation into the next flush —
-        // the one that may delete that organisation.
-        $this->deferredDeletes[] = $write;
+        // Written after the flush (S50; S29 first): a write inside the running commit stays pending and would
+        // carry its organisation into the next flush — the one that may delete that organisation.
+        $this->deferredWrites[] = $write;
     }
 
     public function postFlush(PostFlushEventArgs $args): void
     {
-        if ($this->drainingDeletes || $this->deferredDeletes === []) {
+        if ($this->draining || $this->deferredWrites === []) {
             return;
         }
-        $this->drainingDeletes = true;
+        $this->draining = true;
         try {
-            while (($write = array_shift($this->deferredDeletes)) !== null) {
-                if ($args->getObjectManager()->isOpen()) {
-                    $write();
+            $this->auditLogger->batched(function () use ($args): void {
+                while (($write = array_shift($this->deferredWrites)) !== null) {
+                    if ($args->getObjectManager()->isOpen()) {
+                        $write();
+                    }
                 }
-            }
+            });
         } finally {
-            $this->drainingDeletes = false;
-            $this->deferredDeletes = [];
+            $this->draining = false;
+            $this->deferredWrites = [];
         }
     }
 
     public function reset(): void
     {
         $this->pendingUpdates = new \WeakMap();
-        $this->deferredDeletes = [];
-        $this->drainingDeletes = false;
+        $this->deferredWrites = [];
+        $this->draining = false;
     }
 
     private function isAuditedOnDelete(object $entity, PostRemoveEventArgs $args): bool
