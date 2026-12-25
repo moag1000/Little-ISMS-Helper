@@ -119,16 +119,16 @@ final class InheritanceMetricsServiceTest extends TestCase
 
         $this->frameworkRepository->method('findActiveFrameworks')->willReturn([$framework]);
         $this->stubFulfillmentCount(100);
-        $this->stubLogStatusCounts([FulfillmentInheritanceLog::STATUS_CONFIRMED => 10]);
+        $this->stubLogStatusCounts([]);
         $this->fulfillmentRepository->method('countDerivedByFramework')->willReturn([$this->frameworkIds['ISO27001'] => 60]);
         $this->stubPolicyFactor(0.3);
 
         $result = $this->service()->metricsForTenant($tenant);
 
         $this->assertSame(60, $result['per_framework'][0]['fulfillments_derived']);
-        $this->assertSame(30, $result['per_framework'][0]['fulfillments_manual']);
+        $this->assertSame(40, $result['per_framework'][0]['fulfillments_manual']);
         $this->assertSame(60, $result['total']['fulfillments_derived']);
-        $this->assertSame(30, $result['total']['fulfillments_manual']);
+        $this->assertSame(40, $result['total']['fulfillments_manual']);
     }
 
     #[Test]
