@@ -199,6 +199,11 @@
                                     <span class="small text-truncate d-inline-block" style="max-width:10rem;" title="{{ mapping.provenanceSource }}">
                                         {{ mapping.provenanceSource }}
                                     </span>
+                                    {% if mapping.heuristic %}
+                                        <span class="fa-status-pill fa-status-pill--warning ms-1" title="{{ 'compliance.mapping.heuristic.hint'|trans({}, 'compliance') }}">
+                                            {{ 'compliance.mapping.heuristic.label'|trans({}, 'compliance') }}
+                                        </span>
+                                    {% endif %}
                                     {% if mapping.provenanceUrl %}
                                         <a href="{{ mapping.provenanceUrl }}"
                                            target="_blank"

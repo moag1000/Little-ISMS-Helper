@@ -20,6 +20,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: ComplianceMappingRepository::class)]
 class ComplianceMapping
 {
+    /**
+     * Provenance sentinel of pairs that were chained over ISO 27001 by
+     * scripts/library/derive_gspp_pivot_mappings.py: no official source, a
+     * chain of approximations that reads as proven if shown like the rest.
+     */
+    public const string PROVENANCE_DERIVED_PIVOT = 'derived_iso27001_pivot';
+
     /** Allowed `mappingType` values (form choices, mapping wizard, CSV import). */
     public const MAPPING_TYPES = ['weak', 'partial', 'full', 'exceeds'];
 
@@ -787,6 +794,11 @@ class ComplianceMapping
     public function getProvenanceSource(): ?string
     {
         return $this->provenanceSource;
+    }
+
+    public function isHeuristic(): bool
+    {
+        return $this->provenanceSource === self::PROVENANCE_DERIVED_PIVOT;
     }
     public function setProvenanceSource(?string $v): static
     {

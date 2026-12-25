@@ -43,6 +43,7 @@
         facts: [
             { label: 'compliance.mapping.field.mapping_type'|trans({}, 'compliance'), value: mapping.relationship in ['equivalent', 'subset', 'superset', 'partial_overlap', 'related'] ? ('compliance.mapping.rel_type.' ~ mapping.relationship ~ '.label')|trans({}, 'compliance') : mapping.mappingType },
             { label: 'compliance.mapping.field.confidence'|trans({}, 'compliance'), value: mapping.confidence },
+            { label: 'compliance.mapping.heuristic.label'|trans({}, 'compliance'), value: mapping.heuristic ? 'compliance.mapping.heuristic.hint'|trans({}, 'compliance') : null },
             { label: 'show.status.progress'|trans({}, 'messages'), value: mapping.finalPercentage ~ ' %' },
         ],
         workflow: workflow_state(mapping),

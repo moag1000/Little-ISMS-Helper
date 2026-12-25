@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Entity;
+
+use App\Entity\ComplianceMapping;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class ComplianceMappingHeuristicTest extends TestCase
+{
+    #[Test]
+    public function pivotDerivedPairsAreHeuristic(): void
+    {
+        $mapping = (new ComplianceMapping())->setProvenanceSource('derived_iso27001_pivot');
+
+        self::assertTrue($mapping->isHeuristic());
+    }
+
+    #[Test]
+    public function officialAndUnknownProvenanceIsNotHeuristic(): void
+    {
+        self::assertFalse((new ComplianceMapping())->setProvenanceSource('official_bsi_crosswalk')->isHeuristic());
+        self::assertFalse((new ComplianceMapping())->isHeuristic());
+    }
+}
