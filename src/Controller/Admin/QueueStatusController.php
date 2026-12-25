@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Security\Voter\TenantScopedAdminVoter;
 use App\Service\AuditLogger;
 use App\Service\Job\FailedMailReport;
+use App\Service\Job\ScheduledRunLog;
 use App\Service\Job\WorkerHealthService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -45,6 +46,7 @@ final class QueueStatusController extends AbstractController
     public function __construct(
         private readonly WorkerHealthService $workerHealth,
         private readonly FailedMailReport $failedMails,
+        private readonly ScheduledRunLog $scheduledRuns,
         private readonly AuditLogger $auditLogger,
         private readonly KernelInterface $kernel,
         private readonly TranslatorInterface $translator,
@@ -79,6 +81,8 @@ final class QueueStatusController extends AbstractController
             'snapshot' => $snapshot,
             'failed_mails' => $failedMails,
             'recent_jobs' => $recent,
+            // The scheduled commands run for every organisation: the proof is the operator's.
+            'scheduled_runs' => $this->isGranted(TenantScopedAdminVoter::ADMIN_GLOBAL_OP) ? $this->scheduledRuns->overview() : [],
             'cron_command' => '* * * * * cd ' . $this->projectDir
                 // Same transports as the Docker worker: the Symfony Scheduler (reminders, nightly
                 // jobs), routed schedule messages and the async queue (mails, admin jobs).

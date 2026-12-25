@@ -161,6 +161,7 @@ Admin-Hub, Gruppe System > **Queue-Status** (`/admin/queue-status`, Route `admin
 
 - Heartbeat-Ampel: grün (< 60 s), gelb (60–300 s), rot (> 300 s)
 - Warteschlangen-Tiefe, letzte 20 Jobs
+- „Geplante Läufe“ (nur Instanz-Betreiber): letztes Ergebnis jeder geplanten Aufgabe (Erinnerungen, Backup, Fristen …). Erfolgreiche Läufe stehen sonst nirgends im Log; „Noch nicht gelaufen“ ist direkt nach einem Update normal
 - Button "Queue jetzt verarbeiten" (nur `ROLE_SUPER_ADMIN`: die Warteschlange enthält Jobs und Mails aller Organisationen)
 
 Jeder Worker-Lauf setzt den Heartbeat, auch bei leerer Warteschlange. Nach jeder Aufgabe setzt der

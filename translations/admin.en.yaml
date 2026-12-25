@@ -1617,6 +1617,18 @@ admin:
             title: 'Cron entry for a permanent worker'
             description: 'Configure as a 1-minute cron in your hosting panel (cPanel, Plesk, ISPConfig). See the hosting-worker guide for details.'
             see_guide: 'Full guide: docs/user-guide/HOSTING_WORKER.md'
+        scheduled:
+            title: 'Scheduled runs'
+            description: 'Last result of every scheduled task (reminders, backup, deadlines, reports). "Not run yet" is normal right after an update or until the next scheduled time.'
+            col:
+                task: 'Task'
+                cron: 'Schedule'
+                state: 'Last run'
+                at: 'Time'
+            state:
+                ok: 'Ran'
+                failed: 'Failed'
+                never: 'Not run yet'
         recent:
             title: 'Recently processed jobs'
             col:

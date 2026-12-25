@@ -1633,6 +1633,18 @@ admin:
             title: 'Cron-Eintrag für dauerhaften Worker'
             description: 'Im Hosting-Panel (cPanel, Plesk, ISPConfig) als 1-Minuten-Cron einrichten. Details in der Hosting-Worker-Anleitung.'
             see_guide: 'Vollständige Anleitung: docs/user-guide/HOSTING_WORKER.md'
+        scheduled:
+            title: 'Geplante Läufe'
+            description: 'Letztes Ergebnis jeder geplanten Aufgabe (Erinnerungen, Backup, Fristen, Berichte). „Noch nicht gelaufen“ ist normal direkt nach einem Update oder bis zum nächsten Zeitpunkt.'
+            col:
+                task: 'Aufgabe'
+                cron: 'Zeitplan'
+                state: 'Letzter Lauf'
+                at: 'Zeitpunkt'
+            state:
+                ok: 'Gelaufen'
+                failed: 'Fehlgeschlagen'
+                never: 'Noch nicht gelaufen'
         recent:
             title: 'Zuletzt verarbeitete Jobs'
             col:

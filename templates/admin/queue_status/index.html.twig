@@ -164,6 +164,52 @@
         </div>
     </section>
 
+    {# Proof that scheduled commands ran (operator only) #}
+    {% if scheduled_runs is not empty %}
+    <section class="fa-section mb-4">
+        <div class="fa-section__header">
+            <h2 class="fa-section__title">
+                <i class="fa-icon fa-icon--nav-clock-history" aria-hidden="true"></i>
+                {{ 'admin.queue.scheduled.title'|trans({}, 'admin') }}
+            </h2>
+        </div>
+        <div class="fa-section__body">
+            <p class="small text-muted">{{ 'admin.queue.scheduled.description'|trans({}, 'admin') }}</p>
+            <div class="fa-table-wrap">
+                <table class="fa-table fa-table--hover fa-table--compact">
+                    <thead class="fa-table__head">
+                        <tr>
+                            <th scope="col" class="fa-table__th">{{ 'admin.queue.scheduled.col.task'|trans({}, 'admin') }}</th>
+                            <th scope="col" class="fa-table__th">{{ 'admin.queue.scheduled.col.cron'|trans({}, 'admin') }}</th>
+                            <th scope="col" class="fa-table__th">{{ 'admin.queue.scheduled.col.state'|trans({}, 'admin') }}</th>
+                            <th scope="col" class="fa-table__th">{{ 'admin.queue.scheduled.col.at'|trans({}, 'admin') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="fa-table__body">
+                        {% for run in scheduled_runs %}
+                            <tr class="fa-table__row">
+                                <td class="fa-table__cell">
+                                    <code class="small">{{ run.command }}</code>
+                                    {% if run.error %}<div class="small text-muted">{{ run.error }}</div>{% endif %}
+                                </td>
+                                <td class="fa-table__cell"><code class="small">{{ run.cron }}</code></td>
+                                <td class="fa-table__cell">
+                                    <span class="fa-status-pill fa-status-pill--{{ status_tone('scheduled_run', run.state) }}">
+                                        {{ ('admin.queue.scheduled.state.' ~ run.state)|trans({}, 'admin') }}
+                                    </span>
+                                </td>
+                                <td class="fa-table__cell">
+                                    {% if run.at %}{{ run.at|fa_datetime(true) }}{% else %}<span class="text-muted">—</span>{% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     {# Recent jobs #}
     <section class="fa-section">
         <div class="fa-section__header">
