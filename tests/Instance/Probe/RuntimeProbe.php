@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Instance\Probe;
 
 use App\Schedule;
+use App\Tests\Instance\Seed\InstanceScenarioCommand;
 use OTPHP\TOTP;
 
 /**
@@ -70,7 +71,8 @@ final class RuntimeProbe
         $result->expect('assetsHoldingAfterRestore', 1);
 
         $result->number('scenarioChecks', $this->scenarioChecks);
-        $result->expect('scenarioChecks', 25);
+        // The sum of what each part reports, not a constant: a part that stops early cannot hide behind the others.
+        $result->expect('scenarioChecks', count(Schedule::COMMAND_TASKS) + array_sum(InstanceScenarioCommand::CHECKS) + 3 + 7);
 
         return $result;
     }
@@ -256,6 +258,11 @@ final class RuntimeProbe
             $result->fail(sprintf('scenario %s printed no JSON (exit %d): %s', $name, $answer['code'], substr(trim($answer['stdout'] . $answer['stderr']), 0, 200)));
 
             return [];
+        }
+        $count = count($decoded['checks']);
+        $least = InstanceScenarioCommand::CHECKS[$name] ?? null;
+        if ($least !== null && $count < $least) {
+            $result->fail(sprintf('scenario %s reported %d checks, a complete run reports %d (it ended early)', $name, $count, $least));
         }
         foreach ($decoded['checks'] as $check) {
             ++$this->scenarioChecks;
