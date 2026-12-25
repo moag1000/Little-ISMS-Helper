@@ -1893,7 +1893,7 @@
             "climate_change_wording": 0,
             "dpo_section_required": 0,
             "superseded_by_id": null,
-            "is_active": 1,
+            "is_active": 0,
             "version": 1,
             "created_at": "@now",
             "updated_at": null,
@@ -1903,7 +1903,7 @@
             "iso27701_clauses_2025": null,
             "iso27701_clauses_2019": null,
             "requires_works_council_evidence": 0,
-            "status": "published",
+            "status": "archived",
             "lock_version": 0
         },
         {
