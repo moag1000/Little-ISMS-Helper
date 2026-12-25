@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\InterestedParty;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -26,7 +26,7 @@ class InterestedPartyRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('p')
             ->where('p.nextCommunication < :now')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->orderBy('p.importance', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
@@ -78,7 +78,7 @@ class InterestedPartyRepository extends ServiceEntityRepository
         $overdueCommunications = $this->createQueryBuilder('p')
             ->select('COUNT(p.id)')
             ->where('p.nextCommunication < :now')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->getQuery()
             ->getSingleScalarResult();
 

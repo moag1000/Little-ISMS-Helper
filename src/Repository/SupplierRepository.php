@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\Tenant;
 use App\Entity\Supplier;
 use App\Enum\SupplierStatus;
@@ -35,7 +35,7 @@ class SupplierRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('s')
             ->where('(s.nextAssessmentDate < :now AND s.status IN (:reviewable)) OR (s.lastSecurityAssessment IS NULL AND s.status = :active)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('active', SupplierStatus::Active->value)
             ->setParameter('reviewable', self::REVIEWABLE_STATUSES)
             ->orderBy('s.criticality', \SortDirection::Descending)
@@ -108,7 +108,7 @@ class SupplierRepository extends ServiceEntityRepository
         $overdue = $this->createQueryBuilder('s')
             ->select('COUNT(s.id)')
             ->where('(s.nextAssessmentDate < :now AND s.status IN (:reviewable)) OR (s.lastSecurityAssessment IS NULL AND s.status = :active)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('active', SupplierStatus::Active->value)
             ->setParameter('reviewable', self::REVIEWABLE_STATUSES)
             ->getQuery()
@@ -326,7 +326,7 @@ class SupplierRepository extends ServiceEntityRepository
             ->where('s.tenant = :tenant')
             ->andWhere('((s.nextAssessmentDate < :now AND s.status IN (:reviewable)) OR (s.lastSecurityAssessment IS NULL AND s.status = :active))')
             ->setParameter('tenant', $tenant)
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('active', SupplierStatus::Active->value)
             ->setParameter('reviewable', self::REVIEWABLE_STATUSES)
             ->getQuery()

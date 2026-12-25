@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\BusinessContinuityPlan;
 use App\Enum\BusinessContinuityPlanStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -27,7 +27,7 @@ class BusinessContinuityPlanRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('p')
             ->where('p.nextTestDate < :now OR (p.lastTested IS NULL AND p.status = :active)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('active', BusinessContinuityPlanStatus::Active->value)
             ->orderBy('p.nextTestDate', \SortDirection::Ascending)
             ->getQuery()
@@ -41,7 +41,7 @@ class BusinessContinuityPlanRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('p')
             ->where('p.nextReviewDate < :now')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->orderBy('p.nextReviewDate', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
@@ -79,7 +79,7 @@ class BusinessContinuityPlanRepository extends ServiceEntityRepository
         $overdueTests = $this->createQueryBuilder('p')
             ->select('COUNT(p.id)')
             ->where('p.nextTestDate < :now OR (p.lastTested IS NULL AND p.status = :active)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('active', BusinessContinuityPlanStatus::Active->value)
             ->getQuery()
             ->getSingleScalarResult();
@@ -87,7 +87,7 @@ class BusinessContinuityPlanRepository extends ServiceEntityRepository
         $overdueReviews = $this->createQueryBuilder('p')
             ->select('COUNT(p.id)')
             ->where('p.nextReviewDate < :now')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->getQuery()
             ->getSingleScalarResult();
 

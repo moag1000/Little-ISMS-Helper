@@ -75,7 +75,7 @@ final class IncidentReportingController extends AbstractController
         }
         $due = InputDate::parse($request->request->get('due_at'));
         $incident->setNis2InterimRequestedAt($incident->getNis2InterimRequestedAt() ?? new DateTimeImmutable());
-        $incident->setNis2InterimDueAt($due !== null ? DateTimeImmutable::createFromMutable($due) : null);
+        $incident->setNis2InterimDueAt($due);
         $this->entityManager->flush();
         $this->addFlash('success', 'incident.flash.interim_requested');
 
@@ -116,7 +116,7 @@ final class IncidentReportingController extends AbstractController
         if ($open) {
             $now = new DateTimeImmutable();
             $given = InputDate::parse($request->request->get('reported_at'));
-            $at = $given !== null ? DateTimeImmutable::createFromMutable($given) : $now;
+            $at = $given ?? $now;
             $detected = $incident->getDetectedAt();
             $earliest = $update ? max($intermediate, $incident->getDoraIntermediateUpdatedAt() ?? $intermediate) : null;
             if ($at > $now || ($detected !== null && $at < $detected) || ($earliest !== null && $at < $earliest)) {
@@ -185,7 +185,7 @@ final class IncidentReportingController extends AbstractController
         $reason = mb_substr(trim((string) $request->request->get('reason')), 0, 1000);
         $old = $incident->getDoraMajorClassifiedAt();
         $detected = $incident->getDetectedAt();
-        $at = $given !== null ? DateTimeImmutable::createFromMutable($given) : null;
+        $at = $given;
         if ($at === null || $at > new DateTimeImmutable() || ($detected !== null && $at < $detected) || ($old !== null && $at > $old)) {
             $this->addFlash('danger', 'incident.flash.classified_at_invalid');
 

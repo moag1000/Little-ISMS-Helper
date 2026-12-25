@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use DateMalformedStringException;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use App\Entity\Risk;
 use App\Entity\Tenant;
@@ -76,7 +76,7 @@ final class RiskReviewService
             ->andWhere('r.status IN (:reviewable)')
             ->setParameter('reviewable', RiskStatus::periodicReviewValues())
             ->setParameter('tenant', $tenant)
-            ->setParameter('today', new DateTime())
+            ->setParameter('today', new DateTimeImmutable())
             ->orderBy('r.reviewDate', \SortDirection::Ascending);
 
         return $queryBuilder->getQuery()->getResult();
@@ -91,8 +91,8 @@ final class RiskReviewService
      */
     public function getUpcomingReviews(Tenant $tenant, int $daysAhead = 30): array
     {
-        $today = new DateTime();
-        $futureDate = (clone $today)->modify("+{$daysAhead} days");
+        $today = new DateTimeImmutable();
+        $futureDate = $today->modify("+{$daysAhead} days");
 
         $queryBuilder = $this->riskRepository->createQueryBuilder('r')
             ->where('r.tenant = :tenant')
@@ -122,7 +122,7 @@ final class RiskReviewService
         $riskLevel = $this->getRiskLevel($risk);
         $interval = $this->getReviewIntervalDays($risk);
 
-        $nextReview = new DateTime()->modify("+{$interval} days");
+        $nextReview = new DateTimeImmutable()->modify("+{$interval} days");
         $risk->setReviewDate($nextReview);
 
         if ($flush) {

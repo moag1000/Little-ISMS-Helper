@@ -8,7 +8,7 @@ use App\Entity\Tenant;
 use App\Entity\Document;
 use App\Entity\User;
 use App\Enum\DocumentStatus;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -286,7 +286,7 @@ class DocumentRepository extends ServiceEntityRepository
      */
     public function findReviewOverdue(Tenant $tenant, ?DateTimeInterface $asOf = null): array
     {
-        $asOf ??= new DateTime('today');
+        $asOf ??= new DateTimeImmutable('today');
 
         return $this->createQueryBuilder('d')
             ->where('d.tenant = :tenant')

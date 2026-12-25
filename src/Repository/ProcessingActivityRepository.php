@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Util\LikePattern;
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\ProcessingActivity;
 use App\Entity\Supplier;
 use App\Entity\Tenant;
@@ -120,7 +120,7 @@ class ProcessingActivityRepository extends ServiceEntityRepository
      */
     public function findDueForReview(Tenant $tenant): array
     {
-        $today = new DateTime();
+        $today = new DateTimeImmutable();
 
         return $this->createQueryBuilder('pa')
             ->where('pa.tenant = :tenant')

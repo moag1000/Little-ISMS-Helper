@@ -6,7 +6,6 @@ namespace App\Repository;
 
 use App\Util\LikePattern;
 use DateTimeInterface;
-use DateTime;
 use DateTimeImmutable;
 use App\Entity\AuditLog;
 use App\Entity\Tenant;
@@ -259,7 +258,7 @@ class AuditLogRepository extends ServiceEntityRepository
      */
     public function getRecentActivity(int $hours = 24, int $limit = 500): array
     {
-        $since = new DateTime("-{$hours} hours");
+        $since = new DateTimeImmutable("-{$hours} hours");
 
         return $this->createQueryBuilder('a')
             ->where('a.createdAt >= :since')
@@ -379,7 +378,7 @@ class AuditLogRepository extends ServiceEntityRepository
             ->select('COUNT(a.id)')
             ->where('a.createdAt >= :since')
             ->andWhere('a.tenant = :tenant')
-            ->setParameter('since', new DateTime("-{$hours} hours"))
+            ->setParameter('since', new DateTimeImmutable("-{$hours} hours"))
             ->setParameter('tenant', $tenant)
             ->getQuery()
             ->getSingleScalarResult();

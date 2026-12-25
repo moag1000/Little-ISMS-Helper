@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\BCExercise;
 use App\Entity\Tenant;
 use App\Enum\BCExerciseStatus;
@@ -29,7 +29,7 @@ class BCExerciseRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('e')
             ->where('e.exerciseDate >= :now')
             ->andWhere('e.status IN (:statuses)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('statuses', [BCExerciseStatus::Planned->value, BCExerciseStatus::InProgress->value])
             ->orderBy('e.exerciseDate', \SortDirection::Ascending);
 

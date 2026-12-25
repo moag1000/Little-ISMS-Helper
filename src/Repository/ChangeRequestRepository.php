@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\ChangeRequest;
 use App\Entity\Tenant;
 use App\Enum\ChangeRequestStatus;
@@ -80,7 +80,7 @@ class ChangeRequestRepository extends ServiceEntityRepository
             ->select('COUNT(c.id)')
             ->where('c.plannedImplementationDate < :now')
             ->andWhere('c.status IN (:statuses)')
-            ->setParameter('now', new DateTime())
+            ->setParameter('now', new DateTimeImmutable())
             ->setParameter('statuses', [ChangeRequestStatus::Approved->value, ChangeRequestStatus::Scheduled->value])
             ->getQuery()
             ->getSingleScalarResult();

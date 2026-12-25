@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Util\LikePattern;
-use DateTime;
+use DateTimeImmutable;
 use App\Entity\DataProtectionImpactAssessment;
 use App\Entity\ProcessingActivity;
 use App\Entity\Tenant;
@@ -149,7 +149,7 @@ class DataProtectionImpactAssessmentRepository extends ServiceEntityRepository
      */
     public function findDueForReview(Tenant $tenant): array
     {
-        $today = new DateTime();
+        $today = new DateTimeImmutable();
 
         return $this->createQueryBuilder('dpia')
             ->where('dpia.tenant = :tenant')

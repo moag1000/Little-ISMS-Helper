@@ -946,7 +946,7 @@ class ManagementReportController extends AbstractController
     /**
      * Parse date range from request query parameters
      *
-     * @return array{0: ?\DateTime, 1: ?\DateTime} [from, to]
+     * @return array{0: ?\DateTimeImmutable, 1: ?\DateTimeImmutable} [from, to]
      */
     private function parseDateRange(Request $request): array
     {
@@ -958,8 +958,7 @@ class ManagementReportController extends AbstractController
 
         if ($fromStr) {
             try {
-                $from = new DateTime($fromStr);
-                $from->setTime(0, 0, 0);
+                $from = (new DateTimeImmutable($fromStr))->setTime(0, 0, 0);
             } catch (\Exception) {
                 $from = null;
             }
@@ -967,8 +966,7 @@ class ManagementReportController extends AbstractController
 
         if ($toStr) {
             try {
-                $to = new DateTime($toStr);
-                $to->setTime(23, 59, 59);
+                $to = (new DateTimeImmutable($toStr))->setTime(23, 59, 59);
             } catch (\Exception) {
                 $to = null;
             }
