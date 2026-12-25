@@ -179,7 +179,7 @@ final class AuditorScoreCalculator
     }
 
     /** Marker PolicyVariableSubstitutor leaves for a value nobody entered (DE + EN). */
-    private const string UNFILLED_MARKER = '/\[(?:zu ergänzen|to be completed): [a-zA-Z0-9_.]+\]/u';
+    private const string UNFILLED_MARKER = PolicyVariableSubstitutor::UNFILLED_MARKER;
 
     private function containsTwigMarkers(string $body): bool
     {

@@ -53,7 +53,7 @@ final class A534ThinHostPresentCheckTest extends TestCase
 
         self::assertTrue($result->passed);
         self::assertSame(100.0, $result->score);
-        self::assertSame(1, $result->details['thin_host_documents']);
+        self::assertSame(1, $result->details['policy_documents']);
         self::assertNull($result->gap);
         self::assertSame('gdpr', $this->check->getStandard());
     }
@@ -78,7 +78,7 @@ final class A534ThinHostPresentCheckTest extends TestCase
 
         self::assertFalse($result->passed);
         self::assertSame(0.0, $result->score);
-        self::assertSame(0, $result->details['thin_host_documents']);
+        self::assertSame(0, $result->details['policy_documents']);
         self::assertNotNull($result->gap);
         self::assertSame('high', $result->gap['priority']);
     }
@@ -101,7 +101,7 @@ final class A534ThinHostPresentCheckTest extends TestCase
 
         $vacuous = $this->check->run($tenant);
         self::assertTrue($vacuous->passed);
-        self::assertSame('thin_host_not_required_outside_dual_scope', $vacuous->details['reason']);
+        self::assertSame('policy_not_required_outside_dual_scope', $vacuous->details['reason']);
         self::assertNull($vacuous->gap);
 
         // Re-test with both active + missing host for gap detail check.
