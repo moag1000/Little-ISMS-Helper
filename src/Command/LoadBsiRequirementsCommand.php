@@ -213,7 +213,7 @@ class LoadBsiRequirementsCommand extends Command
                 'category' => 'Business Impact Analysis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
-                    'iso_22301_controls' => ['8.2.3'],
+                    'iso_22301_controls' => ['8.2.2'],
                     'bcm_required' => true,
                 ],
             ],
@@ -224,7 +224,7 @@ class LoadBsiRequirementsCommand extends Command
                 'category' => 'Business Impact Analysis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
-                    'iso_22301_controls' => ['8.2.3'],
+                    'iso_22301_controls' => ['8.2.2'],
                     'bcm_required' => true,
                 ],
             ],
@@ -235,7 +235,7 @@ class LoadBsiRequirementsCommand extends Command
                 'category' => 'Business Impact Analysis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
-                    'iso_22301_controls' => ['8.2.3'],
+                    'iso_22301_controls' => ['8.2.2'],
                     'bcm_required' => true,
                 ],
             ],
