@@ -117,6 +117,25 @@ final class TrainingAccessTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    /** The action buttons follow the voter: nobody sees "Bearbeiten"/"Duplizieren" that would end in a 403. */
+    #[Test]
+    public function showOffersEditAndCloneOnlyToWhoMayEdit(): void
+    {
+        $training = $this->training($this->organisation);
+        $edit = '/training/' . $training->getId() . '/edit';
+
+        $this->client->loginUser($this->user($this->organisation, 'ROLE_USER'));
+        $member = $this->client->request('GET', '/en/training/' . $training->getId());
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $member->filter('a[href$="' . $edit . '"]'));
+        self::assertCount(0, $member->filter('form[action$="/clone"]'));
+
+        $this->client->loginUser($this->user($this->organisation, 'ROLE_MANAGER'));
+        $manager = $this->client->request('GET', '/en/training/' . $training->getId());
+        self::assertCount(1, $manager->filter('a[href$="' . $edit . '"]'));
+        self::assertCount(1, $manager->filter('form[action$="/clone"]'));
+    }
+
     private function training(?Tenant $tenant, ?User $trainer = null): Training
     {
         $training = new Training();

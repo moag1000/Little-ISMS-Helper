@@ -81,6 +81,21 @@ class IncidentRepository extends ServiceEntityRepository
     }
 
     /**
+     * Incidents of the tenant detected on or after $since (e.g. 1 January = "YTD").
+     */
+    public function countDetectedSince(Tenant $tenant, \DateTimeInterface $since): int
+    {
+        return (int) $this->createQueryBuilder('i')
+            ->select('COUNT(i.id)')
+            ->where('i.tenant = :tenant')
+            ->andWhere('i.detectedAt >= :since')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('since', $since)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
      * Count incidents grouped by category.
      *
      * @return array<array{category: string, count: int}> Array of counts per category

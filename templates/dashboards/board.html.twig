@@ -81,7 +81,7 @@
         <div class="col-md-2">{{ _fa_kpi_card.render({
             value: dashboard.metrics.audits_completed,
             label: 'board.metric.audits'|trans({}, 'dashboards'),
-            sublabel: 'board.of_planned'|trans({'%count%': dashboard.metrics.audits_planned}, 'dashboards')
+            sublabel: dashboard.metrics.audits_planned is null ? null : 'board.of_planned'|trans({'%count%': dashboard.metrics.audits_planned}, 'dashboards')
         }) }}</div>
     </div>
 

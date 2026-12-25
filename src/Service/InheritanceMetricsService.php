@@ -46,6 +46,7 @@ class InheritanceMetricsService
      *   fulfillments_total: int,
      *   fulfillments_from_inheritance_confirmed: int,
      *   fulfillments_from_inheritance_overridden: int,
+     *   fulfillments_derived: int,
      *   fulfillments_manual: int,
      *   inheritance_rate_percent: int,
      *   pending_review_count: int
@@ -57,14 +58,16 @@ class InheritanceMetricsService
             $framework,
             $this->countFulfillments($tenant, $framework),
             $this->countLogStatuses($tenant, $framework),
+            $this->fulfillmentRepository->countDerivedByFramework($tenant)[(int) $framework->getId()] ?? 0,
         );
     }
 
     /**
      * @param array<string, int> $statusCounts
+     * @param int $derived fulfilments the rule engine computes (no inheritance, no hand override)
      * @return array<string, mixed>
      */
-    private function metricsFrom(ComplianceFramework $framework, int $total, array $statusCounts): array
+    private function metricsFrom(ComplianceFramework $framework, int $total, array $statusCounts, int $derived = 0): array
     {
         $confirmed = $statusCounts[FulfillmentInheritanceLog::STATUS_CONFIRMED] ?? 0;
         $overridden = $statusCounts[FulfillmentInheritanceLog::STATUS_OVERRIDDEN] ?? 0;
@@ -72,7 +75,8 @@ class InheritanceMetricsService
             + ($statusCounts[FulfillmentInheritanceLog::STATUS_SOURCE_UPDATED] ?? 0);
 
         $inherited = $confirmed + $overridden;
-        $manual = max(0, $total - $inherited);
+        $derived = min($derived, max(0, $total - $inherited));
+        $manual = max(0, $total - $inherited - $derived);
         $rate = $total > 0 ? (int) round(($inherited / $total) * 100) : 0;
 
         return [
@@ -80,6 +84,7 @@ class InheritanceMetricsService
             'fulfillments_total' => $total,
             'fulfillments_from_inheritance_confirmed' => $confirmed,
             'fulfillments_from_inheritance_overridden' => $overridden,
+            'fulfillments_derived' => $derived,
             'fulfillments_manual' => $manual,
             'inheritance_rate_percent' => $rate,
             'pending_review_count' => $pending,
@@ -95,6 +100,8 @@ class InheritanceMetricsService
      *     fulfillments_total: int,
      *     fulfillments_from_inheritance_confirmed: int,
      *     fulfillments_from_inheritance_overridden: int,
+     *     fulfillments_derived: int,
+     *     fulfillments_derived: int,
      *     fulfillments_manual: int,
      *     inheritance_rate_percent: int,
      *     pending_review_count: int
@@ -103,6 +110,8 @@ class InheritanceMetricsService
      *     fulfillments_total: int,
      *     fulfillments_from_inheritance_confirmed: int,
      *     fulfillments_from_inheritance_overridden: int,
+     *     fulfillments_derived: int,
+     *     fulfillments_derived: int,
      *     fulfillments_manual: int,
      *     inheritance_rate_percent: int,
      *     pending_review_count: int
@@ -118,9 +127,11 @@ class InheritanceMetricsService
             'fulfillments_total' => 0,
             'fulfillments_from_inheritance_confirmed' => 0,
             'fulfillments_from_inheritance_overridden' => 0,
+            'fulfillments_derived' => 0,
             'fulfillments_manual' => 0,
             'pending_review_count' => 0,
         ];
+        $derivedByFramework = $this->fulfillmentRepository->countDerivedByFramework($tenant);
 
         // Two grouped queries for all frameworks instead of two per framework.
         $totalByFramework = $this->countFulfillmentsByFramework($tenant);
@@ -128,12 +139,13 @@ class InheritanceMetricsService
 
         foreach ($frameworks as $framework) {
             $frameworkId = (int) $framework->getId();
-            $metrics = $this->metricsFrom($framework, $totalByFramework[$frameworkId] ?? 0, $statusByFramework[$frameworkId] ?? []);
+            $metrics = $this->metricsFrom($framework, $totalByFramework[$frameworkId] ?? 0, $statusByFramework[$frameworkId] ?? [], $derivedByFramework[$frameworkId] ?? 0);
             $perFramework[] = $metrics;
 
             $totals['fulfillments_total'] += $metrics['fulfillments_total'];
             $totals['fulfillments_from_inheritance_confirmed'] += $metrics['fulfillments_from_inheritance_confirmed'];
             $totals['fulfillments_from_inheritance_overridden'] += $metrics['fulfillments_from_inheritance_overridden'];
+            $totals['fulfillments_derived'] += $metrics['fulfillments_derived'];
             $totals['fulfillments_manual'] += $metrics['fulfillments_manual'];
             $totals['pending_review_count'] += $metrics['pending_review_count'];
         }

@@ -74,15 +74,15 @@
                     {% endembed %}
                 </div>
                 <div class="matrix-legend">
-                    <div class="legend-item">
+                    <div class="matrix-legend-item">
                         <span class="legend-color coverage-high"></span>
                         <span>{{ 'compliance.cross_framework.coverage_high'|trans({}, 'compliance') }}</span>
                     </div>
-                    <div class="legend-item">
+                    <div class="matrix-legend-item">
                         <span class="legend-color coverage-medium"></span>
                         <span>{{ 'compliance.cross_framework.coverage_medium'|trans({}, 'compliance') }}</span>
                     </div>
-                    <div class="legend-item">
+                    <div class="matrix-legend-item">
                         <span class="legend-color coverage-low"></span>
                         <span>{{ 'compliance.cross_framework.coverage_low'|trans({}, 'compliance') }}</span>
                     </div>
@@ -255,6 +255,12 @@
     font-size: 0.95rem;
 }
 
+/* the plain-table head is nowrap; the framework names must wrap inside their column */
+.coverage-matrix .fa-table--plain > thead > tr > th.matrix-header-cell {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .matrix-header-cell {
     min-width: 140px;
     vertical-align: middle;
@@ -346,6 +352,7 @@
 
 .matrix-legend {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: var(--spacing-lg);
     margin-top: var(--spacing-md);
@@ -354,7 +361,7 @@
     border-radius: var(--r-md);
 }
 
-.legend-item {
+.matrix-legend-item {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);

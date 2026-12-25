@@ -93,6 +93,51 @@ final class AuditLogIntegrityService
     }
 
     /**
+     * Signs and writes many rows in one transaction and one flush (S50): every chain involved is locked once (in
+     * id order, so two batches cannot wait for each other), each row takes the signature of the one before it in
+     * memory, the head mark of each chain is set once to its last row. One flush per row cost O(rows in the unit
+     * of work) each, so a policy approval that logs a row per person took minutes.
+     *
+     * @param list<AuditLog>  $logs    in the order they were produced
+     * @param callable(): void $persist persists and flushes all of $logs
+     */
+    public function writeSignedBatch(array $logs, callable $persist): void
+    {
+        if ($logs === []) {
+            return;
+        }
+        if (!$this->isEnabled()) {
+            $persist();
+
+            return;
+        }
+        $this->entityManager->wrapInTransaction(function () use ($logs, $persist): void {
+            $chainIds = array_values(array_unique(array_map(static fn (AuditLog $l): int => $l->getTenant()?->getId() ?? 0, $logs)));
+            sort($chainIds);
+            $previous = [];
+            foreach ($chainIds as $chainId) {
+                $this->lockChain($chainId);
+                $previous[$chainId] = $this->latestHmac($chainId, null, true);
+            }
+            $last = [];
+            foreach ($logs as $log) {
+                $chainId = $log->getTenant()?->getId() ?? 0;
+                $log->startChainV2($chainId);
+                $log->setPreviousHmac($previous[$chainId]);
+                $log->setHmac(hash_hmac(self::ALGO, $log->getSigningPayload(), $this->hmacSecret));
+                $previous[$chainId] = $log->getHmac();
+                $last[$chainId] = $log;
+            }
+            $persist();
+            foreach ($last as $chainId => $log) {
+                if ($log->getId() !== null && $log->getHmac() !== null) {
+                    $this->storeHead($chainId, (int) $log->getId(), $log->getHmac());
+                }
+            }
+        });
+    }
+
+    /**
      * Head mark of a chain (S46, tail truncation): the newest signed row's id and hmac, written in the same
      * transaction as the row and signed with the chain key, kept in the chain's lock row. Deleting the newest rows
      * leaves a mark that points at a row that is gone; the verification reports that as `tail_truncated`.

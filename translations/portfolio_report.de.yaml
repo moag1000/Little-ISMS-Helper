@@ -51,7 +51,8 @@ portfolio_report:
         title: 'Inheritance-Rate pro Framework (WS-1)'
         rate: 'Rate'
         total: 'Fulfillments'
-        manual: 'Manuell'
+        derived: 'Aus Daten berechnet'
+        manual: 'Von Hand'
         inherited: 'Aus Inheritance'
         pending: 'Offene Reviews'
 

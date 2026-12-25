@@ -5049,8 +5049,10 @@ html[data-theme="dark"] .framework-card {
 .isms-risk-cell {
     aspect-ratio: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 2px;
     border-radius: var(--r-sm);
     font-weight: 700;
     font-size: 18px;
@@ -5365,8 +5367,15 @@ html[data-theme="dark"] .framework-card {
 }
 
 /* Risk-Dots (per-Risk indicators inside isms-risk-cell) */
+.isms-risk-cell__risks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 100%;
+}
 .isms-risk-dot {
-    position: absolute;
+    display: block;
     width: 12px;
     height: 12px;
     border-radius: 50%;

@@ -1676,6 +1676,7 @@ admin:
         banner:
             title: 'Async-Worker offline.'
             message: 'Kein Heartbeat seit %age% s, %depth% Nachrichten stauen sich. Admin-Jobs (Backup, Daten-Reparatur, Exports) bleiben hängen, bis der Worker wieder läuft.'
+            message_no_heartbeat: 'Noch kein Heartbeat des Workers, %depth% Nachrichten stauen sich. Admin-Jobs (Backup, Daten-Reparatur, Exports) bleiben hängen, bis der Worker läuft.'
             mails_stuck: '%count% E-Mails warten seit über 15 Minuten in der Warteschlange: Erinnerungen, Freigaben und Vorfallsmeldungen erreichen niemanden, bis der Worker läuft. Auf der Queue-Status-Seite lässt sich die Queue sofort abarbeiten.'
             title_mails_failed: 'E-Mails nicht zugestellt.'
             mails_failed: '%count% E-Mail(s) konnten auch nach mehreren Versuchen nicht zugestellt werden (Empfängerpostfach oder Mailserver lehnt sie ab). Empfänger und Grund zeigt die Queue-Status-Seite.'

@@ -8,6 +8,7 @@ use App\Entity\Asset;
 use App\EventSubscriber\AuditLogSubscriber;
 use App\Service\AuditLogger;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
 use PHPUnit\Framework\Attributes\Test;
@@ -26,12 +27,15 @@ final class AuditLogSubscriberTest extends TestCase
         $logger = self::logger();
         $subscriber = new AuditLogSubscriber($logger);
         $em = $this->createStub(EntityManagerInterface::class);
+        $em->method('isOpen')->willReturn(true);
         $asset = new Asset();
         $changeSet = ['name' => ['alt', 'neu']];
 
         $subscriber->preUpdate(new PreUpdateEventArgs($asset, $em, $changeSet));
         $subscriber->postUpdate(new PostUpdateEventArgs($asset, $em));
         $subscriber->postUpdate(new PostUpdateEventArgs($asset, $em)); // consumed: no second entry
+        self::assertSame([], $logger->updates, 'written after the flush, not inside it (S50)');
+        $subscriber->postFlush(new PostFlushEventArgs($em));
 
         self::assertSame([['Asset', null, ['name' => 'alt'], ['name' => 'neu'], 'Asset updated']], $logger->updates);
     }
@@ -53,6 +57,7 @@ final class AuditLogSubscriberTest extends TestCase
         $later = new \stdClass();
         self::assertSame($freedId, spl_object_id($later), 'precondition: the object id is reused');
         $subscriber->postUpdate(new PostUpdateEventArgs($later, $em));
+        $subscriber->postFlush(new PostFlushEventArgs($em));
 
         self::assertSame([], $logger->updates);
     }
@@ -74,6 +79,11 @@ final class RecordingAuditLogger extends AuditLogger
 
     public function __construct()
     {
+    }
+
+    public function batched(callable $work): void
+    {
+        $work();
     }
 
     public function getEntityTypeName(object $entity): string

@@ -208,6 +208,7 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Einträge sind strenge Kettenglieder, ältere bleiben „nur Verkettung prüfbar“. Die Kettenprüfung läuft jede Nacht um
   03:20 von selbst; ein Bruch erscheint als Hinweis oben für die Admins der betroffenen Organisation (Super-Admin: jede
   Kette).
+- **Audit-Log: Einträge nach dem Speichern (S50): nichts zu tun.** Die automatischen Einträge einer Änderung werden erst nach dem Speichern gebündelt geschrieben (eine Transaktion, eine Kettensperre). Vorher schrieb jede Zeile mitten im Speichern einzeln; bei Freigabe einer Richtlinie mit Bestätigung für Hunderte Personen wuchs die Zeit quadratisch und endete in einem Serverfehler (800 Personen: 50 Sekunden, jetzt etwa eine). Inhalt und Kette der Einträge sind unverändert.
 - **Audit-Log: IP und Browserkennung (S46): nichts zu tun.** Beides bleibt wie bisher vollständig im Eintrag. Wer weniger speichern will, setzt je Organisation den Haken „IP-Adresse im Audit-Log kürzen, Browserkennung weglassen“ (Organisationseinstellungen › Standards); er gilt nur für neue Einträge, alte Zeilen und die Signaturkette bleiben unverändert.
 
 - **Von 4.2.0 oder 4.2.1: ausstehende Migration anwenden.** In diesen Versionen fehlte nach einem Update über
@@ -298,6 +299,10 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Risiko: „Letzte Überprüfung“ (Migration läuft automatisch).** Neue Spalte `risk.last_review_date`; sie wird nur von
+  „Review bestätigen“ gesetzt. Bestehende Risiken zeigen „noch nicht überprüft“, bis das einmal bestätigt wurde. Beispieldaten
+  verschieben ihre Daten auf das heutige Datum und tragen nur noch gültige Statuswerte; das Vorstands-Dashboard zählt
+  Vorfälle und Audits des Kalenderjahres aus denselben Quellen wie die Kennzahlen.
 - **Krisenteam und BC-Pläne: eine Liste statt zwei (Migration, automatisch nach dem Deploy).**
   Das Krisenteam-Formular schrieb die Pläne in eine eigene Tabelle (`crisis_team_bcp`), die Planseite las eine andere
   (`bc_plan_crisis_team`); ein dort gesetztes Team war auf dem Plan nicht zu sehen. Die Migration übernimmt alle Paare

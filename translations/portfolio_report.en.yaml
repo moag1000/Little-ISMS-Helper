@@ -51,7 +51,8 @@ portfolio_report:
         title: 'Inheritance rate per framework (WS-1)'
         rate: 'Rate'
         total: 'Fulfillments'
-        manual: 'Manual'
+        derived: 'Computed from records'
+        manual: 'By hand'
         inherited: 'From inheritance'
         pending: 'Pending reviews'
 

@@ -75,11 +75,11 @@ class CaptureReuseSnapshotCommand extends Command
             }
 
             $metrics = $this->metricsService->metricsForTenant($tenant);
-            $totals = $metrics['total'] ?? [];
-            $inherited = (int) (($totals['fulfillments_from_inheritance_confirmed'] ?? 0)
-                + ($totals['fulfillments_from_inheritance_overridden'] ?? 0));
-            $fulfillmentsTotal = (int) ($totals['fulfillments_total'] ?? 0);
-            $rate = (int) ($totals['inheritance_rate_percent'] ?? 0);
+            $totals = $metrics['total'];
+            $inherited = $totals['fulfillments_from_inheritance_confirmed']
+                + $totals['fulfillments_from_inheritance_overridden'];
+            $fulfillmentsTotal = $totals['fulfillments_total'];
+            $rate = $totals['inheritance_rate_percent'];
             $fteSaved = $this->metricsService->fteSavedForTenant($tenant);
 
             $existing = $this->snapshotRepository->findByTenantAndDay($tenant, $today);

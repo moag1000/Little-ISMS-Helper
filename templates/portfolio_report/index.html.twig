@@ -335,6 +335,7 @@
                         <tr>
                             <th scope="col" class="fa-table__th">{{ 'portfolio_report.matrix.function'|trans({}, 'portfolio_report') }}</th>
                             <th scope="col" class="fa-table__th fa-table__th--num">{{ 'portfolio_report.inheritance.total'|trans({}, 'portfolio_report') }}</th>
+                            <th scope="col" class="fa-table__th fa-table__th--num">{{ 'portfolio_report.inheritance.derived'|trans({}, 'portfolio_report') }}</th>
                             <th scope="col" class="fa-table__th fa-table__th--num">{{ 'portfolio_report.inheritance.manual'|trans({}, 'portfolio_report') }}</th>
                             <th scope="col" class="fa-table__th fa-table__th--num">{{ 'portfolio_report.inheritance.inherited'|trans({}, 'portfolio_report') }}</th>
                             <th scope="col" class="fa-table__th fa-table__th--num">{{ 'portfolio_report.inheritance.pending'|trans({}, 'portfolio_report') }}</th>
@@ -347,6 +348,7 @@
                             <tr class="fa-table__row">
                                 <th scope="row" class="fa-table__cell">{{ row.framework_code }}</th>
                                 <td class="fa-table__cell fa-table__cell--num">{{ row.fulfillments_total }}</td>
+                                <td class="fa-table__cell fa-table__cell--num">{{ row.fulfillments_derived }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">{{ row.fulfillments_manual }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">{{ inherited }}</td>
                                 <td class="fa-table__cell fa-table__cell--num">
@@ -365,6 +367,7 @@
                         <tr>
                             <th scope="row" class="fa-table__cell">&Sigma;</th>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.fulfillments_total }}</td>
+                            <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.fulfillments_derived }}</td>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.fulfillments_manual }}</td>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ total_inherited }}</td>
                             <td class="fa-table__cell fa-table__cell--num fw-semibold">{{ inheritance_metrics.total.pending_review_count }}</td>

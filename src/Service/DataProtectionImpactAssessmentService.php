@@ -388,10 +388,7 @@ final class DataProtectionImpactAssessmentService
             );
         }
 
-        $dataProtectionImpactAssessment->setRejectionReason($reason);
-        $dataProtectionImpactAssessment->setReviewRequired(true);
-
-        $this->entityManager->flush();
+        // S12: reason and review flag are stamped by the step (LifecycleEvidenceStamper).
         $this->lifecycleService->transition($dataProtectionImpactAssessment, 'dpia_lifecycle', 'request_revision', null, $reason);
 
         $this->auditLogger->logCustom(
@@ -421,9 +418,6 @@ final class DataProtectionImpactAssessmentService
             );
         }
 
-        $dataProtectionImpactAssessment->setRejectionReason(null);
-
-        $this->entityManager->flush();
         $this->lifecycleService->transition($dataProtectionImpactAssessment, 'dpia_lifecycle', 'resubmit');
 
         $this->auditLogger->logCustom(
