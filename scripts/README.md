@@ -886,6 +886,17 @@ die Baseline gegenüber dem PR-Ziel nicht wachsen. Ein von Natur aus kleiner Kat
 Stand 2026-12: 25 Dateien. Als von Natur aus begrenzt markiert sind Konfigurationslisten, globale Kataloge, eigene Sitzungen/Tokens
 und Sammelaktionen mit höchstens 500 Ids; was bleibt, sind echte Mandanten-Listen und Berichte (Risiken, Vorfälle, Dora, ManagementReportService),
 die je Liste auf `ListQuery` umgestellt werden müssen.
+Prüfung der 25 Einträge am Stand 2026-12-25 (alle Fundstellen angesehen, die Seiten mit den größten Listen im Code gelesen; keiner ist ein Versehen):
+- **Listen mit Suche und Filtern in PHP** (Lieferanten, Vorfälle, Datenpannen, DSFA, Verarbeitungstätigkeiten,
+  Betroffenenanfragen, Benutzer, Vorschläge, Tour-Bericht): Die Filter hängen an Diensten, die Objekte statt SQL
+  liefern (Tag-Filter, ISMS-Geltungsbereich, periodische Prüfung, `UserListScope`, Rechte je Zeile). Die Umstellung
+  heißt, diese Dienste auf Abfragen umzubauen; das berührt Rechte-Zuschnitt und braucht Tests gegen die Datenbank.
+- **Summen und Auswertungen über alle Zeilen** (Kapazität je Woche in der Roadmap, Datenwiederverwendung im BCM,
+  Statistik der MFA-Tokens, Risikoappetit, Konzern-Berichte, Frist-Quellen, Exporte): Eine Grenze würde stille
+  falsche Zahlen liefern. Ersatz sind SQL-Aggregate, kein Limit.
+- **Super-Admin-Zweig ohne Mandant** (`findAll()` im Zweig ohne Organisation in Risiko, Dokument, Lieferant,
+  Vorfall): vom Rest der Liste abhängig, fällt mit der jeweiligen Liste weg.
+Ein Eintrag wird gesenkt, sobald seine Liste auf `ListQuery` steht; ein Limit als Abkürzung ist kein Ersatz.
 Selbsttest `scripts/quality/tests/test_check_unbounded_loads.py`; das Verhalten pinnt
 `tests/Performance/ObligationInboxQueryBudgetTest` (Mein Tag gleich viele Abfragen bei 5 und 2 000 Assets).
 
