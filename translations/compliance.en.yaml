@@ -217,6 +217,9 @@ compliance:
             rationale_empty: '(No rationale provided)'
             mqs_na: 'n/a'
             provenance_link: 'Open source'
+        heuristic:
+            label: 'Heuristic'
+            hint: 'Derived via ISO 27001, no official source: a proposal for review, not evidence.'
         tour:
             start: 'Start mapping tour'
         # Relationship-type explanations (glossary tooltip + mapping detail page)

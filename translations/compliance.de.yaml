@@ -217,6 +217,9 @@ compliance:
             rationale_empty: '(Keine Begründung hinterlegt)'
             mqs_na: 'n/a'
             provenance_link: 'Quelle öffnen'
+        heuristic:
+            label: 'Heuristisch'
+            hint: 'Abgeleitet über ISO 27001, keine amtliche Quelle: nur ein Vorschlag zur Prüfung, kein Nachweis.'
         tour:
             start: 'Mapping-Tour starten'
         # Beziehungstyp-Erklärungen (Glossar-Tooltip + Mapping-Detailseite)
