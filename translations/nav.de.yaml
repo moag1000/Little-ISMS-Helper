@@ -1,4 +1,13 @@
 nav:
+    persona_switcher:
+        label: 'Persona-Vorschau'
+        revert: '↩ Eigene Sicht'
+        revert_hint: 'Zurück zur eigenen Compliance-Manager-Sicht'
+        ciso_hint: 'CISO-Sicht'
+        risk_hint: 'Risk-Manager-Sicht'
+        dpo_hint: 'DSB-Sicht'
+        isb_hint: 'ISB-Sicht'
+        bcm_hint: 'BCM-Beauftragten-Sicht'
     home: Startseite
     dashboard: Dashboard
     planning: Ressourcenplanung

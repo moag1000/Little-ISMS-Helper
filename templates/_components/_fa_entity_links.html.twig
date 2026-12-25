@@ -71,7 +71,12 @@
                                 <a href="{{ path(g.route, {id: i.id}) }}" data-turbo-action="advance">
                                     {%- if i.code %}<code>{{ i.code }}</code> {% endif %}{{ i.label -}}
                                 </a>
-                                {% if i.meta %}{{ _pill.render(i.meta, i.tone, {size: 'sm'}) }}{% endif %}
+                                {% if i.meta %}
+                                    {# Stored value → translated word; a value without a translation reads as plain words, never as the raw key. #}
+                                    {% set _metaText = i.meta_key ? i.meta_key[0]|trans({}, i.meta_key[1]) : i.meta %}
+                                    {% if i.meta_key and _metaText == i.meta_key[0] %}{% set _metaText = i.meta|replace({'_': ' '})|capitalize %}{% endif %}
+                                    {{ _pill.render(_metaText, i.tone, {size: 'sm'}) }}
+                                {% endif %}
                             </li>
                         {% endfor %}
                     </ul>

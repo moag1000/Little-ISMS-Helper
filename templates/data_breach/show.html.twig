@@ -29,7 +29,7 @@
     {{ _fa_page_header.render({
         badge:    { icon: 'status-warning', label: breach.referenceNumber },
         title:    breach.title,
-        subtitle: breach.status|replace({'_': ' '})|title,
+        subtitle: ('lifecycle.' ~ breach.status)|trans({}, 'lifecycle'),
         actions: [
             { label: 'privacy.data_breach.action.export_pdf'|trans({}, 'privacy'), variant: 'success', icon: 'nav-file-pdf',    href: path('app_data_breach_export_pdf', {id: breach.id}) },
             { label: 'common.back_to_list'|trans({}, 'messages'),                  variant: 'ghost',   icon: 'util-arrow-left',  href: path('app_data_breach_index') }

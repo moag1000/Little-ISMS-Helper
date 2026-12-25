@@ -125,6 +125,7 @@
         </div>
     {% endif %}
 
+    {% if is_granted('ROLE_MANAGER') %}
     <form method="post" action="{{ path('app_corrective_action_delete', {id: action.id}) }}" class="mt-4"
           data-controller="ui-actions"
           data-action="submit->ui-actions#confirm"
@@ -135,6 +136,7 @@
             <i class="fa-icon fa-icon--ui-trash" aria-hidden="true"></i> {{ 'common.delete'|trans({}, 'messages') }}
         </button>
     </form>
+    {% endif %}
 
     {% include '_components/_fa_show_history.html.twig' with { entity: action, lifecycle: 'corrective-action' } only %}
 

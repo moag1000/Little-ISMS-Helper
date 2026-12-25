@@ -200,7 +200,7 @@ class InternalAudit
     private ?string $auditedDepartments = null;
 
     /**
-     * Audit-Bericht 4-Augen-Approval-Workflow (ISO 27001 Cl. 9.2.2 d).
+     * Audit-Bericht 4-Augen-Approval-Workflow (tool rule, supports ISO 27001 9.2.2).
      *
      * Lifecycle:
      *   planned → conducted → reported → approved → closed
@@ -311,7 +311,7 @@ class InternalAudit
     private Collection $structuredFindings;
 
     // ==========================================================================
-    // Audit-Bericht 4-Augen-Approval-Workflow (ISO 27001 Cl. 9.2.2 d)
+    // Audit-Bericht 4-Augen-Approval-Workflow (tool rule, supports ISO 27001 9.2.2)
     // ==========================================================================
 
     /**

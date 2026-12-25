@@ -49,7 +49,7 @@ audit:
     delete_warning: "Möchten Sie das Audit '%title%' wirklich löschen?"
     actions:
         label: Audit‑Aktionen
-    # S3 P0-26 — Audit-Bericht 4-Augen-Approval-Workflow (ISO 27001 Cl. 9.2.2 d)
+    # S3 P0-26 — Audit-Bericht 4-Augen-Approval-Workflow (tool rule, supports ISO 27001 9.2.2)
     action:
         submit_report: 'Bericht einreichen'
         approve_report: 'Bericht freigeben'
@@ -64,7 +64,7 @@ audit:
         audit_closed: 'Audit-Zyklus abgeschlossen und archiviert.'
     error:
         invalid_transition: 'Statusübergang nicht erlaubt im aktuellen Lifecycle-Status.'
-        same_user_approve: 'Vier-Augen-Prinzip: Der Freigebende muss vom Einreicher des Berichts abweichen (ISO 27001 Cl. 9.2.2 d).'
+        same_user_approve: 'Vier-Augen-Prinzip: Der Freigebende muss vom Einreicher des Berichts abweichen (Vorgabe des Tools, stützt die Unparteilichkeit nach ISO 27001 9.2.2).'
         rejection_reason_required: 'Bei Ablehnung ist eine Begründung erforderlich.'
         lead_auditor_required: 'Bitte leitenden Auditor auswählen — Benutzer, Stammdaten-Person oder Freitext (mindestens eine Variante).'
     field:
@@ -208,7 +208,7 @@ audit:
         auditee: 'Der auditierte Bereich oder die auditierte Person'
         department: 'Auditierte Abteilung oder Organisationseinheit'
         status: 'Aktueller Status des Audits (geplant, in Bearbeitung, abgeschlossen, berichtet)'
-        approval_workflow: 'ISO 27001 Cl. 9.2.2 d verlangt einen dokumentierten Freigabeprozess für Audit-Berichte. Der Freigebende muss vom Einreicher abweichen.'
+        approval_workflow: 'Vorgabe des Tools (Vier-Augen-Prinzip), die die Unparteilichkeit nach ISO 27001 9.2.2 stützt: Der Freigebende muss vom Einreicher des Berichts abweichen.'
         rejection_reason: 'Beschreiben Sie, welche Punkte nachzubessern sind, bevor der Bericht erneut eingereicht werden kann.'
         overall_result: 'Gesamtergebnis und Schlussfolgerung des Audits'
         objectives: 'Ziele und Zweck des Audits (was soll geprüft werden?)'

@@ -35,7 +35,7 @@
         subtitle: ('audit.status.' ~ audit.status)|trans({}, 'audit')
     }) }}
 
-    {# Lifecycle X.3b + 4-eyes approval workflow (ISO 27001 Cl. 9.2.2 d) #}
+    {# Lifecycle X.3b + 4-eyes approval workflow (tool rule, supports ISO 27001 9.2.2) #}
     {% set _status %}{{ _fa_status_chip.render({ entity_class: 'App\\Entity\\InternalAudit', status_key: audit.status }) }}{% endset %}
     {% set _actions %}{{ _lifecycle_actions.dropdown(audit, 'internal-audit', 'internal_audit_lifecycle') }}{% endset %}
     {{ _fa_status_band.render({
@@ -445,7 +445,7 @@
         </div>
 
         <div class="col-lg-4">
-            {# Audit-Bericht 4-Augen-Approval-Workflow (ISO 27001 Cl. 9.2.2 d) #}
+            {# Audit-Bericht 4-Augen-Approval-Workflow (tool rule, supports ISO 27001 9.2.2) #}
             {% set _current_user_id = app.user ? app.user.id : null %}
             {% set _reported_by_current = audit.reportedBy and _current_user_id and audit.reportedBy.id == _current_user_id %}
             {% set _can_submit  = audit.canTransitionTo('reported') and audit.status in ['planned', 'conducted', 'in_progress', 'completed'] %}

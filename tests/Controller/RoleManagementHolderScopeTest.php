@@ -181,6 +181,34 @@ final class RoleManagementHolderScopeTest extends WebTestCase
     }
 
     #[Test]
+    public function indexCountsHoldersOfASystemRoleKeptInTheAccountsRoleField(): void
+    {
+        $name = 'ROLE_HOLDER_PROBE_' . strtoupper($this->uid);
+        $systemRole = (new Role())->setName($name)->setDescription('system probe')->setIsSystemRole(true);
+        $this->em->persist($systemRole);
+        $this->adminA->setRoles(['ROLE_ADMIN', $name]);
+        $this->userA->setRoles(['ROLE_USER', $name]);
+        $this->userB->setRoles(['ROLE_USER', $name]); // foreign organisation: not counted
+        $this->em->flush();
+        $systemRoleId = $systemRole->getId();
+
+        try {
+            $this->client->loginUser($this->adminA);
+            $crawler = $this->client->request('GET', '/en/admin/roles');
+            self::assertResponseIsSuccessful();
+            $row = $crawler->filter('tr')->reduce(static fn ($tr): bool => str_contains($tr->text(), $name));
+            self::assertCount(1, $row);
+            self::assertMatchesRegularExpression('/\b2\b/', preg_replace('/\s+/', ' ', $row->text()), 'two visible holders, not 0');
+        } finally {
+            $this->em->clear();
+            if (($role = $this->em->find(Role::class, $systemRoleId)) !== null) {
+                $this->em->remove($role);
+                $this->em->flush();
+            }
+        }
+    }
+
+    #[Test]
     public function showAndIndexNeverExposeForeignHolders(): void
     {
         $this->assignToUserB();

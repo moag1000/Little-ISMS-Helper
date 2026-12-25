@@ -128,15 +128,15 @@
         <div class="card mb-4 border-warning">
             <div class="card-header fw-semibold">
                 <i class="fa-icon fa-icon--status-warning text-warning me-1" aria-hidden="true"></i>
-                {{ 'cert_bundle.preflight.warnings.title'|trans }}
+                {{ 'cert_bundle.preflight.warnings.title'|trans({}, 'cert_bundle') }}
             </div>
             <ul class="list-group list-group-flush">
                 {% for warning in readiness.warnings %}
                     <li class="list-group-item d-flex align-items-start gap-2">
                         <i class="fa-icon fa-icon--status-warning text-warning flex-shrink-0 mt-1" aria-hidden="true"></i>
                         <div>
-                            <div class="fw-semibold">{{ ('cert_bundle.preflight.warning.' ~ warning.type)|trans({'%count%': warning.count|default(0)}) }}</div>
-                            <small class="text-muted">{{ ('cert_bundle.preflight.warning.' ~ warning.type ~ '_hint')|trans({}, 'cert_bundle', null, '') }}</small>
+                            <div class="fw-semibold">{{ ('cert_bundle.preflight.warning.' ~ warning.type)|trans({'%count%': warning.count|default(0)}, 'cert_bundle') }}</div>
+                            <small class="text-muted">{{ ('cert_bundle.preflight.warning.' ~ warning.type ~ '_hint')|trans({}, 'cert_bundle') }}</small>
                         </div>
                         <span class="ms-auto fa-status-pill fa-status-pill--warning flex-shrink-0">{{ warning.severity }}</span>
                     </li>

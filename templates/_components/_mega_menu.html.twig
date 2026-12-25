@@ -424,14 +424,14 @@
      data-persona-switcher-endpoint-value="{{ path('app_preferences_persona_switch') }}"
      data-persona-switcher-csrf-value="{{ csrf_token('persona_switch_' ~ app.user.id) }}"
      data-persona-switcher-current-value="{{ _acting_persona ?? '' }}">
-    <div class="sb-density__label">Persona-Vorschau</div>
-    <div class="sb-density__group" role="group" aria-label="Persona-Vorschau">
+    <div class="sb-density__label">{{ 'nav.persona_switcher.label'|trans({}, 'nav') }}</div>
+    <div class="sb-density__group" role="group" aria-label="{{ 'nav.persona_switcher.label'|trans({}, 'nav') }}">
         {% for p in [
-            { code: 'PERSONA_CISO', label: 'CISO', hint: 'CISO-Sicht' },
-            { code: 'PERSONA_RISK', label: 'Risk', hint: 'Risk-Manager-Sicht' },
-            { code: 'PERSONA_DPO', label: 'DPO', hint: 'DPO-Sicht' },
-            { code: 'PERSONA_ISB', label: 'ISB', hint: 'ISB-Sicht' },
-            { code: 'PERSONA_BCM', label: 'BCM', hint: 'BCM-Officer-Sicht' },
+            { code: 'PERSONA_CISO', label: 'CISO', hint: 'nav.persona_switcher.ciso_hint'|trans({}, 'nav') },
+            { code: 'PERSONA_RISK', label: 'Risk', hint: 'nav.persona_switcher.risk_hint'|trans({}, 'nav') },
+            { code: 'PERSONA_DPO', label: 'DPO', hint: 'nav.persona_switcher.dpo_hint'|trans({}, 'nav') },
+            { code: 'PERSONA_ISB', label: 'ISB', hint: 'nav.persona_switcher.isb_hint'|trans({}, 'nav') },
+            { code: 'PERSONA_BCM', label: 'BCM', hint: 'nav.persona_switcher.bcm_hint'|trans({}, 'nav') },
         ] %}
         <button class="sb-density__opt{{ _acting_persona == p.code ? ' is-active' : '' }}"
                 type="button"
@@ -446,7 +446,7 @@
     <button class="sb-persona-switcher__revert"
             type="button"
             data-action="click->persona-switcher#revert"
-            title="Zurück zur eigenen Compliance-Manager-Sicht">↩ Eigene Sicht</button>
+            title="{{ 'nav.persona_switcher.revert_hint'|trans({}, 'nav') }}">{{ 'nav.persona_switcher.revert'|trans({}, 'nav') }}</button>
     {% endif %}
 </div>
 {% endif %}

@@ -51,9 +51,11 @@ final class ExecutiveSummaryAuditYearTest extends TestCase
             $this->audit('2026-02-01', 'completed', '2025-12-31'), // planned this year, done last year
             $this->audit('2026-03-01', 'completed'),               // no actual date: planned date
             $this->audit('2026-04-01', 'planned', '2026-04-02'),   // not completed
+            $this->audit('2026-05-01', 'closed'),                  // today's flow ends at closed
+            $this->audit('2026-05-02', 'reported'),                // conducted, report written
         ];
 
-        self::assertSame(2, AuditProgramFigures::completedInYear($audits, new \DateTimeImmutable('2026-06-01')));
+        self::assertSame(4, AuditProgramFigures::completedInYear($audits, new \DateTimeImmutable('2026-06-01')));
         self::assertSame(1, AuditProgramFigures::completedInYear($audits, new \DateTimeImmutable('2025-12-31')));
     }
 

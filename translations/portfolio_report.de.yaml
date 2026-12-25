@@ -48,6 +48,7 @@ portfolio_report:
         no_tenant: 'Es ist kein Organisation für den Portfolio-Report aktiv.'
 
     inheritance:
+        framework_col: 'Framework'
         title: 'Inheritance-Rate pro Framework (WS-1)'
         rate: 'Rate'
         total: 'Fulfillments'

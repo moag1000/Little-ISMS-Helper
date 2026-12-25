@@ -294,7 +294,7 @@ class AuditController extends AbstractController
         return $this->redirectToRoute('app_audit_index');
     }
     // ==========================================================================
-    // Audit-Bericht 4-Augen-Approval-Workflow (ISO 27001 Cl. 9.2.2 d)
+    // Audit-Bericht 4-Augen-Approval-Workflow (tool rule, supports ISO 27001 9.2.2)
     // ==========================================================================
 
     /**

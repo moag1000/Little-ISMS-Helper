@@ -14,7 +14,7 @@
     {# Breadcrumb #}
     {% include '_components/_breadcrumb.html.twig' with {
         breadcrumbs: [
-            { label: 'GDPR', url: path('app_processing_activity_index'), icon: 'shield-check' },
+            { label: 'processing_activity.breadcrumb.privacy'|trans({}, 'privacy'), url: path('app_processing_activity_index'), icon: 'shield-check' },
             { label: 'VVT', url: path('app_processing_activity_index') },
             { label: processing_activity.name }
         ]
@@ -45,7 +45,7 @@
         facts: [
             { label: 'show.status.owner'|trans({}, 'messages'), value: processing_activity.responsibleDepartmentEntity ?: processing_activity.responsibleDepartment },
             { label: 'show.status.next_review'|trans({}, 'messages'), value: processing_activity.nextReviewDate ? processing_activity.nextReviewDate|fa_date : null },
-            { label: 'show.status.level'|trans({}, 'messages'), value: processing_activity.riskLevel ? processing_activity.riskLevel|upper : null },
+            { label: 'show.status.level'|trans({}, 'messages'), value: processing_activity.riskLevel ? ('dpia.risk_level.' ~ processing_activity.riskLevel|lower)|trans({}, 'privacy') : null },
         ],
         workflow: workflow_state(processing_activity),
     }) }}
@@ -93,7 +93,7 @@
                     <div class="text-center">
                         <div class="text-muted mb-2 fw-semibold">{{ 'processing_activity.kpi.risk_level'|trans({}, 'privacy') }}</div>
                         {% if processing_activity.riskLevel %}
-                            <div class="fs-4 fw-bold mb-0"><span class="{{ badge_risk(processing_activity.riskLevel) }}">{{ processing_activity.riskLevel|upper }}</span></div>
+                            <div class="fs-4 fw-bold mb-0"><span class="{{ badge_risk(processing_activity.riskLevel) }}">{{ ('dpia.risk_level.' ~ processing_activity.riskLevel|lower)|trans({}, 'privacy') }}</span></div>
                         {% else %}
                             <div class="fs-4 fw-semibold mb-0 text-muted">—</div>
                         {% endif %}
