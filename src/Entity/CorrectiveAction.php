@@ -25,7 +25,7 @@ use App\Attribute\ApiReadOnlyEvidence;
  * Corrective Action for an AuditFinding (ISO 27001 Clause 10.1).
  * Tracks the plan, execution and effectiveness review of a countermeasure.
  */
-#[ORM\Entity(repositoryClass: CorrectiveActionRepository::class)]
+#[ORM\Entity(repositoryClass: CorrectiveActionRepository::class), \App\Attribute\ResponsibilityGrantsAuthority]
 #[ORM\Table(name: 'corrective_actions')]
 #[ORM\Index(name: 'idx_ca_tenant', columns: ['tenant_id'])]
 #[ORM\Index(name: 'idx_ca_finding', columns: ['finding_id'])]
