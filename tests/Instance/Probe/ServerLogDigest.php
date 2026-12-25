@@ -34,7 +34,9 @@ final class ServerLogDigest
         $seen = [];
         foreach ($entries as $entry) {
             // Same error, other ids/times/numbers: one group with a count.
-            $key = (string) preg_replace('/[0-9a-f]{8,}|\d+/', '#', substr((string) preg_replace('/^\[[^\]]*\]\s*/', '', $entry[0]), 0, 160));
+            // The key is the message before the JSON context: the context carries the varying part (ids, trace).
+            $message = (string) preg_replace('/^\[[^\]]*\]\s*/', '', (string) strstr($entry[0] . ' {', ' {', true));
+            $key = (string) preg_replace('/[0-9a-f]{8,}|\d+/', '#', substr($message, 0, 200));
             $seen[$key]['count'] = ($seen[$key]['count'] ?? 0) + 1;
             $seen[$key]['entry'] ??= $entry;
         }
