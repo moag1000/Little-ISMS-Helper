@@ -295,6 +295,12 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Löschanfrage (Art. 17): Personen ohne Konto anonymisieren (keine Migration, kein Befehl).**
+  Auf einer Löschanfrage mit geprüfter Identität gibt es die Aktion „Personen ohne Konto anonymisieren“: Personen-
+  Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll
+  bleiben Zeit, Ort und Art des Zutritts. Nichts wird gelöscht; Personen mit Benutzerkonto werden übersprungen (Konto
+  über die Benutzerverwaltung löschen).
+
 - **Risikoakzeptanz verlangt einen freigegebenen Risikoappetit (keine Migration, kein Befehl).**
   Ist das Modul „Risikoappetit & Toleranz“ aktiv und gibt es für den Mandanten keinen aktiven Appetit, wird ein
   Akzeptanzantrag abgelehnt (bisher galt das Risiko still als akzeptabel). Wer schon Annahmen hat, behält sie und ihre

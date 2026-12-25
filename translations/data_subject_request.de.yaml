@@ -160,6 +160,8 @@ dsr:
         complete: "Als abgeschlossen markieren"
         mark_complete: "Anfrage abschliessen"
         export_personal_data: "Personenbezogene Daten exportieren (Art. 15/20)"
+        erase_persons: "Personen ohne Konto anonymisieren (Art. 17)"
+        erase_persons_confirm: "Passende Personen-Datensaetze anonymisieren? Das Zutrittsprotokoll bleibt ohne Namen erhalten, der Schritt ist nicht umkehrbar."
         reject: "Anfrage ablehnen"
         reject_request: "Ablehnen (Art. 12(5))"
         extend: "Frist verlaengern"
@@ -195,6 +197,8 @@ dsr:
         cannot_edit_terminal: "Eine abgeschlossene oder abgelehnte Anfrage kann nicht bearbeitet werden."
         response_required: "Eine Antwortbeschreibung ist erforderlich, um die Anfrage abzuschliessen."
         identity_required_for_export: "Die Identitaet muss zuerst geprueft werden, bevor personenbezogene Daten exportiert werden duerfen (Art. 12(6) DSGVO)."
+        erase_persons_done: "%erased% Personen-Datensaetze anonymisiert, %linked% mit Benutzerkonto uebersprungen (Konto ueber die Benutzerverwaltung loeschen)."
+        erase_persons_no_match: "Keine passenden Personen-Datensaetze gefunden."
         rejection_reason_required: "Ein Grund ist erforderlich, um die Anfrage abzulehnen."
         extension_reason_required: "Ein Grund ist erforderlich, um die Frist zu verlaengern."
 
