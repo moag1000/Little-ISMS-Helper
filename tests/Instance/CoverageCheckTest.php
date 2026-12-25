@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Instance;
 
 use App\Tests\Instance\Probe\CoverageCheck;
+use App\Tests\Instance\Probe\ServerLogDigest;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -30,6 +31,26 @@ final class CoverageCheckTest extends TestCase
         self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 0, 'sessions' => 16], 'expect' => $expect]));
         self::assertCount(1, CoverageCheck::failures('rest', ['numbers' => ['cells' => 900], 'expect' => $expect]));
         self::assertCount(2, CoverageCheck::failures('rest', ['numbers' => [], 'expect' => $expect]));
+    }
+
+    #[Test]
+    public function theServerLogDigestNamesTheExceptionAndTheTopOfTheStack(): void
+    {
+        $log = implode("\n", [
+            '[2026-12-25T10:00:00.1+00:00] request.CRITICAL: Uncaught PHP Exception App\\Foo\\BarException: "Boom 17" at /app/src/Foo.php line 42 {"exception":"[object] (App\\Foo\\BarException(code: 0): Boom 17 at /app/src/Foo.php:42)',
+            '[stacktrace]',
+            '#0 /app/src/Controller/ComplianceController.php(282): App\\Foo->run()',
+            '#1 {main}',
+            '"}',
+            '[2026-12-25T10:00:01.1+00:00] request.WARNING: 404 not found',
+            '[2026-12-25T10:00:02.1+00:00] request.CRITICAL: Uncaught PHP Exception App\\Foo\\BarException: "Boom 18" at /app/src/Foo.php line 42 {"exception":"x',
+        ]);
+        $text = implode("\n", ServerLogDigest::digest($log));
+        self::assertStringContainsString('2×', $text, 'two entries of one error are one group with a count');
+        self::assertStringContainsString('BarException', $text);
+        self::assertStringContainsString('ComplianceController.php(282)', $text, 'the top of the stack is in the summary');
+        self::assertStringNotContainsString('404 not found', $text, 'warnings are not errors');
+        self::assertSame([], ServerLogDigest::digest('[2026-12-25 10:00:00] request.INFO: fine'));
     }
 
     #[Test]

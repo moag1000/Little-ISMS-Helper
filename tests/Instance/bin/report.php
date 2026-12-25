@@ -24,6 +24,7 @@ $probes = [
 ];
 $md = ["# Testinstanz — Nachtlauf\n"];
 $summary = ['probes' => [], 'ok' => true];
+$serverError = false;
 
 foreach ($probes as $name => $title) {
     $now = $load($dir, $name);
@@ -57,6 +58,7 @@ foreach ($probes as $name => $title) {
     // (the first 25 lines used to hide the rest).
     $groups = [];
     foreach ($now['failures'] as $failure) {
+        $serverError = $serverError || preg_match('/HTTP 5\d\d|\(5\d\d\)|Internal Server Error|\b5xx\b/', (string) $failure) === 1;
         $text = str_replace(["\n", '|'], [' ', '\\|'], (string) $failure);
         $key = preg_replace('/[0-9]+/', '#', mb_substr($text, 0, 60)) ?? $text;
         $groups[$key] ??= ['example' => $text, 'count' => 0];
@@ -88,6 +90,17 @@ foreach ($probes as $name => $title) {
         $md[] = '';
         $summary['probes']['rest']['changedCells'] = count($changed);
     }
+}
+
+// A 5xx without its cause is a second run: name the exception from the server's own log (the artifact is not reachable
+// from cloud threads). Only the tail, only error entries.
+if ($serverError) {
+    $logFile = dirname(__DIR__, 3) . '/var/log/instance.log';
+    $tail = is_file($logFile) ? (string) file_get_contents($logFile, false, null, max(0, (int) filesize($logFile) - 4_000_000)) : '';
+    $digest = \App\Tests\Instance\Probe\ServerLogDigest::digest($tail);
+    $md[] = "## Server-Log zu den 5xx (Fehlereinträge, Kopf des Stacks)\n";
+    $md[] = $digest === [] ? 'Kein Fehlereintrag in `var/log/instance.log` (Ausnahme nicht protokolliert oder Log leer).' : implode("\n", $digest);
+    $md[] = '';
 }
 
 @mkdir($dir, 0775, true);
