@@ -1,118 +1,106 @@
-# ISB: Die NIS-2-Frühwarnung vorbereiten und das Überwachungsaudit absichern
+# ISB: Drei Stunden bis zur Frühwarnung, zwölf Tage bis zum Audit
 
-Sabine Wagner ist Informationssicherheitsbeauftragte der Musterwerk GmbH und arbeitet dem CISO zu. Die ISB ist
-angemeldet mit `ROLE_ISB`, das die Rechte von `ROLE_MANAGER` einschließt. Gestern hat jemand im Vertrieb Zugangsdaten
-auf einer gefälschten Anmeldeseite eingegeben. Heute früh hat Thomas Becker aus der IT die Anmeldungen geprüft. Sabine
-Wagner bereitet die NIS-2-Frühwarnung vor und hält nebenbei den Stand für das Überwachungsaudit in knapp zwei Wochen
-zusammen.
+**Anlass.** Sabine Wagner ist Informationssicherheitsbeauftragte der Musterwerk GmbH. Gestern hat jemand im Vertrieb
+Zugangsdaten auf einer gefälschten Anmeldeseite eingegeben. Die Musterwerk GmbH fällt unter NIS-2, also läuft eine Frist. In
+zwölf Tagen kommt außerdem das Überwachungsaudit. Die Frage des Tages: Was muss sofort hinaus, und was darf bis zum Audit
+nicht liegen bleiben?
 
 [← Übersicht](README.md)
 
-## 1. Sabine Wagner sieht, was heute Frist hat
+## 1. Was brennt?
 
-![Mein Tag mit vier Meldepflichten und der NIS-2-Frühwarnung, noch 3 Stunden](img/isb-practitioner/01-mein-tag.png)
+![Mein Tag mit vier Meldepflichten, die erste in drei Stunden fällig](img/isb-practitioner/01-mein-tag.png)
 
-„Mein Tag“ sammelt die Pflichten aus allen Modulen. Oben stehen vier Meldepflichten zum Phishing-Vorfall, die erste
-ist die NIS-2-Frühwarnung mit „noch 3 h“. Dazu kommen eine Änderung zur Freigabe, zwei wiederkehrende Pflichten und
-fünf Vorschläge. Der Abschlussbericht ist erst in gut einem Monat fällig und steht mit Datum statt Stunden da.
+Die Frühwarnung nach NIS-2, drei Stunden bleiben. In 51 Stunden sind zwei weitere Meldungen fällig, die ausführliche nach
+NIS-2 und die nach DSGVO an die Datenschutzaufsicht. Der Abschlussbericht folgt in gut einem Monat. Alles andere, eine
+Änderung zur Freigabe, zwei wiederkehrende Pflichten und fünf Vorschläge, wartet bis zum Nachmittag.
 
-## 2. Sabine Wagner öffnet den Vorfall und prüft den Meldezeitplan
+## 2. Was muss in die Frühwarnung?
 
-![Vorfall, Reiter NIS2 Meldezeitplan mit drei Stufen und Restzeit](img/isb-practitioner/02-vorfall-meldefristen.png)
+![Meldezeitplan nach NIS-2 Artikel 23 mit drei Stufen und Restzeiten](img/isb-practitioner/02-vorfall-meldefristen.png)
 
-Der Reiter „NIS2 Meldezeitplan (Artikel 23)“ führt drei Stufen: Frühwarnung (24 h), detaillierte Meldung (72 h) und
-Abschlussbericht (1 Monat). Je Stufe steht die Restzeit, darunter ein Feld für den Meldezeitpunkt, die Portal-Referenz
-und „Als gemeldet markieren“. Ohne Zeitpunkt gilt die Serverzeit. Liegt der Zeitpunkt deutlich zurück, verlangt das
-Programm die Portal-Referenz als Begründung. Das darf, wer Manager oder für den Vorfall verantwortlich ist. Die
-Bewertung „Meldepflichtig“ steht schon darüber.
+Als meldepflichtig ist der Vorfall schon eingestuft: Rund 310 Kundenkontakte waren für Fremde erreichbar. In die Frühwarnung
+gehört weniger, als viele denken: dass etwas passiert ist, ob eine rechtswidrige oder böswillige Handlung vermutet wird
+(hier: ja) und ob es andere Länder betrifft (hier: nein). Beides steht unter dem Zeitplan schon beantwortet. Die Meldung
+selbst gibt Sabine Wagner im Portal der Behörde ab. Danach kommen Zeitpunkt und Portal-Referenz hier hinein, und „Als
+gemeldet markieren“ stoppt die Uhr dieser Stufe. Erst wenn das erledigt ist, geht es mit dem Audit weiter.
 
-## 3. Sabine Wagner liest, was die Beteiligten schon festgehalten haben
+## 3. Stimmt, was ich melde?
 
-![Vorfall: Historie und drei Kommentare zum Vorfall](img/isb-practitioner/03-vorfall-abstimmung.png)
+![Vorfall mit drei Kommentaren von IT, ISB und Datenschutz](img/isb-practitioner/03-vorfall-abstimmung.png)
 
-Am Ende des Vorfalls stehen die Kommentare. Thomas Becker hat geschrieben, dass es nach den geprüften Anmeldungen
-einen fremden Zugriff am Nachmittag gab und danach keinen mehr. Sabine Wagner hat darunter vermerkt, dass die
-Frühwarnung in Vorbereitung ist und ein Protokollauszug als Nachweis abgelegt werden soll. Prof. Dr. Andrea
-Kleinschmidt prüft die Meldung nach Art. 33. Die „Statushistorie“ ist noch leer, die „Historie“ zeigt einen Eintrag.
+Dafür reichen drei Kommentare. Die IT hat die Anmeldungen geprüft: ein fremder Zugriff, danach keiner mehr. Der Datenschutz
+nennt rund 310 erreichbare Kundenkontakte und prüft die eigene Meldung. Sabine Wagner bittet um den Protokollauszug als
+Nachweis. Wer in sechs Monaten fragt, wer was wann wusste, findet es hier.
 
-## 4. Sabine Wagner sieht, welches Risiko dahinter steht
+## 4. War das Risiko bekannt?
 
-![Risiko Phishing-Angriff mit Asset, fünf Controls, Nachweis und Vorfall](img/isb-practitioner/04-risiko-phishing.png)
+![Risiko „Phishing-Angriff auf Mitarbeiter“, Restrisiko 9, verknüpft mit dem Vorfall](img/isb-practitioner/04-risiko-phishing.png)
 
-Das Risiko „Phishing-Angriff auf Mitarbeiter“ ist in Behandlung, Verantwortlicher ist Thomas Becker. Das Restrisiko
-steht bei „Mittleres Risiko (9)“, das Risiko vor Maßnahmen bei „Kritisches Risiko (20)“. Unter „Verknüpfungen“ hängen ein
-Asset, fünf Controls mit ihrem Umsetzungsgrad (zwischen 40 % und 100 %), ein Nachweis und der Vorfall. Unter „Letzte
-Überprüfung“ steht „Noch nicht überprüft“, die nächste ist für Mai vorgesehen.
+Ja. „Phishing-Angriff auf Mitarbeiter“ steht im Register, ohne Maßnahmen kritisch (20), mit ihnen mittel (9). Nach gestern
+stellt sich die Frage, ob die 9 noch stimmt. Zwei der fünf Maßnahmen sind nicht fertig: Schulung 40 %, sichere Anmeldung 70
+%. „Noch nicht überprüft“ steht unter „Letzte Überprüfung“, und genau das wird ein Audit ansprechen. Sabine Wagner bewertet
+das Risiko neu und zieht die Überprüfung vor.
 
-## 5. Sabine Wagner prüft die Maßnahme, die den Angriff abfangen soll
+## 5. Was hätte es verhindert?
 
-![Control A.8.5 Secure authentication, in Arbeit, ohne Nachweis](img/isb-practitioner/05-massnahme-mfa.png)
+![Maßnahme A.8.5 sichere Anmeldung, in Arbeit, ohne Nachweis](img/isb-practitioner/05-massnahme-mfa.png)
 
-A.8.5 „Secure authentication“ ist „In Arbeit“, verantwortlich ist Thomas Becker. Verknüpft sind drei Assets und drei
-Risiken, darunter das Phishing-Risiko. Nachweise gibt es keine, „Nachweis hochladen“ steht bereit. Ein Alva-Tipp weist
-darauf hin, dass das Control mit Risiken keiner Anforderung eines Rahmenwerks zugeordnet ist („Anforderungs-Mappings
-ergänzen“).
+Der zweite Faktor am Webmail. A.8.5 ist in Arbeit, zuständig ist Thomas Becker, der Plan läuft. Für Sabine Wagner zählt hier
+eine andere Zeile: Nachweise 0. Ohne Nachweis gilt die Maßnahme im Audit als Absicht. Das Zieldatum liegt nach dem Audit,
+also braucht es wenigstens den Nachweis für das, was schon läuft: Administratoren und VPN.
 
-## 6. Sabine Wagner prüft die Anwendbarkeitserklärung
+## 6. Was sieht die Auditorin zuerst?
 
-![SoA mit Exporten, Leitungsfreigabe, Geltungsbereich und Zahlen je Kategorie](img/isb-practitioner/06-soa.png)
+![Anwendbarkeitserklärung, von der Leitung freigegeben, mit Zahlen je Kategorie](img/isb-practitioner/06-soa.png)
 
-Die SoA ist von der Leitung freigegeben. Im Geltungsbereich stehen 16 Werte, 5 Standorte, 11 Geschäftsprozesse und 10
-Lieferanten. Bei den organisatorischen Controls sind 37 von 37 anwendbar und 24 umgesetzt, bei den personenbezogenen 6
-von 8 und bei den physischen 9 von 14 (jeweils alle anwendbar). Oben liegen die Exporte, darunter das Audit-Workbook
-als Excel, und der Link „Eingefrorene Stände“. Die jährliche Überprüfung läuft über den Pflichtenkalender.
+Die Anwendbarkeitserklärung. Sie ist von der Leitung freigegeben, der Geltungsbereich verlinkt. Von 37 organisatorischen
+Maßnahmen sind 23 umgesetzt, von 8 personenbezogenen 6, von 14 physischen 9. Lücken sind erlaubt, wenn es einen Plan gibt.
+Das Workbook für das Audit kommt als Excel-Datei aus dem grünen Knopf.
 
-## 7. Sabine Wagner verschafft sich einen Überblick über die Audit-Feststellungen
+## 7. Wo wird es unangenehm?
 
-![Liste der Audit-Feststellungen mit Typ, Schweregrad, Status, Fälligkeit](img/isb-practitioner/07-feststellungen.png)
+![Feststellung F-01 „Konten ausgeschiedener Mitarbeitender noch aktiv“ zu A.5.18, das auf 100 % steht](img/isb-practitioner/07-feststellung.png)
 
-Die Liste zählt fünf Feststellungen, eine davon mit Schweregrad „Hoch“: „Webmail ohne zweiten Faktor“, eine
-Beobachtung in Bearbeitung. Die beiden geringfügigen Nichtkonformitäten sind „Konten ausgeschiedener Mitarbeitender
-noch aktiv“ und „Jahresbewertung eines kritischen Lieferanten fehlt“. Die sichtbaren Zeilen gehören alle zum Audit
-„Zugriffsrechte und Lieferantenzugänge“ und haben eine Fälligkeit.
+Bei F-01 aus dem internen Audit: Zwei von 25 geprüften Konten waren Wochen nach dem Austritt noch aktiv. Die Ursache ist
+gefunden, die Korrekturmaßnahme läuft. Der Termin der Wirksamkeitsprüfung fehlt aber. Und die Maßnahme A.5.18 steht trotz
+der Feststellung auf 100 %. Sabine Wagner korrigiert den Wert und schreibt den Grund dazu.
 
-## 8. Sabine Wagner öffnet die Feststellung zu den Konten
+## 8. Was ist liegen geblieben?
 
-![Feststellung F-01 mit Beschreibung, Nachweis und CAPA-Abschnitt](img/isb-practitioner/08-feststellung.png)
+![Pflichtenkalender mit zwölf Pflichten, die Prüfung privilegierter Rechte ist überfällig](img/isb-practitioner/08-pflichtenkalender.png)
 
-F-01 bezieht sich auf A.5.18. Beschrieben ist, dass zwei von 25 geprüften Konten 19 und 34 Tage nach dem Austritt noch
-aktiv waren. Als Nachweis steht die Austrittsliste der Personalabteilung gegen Active Directory. Die Ursache im
-CAPA-Abschnitt: Austritte kamen per E-Mail statt über das Ticketsystem in die IT. „Frist Korrekturmaßnahme“ und
-„Wirksamkeitsprüfung am“ sind in diesem Abschnitt leer. Die Korrekturmaßnahmen selbst stehen auf einem eigenen Reiter.
+Die Prüfung der Administratorrechte. Sie ist alle drei Monate dran und seit zwei Monaten überfällig. Der Pflichtenkalender
+sammelt solche wiederkehrenden Aufgaben, die sonst nur in einem Kopf stehen. Nach dem Phishing-Fall passt der Termin
+ohnehin: Sabine Wagner erledigt ihn zusammen mit der IT noch vor dem Audit.
 
-## 9. Sabine Wagner prüft, welche wiederkehrenden Pflichten anstehen
+## 9. Auf welchem Stand wird geprüft?
 
-![Pflichtenkalender mit zwölf Pflichten, die erste überfällig](img/isb-practitioner/09-pflichtenkalender.png)
+![Eingefrorener Stand für das Überwachungsaudit mit bestätigter Integrität](img/isb-practitioner/09-stichtag.png)
 
-Der Pflichtenkalender führt Normpflichten, für die kein Datensatz ein Datum trägt. Die erste, „Privilegierte
-Zugriffsrechte prüfen“ (ISO 27001 A.8.2), ist überfällig und liegt bei Sabine Wagner. Die zweite,
-„NIS-2-Risikomanagementmaßnahmen überprüfen“, liegt bei ISB und CISO und verlangt die Billigung durch die Leitung.
-„Erledigt“ mit Nachweis schiebt die nächste Fälligkeit um das Intervall. Die Leitung entscheidet darüber auf ihrer
-eigenen Seite ([Leitungs-Sicht](top-management.md)).
+Auf dem zum Stichtag, vereinbart mit der Zertifizierungsstelle. Anwendbarkeitserklärung, Erfüllung und Risiken sind
+eingefroren, „Integrität verifiziert“ belegt, dass die Aufzeichnung seitdem unverändert ist. Die Korrekturen dieser Woche
+stehen darin nicht. Das ist richtig so: Im Audit lässt sich zeigen, was vorher galt und was danach korrigiert wurde.
 
-## 10. Sabine Wagner hält den Stand für das Audit fest
+## Ergebnis
 
-![Audit-Freeze Stand für das Überwachungsaudit mit Hash und Integritätsprüfung](img/isb-practitioner/10-stichtag.png)
+- **Vor Ablauf der drei Stunden:** Frühwarnung im Portal abgeben und hier als gemeldet markieren.
+- **Diese Woche:** Phishing-Risiko neu bewerten, A.5.18 zurücksetzen, Administratorrechte prüfen, Nachweis zu A.8.5.
+- **Vor dem Audit:** Termin für die Wirksamkeitsprüfung zu F-01.
+- **Weiter bei:** CISO (Freigabe der Sofortreaktion), Datenschutz (Meldung nach Art. 33), IT (zweiter Faktor).
 
-Der Audit-Freeze „Stand für das Überwachungsaudit“ gehört zum Rahmenwerk ISO 27001. Die Notiz sagt, dass der Stichtag
-mit der Zertifizierungsstelle vereinbart ist. Der Inhalt ist versiegelt, der SHA-256-Hash steht auf der Seite, und das
-Programm meldet „Integrität verifiziert“. „PDF erzeugen“ macht daraus eine PDF-Datei. Neue Freezes legen Manager an,
-lesen dürfen Auditoren ([Auditor-Sicht](auditor-external.md)).
+## Rechte dieser Rolle
 
-## Was diese Rolle nicht darf oder nicht sieht
-
-- Leitungsentscheidungen billigen oder ablehnen: das kann nur `ROLE_TOP_MGMT`, auch Admins erben die Rolle nicht
-  (`src/Controller/ManagementDecisionController.php`).
-- Das CISO- und das Leitungs-Dashboard öffnen: `ROLE_ISB` erreicht `ROLE_CISO` nicht, die Leitungsansicht gilt für
-  Leitung, CISO, Compliance-Manager und Konzern-CISO (`src/Security/Voter/TenantScopedAdminVoter.php`).
-- Die Freigabe der Sofortreaktion beim Vorfall mit hoher Schwere erteilen: Der Schritt ist `ROLE_CISO` zugewiesen
-  (`config/workflows/regulatory/incident_high_severity.yaml`) und steht in Sabine Wagners „Mein Tag“ nicht.
+- Sabine Wagner arbeitet mit `ROLE_ISB`. Die Rolle schließt `ROLE_MANAGER` ein: das ganze ISMS pflegen, aber keine
+  Konten verwalten.
+- Leitungsentscheidungen billigt nur die Leitung (`ROLE_TOP_MGMT`), die Sofortreaktion bei hoher Schwere gibt der CISO frei
+  (`ROLE_CISO`). Ein Haus ohne CISO gibt die Rolle CISO zusätzlich einer Person mit entsprechendem Auftrag.
+- Einen Stand einfrieren dürfen Manager, ansehen auch Auditoren.
 
 ## Weiter
 
-- Dieselbe Lage aus Sicht des CISO, der den Vorfall freigibt: [CISO-Sicht](ciso-executive.md)
-- Dieselbe Lage aus Sicht der Datenschutzbeauftragten, die die Meldung nach Art. 33 prüft:
-  [Datenschutz-Sicht](data-protection.md)
-- Wer den Stichtag später prüft: [Auditor-Sicht](auditor-external.md)
-- Doku: [Mein Tag](../user-guide/MEIN_TAG.md), [Fristen und Zuständigkeit](../DEADLINES_AND_RESPONSIBILITY.md),
-  [NIS-2](../NIS2.md)
+- Alles in einer Hand, ohne eigene ISB: [Kleine GmbH](small-company.md)
+- Was am anderen Ende ankommt: [IT-Leitung](it-lead.md), [Datenschutz](data-protection.md),
+  [Externe Auditorin](auditor-external.md)
+- Doku: [NIS-2](../NIS2.md), [Fristen und Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md),
+  [Mein Tag](../user-guide/MEIN_TAG.md)

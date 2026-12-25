@@ -26,9 +26,9 @@ UPDATE person SET access_valid_until = @d + INTERVAL 400 DAY WHERE access_valid_
 INSERT INTO person (full_name, person_type, company, email, department, job_title, active, created_at, tenant_id, isms_availability_pct, lock_version) VALUES
     ('Claudia Brandt', 'employee', 'Musterwerk GmbH', 'c.brandt@example.com', 'Geschäftsführung', 'Geschäftsführerin', 1, NOW(), @t, 1, 0),
     ('Nina Albrecht', 'employee', 'Musterwerk GmbH', 'n.albrecht@example.com', 'Informationssicherheit', 'Compliance-Managerin', 1, NOW(), @t, 1, 0),
-    ('Jonas Keller', 'employee', 'Musterwerk GmbH', 'j.keller@example.com', 'IT', 'IT-Administrator, neu im ISMS-Team', 1, NOW(), @t, 1, 0),
+    ('Jonas Keller', 'employee', 'Musterwerk GmbH', 'j.keller@example.com', 'Qualität', 'Qualitätsmanagement-Beauftragter', 1, NOW(), @t, 1, 0),
     ('Dr. Renate Vogel', 'contractor', 'Zertifizierungsstelle', 'r.vogel@example.com', 'extern', 'Leitende Auditorin', 1, NOW(), @t, 1, 0),
-    ('Mira Lindner', 'employee', 'Musterwerk GmbH', 'm.lindner@example.com', 'IT', 'Anwendungsbetreuung und Test', 1, NOW(), @t, 1, 0);
+    ('Mira Lindner', 'employee', 'Musterwerk GmbH', 'm.lindner@example.com', 'IT', 'Anwendungsbetreuung', 1, NOW(), @t, 1, 0);
 INSERT INTO users (email, roles, password, first_name, last_name, is_active, is_verified, auth_provider, created_at,
     department, job_title, language, timezone, tenant_id, skip_welcome_page, alva_companion_enabled, reminder_digest_enabled, lock_version)
 SELECT p.email, r.roles, @pw, SUBSTRING_INDEX(p.full_name, ' ', -2), '', 1, 1, 'local', NOW() - INTERVAL 400 DAY,
@@ -77,7 +77,7 @@ UPDATE ismsobjective SET target_date = @d + INTERVAL (40 + id * 35) DAY, status 
 INSERT INTO asset (name, description, asset_type, confidentiality_value, integrity_value, availability_value, data_classification, status, created_at, tenant_id, in_isms_scope, is_dora_relevant, lock_version,
     ai_agent_classification, ai_agent_purpose, ai_agent_provider, ai_agent_oversight_mechanism, ai_agent_data_sources, ai_agent_model_version, ai_agent_capability_scope) VALUES
     ('Fertigungssteuerung MES', 'Steuert und protokolliert die Fertigungslinien 1 bis 4', 'Software', 3, 5, 5, 'confidential', 'active', NOW(), @t, 1, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-    ('CAD-/PLM-System', 'Konstruktionsdaten einschließlich Kundenprojekten mit TISAX-Schutzbedarf', 'Software', 5, 4, 3, 'strictly_confidential', 'active', NOW(), @t, 1, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+    ('CAD-/PLM-System', 'Konstruktionsdaten einschließlich Kundenprojekten mit TISAX-Schutzbedarf', 'Software', 5, 4, 3, 'restricted', 'active', NOW(), @t, 1, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
     ('Service-Assistent Kundenportal', 'Beantwortet Standardfragen zu Ersatzteilen und Wartung', 'ai_agent', 3, 3, 2, 'internal', 'active', NOW(), @t, 1, 0, 0, 'limited_risk', 'Erste Antwort auf Serviceanfragen, Übergabe an den Kundenservice bei Unsicherheit', 'Hosted-LLM über Cloud-Vertrag', 'Kundenservice prüft täglich eine Stichprobe von 20 Antworten', 'Handbücher, Ersatzteilkatalog', '2026-10', '["Lesen: Handbücher","Schreiben: Entwurf im Ticket"]'),
     ('Coding-Assistent Entwicklung', 'Unterstützt die Softwareentwicklung der Maschinensteuerung', 'ai_agent', 4, 4, 2, 'confidential', 'active', NOW(), @t, 1, 0, 0, 'minimal_risk', 'Codevorschläge und Testfälle', 'Hosted-LLM über Cloud-Vertrag', 'Jeder Vorschlag geht durch das Code-Review', 'Quellcode ohne Kundenprojekte', '2026-11', '["Lesen: Repository","Schreiben: Merge-Request"]');
 UPDATE asset SET owner_user_id = CASE WHEN name LIKE 'CRM%' OR name LIKE 'Kunden%' OR name LIKE 'ERP%' THEN @cfo WHEN name LIKE 'Personal%' THEN @hr ELSE @it END,
@@ -89,6 +89,9 @@ UPDATE business_process SET name = 'Liquiditätsplanung und Zahlungsverkehr' WHE
 UPDATE business_process SET name = 'Ersatzteil-Shop' WHERE name = 'Online-Shop Betrieb';
 UPDATE business_process SET process_owner_user_id = CASE WHEN name LIKE 'Gehalt%' THEN @hrp WHEN name LIKE 'Datenschutz%' THEN @dpo
     WHEN name LIKE 'IT-%' OR name LIKE 'E-Mail%' OR name LIKE 'Backup%' THEN @it ELSE @cfo END;
+UPDATE business_process SET financial_impact_per_hour = 26000, financial_impact_per_day = 210000 WHERE name LIKE 'Kundenauftrag%';
+UPDATE business_process SET financial_impact_per_hour = 1500, financial_impact_per_day = 12000 WHERE name LIKE 'Ersatzteil%';
+UPDATE business_process SET financial_impact_per_hour = 2500, financial_impact_per_day = 20000 WHERE name LIKE 'Liqui%';
 INSERT IGNORE INTO business_process_asset (business_process_id, asset_id)
 SELECT b.id, a.id FROM business_process b JOIN asset a ON
     (b.name LIKE 'Kundenauftrag%' AND (a.name LIKE 'ERP%' OR a.name LIKE 'CRM%' OR a.name LIKE 'Fertigung%')) OR (b.name LIKE 'E-Mail%' AND a.name LIKE '%Mail%')
@@ -108,7 +111,8 @@ UPDATE risk SET status = 'in_treatment', single_loss_expectancy = 120000, annual
 UPDATE risk SET risk_owner_id = @cfo, asset_id = (SELECT id FROM asset WHERE name = 'Kundendatenbank'), involves_personal_data = 1 WHERE title = 'Unbefugter Zugriff auf Kundendaten';
 UPDATE risk SET formally_accepted = 1, acceptance_approved_by = 'Claudia Brandt', acceptance_approved_by_user_id = @gf, acceptance_approved_at = @d - INTERVAL 120 DAY, acceptance_expiry_date = @d + INTERVAL 245 DAY,
     acceptance_justification = 'Vertretung und Dokumentation sind geregelt. Eine weitere Stelle kostet mehr als der erwartete Schaden.' WHERE status = 'accepted';
-UPDATE risk SET review_date = @d + INTERVAL 4 DAY WHERE title LIKE 'Unbefugter Zugriff auf Finanz%';
+UPDATE risk SET review_date = @d + INTERVAL 4 DAY, single_loss_expectancy = 180000, annual_rate_of_occurrence = 0.2, impact_justification = 'Eine umgeleitete Sammelzahlung liegt bei rund 180.000 €',
+    likelihood_justification = 'Zwei gefälschte Zahlungsaufforderungen im letzten Jahr, beide erkannt' WHERE title LIKE 'Unbefugter Zugriff auf Finanz%';
 INSERT IGNORE INTO business_process_risk (business_process_id, risk_id)
 SELECT b.id, r.id FROM business_process b JOIN risk r ON (b.name LIKE 'Kundenauftrag%' AND r.title LIKE 'Ransomware%') OR (b.name LIKE 'Ersatzteil%' AND (r.title LIKE 'DDoS%' OR r.title LIKE 'SQL%'))
     OR (b.name LIKE 'Liqui%' AND r.title LIKE '%Finanz%') OR (b.name LIKE 'Kundenservice%' AND r.title LIKE '%Kundendaten%');
@@ -134,9 +138,10 @@ SELECT c.id, r.id FROM control c JOIN risk r ON
     OR (r.title LIKE 'Stromausfall%' AND c.control_id IN ('A.7.11', 'A.7.5')) OR (r.title LIKE 'Datenpanne%' AND c.control_id IN ('A.5.19', 'A.5.20', 'A.5.22', 'A.5.23'))
     OR (r.title LIKE 'SQL%' AND c.control_id IN ('A.8.25', 'A.8.26', 'A.8.28', 'A.8.29')) OR (r.title LIKE '%Mitarbeiters' AND c.control_id IN ('A.5.2', 'A.5.37'));
 INSERT IGNORE INTO control_asset (control_id, asset_id) SELECT DISTINCT cr.control_id, r.asset_id FROM control_risk cr JOIN risk r ON r.id = cr.risk_id WHERE r.asset_id IS NOT NULL;
+INSERT IGNORE INTO control_asset (control_id, asset_id) SELECT c.id, a.id FROM control c JOIN asset a ON a.name LIKE 'Mailserver%' WHERE c.control_id = 'A.8.5';
 INSERT INTO risk_treatment_plan (title, description, status, priority, start_date, target_completion_date, budget, completion_percentage, implementation_notes, created_at, tenant_id, risk_id, responsible_person_id, lock_version)
-SELECT 'Netz zwischen Büro und Fertigung trennen', 'Firewall-Zonen für die Linien 1 bis 4, Fernwartung nur über Sprungserver.', 'in_progress', 'critical', @d - INTERVAL 75 DAY, @d + INTERVAL 62 DAY, 48000, 60, 'Linien 1 und 2 umgestellt, 3 und 4 in den Werksferien.', NOW(), @t, id, @it, 0 FROM risk WHERE title LIKE 'Ransomware verschl%'
-UNION ALL SELECT 'Zweiter Faktor für alle Postfächer', 'MFA für Webmail, danach Abschaltung der alten Protokolle.', 'in_progress', 'high', @d - INTERVAL 40 DAY, @d + INTERVAL 38 DAY, 9000, 45, 'Pilot in IT und Vertrieb abgeschlossen.', NOW(), @t, id, @it, 0 FROM risk WHERE title LIKE 'Phishing%'
+SELECT 'Netz zwischen Büro und Fertigung trennen', 'Firewall-Zonen für die Linien 1 bis 4, Fernwartung nur über Sprungserver.', 'in_progress', 'critical', @d - INTERVAL 75 DAY, @d + INTERVAL 62 DAY, 48000, 60, 'Linien 1 und 2 umgestellt. Für die Linien 3 und 4 fehlen die Firewalls, Bestellung nach Freigabe des Budgets.', NOW(), @t, id, @it, 0 FROM risk WHERE title LIKE 'Ransomware verschl%'
+UNION ALL SELECT 'Zweiter Faktor für alle Postfächer', 'MFA für Webmail, danach Abschaltung der alten Protokolle.', 'in_progress', 'high', @d - INTERVAL 40 DAY, @d + INTERVAL 38 DAY, 9000, 45, 'Pilot in der IT abgeschlossen.', NOW(), @t, id, @it, 0 FROM risk WHERE title LIKE 'Phishing%'
 UNION ALL SELECT 'Berechtigungen im ERP neu schneiden', 'Trennung von Bestellung, Freigabe und Zahlung.', 'planned', 'medium', @d + INTERVAL 14 DAY, @d + INTERVAL 120 DAY, 15000, 0, NULL, NOW(), @t, id, @cfo, 0 FROM risk WHERE title LIKE '%Finanzdaten'
 UNION ALL SELECT 'Halbjährlicher Restore-Test', 'Wiederherstellung der Kundendatenbank unter Zeitmessung.', 'completed', 'high', @d - INTERVAL 200 DAY, @d - INTERVAL 90 DAY, 4000, 100, 'Wiederherstellung in 3 Stunden 10 Minuten.', NOW(), @t, id, @it, 0 FROM risk WHERE title LIKE 'Datenverlust%';
 
@@ -245,6 +250,7 @@ FROM document d JOIN users u ON u.email LIKE '%@example.com' AND u.id <> @aud WH
 UPDATE supplier SET last_security_assessment = @d - INTERVAL (60 + id * 24) DAY, next_assessment_date = @d + INTERVAL (305 - id * 24) DAY, contract_start_date = @d - INTERVAL (700 + id * 90) DAY, contract_end_date = @d + INTERVAL (90 + id * 70) DAY,
     dpa_signed_date = IF(dpa_signed_date IS NULL, NULL, @d - INTERVAL (700 + id * 90) DAY), bcm_assessment_date = @d - INTERVAL (60 + id * 24) DAY, last_dora_audit_date = NULL, contact_person_user_id = IF(id % 3 = 0, @cfo, @it);
 UPDATE supplier SET last_security_assessment = @d - INTERVAL 392 DAY, next_assessment_date = @d - INTERVAL 27 DAY, contact_person_user_id = @cm WHERE name LIKE 'Equinix%';
+UPDATE supplier SET name = 'Mainkontor Rechenzentren GmbH', email = 'info@example.com' WHERE name LIKE 'Equinix%';
 
 -- ── Awareness ─────────────────────────────────────────────────────────────────────────────────────────
 UPDATE training SET title = REGEXP_REPLACE(title, ' Q1/2025', ''), scheduled_date = @d + INTERVAL (id * 42 - 310) DAY, status = IF(id * 42 - 310 < 0, 'completed', 'planned'), completion_date = IF(id * 42 - 310 < 0, scheduled_date, NULL), trainer_user_id = @isb, recurrence_months = 12;
@@ -283,13 +289,14 @@ UPDATE training_participation p JOIN training t ON t.id = p.training_id SET p.st
 UPDATE users SET completed_tours = '["junior","cm","ciso","isb","risk_owner","auditor","dpo","board","mris"]' WHERE id <> @jun;
 UPDATE system_settings SET value = '[]' WHERE setting_key = 'mfa_required_roles';
 
--- ── Jonas Keller, second week: his part of the work ───────────────────────────────────────────────────
+-- ── Jonas Keller, quality management, second week in the ISMS: his part of the work ───────────────────────────────────────────────────
 INSERT INTO training (title, description, training_type, scheduled_date, duration_minutes, status, created_at, tenant_id, trainer_user_id, mandatory, lock_version)
 SELECT 'Einstieg ins ISMS für neue Mitarbeitende', 'Richtlinien, Meldewege, Umgang mit Kundendaten.', training_type, @d + INTERVAL 6 DAY, 60, 'planned', NOW(), @t, @isb, 1, 0 FROM training WHERE title LIKE 'Security-Awareness%';
 INSERT INTO training_participation (tenant_id, training_id, user_id, status, assigned_at, assignment_source)
 SELECT @t, id, @jun, 'pending', @d - INTERVAL 8 DAY, 'role' FROM training WHERE title LIKE 'Einstieg ins ISMS%';
 UPDATE corrective_actions SET responsible_person_id = @jun WHERE title LIKE 'Austritte nur noch%';
-UPDATE control SET responsible_person_user_id = @jun, implementation_status = 'in_progress', implementation_percentage = 60, target_date = @d + INTERVAL 25 DAY, effectiveness = 'not_assessed' WHERE control_id = 'A.8.9';
+UPDATE control SET responsible_person_user_id = @jun, implementation_status = 'in_progress', implementation_percentage = 60, target_date = @d + INTERVAL 25 DAY, effectiveness = 'not_assessed',
+    implementation_notes = 'Arbeitsanweisungen aus dem QM-Handbuch übernommen. Es fehlen: Austritt von Mitarbeitenden, Rücksicherung, Wechsel der Rufbereitschaft.' WHERE control_id = 'A.5.37';
 
 -- The running incident is always 20 hours old, so its 24-hour early warning is still open in the pictures.
 SET @seen = FROM_UNIXTIME(UNIX_TIMESTAMP(NOW() - INTERVAL 20 HOUR) DIV 600 * 600);
@@ -322,3 +329,10 @@ UPDATE training SET delivery_method = 'in_person' WHERE delivery_method IS NULL;
 UPDATE users SET first_name = 'System', last_name = 'Verwaltung' WHERE email = 'screenshots@local.test';
 UPDATE users SET last_login_at = NOW() - INTERVAL (id * 7) HOUR;
 UPDATE data_subject_request SET description = 'Frau Fischer möchte ihre Daten nach Art. 20 DSGVO in einem gängigen, maschinenlesbaren Format erhalten: Profil, Bestellungen und Adressen aus dem Ersatzteil-Shop.' WHERE request_type = 'portability';
+-- The plan to separate the networks stands at 60 %, so the control does too.
+UPDATE control SET implementation_status = 'in_progress', implementation_percentage = 60, target_date = @d + INTERVAL 62 DAY, implementation_notes = 'Büro und Gäste sind getrennt. Die Fertigung folgt mit dem Budget der Leitung.' WHERE control_id = 'A.8.22' AND tenant_id = @t;
+INSERT IGNORE INTO vulnerability_asset (vulnerability_id, asset_id) SELECT v.id, a.id FROM vulnerabilities v JOIN asset a ON a.name LIKE 'Mitarbeiter-Laptop%' WHERE v.cve_id = 'CVE-2024-21413';
+-- Left 34 days ago, account still open: the second account of finding F-01, for the administration walkthrough.
+INSERT INTO users (email, roles, password, first_name, last_name, is_active, is_verified, auth_provider, created_at,
+    department, job_title, language, timezone, tenant_id, skip_welcome_page, alva_companion_enabled, reminder_digest_enabled, lock_version, last_login_at)
+VALUES ('d.pohl@example.com', '["ROLE_USER"]', @pw, 'Dirk', 'Pohl', 1, 1, 'local', @d - INTERVAL 380 DAY, 'Einkauf', 'Einkäufer', 'de', 'Europe/Berlin', @t, 1, 0, 0, 0, @d - INTERVAL 69 DAY);

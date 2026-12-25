@@ -102,7 +102,7 @@ The sidebar category **Administration** (for `ROLE_ADMIN`) holds two entries:
 The Modul-Verwaltung (Administration > Admin Panel > System > Module) activates and deactivates functional modules and shows their dependencies.
 The selection applies to the current organisation only; until it is saved the page shows "folgt noch der Instanz-Voreinstellung".
 
-![Module Management UI](sichtwechsel/img/tool-tester/04-module.png)
+![Module Management UI](sichtwechsel/img/administration/07-module.png)
 
 ### Module Statistics
 

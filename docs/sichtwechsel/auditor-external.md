@@ -1,127 +1,109 @@
-# Externe Auditorin: Stichproben vor dem Überwachungsaudit
+# Externe Auditorin: Ist das Managementsystem wirksam oder nur dokumentiert?
 
-Dr. Renate Vogel ist leitende Auditorin der Zertifizierungsstelle und mit ROLE_AUDITOR angemeldet, ohne weitere Rolle.
-In knapp zwei Wochen beginnt das Überwachungsaudit nach ISO 27001 bei der Musterwerk GmbH. Dr. Vogel bereitet sich auf
-dem Stand vor, der mit der Zertifizierungsstelle vereinbart wurde, und sucht Stichproben, an denen sich Wirksamkeit
-prüfen lässt. Auffällig ist der Vorfall von gestern: ein Phishing-Fall mit abgegriffenen Zugangsdaten. Er passt zum
-Thema Zugriffsrechte.
+**Anlass.** Dr. Renate Vogel ist leitende Auditorin der Zertifizierungsstelle. In zwölf Tagen beginnt das Überwachungsaudit
+nach ISO 27001 bei der Musterwerk GmbH. Heute werden die Stichproben ausgewählt. Die Leitfrage steht fest: Wo behauptet die
+Organisation mehr, als sie belegen kann?
 
-[← Zurück zur Übersicht](README.md)
+[← Übersicht](README.md)
 
----
+## 1. Wo lohnt sich das Nachfragen?
 
-## 1. Das Auditor-Dashboard
+![Auditor-Dashboard mit 20 % Nachweisabdeckung, vier offenen Feststellungen und Downloads](img/auditor-external/01-auditor-dashboard.png)
 
-Das Dashboard nennt: 3 bevorstehende Audits, 4 offene Feststellungen, keine überfälligen Maßnahmen,
-Nachweisabdeckung 100 %. Unter „Was bei dir ansteht“ steht das Überwachungsaudit selbst. Rechts liegen Downloads:
-Zertifizierungspaket und Audit-Paket, Zertifizierungsreife, Nachweispaket und das Ergebnis der Managementbewertung als
-PDF. Der Nachweis-Status zählt 92 Maßnahmen mit Nachweisen und 0, für die Nachweise fehlen. Weiter unten stehen die
-Konformitätslücken.
+Bei den Nachweisen. 18 von 92 anwendbaren Maßnahmen haben einen hinterlegten Nachweis, das sind 20 %. Das ist noch keine
+Abweichung, denn Nachweise dürfen auch anderswo liegen. Es zeigt, wo die Stichproben hingehören. Vier Feststellungen sind
+offen, keine Maßnahme ist überfällig.
 
-![Auditor-Dashboard mit Audit-Zeitplan, Nachweis-Status und Downloads](img/auditor-external/01-auditor-dashboard.png)
+## 2. Was gehört überhaupt dazu?
 
-Die „Nachweisabdeckung“ zählt derzeit Maßnahmen, die ein Datum der letzten Überprüfung haben, nicht hinterlegte
-Nachweise ([#1475](https://github.com/moag1000/Little-ISMS-Helper/issues/1475)). Ob es Nachweise gibt und wie weit die Umsetzung ist, prüft Dr. Vogel deshalb in der SoA und in
-Stichproben.
+![ISMS-Kontext mit Geltungsbereich, Themen und Datum der letzten Überprüfung](img/auditor-external/02-geltungsbereich.png)
 
-## 2. Geltungsbereich und Kontext
+**Klausel 4.1 bis 4.3.** 16 Werte, 5 Standorte, 11 Prozesse und 10 Lieferanten liegen im Geltungsbereich, dazu 8
+Schnittstellen. Die letzte Überprüfung ist 85 Tage her. Lieferkettenangriffe, NIS-2 und TISAX sind als externe Themen
+benannt. Im Interview zu klären: Der Kontext gilt nur zu 63 % als vollständig. Was fehlt?
 
-Zuerst der Anwendungsbereich. Die Seite „ISMS Kontext“ nennt 16 Werte, 5 Standorte, 11 Geschäftsprozesse und
-10 Lieferanten im Geltungsbereich, dazu 8 Schnittstellen. Als externe Themen stehen Lieferkettenangriffe auf Zulieferer,
-NIS-2-Pflichten und die TISAX-Forderung der Automobilkunden. Die Kontext-Vollständigkeit liegt bei 63 %, die letzte
-Überprüfung ist 85 Tage her, die nächste in 279 Tagen fällig.
+## 3. Auf welchem Stand prüfe ich?
 
-![ISMS Kontext mit Geltungsbereich, Themen und Vollständigkeit](img/auditor-external/02-geltungsbereich.png)
+![Eingefrorener Stand für das Überwachungsaudit mit Prüfsumme](img/auditor-external/03-stichtag.png)
 
-## 3. Der vereinbarte Stichtag
+Auf dem vereinbarten Stichtag. Der Stand ist eingefroren, „Integrität prüfen“ vergleicht ihn jederzeit mit der Prüfsumme. Er
+enthält Anwendbarkeitserklärung, Erfüllung und Risiken. Feststellungen und Vorfälle liest Dr. Vogel im laufenden System, und
+was sich zwischen beiden unterscheidet, ist selbst eine Stichprobe wert.
 
-Unter „Audit-Freeze“ liegt der Stand für das Überwachungsaudit, mit der Zertifizierungsstelle als Stichtag vereinbart.
-Eingefroren wurde ISO 27001, angelegt von der ISB Sabine Wagner. Die Seite zeigt den SHA-256-Hash und meldet
-„Integrität verifiziert“: Die gespeicherten Daten stimmen mit dem Hash vom Zeitpunkt des Einfrierens überein. Mit
-„Integrität prüfen“ lässt sich das jederzeit wiederholen. Dr. Vogel arbeitet im Audit auf diesem Stand.
+## 4. Ist die Anwendbarkeitserklärung belastbar?
 
-![Eingefrorener Stand für das Überwachungsaudit mit Integritäts-Hash](img/auditor-external/03-stichtag.png)
+![SoA, von der Leitung freigegeben, 62 % der organisatorischen Maßnahmen umgesetzt](img/auditor-external/04-soa.png)
 
-## 4. Die Anwendbarkeitserklärung
+**Klausel 6.1.3 d.** Die Erklärung ist freigegeben und verweist auf den Geltungsbereich. Von den 37 organisatorischen
+Maßnahmen sind 23 umgesetzt (62 %), von den 14 physischen 9 (64 %). Nicht alles muss fertig sein, aber für jede Lücke
+braucht es eine Planung. In diesen beiden Gruppen gibt es keinen einzigen Ausschluss; die Begründungen dazu stehen im
+Workbook. Für die Stichprobe zählen die Maßnahmen, die als fertig gemeldet sind. Dr. Vogel beginnt mit den Zugriffsrechten.
 
-Die SoA trägt oben „freigegeben“ durch die Leitung und verlinkt den Pflichtenkalender für die jährliche Überprüfung.
-Bei den organisatorischen Controls sind alle 37 anwendbar und 24 umgesetzt (65 %), bei den personenbezogenen 6 von 8,
-bei den physischen 9 von 14 (64 %). Als Export gibt es HTML, PDF und ein Audit-Workbook als Excel-Datei.
+## 5. Stimmt „100 %“?
 
-![SoA mit Kategorien, Anwendbarkeit und Umsetzungsgrad](img/auditor-external/04-soa.png)
+![Maßnahme A.5.18 Zugriffsrechte, umgesetzt, 100 %, ein Nachweis](img/auditor-external/05-stichprobe-zugang.png)
 
-## 5. Stichprobe Zugriffsrechte
+**A.5.18 Zugriffsrechte.** Umgesetzt, 100 %. Der einzige Nachweis ist die Richtlinie zur Zugangskontrolle. Sie belegt, was
+gelten soll, nicht, dass es geschieht. Dafür bräuchte es ein Protokoll der letzten Überprüfung oder eine Liste gesperrter
+Konten. Nächste Frage: Was haben die internen Audits dazu gefunden?
 
-Dr. Vogel öffnet A.5.18 „Access rights“. Das Control ist umgesetzt, verantwortlich ist Sabine Wagner. Verknüpft
-sind zwei Assets (Kundendatenbank, ERP-System), zwei Risiken „Unbefugter Zugriff …“, ein Nachweis (die Richtlinie
-zur Zugangskontrolle) und keine Vorfälle. Der Implementierungsgrad steht bei 100 %. Auffällig: Der Vorfall von gestern
-hängt noch nicht an diesem Control. Als Nächstes sucht Dr. Vogel, was die internen Audits zu Zugriffsrechten sagen.
+## 6. Was wusste die Organisation selbst?
 
-![Control A.5.18 mit verknüpften Assets, Risiken und Nachweis](img/auditor-external/05-stichprobe-zugang.png)
+![Feststellung F-01: zwei von 25 Konten nach dem Austritt noch aktiv, zu A.5.18](img/auditor-external/06-feststellung.png)
 
-## 6. Das interne Audit dazu
+**Klausel 9.2 und 10.2.** Das interne Audit hat genau hier eine geringfügige Nichtkonformität festgestellt: Zwei von 25
+geprüften Konten waren 19 und 34 Tage nach dem Austritt noch aktiv. Für das interne Audit spricht das. Es hat gesucht und
+gefunden. Gegen die Angabe im vorigen Schritt spricht es ebenso: A.5.18 kann nicht zu 100 % umgesetzt sein, solange F-01
+offen ist. **Das ist die stärkste Stichprobe des Tages.**
 
-Das interne Audit „Zugriffsrechte und Lieferantenzugänge (ISO 27001 A.5, A.8)“ hat einen eingereichten Bericht,
-Status „Gemeldet“, leitende Auditorin ist Nina Albrecht. Den Bericht muss eine andere Person
-freigeben als die einreichende. Das ist eine Vorgabe des Tools; der Hinweis auf der Seite schreibt sie zu Unrecht
-ISO 27001 9.2.2 zu ([#1476](https://github.com/moag1000/Little-ISMS-Helper/issues/1476)). Eingereicht hat n.albrecht@example.com. Freigeben darf laut Ablauf die Rolle CISO. Dr. Vogel kann
-Feststellungen erfassen und die Checkliste öffnen.
+## 7. Wird die Ursache behoben oder das Symptom?
 
-![Internes Audit zu Zugriffsrechten mit Berichtsfreigabe nach dem Vier-Augen-Prinzip](img/auditor-external/06-internes-audit.png)
+![Korrekturmaßnahme zu F-01 mit Ursache „Kein festgelegter Meldeweg zwischen HR und IT“](img/auditor-external/07-korrektur.png)
 
-## 7. Die Korrekturmaßnahme
+**Klausel 10.2.** Die Ursache ist benannt: kein festgelegter Meldeweg. Die Maßnahme passt dazu. Offen sind zwei Punkte. Die
+Wirksamkeit ist noch nicht bewertet, ein Termin dafür fehlt. Und in der Beschreibung steht nicht, ob die beiden gefundenen
+Konten inzwischen gesperrt sind. Der geplante Abschluss liegt neun Tage nach Beginn des Audits. Danach fragt Dr. Vogel als
+Erstes.
 
-Die Maßnahme gehört zur Feststellung F-01 „Konten ausgeschiedener Mitarbeitender noch aktiv“. Die Korrekturmaßnahme
-„Austritte nur noch über das Ticketsystem“ ist in Bearbeitung, verantwortlich ist Jonas Keller. HR legt bei jeder
-Kündigung ein Ticket mit Austrittsdatum an, die Sperrung läuft am letzten Arbeitstag automatisch. Die Ursache: Es gab
-keinen festgelegten Meldeweg zwischen HR und IT. Ob das trägt, soll der Reiter „Wirksamkeitsbewertung“ festhalten.
-Verknüpft sind weder Controls noch Vorfälle, die Historie ist leer.
+## 8. Funktioniert es unter Druck?
 
-![Korrekturmaßnahme zu F-01 mit Ursachenanalyse und Verantwortlichem](img/auditor-external/07-korrektur.png)
+![Vorfallakte mit Kommentaren von IT, ISB und Datenschutz](img/auditor-external/08-vorfallakte.png)
 
-## 8. Die Vorfallakte
+**A.5.24 bis A.5.28.** Der Phishing-Fall von gestern ist noch offen, zum Audit wird er es nicht mehr sein. Schon jetzt ist
+nachvollziehbar, wer was wann beigetragen hat, mit Namen und Uhrzeit. Dr. Vogel merkt ihn vor: Liegt der erbetene
+Protokollauszug dann bei der Akte? Ging die Frühwarnung innerhalb von 24 Stunden hinaus, die Meldung innerhalb von 72?
 
-Zuletzt der Phishing-Vorfall von gestern. Im unteren Teil der Akte stehen drei Kommentare in zeitlicher Folge: Thomas
-Becker (IT) hat die Anmeldungen der letzten 72 Stunden geprüft und einen fremden Zugriff am Nachmittag gefunden, danach
-keinen mehr. Sabine Wagner bereitet die NIS-2-Frühwarnung vor und bittet um den Protokollauszug als Nachweis.
-Prof. Dr. Andrea Kleinschmidt schreibt, rund 310 Kundenkontakte seien erreichbar gewesen, und prüft die Meldung nach
-Art. 33. Die Statushistorie ist leer: Es sind keine Übergänge aufgezeichnet. Weitere Reiter der Akte sind der
-NIS2-Meldezeitplan (Artikel 23) und DORA-Meldungen (Art. 19).
+## 9. Trägt die Leitung das System?
 
-![Vorfallakte mit Historie und drei Kommentaren von IT, ISB und Datenschutz](img/auditor-external/08-vorfallakte.png)
+![Vier abgeschlossene Managementbewertungen, Spalte „Teilnehmende“ leer](img/auditor-external/09-managementbewertung.png)
 
-## 9. Managementbewertung
+**Klausel 9.3.** Vier Bewertungen in diesem Jahr, alle abgeschlossen. Der Rhythmus ist besser als verlangt. Die Spalte
+„Teilnehmende“ ist bei allen leer. In der Bewertung selbst ist die Teilnahme der obersten Leitung angekreuzt, Namen und
+Protokoll fehlen. Ein Häkchen ist eine Selbstauskunft, belegen kann die Teilnahme ein Protokoll.
 
-Klausel 9.3 verlangt Bewertungen in geplanten Abständen. Die Liste zeigt vier Bewertungen für das laufende Jahr, je
-eine pro Quartal, alle abgeschlossen. Die Spalte „Teilnehmende“ ist bei allen leer.
+## Ergebnis: der Stichprobenplan
 
-![Liste der Managementbewertungen mit Datum und Status](img/auditor-external/09-managementbewertung.png)
+| Nr. | Thema | Klausel | Verlangter Nachweis |
+|---|---|---|---|
+| 1 | A.5.18 „100 %“ trotz offener Feststellung F-01 | 6.1.3, 10.2 | Status der beiden Konten, Protokoll der letzten Rechteprüfung |
+| 2 | Wirksamkeit der Korrekturmaßnahme | 10.2 d | Termin und Kriterium, erste Austritte nach neuem Ablauf |
+| 3 | Vorfall von gestern | A.5.26, A.5.28 | Protokollauszug, Meldebestätigung mit Zeitstempel |
+| 4 | Teilnahme der obersten Leitung | 9.3 | Anwesenheit oder Protokoll zu mindestens einer Bewertung |
+| 5 | Vollständigkeit des Kontexts | 4.1, 4.2 | Begründung der offenen Angaben |
 
-## 10. Schulungen
+Eingestuft wird erst im Audit, nach den vorgelegten Nachweisen. Hinweise, wie sich etwas beheben ließe, gibt Dr. Vogel
+nicht: Zertifizierungsstellen dürfen nicht beraten (ISO/IEC 17021-1).
 
-Die Schulungsliste zeigt zwei anstehende Pflichtschulungen: „Einstieg ins ISMS für neue Mitarbeitende“ und das
-Führungskräfte-Briefing zu NIS2 und CISO-Reporting-Pflichten. Insgesamt sind es neun Schulungen, sieben abgeschlossen,
-alle neun als verpflichtend gekennzeichnet. Für das Briefing sind noch keine Teilnehmenden eingetragen.
+## Rechte dieser Rolle
 
-![Schulungsliste mit anstehenden Pflichtschulungen](img/auditor-external/10-schulungen.png)
-
-Aus den Stichproben ergibt sich Dr. Vogels Fragenliste für das Audit: Warum hängt der Vorfall nicht am Control A.5.18,
-wer hat an den Managementbewertungen teilgenommen, und wann ist die Korrekturmaßnahme zu F-01 auf Wirksamkeit geprüft.
-
-## Was diese Rolle nicht darf oder nicht sieht
-
-- Schreiben außerhalb der Prüfarbeit: `ReadOnlyRoleSubscriber` lässt für ROLE_AUDITOR nur Prüfarbeit, Kommentare,
-  eigenes Profil und Exporte durch. Schaltflächen wie „Bearbeiten“, „Löschen“ oder „Neue Schulung“ sind im Bild zu
-  sehen, schlagen für diese Rolle aber mit 403 fehl.
-- Audits anlegen und Managementbewertungen pflegen: ROLE_MANAGER (`AuditController`, `ManagementReviewController`).
-- Den Bericht des internen Audits freigeben und das Audit abschließen: Der Ablauf `internal_audit_lifecycle` nennt dafür
-  ROLE_CISO, bei der Freigabe mit Vier-Augen-Prinzip.
-- Einen eingefrorenen Stand anlegen: ROLE_MANAGER (`AuditFreezeController`). Ansehen und Prüfen darf ROLE_AUDITOR.
+- Dr. Vogel arbeitet mit `ROLE_AUDITOR`: Bestand und Nachweise lesen, Prüfpakete laden. Bestandsdaten ändern kann die
+  Rolle nicht. Feststellungen könnte sie erfassen; das ist für interne Audits gedacht, die Zertifizierungsstelle führt ihre
+  eigenen Unterlagen.
+- Akten über Personen (Datenpannen, Betroffenenanfragen) sind nur für Verantwortliche und Manager sichtbar.
+- Das Konto wird nur für die Dauer des Audits gebraucht. Danach deaktiviert es die [Administration](administration.md).
 
 ## Weiter
 
-- Dieselbe Phishing-Lage aus Sicht der ISB: [ISB](isb-practitioner.md)
-- Die Normabdeckung, die vor dem Audit geprüft wird: [Compliance-Manager](compliance-manager.md)
-- Die Feststellung und ihre Korrekturmaßnahme von der Umsetzerseite: [Einstieg](implementer-junior.md)
-- Wie die Fristen den Verantwortlichen zugeordnet werden: [Fristen und
-  Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)
+- Dieselben Stellen von innen: [ISB](isb-practitioner.md), [QM-Beauftragter](quality-manager.md),
+  [Administration](administration.md)
+- Was vor dem ersten Audit fehlt: [Kleine GmbH](small-company.md)

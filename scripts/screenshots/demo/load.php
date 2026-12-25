@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 /**
- * Builds the demo organisation "Musterwerk GmbH" for the persona walkthroughs (docs/sichtwechsel).
+ * Builds the demo organisations "Musterwerk GmbH" and "Deichblick Software GmbH" for the persona walkthroughs (docs/sichtwechsel).
  *
  * Needs an EMPTY database made for the pictures; its name must contain "shots", anything else is refused.
  *
@@ -14,8 +14,10 @@ declare(strict_types=1);
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Kernel;
+use App\Service\AnnexAControlsBootstrapService;
 use App\Service\AuditFreezeService;
 use App\Service\DataImportService;
+use App\Service\IndustryBaselineApplier;
 use App\Service\ManagementDecision\DecisionProposalBuilder;
 use App\Service\ManagementDecision\ManagementDecisionService;
 use App\Service\ModuleConfigurationService;
@@ -40,6 +42,7 @@ final class DemoKernel extends Kernel implements CompilerPassInterface
     private const array SERVICES = [
         DataImportService::class, ModuleConfigurationService::class, TenantContext::class, SuggestionQueue::class,
         ManagementDecisionService::class, DecisionProposalBuilder::class, AuditFreezeService::class, 'security.token_storage',
+        AnnexAControlsBootstrapService::class, IndustryBaselineApplier::class,
     ];
 
     public function process(ContainerBuilder $container): void
@@ -140,4 +143,6 @@ require __DIR__ . '/everyday.php';
 $run('app:kpi-snapshot');
 $run('app:portfolio:capture-snapshot');
 $sql('history.sql');
+require __DIR__ . '/small.php';
+$run('cache:pool:clear', ['--all' => true]);
 echo "Done. Every account signs in with the password of app:create-screenshot-user.\n";

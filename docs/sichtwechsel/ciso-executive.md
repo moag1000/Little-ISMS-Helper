@@ -1,107 +1,94 @@
-# CISO: Die Lage prüfen, den Vorfall freigeben und das Budget für die Leitung vorlegen
+# CISO: Wo setze ich das nächste Budget ein?
 
-Dr. Markus Hoffmann ist CISO der Musterwerk GmbH, angemeldet mit `ROLE_CISO` (schließt `ROLE_MANAGER` ein). Gestern
-hat jemand im Vertrieb Zugangsdaten auf einer gefälschten Anmeldeseite eingegeben. Sabine Wagner bereitet die
-NIS-2-Frühwarnung vor, und der CISO muss die Sofortreaktion freigeben. Daneben wartet die Netztrennung zwischen Büro
-und Fertigung (48.000 €) auf die Leitung, und in knapp zwei Wochen kommt das Überwachungsaudit.
+**Anlass.** Dr. Markus Hoffmann ist CISO der Musterwerk GmbH und berichtet an die Geschäftsführung. Nach dem Vorfall von
+gestern wartet die Freigabe der Sofortreaktion. Außerdem liegt eine Vorlage über 48.000 € bei der Leitung. Die Frage des
+Tages: Welches Risiko ist am teuersten, was senkt es, und wie begründe ich das in zwei Sätzen?
 
 [← Übersicht](README.md)
 
-## 1. Dr. Hoffmann verschafft sich einen Überblick
+## 1. Was kostet uns das Risiko im Jahr?
 
-![CISO-Dashboard mit Kennzahlen, Risiko in Euro und den fünf größten Risiken](img/ciso-executive/01-ciso-dashboard.png)
+![CISO-Dashboard mit erwartetem Jahresschaden und den fünf teuersten Risiken](img/ciso-executive/01-ciso-dashboard.png)
 
-Das CISO-Dashboard zeigt 65,5 % erfüllte Anforderungen, 66 % umgesetzte Maßnahmen, 8 hohe Risiken und den Trend
-„Stabil“. Unter „Risiko in Euro“ steht ein erwarteter Jahresschaden von 717.150 €. Alle 17 offenen Risiken sind mit
-Schadenshöhe und Häufigkeit bewertet. Die Top 5 führt „Ransomware verschlüsselt Fertigungs- und Dateiserver“ mit
-212.500 € an, gefolgt von „Phishing-Angriff auf Mitarbeiter“ mit 120.000 €. Ein Alva-Tipp meldet ein kritisches Asset
-ohne Risiko-Eintrag. Oben rechts wechselt „Leitungsansicht“ auf das Dashboard der Leitung.
+749.650 € erwarteter Schaden, verteilt auf 17 Risiken. Mehr als ein Viertel davon entfällt auf eines: Ransomware in der
+Fertigung mit 212.500 €. Dahinter folgt Phishing mit 120.000 €, seit gestern keine Theorie mehr. Die Beträge sind
+Schätzungen aus Schadenshöhe und Häufigkeit. Für die Reihenfolge reicht das, für eine Bilanz nicht.
 
-## 2. Dr. Hoffmann gibt die Sofortreaktion frei
+## 2. Was wartet auf mich?
 
-![Mein Tag mit Freigabe zum Phishing-Vorfall und vier Meldepflichten](img/ciso-executive/02-freigabe-vorfall.png)
+![Mein Tag mit Freigabe zum Phishing-Vorfall und den Meldefristen](img/ciso-executive/02-freigabe-vorfall.png)
 
-Unter „Freigaben für mich“ wartet der Phishing-Vorfall: Schritt „Immediate Response (CISO)“ des Ablaufs für Vorfälle
-mit hoher Schwere, mit „Genehmigen“ und „Ablehnen“. Darunter stehen dieselben vier Meldepflichten wie bei der ISB, die
-Frühwarnung mit „noch 3 h“.
+Die Freigabe der Sofortreaktion. Laut IT ist das Konto gesperrt, und die Anmeldungen sind geprüft. Dr. Hoffmann genehmigt.
+Darunter laufen die Meldefristen, die erste in drei Stunden. Zuständig ist die ISB, der CISO behält sie nur im Blick.
 
-## 3. Dr. Hoffmann prüft das größte Risiko
+## 3. Warum ist Ransomware so teuer?
 
-![Risiko Ransomware mit Asset, fünf Controls und zwei Nachweisen](img/ciso-executive/03-risiko-ransomware.png)
+![Risiko „Ransomware verschlüsselt Fertigungs- und Dateiserver“, vor Maßnahmen kritisch](img/ciso-executive/03-risiko-ransomware.png)
 
-Das Risiko ist in Behandlung, Verantwortlicher ist Thomas Becker. Vor Maßnahmen steht es bei „Kritisches Risiko (20)“, das
-Restrisiko bei „Mittleres Risiko (8)“. Fünf Controls sind verknüpft, ihr Umsetzungsgrad liegt zwischen 40 % und 100 %.
-Zwei Nachweise hängen daran, verknüpfte Vorfälle gibt es keine. Unter „Letzte Überprüfung“ steht
-„Noch nicht überprüft“.
+Weil Büro und Fertigung in einem Netz hängen. Ein Klick im Vertrieb kann Maschinen anhalten, und ein Tag Stillstand kostet
+nach Angaben des Fachbereichs 210.000 €. Ohne Maßnahmen ist das Risiko kritisch (20), nach ihrer Umsetzung mittel (8). Drei
+der fünf Maßnahmen sind noch nicht fertig: Schulung, Datensicherung und Netztrennung.
 
-## 4. Dr. Hoffmann prüft den Plan, der das Risiko senken soll
+## 4. Kommen wir voran?
 
-![Behandlungsplan Netztrennung bei 60 % mit 61 Tagen bis zum Ziel](img/ciso-executive/04-behandlungsplan.png)
+![Plan „Netz zwischen Büro und Fertigung trennen“, 60 %, 61 Tage bis zum Ziel](img/ciso-executive/04-behandlungsplan.png)
 
-Der Behandlungsplan „Netz zwischen Büro und Fertigung trennen“ hat Priorität „Kritisch“, Thomas Becker ist
-verantwortlich. Er steht bei 60 % und hat noch 61 Tage bis zum Zieltermin. Verknüpft sind dasselbe Risiko und
-dieselben fünf Controls, darunter A.8.22 „Segregation of networks“. Der Plan steht schon auf „In Bearbeitung“, die
-Freigabe des Budgets liegt noch bei der Leitung.
+Bis hierher ja. Der Plan steht bei 60 %, 61 Tage bleiben. Was ohne Geld ging, ist erledigt. Der Rest braucht Hardware für
+die Fertigung, und deren Budget ist nicht freigegeben. Die Frist für die Entscheidung läuft in einer Woche ab, danach ist
+der Termin nicht mehr zu halten.
 
-## 5. Dr. Hoffmann ordnet das Risiko in der Matrix ein
+## 5. Ist das ein Einzelfall?
 
-![Risikomatrix nach ISO 27005, Wahrscheinlichkeit gegen Schadensauswirkung](img/ciso-executive/05-risikomatrix.png)
+![Risikomatrix mit 17 Risiken, zwei davon im roten Bereich](img/ciso-executive/05-risikomatrix.png)
 
-Die Risikomatrix legt alle Risiken auf ein Raster aus Wahrscheinlichkeit und Schadensauswirkung. Die Zahl im Feld ist
-das Produkt beider Werte, die Farbe folgt den Schwellen der Organisation. Jedes Risiko ist ein Punkt, ein Klick
-darauf öffnet es. Alle 17 sind zu sehen, die meisten im Feld 10; in den beiden Feldern mit 20 liegt je eines.
+Zwei von 17 Risiken liegen im roten Bereich: Ransomware und Phishing. Beide hängen zusammen, denn Phishing ist der übliche
+Weg hinein. Wer die Netze trennt und den zweiten Faktor einführt, senkt beide. Das ist das Argument für die Vorlage. Die
+Matrix zeigt die Werte vor Maßnahmen.
 
-## 6. Dr. Hoffmann legt die Entscheidung der Leitung vor
+## 6. Wie sage ich es der Leitung?
 
-![Entscheidung Budget Netztrennung, offen, mit Vorlage](img/ciso-executive/06-entscheidungsvorlage.png)
+![Vorlage „Budget Netztrennung Fertigung: 48.000 €“ aus Sicht des CISO](img/ciso-executive/06-entscheidungsvorlage.png)
 
-Die Vorlage „Budget Netztrennung Fertigung: 48.000 €“ ist vom CISO vorgelegt und steht auf „Offen“, mit einer Frist
-für die Entscheidung. Normbezug ist ISO 27001 5.1 c und 7.1. Der Begründungstext nennt den Nutzen: Die Maßnahme senkt
-den erwarteten Jahresschaden durch Ransomware (212.500 €) deutlich. Der Abschnitt „Entscheidung“ sagt, dass die
-Leitung noch entscheidet. „Zurückziehen“ steht dem CISO offen, billigen kann der CISO nicht. Das tut Claudia Brandt
-([Leitungs-Sicht](top-management.md)).
+In zwei Sätzen: „Senkt den erwarteten Jahresschaden durch Ransomware (212.500 €) deutlich. Umsetzung bis Ende Februar.“ Das
+ganze Risiko verschwindet damit nicht, aber selbst ein Viertel weniger Schaden im Jahr deckt die Kosten. Billigen kann nur
+die Leitung, der CISO kann die Vorlage höchstens zurückziehen. Mit dem Vorfall von gestern im Rücken ruft Dr. Hoffmann heute
+an, statt auf die Frist zu warten.
 
-## 7. Dr. Hoffmann schaut auf den Verlauf der Quartale
+## 7. Werden wir besser?
 
-![Quartalsvergleich mit sechs Kennzahlen, Vorquartal gegen aktuelles Quartal](img/ciso-executive/07-quartalstrend.png)
+![Quartalsvergleich mit sechs Kennzahlen](img/ciso-executive/07-quartalstrend.png)
 
-Der Quartalsvergleich stellt sechs Kennzahlen gegenüber. Compliance steigt von 57 % auf 66 %, die hohen und kritischen
-Risiken sinken von 9 auf 8, die Schulungen steigen von 72 % auf 78 %. Die Gesamtzahl der Risiken wächst von 16 auf 17.
-Der „Behandlungsplan-Abschluss“ fällt von 100 % auf 50 % und ist als „Verschlechtert“ markiert. Der einzelne Plan aus
-Schritt 4 steht bei 60 %, die Kennzahl rechnet also anders als die Planseite. Der Bericht lässt sich als PDF laden.
+Überwiegend. „Compliance“, hier der Anteil umgesetzter Maßnahmen, stieg um neun Punkte, die Schulungsquote um sechs, ein
+hohes Risiko weniger. Schlechter wurde der Abschluss der Behandlungspläne, von 100 % auf 50 %. Das klingt schlimmer, als es
+ist: Neue Pläne sind dazugekommen und laufen noch. Diese Erklärung gehört in den Bericht, bevor jemand fragt.
 
-## 8. Dr. Hoffmann prüft das Verzeichnis der KI-Agenten
+## 8. Was nehme ich mit in die Sitzung?
 
-![AI-Agent-Inventar mit zwei Agenten, Risikoklasse und Vollständigkeit](img/ciso-executive/08-ki-agenten.png)
+![Executive Summary mit Risiken, Maßnahmen, Vorfällen, Audits und Schulungen](img/ciso-executive/08-management-bericht.png)
 
-Das Verzeichnis ist ein anderes Thema als der Vorfall. Es führt zwei KI-Agenten: den „Service-Assistent Kundenportal“
-mit Risikoklasse „Begrenzt“ und den „Coding-Assistent Entwicklung“ mit „Minimal“. Die Dokumentation ist im Schnitt zu
-77,8 % vollständig. Pro Agent verlangt das Programm neun Pflichtfelder, etwa Risikoklassifikation, Zweckbestimmung und
-Human Oversight. Auf der Seite stehen EU AI Act, ISO 42001 und ISO 27001 A.5.16/A.8.27 als Bezüge.
+Den Bericht dazu. 17 Risiken, davon 2 kritisch, knapp zwei Drittel der Maßnahmen umgesetzt, ein offener Vorfall. „PDF
+herunterladen“ macht daraus die Unterlage für die Geschäftsführung.
 
-## 9. Dr. Hoffmann holt den Bericht für die Leitung
+## Ergebnis
 
-![Executive Summary Bericht mit Kennzahlen, Risikoverteilung, Umsetzung](img/ciso-executive/09-management-bericht.png)
+- **Freigegeben:** Sofortreaktion zum Vorfall.
+- **Bei der Leitung:** 48.000 € für die Netztrennung, Entscheidung bis zur Frist in einer Woche.
+- **Im Blick bis zum Audit in zwölf Tagen:** die Feststellungen zu Konten und Lieferanten, beide mit Termin bei der ISB und bei
+  Compliance.
+- **Zu erklären:** warum die Quote abgeschlossener Pläne gefallen ist.
 
-Der Executive Summary Bericht fasst zusammen: 16 Assets, 17 Risiken, 66,3 % der anwendbaren Maßnahmen umgesetzt. Die
-Risiken verteilen sich auf 2 kritische, 6 hohe und 9 mittlere. Von allen 93 Maßnahmen sind 61 umgesetzt, 12 in
-Bearbeitung und 20 nicht gestartet; eine davon ist nicht anwendbar und zählt im Prozentwert nicht mit. Weiter unten stehen Vorfälle der letzten zwölf Monate (7 gesamt, 1 offen, 6
-gelöst), Audits und Schulungen. Ein Zeitraum lässt sich einschränken, „PDF herunterladen“ erzeugt die Fassung für die
-Sitzung.
+## Rechte dieser Rolle
 
-## Was diese Rolle nicht darf oder nicht sieht
-
-- Leitungsentscheidungen billigen oder ablehnen: das ist `ROLE_TOP_MGMT` vorbehalten, `ROLE_CISO` und Admins erben es
-  nicht (`config/workflows/management_decision.yaml`). Der CISO legt vor und kann zurückziehen.
-- Die Freigaben eines anderen Schritts der Kette geben: Die Sofortreaktion ist `ROLE_CISO`, die Technische Reaktion
-  `ROLE_ISB`, die Rechtsprüfung `ROLE_DPO` (`config/workflows/regulatory/incident_high_severity.yaml`).
-- Das Leitungs-Dashboard darf der CISO öffnen (`PERSONA_BOARD`). „Billigen“ und „Ablehnen“ zeigt das Panel dort nur
-  der Leitung (`templates/management_decision/_board_panel.html.twig`).
+- Dr. Hoffmann arbeitet mit `ROLE_CISO`. Die Rolle schließt `ROLE_MANAGER` ein, dazu Freigaben bei schweren Vorfällen,
+  Auditberichten und Folgenabschätzungen.
+- Leitungsentscheidungen billigt nur `ROLE_TOP_MGMT`. Das Leitungs-Dashboard darf der CISO ansehen, ohne die Knöpfe zum
+  Entscheiden.
+- Häuser ohne CISO: Die Rolle bekommt, wer die Verantwortung trägt, oft zusätzlich zur ISB-Rolle. Vier-Augen-Schritte
+  brauchen trotzdem eine zweite Person.
 
 ## Weiter
 
-- Dieselbe Entscheidung aus Sicht der Leitung: [Leitungs-Sicht](top-management.md)
-- Dieselbe Lage in der Praxis der ISB: [ISB-Sicht](isb-practitioner.md)
-- Der Prozess hinter dem Risiko aus Sicht des Eigners: [Risiko-Eigner-Sicht](risk-owner-business.md)
-- Doku: [Leitungsentscheidungen](../user-guide/LEITUNGSENTSCHEIDUNGEN.md),
-  [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md)
+- Was die Leitung damit macht: [Leitung](top-management.md)
+- Woher die 210.000 € kommen: [Fachbereich](risk-owner-business.md)
+- Wer es umsetzt: [IT-Leitung](it-lead.md)
+- Wie die Normen im Einzelnen stehen: [Compliance](compliance-manager.md)

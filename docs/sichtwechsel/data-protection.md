@@ -1,97 +1,82 @@
-# Datenschutzbeauftragte: Prüfung der Meldung nach Art. 33 DSGVO
+# Datenschutz: Müssen wir melden?
 
-Prof. Dr. Andrea Kleinschmidt ist Datenschutzbeauftragte der Musterwerk GmbH und mit ROLE_DPO angemeldet. Gestern hat
-jemand im Vertrieb Zugangsdaten auf einer gefälschten Anmeldeseite eingegeben. Die IT hat die Anmeldungen geprüft,
-jetzt liegt bei Prof. Dr. Kleinschmidt die Frage, ob und bis wann die Aufsichtsbehörde informiert werden muss. Daneben
-laufen eine Betroffenenanfrage und eine Datenschutz-Folgenabschätzung.
+**Anlass.** Prof. Dr. Andrea Kleinschmidt ist Datenschutzbeauftragte der Musterwerk GmbH. Über ein gekapertes Konto im
+Vertrieb waren gestern rund 310 Kundenkontakte erreichbar. Bei hohem Zeitdruck sind zwei Fragen zu beantworten: Muss die
+Aufsichtsbehörde informiert werden (Art. 33 DSGVO)? Und müssen es auch die Betroffenen (Art. 34)?
 
-[← Zurück zur Übersicht](README.md)
+[← Übersicht](README.md)
 
----
+## 1. Was läuft gerade?
 
-## 1. Das DSB-Dashboard
+![DSB-Dashboard mit einer offenen Datenpanne und laufender 72-Stunden-Frist](img/data-protection/01-dsb-dashboard.png)
 
-Prof. Dr. Kleinschmidt öffnet das DSB-Dashboard. Eine Datenpanne ist offen, ihre 72-Stunden-Frist läuft:
-„Zugriff auf ein Vertriebspostfach nach Phishing“ von gestern, Status „In Bewertung“. Eine Folgenabschätzung ist in
-Prüfung, eine Drittlandübermittlung ist erfasst. Für „Mitarbeiter-Stammdaten und Personalakte“ fehlt eine
-Folgenabschätzung, „DSFA anlegen“ steht direkt daneben.
+Eine Datenpanne, und ihre 72 Stunden laufen. Eine Folgenabschätzung in Prüfung und ein Verfahren, dem sie noch fehlt, können
+bis morgen warten.
 
-![DSB-Dashboard mit Datenpannen, DSFAs und Verfahren ohne DSFA](img/data-protection/01-dsb-dashboard.png)
+## 2. Wie viel Zeit bleibt, und was ist passiert?
 
-## 2. Die Datenpanne mit laufender Frist
+![Datenpanne „Zugriff auf ein Vertriebspostfach nach Phishing“, 51 Stunden, 310 Personen](img/data-protection/02-datenpanne.png)
 
-Die Akte zur Datenpanne verknüpft den Vorfall „Phishing: Zugangsdaten aus dem Vertrieb abgegriffen“. Schweregrad
-hoch, 310 betroffene Personen, Vollständigkeit der Akte 70 %. Ein roter Hinweis nennt die Frist nach Art. 33:
-noch gut 51 Stunden, dazu das mögliche Bußgeld nach Art. 83 Abs. 4. Unten stehen die Schritte
-„Aufsichtsbehörde benachrichtigen“ und „Ausnahme dokumentieren (Art. 34(3))“.
+51 Stunden. Die Akte ist aus dem Vorfall der IT entstanden, Beschreibung und Zeitpunkt sind schon da. Betroffen sind 310
+Personen, die Akte ist zu 70 % vollständig. Die Frist zählt ab dem Zeitpunkt, zu dem die Panne bekannt wurde, nicht ab
+heute.
 
-![Datenpanne mit Fristhinweis, verknüpftem Vorfall und Schaltfläche zur Benachrichtigung der Aufsichtsbehörde](img/data-protection/02-datenpanne.png)
+## 3. Melden: ja oder nein?
 
-## 3. Was die Meldung enthalten muss
+![Bewertung: Meldung nach Art. 33 erforderlich, Benachrichtigung nach Art. 34 nicht](img/data-protection/03-datenpanne-meldung.png)
 
-Der Reiter „Art. 33 – Aufsichtsbehörde“ hält fest: Meldung erforderlich, noch nicht benachrichtigt, Frist und
-verbleibende Zeit. Für die Betroffenen nach Art. 34 steht „Meldung erforderlich: Nein“. Darunter ist die Art der
-Verletzung nach Art. 33 Abs. 3 beschrieben: Datenkategorien sind Kontaktdaten, betroffen sind Kunden. Als ergriffene
-Maßnahme steht, der Zugang sei gesperrt und der Umfang der abgerufenen Nachrichten werde aus den Protokollen ermittelt.
-Prof. Dr. Kleinschmidt prüft diese Angaben, bevor die Meldung erfolgt.
+**Art. 33: ja.** Jemand Fremdes hatte Zugriff auf Namen, Adressen und Telefonnummern. Ein Risiko für die Betroffenen, etwa
+durch gezielte Betrugsversuche, lässt sich nicht ausschließen, also wird gemeldet.
 
-![Reiter Art. 33 mit Frist, Art der Verletzung, Datenkategorien und ergriffenen Maßnahmen](img/data-protection/03-datenpanne-meldung.png)
+**Art. 34: vorläufig nein.** Nach heutigem Stand geht es um geschäftliche Kontaktdaten, ohne Bankdaten und besondere
+Kategorien, und der Zugang ist gesperrt. Entscheidend ist, welche Nachrichten abgerufen wurden. Liegt das Ergebnis der
+Protokolle vor, wird neu bewertet. Auch die Abwägung gehört in die Akte (Art. 33 Abs. 5).
 
-## 4. Die Betroffenenanfrage daneben
+Der Umfang der abgerufenen Nachrichten steht noch nicht fest. Das ist kein Grund zu warten: Art. 33 Abs. 4 erlaubt, Angaben
+nachzureichen. „Aufsichtsbehörde benachrichtigen“ auf der Akte hält Behörde, Meldeweg und Aktenzeichen fest. Die Meldung
+selbst geht über das Portal der Behörde.
 
-Neben der Panne liegt eine Anfrage auf Datenübertragbarkeit nach Art. 20 von Sandra Fischer. Gewünscht sind Profil,
-Bestellungen und Adressen aus dem Ersatzteil-Shop. Zuständig ist Prof. Dr. Kleinschmidt, die Frist läuft in elf
-Tagen ab. Rechts stehen die Aktionen: Daten exportieren (Art. 15/20), die Anfrage mit Vermerk abschließen oder nach
-Art. 12 Abs. 5 ablehnen.
+## 4. Wessen Daten sind das eigentlich?
 
-![Betroffenenanfrage nach Art. 20 mit Frist, Zuständigkeit und Aktionen](img/data-protection/04-betroffenenanfrage.png)
+![Verarbeitung „CRM / Kunden- und Interessentenverwaltung“ mit Hinweis auf fehlenden Auftragsverarbeiter](img/data-protection/04-verarbeitung.png)
 
-## 5. Das Verzeichnis der Verarbeitungstätigkeiten
+Die Kontakte im Postfach gehören zur Kundenverwaltung im CRM. Im Verzeichnis der Verarbeitungstätigkeiten stehen Zwecke und
+Zuständigkeit bereit, das hilft für die Meldung. Dabei fällt eine Lücke auf: Ein Auftragsverarbeiter ist beteiligt, nämlich
+der Anbieter des CRM, aber kein Lieferant verknüpft. Ob es den Vertrag nach Art. 28 gibt, klärt Prof. Dr. Kleinschmidt mit
+dem Vertrieb. Die Behörde könnte danach fragen.
 
-Das Verzeichnis nach Art. 30 führt acht Verarbeitungstätigkeiten. Die Kennzeichen oben zeigen: eine mit besonderen
-Kategorien, eine mit Drittland. Die Kundenkontakte aus dem Vertrieb stehen unter „CRM / Kunden- und
-Interessentenverwaltung“, mit dem Zusatz „Drittland“ und Risiko „mittel“. Alle Einträge sind veröffentlicht und zu 100 %
-vollständig. Für die Aufsicht lässt sich das Verzeichnis als BfDI-Export in XLSX, CSV oder PDF ausgeben.
+## 5. Was hat noch eine Frist?
 
-![Liste der Verarbeitungstätigkeiten mit Rechtsgrundlage, Risiko und Vollständigkeit](img/data-protection/05-verarbeitungen.png)
+![Betroffenenanfrage nach Art. 20 mit Frist und Aktionen](img/data-protection/05-betroffenenanfrage.png)
 
-## 6. Die Verarbeitung hinter den Kundenkontakten
+Eine Kundin möchte ihre Daten aus dem Ersatzteil-Shop in einem gängigen Format haben (Art. 20). Dafür gilt ein Monat, elf
+Tage sind übrig. Die Identität ist geprüft, der Export erzeugt. Vor dem Versand fehlt noch der Blick darauf, ob Daten
+Dritter enthalten sind (Art. 20 Abs. 4). Das wird diese Woche erledigt, nicht heute.
 
-Auf der Seite der CRM-Verarbeitung steht oben ein Hinweis: Ein Auftragsverarbeiter ist beteiligt, aber kein Lieferant
-verknüpft, Art. 28 verlangt einen schriftlichen AVV. Vollständigkeit 100 %, Restrisiko mittel, DSFA „nicht
-erforderlich“. Verantwortlich ist der Vertrieb. Es gibt einen Reiter „TIA“ für die Drittlandübermittlung.
+## 6. Was wartet auf eine Einschätzung?
 
-![Verarbeitung CRM mit Hinweis auf fehlenden Auftragsverarbeiter und DSFA-Status](img/data-protection/06-verarbeitung.png)
+![DSFA zum Bewerber-Screening, in Prüfung, Ausgangsrisiko hoch, Restrisiko mittel](img/data-protection/06-dsfa.png)
 
-## 7. Die Folgenabschätzung, die zur Prüfung ansteht
+Die Personalabteilung möchte Bewerbungen mit KI vorsortieren. Die Folgenabschätzung ist in Prüfung, die Stellungnahme der
+Datenschutzbeauftragten eingetragen. Der Hinweis oben stimmt nachdenklich: Die sieben Gewährleistungsziele des
+Standard-Datenschutzmodells sind noch nicht bewertet. Vorher sollte niemand freigeben.
 
-Die DSFA „KI-gestütztes Bewerber-Screening (Resume Parser)“ steht „In Prüfung“. Das Ausgangsrisiko ist hoch, das
-Restrisiko mittel. Die Konsultation der Datenschutzbeauftragten ist eingetragen, eine Konsultation der Aufsichtsbehörde
-nicht erforderlich. Ein Hinweis meldet, die Abdeckung der Gewährleistungsziele des Standard-Datenschutzmodells liege
-bei 0 %. Schaltflächen zum Genehmigen oder Ablehnen fehlen hier: Das ist laut Ablauf Sache der Rolle CISO.
+## Ergebnis
 
-![DSFA zum Bewerber-Screening mit Status, Risiko und Konsultationen](img/data-protection/07-dsfa.png)
+- **Empfohlen:** Meldung an die Aufsicht ja, Benachrichtigung der Betroffenen vorläufig nein. Entschieden hat die
+  Geschäftsführung, am Telefon, und ist der Empfehlung gefolgt.
+- **Heute noch:** Erstmeldung im Portal der Behörde, Aktenzeichen eintragen. Die 51 Stunden auszureizen bringt nichts.
+- **Nachreichen:** Umfang der abgerufenen Nachrichten, sobald die IT ihn kennt.
+- **Diese Woche:** Datenexport für die Kundin, Vertrag zum CRM klären.
 
-## 8. Einwilligungen
+## Rechte dieser Rolle
 
-Zuletzt die Einwilligungsverwaltung: sechs Einwilligungen, vier aktiv, eine ausstehend, eine widerrufen. Zu jeder steht,
-für welche Verarbeitung sie gilt und wie lange sie her ist. Fünf sind verifiziert. Die sechste
-wartet noch darauf; das Verifizieren ist der Datenschutzbeauftragten vorbehalten.
-
-![Einwilligungsverwaltung mit Status, Verarbeitungstätigkeit und Verifizierung](img/data-protection/08-einwilligungen.png)
-
-## Was diese Rolle nicht darf oder nicht sieht
-
-- DSFA genehmigen, ablehnen oder zur Überarbeitung zurückgeben: Der Ablauf `config/workflows/dpia.yaml` nennt dafür
-  ROLE_CISO mit Vier-Augen-Prinzip. Die DSB reicht ein (ROLE_DPO) und trägt die Konsultation ein.
-- Administration: ROLE_ADMIN erbt ROLE_DPO nicht, umgekehrt erbt ROLE_DPO nur ROLE_MANAGER
-  (`config/packages/security.yaml`).
-- Akten über einzelne Personen (Datenpanne, Betroffenenanfrage) lesen nur Manager und die Verantwortlichen
-  (`PersonalDataRecordVoter`).
+- Prof. Dr. Kleinschmidt arbeitet mit `ROLE_DPO`. Akten über Personen, also Datenpannen und Betroffenenanfragen, sehen nur
+  Personen mit Manager-Rechten und die jeweils Verantwortlichen. Administratoren erben die Rolle nicht.
+- Eine DSFA reicht die Datenschutzbeauftragte ein; genehmigen muss sie der CISO (`ROLE_CISO`), mit zweiter Person.
 
 ## Weiter
 
-- Derselbe Vorfall aus Sicht der ISB, die die NIS-2-Frühwarnung vorbereitet: [ISB](isb-practitioner.md)
-- Die Vorfallakte mit den Kommentaren, wie sie die externe Auditorin sieht: [Externe Auditorin](auditor-external.md)
-- Wer bei welcher Frist erinnert wird: [Fristen und Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)
-- Die Dashboards der Rollen: [Persona-Dashboards](../user-guide/PERSONA_DASHBOARDS.md)
+- Gleicher Auslöser, andere Behörde, kürzere Frist: die NIS-2-Meldung bei der [ISB](isb-practitioner.md)
+- Was die IT dazu beiträgt: [IT-Leitung](it-lead.md)
+- Doku: [Fristen und Verantwortung](../DEADLINES_AND_RESPONSIBILITY.md)
