@@ -1,0 +1,374 @@
+{
+  "framework": "BSI-AIC4",
+  "name": "AI Cloud Service Compliance Criteria Catalogue (AIC4)",
+  "edition": "January 2021 (only edition published; document metadata 2021-01-30)",
+  "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+  "source_url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/AIC4/AI-Cloud-Service-Compliance-Criteria-Catalogue_AIC4.pdf?__blob=publicationFile&v=4",
+  "source_page_url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/AIC4/aic4_node.html",
+  "retrieved": "2026-12-25",
+  "note": "Criterion ids and names follow the BSI catalogue; the summaries are own paraphrases, not the BSI text (BSI terms of use: downloads only unchanged). c5_refs are the C5 criteria the AIC4 text itself names.",
+  "areas": {
+    "PC": {
+      "section": "6.1",
+      "name": "Preliminary Criteria"
+    },
+    "SR": {
+      "section": "6.2",
+      "name": "Security & Robustness"
+    },
+    "PF": {
+      "section": "6.3",
+      "name": "Performance & Functionality"
+    },
+    "RE": {
+      "section": "6.4",
+      "name": "Reliability"
+    },
+    "DQ": {
+      "section": "6.5",
+      "name": "Data Quality"
+    },
+    "DM": {
+      "section": "6.6",
+      "name": "Data Management"
+    },
+    "EX": {
+      "section": "6.7",
+      "name": "Explainability"
+    },
+    "BI": {
+      "section": "6.8",
+      "name": "Bias"
+    }
+  },
+  "criteria": [
+    {
+      "id": "PC-01",
+      "area": "PC",
+      "title": "General Cloud Computing Compliance",
+      "summary": "The AI service is covered by a valid C5 report: it names the AI service in its scope, spans the audit period (or a bridge letter closes the gap), is at least the same type (1 or 2) as the AIC4 attestation, comes from a qualified auditor, carries an unqualified opinion and exists before the AIC4 report is issued.",
+      "c5_refs": []
+    },
+    {
+      "id": "PC-02",
+      "area": "PC",
+      "title": "Standard for Documentation of the AI Service Provider",
+      "summary": "Policies and instructions for robustness, development, deployment, operation and maintenance of the AI service are documented in a defined structure: accessible, complete, with roles, accurate, versioned, using qualitative and quantitative elements, and reviewed at least annually. Other AIC4 criteria refer to this one for what has to be written down.",
+      "c5_refs": [
+        "SP-01"
+      ]
+    },
+    {
+      "id": "SR-01",
+      "area": "SR",
+      "title": "Continuous Assessment of Security Threats and Countermeasures",
+      "summary": "New threats against the AI models are monitored continuously (state of the art reviewed at least quarterly) and consolidated into documented threat scenarios: vulnerable model or algorithm, attack vector, affected data, reference implementations. Real incidents (RE-05) feed the scenarios; risk management follows the C5 risk policy.",
+      "c5_refs": [
+        "OIS-06",
+        "OIS-07"
+      ]
+    },
+    {
+      "id": "SR-02",
+      "area": "SR",
+      "title": "Risk Exposure Assessment",
+      "summary": "A threat model per scenario states adversary goals, knowledge (white, grey or black box) and capabilities. Threat models are prioritised by impact and probability, assigned to risk owners who decide formally which risks must be mitigated, and the results are documented.",
+      "c5_refs": [
+        "OIS-06",
+        "OIS-07",
+        "OPS-19"
+      ]
+    },
+    {
+      "id": "SR-03",
+      "area": "SR",
+      "title": "Regular Risk Exposure Assessment",
+      "summary": "The risk exposure assessment is repeated at least annually and on events: a change to the operating principles of the AI system (new features, wider user groups, retraining) or newly identified threats from SR-01.",
+      "c5_refs": []
+    },
+    {
+      "id": "SR-04",
+      "area": "SR",
+      "title": "Testing Learning Pipeline Robustness",
+      "summary": "The learning pipeline is tested by simulated attacks (e.g. data poisoning, tampering through backdoors) following the mitigation decisions. Experts run a sensitivity analysis of the effect of user-contributed data on future model changes; findings go to SR-06.",
+      "c5_refs": []
+    },
+    {
+      "id": "SR-05",
+      "area": "SR",
+      "title": "Testing of Model Robustness",
+      "summary": "The models are tested with concrete attacks (e.g. adversarial examples, privacy attacks) following the mitigation decisions. Attack set-up, configuration, results and observed behaviour of the service are documented; findings go to SR-06.",
+      "c5_refs": []
+    },
+    {
+      "id": "SR-06",
+      "area": "SR",
+      "title": "Implementation of Countermeasures",
+      "summary": "Proactive and reactive countermeasures for learning pipeline and model robustness are prioritised, implemented and tested for effectiveness, including adaptive attacks, by experts who did not build them. The risk owner formally accepts suitability and residual risk, otherwise SR-07 applies. Impact of user-contributed data is limited. Documented per PC-02.",
+      "c5_refs": [
+        "OPS-18",
+        "OPS-20"
+      ]
+    },
+    {
+      "id": "SR-07",
+      "area": "SR",
+      "title": "Residual Risk Mitigation",
+      "summary": "Where tested countermeasures leave a residual risk the risk owner does not accept, or no concrete defence exists, general countermeasures not tied to one threat scenario are implemented, tested by independent experts and documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-01",
+      "area": "PF",
+      "title": "Definition of Performance Requirements",
+      "summary": "Performance metrics suited to the application, with target values that fit the intended purpose, and a sensitivity analysis of metric stability against uncertain inputs are defined and recorded in the system description. Changes are documented there too.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-02",
+      "area": "PF",
+      "title": "Monitoring of Performance",
+      "summary": "Named staff compute and monitor the PF-01 metrics continuously; reports go to the responsible management at least quarterly.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-03",
+      "area": "PF",
+      "title": "Fulfillment of Contractual Agreement of Performance Requirements",
+      "summary": "If target values and measurement procedures are part of contracts, material deviations are made transparent to users and responsible staff request retraining of the models (PF-07).",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-04",
+      "area": "PF",
+      "title": "Model Selection and Suitability",
+      "summary": "Several algorithms and model approaches are weighed against the state of the art, data volume, task and PF-01 requirements. The documentation covers why the concept suits the task and where its limits lie, including the effect on the service.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-05",
+      "area": "PF",
+      "title": "Model Training and Validation",
+      "summary": "Selected models are trained, tested and validated with the designated data (DQ-06) and an independent test set. Overfitting and underfitting are evaluated and addressed, safeguards against bias (BI-01) are part of training, and trade-offs between performance, bias mitigation and hardening are considered. Model selection, decisive factors, final specification and achieved performance are documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-06",
+      "area": "PF",
+      "title": "Business Testing",
+      "summary": "Subject matter experts test that the models meet the business process or application requirements, regularly according to training frequency, before go-live and after major changes such as retraining. Method and results are documented and authorised staff approve go-live on that basis.",
+      "c5_refs": [
+        "DEV-06"
+      ]
+    },
+    {
+      "id": "PF-07",
+      "area": "PF",
+      "title": "Continuous Improvement of Model Performance",
+      "summary": "Models are retrained when needed: at provider-defined intervals, on drift, or on request of the people monitoring performance. Retraining follows PF-05 and uses new data. If it does not fix the cause, the model concept and the risk exposure assessment are reconsidered and changes are documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-08",
+      "area": "PF",
+      "title": "Additional Considerations when using Automated Machine Learning",
+      "summary": "Where automated ML is used, the provider evaluates how far it fits the intended service, documents the development process and the chosen model (feature recombination and transformation, model combinations) and documents how automated components are integrated.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-09",
+      "area": "PF",
+      "title": "Impact of Automated Decision-making",
+      "summary": "If the AI service makes automated decisions, procedures and measures let users update or modify those decisions as described in the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "PF-10",
+      "area": "PF",
+      "title": "Regular Service Review",
+      "summary": "At least quarterly, experts review user feedback (output, impact, complaints) and failure reports from operation. Findings are documented, reported in aggregate to management, made transparent to affected users and handled with prioritisation, an action plan, implementation (incl. retraining) and change management with a yearly effectiveness check.",
+      "c5_refs": [
+        "OPS-18",
+        "OPS-20",
+        "OPS-21",
+        "PSS-04"
+      ]
+    },
+    {
+      "id": "RE-01",
+      "area": "RE",
+      "title": "Resource Planning for Development",
+      "summary": "Capacity and resource planning (technical and human) also covers development, validation, testing and improvement of the AI service, not only its operation, and is documented.",
+      "c5_refs": [
+        "OPS-01"
+      ]
+    },
+    {
+      "id": "RE-02",
+      "area": "RE",
+      "title": "Logging of Model Requests",
+      "summary": "Requests to the AI service are logged so that incidents and failures can be traced to a specific model: request type, processing times with timestamps and metadata on the requesting user. Logs are kept for a period suited to the application, at least three months. Log content and retention are part of the system description.",
+      "c5_refs": [
+        "OPS-11",
+        "OPS-12",
+        "OPS-13"
+      ]
+    },
+    {
+      "id": "RE-03",
+      "area": "RE",
+      "title": "Monitoring of Model Requests",
+      "summary": "User requests are checked continuously, at least monthly, for irregularities that point to attacks on the model (e.g. unusual request volume or near-identical requests; model theft and data poisoning).",
+      "c5_refs": [
+        "OPS-13"
+      ]
+    },
+    {
+      "id": "RE-04",
+      "area": "RE",
+      "title": "Corrective Measures to the Output",
+      "summary": "If humans may correct the output of the AI service, only authorised subjects may do so, under a role and rights concept in line with the C5 access policy.",
+      "c5_refs": [
+        "IDM-01"
+      ]
+    },
+    {
+      "id": "RE-05",
+      "area": "RE",
+      "title": "Handling of AI specific Security Incidents",
+      "summary": "Security incidents affecting the AI models are handled under the incident policy of C5. Processes and detected inconsistencies are documented, and incidents flow back into the threat scenarios (SR-01).",
+      "c5_refs": [
+        "SIM-01"
+      ]
+    },
+    {
+      "id": "RE-06",
+      "area": "RE",
+      "title": "Backup and Disaster Recovery",
+      "summary": "Documented backup and recovery of AI models and data (e.g. snapshots, roll-back), with limited access to backups and recovery procedures tested at least annually. What users must do is stated in the system description.",
+      "c5_refs": [
+        "OPS-06"
+      ]
+    },
+    {
+      "id": "DQ-01",
+      "area": "DQ",
+      "title": "Data Quality Requirements for Development",
+      "summary": "Quality requirements for data used in exploration, training, validation and testing are defined (accessibility, amount, completeness, relevance, correctness, structural integrity) and documented. External sources need suitability and quality reports and legal compliance.",
+      "c5_refs": []
+    },
+    {
+      "id": "DQ-02",
+      "area": "DQ",
+      "title": "Data Quality Requirements for Operation",
+      "summary": "Quality requirements for data used in productive operation are defined (origin, completeness, structural integrity) and documented. Requirements on user-supplied inference data are made transparent; acquired sources need quality reports mapped to the requirements.",
+      "c5_refs": []
+    },
+    {
+      "id": "DQ-03",
+      "area": "DQ",
+      "title": "Data Quality Assessment",
+      "summary": "Data quality is assessed continuously against DQ-01 or DQ-02, with corrective measures. Systematic checks run at least quarterly; inconsistencies are documented and followed up within a provider-defined time. The steps are part of the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "DQ-04",
+      "area": "DQ",
+      "title": "Data Selection",
+      "summary": "Data chosen for training and operation is assessed against requirements scaled to criticality and training frequency: correctness, statistical representativeness and freedom from unwanted bias, dimensionality, and a log of changes to the data (provenance). Requirements and results are documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "DQ-05",
+      "area": "DQ",
+      "title": "Data Annotation",
+      "summary": "Requirements for annotation accuracy and quality are defined and documented, including domain knowledge of the annotators and independent quality assurance (e.g. four-eyes).",
+      "c5_refs": []
+    },
+    {
+      "id": "DQ-06",
+      "area": "DQ",
+      "title": "Preparation of Training, Validation and Test Data",
+      "summary": "Data is split into training, validation and test sets in sensible proportions, test data is kept apart and never used for training or validation, all sets have a similar distribution, and they match the shape of production data and the DQ-01 requirements.",
+      "c5_refs": []
+    },
+    {
+      "id": "DM-01",
+      "area": "DM",
+      "title": "Data Management Framework",
+      "summary": "A framework guides acquisition, distribution, storage and processing of data along the learning pipeline, with tasks, responsibilities, rights and roles. The concept of data ownership is documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "DM-02",
+      "area": "DM",
+      "title": "Data Access Management",
+      "summary": "Data used for development, operation and improvement is protected by access management on the C5 pattern: least privilege and need-to-know, separation of duties, review at least quarterly, timely withdrawal. Unauthorised access is denied and training and validation sets are protected against tampering. Safeguards appear in the system description.",
+      "c5_refs": [
+        "IDM-01",
+        "IDM-02",
+        "IDM-04",
+        "IDM-05"
+      ]
+    },
+    {
+      "id": "DM-03",
+      "area": "DM",
+      "title": "Traceability of the Data Source",
+      "summary": "All internal and external data sources and their purpose are documented. Sources with user data go into the system description; user feedback used for training is listed as a source; synthetic data creation is documented and made transparent.",
+      "c5_refs": []
+    },
+    {
+      "id": "DM-04",
+      "area": "DM",
+      "title": "Credibility of Data Sources",
+      "summary": "Before training, experts assess credibility and usability of data sources (origin, gathering process, protection), for external sources following the supplier risk assessment of C5. Availability, avoidance of bias tendencies and legal compliance are checked, issues are followed up, external sources are described in the system description.",
+      "c5_refs": [
+        "SSO-02",
+        "COM-01"
+      ]
+    },
+    {
+      "id": "EX-01",
+      "area": "EX",
+      "title": "Assessment of the required Degree of Explainability",
+      "summary": "Domain experts assess how much explainability the service needs, based on purpose, potential damage, human decision-making needs and outliers, including legal requirements and justified user interest. The result is documented and the identified need is stated in the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "EX-02",
+      "area": "EX",
+      "title": "Testing the Explainability of the Service",
+      "summary": "Explanations are tailored to their recipients and use methods that fit the input and give a plausible reason for the output. If the required degree cannot be met, a simpler model is considered. Limits of the methods are stated in the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "BI-01",
+      "area": "BI",
+      "title": "Conceptual Assessment of Bias",
+      "summary": "Experts assess conceptually whether and how bias can arise in the service, considering the types of bias and their origins, rate and prioritise implications and follow them up (BI-02). Results are documented; critical implications appear in the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "BI-02",
+      "area": "BI",
+      "title": "Assessing the Level of Bias",
+      "summary": "Data and models are evaluated with metrics suited to the task to quantify bias; tolerance intervals are defined and, where applicable, feature importance is measured. Metrics, tolerances and reasons are in the system description; results are documented.",
+      "c5_refs": []
+    },
+    {
+      "id": "BI-03",
+      "area": "BI",
+      "title": "Mitigation of detected Bias",
+      "summary": "If a bias metric exceeds the tolerance, mitigation methods are tested and compared on both bias measures and PF-01 performance. A critical bias that cannot be mitigated is stated as a limitation in the system description.",
+      "c5_refs": []
+    },
+    {
+      "id": "BI-04",
+      "area": "BI",
+      "title": "Continuous Bias Assessment",
+      "summary": "Bias assessment and measurement are repeated regularly as new data arrives and models change (BI-01, BI-02); findings are followed up per BI-03.",
+      "c5_refs": []
+    }
+  ]
+}

@@ -179,8 +179,8 @@ modules:
       - assets
 
   cloud_security:
-    name: 'Cloud Security (ISO 27017/18, BSI C5)'
-    description: 'Cloud-Provider + Cloud-User Controls + Shared-Responsibility-Mapping. ISO 27017 Cloud-Sicherheit, ISO 27018 PII-in-Cloud, BSI C5:2026'
+    name: 'Cloud Security (ISO 27017/18, BSI C5/AIC4)'
+    description: 'Cloud-Provider + Cloud-User Controls + Shared-Responsibility-Mapping. ISO 27017 Cloud-Sicherheit, ISO 27018 PII-in-Cloud, BSI C5:2026, BSI AIC4 für AI-Cloud'
     required: false
     icon: 'cloud'
     entities:

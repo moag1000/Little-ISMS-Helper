@@ -30,6 +30,7 @@ final class RequirementIdPrefixes
         'EU-AI-ACT' => ['AIACT', 'EUAIACT', 'EU-AI-ACT'],
         'BSI-C5-2026' => ['C5-2026', 'C52026', 'BSI-C5-2026'],
         'BSI-C5' => ['C5', 'BSI-C5'],
+        'BSI-AIC4' => ['AIC4', 'BSI-AIC4'],
         'CIS-CONTROLS' => ['CIS', 'CIS-CONTROLS'],
         'TKG-2024' => ['TKG', 'TKG-2024'],
         'KRITIS' => ['KRITIS'],

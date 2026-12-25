@@ -14,13 +14,14 @@ by the cross-framework mapping resolution.
 `lint:container` enforces the one-loader-per-code invariant — if two loaders
 claim the same code the container fails to compile.
 
-## Canonical registry loaders (32)
+## Canonical registry loaders (33)
 
 | Framework code   | Canonical registry loader (command)        | Loader class                              |
 |------------------|--------------------------------------------|-------------------------------------------|
 | BDSG             | `app:load-bdsg-requirements`               | `LoadBdsgRequirementsCommand`             |
 | BSI-C5           | `app:load-c5-2020-full-catalogue`          | `LoadC52020FullCatalogueCommand`          |
 | BSI-C5-2026      | `app:load-c5-2026-full-catalogue`          | `LoadC52026FullCatalogueCommand`          |
+| BSI-AIC4         | `app:load-aic4-full-catalogue`             | `LoadAic4FullCatalogueCommand`            |
 | BSI_GRUNDSCHUTZ  | `app:load-bsi-grundschutz-catalogue`       | `LoadBsiItGrundschutzCatalogueCommand`    |
 | BSI-GSPP         | `app:load-bsi-grundschutz-plusplus`        | `LoadBsiGrundschutzPlusPlusCommand`       |
 | CIS-CONTROLS     | `app:load-cis-controls-requirements`       | `LoadCisControlsRequirementsCommand`      |

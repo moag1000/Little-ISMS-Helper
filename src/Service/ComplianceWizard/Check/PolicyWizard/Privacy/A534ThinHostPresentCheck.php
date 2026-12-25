@@ -12,33 +12,20 @@ use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckInterface;
 use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckResult;
 
 /**
- * ISO 27001 A.5.34 + GDPR cross-reference — confirms the thin
- * A.5.34 host Document exists when the tenant has BOTH ISO 27001 AND
- * GDPR scope active.
+ * ISO 27001 A.5.34 (privacy and protection of PII) — confirms the organisation's approved policy for the topic
+ * exists when ISO 27001 AND GDPR are both in scope: the ISO policy "Richtlinie zum Datenschutz und zu rechtlichen
+ * Anforderungen" (template `iso27001.privacy_pii`), approved or published, not archived. The check id and class name
+ * stay from the former thin cross-reference document, which the generator no longer writes (2026-12-25: it listed
+ * documents that do not exist).
  *
- * Per `docs/plans/policy-wizard/06-dpo-input.md` Decision Matrix v2 row
- * 18, ISO 27001 A.5.34 (Privacy & PII Protection) gets a thin host
- * policy whose sole purpose is to cross-reference the 5 standalone
- * privacy artefacts (Privacy Policy, RoPA Methodology, DPIA Methodology,
- * DSR Procedure, Data Breach Notification Procedure). Without it the
- * SoA cell for A.5.34 has no evidence-link target.
- *
- * Trigger: BOTH conditions must hold to enforce the check —
- *  • ISO 27001 ComplianceFramework active (`code='ISO27001'` + isActive=true)
- *  • GDPR ComplianceFramework active (`code='GDPR'` + isActive=true)
- *
- * For tenants outside both scopes simultaneously the check is vacuously
- * satisfied — there is no A.5.34 cell to populate.
- *
- * Evidence: at least one published-or-approved {@see \App\Entity\Document}
- * generated from the {@see \App\Command\SeedPrivacyPolicyTemplatesCommand}
- * thin-host template (`standard='gdpr'`, `topic='iso_a534_thin_host'`).
+ * Outside the dual scope the check is vacuously satisfied.
  */
 final class A534ThinHostPresentCheck implements PolicyWizardCheckInterface
 {
     public const CHECK_ID = 'a534_thin_host_present';
     private const STANDARD = 'gdpr';
-    private const TOPIC = 'iso_a534_thin_host';
+    private const POLICY_STANDARD = 'iso27001';
+    private const TOPIC = 'privacy_pii';
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
@@ -76,7 +63,7 @@ final class A534ThinHostPresentCheck implements PolicyWizardCheckInterface
                 details: [
                     'iso_active' => $this->isIsoActive(),
                     'gdpr_active' => $this->isGdprActive(),
-                    'reason' => 'thin_host_not_required_outside_dual_scope',
+                    'reason' => 'policy_not_required_outside_dual_scope',
                 ],
             );
         }
@@ -91,7 +78,7 @@ final class A534ThinHostPresentCheck implements PolicyWizardCheckInterface
             ->andWhere('t.topic = :topic')
             ->setParameter('tenant', $tenant)
             ->setParameter('statuses', ['published', 'approved'])
-            ->setParameter('standard', self::STANDARD)
+            ->setParameter('standard', self::POLICY_STANDARD)
             ->setParameter('topic', self::TOPIC)
             ->getQuery()
             ->getSingleScalarResult();
@@ -101,7 +88,7 @@ final class A534ThinHostPresentCheck implements PolicyWizardCheckInterface
                 checkId: self::CHECK_ID,
                 score: 100.0,
                 passed: true,
-                details: ['thin_host_documents' => $count],
+                details: ['policy_documents' => $count],
             );
         }
 
@@ -109,7 +96,7 @@ final class A534ThinHostPresentCheck implements PolicyWizardCheckInterface
             checkId: self::CHECK_ID,
             score: 0.0,
             passed: false,
-            details: ['thin_host_documents' => 0],
+            details: ['policy_documents' => 0],
             gap: [
                 'title' => sprintf('compliance_check.%s.fail_message', self::CHECK_ID),
                 'priority' => 'high',

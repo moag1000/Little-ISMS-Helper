@@ -197,6 +197,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Direkt nach dem Update
 
+- **Neuer Katalog BSI AIC4 (optional).** Wer Cloud-Dienste mit maschinellem Lernen betreibt und nach AIC4 geprüft werden will,
+  lädt ihn unter Admin > Compliance > Frameworks (41 Kriterien, Ausgabe Januar 2021, mit den C5:2020-Verweisen des BSI). Ohne
+  Klick ändert sich nichts. Ein C5-Bericht für den KI-Dienst ist laut AIC4 (PC-01) Voraussetzung.
 - **Audit-Log-Schlüssel (S46): nichts Pflichtiges.** Ohne `APP_AUDIT_HMAC_KEY` leitet die Anwendung den Schlüssel aus
   `APP_SECRET` ab, das Audit-Log wird also auf jeder Instanz signiert und geprüft. Ein eigener Schlüssel
   (mindestens 32 zufällige Zeichen in `.env.local`, danach nie ändern) ist besser, weil `APP_SECRET` sonst bei einer Rotation
@@ -300,6 +303,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   Datensätze mit derselben E-Mail der Organisation verlieren Name, Kontaktdaten, Badge und Notizen, im Zutrittsprotokoll
   bleiben Zeit, Ort und Art des Zutritts. Nichts wird gelöscht; Personen mit Benutzerkonto werden übersprungen (Konto
   über die Benutzerverwaltung löschen).
+
+- **Richtlinien-Assistent: keine Freigabe mit offenen Werten, kein „A.5.34-Verweisdokument“ mehr (Migration `Version20261225100000_RetireThinA534HostTemplate`, läuft automatisch).**
+  Eine erzeugte Richtlinie, in der noch „[zu ergänzen: …]“ steht, lässt sich nicht freigeben; die Meldung nennt die
+  fehlenden Werte. Abhilfe: Wert im Organisationsprofil oder am Datensatz eintragen und die Richtlinie neu erzeugen,
+  oder die Stelle im Text von Hand ausfüllen (Einreichen zur Prüfung bleibt möglich). Das Verweisdokument zu A.5.34 wird
+  nicht mehr erzeugt (es nannte Dokumente, die es nicht gibt); die Maßnahme trägt die Richtlinie zum Datenschutz und zu
+  rechtlichen Anforderungen, und die Prüfung „A.5.34“ im Compliance-Assistenten verlangt jetzt deren Freigabe. Bereits
+  erzeugte Verweisdokumente bleiben unberührt und können auf der Dokumentseite archiviert werden.
 
 - **Risikoakzeptanz verlangt einen freigegebenen Risikoappetit (keine Migration, kein Befehl).**
   Ist das Modul „Risikoappetit & Toleranz“ aktiv und gibt es für den Mandanten keinen aktiven Appetit, wird ein

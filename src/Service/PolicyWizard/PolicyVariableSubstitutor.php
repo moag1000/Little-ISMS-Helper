@@ -17,6 +17,21 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final class PolicyVariableSubstitutor
 {
+    /** The marker {@see apply()} leaves for a value not entered yet, in either language (policy_wizard.generator.unfilled_variable). */
+    public const string UNFILLED_MARKER = '/\[(?:zu ergänzen|to be completed): ([a-zA-Z0-9_.]+)\]/u';
+
+    /**
+     * Names of the values a generated text still lacks.
+     *
+     * @return list<string>
+     */
+    public static function openNames(string $body): array
+    {
+        preg_match_all(self::UNFILLED_MARKER, $body, $matches);
+
+        return array_values(array_unique($matches[1]));
+    }
+
     /**
      * @param array<string, mixed> $variables
      */

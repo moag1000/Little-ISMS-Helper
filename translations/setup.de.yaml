@@ -553,6 +553,7 @@ setup:
             iso27005_risk: 'Detaillierte Risk-Management-Methodik — meist reicht die ISO-27001-Clause-6.1 Umsetzung.'
             bsi_c5: 'Cloud-Provider in DE — BSI C5:2020 Testat ist Markt-Standard für öffentliche Auftraggeber.'
             bsi_c5_2026: 'C5:2026 — neuere Fassung mit Container + PQC-Readiness, ab Januar 2027 relevant.'
+            bsi_aic4: 'AIC4 — BSI-Erweiterung von C5 für Cloud-Dienste mit maschinellem Lernen; ein C5-Bericht ist Voraussetzung.'
             soc2: 'US-/SaaS-Markt-Standard — wird häufig vertraglich von US-Kunden verlangt.'
             nist_csf: 'US-Framework — primär relevant für Bundesvertrags-Zulieferer oder internationale Reports.'
             cis_controls: 'Operationalisierungshilfe mit Implementation Groups — gutes Werkzeug, keine formelle Anforderung.'

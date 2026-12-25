@@ -11,4 +11,4 @@ src/Repository/ComplianceMappingRepository.php:68
 src/Service/AccessReviewCampaignService.php:174
 src/Service/Audit/Generator/AccessReviewWorkbookGenerator.php:63
 src/Service/Compliance/FrameworkLoaderRegistry.php:49
-src/Service/ComplianceLoaderFixerService.php:117
+src/Service/ComplianceLoaderFixerService.php:118

@@ -33,9 +33,6 @@ final class GdprSectionBodyTest extends TestCase
                 );
             }
         }
-        foreach (['de', 'en'] as $lang) {
-            self::assertNotSame('', self::lookup("policy_privacy_batch1.{$lang}.yaml", 'policy.gdpr.iso_a534_thin_host.v1.body'), "A.5.34 host/{$lang}");
-        }
     }
 
     private static function lookup(string $file, string $key): string
