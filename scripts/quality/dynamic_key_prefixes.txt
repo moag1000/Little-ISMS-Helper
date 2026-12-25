@@ -14,6 +14,7 @@ admin.deadline_type.origin	1
 admin.location_map.peer	1
 admin.location_map.precision	1
 admin.queue.job_status	1
+admin.queue.scheduled.state	1
 alva.mood	1
 annex.authority	1
 annex.value_label	2

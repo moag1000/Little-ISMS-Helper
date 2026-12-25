@@ -85,7 +85,7 @@ final class StatusVocabulary
         'workflow', 'consent', 'prototype_assessment', 'import_session', 'suggestion', 'notification_delivery',
         'bc_exercise', 'threat', 'data_breach', 'dsr', 'dpia', 'management_review', 'objective', 'certificate',
         'action_item', 'workflow_action', 'async_job', 'health', 'control_implementation', 'evidence_task',
-        'mapping_gap',
+        'mapping_gap', 'scheduled_run',
     ];
 
     /** Vocabularies whose values are severity words (tones = SEVERITY). */
@@ -109,6 +109,7 @@ final class StatusVocabulary
         'objective' => ['not_started' => 'neutral', 'in_progress' => 'primary', 'achieved' => 'success', 'delayed' => 'warning', 'cancelled' => 'neutral'],
         'certificate' => ['active' => 'success', 'pending' => 'warning', 'expired' => 'danger', 'revoked' => 'danger'],
         'action_item' => ['open' => 'warning', 'planned' => 'primary', 'in_progress' => 'primary', 'done' => 'success', 'dismissed' => 'neutral'],
+        'scheduled_run' => ['ok' => 'success', 'failed' => 'danger', 'never' => 'neutral'],
         'async_job' => ['pending' => 'warning', 'running' => 'primary', 'succeeded' => 'success', 'completed' => 'success', 'failed' => 'danger', 'cancelled' => 'neutral'],
         'health' => ['healthy' => 'success', 'degraded' => 'warning', 'warning' => 'warning', 'unhealthy' => 'danger', 'error' => 'danger', 'critical' => 'danger'],
         'control_implementation' => ['implemented' => 'success', 'operational' => 'success', 'partially_implemented' => 'warning', 'in_progress' => 'primary', 'planned' => 'primary', 'not_started' => 'neutral', 'not_implemented' => 'danger', 'not_applicable' => 'neutral'],
