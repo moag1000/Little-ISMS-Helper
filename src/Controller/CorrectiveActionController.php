@@ -16,6 +16,7 @@ use App\Form\CorrectiveActionType;
 use App\Repository\AuditFindingRepository;
 use App\Repository\CommentRepository;
 use App\Repository\CorrectiveActionRepository;
+use App\Security\Voter\RecordResponsibleVoter;
 use App\Service\CorrectiveActionService;
 use App\Service\TenantContext;
 use App\Util\ListQuery;
@@ -25,6 +26,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
@@ -207,6 +209,7 @@ class CorrectiveActionController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'], requirements: ['id' => '\d+'])]
+    #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'action')]
     public function edit(Request $request, CorrectiveAction $action): Response
     {
         $this->denyIfWrongTenant($action);
