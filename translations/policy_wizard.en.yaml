@@ -1817,10 +1817,10 @@ compliance_check:
         pass_message: 'All 10 GDPR sections are generated on the ISO hosts.'
         fail_message: 'At least one GDPR section is missing on the ISO host — re-run the Policy-Wizard with GDPR scope and regenerate the affected ISO topics.'
     a534_thin_host_present:
-        title: 'A.5.34 cross-reference host present (ISO 27001 A.5.34 + GDPR)'
-        description: 'When ISO 27001 + GDPR scope are both active: confirms a published thin host for A.5.34 (Privacy & PII Protection) cross-referencing the 5 standalone privacy artefacts.'
-        pass_message: 'A.5.34 thin host is present — privacy artefacts are linked into the ISO SoA.'
-        fail_message: 'A.5.34 thin host is missing — start the Policy-Wizard for "iso_a534_thin_host" so the ISO SoA mapping has an evidence-link target for the privacy artefacts.'
+        title: 'Data protection policy (ISO 27001 A.5.34) approved'
+        description: 'With ISO 27001 and GDPR in scope: confirms an approved or published "Data Protection and Legal Requirements Policy" carrying control A.5.34.'
+        pass_message: 'The data protection policy (A.5.34) is approved.'
+        fail_message: 'The data protection policy (A.5.34) is not approved — generate the topic "privacy" in the policy generator and approve it.'
     # W6-D — ISO 27701 PIMS compliance checks (ISO 27701:2025 / 2019)
     iso27701_version_configured:
         title: 'ISO 27701 edition declared (ISO 27701 §3)'
@@ -1865,9 +1865,6 @@ compliance_check:
         data_breach_notification_procedure:
             title: 'Personal Data Breach Notification Procedure'
             description: '72h notification procedure per GDPR Art. 33/34, ISO 27701 Cl. 6.13 (2025) / Cl. 6.13.1.5 (2019). Multi-track matrix for GDPR / DORA Art. 19 / NIS2.'
-        iso_a534_thin_host:
-            title: 'A.5.34 Privacy Cross-Reference'
-            description: 'Thin cross-reference stub for ISO 27001 A.5.34. Links to the five standalone privacy documents — no own content, satisfies only the "shall maintain a topic-specific policy" requirement.'
 
     # W6-B — ISO 27701 PIMS settings labels (06-dpo-input.md §3.3).
     iso27701:

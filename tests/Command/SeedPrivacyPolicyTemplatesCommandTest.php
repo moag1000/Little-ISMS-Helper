@@ -16,14 +16,13 @@ use Symfony\Component\Console\Tester\CommandTester;
 /**
  * Policy-Wizard W6-B — SeedPrivacyPolicyTemplatesCommand unit tests.
  *
- * Exercises the 5 standalone Privacy/DPO templates + 1 thin A.5.34
- * cross-reference host (`app:policy-wizard:seed-privacy`) defined in
+ * Exercises the 5 standalone Privacy/DPO templates (`app:policy-wizard:seed-privacy`) defined in
  * `docs/plans/policy-wizard/06-dpo-input.md` Decision Matrix v2 (§0)
  * and ISO 27701 §3.1 clause mapping.
  *
  * Three contracts asserted:
  *   1. Idempotency — re-runs without `--force` are no-ops.
- *   2. All 6 templates land with the exact key set + standard='gdpr'.
+ *   2. All 5 templates land with the exact key set + standard='gdpr'.
  *   3. ISO 27701 mapping correct per §3.1 (incl. 2019 → 2025 6.13 delta).
  */
 #[AllowMockObjectsWithoutExpectations]
@@ -65,10 +64,10 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
         $command = $this->makeCommand();
         $tester = new CommandTester($command);
 
-        // First run: 6 created, 0 skipped.
+        // First run: 5 created, 0 skipped.
         $exitCode = $tester->execute([]);
         self::assertSame(0, $exitCode);
-        self::assertCount(6, $this->persisted, 'first invocation creates all 6 templates');
+        self::assertCount(5, $this->persisted, 'first invocation creates all 5 templates');
         $createdRows = $this->persisted;
 
         // Pre-populate the repository so the second run finds them.
@@ -79,7 +78,7 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
         }
         $this->persisted = [];
 
-        // Second run without --force: all 6 skipped.
+        // Second run without --force: all 5 skipped.
         $exitCode = $tester->execute([]);
         self::assertSame(0, $exitCode);
         self::assertCount(
@@ -88,11 +87,11 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
             'second invocation without --force is a no-op (idempotency)',
         );
         $output = $tester->getDisplay();
-        self::assertStringContainsString('skipped=6', $output);
+        self::assertStringContainsString('skipped=5', $output);
 
-        // Third run with --force: all 6 updated in place.
+        // Third run with --force: all 5 updated in place.
         $tester->execute(['--force' => true]);
-        self::assertCount(6, $this->persisted, '--force triggers update on every existing row');
+        self::assertCount(5, $this->persisted, '--force triggers update on every existing row');
     }
 
     #[Test]
@@ -102,7 +101,7 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
         $tester = new CommandTester($command);
 
         $tester->execute([]);
-        self::assertCount(6, $this->persisted);
+        self::assertCount(5, $this->persisted);
 
         $keys = array_map(
             static fn (PolicyTemplate $t): ?string => $t->getKey(),
@@ -116,8 +115,6 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
             'gdpr.dpia_methodology',
             'gdpr.dsr_procedure',
             'gdpr.data_breach_notification_procedure',
-            // 1 thin A.5.34 cross-reference host
-            'gdpr.iso_a534_thin_host',
         ];
 
         sort($keys);
@@ -144,17 +141,12 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
             $byKey[$template->getKey()] = $template;
         }
 
-        // dpo_section_required: true for the 5 standalone, false for the
-        // thin A.5.34 host (per §0.A — host has no own gated section).
+        // dpo_section_required: true for the 5 standalone documents (per §0.A).
         self::assertTrue($byKey['gdpr.privacy_policy']->isDpoSectionRequired());
         self::assertTrue($byKey['gdpr.ropa_methodology']->isDpoSectionRequired());
         self::assertTrue($byKey['gdpr.dpia_methodology']->isDpoSectionRequired());
         self::assertTrue($byKey['gdpr.dsr_procedure']->isDpoSectionRequired());
         self::assertTrue($byKey['gdpr.data_breach_notification_procedure']->isDpoSectionRequired());
-        self::assertFalse(
-            $byKey['gdpr.iso_a534_thin_host']->isDpoSectionRequired(),
-            'thin A.5.34 host has no own gated section — gated sections live in the 5 standalones',
-        );
     }
 
     #[Test]
@@ -204,22 +196,12 @@ final class SeedPrivacyPolicyTemplatesCommandTest extends TestCase
         self::assertSame(['6.13'], $breach->getIso27701Clauses2025(), '2025 promoted breach response to top-level Cl. 6.13');
         self::assertSame(['6.13.1.5'], $breach->getIso27701Clauses2019(), '2019 had it as a sub-clause');
 
-        // Thin A.5.34 host carries no PIMS clause mapping (it's a stub).
-        $host = $byKey['gdpr.iso_a534_thin_host'] ?? null;
-        self::assertInstanceOf(PolicyTemplate::class, $host);
-        self::assertNull(
-            $host->getIso27701Clauses2025(),
-            'thin A.5.34 host carries no own PIMS clause — empty stored as null',
-        );
-        self::assertNull($host->getIso27701Clauses2019());
-
         // Document types per §2.x of the DPO spec.
         self::assertSame('policy', $byKey['gdpr.privacy_policy']->getDocumentType());
         self::assertSame('methodology', $byKey['gdpr.ropa_methodology']->getDocumentType());
         self::assertSame('methodology', $byKey['gdpr.dpia_methodology']->getDocumentType());
         self::assertSame('procedure', $byKey['gdpr.dsr_procedure']->getDocumentType());
         self::assertSame('procedure', $byKey['gdpr.data_breach_notification_procedure']->getDocumentType());
-        self::assertSame('policy', $byKey['gdpr.iso_a534_thin_host']->getDocumentType());
 
         // Top-Mgmt approval required for the high-stakes docs.
         self::assertContains('ROLE_TOP_MGMT', $byKey['gdpr.privacy_policy']->getApprovalChain() ?? []);

@@ -16,8 +16,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Policy-Wizard — seed the 5 standalone Privacy / DPO documents
- * plus the thin A.5.34 cross-reference host = 6 PolicyTemplate rows.
+ * Policy-Wizard — seed the 5 standalone Privacy / DPO documents (5 PolicyTemplate rows; A.5.34 itself is the
+ * ISO policy topic privacy_pii, the former thin cross-reference host is retired since 2026-12-25).
  *
  * Source of truth: `docs/plans/policy-wizard/06-dpo-input.md` Decision
  * Matrix v2 (§0) + per-document detail (§2.1–§2.5) + ISO 27701:2025
@@ -33,10 +33,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * Every row carries:
  *   • `standard='gdpr'`
  *   • `linkedAnnexAControls=['A.5.34']` — every privacy doc cross-refs
- *     the ISO 27001 A.5.34 host
+ *     the ISO 27001 A.5.34 policy (topic privacy_pii)
  *   • `iso27701_clauses_2025` + `iso27701_clauses_2019` — PIMS mapping
- *   • `dpo_section_required=true` for the 5 standalone docs; `false`
- *     for the thin A.5.34 host (it carries no own privacy section)
+ *   • `dpo_section_required=true`
  *   • `affected_functions=['dpo']` — the function-owner-review
  *     workflow gate
  *
@@ -55,7 +54,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:policy-wizard:seed-privacy',
-    description: 'Seeds the 5 standalone Privacy/DPO templates + 1 thin A.5.34 host (W6-B).',
+    description: 'Seeds the 5 standalone Privacy/DPO templates (W6-B).',
 )]
 final class SeedPrivacyPolicyTemplatesCommand extends Command
 {
@@ -166,24 +165,6 @@ final class SeedPrivacyPolicyTemplatesCommand extends Command
             'approval_chain' => ['ROLE_DPO', 'ROLE_CISO', 'ROLE_TOP_MGMT'],
             'dpo_section_required' => true,
         ],
-        // 6 — Thin A.5.34 cross-reference host (Decision Matrix v2 row 18)
-        // ISO 27701 §3.1 carries no own clause — the host is a topic-
-        // specific policy stub satisfying ISO 27001 Cl. 5.2 + A.5.1 only.
-        // dpo_section_required=false because the host has no privacy
-        // section of its own (per §0.A — gated sections live elsewhere).
-        [
-            'key' => 'gdpr.iso_a534_thin_host',
-            'topic' => 'iso_a534_thin_host',
-            'document_type' => 'policy',
-            'norm_ref' => 'A.5.34',
-            'title_translation_key' => 'policy.gdpr.iso_a534_thin_host.v1.title',
-            'body_translation_key' => 'policy.gdpr.iso_a534_thin_host.v1.body',
-            'iso27701_clauses_2025' => [],
-            'iso27701_clauses_2019' => [],
-            'review_interval_months' => 24,
-            'approval_chain' => ['ROLE_CISO'],
-            'dpo_section_required' => false,
-        ],
     ];
 
     public function __construct(
@@ -286,10 +267,8 @@ final class SeedPrivacyPolicyTemplatesCommand extends Command
         $template->setNormRef($row['norm_ref']);
         $template->setTitleTranslationKey($row['title_translation_key']);
         $template->setBodyTranslationKey($row['body_translation_key']);
-        // All privacy templates cross-reference the ISO 27001 A.5.34 host —
-        // the thin host itself is the only template whose `topic`
-        // *is* A.5.34. Keep the linkage explicit (not implicit via topic)
-        // so downstream gap-reports can find every privacy doc by control.
+        // All privacy templates cross-reference the ISO 27001 A.5.34 policy —
+        // keep the linkage explicit so downstream gap-reports can find every privacy doc by control.
         $template->setLinkedAnnexAControls(['A.5.34']);
         $template->setLinkedBausteine(null);
         $template->setLinkedBsiBausteine(null);

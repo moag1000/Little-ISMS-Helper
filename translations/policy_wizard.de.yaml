@@ -1820,10 +1820,10 @@ compliance_check:
         pass_message: 'Alle 10 GDPR-Sektionen sind auf den ISO-Hosts angelegt.'
         fail_message: 'Mindestens eine GDPR-Sektion fehlt auf dem ISO-Host — Policy-Wizard mit GDPR-Scope erneut durchlaufen, betroffene ISO-Topics nachgenerieren.'
     a534_thin_host_present:
-        title: 'A.5.34-Cross-Reference-Host vorhanden (ISO 27001 A.5.34 + GDPR)'
-        description: 'Bei aktivem ISO 27001 + GDPR Scope: Bestätigt einen veröffentlichten Thin-Host für A.5.34 (Privacy & PII Protection), der die 5 standalone Privacy-Dokumente verlinkt.'
-        pass_message: 'A.5.34-Thin-Host ist vorhanden — Privacy-Artefakte sind ISO-SoA-konform verlinkt.'
-        fail_message: 'A.5.34-Thin-Host fehlt — Policy-Wizard für „iso_a534_thin_host" starten, damit das ISO-SoA-Mapping einen Verweisanker auf die Privacy-Dokumente bekommt.'
+        title: 'Richtlinie zum Datenschutz (ISO 27001 A.5.34) freigegeben'
+        description: 'Bei aktivem ISO 27001 + GDPR Scope: Bestätigt eine freigegebene oder veröffentlichte „Richtlinie zum Datenschutz und zu rechtlichen Anforderungen“, die Maßnahme A.5.34 trägt.'
+        pass_message: 'Die Richtlinie zum Datenschutz (A.5.34) ist freigegeben.'
+        fail_message: 'Die Richtlinie zum Datenschutz (A.5.34) ist nicht freigegeben — im Richtliniengenerator das Thema „Datenschutz“ erzeugen und freigeben.'
     # W6-D — ISO 27701 PIMS Compliance-Checks (ISO 27701:2025/2019)
     iso27701_version_configured:
         title: 'ISO 27701-Edition deklariert (ISO 27701 §3)'
@@ -1868,9 +1868,6 @@ compliance_check:
         data_breach_notification_procedure:
             title: 'Verfahren zur Meldung von Datenschutzverletzungen'
             description: '72h-Meldeverfahren gemäß GDPR Art. 33/34, ISO 27701 Cl. 6.13 (2025) bzw. Cl. 6.13.1.5 (2019). Multi-Track-Matrix für GDPR / DORA Art. 19 / NIS2.'
-        iso_a534_thin_host:
-            title: 'A.5.34 Datenschutz-Querverweis'
-            description: 'Schlanker Querverweis-Stub für ISO 27001 A.5.34. Verlinkt auf die fünf eigenständigen Datenschutzdokumente — kein eigener Inhalt, erfüllt nur die Norm-Forderung "shall maintain a topic-specific policy".'
 
     # W6-B — ISO 27701 PIMS settings labels (06-dpo-input.md §3.3).
     iso27701:

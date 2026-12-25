@@ -298,6 +298,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Geändertes Verhalten
 
+- **Richtlinien-Assistent: keine Freigabe mit offenen Werten, kein „A.5.34-Verweisdokument“ mehr (Migration `Version20261225100000_RetireThinA534HostTemplate`, läuft automatisch).**
+  Eine erzeugte Richtlinie, in der noch „[zu ergänzen: …]“ steht, lässt sich nicht freigeben; die Meldung nennt die
+  fehlenden Werte. Abhilfe: Wert im Organisationsprofil oder am Datensatz eintragen und die Richtlinie neu erzeugen,
+  oder die Stelle im Text von Hand ausfüllen (Einreichen zur Prüfung bleibt möglich). Das Verweisdokument zu A.5.34 wird
+  nicht mehr erzeugt (es nannte Dokumente, die es nicht gibt); die Maßnahme trägt die Richtlinie zum Datenschutz und zu
+  rechtlichen Anforderungen, und die Prüfung „A.5.34“ im Compliance-Assistenten verlangt jetzt deren Freigabe. Bereits
+  erzeugte Verweisdokumente bleiben unberührt und können auf der Dokumentseite archiviert werden.
+
 - **Risikoakzeptanz verlangt einen freigegebenen Risikoappetit (keine Migration, kein Befehl).**
   Ist das Modul „Risikoappetit & Toleranz“ aktiv und gibt es für den Mandanten keinen aktiven Appetit, wird ein
   Akzeptanzantrag abgelehnt (bisher galt das Risiko still als akzeptabel). Wer schon Annahmen hat, behält sie und ihre
