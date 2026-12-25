@@ -18,6 +18,7 @@
     actions: [
         { label: 'role_management.action.compare'|trans({}, 'role_management'), variant: 'ghost', icon: 'util-arrow-left', href: path('role_management_compare') }
     ]|merge(is_granted('role.create') ? [
+        { label: 'role.templates.title'|trans({}, 'role_management'), variant: 'ghost', icon: 'nav-collection', href: path('role_management_templates') },
         { label: 'role_management.action.create'|trans({}, 'role_management'), variant: 'primary', icon: 'plus', href: path('role_management_new') }
     ] : [])
 }) }}

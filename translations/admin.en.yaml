@@ -97,6 +97,7 @@ admin:
             tenants: { label: 'Organizations', desc: 'Manage customer organizations' }
             corporate_structure: { label: 'Corporate structure', desc: 'Parent / subsidiary hierarchy' }
             locations: { label: 'Locations', desc: 'Physical sites for asset assignment' }
+            departments: { label: 'Departments', desc: 'Organisational units as master data for processing activities and assets' }
             tenant_branding: { label: 'Organization branding', desc: 'Per-organization email senders and footer' }
             tenant_compliance_settings: { label: 'Compliance settings', desc: 'Locale, TLP, DPO, risk methodology, escalation, JSON defaults' }
             trust_center: { label: 'Trust Center', desc: 'Share a public compliance posture overview with external partners' }
