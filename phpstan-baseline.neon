@@ -430,13 +430,13 @@ parameters:
 			message: '#^Offset ''coverage_percentage'' on array\{source_framework\: string, target_framework\: string, total_target_requirements\: int, covered_requirements\: int, coverage_percentage\: float, strong_mappings\: int, partial_mappings\: int, weak_mappings\: int\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 3
-			path: src/Controller/ComplianceExportController.php
+			path: src/Service/Compliance/Export/TransitiveExportService.php
 
 		-
 			message: '#^Offset ''requirements_helped'' on array\{source_framework\: string, target_framework\: string, requirements_helped\: int, average_transitive_benefit\: float, total_benefit\: float, contributions\: array\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 2
-			path: src/Controller/ComplianceExportController.php
+			path: src/Service/Compliance/Export/TransitiveExportService.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between \(int\|false\) and null will always evaluate to true\.$#'
