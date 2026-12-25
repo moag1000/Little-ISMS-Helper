@@ -197,6 +197,9 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
 
 ### Direkt nach dem Update
 
+- **Neuer Katalog BSI AIC4 (optional).** Wer Cloud-Dienste mit maschinellem Lernen betreibt und nach AIC4 geprüft werden will,
+  lädt ihn unter Admin > Compliance > Frameworks (41 Kriterien, Ausgabe Januar 2021, mit den C5:2020-Verweisen des BSI). Ohne
+  Klick ändert sich nichts. Ein C5-Bericht für den KI-Dienst ist laut AIC4 (PC-01) Voraussetzung.
 - **Audit-Log-Schlüssel (S46): nichts Pflichtiges.** Ohne `APP_AUDIT_HMAC_KEY` leitet die Anwendung den Schlüssel aus
   `APP_SECRET` ab, das Audit-Log wird also auf jeder Instanz signiert und geprüft. Ein eigener Schlüssel
   (mindestens 32 zufällige Zeichen in `.env.local`, danach nie ändern) ist besser, weil `APP_SECRET` sonst bei einer Rotation

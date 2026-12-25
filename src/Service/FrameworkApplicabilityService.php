@@ -222,6 +222,10 @@ final class FrameworkApplicabilityService
             'bucket' => $has('cloud_services') && $isDE ? self::BUCKET_RECOMMENDED : self::BUCKET_OPTIONAL,
             'reason_key' => 'setup.applicability.reason.bsi_c5_2026',
         ];
+        $result['BSI-AIC4'] = [
+            'bucket' => self::BUCKET_OPTIONAL,
+            'reason_key' => 'setup.applicability.reason.bsi_aic4',
+        ];
         $result['SOC2'] = [
             'bucket' => $has('it_services') || $has('cloud_services') ? self::BUCKET_RECOMMENDED : self::BUCKET_OPTIONAL,
             'reason_key' => 'setup.applicability.reason.soc2',

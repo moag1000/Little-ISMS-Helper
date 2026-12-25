@@ -40,7 +40,7 @@ Optional modules:
 | `privacy` | Privacy & Datenschutz (GDPR + ISO 27701) | `assets` |
 | `nis2_dora` | NIS2 & DORA Compliance | `incidents`, `risks`, `controls` |
 | `ai_governance` | AI Governance (EU AI Act + ISO 42001) | `assets` |
-| `cloud_security` | Cloud Security (ISO 27017/18, BSI C5) | `controls`, `assets` |
+| `cloud_security` | Cloud Security (ISO 27017/18, BSI C5/AIC4) | `controls`, `assets` |
 | `vulnerability_intel` | Vulnerability & Threat Intelligence | `risks` |
 | `marisk` | MaRisk (DACH-Banken/Versicherer) | `risks`, `compliance` |
 | `lksg` | LkSG (Lieferkettensorgfaltspflichten) | `suppliers` |
