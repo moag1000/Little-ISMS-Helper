@@ -60,7 +60,7 @@ policy:
                     Die oberste Leitung legt den Risikoappetit in Stufe **{{ risk.appetite_tier }}** fest (Skala 1 = risikoscheu bis 5 = risikofreudig). Daraus folgen die Risikoakzeptanzkriterien, die Behandlungsoptionen und die Eskalationswege der Risikomethodik.
 
                     ## 8. Ausnahmen
-                    Abweichungen von dieser Leitlinie oder von den Richtlinien sind nur als befristete, begründete Ausnahme zulässig. Der Antrag an den CISO beschreibt die Abweichung, ihre Begründung, das Risiko, ausgleichende Maßnahmen und die Befristung, höchstens bis zur nächsten regelmäßigen Überprüfung. Genehmigte Ausnahmen werden im Ausnahme-Register geführt und beim nächsten internen Audit geprüft.
+                    Abweichungen von dieser Leitlinie oder von den Richtlinien sind nur als befristete, begründete Ausnahme zulässig. Eine Ausnahme ist eine befristete Risikoakzeptanz im Risikoregister und wird nach der Risikomethodik genehmigt. Der Antrag beschreibt die Abweichung, ihre Begründung, das Risiko, ausgleichende Maßnahmen und die Befristung, höchstens bis zur nächsten regelmäßigen Überprüfung. Das Risikoregister ist das Ausnahme-Register; genehmigte Ausnahmen werden beim nächsten internen Audit geprüft.
 
                     ## 9. Überprüfung und Änderung
                     Diese Leitlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem bei wesentlichen Änderungen, etwa des Geltungsbereichs, der obersten Leitung, der Rechtslage oder nach einem erheblichen Sicherheitsvorfall. Das Ergebnis geht in die Managementbewertung ein. Frühere Versionen bleiben mit ihrer Freigabe nachvollziehbar.{{#nis2}} Unabhängig davon überprüfen die Leitungsorgane die Leitlinie mindestens jährlich sowie nach erheblichen Sicherheitsvorfällen oder wesentlichen Änderungen der Betriebsabläufe oder Risiken und dokumentieren das Ergebnis. Die Leitlinie wird mit dem Datum ihrer förmlichen Genehmigung durch die Leitungsorgane geführt.{{/nis2}}{{#dora}} Der IKT-Risikomanagementrahmen wird mindestens einmal jährlich, nach schwerwiegenden IKT-bezogenen Vorfällen und nach Feststellungen der Aufsicht, aus Tests oder Audits dokumentiert und überprüft, und er wird regelmäßig intern revidiert.{{/dora}}
@@ -78,7 +78,7 @@ policy:
 
                     ### Verbindlichkeit
                     - **muss** und Aussagen im Indikativ („wird protokolliert“): verbindlich; Abweichungen nur nach Abschnitt 8.
-                    - **soll**: verbindlich im Regelfall. Eine Abweichung ist zulässig, wenn sie begründet, nach Abschnitt 8 genehmigt und im Ausnahme-Register geführt ist.
+                    - **soll**: verbindlich im Regelfall. Eine Abweichung ist zulässig, wenn sie begründet, nach Abschnitt 8 genehmigt und im Risikoregister geführt ist.
                     - **kann**, **darf**: erlaubt, nicht vorgeschrieben.
                     - **angemessen** (Rechtsbegriff): was angemessen ist, bestimmt sich nach Risiko, Stand der Technik und Aufwand. Die Organisation begründet ihre Festlegung beim Risiko oder in der Anwendbarkeitserklärung; die Begründung macht sie prüfbar, ersetzt aber nicht die rechtliche Bewertung im Einzelfall.
 
@@ -253,7 +253,7 @@ policy:
                     Prüfungen vor der Einstellung, Auswertungen von Schulungen und Übungen wie simulierte Phishing-Nachrichten verarbeiten personenbezogene Daten nur zweckgebunden und so wenig wie möglich; Maßnahmen, die Verhalten oder Leistung einzelner Personen erkennen lassen, werden nur nach Beteiligung der Arbeitnehmervertretung und der oder des Datenschutzbeauftragten eingeführt.
 
                     ## 33. Ausnahmen
-                    Ausnahmen werden als Risiko erfasst, begründet und befristet und vom CISO genehmigt.
+                    Ausnahmen von dieser Richtlinie folgen dem Verfahren der Informationssicherheits-Leitlinie: befristete Risikoakzeptanz im Risikoregister, genehmigt nach der Risikomethodik.
 
                     ## 34. Verantwortlichkeiten
                     - **Alle Beschäftigten:** halten die Regeln ein, kennzeichnen und behandeln Informationen nach ihrer Stufe, wählen den Übertragungsweg nach der Stufe, prüfen den Empfänger, nehmen an Schulungen teil und melden Sicherheitsereignisse, Fehlversand, Verlust von Geräten und eine falsche Einstufung sofort.
@@ -262,7 +262,7 @@ policy:
                     - **Personalabteilung:** führt Prüfungen vor der Einstellung durch, sorgt für Verträge und Vertraulichkeit und stößt Wechsel, Austritt und Rückgabe an.
                     - **IT-Betrieb:** pflegt die technischen Daten im Inventar, führt die Liste der zugelassenen Übertragungswege, richtet Markierungen, Verschlüsselung, Löschverfahren, Protokollierung und den Schutz vor Datenabfluss ein, verwaltet die Geräte, sperrt Wechseldatenträger, sperrt oder löscht verlorene Geräte, gibt Schnittstellen technisch frei und nimmt Geräte zurück.
                     - **Einkauf und Rechtsabteilung:** schließen Vereinbarungen und Vertraulichkeitsvereinbarungen mit Dritten.
-                    - **CISO:** verantwortet diese Richtlinie, das Klassifizierungsschema und das Programm für Sensibilisierung und Schulung, gibt Übertragungswege für Stufen frei, prüft das Inventar auf Vollständigkeit und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko und über Ausnahmen.
+                    - **CISO:** verantwortet diese Richtlinie, das Klassifizierungsschema und das Programm für Sensibilisierung und Schulung, gibt Übertragungswege für Stufen frei, prüft das Inventar auf Vollständigkeit und entscheidet über Arbeit aus Ländern mit erhöhtem Risiko.
 
                     ## 35. Überprüfung dieser Richtlinie
                     Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall, einer Änderung der rechtlichen Vorgaben, der Einführung neuer Übertragungswege oder einer wesentlichen Änderung der Werte, Geräte, Arbeitsformen, Organisation oder Risiken.
@@ -379,7 +379,7 @@ policy:
                     Auf Quellcode greifen das Entwicklungsteam und berechtigte Prüffunktionen zu. Änderungen an produktiven Zweigen setzen das Review einer zweiten Person voraus (siehe Richtlinie zur Sicherheit in Projekten und Entwicklung).
 
                     ## 13. Zentrale Verwaltung und Protokollierung
-                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen sind dokumentiert. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie für den sicheren IT-Betrieb aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
+                    Identitäten werden zentral verwaltet; Anwendungen werden an die zentrale Verwaltung angebunden, Ausnahmen folgen dem Verfahren der Informationssicherheits-Leitlinie. Anlegen, Ändern, Deaktivieren und Beenden von Identitäten, Anmeldungen, fehlgeschlagene Anmeldeversuche, Änderungen von Berechtigungen und privilegierte Aktionen werden nach der Richtlinie für den sicheren IT-Betrieb aufgezeichnet. Auffälligkeiten, etwa gehäufte Fehlanmeldungen, Konten ohne verantwortliche Person oder unerwartete Neuanlagen, werden ausgewertet.
 
                     ## 14. Notfallzugänge
                     Für Notfälle gibt es wenige Notfallkonten, die nur ein vom CISO benanntes Notfallteam nutzt. Ihre Authentisierungsinformationen sind verschlossen hinterlegt und so geteilt, dass keine Person sie allein nutzen kann. Jede Nutzung wird protokolliert, löst eine Benachrichtigung des CISO aus und wird nachträglich geprüft; danach werden die Authentisierungsinformationen erneuert. Die Notfallkonten werden regelmäßig auf ihre Funktion geprüft.
@@ -464,7 +464,7 @@ policy:
                     Eigene Anwendungen verwenden für Kryptografie nur gepflegte, anerkannte Bibliotheken in ihrer Standardkonfiguration. Code-Reviews achten auf typische Fehler wie fest eingebaute Schlüssel, wiederverwendete Initialisierungsvektoren und schwache Zufallszahlen. Einzelheiten regelt die Richtlinie zur Sicherheit in Projekten und Entwicklung.
 
                     ## 11. Ausnahmen
-                    Eine Abweichung von dieser Richtlinie ist nur als befristete Risikoakzeptanz mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum zulässig; sie wird im Risikomanagement erfasst.
+                    Abweichungen von dieser Richtlinie folgen dem Verfahren der Informationssicherheits-Leitlinie für Ausnahmen: befristete Risikoakzeptanz im Risikoregister mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum.
 
                     ## 12. Verantwortlichkeiten
                     - **CISO:** führt Freigabeliste und Kryptoinventar, entscheidet über Aufnahme und Ablösung von Verfahren.
@@ -543,7 +543,7 @@ policy:
                     - **Alle Beschäftigten:** halten Abschnitt 7 ein und melden Auffälligkeiten sofort.
 
                     ## 10. Ausnahmen
-                    Eine Abweichung von dieser Richtlinie ist nur als befristete Risikoakzeptanz mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum zulässig. Sie wird im Risikomanagement erfasst.
+                    Abweichungen von dieser Richtlinie folgen dem Verfahren der Informationssicherheits-Leitlinie für Ausnahmen: befristete Risikoakzeptanz im Risikoregister mit Begründung, Ausgleichsmaßnahmen und Ablaufdatum.
 
                     ## 11. Überprüfung dieser Richtlinie
                     Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft. Sie wird außerdem bei Umzug, Umbau oder neuen Standorten überprüft und nach einem Vorfall mit physischem Bezug.
@@ -640,7 +640,7 @@ policy:
                     Für jede Art von System gibt es eine dokumentierte sichere Grundkonfiguration. Sie beruht auf anerkannten Härtungsempfehlungen der Hersteller oder unabhängiger Stellen und auf dem Schutzbedarf. Nicht benötigte Dienste, Funktionen, Konten und Schnittstellen sind abgeschaltet, Voreinstellungen wie Standardpasswörter sind geändert, und Systeme melden sich nur bei den nötigen Stellen. Neue Systeme werden mit der Grundkonfiguration in Betrieb genommen. Konfigurationen werden soweit möglich zentral und automatisiert verteilt und versioniert, damit sie nachvollziehbar und wiederherstellbar sind. Abweichungen von der Grundkonfiguration werden begründet und dokumentiert.
 
                     ## 4. Konfiguration überwachen und ändern
-                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
+                    Ob Systeme ihrer Grundkonfiguration entsprechen, wird regelmäßig und soweit möglich automatisiert geprüft. Abweichungen werden gemeldet und behoben oder als Ausnahme nach dem Verfahren der Informationssicherheits-Leitlinie genehmigt.{{#dora}} Es gibt Maßnahmen, mit denen regelmäßig überprüft wird, ob die Mindestanforderungen an die sichere Konfiguration wirksam angewendet werden.{{/dora}}
 
                     Konfigurationen werden nur über das Änderungsmanagement geändert: Die Änderung wird beschrieben, ihre Sicherheitsauswirkung bewertet, getestet, genehmigt und dokumentiert, und es gibt einen Weg zurück. Für dringende Fälle gibt es ein Notfallverfahren mit nachträglicher Dokumentation.
 
@@ -660,7 +660,7 @@ policy:
                     ## 7. Updates einspielen
                     Sicherheitsupdates stammen aus vertrauenswürdigen Quellen und werden auf ihre Integrität geprüft. Sie werden vor dem Einsatz in Produktivsystemen getestet, soweit die Dringlichkeit es zulässt, und über das Änderungsmanagement nach Abschnitt 4 eingespielt, in dringenden Fällen über dessen Notfallverfahren. Nach dem Einspielen wird geprüft, ob die Schwachstelle behoben ist.{{#dora}} Verfügbare Updates werden soweit möglich mit automatisierten Werkzeugen ermittelt und bewertet; die Behebung wird nach der Kritikalität der Schwachstelle, der Klassifizierung und dem Risikoprofil der betroffenen Systeme priorisiert.{{/dora}}
 
-                    Gibt es kein Update oder kann es nicht rechtzeitig eingespielt werden, werden andere Maßnahmen umgesetzt, etwa die Abschottung des Systems, das Abschalten der betroffenen Funktion oder zusätzliche Überwachung. Das verbleibende Risiko wird im Risikomanagement erfasst und von der verantwortlichen Person akzeptiert. Wird auf ein Update verzichtet, weil seine Nachteile den Sicherheitsgewinn überwiegen, wird das dokumentiert und begründet. Wird eine Frist nicht eingehalten, wird an den CISO eskaliert.
+                    Gibt es kein Update oder kann es nicht rechtzeitig eingespielt werden, werden andere Maßnahmen umgesetzt, etwa die Abschottung des Systems, das Abschalten der betroffenen Funktion oder zusätzliche Überwachung. Das verbleibende Risiko wird im Risikoregister erfasst und nach der Risikomethodik akzeptiert. Wird auf ein Update verzichtet, weil seine Nachteile den Sicherheitsgewinn überwiegen, wird das dokumentiert und begründet. Wird eine Frist nicht eingehalten, wird an den CISO eskaliert.
 
                     ## 8. Offenlegung von Schwachstellen
                     Wer eine Schwachstelle in Produkten oder Diensten der {{ tenant.legal_name }} findet, kann sie über einen veröffentlichten Kontakt melden. Gemeldete Schwachstellen werden vertraulich behandelt und koordiniert offengelegt.
@@ -683,7 +683,7 @@ policy:
                     ## 12. Übertragung, Webzugang und Netzdienste Dritter
                     Verbindungen über fremde oder öffentliche Netze und zwischen Standorten werden nach der Kryptografie-Richtlinie verschlüsselt, ebenso interne Verbindungen, wenn der Schutzbedarf der übertragenen Informationen es verlangt. E-Mail, Namensauflösung und Routing werden nach anerkannten Sicherheitsverfahren abgesichert.{{#nis2}} Für den Übergang zur neuesten Generation der Netzwerkprotokolle und für moderne, interoperable E-Mail-Sicherheitsstandards gibt es jeweils einen Umsetzungsplan.{{/nis2}}
 
-                    Der Zugriff auf Webseiten mit Schadsoftware oder unzulässigen Inhalten wird gefiltert. Ausnahmen werden begründet und befristet.
+                    Der Zugriff auf Webseiten mit Schadsoftware oder unzulässigen Inhalten wird gefiltert. Ausnahmen folgen dem Verfahren der Informationssicherheits-Leitlinie.
 
                     Für bezogene Netzdienste, etwa Internetanschluss, Standortvernetzung oder Schutz vor Überlastungsangriffen, legt der Vertrag Sicherheitsanforderungen und Leistungsgüte fest; der Anbieter wird nach der Richtlinie zur Lieferantensicherheit gesteuert.
 
@@ -815,7 +815,7 @@ policy:
                     Systeme, Netzanbindungen, Stromversorgung, Klimatisierung und Standorte werden so redundant ausgelegt, wie es die Wiederherstellungsziele verlangen. Redundante Komponenten werden auf ihre Funktion geprüft. Daten werden nach der Richtlinie für den sicheren IT-Betrieb gesichert. Für Schlüsselrollen im Notfall sind Stellvertretungen benannt.
 
                     ## 17. Informationssicherheit während einer Störung
-                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet, sie wird dokumentiert und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
+                    Sicherheitsmaßnahmen gelten auch im Notbetrieb; Ausweichlösungen erreichen ein vergleichbares Schutzniveau. Ist das nicht möglich, genehmigt der CISO die Abweichung befristet; sie wird im Risikoregister erfasst und nach der Störung zurückgenommen. Vor der Rückkehr in den Normalbetrieb wird geprüft, dass Systeme und Daten unversehrt und frei von Schadsoftware sind.
 
                     ## 18. Aktivierung und Krisenmanagement
                     Gefährdet eine Störung die Wiederherstellungsziele, aktivieren die dafür benannten Personen die Pläne nach den festgelegten Kriterien. Schwere Störungen werden an den Krisenstab übergeben, der entscheidet und die Kommunikation nach innen und außen steuert. Sicherheitsvorfälle werden nach den Abschnitten 7 bis 12 behandelt, einschließlich der Meldepflichten.{{#nis2}} Das Krisenmanagementverfahren legt die Rollen des Personals und, soweit angemessen, der Anbieter fest, regelt die Kommunikation mit den zuständigen Behörden einschließlich Meldungen und Fristen und sorgt dafür, dass die Sicherheit der Systeme auch in Krisen gewahrt bleibt. Informationen von Computer-Notfallteams und Behörden über Vorfälle, Schwachstellen und Bedrohungen werden ausgewertet und genutzt.{{/nis2}}{{#dora}} Die Krisenmanagementfunktion legt klare Verfahren für die interne und externe Krisenkommunikation fest, sofern die {{ tenant.legal_name }} kein Kleinstunternehmen ist.{{/dora}}
@@ -920,7 +920,7 @@ policy:
                     - **Auftraggebende:** entscheiden im Rahmen der Risikomethodik über Projektrisiken.
                     - **Fachlich Verantwortliche und Verantwortliche für Werte:** genehmigen Sicherheitsanforderungen und Inbetriebnahme.
                     - **Entwicklerinnen und Entwickler:** programmieren nach den Richtlinien und beheben Feststellungen.
-                    - **CISO:** verantwortet diese Richtlinie, berät die Projekte, stellt Prüfwerkzeuge bereit und entscheidet über Ausnahmen.
+                    - **CISO:** verantwortet diese Richtlinie, berät die Projekte, stellt Prüfwerkzeuge bereit und prüft Anträge auf Ausnahmen nach dem Verfahren der Informationssicherheits-Leitlinie.
 
                     ## 15. Überprüfung dieser Richtlinie
                     Diese Richtlinie wird alle {{ review.interval_months }} Monate überprüft, außerdem nach einem erheblichen Sicherheitsvorfall oder einer wesentlichen Änderung der Projektmethodik, der Entwicklungsweise, der Werkzeuge oder der Risiken.

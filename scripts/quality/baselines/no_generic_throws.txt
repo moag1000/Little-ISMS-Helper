@@ -2,7 +2,7 @@
 # Format: <relative-path>:<line>
 src/Controller/AuditFreezeController.php:193
 src/Controller/AuditFreezeController.php:199
-src/Controller/ManagementReportController.php:906
+src/Controller/ManagementReportController.php:801
 src/Entity/AccessReviewCampaign.php:152
 src/Entity/AccessReviewCampaign.php:182
 src/Entity/AccessReviewItem.php:174

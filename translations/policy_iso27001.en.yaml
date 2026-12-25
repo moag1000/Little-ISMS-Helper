@@ -60,7 +60,7 @@ policy:
                     Top management sets the risk appetite at level **{{ risk.appetite_tier }}** (scale 1 = risk-averse to 5 = risk-seeking). The risk acceptance criteria, treatment options and escalation paths of the risk methodology follow from it.
 
                     ## 8. Exceptions
-                    Deviations from this policy or from the policies are allowed only as a time-limited, justified exception. The request to the CISO describes the deviation, its justification, the risk, compensating measures and the time limit, at most until the next regular review. Approved exceptions are kept in the exception register and checked at the next internal audit.
+                    Deviations from this policy or from the policies are allowed only as a time-limited, justified exception. An exception is a time-limited risk acceptance in the risk register and is approved under the risk methodology. The request describes the deviation, its justification, the risk, compensating measures and the time limit, at most until the next regular review. The risk register is the exception register; approved exceptions are checked at the next internal audit.
 
                     ## 9. Review and change
                     This policy is reviewed every {{ review.interval_months }} months, and also on significant changes, for example to the scope, top management or the law, or after a major security incident. The result feeds into the management review. Earlier versions remain traceable with their approval.{{#nis2}} Regardless of this, the management bodies review the policy at least once a year and after significant incidents or significant changes to operations or risks, and document the result. The policy is kept with the date of its formal approval by the management bodies.{{/nis2}}{{#dora}} The ICT risk management framework is documented and reviewed at least once a year, after major ICT-related incidents and after findings from supervision, tests or audits, and it is audited internally on a regular basis.{{/dora}}
@@ -78,7 +78,7 @@ policy:
 
                     ### Binding language
                     - **must**, **shall** and statements in the indicative ("is logged"): binding; deviations only under section 8.
-                    - **should**: binding as the rule. A deviation is allowed when it is justified, approved under section 8 and recorded in the exception register.
+                    - **should**: binding as the rule. A deviation is allowed when it is justified, approved under section 8 and recorded in the risk register.
                     - **may**, **can**: allowed, not required.
                     - **appropriate** (legal term): what is appropriate depends on risk, state of the art and effort. The organisation records the reasons for its choice with the risk or in the statement of applicability; the reasons make the choice verifiable but do not replace the legal assessment of the individual case.
 
@@ -253,7 +253,7 @@ policy:
                     Pre-employment checks and evaluations of training and exercises such as simulated phishing messages process personal data only for a defined purpose and as little as possible; measures that reveal the behaviour or performance of individuals are introduced only after involving the employee representatives and the data protection officer.
 
                     ## 33. Exceptions
-                    Exceptions are recorded as a risk, justified, time-limited and approved by the CISO.
+                    Exceptions to this policy follow the procedure of the information security policy: a time-limited risk acceptance in the risk register, approved under the risk methodology.
 
                     ## 34. Responsibilities
                     - **All staff:** follow the rules, label and handle information according to its level, choose the transfer channel by level, check the recipient, take part in training and report security events, misdirected transfers, loss of devices and a wrong classification immediately.
@@ -262,7 +262,7 @@ policy:
                     - **Human resources:** carries out pre-employment checks, takes care of contracts and confidentiality and initiates changes, departures and returns.
                     - **IT operations:** maintains the technical data in the inventory, keeps the list of approved transfer channels, sets up labels, encryption, deletion procedures, logging and data leakage prevention, manages the devices, blocks removable media, locks or wipes lost devices, approves interfaces technically and takes devices back.
                     - **Purchasing and legal:** conclude agreements and confidentiality agreements with third parties.
-                    - **CISO:** owns this policy, the classification scheme and the awareness and training programme, approves transfer channels for levels, checks the inventory for completeness and decides on work from countries with increased risk and on exceptions.
+                    - **CISO:** owns this policy, the classification scheme and the awareness and training programme, approves transfer channels for levels, checks the inventory for completeness and decides on work from countries with increased risk.
 
                     ## 35. Review of this policy
                     This policy is reviewed every {{ review.interval_months }} months, and also after a significant incident, a change in legal requirements, the introduction of new transfer channels or a significant change in assets, devices, ways of working, organisation or risks.
@@ -379,7 +379,7 @@ policy:
                     Source code is accessed by the development team and authorised review functions. Changes to production branches require a review by a second person (see the project and development security policy).
 
                     ## 13. Central management and logging
-                    Identities are managed centrally; applications are connected to central management, exceptions are documented. Creating, changing, deactivating and ending identities, sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the IT operations security policy. Anomalies, such as repeated failed sign-ins, accounts without a responsible person or unexpected new accounts, are analysed.
+                    Identities are managed centrally; applications are connected to central management, exceptions follow the procedure of the information security policy. Creating, changing, deactivating and ending identities, sign-ins, failed sign-in attempts, changes of access rights and privileged actions are recorded according to the IT operations security policy. Anomalies, such as repeated failed sign-ins, accounts without a responsible person or unexpected new accounts, are analysed.
 
                     ## 14. Emergency access
                     There are few emergency accounts, used only by an emergency team named by the CISO. Their authentication information is stored under seal and split so that no single person can use it alone. Every use is logged, notifies the CISO and is reviewed afterwards; the authentication information is then renewed. The emergency accounts are checked regularly to confirm they work.
@@ -464,7 +464,7 @@ policy:
                     In-house applications use only maintained, recognised libraries in their standard configuration for cryptography. Code reviews look for typical errors such as hard-coded keys, reused initialisation vectors and weak random numbers. The project and development security policy covers the details.
 
                     ## 11. Exceptions
-                    A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date; it is recorded in risk management.
+                    Deviations from this policy follow the exception procedure of the information security policy: a time-limited risk acceptance in the risk register with justification, compensating measures and expiry date.
 
                     ## 12. Responsibilities
                     - **CISO:** keeps the approved list and the crypto inventory, decides on adding and retiring methods.
@@ -543,7 +543,7 @@ policy:
                     - **All staff:** follow section 7 and report anomalies immediately.
 
                     ## 10. Exceptions
-                    A deviation from this policy is permitted only as a time-limited risk acceptance with justification, compensating measures and expiry date. It is recorded in risk management.
+                    Deviations from this policy follow the exception procedure of the information security policy: a time-limited risk acceptance in the risk register with justification, compensating measures and expiry date.
 
                     ## 11. Review of this policy
                     This policy is reviewed every {{ review.interval_months }} months. It is also reviewed on relocation, refurbishment or new sites, and after an incident with a physical aspect.
@@ -640,7 +640,7 @@ policy:
                     For each type of system there is a documented secure baseline configuration. It is based on recognised hardening recommendations from vendors or independent bodies and on the protection need. Services, functions, accounts and interfaces that are not needed are switched off, defaults such as standard passwords are changed, and systems connect only to the necessary endpoints. New systems go into operation with the baseline configuration. Configurations are distributed and versioned centrally and automatically as far as possible, so that they are traceable and can be restored. Deviations from the baseline are justified and documented.
 
                     ## 4. Monitoring and changing configurations
-                    Whether systems match their baseline is checked regularly and automatically as far as possible. Deviations are reported and corrected or approved as an exception.{{#dora}} There are measures to review regularly whether the minimum requirements for secure configuration are applied effectively.{{/dora}}
+                    Whether systems match their baseline is checked regularly and automatically as far as possible. Deviations are reported and corrected or approved as an exception under the procedure of the information security policy.{{#dora}} There are measures to review regularly whether the minimum requirements for secure configuration are applied effectively.{{/dora}}
 
                     Configurations are changed only through change management: the change is described, its security impact assessed, tested, approved and documented, and there is a way back. There is an emergency procedure with documentation afterwards for urgent cases.
 
@@ -660,7 +660,7 @@ policy:
                     ## 7. Applying updates
                     Security updates come from trusted sources and are checked for integrity. They are tested before use in production systems, as far as urgency allows, and applied through change management under section 4, in urgent cases through its emergency procedure. After applying an update, it is checked whether the vulnerability is remediated.{{#dora}} Available updates are identified and assessed with automated tools as far as possible; remediation is prioritised by the criticality of the vulnerability, the classification and the risk profile of the affected systems.{{/dora}}
 
-                    If there is no update or it cannot be applied in time, other measures are implemented, such as isolating the system, switching off the affected function or additional monitoring. The remaining risk is recorded in risk management and accepted by the owner. If an update is not applied because its disadvantages outweigh the security benefit, this is documented and justified. If a deadline is missed, it is escalated to the CISO.
+                    If there is no update or it cannot be applied in time, other measures are implemented, such as isolating the system, switching off the affected function or additional monitoring. The remaining risk is recorded in the risk register and accepted under the risk methodology. If an update is not applied because its disadvantages outweigh the security benefit, this is documented and justified. If a deadline is missed, it is escalated to the CISO.
 
                     ## 8. Vulnerability disclosure
                     Anyone who finds a vulnerability in products or services of {{ tenant.legal_name }} can report it through a published contact. Reported vulnerabilities are treated confidentially and disclosed in a coordinated way.
@@ -683,7 +683,7 @@ policy:
                     ## 12. Transmission, web access and third-party network services
                     Connections over third-party or public networks and between sites are encrypted according to the cryptography policy, as are internal connections where the protection need of the information transmitted requires it. E-mail, name resolution and routing are secured according to recognised security practices.{{#nis2}} There is an implementation plan each for the transition to the latest generation of network layer protocols and for modern, interoperable e-mail security standards.{{/nis2}}
 
-                    Access to websites with malware or inadmissible content is filtered. Exceptions are justified and time-limited.
+                    Access to websites with malware or inadmissible content is filtered. Exceptions follow the procedure of the information security policy.
 
                     For network services obtained from others, such as internet access, site interconnection or protection against overload attacks, the contract sets security requirements and service levels; the provider is managed under the supplier security policy.
 
@@ -815,7 +815,7 @@ policy:
                     Systems, network connections, power supply, air conditioning and sites are made as redundant as the recovery objectives require. Redundant components are checked for their function. Data is backed up according to the IT operations security policy. Deputies are appointed for key roles in an emergency.
 
                     ## 17. Information security during a disruption
-                    Security measures also apply in emergency operation; fallback solutions reach a comparable level of protection. Where this is not possible, the CISO approves the deviation for a limited time, it is documented and withdrawn after the disruption. Before returning to normal operations it is checked that systems and data are intact and free of malware.
+                    Security measures also apply in emergency operation; fallback solutions reach a comparable level of protection. Where this is not possible, the CISO approves the deviation for a limited time; it is recorded in the risk register and withdrawn after the disruption. Before returning to normal operations it is checked that systems and data are intact and free of malware.
 
                     ## 18. Activation and crisis management
                     If a disruption endangers the recovery objectives, the persons appointed for it activate the plans by the defined criteria. Severe disruptions are handed over to the crisis team, which decides and steers internal and external communication. Security incidents are handled under sections 7 to 12, including reporting obligations.{{#nis2}} The crisis management procedure sets out the roles of staff and, where appropriate, of suppliers, governs communication with the competent authorities including reports and deadlines, and ensures that the security of systems is maintained in crises as well. Information from computer security incident response teams and authorities about incidents, vulnerabilities and threats is evaluated and used.{{/nis2}}{{#dora}} The crisis management function sets out clear procedures for internal and external crisis communication unless {{ tenant.legal_name }} is a microenterprise.{{/dora}}
@@ -920,7 +920,7 @@ policy:
                     - **Sponsors:** decide on project risks under the risk methodology.
                     - **Business owners and asset owners:** approve security requirements and go-live.
                     - **Developers:** code to the guidelines and fix findings.
-                    - **CISO:** owns this policy, advises the projects, provides testing tools and decides on exceptions.
+                    - **CISO:** owns this policy, advises the projects, provides testing tools and reviews requests for exceptions under the procedure of the information security policy.
 
                     ## 15. Review of this policy
                     This policy is reviewed every {{ review.interval_months }} months, and also after a major security incident or a significant change in the project methodology, the development approach, tools or risks.

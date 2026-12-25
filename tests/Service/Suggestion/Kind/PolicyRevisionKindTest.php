@@ -142,6 +142,27 @@ final class PolicyRevisionKindTest extends KernelTestCase
     }
 
     #[Test]
+    public function aNormTheOrganisationIsSubjectToSinceTheRunYieldsARevisionWithThatNorm(): void
+    {
+        $container = self::getContainer();
+        $kind = $container->get(PolicyRevisionKind::class);
+        $container->get(SingleTopicPolicyRun::class)->generate($this->tenant, $this->user, 'incident_management');
+        self::assertSame([], iterator_to_array($kind->generate($this->tenant), false), 'nothing changed yet');
+
+        $this->tenant->setNis2Classification(Tenant::NIS2_IMPORTANT);
+        $this->em->flush();
+
+        $drafts = iterator_to_array($kind->generate($this->tenant), false);
+        self::assertCount(1, $drafts, 'a later NIS-2 classification is a change of the text');
+
+        $suggestion = $container->get(SuggestionQueue::class)->offer($this->tenant, $kind, $drafts[0]);
+        self::assertInstanceOf(Suggestion::class, $suggestion);
+        $draft = $kind->apply($suggestion, $this->user, null);
+        self::assertContains('nis2', (array) $draft->getGeneratedFromWizardRun()?->getStandardsAdopted());
+        self::assertStringContainsString('NIS-2', (string) $draft->getPolicyBody());
+    }
+
+    #[Test]
     public function aPolicyInReviewIsNeitherOverwrittenNorProposed(): void
     {
         $container = self::getContainer();

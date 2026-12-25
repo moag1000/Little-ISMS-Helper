@@ -147,12 +147,13 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
             return [];
         }
         $template = $document->getGeneratedFromTemplate();
-        // Only the blocks of the norms the run adopted are part of the text.
+        // The norms of the run plus those the organisation is subject to since (a later NIS-2 or DORA changes the text).
+        $norms = $this->singleTopicRun->standardsFor($tenant, $run);
         $body = $template !== null ? WovenPolicyText::resolveBlocks((string) PolicyTranslationDomains::translate(
             $this->translator,
             $template->getBodyTranslationKey() ?? '',
             (string) $template->getStandard(),
-        ), array_values($run->getStandardsAdopted() ?? [])) : '';
+        ), $norms) : '';
         $current = $this->variables->collectFor($run);
 
         $changes = [];
@@ -173,7 +174,7 @@ final class PolicyRevisionKind extends AbstractSuggestionKind
 
         // The template wording was reworked since the policy was generated (no fingerprint = generated before it existed).
         $fingerprint = $template !== null
-            ? PolicyTextFingerprint::of($this->translator, $template, array_values($run->getStandardsAdopted() ?? []))
+            ? PolicyTextFingerprint::of($this->translator, $template, $norms)
             : null;
         if ($fingerprint !== null && ($stored[self::TEXT_CHANGE] ?? null) !== $fingerprint) {
             $changes[] = [

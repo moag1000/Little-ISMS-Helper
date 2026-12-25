@@ -63,6 +63,34 @@ class PolicyAcknowledgementRepository extends ServiceEntityRepository
     }
 
     /**
+     * The user's rows of the tenant (pending and acknowledged) as "documentId|version" => status — one query for a
+     * whole list of documents (what My Day and the inbox ask on every page load).
+     *
+     * @return array<string, string>
+     */
+    public function statusByKeyFor(Tenant $tenant, User $user): array
+    {
+        $rows = $this->createQueryBuilder('a')
+            ->select('IDENTITY(a.document) AS documentId', 'a.documentVersion AS version', 'a.status AS status')
+            ->andWhere('a.tenant = :tenant')
+            ->andWhere('a.user = :user')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getScalarResult();
+        $statuses = [];
+        foreach ($rows as $row) {
+            $key = $row['documentId'] . '|' . $row['version'];
+            // An acknowledged row wins over a pending one of the same version.
+            if (($statuses[$key] ?? null) !== PolicyAcknowledgement::STATUS_ACKNOWLEDGED) {
+                $statuses[$key] = (string) $row['status'];
+            }
+        }
+
+        return $statuses;
+    }
+
+    /**
      * @return PolicyAcknowledgement[]
      *
      * Returns only completed ACKNOWLEDGED rows for
