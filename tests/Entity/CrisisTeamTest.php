@@ -439,4 +439,17 @@ class CrisisTeamTest extends TestCase
         // Members array is empty
         $this->assertFalse($team->isProperlyConfigured());
     }
+
+    #[Test]
+    public function testIsProperlyConfiguredWithOnlyTypedPersonRoster(): void
+    {
+        $team = new CrisisTeam();
+        $team->setTeamLeader(new User());
+        $team->setPrimaryPhone('+49 123 456789');
+        $team->setPrimaryEmail('crisis@example.com');
+        $this->assertFalse($team->isProperlyConfigured());
+
+        $team->addPersonMember(new \App\Entity\Person());
+        $this->assertTrue($team->isProperlyConfigured(), 'the form writes only persons, so they count');
+    }
 }

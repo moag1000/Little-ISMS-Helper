@@ -222,23 +222,6 @@ class BusinessProcess
     private ?string $mbco = null;
 
     /**
-     * @var Collection<int, BusinessProcess>
-     */
-    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'dependentProcesses')]
-    #[ORM\JoinTable(
-        name: 'business_process_dependencies',
-        joinColumns: [new ORM\JoinColumn(name: 'process_id', onDelete: 'CASCADE')],
-        inverseJoinColumns: [new ORM\JoinColumn(name: 'depends_on_id', onDelete: 'CASCADE')]
-    )]
-    private Collection $upstreamDependencies;
-
-    /**
-     * @var Collection<int, BusinessProcess>
-     */
-    #[ORM\ManyToMany(targetEntity: self::class, mappedBy: 'upstreamDependencies')]
-    private Collection $dependentProcesses;
-
-    /**
      * @var Collection<int, Incident>
      * CRITICAL-05: Incident ↔ BCM Integration (inverse side)
      * Tracks incidents that affected this business process
@@ -251,8 +234,6 @@ class BusinessProcess
         $this->supportingAssets = new ArrayCollection();
         $this->identifiedRisks = new ArrayCollection();
         $this->incidents = new ArrayCollection();
-        $this->upstreamDependencies = new ArrayCollection();
-        $this->dependentProcesses = new ArrayCollection();
         $this->upstreamProcesses = new ArrayCollection();
         $this->downstreamProcesses = new ArrayCollection();
         $this->createdAt = new DateTimeImmutable();
@@ -853,53 +834,6 @@ class BusinessProcess
     public function setMbco(?string $mbco): static
     {
         $this->mbco = $mbco;
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BusinessProcess>
-     */
-    public function getUpstreamDependencies(): Collection
-    {
-        return $this->upstreamDependencies;
-    }
-
-    public function addUpstreamDependency(self $process): static
-    {
-        if (!$this->upstreamDependencies->contains($process)) {
-            $this->upstreamDependencies->add($process);
-        }
-        return $this;
-    }
-
-    public function removeUpstreamDependency(self $process): static
-    {
-        $this->upstreamDependencies->removeElement($process);
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, BusinessProcess>
-     */
-    public function getDependentProcesses(): Collection
-    {
-        return $this->dependentProcesses;
-    }
-
-    public function addDependentProcess(self $process): static
-    {
-        if (!$this->dependentProcesses->contains($process)) {
-            $this->dependentProcesses->add($process);
-            $process->addUpstreamDependency($this);
-        }
-        return $this;
-    }
-
-    public function removeDependentProcess(self $process): static
-    {
-        if ($this->dependentProcesses->removeElement($process)) {
-            $process->removeUpstreamDependency($this);
-        }
         return $this;
     }
 
