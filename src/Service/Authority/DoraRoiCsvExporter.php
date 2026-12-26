@@ -63,6 +63,8 @@ final class DoraRoiCsvExporter
             $gaps[] = $this->gap('B_01.02', 'c0110', 'missing_total_assets', (string) $tenant->getName());
         }
 
+        $gaps[] = $this->gap('B_01.02', 'c0050', 'unconfirmed_code', 'eba_RP:x21');
+
         $name = (string) ($tenant->getLegalName() ?? $tenant->getName());
         $standDay = DoraRoiReferenceDate::forExportDay(new DateTimeImmutable());
         $stand = $standDay->format('Y-m-d');
@@ -73,7 +75,8 @@ final class DoraRoiCsvExporter
         ];
         $tables['B_01.02'][] = [
             'c0010' => $lei, 'c0020' => $name, 'c0030' => $country, 'c0040' => $type,
-            // Option 4 of the instructions: the entity belongs to no group (a consolidated register is not exported here).
+            // Instructions option 4 (no group) ↔ list label "Entities other than entities of the group". Matched by label,
+            // not by position, and not confirmed by an authority: reported as `unconfirmed_code` below.
             'c0050' => 'eba_RP:x21', 'c0060' => '',
             'c0070' => $stand, 'c0080' => $this->integrationDate($tenant, $standDay),
             'c0090' => '9999-12-31', // the instructions prescribe this value for an entity not deleted
