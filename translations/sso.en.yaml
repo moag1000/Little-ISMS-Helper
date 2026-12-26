@@ -1,4 +1,45 @@
 sso:
+    saml:
+        title: 'SAML sign-in'
+        subtitle: 'One SAML setup for this installation. Without a saved setup the SAML_* environment variables keep applying.'
+        env:
+            title: 'Environment variables active'
+            body: 'Nothing is saved yet, so the SAML_* environment variables apply. Once you save here, the setup from this page applies.'
+        section:
+            sp: 'This installation (service provider)'
+            idp: 'Identity provider'
+        sp_hint: 'Enter these four values at the identity provider, or load the metadata.'
+        url_error: 'Public address missing'
+        sp:
+            entity_id: 'Entity ID'
+            acs: 'Reply URL (ACS)'
+            sls: 'Logout URL (SLS)'
+            metadata: 'Metadata'
+        key_pair:
+            present: 'Service certificate present. Renew it only if the identity provider then gets the new metadata.'
+            missing: 'No service certificate yet. SAML cannot be switched on without it.'
+            renew: 'Renew certificate'
+            create: 'Create certificate'
+        field:
+            metadata: 'Identity provider metadata (XML)'
+            entity_id: 'Identity provider entity ID'
+            sso_url: 'Sign-in URL (SSO)'
+            slo_url: 'Logout URL (SLO)'
+            idp_cert: 'Signing certificate'
+            enabled: 'Switch SAML sign-in on'
+        help:
+            metadata: 'When pasted, saving fills the four fields below.'
+            slo_url: 'Leave empty to use the sign-in URL.'
+            idp_cert: 'With or without BEGIN/END lines. Responses are only accepted when signed with this certificate.'
+            enabled: 'When off, the setup stays saved but sign-in is blocked.'
+        save: 'Save'
+        error:
+            metadata: 'The metadata has no entity ID or no certificate.'
+            required_to_enable: 'Required to switch on.'
+            no_key_pair: 'Create a service certificate first.'
+        flash:
+            saved: 'SAML setup saved.'
+            key_pair: 'Service certificate created. Reload the metadata at the identity provider.'
     admin:
         list: 'Providers'
         summary:
