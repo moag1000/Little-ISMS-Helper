@@ -69,6 +69,16 @@ final class DoraRoiCsvExporterTest extends TestCase
     }
 
     #[Test]
+    public function referenceDateIsYearEndOfThePreviousYear(): void
+    {
+        $tables = $this->exporter()->generateTables($this->tenant);
+        $expected = (new \DateTimeImmutable())->modify('-1 year')->format('Y') . '-12-31';
+
+        self::assertStringContainsString($expected, $tables['b_01.01.csv']);
+        self::assertStringContainsString('"referenceDate": "' . $expected . '"', $tables['META-INF/reportPackage.json']);
+    }
+
+    #[Test]
     public function manifestReferencesEsaTaxonomyEntryPoint(): void
     {
         $tables = $this->exporter()->generateTables($this->tenant);

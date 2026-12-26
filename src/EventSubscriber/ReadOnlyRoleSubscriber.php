@@ -126,11 +126,7 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         if (!$event->isMainRequest() && !str_starts_with($route, '_api_')) {
             return;
         }
-        if ($route === '' || !$this->isRestricted($route, $request->getMethod())
-            || $this->isBuiltForReviewers($event)) {
-            return;
-        }
-        if (!$this->isReadOnlyUser()) {
+        if (!$this->refuses($route, $request->getMethod(), $event->getAttributes(IsGranted::class))) {
             return;
         }
 
@@ -144,6 +140,19 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         }
 
         throw new AccessDeniedHttpException(self::MESSAGE_KEY);
+    }
+
+    /**
+     * The whole rule for the logged-in user; {@see \App\Http\PageAccess} asks it before linking to a page.
+     *
+     * @param iterable<IsGranted> $rules the action's #[IsGranted] attributes
+     */
+    public function refuses(string $route, string $method, iterable $rules): bool
+    {
+        return $route !== ''
+            && $this->isRestricted($route, $method)
+            && !$this->isBuiltForReviewers($rules)
+            && $this->isReadOnlyUser();
     }
 
     /** A reviewer role (auditor, group CISO, top management, …) without ROLE_MANAGER: reads only. */
@@ -180,9 +189,10 @@ final class ReadOnlyRoleSubscriber implements EventSubscriberInterface
         return true;
     }
 
-    private function isBuiltForReviewers(ControllerEvent $event): bool
+    /** @param iterable<IsGranted> $rules */
+    private function isBuiltForReviewers(iterable $rules): bool
     {
-        foreach ($event->getAttributes(IsGranted::class) as $isGranted) {
+        foreach ($rules as $isGranted) {
             if (is_string($isGranted->attribute) && in_array($isGranted->attribute, self::REVIEWER_ATTRIBUTES, true)) {
                 return true;
             }

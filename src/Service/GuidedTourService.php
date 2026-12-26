@@ -218,6 +218,39 @@ final class GuidedTourService
     }
 
     /**
+     * What to do after the last step: the first task of the list the person may
+     * open. My Day closes every list, it is open to everybody.
+     *
+     * @return array{label_key: string, url: string}|null
+     */
+    public function nextActionFor(string $tourId): ?array
+    {
+        $tasks = match ($tourId) {
+            self::TOUR_JUNIOR => [['first_asset', 'app_asset_new', 'assets']],
+            self::TOUR_CM, self::TOUR_MAPPING => [['review_mappings', 'app_compliance_mapping_seed_review', 'compliance']],
+            self::TOUR_CISO => [['board_report', 'app_management_reports', null]],
+            self::TOUR_AUDITOR => [['audit_package', 'app_certification_bundle_index', null]],
+            self::TOUR_BOARD => [['decisions', 'app_management_decision_index', null]],
+            self::TOUR_RISK_MANAGER => [['new_risk', 'app_risk_new', 'risks']],
+            self::TOUR_BCM => [['processes', 'app_business_process_index', 'bcm']],
+            self::TOUR_DPO => [['records', 'app_processing_activity_index', 'privacy']],
+            self::TOUR_MRIS => [['mris_kpis', 'app_mris_kpis', 'mris']],
+            default => [],
+        };
+        foreach ([...$tasks, ['my_day', 'app_my_day', null]] as [$key, $route, $module]) {
+            $url = $this->urlFor($route);
+            if ($url !== null
+                && ($module === null || ($this->moduleConfig?->isModuleActive($module) ?? true))
+                && ($this->pageAccess?->allows($url) ?? true)
+            ) {
+                return ['label_key' => 'guided_tour.next.' . $key, 'url' => $url];
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Extra-Stopps die nur hinzugefügt werden, wenn das jeweilige Modul
      * aktiv ist. Translation-Keys liegen unter `guided_tour.modules.*`.
      *

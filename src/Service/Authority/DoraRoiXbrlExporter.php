@@ -194,7 +194,7 @@ final class DoraRoiXbrlExporter
         // ─── Element 6: Report reference date (B_01.01.0030) ──────────────────
         $el = $dom->createElementNS(self::NS_ESA_ROI, 'roi:B_01.01.0030');
         $el->setAttribute('contextRef', 'ctx_period');
-        $el->textContent = $reportingDate->format('Y-12-31'); // Year-end per ESA spec
+        $el->textContent = DoraRoiReferenceDate::forExportDay($reportingDate)->format('Y-m-d'); // stand of the register: 31 Dec of the previous year
         $root->appendChild($el);
         $root->appendChild($dom->createComment(' B_01.01.0030: Report reference date — end of reporting year '));
 
@@ -658,12 +658,12 @@ final class DoraRoiXbrlExporter
         $startDate = $dom->createElementNS(
             self::NS_XBRLI,
             'xbrli:startDate',
-            $date->format('Y') . '-01-01'
+            DoraRoiReferenceDate::forExportDay($date)->format('Y') . '-01-01'
         );
         $endDate = $dom->createElementNS(
             self::NS_XBRLI,
             'xbrli:endDate',
-            $date->format('Y') . '-12-31'
+            DoraRoiReferenceDate::forExportDay($date)->format('Y-m-d')
         );
         $period->appendChild($startDate);
         $period->appendChild($endDate);

@@ -271,11 +271,11 @@ ui:
             success_title: 'DSGVO-Bewertung abgeschlossen.'
         guided_tour:
             finish: 'Fertig'
-            mobile_body: 'Die geführte Tour ist für Desktop optimiert. Bitte öffnen Sie das Tool auf einem größeren Bildschirm für die volle Erfahrung.'
-            mobile_title: 'Tour am Desktop'
             next: 'Weiter'
+            pause: 'Später fortsetzen'
+            paused: 'Tour unterbrochen. Über das Benutzermenü oben rechts machen Sie dort weiter.'
             previous: 'Zurück'
-            skip: 'Überspringen'
+            resume: 'Tour fortsetzen (Schritt %step% von %total%)'
         heat_map:
             band:
                 critical: 'Kritisch'
