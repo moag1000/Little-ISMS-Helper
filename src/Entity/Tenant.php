@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Attribute\OnlyCalledFrom;
 use App\Entity\Trait\PublicPostureTrait;
+use App\Entity\Trait\TenantDoraRegisterTrait;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -21,6 +22,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 #[ORM\HasLifecycleCallbacks]
 class Tenant
 {
+    use TenantDoraRegisterTrait; // DORA register: type of entity, total assets
     use PublicPostureTrait; // Trust-Center link: enabled flag, token hash, expiry
     // Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
     // 5-stage lifecycle: draft → active ⇄ suspended → terminated → archived.

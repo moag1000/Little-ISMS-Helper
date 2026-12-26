@@ -6,6 +6,7 @@ namespace App\Tests\Service\Authority;
 
 use App\Entity\Supplier;
 use App\Entity\Tenant;
+use App\Repository\Authority\DoraRegisterOfInformationRepository;
 use App\Repository\SupplierRepository;
 use App\Service\Authority\DoraRoiCodeLists;
 use App\Service\Authority\DoraRoiCsvExporter;
@@ -27,6 +28,7 @@ final class DoraRoiCsvExporterTest extends TestCase
     private Tenant $tenant;
     private SupplierRepository $supplierRepo;
     private DoraRoiCodeLists $lists;
+    private DoraRegisterOfInformationRepository $registers;
     private DateTimeImmutable $now;
 
     protected function setUp(): void
@@ -39,11 +41,13 @@ final class DoraRoiCsvExporterTest extends TestCase
         $this->lists = new DoraRoiCodeLists(__DIR__ . '/../../../config/dora_roi');
         $this->supplierRepo = $this->createMock(SupplierRepository::class);
         $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([]);
+        $this->registers = $this->createMock(DoraRegisterOfInformationRepository::class);
+        $this->registers->method('findAllForTenant')->willReturn([]);
     }
 
     private function exporter(): DoraRoiCsvExporter
     {
-        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists);
+        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists, $this->registers);
     }
 
     private function supplier(string $name, ?string $lei, ?string $country = 'IE'): Supplier
@@ -143,6 +147,41 @@ final class DoraRoiCsvExporterTest extends TestCase
         $rows = preg_split('/\r\n/', trim($files[$root . '/reports/b_01.01.csv']));
 
         self::assertSame(self::LEI . ',ACME Bank,eba_GA:DE,,,2025-12-31', $rows[1]);
+    }
+
+    #[Test]
+    public function entityTypeAuthorityAndAssetsFillTheEntityTemplates(): void
+    {
+        $this->tenant->setDoraEntityType('eba_CT:x12');
+        $this->tenant->setDoraTotalAssets('1250000000.00');
+        $this->tenant->setSupervisoryAuthorities([
+            'BSI' => ['name' => 'BSI', 'email' => 'a@b.c'],
+            'BaFin' => ['name' => 'Bundesanstalt für Finanzdienstleistungsaufsicht', 'email' => 'a@b.c'],
+        ]);
+
+        $build = $this->exporter()->build($this->tenant);
+
+        self::assertSame('eba_CT:x12', $build['tables']['B_01.01'][0]['c0040']);
+        self::assertSame('Bundesanstalt für Finanzdienstleistungsaufsicht', $build['tables']['B_01.01'][0]['c0050']);
+        self::assertSame('eba_RP:x21', $build['tables']['B_01.02'][0]['c0050']);
+        self::assertSame('9999-12-31', $build['tables']['B_01.02'][0]['c0090']);
+        self::assertSame('1250000000', $build['tables']['B_01.02'][0]['c0110']);
+        $reasons = array_column($build['gaps'], 'reason');
+        self::assertNotContains('missing_entity_type', $reasons);
+        self::assertNotContains('missing_competent_authority', $reasons);
+        self::assertNotContains('missing_total_assets', $reasons);
+    }
+
+    #[Test]
+    public function theEntityTypesOfTheTenantAreExactlyTheClosedListOfTheTaxonomy(): void
+    {
+        $list = array_keys($this->lists->allowedValues('B_01.01', 'c0040'));
+        sort($list);
+        $mine = Tenant::DORA_ENTITY_TYPES;
+        sort($mine);
+
+        self::assertSame($list, $mine);
+        self::assertSame([], array_diff($list, array_keys($this->lists->allowedValues('B_01.02', 'c0040'))));
     }
 
     #[Test]

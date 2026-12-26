@@ -9,6 +9,7 @@ use App\Entity\Tenant;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -245,6 +246,47 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
                 'required'           => true,
                 'translation_domain' => 'admin',
             ])
+            // @no-module-gate-required: part of the entity classification; the template shows it only for financial entities.
+            ->add('doraEntityType', ChoiceType::class, [
+                'label'              => 'admin.tenant_settings.dora_entity_type',
+                'help'               => 'admin.tenant_settings.dora_entity_type_help',
+                'choices'            => [
+                    'admin.tenant_settings.dora_entity_type.x12' => 'eba_CT:x12',
+                    'admin.tenant_settings.dora_entity_type.x300' => 'eba_CT:x300',
+                    'admin.tenant_settings.dora_entity_type.x301' => 'eba_CT:x301',
+                    'admin.tenant_settings.dora_entity_type.x302' => 'eba_CT:x302',
+                    'admin.tenant_settings.dora_entity_type.x303' => 'eba_CT:x303',
+                    'admin.tenant_settings.dora_entity_type.x304' => 'eba_CT:x304',
+                    'admin.tenant_settings.dora_entity_type.x305' => 'eba_CT:x305',
+                    'admin.tenant_settings.dora_entity_type.x306' => 'eba_CT:x306',
+                    'admin.tenant_settings.dora_entity_type.x307' => 'eba_CT:x307',
+                    'admin.tenant_settings.dora_entity_type.x308' => 'eba_CT:x308',
+                    'admin.tenant_settings.dora_entity_type.x309' => 'eba_CT:x309',
+                    'admin.tenant_settings.dora_entity_type.x310' => 'eba_CT:x310',
+                    'admin.tenant_settings.dora_entity_type.x311' => 'eba_CT:x311',
+                    'admin.tenant_settings.dora_entity_type.x312' => 'eba_CT:x312',
+                    'admin.tenant_settings.dora_entity_type.x313' => 'eba_CT:x313',
+                    'admin.tenant_settings.dora_entity_type.x314' => 'eba_CT:x314',
+                    'admin.tenant_settings.dora_entity_type.x315' => 'eba_CT:x315',
+                    'admin.tenant_settings.dora_entity_type.x316' => 'eba_CT:x316',
+                    'admin.tenant_settings.dora_entity_type.x320' => 'eba_CT:x320',
+                    'admin.tenant_settings.dora_entity_type.x599' => 'eba_CT:x599',
+                    'admin.tenant_settings.dora_entity_type.x639' => 'eba_CT:x639',
+                    'admin.tenant_settings.dora_entity_type.x643' => 'eba_CT:x643',
+                ],
+                'required'           => false,
+                'placeholder'        => 'admin.tenant_settings.dora_entity_type_placeholder',
+                'translation_domain' => 'admin',
+            ])
+            // @no-module-gate-required: see doraEntityType.
+            ->add('doraTotalAssets', NumberType::class, [
+                'label'              => 'admin.tenant_settings.dora_total_assets',
+                'help'               => 'admin.tenant_settings.dora_total_assets_help',
+                'required'           => false,
+                'scale'              => 2,
+                'html5'              => true,
+                'translation_domain' => 'admin',
+            ])
         ;
 
         $tr = 'admin.tenant_settings.json_builder.';
@@ -349,7 +391,7 @@ final class TenantComplianceSettingsType extends AbstractType implements Section
             'address'               => ['addressStreet', 'addressPostalCode', 'addressCity', 'addressCountry', 'controllerEmail', 'controllerPhone', 'legalRepresentative'],
             'privacy'               => ['dpoContactName', 'dpoContactEmail', 'dpoAppointmentDate', 'dpoIsExternal', 'dpoAuthorityNotifiedAt', 'dpoDeputyName', 'dpoNotRequiredReason', 'dpoNotRequiredReconfirmed', 'representativeName', 'representativeContact'],
             'risk_assessment'       => ['riskMethodology', 'wizardMaturityTarget'],
-            'entity_classification' => ['doraEntityCategory'],
+            'entity_classification' => ['doraEntityCategory', 'doraEntityType', 'doraTotalAssets'],
             'advanced'              => ['supervisoryAuthorities', 'dataRetentionPolicies', 'csirtEndpoints', 'crisisTeamOnCall'],
         ];
     }

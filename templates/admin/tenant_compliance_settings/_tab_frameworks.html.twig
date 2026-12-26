@@ -1,10 +1,14 @@
 {#
  # Tenant Compliance Settings — tab: frameworks
- # Fields: riskMethodology, wizardMaturityTarget, doraEntityCategory
+ # Fields: riskMethodology, wizardMaturityTarget, doraEntityCategory, doraEntityType, doraTotalAssets (the last two only for financial entities)
  #}
 {% trans_default_domain 'admin' %}
 <div class="row g-3">
     <div class="col-md-6">{{ form_row(form.riskMethodology) }}</div>
     <div class="col-md-6">{{ form_row(form.wizardMaturityTarget) }}</div>
     <div class="col-md-6">{{ form_row(form.doraEntityCategory) }}</div>
+    {% if form.vars.value.doraEntityCategory == 'financial_entity' %}
+        <div class="col-md-6">{{ form_row(form.doraEntityType) }}</div>
+        <div class="col-md-6">{{ form_row(form.doraTotalAssets) }}</div>
+    {% endif %}
 </div>
