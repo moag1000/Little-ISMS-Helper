@@ -135,6 +135,8 @@ suggestions:
         policy:
             revision: Richtlinie überarbeiten
             merged: Richtlinie zusammengelegt
+        evidence:
+            offer: 'Nachweis geliefert'
         record:
             transition: 'Statuswechsel (Assistent)'
         asset:
@@ -187,6 +189,8 @@ suggestions:
     kind_help:
         policy:
             merged: 'Eine Richtlinie ist in einer anderen aufgegangen: erst die aufnehmende Richtlinie neu erzeugen, nach ihrer Freigabe die alte archivieren.'
+        evidence:
+            offer: 'Ein angebundenes System oder Skript liefert eine Aussage zu einer Maßnahme. Annehmen legt sie als Nachweis an der Maßnahme ab; Status und Wirksamkeit bleiben unverändert.'
         record:
             transition: 'Ein Assistent schlägt vor, den Status zu ändern; erst die Annahme führt den Übergang aus.'
         asset:
@@ -237,6 +241,13 @@ suggestions:
         soa:
             justification: Begründung aus den behandelten Risiken und den Anforderungen anderer Frameworks (ISO 27001 6.1.3 d).
     text:
+        evidence_offer:
+            title: 'Nachweis zu %control%: %source% (%date%)'
+            description: 'Geliefert von %source%, geprüft am %date%, Ergebnis: %result%. %summary%'
+            result:
+                ok: in Ordnung
+                deviation: Abweichung
+                info: Hinweis
         record_transition:
             title: 'Status ändern: %record% (%from% → %to%)'
             no_reason: 'Ohne Begründung vorgeschlagen.'

@@ -27,7 +27,7 @@
     {% include '_components/_auto_form.html.twig' with {
         'form': form,
         'layout': 'outline-rail',
-        'eyebrow': 'GDPR · Art. 12-22 · Data Subject Rights',
+        'eyebrow': 'privacy.ui_text.dsr_eyebrow'|trans({}, 'privacy'),
         'title': 'dsr.page.edit_title'|trans({}, 'data_subject_request'),
         'subtitle': dsr.dataSubjectName ~ ' - ' ~ ('dsr.type.' ~ dsr.requestType)|trans({}, 'data_subject_request'),
         'sections': {

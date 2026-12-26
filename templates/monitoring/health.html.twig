@@ -516,14 +516,14 @@
                     </dd>
 
                     {% if health_checks.environment.missing_vars|length > 0 %}
-                        <dt class="col-sm-5">Missing Vars:</dt>
+                        <dt class="col-sm-5">{{ 'monitoring.ui_text.missing_vars'|trans({}, 'monitoring') }}</dt>
                         <dd class="col-sm-7">
                             {% for var in health_checks.environment.missing_vars %}
                                 <code class="text-danger">{{ var }}</code>{% if not loop.last %}, {% endif %}
                             {% endfor %}
                         </dd>
                     {% else %}
-                        <dt class="col-sm-5">All Required Vars:</dt>
+                        <dt class="col-sm-5">{{ 'monitoring.ui_text.all_required_vars'|trans({}, 'monitoring') }}</dt>
                         <dd class="col-sm-7">
                             <i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'monitoring.health.present'|trans({}, 'monitoring') }}
                         </dd>

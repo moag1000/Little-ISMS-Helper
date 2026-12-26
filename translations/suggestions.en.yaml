@@ -135,6 +135,8 @@ suggestions:
         policy:
             revision: Revise policy
             merged: Policy merged
+        evidence:
+            offer: 'Evidence delivered'
         record:
             transition: 'Status change (assistant)'
         asset:
@@ -187,6 +189,8 @@ suggestions:
     kind_help:
         policy:
             merged: 'A policy is now part of another one: first generate the receiving policy, archive the old one once it is approved.'
+        evidence:
+            offer: 'A connected system or script delivers a statement about a control. Accepting stores it as evidence on the control; status and effectiveness stay unchanged.'
         record:
             transition: 'An assistant proposes a status change; the transition runs only when a person accepts.'
         asset:
@@ -237,6 +241,13 @@ suggestions:
         soa:
             justification: Justification from the risks treated and the requirements of other frameworks (ISO 27001 6.1.3 d).
     text:
+        evidence_offer:
+            title: 'Evidence for %control%: %source% (%date%)'
+            description: 'Delivered by %source%, checked on %date%, result: %result%. %summary%'
+            result:
+                ok: in order
+                deviation: deviation
+                info: note
         record_transition:
             title: 'Change status: %record% (%from% → %to%)'
             no_reason: 'Proposed without a reason.'

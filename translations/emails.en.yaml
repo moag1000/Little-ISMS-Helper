@@ -1,4 +1,6 @@
 emails:
+    ui_text:
+        planned_completion: 'Planned completion:'
     # Common email elements
     common:
         dear: 'Dear'
