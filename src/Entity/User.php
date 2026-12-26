@@ -658,8 +658,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    /** Completed, or "do not ask again" on the banner ({@see \App\Controller\ProfileController::dismissBanner()}): no more offer. */
+    public function isTourSettled(string $tourId): bool
+    {
+        return $this->hasCompletedTour($tourId)
+            || isset($this->mappingOnboardingState['dismissed_banners']['tour_' . $tourId]);
+    }
+
+    /** The banner comes back, so a dismissal goes with the completion. */
     public function resetTour(string $tourId): static
     {
+        unset($this->mappingOnboardingState['dismissed_banners']['tour_' . $tourId]);
         $this->completedTours = array_values(array_filter(
             $this->completedTours,
             static fn (string $t): bool => $t !== $tourId,
@@ -670,6 +679,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function resetAllTours(): static
     {
         $this->completedTours = [];
+        foreach (array_keys($this->mappingOnboardingState['dismissed_banners'] ?? []) as $key) {
+            if (str_starts_with((string) $key, 'tour_')) {
+                unset($this->mappingOnboardingState['dismissed_banners'][$key]);
+            }
+        }
         return $this;
     }
 

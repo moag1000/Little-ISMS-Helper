@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http;
 
+use App\EventSubscriber\ReadOnlyRoleSubscriber;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -16,8 +17,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
  * May the logged-in person open this page? Read from the page itself: the
- * access_control rule of its path and the `#[IsGranted]` attributes of its
- * action, so a caller that links to pages keeps no role list of its own.
+ * access_control rule of its path, the `#[IsGranted]` attributes of its
+ * action and the read-only rule for reviewer roles, so a caller that links to pages keeps no role list of its own.
  *
  * For pages without a record in the URL. A rule that needs a subject cannot be
  * answered here and counts as "no"; checks inside the action are not seen.
@@ -30,6 +31,7 @@ class PageAccess
         #[Autowire(service: 'security.access_map')]
         private readonly AccessMapInterface $accessMap,
         private readonly LoggerInterface $logger,
+        private readonly ReadOnlyRoleSubscriber $readOnlyRoles,
     ) {
     }
 
@@ -43,7 +45,7 @@ class PageAccess
         }
 
         try {
-            $controller = $this->router->match($path)['_controller'] ?? null;
+            $match = $this->router->match($path);
         } catch (ExceptionInterface) {
             return false;
         }
@@ -55,10 +57,12 @@ class PageAccess
             }
         }
 
-        return is_string($controller) && $this->actionAllows($controller);
+        $controller = $match['_controller'] ?? null;
+
+        return is_string($controller) && $this->actionAllows($controller, (string) ($match['_route'] ?? ''));
     }
 
-    private function actionAllows(string $controller): bool
+    private function actionAllows(string $controller, string $route): bool
     {
         [$class, $method] = explode('::', $controller) + [1 => '__invoke'];
         try {
@@ -69,8 +73,14 @@ class PageAccess
             return false;
         }
 
-        foreach ([...(new \ReflectionClass(\App\Util\Param::classString($class)))->getAttributes(IsGranted::class), ...$action->getAttributes(IsGranted::class)] as $attribute) {
-            $rule = $attribute->newInstance();
+        $rules = array_map(
+            static fn (\ReflectionAttribute $attribute): IsGranted => $attribute->newInstance(),
+            [...(new \ReflectionClass(\App\Util\Param::classString($class)))->getAttributes(IsGranted::class), ...$action->getAttributes(IsGranted::class)],
+        );
+        if ($this->readOnlyRoles->refuses($route, 'GET', $rules)) {
+            return false;
+        }
+        foreach ($rules as $rule) {
             if ($rule->methods !== [] && !in_array('GET', array_map(strtoupper(...), (array) $rule->methods), true)) {
                 continue;
             }

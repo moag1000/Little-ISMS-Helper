@@ -88,7 +88,7 @@
                                 </td>
                             {% endfor %}
                             <td class="fa-table__cell fa-table__cell--actions">
-                                {% if row.completed_tours|length > 0 %}
+                                {% if row.completed_tours|length > 0 or row.user.isTourSettled(row.auto_role) %}
                                     <form method="post"
                                           action="{{ path('admin_tour_completion_reset', {id: row.user.id, role: 'all'}) }}"
                                           class="d-inline"

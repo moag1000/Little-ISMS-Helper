@@ -318,6 +318,16 @@
                         </button>
                         {# Guided-Tour — the persona's tour first, more when several fit (PersonaResolver) #}
                         {% set tour_roles = persona_tours() %}
+                        <button type="button" hidden
+                                class="user-dropdown-item fa-dropdown-panel__item"
+                                role="menuitem"
+                                data-action="click->guided-tour#start:prevent"
+                                data-guided-tour-target="resumeButton"
+                                data-guided-tour-generic
+                                data-guided-tour-resume-param="true">
+                            <i class="fa-icon fa-icon--nav-stars fa-dropdown-panel__item-icon" aria-hidden="true"></i>
+                            <span class="fa-dropdown-panel__item-body" data-guided-tour-target="resumeLabel">{{ 'guided_tour.action.resume'|trans({}, 'guided_tour') }}</span>
+                        </button>
 
                         {% if tour_roles|length == 1 %}
                             <button type="button"

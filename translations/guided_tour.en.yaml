@@ -1,5 +1,6 @@
 guided_tour:
     action:
+        resume: 'Continue tour'
         restart: 'Restart tour'
         choose_role: 'Choose tour by role'
 
@@ -29,12 +30,25 @@ guided_tour:
         dpo:
             label: 'Data protection tour'
 
+    # Knopf am letzten Schritt (GuidedTourService::nextActionFor)
+    next:
+        my_day: 'Open My Day'
+        first_asset: 'Create the first asset'
+        review_mappings: 'Review mappings'
+        board_report: 'Open the board report'
+        audit_package: 'Open the audit package'
+        decisions: 'See open decisions'
+        new_risk: 'Record a risk'
+        processes: 'Open business processes'
+        records: 'Open the records of processing'
+        mris_kpis: 'Open the MRIS key figures'
+
     banner:
         aria_label: 'Suggested onboarding tour'
-        meta: '%steps% steps · approx. %min% min · skip anytime'
+        meta: '%steps% steps · approx. %min% min · pause at any time'
         start: 'Start tour'
         skip_forever: 'Don''t ask again'
-        skip_forever_title: 'Mark as completed — banner will not reappear'
+        skip_forever_title: 'Hide this banner. The tour stays in the user menu.'
 
     # Junior (7 Steps)
     junior:

@@ -74,6 +74,22 @@ class UserCompletedToursTest extends TestCase
     }
 
     #[Test]
+    public function aDismissedTourIsNoLongerOfferedButNotCompletedUntilReset(): void
+    {
+        $dismissed = ['dismissed_banners' => ['tour_junior' => '2026-12-26', 'other_hint' => '2026-12-26'], 'step' => 2];
+        foreach (['resetTour', 'resetAllTours'] as $reset) {
+            $user = (new User())->setMappingOnboardingState($dismissed);
+            self::assertTrue($user->isTourSettled('junior'));
+            self::assertFalse($user->hasCompletedTour('junior'));
+            self::assertFalse($user->isTourSettled('cm'));
+
+            $reset === 'resetTour' ? $user->resetTour('junior') : $user->resetAllTours();
+            self::assertFalse($user->isTourSettled('junior'));
+            self::assertSame(['dismissed_banners' => ['other_hint' => '2026-12-26'], 'step' => 2], $user->getMappingOnboardingState());
+        }
+    }
+
+    #[Test]
     public function testFluentInterface(): void
     {
         $user = new User();
