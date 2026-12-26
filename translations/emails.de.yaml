@@ -1,4 +1,6 @@
 emails:
+    ui_text:
+        planned_completion: 'Geplanter Abschluss:'
     # Gemeinsame E-Mail-Elemente
     common:
         dear: 'Sehr geehrte/r'

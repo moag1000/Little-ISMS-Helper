@@ -1,4 +1,8 @@
 compliance:
+    ui_text:
+        mapping_rationale: 'Mapping rationale'
+        reviewed_by: 'Reviewed by:'
+        review_date: 'Review date:'
     auto_mapping:
         success: 'Created %count% new mappings between %framework1% and %framework2%.'
         skipped_suffix: '(%count% already existed, skipped)'

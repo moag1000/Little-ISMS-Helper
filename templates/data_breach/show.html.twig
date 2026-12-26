@@ -466,10 +466,10 @@
                     <div class="mb-3">
                         <label class="form-label">{{ 'privacy.data_breach.field.method'|trans({}, 'privacy') }} *</label>
                         <select name="notification_method" class="form-select fa-cyber-input__field" required>
-                            <option value="email">Email</option>
-                            <option value="web_portal">Web Portal</option>
-                            <option value="phone">Phone</option>
-                            <option value="letter">Registered Letter</option>
+                            <option value="email">{{ 'privacy.ui_text.notify_method_email'|trans({}, 'privacy') }}</option>
+                            <option value="web_portal">{{ 'privacy.ui_text.notify_method_web_portal'|trans({}, 'privacy') }}</option>
+                            <option value="phone">{{ 'privacy.ui_text.notify_method_phone'|trans({}, 'privacy') }}</option>
+                            <option value="letter">{{ 'privacy.ui_text.notify_method_letter'|trans({}, 'privacy') }}</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -515,7 +515,7 @@
                         <label class="form-label">{{ 'privacy.data_breach.field.method'|trans({}, 'privacy') }} *</label>
                         <select name="notification_method" class="form-select fa-cyber-input__field" required>
                             <option value="email">Direct Email</option>
-                            <option value="letter">Registered Letter</option>
+                            <option value="letter">{{ 'privacy.ui_text.notify_method_letter'|trans({}, 'privacy') }}</option>
                             <option value="website">Website Notice</option>
                             <option value="press">Press Release</option>
                             <option value="other">Other</option>

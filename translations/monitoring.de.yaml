@@ -1,4 +1,7 @@
 monitoring:
+    ui_text:
+        missing_vars: 'Fehlende Variablen:'
+        all_required_vars: 'Alle erforderlichen Variablen:'
     title: System-Überwachung
     subtitle: 'Systemüberwachung und Diagnose'
     health:

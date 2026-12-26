@@ -141,7 +141,7 @@
 
                     {% if mapping.mappingRationale %}
                         <hr>
-                        <p class="fw-bold">Mapping Rationale</p>
+                        <p class="fw-bold">{{ 'compliance.ui_text.mapping_rationale'|trans({}, 'compliance') }}</p>
                         <p class="text-muted">{{ mapping.mappingRationale }}</p>
                     {% endif %}
                 {% endblock %}
@@ -241,8 +241,8 @@
                         {% include '_components/_badge.html.twig' with { variant: mapping.reviewStatusBadgeClass, content: mapping.reviewStatus } %}
                     </p>
                     {% if mapping.reviewedBy %}
-                        <p><strong>Reviewed By:</strong> {{ mapping.reviewedBy }}</p>
-                        <p><strong>Review Date:</strong> {{ mapping.reviewedAt|fa_datetime }}</p>
+                        <p><strong>{{ 'compliance.ui_text.reviewed_by'|trans({}, 'compliance') }}</strong> {{ mapping.reviewedBy }}</p>
+                        <p><strong>{{ 'compliance.ui_text.review_date'|trans({}, 'compliance') }}</strong> {{ mapping.reviewedAt|fa_datetime }}</p>
                     {% endif %}
                     {% if mapping.reviewNotes %}
                         <hr>
