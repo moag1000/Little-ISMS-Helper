@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use App\Repository\AuditLogRepository;
+use App\Entity\Document;
 use App\Service\Detail\EntityLinks;
+use App\Service\PolicyWizard\PolicyDpoStatementService;
 use App\Service\RoleDashboardService;
 use Twig\Attribute\AsTwigFunction;
 
@@ -20,6 +22,7 @@ final class ShowPageExtension
         private readonly EntityLinks $entityLinks,
         private readonly RoleDashboardService $roleDashboardService,
         private readonly AuditLogRepository $auditLogRepository,
+        private readonly PolicyDpoStatementService $dpoStatements,
     ) {
     }
 
@@ -42,6 +45,17 @@ final class ShowPageExtension
             return [];
         }
         return $this->roleDashboardService->getWorkflowInfoForEntity(self::shortName($entity), (int) $entity->getId());
+    }
+
+    /**
+     * Whether the policy waits for the data protection officer's statement and whether it was given on the current text.
+     *
+     * @return array{required: bool, given: bool}
+     */
+    #[AsTwigFunction('dpo_statement_state')]
+    public function dpoStatementState(Document $document): array
+    {
+        return ['required' => $this->dpoStatements->isRequired($document), 'given' => $this->dpoStatements->isGiven($document)];
     }
 
     /**

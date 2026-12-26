@@ -307,6 +307,25 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     private ?User $policyBodyEditedBy = null;
 
     /**
+     * Data-protection officer's statement on a policy that carries privacy text, given before the
+     * approval (same pattern as the DPIA consultation). It records advice and decides nothing: approval
+     * stays with {@see self::POLICY_APPROVER_ROLES}. Written only by PolicyDpoStatementService.
+     */
+    #[ORM\Column(name: 'dpo_statement_at', type: Types::DATETIME_IMMUTABLE, nullable: true), \App\Attribute\ApiReadOnlyEvidence('DPO statement on policy privacy text (written by the statement step)')]
+    private ?DateTimeImmutable $dpoStatementAt = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\JoinColumn(name: 'dpo_statement_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?User $dpoStatementBy = null;
+
+    #[ORM\Column(name: 'dpo_statement', type: Types::TEXT, nullable: true), \App\Attribute\ApiReadOnlyEvidence('DPO statement text')]
+    private ?string $dpoStatement = null;
+
+    /** SHA-256 of the policy text the statement was given on: a changed text needs a new statement. */
+    #[ORM\Column(name: 'dpo_statement_body_hash', type: Types::STRING, length: 64, nullable: true), \App\Attribute\ApiReadOnlyEvidence('DPO statement text hash')]
+    private ?string $dpoStatementBodyHash = null;
+
+    /**
      * Effectiveness-Review (Auditor MINOR-NC reply, 2026-05-10).
      *
      * SoaAutoUpdateService bumps Annex-A controls from `not_implemented`
@@ -814,6 +833,38 @@ class Document implements \App\Lifecycle\RecordTransitionRoles
     public function setPolicyBodyEditedBy(?User $editedBy): static
     {
         $this->policyBodyEditedBy = $editedBy;
+        return $this;
+    }
+
+    public function getDpoStatementAt(): ?DateTimeImmutable
+    {
+        return $this->dpoStatementAt;
+    }
+
+    public function getDpoStatementBy(): ?User
+    {
+        return $this->dpoStatementBy;
+    }
+
+    public function getDpoStatement(): ?string
+    {
+        return $this->dpoStatement;
+    }
+
+    public function getDpoStatementBodyHash(): ?string
+    {
+        return $this->dpoStatementBodyHash;
+    }
+
+    /** Written by PolicyDpoStatementService only. */
+    #[\App\Attribute\OnlyCalledFrom(callers: [\App\Service\PolicyWizard\PolicyDpoStatementService::class], reason: 'the statement is written by the statement step, with role check and audit entry')]
+    public function recordDpoStatement(User $by, string $statement, string $bodyHash, DateTimeImmutable $at): static
+    {
+        $this->dpoStatementBy = $by;
+        $this->dpoStatement = $statement;
+        $this->dpoStatementBodyHash = $bodyHash;
+        $this->dpoStatementAt = $at;
+
         return $this;
     }
 

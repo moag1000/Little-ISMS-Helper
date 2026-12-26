@@ -203,6 +203,36 @@
 
     {% include '_components/_fa_entity_links.html.twig' with { entity: document } only %}
 
+    {% set _dpo = dpo_statement_state(document) %}
+    {% if _dpo.required %}
+        <div id="dpo-statement" class="fa-show-section">
+        {% embed '_components/_card.html.twig' with { dpo: document, dpoGiven: _dpo.given } %}
+            {% block card_header %}
+                <div class="card-header"><h2>{{ 'document.dpo_statement.title'|trans({}, 'document') }}</h2></div>
+            {% endblock %}
+            {% block card_body %}
+                <p class="small text-muted">{{ 'document.dpo_statement.intro'|trans({}, 'document') }}</p>
+                {% if dpoGiven %}
+                    <p><i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i>
+                        {{ 'document.dpo_statement.given'|trans({'%by%': dpo.dpoStatementBy ? dpo.dpoStatementBy.fullName : '-', '%date%': dpo.dpoStatementAt|fa_date}, 'document') }}</p>
+                    <blockquote class="small">{{ dpo.dpoStatement|nl2br }}</blockquote>
+                {% else %}
+                    <p class="text-warning"><i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ 'document.dpo_statement.open'|trans({}, 'document') }}</p>
+                {% endif %}
+                {% if is_granted('ROLE_DPO') and not dpoGiven %}
+                    <form method="post" action="{{ path('app_document_dpo_statement', {id: dpo.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('dpo_statement' ~ dpo.id) }}">
+                        <label for="dpo_statement_{{ dpo.id }}" class="form-label small">{{ 'document.dpo_statement.label'|trans({}, 'document') }}</label>
+                        <textarea name="statement" id="dpo_statement_{{ dpo.id }}" rows="4" required
+                                  class="form-control form-control-sm fa-cyber-input__field mb-2"></textarea>
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'document.dpo_statement.submit'|trans({}, 'document') }}</button>
+                    </form>
+                {% endif %}
+            {% endblock %}
+        {% endembed %}
+        </div>
+    {% endif %}
+
     <div id="details" class="fa-show-section">
     {% embed '_components/_card.html.twig' %}
         {% block card_header %}
