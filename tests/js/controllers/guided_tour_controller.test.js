@@ -65,4 +65,32 @@ describe('guided-tour controller', () => {
 
         expect(order).toEqual(['filled']);
     });
+
+    it('a step whose page does not open is left out instead of visited again (#1536)', async () => {
+        const visit = vi.fn();
+        window.Turbo = { visit };
+        const step = (id, url) => ({ id, title: id, body: 'b', target: null, url, placement: 'center' });
+        localStorage.setItem('lih.tour.resume', JSON.stringify({
+            index: 1, tour_id: 'auditor', at: Date.now(),
+            steps: [step('documents', '/de/document'), step('audit-log', '/de/admin/audit-log'), step('package', '/de/certification-bundle')],
+        }));
+        window.history.pushState({}, '', '/de/my-day');
+
+        const { controller } = await mount('guided-tour', Controller, FIXTURE);
+
+        expect(controller.steps.map((s) => s.id)).toEqual(['documents', 'package']);
+        expect(visit.mock.calls).toEqual([['/de/certification-bundle']]);
+        delete window.Turbo;
+    });
+
+    it('resumes on the page of the step it was opening', async () => {
+        const step = { id: 'documents', title: 'T', body: 'b', target: null, url: '/de/document', placement: 'center' };
+        localStorage.setItem('lih.tour.resume', JSON.stringify({ index: 0, tour_id: 'auditor', at: Date.now(), steps: [step] }));
+        window.history.pushState({}, '', '/de/document');
+
+        const { controller } = await mount('guided-tour', Controller, FIXTURE);
+
+        expect(controller.steps).toHaveLength(1);
+        expect(controller.popoverEl).not.toBeNull();
+    });
 });
