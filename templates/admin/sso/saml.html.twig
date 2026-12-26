@@ -1,0 +1,64 @@
+{% extends 'admin/layout.html.twig' %}
+{% trans_default_domain 'sso' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{% from '_components/_fa_alert.html.twig' import render as fa_alert %}
+
+{% block admin_title %}{{ 'sso.saml.title'|trans }}{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('admin_sso_index') }}">{{ 'sso.admin.title'|trans }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ 'sso.saml.title'|trans }}</li>
+{% endblock %}
+
+{% block admin_content %}
+    {{ _fa_page_header.render({ title: 'sso.saml.title'|trans, subtitle: 'sso.saml.subtitle'|trans }) }}
+
+    {% if not stored %}
+        {{ fa_alert({ variant: 'info', title: 'sso.saml.env.title'|trans, body: 'sso.saml.env.body'|trans|e, class: 'mb-3' }) }}
+    {% endif %}
+
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <section class="fa-section">
+                <div class="fa-section__header"><h2 class="fa-section__title">{{ 'sso.saml.section.sp'|trans }}</h2></div>
+                <div class="fa-section__body">
+                    {% if urls is null %}
+                        {{ fa_alert({ variant: 'warning', title: 'sso.saml.url_error'|trans, body: url_error|e }) }}
+                    {% else %}
+                        <p class="text-muted small">{{ 'sso.saml.sp_hint'|trans }}</p>
+                        <dl class="mb-3">
+                            <dt>{{ 'sso.saml.sp.entity_id'|trans }}</dt><dd><code>{{ urls.entityId }}</code></dd>
+                            <dt>{{ 'sso.saml.sp.acs'|trans }}</dt><dd><code>{{ urls.acsUrl }}</code></dd>
+                            <dt>{{ 'sso.saml.sp.sls'|trans }}</dt><dd><code>{{ urls.slsUrl }}</code></dd>
+                            <dt>{{ 'sso.saml.sp.metadata'|trans }}</dt>
+                            <dd>{% if has_key_pair %}<a href="{{ urls.metadataUrl }}"><code>{{ urls.metadataUrl }}</code></a>{% else %}<code>{{ urls.metadataUrl }}</code>{% endif %}</dd>
+                        </dl>
+                    {% endif %}
+                    <form method="post" action="{{ path('admin_sso_saml_key_pair') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('sso_saml_key_pair') }}">
+                        <p class="small mb-2">{{ (has_key_pair ? 'sso.saml.key_pair.present' : 'sso.saml.key_pair.missing')|trans }}</p>
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--{{ has_key_pair ? 'ghost' : 'primary' }}">
+                            {{ (has_key_pair ? 'sso.saml.key_pair.renew' : 'sso.saml.key_pair.create')|trans }}
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-7">
+            {{ form_start(form) }}
+            <section class="fa-section">
+                <div class="fa-section__header"><h2 class="fa-section__title">{{ 'sso.saml.section.idp'|trans }}</h2></div>
+                <div class="fa-section__body">
+                    {{ form_row(form.metadataXml) }}
+                    {{ form_row(form.entityId) }}
+                    {{ form_row(form.ssoUrl) }}
+                    {{ form_row(form.sloUrl) }}
+                    {{ form_row(form.idpCert) }}
+                    {{ form_row(form.enabled) }}
+                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">{{ 'sso.saml.save'|trans }}</button>
+                </div>
+            </section>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

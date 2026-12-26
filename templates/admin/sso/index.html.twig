@@ -12,10 +12,10 @@
     {{ _fa_page_header.render({
         title: 'sso.admin.title'|trans,
         subtitle: 'sso.admin.subtitle'|trans,
-        actions: [
+        actions: (is_granted('ROLE_SUPER_ADMIN') ? [{ label: 'sso.saml.title'|trans, variant: 'ghost', icon: 'sso', href: path('admin_sso_saml_edit') }] : [])|merge([
             { label: 'sso.admin.approvals'|trans ~ (pending_count > 0 ? ' (' ~ pending_count ~ ')' : ''), variant: 'ghost', icon: 'approve', href: path('admin_sso_approvals') },
             { label: 'sso.admin.new_provider'|trans, variant: 'primary', icon: 'plus', href: path('admin_sso_new') }
-        ]
+        ])
     }) }}
 
     {# SSO-enforced accounts that keep the password login (anti-lockout). #}
