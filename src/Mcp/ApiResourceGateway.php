@@ -254,7 +254,7 @@ class ApiResourceGateway
      */
     private static function tenantOwned(string $class): bool
     {
-        $reflection = new \ReflectionClass(\App\Util\Param::classString($class));
+        $reflection = new \ReflectionClass($class);
 
         return $reflection->hasMethod('getTenant') && $reflection->hasMethod('setTenant');
     }
@@ -321,6 +321,7 @@ class ApiResourceGateway
     /**
      * @param array<string, mixed>      $query
      * @param array<string, mixed>|null $body
+     * @param class-string|null $class
      * @return array<string, mixed>
      */
     private function send(McpSession $session, string $method, string $path, array $query, ?array $body, ?string $class = null, ?int $version = null): array
@@ -494,7 +495,8 @@ class ApiResourceGateway
             return $this->resources;
         }
         $this->resources = [];
-        foreach ($this->resourceNames->create() as $class) {
+        foreach ($this->resourceNames->create() as $resourceName) {
+            $class = \App\Util\Param::classString($resourceName);
             foreach ($this->resourceMetadata->create($class) as $apiResource) {
                 foreach ($apiResource->getOperations() ?? [] as $name => $operation) {
                     if (!$operation instanceof GetCollection && !$operation instanceof Get
