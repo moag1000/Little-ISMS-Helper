@@ -85,6 +85,9 @@
     - strict_whitelist   (bool, default false) — H-03: suppress catch-all bucket
     - automatic_fields   (array, optional) — fields marked as auto-populated
 
+    Both layouts:
+    - actions            (map, optional) — {close, next, submit}; the flat layout draws submit (and close with an href)
+
     Flat-only:
     - skip_other         (bool, default false) — suppress the catch-all section
     - other_section_label (string, optional) — label for catch-all section
@@ -454,6 +457,22 @@
                 </div>
             </div>
         {% endif %}
+    {% endif %}
+
+    {# A caller that passes `actions` expects a save button in either layout. The rail draws its own
+       footer; the flat layout draws the submit (and a cancel link when it has an href) here. #}
+    {% if actions is defined and actions and actions.submit is defined %}
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            {% if actions.close is defined and actions.close.href is defined %}
+                <a href="{{ actions.close.href }}" class="fa-cyber-btn fa-cyber-btn--{{ actions.close.variant ?? 'ghost' }} fa-cyber-btn--sm">
+                    <span class="fa-cyber-btn__label">{{ actions.close.label }}</span>
+                </a>
+            {% endif %}
+            <button type="submit" class="fa-cyber-btn fa-cyber-btn--{{ actions.submit.variant ?? 'primary' }} fa-cyber-btn--sm">
+                <i class="fa-icon fa-icon--ui-check" aria-hidden="true"></i>
+                <span class="fa-cyber-btn__label">{{ actions.submit.label }}</span>
+            </button>
+        </div>
     {% endif %}
 
 {% endif %}{# end layout == 'flat' #}
