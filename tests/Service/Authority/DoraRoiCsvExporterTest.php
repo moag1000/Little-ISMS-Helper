@@ -164,6 +164,7 @@ final class DoraRoiCsvExporterTest extends TestCase
         self::assertSame('eba_CT:x12', $build['tables']['B_01.01'][0]['c0040']);
         self::assertSame('Bundesanstalt für Finanzdienstleistungsaufsicht', $build['tables']['B_01.01'][0]['c0050']);
         self::assertSame('eba_RP:x21', $build['tables']['B_01.02'][0]['c0050']);
+        self::assertContains('unconfirmed_code:eba_RP:x21', array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $build['gaps']));
         self::assertSame('9999-12-31', $build['tables']['B_01.02'][0]['c0090']);
         self::assertSame('1250000000', $build['tables']['B_01.02'][0]['c0110']);
         $reasons = array_column($build['gaps'], 'reason');

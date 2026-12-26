@@ -48,3 +48,14 @@ der Liste, doppelte Schlüssel, ungültige LEI nach GLEIF, Geschäftsregeln `v88
 zusätzlich `fws/dora/4.2` ohne Modul). Fassung ändern an einer Stelle: `DoraRoiCodeLists::MODULE_VERSION` und
 `PACKAGE_MODULE_CODE`, dazu die Listen ersetzen. Hinweis zur möglichen Ablehnung eines ITS/RTS durch die Kommission:
 nur **S**, beobachten, nicht als Tatsache nennen.
+
+## Auswahlfelder: Code nur über die Bezeichnung
+
+Ein Code wird nur geschrieben, wenn seine Bezeichnung in `config/dora_roi/allowed_values.csv` zur Anleitung der
+Durchführungsverordnung passt, nie nach der Position in der Liste. Was sich nicht belegen lässt, erscheint in `gaps()`
+als `unconfirmed_code` und damit in der Vorab-Prüfung.
+
+- B_01.02.0050 Hierarchie: Anleitung (P, Anhang I, Option 1 bis 5) gegen Bezeichnungen der Liste (`x53` Ultimate parent,
+  `x551` Parent other than ultimate parent, `x56` Subsidiary, `x21` Entities other than entities of the group,
+  `x210` Outsourcing). Das Beispielpaket der EBA nutzt `x21`, enthält aber Zufallsdaten und belegt die Bedeutung nicht.
+  Das Glossar mit den Definitionen der Werte (DPM) liegt nicht im Paket. **Unbestätigt:** `x21` für „gehört keiner Gruppe an“.
