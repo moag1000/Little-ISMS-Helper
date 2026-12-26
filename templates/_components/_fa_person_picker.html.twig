@@ -38,7 +38,7 @@
     {% set _selectedIds = props.selectedIds|default([]) %}
     {% set _required = props.required|default(false) %}
     {% set _placeholder = props.placeholder|default('common.person_picker.placeholder'|trans({}, 'messages')) %}
-    {% set _showBadge = props.showInternalExternalBadge|default(true) %}
+    {% set _showBadge = (props.showInternalExternalBadge ?? true) %}
     {% set _externalTypes = ['contractor', 'consultant', 'auditor', 'vendor', 'visitor', 'other'] %}
 
     <select class="form-select fa-cyber-input__field"

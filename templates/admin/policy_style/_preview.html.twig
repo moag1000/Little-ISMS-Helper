@@ -16,11 +16,11 @@
 
 {% set _logo_size = style_config.cover_logo_size|default('medium') %}
 {% set _margin = style_config.page_margin|default('standard') %}
-{% set _watermark_on = style_config.watermark_enabled|default(true) %}
+{% set _watermark_on = (style_config.watermark_enabled ?? true) %}
 {% set _watermark_op = style_config.watermark_opacity|default(0.08) %}
-{% set _show_toc = style_config.show_toc|default(true) %}
-{% set _show_history = style_config.show_history|default(true) %}
-{% set _show_annex_a = style_config.show_annex_a_refs|default(true) %}
+{% set _show_toc = (style_config.show_toc ?? true) %}
+{% set _show_history = (style_config.show_history ?? true) %}
+{% set _show_annex_a = (style_config.show_annex_a_refs ?? true) %}
 {% set _signature_n = style_config.signature_lines|default(3) %}
 {% set _footer = style_config.footer_text|default('') %}
 {% set _primary = style_config.primary_color|default('#0d6efd') %}

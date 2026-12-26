@@ -15,7 +15,7 @@
  #}
 
 {% set _comments = comments|default([]) %}
-{% set _showForm = showForm|default(true) %}
+{% set _showForm = (showForm ?? true) %}
 
 {% import '_components/_status_pill.html.twig' as pill %}
 
