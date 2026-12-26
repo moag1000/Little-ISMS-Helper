@@ -21,9 +21,9 @@
  *       confirmLabel — primary button label (default faT('confirm'))
  *       cancelLabel  — secondary button label (default faT('cancel'))
  *       tone       — 'warn' | 'danger' (default 'warn')
- *       icon       — Bootstrap-Icons name (without bi- prefix);
- *                    defaults: warn -> exclamation-triangle-fill,
- *                    danger -> shield-x
+ *       icon       — Aurora icon name (without fa-icon-- prefix);
+ *                    defaults: warn -> status-warning,
+ *                    danger -> status-critical
  *
  *   window.faPrompt(message, options?) -> Promise<string|null>
  *     Aurora replacement for native prompt(). Resolves to the trimmed input
@@ -195,11 +195,12 @@ let promptImpl;
                 'animation:faConfirmZoomIn .18s ease-out',
             ].join(';');
 
+            // Aurora icon name (fa-icon--<name>); Bootstrap-Icons are not loaded.
             const iconName = opts.icon
-                || (tone === 'warn' ? 'exclamation-triangle-fill' : 'shield-x');
+                || (tone === 'warn' ? 'status-warning' : 'status-critical');
             dialog.innerHTML = `
                 <header class="fa-confirm__header">
-                    <span class="fa-confirm__icon"><i class="bi bi-${iconName}" aria-hidden="true"></i></span>
+                    <span class="fa-confirm__icon"><i class="fa-icon fa-icon--${iconName}" aria-hidden="true"></i></span>
                     <div>
                         ${opts.title ? `<div class="fa-confirm__title" id="fa-confirm-title">${escapeHtml(opts.title)}</div>` : ''}
                         <p class="fa-confirm__sub" ${opts.title ? '' : 'id="fa-confirm-title"'}>${escapeHtml(message)}</p>
@@ -293,7 +294,7 @@ let promptImpl;
 
             dialog.innerHTML = `
                 <header class="fa-confirm__header">
-                    <span class="fa-confirm__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+                    <span class="fa-confirm__icon"><i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i></span>
                     <div>
                         ${opts.title ? `<div class="fa-confirm__title" id="fa-prompt-title">${escapeHtml(opts.title)}</div>` : ''}
                         <div class="fa-confirm__message"${opts.title ? '' : ' id="fa-prompt-title"'}>${escapeHtml(message)}</div>

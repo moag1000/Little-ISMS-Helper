@@ -155,7 +155,7 @@
                             <div class="small ps-1 pb-1 d-flex gap-3">
                                 <a href="{{ path('app_audit_log_user', {userName: log.userName}) }}" class="link-primary">
                                     <i class="fa-icon fa-icon--nav-users" aria-hidden="true"></i>
-                                    {{ log.userName }}
+                                    {{ log.userName|status_label(true) }}
                                 </a>
                                 {% if log.entityId %}
                                 <a href="{{ path('app_audit_log_entity', {entityType: log.entityType, entityId: log.entityId}) }}" class="link-primary">

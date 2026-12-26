@@ -23,10 +23,10 @@
     {% for incident in incidents %}
         {% set _sev = incident.severity ? incident.severity.value : '' %}
         {% set _sbadge = _sev == 'critical' ? 'confidential' : (_sev == 'high' ? 'draft' : (_sev == 'medium' ? 'auditor-only' : 'final')) %}
-        {% set _cell_html5 %}<code style="font-size:.75em;">{{ (incident.status ? incident.status.value : '') }}</code>{% endset %}
-        {% set _cell_html4 %}<span class="report-doc__chip report-doc__chip--status-{{ _sbadge }}">{{ _sev }}</span>{% endset %}
+        {% set _cell_html5 %}{{ (incident.status ? incident.status.value : '')|status_label }}{% endset %}
+        {% set _cell_html4 %}<span class="report-doc__chip report-doc__chip--status-{{ _sbadge }}">{{ _sev|status_label }}</span>{% endset %}
         {% set _cell_html3 %}<code style="font-size:.75em;">{{ incident.tenant.code|e }}</code>{% endset %}
-        {% set _cell_html2 %}<code style="font-size:.7em;">{{ incident.incidentNumber|e }}</code> <strong>{{ incident.title|e }}</strong>{% if incident.category %}<br><span style="font-size:.75em;color:var(--fg-3);">{{ incident.category|e }}</span>{% endif %}{% endset %}
+        {% set _cell_html2 %}<code style="font-size:.7em;">{{ incident.incidentNumber|e }}</code> <strong>{{ incident.title|e }}</strong>{% if incident.category %}<br><span style="font-size:.75em;color:var(--fg-3);">{{ (("incident.category." ~ incident.category)|trans({}, "incident"))|e }}</span>{% endif %}{% endset %}
         {% set _inc_rows = _inc_rows|merge([[
             incident.detectedAt|fa_datetime,
             _cell_html2,

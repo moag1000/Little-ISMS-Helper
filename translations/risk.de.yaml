@@ -502,6 +502,7 @@ risk:
     closed: Abgeschlossen
     identified: Identifiziert
     assessed: Bewertet
+    in_treatment: In Behandlung
     treated: Behandelt
     monitored: Überwacht
     accepted: Akzeptiert

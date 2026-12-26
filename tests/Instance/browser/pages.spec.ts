@@ -55,17 +55,29 @@ const EXPECTED = {
     skipped: PAGES.filter((p) => !p.anonymous && resolvePath(p.path) === null).length,
 };
 /** Ratchet file: statements per page and the axe findings already known (tests/Instance/budgets.json). */
-const budgets: { statementsPerPage: Record<string, number>; axeKnown: string[]; reflowKnown?: string[] } = JSON.parse(
+const budgets: { statementsPerPage: Record<string, number>; axeKnown: string[]; reflowKnown?: string[]; rawWordsKnown?: string[] } = JSON.parse(
     readFileSync(resolve(__dirname, '..', 'budgets.json'), 'utf8'),
 );
 const BUDGET = budgets.statementsPerPage;
 const KNOWN = new Set(budgets.axeKnown);
+/**
+ * Words the user must never read as stored: a translation key that did not translate (`risk.status.in_treatment`),
+ * a stored value (`in_progress`, `security_incident`) or a status word in English (`reported`). The check reads the
+ * visible text of every page (not code, pre, kbd, scripts) and flags what looks like a key or a snake_case value or is
+ * one of the status words of translations/status_words.en.yaml. `rawWordsKnown` lists what is on purpose or still
+ * open (ratchet: remove when fixed, never add without a reason).
+ */
+const STATUS_WORDS = new Set(
+    [...readFileSync(resolve(__dirname, '..', '..', '..', 'translations', 'status_words.de.yaml'), 'utf8').matchAll(/^ {4}([a-z_]+):/gm)].map((m) => m[1]),
+);
+const RAW_KNOWN = new Set(budgets.rawWordsKnown ?? []);
 /** Pages known to scroll sideways at 320 px (WCAG 1.4.10), `page` keys — W15 removes them, never adds. */
 const REFLOW_KNOWN = new Set(budgets.reflowKnown ?? []);
 const REFLOW_WIDTH = 320;
 
 type Finding = { page: string; role: string; theme: string; rule: string; impact: string; nodes: number; help: string; where: string[] };
-const state: { findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; axeSkipped: number; loadMs: number; axeMs: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
+const state: { rawWords: Array<{ page: string; role: string; word: string }>; findings: Finding[]; queries: Record<string, Record<string, number>>; problems: string[]; checked: number; axeRuns: number; reflowRuns: number; axeSkipped: number; loadMs: number; axeMs: number; reflow: Array<{ page: string; role: string; overflow: number; culprits: string[] }> } = {
+    rawWords: [],
     findings: [],
     queries: {},
     problems: [],
@@ -88,6 +100,9 @@ function save(): void {
         ...state.reflow
             .filter((f) => !REFLOW_KNOWN.has(f.page))
             .map((f) => `NEW reflow: ${f.page} as ${f.role} scrolls sideways at ${REFLOW_WIDTH} px by ${f.overflow} px (${f.culprits.join(', ')})`),
+        ...state.rawWords
+            .filter((f) => !RAW_KNOWN.has(f.word))
+            .map((f) => `NEW raw word "${f.word}" on ${f.page} as ${f.role}: a key, a stored value or an English status word is shown to the user`),
         ...Object.entries(state.queries).flatMap(([page, perRole]) =>
             Object.entries(perRole)
                 .filter(([, n]) => n > (BUDGET[page] ?? BUDGET.default))
@@ -115,6 +130,7 @@ function save(): void {
                     reflowFindings: state.reflow.length,
                     pagesListed: PAGES.length,
                     pagesSkippedNoRecord: EXPECTED.skipped,
+                    rawWordFindings: state.rawWords.length,
                     axeFindings: state.findings.length,
                     axeNewFindings: state.findings.filter((f) => !KNOWN.has(`${f.page}:${f.rule}`)).length,
                     myDayQueriesMax: myDay.length ? Math.max(...myDay) : 0,
@@ -219,6 +235,39 @@ async function reflow(page: Page, target: PageSpec, slug: string): Promise<void>
 const AXE_ROLES = ['user', 'auditor', 'manager', 'admin', 'super-admin'];
 const axeFor = (page: PageSpec, slug: string): boolean => (page.axeRoles === 'all' ? true : AXE_ROLES.includes(slug) || slug === 'anonymous');
 
+/** Visible text nodes outside code-like elements; seeded random strings (c + 16 hex) are data, not words. */
+async function rawWords(page: Page, target: PageSpec, slug: string): Promise<void> {
+    const texts = await page.evaluate(() => {
+        const skip = 'code,pre,kbd,samp,script,style,noscript,template,textarea,svg';
+        const out = new Set<string>();
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const el = n.parentElement;
+            if (!el || el.closest(skip)) {
+                continue;
+            }
+            const t = (n.textContent ?? '').trim().replace(/\s+/g, ' ');
+            if (t !== '' && t.length <= 120) {
+                out.add(t);
+            }
+        }
+        return Array.from(out);
+    });
+    const seen = new Set<string>();
+    for (const t of texts) {
+        if (/^c[0-9a-f]{12,}$/.test(t) || /\.c[0-9a-f]{8,}$/.test(t) || /\.(com|de|org|php|js|css|html|json|yaml|xml|csv)$/.test(t)) {
+            continue;
+        }
+        const rawKey = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/.test(t);
+        const snake = /^[a-z]+(_[a-z0-9]+)+$/.test(t);
+        const word = STATUS_WORDS.has(t);
+        if ((rawKey || snake || word) && !seen.has(t)) {
+            seen.add(t);
+            state.rawWords.push({ page: target.key, role: slug, word: t });
+        }
+    }
+}
+
 async function visit(page: Page, target: PageSpec, path: string, slug: string): Promise<void> {
     const t0 = Date.now();
     const response = await page.goto(path, { waitUntil: 'networkidle' });
@@ -239,6 +288,7 @@ async function visit(page: Page, target: PageSpec, path: string, slug: string): 
     if (status >= 400 && !target.axeAnyStatus) {
         return;
     }
+    await rawWords(page, target, slug);
     if (!axeFor(target, slug)) {
         state.axeSkipped += 1;
         return;

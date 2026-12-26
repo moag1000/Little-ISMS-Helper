@@ -83,17 +83,18 @@ export default class extends Controller {
         exportUrl: { type: String, default: '' }
     };
 
-    label(name) {
+    label(name, count = null) {
+        const n = count === null ? {} : { '%count%': count };
         const fallback = {
             entityLabel: () => faT('bulk_actions.items'),
-            deleteSuccess: () => faT('bulk_actions.delete_success'),
+            deleteSuccess: () => faT('bulk_actions.delete_success', n),
             deleteError: () => faT('bulk_actions.delete_error'),
             exportSuccess: () => faT('bulk_actions.export_success'),
             exportError: () => faT('bulk_actions.export_error'),
             tagPrompt: () => faT('bulk_actions.tag_prompt'),
             tagSuccess: () => faT('bulk_actions.tag_success'),
             tagError: () => faT('bulk_actions.tag_error'),
-            statusChangeSuccess: () => faT('bulk_actions.status_change_success'),
+            statusChangeSuccess: () => faT('bulk_actions.status_change_success', n),
             statusChangePartial: () => faT('bulk_actions.status_change_partial'),
             statusChangeError: () => faT('bulk_actions.status_change_error'),
         };
@@ -181,10 +182,19 @@ export default class extends Controller {
         return null;
     }
 
+    /**
+     * A bar without any action for this role (the template renders only the
+     * allowed ones) must not appear at all — only "N selected" and a close
+     * button would be left. Row selection itself stays possible.
+     */
+    _barHasActions(bar) {
+        return bar.querySelector('[data-action*="bulk-actions#"]:not([data-action*="deselectAll"]), [data-bs-toggle="dropdown"]') !== null;
+    }
+
     showActionBar(count) {
         const bar = this._barElement();
         if (bar) {
-            bar.hidden = false;
+            bar.hidden = !this._barHasActions(bar);
 
             // Update count
             if (this.hasCountTarget) {
@@ -238,8 +248,7 @@ export default class extends Controller {
         const confirmModal = document.getElementById('bulkDeleteModal');
         if (!confirmModal) {
             // Fallback to simple confirm if modal not available
-            const confirmText = faT('bulk_actions.confirm_delete');
-            const confirmed = await faConfirm(confirmText.replace('%count%', ids.length).replace('%entity%', entityLabel), { tone: 'danger' });
+            const confirmed = await faConfirm(faT('bulk_actions.confirm_delete', { '%count%': ids.length, '%entity%': entityLabel }), { tone: 'danger' });
             if (!confirmed) {
                 return;
             }
@@ -290,7 +299,7 @@ export default class extends Controller {
             }
 
             // Show success toast
-            const successMsg = this.label('deleteSuccess')
+            const successMsg = this.label('deleteSuccess', result.deleted ?? ids.length)
                 .replace('%count%', result.deleted ?? ids.length)
                 .replace('%entity%', entityLabel);
             this.showToast(successMsg, 'success');
@@ -469,7 +478,7 @@ export default class extends Controller {
                     .replace('%rejected%', rejected.length);
                 this.showToast(msg, 'warning');
             } else {
-                const msg = this.label('statusChangeSuccess').replace('%count%', changed);
+                const msg = this.label('statusChangeSuccess', changed).replace('%count%', changed);
                 this.showToast(msg, 'success');
             }
 

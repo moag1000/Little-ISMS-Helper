@@ -27,7 +27,7 @@
             <input type="hidden" name="_token" value="{{ csrf_token('sources' ~ row.slug) }}">
             <div class="flex-grow-1" style="min-width:14rem">
                 <strong>{{ row.label }}</strong>
-                <div class="text-muted small"><code>{{ row.slug }}</code>{% if row.module %} · <span class="fa-status-pill fa-status-pill--neutral">{{ row.module }}</span>{% endif %}</div>
+                <div class="text-muted small"><code>{{ row.slug }}</code>{% if row.module %} · <span class="fa-status-pill fa-status-pill--neutral">{{ module_name(row.module, row.module) }}</span>{% endif %}</div>
             </div>
             <div class="form-check form-switch m-0">
                 <input class="form-check-input" type="checkbox" id="enabled-{{ row.slug }}" name="enabled" value="1"{{ row.enabled ? ' checked' : '' }}>

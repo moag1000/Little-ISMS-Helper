@@ -493,6 +493,7 @@ risk:
     closed: Closed
     identified: Identified
     assessed: Assessed
+    in_treatment: In treatment
     treated: Treated
     monitored: Monitored
     accepted: Accepted

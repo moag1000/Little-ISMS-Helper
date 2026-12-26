@@ -34,7 +34,7 @@
                         <div class="card-header d-flex align-items-center gap-2">
                             <i class="fa-icon fa-icon--status-warning text-danger"></i>
                             <span class="fw-semibold">{{ breach.referenceNumber }}</span>
-                            <span class="fa-status-pill fa-status-pill--neutral ms-auto">{{ breach.severity }}</span>
+                            <span class="fa-status-pill fa-status-pill--neutral ms-auto">{{ breach.severity|status_label }}</span>
                         </div>
                         <div class="card-body">
                             <p class="text-muted small mb-3">{{ breach.title }}</p>

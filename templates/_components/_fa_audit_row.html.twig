@@ -51,7 +51,7 @@
         {% endif %}
         <span class="fa-audit-row__sev fa-audit-row__sev--{{ sev }}" role="img" aria-label="{{ sev }}"></span>
         {% if props.actor is defined %}
-            <span class="fa-audit-row__actor">{{ props.actor }}</span>
+            <span class="fa-audit-row__actor">{{ props.actor|status_label(true) }}</span>
         {% endif %}
         {% if props.action is defined %}
             <code class="fa-audit-row__action">{{ props.action }}</code>

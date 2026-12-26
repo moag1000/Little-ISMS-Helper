@@ -63,13 +63,15 @@
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex align-items-start gap-2 mb-2">
                             <i class="fa-icon fa-icon--bell text-primary mt-1" aria-hidden="true"></i>
-                            <h3 class="h6 mb-0">{{ template.name }}</h3>
+                            {% set _nk = 'notification.template.name.' ~ template.templateKey %}{% set _nl = _nk|trans({}, 'notification') %}
+                            <h3 class="h6 mb-0">{{ _nl != _nk ? _nl : template.name }}</h3>
                         </div>
                         <p class="text-muted small flex-grow-1">
                             {{ ('notification.template.desc.' ~ template.templateKey)|trans({}, 'notification') }}
                         </p>
                         <div class="d-flex align-items-center justify-content-between mt-3">
-                            <span class="fa-status-pill fa-status-pill--neutral">{{ template.defaultEventType }}</span>
+                            {% set _ek = 'notification.template.event.' ~ template.defaultEventType %}{% set _el = _ek|trans({}, 'notification') %}
+                            <span class="fa-status-pill fa-status-pill--neutral">{{ _el != _ek ? _el : template.defaultEventType }}</span>
                             <form method="post"
                                   action="{{ path('admin_notification_template_apply', { id: template.id }) }}"
                                   data-controller="notification-template-picker">

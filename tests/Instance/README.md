@@ -84,6 +84,7 @@ darf, antwortet 403 und zählt als besucht, axe läuft nur auf Seiten mit Antwor
   selbst sich unterscheidet. Ein Hash des Markups je Seite sparte im ersten Messlauf nur 20 von 360 Läufen und wurde verworfen.
   Das Ergebnis nennt `numbers.loadSeconds` und `axeSeconds`. Gemessen (Lauf 47284003107, alle 482 Seiten): Browser-Schritt 32 Minuten (Laden 19, axe 11), ganzer Job 65 von 90 Minuten. Der Schritt hat ein eigenes Limit von 50 Minuten und `browser.json`
   wird nach jedem Konto geschrieben, ein Abbruch verliert Zusammenfassung und Hochladen also nicht (die Abdeckungsprüfung färbt ihn rot);
+- rohe Wörter im sichtbaren Text (jede Rolle, jede Seite, ohne `code`/`pre`): ein nicht übersetzter Schlüssel (`risk.status.in_treatment`), ein gespeicherter Wert (`in_progress`) oder ein englisches Statuswort aus `translations/status_words.*` ist rot (Ausnahmen: `rawWordsKnown` in `budgets.json`, nur mit Grund);
 - axe WCAG 2.2 AA in hell und dunkel (Ratsche `axeKnown` in `budgets.json`: leer, ein Fund ist rot);
 - **Reflow bei 320 px** (WCAG 1.4.10): die Seite selbst darf nicht seitwärts scrollen; Tabellen scrollen im eigenen Container.
   Ratsche `reflowKnown` (Seitenschlüssel), die nur kleiner wird; Fundstelle (Element) steht im Ergebnis;

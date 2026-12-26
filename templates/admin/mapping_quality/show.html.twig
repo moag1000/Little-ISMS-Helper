@@ -28,7 +28,7 @@
         status: _status,
         facts: [
             { label: 'admin.mapping_quality.mqs_score'|trans({}, 'admin'), value: mapping.qualityScore is not null ? mapping.qualityScore ~ ' / 100' : null },
-            { label: 'admin.mapping_quality.field.confidence'|trans({}, 'admin'), value: mapping.confidence },
+            { label: 'admin.mapping_quality.field.confidence'|trans({}, 'admin'), value: mapping.confidence|status_label },
             { label: 'show.status.version'|trans({}, 'messages'), value: 'v' ~ mapping.version },
             { label: 'show.status.valid_until'|trans({}, 'messages'), value: mapping.validUntil ? mapping.validUntil|fa_date : null },
         ],

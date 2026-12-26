@@ -70,6 +70,12 @@ quick_fix:
         step_migrations: 'Migrations'
         step_workflows: 'Approval chains'
         step_uploads: 'Uploads'
+        step_defaults: 'Organisation defaults'
+        step_installation_defaults: 'Installation defaults'
+        step_policy_templates: 'Policy templates'
+        step_kritis_catalogue: 'KRITIS catalogue'
+        step_iso22301_catalogue: 'ISO 22301 catalogue'
+        step_derived_mappings: 'Derived mappings'
         button: 'Run update steps now'
         flash:
             ok: 'Update steps completed.'

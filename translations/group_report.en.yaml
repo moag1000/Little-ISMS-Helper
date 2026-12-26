@@ -97,10 +97,10 @@ group_report:
         stat:
             total: 'Visible incidents'
         severity:
-            critical: 'critical'
-            high: 'high'
-            medium: 'medium'
-            low: 'low'
+            critical: 'Critical'
+            high: 'High'
+            medium: 'Medium'
+            low: 'Low'
         col:
             detected_at: 'Detected'
             incident: 'Incident'

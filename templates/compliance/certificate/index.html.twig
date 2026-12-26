@@ -52,7 +52,7 @@
                             <td class="fa-table__cell">{{ cert.frameworkCode }}</td>
                             <td class="fa-table__cell">{{ cert.certBody }}</td>
                             <td class="fa-table__cell">{{ cert.validUntil|fa_date }}</td>
-                            <td class="fa-table__cell">{{ cert.status }}</td>
+                            <td class="fa-table__cell">{{ cert.status|status_label }}</td>
                         </tr>
                     {% endfor %}
                 {% endblock %}

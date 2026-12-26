@@ -31,7 +31,7 @@
                 <div class="fa-audit-row{% if log.isSealed is defined and log.isSealed %} fa-audit-row--sealed{% endif %}">
                     <span class="fa-audit-row__ts">{{ log.createdAt|fa_datetime }}</span>
                     <span class="fa-audit-row__sev fa-audit-row__sev--{% if log.action in ['create', 'read'] %}info{% elseif log.action == 'update' %}warning{% elseif log.action in ['error', 'failed'] %}danger{% else %}critical{% endif %}"></span>
-                    <span class="fa-audit-row__actor">{{ log.userName|default('System') }}</span>
+                    <span class="fa-audit-row__actor">{{ log.userName|default('System')|status_label(true) }}</span>
                     <span class="fa-audit-row__action">{{ log.action|upper }}</span>
                     <span class="fa-audit-row__target">{{ log.entityType|default(entityType) }}#{{ log.entityId|default('') }}</span>
                     <span class="fa-audit-row__hash">{{ log.hash is defined ? log.hash|slice(0, 12) : '' }}</span>

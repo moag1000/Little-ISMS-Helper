@@ -337,7 +337,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
                 'required' => false,
                 'disabled' => true,
                 'help' => 'risk.help.decision_approved_by_action',
-                'placeholder' => 'common.please_select',
+                'placeholder' => '—',
             ])
             // @intentional-bind: shown read-only, disabled fields are not submitted, the action's value stays
             ->add('decisionApprovalDate', DateType::class, [

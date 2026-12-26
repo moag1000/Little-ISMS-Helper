@@ -88,7 +88,7 @@ final class ManagementReviewType extends AbstractType implements SectionMapInter
             ->add('reviewedBy', OwnerUserType::class, [
                 'label' => 'management_review.field.reviewed_by',
                 'choice_label' => fn (User $user): string => $user->getFirstName() . ' ' . $user->getLastName(),
-                'placeholder' => 'common.please_select',
+                'placeholder' => '—',
                 'required' => false,
                 'help' => 'management_review.help.reviewed_by',
             ])

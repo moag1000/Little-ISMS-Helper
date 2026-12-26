@@ -51,7 +51,7 @@
                 <select name="state" id="state" class="form-select fa-cyber-input__field">
                     <option value="">{{ 'admin.mapping_quality.filter.all'|trans({}, 'admin') }}</option>
                     {% for s in lifecycleStates %}
-                        <option value="{{ s }}" {% if filterState == s %}selected{% endif %}>{{ s }}</option>
+                        <option value="{{ s }}" {% if filterState == s %}selected{% endif %}>{{ s|status_label }}</option>
                     {% endfor %}
                 </select>
             </div>

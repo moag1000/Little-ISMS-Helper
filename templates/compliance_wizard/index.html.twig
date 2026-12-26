@@ -61,9 +61,9 @@
                         <small class="text-muted d-block mb-1">{{ 'wizard.recommended_modules'|trans({}, 'wizard') }}:</small>
                         {% for mod in wizard.recommended_modules %}
                             {% if mod in active_modules %}
-                                {% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', class: 'me-1', content: mod } %}
+                                {% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', class: 'me-1', content: module_name(mod, mod|replace({"_": " "})|capitalize) } %}
                             {% else %}
-                                {% include '_components/_badge.html.twig' with { variant: 'warning', icon: 'status-warning', class: 'me-1', content: mod } %}
+                                {% include '_components/_badge.html.twig' with { variant: 'warning', icon: 'status-warning', class: 'me-1', content: module_name(mod, mod|replace({"_": " "})|capitalize) } %}
                             {% endif %}
                         {% endfor %}
                     </div>

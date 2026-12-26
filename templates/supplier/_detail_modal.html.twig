@@ -22,7 +22,7 @@
         <div class="fa-drawer__section">
             {% set _criticality = supplier_criticality(supplier) %}
             {% include '_components/_badge.html.twig' with { variant: _criticality.tone, content: _criticality.label } %}
-            <span class="{{ badge_status(supplier.status) }}">{{ supplier.status }}</span>
+            <span class="{{ badge_status(supplier.status) }}">{{ supplier.status|status_label }}</span>
             {% if supplier.isDoraRelevant %}
                 {% include '_components/_badge.html.twig' with { variant: 'info', content: 'DORA' } %}
             {% endif %}

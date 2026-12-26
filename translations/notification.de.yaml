@@ -186,7 +186,29 @@ notification:
         flash:
             applied: 'Vorlage „%template%" wurde als neue Regel übernommen. Bitte prüfen und aktivieren.'
             no_tenant: 'Kein Organisation zugeordnet – Vorlage kann nicht übernommen werden.'
+        name:
+            tier1:
+                databreach_high_to_ciso_webhook: 'CISO per Webhook bei hoher Datenpanne'
+                incident_high_to_security_email: 'Sicherheitsteam per E-Mail bei hohem Vorfall'
+                databreach_24h_unsolved_to_dpo_email: 'Datenschutzbeauftragte per E-Mail bei Datenpanne über 24 Stunden'
+                risk_exceeds_appetite_to_owner_email: 'Risikoeigner per E-Mail bei Überschreitung der Risikobereitschaft'
+                workflow_step_completed_to_auditor_webhook: 'Revision per Webhook bei abgeschlossenem Freigabeschritt'
+                control_overdue_to_ciso_inapp: 'CISO in der App bei überfälligem Maßnahmennachweis'
+        event:
+            'data_breach.created': 'Datenpanne angelegt'
+            'incident.created': 'Vorfall angelegt'
+            'data_breach.sla.approaching': 'Frist einer Datenpanne läuft ab'
+            'risk.exceeds_appetite': 'Risiko über Risikobereitschaft'
+            'workflow.step.completed': 'Freigabeschritt abgeschlossen'
+            'control.verification.overdue': 'Maßnahmennachweis überfällig'
         desc:
+            tier1:
+                databreach_high_to_ciso_webhook: 'Meldet Datenpannen mit hohem Schweregrad per Webhook an die Informationssicherheitsleitung.'
+                incident_high_to_security_email: 'Schreibt dem Sicherheitsteam per E-Mail, sobald ein Vorfall hoch oder kritisch ist.'
+                databreach_24h_unsolved_to_dpo_email: 'Erinnert den Datenschutzbeauftragten per E-Mail, wenn eine Datenpanne nach 24 Stunden noch offen ist.'
+                risk_exceeds_appetite_to_owner_email: 'Schreibt dem Risikoeigner per E-Mail, wenn sein Risiko die Risikobereitschaft überschreitet.'
+                workflow_step_completed_to_auditor_webhook: 'Meldet abgeschlossene Freigabeschritte per Webhook an die Revision.'
+                control_overdue_to_ciso_inapp: 'Zeigt der Informationssicherheitsleitung in der App an, wenn der Wirksamkeitsnachweis einer Maßnahme überfällig ist.'
             incident_high_severity: 'Löst bei Vorfällen mit Schweregrad Hoch oder Kritisch sofort eine Benachrichtigung aus.'
             data_breach_72h: 'Gemäß Art. 33 DSGVO innerhalb von 72 Stunden nach Entdeckung einer Datenpanne benachrichtigen.'
             risk_critical: 'Benachrichtigt, sobald ein Risiko den Kritisch-Schwellwert überschreitet.'

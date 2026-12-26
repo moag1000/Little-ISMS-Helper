@@ -93,14 +93,14 @@ group_report:
         subtitle: 'Cross-Posting aus dem Subtree von %root% — Töchter mit Opt-out bleiben verborgen.'
         intro: 'Default: Incidents aus Töchtern sind für den Konzern-Krisenstab <strong>sichtbar</strong>. Eine Tochter kann <code>visible_to_holding = false</code> setzen (z. B. HR-Fall, der nicht zur Mutter soll). Diese Zeilen erscheinen hier nicht — die Anzahl der Opt-outs wird bewusst <strong>nicht</strong> ausgewiesen, damit die Vertraulichkeit der Tochter gewahrt bleibt.'
         own: 'eigen'
-        none: 'Keine Incidents im sichtbaren Scope.'
+        none: 'Keine Vorfälle im sichtbaren Bereich.'
         stat:
-            total: 'Sichtbare Incidents'
+            total: 'Sichtbare Vorfälle'
         severity:
-            critical: 'critical'
-            high: 'high'
-            medium: 'medium'
-            low: 'low'
+            critical: 'Kritisch'
+            high: 'Hoch'
+            medium: 'Mittel'
+            low: 'Niedrig'
         col:
             detected_at: 'Erkannt'
             incident: 'Vorfall'

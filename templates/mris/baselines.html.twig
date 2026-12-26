@@ -60,7 +60,7 @@
                         {% block card_body %}
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <code class="small text-muted">{{ baseline.id }}</code>
-                                {% include '_components/_badge.html.twig' with { variant: 'info', content: baseline.industry } %}
+                                {% include '_components/_badge.html.twig' with { variant: 'info', content: baseline.industry|industry_label } %}
                             </div>
                             <h2 class="h5 mb-2">{{ baseline.name }}</h2>
                             <p class="small text-muted mb-3" style="white-space: pre-line;">{{ baseline.description }}</p>

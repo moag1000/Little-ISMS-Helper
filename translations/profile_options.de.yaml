@@ -1,0 +1,12 @@
+profile_option:
+    option:
+        '3tier': 'Drei Stufen'
+        '4tier': 'Vier Stufen'
+        'tisax_4tier': 'Vier Stufen nach TISAX'
+        'all': 'Alle Konten'
+        'none': 'Keine'
+        'privileged_only': 'Nur privilegierte Konten'
+        'privileged_external': 'Privilegierte Konten und Zugriff von außen'
+        'single_ciso': 'Freigabe durch den CISO allein'
+        'dual': 'Freigabe durch zwei Personen'
+        'dual_signoff': 'Freigabe durch zwei Personen mit getrennter Unterschrift'

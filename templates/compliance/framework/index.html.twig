@@ -62,7 +62,7 @@
                 <select name="industry" id="filter-industry" class="form-select fa-cyber-input__field">
                     <option value="">{{ 'common.all'|trans({}, 'messages') }}</option>
                     {% for industry in industries %}
-                        <option value="{{ industry }}" {{ filters.industry == industry ? 'selected' }}>{{ industry }}</option>
+                        <option value="{{ industry }}" {{ filters.industry == industry ? 'selected' }}>{{ industry|industry_label }}</option>
                     {% endfor %}
                 </select>
             </div>

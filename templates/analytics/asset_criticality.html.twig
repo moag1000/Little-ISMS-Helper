@@ -247,7 +247,7 @@
                             </a>
                         </td>
                         <td class="fa-table__cell"><small>{{ asset.asset_type }}</small></td>
-                        <td class="fa-table__cell fa-table__cell--center">{{ asset.criticality }}</td>
+                        <td class="fa-table__cell fa-table__cell--center">{{ asset.criticality|status_label }}</td>
                         <td class="fa-table__cell fa-table__cell--center">{{ asset.historical_incidents }}</td>
                         <td class="fa-table__cell fa-table__cell--center">{{ asset.incident_probability }}%</td>
                         <td class="fa-table__cell">

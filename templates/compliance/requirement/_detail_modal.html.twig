@@ -21,7 +21,7 @@
         <div class="fa-drawer__section">
             {% include '_components/_badge.html.twig' with { variant: 'secondary', content: requirement.requirementId } %}
             {% if requirement.priority %}
-                <span class="{{ badge_priority(requirement.priority) }}">{{ requirement.priority }}</span>
+                <span class="{{ badge_priority(requirement.priority) }}">{{ requirement.priority|status_label }}</span>
             {% endif %}
             {% if fulfillment %}
                 {% include '_components/_badge.html.twig' with { variant: 'info', content: fulfillment.status } %}

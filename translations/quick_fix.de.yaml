@@ -70,6 +70,12 @@ quick_fix:
         step_migrations: 'Migrationen'
         step_workflows: 'Freigabeketten'
         step_uploads: 'Uploads'
+        step_defaults: 'Voreinstellungen der Organisationen'
+        step_installation_defaults: 'Voreinstellungen der Installation'
+        step_policy_templates: 'Richtlinienvorlagen'
+        step_kritis_catalogue: 'KRITIS-Katalog'
+        step_iso22301_catalogue: 'Katalog ISO 22301'
+        step_derived_mappings: 'Abgeleitete Zuordnungen'
         button: 'Update-Schritte jetzt ausführen'
         flash:
             ok: 'Update-Schritte ausgeführt.'
