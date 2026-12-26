@@ -50,7 +50,7 @@ final readonly class PasswordLinkService
     /** True when a link can be sent to this account at all (local password account, active). */
     public function canReceiveLink(User $user): bool
     {
-        return $user->isActive()
+        return \App\Security\UserChecker::refusal($user) === null
             && $user->getEmail() !== null
             && !$user->isAzureUser()
             && $user->getSsoProvider() === null
@@ -101,10 +101,12 @@ final readonly class PasswordLinkService
             return;
         }
         $expires = $user->getPasswordLinkExpiresAt();
-        $window = new \DateInterval('PT' . self::RESEND_AFTER_MINUTES . 'M');
+        $resetEnd = $this->clock->now()->add(new \DateInterval('PT' . self::RESET_HOURS . 'H'));
+        // A reset link issued within the last minutes expires between (now + 2 h - 5 min) and (now + 2 h): no second mail.
+        // A longer invitation link does not count; asking for a reset still sends one.
         if ($expires !== null && $user->getPasswordLinkHash() !== null
-            && $expires > $this->clock->now()->add(new \DateInterval('PT' . self::RESET_HOURS . 'H'))->sub($window)) {
-            return; // a link went out a moment ago
+            && $expires <= $resetEnd && $expires > $resetEnd->sub(new \DateInterval('PT' . self::RESEND_AFTER_MINUTES . 'M'))) {
+            return;
         }
         $this->issue($user, self::RESET_HOURS, 'reset', 'self-service');
     }

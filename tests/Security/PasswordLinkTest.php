@@ -156,6 +156,33 @@ final class PasswordLinkTest extends WebTestCase
         self::assertSame('none', $this->links->provisionAccess($external, null, 'admin'));
     }
 
+    #[Test]
+    public function anyOtherPasswordChangeEndsTheLinkAndAnExpiredAccountGetsNone(): void
+    {
+        $user = $this->user('local');
+        $this->links->invite($user, 'admin');
+        $token = $this->tokenFromMail();
+        $user->setPassword('another-hash');
+        $this->em->flush();
+        $this->client->request('GET', '/de/password/set/' . $token);
+        self::assertResponseStatusCodeSame(404, 'a password set another way kills the link');
+
+        $expired = $this->user('local');
+        $expired->setAccessExpiresAt(new \DateTimeImmutable('-1 day'));
+        $this->em->flush();
+        self::assertFalse($this->links->canReceiveLink($expired));
+    }
+
+    #[Test]
+    public function aResetStillGoesOutWhileAnInvitationIsOpen(): void
+    {
+        $user = $this->user('local');
+        $this->links->invite($user, 'admin');
+        self::getContainer()->get('mailer.message_logger_listener')->reset();
+        $this->links->requestReset($user->getEmail());
+        self::assertCount(1, self::getMailerMessages());
+    }
+
     private function tenant(): Tenant
     {
         $tenant = new Tenant();

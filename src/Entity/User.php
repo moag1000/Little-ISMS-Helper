@@ -365,6 +365,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(?string $password): static
     {
         $this->password = $password;
+        // Any new password (profile, administrator, import, restore) ends an open invitation or reset link.
+        $this->passwordLinkHash = null;
+        $this->passwordLinkExpiresAt = null;
+
         return $this;
     }
 
@@ -437,6 +441,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsActive(bool $isActive): static
     {
         $this->isActive = $isActive;
+        if (!$isActive) {
+            $this->passwordLinkHash = null;
+            $this->passwordLinkExpiresAt = null;
+        }
+
         return $this;
     }
 

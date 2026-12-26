@@ -33,14 +33,14 @@ final class PasswordLinkController extends AbstractController
     ) {
     }
 
-    #[IsCsrfTokenValid('password_forgot')]
+    #[IsCsrfTokenValid('password_forgot', methods: ['POST'])]
     #[Route('/password/forgot', name: 'app_password_forgot', methods: ['GET', 'POST'])]
     public function forgot(Request $request): Response
     {
         $sent = false;
         if ($request->isMethod('POST')) {
             $email = $request->request->getString('email');
-            $limit = $this->passwordResetLimiter->create('reset-' . hash('sha256', mb_strtolower($email)) . '-' . ($request->getClientIp() ?? ''))->consume(1);
+            $limit = $this->passwordResetLimiter->create('reset-' . hash('sha256', mb_strtolower(trim($email))))->consume(1);
             if ($limit->isAccepted() && $email !== '') {
                 $this->links->requestReset($email);
             }
@@ -50,7 +50,7 @@ final class PasswordLinkController extends AbstractController
         return $this->render('security/password_forgot.html.twig', ['sent' => $sent]);
     }
 
-    #[IsCsrfTokenValid('password_set')]
+    #[IsCsrfTokenValid('password_set', methods: ['POST'])]
     #[Route('/password/set/{token}', name: 'app_password_set', methods: ['GET', 'POST'], requirements: ['token' => '[A-Za-z0-9]{16,128}'])]
     public function set(Request $request, string $token): Response
     {
