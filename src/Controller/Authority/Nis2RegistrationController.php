@@ -33,11 +33,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *  GET  /authority/nis2-registration/edit    — edit form
  *  POST /authority/nis2-registration/edit    — save form
  *  GET  /authority/nis2-registration/export  — download BSI-Portal JSON
- *  POST /authority/nis2-registration/mark-reported — admin confirms BSI submission
+ *  POST /authority/nis2-registration/mark-reported — the people the deadline reaches confirm the BSI submission
  *
  * Module gate: nis2_dora
  * RBAC: ROLE_MANAGER or a named contact of the profile for VIEW/EDIT/EXPORT;
- * ROLE_ADMIN for MARK_REPORTED
+ * the same people for MARK_REPORTED (whoever the deadline reaches closes it)
  */
 // @no-module-gate-required: every action checks nis2_dora (the duty's module; the profile rows are hub data of eu_authority_reporting)
 // @no-methods-required — class-level path prefix, methods declared per action
@@ -198,7 +198,6 @@ final class Nis2RegistrationController extends AbstractController
     // ─── Mark Reported ────────────────────────────────────────────────────────
 
     #[Route('/mark-reported', name: 'mark_reported', methods: ['POST'])]
-    #[IsGranted('ROLE_ADMIN')]
     #[IsCsrfTokenValid('nis2_mark_reported')]
     public function markReported(Request $request): Response
     {

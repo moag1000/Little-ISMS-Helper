@@ -250,8 +250,8 @@
                     </div>
                 </div>
 
-                {# Mark Reported Form — ROLE_ADMIN only #}
-                {% if is_granted('ROLE_ADMIN') %}
+                {# Mark Reported Form — whoever the deadline reaches (voter) #}
+                {% if is_granted('mark_reported', profile) %}
                 <hr class="my-3">
                 <form method="post"
                       action="{{ path('nis2_registration_mark_reported') }}"
