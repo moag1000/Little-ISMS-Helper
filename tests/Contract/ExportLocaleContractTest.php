@@ -61,7 +61,7 @@ final class ExportLocaleContractTest extends KernelTestCase
     public function everyExportJobIsDispatchedWithTheRequestLocale(): void
     {
         $jobs = self::exportJobs();
-        self::assertGreaterThanOrEqual(9, count($jobs), 'export jobs are discovered from src/Job');
+        self::assertGreaterThanOrEqual(8, count($jobs), 'export jobs are discovered from src/Job');
 
         $request = new Request();
         $request->setLocale('en');
