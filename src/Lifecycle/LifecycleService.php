@@ -71,7 +71,7 @@ final class LifecycleService implements LifecycleTransitionInterface
             $automatic,
         );
 
-        $current = (string) $entity->getStatus();
+        $current = StatusValue::of($entity);
 
         try {
             $workflow->apply($entity, $transitionName, [

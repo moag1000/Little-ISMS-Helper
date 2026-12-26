@@ -10,6 +10,7 @@ use App\Entity\User;
 use App\Exception\BusinessRule\BusinessRuleException;
 use App\Lifecycle\Config\LifecycleConfigResolverInterface;
 use App\Lifecycle\EntityTypeRegistry;
+use App\Lifecycle\StatusValue;
 use App\Lifecycle\EventListener\FourEyesValidator;
 use App\Lifecycle\Exception\ReasonRequiredException;
 use App\Lifecycle\InvalidTransitionException;
@@ -79,7 +80,7 @@ final class LifecycleCountersign
         ?User $designatedApprover = null,
     ): FourEyesApprovalRequest {
         $workflow = $this->workflowRegistry->get($entity, $workflowName);
-        $current = method_exists($entity, 'getStatus') ? (string) $entity->getStatus() : '';
+        $current = StatusValue::of($entity);
         if (!$workflow->can($entity, $transitionName)) {
             throw new InvalidTransitionException(
                 message: sprintf('Transition "%s" is not possible in state "%s".', $transitionName, $current),

@@ -310,7 +310,9 @@ class RiskAcceptanceWorkflowServiceTest extends TestCase
         // of directly. The mock transition() is a no-op; verify the surrounding logic is correct.
 
         $this->entityManager->expects($this->once())->method('persist')->with($risk);
-        $this->entityManager->expects($this->once())->method('flush');
+        // Approval fields and new status are stored by the one flush inside the transition, never separately
+        // (a flush here first left "approved" on a risk that stayed "assessed" when the transition failed).
+        $this->entityManager->expects($this->never())->method('flush');
         // Verify LifecycleService::transition() is called with the 'accept' transition name.
         $this->lifecycleService->expects($this->once())->method('transition')->with(
             $risk,

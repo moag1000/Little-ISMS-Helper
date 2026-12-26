@@ -141,7 +141,7 @@ final class WriteRuleGuard implements ResetInterface
             return [];
         }
         $changeSet = $uow->getEntityChangeSet($record);
-        $before = (string) ($changeSet['status'][0] ?? $record->getStatus());
+        $before = \App\Lifecycle\StatusValue::text($changeSet['status'][0] ?? $record->getStatus());
         if (!in_array($before, $this->deletionPolicy->endStatesOf($record::class), true)) {
             return [];
         }
