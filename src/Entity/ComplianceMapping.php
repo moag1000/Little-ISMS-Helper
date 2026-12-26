@@ -18,6 +18,10 @@ use Symfony\Component\Validator\Constraints as Assert;
  * Shows how fulfilling one requirement (source) satisfies another (target)
  */
 #[ORM\Entity(repositoryClass: ComplianceMappingRepository::class)]
+#[Assert\Expression(
+    'this.getSourceRequirement() === null or this.getSourceRequirement() !== this.getTargetRequirement()',
+    message: 'compliance_mapping.validation.same_requirement',
+)]
 class ComplianceMapping
 {
     /**

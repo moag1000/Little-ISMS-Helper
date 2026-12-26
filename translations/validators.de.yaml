@@ -267,6 +267,7 @@ compliance_requirement:
         fulfillment_percentage_range: 'Der Erfüllungsgrad muss zwischen {{ min }} und {{ max }} liegen.'
 compliance_mapping:
     validation:
+        same_requirement: 'Quelle und Ziel müssen verschiedene Anforderungen sein.'
         source_requirement_required: 'Bitte wählen Sie eine Quell-Anforderung aus.'
         target_requirement_required: 'Bitte wählen Sie eine Ziel-Anforderung aus.'
         mapping_type_required: 'Bitte wählen Sie einen Mapping-Typ aus.'

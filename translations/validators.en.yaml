@@ -267,6 +267,7 @@ compliance_requirement:
         fulfillment_percentage_range: 'The fulfillment percentage must be between {{ min }} and {{ max }}.'
 compliance_mapping:
     validation:
+        same_requirement: 'Source and target must be different requirements.'
         source_requirement_required: 'Please select a source requirement.'
         target_requirement_required: 'Please select a target requirement.'
         mapping_type_required: 'Please select a mapping type.'
