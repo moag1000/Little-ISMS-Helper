@@ -15,7 +15,15 @@ final class NonNullablePropertyEmptyDataTest extends TestCase
 {
     private function factory(): FormFactoryInterface
     {
-        return Forms::createFormFactoryBuilder()->addTypeExtension(new NonNullablePropertyEmptyDataExtension(new class implements \Symfony\Contracts\Translation\TranslatorInterface { public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string { return $id; } public function getLocale(): string { return 'de'; } }))->getFormFactory();
+        return Forms::createFormFactoryBuilder()->addTypeExtension(new NonNullablePropertyEmptyDataExtension(new class () implements \Symfony\Contracts\Translation\TranslatorInterface {
+            public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
+            {
+                return $id;
+            } public function getLocale(): string
+            {
+                return 'de';
+            }
+        }))->getFormFactory();
     }
 
     #[Test]
