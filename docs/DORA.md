@@ -227,7 +227,7 @@ oder Vorbereitung der Meldung.
 `DoraRoiCsvExporter` erzeugt das ZIP nach den Regeln der EBA und den Vorlagen der Durchführungsverordnung
 (EU) 2024/2956: Stand 31.12. des Vorjahres (`DoraRoiReferenceDate`), Dateiname und Wurzelordner nach ESA-Schema,
 `FilingIndicators.csv` mit `true` für jede Vorlage, Spaltenköpfe und Auswahlwerte aus `config/dora_roi/` (EBA-Taxonomie 4.4.2,
-Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02 (Art des Unternehmens, Bilanzsumme und Behörde aus den Organisationseinstellungen, Hierarchie „gehört keiner Gruppe an“), B_05.01, B_06.01 (Funktionen aus Geschäftsprozessen, siehe unten); die übrigen
+Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02 (Art des Unternehmens, Bilanzsumme und Behörde aus den Organisationseinstellungen, Hierarchie „gehört keiner Gruppe an“), B_05.01, B_06.01 (Funktionen aus Geschäftsprozessen), B_02.01, B_02.02, B_03.01, B_03.02, B_04.01 (Vertrag am Lieferanten, siehe unten); die übrigen
 Vorlagen stehen leer mit ihren Spalten, bis das Datenmodell sie trägt. Lücken meldet `gaps()`. Belege und Ablehnungsklassen:
 `.claude/skills/isms-specialist/DORA_REGISTER_EXPORT.md`.
 
@@ -236,6 +236,13 @@ Vorlagen stehen leer mit ihren Spalten, bis das Datenmodell sie trägt. Lücken 
 zählt als 1) kommen aus dem Prozess; neu sind nur die zugelassene Tätigkeit, kritisch/wichtig, Begründung (höchstens 300 Zeichen), Datum der
 letzten Bewertung und Folgen eines Ausfalls. Die Funktions-ID ist „F“ plus Prozessnummer. Ein nicht bewertetes Feld bleibt leer und erscheint als
 Lücke (`missing_function_*`), es wird nie als „Nein“ geschrieben.
+
+**Verträge (B_02.01 bis B_04.01):** Der Vertrag steht am Lieferanten (Abschnitt „DORA-Register: Vertrag“, nur Organisationen mit
+DORA-Kategorie): Kennnummer, Art, Dienstleistungsart (Anhang III), Kosten, Fristen, Länder, Datenspeicherung, Sensibilität, Abhängigkeit und die
+unterstützten Funktionen. Beginn und Ende sind die vorhandenen Vertragsdaten (offenes Ende → `9999-12-31`). Unterzeichnendes und nutzendes
+Unternehmen sind die Organisation selbst, B_03.01, B_03.02 und B_04.01 entstehen ohne eigene Eingabe. Grenze: **ein Vertrag je Lieferant**;
+mehrere Verträge desselben Dienstleisters braucht eine eigene Tabelle und ist noch nicht gebaut. Die Pflichtfelder bei kritischen oder wichtigen
+Funktionen (Fristen, Länder, Abhängigkeit, Speicherung) meldet der Export nur dann als Lücke, wenn eine unterstützte Funktion so bewertet ist.
 
 ### 9.2 XBRL (Sprint 8 + Sprint 9 — Bundesbank/BaFin-Submission)
 

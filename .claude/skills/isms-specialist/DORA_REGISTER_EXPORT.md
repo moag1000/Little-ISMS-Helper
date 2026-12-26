@@ -67,3 +67,11 @@ als `unconfirmed_code` und damit in der Vorab-Prüfung.
 Quelle ist `BusinessProcess` (Haken `doraFunction`, Felder in `BusinessProcessDoraFunctionTrait`). Name, RTO, RPO kommen vom Prozess
 (Stunden; unter 1 → „1“). „Kritisch oder wichtig“ ist dreiwertig: nicht bewertet bleibt leer und wird zur Lücke, nie „Nein“.
 Codes (Ja/Nein, Folgen) nur über die Bezeichnung der Liste (`codeByLabel`), nicht über die Stelle. Funktions-ID: „F“ + Prozess-ID.
+
+## B_02.01 bis B_04.01 Verträge (am Lieferanten)
+
+Quelle ist `Supplier` (`SupplierDoraContractTrait`), umgesetzt in `DoraRoiContractTables`. Ein Vertrag je Lieferant: Kennnummer ist der Schlüssel
+aller Vertragsvorlagen, ohne sie entsteht keine Zeile. B_03.01 und B_04.01 tragen die LEI der Organisation, B_04.01 „not a branch“ (über die Bezeichnung).
+Die Auswahllisten für Art, Dienstleistung (Anhang III) und Kündigungsgrund liegen als Konstanten an der Entity; ein Test hält sie gleich der Taxonomie.
+Die Pflichtfelder „bei kritischer oder wichtiger Funktion“ (Fristen, Länder, Speicherung, Abhängigkeit) sind nur dann Lücke, wenn eine unterstützte
+Funktion als kritisch bewertet ist. Art „nachfolgend oder zugehörig“ braucht die übergeordnete Kennnummer, die nicht erfasst wird: Lücke.
