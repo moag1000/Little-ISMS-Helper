@@ -26,7 +26,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\Entity\Trait\IsmsScopeTrait;
 use App\Entity\Trait\SupplierContactPersonTrait;
-use App\Entity\Trait\SupplierDoraContractTrait;
 use App\Entity\Trait\SupplierSubcontractorsTrait;
 
 /**
@@ -82,7 +81,7 @@ class Supplier
 {
     use SupplierContactPersonTrait;
     use IsmsScopeTrait;
-    use SupplierSubcontractorsTrait, SupplierDoraContractTrait;
+    use SupplierSubcontractorsTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
