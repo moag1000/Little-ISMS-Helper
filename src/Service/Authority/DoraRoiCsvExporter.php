@@ -76,7 +76,7 @@ final class DoraRoiCsvExporter
             [[
                 $tenant->getLegalName() ?? $tenant->getName() ?? 'Unknown Entity',
                 $tenant->getLeiCode() ?? 'N/A',
-                $reportingDate->format('Y') . '-12-31',
+                DoraRoiReferenceDate::forExportDay($reportingDate)->format('Y-m-d'),
                 $currency,
             ]],
         );
@@ -325,7 +325,7 @@ final class DoraRoiCsvExporter
             'reporting' => [
                 'entity'         => $tenant->getLegalName() ?? $tenant->getName(),
                 'lei'            => $tenant->getLeiCode() ?? 'N/A',
-                'referenceDate'  => $date->format('Y') . '-12-31',
+                'referenceDate'  => DoraRoiReferenceDate::forExportDay($date)->format('Y-m-d'),
                 'currency'       => $currency,
                 'generatedAt'    => $date->format('c'),
             ],
