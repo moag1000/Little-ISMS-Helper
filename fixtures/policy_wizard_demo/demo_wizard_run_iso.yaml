@@ -17,7 +17,7 @@ wizard_run:
         - 'IT-Sicherheit'
         - 'IT-Operations'
         - 'Personalwesen'
-        - 'Geschaeftsfuehrung'
+        - 'Geschäftsführung'
     targeted_topics: null
     finding_reference: null
     error_message: null
@@ -38,15 +38,15 @@ inputs:
     welcome_standards:
         adopted_standards: ['iso27001']
         skipped_standards_with_reason:
-            dora: 'Nicht im Anwendungsbereich - kein FinServ-Geschaeft auf Holding-Ebene.'
+            dora: 'Nicht im Anwendungsbereich - kein FinServ-Geschäft auf Holding-Ebene.'
             bsi: 'Nicht im Anwendungsbereich - keine KRITIS-Klassifikation.'
 
     organisation_scope:
         legal_name: 'Demo Industrial Holding GmbH'
-        scope_statement: 'Alle ISMS-relevanten Geschaeftsprozesse der Demo Industrial Holding GmbH am Standort Muenchen, einschliesslich IT-Operations, Personalwesen und Geschaeftsfuehrung. Standorte ausserhalb Muenchens sowie Tochtergesellschaften (insbesondere Demo Financial Services GmbH) sind ueber separate Tenants abgebildet.'
+        scope_statement: 'Alle ISMS-relevanten Geschäftsprozesse der Demo Industrial Holding GmbH am Standort München, einschließlich IT-Operations, Personalwesen und Geschäftsführung. Standorte außerhalb Münchens sowie Tochtergesellschaften (insbesondere Demo Financial Services GmbH) sind über separate Tenants abgebildet.'
         sites:
-            - 'Hauptstrasse 12, 80331 Muenchen'
-            - 'Lagerstrasse 4, 80339 Muenchen'
+            - 'Hauptstraße 12, 80331 München'
+            - 'Lagerstraße 4, 80339 München'
         kritis_flag: false
         regulated_finance: false
 
@@ -67,7 +67,7 @@ inputs:
     operational_baselines:
         logging_enabled: true
         logging_retention_months: 12
-        backup_strategy: '3-2-1 mit taeglichen Snapshots, woechentlichem Off-Site Tape'
+        backup_strategy: '3-2-1 mit täglichen Snapshots, wöchentlichem Off-Site Tape'
         backup_rto_hours: 8
         backup_rpo_hours: 4
         mfa_enforced: true
@@ -86,7 +86,7 @@ inputs:
         sandbox_preview_run: false
         confirmed_at: '2026-04-12T11:35:00+02:00'
         confirmed_by: 'isb@demo-industrial.example'
-        rationale: 'Vollstaendige Erstgenerierung des ISMS-Regelwerks vor Internem Audit Q3/2026. Climate-Change-Wording, A.6.3 Acknowledgement-Workflow und Konzern-Default-Vererbung explizit aktiviert.'
+        rationale: 'Vollständige Erstgenerierung des ISMS-Regelwerks vor Internem Audit Q3/2026. Climate-Change-Wording, A.6.3 Acknowledgement-Workflow und Konzern-Default-Vererbung explizit aktiviert.'
 
 generated_documents:
     -   filename: 'isms-leitlinie-v4.pdf'

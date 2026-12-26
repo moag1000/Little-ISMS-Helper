@@ -356,7 +356,7 @@ policy:
 
                     | Zone | Beschreibung | Zutrittskontrolle |
                     |---|---|---|
-                    | 0 — Aussen | Perimeter, Zaun, Begrünung | CCTV, Bewegungssensoren |
+                    | 0 — Außen | Perimeter, Zaun, Begrünung | CCTV, Bewegungssensoren |
                     | 1 — Gebäude | Eingang, Lobby | Empfang, Vereinzelungsanlage |
                     | 2 — Office | Arbeitsplatzbereiche | Badge + PIN |
                     | 3 — RZ-Vorbereich | Operator-Räume | MFA + Begleitpflicht Externe |

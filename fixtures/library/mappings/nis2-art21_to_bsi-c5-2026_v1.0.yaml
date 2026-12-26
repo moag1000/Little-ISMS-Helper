@@ -29,7 +29,7 @@ library:
       mit denen Evidenz und Audit-Nachweise erbracht werden.
 
       NIS2-Sub-IDs (Source-Seite):
-      - '20.1' = Governance / Genehmigung Risk-Mgmt-Massnahmen durch Leitungsorgane
+      - '20.1' = Governance / Genehmigung Risk-Mgmt-Maßnahmen durch Leitungsorgane
       - '20.2' = Cybersicherheits-Schulung der Leitungsorgane
       - '21.2.a' = Risikoanalyse-Konzepte + Sicherheitsrichtlinien
       - '21.2.b' = Bewältigung von Sicherheitsvorfällen
@@ -87,7 +87,7 @@ mappings:
       Supervision-Pflicht (kontinuierliche Überwachung der Umsetzung
       ALLER 21(2)(a-j)-Maßnahmen durch Geschäftsleitung) muss separat
       dokumentiert sein — z.B. quartalsweise Mgmt-Review mit Status zu
-      jeder 21(2)-Massnahme.
+      jeder 21(2)-Maßnahme.
     cross_refs: ['COM-04', 'OIS-01']
     audit_evidence_hint: 'Geschäftsführungs-/Vorstands-Beschluss zur InfoSec-Policy + dokumentierte Mgmt-Review-Routine die alle 21(2)(a-j)-Bereiche abdeckt + Beschluss-Trail.'
 
@@ -342,7 +342,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       C5:2026 DEV-13 „Transparency about Software Components" (SBOM)
-      ist Software-Lieferketten-Massnahme — direkter Beitrag zu
+      ist Software-Lieferketten-Maßnahme — direkter Beitrag zu
       21(2)(d).
     cross_refs: ['DEV-14']
     audit_evidence_hint: 'SBOM pro Software-Release (CycloneDX/SPDX), CVE-Tracking gegen SBOM.'
@@ -479,7 +479,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       C5:2026 SP-02 „Review and Approval of Policies and Procedures" ist
-      Wirksamkeits-Prüfungs-Massnahme auf Policy-Ebene.
+      Wirksamkeits-Prüfungs-Maßnahme auf Policy-Ebene.
     audit_evidence_hint: 'Policy-Review-Protokolle, Genehmigungs-Workflow, Versions-Historie.'
 
   # ===== Art. 21(2)(g) — Cyber-Hygiene + Schulung =====
@@ -499,7 +499,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OPS-04 „Protection Against Malware - Policies and
-      Procedures" ist Kern-Cyberhygiene-Massnahme aus 21(2)(g).
+      Procedures" ist Kern-Cyberhygiene-Maßnahme aus 21(2)(g).
     cross_refs: ['OPS-05']
     audit_evidence_hint: 'Malware-Schutz-Konzept, AV/EDR-Coverage-Report, Quarantäne-Statistiken.'
 
@@ -635,7 +635,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 IAM-06 „Privileged Access Rights" (PAM) ist Schlüssel-
-      Massnahme für privilegierte Zugriffe aus 21(2)(i).
+      Maßnahme für privilegierte Zugriffe aus 21(2)(i).
     audit_evidence_hint: 'PAM-Lösung mit Session-Recording, Just-in-Time-Vergabe-Protokolle.'
 
   - source: '21.2.i'

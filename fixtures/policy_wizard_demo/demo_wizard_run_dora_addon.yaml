@@ -39,9 +39,9 @@ inputs:
 
     organisation_scope:
         legal_name: 'Demo Financial Services GmbH'
-        scope_statement: 'Alle ICT-relevanten Geschaeftsprozesse der Demo Financial Services GmbH zur Erbringung ihrer Finanzdienstleistungen, einschliesslich Kernbankensysteme, Zahlungsverkehr, Trading-Plattform und Outsourcing-Verhaeltnisse zu kritischen Drittparteien. Geltungsbereich gemaess DORA Art. 2.'
+        scope_statement: 'Alle ICT-relevanten Geschäftsprozesse der Demo Financial Services GmbH zur Erbringung ihrer Finanzdienstleistungen, einschließlich Kernbankensysteme, Zahlungsverkehr, Trading-Plattform und Outsourcing-Verhältnisse zu kritischen Drittparteien. Geltungsbereich gemäß DORA Art. 2.'
         sites:
-            - 'Theresienhoehe 11, 80339 Muenchen'
+            - 'Theresienhöhe 11, 80339 München'
         kritis_flag: false
         regulated_finance: true
 
@@ -57,13 +57,13 @@ inputs:
 
     risk_classification:
         risk_appetite_tier: 1   # very conservative - regulated financial services
-        risk_appetite_rationale: 'BaFin-beaufsichtigtes Institut. Risikoappetit gemaess MaRisk + DORA-Anforderungen sehr konservativ.'
+        risk_appetite_rationale: 'BaFin-beaufsichtigtes Institut. Risikoappetit gemäß MaRisk + DORA-Anforderungen sehr konservativ.'
         review_interval_months: 6   # half-yearly for DORA tenant
 
     operational_baselines:
         logging_enabled: true
         logging_retention_months: 60   # 5 years per DORA / regulator
-        backup_strategy: '3-2-1-1 mit taeglichen Snapshots, Off-Site und Air-Gapped Cold-Storage'
+        backup_strategy: '3-2-1-1 mit täglichen Snapshots, Off-Site und Air-Gapped Cold-Storage'
         backup_rto_hours: 2
         backup_rpo_hours: 1
         mfa_enforced: true
@@ -99,7 +99,7 @@ inputs:
         sandbox_preview_run: false
         confirmed_at: '2026-04-15T13:10:00+02:00'
         confirmed_by: 'ciso@demo-industrial.example'
-        rationale: 'Erstvorlage der ISMS+DORA-Dokumentation der Demo Financial Services GmbH zur Vorlage beim Vorstand und nachfolgender Pruefung durch die Innenrevision. Konzern-Default-Vererbung von der Demo Industrial Holding aktiv (forbidden_to_relax). DORA-Validity-from auf den 17. Januar 2025 gesetzt.'
+        rationale: 'Erstvorlage der ISMS+DORA-Dokumentation der Demo Financial Services GmbH zur Vorlage beim Vorstand und nachfolgender Prüfung durch die Innenrevision. Konzern-Default-Vererbung von der Demo Industrial Holding aktiv (forbidden_to_relax). DORA-Validity-from auf den 17. Januar 2025 gesetzt.'
 
 generated_documents:
     # ISO 27001 baseline (24 documents)

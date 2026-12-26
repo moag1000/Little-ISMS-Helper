@@ -3,7 +3,7 @@
 patches:
   - patch_id: 'KB5034441'
     title: 'Windows 11 Cumulative Update February 2024'
-    description: 'Microsoft Februar 2024 Patchday — kumulative Sicherheitsupdates fuer Windows 11 22H2 und 23H2.'
+    description: 'Microsoft Februar 2024 Patchday — kumulative Sicherheitsupdates für Windows 11 22H2 und 23H2.'
     vendor: 'Microsoft'
     product: 'Windows 11'
     version: '22H2 / 23H2'
@@ -14,7 +14,7 @@ patches:
     deployment_deadline: '2024-02-27'
     deployed_date: '2024-02-22'
     responsible_person: 'IT-Operations'
-    testing_notes: '7 Tage Pilot-Ring (50 Endpoints) ohne Faelle, Rollout via WSUS.'
+    testing_notes: '7 Tage Pilot-Ring (50 Endpoints) ohne Fälle, Rollout via WSUS.'
     deployment_notes: 'Compliance 99.2% nach 14 Tagen, 8 Endpoints nachgepatcht.'
     requires_downtime: true
     estimated_downtime_minutes: 30
@@ -34,13 +34,13 @@ patches:
     deployed_date: '2024-01-10'
     responsible_person: 'Linux-Team'
     testing_notes: 'Lab-Test gegen automated SSH-Probes erfolgreich.'
-    deployment_notes: 'Ansible-Playbook fuer alle Linux-Server, kein Service-Outage.'
+    deployment_notes: 'Ansible-Playbook für alle Linux-Server, kein Service-Outage.'
     requires_downtime: false
     requires_reboot: false
 
   - patch_id: 'XZ-5.6.2'
     title: 'XZ Utils Downgrade auf saubere Version (Backdoor-Mitigation)'
-    description: 'Mitigation fuer CVE-2024-3094: Downgrade auf XZ Utils 5.4.6 oder Upgrade auf 5.6.2 mit verifizierter Code-Base.'
+    description: 'Mitigation für CVE-2024-3094: Downgrade auf XZ Utils 5.4.6 oder Upgrade auf 5.6.2 mit verifizierter Code-Base.'
     vendor: 'XZ Utils Project'
     product: 'XZ Utils / liblzma'
     version: '5.6.2'
@@ -69,8 +69,8 @@ patches:
     deployment_deadline: '2023-12-21'
     deployed_date: '2023-12-12'
     responsible_person: 'Application-Security'
-    testing_notes: 'Regression-Tests fuer alle 4 betroffenen Web-Apps.'
-    deployment_notes: 'Web-Apps redeployed waehrend Wartungsfenster Sa-Nacht.'
+    testing_notes: 'Regression-Tests für alle 4 betroffenen Web-Apps.'
+    deployment_notes: 'Web-Apps redeployed während Wartungsfenster Sa-Nacht.'
     requires_downtime: true
     estimated_downtime_minutes: 120
     requires_reboot: false
@@ -93,7 +93,7 @@ patches:
 
   - patch_id: 'Linux-Kernel-6.8.7'
     title: 'Linux Kernel 6.8.7 Security Update'
-    description: 'Kernel-Update mit gesammelten Security-Fixes fuer Q1/2024.'
+    description: 'Kernel-Update mit gesammelten Security-Fixes für Q1/2024.'
     vendor: 'Linux Foundation'
     product: 'Linux Kernel'
     version: '6.8.7'
@@ -103,8 +103,8 @@ patches:
     release_date: '2024-04-15'
     deployment_deadline: '2024-04-30'
     responsible_person: 'Linux-Team'
-    testing_notes: 'Lab-Test laeuft.'
+    testing_notes: 'Lab-Test läuft.'
     requires_downtime: true
     estimated_downtime_minutes: 15
     requires_reboot: true
-    rollback_plan: 'GRUB-Eintrag fuer 6.8.6 erhalten, Auto-Boot-Fallback bei 3 fehlerhaften Boots.'
+    rollback_plan: 'GRUB-Eintrag für 6.8.6 erhalten, Auto-Boot-Fallback bei 3 fehlerhaften Boots.'

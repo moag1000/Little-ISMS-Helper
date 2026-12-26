@@ -186,7 +186,7 @@ consent:
         methods_title: 'Einwilligungsmethoden und -kanäle'
         methods_text: 'Einwilligungen können per Schriftformular, elektronischer Checkbox, Double-Opt-in-E-Mail, mündliche Zustimmung oder persönlich eingeholt werden. Die Methode muss dokumentiert werden.'
         proof_title: 'Nachweisdokumentation (Art. 5(2))'
-        proof_text: 'Gemäss Rechenschaftspflicht müssen Sie nachweisen können, dass die Einwilligung eingeholt wurde. Erfassen Sie Methode, Kanal, Datum und den genauen Text, der der betroffenen Person zum Zeitpunkt der Einwilligung angezeigt wurde.'
+        proof_text: 'Gemäß Rechenschaftspflicht müssen Sie nachweisen können, dass die Einwilligung eingeholt wurde. Erfassen Sie Methode, Kanal, Datum und den genauen Text, der der betroffenen Person zum Zeitpunkt der Einwilligung angezeigt wurde.'
 
     # Form-Builder labels (used by ConsentType.php)
     form:
@@ -213,7 +213,7 @@ consent:
         data_subject_identifier_help: 'Eindeutige Kennung — z.B. E-Mail, Kundennummer, Pseudonym. Vermeiden Sie Klartext-Namen wenn pseudonyme Kennung ausreicht.'
         data_subject_identifier_placeholder: 'z.B. anna.muster@example.com oder K-12345'
         expires_at: 'Gültig bis'
-        expires_at_help: 'Optional. Leer lassen für unbefristete Einwilligung. Bei zeitbeschraenkten Verarbeitungs-Zwecken (z.B. Gewinnspiel) Pflicht.'
+        expires_at_help: 'Optional. Leer lassen für unbefristete Einwilligung. Bei zeitbeschränkten Verarbeitungs-Zwecken (z.B. Gewinnspiel) Pflicht.'
         granted_at: 'Erteilt am'
         granted_at_help: 'Datum + Uhrzeit der erteilten Einwilligung. Wichtig für Nachweis (Art. 7 Abs. 1 DSGVO).'
         identifier_type_label: 'Typ der Kennung'
@@ -228,7 +228,7 @@ consent:
         processing_activity: 'Verarbeitungstätigkeit'
         processing_activity_help: 'Verknüpft die Einwilligung mit der konkreten Verarbeitung im Verarbeitungsverzeichnis (Art. 30 DSGVO).'
         proof_document: 'Nachweis-Dokument'
-        proof_document_help: 'Optional. Verknuepfe ein hochgeladenes Dokument (z.B. Screenshot des Opt-In-Formulars, Scan einer Unterschrift) als zusätzlichen Nachweis.'
+        proof_document_help: 'Optional. Verknüpfe ein hochgeladenes Dokument (z.B. Screenshot des Opt-In-Formulars, Scan einer Unterschrift) als zusätzlichen Nachweis.'
         purposes: 'Zwecke der Einwilligung'
         purposes_help: 'Pflicht: konkrete Zwecke für die die Einwilligung gilt. Eine Einwilligung darf NUR für die angegebenen Zwecke genutzt werden (Zweckbindung Art. 5(1)(b)).'
         locked_after_verification: 'Gesperrt — verifizierte Einwilligung. Wortlaut und Zwecke sind der Nachweis (Art. 7(1)); für einen geänderten Zweck eine neue Einwilligung erfassen.'

@@ -104,7 +104,7 @@ mappings:
       Training-Datensatz. Komplementäre Geltung — beide Pflichten parallel
       anwendbar.
     gap_warning: |
-      AI Act Art. 10 fordert REPRAESENTATIVITAET und BIAS-Pruefung — DSGVO
+      AI Act Art. 10 fordert REPRAESENTATIVITAET und BIAS-Prüfung — DSGVO
       kennt diese Pflichten nicht direkt. DSGVO-Datenminimierung kann
       umgekehrt mit AI-Act-Vollständigkeit in Spannung stehen (mehr Daten
       für besseres Modell vs. minimal notwendige Daten).

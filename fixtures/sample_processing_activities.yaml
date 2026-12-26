@@ -1,9 +1,9 @@
 processing_activities:
   - name: 'Bewerbermanagement / Recruiting'
-    description: 'Verarbeitung personenbezogener Daten von Bewerberinnen und Bewerbern im Rahmen des Auswahlverfahrens fuer offene Stellen.'
+    description: 'Verarbeitung personenbezogener Daten von Bewerberinnen und Bewerbern im Rahmen des Auswahlverfahrens für offene Stellen.'
     purposes:
-      - 'Durchfuehrung des Bewerbungsverfahrens'
-      - 'Pruefung der fachlichen und persoenlichen Eignung'
+      - 'Durchführung des Bewerbungsverfahrens'
+      - 'Prüfung der fachlichen und persönlichen Eignung'
       - 'Vertragsanbahnung (Art. 6 Abs. 1 lit. b DSGVO)'
     dataSubjectCategories:
       - 'applicants'
@@ -18,15 +18,15 @@ processing_activities:
     recipientCategories:
       - 'HR-Abteilung'
       - 'Fachbereichsleitung'
-      - 'Geschaeftsfuehrung'
-    recipientDetails: 'Ausschliesslich am Bewerbungsprozess beteiligte interne Stellen. Keine externen Empfaenger.'
+      - 'Geschäftsführung'
+    recipientDetails: 'Ausschließlich am Bewerbungsprozess beteiligte interne Stellen. Keine externen Empfänger.'
     hasThirdCountryTransfer: false
-    retentionPeriod: '6 Monate nach Abschluss des Bewerbungsverfahrens (Absagen). Bei Einstellung: Uebernahme in Personalakte.'
+    retentionPeriod: '6 Monate nach Abschluss des Bewerbungsverfahrens (Absagen). Bei Einstellung: Übernahme in Personalakte.'
     retentionPeriodDays: 180
     retentionLegalBasis: 'AGG Paragraph 15 Abs. 4 (2-Monatsfrist) + 4 Monate Aufbewahrung zur Verteidigung gegen AGG-Klagen'
-    technicalOrganizationalMeasures: 'Zugriffsbeschraenktes Bewerbermanagementsystem, TLS-Verschluesselung, rollenbasierte Berechtigungen, Loeschroutinen.'
+    technicalOrganizationalMeasures: 'Zugriffsbeschränktes Bewerbermanagementsystem, TLS-Verschlüsselung, rollenbasierte Berechtigungen, Loeschroutinen.'
     legalBasis: 'contract'
-    legalBasisDetails: 'Paragraph 26 Abs. 1 BDSG (Beschaeftigtendatenschutz) sowie Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Massnahmen).'
+    legalBasisDetails: 'Paragraph 26 Abs. 1 BDSG (Beschäftigtendatenschutz) sowie Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen).'
     responsibleDepartment: 'Personalabteilung'
     involvesProcessors: true
     processors:
@@ -48,11 +48,11 @@ processing_activities:
     nextReviewDate: '2025-10-15'
 
   - name: 'Mitarbeiter-Stammdaten und Personalakte'
-    description: 'Zentrale Verwaltung saemtlicher personalrelevanter Daten aktiver und ehemaliger Mitarbeiter einschliesslich Entgeltabrechnung.'
+    description: 'Zentrale Verwaltung sämtlicher personalrelevanter Daten aktiver und ehemaliger Mitarbeiter einschließlich Entgeltabrechnung.'
     purposes:
-      - 'Durchfuehrung des Arbeitsverhaeltnisses'
-      - 'Entgeltabrechnung und Lohnsteuerabfuehrung'
-      - 'Erfuellung arbeitsrechtlicher und steuerrechtlicher Pflichten'
+      - 'Durchführung des Arbeitsverhältnisses'
+      - 'Entgeltabrechnung und Lohnsteuerabführung'
+      - 'Erfüllung arbeitsrechtlicher und steuerrechtlicher Pflichten'
     dataSubjectCategories:
       - 'employees'
     estimatedDataSubjectsCount: 180
@@ -72,13 +72,13 @@ processing_activities:
       - 'HR'
       - 'Lohnbuchhaltung'
       - 'Finanzamt'
-      - 'Sozialversicherungstraeger'
+      - 'Sozialversicherungsträger'
       - 'Krankenkassen'
     hasThirdCountryTransfer: false
-    retentionPeriod: 'Aktive Beschaeftigung: Dauer des Arbeitsverhaeltnisses. Nach Beendigung: 10 Jahre (lohnsteuerrelevant) bzw. 6 Jahre (sonstige Unterlagen).'
+    retentionPeriod: 'Aktive Beschäftigung: Dauer des Arbeitsverhältnisses. Nach Beendigung: 10 Jahre (lohnsteuerrelevant) bzw. 6 Jahre (sonstige Unterlagen).'
     retentionPeriodDays: 3650
     retentionLegalBasis: 'AO Paragraph 147 (10 Jahre), HGB Paragraph 257 (6-10 Jahre), SGB IV Paragraph 28f (Sozialversicherung)'
-    technicalOrganizationalMeasures: 'Verschluesselte Personalaktenfuehrung in SAP HR, strikte Zugriffskontrolle (Need-to-know), 4-Augen-Prinzip bei Gehaltsaenderungen, regelmaessige Berechtigungsreviews.'
+    technicalOrganizationalMeasures: 'Verschlüsselte Personalaktenführung in SAP HR, strikte Zugriffskontrolle (Need-to-know), 4-Augen-Prinzip bei Gehaltsänderungen, regelmäßige Berechtigungsreviews.'
     legalBasis: 'contract'
     legalBasisDetails: 'Art. 6 Abs. 1 lit. b und c DSGVO, Paragraph 26 BDSG'
     legalBasisSpecialCategories: 'employment_law'
@@ -102,7 +102,7 @@ processing_activities:
     nextReviewDate: '2025-11-01'
 
   - name: 'CRM / Kunden- und Interessentenverwaltung'
-    description: 'Verwaltung von Kundenkontakten, Ansprechpartnern und Vertriebsaktivitaeten im Salesforce CRM.'
+    description: 'Verwaltung von Kundenkontakten, Ansprechpartnern und Vertriebsaktivitäten im Salesforce CRM.'
     purposes:
       - 'Kundenbeziehungsmanagement'
       - 'Vertragsabwicklung'
@@ -127,12 +127,12 @@ processing_activities:
     thirdCountries:
       - 'US'
     transferSafeguards: 'standard_contractual_clauses'
-    retentionPeriod: 'Kundendaten waehrend der Geschaeftsbeziehung + 10 Jahre (HGB/AO). Interessentendaten 3 Jahre nach letztem Kontakt.'
+    retentionPeriod: 'Kundendaten während der Geschäftsbeziehung + 10 Jahre (HGB/AO). Interessentendaten 3 Jahre nach letztem Kontakt.'
     retentionPeriodDays: 3650
     retentionLegalBasis: 'HGB Paragraph 257, AO Paragraph 147'
     technicalOrganizationalMeasures: 'Salesforce Shield (Field-Level Encryption), SSO mit MFA, Role Hierarchies, Login IP Ranges, Event Monitoring.'
     legalBasis: 'contract'
-    legalBasisDetails: 'Art. 6 Abs. 1 lit. b DSGVO (Kundenvertraege) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse Interessenten).'
+    legalBasisDetails: 'Art. 6 Abs. 1 lit. b DSGVO (Kundenverträge) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse Interessenten).'
     responsibleDepartment: 'Vertrieb'
     involvesProcessors: true
     processors:
@@ -158,7 +158,7 @@ processing_activities:
     purposes:
       - 'Direktwerbung'
       - 'Kundenbindung'
-      - 'Information ueber Produkte und Veranstaltungen'
+      - 'Information über Produkte und Veranstaltungen'
     dataSubjectCategories:
       - 'customers'
       - 'prospects'
@@ -172,7 +172,7 @@ processing_activities:
     recipientCategories:
       - 'Marketing'
     hasThirdCountryTransfer: false
-    retentionPeriod: 'Bis zum Widerruf der Einwilligung; bei Inaktivitaet (kein Oeffnen ueber 24 Monate) automatische Loeschung.'
+    retentionPeriod: 'Bis zum Widerruf der Einwilligung; bei Inaktivität (kein Öffnen über 24 Monate) automatische Löschung.'
     retentionPeriodDays: 730
     retentionLegalBasis: 'Art. 7 Abs. 3 DSGVO (Widerrufbarkeit der Einwilligung)'
     technicalOrganizationalMeasures: 'Double-Opt-In-Verfahren, dokumentierte Einwilligung inkl. IP/Timestamp, einfacher Abmeldelink in jeder E-Mail, Suppression-List-Management.'
@@ -198,9 +198,9 @@ processing_activities:
     nextReviewDate: '2025-08-15'
 
   - name: 'Bewerber-Pool / Talent-Pool'
-    description: 'Langfristige Speicherung von Bewerberprofilen fuer spaetere Ansprache bei passenden Vakanzen, ausschliesslich mit Einwilligung.'
+    description: 'Langfristige Speicherung von Bewerberprofilen für spätere Ansprache bei passenden Vakanzen, ausschließlich mit Einwilligung.'
     purposes:
-      - 'Proaktive Ansprache bei kuenftigen Vakanzen'
+      - 'Proaktive Ansprache bei künftigen Vakanzen'
       - 'Aufbau eines internen Talent-Pools'
     dataSubjectCategories:
       - 'applicants'
@@ -216,12 +216,12 @@ processing_activities:
     recipientCategories:
       - 'HR-Abteilung'
     hasThirdCountryTransfer: false
-    retentionPeriod: '2 Jahre ab Einwilligung, danach Verlaengerungsanfrage. Widerruf jederzeit moeglich.'
+    retentionPeriod: '2 Jahre ab Einwilligung, danach Verlängerungsanfrage. Widerruf jederzeit möglich.'
     retentionPeriodDays: 730
     retentionLegalBasis: 'Art. 7 Abs. 3 DSGVO (Widerrufbarkeit)'
-    technicalOrganizationalMeasures: 'Separate Kennzeichnung im ATS, Reminder fuer Einwilligungserneuerung, dokumentierte Einwilligung.'
+    technicalOrganizationalMeasures: 'Separate Kennzeichnung im ATS, Reminder für Einwilligungserneuerung, dokumentierte Einwilligung.'
     legalBasis: 'consent'
-    legalBasisDetails: 'Art. 6 Abs. 1 lit. a DSGVO - ausdrueckliche Einwilligung zur Aufnahme in den Talent-Pool.'
+    legalBasisDetails: 'Art. 6 Abs. 1 lit. a DSGVO - ausdrückliche Einwilligung zur Aufnahme in den Talent-Pool.'
     responsibleDepartment: 'Personalabteilung'
     involvesProcessors: true
     processors:
@@ -241,11 +241,11 @@ processing_activities:
     lastReviewDate: '2024-10-15'
     nextReviewDate: '2025-10-15'
 
-  - name: 'Videoueberwachung Betriebsgelaende'
-    description: 'Videoueberwachung der Zugangsbereiche, des Parkplatzes und des Warenlagers zur Gefahrenabwehr und Aufklaerung von Straftaten.'
+  - name: 'Videoüberwachung Betriebsgelände'
+    description: 'Videoüberwachung der Zugangsbereiche, des Parkplatzes und des Warenlagers zur Gefahrenabwehr und Aufklärung von Straftaten.'
     purposes:
       - 'Schutz vor Einbruch und Vandalismus'
-      - 'Aufklaerung von Straftaten'
+      - 'Aufklärung von Straftaten'
       - 'Arbeitssicherheit im Warenlager'
     dataSubjectCategories:
       - 'employees'
@@ -260,16 +260,16 @@ processing_activities:
     processesSpecialCategories: false
     processesCriminalData: false
     recipientCategories:
-      - 'Geschaeftsfuehrung'
+      - 'Geschäftsführung'
       - 'Sicherheitsdienst'
-      - 'Strafverfolgungsbehoerden (im Einzelfall)'
+      - 'Strafverfolgungsbehörden (im Einzelfall)'
     hasThirdCountryTransfer: false
-    retentionPeriod: 'Automatische Loeschung nach 72 Stunden; im Vorfallsfall laengere Aufbewahrung bis zur Klaerung.'
+    retentionPeriod: 'Automatische Löschung nach 72 Stunden; im Vorfallsfall längere Aufbewahrung bis zur Klärung.'
     retentionPeriodDays: 3
-    retentionLegalBasis: 'DSK-Orientierungshilfe Videoueberwachung (Regelfall max. 72h)'
-    technicalOrganizationalMeasures: 'Hinweisschilder gemaess Art. 13 DSGVO, verschluesselte Uebertragung, passwortgeschuetzter Aufzeichnungsserver, 4-Augen-Prinzip bei Auswertung, revisionssichere Protokollierung aller Zugriffe.'
+    retentionLegalBasis: 'DSK-Orientierungshilfe Videoüberwachung (Regelfall max. 72h)'
+    technicalOrganizationalMeasures: 'Hinweisschilder gemäß Art. 13 DSGVO, verschlüsselte Übertragung, passwortgeschützter Aufzeichnungsserver, 4-Augen-Prinzip bei Auswertung, revisionssichere Protokollierung aller Zugriffe.'
     legalBasis: 'legitimate_interests'
-    legalBasisDetails: 'Art. 6 Abs. 1 lit. f DSGVO - berechtigtes Interesse an Gefahrenabwehr und Eigentumsschutz. Interessenabwaegung dokumentiert.'
+    legalBasisDetails: 'Art. 6 Abs. 1 lit. f DSGVO - berechtigtes Interesse an Gefahrenabwehr und Eigentumsschutz. Interessenabwägung dokumentiert.'
     responsibleDepartment: 'Facility Management / Sicherheit'
     involvesProcessors: false
     isJointController: false
@@ -286,11 +286,11 @@ processing_activities:
     nextReviewDate: '2025-04-01'
 
   - name: 'Kundenservice-Ticketsystem'
-    description: 'Bearbeitung von Kundenanfragen, Reklamationen und Support-Anfragen ueber das Ticketsystem.'
+    description: 'Bearbeitung von Kundenanfragen, Reklamationen und Support-Anfragen über das Ticketsystem.'
     purposes:
       - 'Bearbeitung von Kundenanfragen'
       - 'Reklamationsmanagement'
-      - 'Qualitaetsverbesserung durch Auswertung'
+      - 'Qualitätsverbesserung durch Auswertung'
     dataSubjectCategories:
       - 'customers'
       - 'prospects'
@@ -307,12 +307,12 @@ processing_activities:
       - 'Vertrieb'
       - 'Produktmanagement'
     hasThirdCountryTransfer: false
-    retentionPeriod: 'Abgeschlossene Tickets: 3 Jahre (Gewaehrleistung). Reklamationen mit Rechnungsbezug: 10 Jahre.'
+    retentionPeriod: 'Abgeschlossene Tickets: 3 Jahre (Gewährleistung). Reklamationen mit Rechnungsbezug: 10 Jahre.'
     retentionPeriodDays: 1095
-    retentionLegalBasis: 'BGB Paragraph 195 (Regelverjaehrung), HGB Paragraph 257'
-    technicalOrganizationalMeasures: 'Zugriffsbeschraenkung, rollenbasierte Rechte, Pseudonymisierung fuer Auswertungen, verschluesselte Datenhaltung.'
+    retentionLegalBasis: 'BGB Paragraph 195 (Regelverjährung), HGB Paragraph 257'
+    technicalOrganizationalMeasures: 'Zugriffsbeschränkung, rollenbasierte Rechte, Pseudonymisierung für Auswertungen, verschlüsselte Datenhaltung.'
     legalBasis: 'contract'
-    legalBasisDetails: 'Art. 6 Abs. 1 lit. b DSGVO (Vertragserfuellung) und lit. f (berechtigtes Interesse an Qualitaetsmanagement).'
+    legalBasisDetails: 'Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) und lit. f (berechtigtes Interesse an Qualitätsmanagement).'
     responsibleDepartment: 'Kundenservice'
     involvesProcessors: true
     processors:
@@ -336,7 +336,7 @@ processing_activities:
     description: 'Dokumentation und Verwaltung von Cookie- und Tracking-Einwilligungen auf den Unternehmenswebsites.'
     purposes:
       - 'Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO)'
-      - 'Verwaltung von Praeferenzen'
+      - 'Verwaltung von Präferenzen'
       - 'TTDSG-konformer Einwilligungsnachweis'
     dataSubjectCategories:
       - 'website_visitors'
@@ -355,7 +355,7 @@ processing_activities:
     retentionPeriod: 'Einwilligungsnachweise: 3 Jahre nach Widerruf/Ablauf der Einwilligung (Beweisbarkeit).'
     retentionPeriodDays: 1095
     retentionLegalBasis: 'BGB Paragraph 195 (Beweiszwecke) und Art. 7 Abs. 1 DSGVO (Nachweispflicht)'
-    technicalOrganizationalMeasures: 'IAB TCF 2.2-konformes CMP, revisionssichere Protokollierung, Pseudonymisierung ueber User-ID-Cookie, jederzeitige Aenderung der Einwilligung moeglich.'
+    technicalOrganizationalMeasures: 'IAB TCF 2.2-konformes CMP, revisionssichere Protokollierung, Pseudonymisierung über User-ID-Cookie, jederzeitige Änderung der Einwilligung möglich.'
     legalBasis: 'legal_obligation'
     legalBasisDetails: 'Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO (Nachweispflicht) und Paragraph 25 TTDSG.'
     responsibleDepartment: 'IT / Datenschutz'

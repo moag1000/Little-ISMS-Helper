@@ -9,17 +9,17 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'NIS-2-Umsetzungs- und Cybersicherheitsstaerkungsgesetz BGBl. 2025 I Nr. 301 + EU-Richtlinie 2022/2555'
+    primary_source: 'NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz BGBl. 2025 I Nr. 301 + EU-Richtlinie 2022/2555'
     primary_source_url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj'
     secondary_sources:
       - 'Bundesgesetzblatt 2025 I Nr. 301 (NIS2-UmsuCG), https://www.bgbl.de/'
-      - 'Gesetzesbegruendung NIS2-UmsuCG (BT-Drucksache, Synopse Richtlinie/Umsetzung)'
-      - 'BSI-Erlaeuterungen zur nationalen Umsetzung der NIS2-Richtlinie'
+      - 'Gesetzesbegründung NIS2-UmsuCG (BT-Drucksache, Synopse Richtlinie/Umsetzung)'
+      - 'BSI-Erläuterungen zur nationalen Umsetzung der NIS2-Richtlinie'
       - 'Inverse-Ableitung aus nis2-umsucg_to_nis2_v1.0'
     publisher: 'Little ISMS Helper Maintainers'
     license_note: |
-      Mapping ist originaere Ableitung (AGPL-3.0). NIS2-Richtlinien-Artikel
-      (Richtlinie EU 2022/2555) sind Amtliches Werk der Europaeischen Union,
+      Mapping ist originäre Ableitung (AGPL-3.0). NIS2-Richtlinien-Artikel
+      (Richtlinie EU 2022/2555) sind Amtliches Werk der Europäischen Union,
       public-domain-equivalent. NIS2-UmsuCG-Paragraphen (BGBl. 2025 I Nr. 301)
       sind Amtliches Werk und gemeinfrei (§ 5 UrhG).
 
@@ -33,21 +33,21 @@ library:
       mit Fokus auf die nationale Umsetzungsweise.
 
       Methodik:
-      1. Synopse-Abgleich Artikel-fuer-Artikel gegen DE-Umsetzungs-Paragraph
+      1. Synopse-Abgleich Artikel-für-Artikel gegen DE-Umsetzungs-Paragraph
       2. Identifikation des umsetzenden § (1:1, 1:n oder n:1)
       3. Relationship 'equivalent' wo der Artikel 1:1 in einen § umgesetzt wurde
       4. Relationship 'subset' wo der nationale § die Richtlinie nur teilweise
-         umsetzt oder strenger ist (DE-Konkretisierung ueber EU-Mindestniveau hinaus)
-      5. Confidence ueberwiegend 'high' (direkte Umsetzungs-Korrespondenz);
+         umsetzt oder strenger ist (DE-Konkretisierung über EU-Mindestniveau hinaus)
+      5. Confidence überwiegend 'high' (direkte Umsetzungs-Korrespondenz);
          'medium' wo nationaler Ermessensspielraum genutzt wurde
       6. 4-Augen-Review durch zweiten Compliance-Manager mit Erfahrung im
          NIS2-Gesetzgebungsverfahren
 
-      Hinweis zur Richtung: Da Richtlinien gemaess Art. 288 AEUV nur das Ziel
+      Hinweis zur Richtung: Da Richtlinien gemäß Art. 288 AEUV nur das Ziel
       verbindlich vorgeben, kann ein Artikel in mehreren §§ umgesetzt sein
-      (n:1) oder ein § mehrere Artikel buendeln (1:n). Beide Mappings
+      (n:1) oder ein § mehrere Artikel bündeln (1:n). Beide Mappings
       (DE→EU und EU→DE) sind daher nicht zwingend exakt symmetrisch in der
-      Anzahl der Eintraege; die hier verwendete Reverse-Ableitung folgt der
+      Anzahl der Einträge; die hier verwendete Reverse-Ableitung folgt der
       DE→EU-Pair-Liste mit invertierter Richtung.
 
   lifecycle:
@@ -92,12 +92,12 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 3 NIS2-RL i.V.m. Art. 27 NIS2-RL "Datenbank fuer Registrierungen
+      Art. 3 NIS2-RL i.V.m. Art. 27 NIS2-RL "Datenbank für Registrierungen
       bei wichtigen Einrichtungen" wird durch § 29 NIS2-UmsuCG
       "Registrierungspflicht" umgesetzt. Pflicht zur Registrierung beim
-      BSI binnen drei Monaten nach Erfuellen der Anwendbarkeits-Schwellwerte.
+      BSI binnen drei Monaten nach Erfüllen der Anwendbarkeits-Schwellwerte.
     cross_refs: ['§28']
-    audit_evidence_hint: 'BSI-Registrierungsbestaetigung, Registrierungsprozess inkl. Aenderungsmitteilung-Workflow.'
+    audit_evidence_hint: 'BSI-Registrierungsbestätigung, Registrierungsprozess inkl. Änderungsmitteilung-Workflow.'
 
   - source: 'Art.6'
     target: '§2'
@@ -105,7 +105,7 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 6 NIS2-RL "Begriffsbestimmungen" wird durch § 2 NIS2-UmsuCG
-      "Begriffsbestimmungen" umgesetzt. DE-Begriffsapparat 1:1 uebernommen
+      "Begriffsbestimmungen" umgesetzt. DE-Begriffsapparat 1:1 übernommen
       mit redaktionellen Anpassungen an deutsches Rechtssystem.
     audit_evidence_hint: 'Glossar mit Doppelreferenz Art. 6 NIS2-RL / § 2 NIS2-UmsuCG.'
 
@@ -128,9 +128,9 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 8 NIS2-RL "Zustaendige Behoerden und zentrale Anlaufstellen" wird
-      durch § 3 NIS2-UmsuCG "Aufgaben des BSI als zustaendige Behoerde"
-      umgesetzt. DE benennt das BSI als zentrale zustaendige Behoerde
+      Art. 8 NIS2-RL "Zuständige Behörden und zentrale Anlaufstellen" wird
+      durch § 3 NIS2-UmsuCG "Aufgaben des BSI als zuständige Behörde"
+      umgesetzt. DE benennt das BSI als zentrale zuständige Behörde
       (Single-Point-of-Contact).
     cross_refs: ['§4', '§5']
     audit_evidence_hint: 'BSI-Benennungsbescheid, EU-Kommissions-Notifikation.'
@@ -151,12 +151,12 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 11 NIS2-RL "Anforderungen, technische Kapazitaeten und Aufgaben
+      Art. 11 NIS2-RL "Anforderungen, technische Kapazitäten und Aufgaben
       der CSIRTs" wird durch § 5 NIS2-UmsuCG "Anforderungen an das nationale
       CSIRT" umgesetzt. Konkretisiert organisatorische, personelle und
       technische Anforderungen an BSI/CERT-Bund.
     cross_refs: ['§4']
-    audit_evidence_hint: 'BSI-CERT-Verfuegbarkeitsnachweis (24/7), Redundanz-Konzept, sichere Kommunikationskanaele.'
+    audit_evidence_hint: 'BSI-CERT-Verfügbarkeitsnachweis (24/7), Redundanz-Konzept, sichere Kommunikationskanäle.'
 
   - source: 'Art.13'
     target: '§6'
@@ -164,7 +164,7 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 13 NIS2-RL "Zusammenarbeit auf nationaler Ebene" wird durch § 6
-      NIS2-UmsuCG "Zusammenarbeit BSI mit anderen Behoerden" umgesetzt.
+      NIS2-UmsuCG "Zusammenarbeit BSI mit anderen Behörden" umgesetzt.
       Regelt Kooperation zwischen BSI, BfDI, BBK, BaFin, BNetzA.
     cross_refs: ['§7']
     audit_evidence_hint: 'Verwaltungsvereinbarungen BSI/BfDI/BaFin/BBK, dokumentierte Kooperations-MoUs.'
@@ -191,11 +191,11 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 20(1) NIS2-RL "Governance" wird durch § 31 NIS2-UmsuCG "Pflichten
-      der Geschaeftsleitung" umgesetzt. Leitungsorgane muessen die Risk-Mgmt-
-      Massnahmen genehmigen, ihre Umsetzung supervisionieren, und haften
-      persoenlich fuer Verstoesse.
+      der Geschäftsleitung" umgesetzt. Leitungsorgane müssen die Risk-Mgmt-
+      Maßnahmen genehmigen, ihre Umsetzung supervisionieren, und haften
+      persönlich für Verstöße.
     cross_refs: ['§32', '§34', '§68']
-    audit_evidence_hint: 'Genehmigungs-Protokolle Geschaeftsleitung fuer ISMS-Massnahmen, Verantwortlichkeits-Matrix.'
+    audit_evidence_hint: 'Genehmigungs-Protokolle Geschäftsleitung für ISMS-Maßnahmen, Verantwortlichkeits-Matrix.'
 
   - source: 'Art.20.2'
     target: '§34'
@@ -203,7 +203,7 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 20(2) NIS2-RL "Schulung" wird durch § 34 NIS2-UmsuCG "Schulungen"
-      umgesetzt. Pflicht zu regelmaessigen Cybersicherheits-Schulungen fuer
+      umgesetzt. Pflicht zu regelmäßigen Cybersicherheits-Schulungen für
       Mitglieder der Leitungsorgane.
     cross_refs: ['§31']
     audit_evidence_hint: 'Schulungsplan Leitungsorgan, Teilnahmenachweise, Curriculum mit Cyber-Themen.'
@@ -213,7 +213,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(a) NIS2-RL "Konzepte fuer Risikoanalyse und Sicherheit der
+      Art. 21(2)(a) NIS2-RL "Konzepte für Risikoanalyse und Sicherheit der
       Informationssysteme" wird durch § 30 Abs. 2 Nr. 1 NIS2-UmsuCG umgesetzt.
       Risikomanagement-Methodik, dokumentierte Sicherheitsleitlinie.
     cross_refs: ['§31']
@@ -224,9 +224,9 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(b) NIS2-RL "Bewaeltigung von Sicherheitsvorfaellen" wird
+      Art. 21(2)(b) NIS2-RL "Bewältigung von Sicherheitsvorfällen" wird
       durch § 30 Abs. 2 Nr. 2 NIS2-UmsuCG umgesetzt. Incident-Response inkl.
-      Detection, Eindaemmung, Wiederherstellung, Lessons Learned.
+      Detection, Eindämmung, Wiederherstellung, Lessons Learned.
     cross_refs: ['§32']
     audit_evidence_hint: 'Incident-Response-Plan, Incident-Reports, IR-Tabletop-Exercise-Nachweise.'
 
@@ -246,7 +246,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(d) NIS2-RL "Sicherheit der Lieferkette einschliesslich
+      Art. 21(2)(d) NIS2-RL "Sicherheit der Lieferkette einschließlich
       sicherheitsbezogener Aspekte der Beziehungen zwischen den einzelnen
       Einrichtungen und ihren unmittelbaren Anbietern oder Diensteanbietern"
       wird durch § 30 Abs. 2 Nr. 4 NIS2-UmsuCG umgesetzt.
@@ -258,7 +258,7 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 21(2)(e) NIS2-RL "Sicherheit beim Erwerb, der Entwicklung und
-      Wartung von Netz- und Informationssystemen, einschliesslich
+      Wartung von Netz- und Informationssystemen, einschließlich
       Schwachstellenmanagement und -offenlegung" wird durch § 30 Abs. 2
       Nr. 5 NIS2-UmsuCG umgesetzt.
     audit_evidence_hint: 'Secure-SDLC-Doku, Vulnerability-Mgmt-Process, CVD-Policy, Patch-Compliance-Reports.'
@@ -269,7 +269,7 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 21(2)(f) NIS2-RL "Konzepte und Verfahren zur Bewertung der
-      Wirksamkeit von Risikomanagementmassnahmen im Bereich der
+      Wirksamkeit von Risikomanagementmaßnahmen im Bereich der
       Cybersicherheit" wird durch § 30 Abs. 2 Nr. 6 NIS2-UmsuCG umgesetzt.
     audit_evidence_hint: 'KPI-Dashboard (MTTD/MTTR, Patch-Compliance, Schulungsquote), interne Audit-Reports.'
 
@@ -289,8 +289,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(h) NIS2-RL "Konzepte und Verfahren fuer den Einsatz von
-      Kryptografie und gegebenenfalls Verschluesselung" wird durch § 30
+      Art. 21(2)(h) NIS2-RL "Konzepte und Verfahren für den Einsatz von
+      Kryptografie und gegebenenfalls Verschlüsselung" wird durch § 30
       Abs. 2 Nr. 8 NIS2-UmsuCG umgesetzt.
     audit_evidence_hint: 'Krypto-Konzept, Algorithmus-Whitelist, Key-Mgmt-Verfahren.'
 
@@ -299,7 +299,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(i) NIS2-RL "Sicherheit des Personals, Konzepte fuer die
+      Art. 21(2)(i) NIS2-RL "Sicherheit des Personals, Konzepte für die
       Zugriffskontrolle und Management von Anlagen" wird durch § 30 Abs. 2
       Nr. 9 NIS2-UmsuCG umgesetzt. HR-Aspekte + IAM + Asset-Mgmt.
     audit_evidence_hint: 'HR-Sicherheitsrichtlinien, Background-Checks, IAM-Policy, Asset-Inventar.'
@@ -309,7 +309,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 21(2)(j) NIS2-RL "Verwendung von Loesungen der Multi-Faktor-
+      Art. 21(2)(j) NIS2-RL "Verwendung von Lösungen der Multi-Faktor-
       Authentifizierung oder kontinuierlichen Authentifizierung, gesicherte
       Sprach-, Video- und Textkommunikation sowie gegebenenfalls gesicherte
       Notfallkommunikationssysteme" wird durch § 30 Abs. 2 Nr. 10 NIS2-UmsuCG
@@ -322,8 +322,8 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 23(1) NIS2-RL "Berichtspflichten" allgemein wird durch § 32
-      Abs. 1 NIS2-UmsuCG umgesetzt. Pflicht zur unverzueglichen Meldung
-      erheblicher Sicherheitsvorfaelle an das BSI.
+      Abs. 1 NIS2-UmsuCG umgesetzt. Pflicht zur unverzüglichen Meldung
+      erheblicher Sicherheitsvorfälle an das BSI.
     cross_refs: ['§30']
     audit_evidence_hint: 'Meldeprozess-Doku, dokumentierte Meldungen, BSI-Single-Point-of-Contact-Benennung.'
 
@@ -332,20 +332,20 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 23(2) NIS2-RL 24h-Frueh-Warnung wird durch § 32 Abs. 2
+      Art. 23(2) NIS2-RL 24h-Früh-Warnung wird durch § 32 Abs. 2
       NIS2-UmsuCG umgesetzt. Erstinformation mit Verdachtsindikatoren an
       BSI/CERT-Bund.
-    audit_evidence_hint: 'Frueh-Warnungs-Workflow mit 24h-SLA, Eskalationsmatrix, Vorlage Erstmeldung.'
+    audit_evidence_hint: 'Früh-Warnungs-Workflow mit 24h-SLA, Eskalationsmatrix, Vorlage Erstmeldung.'
 
   - source: 'Art.23.3'
     target: '§32'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 23(3) NIS2-RL 72h-Meldung mit erster Einschaetzung wird durch
+      Art. 23(3) NIS2-RL 72h-Meldung mit erster Einschätzung wird durch
       § 32 Abs. 3 NIS2-UmsuCG umgesetzt. Schweregrad, Auswirkungen,
       Indikatoren der Kompromittierung.
-    audit_evidence_hint: 'Vorlage 72h-Meldung, Test-Meldungen aus Tabletop-Uebungen.'
+    audit_evidence_hint: 'Vorlage 72h-Meldung, Test-Meldungen aus Tabletop-Übungen.'
 
   - source: 'Art.23.4'
     target: '§32'
@@ -353,8 +353,8 @@ mappings:
     confidence: 'high'
     rationale: |
       Art. 23(4) NIS2-RL Abschlussbericht binnen einem Monat wird durch
-      § 32 Abs. 4 NIS2-UmsuCG umgesetzt. Zwischenbericht moeglich bei
-      laufenden Vorfaellen.
+      § 32 Abs. 4 NIS2-UmsuCG umgesetzt. Zwischenbericht möglich bei
+      laufenden Vorfällen.
     audit_evidence_hint: 'Abschlussbericht-Vorlage, dokumentierte Berichte, Lessons-Learned-Tracking.'
 
   - source: 'Art.24'
@@ -362,9 +362,9 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 24 NIS2-RL "Verwendung europaeischer Cybersicherheits-
+      Art. 24 NIS2-RL "Verwendung europäischer Cybersicherheits-
       Zertifizierungssysteme" wird durch § 35 NIS2-UmsuCG umgesetzt.
-      BSI/EU-Kommission koennen verbindliche Zertifizierungsanforderungen
+      BSI/EU-Kommission können verbindliche Zertifizierungsanforderungen
       festlegen (z.B. EUCS, EUCC).
     audit_evidence_hint: 'Inventory verwendeter EU-Cybersecurity-Zertifikate, Compliance-Status.'
 
@@ -379,48 +379,48 @@ mappings:
     rationale: |
       Art. 31 NIS2-RL "Allgemeine Aspekte betreffend die Aufsicht und
       Durchsetzung" wird durch § 60 NIS2-UmsuCG "Allgemeine Aufsichts-
-      befugnisse des BSI" umgesetzt. BSI als zustaendige Aufsichtsbehoerde
-      mit Verhaeltnismaessigkeitsprinzip.
+      befugnisse des BSI" umgesetzt. BSI als zuständige Aufsichtsbehörde
+      mit Verhältnismäßigkeitsprinzip.
     cross_refs: ['§61', '§62']
-    audit_evidence_hint: 'BSI-Aufsichts-Protokolle, Verhaeltnismaessigkeits-Dokumentation.'
+    audit_evidence_hint: 'BSI-Aufsichts-Protokolle, Verhältnismäßigkeits-Dokumentation.'
 
   - source: 'Art.31'
     target: '§33'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 31 NIS2-RL umfasst Aufsichts-Methodik einschliesslich der
+      Art. 31 NIS2-RL umfasst Aufsichts-Methodik einschließlich der
       Nachweispflichten. § 33 NIS2-UmsuCG "Nachweispflichten" deckt davon
       nur den Nachweis-Anteil ab; das prozessuale Aufsichts-Vorgehen
       findet sich erst in §§ 60-65 NIS2-UmsuCG. Daher subset auf der
       Ziel-Seite.
     gap_warning: |
-      Wer rein § 33 betrachtet, deckt Art. 31 NIS2-RL nicht vollstaendig
-      ab — die Aufsichtsdurchfuehrung wird durch §§ 60-65 ergaenzt.
+      Wer rein § 33 betrachtet, deckt Art. 31 NIS2-RL nicht vollständig
+      ab — die Aufsichtsdurchführung wird durch §§ 60-65 ergänzt.
     cross_refs: ['§60']
-    audit_evidence_hint: 'Nachweis-Berichte an BSI, Konformitaets-Erklaerungen.'
+    audit_evidence_hint: 'Nachweis-Berichte an BSI, Konformitäts-Erklärungen.'
 
   - source: 'Art.32'
     target: '§61'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 32 NIS2-RL "Aufsichts- und Durchsetzungsmassnahmen bezueglich
+      Art. 32 NIS2-RL "Aufsichts- und Durchsetzungsmaßnahmen bezüglich
       wesentlicher Einrichtungen" wird durch § 61 NIS2-UmsuCG "Aufsicht
-      ueber besonders wichtige Einrichtungen" umgesetzt. Strengere
-      Aufsichtsbefugnisse: regelmaessige + Ad-hoc-Audits.
+      über besonders wichtige Einrichtungen" umgesetzt. Strengere
+      Aufsichtsbefugnisse: regelmäßige + Ad-hoc-Audits.
     cross_refs: ['§60', '§63']
-    audit_evidence_hint: 'BSI-Aufsichts-Mitwirkungspflichten-Doku, Audit-Pruefungen-Reports.'
+    audit_evidence_hint: 'BSI-Aufsichts-Mitwirkungspflichten-Doku, Audit-Prüfungen-Reports.'
 
   - source: 'Art.32'
     target: '§63'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 32 Abs. 4 NIS2-RL "Befugnisse" enthaelt einen Katalog an
+      Art. 32 Abs. 4 NIS2-RL "Befugnisse" enthält einen Katalog an
       Eingriffsbefugnissen. § 63 NIS2-UmsuCG "Anordnungsbefugnisse des
       BSI" konkretisiert davon einen Teil (Auflagen, Aussetzung von
-      Zertifikaten, voruebergehende Sperrung). Subset, weil DE nur einen
+      Zertifikaten, vorübergehende Sperrung). Subset, weil DE nur einen
       Teil der EU-vorgegebenen Befugnisse explizit umgesetzt hat — weitere
       via OWiG/VwVfG/BSIG-Normen.
     cross_refs: ['§61']
@@ -431,14 +431,14 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 32 Abs. 6 NIS2-RL "Persoenliche Verantwortlichkeit der
-      Leitungsorgane" wird durch § 68 NIS2-UmsuCG "Persoenliche
-      Verantwortlichkeit der Geschaeftsleitung" umgesetzt — als spezifischer
-      Teilaspekt der allgemeinen Aufsichts-Massnahmen. Persoenliche
-      Haftung + Untersagung der Ausuebung von Leitungsfunktionen.
+      Art. 32 Abs. 6 NIS2-RL "Persönliche Verantwortlichkeit der
+      Leitungsorgane" wird durch § 68 NIS2-UmsuCG "Persönliche
+      Verantwortlichkeit der Geschäftsleitung" umgesetzt — als spezifischer
+      Teilaspekt der allgemeinen Aufsichts-Maßnahmen. Persönliche
+      Haftung + Untersagung der Ausübung von Leitungsfunktionen.
     gap_warning: |
-      § 68 NIS2-UmsuCG ist zu beachten — persoenliche Haftung kann
-      bestellt werden auch wenn juristische Person primaerer Adressat ist.
+      § 68 NIS2-UmsuCG ist zu beachten — persönliche Haftung kann
+      bestellt werden auch wenn juristische Person primärer Adressat ist.
     cross_refs: ['§31', '§66']
     audit_evidence_hint: 'D&O-Versicherungs-Doku, Compliance-Statement Leitungsorgan.'
 
@@ -447,10 +447,10 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 33 NIS2-RL "Aufsichts- und Durchsetzungsmassnahmen bezueglich
-      wichtiger Einrichtungen" wird durch § 62 NIS2-UmsuCG "Aufsicht ueber
+      Art. 33 NIS2-RL "Aufsichts- und Durchsetzungsmaßnahmen bezüglich
+      wichtiger Einrichtungen" wird durch § 62 NIS2-UmsuCG "Aufsicht über
       wichtige Einrichtungen" umgesetzt. Reaktive Aufsicht (ex-post) statt
-      proaktiver regelmaessiger Pruefungen.
+      proaktiver regelmäßiger Prüfungen.
     cross_refs: ['§60']
     audit_evidence_hint: 'Reaktive Audit-Anordnungen, Ex-Post-Pruefberichte.'
 
@@ -459,65 +459,65 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      Art. 34 NIS2-RL "Allgemeine Bedingungen fuer die Verhaengung von
-      Geldbussen gegen wesentliche und wichtige Einrichtungen" wird durch
-      § 66 NIS2-UmsuCG "Bussgeldvorschriften" umgesetzt. Hoechstgrenzen:
+      Art. 34 NIS2-RL "Allgemeine Bedingungen für die Verhängung von
+      Geldbußen gegen wesentliche und wichtige Einrichtungen" wird durch
+      § 66 NIS2-UmsuCG "Bußgeldvorschriften" umgesetzt. Hoechstgrenzen:
       bis 10 Mio EUR oder 2% des weltweiten Jahresumsatzes (besonders
       wichtige Einrichtungen) bzw. 7 Mio EUR oder 1,4% (wichtige).
     cross_refs: ['§67']
-    audit_evidence_hint: 'Bussgeld-Tarif-Tabelle, dokumentierte Bemessungs-Kriterien.'
+    audit_evidence_hint: 'Bußgeld-Tarif-Tabelle, dokumentierte Bemessungs-Kriterien.'
 
   - source: 'Art.34'
     target: '§69'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 34 NIS2-RL fordert "wirksame, verhaeltnismaessige und
+      Art. 34 NIS2-RL fordert "wirksame, verhältnismäßige und
       abschreckende" Sanktionsverfahren. § 69 NIS2-UmsuCG "Verfahren bei
-      der Verhaengung von Geldbussen" konkretisiert die prozeduralen
-      Aspekte (Anhoerung, OWiG-Anwendbarkeit, Beschwerdewege) als
+      der Verhängung von Geldbußen" konkretisiert die prozeduralen
+      Aspekte (Anhörung, OWiG-Anwendbarkeit, Beschwerdewege) als
       Teilausschnitt der Art. 34-Anforderungen.
     cross_refs: ['§66']
-    audit_evidence_hint: 'OWiG-Verfahrens-Doku, BSI-Verfahrenshandbuch, Anhoerungs-Protokolle.'
+    audit_evidence_hint: 'OWiG-Verfahrens-Doku, BSI-Verfahrenshandbuch, Anhörungs-Protokolle.'
 
   - source: 'Art.34'
     target: '§70'
     relationship: 'subset'
     confidence: 'low'
     rationale: |
-      Art. 34 NIS2-RL erlaubt eine Bandbreite an Sanktionsmoeglichkeiten.
-      § 70 NIS2-UmsuCG "Veroeffentlichung von Verstoessen" greift davon
+      Art. 34 NIS2-RL erlaubt eine Bandbreite an Sanktionsmöglichkeiten.
+      § 70 NIS2-UmsuCG "Veröffentlichung von Verstößen" greift davon
       die optionale "Naming & Shaming"-Sanktion auf — als nationale
       Konkretisierung einer Sanktionsoption.
     gap_warning: |
-      Veroeffentlichungs-Befugnis des BSI ist nationales Konkretisierungs-
-      Element; nicht jeder MS hat diese Sanktionsoption gewaehlt.
+      Veröffentlichungs-Befugnis des BSI ist nationales Konkretisierungs-
+      Element; nicht jeder MS hat diese Sanktionsoption gewählt.
     cross_refs: ['§66']
-    audit_evidence_hint: 'BSI-Veroeffentlichungs-Praxis-Doku, Reputations-Risk-Mgmt im Bussgeld-Kontext.'
+    audit_evidence_hint: 'BSI-Veröffentlichungs-Praxis-Doku, Reputations-Risk-Mgmt im Bußgeld-Kontext.'
 
   - source: 'Art.35'
     target: '§67'
     relationship: 'equivalent'
     confidence: 'medium'
     rationale: |
-      Art. 35 NIS2-RL "Verstoesse, die eine Verletzung des Schutzes
+      Art. 35 NIS2-RL "Verstöße, die eine Verletzung des Schutzes
       personenbezogener Daten beinhalten" wird zusammen mit Art. 34 durch
-      § 67 NIS2-UmsuCG "Verstoesse gegen Sicherheitsvorgaben" umgesetzt.
-      Konkretisiert Bussgelder fuer Verstoesse gegen Risikomanagement
+      § 67 NIS2-UmsuCG "Verstöße gegen Sicherheitsvorgaben" umgesetzt.
+      Konkretisiert Bußgelder für Verstöße gegen Risikomanagement
       und Meldepflichten.
     cross_refs: ['§66']
-    audit_evidence_hint: 'Verstoss-Katalog mit Bussgeld-Bemessung, dokumentierte Sanktionen.'
+    audit_evidence_hint: 'Verstoß-Katalog mit Bußgeld-Bemessung, dokumentierte Sanktionen.'
 
   - source: 'Art.36'
     target: '§65'
     relationship: 'equivalent'
     confidence: 'medium'
     rationale: |
-      Art. 36 NIS2-RL "Sanktionen" mit dem darin enthaltenen Verhaeltnis-
-      maessigkeitsgebot wird durch § 65 NIS2-UmsuCG "Verhaeltnismaessigkeit
-      der Aufsichts- und Durchsetzungsmassnahmen" umgesetzt. Wirksame,
-      verhaeltnismaessige, abschreckende Sanktionsbemessung.
-    audit_evidence_hint: 'Sanktions-Bemessungs-Leitlinie BSI, dokumentierte Verhaeltnismaessigkeits-Erwaegungen.'
+      Art. 36 NIS2-RL "Sanktionen" mit dem darin enthaltenen Verhältnis-
+      mäßigkeitsgebot wird durch § 65 NIS2-UmsuCG "Verhältnismäßigkeit
+      der Aufsichts- und Durchsetzungsmaßnahmen" umgesetzt. Wirksame,
+      verhältnismäßige, abschreckende Sanktionsbemessung.
+    audit_evidence_hint: 'Sanktions-Bemessungs-Leitlinie BSI, dokumentierte Verhältnismäßigkeits-Erwägungen.'
 
   - source: 'Art.37'
     target: '§64'
@@ -526,9 +526,9 @@ mappings:
     rationale: |
       Art. 37 NIS2-RL "Gegenseitige Amtshilfe" wird durch § 64 NIS2-UmsuCG
       "Zusammenarbeit mit anderen Mitgliedstaaten und ENISA" umgesetzt.
-      Grenzueberschreitende Aufsicht und Informationsaustausch.
+      Grenzüberschreitende Aufsicht und Informationsaustausch.
     cross_refs: ['§7']
-    audit_evidence_hint: 'MoU mit anderen NIS2-Aufsichtsbehoerden, dokumentierter Informationsaustausch.'
+    audit_evidence_hint: 'MoU mit anderen NIS2-Aufsichtsbehörden, dokumentierter Informationsaustausch.'
 
   # ============================================================================
   # KAPITEL VI — Sektorspezifische Anforderungen (Art. 21 + Annex)
@@ -539,25 +539,25 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 21 NIS2-RL definiert allgemeine Risikomgmt-Massnahmen.
+      Art. 21 NIS2-RL definiert allgemeine Risikomgmt-Maßnahmen.
       § 40 NIS2-UmsuCG "Besondere Anforderungen an kritische Anlagen"
-      ergaenzt diesen Katalog um zusaetzliche verschaerfte Anforderungen
-      fuer Betreiber kritischer Anlagen — DE-Konkretisierung ueber
+      ergänzt diesen Katalog um zusätzliche verschärfte Anforderungen
+      für Betreiber kritischer Anlagen — DE-Konkretisierung über
       EU-Mindestniveau hinaus. Daher subset (DE strenger).
     cross_refs: ['§39']
-    audit_evidence_hint: 'Verschaerfter Massnahmenkatalog fuer kritische Anlagen, B3S-Konformitaets-Nachweis.'
+    audit_evidence_hint: 'Verschärfter Maßnahmenkatalog für kritische Anlagen, B3S-Konformitäts-Nachweis.'
 
   - source: 'Art.21'
     target: '§42'
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Art. 21 NIS2-RL i.V.m. Art. 32 NIS2-RL erlaubt verschaerfte
+      Art. 21 NIS2-RL i.V.m. Art. 32 NIS2-RL erlaubt verschärfte
       Nachweispflichten. § 42 NIS2-UmsuCG "Nachweise kritischer Anlagen"
-      konkretisiert die Nachweispflicht (§ 33) fuer kritische Anlagen mit
-      kuerzeren Audit-Zyklen und akkreditierten Pruefstellen.
+      konkretisiert die Nachweispflicht (§ 33) für kritische Anlagen mit
+      kürzeren Audit-Zyklen und akkreditierten Prüfstellen.
     cross_refs: ['§33']
-    audit_evidence_hint: 'Audit-Plan kritische Anlagen, Akkreditierungs-Nachweise der Pruefstellen.'
+    audit_evidence_hint: 'Audit-Plan kritische Anlagen, Akkreditierungs-Nachweise der Prüfstellen.'
 
   - source: 'Art.21'
     target: '§43'
@@ -565,8 +565,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       Art. 21 NIS2-RL i.V.m. Art. 31 NIS2-RL erlaubt sektorale Mitwirkungs-
-      pflichten. § 43 NIS2-UmsuCG "Informations- und Unterstuetzungspflichten
-      gegenueber dem BSI" konkretisiert fuer kritische Anlagen die
+      pflichten. § 43 NIS2-UmsuCG "Informations- und Unterstützungspflichten
+      gegenüber dem BSI" konkretisiert für kritische Anlagen die
       Aufsichts-Mitwirkungspflichten.
     cross_refs: ['§60']
     audit_evidence_hint: 'Single-Point-of-Contact Benennung, Mitwirkungsprotokolle.'
@@ -577,8 +577,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       Art. 21(2)(j) NIS2-RL umfasst u.a. Detection-Aspekte. § 41
-      NIS2-UmsuCG "Systeme zur Angriffserkennung" verschaerft den
-      Detection-Anteil fuer Betreiber kritischer Anlagen ueber das
+      NIS2-UmsuCG "Systeme zur Angriffserkennung" verschärft den
+      Detection-Anteil für Betreiber kritischer Anlagen über das
       allgemeine NIS2-Niveau hinaus (Pflicht zu SIEM/IDS/EDR).
     audit_evidence_hint: 'SIEM/IDS/EDR-Architektur, Coverage-Report kritische Anlagen.'
 
@@ -588,10 +588,10 @@ mappings:
     confidence: 'high'
     rationale: |
       Annex-I NIS2-RL listet die High-Criticality-Sektoren. § 39
-      NIS2-UmsuCG "Kritische Anlagen" definiert eine zusaetzliche
+      NIS2-UmsuCG "Kritische Anlagen" definiert eine zusätzliche
       Subkategorie (KRITIS-Anlagen mit besonderer Kritikalitaet) innerhalb
       der Annex-I-Sektoren. Subset, weil § 39 strenger ist als reine
-      Annex-I-Zugehoerigkeit.
+      Annex-I-Zugehörigkeit.
     gap_warning: |
       § 39 NIS2-UmsuCG erweitert die EU-Vorgabe um nationales KRITIS-Konzept.
       Wer rein NIS2-RL-konform ist, ist nicht automatisch § 39-konform.
@@ -607,7 +607,7 @@ mappings:
       NIS2-UmsuCG (sektoraler Anwendungsbereich) umgesetzt (Energie,
       Verkehr, Bankwesen, Finanzmarktinfrastrukturen, Gesundheitswesen,
       Trinkwasser, Abwasser, digitale Infrastruktur, IKT-Dienstemanagement
-      B2B, oeffentliche Verwaltung, Weltraum).
+      B2B, öffentliche Verwaltung, Weltraum).
     cross_refs: ['§28', '§45']
     audit_evidence_hint: 'Sektor-Klassifikations-Doku, Verweis auf BSI-KRITIS-Sektor-Spezifikation.'
 
@@ -617,12 +617,12 @@ mappings:
     confidence: 'medium'
     rationale: |
       Annex-I NIS2-RL listet alle Hochkritikalitaets-Sektoren. § 46
-      NIS2-UmsuCG enthaelt sektorspezifische Konkretisierungen fuer einen
+      NIS2-UmsuCG enthält sektorspezifische Konkretisierungen für einen
       Teil dieser Sektoren (z.B. Energie via EnWG, Finanz via KWG).
       Subset, weil nur ein Teilausschnitt der Annex-I-Sektoren konkretisiert wird.
     gap_warning: |
-      Sektorspezifische DE-Spezialgesetze (EnWG, TKG, KWG, KHZG) ergaenzen
-      § 46 NIS2-UmsuCG. Vollstaendige sektorale Compliance erfordert
+      Sektorspezifische DE-Spezialgesetze (EnWG, TKG, KWG, KHZG) ergänzen
+      § 46 NIS2-UmsuCG. Vollständige sektorale Compliance erfordert
       Beachtung der jeweiligen Spezialgesetze.
     cross_refs: ['§44']
     audit_evidence_hint: 'Sektorspezifische Compliance-Matrix mit Verweis auf EnWG/TKG/KWG/KHZG.'
@@ -634,7 +634,7 @@ mappings:
     rationale: |
       Annex-I Position 8 NIS2-RL (digitale Infrastruktur) wird durch § 47
       NIS2-UmsuCG sektorspezifisch konkretisiert (DNS, TLD, IXP, Cloud,
-      Datenzentren, CDN, TSP) mit DE-Bezuegen zu TKG/TTDSG.
+      Datenzentren, CDN, TSP) mit DE-Bezügen zu TKG/TTDSG.
     cross_refs: ['§44']
     audit_evidence_hint: 'Inventar digitaler Infrastrukturen, sektorspezifische Sicherheitsanforderungen.'
 
@@ -643,12 +643,12 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      Annex-I Position 10 NIS2-RL (oeffentliche Verwaltung) wird durch
+      Annex-I Position 10 NIS2-RL (öffentliche Verwaltung) wird durch
       § 48 NIS2-UmsuCG sektorspezifisch konkretisiert. DE adressiert
       Bundes- und Landesverwaltungen (mit Ausnahmen Sicherheits- und
       Verteidigungsbereich).
     cross_refs: ['§44']
-    audit_evidence_hint: 'Anwendbarkeits-Matrix oeffentlicher Stellen, BSI-Mindeststandards-Compliance.'
+    audit_evidence_hint: 'Anwendbarkeits-Matrix öffentlicher Stellen, BSI-Mindeststandards-Compliance.'
 
   - source: 'Annex-II'
     target: '§45'
@@ -668,7 +668,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       Annex-II Position 6 NIS2-RL (Anbieter digitaler Dienste) wird durch
-      § 49 NIS2-UmsuCG sektorspezifisch konkretisiert (Online-Marktplaetze,
+      § 49 NIS2-UmsuCG sektorspezifisch konkretisiert (Online-Marktplätze,
       Online-Suchmaschinen, Plattformen sozialer Netzwerke).
     cross_refs: ['§45']
     audit_evidence_hint: 'Klassifikation digitaler Dienste, EU-Hauptniederlassungs-Doku.'
@@ -679,7 +679,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       Annex-II NIS2-RL (sonstige kritische Sektoren) wird durch § 50
-      NIS2-UmsuCG fuer weitere Annex-II-Sektoren konkretisiert (z.B.
+      NIS2-UmsuCG für weitere Annex-II-Sektoren konkretisiert (z.B.
       Forschung, Lebensmittel, Chemie). Setzt deren spezifische Schwellwerte
       und Anforderungen um.
     cross_refs: ['§45']

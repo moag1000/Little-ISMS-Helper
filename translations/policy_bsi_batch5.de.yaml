@@ -26,7 +26,7 @@ policy:
                     - **APP.3.2.A7 Mindestanforderungen an die TLS-Konfiguration:** Es werden ausschließlich TLS 1.2 und TLS 1.3 mit den durch BSI TR-02102-2 freigegebenen Cipher-Suites verwendet. SSL/TLS-Zertifikate werden über eine vertrauenswürdige PKI bezogen; HSTS ist aktiviert.
 
                     ## 4. Standard-Anforderungen (Normaler Schutzbedarf)
-                    - **APP.3.2.A11 Verschlüsselung über TLS:** Die gesamte Kommunikation mit Klienten erfolgt ausschließlich verschlüsselt; HTTP-Anfragen werden zu HTTPS umgeleitet. Mixed-Content ist auszuschliessen.
+                    - **APP.3.2.A11 Verschlüsselung über TLS:** Die gesamte Kommunikation mit Klienten erfolgt ausschließlich verschlüsselt; HTTP-Anfragen werden zu HTTPS umgeleitet. Mixed-Content ist auszuschließen.
                     - **Geeignete Auswahl eines Webservers:** Auswahl berücksichtigt die Hersteller-Unterstützung, Patch-Frequenz, Hardening-Optionen und Dokumentationsqualität.
                     - **Trennung von Funktionen und Inhalten:** Web-Anwendungen mit unterschiedlichen Schutzbedarfen werden auf separaten Instanzen betrieben oder durch geeignete Mandantentrennung isoliert.
                     - **Reverse-Proxy / WAF:** Vor produktiven Webservern wird ein Reverse-Proxy mit Web Application Firewall vorgeschaltet, der mindestens die OWASP-Top-10-Klassen abdeckt.
@@ -159,7 +159,7 @@ policy:
                     - **APP.5.3.A5 Schutz vor Schadsoftware:** Mailserver durchsucht eingehende und ausgehende Nachrichten auf Schadsoftware gemäß Schadprogramm-Schutz-Richtlinie (OPS.1.1.4); aktive Inhalte werden nach Risikobewertung gefiltert.
                     - **APP.5.3.A6 Spam-Schutz:** Spam-Filter mit laufend aktualisierten Erkennungsregeln; Quarantäne-Verfahren mit Self-Service-Freigabe durch die Empfängerin / den Empfänger.
                     - **APP.5.3.A7 Verschlüsselung von Mailclient-Mailserver-Verbindungen:** SMTP-Submission, IMAP und POP3 sind ausschließlich über TLS gemäß BSI TR-02102-2 zulässig.
-                    - **APP.5.3.A8 Sichere Konfiguration des Mailservers:** Open-Relay ist auszuschliessen; SMTP-Auth ist Pflicht; SPF, DKIM und DMARC sind zu konfigurieren und durchzusetzen.
+                    - **APP.5.3.A8 Sichere Konfiguration des Mailservers:** Open-Relay ist auszuschließen; SMTP-Auth ist Pflicht; SPF, DKIM und DMARC sind zu konfigurieren und durchzusetzen.
 
                     ## 4. Standard-Anforderungen
                     - Ende-zu-Ende-Verschlüsselung (S/MIME oder OpenPGP) für schutzbedürftige Inhalte gemäß Klassifikation (ORP.1)
@@ -577,10 +577,10 @@ policy:
                     - **INF.1.A3 Einhaltung von Brandschutzbestimmungen:** Brandschutzvorschriften werden eingehalten; Brandmeldeanlage und -meldewege sind dokumentiert; jährliche Brandschutzunterweisung verpflichtend.
                     - **INF.1.A4 Branderkennung in Gebäuden:** Automatische Brandmeldeanlage in technisch genutzten Räumen verpflichtend.
                     - **INF.1.A5 Handfeuerlöscher:** Geeignete Handfeuerlöscher in für Löschung relevanten Räumen; jährliche Wartung.
-                    - **INF.1.A6 Geschlossene Fenster und Türen:** Aussenfenster und -türen außerhalb der Geschäftszeiten verschlossen; Vier-Augen-Prüfung bei sensiblen Bereichen.
+                    - **INF.1.A6 Geschlossene Fenster und Türen:** Außenfenster und -türen außerhalb der Geschäftszeiten verschlossen; Vier-Augen-Prüfung bei sensiblen Bereichen.
                     - **INF.1.A7 Zutrittsregelungen und -kontrollen:** Zutritt zu Gebäuden und Räumen über dokumentiertes Berechtigungsmodell; Besucher mit Begleitpflicht in nicht-öffentlichen Bereichen.
                     - **INF.1.A8 Schlüsselverwaltung:** Schlüssel und Berechtigungstoken werden zentral verwaltet, Ausgabe und Rückgabe protokolliert; Verlust meldepflichtig.
-                    - **INF.1.A9 Berücksichtigung von Sicherheitsvorgaben in Bau- und Umbaumassnahmen:** ISB-Beteiligung bei allen Bau- und Umbauvorhaben mit Bezug zu IT- oder schutzbedürftigen Bereichen.
+                    - **INF.1.A9 Berücksichtigung von Sicherheitsvorgaben in Bau- und Umbaumaßnahmen:** ISB-Beteiligung bei allen Bau- und Umbauvorhaben mit Bezug zu IT- oder schutzbedürftigen Bereichen.
                     - **INF.1.A10 Einhaltung der Klimavorgaben:** Klimavorgaben für Server- und Technikräume werden überwacht; Abweichungen werden alarmiert.
                     - **INF.1.A11 Aufgeräumter Arbeitsplatz und Bildschirmsperre (Clear Desk / Clear Screen):** Schutzbedürftige Unterlagen sind außerhalb der Bearbeitung verschlossen aufzubewahren; Bildschirme werden bei Verlassen gesperrt.
 

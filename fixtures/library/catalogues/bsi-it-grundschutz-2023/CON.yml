@@ -1,14 +1,14 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht CON (Konzeption und Vorgehensweisen)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: CON
 title: 'Konzeption und Vorgehensweisen'
-description: 'Schicht fuer uebergeordnete Sicherheitskonzepte wie Krypto, Datenschutz, Datensicherung, Loeschen, Software-Entwicklung und Geheimschutz.'
+description: 'Schicht für übergeordnete Sicherheitskonzepte wie Krypto, Datenschutz, Datensicherung, Löschen, Software-Entwicklung und Geheimschutz.'
 bausteine:
   - id: CON.1
     title: 'Kryptokonzept'
-    description: 'Anforderungen an Erstellung und Pflege eines uebergreifenden Kryptokonzepts der Institution.'
+    description: 'Anforderungen an Erstellung und Pflege eines übergreifenden Kryptokonzepts der Institution.'
     anforderungen:
       basis:
         - id: CON.1.A1
@@ -66,7 +66,7 @@ bausteine:
 
   - id: CON.3
     title: 'Datensicherungskonzept'
-    description: 'Anforderungen an Erstellung, Umsetzung und Pruefung eines umfassenden Datensicherungskonzepts.'
+    description: 'Anforderungen an Erstellung, Umsetzung und Prüfung eines umfassenden Datensicherungskonzepts.'
     anforderungen:
       basis:
         - id: CON.3.A1
@@ -107,7 +107,7 @@ bausteine:
 
   - id: CON.6
     title: 'Löschen und Vernichten'
-    description: 'Anforderungen an das geregelte Loeschen und Vernichten von Informationen und Datentraegern.'
+    description: 'Anforderungen an das geregelte Löschen und Vernichten von Informationen und Datenträgern.'
     anforderungen:
       basis:
         - id: CON.6.A1
@@ -139,7 +139,7 @@ bausteine:
 
   - id: CON.7
     title: 'Informationssicherheit auf Auslandsreisen'
-    description: 'Anforderungen an den Schutz von Informationen und Endgeraeten bei Reisen ins Ausland.'
+    description: 'Anforderungen an den Schutz von Informationen und Endgeräten bei Reisen ins Ausland.'
     anforderungen:
       basis:
         - id: CON.7.A1

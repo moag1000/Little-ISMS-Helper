@@ -1,24 +1,24 @@
 # BSI IT-Grundschutz-Kompendium 2024 — Framework-Skeleton
-# Quelle: Bundesamt fuer Sicherheit in der Informationstechnik (BSI)
+# Quelle: Bundesamt für Sicherheit in der Informationstechnik (BSI)
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 #
-# HINWEIS: Dieses File enthaelt 15 representative Bausteine als ausgearbeitete
-# Beispiele (Sprint 10A). Vollstaendige 111-Baustein-Erfassung ist eine
+# HINWEIS: Dieses File enthält 15 representative Bausteine als ausgearbeitete
+# Beispiele (Sprint 10A). Vollständige 111-Baustein-Erfassung ist eine
 # separate operative Aufgabe. TODO-Marker zeigen fehlende Schicht-Abschnitte.
 #
 # Struktur: framework-Metadaten + bausteine[] nach Schichten
-# Levels: basis | standard | erhoeht (BSI 200-2)
+# Levels: basis | standard | erhöht (BSI 200-2)
 
 metadata:
   code: 'BSI-GRUNDSCHUTZ-2024'
   name: 'BSI IT-Grundschutz-Kompendium 2024'
   version: '2024.1'
   releaseDate: '2024-02-01'
-  body: 'Bundesamt fuer Sicherheit in der Informationstechnik (BSI)'
+  body: 'Bundesamt für Sicherheit in der Informationstechnik (BSI)'
   language: 'de'
   applicableTo:
-    - 'Behoerden und Behoerden aehnliche Institutionen'
-    - 'Unternehmen jeder Groesse'
+    - 'Behörden und Behörden ähnliche Institutionen'
+    - 'Unternehmen jeder Größe'
     - 'KRITIS-Betreiber'
   normativeRefs:
     - 'BSI-Standard 200-1 (ISMS)'
@@ -30,19 +30,19 @@ metadata:
 schichten:
   - id: ISMS
     name: 'Sicherheitsmanagement'
-    description: 'Uebergeordneter Aufbau und Betrieb eines ISMS.'
+    description: 'Übergeordneter Aufbau und Betrieb eines ISMS.'
   - id: ORP
     name: 'Organisation und Personal'
     description: 'Organisatorische und personelle Sicherheitsaspekte.'
   - id: CON
     name: 'Konzepte und Vorgehensweisen'
-    description: 'Sicherheitskonzepte fuer spezifische Themenfelder.'
+    description: 'Sicherheitskonzepte für spezifische Themenfelder.'
   - id: OPS
     name: 'Betrieb'
     description: 'Sicherer IT-Betrieb und Servicemanagement.'
   - id: DER
     name: 'Detektion und Reaktion'
-    description: 'Erkennung und Behandlung von Sicherheitsvorfaellen.'
+    description: 'Erkennung und Behandlung von Sicherheitsvorfällen.'
   - id: APP
     name: 'Anwendungen'
     description: 'Sichere Entwicklung und Nutzung von Anwendungen.'
@@ -77,32 +77,32 @@ bausteine:
       - id: G 0.27
         title: 'Ressourcenmangel'
       - id: G 0.29
-        title: 'Verstoss gegen Gesetze oder Regelungen'
+        title: 'Verstoß gegen Gesetze oder Regelungen'
     anforderungen:
       - id: ISMS.1.A1
         level: basis
-        title: 'Uebernahme der Gesamtverantwortung fuer Informationssicherheit durch die Leitungsebene'
+        title: 'Übernahme der Gesamtverantwortung für Informationssicherheit durch die Leitungsebene'
         text: >
-          Die Leitungsebene MUSS die Gesamtverantwortung fuer Informationssicherheit uebernehmen.
+          Die Leitungsebene MUSS die Gesamtverantwortung für Informationssicherheit übernehmen.
           Dies beinhaltet, dass die notwendigen Ressourcen bereitgestellt werden.
       - id: ISMS.1.A2
         level: basis
         title: 'Festlegung der Sicherheitsziele und -strategie'
         text: >
-          Es MUESSEN angemessene Sicherheitsziele sowie eine Strategie fuer Informationssicherheit
+          Es MUESSEN angemessene Sicherheitsziele sowie eine Strategie für Informationssicherheit
           festgelegt und dokumentiert werden.
       - id: ISMS.1.A3
         level: basis
         title: 'Erstellung einer Leitlinie zur Informationssicherheit'
         text: >
           Die Leitungsebene MUSS eine Leitlinie zur Informationssicherheit verabschieden,
-          die die wesentlichen Sicherheitsziele beschreibt und nach innen und aussen kommuniziert wird.
+          die die wesentlichen Sicherheitsziele beschreibt und nach innen und außen kommuniziert wird.
       - id: ISMS.1.A4
         level: basis
         title: 'Benennung eines Informationssicherheitsbeauftragten'
         text: >
           Die Leitungsebene MUSS einen Informationssicherheitsbeauftragten (ISB) benennen,
-          der die Sicherheitsaufgaben koordiniert und ueberwacht.
+          der die Sicherheitsaufgaben koordiniert und überwacht.
       - id: ISMS.1.A5
         level: basis
         title: 'Vertragsgestaltung bei Bestellung eines externen ISB'
@@ -111,22 +111,22 @@ bausteine:
           und Vertraulichkeitspflichten schriftlich geregelt werden.
       - id: ISMS.1.A6
         level: standard
-        title: 'Aufbau einer geeigneten Organisationsstruktur fuer Informationssicherheit'
+        title: 'Aufbau einer geeigneten Organisationsstruktur für Informationssicherheit'
         text: >
-          Es SOLLTE eine Organisationsstruktur fuer Informationssicherheit aufgebaut werden,
-          die eine klare Aufgaben- und Verantwortungsverteilung ermoeglicht.
+          Es SOLLTE eine Organisationsstruktur für Informationssicherheit aufgebaut werden,
+          die eine klare Aufgaben- und Verantwortungsverteilung ermöglicht.
       - id: ISMS.1.A7
         level: standard
-        title: 'Festlegung von Sicherheitsmassnahmen'
+        title: 'Festlegung von Sicherheitsmaßnahmen'
         text: >
-          Basierend auf dem Sicherheitskonzept SOLLTEN die notwendigen Sicherheitsmassnahmen
+          Basierend auf dem Sicherheitskonzept SOLLTEN die notwendigen Sicherheitsmaßnahmen
           geplant und priorisiert umgesetzt werden.
       - id: ISMS.1.A8
         level: erhoeht
         title: 'Erstellung von zielgruppengerechten Sicherheitsrichtlinien'
         text: >
           Es SOLLTEN zielgruppengerechte Sicherheitsrichtlinien erstellt werden, die
-          speziell auf die Beduerfrisse verschiedener Gruppen (z.B. Fuehrungskraefte,
+          speziell auf die Beduerfrisse verschiedener Gruppen (z.B. Führungskräfte,
           Mitarbeitende, IT-Betrieb) zugeschnitten sind.
 
   # ============================================================
@@ -137,24 +137,24 @@ bausteine:
     name: 'Organisation'
     schicht: ORP
     description: >
-      Anforderungen an organisatorische Strukturen und Prozesse fuer Informationssicherheit.
+      Anforderungen an organisatorische Strukturen und Prozesse für Informationssicherheit.
     gefaehrdungen:
       - id: G 0.18
         title: 'Fehlplanung oder fehlende Anpassung'
       - id: G 0.29
-        title: 'Verstoss gegen Gesetze oder Regelungen'
+        title: 'Verstoß gegen Gesetze oder Regelungen'
     anforderungen:
       - id: ORP.1.A1
         level: basis
         title: 'Festlegung von Verantwortlichkeiten und Regelungen'
         text: >
-          In der Institution MUESSEN klare Regelungen fuer die Informationssicherheit und
-          eindeutige Verantwortlichkeiten fuer Sicherheitsaufgaben festgelegt sein.
+          In der Institution MUESSEN klare Regelungen für die Informationssicherheit und
+          eindeutige Verantwortlichkeiten für Sicherheitsaufgaben festgelegt sein.
       - id: ORP.1.A2
         level: basis
-        title: 'Zuweisung der Verantwortung fuer Informationen, Anwendungen und IT-Komponenten'
+        title: 'Zuweisung der Verantwortung für Informationen, Anwendungen und IT-Komponenten'
         text: >
-          Fuer alle wesentlichen Informationen, Anwendungen und IT-Komponenten MUESSEN
+          Für alle wesentlichen Informationen, Anwendungen und IT-Komponenten MUESSEN
           Verantwortliche benannt werden.
       - id: ORP.1.A3
         level: standard
@@ -167,13 +167,13 @@ bausteine:
         title: 'Funktionstrennung zwischen unvereinbaren Aufgaben'
         text: >
           Unvereinbare Aufgaben (z.B. Entwicklung und Produktionsbetrieb) SOLLTEN durch
-          geeignete organisatorische Massnahmen getrennt werden.
+          geeignete organisatorische Maßnahmen getrennt werden.
 
   - id: ORP.2
     name: 'Personal'
     schicht: ORP
     description: >
-      Anforderungen zur sicherheitsbewussten Personalfuehrung, Einarbeitung und Sensibilisierung.
+      Anforderungen zur sicherheitsbewussten Personalführung, Einarbeitung und Sensibilisierung.
     gefaehrdungen:
       - id: G 0.14
         title: 'Ausspaeung von Informationen (Spionage)'
@@ -184,19 +184,19 @@ bausteine:
         level: basis
         title: 'Geregelte Einarbeitung neuer Mitarbeitender'
         text: >
-          Neue Mitarbeitende MUESSEN in ihre Aufgaben und die fuer sie geltenden
+          Neue Mitarbeitende MUESSEN in ihre Aufgaben und die für sie geltenden
           Sicherheitsregelungen eingewiesen werden.
       - id: ORP.2.A2
         level: basis
         title: 'Geregelte Verfahrensweise beim Weggang von Mitarbeitenden'
         text: >
           Beim Ausscheiden von Mitarbeitenden MUESSEN alle Zugriffsberechtigungen
-          entzogen, Schluessel zurueckgegeben und Wissen gesichert werden.
+          entzogen, Schlüssel zurückgegeben und Wissen gesichert werden.
       - id: ORP.2.A3
         level: standard
         title: 'Festlegung von Vertretungsregelungen'
         text: >
-          Fuer alle wesentlichen Taetigkeiten SOLLTEN Vertretungsregelungen existieren
+          Für alle wesentlichen Tätigkeiten SOLLTEN Vertretungsregelungen existieren
           und den Vertretern die erforderlichen Kenntnisse vermittelt werden.
 
   - id: ORP.3
@@ -206,34 +206,34 @@ bausteine:
       Anforderungen zum Aufbau eines Awareness- und Schulungsprogramms.
     gefaehrdungen:
       - id: G 0.31
-        title: 'Fehlerhafte Nutzung oder Administration von Geraeten und Systemen'
+        title: 'Fehlerhafte Nutzung oder Administration von Geräten und Systemen'
       - id: G 0.42
         title: 'Social Engineering'
     anforderungen:
       - id: ORP.3.A1
         level: basis
-        title: 'Sensibilisierung der Leitungsebene fuer Informationssicherheit'
+        title: 'Sensibilisierung der Leitungsebene für Informationssicherheit'
         text: >
-          Die Leitungsebene MUSS fuer Informationssicherheit sensibilisiert werden.
-          Entsprechende Fortbildungsmassnahmen MUESSEN durchgefuehrt werden.
+          Die Leitungsebene MUSS für Informationssicherheit sensibilisiert werden.
+          Entsprechende Fortbildungsmaßnahmen MUESSEN durchgeführt werden.
       - id: ORP.3.A2
         level: basis
         title: 'Ansprechpartner zu Sicherheitsfragen'
         text: >
-          In der Institution MUSS es Ansprechpartner fuer Sicherheitsfragen geben,
-          die bei Bedarf von den Mitarbeitenden kontaktiert werden koennen.
+          In der Institution MUSS es Ansprechpartner für Sicherheitsfragen geben,
+          die bei Bedarf von den Mitarbeitenden kontaktiert werden können.
       - id: ORP.3.A3
         level: standard
         title: 'Konzeption und Planung eines Sensibilisierungs- und Schulungsprogramms'
         text: >
-          Sensibilisierungs- und Schulungsmassnahmen SOLLTEN geplant und in einem
+          Sensibilisierungs- und Schulungsmaßnahmen SOLLTEN geplant und in einem
           Konzept zusammengefasst werden, das Ziele, Inhalte und Zielgruppen beschreibt.
       - id: ORP.3.A4
         level: erhoeht
-        title: 'Metriken und Indikatoren fuer Schulungsprogramme'
+        title: 'Metriken und Indikatoren für Schulungsprogramme'
         text: >
           Es SOLLTEN Metriken und Indikatoren definiert werden, anhand derer der Erfolg
-          der Sensibilisierungs- und Schulungsmassnahmen gemessen werden kann.
+          der Sensibilisierungs- und Schulungsmaßnahmen gemessen werden kann.
 
   # ============================================================
   # Schicht CON — Konzepte und Vorgehensweisen
@@ -246,29 +246,29 @@ bausteine:
       Anforderungen zur Planung und Umsetzung des Einsatzes kryptografischer Verfahren.
     gefaehrdungen:
       - id: G 0.13
-        title: 'Abhoeren von Kommunikationsverbindungen'
+        title: 'Abhören von Kommunikationsverbindungen'
       - id: G 0.46
-        title: 'Integritaetsverlust schutzbeduerftiger Informationen'
+        title: 'Integritätsverlust schutzbedürftiger Informationen'
     anforderungen:
       - id: CON.1.A1
         level: basis
         title: 'Auswahl geeigneter kryptografischer Verfahren'
         text: >
           Die einzusetzenden kryptografischen Verfahren MUESSEN nach dem Stand der Technik
-          ausgewaehlt und dokumentiert werden.
+          ausgewählt und dokumentiert werden.
       - id: CON.1.A2
         level: standard
         title: 'Datensicherung bei Einsatz kryptografischer Verfahren'
         text: >
           Bei Einsatz kryptografischer Verfahren SOLLTE sichergestellt sein, dass
-          verschluesselte Daten bei Schluesselverlust oder Schluesselbeschraedigung
-          noch verfuegbar bleiben.
+          verschlüsselte Daten bei Schlüsselverlust oder Schlüsselbeschraedigung
+          noch verfügbar bleiben.
       - id: CON.1.A3
         level: erhoeht
-        title: 'Anforderungen an Schluesselmanagement'
+        title: 'Anforderungen an Schlüsselmanagement'
         text: >
-          Fuer die eingesetzten kryptografischen Schluesselmaterialien SOLLTEN Prozesse
-          zum Erstellen, Verwalten, Schuetzen und Loeschen von Schluesseln definiert werden.
+          Für die eingesetzten kryptografischen Schlüsselmaterialien SOLLTEN Prozesse
+          zum Erstellen, Verwalten, Schützen und Löschen von Schlüsseln definiert werden.
 
   - id: CON.3
     name: 'Datensicherungskonzept'
@@ -279,36 +279,36 @@ bausteine:
       - id: G 0.45
         title: 'Datenverlust'
       - id: G 0.46
-        title: 'Integritaetsverlust schutzbeduerftiger Informationen'
+        title: 'Integritätsverlust schutzbedürftiger Informationen'
     anforderungen:
       - id: CON.3.A1
         level: basis
         title: 'Erhebung der Einflussfaktoren der Datensicherung'
         text: >
-          Die wesentlichen Einflussfaktoren fuer die Datensicherung MUESSEN erhoben und
+          Die wesentlichen Einflussfaktoren für die Datensicherung MUESSEN erhoben und
           in einem Datensicherungskonzept dokumentiert werden.
       - id: CON.3.A2
         level: basis
-        title: 'Festlegung der Verfahrensweise fuer die Datensicherung'
+        title: 'Festlegung der Verfahrensweise für die Datensicherung'
         text: >
-          Fuer alle Systeme und Daten MUESSEN Datensicherungsverfahren und
+          Für alle Systeme und Daten MUESSEN Datensicherungsverfahren und
           Wiederherstellungsverfahren festgelegt und geregelt werden.
       - id: CON.3.A3
         level: standard
         title: 'Erstellen eines Datensicherungskonzepts'
         text: >
           Ein Datensicherungskonzept SOLLTE erstellt werden, das alle relevanten
-          Informationen zu Datensicherungsmassnahmen enthaelt.
+          Informationen zu Datensicherungsmaßnahmen enthält.
 
   # ============================================================
   # Schicht OPS — Betrieb
   # ============================================================
 
   - id: OPS.1.1.3
-    name: 'Patch- und Aenderungsmanagement'
+    name: 'Patch- und Änderungsmanagement'
     schicht: OPS
     description: >
-      Anforderungen zur geregelten Durchfuehrung von Aenderungen an IT-Systemen,
+      Anforderungen zur geregelten Durchführung von Änderungen an IT-Systemen,
       Software und Konfigurationen sowie zur zeitnahen Einspilung von Sicherheitspatches.
     gefaehrdungen:
       - id: G 0.23
@@ -318,16 +318,16 @@ bausteine:
     anforderungen:
       - id: OPS.1.1.3.A1
         level: basis
-        title: 'Konzept fuer das Patch- und Aenderungsmanagement'
+        title: 'Konzept für das Patch- und Änderungsmanagement'
         text: >
-          Es MUSS ein Konzept fuer das Patch- und Aenderungsmanagement erstellt werden,
-          in dem Zustaendigkeiten, Verfahrensweisen und Dokumentationspflichten geregelt sind.
+          Es MUSS ein Konzept für das Patch- und Änderungsmanagement erstellt werden,
+          in dem Zuständigkeiten, Verfahrensweisen und Dokumentationspflichten geregelt sind.
       - id: OPS.1.1.3.A2
         level: basis
-        title: 'Festlegung der Zustaendigkeiten fuer das Patch- und Aenderungsmanagement'
+        title: 'Festlegung der Zuständigkeiten für das Patch- und Änderungsmanagement'
         text: >
-          Es MUESSEN klare Zustaendigkeiten fuer die Planung, Freigabe und Umsetzung
-          von Patches und Aenderungen festgelegt werden.
+          Es MUESSEN klare Zuständigkeiten für die Planung, Freigabe und Umsetzung
+          von Patches und Änderungen festgelegt werden.
       - id: OPS.1.1.3.A3
         level: standard
         title: 'Konfiguration von Autoupdate-Mechanismen'
@@ -342,9 +342,9 @@ bausteine:
       Anforderungen zur sicheren Nutzung von Cloud-Diensten.
     gefaehrdungen:
       - id: G 0.10
-        title: 'Ausfall oder Stoerung von Versorgungsnetzen'
+        title: 'Ausfall oder Störung von Versorgungsnetzen'
       - id: G 0.19
-        title: 'Offenbarung schutzbeduerftiger Informationen'
+        title: 'Offenbarung schutzbedürftiger Informationen'
     anforderungen:
       - id: OPS.2.2.A1
         level: basis
@@ -354,16 +354,16 @@ bausteine:
           erstellt werden, die Art und Umfang des Cloud-Einsatzes regelt.
       - id: OPS.2.2.A2
         level: basis
-        title: 'Erstellung einer Sicherheitsrichtlinie fuer die Cloud-Nutzung'
+        title: 'Erstellung einer Sicherheitsrichtlinie für die Cloud-Nutzung'
         text: >
-          Fuer die Nutzung von Cloud-Diensten MUSS eine Sicherheitsrichtlinie
+          Für die Nutzung von Cloud-Diensten MUSS eine Sicherheitsrichtlinie
           erstellt werden.
       - id: OPS.2.2.A3
         level: standard
-        title: 'Sorgfaeltige Auswahl eines Cloud-Diensteanbieters'
+        title: 'Sorgfältige Auswahl eines Cloud-Diensteanbieters'
         text: >
           Cloud-Diensteanbieter SOLLTEN anhand sicherheitsrelevanter Kriterien
-          sorgfaeltig ausgewaehlt werden.
+          sorgfältig ausgewählt werden.
 
   # ============================================================
   # Schicht DER — Detektion und Reaktion
@@ -373,7 +373,7 @@ bausteine:
     name: 'Detektion von sicherheitsrelevanten Ereignissen'
     schicht: DER
     description: >
-      Anforderungen zur systematischen Erkennung von Sicherheitsvorfaellen und
+      Anforderungen zur systematischen Erkennung von Sicherheitsvorfällen und
       sicherheitsrelevanten Ereignissen.
     gefaehrdungen:
       - id: G 0.22
@@ -383,15 +383,15 @@ bausteine:
     anforderungen:
       - id: DER.1.A1
         level: basis
-        title: 'Erstellung einer Sicherheitsrichtlinie fuer die Protokollierung'
+        title: 'Erstellung einer Sicherheitsrichtlinie für die Protokollierung'
         text: >
-          Eine Sicherheitsrichtlinie fuer die Protokollierung MUSS erstellt werden,
+          Eine Sicherheitsrichtlinie für die Protokollierung MUSS erstellt werden,
           die die Anforderungen an Protokollierung, Aufbewahrung und Auswertung beschreibt.
       - id: DER.1.A2
         level: basis
         title: 'Einhaltung rechtlicher Rahmenbedingungen bei der Protokollierung'
         text: >
-          Bei der Protokollierung MUESSEN die einschlaegigen rechtlichen Rahmenbedingungen
+          Bei der Protokollierung MUESSEN die einschlägigen rechtlichen Rahmenbedingungen
           eingehalten werden (Datenschutz, Betriebsverfassung).
       - id: DER.1.A3
         level: standard
@@ -401,10 +401,10 @@ bausteine:
           das Protokollierungsdaten zentral erfasst und auswertet.
 
   - id: DER.2.1
-    name: 'Behandlung von Sicherheitsvorfaellen'
+    name: 'Behandlung von Sicherheitsvorfällen'
     schicht: DER
     description: >
-      Anforderungen zur systematischen Behandlung und Nachverfolgung von Sicherheitsvorfaellen.
+      Anforderungen zur systematischen Behandlung und Nachverfolgung von Sicherheitsvorfällen.
     gefaehrdungen:
       - id: G 0.23
         title: 'Unbefugtes Eindringen in IT-Systeme'
@@ -419,16 +419,16 @@ bausteine:
           werden und wie die Einstufung erfolgt.
       - id: DER.2.1.A2
         level: basis
-        title: 'Erstellung eines Ablaufplans zur Behandlung von Sicherheitsvorfaellen'
+        title: 'Erstellung eines Ablaufplans zur Behandlung von Sicherheitsvorfällen'
         text: >
-          Fuer die Behandlung von Sicherheitsvorfaellen MUSS ein Ablaufplan erstellt
+          Für die Behandlung von Sicherheitsvorfällen MUSS ein Ablaufplan erstellt
           und kommuniziert werden.
       - id: DER.2.1.A3
         level: standard
-        title: 'Einrichtung einer zentralen Kontaktstelle fuer die Behandlung von Sicherheitsvorfaellen'
+        title: 'Einrichtung einer zentralen Kontaktstelle für die Behandlung von Sicherheitsvorfällen'
         text: >
-          Es SOLLTE eine zentrale Anlaufstelle eingerichtet werden, an die Sicherheitsvorfaelle
-          gemeldet werden koennen.
+          Es SOLLTE eine zentrale Anlaufstelle eingerichtet werden, an die Sicherheitsvorfälle
+          gemeldet werden können.
 
   # ============================================================
   # Schicht APP — Anwendungen
@@ -447,16 +447,16 @@ bausteine:
     anforderungen:
       - id: APP.1.1.A1
         level: basis
-        title: 'Sicherstellung der Integritaet und Verfuegbarkeit von Office-Produkten'
+        title: 'Sicherstellung der Integrität und Verfügbarkeit von Office-Produkten'
         text: >
-          Es MUSS sichergestellt sein, dass Office-Produkte nur aus vertrauenswuerdigen
+          Es MUSS sichergestellt sein, dass Office-Produkte nur aus vertrauenswürdigen
           Quellen bezogen und auf dem aktuellen Stand gehalten werden.
       - id: APP.1.1.A2
         level: standard
-        title: 'Einschraenkung von Cloud-Funktionen in Office-Produkten'
+        title: 'Einschränkung von Cloud-Funktionen in Office-Produkten'
         text: >
           Cloud-Funktionen von Office-Produkten SOLLTEN nur in dem Umfang genutzt werden,
-          der fuer den Betrieb notwendig ist.
+          der für den Betrieb notwendig ist.
 
   # ============================================================
   # Schicht NET — Netze und Kommunikation
@@ -475,15 +475,15 @@ bausteine:
     anforderungen:
       - id: NET.1.1.A1
         level: basis
-        title: 'Sicherheitsrichtlinie fuer das Netz'
+        title: 'Sicherheitsrichtlinie für das Netz'
         text: >
-          Es MUSS eine Sicherheitsrichtlinie fuer das Netz der Institution erstellt
-          und regelmaessig aktualisiert werden.
+          Es MUSS eine Sicherheitsrichtlinie für das Netz der Institution erstellt
+          und regelmäßig aktualisiert werden.
       - id: NET.1.1.A2
         level: basis
         title: 'Dokumentation des Netzes'
         text: >
-          Die Netzinfrastruktur MUSS vollstaendig dokumentiert werden.
+          Die Netzinfrastruktur MUSS vollständig dokumentiert werden.
       - id: NET.1.1.A3
         level: standard
         title: 'Trennung in Zonen'
@@ -496,37 +496,37 @@ bausteine:
   # ============================================================
 
   - id: INF.1
-    name: 'Allgemeines Gebaeude'
+    name: 'Allgemeines Gebäude'
     schicht: INF
     description: >
-      Anforderungen zum Schutz von Gebaeuden und Raeumen mit IT-relevanten Bereichen.
+      Anforderungen zum Schutz von Gebäuden und Räumen mit IT-relevanten Bereichen.
     gefaehrdungen:
       - id: G 0.1
         title: 'Feuer'
       - id: G 0.8
-        title: 'Ausfall oder Stoerung der Stromversorgung'
+        title: 'Ausfall oder Störung der Stromversorgung'
     anforderungen:
       - id: INF.1.A1
         level: basis
-        title: 'Planung der Gebaeude-Sicherheit'
+        title: 'Planung der Gebäude-Sicherheit'
         text: >
           Sicherheitsrelevante Aspekte MUESSEN bereits bei der Planung oder
-          Nutzungsaenderung von Gebaeuden beruecksichtigt werden.
+          Nutzungsänderung von Gebäuden berücksichtigt werden.
       - id: INF.1.A2
         level: basis
-        title: 'Geeignete Aufstellung von IT-Geraeten'
+        title: 'Geeignete Aufstellung von IT-Geräten'
         text: >
-          IT-Geraete und Datentraeger MUESSEN so aufgestellt werden, dass
+          IT-Geräte und Datenträger MUESSEN so aufgestellt werden, dass
           Unbefugte keinen Zugriff darauf haben.
       - id: INF.1.A3
         level: standard
         title: 'Schutz vor Feuer und Rauch'
         text: >
-          Geeignete Massnahmen SOLLTEN ergriffen werden, um IT-Systeme vor
-          Schaeden durch Feuer und Rauch zu schuetzen.
+          Geeignete Maßnahmen SOLLTEN ergriffen werden, um IT-Systeme vor
+          Schäden durch Feuer und Rauch zu schützen.
 
   # ============================================================
-  # TODO: Vollstaendige Bausteinliste (111 Bausteine gesamt)
+  # TODO: Vollständige Bausteinliste (111 Bausteine gesamt)
   # Folgende Schichten/Bausteine sind noch nicht erfasst:
   #
   # Schicht SYS (IT-Systeme): SYS.1.1 bis SYS.4.5

@@ -330,7 +330,7 @@ policy:
                     5. **Operative Auswirkungen** — interne Prozessstörungen, Mitarbeiterproduktivität, Lieferketten-Effekte.
 
                     ## 4. Auswirkungs-Skala
-                    Die Auswirkungen werden auf einer 5-stufigen Skala bewertet (1 = vernachlässigbar, 5 = existenzgefährdend), wobei mindestens die Kategorien Finanziell und Regulatorisch monetäre bzw. quantitative Anker erhalten (z. B. Stufe 4 = > 1 Mio. EUR Schaden / Bußgeldrisiko > 500 TEUR / Aufsichtsmassnahme). Die konkreten Anker sind tenant-spezifisch und im BIA-Anhang dokumentiert. Das höchste bewertete Kategorie-Niveau bestimmt die Gesamtbewertung des Prozesses (Maximum-Prinzip, BSI 200-4 Kap. 5.2.1 analog).
+                    Die Auswirkungen werden auf einer 5-stufigen Skala bewertet (1 = vernachlässigbar, 5 = existenzgefährdend), wobei mindestens die Kategorien Finanziell und Regulatorisch monetäre bzw. quantitative Anker erhalten (z. B. Stufe 4 = > 1 Mio. EUR Schaden / Bußgeldrisiko > 500 TEUR / Aufsichtsmaßnahme). Die konkreten Anker sind tenant-spezifisch und im BIA-Anhang dokumentiert. Das höchste bewertete Kategorie-Niveau bestimmt die Gesamtbewertung des Prozesses (Maximum-Prinzip, BSI 200-4 Kap. 5.2.1 analog).
 
                     ## 5. Zeitfenster der Auswirkungsbewertung
                     Die Bewertung erfolgt entlang folgender Zeitachsen ab Störungseintritt: 1 Stunde, 4 Stunden, 24 Stunden, 72 Stunden, 1 Woche, 1 Monat. Pro Zeitfenster wird die zu erwartende Auswirkungsstufe ermittelt. Aus dem Anstieg über die Zeit wird MTPD und RTO abgeleitet (RTO als jenes Zeitfenster, in dem die Auswirkung erstmals als "nicht mehr akzeptabel" bewertet wird).
@@ -448,7 +448,7 @@ policy:
                 tailoring_field:
                     impact_scale_anchors:
                         label: 'Monetäre/quantitative Anker der Auswirkungs-Skala'
-                        placeholder: 'Beispiel: "Stufe 5 (existenzgefährdend) = > 10 Mio. EUR Schaden ODER Lizenzentzug ODER mehr als 5 % Marktanteil-Verlust. Stufe 4 (kritisch) = 1-10 Mio. EUR ODER Aufsichtsmassnahme. Stufe 3 (signifikant) = 100 TEUR-1 Mio. EUR ODER Berichts-/Meldepflicht. Stufe 2 (gering) = 10-100 TEUR. Stufe 1 (vernachlässigbar) = < 10 TEUR."'
+                        placeholder: 'Beispiel: "Stufe 5 (existenzgefährdend) = > 10 Mio. EUR Schaden ODER Lizenzentzug ODER mehr als 5 % Marktanteil-Verlust. Stufe 4 (kritisch) = 1-10 Mio. EUR ODER Aufsichtsmaßnahme. Stufe 3 (signifikant) = 100 TEUR-1 Mio. EUR ODER Berichts-/Meldepflicht. Stufe 2 (gering) = 10-100 TEUR. Stufe 1 (vernachlässigbar) = < 10 TEUR."'
                     bia_collection_method:
                         label: 'Präferierte Datenerhebungs-Methode'
                         placeholder: 'Beispiel: "Tier 1 + 2: ganztägige moderierte Workshops mit Process Owner + 2 Stellvertretern + IT-Owner + Risk-Liaison. Tier 3: 2-stündige Interviews. Tier 4: validierter Online-Fragebogen mit verbindlicher Plausibilitätsprüfung durch BIA-Lead. Alle Workshops mit Protokollpflicht und Audio-Mitschnitt (DSGVO-konform, 90 Tage Aufbewahrung)."'
@@ -485,7 +485,7 @@ policy:
                     - **Länger anhaltender Strom-/Energieausfall**;
                     - **Treibstoff- und Versorgungsknappheit**;
                     - **Zivile Unruhen, Terror, geopolitische Krisen**;
-                    - **Regulatorische Eingriffe** (z. B. Anordnung Aufsichtsmassnahme, Standortschliessung);
+                    - **Regulatorische Eingriffe** (z. B. Anordnung Aufsichtsmaßnahme, Standortschließung);
                     - **Infrastrukturausfälle** — Netzwerk, Telekommunikation, Klima/Kühlung im Rechenzentrum.
 
                     Die Liste wird jährlich gegen aktuelle Bedrohungs-Kataloge (BSI 200-4 Anhang C, ENISA Threat Landscape, CISA Threat Briefings) gespiegelt.
@@ -509,7 +509,7 @@ policy:
 
                     - die erwartete Störungsdauer ohne Behandlung das MTPD eines Tier-1- oder Tier-2-Prozesses überschreitet, ODER
                     - die kombinierte finanzielle Auswirkung Stufe 4 oder höher erreicht (existenzgefährdender Schadensbereich), ODER
-                    - regulatorische Konsequenzen Aufsichtsmassnahmen-relevant sind, ODER
+                    - regulatorische Konsequenzen Aufsichtsmaßnahmen-relevant sind, ODER
                     - Lebensschutz betroffen ist (immer Stufe 5).
 
                     ## 7. Behandlungsoptionen (BCM-spezifisch)
@@ -602,7 +602,7 @@ policy:
                 body: |-
                     # BCM-Strategie und Lösungsalternativen der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Programm-Dokument (übergreifend) | Norm-Anker: ISO 22301:2019 Klausel 8.3 inkl. 8.3.2 + 8.3.3, BSI 200-4 Kap. 5.4 | Prüfintervall: {{ bcm.review_interval_months }} Monate; ausserordentlich nach BIA-Update*
+                    *Dokumentenklasse: Programm-Dokument (übergreifend) | Norm-Anker: ISO 22301:2019 Klausel 8.3 inkl. 8.3.2 + 8.3.3, BSI 200-4 Kap. 5.4 | Prüfintervall: {{ bcm.review_interval_months }} Monate; außerordentlich nach BIA-Update*
 
                     ## 1. Zweck der Strategie
                     Dieses Dokument beschreibt die strategischen Optionen und ausgewählten Lösungen, mit denen die {{ tenant.legal_name }} die Geschäftskontinuität für in-scope Prozesse sicherstellt. Es erfüllt ISO 22301:2019 Klausel 8.3 ("The organization shall determine and select business continuity strategies and solutions") und ist fundiert auf den Ergebnissen von BIA (§2.2) und BCM-Risikoanalyse (§2.3). Die Strategie wird durch die oberste Leitung genehmigt; die operative Umsetzung verantworten Process Owner und IT-Leitung in Abstimmung mit dem Notfallbeauftragten {{ roles.bcm_officer.fullName }}.
@@ -655,7 +655,7 @@ policy:
                     Die ausgewählten Strategien sind die wichtigsten Maßnahmen zur Mitigation der in der BCM-RA identifizierten Risiken. Die Verknüpfung erfolgt im Risiko-Register: jeder Risiko-Eintrag verweist auf die zugehörige Strategie-Maßnahme und die zugehörigen BC-Pläne. Bei nicht akzeptablen Restrisiken werden zusätzliche Maßnahmen (Versicherungen, strategische Alternativen) bewertet.
 
                     ## 8. Strategie-Prüfung und Änderung
-                    Die Strategie wird mindestens jährlich geprüft, ausserordentlich bei jedem BIA-Update, bei wesentlichen architektonischen Änderungen (z. B. Cloud-Migrationsphasen) sowie bei wesentlichen RTC-Soll-Ist-Abweichungen aus Übungen. Die Prüfung verantwortet der Notfallbeauftragte {{ roles.bcm_officer.fullName }}; die Genehmigung erfolgt durch {{ approval.chain }}.
+                    Die Strategie wird mindestens jährlich geprüft, außerordentlich bei jedem BIA-Update, bei wesentlichen architektonischen Änderungen (z. B. Cloud-Migrationsphasen) sowie bei wesentlichen RTC-Soll-Ist-Abweichungen aus Übungen. Die Prüfung verantwortet der Notfallbeauftragte {{ roles.bcm_officer.fullName }}; die Genehmigung erfolgt durch {{ approval.chain }}.
 
                     ## 8a. Strategie-Annahmen und Voraussetzungen
                     Die hier dokumentierte Strategie beruht auf einer Reihe expliziter Annahmen, deren Gültigkeit jährlich zu prüfen ist:
@@ -726,11 +726,11 @@ policy:
                     risk_link:
                         title: 'Risiko-Behandlungs-Link'
                         body: |-
-                            Strategien als Hauptmassnahme der Risikobehandlung. Risiko-Register verweist je Risiko auf Strategie + BC-Pläne. Restrisiken werden mit zusätzlichen Maßnahmen (Versicherung, strategische Alternative) abgedeckt.
+                            Strategien als Hauptmaßnahme der Risikobehandlung. Risiko-Register verweist je Risiko auf Strategie + BC-Pläne. Restrisiken werden mit zusätzlichen Maßnahmen (Versicherung, strategische Alternative) abgedeckt.
                     review:
                         title: 'Strategie-Prüfung'
                         body: |-
-                            Jährlich; ausserordentlich bei BIA-Update, Architektur-Änderung, RTC-Abweichung. Verantwortet durch {{ roles.bcm_officer.fullName }}; genehmigt durch {{ approval.chain }}.
+                            Jährlich; außerordentlich bei BIA-Update, Architektur-Änderung, RTC-Abweichung. Verantwortet durch {{ roles.bcm_officer.fullName }}; genehmigt durch {{ approval.chain }}.
                 tailoring_field:
                     tier_strategy_assignment:
                         label: 'Tier-Strategie-Zuordnung (Organisations-spezifisch)'
@@ -769,7 +769,7 @@ policy:
                     Klare Bedingungen, unter denen der Plan aktiviert wird (Trigger-Liste). Verweis auf das Verfahren zur Notfallreaktion (§2.6) — die Aktivierungsentscheidung erfolgt durch die im Reaktionsverfahren benannte Rolle (typischerweise Krisenstabsleitung {{ roles.crisis_team_lead.fullName }} oder Geschäftsführung {{ approval.chain }}).
 
                     ### 3.3 Rollen und Kontaktliste
-                    Verbindliche Liste aller für die Plan-Ausführung benötigten Rollen mit Namen, Position, Telefon (Büro, Mobil, Notfall), E-Mail, Stellvertretung. Verweis auf den Krisenstab (§2.7). Aktualisierungsverpflichtung: Prüfung mindestens halbjährlich, ausserordentlich bei Personalwechsel.
+                    Verbindliche Liste aller für die Plan-Ausführung benötigten Rollen mit Namen, Position, Telefon (Büro, Mobil, Notfall), E-Mail, Stellvertretung. Verweis auf den Krisenstab (§2.7). Aktualisierungsverpflichtung: Prüfung mindestens halbjährlich, außerordentlich bei Personalwechsel.
 
                     ### 3.4 Reihenfolge der Wiederanlauf-Aktionen
                     Detaillierte, schrittweise Anleitung zur Wiederherstellung der Prozessfähigkeit innerhalb des RTO. Format: Schritt-Nummer, Beschreibung, Verantwortliche Person, geschätzte Dauer, Vorbedingungen, Erfolgskriterium. Reihenfolge folgt der in der BIA dokumentierten Abhängigkeitsanalyse (kritische Abhängigkeiten zuerst).
@@ -796,7 +796,7 @@ policy:
                     - **Erstellung**: durch BC-Plan-Eigner in Abstimmung mit Process Owner und Notfallbeauftragten {{ roles.bcm_officer.fullName }}.
                     - **Prüfung**: durch unabhängigen Reviewer (typischerweise zweiter Process Owner oder Compliance) auf Vollständigkeit, Realismus, Konsistenz mit BIA und Strategie.
                     - **Genehmigung**: durch Process Owner und Notfallbeauftragten; bei Tier-1-Prozessen zusätzlich durch Krisenstabsleitung {{ roles.crisis_team_lead.fullName }}.
-                    - **Prüfintervall**: jährlich; ausserordentlich bei Prozessänderung, Reorganisation, Änderung der Abhängigkeiten.
+                    - **Prüfintervall**: jährlich; außerordentlich bei Prozessänderung, Reorganisation, Änderung der Abhängigkeiten.
 
                     ## 6. Verknüpfung mit Übungen
                     Jeder Tier-1-BC-Plan wird mindestens jährlich in einer Übung geprüft (Tabletop oder funktional). Tier-2 alle 18-24 Monate; Tier-3 mindestens alle 36 Monate. Übungs-Frequenz: {{ bcm.exercise_frequency }}. Lessons-Learned aus Übungen werden in den BC-Plan zurückgepflegt; signifikante Abweichungen über Korrekturmaßnahmen-Verfahren (§2.12) behandelt.

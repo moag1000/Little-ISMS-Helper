@@ -50,7 +50,7 @@ library:
     requirements_updated: 'Anforderungen aktualisiert'
     show_errors: '%count% Fehler anzeigen'
     skeleton_only_title: 'Skelett-Framework erstellt -- keine Kontrollen importiert'
-    skeleton_only_body: 'Das TISAX VDA-ISA-Arbeitsbuch ist ENX-Association-lizenziert. Das Skelett legt nur die Framework-Zeile an. Um Kontrollen zu befuellen, bitte den BYO-Import-Assistenten mit einer eigenen lizenzierten Kopie des VDA-ISA-Arbeitsbuchs verwenden.'
+    skeleton_only_body: 'Das TISAX VDA-ISA-Arbeitsbuch ist ENX-Association-lizenziert. Das Skelett legt nur die Framework-Zeile an. Um Kontrollen zu befüllen, bitte den BYO-Import-Assistenten mit einer eigenen lizenzierten Kopie des VDA-ISA-Arbeitsbuchs verwenden.'
 
   framework:
     imported: 'Framework importiert'

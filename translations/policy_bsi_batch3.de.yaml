@@ -18,7 +18,7 @@ policy:
                     Telearbeit ist grundsätzlich nach Genehmigung durch die Führungskraft möglich. Ausgenommen sind Tätigkeiten mit besonders schutzbedürftigen Daten (z. B. VS-NfD), sofern die häusliche Umgebung nicht entsprechend zertifiziert ist.
 
                     ## 4. Anforderungen an den häuslichen Arbeitsplatz (OPS.1.2.4.A2)
-                    - abschliessbarer Raum oder zumindest abschliessbarer Behältnis;
+                    - abschließbarer Raum oder zumindest abschließbarer Behältnis;
                     - Sichtschutz vor unbefugten Einblicken (Familie, Besucher);
                     - geeignete Aufbewahrung dienstlicher Unterlagen;
                     - keine Aufzeichnung dienstlicher Gespräche durch private Geräte (z. B. Smart Speakers).
@@ -59,7 +59,7 @@ policy:
                     workplace_requirements:
                         title: 'Häuslicher Arbeitsplatz'
                         body: |-
-                            Abschliessbar, Sichtschutz, Aufbewahrung, keine Smart Speakers (OPS.1.2.4.A2).
+                            Abschließbar, Sichtschutz, Aufbewahrung, keine Smart Speakers (OPS.1.2.4.A2).
                     devices:
                         title: 'Erlaubte Geräte'
                         body: |-
@@ -644,7 +644,7 @@ policy:
                     ## 2. Geltungsbereich
                     Erfasst sind alle IT-Systeme im Informationsverbund, einschließlich Cloud-Dienste und externe Systeme, soweit Auditrechte bestehen.
 
-                    ## 3. Vorbereitungsmassnahmen
+                    ## 3. Vorbereitungsmaßnahmen
                     - Forensik-Toolkit (Hardware: Write-Blocker, Image-Drive; Software: forensische Suites);
                     - geschultes Personal (Cross-Ref ORP.3 Awareness; spezialisierte Forensik-Schulung);
                     - geeignete Speicherkapazitäten für Images (Pufferspeicher);
@@ -879,7 +879,7 @@ policy:
                     |---|---|
                     | **normal** | Schadensauswirkungen sind begrenzt und überschaubar |
                     | **hoch** | Schadensauswirkungen können beträchtlich sein |
-                    | **sehr hoch** | Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmass erreichen |
+                    | **sehr hoch** | Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmaß erreichen |
 
                     Tenant-spezifische Erweiterung auf 4-stufig ist möglich, jedoch nur mit Begründung empfohlen (Mapping-Probleme mit anderen Frameworks).
 
@@ -978,7 +978,7 @@ policy:
                 tailoring_field:
                     levels_definitions:
                         label: 'Stufen-Definitionen je Schutzziel'
-                        placeholder: 'Beispiel: "hoch-Vertraulichkeit: Bekanntwerden führt zu Geldbusse 100k-1Mio EUR und Reputationsschaden mit Pressemitteilung; sehr-hoch-Verfügbarkeit: Ausfall von 1 Stunde führt zu Existenzgefährdung."'
+                        placeholder: 'Beispiel: "hoch-Vertraulichkeit: Bekanntwerden führt zu Geldbuße 100k-1Mio EUR und Reputationsschaden mit Pressemitteilung; sehr-hoch-Verfügbarkeit: Ausfall von 1 Stunde führt zu Existenzgefährdung."'
                     inheritance_choice:
                         label: 'Vererbungsregel-Wahl'
                         placeholder: 'Beispiel: "Standard: Maximumprinzip; Verteilungseffekt nur in Ausnahmefällen mit Begründung; Kumulationseffekt aktiv bei Massendaten-Verarbeitung."'

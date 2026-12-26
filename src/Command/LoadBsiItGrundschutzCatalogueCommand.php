@@ -164,7 +164,7 @@ final class LoadBsiItGrundschutzCatalogueCommand extends Command implements Fram
                 ->setDescription('BSI IT-Grundschutz-Kompendium Edition 2023 — 10 Schichten, 111 Bausteine, Basis/Standard/Hoch-Anforderungen.')
                 ->setVersion('Edition 2023')
                 ->setApplicableIndustry('all_sectors')
-                ->setRegulatoryBody('BSI (Bundesamt fuer Sicherheit in der Informationstechnik)')
+                ->setRegulatoryBody('BSI (Bundesamt für Sicherheit in der Informationstechnik)')
                 ->setMandatory(false)
                 ->setScopeDescription('Comprehensive IT security standard for German organisations of all sizes; basis for ISO 27001 auf Basis von IT-Grundschutz.')
                 ->setActive(true);

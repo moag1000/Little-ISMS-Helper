@@ -68,7 +68,7 @@ class LoadConnectedDemoDataCommand
             $tenant,
             'ERP-System (SAP)',
             'application',
-            'Zentrales ERP-System fuer Finanzbuchhaltung, Controlling und Materialwirtschaft. Enthaelt alle geschaeftskritischen Finanzdaten.',
+            'Zentrales ERP-System für Finanzbuchhaltung, Controlling und Materialwirtschaft. Enthält alle geschäftskritischen Finanzdaten.',
             4, // confidentiality
             4, // integrity
             5, // availability
@@ -82,7 +82,7 @@ class LoadConnectedDemoDataCommand
             $tenant,
             'Mailserver (Exchange)',
             'application',
-            'Zentraler E-Mail-Server fuer die gesamte Unternehmenskommunikation. Verarbeitet vertrauliche Geschaeftskorrespondenz.',
+            'Zentraler E-Mail-Server für die gesamte Unternehmenskommunikation. Verarbeitet vertrauliche Geschäftskorrespondenz.',
             3, // confidentiality
             3, // integrity
             4, // availability
@@ -96,7 +96,7 @@ class LoadConnectedDemoDataCommand
         $process = $this->createOrUpdateBusinessProcess(
             $tenant,
             'Buchhaltung & Finanzen',
-            'Kernprozess fuer Finanzbuchhaltung, Rechnungsstellung, Mahnwesen und Jahresabschluss. Abhaengig vom ERP-System.',
+            'Kernprozess für Finanzbuchhaltung, Rechnungsstellung, Mahnwesen und Jahresabschluss. Abhängig vom ERP-System.',
             'critical',
             4, // RTO in hours
             1, // RPO in hours
@@ -118,7 +118,7 @@ class LoadConnectedDemoDataCommand
             $tenant,
             $adminUser,
             'Unbefugter Zugriff auf Finanzdaten',
-            'Ein Mitarbeiter oder externer Angreifer erhaelt unbefugten Zugriff auf vertrauliche Finanzdaten im ERP-System. Dies kann zu Datenlecks, Manipulation von Buchungen oder Compliance-Verstoessen fuehren.',
+            'Ein Mitarbeiter oder externer Angreifer erhält unbefugten Zugriff auf vertrauliche Finanzdaten im ERP-System. Dies kann zu Datenlecks, Manipulation von Buchungen oder Compliance-Verstößen führen.',
             'Insider Threat',
             'Unzureichende Zugriffskontrollen und fehlende Protokollierung privilegierter Zugriffe',
             3, // probability
@@ -135,7 +135,7 @@ class LoadConnectedDemoDataCommand
             $tenant,
             $adminUser,
             'Ransomware-Angriff auf Mailserver',
-            'Ueber eine Phishing-E-Mail wird Ransomware eingeschleust, die den Mailserver verschluesselt. Die gesamte E-Mail-Kommunikation faellt aus, vertrauliche Daten koennten exfiltriert werden.',
+            'Über eine Phishing-E-Mail wird Ransomware eingeschleust, die den Mailserver verschlüsselt. Die gesamte E-Mail-Kommunikation fällt aus, vertrauliche Daten könnten exfiltriert werden.',
             'Schadprogramme (G 0.39)',
             'Fehlende E-Mail-Filterung und unzureichendes Mitarbeiter-Awareness-Training',
             3, // probability
@@ -356,7 +356,7 @@ class LoadConnectedDemoDataCommand
             ->setResidualProbability(2)
             ->setResidualImpact($impact > 1 ? $impact - 1 : 1)
             ->setTreatmentStrategy($strategyEnum)
-            ->setTreatmentDescription('Massnahmen werden im Risikobehandlungsplan definiert')
+            ->setTreatmentDescription('Maßnahmen werden im Risikobehandlungsplan definiert')
             ->setAsset($asset)
             ->setRiskOwner($riskOwner)
             ->setCategory($category)

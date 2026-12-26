@@ -23,7 +23,7 @@
     {
       "target": "TISAX 1.2.1 -> ORP.4",
       "mappingPercentage": 35,
-      "rationale": "TISAX 1.2.1 (Organisation of IS — roles, responsibilities, segregation of duties): where the control assigns and segregates security responsibilities and authorities, BSI ORP.4 (Identitaets- und Berechtigungsmanagement) governs the assignment/segregation of rights and roles that operationalise those responsibilities. ISMS.1 + ORP.1 establish the organisation; ORP.4 is the missing piece for role/authority and segregation-of-duty enforcement. Moderately defensible."
+      "rationale": "TISAX 1.2.1 (Organisation of IS — roles, responsibilities, segregation of duties): where the control assigns and segregates security responsibilities and authorities, BSI ORP.4 (Identitäts- und Berechtigungsmanagement) governs the assignment/segregation of rights and roles that operationalise those responsibilities. ISMS.1 + ORP.1 establish the organisation; ORP.4 is the missing piece for role/authority and segregation-of-duty enforcement. Moderately defensible."
     },
     {
       "target": "TISAX 1.2.2 -> ORP.3",
@@ -33,12 +33,12 @@
     {
       "target": "TISAX 1.2.4 -> OPS.2.3",
       "mappingPercentage": 60,
-      "rationale": "TISAX 1.2.4 (use of external IT services / cloud, evidenced by the already-mapped OPS.2.1 Outsourcing-fuer-Kunden, OPS.2.2 Cloud-Nutzung, OPS.3.1, ORP.2): OPS.2.3 (Nutzung von Outsourcing) is the customer-side outsourcing-usage Baustein and is the direct complement to OPS.2.1/2.2 for an organisation consuming external IT services. Its omission alongside OPS.2.1/2.2/3.1 is a clear gap. Strongly defensible."
+      "rationale": "TISAX 1.2.4 (use of external IT services / cloud, evidenced by the already-mapped OPS.2.1 Outsourcing-für-Kunden, OPS.2.2 Cloud-Nutzung, OPS.3.1, ORP.2): OPS.2.3 (Nutzung von Outsourcing) is the customer-side outsourcing-usage Baustein and is the direct complement to OPS.2.1/2.2 for an organisation consuming external IT services. Its omission alongside OPS.2.1/2.2/3.1 is a clear gap. Strongly defensible."
     },
     {
       "target": "TISAX 1.3.1 -> ORP.4",
       "mappingPercentage": 20,
-      "rationale": "TISAX 1.3.1 (Asset Management — identification of information assets and assignment of ownership/responsibility): the already-mapped CON.9/ISMS.1/ORP.1 cover information exchange and the management framework, but asset ownership and access responsibility tie into ORP.4 (Identitaets- und Berechtigungsmanagement). Weaker than 1.3.2/1.3.3 mappings; included only as a defensible additive link for owner-to-access binding."
+      "rationale": "TISAX 1.3.1 (Asset Management — identification of information assets and assignment of ownership/responsibility): the already-mapped CON.9/ISMS.1/ORP.1 cover information exchange and the management framework, but asset ownership and access responsibility tie into ORP.4 (Identitäts- und Berechtigungsmanagement). Weaker than 1.3.2/1.3.3 mappings; included only as a defensible additive link for owner-to-access binding."
     },
     {
       "target": "TISAX 1.3.2 -> CON.1",
@@ -48,7 +48,7 @@
     {
       "target": "TISAX 1.3.3 -> SYS.4.5",
       "mappingPercentage": 50,
-      "rationale": "TISAX 1.3.3 (handling of assets / removable media and physical information carriers — evidenced by the already-mapped CON.6 Loeschen-und-Vernichten and ORP.5): the BSI-ISO crosswalk maps A.7.10 'Storage media' to SYS.4.5 (Wechseldatentraeger) AND CON.6. CON.6 is already present but its companion SYS.4.5 for the secure handling/use of removable data carriers is missing. Strongly defensible per the explicit A.7.10 -> SYS.4.5, CON.6 mapping."
+      "rationale": "TISAX 1.3.3 (handling of assets / removable media and physical information carriers — evidenced by the already-mapped CON.6 Löschen-und-Vernichten and ORP.5): the BSI-ISO crosswalk maps A.7.10 'Storage media' to SYS.4.5 (Wechseldatenträger) AND CON.6. CON.6 is already present but its companion SYS.4.5 for the secure handling/use of removable data carriers is missing. Strongly defensible per the explicit A.7.10 -> SYS.4.5, CON.6 mapping."
     },
     {
       "target": "TISAX 1.4.1 -> CON.2",
@@ -71,14 +71,14 @@
       "rationale": "TISAX 1.5.2 (VDA-ISA: \"To what extent are information security risks managed?\") covers the full risk-management cycle: identification, analysis, evaluation, treatment and acceptance of information-security risks. In IT-Grundschutz risk management is the core content of the ISMS Baustein ISMS.1 (Sicherheitsmanagement) together with the Risikoanalyse methodology of BSI 200-3. DER.3.1 (Audits/Revisionen) only covers the review/verification facet, not the risk-assessment and risk-treatment core. ISMS.1 is therefore a defensible missing primary mapping for the risk-management requirement."
     },
     {
-      "target": "DER.1 is mis-scoped; the defensible primary for TISAX 1.6.1 is DER.2.1 (Behandlung von Sicherheitsvorfaellen).",
+      "target": "DER.1 is mis-scoped; the defensible primary for TISAX 1.6.1 is DER.2.1 (Behandlung von Sicherheitsvorfällen).",
       "mappingPercentage": 70,
-      "rationale": "TISAX 1.6.1 (VDA-ISA: \"To what extent are information security events and weaknesses reported and assessed?\") is about reporting and assessing security EVENTS — i.e. the front end of incident management (ISO A.6.8 / A.5.25). In IT-Grundschutz the reporting/assessment of security events is governed by DER.2.1 (Behandlung von Sicherheitsvorfaellen), which the official mapping pairs with A.5.24/A.5.25/A.5.26/A.6.8. DER.1 (Detektion) only covers technical detection/monitoring, not the organisational reporting-and-assessment process the control demands. DER.2.1 is the missing defensible mapping."
+      "rationale": "TISAX 1.6.1 (VDA-ISA: \"To what extent are information security events and weaknesses reported and assessed?\") is about reporting and assessing security EVENTS — i.e. the front end of incident management (ISO A.6.8 / A.5.25). In IT-Grundschutz the reporting/assessment of security events is governed by DER.2.1 (Behandlung von Sicherheitsvorfällen), which the official mapping pairs with A.5.24/A.5.25/A.5.26/A.6.8. DER.1 (Detektion) only covers technical detection/monitoring, not the organisational reporting-and-assessment process the control demands. DER.2.1 is the missing defensible mapping."
     },
     {
       "target": "DER.2.3 does not exist in the IT-Grundschutz-Kompendium and should be dropped; no additional Baustein is defensibly required beyond DER.2.1/DER.2.2.",
       "mappingPercentage": 0,
-      "rationale": "TISAX 1.6.2 (VDA-ISA: \"To what extent are information security incidents managed?\") maps correctly to DER.2.1 (incident handling) and DER.2.2 (Vorsorge fuer die IT-Forensik, for evidence collection per A.5.28). The listed DER.2.3 is not a valid Baustein (the DER.2 family contains only DER.2.1 and DER.2.2). Beyond removing the phantom, DER.2.1/DER.2.2 already cover the incident-management requirement; no further Baustein is defensibly missing."
+      "rationale": "TISAX 1.6.2 (VDA-ISA: \"To what extent are information security incidents managed?\") maps correctly to DER.2.1 (incident handling) and DER.2.2 (Vorsorge für die IT-Forensik, for evidence collection per A.5.28). The listed DER.2.3 is not a valid Baustein (the DER.2 family contains only DER.2.1 and DER.2.2). Beyond removing the phantom, DER.2.1/DER.2.2 already cover the incident-management requirement; no further Baustein is defensibly missing."
     },
     {
       "target": "DER.4 is correct; no additional BSI Baustein is defensibly required for TISAX 1.6.3.",
@@ -178,12 +178,12 @@
     {
       "target": "TISAX 5.1.2",
       "mappingPercentage": 70,
-      "rationale": "TISAX 5.1.2 (change management for information systems): The 'already' list cites OPS.1.1.7, which does not exist in the IT-Grundschutz-Kompendium catalog (the canonical change/patch Baustein is OPS.1.1.3, Patch- und Aenderungsmanagement) - this is the defensible mapping for the change-management substance and A.8.32. Additionally OPS.1.1.6 (Software-Tests und -Freigaben) is missing and required, since change management for systems mandates separation of and controlled release from dev/test/prod environments (A.8.29/A.8.31/A.8.33)."
+      "rationale": "TISAX 5.1.2 (change management for information systems): The 'already' list cites OPS.1.1.7, which does not exist in the IT-Grundschutz-Kompendium catalog (the canonical change/patch Baustein is OPS.1.1.3, Patch- und Änderungsmanagement) - this is the defensible mapping for the change-management substance and A.8.32. Additionally OPS.1.1.6 (Software-Tests und -Freigaben) is missing and required, since change management for systems mandates separation of and controlled release from dev/test/prod environments (A.8.29/A.8.31/A.8.33)."
     },
     {
       "target": "TISAX 5.2.1",
       "mappingPercentage": 70,
-      "rationale": "TISAX 5.2.1 (management of IT administration / privileged operations): OPS.1.1.2 (ordnungsgemaesse IT-Administration) is mapped, but the privileged-access-rights and account-lifecycle dimension (A.8.2 privileged access, A.8.18 privileged utility programs, A.5.18 access rights) belongs to ORP.4 (Identitaets- und Berechtigungsmanagement), which is missing. Where administration is performed remotely, OPS.1.2.5 (Fernwartung) should additionally map."
+      "rationale": "TISAX 5.2.1 (management of IT administration / privileged operations): OPS.1.1.2 (ordnungsgemäße IT-Administration) is mapped, but the privileged-access-rights and account-lifecycle dimension (A.8.2 privileged access, A.8.18 privileged utility programs, A.5.18 access rights) belongs to ORP.4 (Identitäts- und Berechtigungsmanagement), which is missing. Where administration is performed remotely, OPS.1.2.5 (Fernwartung) should additionally map."
     },
     {
       "target": "TISAX 5.2.2",
@@ -198,7 +198,7 @@
     {
       "target": "TISAX 5.2.4",
       "mappingPercentage": 75,
-      "rationale": "TISAX 5.2.4 (event logging, detection and incident handling): The 'already' list cites DER.2.3, which does not exist in the catalog. OPS.1.1.5 (Protokollierung) and DER.2.2 (IT-Forensik) are correct, but the detection-of-security-events dimension (A.8.16 monitoring, A.5.7 threat intelligence) maps to DER.1 (Detektion sicherheitsrelevanter Ereignisse), which is missing, and the incident-handling/response dimension (A.5.24-A.5.27, A.6.8) maps to DER.2.1 (Behandlung von Sicherheitsvorfaellen), also missing. OPS.1.2.6 (NTP-Zeitsynchronisation) should map for reliable log timestamps/correlation (A.8.17 clock synchronization)."
+      "rationale": "TISAX 5.2.4 (event logging, detection and incident handling): The 'already' list cites DER.2.3, which does not exist in the catalog. OPS.1.1.5 (Protokollierung) and DER.2.2 (IT-Forensik) are correct, but the detection-of-security-events dimension (A.8.16 monitoring, A.5.7 threat intelligence) maps to DER.1 (Detektion sicherheitsrelevanter Ereignisse), which is missing, and the incident-handling/response dimension (A.5.24-A.5.27, A.6.8) maps to DER.2.1 (Behandlung von Sicherheitsvorfällen), also missing. OPS.1.2.6 (NTP-Zeitsynchronisation) should map for reliable log timestamps/correlation (A.8.17 clock synchronization)."
     },
     {
       "target": "TISAX 5.2.5",
@@ -213,57 +213,57 @@
     {
       "target": "INF.2 (Rechenzentrum sowie Serverraum)",
       "mappingPercentage": 70,
-      "rationale": "TISAX 5.2.8: Das Control adressiert Verfuegbarkeit/Stoerungsbehandlung des IT-Betriebs (bereits DER.4 Notfallmanagement, INF.1 Allgemeines Gebaeude). INF.1 deckt nur das allgemeine Gebaeude ab; die betriebskritische Versorgungssicherheit (USV, Klima, Brandschutz, redundante Versorgung) eines Serverraums/RZ - die fuer Betriebskontinuitaet zentral ist - liegt im Baustein INF.2. Defensibel als ergaenzender physisch-betrieblicher Baustein zur Verfuegbarkeit."
+      "rationale": "TISAX 5.2.8: Das Control adressiert Verfügbarkeit/Störungsbehandlung des IT-Betriebs (bereits DER.4 Notfallmanagement, INF.1 Allgemeines Gebäude). INF.1 deckt nur das allgemeine Gebäude ab; die betriebskritische Versorgungssicherheit (USV, Klima, Brandschutz, redundante Versorgung) eines Serverraums/RZ - die für Betriebskontinuität zentral ist - liegt im Baustein INF.2. Defensibel als ergänzender physisch-betrieblicher Baustein zur Verfügbarkeit."
     },
     {
-      "target": "OPS.1.1.3 (Patch- und Aenderungsmanagement)",
+      "target": "OPS.1.1.3 (Patch- und Änderungsmanagement)",
       "mappingPercentage": 85,
-      "rationale": "TISAX 5.3.1: Das Control deckt sichere Entwicklung UND Aenderungs-/Freigabeprozesse ab (bereits CON.8 Software-Entwicklung, CON.10 Webanwendungen, OPS.1.1.2 Administration, OPS.1.1.6 Software-Tests/Freigaben). Das Aenderungsmanagement - kontrollierte Aenderung und Einbringung von Software/Konfiguration in die Produktion - ist der kanonische Baustein OPS.1.1.3 und fehlt. ISO-Mapping bestaetigt A.8.32 Change management -> OPS.1.1.3 und A.8.9 -> OPS.1.1.3."
+      "rationale": "TISAX 5.3.1: Das Control deckt sichere Entwicklung UND Änderungs-/Freigabeprozesse ab (bereits CON.8 Software-Entwicklung, CON.10 Webanwendungen, OPS.1.1.2 Administration, OPS.1.1.6 Software-Tests/Freigaben). Das Änderungsmanagement - kontrollierte Änderung und Einbringung von Software/Konfiguration in die Produktion - ist der kanonische Baustein OPS.1.1.3 und fehlt. ISO-Mapping bestätigt A.8.32 Change management -> OPS.1.1.3 und A.8.9 -> OPS.1.1.3."
     },
     {
       "target": "APP.7 (Entwicklung von Individualsoftware)",
       "mappingPercentage": 60,
-      "rationale": "TISAX 5.3.1: Bei eigener Software-Entwicklung (bereits CON.8, CON.10) ist der systembezogene Baustein APP.7 Entwicklung von Individualsoftware der einschlaegige Umsetzungsbaustein und ergaenzt die konzeptionellen CON-Bausteine. Defensibel, da CON.8 die Vorgehensweise, APP.7 die konkrete Anwendungsschicht abdeckt."
+      "rationale": "TISAX 5.3.1: Bei eigener Software-Entwicklung (bereits CON.8, CON.10) ist der systembezogene Baustein APP.7 Entwicklung von Individualsoftware der einschlägige Umsetzungsbaustein und ergänzt die konzeptionellen CON-Bausteine. Defensibel, da CON.8 die Vorgehensweise, APP.7 die konkrete Anwendungsschicht abdeckt."
     },
     {
       "target": "NET.3.2 (Firewall)",
       "mappingPercentage": 75,
-      "rationale": "TISAX 5.3.2: Das Control adressiert Netzwerksicherheit/Segmentierung (bereits NET.1.1 Netzarchitektur, NET.1.2 Netzmanagement). Die durchsetzende Komponente fuer Segmentierung und Perimeterschutz ist die Firewall (NET.3.2). ISO-Mapping fuehrt A.8.20/A.8.22/A.8.23 explizit auf NET.1.1 UND NET.3.2 - der zweite Baustein fehlt hier."
+      "rationale": "TISAX 5.3.2: Das Control adressiert Netzwerksicherheit/Segmentierung (bereits NET.1.1 Netzarchitektur, NET.1.2 Netzmanagement). Die durchsetzende Komponente für Segmentierung und Perimeterschutz ist die Firewall (NET.3.2). ISO-Mapping führt A.8.20/A.8.22/A.8.23 explizit auf NET.1.1 UND NET.3.2 - der zweite Baustein fehlt hier."
     },
     {
       "target": "NET.3.1 (Router und Switches)",
       "mappingPercentage": 55,
-      "rationale": "TISAX 5.3.2: Netzwerksicherheit (bereits NET.1.1, NET.1.2) wird auf Geraeteebene durch gehaertete und sicher konfigurierte Router/Switches umgesetzt; NET.3.1 ist der einschlaegige Komponentenbaustein zur Realisierung der in NET.1.1 entworfenen Segmentierung. Defensibel ergaenzend."
+      "rationale": "TISAX 5.3.2: Netzwerksicherheit (bereits NET.1.1, NET.1.2) wird auf Geräteebene durch gehärtete und sicher konfigurierte Router/Switches umgesetzt; NET.3.1 ist der einschlägige Komponentenbaustein zur Realisierung der in NET.1.1 entworfenen Segmentierung. Defensibel ergänzend."
     },
     {
       "target": "CON.1 (Kryptokonzept)",
       "mappingPercentage": 70,
-      "rationale": "TISAX 5.3.3: Das Control deckt Informationsaustausch/-uebertragung und Handhabung ab (bereits CON.9 Informationsaustausch, CON.6 Loeschen/Vernichten, CON.2 Datenschutz, ORP.2, ORP.5). Sicherer Informationsaustausch beruht massgeblich auf Verschluesselung sicherer Kanaele; das Kryptokonzept (CON.1) ist der kanonische Baustein und fehlt. ISO-Mapping: A.5.14 Information transfer setzt verschluesselte/sichere Kanaele voraus (A.8.24 -> CON.1)."
+      "rationale": "TISAX 5.3.3: Das Control deckt Informationsaustausch/-übertragung und Handhabung ab (bereits CON.9 Informationsaustausch, CON.6 Löschen/Vernichten, CON.2 Datenschutz, ORP.2, ORP.5). Sicherer Informationsaustausch beruht maßgeblich auf Verschlüsselung sicherer Kanäle; das Kryptokonzept (CON.1) ist der kanonische Baustein und fehlt. ISO-Mapping: A.5.14 Information transfer setzt verschlüsselte/sichere Kanäle voraus (A.8.24 -> CON.1)."
     },
     {
       "target": "NET.3.3 (VPN)",
       "mappingPercentage": 55,
-      "rationale": "TISAX 5.3.3: Sicherer Informationsaustausch ueber unsichere Netze (bereits CON.9 Informationsaustausch) wird durch VPN-Tunnel realisiert; NET.3.3 ist der einschlaegige Baustein fuer den geschuetzten Transportkanal. Defensibel ergaenzend zum reinen Austausch-Konzept CON.9."
+      "rationale": "TISAX 5.3.3: Sicherer Informationsaustausch über unsichere Netze (bereits CON.9 Informationsaustausch) wird durch VPN-Tunnel realisiert; NET.3.3 ist der einschlägige Baustein für den geschützten Transportkanal. Defensibel ergänzend zum reinen Austausch-Konzept CON.9."
     },
     {
       "target": "OPS.2.3 (Nutzung von Outsourcing)",
       "mappingPercentage": 80,
-      "rationale": "TISAX 5.3.4: Das Control adressiert die Nutzung externer IT-Dienstleistungen aus Kundensicht (bereits OPS.2.1, OPS.2.2 Cloud-Nutzung, OPS.3.1). OPS.2.1 (Outsourcing fuer Kunden) ist die Anbietersicht; der kanonische Baustein fuer die NUTZENDE Organisation ist OPS.2.3 Nutzung von Outsourcing - dieser fehlt. ISO-Mapping fuehrt A.5.19/A.5.20/A.5.21 explizit auf OPS.2.1 UND OPS.2.3."
+      "rationale": "TISAX 5.3.4: Das Control adressiert die Nutzung externer IT-Dienstleistungen aus Kundensicht (bereits OPS.2.1, OPS.2.2 Cloud-Nutzung, OPS.3.1). OPS.2.1 (Outsourcing für Kunden) ist die Anbietersicht; der kanonische Baustein für die NUTZENDE Organisation ist OPS.2.3 Nutzung von Outsourcing - dieser fehlt. ISO-Mapping führt A.5.19/A.5.20/A.5.21 explizit auf OPS.2.1 UND OPS.2.3."
     },
     {
       "target": "OPS.2.3 (Nutzung von Outsourcing)",
       "mappingPercentage": 80,
-      "rationale": "TISAX 6.1.1: Identifikation und Anforderungsstellung an Lieferanten/Dienstleister (bereits OPS.2.1, OPS.2.2, OPS.3.1, ORP.2). Aus Sicht der bestellenden/nutzenden Organisation ist OPS.2.3 Nutzung von Outsourcing der einschlaegige Baustein (Steuerung des Dienstleisters), waehrend OPS.2.1 die Anbieter-/Bereitstellungssicht ist. Fehlt und ist kanonisch (ISO A.5.19-A.5.22 -> OPS.2.1 + OPS.2.3)."
+      "rationale": "TISAX 6.1.1: Identifikation und Anforderungsstellung an Lieferanten/Dienstleister (bereits OPS.2.1, OPS.2.2, OPS.3.1, ORP.2). Aus Sicht der bestellenden/nutzenden Organisation ist OPS.2.3 Nutzung von Outsourcing der einschlägige Baustein (Steuerung des Dienstleisters), während OPS.2.1 die Anbieter-/Bereitstellungssicht ist. Fehlt und ist kanonisch (ISO A.5.19-A.5.22 -> OPS.2.1 + OPS.2.3)."
     },
     {
       "target": "OPS.2.3 (Nutzung von Outsourcing)",
       "mappingPercentage": 75,
-      "rationale": "TISAX 6.1.2: Lieferantenvereinbarungen/Vertraege/Anforderungen in der Lieferkette (bereits CON.2, OPS.2.1, OPS.2.2, OPS.3.1, ORP.5). Die vertraglichen Sicherheitsanforderungen aus Sicht der nutzenden Organisation gehoeren in OPS.2.3 Nutzung von Outsourcing; dieser kanonische Baustein fehlt (ISO A.5.20 Addressing IS in supplier agreements -> OPS.2.1 + OPS.2.3)."
+      "rationale": "TISAX 6.1.2: Lieferantenvereinbarungen/Verträge/Anforderungen in der Lieferkette (bereits CON.2, OPS.2.1, OPS.2.2, OPS.3.1, ORP.5). Die vertraglichen Sicherheitsanforderungen aus Sicht der nutzenden Organisation gehören in OPS.2.3 Nutzung von Outsourcing; dieser kanonische Baustein fehlt (ISO A.5.20 Addressing IS in supplier agreements -> OPS.2.1 + OPS.2.3)."
     },
     {
       "target": "ORP.2 (Personal)",
       "mappingPercentage": 55,
-      "rationale": "TISAX 6.1.2: Lieferantenvereinbarungen umfassen regelmaessig Vertraulichkeitsverpflichtungen/NDA (bereits ORP.5 Compliance, CON.2). Vertraulichkeits-/Geheimhaltungsvereinbarungen mappen in ISO (A.6.6 Confidentiality agreements) auf ORP.2 und ORP.5; ORP.2 ist in 6.1.1 vorhanden, fehlt aber in 6.1.2, obwohl die NDA-Komponente der Lieferantenvertraege es defensibel erfordert."
+      "rationale": "TISAX 6.1.2: Lieferantenvereinbarungen umfassen regelmäßig Vertraulichkeitsverpflichtungen/NDA (bereits ORP.5 Compliance, CON.2). Vertraulichkeits-/Geheimhaltungsvereinbarungen mappen in ISO (A.6.6 Confidentiality agreements) auf ORP.2 und ORP.5; ORP.2 ist in 6.1.1 vorhanden, fehlt aber in 6.1.2, obwohl die NDA-Komponente der Lieferantenverträge es defensibel erfordert."
     },
     {
       "target": "DER.3.1",
@@ -273,7 +273,7 @@
     {
       "target": "CON.6",
       "mappingPercentage": 60,
-      "rationale": "TISAX 7.1.2: Protection of personal data per GDPR includes storage limitation and erasure (Art. 5(1)(e), Art. 17 right to be forgotten) - the secure deletion/destruction of personal data once the purpose ends. CON.2 (Datenschutz) is the data-protection management Baustein but the operational secure-erasure requirement is owned by CON.6 (Loeschen und Vernichten), consistent with ISO A.8.10 (Information deletion) -> CON.6. Defensible as a data-protection lifecycle obligation not contained in CON.2."
+      "rationale": "TISAX 7.1.2: Protection of personal data per GDPR includes storage limitation and erasure (Art. 5(1)(e), Art. 17 right to be forgotten) - the secure deletion/destruction of personal data once the purpose ends. CON.2 (Datenschutz) is the data-protection management Baustein but the operational secure-erasure requirement is owned by CON.6 (Löschen und Vernichten), consistent with ISO A.8.10 (Information deletion) -> CON.6. Defensible as a data-protection lifecycle obligation not contained in CON.2."
     },
     {
       "target": "CON.1",

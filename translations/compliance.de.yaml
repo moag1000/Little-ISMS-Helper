@@ -1549,7 +1549,7 @@ fulfillment:
         responsible_person_user: 'Systembenutzer, der für die Umsetzung verantwortlich ist'
         responsible_person: 'Kontaktperson (Personenstamm) als Verantwortliche'
         responsible_deputy_persons: 'Stellvertretende Kontaktpersonen für diesen Anforderungspunkt'
-        attestation_owner_person: 'Person, die die jaehrliche Konformitaets-Attestierung formal abzeichnet. Unabhängig vom taeglichen Verantwortlichen — typischerweise CISO, Compliance-Officer oder externer Auditor.'
+        attestation_owner_person: 'Person, die die jährliche Konformitäts-Attestierung formal abzeichnet. Unabhängig vom täglichen Verantwortlichen — typischerweise CISO, Compliance-Officer oder externer Auditor.'
 
     # V3 B6 / EF-4: Inverse-Coverage Impact-Analyse
     coverage:

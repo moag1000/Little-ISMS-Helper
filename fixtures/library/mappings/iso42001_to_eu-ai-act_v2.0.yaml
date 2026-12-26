@@ -40,7 +40,7 @@ library:
       CEN-CENELEC-JTC-21-Finalisierung 2026-Q2.
 
       Relationship-Inversion-Regeln:
-      - subset → superset (ISO breiter, AI Act spezifische Pflicht-Auspraegung)
+      - subset → superset (ISO breiter, AI Act spezifische Pflicht-Ausprägung)
       - equivalent → equivalent (bleibt bidirektional gleich)
       - related → related (bleibt bidirektional gleich)
 
@@ -67,7 +67,7 @@ mappings:
     rationale: |
       ISO 42001 A.2.2 (AI Policy) verlangt eine dokumentierte AI-Policy mit
       Werten, Prinzipien und Akzeptanzgrenzen — strukturell der Ort, wo
-      verbotene Praktiken gemaess EU AI Act Art. 5 als organisatorische
+      verbotene Praktiken gemäß EU AI Act Art. 5 als organisatorische
       Red-Lines verankert werden. A.2.2 ist policy-orientiert; Art. 5
       definiert die rechtlich verbindliche Mindestschwelle.
     gap_warning: |
@@ -87,11 +87,11 @@ mappings:
     rationale: |
       ISO 42001 A.5.2 (AI System Impact Assessment Process) ist methodischer
       Grundbaustein des produktbezogenen Risk-Management-Lifecycle.
-      EU AI Act Art. 9 ist die konkrete produktbezogene Auspraegung dieses
-      A.5.2-Prozesses fuer Hochrisiko-Systeme — A.5.2 ist breiter (alle
+      EU AI Act Art. 9 ist die konkrete produktbezogene Ausprägung dieses
+      A.5.2-Prozesses für Hochrisiko-Systeme — A.5.2 ist breiter (alle
       AI-Systeme, nicht nur Hochrisiko).
     cross_refs: ['A.5.3', 'A.5.4', 'A.5.5']
-    audit_evidence_hint: 'Etablierter Impact-Assessment-Prozess gemaess A.5.2; ergaenzend Art.-9-spezifische Risk-Files je Hochrisiko-System.'
+    audit_evidence_hint: 'Etablierter Impact-Assessment-Prozess gemäß A.5.2; ergänzend Art.-9-spezifische Risk-Files je Hochrisiko-System.'
 
   - source: 'A.5.2'
     target: 'Art.27'
@@ -99,15 +99,15 @@ mappings:
     confidence: 'medium'
     rationale: |
       ISO 42001 A.5.2 liefert ein generisches Impact-Assessment-Framework.
-      EU AI Act Art. 27 (FRIA) ist eine konkrete Pflicht-Auspraegung mit
-      grundrechtlichem Fokus fuer bestimmte Betreiber-Kategorien (oeffentliche
+      EU AI Act Art. 27 (FRIA) ist eine konkrete Pflicht-Ausprägung mit
+      grundrechtlichem Fokus für bestimmte Betreiber-Kategorien (öffentliche
       Stellen, Banken, Versicherungen). A.5.2 ist breiter, FRIA ist
       praeskriptiv.
     gap_warning: |
       A.5.2-Standard-Prozess ersetzt FRIA nicht. FRIA-spezifische Pflicht-
-      inhalte gemaess AI-Office-Guidelines separat im Template einbetten.
+      inhalte gemäß AI-Office-Guidelines separat im Template einbetten.
     cross_refs: ['A.5.3', 'A.5.4', 'A.5.5']
-    audit_evidence_hint: 'A.5.2-Standardprozess; ergaenzend FRIA-Template mit Art.-27-Pflichtinhalten, FRIA-Records, Notifikation an Marktueberwachungsbehoerde.'
+    audit_evidence_hint: 'A.5.2-Standardprozess; ergänzend FRIA-Template mit Art.-27-Pflichtinhalten, FRIA-Records, Notifikation an Marktüberwachungsbehörde.'
 
   - source: 'A.5.3'
     target: 'Art.9'
@@ -115,9 +115,9 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.5.3 (Documentation of AI System Impact Assessments)
-      liefert die Dokumentations-Struktur fuer Impact-Bewertungen.
+      liefert die Dokumentations-Struktur für Impact-Bewertungen.
       EU AI Act Art. 9(2)-(4) konkretisiert produktbezogene Pflichtinhalte
-      fuer Hochrisiko-Systeme.
+      für Hochrisiko-Systeme.
     cross_refs: ['A.5.2', 'A.6.2.4']
     audit_evidence_hint: 'A.5.3-Dokumentationsstruktur; Risk-Assessment-Reports je Hochrisiko-System mit Art.-9-Pflichtinhalten.'
 
@@ -128,12 +128,12 @@ mappings:
     rationale: |
       ISO 42001 A.5.4 (Assessment of AI System impact on individuals)
       fordert systematische Bewertung der Auswirkungen eines AI-Systems
-      auf Individuen einschliesslich vulnerabler Gruppen. EU AI Act Art. 5
+      auf Individuen einschließlich vulnerabler Gruppen. EU AI Act Art. 5
       definiert die absolute Untergrenze — verbotene Praktiken bei
       Vulnerable-Group-Manipulation u.a. A.5.4 ist Bewertungsmechanik;
       Art. 5 ist Pflichtteil mit absoluter Verbotswirkung.
     cross_refs: ['A.5.3', 'A.5.5']
-    audit_evidence_hint: 'A.5.4-Impact-Reports; ergaenzend Art.-5-Verbots-Pruefung als Pre-Deployment-Gate.'
+    audit_evidence_hint: 'A.5.4-Impact-Reports; ergänzend Art.-5-Verbots-Prüfung als Pre-Deployment-Gate.'
 
   - source: 'A.5.4'
     target: 'Art.27'
@@ -145,7 +145,7 @@ mappings:
       betroffenen Personenkategorien und spezifischen Schadensrisiken.
       A.5.4 liefert das Framework, FRIA die rechtliche Pflicht-Anwendung.
     cross_refs: ['A.5.2', 'A.5.5']
-    audit_evidence_hint: 'A.5.4-Reports mit Personenkategorien-Analyse; ergaenzend FRIA-Records fuer Pflicht-Use-Cases.'
+    audit_evidence_hint: 'A.5.4-Reports mit Personenkategorien-Analyse; ergänzend FRIA-Records für Pflicht-Use-Cases.'
 
   - source: 'A.5.5'
     target: 'Art.27'
@@ -155,9 +155,9 @@ mappings:
       ISO 42001 A.5.5 (Assessment of AI System impact on societies) deckt
       gesellschaftliche Auswirkungs-Bewertung ab. EU AI Act Art. 27 fordert
       FRIA-Inhalte teilweise auf gesellschaftlicher Ebene (kollektive
-      Grundrechte, oeffentliche Aufgabe). Schnittmenge moderate.
+      Grundrechte, öffentliche Aufgabe). Schnittmenge moderate.
     cross_refs: ['A.5.2', 'A.5.4']
-    audit_evidence_hint: 'A.5.5-Societal-Impact-Reports, ergaenzend FRIA-Public-Consultation-Records.'
+    audit_evidence_hint: 'A.5.5-Societal-Impact-Reports, ergänzend FRIA-Public-Consultation-Records.'
 
   - source: 'A.5.5'
     target: 'Art.55'
@@ -165,15 +165,15 @@ mappings:
     confidence: 'low'
     rationale: |
       ISO 42001 A.5.5 deckt nur den gesellschaftlichen Impact-Aspekt ab.
-      EU AI Act Art. 55 (GPAI Systemic Risk) verlangt jedoch zusaetzlich
+      EU AI Act Art. 55 (GPAI Systemic Risk) verlangt jedoch zusätzlich
       Modell-Evaluierung, Adversarial-Testing, Incident-Reporting und
-      Cybersecurity gegen Modell-Diebstahl — methodisch weit ueber A.5.5
+      Cybersecurity gegen Modell-Diebstahl — methodisch weit über A.5.5
       hinaus. Schnittmenge nur im Societal-Impact-Anteil.
     gap_warning: |
       GPAI-Systemic-Pflichten sind in ISO 42001 nicht abgebildet. Separate
-      GPAI-Compliance-Programm gemaess Code of Practice fuer GPAI aufsetzen.
+      GPAI-Compliance-Programm gemäß Code of Practice für GPAI aufsetzen.
     cross_refs: ['A.5.2', 'A.6.2.4']
-    audit_evidence_hint: 'A.5.5-Societal-Impact; ergaenzend GPAI-Code-of-Practice-Konformitaet, Adversarial-Testing State-of-the-Art, AI-Office-Incident-Notifications.'
+    audit_evidence_hint: 'A.5.5-Societal-Impact; ergänzend GPAI-Code-of-Practice-Konformität, Adversarial-Testing State-of-the-Art, AI-Office-Incident-Notifications.'
 
   # ============================================================================
   # A.6 — AI System Lifecycle
@@ -185,11 +185,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.6.1.2 (AI System impact and consequences) verlangt
-      strukturelle Anbieter-Verantwortung fuer Auswirkungen. EU AI Act
+      strukturelle Anbieter-Verantwortung für Auswirkungen. EU AI Act
       Art. 16 ist die rechtliche Konkretisierung dieser Verantwortlichkeit
       mit 10 Anbieter-Kernpflichten.
     cross_refs: ['A.6.1.3', 'A.6.1.4']
-    audit_evidence_hint: 'Anbieter-Verantwortlichkeits-Matrix gemaess A.6.1.2; ergaenzend Art.-16-Pflichtenkatalog, Konformitaetserklaerung-Akte.'
+    audit_evidence_hint: 'Anbieter-Verantwortlichkeits-Matrix gemäß A.6.1.2; ergänzend Art.-16-Pflichtenkatalog, Konformitätserklärung-Akte.'
 
   - source: 'A.6.1.3'
     target: 'Art.16'
@@ -198,9 +198,9 @@ mappings:
     rationale: |
       ISO 42001 A.6.1.3 (Objectives for the development of AI Systems)
       verlangt definierte Entwicklungsziele. EU AI Act Art. 16(a)-(j)
-      konkretisiert Anbieter-Pflichten fuer Konformitaet vor Inverkehrbringen.
+      konkretisiert Anbieter-Pflichten für Konformität vor Inverkehrbringen.
     cross_refs: ['A.6.1.2', 'A.6.1.4']
-    audit_evidence_hint: 'A.6.1.3-Entwicklungsziele; ergaenzend Konformitaetspruefung-Records, Stage-Gate-Reviews.'
+    audit_evidence_hint: 'A.6.1.3-Entwicklungsziele; ergänzend Konformitätsprüfung-Records, Stage-Gate-Reviews.'
 
   - source: 'A.6.1.4'
     target: 'Art.16'
@@ -208,16 +208,16 @@ mappings:
     confidence: 'medium'
     rationale: |
       ISO 42001 A.6.1.4 (Processes for responsible design and development)
-      deckt Lifecycle-Prozesse ab. EU AI Act Art. 16 ergaenzt gesetzliche
+      deckt Lifecycle-Prozesse ab. EU AI Act Art. 16 ergänzt gesetzliche
       Anbieter-Pflichten (EU-Datenbank-Registrierung Art. 49, CE-Kennzeichnung
-      Art. 48, Korrekturmassnahmen Art. 20) — Bereiche teilweise ausserhalb
+      Art. 48, Korrekturmaßnahmen Art. 20) — Bereiche teilweise außerhalb
       klassischer A.6.1.4-Scope.
     gap_warning: |
       EU-Datenbank-Registrierung und CE-Kennzeichnung sind nicht in A.6.1.4
-      abgebildet. Separate Konformitaetsbewertung und Registrierungs-
+      abgebildet. Separate Konformitätsbewertung und Registrierungs-
       Workflow erforderlich.
     cross_refs: ['A.6.1.2', 'A.6.1.3']
-    audit_evidence_hint: 'A.6.1.4-Lifecycle-Doku; ergaenzend EU-Datenbank-Registrierung, CE-Kennzeichnungs-Akte.'
+    audit_evidence_hint: 'A.6.1.4-Lifecycle-Doku; ergänzend EU-Datenbank-Registrierung, CE-Kennzeichnungs-Akte.'
 
   - source: 'A.6.2.4'
     target: 'Art.15'
@@ -225,11 +225,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.6.2.4 (Verification and validation measures) verlangt
-      systematische V&V-Prozesse fuer AI-Systeme. EU AI Act Art. 15 ist die
+      systematische V&V-Prozesse für AI-Systeme. EU AI Act Art. 15 ist die
       produktbezogene Konkretisierung mit deklarierten Genauigkeitsmetriken
-      und Adversarial-Robustness fuer Hochrisiko-Systeme.
+      und Adversarial-Robustness für Hochrisiko-Systeme.
     cross_refs: ['A.6.2.5', 'A.6.2.6']
-    audit_evidence_hint: 'A.6.2.4-V&V-Plan; ergaenzend Art.-15-Performance-Metriken, Adversarial-Robustness-Tests.'
+    audit_evidence_hint: 'A.6.2.4-V&V-Plan; ergänzend Art.-15-Performance-Metriken, Adversarial-Robustness-Tests.'
 
   - source: 'A.6.2.6'
     target: 'Art.15'
@@ -238,13 +238,13 @@ mappings:
     rationale: |
       ISO 42001 A.6.2.6 (AI System operation and monitoring) deckt
       operatives Monitoring und Maintenance ab. EU AI Act Art. 15(4)
-      konkretisiert dies fuer Hochrisiko-Systeme mit Robustheit ueber
+      konkretisiert dies für Hochrisiko-Systeme mit Robustheit über
       Lifecycle und Drift-Detection.
     gap_warning: |
       Adversarial-Robustness-Tests erfordern spezialisierte Testverfahren.
       Robustness-Test-Framework dokumentieren.
     cross_refs: ['A.6.2.4']
-    audit_evidence_hint: 'A.6.2.6-Operations-SOP; ergaenzend Adversarial-Robustness-Test-Reports, Drift-Detection-Mechanismen.'
+    audit_evidence_hint: 'A.6.2.6-Operations-SOP; ergänzend Adversarial-Robustness-Test-Reports, Drift-Detection-Mechanismen.'
 
   - source: 'A.6.2.6'
     target: 'Art.72'
@@ -253,10 +253,10 @@ mappings:
     rationale: |
       ISO 42001 A.6.2.6 (AI System operation and monitoring) deckt
       operatives Monitoring breit ab. EU AI Act Art. 72 konkretisiert
-      Post-Market-Monitoring fuer Hochrisiko-Systeme mit gesetzlich
+      Post-Market-Monitoring für Hochrisiko-Systeme mit gesetzlich
       vorgegebenem Plan und Berichtspflichten.
     cross_refs: ['9.1']
-    audit_evidence_hint: 'A.6.2.6-Operations-Monitoring; ergaenzend Post-Market-Monitoring-Plan gemaess Art. 72.'
+    audit_evidence_hint: 'A.6.2.6-Operations-Monitoring; ergänzend Post-Market-Monitoring-Plan gemäß Art. 72.'
 
   - source: 'A.6.2.7'
     target: 'Art.11'
@@ -264,14 +264,14 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.6.2.7 (AI System technical documentation) verlangt
-      umfassende Tech-Doku fuer AI-Systeme. EU AI Act Art. 11 + Annex IV
-      konkretisiert Pflichtinhalte fuer Hochrisiko-Systeme mit 9 Pflicht-
+      umfassende Tech-Doku für AI-Systeme. EU AI Act Art. 11 + Annex IV
+      konkretisiert Pflichtinhalte für Hochrisiko-Systeme mit 9 Pflicht-
       bereichen.
     gap_warning: |
-      Annex-IV-Pflichtinhalte muessen in A.6.2.7-Doku-Templates eingebaut
+      Annex-IV-Pflichtinhalte müssen in A.6.2.7-Doku-Templates eingebaut
       werden. Aufbewahrung 10 Jahre nach Inverkehrbringen.
     cross_refs: ['7.5']
-    audit_evidence_hint: 'A.6.2.7-Tech-Doku-Templates; ergaenzend Annex-IV-Konformitaets-Checkliste, Versionskontrolle.'
+    audit_evidence_hint: 'A.6.2.7-Tech-Doku-Templates; ergänzend Annex-IV-Konformitäts-Checkliste, Versionskontrolle.'
 
   - source: 'A.6.2.8'
     target: 'Art.12'
@@ -279,12 +279,12 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.6.2.8 (Event logs of AI System) verlangt Logging-
-      Kontrollen mit Aufbewahrungsdauer und Integritaetsschutz. EU AI Act
+      Kontrollen mit Aufbewahrungsdauer und Integritätsschutz. EU AI Act
       Art. 12 fordert analoge automatische Ereignis-Aufzeichnungen mit
-      Mindestinhalten gemaess Art. 12(2). Schnittmenge inhaltlich hoch und
+      Mindestinhalten gemäß Art. 12(2). Schnittmenge inhaltlich hoch und
       methodisch vergleichbar.
     cross_refs: ['A.8.4']
-    audit_evidence_hint: 'A.6.2.8-Logging-Konzept; ergaenzend Pflichtfeld-Mapping zu Art. 12(2), WORM-Storage.'
+    audit_evidence_hint: 'A.6.2.8-Logging-Konzept; ergänzend Pflichtfeld-Mapping zu Art. 12(2), WORM-Storage.'
 
   # ============================================================================
   # A.7 — Data for AI Systems
@@ -297,13 +297,13 @@ mappings:
     rationale: |
       ISO 42001 A.7.2 (Data for development and enhancement of AI Systems)
       verlangt Data-Quality-Management als Management-Praktik. EU AI Act
-      Art. 10 fordert davon den konkreten produktbezogenen Anteil fuer
+      Art. 10 fordert davon den konkreten produktbezogenen Anteil für
       Trainings-, Validierungs- und Testdaten von Hochrisiko-Systemen.
     gap_warning: |
       Art. 10(5) erlaubt Verarbeitung besonderer Datenkategorien zur
       Bias-Erkennung. Separate DPIA + Rechtsgrundlagen-Analyse durch DPO.
     cross_refs: ['A.7.3', 'A.7.4']
-    audit_evidence_hint: 'A.7.2-Data-Governance-Policy; ergaenzend Art.-10-Bias-Test-Reports, DPIA fuer Bias-Daten.'
+    audit_evidence_hint: 'A.7.2-Data-Governance-Policy; ergänzend Art.-10-Bias-Test-Reports, DPIA für Bias-Daten.'
 
   - source: 'A.7.3'
     target: 'Art.10'
@@ -314,7 +314,7 @@ mappings:
       Data-Acquisition-Prozesse. EU AI Act Art. 10(2)(a)-(b) fordert
       Datenherkunfts-Doku und Eignungs-Bewertung — direkte Konkretisierung.
     cross_refs: ['A.7.2', 'A.7.6']
-    audit_evidence_hint: 'A.7.3-Data-Acquisition-SOP; ergaenzend Annex-IV-konforme Datensatz-Lineage.'
+    audit_evidence_hint: 'A.7.3-Data-Acquisition-SOP; ergänzend Annex-IV-konforme Datensatz-Lineage.'
 
   - source: 'A.7.4'
     target: 'Art.10'
@@ -322,11 +322,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.7.4 (Quality of data for AI Systems) deckt Daten-
-      Qualitaets-Kontrollen ab. EU AI Act Art. 10(3) fordert
-      Repraesentativitaet, Fehlerfreiheit, Vollstaendigkeit als pruefbare
+      Qualitäts-Kontrollen ab. EU AI Act Art. 10(3) fordert
+      Repräsentativität, Fehlerfreiheit, Vollständigkeit als prüfbare
       Akzeptanzkriterien.
     cross_refs: ['A.7.2', 'A.7.5']
-    audit_evidence_hint: 'A.7.4-Data-Quality-KPIs; ergaenzend Validierungs-Reports je Datenset.'
+    audit_evidence_hint: 'A.7.4-Data-Quality-KPIs; ergänzend Validierungs-Reports je Datenset.'
 
   - source: 'A.7.5'
     target: 'Art.10'
@@ -337,7 +337,7 @@ mappings:
       EU AI Act Art. 10(2)(b) fordert "data origin and selection methods"
       als Annex-IV-Pflichtdokumentation.
     cross_refs: ['A.7.3', 'A.6.2.7']
-    audit_evidence_hint: 'A.7.5-Provenance-Tracking; ergaenzend Hash-/Signatur-Integritaets-Nachweise.'
+    audit_evidence_hint: 'A.7.5-Provenance-Tracking; ergänzend Hash-/Signatur-Integritäts-Nachweise.'
 
   - source: 'A.7.6'
     target: 'Art.10'
@@ -345,10 +345,10 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.7.6 (Data preparation) deckt Pre-Processing-Kontrollen ab.
-      EU AI Act Art. 10(3) fordert Datenpraeparation mit Bias-Mitigation,
-      Annotations-Qualitaet und Labeling-Verfahren.
+      EU AI Act Art. 10(3) fordert Datenpräparation mit Bias-Mitigation,
+      Annotations-Qualität und Labeling-Verfahren.
     cross_refs: ['A.7.2', 'A.7.4']
-    audit_evidence_hint: 'A.7.6-Data-Preparation-SOP; ergaenzend Inter-Rater-Agreement-Reports, Bias-Mitigation-Steps.'
+    audit_evidence_hint: 'A.7.6-Data-Preparation-SOP; ergänzend Inter-Rater-Agreement-Reports, Bias-Mitigation-Steps.'
 
   # ============================================================================
   # A.8 — Information for Stakeholders
@@ -361,9 +361,9 @@ mappings:
     rationale: |
       ISO 42001 A.8.2 (System documentation and information for users)
       deckt User-Information ab. EU AI Act Art. 13 ist konkreter
-      Pflichtinhalt der Betreiber-Anweisung gemaess Art. 13(3).
+      Pflichtinhalt der Betreiber-Anweisung gemäß Art. 13(3).
     cross_refs: ['A.8.3', 'A.8.5']
-    audit_evidence_hint: 'A.8.2-User-Info-Templates; ergaenzend Art.-13(3)-Pflichtinhalte, Sprachfassungen, Usability-Tests.'
+    audit_evidence_hint: 'A.8.2-User-Info-Templates; ergänzend Art.-13(3)-Pflichtinhalte, Sprachfassungen, Usability-Tests.'
 
   - source: 'A.8.2'
     target: 'Art.50'
@@ -371,11 +371,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.8.2 deckt User-Information generell ab. EU AI Act Art. 50
-      konkretisiert Transparenz-Pflichten fuer interaktive AI-Systeme
+      konkretisiert Transparenz-Pflichten für interaktive AI-Systeme
       (Chatbots, Emotion-Recognition, Biometrische Kategorisierung,
       Synthetic Content/Deepfakes).
     cross_refs: ['A.8.3', 'A.8.4', 'A.8.5']
-    audit_evidence_hint: 'A.8.2-User-Information; ergaenzend AI-Interaktions-Disclosure-Patterns, C2PA-Watermarking, UX-Reviews.'
+    audit_evidence_hint: 'A.8.2-User-Information; ergänzend AI-Interaktions-Disclosure-Patterns, C2PA-Watermarking, UX-Reviews.'
 
   - source: 'A.8.3'
     target: 'Art.50'
@@ -386,7 +386,7 @@ mappings:
       Mechanismen. EU AI Act Art. 50(2) fordert maschinenlesbare Markierung
       synthetischer Inhalte.
     cross_refs: ['A.8.2']
-    audit_evidence_hint: 'A.8.3-External-Reporting-SOP; ergaenzend C2PA-Provenance-Implementierung, Watermark-Test-Reports.'
+    audit_evidence_hint: 'A.8.3-External-Reporting-SOP; ergänzend C2PA-Provenance-Implementierung, Watermark-Test-Reports.'
 
   - source: 'A.8.4'
     target: 'Art.50'
@@ -395,10 +395,10 @@ mappings:
     rationale: |
       ISO 42001 A.8.4 (Communication of incidents) regelt Incident-
       Kommunikation. EU AI Act Art. 50(4) fordert Disclosure-Pflichten
-      bei Veroeffentlichung manipulierter Inhalte — kommunikative
+      bei Veröffentlichung manipulierter Inhalte — kommunikative
       Transparenz mit Incident-Bezug bei Manipulationsverdacht.
     cross_refs: ['A.8.2', 'A.8.3']
-    audit_evidence_hint: 'A.8.4-Incident-Comm; ergaenzend Disclosure-Templates fuer Deepfakes/Synthetic Media.'
+    audit_evidence_hint: 'A.8.4-Incident-Comm; ergänzend Disclosure-Templates für Deepfakes/Synthetic Media.'
 
   - source: 'A.8.4'
     target: 'Art.73'
@@ -407,14 +407,14 @@ mappings:
     rationale: |
       ISO 42001 A.8.4 (Communication of incidents) deckt strukturierte
       Incident-Kommunikation ab. EU AI Act Art. 73 ist die rechtliche
-      Konkretisierung mit Pflichtfristen (2/10/15 Tage) und Behoerden-
-      Empfaenger.
+      Konkretisierung mit Pflichtfristen (2/10/15 Tage) und Behörden-
+      Empfänger.
     gap_warning: |
-      Meldefristen und "serious incident"-Definition gemaess Art. 3(49)
+      Meldefristen und "serious incident"-Definition gemäß Art. 3(49)
       sind nicht in A.8.4 abgebildet. Separate Klassifizierungs-Matrix
       und Cross-Reporting mit DSGVO/NIS2 abstimmen.
     cross_refs: ['10.2', 'A.10.4']
-    audit_evidence_hint: 'A.8.4-Incident-Kommunikation; ergaenzend Art.-73-Klassifizierungs-Matrix, Meldewege Marktueberwachungsbehoerde + AI Office.'
+    audit_evidence_hint: 'A.8.4-Incident-Kommunikation; ergänzend Art.-73-Klassifizierungs-Matrix, Meldewege Marktüberwachungsbehörde + AI Office.'
 
   - source: 'A.8.5'
     target: 'Art.13'
@@ -425,7 +425,7 @@ mappings:
       Kommunikation ab. EU AI Act Art. 13(3) konkretisiert dies als
       Pflichtinhalte der Betreiber-Anweisung.
     cross_refs: ['A.8.2']
-    audit_evidence_hint: 'A.8.5-Externe-Kommunikations-Templates; ergaenzend Art.-13(3)-Pflichtinhalte mit mehrsprachigen Versionen.'
+    audit_evidence_hint: 'A.8.5-Externe-Kommunikations-Templates; ergänzend Art.-13(3)-Pflichtinhalte mit mehrsprachigen Versionen.'
 
   - source: 'A.8.5'
     target: 'Art.50'
@@ -436,7 +436,7 @@ mappings:
       EU AI Act Art. 50(1)+(3) verpflichtet Anbieter und Betreiber zu
       klaren Disclosure-Statements an Endnutzer.
     cross_refs: ['A.8.2']
-    audit_evidence_hint: 'A.8.5-Reporting-Templates; ergaenzend Disclosure-Statements, Mehrsprachige Versionen.'
+    audit_evidence_hint: 'A.8.5-Reporting-Templates; ergänzend Disclosure-Statements, Mehrsprachige Versionen.'
 
   # ============================================================================
   # A.9 — Use of AI Systems
@@ -448,11 +448,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.9.2 (Processes for responsible use of AI Systems) verlangt
-      Kontrollen fuer menschliche Steuerung und Eingriffsfaehigkeit. EU AI Act
-      Art. 14 fordert davon den konkreten Pflicht-Anteil fuer Hochrisiko-
+      Kontrollen für menschliche Steuerung und Eingriffsfähigkeit. EU AI Act
+      Art. 14 fordert davon den konkreten Pflicht-Anteil für Hochrisiko-
       Systeme. Schnittmenge inhaltlich und methodisch hoch.
     cross_refs: ['A.9.3', 'A.9.4']
-    audit_evidence_hint: 'A.9.2-Human-Oversight-Konzept; ergaenzend Art.-14-Override-Tests, Vier-Augen-Genehmigung bei Biometrie.'
+    audit_evidence_hint: 'A.9.2-Human-Oversight-Konzept; ergänzend Art.-14-Override-Tests, Vier-Augen-Genehmigung bei Biometrie.'
 
   - source: 'A.9.2'
     target: 'Art.26'
@@ -460,11 +460,11 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.9.2 deckt Betreiber-Prozess-Rahmen ab. EU AI Act Art. 26
-      verpflichtet Betreiber zu bestimmungsgemaesser Verwendung, Human-
+      verpflichtet Betreiber zu bestimmungsgemäßer Verwendung, Human-
       Oversight, Eingabedaten-Verantwortung und Monitoring — direkte
-      Pflicht-Auspraegung.
+      Pflicht-Ausprägung.
     cross_refs: ['A.9.3', 'A.9.4']
-    audit_evidence_hint: 'A.9.2-Betreiber-SOP; ergaenzend Art.-26-Schulungsnachweise, Monitoring-Logs, FRIA-Records.'
+    audit_evidence_hint: 'A.9.2-Betreiber-SOP; ergänzend Art.-26-Schulungsnachweise, Monitoring-Logs, FRIA-Records.'
 
   - source: 'A.9.3'
     target: 'Art.14'
@@ -475,18 +475,18 @@ mappings:
       definierte Ziele. EU AI Act Art. 14(2) konkretisiert Human-Oversight-
       Definition pro Hochrisiko-System.
     cross_refs: ['A.9.2']
-    audit_evidence_hint: 'A.9.3-Use-Case-Ziele; ergaenzend Akzeptanzkriterien Human-in-the-Loop, Eskalations-Schwellwerte.'
+    audit_evidence_hint: 'A.9.3-Use-Case-Ziele; ergänzend Akzeptanzkriterien Human-in-the-Loop, Eskalations-Schwellwerte.'
 
   - source: 'A.9.3'
     target: 'Art.26'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      ISO 42001 A.9.3 verlangt Ziele-Definition fuer verantwortungsvollen
+      ISO 42001 A.9.3 verlangt Ziele-Definition für verantwortungsvollen
       AI-Einsatz. EU AI Act Art. 26(1) verpflichtet Betreiber zur Verwendung
-      gemaess Anbieter-Anweisungen.
+      gemäß Anbieter-Anweisungen.
     cross_refs: ['A.9.2']
-    audit_evidence_hint: 'A.9.3-Use-Case-Ziele; ergaenzend Compliance-Sign-off vor Inbetriebnahme.'
+    audit_evidence_hint: 'A.9.3-Use-Case-Ziele; ergänzend Compliance-Sign-off vor Inbetriebnahme.'
 
   - source: 'A.9.4'
     target: 'Art.14'
@@ -494,22 +494,22 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 A.9.4 (Intended use of the AI System) verlangt Doku des
-      bestimmungsgemaessen Gebrauchs. EU AI Act Art. 14(4)(a)-(e)
+      bestimmungsgemäßen Gebrauchs. EU AI Act Art. 14(4)(a)-(e)
       konkretisiert Human-Oversight-Pflichten innerhalb dieses Gebrauchs;
-      Art. 14(5) ergaenzt Vier-Augen-Prinzip bei Biometrie.
+      Art. 14(5) ergänzt Vier-Augen-Prinzip bei Biometrie.
     cross_refs: ['A.9.2']
-    audit_evidence_hint: 'A.9.4-Intended-Use-Statement; ergaenzend Vier-Augen-Genehmigung Biometrie, Bediener-Qualifikation.'
+    audit_evidence_hint: 'A.9.4-Intended-Use-Statement; ergänzend Vier-Augen-Genehmigung Biometrie, Bediener-Qualifikation.'
 
   - source: 'A.9.4'
     target: 'Art.26'
     relationship: 'superset'
     confidence: 'high'
     rationale: |
-      ISO 42001 A.9.4 verlangt Doku des bestimmungsgemaessen Gebrauchs.
+      ISO 42001 A.9.4 verlangt Doku des bestimmungsgemäßen Gebrauchs.
       EU AI Act Art. 26(1)+(3) verpflichtet Betreiber, das System nur
-      gemaess Anbieter-Intended-Use einzusetzen.
+      gemäß Anbieter-Intended-Use einzusetzen.
     cross_refs: ['A.9.2']
-    audit_evidence_hint: 'A.9.4-Intended-Use; ergaenzend Eingabedaten-Validierungs-Logs, Out-of-Scope-Eskalations-Logs.'
+    audit_evidence_hint: 'A.9.4-Intended-Use; ergänzend Eingabedaten-Validierungs-Logs, Out-of-Scope-Eskalations-Logs.'
 
   # ============================================================================
   # A.10 — Third Party + Customer Relationships
@@ -523,9 +523,9 @@ mappings:
       ISO 42001 A.10.2 (Allocating responsibilities) verlangt klare Zuweisung
       von Verantwortlichkeiten zwischen Lieferanten/Partnern. EU AI Act Art. 25
       konkretisiert die rechtliche Verantwortlichkeits-Schwelle in der
-      Wertschoepfungskette.
+      Wertschöpfungskette.
     cross_refs: ['A.10.3', 'A.10.4']
-    audit_evidence_hint: 'A.10.2-RACI-Matrix; ergaenzend Vertraege mit Anbieter-Pflicht-Klauseln, Modifikations-Logs.'
+    audit_evidence_hint: 'A.10.2-RACI-Matrix; ergänzend Verträge mit Anbieter-Pflicht-Klauseln, Modifikations-Logs.'
 
   - source: 'A.10.3'
     target: 'Art.25'
@@ -536,7 +536,7 @@ mappings:
       Art. 25(4) fordert schriftliche Vereinbarungen zwischen GPAI-Anbietern
       und nachgelagerten Anbietern.
     cross_refs: ['A.10.2', 'A.10.4']
-    audit_evidence_hint: 'A.10.3-Lieferantenmanagement; ergaenzend Art.-25-Vertragsklauseln, GPAI-Tech-Doku-Bereitstellung.'
+    audit_evidence_hint: 'A.10.3-Lieferantenmanagement; ergänzend Art.-25-Vertragsklauseln, GPAI-Tech-Doku-Bereitstellung.'
 
   - source: 'A.10.4'
     target: 'Art.25'
@@ -547,22 +547,22 @@ mappings:
       Art. 25(2) fordert vom Anbieter Informationsbereitstellung an
       Distributoren, Importeure, Deployer und sonstige Dritte.
     cross_refs: ['A.10.2', 'A.10.3']
-    audit_evidence_hint: 'A.10.4-Customer-Information-SOP; ergaenzend Distribution-Channel-Liste, Provisioning-Records.'
+    audit_evidence_hint: 'A.10.4-Customer-Information-SOP; ergänzend Distribution-Channel-Liste, Provisioning-Records.'
 
   - source: 'A.10.4'
     target: 'Art.73'
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      ISO 42001 A.10.4 (Customers) deckt Customer-Information ueber
-      AI-System-Vorfaelle ab. EU AI Act Art. 73 fordert zusaetzlich
-      Behoerden-Meldung schwerwiegender Vorfaelle — Schnittmenge nur
+      ISO 42001 A.10.4 (Customers) deckt Customer-Information über
+      AI-System-Vorfälle ab. EU AI Act Art. 73 fordert zusätzlich
+      Behörden-Meldung schwerwiegender Vorfälle — Schnittmenge nur
       teilweise (Customer-Communication-Anteil).
     gap_warning: |
-      Behoerden-Meldung ist Art.-73-spezifisch. A.10.4 deckt nur Customer-
+      Behörden-Meldung ist Art.-73-spezifisch. A.10.4 deckt nur Customer-
       Side ab. Doppel-Reporting-Workflow erforderlich.
     cross_refs: ['10.2', 'A.8.4']
-    audit_evidence_hint: 'A.10.4-Customer-Notification-Logs; ergaenzend Art.-73-Behoerden-Meldewege.'
+    audit_evidence_hint: 'A.10.4-Customer-Notification-Logs; ergänzend Art.-73-Behörden-Meldewege.'
 
   # ============================================================================
   # Klauseln 4-10
@@ -574,10 +574,10 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 Klausel 4.4 (AI Management System) ist die strukturelle
-      Hauptanforderung fuer das AIMS. EU AI Act Art. 17 ist die produkt-
-      bezogene Auspraegung mit 13 Pflichtelementen fuer Hochrisiko-Anbieter.
+      Hauptanforderung für das AIMS. EU AI Act Art. 17 ist die produkt-
+      bezogene Ausprägung mit 13 Pflichtelementen für Hochrisiko-Anbieter.
     cross_refs: ['5.1', '7.5', '9.3', '10.1']
-    audit_evidence_hint: 'AIMS-Etablierung gemaess 4.4; ergaenzend 13-Element-Mapping zu Art. 17.'
+    audit_evidence_hint: 'AIMS-Etablierung gemäß 4.4; ergänzend 13-Element-Mapping zu Art. 17.'
 
   - source: '5.1'
     target: 'Art.17'
@@ -588,7 +588,7 @@ mappings:
       Verantwortung. EU AI Act Art. 17(1)(a)-(b) verpflichtet Anbieter zu
       Compliance-Strategie auf Top-Mgmt-Ebene.
     cross_refs: ['4.4', '9.3']
-    audit_evidence_hint: 'Top-Mgmt-Commitment; ergaenzend Art.-17-Designkontroll-Verantwortung.'
+    audit_evidence_hint: 'Top-Mgmt-Commitment; ergänzend Art.-17-Designkontroll-Verantwortung.'
 
   - source: '6.1'
     target: 'Art.9'
@@ -597,12 +597,12 @@ mappings:
     rationale: |
       ISO 42001 Klausel 6.1 (Actions to address risks and opportunities)
       verlangt integrierten Risk-Approach. EU AI Act Art. 9 ist die
-      produktbezogene Konkretisierung fuer Hochrisiko-Systeme.
+      produktbezogene Konkretisierung für Hochrisiko-Systeme.
     gap_warning: |
       Klausel 6.1 ist organisations-zentriert; Art. 9 ist system-zentriert.
       AIMS-Risk-Process plus System-Level-Risk-Files je Hochrisiko-System.
     cross_refs: ['8.2', '8.3']
-    audit_evidence_hint: 'AIMS-Risk-Methodik 6.1; ergaenzend System-Level-Risk-Files mit Art.-9-Pflichtinhalten.'
+    audit_evidence_hint: 'AIMS-Risk-Methodik 6.1; ergänzend System-Level-Risk-Files mit Art.-9-Pflichtinhalten.'
 
   - source: '7.5'
     target: 'Art.11'
@@ -614,18 +614,18 @@ mappings:
       Konkretisierung mit Annex-IV-Pflichtinhalten und gesetzlichen
       Aufbewahrungsfristen.
     cross_refs: ['A.6.2.7']
-    audit_evidence_hint: '7.5-Dokumenten-Lenkungs-SOP; ergaenzend Aufbewahrungs-/Loesch-Konzept gemaess Art. 18 (10 Jahre).'
+    audit_evidence_hint: '7.5-Dokumenten-Lenkungs-SOP; ergänzend Aufbewahrungs-/Loesch-Konzept gemäß Art. 18 (10 Jahre).'
 
   - source: '8.2'
     target: 'Art.9'
     relationship: 'superset'
     confidence: 'medium'
     rationale: |
-      ISO 42001 Klausel 8.2 (AI Risk Assessment) ist operative Durchfuehrungs-
+      ISO 42001 Klausel 8.2 (AI Risk Assessment) ist operative Durchführungs-
       klausel der AI-Risk-Bewertung. EU AI Act Art. 9 fordert kontinuierliche
       Lifecycle-Bewertung.
     cross_refs: ['8.3']
-    audit_evidence_hint: '8.2-Lifecycle-Risk-Logs; ergaenzend Trigger-Events fuer Re-Assessment.'
+    audit_evidence_hint: '8.2-Lifecycle-Risk-Logs; ergänzend Trigger-Events für Re-Assessment.'
 
   - source: '8.3'
     target: 'Art.9'
@@ -634,9 +634,9 @@ mappings:
     rationale: |
       ISO 42001 Klausel 8.3 (AI Risk Treatment) deckt Risk-Treatment-Mechanik
       ab. EU AI Act Art. 9(4) fordert priorisierte Risk-Mitigation mit
-      Stand-der-Technik-Begruendung.
+      Stand-der-Technik-Begründung.
     cross_refs: ['8.2', 'A.6.2.4']
-    audit_evidence_hint: '8.3-Risk-Treatment-Plan; ergaenzend Stand-der-Technik-Begruendung, Top-Mgmt-Sign-off.'
+    audit_evidence_hint: '8.3-Risk-Treatment-Plan; ergänzend Stand-der-Technik-Begründung, Top-Mgmt-Sign-off.'
 
   - source: '9.1'
     target: 'Art.72'
@@ -645,10 +645,10 @@ mappings:
     rationale: |
       ISO 42001 Klausel 9.1 (Monitoring, measurement, analysis and evaluation)
       verlangt Monitoring-Framework auf AIMS-Ebene. EU AI Act Art. 72
-      konkretisiert Post-Market-Monitoring fuer Hochrisiko-Systeme mit
-      Berichterstattung an Marktueberwachungsbehoerden.
+      konkretisiert Post-Market-Monitoring für Hochrisiko-Systeme mit
+      Berichterstattung an Marktüberwachungsbehörden.
     cross_refs: ['A.6.2.6']
-    audit_evidence_hint: '9.1-Monitoring-Plan; ergaenzend Post-Market-Reports, Trend-Analysen.'
+    audit_evidence_hint: '9.1-Monitoring-Plan; ergänzend Post-Market-Reports, Trend-Analysen.'
 
   - source: '9.3'
     target: 'Art.17'
@@ -657,9 +657,9 @@ mappings:
     rationale: |
       ISO 42001 Klausel 9.3 (Management review) fordert periodische Top-Mgmt-
       Reviews. EU AI Act Art. 17(1)(g)+(j) verlangt Berichterstattung an
-      Top-Mgmt sowie Behoerden-Communication-Konzepte.
+      Top-Mgmt sowie Behörden-Communication-Konzepte.
     cross_refs: ['5.1']
-    audit_evidence_hint: '9.3-Mgmt-Review-Protokolle; ergaenzend Art.-17-Pflichtthemen, Behoerdenkommunikations-Plan.'
+    audit_evidence_hint: '9.3-Mgmt-Review-Protokolle; ergänzend Art.-17-Pflichtthemen, Behördenkommunikations-Plan.'
 
   - source: '10.1'
     target: 'Art.17'
@@ -668,9 +668,9 @@ mappings:
     rationale: |
       ISO 42001 Klausel 10.1 (Continual improvement) verlangt fortlaufende
       Verbesserung. EU AI Act Art. 17(1)(k) fordert Record-Keeping-System
-      und Behoerden-Kommunikation ueber Korrekturmassnahmen.
+      und Behörden-Kommunikation über Korrekturmaßnahmen.
     cross_refs: ['10.2']
-    audit_evidence_hint: '10.1-CI-Plan; ergaenzend Audit-Findings-Tracking, Trend-Analysen aus Post-Market-Monitoring.'
+    audit_evidence_hint: '10.1-CI-Plan; ergänzend Audit-Findings-Tracking, Trend-Analysen aus Post-Market-Monitoring.'
 
   - source: '10.2'
     target: 'Art.20'
@@ -678,26 +678,12 @@ mappings:
     confidence: 'high'
     rationale: |
       ISO 42001 Klausel 10.2 (Nonconformity and corrective action) deckt
-      NC/CA-Mechanik vollstaendig ab. EU AI Act Art. 20 ist die rechtliche
-      Trigger-Spezifikation dieses Klausel-10.2-Prozesses (Rueckruf,
-      Rueckziehen, Deaktivierung, Behoerden-Information).
+      NC/CA-Mechanik vollständig ab. EU AI Act Art. 20 ist die rechtliche
+      Trigger-Spezifikation dieses Klausel-10.2-Prozesses (Rückruf,
+      Rueckziehen, Deaktivierung, Behörden-Information).
     cross_refs: ['A.10.4']
-    audit_evidence_hint: '10.2-NC/CA-Prozess-Doku; ergaenzend Art.-20-Trigger-Liste, Rueckruf-Records, Behoerden-Information.'
+    audit_evidence_hint: '10.2-NC/CA-Prozess-Doku; ergänzend Art.-20-Trigger-Liste, Rückruf-Records, Behörden-Information.'
 
-  - source: '10.2'
-    target: 'Art.73'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      ISO 42001 Klausel 10.2 (Nonconformity and corrective action) deckt
-      internen NC/CA-Prozess ab. EU AI Act Art. 73 fordert externen
-      Meldepflicht-Anteil mit Pflichtfristen (2/10/15 Tage).
-    gap_warning: |
-      Externe Meldefristen und "serious incident"-Definition sind nicht
-      in 10.2 abgebildet. Separate Klassifizierungs-Matrix mit
-      Cross-Reporting-Matrix DSGVO/NIS2/AI Act.
-    cross_refs: ['A.8.4', 'A.10.4']
-    audit_evidence_hint: '10.2-Interner-NC/CA-Prozess; ergaenzend Art.-73-Klassifizierungs-Matrix, Meldewege Marktueberwachungsbehoerde + AI Office.'
   - source: 'A.5.5'
     target: 'Art.5'
     relationship: 'related'

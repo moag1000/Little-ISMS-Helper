@@ -26,7 +26,7 @@ policy:
 
                     - **Papier:** Aktenvernichter mit DIN-66399-konformer Sicherheitsstufe oder zertifizierter externer Dienstleister;
                     - **Magnetische Datenträger (HDDs):** sicheres Überschreiben (mind. 1 Pass mit ATA Secure Erase oder NIST SP 800-88), bei Schutzklasse 2/3 zusätzlich Degaussing oder physische Zerstörung;
-                    - **SSDs:** Crypto-Erase mit anschliessender physischer Zerstörung; Überschreiben allein gilt als nicht ausreichend;
+                    - **SSDs:** Crypto-Erase mit anschließender physischer Zerstörung; Überschreiben allein gilt als nicht ausreichend;
                     - **Optische Datenträger:** physische Zerstörung (Schreddern);
                     - **Cloud-Daten:** Anbieter-Löschbestätigung; bei sehr hoher Schutzklasse Crypto-Erase via Schlüssel-Vernichtung.
 
@@ -656,7 +656,7 @@ policy:
                         placeholder: 'Beispiel: "Spiegel-Umgebung Prod auf 70 Prozent Skala; Datenbestand pseudonymisiert via Tool XY; Wiederherstellung aus Snapshot binnen 30 Minuten."'
                     eol_systems:
                         label: 'EOL-Systeme'
-                        placeholder: 'Beispiel: "Win-2012-R2-Restbestand auf 8 Servern bis Q3-2026 migriert; Zwischenmassnahmen: separates VLAN, restrikive Firewall, NDR-Monitoring."'
+                        placeholder: 'Beispiel: "Win-2012-R2-Restbestand auf 8 Servern bis Q3-2026 migriert; Zwischenmaßnahmen: separates VLAN, restrikive Firewall, NDR-Monitoring."'
 
         malware_protection_directive:
             v1:

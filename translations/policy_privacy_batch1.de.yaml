@@ -71,7 +71,7 @@ policy:
 
                     ## 10. Prüf- und Änderungszyklus
 
-                    Diese Leitlinie wird mindestens alle 12 Monate sowie ausserplanmäßig auf folgende Trigger geprüft: neue Verarbeitungstätigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Änderung sektoraler Vorgaben (z. B. AI Act, EHDS), neue Leitlinien der federführenden Aufsichtsbehörde oder des Europäischen Datenschutzausschusses (EDSA), wesentliche organisatorische Änderung der Organisation. Änderungen unterliegen der Genehmigungskette {{ approval.chain }} mit der zwingenden Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
+                    Diese Leitlinie wird mindestens alle 12 Monate sowie außerplanmäßig auf folgende Trigger geprüft: neue Verarbeitungstätigkeit mit hohem Risiko, neuer Auftragsverarbeiter in einem Drittland ohne Angemessenheitsbeschluss, Änderung sektoraler Vorgaben (z. B. AI Act, EHDS), neue Leitlinien der federführenden Aufsichtsbehörde oder des Europäischen Datenschutzausschusses (EDSA), wesentliche organisatorische Änderung der Organisation. Änderungen unterliegen der Genehmigungskette {{ approval.chain }} mit der zwingenden Sondergenehmigung des DSB (DSB-Veto i.S.d. ISO 27701:2025 Cl. 5.1).
 
                     ## 11. Anhang A — Kinder als Betroffene (Art. 8 DSGVO)
 
@@ -137,7 +137,7 @@ policy:
                     review_cadence:
                         title: 'Prüf- und Änderungszyklus'
                         body: |-
-                            Prüfintervall 12 Monate; ausserplanmäßige Prüfung auf Trigger (neue Hochrisiko-Verarbeitung, neuer Auftragsverarbeiter im Drittland, EDSA-Leitlinien, sektorale Änderungen).
+                            Prüfintervall 12 Monate; außerplanmäßige Prüfung auf Trigger (neue Hochrisiko-Verarbeitung, neuer Auftragsverarbeiter im Drittland, EDSA-Leitlinien, sektorale Änderungen).
                     children_appendix:
                         title: 'Anhang Kinder'
                         body: |-
@@ -242,7 +242,7 @@ policy:
 
                     ## 8. Prüfintervall und Re-Assessment-Trigger
 
-                    Jeder Eintrag wird mindestens alle 12 Monate durch den Risk Owner und den DSB überprüft. Eine ausserplanmäßige Prüfung erfolgt zwingend bei: Wechsel des Auftragsverarbeiters; Änderung der Rechtsgrundlage; Änderung der Datenkategorien; aufsichtsbehördlicher Anfrage; Datenschutzverletzung mit Bezug zur Verarbeitung; neuen EDSA-Leitlinien zur Verarbeitungskategorie.
+                    Jeder Eintrag wird mindestens alle 12 Monate durch den Risk Owner und den DSB überprüft. Eine außerplanmäßige Prüfung erfolgt zwingend bei: Wechsel des Auftragsverarbeiters; Änderung der Rechtsgrundlage; Änderung der Datenkategorien; aufsichtsbehördlicher Anfrage; Datenschutzverletzung mit Bezug zur Verarbeitung; neuen EDSA-Leitlinien zur Verarbeitungskategorie.
 
                     ## 9. Aufbewahrung historischer Einträge
 
@@ -296,7 +296,7 @@ policy:
                     review:
                         title: 'Prüfintervall'
                         body: |-
-                            12 Monate je Eintrag; ausserplanmäßig bei Trigger.
+                            12 Monate je Eintrag; außerplanmäßig bei Trigger.
                     retention:
                         title: 'Aufbewahrung historischer Einträge'
                         body: |-
@@ -351,7 +351,7 @@ policy:
                     2. automatisierte Entscheidung mit rechtlicher / ähnlich erheblicher Wirkung;
                     3. systematische Überwachung;
                     4. besondere Datenkategorien oder höchstpersönliche Daten;
-                    5. Datenverarbeitung in grossem Umfang;
+                    5. Datenverarbeitung in großem Umfang;
                     6. Abgleich oder Zusammenführung von Datensätzen;
                     7. Daten von schutzbedürftigen Betroffenen (Kinder, Beschäftigte, Patienten);
                     8. innovative Nutzung oder Anwendung neuer technologischer / organisatorischer Lösungen (z. B. KI, IoT, Biometrie);
@@ -385,7 +385,7 @@ policy:
 
                     ## 6. Vorabkonsultation (Art. 36 DSGVO)
 
-                    Wenn die DSFA ein "hohes Restrisiko" trotz Bewältigungsmassnahmen identifiziert (Stufe hoch oder sehr hoch in der Risikomatrix nach Maßnahme), ist die federführende Aufsichtsbehörde **vor** Beginn der Verarbeitung gemäß Art. 36 Abs. 1 DSGVO zu konsultieren. Die Konsultation erfolgt schriftlich mit den Inhalten nach Art. 36 Abs. 3 lit. a-f. Die Aufsichtsbehörde hat 8 Wochen Zeit für eine schriftliche Stellungnahme; verlängerbar um 6 Wochen. Die Verarbeitung wird in dieser Zeit nicht aufgenommen.
+                    Wenn die DSFA ein "hohes Restrisiko" trotz Bewältigungsmaßnahmen identifiziert (Stufe hoch oder sehr hoch in der Risikomatrix nach Maßnahme), ist die federführende Aufsichtsbehörde **vor** Beginn der Verarbeitung gemäß Art. 36 Abs. 1 DSGVO zu konsultieren. Die Konsultation erfolgt schriftlich mit den Inhalten nach Art. 36 Abs. 3 lit. a-f. Die Aufsichtsbehörde hat 8 Wochen Zeit für eine schriftliche Stellungnahme; verlängerbar um 6 Wochen. Die Verarbeitung wird in dieser Zeit nicht aufgenommen.
 
                     ## 7. Risiko-Behandlungs-Eskalation
 
@@ -404,7 +404,7 @@ policy:
 
                     ## 9. Prüfintervall und Re-Assessment-Trigger
 
-                    Jede DSFA wird alle 24 Monate vollständig überprüft. Eine ausserplanmäßige Prüfung erfolgt zwingend bei: Änderung des Verarbeitungszwecks; Erweiterung der Datenkategorien oder Betroffenenkreise; aufgetretene Datenschutzverletzung mit Bezug zur Verarbeitung; neue technologische Komponenten (z. B. KI-Modul-Update); aufsichtsbehördliche Hinweise oder Sektor-Leitlinien.
+                    Jede DSFA wird alle 24 Monate vollständig überprüft. Eine außerplanmäßige Prüfung erfolgt zwingend bei: Änderung des Verarbeitungszwecks; Erweiterung der Datenkategorien oder Betroffenenkreise; aufgetretene Datenschutzverletzung mit Bezug zur Verarbeitung; neue technologische Komponenten (z. B. KI-Modul-Update); aufsichtsbehördliche Hinweise oder Sektor-Leitlinien.
 
                     ## 10. Aufbewahrung als Beweismittel
 
@@ -440,7 +440,7 @@ policy:
                     methodology:
                         title: 'DSFA-Inhalt'
                         body: |-
-                            Beschreibung, Notwendigkeit/Verhältnismäßigkeit, Risikobewertung, Bewältigungsmassnahmen (Art. 35 Abs. 7 lit. a-d).
+                            Beschreibung, Notwendigkeit/Verhältnismäßigkeit, Risikobewertung, Bewältigungsmaßnahmen (Art. 35 Abs. 7 lit. a-d).
                     stakeholder_consultation:
                         title: 'Stakeholder-Konsultation'
                         body: |-
@@ -460,7 +460,7 @@ policy:
                     review_cadence:
                         title: 'Prüfintervall'
                         body: |-
-                            24 Monate, ausserplanmäßig bei Änderung der Verarbeitung, Verletzung, neuer Technologie.
+                            24 Monate, außerplanmäßig bei Änderung der Verarbeitung, Verletzung, neuer Technologie.
                     retention:
                         title: 'Aufbewahrung'
                         body: |-

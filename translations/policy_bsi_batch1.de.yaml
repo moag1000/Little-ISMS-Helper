@@ -54,7 +54,7 @@ policy:
                     Diese Leitlinie ist für alle Beschäftigten und Beauftragten der {{ tenant.legal_name }} verbindlich. Verstöße werden gemäß der Personalrichtlinie (Baustein ORP.2) sanktioniert und können disziplinarische, arbeits-, zivil- oder strafrechtliche Konsequenzen nach sich ziehen. Auftragnehmer und externe Dienstleister werden vertraglich gemäß der Outsourcing-Richtlinie (Baustein OPS.2.3) verpflichtet.
 
                     ## 9. Verpflichtung zur kontinuierlichen Verbesserung
-                    Die Leitungsebene verpflichtet sich gemäß BSI 200-1 Kap. 9 zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen insbesondere: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen (Cross-Ref DER.2.1), interne Audits, externe Prüfungen (z. B. nach BSIG §§ 30, 31 bei KRITIS-Pflicht), Managementbewertung (mindestens jährlich), Ableitung von Korrektur- und Vorbeugungsmassnahmen.
+                    Die Leitungsebene verpflichtet sich gemäß BSI 200-1 Kap. 9 zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen insbesondere: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen (Cross-Ref DER.2.1), interne Audits, externe Prüfungen (z. B. nach BSIG §§ 30, 31 bei KRITIS-Pflicht), Managementbewertung (mindestens jährlich), Ableitung von Korrektur- und Vorbeugungsmaßnahmen.
 
                     ## 10. Genehmigung
                     Diese Leitlinie tritt mit der Unterzeichnung durch die Leitungsebene in Kraft und ersetzt alle vorhergehenden Versionen. Sie wird mindestens alle 24 Monate sowie anlassbezogen überprüft (z. B. bei Änderung des Geltungsbereichs, schwerwiegenden Vorfällen, regulatorischen Änderungen, Wechsel der Leitungsebene). Genehmigungskette: {{ approval.chain }}.
@@ -107,7 +107,7 @@ policy:
                 tailoring_field:
                     scope_concretisation:
                         label: 'Geltungsbereich – Konkretisierung'
-                        placeholder: 'Beispiel: "Sämtliche IT-Verfahren der {{ tenant.legal_name }} an den Standorten Bonn (Hauptsitz), Berlin (Aussenstelle) und im RZ-Verbund Frankfurt; ausgenommen ist das Joint-Venture XY mit eigenständiger ISMS-Hoheit."'
+                        placeholder: 'Beispiel: "Sämtliche IT-Verfahren der {{ tenant.legal_name }} an den Standorten Bonn (Hauptsitz), Berlin (Außenstelle) und im RZ-Verbund Frankfurt; ausgenommen ist das Joint-Venture XY mit eigenständiger ISMS-Hoheit."'
                     leadership_signatory:
                         label: 'Genehmigender der Leitungsebene'
                         placeholder: 'Beispiel: "Vorsitzender der Geschäftsführung Dr. Erika Mustermann; bei Behörden: Hausleitung / Präsidentin / Präsident."'
@@ -144,13 +144,13 @@ policy:
                     Die Modellierung ordnet jedem Zielobjekt die anwendbaren Bausteine des IT-Grundschutz-Kompendiums Edition {{ bsi.kompendium_edition }} zu. Bei {{ bsi.tier }}-Absicherung werden dabei mindestens die Basis-Anforderungen verbindlich; Standard-Anforderungen werden bei normalem Schutzbedarf grundsätzlich umgesetzt; bei hohem oder sehr hohem Schutzbedarf werden zusätzlich die Hoch-Anforderungen sowie eine Risikoanalyse nach BSI 200-3 durchgeführt.
 
                     ## 5. IT-Grundschutz-Check (BSI 200-2 Kap. 8)
-                    Der Grundschutz-Check stellt für jeden modellierten Baustein und jede Anforderung den Umsetzungsstatus fest: *entbehrlich*, *ja*, *teilweise* oder *nein*. Er bildet die Soll/Ist-Lücke und ist die zentrale Eingabe für die Massnahmenpriorisierung.
+                    Der Grundschutz-Check stellt für jeden modellierten Baustein und jede Anforderung den Umsetzungsstatus fest: *entbehrlich*, *ja*, *teilweise* oder *nein*. Er bildet die Soll/Ist-Lücke und ist die zentrale Eingabe für die Maßnahmenpriorisierung.
 
                     ## 6. Risikoanalyse (BSI 200-3)
                     Eine ergänzende Risikoanalyse wird durchgeführt für Zielobjekte mit Schutzbedarf hoch oder sehr hoch, für Zielobjekte mit individuell hohem Risiko (z. B. ICS/OT, KRITIS-Komponenten) sowie verpflichtend bei Kern-Absicherung gemäß BSI 200-2 Kap. 8.2. Die Methodik orientiert sich an BSI 200-3 und nutzt die elementare Gefährdungsliste des IT-Grundschutz-Kompendiums.
 
                     ## 7. Konsolidierung der Sicherheitsmaßnahmen
-                    Die im Grundschutz-Check und in der Risikoanalyse identifizierten Maßnahmen werden zu einem Massnahmenkatalog konsolidiert. Doppelungen werden bereinigt, Abhängigkeiten und Reihenfolgen festgelegt, Effizienzeffekte (z. B. zentrale Maßnahmen statt dezentraler Einzellösungen) genutzt.
+                    Die im Grundschutz-Check und in der Risikoanalyse identifizierten Maßnahmen werden zu einem Maßnahmenkatalog konsolidiert. Doppelungen werden bereinigt, Abhängigkeiten und Reihenfolgen festgelegt, Effizienzeffekte (z. B. zentrale Maßnahmen statt dezentraler Einzellösungen) genutzt.
 
                     ## 8. Realisierungsplan (BSI 200-2 Kap. 9)
                     Der Realisierungsplan enthält für jede umzusetzende Maßnahme: Zuständigkeit (Verantwortliche und Mitwirkende), Ressourcen, Termine, Priorisierung anhand Risikohöhe und Wirtschaftlichkeit, Restrisikoabschätzung sowie Meilensteine. Die Plan-Aktualisierung erfolgt mindestens quartalsweise im IS-Management-Team.
@@ -323,7 +323,7 @@ policy:
                     Diese Richtlinie gilt für alle Beschäftigten, Auftragnehmer, Praktikantinnen und Praktikanten sowie alle weiteren Personen, die sich in den Liegenschaften der {{ tenant.legal_name }} aufhalten oder Informations-Assets der Organisation nutzen.
 
                     ## 3. Allgemeine Verhaltensregeln am Arbeitsplatz
-                    1. **Clean Desk:** Beim Verlassen des Arbeitsplatzes – auch für kurze Zeit – sind vertrauliche Unterlagen wegzuschliessen, Bildschirme zu sperren und tragbare Geräte (Notebook, Smartphone) gegen unbefugten Zugriff zu sichern.
+                    1. **Clean Desk:** Beim Verlassen des Arbeitsplatzes – auch für kurze Zeit – sind vertrauliche Unterlagen wegzuschließen, Bildschirme zu sperren und tragbare Geräte (Notebook, Smartphone) gegen unbefugten Zugriff zu sichern.
                     2. **Bildschirmsperre:** Bildschirme sperren automatisch nach höchstens 10 Minuten Inaktivität; manuelle Sperre vor Verlassen ist Pflicht.
                     3. **Schlüsselverwaltung:** Schlüssel und Berechtigungsmittel sind sorgsam zu verwahren, Verlust ist unverzüglich dem Service-Desk zu melden.
 

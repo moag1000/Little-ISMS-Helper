@@ -9,7 +9,7 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'Minimalstandard zur Verbesserung der IKT-Resilienz, Version Mai 2023 (IKT-Minimalstandard 2023), NCSC / BWL — Bundesamt fuer wirtschaftliche Landesversorgung, Schweiz'
+    primary_source: 'Minimalstandard zur Verbesserung der IKT-Resilienz, Version Mai 2023 (IKT-Minimalstandard 2023), NCSC / BWL — Bundesamt für wirtschaftliche Landesversorgung, Schweiz'
     primary_source_url: 'https://www.ncsc.admin.ch/ncsc/de/home/infos-fuer/infos-unternehmen/aktuelle-themen/ikt-minimalstandards.html'
     secondary_sources:
       - 'ISO/IEC 27001:2022 Annex A (93 controls)'
@@ -17,28 +17,28 @@ library:
       - 'IKT-Minimalstandard 2023 ISO 27001:2022 Referenztabellen (Abschnitt 2.2–2.6)'
     publisher: 'Little ISMS Helper Maintainers'
     license_note: |
-      IKT-Minimalstandard 2023 ist eine oeffentliche Schweizer Bundesveroffentlichung (NCSC/BWL),
-      frei verwendbar fuer Referenzzwecke. ISO 27001:2022 Referenzen werden fuer Crosswalk-Zwecke
+      IKT-Minimalstandard 2023 ist eine öffentliche Schweizer Bundesveroffentlichung (NCSC/BWL),
+      frei verwendbar für Referenzzwecke. ISO 27001:2022 Referenzen werden für Crosswalk-Zwecke
       verwendet. Das Mapping ist ein abgeleitetes Werk (AGPL-3.0).
 
   methodology:
     type: 'text_comparison_with_expert_review'
     description: |
-      Das IKT-Minimalstandard-Dokument selbst enthaelt in jeder Tabelle (Abschnitt 2.2–2.6)
+      Das IKT-Minimalstandard-Dokument selbst enthält in jeder Tabelle (Abschnitt 2.2–2.6)
       eine offizielle Spalte "ISO 27001:2022" mit Referenzen auf Annex-A-Controls und
-      Clauses. Diese Referenztabellen wurden als primaere Quelle fuer das Mapping verwendet.
+      Clauses. Diese Referenztabellen wurden als primäre Quelle für das Mapping verwendet.
 
       Mapping-Ansatz:
-      1. Fuer jede IKT-Massnahme wurden die im Standard selbst angegebenen ISO-27001:2022-
+      1. Für jede IKT-Maßnahme wurden die im Standard selbst angegebenen ISO-27001:2022-
          Referenzen (Annex-A-Controls A.5.x, A.6.x, A.7.x, A.8.x) als Ausgangspunkt genutzt.
-      2. Bei mehreren Referenzen pro Massnahme wurde die repraesentativste Control gewaehlt
-         (naechste inhaltliche Entsprechung, hohe Confidence) und weitere als cross_refs.
+      2. Bei mehreren Referenzen pro Maßnahme wurde die repräsentativste Control gewählt
+         (nächste inhaltliche Entsprechung, hohe Confidence) und weitere als cross_refs.
       3. Confidence-Festlegung:
          - high   = der IKT-Outcome bildet den ISO-Control-Outcome 1:1 ab
-         - medium = teilweise Abdeckung oder breiter ISO-Control adressiert Massnahme als Teilaspekt
+         - medium = teilweise Abdeckung oder breiter ISO-Control adressiert Maßnahme als Teilaspekt
          - low    = ISO-Clause (4–10) adressiert den Governance-Kontext ohne spezifischen Control
       4. Nur Annex-A-Controls (A.x.y-Format) als target-IDs; ISO-Clauses werden als
-         audit_evidence_hint erwaehnt, aber nicht als target-ID.
+         audit_evidence_hint erwähnt, aber nicht als target-ID.
 
   lifecycle:
     state: 'published'
@@ -55,8 +55,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.AM-1 "vollstaendiges Inventar der IKT-Betriebsmittel" entspricht
-      ISO 27001:2022 A.5.9 "Inventory of information and other associated assets" — direktes Aequivalent.
+      IKT ID.AM-1 "vollständiges Inventar der IKT-Betriebsmittel" entspricht
+      ISO 27001:2022 A.5.9 "Inventory of information and other associated assets" — direktes Äquivalent.
     audit_evidence_hint: 'Aktuelles Asset-Inventar, Inventarisierungsprozessbeschreibung.'
     cross_refs:
       - 'A.5.2'
@@ -76,8 +76,8 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT ID.AM-3 "Kommunikation und Datenfluesse abbilden" adressiert
-      ISO A.5.14 "Information transfer" (Datenflussregelungen) als naechste Entsprechung.
+      IKT ID.AM-3 "Kommunikation und Datenflüsse abbilden" adressiert
+      ISO A.5.14 "Information transfer" (Datenflussregelungen) als nächste Entsprechung.
       Technisches Netzwerkdatenfluss-Mapping wird auch von A.8.20 (Network security) adressiert.
     cross_refs:
       - 'A.8.20'
@@ -100,7 +100,7 @@ mappings:
       IKT ID.AM-6 "Cybersecurity-Rollen und -Verantwortlichkeiten festlegen" entspricht
       ISO A.5.2 "Information security roles and responsibilities".
 
-  # 2.2.2 Geschaeftsumfeld / Business Environment
+  # 2.2.2 Geschäftsumfeld / Business Environment
   - source: 'ID.BE-1'
     target: 'A.5.19'
     relationship: 'subset'
@@ -116,7 +116,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.BE-4 "Abhaengigkeiten und kritische Funktionen bestimmen" entspricht
+      IKT ID.BE-4 "Abhängigkeiten und kritische Funktionen bestimmen" entspricht
       ISO A.5.30 "ICT readiness for business continuity" — Identifikation kritischer Funktionen
       ist Grundlage der ICT-BCM-Readiness.
     cross_refs:
@@ -127,7 +127,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.BE-5 "Resilienzziele fuer alle Betriebszustaende festlegen" entspricht
+      IKT ID.BE-5 "Resilienzziele für alle Betriebszustände festlegen" entspricht
       ISO A.8.14 "Redundancy of information processing facilities" (Resilience unter Last und Ausfall).
     cross_refs:
       - 'A.5.30'
@@ -168,7 +168,7 @@ mappings:
     rationale: |
       IKT ID.GV-4 "Cyberrisiken im unternehmensweiten Risikomanagement verankern" adressiert
       ISO A.5.1 (Policy-Integration) sowie den ISO-Clause 6.1.1 (Risk management — im Annex A
-      keine direkte 1:1-Control). Naechste Annex-A-Control: A.5.4 "Management responsibilities".
+      keine direkte 1:1-Control). Nächste Annex-A-Control: A.5.4 "Management responsibilities".
     cross_refs:
       - 'A.5.4'
 
@@ -199,7 +199,7 @@ mappings:
     rationale: |
       IKT ID.RA-3 "Interne und externe Bedrohungen identifizieren" adressiert
       den Threat-Identifikationsteil des Risikoprozesses (ISO Clause 6.1.2) —
-      naechste Annex-A-Control: A.8.7 "Protection against malware" ergaenzt durch A.5.7.
+      nächste Annex-A-Control: A.8.7 "Protection against malware" ergänzt durch A.5.7.
     cross_refs:
       - 'A.5.7'
 
@@ -209,7 +209,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       IKT ID.RA-5 "Risiken bewerten" entspricht dem Risikobewertungsprozess nach ISO Clause 8.2.
-      Naechste Annex-A-Control: A.5.37 "Documented operating procedures" fuer den Prozess.
+      Nächste Annex-A-Control: A.5.37 "Documented operating procedures" für den Prozess.
       Der Risikobehandlungsplan selbst ist A.5.4 (Management responsibilities).
     cross_refs:
       - 'A.5.37'
@@ -219,9 +219,9 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT ID.RA-6 "Sofortmassnahmen bei Risikoeinritt definieren" adressiert
-      Risikoreaktionsplanung (ISO 6.1.3); naechste Annex-A-Control: A.8.8 (Vulnerability Management
-      inkl. Reaktionsmassnahmen) und A.5.29 (Information security during disruption).
+      IKT ID.RA-6 "Sofortmaßnahmen bei Risikoeinritt definieren" adressiert
+      Risikoreaktionsplanung (ISO 6.1.3); nächste Annex-A-Control: A.8.8 (Vulnerability Management
+      inkl. Reaktionsmaßnahmen) und A.5.29 (Information security during disruption).
     cross_refs:
       - 'A.5.29'
 
@@ -232,7 +232,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       IKT ID.RM-1 "Risikomanagementprozesse etablieren" adressiert die Risikomanagement-
-      Framework-Etablierung (ISO Clause 6.1). Naechste Annex-A-Control: A.5.1 (Policies als
+      Framework-Etablierung (ISO Clause 6.1). Nächste Annex-A-Control: A.5.1 (Policies als
       Grundlage) und A.5.4 (Management responsibilities).
     cross_refs:
       - 'A.5.4'
@@ -242,8 +242,8 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT ID.RM-3 "Sektorspezifische Risikoanalysen beruecksichtigen" adressiert
-      Kontext-Beruecksichtigung (ISO Clause 4.1/4.2) und kritische Infrastruktur-Resilienz
+      IKT ID.RM-3 "Sektorspezifische Risikoanalysen berücksichtigen" adressiert
+      Kontext-Berücksichtigung (ISO Clause 4.1/4.2) und kritische Infrastruktur-Resilienz
       nach A.5.30 "ICT readiness for business continuity".
 
   # 2.2.6 Lieferketten-Risikomanagement / Supply Chain Risk Management
@@ -271,7 +271,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.SC-3 "Cybersicherheitsanforderungen in Lieferantenvertraegen verankern" entspricht
+      IKT ID.SC-3 "Cybersicherheitsanforderungen in Lieferantenverträgen verankern" entspricht
       ISO A.5.20 "Addressing information security within supplier agreements".
 
   - source: 'ID.SC-4'
@@ -279,7 +279,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT ID.SC-4 "Lieferanten-Compliance ueberwachen" entspricht
+      IKT ID.SC-4 "Lieferanten-Compliance überwachen" entspricht
       ISO A.5.22 "Monitoring, review and change management of supplier services".
 
   - source: 'ID.SC-5'
@@ -312,7 +312,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-2 "Physischen Zugriff schuetzen" entspricht
+      IKT PR.AC-2 "Physischen Zugriff schützen" entspricht
       ISO A.7.1 "Physical security perimeters" und A.7.2 "Physical entry".
     cross_refs:
       - 'A.7.2'
@@ -342,7 +342,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-5 "Netzwerkintegritaet schuetzen und segmentieren" entspricht
+      IKT PR.AC-5 "Netzwerkintegrität schützen und segmentieren" entspricht
       ISO A.8.20 "Networks security" und A.8.22 "Segregation of networks".
     cross_refs:
       - 'A.8.22'
@@ -352,7 +352,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.AC-6 "Digitale Identitaeten verifizierten Personen zuordnen" entspricht
+      IKT PR.AC-6 "Digitale Identitäten verifizierten Personen zuordnen" entspricht
       ISO A.5.16 "Identity management".
 
   - source: 'PR.AC-7'
@@ -386,9 +386,9 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-1 "Gespeicherte Daten schuetzen (CIA)" adressiert v.a. die Verschluesselung
+      IKT PR.DS-1 "Gespeicherte Daten schützen (CIA)" adressiert v.a. die Verschlüsselung
       gespeicherter Daten nach ISO A.8.24 "Use of cryptography" sowie allgemeine
-      Datenschutzmassnahmen aus A.5.12 (Classification) und A.8.12 (Data leakage prevention).
+      Datenschutzmaßnahmen aus A.5.12 (Classification) und A.8.12 (Data leakage prevention).
     cross_refs:
       - 'A.5.12'
       - 'A.8.12'
@@ -398,8 +398,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-2 "Daten bei der Uebertragung schuetzen" entspricht
-      ISO A.8.24 "Use of cryptography" (Transport-Verschluesselung) und A.5.14 "Information transfer".
+      IKT PR.DS-2 "Daten bei der Übertragung schützen" entspricht
+      ISO A.8.24 "Use of cryptography" (Transport-Verschlüsselung) und A.5.14 "Information transfer".
     cross_refs:
       - 'A.5.14'
 
@@ -416,7 +416,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-4 "Kapazitaetsreserven sicherstellen" entspricht
+      IKT PR.DS-4 "Kapazitätsreserven sicherstellen" entspricht
       ISO A.8.14 "Redundancy of information processing facilities".
     cross_refs:
       - 'A.8.6'
@@ -434,8 +434,8 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.DS-6 "Integritaet von Firmware und Software verifizieren" entspricht
-      ISO A.8.9 "Configuration management" (Integritaetssicherung von Konfigurationen und Software).
+      IKT PR.DS-6 "Integrität von Firmware und Software verifizieren" entspricht
+      ISO A.8.9 "Configuration management" (Integritätssicherung von Konfigurationen und Software).
     cross_refs:
       - 'A.8.20'
 
@@ -452,7 +452,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT PR.DS-8 "Hardware-Integritaet verifizieren" adressiert die Lieferketten-Integritaet von
+      IKT PR.DS-8 "Hardware-Integrität verifizieren" adressiert die Lieferketten-Integrität von
       Hardware nach ISO A.5.21 "Managing information security in the ICT supply chain".
 
   # 2.3.4 Informationsschutzrichtlinien / Information Protection Processes
@@ -469,7 +469,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-3 "Konfigurationsaenderungen kontrollieren" entspricht
+      IKT PR.IP-3 "Konfigurationsänderungen kontrollieren" entspricht
       ISO A.8.32 "Change management".
 
   - source: 'PR.IP-4'
@@ -477,7 +477,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-4 "Regelmaessige Backups" entspricht
+      IKT PR.IP-4 "Regelmäßige Backups" entspricht
       ISO A.8.13 "Information backup".
 
   - source: 'PR.IP-6'
@@ -503,7 +503,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT PR.IP-10 "Reaktions- und Wiederherstellungsplaene testen" ist Testaspekt von
+      IKT PR.IP-10 "Reaktions- und Wiederherstellungspläne testen" ist Testaspekt von
       ISO A.5.26 (Incident Response) und A.5.30 "ICT readiness for business continuity".
     cross_refs:
       - 'A.5.30'
@@ -514,7 +514,7 @@ mappings:
     confidence: 'high'
     rationale: |
       IKT PR.IP-11 "Cybersecurity in Personalrekrutierung" entspricht
-      ISO A.6.1 "Screening" (Sicherheitsueberpruefung bei Einstellung).
+      ISO A.6.1 "Screening" (Sicherheitsüberprüfung bei Einstellung).
 
   - source: 'PR.IP-12'
     target: 'A.8.8'
@@ -549,9 +549,9 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.PT-2 "Wechseldatentraeger kontrollieren" entspricht
-      ISO A.8.11 "Data masking" ist naeher an A.5.13 "Labelling of information" oder
-      besser ISO A.7.10 "Storage media" — physische Wechseldatentraegerverwaltung.
+      IKT PR.PT-2 "Wechseldatenträger kontrollieren" entspricht
+      ISO A.8.11 "Data masking" ist näher an A.5.13 "Labelling of information" oder
+      besser ISO A.7.10 "Storage media" — physische Wechseldatenträgerverwaltung.
     cross_refs:
       - 'A.7.10'
 
@@ -560,7 +560,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT PR.PT-3 "Minimalfunktionalitaet / Minimalkonfiguration" ist Konfigurationsaspekt
+      IKT PR.PT-3 "Minimalfunktionalität / Minimalkonfiguration" ist Konfigurationsaspekt
       von ISO A.8.9 (Configuration Management, Secure-by-Default-Prinzip).
 
   - source: 'PR.PT-4'
@@ -568,7 +568,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT PR.PT-4 "Kommunikations- und Steuernetzwerke schuetzen" entspricht
+      IKT PR.PT-4 "Kommunikations- und Steuernetzwerke schützen" entspricht
       ISO A.8.20 "Networks security".
     cross_refs:
       - 'A.8.22'
@@ -583,7 +583,7 @@ mappings:
 
   # ── ERKENNEN / Detect ─────────────────────────────────────────────────────
 
-  # 2.4.2 Ueberwachung / Security Continuous Monitoring
+  # 2.4.2 Überwachung / Security Continuous Monitoring
   - source: 'DE.CM-1'
     target: 'A.8.16'
     relationship: 'equivalent'
@@ -597,7 +597,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT DE.CM-3 "Mitarbeiteraktivitaeten ueberwachen" ist Teilaspekt von
+      IKT DE.CM-3 "Mitarbeiteraktivitäten überwachen" ist Teilaspekt von
       ISO A.8.16 (Monitoring activities, inkl. User-Activity-Monitoring).
 
   - source: 'DE.CM-4'
@@ -623,7 +623,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       IKT DE.DP-3 "Detektionsprozesse testen" ist Testaspekt von
-      ISO A.8.16 (Monitoring) und A.5.36 "Compliance with policies, rules and standards" (Prozess-Pruefung).
+      ISO A.8.16 (Monitoring) und A.5.36 "Compliance with policies, rules and standards" (Prozess-Prüfung).
     cross_refs:
       - 'A.5.36'
 
@@ -634,7 +634,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.RP-1 "Reaktionsplan ausfuehren" entspricht
+      IKT RS.RP-1 "Reaktionsplan ausführen" entspricht
       ISO A.5.26 "Response to information security incidents".
 
   - source: 'RS.CO-2'
@@ -653,7 +653,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT RS.CO-3 "Informationen zu Vorfaellen teilen" ist Teilaspekt von
+      IKT RS.CO-3 "Informationen zu Vorfällen teilen" ist Teilaspekt von
       ISO A.5.28 "Collection of evidence" und A.5.5 "Contact with authorities"
       (Informationsweitergabe an relevante Stellen).
     cross_refs:
@@ -672,7 +672,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT RS.MI-1 "Vorfaelle eindaemmen" ist Containment-Aspekt von
+      IKT RS.MI-1 "Vorfälle eindämmen" ist Containment-Aspekt von
       ISO A.5.26 "Response to information security incidents".
 
   - source: 'RS.MI-3'
@@ -688,7 +688,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RS.IM-1 "Lehren aus Vorfaellen in Reaktionsplaene einfliessen lassen" entspricht
+      IKT RS.IM-1 "Lehren aus Vorfällen in Reaktionspläne einfließen lassen" entspricht
       ISO A.5.27 "Learning from information security incidents".
 
   # ── WIEDERHERSTELLEN / Recover ────────────────────────────────────────────
@@ -698,7 +698,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      IKT RC.RP-1 "Wiederherstellungsplan ausfuehren" entspricht
+      IKT RC.RP-1 "Wiederherstellungsplan ausführen" entspricht
       ISO A.5.30 "ICT readiness for business continuity".
     cross_refs:
       - 'A.5.29'
@@ -708,7 +708,7 @@ mappings:
     relationship: 'subset'
     confidence: 'high'
     rationale: |
-      IKT RC.IM-1 "Lehren in Wiederherstellungsplaene einfliessen lassen" ist Lernaspekt von
+      IKT RC.IM-1 "Lehren in Wiederherstellungspläne einfließen lassen" ist Lernaspekt von
       ISO A.5.27 "Learning from information security incidents" (auch Recovery-Lessons-Learned).
 
   - source: 'RC.CO-3'
@@ -716,7 +716,7 @@ mappings:
     relationship: 'subset'
     confidence: 'medium'
     rationale: |
-      IKT RC.CO-3 "Wiederherstellungsaktivitaeten kommunizieren" ist Kommunikationsaspekt
+      IKT RC.CO-3 "Wiederherstellungsaktivitäten kommunizieren" ist Kommunikationsaspekt
       des gesamten Incident-Response-Prozesses aus ISO A.5.26 "Response to information security incidents".
     cross_refs:
       - 'A.5.24'

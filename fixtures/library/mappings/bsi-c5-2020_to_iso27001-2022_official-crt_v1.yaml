@@ -14,7 +14,7 @@ library:
     edition: 'C5:2020 Kreuzreferenztabelle zu ISO/IEC 27001:2022 (BSI, Stand 2023-06-21)'
     source_document_title: 'Referenzierung des Kriterienkatalog Cloud Computing C5:2020 auf internationale Standards — Kreuzreferenztabelle zu ISO/IEC 27001:2022'
     source_document_date: '2023-06-21'
-    publisher: 'Bundesamt fuer Sicherheit in der Informationstechnik (BSI)'
+    publisher: 'Bundesamt für Sicherheit in der Informationstechnik (BSI)'
     extraction_method: 'verbatim extraction from official BSI Excel publication (C5_2022_Referenztabelle_ISO27001.xlsx)'
     extraction_note: |
       Pairs extracted verbatim from the BSI official publication

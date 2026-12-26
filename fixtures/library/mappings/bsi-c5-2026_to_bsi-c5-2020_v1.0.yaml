@@ -369,8 +369,8 @@ mappings:
       C5:2026 OIS-01 „Information Security Management System (ISMS)"
       entspricht direkt C5:2020 OIS-01 „Informationssicherheits-
       Managementsystem (ISMS)". Beide Versionen haben eine eigene
-      OIS-Area; der Pflichteninhalt (dokumentiertes ISMS gemaess
-      ISO 27001 oder gleichwertig) bleibt unveraendert.
+      OIS-Area; der Pflichteninhalt (dokumentiertes ISMS gemäß
+      ISO 27001 oder gleichwertig) bleibt unverändert.
     cross_refs: ['OIS-02']
     audit_evidence_hint: 'ISMS-Scope-Dokument, ISMS-Handbuch, ISO-27001-Zertifikat oder gleichwertig, Management-Review.'
 
@@ -403,7 +403,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OIS-07 „Risk Management Policy" entspricht direkt
-      C5:2020 OIS-07 „Anwendung des Verfahrens fuer den Umgang mit
+      C5:2020 OIS-07 „Anwendung des Verfahrens für den Umgang mit
       Risiken". Beide verlangen eine dokumentierte Risk-Mgmt-Policy
       mit definierten Risiko-Kriterien und ISO-27005-konformem
       Risikomanagement war dort integraler Bestandteil. 2026 hebt
@@ -590,9 +590,9 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 SIM-01 „Policy for Security Incident Management" und
-      C5:2020 SIM-01 „Richtlinie fuer den Umgang mit Sicherheits-
-      vorfaellen" sind direkter Carryover. Die SIM-Area existiert in
-      beiden Versionen und behaelt den Scope (Incident Management).
+      C5:2020 SIM-01 „Richtlinie für den Umgang mit Sicherheits-
+      vorfällen" sind direkter Carryover. Die SIM-Area existiert in
+      beiden Versionen und behält den Scope (Incident Management).
       2026-Fassung marginal expliziter zu Eskalations-SLAs und
       Externa-Kommunikation.
     cross_refs: ['SIM-02', 'SIM-03']

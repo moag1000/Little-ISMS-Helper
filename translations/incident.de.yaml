@@ -220,8 +220,8 @@ incident:
     all_status: Alle Status
     all_severity: Alle Schweregrade
   empty:
-    title: Noch keine Sicherheitsvorfaelle
-    description: 'Hier werden Sicherheitsvorfaelle dokumentiert und verfolgt. Bei einem Vorfall klicken Sie auf ''Vorfall melden''.'
+    title: Noch keine Sicherheitsvorfälle
+    description: 'Hier werden Sicherheitsvorfälle dokumentiert und verfolgt. Bei einem Vorfall klicken Sie auf ''Vorfall melden''.'
     action: Vorfall melden
   summary:
     critical: '%count% kritisch'

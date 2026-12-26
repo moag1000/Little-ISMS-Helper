@@ -69,4 +69,33 @@ final class MappingFrameworkCodeResolutionTest extends TestCase
             );
         }
     }
+    /**
+     * MappingLibraryLoader upserts by (source, target): a second entry for the same pair silently
+     * replaces the first, so the first one is dead text that only misleads a reader.
+     */
+    #[Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('mappingFiles')]
+    public function a_source_target_pair_appears_once(string $path): void
+    {
+        $data = Yaml::parseFile($path);
+        $seen = [];
+        self::assertTrue(true); // files without source/target entries have nothing to repeat
+        foreach (is_array($data) ? ($data['mappings'] ?? []) : [] as $entry) {
+            if (!is_array($entry) || !isset($entry['source'], $entry['target'])) {
+                continue;
+            }
+            $key = $entry['source'] . ' -> ' . $entry['target'];
+            self::assertArrayNotHasKey($key, $seen, basename($path) . ': ' . $key . ' is listed twice, the later entry wins at load time.');
+            $seen[$key] = true;
+        }
+    }
+
+    /** German rationale text keeps its umlauts: "fuer", "ueber", "gemaess" are transliterations, not German. */
+    #[Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('mappingFiles')]
+    public function german_text_keeps_its_umlauts(string $path): void
+    {
+        $text = (string) file_get_contents($path);
+        self::assertSame(0, preg_match_all('/(?<![-\w])(fuer|ueber|gemaess|Massnahmen?|ergaenz\w+|vollstaendig\w*|muessen|koennen|Pruefung)(?![-\w])/u', $text, $m), basename($path) . ': ' . implode(', ', array_unique($m[0] ?? [])));
+    }
 }

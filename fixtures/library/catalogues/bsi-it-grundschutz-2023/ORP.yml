@@ -1,14 +1,14 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht ORP (Organisation und Personal)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: ORP
 title: 'Organisation und Personal'
-description: 'Schicht fuer organisatorische und personelle Sicherheitsanforderungen, einschliesslich Identitaets- und Berechtigungsmanagement und Compliance.'
+description: 'Schicht für organisatorische und personelle Sicherheitsanforderungen, einschließlich Identitäts- und Berechtigungsmanagement und Compliance.'
 bausteine:
   - id: ORP.1
     title: 'Organisation'
-    description: 'Anforderungen an organisatorische Sicherheitsregelungen einschliesslich Auswahl und Eignung von Mitarbeitern.'
+    description: 'Anforderungen an organisatorische Sicherheitsregelungen einschließlich Auswahl und Eignung von Mitarbeitern.'
     anforderungen:
       basis:
         - id: ORP.1.A1
@@ -43,7 +43,7 @@ bausteine:
 
   - id: ORP.2
     title: 'Personal'
-    description: 'Anforderungen an personelle Sicherheit, einschliesslich Einarbeitung, Vertraulichkeitsvereinbarungen und Personalauswahl.'
+    description: 'Anforderungen an personelle Sicherheit, einschließlich Einarbeitung, Vertraulichkeitsvereinbarungen und Personalauswahl.'
     anforderungen:
       basis:
         - id: ORP.2.A1
@@ -107,7 +107,7 @@ bausteine:
 
   - id: ORP.4
     title: 'Identitäts- und Berechtigungsmanagement'
-    description: 'Anforderungen an die Verwaltung von Identitaeten, Benutzerkonten und Zugriffsberechtigungen.'
+    description: 'Anforderungen an die Verwaltung von Identitäten, Benutzerkonten und Zugriffsberechtigungen.'
     anforderungen:
       basis:
         - id: ORP.4.A1

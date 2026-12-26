@@ -54,7 +54,7 @@ policy:
                     ### 6.3 Betrugsrisiko (CC3.3)
                     Betrugsrisiko wird ausdrücklich berücksichtigt, einschließlich Risiko des Management Override, Funktionstrennungs-Defiziten und Insider Threat.
                     ### 6.4 Wesentliche Änderungen (CC3.4)
-                    Wesentliche Änderungen — an Technologie, Drittparteien-Beziehungen, Produktangebot oder Organisationsstruktur — lösen eine ausserordentliche Risiko-Reassessment aus. Der Change-Management-Prozess (CC8.1) stellt die Sicherheitsprüfung jeder wesentlichen Änderung sicher.
+                    Wesentliche Änderungen — an Technologie, Drittparteien-Beziehungen, Produktangebot oder Organisationsstruktur — lösen eine außerordentliche Risiko-Reassessment aus. Der Change-Management-Prozess (CC8.1) stellt die Sicherheitsprüfung jeder wesentlichen Änderung sicher.
 
                     ## 7. Rollen und Verantwortlichkeiten
                     - **Board / Audit Committee:** Aufsicht über die interne Kontrolle der Sicherheit.

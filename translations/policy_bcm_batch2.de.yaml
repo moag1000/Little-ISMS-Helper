@@ -11,7 +11,7 @@ policy:
                     ## 1. Zweck und Verbindlichkeit
                     Diese Krisenstabsordnung etabliert die verbindliche Aufbau- und Ablauforganisation für den Krisenstab der {{ tenant.legal_name }} gemäß ISO 22301:2019 Klausel 8.4.4 ("Business continuity plans and procedures") in Verbindung mit Klausel 8.4.2. Sie konkretisiert das Top-Level-Bekenntnis aus der Notfallleitlinie (Klausel 5.2) auf die operative Ebene des Krisenmanagements und erfüllt zugleich die Anforderungen aus BSI 200-4 Kapitel 5.4. Für KRITIS-Betreiber im Sinne des KRITIS-Dachgesetzes (KRITIS-DachG) bildet diese Ordnung die Grundlage für die in §§ 11–13 KRITIS-DachG geforderte resilienzorientierte Stabsarbeit.
 
-                    Die Krisenstabsordnung ist verbindlich für alle Mitglieder des Krisenstabs, alle Führungskräfte mit Eskalationspflicht sowie alle Mitarbeitenden, die im Rahmen einer Krise aktiviert werden. Sie tritt in Kraft mit Genehmigung durch das Top-Management gemäß ISO 22301 Klausel 5.1 ("Leadership and commitment") und bleibt verbindlich bis zur dokumentierten Ausserkraftsetzung durch eine Folgeversion.
+                    Die Krisenstabsordnung ist verbindlich für alle Mitglieder des Krisenstabs, alle Führungskräfte mit Eskalationspflicht sowie alle Mitarbeitenden, die im Rahmen einer Krise aktiviert werden. Sie tritt in Kraft mit Genehmigung durch das Top-Management gemäß ISO 22301 Klausel 5.1 ("Leadership and commitment") und bleibt verbindlich bis zur dokumentierten Außerkraftsetzung durch eine Folgeversion.
 
                     ## 2. Geltungsbereich
                     Diese Ordnung gilt für sämtliche Krisenlagen, die über den Rahmen einer Störung oder eines Notfalls hinausgehen und eine strategische Steuerung durch das Top-Management oder eine vom Top-Management explizit beauftragte Stabsstruktur erfordern. Sie gilt für alle Standorte, Geschäftsprozesse und juristischen Einheiten im Geltungsbereich des BCMS (siehe BCMS-Geltungsbereich-Dokument).
@@ -82,7 +82,7 @@ policy:
                     ## 9. Stand-Down-Kriterien
                     Der Krisenstab wird durch den Vorsitz formal aufgelöst, sobald folgende Voraussetzungen erfüllt sind: (a) Aktivierungskriterien nicht mehr erfüllt; (b) Geschäftsprozesse stabil im Wiederanlauf oder Normalbetrieb; (c) keine ungelösten regulatorischen Eskalationen; (d) Lessons-Learned-Termin innerhalb von 14 Tagen geplant.
 
-                    Die formale Auflösung wird protokolliert. Die Verantwortung für Restmassnahmen geht an den oder die Notfallbeauftragte/n {{ roles.bcm_officer.fullName }} über.
+                    Die formale Auflösung wird protokolliert. Die Verantwortung für Restmaßnahmen geht an den oder die Notfallbeauftragte/n {{ roles.bcm_officer.fullName }} über.
 
                     ## 10. Schnittstelle BC-Pläne und Wiederanlaufpläne
                     Der Krisenstab aktiviert BC-Pläne gemäß der separaten BC-Plan-Vorlage (Dokument BCMS Standard BCP). Die Aktivierungsbefugnis liegt beim Vorsitz Krisenstab, in Vertretung beim Notfallbeauftragten gemäß BSI 200-4 Kap. 6.
@@ -109,7 +109,7 @@ policy:
                         body: |-
                             Stufe 0 (30 min): Erstkenntnis-Bewertung; Stufe 1 (60 min): Aktivierungsentscheidung; Stufe 2 (90 min): erste Sitzung; Stufe 3 (120 min): Erst-Aufsichtskommunikation. Verkürzte Fristen: DORA Art. 19 (4h), DSGVO Art. 33 (72h), KRITIS-DachG § 14 (unverzüglich), BSIG § 32 (unverzüglich, max. 24h).
                     communication_chain:
-                        title: 'Kommunikationskette und Aussenwahrnehmung'
+                        title: 'Kommunikationskette und Außenwahrnehmung'
                         body: |-
                             "Ein Mund nach außen" gemäß BSI 200-4 Kap. 5.4. Sechs Kommunikationsstränge: Top-Management, Belegschaft, Kunden, Aufsicht, Medien, Behörden im Katastrophenfall. Externe Kommunikation ausschließlich über Comms-Lead oder durch Vorsitz Krisenstab beauftragte Sprecherrolle.
                     decision_logging:
@@ -123,7 +123,7 @@ policy:
                     standdown:
                         title: 'Stand-Down und Übergang zu Lessons-Learned'
                         body: |-
-                            Auflage durch Vorsitz, sobald Aktivierungskriterien nicht mehr erfüllt, Prozesse stabil, keine offenen regulatorischen Eskalationen, Lessons-Learned in 14 Tagen geplant. Restmassnahmen-Verantwortung übergeht an {{ roles.bcm_officer.fullName }}. Übergang in CAPA-Prozess gemäß Klausel 10.1.
+                            Auflage durch Vorsitz, sobald Aktivierungskriterien nicht mehr erfüllt, Prozesse stabil, keine offenen regulatorischen Eskalationen, Lessons-Learned in 14 Tagen geplant. Restmaßnahmen-Verantwortung übergeht an {{ roles.bcm_officer.fullName }}. Übergang in CAPA-Prozess gemäß Klausel 10.1.
                     review:
                         title: 'Prüf- und Änderungszyklus'
                         body: |-
@@ -265,7 +265,7 @@ policy:
                 body: |-
                     # Übungs- und Testprogramm der {{ tenant.legal_name }}
 
-                    *Dokumentenklasse: Programm | Regulatorische Grundlage: ISO 22301:2019 Klausel 8.6 ("Exercise programme"), BSI 200-4:2023 Kapitel 8 ("Tests und Übungen"), Querverweise: ISO/IEC 27001:2022 A.5.29 Absatz c und A.5.30 Absatz c, EU-DORA Art. 24–27 (Digital Operational Resilience Testing inkl. TLPT), KRITIS-DachG § 13 (Resilienzmassnahmen) | Geltungsbeginn: {{ generation_date }} | Prüfintervall: jährlich gemäß ISO 22301 Klausel 9.3*
+                    *Dokumentenklasse: Programm | Regulatorische Grundlage: ISO 22301:2019 Klausel 8.6 ("Exercise programme"), BSI 200-4:2023 Kapitel 8 ("Tests und Übungen"), Querverweise: ISO/IEC 27001:2022 A.5.29 Absatz c und A.5.30 Absatz c, EU-DORA Art. 24–27 (Digital Operational Resilience Testing inkl. TLPT), KRITIS-DachG § 13 (Resilienzmaßnahmen) | Geltungsbeginn: {{ generation_date }} | Prüfintervall: jährlich gemäß ISO 22301 Klausel 9.3*
 
                     ## 1. Zweck und Verbindlichkeit
                     Dieses Übungs- und Testprogramm legt verbindlich fest, mit welcher Frequenz, in welchem Umfang und mit welcher Methodik die Fähigkeit der {{ tenant.legal_name }} zur Bewältigung von Notfällen und Krisen geprüft wird. Es erfüllt die Anforderung aus ISO 22301:2019 Klausel 8.6 ("The organization shall implement and maintain a programme of exercising and testing"), BSI 200-4:2023 Kapitel 8 sowie EU-DORA Art. 24 in Verbindung mit Art. 25 (umfassendes Testprogramm).
@@ -287,7 +287,7 @@ policy:
                     - **Threat-Led Penetration Test (TLPT):** für DORA-bedeutende Finanzunternehmen verbindlich gemäß Art. 26 DORA, Frequenz mindestens alle drei Jahre, Methodik nach finalisierter RTS-Vorlage in Anlehnung an TIBER-EU.
 
                     ## 4. Frequenzplan
-                    Die {{ tenant.legal_name }} folgt einer Drei-Jahres-Rollen-Logik gemäß ISO 22301 Klausel 8.6.1: über einen Drei-Jahres-Zyklus wird jeder im BCMS eingeschlossene Geschäftsprozess mindestens einmal in einer Tabletop- oder Funktionstest-Übung adressiert. Die Frequenz {{ bcm.exercise_frequency }} ist Mindestmass; Top-Management oder Aufsichtsbehörden können verkürzte Zyklen anordnen.
+                    Die {{ tenant.legal_name }} folgt einer Drei-Jahres-Rollen-Logik gemäß ISO 22301 Klausel 8.6.1: über einen Drei-Jahres-Zyklus wird jeder im BCMS eingeschlossene Geschäftsprozess mindestens einmal in einer Tabletop- oder Funktionstest-Übung adressiert. Die Frequenz {{ bcm.exercise_frequency }} ist Mindestmaß; Top-Management oder Aufsichtsbehörden können verkürzte Zyklen anordnen.
 
                     Verbindliche Mindestfrequenzen:
 
@@ -316,7 +316,7 @@ policy:
                     - **CAPA:** identifizierte Defizite werden als Korrekturmaßnahmen-Einträge im CAPA-Prozess gemäß Klausel 10.1 erfasst.
 
                     ## 7. Lessons-Learned-Schließung
-                    Jeder Übungsbericht enthält eine Lessons-Learned-Sektion. Identifizierte Defizite werden mit verantwortlicher Person, Zieltermin und Eskalationsregel im CAPA-System erfasst. {{ roles.bcm_officer.fullName }} prüft quartalsweise die Schliessungsquote und berichtet an den Krisenstab.
+                    Jeder Übungsbericht enthält eine Lessons-Learned-Sektion. Identifizierte Defizite werden mit verantwortlicher Person, Zieltermin und Eskalationsregel im CAPA-System erfasst. {{ roles.bcm_officer.fullName }} prüft quartalsweise die Schließungsquote und berichtet an den Krisenstab.
 
                     ## 8. DORA-spezifische Anforderungen
                     Für DORA-Anwender gelten zusätzlich:
@@ -342,7 +342,7 @@ policy:
                     frequency_plan:
                         title: 'Frequenzplan und Mindestkadenz'
                         body: |-
-                            Mindestmass {{ bcm.exercise_frequency }}; Tabletop jährlich, Funktionstest jährlich, IKT-Wiederanlauf für Kronjuwelen quartalsweise, Vollnah alle 24-36 Monate, Alarmierung halbjährlich, TLPT mindestens alle drei Jahre für DORA-bedeutende Finanzunternehmen.
+                            Mindestmaß {{ bcm.exercise_frequency }}; Tabletop jährlich, Funktionstest jährlich, IKT-Wiederanlauf für Kronjuwelen quartalsweise, Vollnah alle 24-36 Monate, Alarmierung halbjährlich, TLPT mindestens alle drei Jahre für DORA-bedeutende Finanzunternehmen.
                     rotation:
                         title: 'Rotation und Abdeckung über drei Jahre'
                         body: |-
@@ -354,7 +354,7 @@ policy:
                     lessons_learned:
                         title: 'Lessons-Learned und CAPA-Schließung'
                         body: |-
-                            Defizite mit verantwortlicher Person, Zieltermin und Eskalationsregel im CAPA-System. Quartalsweise Schliessungsquoten-Bericht durch {{ roles.bcm_officer.fullName }} an Krisenstab.
+                            Defizite mit verantwortlicher Person, Zieltermin und Eskalationsregel im CAPA-System. Quartalsweise Schließungsquoten-Bericht durch {{ roles.bcm_officer.fullName }} an Krisenstab.
                     dora_specific:
                         title: 'DORA-spezifische Test-Anforderungen'
                         body: |-
@@ -496,7 +496,7 @@ policy:
                         label: 'Drei-Jahres-Audit-Matrix Klausel-Abdeckung'
                         placeholder: 'Beispiel: "Jahr 1: Klausel 4 + 5 + Krisenstabsordnung; Jahr 2: Klausel 6 + 7 + 8 (BIA, RA, Strategie, Pläne); Jahr 3: Klausel 9 + 10 + Notfallhandbuch + Wiederanlaufpläne."'
                     capa_thresholds:
-                        label: 'CAPA-Schliessungsfristen je Findings-Klasse'
+                        label: 'CAPA-Schließungsfristen je Findings-Klasse'
                         placeholder: 'Beispiel: "Major NC: Eindämmungsmaßnahme binnen 30 Tagen, dauerhafte Korrektur binnen 90 Tagen. Minor NC: Korrektur binnen 90 Tagen. Observation: Bewertung binnen 60 Tagen, Umsetzung optional. Opportunity for Improvement: Bewertung im Rahmen der jährlichen Managementbewertung."'
         management_review_bcm:
             v1:
@@ -522,11 +522,11 @@ policy:
                     ## 4. Pflicht-Eingaben gemäß Klausel 9.3.2
                     Folgende Eingaben werden verbindlich vorgelegt:
 
-                    - **Status der Maßnahmen aus vorhergehenden Managementbewertungen** – Schliessungsquote, offene Maßnahmen, Verzögerungs-Begründungen.
+                    - **Status der Maßnahmen aus vorhergehenden Managementbewertungen** – Schließungsquote, offene Maßnahmen, Verzögerungs-Begründungen.
                     - **Änderungen externer und interner Themen, die das BCMS beeinflussen** – regulatorische Änderungen (z. B. neue NIS2-Umsetzung, DORA-RTS-Veröffentlichungen, KRITIS-DachG-Updates), organisatorische Veränderungen, Markt- und Wettbewerbsentwicklungen, Bedrohungslage.
                     - **Informationen zur BCMS-Leistung** – BCMS-Leistungsmetriken, BIA-Aktualität, Geltungsbereich-Abdeckung, RTO-Erfüllung im Test.
                     - **Vorfall-Statistiken** – Anzahl, Kategorisierung, Aktivierungen Krisenstab, MTPD-Verletzungen, regulatorische Meldungen (DORA Art. 19, KRITIS-DachG § 14, BSIG § 32, DSGVO Art. 33).
-                    - **Übungsergebnisse** – durchgeführte Übungen, Ergebnisse, identifizierte Defizite, Schliessungsquoten.
+                    - **Übungsergebnisse** – durchgeführte Übungen, Ergebnisse, identifizierte Defizite, Schließungsquoten.
                     - **Audit-Ergebnisse** – interne und externe Audits, Findings-Klassifikation, Trendanalyse.
                     - **Feedback interessierter Parteien** – Aufsichtsbehörden, Kundinnen und Kunden, Vertragspartner, Konzern-Mutter, Belegschaft.
                     - **Ergebnisse der Risikobewertung** – aktualisiertes BCM-Risikoregister, Risikoschwellenwert-Verletzungen.
@@ -591,7 +591,7 @@ policy:
                         placeholder: 'Beispiel: "Vorsitz: CEO Frau Dr. Schmidt. Pflicht-Teilnahme: COO, CFO, CIO, CISO ({{ roles.isb.fullName }}), BCM-Officer ({{ roles.bcm_officer.fullName }}), Datenschutzbeauftragte/r, Internal-Audit-Leitung, HR-Leitung, Legal-Leitung. Optional: Konzern-CISO bei dual-hatted Themen, externer Beratung."'
                     annual_kpi_dashboard:
                         label: 'BCMS-KPI-Dashboard für die Managementbewertung'
-                        placeholder: 'Beispiel: "RTO-Erfüllungsquote im Test (Ziel ≥ 95 Prozent), MTPD-Verletzungen pro Jahr (Ziel = 0), Major-Incidents (Trend), Krisenstabs-Aktivierungen (Anzahl pro Jahr), CAPA-Schliessungsquote (Ziel ≥ 90 Prozent in SLA), Übungs-Abdeckung Drei-Jahres-Rolle (Ziel = 100 Prozent), Audit-Major-NC (Ziel = 0)."'
+                        placeholder: 'Beispiel: "RTO-Erfüllungsquote im Test (Ziel ≥ 95 Prozent), MTPD-Verletzungen pro Jahr (Ziel = 0), Major-Incidents (Trend), Krisenstabs-Aktivierungen (Anzahl pro Jahr), CAPA-Schließungsquote (Ziel ≥ 90 Prozent in SLA), Übungs-Abdeckung Drei-Jahres-Rolle (Ziel = 100 Prozent), Audit-Major-NC (Ziel = 0)."'
                     review_combined_isms_dora:
                         label: 'Kombinierte Reviews über BCMS, ISMS und DORA'
                         placeholder: 'Beispiel: "Kombinierte Managementbewertung BCMS + ISMS jährlich im November (Tag 1 ISMS, Tag 2 BCMS, gemeinsamer Tag 3 Querschnittsthemen). Separate DORA-Prüfung gemäß Art. 5 Absatz 2 DORA durch Leitungsorgan im Februar. Ergebnisse fließen wechselseitig in die jeweiligen Folgereviews."'
@@ -659,7 +659,7 @@ policy:
 
                     - Major NC mit Auswirkung auf kritische Geschäftsprozesse;
                     - Wiederholte gleiche oder ähnliche Major NC binnen 24 Monaten;
-                    - Schliessungsquote unter 80 Prozent über zwei aufeinanderfolgende Quartale;
+                    - Schließungsquote unter 80 Prozent über zwei aufeinanderfolgende Quartale;
                     - DORA-major-incident gemäß Art. 17 DORA;
                     - KRITIS-Störungsmeldung gemäß KRITIS-DachG § 14;
                     - Aufsichtsprüfungs-Findings.
@@ -696,7 +696,7 @@ policy:
                     escalation:
                         title: 'Eskalations-Schwellenwerte'
                         body: |-
-                            Major NC mit kritischem Prozessbezug, wiederholte Major NC binnen 24 Monaten, Schliessungsquote unter 80 Prozent, DORA-major-incident (Art. 17), KRITIS-Störungsmeldung (KRITIS-DachG § 14), Aufsichtsprüfungs-Findings.
+                            Major NC mit kritischem Prozessbezug, wiederholte Major NC binnen 24 Monaten, Schließungsquote unter 80 Prozent, DORA-major-incident (Art. 17), KRITIS-Störungsmeldung (KRITIS-DachG § 14), Aufsichtsprüfungs-Findings.
                     shared_isms:
                         title: 'Gemeinsames Verfahren mit ISMS'
                         body: |-
@@ -714,7 +714,7 @@ policy:
                         placeholder: 'Beispiel: "5-Why für alle Minor NC und Observations. Ishikawa für Major NC mit mehr als zwei beteiligten Fachbereichen oder Vorfall-Schaden über 100 TEUR. Formelle RCA mit externer Expertin oder externem Experten für existenzbedrohende Major NC oder bei DORA-major-incident."'
                     capa_kpi:
                         label: 'CAPA-KPI für die Managementbewertung'
-                        placeholder: 'Beispiel: "Schliessungsquote pro Quartal (Ziel ≥ 90 Prozent in SLA). Wiederhol-Quote (Ziel = 0 Prozent gleiche Major NC binnen 24 Monaten). Durchschnittliche Schliessungs-Dauer Major NC (Ziel ≤ 60 Tage). Durchschnittliche Schliessungs-Dauer Minor NC (Ziel ≤ 30 Tage)."'
+                        placeholder: 'Beispiel: "Schließungsquote pro Quartal (Ziel ≥ 90 Prozent in SLA). Wiederhol-Quote (Ziel = 0 Prozent gleiche Major NC binnen 24 Monaten). Durchschnittliche Schließungs-Dauer Major NC (Ziel ≤ 60 Tage). Durchschnittliche Schließungs-Dauer Minor NC (Ziel ≤ 30 Tage)."'
         notfallhandbuch_bsi_2004:
             v1:
                 title: 'Notfallhandbuch (BSI 200-4 Kap. 7)'
@@ -772,7 +772,7 @@ policy:
                     - **BSIG §§ 30, 31** – Stand der Technik in der KRITIS-Praxis;
                     - **BSIG § 32** – Meldepflichten gemäß NIS2-Umsetzung.
 
-                    Für KRITIS-Anlagen wird zusätzlich ein KRITIS-Annex zum Notfallhandbuch geführt mit Stufenklassifikation, Resilienzmassnahmen und Schnittstellen zur Behörde (BSI Bonn, BBK Bonn, ggf. zuständige Landesbehörde).
+                    Für KRITIS-Anlagen wird zusätzlich ein KRITIS-Annex zum Notfallhandbuch geführt mit Stufenklassifikation, Resilienzmaßnahmen und Schnittstellen zur Behörde (BSI Bonn, BBK Bonn, ggf. zuständige Landesbehörde).
 
                     ## 6. Schnittstellen zu anderen Managementsystemen
                     Das Notfallmanagement der {{ tenant.legal_name }} ist mit weiteren Managementsystemen verzahnt:
@@ -831,7 +831,7 @@ policy:
                     - Stufenklassifikation gemäß KRITIS-Stufenmodell-2023 des BBK;
                     - sektorale Schwellenwerte gemäß KritisV;
                     - Schnittstelle zu BSI Bonn, BBK Bonn, zuständiger Landesbehörde;
-                    - Resilienzmassnahmen gemäß KRITIS-DachG § 13;
+                    - Resilienzmaßnahmen gemäß KRITIS-DachG § 13;
                     - Störungsmelde-Vorlagen gemäß KRITIS-DachG § 14;
                     - Verlautbarungs-Hilfe für behördliche Krisenkommunikation.
 
