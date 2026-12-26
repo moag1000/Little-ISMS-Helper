@@ -5,13 +5,11 @@ declare(strict_types=1);
 namespace App\Controller\Component;
 
 use App\Entity\Document;
-use App\Entity\DocumentSection;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Repository\AuditFindingRepository;
 use App\Service\PolicyWizard\PolicyAcknowledgementService;
 use DateInterval;
-use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,16 +27,12 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  * `docs/plans/policy-wizard/07-phase4-sprint-reconciliation.md`):
  *   - Total policies generated (counted via DocumentRepository, scoped to
  *     documents that carry a generatedFromTemplate provenance link).
- *   - Pending approvals (Documents with status='pending_approval' or
- *     section-level status='dpo_sign_off').
+ *   - Pending approvals (Documents with status='pending_approval').
  *   - Open audit findings (cross-ref to the
  *     {@see App\Service\PolicyWizard\Step\TargetedFindingReferenceStep}
  *     OpenFinding rule).
  *   - Policy acknowledgement coverage % (PolicyAcknowledgementService
  *     averages across all published wizard documents in scope).
- *   - DPO veto count this quarter (DocumentSection with
- *     status='rejected' AND approvalRole='dpo' AND
- *     rejectedAt within current quarter).
  */
 final class CisoBoardReportingWidgetController extends AbstractController
 {
@@ -78,7 +72,6 @@ final class CisoBoardReportingWidgetController extends AbstractController
      *     pending_approvals: int,
      *     open_findings: int,
      *     ack_coverage_percent: float,
-     *     dpo_veto_count: int,
      * }
      */
     public function collectKpis(Tenant $tenant): array
@@ -88,7 +81,6 @@ final class CisoBoardReportingWidgetController extends AbstractController
             'pending_approvals' => $this->countPendingApprovals($tenant),
             'open_findings' => $this->countOpenFindings($tenant),
             'ack_coverage_percent' => $this->averageAckCoverage($tenant),
-            'dpo_veto_count' => $this->countDpoVetoesThisQuarter($tenant),
         ];
     }
 
@@ -120,17 +112,7 @@ final class CisoBoardReportingWidgetController extends AbstractController
             ->getQuery()
             ->getSingleScalarResult();
 
-        $sectionLevel = $this->entityManager->getRepository(DocumentSection::class)
-            ->createQueryBuilder('s')
-            ->select('COUNT(s.id)')
-            ->where('s.tenant = :tenant')
-            ->andWhere('s.status = :status')
-            ->setParameter('tenant', $tenant)
-            ->setParameter('status', DocumentSection::STATUS_DPO_SIGN_OFF)
-            ->getQuery()
-            ->getSingleScalarResult();
-
-        return (int) $documentLevel + (int) $sectionLevel;
+        return (int) $documentLevel;
     }
 
     private function countOpenFindings(Tenant $tenant): int
@@ -179,39 +161,6 @@ final class CisoBoardReportingWidgetController extends AbstractController
         return round($sum / $counted, 1);
     }
 
-    private function countDpoVetoesThisQuarter(Tenant $tenant): int
-    {
-        $now = new DateTimeImmutable();
-        $quarterStart = $this->quarterStart($now);
-
-        $result = $this->entityManager->getRepository(DocumentSection::class)
-            ->createQueryBuilder('s')
-            ->select('COUNT(s.id)')
-            ->where('s.tenant = :tenant')
-            ->andWhere('s.status = :status')
-            ->andWhere('s.approvalRole = :role')
-            ->andWhere('s.rejectedAt >= :since')
-            ->setParameter('tenant', $tenant)
-            ->setParameter('status', DocumentSection::STATUS_REJECTED)
-            ->setParameter('role', DocumentSection::APPROVAL_ROLE_DPO)
-            ->setParameter('since', $quarterStart)
-            ->getQuery()
-            ->getSingleScalarResult();
-
-        return (int) $result;
-    }
-
-    private function quarterStart(DateTimeImmutable $now): DateTimeImmutable
-    {
-        $month = (int) $now->format('n');
-        $quarterFirstMonth = (int) (floor(($month - 1) / 3) * 3) + 1;
-        $year = (int) $now->format('Y');
-
-        return (new DateTimeImmutable())
-            ->setDate($year, $quarterFirstMonth, 1)
-            ->setTime(0, 0, 0);
-    }
-
     /**
      * Format a float coverage as a single-decimal percent string (Twig
      * helper-equivalent). Exposed for tests.
@@ -219,15 +168,5 @@ final class CisoBoardReportingWidgetController extends AbstractController
     public function formatCoverage(float $percent): string
     {
         return number_format($percent, 1, '.', '') . '%';
-    }
-
-    /**
-     * Convenience: return the DateInterval representing how long ago the
-     * quarter started — kept here so the template can render a
-     * "since X days" subtitle without duplicating the math.
-     */
-    public function quarterAge(DateTimeImmutable $now = new DateTimeImmutable()): DateInterval
-    {
-        return $this->quarterStart($now)->diff($now);
     }
 }

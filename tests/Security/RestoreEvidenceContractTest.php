@@ -67,8 +67,6 @@ final class RestoreEvidenceContractTest extends KernelTestCase
         'App\Entity\DataProtectionImpactAssessment::rejectionReason' => 'text beside the rejection; the status is protected',
         'App\Entity\DataSubjectRequest::rejectionReason' => 'reason typed in the request form; response time is stamped',
         'App\Entity\Document::acknowledgementAudience' => 'setting: who has to acknowledge the policy',
-        'App\Entity\DocumentSection::rejectionReason' => 'text beside the rejection; who/when are stamped',
-        'App\Entity\DocumentSection::approvalRole' => 'setting: which role signs the section off',
         'App\Entity\InternalAudit::rejectionReason' => 'text beside the rejection; the status is protected',
         'App\Entity\ManagementReview::reviewedBy' => 'participants of the review meeting, typed in the review form',
         'App\Entity\ManagementReview::reviewedByPerson' => 'participants of the review meeting',

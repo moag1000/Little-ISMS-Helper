@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Lifecycle;
 
 use App\Entity\AccessReviewCampaign;
-use App\Entity\DocumentSection;
 use App\Entity\SupplierQuestionnaire;
 use App\Entity\ThreatLedPenetrationTest;
 use App\Entity\TransferImpactAssessment;
@@ -20,7 +19,7 @@ use Symfony\Component\Yaml\Yaml;
 
 /**
  * Smoke tests for the five staged-status entities that moved onto the
- * lifecycle (DocumentSection, TransferImpactAssessment,
+ * lifecycle (TransferImpactAssessment,
  * ThreatLedPenetrationTest, SupplierQuestionnaire, AccessReviewCampaign),
  * plus the registry contract #[OnlyCalledFrom] on setStatus() relies
  * on.
@@ -32,7 +31,6 @@ final class LifecycleCompletionTest extends TestCase
     /** @return iterable<string, array{string, class-string, string, string}> */
     public static function entities(): iterable
     {
-        yield 'document section' => ['document-section', DocumentSection::class, 'document_section_lifecycle', 'draft'];
         yield 'transfer impact assessment' => ['transfer-impact-assessment', TransferImpactAssessment::class, 'transfer_impact_assessment_lifecycle', 'draft'];
         yield 'TLPT' => ['threat-led-penetration-test', ThreatLedPenetrationTest::class, 'threat_led_penetration_test_lifecycle', 'planned'];
         yield 'supplier questionnaire' => ['supplier-questionnaire', SupplierQuestionnaire::class, 'supplier_questionnaire_lifecycle', 'draft'];
@@ -109,13 +107,10 @@ final class LifecycleCompletionTest extends TestCase
     }
 
     #[Test]
-    public function sectionAndQuestionnaireCompletionAreClosedToTheGenericEndpoint(): void
+    public function questionnaireCompletionIsClosedToTheGenericEndpoint(): void
     {
         // Empty roles = LifecycleVoter denies the generic transition endpoint;
-        // only the owning service (with its own checks) moves these.
-        foreach ($this->workflowConfig('document_section_lifecycle')['transitions'] as $name => $t) {
-            self::assertSame([], $t['metadata']['roles'], 'document_section.' . $name);
-        }
+        // only the owning service (with its own checks) moves it.
         self::assertSame([], $this->workflowConfig('supplier_questionnaire_lifecycle')['transitions']['complete']['metadata']['roles']);
     }
 

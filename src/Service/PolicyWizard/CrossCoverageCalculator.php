@@ -295,9 +295,7 @@ final readonly class CrossCoverageCalculator
         $rows = $this->gdprSectionCatalogue->getSectionsFor($topic);
         $refs = [];
         foreach ($rows as $row) {
-            if (isset($row['section_key']) && is_string($row['section_key'])) {
-                $refs[] = $row['section_key'];
-            }
+            $refs[] = $row['section_key'];
         }
         return array_values(array_unique($refs));
     }
@@ -311,8 +309,8 @@ final readonly class CrossCoverageCalculator
         $covered = array_flip($coveredSectionKeys);
         $gaps = [];
         foreach ($this->gdprSectionCatalogue->all() as $row) {
-            $key = $row['section_key'] ?? null;
-            if (is_string($key) && $key !== '' && !isset($covered[$key])) {
+            $key = $row['section_key'];
+            if ($key !== '' && !isset($covered[$key])) {
                 $gaps[] = $key;
             }
         }

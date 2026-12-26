@@ -151,9 +151,7 @@ final class RolesStep extends AbstractStep
         // EXCEPT for single-user-tenants (Solo-Berater, GF=CISO, Initial-
         // Setup): there is no second User who could approve. Block only
         // when ≥ 2 active approver-eligible Users exist for the tenant.
-        // Audit-trail of single-user self-approval lands at approval time
-        // via PolicySectionApprovalService; here the wizard just allows
-        // the input through without a UI error.
+        // The wizard just allows the input through without a UI error.
         $authorId = $run->getStartedByUser()?->getId();
         if ($authorId !== null && in_array($authorId, $normalisedChain, true)) {
             $eligibleApproverCount = $this->userRepository !== null

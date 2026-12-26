@@ -222,7 +222,7 @@ class PolicyDiffControllerTest extends WebTestCase
         $location = (string) $this->client->getResponse()->headers->get('Location');
 
         // Tolerate the SchemaExceptionSubscriber redirect to /quick-fix.
-        // Other agents' in-flight migrations (witnessed_at, approval_role)
+        // Other agents' in-flight migrations (witnessed_at)
         // can break the DocumentSection lookup; that bounces every render
         // through /quick-fix until those migrations land. The controller
         // wiring + voter pass is what this test cares about.

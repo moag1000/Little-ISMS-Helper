@@ -199,13 +199,6 @@ final class EntityTypeRegistry
             'workflow' => 'tenant_lifecycle',
             'module' => null,
         ],
-        // Lifecycle completion — staged-status entities that still set their
-        // status directly. Policy section sign-off (GDPR Art. 38(3)).
-        'document-section' => [
-            'class' => \App\Entity\DocumentSection::class,
-            'workflow' => 'document_section_lifecycle',
-            'module' => null,
-        ],
         // GDPR Art. 46 / Schrems II transfer impact assessment.
         'transfer-impact-assessment' => [
             'class' => \App\Entity\TransferImpactAssessment::class,

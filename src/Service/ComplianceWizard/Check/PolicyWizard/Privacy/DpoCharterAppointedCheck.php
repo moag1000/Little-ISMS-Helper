@@ -20,11 +20,10 @@ use App\Service\ComplianceWizard\Check\PolicyWizard\PolicyWizardCheckResult;
  *     role `ROLE_DPO` (organisational appointment).
  *  2. A DPO Charter is documented — either as a standalone Document
  *     (`standard='gdpr'`, `topic='dpo_charter'`) OR as the GDPR section
- *     `gdpr_dpo_mandate` inside the awareness_training host (per the
+ *     `gdpr_dpo_mandate` inside the staff policy `acceptable_use` (per the
  *     {@see \App\Service\PolicyWizard\GdprSectionCatalogue}, the DPO
  *     mandate is one of the 10 GDPR sections that merge into ISO 27001
- *     hosts; it lands on the awareness_training host, see §0 Decision
- *     Matrix v2 row 2).
+ *     hosts; it lands on the staff policy, see §0 Decision Matrix v2 row 2).
  *
  * Both prongs must hold — an appointment without a charter has no
  * scope/independence statement, a charter without an appointee is
@@ -40,7 +39,7 @@ final class DpoCharterAppointedCheck implements PolicyWizardCheckInterface
     public const SECTION_KEY_DPO_MANDATE = 'gdpr_dpo_mandate';
     private const STANDARD = 'gdpr';
     private const TOPIC_CHARTER = 'dpo_charter';
-    private const TOPIC_HOST_AWARENESS = 'awareness_training';
+    private const TOPIC_HOST_STAFF_POLICY = 'acceptable_use';
 
     public function __construct(
         private readonly DocumentRepository $documentRepository,
@@ -95,7 +94,7 @@ final class DpoCharterAppointedCheck implements PolicyWizardCheckInterface
             ->getQuery()
             ->getSingleScalarResult();
 
-        // Prong 2b: gdpr_dpo_mandate section approved on the awareness host.
+        // Prong 2b: gdpr_dpo_mandate section on the staff policy (acceptable_use), the host of the DPO mandate.
         $sectionCount = (int) $this->documentRepository->createQueryBuilder('d')
             ->select('COUNT(s.id)')
             ->innerJoin('d.generatedFromTemplate', 't')
@@ -104,11 +103,9 @@ final class DpoCharterAppointedCheck implements PolicyWizardCheckInterface
             ->andWhere('d.isArchived = false')
             ->andWhere('t.topic = :topic')
             ->andWhere('s.sectionKey = :sectionKey')
-            ->andWhere('s.status = :sectionStatus')
             ->setParameter('tenant', $tenant)
-            ->setParameter('topic', self::TOPIC_HOST_AWARENESS)
+            ->setParameter('topic', self::TOPIC_HOST_STAFF_POLICY)
             ->setParameter('sectionKey', self::SECTION_KEY_DPO_MANDATE)
-            ->setParameter('sectionStatus', DocumentSection::STATUS_APPROVED)
             ->getQuery()
             ->getSingleScalarResult();
 
