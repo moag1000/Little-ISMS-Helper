@@ -208,29 +208,8 @@ final class NistIsoQualityTest extends TestCase
     }
 
     // ────────────────────────────────────────────────────────────────────────────
-    // State semantics: deprecated not operational; ki_validiert have mapping%
+    // State semantics: ki_validiert verdicts carry a credible mapping
     // ────────────────────────────────────────────────────────────────────────────
-
-    #[Test]
-    public function rejected_verdicts_are_not_operational(): void
-    {
-        $verdicts = $this->loadVerdicts();
-
-        foreach ($verdicts as $verdict) {
-            if (($verdict['state'] ?? '') !== 'reject') {
-                continue;
-            }
-            self::assertNotSame(
-                'ki_validiert',
-                $verdict['state'] ?? null,
-                sprintf(
-                    'Rejected verdict %s→%s must have state=reject, not ki_validiert.',
-                    $verdict['nist'] ?? '?',
-                    $verdict['baustein'] ?? '?',
-                ),
-            );
-        }
-    }
 
     #[Test]
     public function all_ki_validiert_have_positive_mapping_percentage(): void

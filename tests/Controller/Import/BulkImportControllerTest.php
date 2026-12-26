@@ -33,6 +33,7 @@ class BulkImportControllerTest extends WebTestCase
     private ?User $managerUser = null;
     private ?User $regularUser = null;
     private ?BulkImportBatch $testBatch = null;
+    private ?string $storedFile = null;
 
     /** @var Tenant|null Second tenant for cross-tenant isolation test */
     private ?Tenant $otherTenant = null;
@@ -88,6 +89,10 @@ class BulkImportControllerTest extends WebTestCase
             $this->em->flush();
         } catch (\Throwable) {
             // ignore
+        }
+
+        if ($this->storedFile !== null && is_file($this->storedFile)) {
+            @unlink($this->storedFile);
         }
 
         parent::tearDown();
@@ -148,8 +153,16 @@ class BulkImportControllerTest extends WebTestCase
         $this->testBatch->setMode(BulkImportBatch::MODE_INITIAL);
         $this->testBatch->setStatus(BulkImportBatch::STATUS_PREVIEW);
         $this->testBatch->setSourceFileName('test-import.xlsx');
-        $this->testBatch->setSourceFileHash(hash('sha256', 'test-file-content-' . $uid));
-        $this->testBatch->setSourceFileSize('1024');
+        // The stored source file really exists (preview/commit read it): the fixture, under the upload dir.
+        $fixture = __DIR__ . '/../../../fixtures/sample-imports/assets-sample.xlsx';
+        $uploadDir = static::getContainer()->getParameter('kernel.project_dir') . '/var/import-uploads';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0750, true);
+        }
+        $this->storedFile = $uploadDir . '/bulk-import-test-' . $uid . '.xlsx';
+        copy($fixture, $this->storedFile);
+        $this->testBatch->setSourceFileHash((string) hash_file('sha256', $this->storedFile));
+        $this->testBatch->setSourceFileSize((string) filesize($this->storedFile));
         $this->testBatch->setExecutedBy($this->managerUser);
         $this->em->persist($this->testBatch);
 
@@ -323,21 +336,11 @@ class BulkImportControllerTest extends WebTestCase
     #[Test]
     public function testPreviewRendersDeltaSummary(): void
     {
-        // Preview re-runs orchestrator->preview() which requires the source file on disk.
-        // In the test environment the stored file does not exist, so the orchestrator
-        // throws a RuntimeException and Symfony renders a 500 error page.
-        // We assert the route is reachable and returns either:
-        //   200 — file found and preview rendered (integration success)
-        //   500 — file not found (expected in test env without real uploaded file)
-        // In both cases we should NOT see a 403 or 404 (access-denied / not-found).
+        // Preview re-runs the orchestrator on the stored source file (put on disk in setUp): it must render.
         $this->client->loginUser($this->managerUser);
         $this->client->request('GET', sprintf('/en/import/asset/%d/preview', $this->testBatch->getId()));
 
-        $statusCode = $this->client->getResponse()->getStatusCode();
-        $this->assertContains($statusCode, [
-            Response::HTTP_OK,
-            Response::HTTP_INTERNAL_SERVER_ERROR, // expected: stored file not available in test env
-        ], 'Preview should be accessible (200) or fail due to missing file (500), not 403/404');
+        $this->assertResponseStatusCodeSame(Response::HTTP_OK);
     }
 
     #[Test]
@@ -368,16 +371,10 @@ class BulkImportControllerTest extends WebTestCase
             ],
         ]);
 
-        $statusCode = $this->client->getResponse()->getStatusCode();
-        // Should re-render (200) or redirect — NOT 500
-        // Note: commits to a batch in STATUS_PREVIEW fails voter since testBatch is STATUS_PREVIEW
-        // but file on disk is missing → orchestrator throws → 500 is acceptable too
-        $this->assertContains($statusCode, [
-            Response::HTTP_OK,
-            Response::HTTP_FOUND,
-            Response::HTTP_FORBIDDEN,
-            Response::HTTP_INTERNAL_SERVER_ERROR, // file not on disk in test env
-        ], 'Commit with wrong word should fail gracefully');
+        // The form is invalid (wrong word): rejected with 422, the batch is not committing.
+        $this->assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+        $this->em->clear();
+        self::assertSame(BulkImportBatch::STATUS_PREVIEW, $this->em->find(BulkImportBatch::class, $this->testBatch->getId())?->getStatus());
     }
 
     // ── Diff (Step 6) ─────────────────────────────────────────────────────────
