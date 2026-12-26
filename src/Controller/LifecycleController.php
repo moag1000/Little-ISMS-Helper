@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Exception\BusinessRule\BusinessRuleException;
 use App\Lifecycle\Config\LifecycleConfigResolverInterface;
 use App\Lifecycle\EntityTypeRegistry;
+use App\Lifecycle\StatusValue;
 use App\Lifecycle\FourEyes\LifecycleCountersign;
 use App\Lifecycle\Exception\FourEyesRequiredException;
 use App\Lifecycle\Exception\ReasonRequiredException;
@@ -309,7 +310,7 @@ class LifecycleController extends AbstractController
         }
 
         $workflow = $this->workflowRegistry->get($entity, $mapping['workflow']);
-        $current = (string) (method_exists($entity, 'getStatus') ? $entity->getStatus() : null);
+        $current = StatusValue::of($entity);
         // A running approval chain offers no status buttons: its steps are decided in the approval (S27).
         $candidates = $mapping['workflow'] === self::APPROVAL_CHAIN_WORKFLOW ? [] : $workflow->getEnabledTransitions($entity);
 

@@ -6,6 +6,7 @@ namespace App\Controller\Trait;
 
 use App\Entity\User;
 use App\Lifecycle\LifecycleService;
+use App\Lifecycle\StatusValue;
 use App\Security\RecordTenant;
 use App\Security\TenantOwnership;
 use App\Service\AuditLogger;
@@ -411,7 +412,7 @@ trait BulkActionTrait
 
         foreach ($entities as $entity) {
             $id = method_exists($entity, 'getId') ? $entity->getId() : null;
-            $currentStatus = method_exists($entity, 'getStatus') ? (string) $entity->getStatus() : '';
+            $currentStatus = StatusValue::of($entity);
             // The transition depends on where the entity is now: `published`
             // means `publish` from approved but `restore` from archived.
             $transitionName = $statusMatrix[$currentStatus][$newStatus] ?? null;

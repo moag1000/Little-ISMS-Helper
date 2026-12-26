@@ -478,8 +478,11 @@ class RiskControllerTest extends WebTestCase
         $form = $crawler->filter('form[name="risk"]')->form([
             'risk[title]' => 'Updated Risk Title',
         ]);
+        // A forged status in the request must not be taken over.
+        $values = $form->getPhpValues();
+        $values['risk']['status'] = 'closed';
 
-        $this->client->submit($form);
+        $this->client->request('POST', $form->getUri(), $values);
 
         $this->assertResponseRedirects();
 
@@ -487,9 +490,10 @@ class RiskControllerTest extends WebTestCase
         $riskRepository = $this->entityManager->getRepository(Risk::class);
         $updatedRisk = $riskRepository->find($this->testRisk->getId());
         $this->assertEquals('Updated Risk Title', $updatedRisk->getTitle());
-        // Status MUST remain at the seed value — proves the form's disabled-status
-        // field cannot be used to bypass the lifecycle.
-        $this->assertEquals(\App\Enum\RiskStatus::Identified, $updatedRisk->getStatus());
+        // The forged `closed` is ignored. The only status change is the lifecycle's own rule
+        // (probability and impact filled → `assess`, config/packages/lifecycle.yaml); it used to be
+        // lost silently because reading the enum status raised an Error that the listener swallowed.
+        $this->assertEquals(\App\Enum\RiskStatus::Assessed, $updatedRisk->getStatus());
     }
 
     /**

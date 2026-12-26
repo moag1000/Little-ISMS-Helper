@@ -358,7 +358,7 @@ class ManagementReportController extends AbstractController
                 $asset->getAssetType(),
                 $asset->getDataClassification(),
                 $asset->getEffectiveOwner() ?? '-',
-                $asset->getLocation() ? $asset->getLocation()->getName() : '-',
+                $asset->getLocation() ?: '-',
                 $asset->getStatus(),
             ];
         }

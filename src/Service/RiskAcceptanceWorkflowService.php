@@ -516,20 +516,29 @@ class RiskAcceptanceWorkflowService
         $risk->setAcceptanceApprovedAt($now);
 
         $this->entityManager->persist($risk);
-        $this->entityManager->flush();
 
         // X.6: accept transition (assessed → accepted) via risk_lifecycle.
         // approveAcceptance() is called after manager/executive approval; risk stays
         // in 'assessed' during pending phase (createManualApprovalRequest does not change it).
-        $this->lifecycleService->transition(
-            $risk,
-            'risk_lifecycle',
-            'accept',
-            $user,
-            'Risk acceptance approved: ' . ($comments !== '' ? $comments : 'no comments'),
-            // RiskAcceptanceVoter::APPROVE checked the approval tier (manager / CISO / top management).
-            approverAuthorityVerified: true,
-        );
+        // The acceptance fields and the new status are written by the one flush inside the transition: a
+        // refused or failed transition must not leave "accepted by" on a risk that is still "assessed".
+        try {
+            $this->lifecycleService->transition(
+                $risk,
+                'risk_lifecycle',
+                'accept',
+                $user,
+                'Risk acceptance approved: ' . ($comments !== '' ? $comments : 'no comments'),
+                // RiskAcceptanceVoter::APPROVE checked the approval tier (manager / CISO / top management).
+                approverAuthorityVerified: true,
+            );
+        } catch (\Throwable $e) {
+            // Nothing was written: drop the in-memory acceptance fields so a later flush in this request cannot store them.
+            if ($this->entityManager->contains($risk)) {
+                $this->entityManager->refresh($risk);
+            }
+            throw $e;
+        }
 
         // A board-level acceptance is a decision of top management (6.1.3 f).
         $tenant = $risk->getTenant();

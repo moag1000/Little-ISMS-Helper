@@ -397,6 +397,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
+     * A user printed where text is expected (a template, a form label, a message parameter) shows the name.
+     * Without this every forgotten `.fullName` ends in "Object of class User could not be converted to string".
+     */
+    public function __toString(): string
+    {
+        $name = trim($this->getFullName());
+
+        return $name !== '' ? $name : (string) $this->email;
+    }
+
+    /**
      * Read-only accessor for the canonical {@see Person} record linked
      * to this User. Returns null when no Person profile exists yet.
      *

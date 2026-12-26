@@ -123,7 +123,7 @@
                     {% for incident in incidents %}
                     <tr class="fa-table__row">
                         <td class="fa-table__cell">{{ incident.title }}</td>
-                        <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--warning">{{ incident.severity }}</span></td>
+                        <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--warning">{{ incident.severity ? ('incident.severity.' ~ incident.severity.value)|trans({}, 'incident') : '—' }}</span></td>
                         <td class="fa-table__cell">{{ incident.detectedAt|fa_date }}</td>
                         <td class="fa-table__cell fa-table__cell--actions">
                             <a href="{{ path('app_authority_notification_incident_pdf', {_locale: app.request.locale, incidentId: incident.id, authorityKey: 'bsi_meldestelle'}) }}"
