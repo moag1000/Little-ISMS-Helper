@@ -6,6 +6,7 @@ namespace App\Service;
 
 use App\Entity\Tenant;
 use App\Entity\User;
+use App\Http\PageAccess;
 use App\Repository\GuidedTourStepOverrideRepository;
 use App\Repository\RiskRepository;
 use App\Security\Persona\Persona;
@@ -89,6 +90,7 @@ final class GuidedTourService
         private readonly ?UrlGeneratorInterface $urlGenerator = null,
         private readonly ?RequestStack $requestStack = null,
         private readonly ?RiskRepository $riskRepository = null,
+        private readonly ?PageAccess $pageAccess = null,
     ) {
     }
 
@@ -201,6 +203,21 @@ final class GuidedTourService
     }
 
     /**
+     * The steps the logged-in person can walk: a step whose page would answer
+     * "access denied" is left out ({@see PageAccess}). Every tour can be started
+     * by everyone (/help/tour), so the filter is here and not in the menus.
+     *
+     * @return list<array{id: string, target: string|null, title_key: string, body_key: string, url: string|null, placement: string}>
+     */
+    public function walkableStepsFor(string $tourId): array
+    {
+        return array_values(array_filter(
+            $this->stepsFor($tourId),
+            fn (array $step): bool => $step['url'] === null || ($this->pageAccess?->allows($step['url']) ?? true),
+        ));
+    }
+
+    /**
      * Extra-Stopps die nur hinzugefügt werden, wenn das jeweilige Modul
      * aktiv ist. Translation-Keys liegen unter `guided_tour.modules.*`.
      *
@@ -252,17 +269,19 @@ final class GuidedTourService
     private function cmSteps(): array
     {
         $dashboard = $this->urlFor('app_dashboard');
+        $frameworks = $this->urlFor('app_compliance_index');
         $mapping = $this->urlFor('app_compliance_mapping_hub');
         $reuse = $this->urlFor('app_data_reuse_hub');
+        $seedReview = $this->urlFor('app_compliance_mapping_seed_review');
         return [
             ['id' => 'welcome', 'icon' => 'ui-stars', 'target' => null, 'title_key' => 'guided_tour.cm.step.welcome.title', 'body_key' => 'guided_tour.cm.step.welcome.body', 'url' => $dashboard, 'placement' => 'center'],
             // module: compliance — framework-dashboard only meaningful when compliance module active
-            ['id' => 'framework-dashboard', 'module' => 'compliance', 'icon' => 'nav-dashboard', 'target' => null, 'title_key' => 'guided_tour.cm.step.framework_dashboard.title', 'body_key' => 'guided_tour.cm.step.framework_dashboard.body', 'url' => $dashboard, 'placement' => 'center'],
+            ['id' => 'framework-dashboard', 'module' => 'compliance', 'icon' => 'nav-dashboard', 'target' => null, 'title_key' => 'guided_tour.cm.step.framework_dashboard.title', 'body_key' => 'guided_tour.cm.step.framework_dashboard.body', 'url' => $frameworks, 'placement' => 'center'],
             // module: compliance — mapping-hub requires compliance module
             ['id' => 'mapping-hub', 'module' => 'compliance', 'icon' => 'nav-process', 'target' => null, 'title_key' => 'guided_tour.cm.step.mapping_hub.title', 'body_key' => 'guided_tour.cm.step.mapping_hub.body', 'url' => $mapping, 'placement' => 'center'],
             // module: compliance — data-reuse-hub requires compliance module
             ['id' => 'reuse-hub', 'module' => 'compliance', 'icon' => 'util-refresh', 'target' => null, 'title_key' => 'guided_tour.cm.step.reuse_hub.title', 'body_key' => 'guided_tour.cm.step.reuse_hub.body', 'url' => $reuse, 'placement' => 'center'],
-            ['id' => 'seed-review', 'icon' => 'status-ok', 'target' => null, 'title_key' => 'guided_tour.cm.step.seed_review.title', 'body_key' => 'guided_tour.cm.step.seed_review.body', 'url' => $dashboard, 'placement' => 'center'],
+            ['id' => 'seed-review', 'module' => 'compliance', 'icon' => 'status-ok', 'target' => null, 'title_key' => 'guided_tour.cm.step.seed_review.title', 'body_key' => 'guided_tour.cm.step.seed_review.body', 'url' => $seedReview, 'placement' => 'center'],
         ];
     }
 
@@ -275,7 +294,7 @@ final class GuidedTourService
         return [
             ['id' => 'welcome', 'icon' => 'nav-shield-lock', 'target' => null, 'title_key' => 'guided_tour.ciso.step.welcome.title', 'body_key' => 'guided_tour.ciso.step.welcome.body', 'url' => $cisoDash, 'placement' => 'center'],
             ['id' => 'board-export', 'icon' => 'nav-file-earmark-text', 'target' => null, 'title_key' => 'guided_tour.ciso.step.board_export.title', 'body_key' => 'guided_tour.ciso.step.board_export.body', 'url' => $managementReports, 'placement' => 'center'],
-            ['id' => 'health-score', 'icon' => 'nav-heart-pulse', 'target' => null, 'title_key' => 'guided_tour.ciso.step.health_score.title', 'body_key' => 'guided_tour.ciso.step.health_score.body', 'url' => $cisoDash, 'placement' => 'center'],
+            ['id' => 'key-figures', 'icon' => 'nav-heart-pulse', 'target' => null, 'title_key' => 'guided_tour.ciso.step.key_figures.title', 'body_key' => 'guided_tour.ciso.step.key_figures.body', 'url' => $cisoDash, 'placement' => 'center'],
             // module: analytics — framework matrix is gated behind the analytics module
             ['id' => 'framework-matrix', 'module' => 'analytics', 'icon' => 'nav-grid', 'target' => null, 'title_key' => 'guided_tour.ciso.step.framework_matrix.title', 'body_key' => 'guided_tour.ciso.step.framework_matrix.body', 'url' => $frameworks, 'placement' => 'center'],
         ];
@@ -305,7 +324,7 @@ final class GuidedTourService
             ['id' => 'incidents', 'module' => 'incidents', 'icon' => 'status-warning', 'target' => null, 'title_key' => 'guided_tour.isb.step.incidents.title', 'body_key' => 'guided_tour.isb.step.incidents.body', 'url' => $incidents, 'placement' => 'center'],
             // workflows module: core (workflows are always available with core)
             ['id' => 'workflows', 'module' => 'core', 'icon' => 'nav-process', 'target' => null, 'title_key' => 'guided_tour.isb.step.workflows.title', 'body_key' => 'guided_tour.isb.step.workflows.body', 'url' => $workflows, 'placement' => 'center'],
-            // audit-log: no module gate (access is role-gated ROLE_AUDITOR/ROLE_ADMIN, not module-gated)
+            // audit-log: no module gate (ROLE_ADMIN only: walkableStepsFor() leaves it out for everybody else)
             ['id' => 'audit-log', 'icon' => 'nav-journal-text', 'target' => null, 'title_key' => 'guided_tour.isb.step.audit_log.title', 'body_key' => 'guided_tour.isb.step.audit_log.body', 'url' => $auditLog, 'placement' => 'center'],
             // Wave-1 pages: what is due (My Day), context + registers (4.1–7.4), recurring duties, suggestions
             ['id' => 'my-day', 'icon' => 'ui-inbox', 'target' => null, 'title_key' => 'guided_tour.isb.step.my_day.title', 'body_key' => 'guided_tour.isb.step.my_day.body', 'url' => $myDay, 'placement' => 'center'],
@@ -334,12 +353,10 @@ final class GuidedTourService
     {
         $auditorDash = $this->urlFor('app_dashboard_auditor');
         $documents = $this->urlFor('app_document_index');
-        $auditLog = $this->urlFor('app_audit_log_index');
         $auditPackage = $this->urlFor('app_certification_bundle_index');
         return [
             ['id' => 'welcome', 'icon' => 'ui-search', 'target' => null, 'title_key' => 'guided_tour.auditor.step.welcome.title', 'body_key' => 'guided_tour.auditor.step.welcome.body', 'url' => $auditorDash, 'placement' => 'center'],
             ['id' => 'documents', 'icon' => 'nav-file-earmark-text', 'target' => null, 'title_key' => 'guided_tour.auditor.step.documents.title', 'body_key' => 'guided_tour.auditor.step.documents.body', 'url' => $documents, 'placement' => 'center'],
-            ['id' => 'audit-log', 'icon' => 'nav-journal-text', 'target' => null, 'title_key' => 'guided_tour.auditor.step.audit_log.title', 'body_key' => 'guided_tour.auditor.step.audit_log.body', 'url' => $auditLog, 'placement' => 'center'],
             ['id' => 'audit-package', 'icon' => 'nav-download', 'target' => null, 'title_key' => 'guided_tour.auditor.step.audit_package.title', 'body_key' => 'guided_tour.auditor.step.audit_package.body', 'url' => $auditPackage, 'placement' => 'center'],
         ];
     }
@@ -517,7 +534,7 @@ final class GuidedTourService
      * von Grund auf erklären und alle 4 Hub-Workflow-Ziele abdecken:
      *   1. what-is-mapping  → Hub (Einstieg)
      *   2. why-reuse        → Hub (Vererbungs-Nutzen)
-     *   3. seeds            → app_compliance_mapping_seeds_index (Laden)
+     *   3. seeds            → app_compliance_mapping_seed_review (Prüfen)
      *   4. read-coverage    → app_mapping_quality_dashboard (Coverage lesen)
      *   5. quality          → app_mapping_quality_dashboard (Confidence vs. MQS)
      *   6. gaps             → app_mapping_quality_gaps (Mappen / Lücken)
@@ -534,7 +551,7 @@ final class GuidedTourService
     private function mappingSteps(): array
     {
         $hub        = $this->urlFor('app_compliance_mapping_hub');
-        $seeds      = $this->urlFor('app_compliance_mapping_seeds_index');
+        $seeds      = $this->urlFor('app_compliance_mapping_seed_review');
         $quality    = $this->urlFor('app_mapping_quality_dashboard');
         $gaps       = $this->urlFor('app_mapping_quality_gaps');
         $cross      = $this->urlFor('app_compliance_cross_framework');
@@ -632,9 +649,11 @@ final class GuidedTourService
 
     /**
      * Metadaten für eine Tour (Anzahl Steps, ungefähre Dauer).
-     * Für Banner, Launcher, Completion-Report.
+     * Für Banner, Launcher, Completion-Report. step_count zählt alle Schritte
+     * (Handzettel, Administration), walkable_count die, die der angemeldete
+     * Nutzer gehen kann ({@see walkableStepsFor()}).
      *
-     * @return array{id: string, label_key: string, description_key: string, step_count: int, duration_min: int}
+     * @return array{id: string, label_key: string, description_key: string, step_count: int, walkable_count: int, duration_min: int}
      */
     public function metaFor(string $tourId): array
     {
@@ -644,6 +663,7 @@ final class GuidedTourService
             'label_key' => "guided_tour.{$tourId}.meta.label",
             'description_key' => "guided_tour.{$tourId}.meta.description",
             'step_count' => count($steps),
+            'walkable_count' => count($this->walkableStepsFor($tourId)),
             'duration_min' => match ($tourId) {
                 self::TOUR_JUNIOR => 5,
                 self::TOUR_CM => 3,
@@ -665,7 +685,7 @@ final class GuidedTourService
     /**
      * Liste aller verfügbaren Touren mit Meta — für Role-Picker.
      *
-     * @return list<array{id: string, label_key: string, description_key: string, step_count: int, duration_min: int}>
+     * @return list<array{id: string, label_key: string, description_key: string, step_count: int, walkable_count: int, duration_min: int}>
      */
     public function allMeta(): array
     {
