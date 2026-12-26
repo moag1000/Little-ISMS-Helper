@@ -1,4 +1,11 @@
 privacy:
+    ui_text:
+        pa_validation_errors: 'This processing activity has %count% validation error(s):'
+        dsr_eyebrow: 'GDPR · Art. 12-22 · Data subject rights'
+        notify_method_email: 'Email'
+        notify_method_web_portal: 'Web portal'
+        notify_method_phone: 'Phone'
+        notify_method_letter: 'Registered letter'
     data_retention:
         overview:
             title: 'Upcoming deletions'

@@ -1,0 +1,121 @@
+table,column,label,type,concept,allowed_values
+B_01.01,c0010,Rows,s,,0
+B_01.01,c0020,Name of the entity,s,eba_met:qCDF,0
+B_01.01,c0030,Country of the entity,e,eba_met_3.5:ei1555,251
+B_01.01,c0040,Type of entity,e,eba_met_3.5:ei1552,22
+B_01.01,c0050,Competent Authority,s,eba_met:si1131,0
+B_01.01,c0060,Date of the reporting,d,eba_met:di1554,0
+B_01.02,c0010,Rows,s,,0
+B_01.02,c0020,Name of the entity,s,eba_met:qCDF,0
+B_01.02,c0030,Country of the entity,e,eba_met_3.5:ei1555,251
+B_01.02,c0040,Type of entity,e,eba_met_3.5:ei1426,24
+B_01.02,c0050,Hierarchy of the entity within the group (where applicable),e,eba_met_3.5:ei1558,5
+B_01.02,c0060,LEI of the direct parent undertaking of the entity,s,eba_met:qNNO,0
+B_01.02,c0070,Date of last update,d,eba_met:di1428,0
+B_01.02,c0080,Date of integration in the Register of information,d,eba_met:di1429,0
+B_01.02,c0090,Date of deletion in the Register of information,d,eba_met:di1430,0
+B_01.02,c0100,Currency,e,eba_met_3.5:ei1559,166
+B_01.02,c0110,Value of total assets - of the financial entity,m,eba_met:mi1561,0
+B_01.03,c0010,Rows,s,,0
+B_01.03,c0020,Rows,s,,0
+B_01.03,c0030,Name of the branch,s,eba_met:qCDF,0
+B_01.03,c0040,Country of the branch,e,eba_met_3.5:ei1556,251
+B_02.01,c0010,Rows,s,,0
+B_02.01,c0020,Type of contractual arrangement,e,eba_met_3.5:ei1418,3
+B_02.01,c0030,Overarching contractual arrangement reference number,s,eba_met:si1422,0
+B_02.01,c0040,Currency of the amount reported in RT.02.01.0050,e,eba_met_3.5:ei1559,166
+B_02.01,c0050,Annual expense or estimated cost of the contractual arrangement for the past year,m,eba_met:mi1310,0
+B_02.02,c0010,Rows,s,,0
+B_02.02,c0020,Rows,s,,0
+B_02.02,c0030,Rows,s,,0
+B_02.02,c0040,Type of code to identify the ICT third-party service provider,e,eba_met_4.0:qNMX,6
+B_02.02,c0050,Rows,s,,0
+B_02.02,c0060,Rows,e,,19
+B_02.02,c0070,Start date of the contractual arrangement,d,eba_met:di1431,0
+B_02.02,c0080,End date of the contractual arrangement,d,eba_met:di1432,0
+B_02.02,c0090,Reason of the termination or ending of the contractual arrangement,e,eba_met_3.5:ei1419,6
+B_02.02,c0100,Notice period for the financial entity making use of the ICT service(s),i,eba_met:ii1712,0
+B_02.02,c0110,Notice period for the ICT third-party service provider,i,eba_met:ii1712,0
+B_02.02,c0120,Country of the governing law of the contractual arrangement,e,eba_met_3.5:ei1355,251
+B_02.02,c0130,Rows,e,,252
+B_02.02,c0140,Storage of data,e,eba_met_3.5:ei1396,2
+B_02.02,c0150,Rows,e,,252
+B_02.02,c0160,Rows,e,,252
+B_02.02,c0170,Sensitiveness of the data stored by the ICT third-party service provider,e,eba_met_3.5:ei1499,3
+B_02.02,c0180,Level of reliance on the ICT service supporting the critical or important function.,e,eba_met_3.5:ei1498,4
+B_02.03,c0010,Rows,s,,0
+B_02.03,c0020,Rows,s,,0
+B_02.03,c0030,Link,t,eba_met:qAMI,0
+B_03.01,c0010,Rows,s,,0
+B_03.01,c0020,Rows,s,,0
+B_03.01,c0030,Link,t,eba_met:qAMI,0
+B_03.02,c0010,Rows,s,,0
+B_03.02,c0020,Rows,s,,0
+B_03.02,c0030,Type of code to identify the ICT third-party service provider,e,eba_met_4.0:qNMX,6
+B_03.03,c0010,Rows,s,,0
+B_03.03,c0020,Rows,s,,0
+B_03.03,c0031,Link,t,eba_met:qAMI,0
+B_04.01,c0010,Rows,s,,0
+B_04.01,c0020,Rows,s,,0
+B_04.01,c0030,Nature of the entity making use of the ICT service(s),e,eba_met_3.5:ei1510,2
+B_04.01,c0040,Rows,s,,0
+B_05.01,c0010,Rows,s,,0
+B_05.01,c0020,Type of code to identify the ICT third-party service provider,e,eba_met_4.0:qNMX,6
+B_05.01,c0030,Additional identification code of ICT third-party service provider,s,eba_met:qICM,0
+B_05.01,c0040,Type of additional identification code of the ICT third-party service provider,e,eba_met_4.0:qNMZ,6
+B_05.01,c0050,Legal name of the ICT third-party service provider,s,eba_met:qCDF,0
+B_05.01,c0060,Name of the ICT third-party service provider in Latin alphabet,s,eba_met:qNMV,0
+B_05.01,c0070,Type of person of the ICT third-party service provider,e,eba_met_3.5:ei1427,2
+B_05.01,c0080,Country of the ICT third-party service provider’s headquarters,e,eba_met_3.5:ei1555,251
+B_05.01,c0090,Currency of the amount reported in RT.05.01.0070,e,eba_met_3.5:ei1559,166
+B_05.01,c0100,Total annual expense or estimated cost of the ICT third-party service  provider,m,eba_met:mi1310,0
+B_05.01,c0110,Identification code of the ICT third-party service provider’s ultimate parent undertaking,s,eba_met:si1454,0
+B_05.01,c0120,Type of code to identify the ICT third-party service provider’s ultimate parent undertaking,e,eba_met_4.0:qNMZ,6
+B_05.02,c0010,Rows,s,,0
+B_05.02,c0020,Rows,e,,19
+B_05.02,c0030,Rows,s,,0
+B_05.02,c0040,Type of code to identify the ICT third-party service provider,e,eba_met_4.0:qNMX,6
+B_05.02,c0050,Rows,i,,0
+B_05.02,c0060,Rows,s,,0
+B_05.02,c0070,Type of code to identify the recipient of sub-contracted ICT services,e,eba_met_4.0:qNMY,6
+B_06.01,c0010,Rows,s,,0
+B_06.01,c0020,Licenced activity,e,eba_met_4.0:ei1494,131
+B_06.01,c0030,Function name,s,eba_met:si1711,0
+B_06.01,c0040,Rows,s,,0
+B_06.01,c0050,Criticality or importance assessment,e,eba_met_3.5:ei1416,3
+B_06.01,c0060,Reasons for criticality or importance,s,eba_met:si1304,0
+B_06.01,c0070,Date of the last assessment of criticality or importance,d,eba_met:di1442,0
+B_06.01,c0080,Recovery time objective of the function,i,eba_met:ii1560,0
+B_06.01,c0090,Recovery point objective of the function,i,eba_met:ii1601,0
+B_06.01,c0100,Impact of discontinuing the function,e,eba_met_3.5:ei1531,4
+B_07.01,c0010,Rows,s,,0
+B_07.01,c0020,Rows,s,,0
+B_07.01,c0030,Type of code to identify the ICT third-party service provider,e,eba_met_4.0:qNMX,6
+B_07.01,c0040,Rows,e,,19
+B_07.01,c0050,Substitutability of the ICT third-party service provider,e,eba_met_3.5:ei1527,4
+B_07.01,c0060,Reason if the ICT third-party service provider is considered not substitutable or difficult to be substitutable,e,eba_met_3.5:ei1528,3
+B_07.01,c0070,Date of the last audit on the ICT third-party service provider,d,eba_met:di1441,0
+B_07.01,c0080,Existence of an exit plan,e,eba_met_3.5:ei1414,2
+B_07.01,c0090,Possibility of reintegration of the contracted ICT service,e,eba_met_4.0:ei1529,4
+B_07.01,c0100,Impact of discontinuing the ICT services,e,eba_met_3.5:ei1530,4
+B_07.01,c0110,Are there alternative ICT third-party service providers identified?,e,eba_met_3.5:ei1415,3
+B_07.01,c0120,Identification of alternative ICT TPP,s,eba_met:si1421,0
+B_99.01,c0010,Standalone arrangement,s,eba_met:si1557,0
+B_99.01,c0020,Overarching arrangement,s,eba_met:si1557,0
+B_99.01,c0030,Subsequent or associated arrangement,s,eba_met:si1557,0
+B_99.01,c0040,Low,s,eba_met:si1557,0
+B_99.01,c0050,Medium,s,eba_met:si1557,0
+B_99.01,c0060,High,s,eba_met:si1557,0
+B_99.01,c0070,Low,s,eba_met:si1557,0
+B_99.01,c0080,Medium,s,eba_met:si1557,0
+B_99.01,c0090,High,s,eba_met:si1557,0
+B_99.01,c0100,Not substitutable,s,eba_met:si1557,0
+B_99.01,c0110,Highly complex substitutability,s,eba_met:si1557,0
+B_99.01,c0120,Medium complexity in terms of substitutability,s,eba_met:si1557,0
+B_99.01,c0130,Easily substitutable,s,eba_met:si1557,0
+B_99.01,c0140,Easy,s,eba_met:si1557,0
+B_99.01,c0150,Difficult,s,eba_met:si1557,0
+B_99.01,c0160,Highly complex,s,eba_met:si1557,0
+B_99.01,c0170,Low,s,eba_met:si1557,0
+B_99.01,c0180,Medium,s,eba_met:si1557,0
+B_99.01,c0190,High,s,eba_met:si1557,0

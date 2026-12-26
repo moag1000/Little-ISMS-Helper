@@ -6,127 +6,203 @@ namespace App\Tests\Service\Authority;
 
 use App\Entity\Supplier;
 use App\Entity\Tenant;
-use App\Repository\AssetRepository;
-use App\Repository\DoraExitPlanRepository;
 use App\Repository\SupplierRepository;
+use App\Service\Authority\DoraRoiCodeLists;
 use App\Service\Authority\DoraRoiCsvExporter;
+use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
 /**
- * Unit tests for the F30 xBRL-CSV (OIM) exporter — the ESA-mandated submission
- * format. Covers per-template table emission, header datapoint codes, CSV
- * quoting, provider rows, payload-hash determinism, and a valid ZIP package.
+ * The register package has to pass the ESA technical checks (structure, file names, headers,
+ * filing indicators, keys), so these tests read the ZIP the way the portal does.
  */
 #[AllowMockObjectsWithoutExpectations]
 final class DoraRoiCsvExporterTest extends TestCase
 {
+    private const string LEI = '529900T8BM49AURSDO55';
+
     private Tenant $tenant;
     private SupplierRepository $supplierRepo;
-    private AssetRepository $assetRepo;
-    private DoraExitPlanRepository $exitPlanRepo;
+    private DoraRoiCodeLists $lists;
+    private DateTimeImmutable $now;
 
     protected function setUp(): void
     {
         $this->tenant = new Tenant();
         $this->tenant->setName('ACME Bank');
-
+        $this->tenant->setLeiCode(self::LEI);
+        $this->tenant->setAddressCountry('DE');
+        $this->now = new DateTimeImmutable('2026-03-10 09:15:30.123456');
+        $this->lists = new DoraRoiCodeLists(__DIR__ . '/../../../config/dora_roi');
         $this->supplierRepo = $this->createMock(SupplierRepository::class);
-        $this->assetRepo    = $this->createMock(AssetRepository::class);
-        $this->exitPlanRepo = $this->createMock(DoraExitPlanRepository::class);
         $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([]);
-        $this->assetRepo->method('findByTenantAndDoraRelevant')->willReturn([]);
-        $this->exitPlanRepo->method('findByTenantAndDoraRelevant')->willReturn([]);
     }
 
     private function exporter(): DoraRoiCsvExporter
     {
-        return new DoraRoiCsvExporter($this->supplierRepo, $this->assetRepo, $this->exitPlanRepo);
+        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists);
     }
 
-    #[Test]
-    public function emitsAllEsaTemplateTables(): void
+    private function supplier(string $name, ?string $lei, ?string $country = 'IE'): Supplier
     {
-        $tables = $this->exporter()->generateTables($this->tenant);
+        $s = new Supplier();
+        $s->setName($name);
+        $s->setLeiCode($lei);
+        $s->setCountryOfHeadOffice($country);
 
-        foreach (['b_01.01.csv', 'b_02.01.csv', 'b_02.02.csv', 'b_03.01.csv', 'b_03.02.csv', 'b_03.03.csv', 'rt_06.csv'] as $name) {
-            self::assertArrayHasKey($name, $tables, "Missing ESA template table: $name");
+        return $s;
+    }
+
+    /** @return array<string, string> path => content */
+    private function unzip(): array
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'roi-test-');
+        file_put_contents($tmp, $this->exporter()->generateZip($this->tenant, $this->now));
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($tmp));
+        $files = [];
+        for ($i = 0; $i < $zip->numFiles; ++$i) {
+            $files[(string) $zip->getNameIndex($i)] = (string) $zip->getFromIndex($i);
         }
-        self::assertArrayHasKey('META-INF/reportPackage.json', $tables);
+        $zip->close();
+        unlink($tmp);
+
+        return $files;
     }
 
     #[Test]
-    public function b0101CarriesDatapointCodeHeaders(): void
+    public function packageNameFollowsTheEsaSchemeWithStandOfThePreviousYear(): void
     {
-        $tables = $this->exporter()->generateTables($this->tenant);
-
-        self::assertStringContainsString('B_01.01.0010', $tables['b_01.01.csv']);
-        self::assertStringContainsString('B_01.01.0040', $tables['b_01.01.csv']);
-        // Currency defaults to EUR when the tenant has none set.
-        self::assertStringContainsString('EUR', $tables['b_01.01.csv']);
+        self::assertSame(
+            self::LEI . '.IND_DE_DORA010100_DORA_2025-12-31_20260310091530123',
+            $this->exporter()->packageName($this->tenant, $this->now),
+        );
     }
 
     #[Test]
-    public function referenceDateIsYearEndOfThePreviousYear(): void
+    public function zipHasRootFolderNamedLikeTheZipWithReportsAndMetaInf(): void
     {
-        $tables = $this->exporter()->generateTables($this->tenant);
-        $expected = (new \DateTimeImmutable())->modify('-1 year')->format('Y') . '-12-31';
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+        $files = $this->unzip();
 
-        self::assertStringContainsString($expected, $tables['b_01.01.csv']);
-        self::assertStringContainsString('"referenceDate": "' . $expected . '"', $tables['META-INF/reportPackage.json']);
+        foreach (['META-INF/reportPackage.json', 'reports/report.json', 'reports/parameters.csv', 'reports/FilingIndicators.csv', 'reports/b_01.01.csv'] as $path) {
+            self::assertArrayHasKey($root . '/' . $path, $files, $path);
+        }
+        foreach (array_keys($files) as $path) {
+            self::assertStringStartsWith($root . '/', $path);
+        }
     }
 
     #[Test]
-    public function manifestReferencesEsaTaxonomyEntryPoint(): void
+    public function parametersMatchTheFileName(): void
     {
-        $tables = $this->exporter()->generateTables($this->tenant);
-        $manifest = $tables['META-INF/reportPackage.json'];
+        $files = $this->unzip();
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+        $lines = preg_split('/\r\n/', trim($files[$root . '/reports/parameters.csv']));
 
-        self::assertStringContainsString('dora/4.0/mod/dora.json', $manifest);
-        self::assertJson($manifest);
+        self::assertSame('name,value', $lines[0]);
+        self::assertSame('entityID,rs:' . self::LEI . '.IND', $lines[1]);
+        self::assertSame('refPeriod,2025-12-31', $lines[2]);
+        self::assertStringContainsString('2025-12-31', $root);
     }
 
     #[Test]
-    public function providerRowIsEmittedAndCsvQuoted(): void
+    public function everyFilingIndicatorIsTrueAlsoForEmptyTemplates(): void
     {
-        $supplier = new Supplier();
-        $supplier->setName('Cloud, Inc.'); // comma forces RFC-4180 quoting
+        $files = $this->unzip();
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+        $lines = preg_split('/\r\n/', trim($files[$root . '/reports/FilingIndicators.csv']));
+
+        self::assertSame('templateID,reported', array_shift($lines));
+        self::assertSame($this->lists->tables(), array_map(static fn (string $l): string => explode(',', $l)[0], $lines));
+        foreach ($lines as $line) {
+            self::assertStringEndsWith(',true', $line);
+        }
+    }
+
+    #[Test]
+    public function tableHeadersAreExactlyTheTaxonomyColumns(): void
+    {
+        $files = $this->unzip();
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+
+        foreach ($this->lists->tables() as $template) {
+            $header = strtok($files[$root . '/reports/' . strtolower($template) . '.csv'], "\r\n");
+            self::assertSame(implode(',', $this->lists->columnsOf($template)), $header, $template);
+        }
+    }
+
+    #[Test]
+    public function entityRowCarriesLeiCountryAndStand(): void
+    {
+        $files = $this->unzip();
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+        $rows = preg_split('/\r\n/', trim($files[$root . '/reports/b_01.01.csv']));
+
+        self::assertSame(self::LEI . ',ACME Bank,eba_GA:DE,,,2025-12-31', $rows[1]);
+    }
+
+    #[Test]
+    public function providerWithLeiIsWrittenAndOneWithoutIsLeftOutAndNamed(): void
+    {
         $this->supplierRepo = $this->createMock(SupplierRepository::class);
-        $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([$supplier]);
+        $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([
+            $this->supplier('Cloud, Inc.', '5493001KJTIIGC8Y1R12'),
+            $this->supplier('No Code Ltd', null),
+        ]);
 
-        $tables = $this->exporter()->generateTables($this->tenant);
+        $build = $this->exporter()->build($this->tenant);
 
-        self::assertStringContainsString('"Cloud, Inc."', $tables['b_02.02.csv']);
-        self::assertStringContainsString('1', $tables['b_02.01.csv']); // provider count = 1
+        self::assertCount(1, $build['tables']['B_05.01']);
+        self::assertSame('5493001KJTIIGC8Y1R12', $build['tables']['B_05.01'][0]['c0010']);
+        self::assertSame('eba_GA:IE', $build['tables']['B_05.01'][0]['c0080']);
+        $reasons = array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $build['gaps']);
+        self::assertContains('missing_provider_lei:No Code Ltd', $reasons);
+        $files = $this->unzip();
+        $root = $this->exporter()->packageName($this->tenant, $this->now);
+        self::assertStringContainsString('"Cloud, Inc."', $files[$root . '/reports/b_05.01.csv']);
+        self::assertStringNotContainsString('No Code Ltd', $files[$root . '/reports/b_05.01.csv']);
+    }
+
+    #[Test]
+    public function everyEnumeratedValueWrittenIsInTheClosedList(): void
+    {
+        $this->supplierRepo = $this->createMock(SupplierRepository::class);
+        $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([$this->supplier('P', '5493001KJTIIGC8Y1R12', 'XX')]);
+        $build = $this->exporter()->build($this->tenant);
+
+        foreach ($build['tables'] as $template => $rows) {
+            foreach ($rows as $row) {
+                foreach ($row as $column => $value) {
+                    if ($this->lists->allowedValues($template, $column) !== [] && $value !== '') {
+                        self::assertTrue($this->lists->isAllowed($template, $column, $value), "$template $column $value");
+                    }
+                }
+            }
+        }
+        // An unknown country is not invented: the cell stays empty and the gap is named.
+        self::assertSame('', $build['tables']['B_05.01'][0]['c0080']);
+    }
+
+    #[Test]
+    public function gapsNameWhatIsMissingInsteadOfPretendingTheRegisterIsComplete(): void
+    {
+        $reasons = array_column($this->exporter()->gaps($this->tenant), 'reason');
+
+        self::assertContains('missing_entity_type', $reasons);
+        self::assertContains('missing_competent_authority', $reasons);
+        self::assertContains('template_not_filled', $reasons);
     }
 
     #[Test]
     public function payloadHashIsDeterministic(): void
     {
-        $a = $this->exporter()->computePayloadHash($this->tenant);
-        $b = $this->exporter()->computePayloadHash($this->tenant);
-
-        self::assertSame($a, $b);
-        self::assertSame(64, strlen($a)); // sha256 hex
-    }
-
-    #[Test]
-    public function generatesValidZipPackage(): void
-    {
-        $bytes = $this->exporter()->generateZip($this->tenant);
-        self::assertNotSame('', $bytes);
-
-        $tmp = tempnam(sys_get_temp_dir(), 'roi-test-');
-        self::assertIsString($tmp);
-        file_put_contents($tmp, $bytes);
-
-        $zip = new ZipArchive();
-        self::assertTrue($zip->open($tmp) === true, 'Exported bytes must be a valid ZIP');
-        self::assertNotFalse($zip->locateName('b_02.02.csv'));
-        self::assertNotFalse($zip->locateName('META-INF/reportPackage.json'));
-        $zip->close();
-        @unlink($tmp);
+        self::assertSame(
+            $this->exporter()->computePayloadHash($this->tenant),
+            $this->exporter()->computePayloadHash($this->tenant),
+        );
     }
 }

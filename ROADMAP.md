@@ -54,7 +54,6 @@ Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund
 - Lieferanten-Controller: Mandantenprüfung ohne Mandant und unbegrenztes `findAll()`.
 - Tests, die eine Lücke festschreiben: `assertTrue(true)` in rund 30 Tests und die Zählungen statt Invarianten in `NistIsoQualityTest`; ComplianceWizardControllerTest nimmt in 13 Fällen 200 oder 302 hin; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
 - Etwa 570 statische Inline-Styles in Templates (Aufwand: mehrere Tage, nur beim Berühren der Seite in Komponenten und Klassen überführen) und 195 von 1014 Pfaden in Doku-Backticks, die es nicht mehr gibt (mit einem Prüflauf listen, dann je Datei bereinigen).
-- Fehlt die Quelldatei eines Massenimports, zeigt die Vorschau eine 500er-Seite statt einer Meldung (Schreibpfad, Stufe 3).
 - Hartkodierte englische Oberflächentexte (rund 100, zum Beispiel in den Seiten zu Zuordnungen, Anforderungen, Gesundheit, Datenpannen) in Übersetzungsschlüssel überführen.
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.

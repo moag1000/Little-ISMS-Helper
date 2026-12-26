@@ -1,4 +1,11 @@
 privacy:
+    ui_text:
+        pa_validation_errors: 'Diese Verarbeitungstätigkeit hat %count% Validierungsfehler:'
+        dsr_eyebrow: 'DSGVO · Art. 12-22 · Betroffenenrechte'
+        notify_method_email: 'E-Mail'
+        notify_method_web_portal: 'Webportal'
+        notify_method_phone: 'Telefon'
+        notify_method_letter: 'Einschreiben'
     data_retention:
         overview:
             title: 'Anstehende Löschungen'

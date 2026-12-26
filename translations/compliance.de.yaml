@@ -1,4 +1,8 @@
 compliance:
+    ui_text:
+        mapping_rationale: 'Begründung der Zuordnung'
+        reviewed_by: 'Geprüft von:'
+        review_date: 'Prüfdatum:'
     auto_mapping:
         success: '%count% neue Mappings zwischen %framework1% und %framework2% erstellt.'
         skipped_suffix: '(%count% bereits vorhanden, übersprungen)'

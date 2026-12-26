@@ -313,7 +313,11 @@ final class BulkImportController extends AbstractController
         $entityTypePascal = $this->toPascalCase($entityType);
 
         // Re-run preview without changing mapping (uses persisted columnMapping)
-        $deltaResult = $this->orchestrator->preview($batch, $batch->getColumnMapping());
+        try {
+            $deltaResult = $this->orchestrator->preview($batch, $batch->getColumnMapping());
+        } catch (ImportFailedException $e) {
+            return $this->sourceUnavailable($e, $entityType, $request);
+        }
 
         $confirmForm = $this->createForm(PreviewConfirmType::class, null);
         $confirmForm->get('batchId')->setData($batchId);
@@ -369,7 +373,11 @@ final class BulkImportController extends AbstractController
         }
 
         // Form validation failed — re-render preview with errors
-        $deltaResult = $this->orchestrator->preview($batch, $batch->getColumnMapping());
+        try {
+            $deltaResult = $this->orchestrator->preview($batch, $batch->getColumnMapping());
+        } catch (ImportFailedException $e) {
+            return $this->sourceUnavailable($e, $entityType, $request);
+        }
 
         $status = ($confirmForm->isSubmitted() && !$confirmForm->isValid())
             ? Response::HTTP_UNPROCESSABLE_ENTITY
@@ -580,5 +588,13 @@ final class BulkImportController extends AbstractController
         }
 
         return array_keys($fields);
+    }
+
+    /** The stored source file is gone (cleaned up, other server): say so and start the import again. */
+    private function sourceUnavailable(ImportFailedException $e, string $entityType, Request $request): Response
+    {
+        $this->addFlash('danger', $this->translator->trans('import.error.parse_failed', ['%message%' => $e->getMessage()], 'data_import'));
+
+        return $this->redirectToRoute('app_bulk_import_index', ['_locale' => $request->getLocale(), 'entityType' => $entityType]);
     }
 }

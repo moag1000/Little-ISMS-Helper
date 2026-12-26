@@ -64,7 +64,7 @@
         {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'warning' } } %}
             {% block alert_body %}
             <div class="fa-alert__title">Compliance Issues</div>
-            <p>This processing activity has {{ compliance_report.validation_errors|length }} validation error(s):</p>
+            <p>{{ 'privacy.ui_text.pa_validation_errors'|trans({'%count%': compliance_report.validation_errors|length}, 'privacy') }}</p>
             <ul>
                 {% for error in compliance_report.validation_errors %}
                     <li>{{ error }}</li>

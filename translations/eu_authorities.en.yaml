@@ -412,3 +412,5 @@ global:
 # Top-level flash for DORA applicability gate (used by DoraComplianceController / DoraRoiController)
 dora:
     not_applicable_to_tenant: 'DORA does not apply to this organization. Set the DORA obligation status under Organization Settings.'
+    roi:
+        package_incomplete: 'Draft, not ready to submit: %count% items are still missing (entity details, providers without LEI, contracts and functions). The file holds only what is recorded.'
