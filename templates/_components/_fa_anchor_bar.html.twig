@@ -15,7 +15,7 @@
 <nav class="fa-anchor-bar" aria-label="{{ 'show.anchor.label'|trans({}, 'messages') }}" data-testid="anchor-bar">
     <ul class="fa-anchor-bar__list">
         {% for item in items %}
-            {% if item.show|default(true) %}
+            {% if (item.show ?? true) %}
                 <li>
                     <a href="#{{ item.id }}" class="fa-anchor-bar__link">
                         {{- item.label -}}

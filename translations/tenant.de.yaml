@@ -318,29 +318,29 @@ corporate:
         parent: Muttergesellschaft
         governance: Governance
     confirm:
-        remove_parent: 'Entfernen Muttergesellschaft'
-    level: Level
+        remove_parent: 'Muttergesellschaft entfernen?'
+    level: 'Ebene %level%'
     granular:
-        title: Titel
-        add_rule: 'Add Rule'
+        title: 'Regeln für einzelne Bereiche'
+        add_rule: 'Regel hinzufügen'
         modal:
-            title: Titel
+            title: 'Regel für einen Bereich'
         field:
             scope: Geltungsbereich
             scope_id: 'Geltungsbereich ID'
         scope:
             control: Maßnahme
-            isms_context: 'Isms Context'
+            isms_context: ISMS-Kontext
             risk: Risiko
             asset: Asset
-            process: Process
+            process: Prozess
         help:
             scope_id: 'Geltungsbereich ID'
-        no_rules: 'No Rules'
+        no_rules: 'Keine Regeln für einzelne Bereiche'
         flash:
-            error: Fehler
+            error: 'Die Regel konnte nicht gespeichert werden'
         confirm:
-            delete: Löschen
+            delete: 'Diese Regel löschen?'
     email:
         title: 'E-Mail-Branding'
         subtitle: 'Absender, Footer und Support-Adresse für E-Mails pro Organisation. Leere Felder erben vom Holding-Parent, dann SystemSettings, dann Default.'

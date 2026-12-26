@@ -738,7 +738,7 @@ export default class extends Controller {
         if (!url && this.entityClassValue) {
             // Short class name (e.g. "Asset") extracted from FQCN for the route param
             const shortClass = this.entityClassValue.split('\\').pop();
-            url = `/admin/tags/bulk/${encodeURIComponent(shortClass)}`;
+            url = `/${document.documentElement.lang || 'de'}/admin/tags/bulk/${encodeURIComponent(shortClass)}`;
         }
 
         if (!url) {

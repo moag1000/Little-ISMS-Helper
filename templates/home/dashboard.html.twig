@@ -647,7 +647,7 @@
     </div>
 
     {# Restore Journey Progress Link (shown when journey has been dismissed) #}
-    {% if not show_journey|default(true) %}
+    {% if not (show_journey ?? true) %}
     <div class="text-center mt-3">
         <form method="post" action="{{ path('app_dashboard_restore_journey') }}" class="d-inline">
             <input type="hidden" name="_token" value="{{ csrf_token('restore_journey') }}">

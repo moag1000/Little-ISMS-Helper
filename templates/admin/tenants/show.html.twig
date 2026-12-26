@@ -296,6 +296,10 @@
                                 <hr>
                                 <div data-controller="tenant-governance"
                                      data-tenant-governance-tenant-id-value="{{ tenant.id }}"
+                                     data-tenant-governance-context-url-value="{{ path('api_corporate_structure_effective_context', {id: tenant.id}) }}"
+                                     data-tenant-governance-propagate-url-value="{{ path('api_corporate_structure_propagate_context', {id: tenant.id}) }}"
+                                     data-tenant-governance-governance-url-value="{{ path('api_corporate_structure_get_governance', {tenantId: tenant.id}) }}"
+                                     data-tenant-governance-tenant-url-template-value="{{ path('tenant_management_show', {id: '__ID__'}) }}"
                                      data-tenant-governance-has-parent-value="{{ tenant.parent ? 'true' : 'false' }}"
                                      data-tenant-governance-no-context-text-value="{{ 'corporate.inheritance.no_context'|trans({}, 'tenant') }}"
                                      data-tenant-governance-inherited-from-text-value="{{ 'corporate.inheritance.inherited_from'|trans({}, 'tenant') }}"

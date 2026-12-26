@@ -26,7 +26,7 @@
     }) }}
 #}
 {% macro render(props) %}
-    {% set _showSection = props.showSection|default(true) %}
+    {% set _showSection = (props.showSection ?? true) %}
     {% set _sectionLabel = props.sectionLabel|default('common.owner_picker.section_label'|trans({}, 'messages')) %}
     {% set _sectionIcon = props.sectionIcon|default('fa-icon--ui-person') %}
 

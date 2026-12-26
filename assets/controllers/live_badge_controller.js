@@ -16,7 +16,7 @@ import { Controller } from '@hotwired/stimulus';
  *
  * Values:
  *   source  — key from the /api/live-counts JSON response (e.g. "my_day")
- *   url     — optional override for poll endpoint (default: /api/live-counts)
+ *   url     — poll endpoint, from path('api_live_counts')
  *   interval — poll interval in ms (default: 30000)
  *
  * Targets:
@@ -34,7 +34,7 @@ export default class extends Controller {
     static targets = ['count'];
     static values = {
         source: String,
-        url: { type: String, default: '/api/live-counts' },
+        url: String,
         interval: { type: Number, default: 30000 },
     };
 

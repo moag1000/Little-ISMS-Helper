@@ -16,10 +16,10 @@
  #}
 {% trans_default_domain 'admin' %}
 
-{% set _watermark_on = style_config.watermark_enabled|default(true) %}
-{% set _show_exec = style_config.show_exec_summary|default(true) %}
-{% set _show_appendix = style_config.show_appendix|default(true) %}
-{% set _show_distribution = style_config.show_distribution_list|default(true) %}
+{% set _watermark_on = (style_config.watermark_enabled ?? true) %}
+{% set _show_exec = (style_config.show_exec_summary ?? true) %}
+{% set _show_appendix = (style_config.show_appendix ?? true) %}
+{% set _show_distribution = (style_config.show_distribution_list ?? true) %}
 {% set _disclaimer = style_config.footer_disclaimer|default('') %}
 {% set _primary = style_config.primary_color|default('#0d6efd') %}
 {% set _secondary = style_config.secondary_color|default('#6c757d') %}

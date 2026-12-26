@@ -230,7 +230,7 @@
             </div>
             {# MRIS-Filter gegated on tenant opt-in
                (mris.kpis_enabled). MRIS is a tenant-scoped custom framework. #}
-            {% if mrisEnabled|default(true) %}
+            {% if (mrisEnabled ?? true) %}
             <div class="col-md-4">
                 <label for="mris-filter" class="form-label">{{ 'soa.filter.mris'|trans({}, 'soa') }}
                     <small class="text-muted" title="{{ 'soa.mris.source_attribution'|trans({}, 'soa') }}">ⓘ</small>
@@ -291,7 +291,7 @@
                     <th scope="col" class="fa-table__th" style="min-width: 100px;">{{ 'soa.table.control_id'|trans({}, 'soa') }}</th>
                     <th scope="col" class="fa-table__th" style="min-width: 250px;">{{ 'soa.table.name'|trans({}, 'soa') }}</th>
                     <th scope="col" class="fa-table__th" style="min-width: 120px;">{{ 'soa.table.category'|trans({}, 'soa') }}</th>
-                    {% if mrisEnabled|default(true) %}
+                    {% if (mrisEnabled ?? true) %}
                     <th scope="col" class="fa-table__th fa-table__th--center" style="min-width: 130px;" title="{{ 'soa.table.mris_help'|trans({}, 'soa') }}" data-tour="mris-soa-column">{{ 'soa.table.mris'|trans({}, 'soa') }}</th>
                     {% endif %}
                     <th scope="col" class="fa-table__th fa-table__th--center" style="min-width: 100px;">{{ 'soa.table.applicable'|trans({}, 'soa') }}</th>
@@ -322,7 +322,7 @@
                     <td class="fa-table__cell">
                         {% include '_components/_badge.html.twig' with { variant: 'info', content: ('soa.category.' ~ control.category)|trans({}, 'soa') } %}
                     </td>
-                    {% if mrisEnabled|default(true) %}
+                    {% if (mrisEnabled ?? true) %}
                     <td class="fa-table__cell fa-table__cell--center">
                         {% set mrisLocale = app.request.locale|default('de') %}
                         {% if control.mythosResilience == 'standfest' %}
