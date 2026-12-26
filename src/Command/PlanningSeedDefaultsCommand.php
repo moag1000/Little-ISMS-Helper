@@ -84,6 +84,12 @@ final class PlanningSeedDefaultsCommand extends Command
             : $tenantRepo->findAll();
 
         if ($tenants === []) {
+            // A named tenant that does not exist is a failure; "nothing to seed" is only the empty instance.
+            if ($tenantId !== null) {
+                $io->error(sprintf('No tenant with id %s.', (string) $tenantId));
+
+                return Command::FAILURE;
+            }
             $io->warning('No matching tenant found.');
             return Command::SUCCESS;
         }

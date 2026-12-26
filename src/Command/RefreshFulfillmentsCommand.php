@@ -40,6 +40,12 @@ final class RefreshFulfillmentsCommand
             ? array_filter([$this->tenantRepository->find($tenant)])
             : $this->tenantRepository->findActive();
 
+        if ($tenant !== null && $tenants === []) {
+            $io->error(sprintf('No organisation with id %d.', $tenant));
+
+            return Command::FAILURE;
+        }
+
         $rows = [];
         foreach ($tenants as $t) {
             $r = $this->derivation->refreshTenant($t);
