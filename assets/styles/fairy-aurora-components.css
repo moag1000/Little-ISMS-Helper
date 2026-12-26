@@ -827,6 +827,13 @@ select.fa-cyber-input__field {
     box-shadow: 0 4px 16px -8px rgb(0, 0, 0, 0.3); /* design-spec: entity card hover clipped shadow */
 }
 
+/* A hover lift (transform) makes the card the containing block of fixed children: a decision modal opened from inside a
+   card or list card was clipped to it and overlapped the rows. An open modal switches the lift off. */
+.fa-entity-card:has(.fa-modal.is-open),
+.card:has(.fa-modal.is-open) {
+    transform: none;
+}
+
 /* Linke Akzent-Leiste optional (für Entity-Type) */
 .fa-entity-card--finding       { border-left: 3px solid var(--warning); }
 .fa-entity-card--nonconformity { border-left: 3px solid var(--danger); }

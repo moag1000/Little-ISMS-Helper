@@ -476,6 +476,7 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
             // Duty keys, register types, suggestion kinds and workflow steps decide who is reminded: pick the actor's.
             'recurring_duty' => new RecurringDuty($tenant, $this->dutyKeyFor($actor, $tenant, $holderActor), 12, new \DateTimeImmutable('+3 days')),
             'suggestions' => $this->suggestionFor($actor, $tenant),
+            'delivered_evidence' => $this->deliveredEvidence($tenant, $factory),
             'workflow' => $this->workflowInstanceFor($actor, $tenant, $factory),
             default => $factory->create($this->itemClass($source), $tenant, 'dlr'),
         };
@@ -566,6 +567,16 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
             }
         }
         throw new \RuntimeException('no suggestion kind is decided by ' . $actor);
+    }
+
+    /** An accepted evidence delivery about a control: the reminder opens that control's page. */
+    private function deliveredEvidence(Tenant $tenant, ContractRecordFactory $factory): Suggestion
+    {
+        $control = $this->flushed($factory->create(\App\Entity\Control::class, $tenant, 'dlr'));
+
+        return (new Suggestion($tenant, \App\Service\Suggestion\Kind\EvidenceOfferKind::KEY, SuggestionOrigin::Delivery, 'dlr', 'dlr', 'dlr-' . bin2hex(random_bytes(4))))
+            ->setSubject(\App\Entity\Control::class, (int) $control->getId())
+            ->setPayload(['source' => 'dlr', 'observed_at' => '2025-01-01']);
     }
 
     private function workflowInstanceFor(string $actor, Tenant $tenant, ContractRecordFactory $factory): WorkflowInstance

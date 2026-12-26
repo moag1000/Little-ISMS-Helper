@@ -137,4 +137,24 @@ class SuggestionRepository extends ServiceEntityRepository
 
         return array_fill_keys(array_map('intval', $rows), true);
     }
+
+    /**
+     * Accepted suggestions of one kind, newest decision first.
+     *
+     * @return list<Suggestion>
+     */
+    public function findAcceptedByKind(Tenant $tenant, string $kind): array
+    {
+        return array_values($this->createQueryBuilder('s')
+            ->where('s.tenant = :tenant')
+            ->andWhere('s.kind = :kind')
+            ->andWhere('s.status = :status')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('kind', $kind)
+            ->setParameter('status', SuggestionStatus::Accepted)
+            ->orderBy('s.decidedAt', \SortDirection::Descending)
+            ->addOrderBy('s.id', \SortDirection::Descending)
+            ->getQuery()
+            ->getResult());
+    }
 }

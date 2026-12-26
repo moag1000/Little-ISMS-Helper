@@ -125,6 +125,7 @@ suggestions:
         rule: Rule
         inheritance: Inheritance
         import: Import
+        delivery: Delivery
         ai: AI
     status:
         pending: Open
@@ -242,6 +243,7 @@ suggestions:
             justification: Justification from the risks treated and the requirements of other frameworks (ISO 27001 6.1.3 d).
     text:
         evidence_offer:
+            expired_title: 'Renew evidence for %control%: %source%, as of %date%'
             title: 'Evidence for %control%: %source% (%date%), %result%'
             description: 'Delivered by %source%, checked on %date%, result: %result%. %summary%'
             result:

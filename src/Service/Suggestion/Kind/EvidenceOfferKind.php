@@ -39,8 +39,11 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
 
     public const array RESULTS = ['ok', 'deviation', 'info'];
 
-    /** A statement older than this is not evidence of the current state. */
-    private const string MAX_AGE = '-13 months';
+    /**
+     * How long a delivered statement counts as current: it is refused when older than this at delivery, and an accepted
+     * one reappears for re-verification ({@see \App\Service\Evidence\DeliveredEvidenceSource}) after this time.
+     */
+    public const int VALIDITY_MONTHS = 13;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -56,7 +59,7 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
 
     public function origin(): SuggestionOrigin
     {
-        return SuggestionOrigin::Import;
+        return SuggestionOrigin::Delivery;
     }
 
     public function decisionRoles(): array
@@ -116,7 +119,7 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
         return [
             'instructions' => 'Deliver evidence for this control. Send data as JSON with the keys "source" (the system or script the '
                 . 'statement comes from, e.g. "Identity provider"), "summary" (one to three sentences: what was checked and what was found), '
-                . '"observed_at" (date of the check, YYYY-MM-DD, not in the future, at most 13 months old), "result" (one of '
+                . '"observed_at" (date of the check, YYYY-MM-DD, not in the future, at most ' . self::VALIDITY_MONTHS . ' months old), "result" (one of '
                 . implode(', ', self::RESULTS) . ': ok = control works as stated, deviation = finding, info = context only) and '
                 . 'optionally "reference" (https link to the report or ticket). Send no personal data (no names, mail addresses, account '
                 . 'lists): counts and rates only. A person decides in the suggestion queue; nothing about the control changes before that, '
@@ -138,7 +141,7 @@ final class EvidenceOfferKind extends AbstractSuggestionKind implements Assistan
             : false;
         if ($source === '' || $summary === '' || !in_array($result, self::RESULTS, true)
             || !$observedAt instanceof \DateTimeImmutable || $observedAt->format('Y-m-d') !== trim((string) $data['observed_at'])
-            || $observedAt > new \DateTimeImmutable('today') || $observedAt < new \DateTimeImmutable(self::MAX_AGE)) {
+            || $observedAt > new \DateTimeImmutable('today') || $observedAt < new \DateTimeImmutable('-' . self::VALIDITY_MONTHS . ' months')) {
             return null;
         }
         $reference = null;
