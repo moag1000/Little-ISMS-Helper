@@ -147,8 +147,9 @@ php bin/phpunit tests/Security/
     an MCP JSON-RPC batch counts each message, at most 20 per batch
   - Public token URLs (Trust Center, supplier questionnaire): 60 requests per minute per IP
   - Document upload: 20 uploads per hour per user
-  - Client IPs come from `X-Forwarded-For` only behind trusted proxies (loopback and
-    private networks by default, `SYMFONY_TRUSTED_PROXIES` for public proxies)
+  - Client IPs come from `X-Forwarded-For` only behind trusted proxies (loopback
+    only by default, `SYMFONY_TRUSTED_PROXIES` for a proxy on another machine; the health page names
+    an untrusted sender of forwarded headers)
 - Security event logging for monitoring
 
 ### A05:2021 – Security Misconfiguration ✅

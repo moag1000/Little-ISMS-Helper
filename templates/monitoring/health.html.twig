@@ -540,6 +540,18 @@
                             {% endfor %}
                         {% endif %}
                     </dd>
+
+                    {% set proxy_issues = health_checks.environment.proxy_issues ?? [] %}
+                    <dt class="col-sm-5">{{ 'monitoring.proxy_trust.label'|trans({}, 'monitoring') }}:</dt>
+                    <dd class="col-sm-7">
+                        {% if proxy_issues is empty %}
+                            <i class="fa-icon fa-icon--status-ok" aria-hidden="true"></i> {{ 'monitoring.proxy_trust.ok'|trans({}, 'monitoring') }}
+                        {% else %}
+                            {% for issue in proxy_issues %}
+                                <div class="small"><i class="fa-icon fa-icon--status-warning" aria-hidden="true"></i> {{ issue.key|trans(issue.params, 'monitoring') }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </dd>
                 </dl>
                 {% if address_issues is not empty and is_granted('ADMIN_GLOBAL_OP') %}
                     {% set current_address = app.request.schemeAndHttpHost ~ app.request.basePath %}

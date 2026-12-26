@@ -89,7 +89,8 @@ MAILER_DSN=smtp://user:pass@smtp.example.org:587
   Host-Header bekommt 400. Ohne Shell setzt Admin > Überwachung > Health („… als öffentliche Adresse
   übernehmen“, Super-Admin) beides in `.env.local`.
 - Plesks nginx läuft lokal vor Apache und gilt als vertrauenswürdiger Proxy. `SYMFONY_TRUSTED_PROXIES`
-  braucht man nur bei einem CDN oder Proxy mit öffentlicher IP.
+  braucht man nur bei einem CDN oder Proxy auf einem anderen Rechner. Ohne Eintrag vertraut die
+  Anwendung nur Loopback.
 - Ohne `APP_ENV=prod` startet Symfony im Dev-Modus und sucht die nicht installierte Dev-Abhängigkeit:
   `Class "Symfony\Bundle\DebugBundle\DebugBundle" not found`.
 - Apache-`SetEnv` in Plesk (Zusätzliche Apache-Anweisungen) erreicht nur Web-Requests, nicht den
