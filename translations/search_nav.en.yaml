@@ -132,6 +132,9 @@ search_nav:
     admin_settings_ai:
         label: 'AI settings'
         description: 'Local model or Mistral API for AI suggestions, assistant access (MCP), privacy'
+    admin_settings_entra:
+        label: 'Microsoft Entra ID'
+        description: 'Fetch MFA registration from Entra and propose it as evidence'
     app_dashboard_risk_manager:
         label: 'Risk manager dashboard'
         description: 'Risk posture, treatment plans and due risk acceptances'

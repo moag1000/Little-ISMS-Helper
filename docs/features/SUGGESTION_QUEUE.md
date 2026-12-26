@@ -91,6 +91,20 @@ control's status and the derived fulfilment are not touched. The cascade of re-v
 (`EvidenceCascadeInvalidationService`) is a different trigger (new *version* of a linked document) and stays as it is.
 Origin of the suggestion: `delivery` (chip "Lieferung"); the control's responsible person decides it, like any record.
 
+### The retrieval adapter for Microsoft Entra ID (roadmap 7)
+
+The one exception to "the tool never fetches": `Service\Evidence\Entra\EntraEvidenceRunner` fetches the MFA registration of
+the organisation's Entra directory and hands it over like any sender — `EvidenceOfferKind::draftFromAssistant()` and
+`SuggestionQueue::offer()`, so the same validation, dedup, queue, acceptance and 13-month ageing apply; there is no second
+path. It is off by default and switched on per organisation under Admin > Microsoft Entra ID (`Tenant.settings['entra']`, a
+switch block that a restore never brings in; the client secret is stored AEAD-encrypted and never shown again). The app
+registration needs one read-only application permission, `AuditLog.Read.All`. `GraphClient` is the only door: token at
+`login.microsoftonline.com`, then `GET /v1.0/reports/authenticationMethods/userRegistrationDetails` (paged, `@odata.nextLink`
+only while it stays on `graph.microsoft.com`). The rows are counted and dropped: the statement carries counts of member
+accounts and administrators with a registered second factor, no names. It counts registration, not enforcement (Conditional
+Access is another report) and says so. `ok` = every member account registered, otherwise `deviation`. Runs monthly
+(`app:evidence:entra-fetch`, 05:50 on the 1st) and on "Retrieve now"; a failure is kept as `last_error` (Microsoft's error
+code only) and audit-logged; every successful run is audit-logged with the counts (`evidence.entra_fetch`).
 
 ## Status changes from the assistant (`record.transition`, #1207)
 

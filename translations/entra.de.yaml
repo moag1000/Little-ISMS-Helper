@@ -1,0 +1,38 @@
+entra:
+    title: Microsoft Entra ID
+    subtitle: Holt die MFA-Registrierung selbst ab und legt sie als Nachweis in die Vorschlagsliste. Standardmäßig aus.
+    setup:
+        title: Zugang einrichten
+        intro: 'In Entra eine App-Registrierung anlegen, ihr die Anwendungsberechtigung „AuditLog.Read.All“ geben (nur lesend, Administratorzustimmung) und hier Verzeichnis-ID, Anwendungs-ID und ein Clientgeheimnis eintragen. Mehr braucht der Abruf nicht.'
+        enabled: Abruf für diese Organisation einschalten
+        directory: Verzeichnis-ID (Mandant)
+        directory_help: Eine GUID, wie sie Entra anzeigt.
+        client: Anwendungs-ID (Client)
+        secret: Clientgeheimnis
+        secret_stored: Gespeichert, verschlüsselt. Leer lassen, um es zu behalten.
+        secret_missing: Noch keines gespeichert.
+        clear_secret: Geheimnis löschen
+        control: Maßnahme, zu der der Nachweis gehört
+        control_help: Kennung einer Maßnahme der Organisation, zum Beispiel die zur Authentisierung.
+    run:
+        title: Abrufen
+        intro: 'Der Abruf läuft einmal im Monat von selbst. Hier lässt er sich sofort anstoßen.'
+        button: Jetzt abrufen
+        last: 'Letzter Abruf: %date%.'
+        last_error: 'Fehler: %error%'
+    limits:
+        title: Was der Abruf tut
+        read_only: Nur lesend; es wird nichts in Entra geändert.
+        counts_only: Gespeichert werden nur Zahlen, keine Namen und keine Kontolisten.
+        queue: 'Das Ergebnis kommt als Vorschlag in die Vorschlagsliste; eine Person nimmt es an. Status und Wirksamkeit der Maßnahme ändern sich nie von selbst.'
+        registered_not_enforced: 'Gezählt wird, wer eine zweite Stufe registriert hat, nicht, ob sie erzwungen wird (Richtlinien für bedingten Zugriff sind ein anderer Bericht).'
+    flash:
+        saved: Gespeichert.
+        guid_invalid: Verzeichnis-ID und Anwendungs-ID müssen GUIDs sein.
+        control_unknown: Diese Maßnahme gibt es in der Organisation nicht.
+        incomplete: Zum Einschalten fehlen Angaben (Verzeichnis, Anwendung, Geheimnis, Maßnahme).
+        run_offered: Abgerufen. Der Nachweis wartet in der Vorschlagsliste.
+        run_unchanged: Abgerufen. Derselbe Stand liegt schon in der Vorschlagsliste.
+        run_error: Der Abruf ist fehlgeschlagen. Der Grund steht unten bei „Letzter Abruf“.
+        run_no_control: Die eingetragene Maßnahme gibt es nicht mehr.
+        run_not_ready: Der Abruf ist nicht eingerichtet oder nicht eingeschaltet.

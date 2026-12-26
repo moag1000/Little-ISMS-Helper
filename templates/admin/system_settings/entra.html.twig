@@ -1,0 +1,102 @@
+{% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
+{% import '_components/_fa_cyber_field.html.twig' as _fa_cyber %}
+
+{% block admin_title %}{{ 'entra.title'|trans({}, 'entra') }}{% endblock %}
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('admin_hub_index') }}">{{ 'admin.settings.title'|trans({}, 'admin') }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ 'entra.title'|trans({}, 'entra') }}</li>
+{% endblock %}
+
+{% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'entra.title'|trans({}, 'entra'),
+        subtitle: 'entra.subtitle'|trans({}, 'entra'),
+        actions: [{ label: 'suggestions.page.title'|trans({}, 'suggestions'), href: path('app_suggestion_index'), variant: 'ghost' }],
+    }) }}
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-8">
+            <form method="post" action="{{ path('admin_settings_entra_save') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_settings_entra') }}">
+                <section class="fa-section mb-4">
+                    <div class="fa-section__header">
+                        <h2 class="fa-section__title">{{ 'entra.setup.title'|trans({}, 'entra') }}</h2>
+                    </div>
+                    <div class="fa-section__body">
+                        <p class="small">{{ 'entra.setup.intro'|trans({}, 'entra') }}</p>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" name="enabled" value="1" id="entra_enabled" {{ cfg.enabled ? 'checked' : '' }}>
+                            <label class="form-check-label" for="entra_enabled">{{ 'entra.setup.enabled'|trans({}, 'entra') }}</label>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ _fa_cyber.text('directory_id', { id: 'entra_directory', label: 'entra.setup.directory'|trans({}, 'entra'), value: cfg.directory_id, help: 'entra.setup.directory_help'|trans({}, 'entra') }) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ _fa_cyber.text('client_id', { id: 'entra_client', label: 'entra.setup.client'|trans({}, 'entra'), value: cfg.client_id }) }}
+                            </div>
+                            <div class="col-md-8">
+                                {{ _fa_cyber.text('client_secret', {
+                                    id: 'entra_secret',
+                                    label: 'entra.setup.secret'|trans({}, 'entra'),
+                                    type: 'password',
+                                    extra_attrs: { autocomplete: 'off' },
+                                    help: (cfg.has_secret ? 'entra.setup.secret_stored' : 'entra.setup.secret_missing')|trans({}, 'entra'),
+                                }) }}
+                            </div>
+                            {% if cfg.has_secret %}
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="clear_secret" value="1" id="entra_clear_secret">
+                                        <label class="form-check-label" for="entra_clear_secret">{{ 'entra.setup.clear_secret'|trans({}, 'entra') }}</label>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <div class="col-md-6">
+                                {{ _fa_cyber.text('control_id', { id: 'entra_control', label: 'entra.setup.control'|trans({}, 'entra'), value: cfg.control_id, help: 'entra.setup.control_help'|trans({}, 'entra') }) }}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="d-flex gap-2 mb-4">
+                    <button type="submit" class="fa-cyber-btn fa-cyber-btn--primary">
+                        <i class="fa-icon fa-icon--ui-save" aria-hidden="true"></i> {{ 'common.save'|trans({}, 'messages') }}
+                    </button>
+                </div>
+            </form>
+
+            <section class="fa-section mb-4">
+                <div class="fa-section__header">
+                    <h2 class="fa-section__title">{{ 'entra.run.title'|trans({}, 'entra') }}</h2>
+                </div>
+                <div class="fa-section__body">
+                    <p class="small">{{ 'entra.run.intro'|trans({}, 'entra') }}</p>
+                    {% if cfg.last_run_at %}
+                        <p class="small text-muted-color">{{ 'entra.run.last'|trans({'%date%': cfg.last_run_at|fa_datetime}, 'entra') }}{% if cfg.last_error %} {{ 'entra.run.last_error'|trans({'%error%': cfg.last_error}, 'entra') }}{% endif %}</p>
+                    {% endif %}
+                    <form method="post" action="{{ path('admin_settings_entra_run') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_settings_entra_run') }}">
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost"{{ cfg.enabled and cfg.has_secret ? '' : ' disabled' }}>{{ 'entra.run.button'|trans({}, 'entra') }}</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-4">
+            <section class="fa-section mb-4">
+                <div class="fa-section__header">
+                    <h2 class="fa-section__title">{{ 'entra.limits.title'|trans({}, 'entra') }}</h2>
+                </div>
+                <div class="fa-section__body small">
+                    <ul class="mb-0">
+                        <li>{{ 'entra.limits.read_only'|trans({}, 'entra') }}</li>
+                        <li>{{ 'entra.limits.counts_only'|trans({}, 'entra') }}</li>
+                        <li>{{ 'entra.limits.queue'|trans({}, 'entra') }}</li>
+                        <li>{{ 'entra.limits.registered_not_enforced'|trans({}, 'entra') }}</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}

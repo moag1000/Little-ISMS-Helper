@@ -662,6 +662,15 @@ class NavigationSearch
                 'requiresModule' => null,
             ],
             [
+                'route' => 'admin_settings_entra',
+                'label' => 'search_nav.admin_settings_entra.label',
+                'description' => 'search_nav.admin_settings_entra.description',
+                'aliases' => ['Entra', 'Azure AD', 'M365', 'Microsoft 365', 'MFA-Abdeckung', 'Zwei-Faktor', 'Nachweis abrufen'],
+                'icon' => 'fa-icon--nav-key',
+                'roles' => ['ROLE_ADMIN'],
+                'requiresModule' => null,
+            ],
+            [
                 'route' => 'app_dashboard_risk_manager',
                 'label' => 'search_nav.app_dashboard_risk_manager.label',
                 'description' => 'search_nav.app_dashboard_risk_manager.description',
