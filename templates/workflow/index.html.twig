@@ -28,8 +28,9 @@
 <div>
 
 {# Statistics Cards — totals of the organisation: managers only (#1599) #}
+<div data-tour="workflows">
 {% if statistics is not null %}
-<div class="kpi-grid" data-tour="workflows">
+<div class="kpi-grid">
     <div class="col-auto">
         {{ _fa_feature_card.render({ label: 'workflow.stats.total'|trans({}, 'workflows'), value: statistics.total, variant: 'primary' }) }}
     </div>
@@ -44,6 +45,7 @@
     </div>
 </div>
 {% endif %}
+</div>
 
 {# Quick Links #}
 <div class="module-grid mb-4">
