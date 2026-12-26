@@ -13,16 +13,30 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  * The only door to Microsoft (roadmap 7): fixed hosts, read only, one report.
  *
  *  - Token: client credentials grant at login.microsoftonline.com/{directory}/oauth2/v2.0/token, scope
- *    https://graph.microsoft.com/.default (the permission is granted at the app registration: AuditLog.Read.All).
- *  - Data: GET https://graph.microsoft.com/v1.0/reports/authenticationMethods/userRegistrationDetails, paged through
- *    @odata.nextLink while that link stays on graph.microsoft.com. Nothing else is ever requested, nothing is written.
+ *    https://graph.microsoft.com/.default (permissions are granted at the app registration, read-only, one per statement:
+ *    AuditLog.Read.All, Policy.Read.All, RoleManagement.Read.Directory).
+ *  - Data: GET one of ENDPOINTS (MFA registration report, Conditional Access policies, directory role assignments),
+ *    paged through @odata.nextLink while that link stays on graph.microsoft.com. Nothing else is ever requested, nothing is written.
  *
- * Sources (read 2026-12-26): learn.microsoft.com "Get userRegistrationDetails" (application permission
- * AuditLog.Read.All) and "OAuth 2.0 client credentials grant flow".
+ * Sources (read 2026-12-26): learn.microsoft.com "Get userRegistrationDetails" (AuditLog.Read.All), "List policies"
+ * of Conditional Access (Policy.Read.All), "List roleAssignments" (RoleManagement.Read.Directory) — all application
+ * permissions — and "OAuth 2.0 client credentials grant flow".
  */
 class GraphClient
 {
-    public const string REPORT_URL = 'https://graph.microsoft.com/v1.0/reports/authenticationMethods/userRegistrationDetails';
+    public const string BASE_URL = 'https://graph.microsoft.com/v1.0/';
+
+    public const string REPORT_URL = self::BASE_URL . 'reports/authenticationMethods/userRegistrationDetails';
+
+    /** Read-only endpoints of the adapter; nothing else is ever requested. */
+    public const array ENDPOINTS = [
+        self::REPORT_URL,
+        self::BASE_URL . 'identity/conditionalAccess/policies',
+        self::BASE_URL . 'roleManagement/directory/roleAssignments',
+    ];
+
+    /** @var array<int, array{string, int}> token and its expiry per organisation */
+    private array $tokens = [];
 
     /** Hard stop for runaway paging (about 100 rows a page at Microsoft's default). */
     public const int MAX_PAGES = 2000;
@@ -40,8 +54,20 @@ class GraphClient
      */
     public function registrationPages(Tenant $tenant): \Generator
     {
+        return $this->pages($tenant, self::REPORT_URL);
+    }
+
+    /**
+     * Pages of one of the fixed read-only endpoints (a query string may be added).
+     *
+     * @return \Generator<int, list<array<string, mixed>>>
+     */
+    public function pages(Tenant $tenant, string $url): \Generator
+    {
+        if (!in_array(explode('?', $url)[0], self::ENDPOINTS, true)) {
+            throw new EntraFetchException('graph: endpoint not allowed');
+        }
         $token = $this->token($tenant);
-        $url = self::REPORT_URL;
         for ($page = 0; $url !== null; ++$page) {
             if ($page >= self::MAX_PAGES) {
                 throw new EntraFetchException('graph: too many pages');
@@ -59,6 +85,10 @@ class GraphClient
 
     private function token(Tenant $tenant): string
     {
+        $cached = $this->tokens[(int) $tenant->getId()] ?? null;
+        if ($cached !== null && $cached[1] > time() + 60) {
+            return $cached[0];
+        }
         $cfg = $this->settings->get($tenant);
         if (!EntraSettings::isGuid($cfg['directory_id']) || !EntraSettings::isGuid($cfg['client_id'])) {
             throw new EntraFetchException('token: directory or application id is not a GUID');
@@ -79,6 +109,8 @@ class GraphClient
         if (!is_string($token) || $token === '') {
             throw new EntraFetchException('token: no access token in the answer');
         }
+
+        $this->tokens[(int) $tenant->getId()] = [$token, time() + (is_int($body['expires_in'] ?? null) ? $body['expires_in'] : 600)];
 
         return $token;
     }

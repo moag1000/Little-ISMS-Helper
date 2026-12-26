@@ -250,8 +250,15 @@ suggestions:
                 ok: in Ordnung
                 deviation: Abweichung
                 info: Hinweis
-        entra_mfa:
-            summary: 'Von %members% Mitgliedskonten haben %registered% eine zweite Stufe registriert, bei den %admins% Administratorkonten sind es %admins_registered%. Gezählt ist die Registrierung, nicht die Durchsetzung durch bedingten Zugriff.'
+        entra:
+            source:
+                mfa: Microsoft Entra ID, MFA-Registrierung
+                conditional_access: Microsoft Entra ID, bedingter Zugriff
+                privileged_roles: Microsoft Entra ID, privilegierte Rollen
+            summary:
+                mfa: 'Von %members% Mitgliedskonten haben %registered% eine zweite Stufe registriert, bei den %admins% Administratorkonten sind es %admins_registered%; dazu %guests% Gastkonten (nicht bewertet). Gezählt ist die Registrierung, nicht die Durchsetzung durch bedingten Zugriff.'
+                conditional_access: 'Von %enabled% eingeschalteten Richtlinien für bedingten Zugriff verlangen %all% eine zweite Stufe für alle Benutzer und alle Anwendungen, davon %excluded% mit Ausnahmen (Konten, Gruppen oder Rollen). Nur eingeschaltete Richtlinien zählen, nicht „nur Bericht“. Wege über Sicherheitsstandards, Authentifizierungsstärken oder je-Benutzer-MFA erkennt die Prüfung nicht.'
+                privileged_roles: 'Die Rolle Globaler Administrator ist %global_admins% verschiedenen Konten, Gruppen oder Diensten dauerhaft zugewiesen. Zeitlich berechtigte Zuweisungen (Privileged Identity Management) sind nicht enthalten. Nur die Zahl, keine Namen.'
         record_transition:
             title: 'Status ändern: %record% (%from% → %to%)'
             no_reason: 'Ohne Begründung vorgeschlagen.'
