@@ -145,6 +145,29 @@ dieselbe Entscheidung, dasselbe Audit-Log wie bei den Entwürfen des eigenen KI-
   Nach 20 fehlgeschlagenen Token-Versuchen von einer Adresse in 10 Minuten antwortet der Server mit 429.
   Prüferrollen bekommen kein schreibendes Token, der Haken „Assistent darf schreiben“ fehlt bei ihnen.
 
+## Nachweise von Systemen und Skripten anliefern
+
+Ein Skript oder ein angebundenes System kann Nachweise zu einer Maßnahme anliefern, ohne dass jemand sie tippt. Voraussetzung:
+MCP mit Schreiben ist für die Organisation eingeschaltet, das Zugriffstoken gehört einem Konto mit Schreibrecht und einer
+Entscheidungsrolle (ISB, CISO) oder der verantwortlichen Person der Maßnahme. Die Anlieferung ist nur ein Vorschlag:
+
+```bash
+curl -s https://<host>/mcp -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {"name": "propose_draft", "arguments": {
+    "kind": "evidence.offer", "resource": "Control", "id": 42,
+    "data": {"source": "Identity provider", "summary": "MFA ist für 98 % der Konten erzwungen.",
+             "observed_at": "2026-12-01", "result": "ok", "reference": "https://example.org/bericht/2026-12"}}}}'
+```
+
+`result` ist `ok` (Maßnahme wirkt wie beschrieben), `deviation` (Abweichung) oder `info`. `observed_at` liegt nicht in der Zukunft und
+ist höchstens 13 Monate alt; `reference` ist optional und beginnt mit `https://`. Keine Namen oder Kontolisten senden, nur Zahlen und
+Quoten. Die Antwort nennt die Vorschlags-Nummer. Wer die Maßnahme verantwortet oder ISB/CISO ist, sieht den Vorschlag unter
+„Vorschläge“ und in „Mein Tag“ und nimmt ihn an (einzeln oder mehrere zugleich) oder lehnt ihn ab; erst die Annahme legt die Aussage
+als Nachweis an der Maßnahme ab. Umsetzungsstand, Wirksamkeit und Erfüllung ändern sich dadurch nie. Dieselbe Aussage zweimal
+senden ist unschädlich; eine neuere Aussage derselben Quelle ersetzt deren noch offenen Vorschlag, Aussagen anderer Quellen bleiben.
+
 ## Betreiber-Hinweis
 
 - Nichts zu installieren, kein Worker, keine Kommandozeile: `/mcp` ist eine normale Route der App (Streamable HTTP

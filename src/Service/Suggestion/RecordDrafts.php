@@ -60,7 +60,7 @@ class RecordDrafts
 
         $kinds = [];
         foreach ($this->queue->kinds() as $key => $kind) {
-            if (!$kind instanceof RecordDraftKind || isset($pendingKinds[$key])
+            if (!$kind instanceof RecordDraftKind || (isset($pendingKinds[$key]) && !$kind->queuesBesidePending())
                 || ($kind instanceof AssistantOnlyKind && !$byAssistant)
                 || !self::matchesClass($kind, $record)
                 || !$this->queue->isKindActive($kind, $tenant)
@@ -167,6 +167,11 @@ class RecordDrafts
     {
         $suggestion = $this->queue->offer($tenant, $kind, $draft);
         if ($suggestion === null) {
+            // The same proposal is still open: asking again returns it instead of piling up a copy.
+            $open = $this->repository->findOneByDedup($tenant, $kind->key(), $draft->resolveDedupKey($kind->key()));
+            if ($open instanceof Suggestion && $open->isPending()) {
+                return $open;
+            }
             // The same proposal was decided before; the person asks again, so it gets its own entry.
             $suggestion = $this->queue->offer($tenant, $kind, $draft->withDedupKey(
                 ($draft->dedupKey ?? $draft->resolveDedupKey($kind->key())) . ':asked:' . (new \DateTimeImmutable())->format('YmdHisu'),

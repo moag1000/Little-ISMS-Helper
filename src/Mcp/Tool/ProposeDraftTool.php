@@ -126,6 +126,13 @@ final class ProposeDraftTool extends AbstractMcpTool
     private function refuseRepeatedRejection(McpSession $session, RecordDraftKind $kind, SuggestionDraft $draft): void
     {
         $same = $this->suggestions->findOneByDedup($session->tenant, $kind->key(), $draft->resolveDedupKey($kind->key()));
+        if ($same instanceof Suggestion && $same->getStatus() === SuggestionStatus::Accepted && $kind->queuesBesidePending()) {
+            // A delivery that was taken over once is not queued again (a script may run twice).
+            throw McpToolException::denied(sprintf(
+                'This delivery was already accepted on %s.',
+                $same->getDecidedAt()?->format('Y-m-d') ?? 'an earlier date',
+            ));
+        }
         if ($same instanceof Suggestion && $same->getStatus() === SuggestionStatus::Rejected) {
             throw McpToolException::denied(sprintf(
                 'This draft was rejected on %s. Change it or let the person ask again in the app.',

@@ -26,6 +26,16 @@ abstract class AbstractSuggestionKind implements SuggestionKind
         return [];
     }
 
+    public function queuesBesidePending(): bool
+    {
+        return false;
+    }
+
+    public function replacesPending(Suggestion $pending, SuggestionDraft $new): bool
+    {
+        return true;
+    }
+
     public function onReject(Suggestion $suggestion, User $by, ?string $reason): void
     {
     }
