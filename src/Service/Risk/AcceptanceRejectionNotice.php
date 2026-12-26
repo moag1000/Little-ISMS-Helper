@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Risk;
 
 use App\Entity\AuditLog;
+use App\Entity\Risk;
 
 /**
  * Whether the latest decision on a risk's acceptance request was a rejection, and why. The risk page shows it to the
@@ -14,6 +15,19 @@ use App\Entity\AuditLog;
 final class AcceptanceRejectionNotice
 {
     private const array DECISIONS = ['risk_acceptance_requested', 'risk_acceptance_approved', 'risk_acceptance', 'risk_acceptance_rejected'];
+
+    /**
+     * The notice for the risk page: only while there is no pending request and no standing acceptance.
+     *
+     * @param iterable<AuditLog> $logsNewestFirst
+     *
+     * @return array{reason: string, by: string, at: \DateTimeImmutable}|null
+     */
+    public static function forRisk(Risk $risk, iterable $logsNewestFirst): ?array
+    {
+        return $risk->getAcceptanceJustification() === null && !$risk->isFormallyAccepted()
+            ? self::fromAuditLogs($logsNewestFirst) : null;
+    }
 
     /**
      * @param iterable<AuditLog> $logsNewestFirst the risk's audit entries, newest first
