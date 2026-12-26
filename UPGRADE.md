@@ -165,9 +165,14 @@ automatisch ausführen“). Weiter manuell bleiben: destruktive Schema-Änderung
   `cache:clear`/`cache:warmup` anhalten und danach starten. `messenger:stop-workers` nach dem Cache-Neubau kommt zu
   spät; der Worker stürzt mit „Failed opening required var/cache/prod/Container…“ ab und eine laufende Aufgabe
   scheitert. Ablauf: [HOSTING_WORKER.md](docs/user-guide/HOSTING_WORKER.md), „Beim Ausrollen“.
-- **Proxy:** Steht ein öffentlicher Proxy/CDN vor der Anwendung, dessen Adressen in
-  `SYMFONY_TRUSTED_PROXIES` eintragen. Ohne Eintrag gelten nur Loopback und private Netze;
-  Anmelde-Drosselung und Protokoll sehen sonst die Proxy-Adresse.
+- **Proxy:** Ohne `SYMFONY_TRUSTED_PROXIES` vertraut die Anwendung nur dem eigenen Rechner (Loopback) als
+  Proxy; bisher galten auch private Netze. Läuft der Proxy auf demselben Rechner (Plesk-nginx vor Apache) oder
+  erreicht die Anwendung die Besucher direkt, ändert sich nichts. Steht der Proxy auf einem anderen Rechner
+  (Traefik/nginx im Docker-Netz oder LAN, Load Balancer, CDN), seine Adresse oder sein Netz in
+  `SYMFONY_TRUSTED_PROXIES` in `.env.local` eintragen, z. B. `127.0.0.1,172.16.0.0/12`. Sonst sehen
+  Anmelde-Drosselung, Audit-Log und Sitzungsliste die Proxy-Adresse und HTTPS wird nicht erkannt. Admin >
+  Überwachung > Health, Karte „Umgebung“, Zeile „Proxy-Vertrauen“ nennt den Absender, dessen weitergeleitete
+  Header ignoriert wurden.
 - **`DEFAULT_URI`** auf die öffentliche Adresse setzen (`https://isms.example.com`). Alle Links,
   die die Sitzung verlassen (Mails, Lieferantenfragebogen, Trust Center, QR-Labels), werden nur noch
   daraus gebaut, nie aus dem Host-Header. Ohne Shell: Admin > Überwachung > Health, Karte „Umgebung“,

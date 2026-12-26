@@ -9,8 +9,9 @@ imports:
 
 parameters:
     # Reverse proxies whose X-Forwarded-* headers are trusted in prod
-    # (config/packages/prod/framework.yaml). Override with SYMFONY_TRUSTED_PROXIES.
-    default_trusted_proxies: '127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7'
+    # (config/packages/prod/framework.yaml): only the machine itself. A proxy on
+    # another machine (Docker network, LAN, CDN) goes into SYMFONY_TRUSTED_PROXIES.
+    default_trusted_proxies: '127.0.0.1,::1'
     tisax.delta.pre_fill_target: '%env(int:TISAX_PRE_FILL_TARGET)%'
     # Env-configured Azure OAuth/SAML: link an existing account by e-mail when
     # its object id is unknown (AZURE_ALLOW_EMAIL_LINKING). Off by default since
