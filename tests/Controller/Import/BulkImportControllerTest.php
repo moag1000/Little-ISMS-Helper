@@ -344,6 +344,25 @@ class BulkImportControllerTest extends WebTestCase
     }
 
     #[Test]
+    public function testPreviewAndCommitExplainAMissingSourceFileInsteadOfFailing(): void
+    {
+        // The stored source file is gone (cleaned up, other server): a message and the start of the import, no 500.
+        unlink((string) $this->storedFile);
+        // other tests leave copies of the fixture behind: name a file that exists nowhere
+        $this->em->find(BulkImportBatch::class, $this->testBatch->getId())?->setSourceFileHash(hash('sha256', 'no such file ' . uniqid()));
+        $this->em->flush();
+        $this->client->loginUser($this->managerUser);
+
+        $this->client->request('GET', sprintf('/en/import/asset/%d/preview', $this->testBatch->getId()));
+        $this->assertResponseRedirects();
+
+        $this->client->request('POST', sprintf('/en/import/asset/%d/commit', $this->testBatch->getId()), [
+            'preview_confirm' => ['confirmText' => 'WRONG', 'batchId' => $this->testBatch->getId(), '_token' => 'x'],
+        ]);
+        $this->assertResponseRedirects();
+    }
+
+    #[Test]
     public function testPreviewReturns404ForUnknownBatch(): void
     {
         $this->client->loginUser($this->managerUser);
