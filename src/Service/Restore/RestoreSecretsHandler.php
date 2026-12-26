@@ -122,7 +122,7 @@ class RestoreSecretsHandler
 
         try {
             if (!$entity instanceof \Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface) {
-                throw new \InvalidArgumentException('Restored User entity cannot carry a password.');
+                throw new \App\Exception\InvalidArgument\InvalidArgumentException('Restored User entity cannot carry a password.', 'entity');
             }
             $hashedPassword = $this->userPasswordHasher->hashPassword($entity, $adminPassword);
 

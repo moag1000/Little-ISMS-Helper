@@ -256,12 +256,6 @@ parameters:
             path: src/Service/Restore/RestoreEvidencePolicy.php
             reportUnmatched: true
         -
-            # restore sets the freshly hashed password of a restored user (no setter by design)
-            message: '#^Gate 107 #'
-            identifier: gate107.reflection
-            path: src/Service/Restore/RestoreSecretsHandler.php
-            reportUnmatched: true
-        -
             # entity class of a system template shipped in the repository
             message: '#^Gate 107 #'
             identifier: gate107.dynamicNew
