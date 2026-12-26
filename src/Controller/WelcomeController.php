@@ -8,6 +8,7 @@ use App\Controller\Trait\CurrentUserTrait;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Enum\IncidentStatus;
+use App\Http\PageAccess;
 use App\Repository\AssetRepository;
 use App\Repository\ControlRepository;
 use App\Repository\IncidentRepository;
@@ -45,6 +46,7 @@ class WelcomeController extends AbstractController
         private readonly WorkflowInstanceRepository $workflowInstanceRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly WorkflowService $workflowService,
+        private readonly PageAccess $pageAccess,
     ) {
     }
 
@@ -55,10 +57,10 @@ class WelcomeController extends AbstractController
         $user = $this->currentUser();
 
         // Get active modules with counts
-        $activeModules = $this->getActiveModulesWithStats($tenant);
+        $activeModules = $this->linkedToWhatTheRoleMayOpen($this->getActiveModulesWithStats($tenant));
 
         // Get urgent tasks
-        $urgentTasks = $this->getUrgentTasks($tenant, $user);
+        $urgentTasks = $this->linkedToWhatTheRoleMayOpen($this->getUrgentTasks($tenant, $user));
 
         // Get pending workflows for current user
         $pendingWorkflows = $this->workflowService->getPendingApprovals($user);
@@ -380,6 +382,31 @@ class WelcomeController extends AbstractController
         usort($tasks, fn ($a, $b) => $a['priority'] <=> $b['priority']);
 
         return $tasks;
+    }
+
+    /**
+     * #1599: a row links only to a page its role may open (PageAccess reads the page's own rule); a create
+     * button of a row that may be opened but not created from goes alone.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function linkedToWhatTheRoleMayOpen(array $rows): array
+    {
+        $opens = fn (string $route, array $params = []): bool => $this->pageAccess->allows($this->generateUrl($route, $params));
+        $kept = [];
+        foreach ($rows as $row) {
+            if (!$opens($row['route'], $row['route_params'] ?? [])) {
+                continue;
+            }
+            if (isset($row['create_route']) && !$opens($row['create_route'])) {
+                unset($row['create_route']);
+            }
+            $kept[] = $row;
+        }
+
+        return $kept;
     }
 
     private function countUrgentTasks(array $tasks): int
