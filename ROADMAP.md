@@ -6,7 +6,7 @@ Erledigtes steht im [CHANGELOG](CHANGELOG.md), nicht hier. Die bis Dezember 2026
 Phasen-Roadmap liegt unverändert in [`docs/archive/ROADMAP_bis_2026-12.md`](docs/archive/ROADMAP_bis_2026-12.md);
 ihre offenen Punkte sind unten übernommen oder ausdrücklich verworfen.
 
-Stand: 2026-12-26. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; die Punkte in Abschnitt 2 sind offen und warten auf seine Entscheidung.
+Stand: 2026-12-26. Die Reihenfolge von Abschnitt 1 ist von Michel am 2026-12-26 bestätigt; in Abschnitt 2 sind 6 und 7 beschlossen (Michel, 2026-12-26), 5 und 8 noch offen.
 
 ## Zielbild, an dem jeder Punkt gemessen wird
 
@@ -26,14 +26,14 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 | 3 | **Externer Auditor-Zugang, befristet** | Konto mit der vorhandenen Auditor-Rolle und Ablaufdatum; sieht nur das Auditor-Paket und lesende Seiten; Zugriffe stehen in der Audit-Kette. Keine neue Rolle, kein neues Dashboard. | Auditor-Rolle, `ReportAccessVoter`, schreibgeschützte Rollen (auch REST/MCP), Audit-Log-Kette |
 | 4 | **Anmeldung in der Oberfläche einrichten** | OIDC und SAML auf einer Admin-Seite statt per Umgebungsvariable. Kein LDAP, kein SCIM. WebAuthn: fertig bauen oder das Gerüst entfernen. | `SsoEnforcementSubscriber`, MFA-Pflicht je Rolle |
 
-## 2. Offen, Entscheidung Michel
+## 2. Danach: beschlossen und offen
 
 | # | Vorhaben | Frage |
 |---|---|---|
 | 5 | Betriebsweg für die Mini-GmbH (Installation, Update, Sicherung ohne Kommandozeile) | Erst prüfen, was Installer und Quick-Fix heute leisten. Hosting- oder Supportangebot: offen, bisher kein Partner (Michel, 2026-12-26). |
-| 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | Erst Art. 14 im Primärtext lesen; nur sinnvoll, wenn Hersteller zur Zielgruppe gehören. |
-| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | Setzt voraus, dass die Grenze „kein Cloud-Monitoring“ für genau einen Adapter fällt; er schreibt wie Nr. 1 nur Vorschläge. |
-| 8 | Externer Penetrationstest | Budget und Zeitpunkt. |
+| 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | **Beschlossen**: Hersteller gehören zur Zielgruppe. Vor dem Bau Art. 14 im Primärtext lesen, dann im vorhandenen Meldemechanismus umsetzen. |
+| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
+| 8 | Externer Penetrationstest | Offen, Entscheidung Michel (Budget und Zeitpunkt). Sinnvoll erst nach 1 bis 4. |
 
 ## 3. Fachliche Lücken (kleiner, nach Bedarf einzeln)
 
@@ -70,7 +70,7 @@ Passt nicht zum Zielbild der Ein-Personen- bis Mittelstands-Organisation oder is
 
 ## 6. Bewusst nicht
 
-Ein Konnektor je Fremdsystem; breites Cloud-Monitoring; LDAP und SCIM; ein weiteres Dashboard (auch für Auditoren und Leitung); freie Zusatzfelder; ein eigener KI-Agent (MCP und Vorschlagsqueue sind die Linie); Slack- und Teams-Anbindung; GraphQL und ein Integrations-Marktplatz; Kubernetes und Helm; Echtzeit-Zusammenarbeit; Multi-Cloud-Betrieb; weitere Sprachen, solange keine Pflege gesichert ist; Feste gesetzliche Fristen (DSGVO 72 h, NIS-2 24/72 h, DORA 4 h) konfigurierbar machen.
+Ein Konnektor je Fremdsystem (die einzige Ausnahme ist der eine Entra/M365-Adapter, Nr. 7); breites Cloud-Monitoring; LDAP und SCIM; ein weiteres Dashboard (auch für Auditoren und Leitung); freie Zusatzfelder; ein eigener KI-Agent (MCP und Vorschlagsqueue sind die Linie); Slack- und Teams-Anbindung; GraphQL und ein Integrations-Marktplatz; Kubernetes und Helm; Echtzeit-Zusammenarbeit; Multi-Cloud-Betrieb; weitere Sprachen, solange keine Pflege gesichert ist; Feste gesetzliche Fristen (DSGVO 72 h, NIS-2 24/72 h, DORA 4 h) konfigurierbar machen.
 
 ## Regeln für diese Datei
 
