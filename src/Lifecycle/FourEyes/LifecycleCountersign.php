@@ -15,6 +15,7 @@ use App\Lifecycle\Exception\ReasonRequiredException;
 use App\Lifecycle\InvalidTransitionException;
 use App\Lifecycle\LifecycleService;
 use App\Repository\FourEyesApprovalRequestRepository;
+use App\Security\TenantOwnership;
 use App\Service\FourEyesApprovalService;
 use App\Service\TenantContext;
 use Doctrine\ORM\EntityManagerInterface;
@@ -145,7 +146,7 @@ final class LifecycleCountersign
         if ($mapping === null || $entity === null || $mapping['workflow'] !== ($payload['workflow'] ?? null)) {
             throw new BusinessRuleException('The record of this request no longer exists.', 'record_missing');
         }
-        if (method_exists($entity, 'getTenant') && $entity->getTenant()?->getId() !== $request->getTenant()?->getId()) {
+        if (method_exists($entity, 'getTenant') && !TenantOwnership::isSameTenant($entity->getTenant(), $request->getTenant())) {
             throw new BusinessRuleException('The record belongs to another organisation.', 'record_other_tenant');
         }
 

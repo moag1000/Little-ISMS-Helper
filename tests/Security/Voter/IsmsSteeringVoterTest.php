@@ -50,8 +50,9 @@ final class IsmsSteeringVoterTest extends TestCase
     public function theMeasuringPersonMayRecordAMeasurement(): void
     {
         $voter = new IsmsSteeringVoter(PersonaResolverFactory::create());
-        $measurer = (new User())->setRoles(['ROLE_USER']);
-        $objective = (new ISMSObjective())->setMeasurementPerson((new Person())->setLinkedUser($measurer));
+        $tenant = new Tenant();
+        $measurer = (new User())->setRoles(['ROLE_USER'])->setTenant($tenant);
+        $objective = (new ISMSObjective())->setTenant($tenant)->setMeasurementPerson((new Person())->setLinkedUser($measurer));
         $token = new UsernamePasswordToken($measurer, 'main', $measurer->getRoles());
 
         self::assertSame(VoterInterface::ACCESS_GRANTED, $voter->vote($token, $objective, [IsmsSteeringVoter::MEASURE]));
@@ -61,6 +62,20 @@ final class IsmsSteeringVoterTest extends TestCase
         self::assertSame(
             VoterInterface::ACCESS_DENIED,
             $voter->vote(new UsernamePasswordToken($other, 'main', $other->getRoles()), $objective, [IsmsSteeringVoter::MEASURE]),
+        );
+    }
+
+    #[Test]
+    public function aRecordWithoutOrganisationIsNotSharedByAUserWithoutOrganisation(): void
+    {
+        $voter = new IsmsSteeringVoter(PersonaResolverFactory::create());
+        $measurer = (new User())->setRoles(['ROLE_USER']);
+        $objective = (new ISMSObjective())->setMeasurementPerson((new Person())->setLinkedUser($measurer));
+
+        self::assertSame(
+            VoterInterface::ACCESS_DENIED,
+            $voter->vote(new UsernamePasswordToken($measurer, 'main', $measurer->getRoles()), $objective, [IsmsSteeringVoter::MEASURE]),
+            'null === null must not count as the same organisation',
         );
     }
 

@@ -61,6 +61,16 @@ final class RiskAcceptanceVoterTest extends TestCase
         return $this->voter->vote(new UsernamePasswordToken($user, 'main', $user->getRoles()), $subject, [$attribute]);
     }
 
+    #[Test]
+    public function aRiskWithoutOrganisationIsNotApprovedByAnOrganisationsManager(): void
+    {
+        $risk = $this->createMock(Risk::class);
+        $risk->method('getResidualRiskLevel')->willReturn(5);
+        $risk->method('getTenant')->willReturn(null);
+
+        self::assertSame(VoterInterface::ACCESS_DENIED, $this->vote($this->user(['ROLE_MANAGER']), $risk));
+    }
+
     /** @return iterable<string, array{int, list<string>, int}> */
     public static function tiers(): iterable
     {
