@@ -1619,7 +1619,8 @@ admin:
         error: "Fehler"
         completed: Job abgeschlossen.
         id_label: "Job-ID"
-        worker_hint: "Der Job läuft im Hintergrund. Diese Seite aktualisiert sich automatisch alle 3 Sekunden."
+        worker_hint: "Der Hintergrund-Worker arbeitet den Job ab. Diese Seite aktualisiert sich alle 3 Sekunden. Bleibt er auf „Wartend“, läuft der Worker nicht."
+        worker_hint_link: "Worker-Status prüfen"
         download: "Datei herunterladen"
         progress_page_title: "Job-Fortschritt"
         progress_subtitle_generic: "Der Vorgang wird im Hintergrund ausgeführt. Sobald er abgeschlossen ist, wird hier ein Status angezeigt."
@@ -1674,9 +1675,11 @@ admin:
             green:
                 message: 'Worker aktiv — letzter Heartbeat vor %age% s, Warteschlange %depth% Nachrichten.'
             yellow:
-                message: 'Worker reagiert verzögert (Heartbeat vor %age% s). Cron könnte langsam takten — drainiert sich meist im nächsten Lauf.'
+                message: 'Worker reagiert verzögert (Heartbeat vor %age% s). Die Verarbeitung hängt etwas — meist ist die Warteschlange beim nächsten Lauf wieder leer.'
             red:
-                message: 'Worker offline — kein Heartbeat seit %age% s. %depth% Nachrichten stauen sich. Cron-Eintrag prüfen oder „Jetzt verarbeiten" klicken.'
+                message: 'Der Hintergrund-Worker läuft nicht (letztes Lebenszeichen vor %age% s). %depth% Nachrichten warten. Backups, Exporte und E-Mails werden erst verarbeitet, wenn er wieder läuft. „Jetzt verarbeiten" arbeitet die Warteschlange einmalig ab.'
+            red_never:
+                message: 'Der Hintergrund-Worker hat auf dieser Instanz noch nie gemeldet, dass er läuft. %depth% Nachrichten warten. Backups, Exporte und E-Mails werden erst verarbeitet, wenn er eingerichtet ist (Betreiber-Aufgabe, siehe unten). „Jetzt verarbeiten" arbeitet die Warteschlange einmalig ab.'
             mails_failed:
                 message: 'Mails wurden nicht zugestellt: %count% E-Mail(s) hat der Worker nach mehreren Versuchen aufgegeben. Empfänger und Grund stehen unten.'
             unknown:
@@ -1704,8 +1707,8 @@ admin:
             partial: 'Worker-Lauf endete mit Exit-Code %exit% nach %duration% s. Logs prüfen.'
             error: 'Queue-Drain konnte nicht starten: %error%'
         cron:
-            title: 'Cron-Eintrag für dauerhaften Worker'
-            description: 'Im Hosting-Panel (cPanel, Plesk, ISPConfig) als 1-Minuten-Cron einrichten. Details in der Hosting-Worker-Anleitung.'
+            title: 'Dauerhaften Worker einrichten (Betreiber)'
+            description: 'Der Worker muss auf dem Server dauerhaft laufen, sonst bleiben Backups, Exporte und Mails liegen. Wer die Instanz betreibt (Hoster oder IT), richtet ihn einmalig ein, Anleitung unten.'
             see_guide: 'Vollständige Anleitung: docs/user-guide/HOSTING_WORKER.md'
         scheduled:
             title: 'Geplante Läufe'
@@ -1728,7 +1731,7 @@ admin:
                 updated: 'Aktualisiert'
             empty:
                 title: 'Noch keine Jobs verarbeitet'
-                description: 'Sobald der Worker (Cron oder Manuell) Async-Jobs ausführt, erscheinen sie hier.'
+                description: 'Sobald der Worker Async-Jobs ausführt, erscheinen sie hier.'
         job_status:
             pending: 'Pending'
             running: 'Läuft'

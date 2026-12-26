@@ -26,7 +26,7 @@
     {{ _fa_status_band.render({
         status: _status,
         facts: [
-            { label: 'permission.category'|trans({}, 'messages'), value: permission.category|title },
+            { label: 'permission.category'|trans({}, 'messages'), value: permission.category|replace({'_': ' '})|title },
             { label: 'permission.action'|trans({}, 'messages'), value: permission.action|title },
             { label: 'show.status.type'|trans({}, 'messages'), value: permission.isSystemPermission ? 'System-Berechtigung' : 'Benutzerdefiniert' },
         ],
@@ -53,7 +53,7 @@
             <div class="row mb-3">
                 <div class="col-md-3"><strong>{{ 'permission.category'|trans({}, 'messages') }}:</strong></div>
                 <div class="col-md-9">
-                    {% include '_components/_badge.html.twig' with { variant: 'primary', content: permission.category|title } %}
+                    {% include '_components/_badge.html.twig' with { variant: 'primary', content: permission.category|replace({'_': ' '})|title } %}
                 </div>
             </div>
             <div class="row mb-3">
