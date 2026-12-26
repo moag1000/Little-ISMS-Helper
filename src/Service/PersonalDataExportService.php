@@ -217,6 +217,7 @@ final class PersonalDataExportService
             'email' => $user->getEmail(),
             'active' => $user->isActive(),
             'created_at' => $user->getCreatedAt()?->format(DATE_ATOM),
+            'access_expires_at' => $user->getAccessExpiresAt()?->format(DATE_ATOM),
             'last_login_at' => $user->getLastLoginAt()?->format(DATE_ATOM),
         ];
     }

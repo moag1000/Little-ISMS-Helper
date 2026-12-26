@@ -112,6 +112,8 @@ user:
         custom_roles: 'Benutzerdefinierte Rollen'
         is_active: Aktiv
         active: Aktiv
+        access_expires_at: 'Zugang befristet bis'
+        access_expires_at_help: 'Danach kann sich das Konto nicht mehr anmelden; offene Sitzungen und API-Zugänge enden zugleich. Leer = unbefristet. Gedacht für externe Auditoren.'
         is_verified: Verifiziert
         email_verified: 'E-Mail verifiziert'
         created_at: Erstellt am
@@ -221,6 +223,7 @@ user:
     status:
         active: 'Aktiv'
         inactive: 'Inaktiv'
+        expired: 'Abgelaufen'
         not_verified: 'Nicht verifiziert'
         never: 'Nie'
     label:
@@ -239,6 +242,7 @@ user:
         auth_provider: 'Auth Provider:'
         azure_object_id: 'Azure Object ID:'
         created_at: 'Erstellt am:'
+        access_expires_at: 'Befristet bis'
         last_login: 'Letzte Anmeldung:'
         permissions_count: '%count% Berechtigungen'
     modal:
