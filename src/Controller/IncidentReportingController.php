@@ -24,16 +24,17 @@ use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Reporting duties of an incident (NIS-2 Art. 23, DORA Art. 19):
+ * Reporting duties of an incident (NIS-2 Art. 23, DORA Art. 19, CRA Art. 14):
  *  - the organisation's assessment whether the incident is reportable
  *    (NIS-2 leaves that judgement to the entity; the tool only pre-checks),
  *  - "mark as reported" for each report, which closes its SLA clock,
  *  - the time of the DORA classification as major, which the save stamps and
  *    this controller only corrects to an earlier time, with a reason.
+ * The CRA routes carry no module: the manufacturer flag of the organisation decides (the planner returns no CRA duty
+ * without it), so "mark as reported" is shared and the planner is its only gate.
  * The changes are ordinary entity updates: the audit log and the SLA
  * monitor sync pick them up.
  */
-#[RequiresModule('nis2_dora')]
 final class IncidentReportingController extends AbstractController
 {
     /** A given time this close to the server's now is clock skew, not back-dating. */
@@ -47,6 +48,7 @@ final class IncidentReportingController extends AbstractController
     }
 
     #[Route('/incident/{id}/reporting/assess', name: 'app_incident_reporting_assess', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[RequiresModule('nis2_dora')]
     #[IsGranted('ROLE_MANAGER')]
     #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
     public function assess(Request $request, Incident $incident): RedirectResponse
@@ -66,6 +68,7 @@ final class IncidentReportingController extends AbstractController
      * a duty with a deadline like the others.
      */
     #[Route('/incident/{id}/reporting/interim-request', name: 'app_incident_reporting_interim', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[RequiresModule('nis2_dora')]
     #[IsGranted('ROLE_MANAGER')]
     #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
     public function requestInterim(Request $request, Incident $incident): RedirectResponse
@@ -83,6 +86,63 @@ final class IncidentReportingController extends AbstractController
     }
 
     /**
+     * CRA Art. 14: the manufacturer's assessment whether the incident is an actively exploited vulnerability (1), a
+     * severe incident having an impact on the security of the product (3) or neither. Only for manufacturers, and
+     * not changed once a report is recorded: the reports belong to the kind they were made for.
+     */
+    #[Route('/incident/{id}/reporting/cra-kind', name: 'app_incident_reporting_cra_kind', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_MANAGER')]
+    #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
+    public function assessCra(Request $request, Incident $incident): RedirectResponse
+    {
+        if ($incident->getTenant()?->isCraManufacturer() !== true) {
+            throw new NotFoundHttpException('The organisation is not a manufacturer under the Cyber Resilience Act.');
+        }
+        $kind = (string) $request->request->get('kind');
+        $kind = $kind === '' ? null : $kind;
+        if ($kind !== null && !in_array($kind, Incident::CRA_KINDS, true)) {
+            throw new NotFoundHttpException('Unknown CRA kind.');
+        }
+        $reported = $incident->getCraEarlyWarningReportedAt() ?? $incident->getCraNotificationReportedAt() ?? $incident->getCraFinalReportSubmittedAt();
+        if ($reported !== null && $kind !== $incident->getCraKind()) {
+            $this->addFlash('danger', 'incident.flash.cra_kind_locked');
+        } else {
+            $incident->setCraKind($kind);
+            $this->entityManager->flush();
+            $this->addFlash('success', 'incident.flash.cra_kind_saved');
+        }
+
+        return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'cra-reporting']);
+    }
+
+    /**
+     * CRA Art. 14 (2) (c): the time a corrective or mitigating measure for the vulnerability became available. The
+     * 14-day final report counts from it, so it is not in the future and not before awareness; a correction later
+     * than a recorded value would move the deadline out and is refused.
+     */
+    #[Route('/incident/{id}/reporting/cra-measure', name: 'app_incident_reporting_cra_measure', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'incident')]
+    #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
+    public function recordCraMeasure(Request $request, Incident $incident): RedirectResponse
+    {
+        if ($incident->getTenant()?->isCraManufacturer() !== true || $incident->getCraKind() !== Incident::CRA_ACTIVELY_EXPLOITED_VULNERABILITY) {
+            throw new NotFoundHttpException('The incident is not an actively exploited vulnerability of a manufacturer.');
+        }
+        $at = InputDate::parse($request->request->get('measure_at'));
+        $old = $incident->getCraMeasureAvailableAt();
+        $detected = $incident->getDetectedAt();
+        if ($at === null || $at > new DateTimeImmutable() || ($detected !== null && $at < $detected) || ($old !== null && $at > $old)) {
+            $this->addFlash('danger', 'incident.flash.cra_measure_invalid');
+        } else {
+            $incident->setCraMeasureAvailableAt($at);
+            $this->entityManager->flush();
+            $this->addFlash('success', 'incident.flash.cra_measure_saved');
+        }
+
+        return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'cra-reporting']);
+    }
+
+    /**
      * S12: the only way a report time gets onto the incident (the form shows it
      * read-only). Without a time it is the server's now. A time that lies more than
      * BACKDATE_TOLERANCE_SECONDS before now is a back-dating (S34/R1): it needs the
@@ -94,6 +154,7 @@ final class IncidentReportingController extends AbstractController
     #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
     public function markReported(Request $request, Incident $incident, string $field): RedirectResponse
     {
+        $fragment = str_starts_with($field, 'cra') ? 'cra-reporting' : 'nis2-reporting';
         $duty = null;
         foreach ($this->planner->forIncident($incident) as $candidate) {
             if ($candidate->field === $field) {
@@ -122,7 +183,7 @@ final class IncidentReportingController extends AbstractController
             if ($at > $now || ($detected !== null && $at < $detected) || ($earliest !== null && $at < $earliest)) {
                 $this->addFlash('danger', 'incident.flash.reported_at_invalid');
 
-                return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'nis2-reporting']);
+                return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => $fragment]);
             }
             $backdatedBy = $now->getTimestamp() - $at->getTimestamp();
             $reason = null;
@@ -131,7 +192,7 @@ final class IncidentReportingController extends AbstractController
                 if ($reason === '') {
                     $this->addFlash('danger', 'incident.flash.reported_at_reason_required');
 
-                    return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'nis2-reporting']);
+                    return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => $fragment]);
                 }
                 $reason = mb_substr($reason, 0, 1000);
             }
@@ -144,6 +205,9 @@ final class IncidentReportingController extends AbstractController
                 'doraFinalReportSubmittedAt' => $incident->setDoraFinalReportSubmittedAt($at),
                 'nis2InterimReportedAt' => $incident->setNis2InterimReportedAt($at),
                 'doraIntermediateUpdatedAt' => $incident->setDoraIntermediateUpdatedAt($at),
+                'craEarlyWarningReportedAt' => $incident->setCraEarlyWarningReportedAt($at),
+                'craNotificationReportedAt' => $incident->setCraNotificationReportedAt($at),
+                'craFinalReportSubmittedAt' => $incident->setCraFinalReportSubmittedAt($at),
                 default => throw new NotFoundHttpException('No such reporting duty on this incident.'),
             };
             $this->entityManager->flush();
@@ -160,7 +224,7 @@ final class IncidentReportingController extends AbstractController
         }
         $this->addFlash('success', 'incident.flash.marked_reported');
 
-        return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => 'nis2-reporting']);
+        return $this->redirectToRoute('app_incident_show', ['id' => $incident->getId(), '_fragment' => $fragment]);
     }
 
     /**
@@ -173,6 +237,7 @@ final class IncidentReportingController extends AbstractController
      * deadline out), always with a reason, audit-logged with the old value.
      */
     #[Route('/incident/{id}/reporting/dora-classified-at', name: 'app_incident_reporting_classified', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[RequiresModule('nis2_dora')]
     #[IsGranted(new Expression(RecordResponsibleVoter::MANAGER_OR_RESPONSIBLE), subject: 'incident')]
     #[IsCsrfTokenValid(new Expression('"incident_reporting_" ~ args["incident"].getId()'))]
     public function correctClassifiedAt(Request $request, Incident $incident): RedirectResponse

@@ -7,6 +7,7 @@ namespace App\Entity;
 use App\Attribute\OnlyCalledFrom;
 use App\Entity\Trait\PublicPostureTrait;
 use App\Entity\Trait\TenantDoraRegisterTrait;
+use App\Entity\Trait\TenantReportingFlagsTrait;
 use DateTimeImmutable;
 use App\Repository\TenantRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -24,6 +25,7 @@ class Tenant
 {
     use TenantDoraRegisterTrait; // DORA register: type of entity, total assets
     use PublicPostureTrait; // Trust-Center link: enabled flag, token hash, expiry
+    use TenantReportingFlagsTrait; // reporting duty flags: trust service provider (NIS-2), manufacturer (CRA)
     // Tenant (security-critical, 30+ isActive callsites preserved via wrapper).
     // 5-stage lifecycle: draft → active ⇄ suspended → terminated → archived.
     // SUPER_ADMIN-gated, 4-eyes on suspend/reactivate/terminate.
@@ -182,13 +184,6 @@ class Tenant
 
     #[ORM\Column(length: 150, nullable: true)]
     private ?string $nis2Sector = null;
-
-    /**
-     * Trust service provider (eIDAS Regulation (EU) No 910/2014 Art. 3 (19)): NIS-2 Art. 23 (4) subparagraph 2 —
-     * the incident notification is due 24 hours after awareness instead of 72 (Incident::getDetailedNotificationDeadline()).
-     */
-    #[ORM\Column(options: ['default' => false])]
-    private bool $nis2TrustServiceProvider = false;
 
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $naceCode = null;
@@ -402,17 +397,6 @@ class Tenant
     public function setNis2Sector(?string $value): static
     {
         $this->nis2Sector = $value;
-        return $this;
-    }
-
-    public function isNis2TrustServiceProvider(): bool
-    {
-        return $this->nis2TrustServiceProvider;
-    }
-
-    public function setNis2TrustServiceProvider(bool $value): static
-    {
-        $this->nis2TrustServiceProvider = $value;
         return $this;
     }
 

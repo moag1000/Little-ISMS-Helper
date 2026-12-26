@@ -231,6 +231,10 @@ welche Meldungen ein Vorfall oder eine Datenpanne schuldet und bis wann:
 | DORA-Erstmeldung | 4 h, spätestens 24 h nach Erkennung; Einstufung nach 24 h: 4 h | Einstufung als schwerwiegend (`doraMajorClassifiedAt`), ohne sie Erkennung | `initialReportSubmittedAt` |
 | DORA-Zwischenbericht | 72 h | Erstmeldung, sonst deren Frist | `intermediateReportSubmittedAt` |
 | DORA-Abschlussbericht | 1 Kalendermonat | letzte (aktualisierte) Zwischenmeldung, sonst Frist des Zwischenberichts | `doraFinalReportSubmittedAt` |
+| CRA-Frühwarnung | 24 h (Art. 14 Abs. 2 Buchst. a, Abs. 4 Buchst. a) | Erkennung | `craEarlyWarningReportedAt` |
+| CRA-Meldung | 72 h (Buchst. b) | Erkennung | `craNotificationReportedAt` |
+| CRA-Abschlussbericht, Schwachstelle | 14 Tage (Abs. 2 Buchst. c) | Zeitpunkt, an dem die Korrektur- oder Abhilfemaßnahme verfügbar ist (`craMeasureAvailableAt`); ohne ihn keine Frist | `craFinalReportSubmittedAt` |
+| CRA-Abschlussbericht, Sicherheitsvorfall | 1 Kalendermonat (Abs. 4 Buchst. c) | tatsächliche 72-h-Meldung, sonst deren Frist | `craFinalReportSubmittedAt` |
 | DSGVO Art. 33 | 72 h | Kenntnisnahme (`DataBreach.detectedAt`) | `supervisoryAuthorityNotifiedAt` |
 
 NIS-2 gilt, wenn das Modul `nis2_dora` aktiv ist, die Organisation nicht als
@@ -243,6 +247,19 @@ Schwellen der Organisation (Vorgabe nach DVO (EU) 2024/2690 Art. 3: 100
 Betroffene, 500.000 EUR; anpassbar unter Admin > Incident-SLAs), Verdacht auf
 böswillige Handlung). DORA gilt für Finanzunternehmen
 (`Tenant::DORA_FINANCIAL_ENTITY`) bei Klassifizierung „schwerwiegend“.
+
+CRA (Verordnung (EU) 2024/2847, Art. 14, gilt seit dem 11. September 2026 nach Art. 71 Abs. 2): Gilt für
+Organisationen mit dem Merkmal „Hersteller von Produkten mit digitalen Elementen“ (Organisationsdaten,
+NIS-2-Abschnitt), unabhängig vom Modul `nis2_dora`. Auf der Vorfallseite ordnet ein Manager den Vorfall ein:
+aktiv ausgenutzte Schwachstelle (Abs. 1) oder schwerwiegender Sicherheitsvorfall am Produkt (Abs. 3); erst dann
+entstehen die Fristen. Als „Kenntnis“ gilt der Erkennungszeitpunkt des Vorfalls. Die Stundenwerte sind die
+Außengrenze („unverzüglich, in jedem Fall innerhalb von“), „unverzüglich“ bleibt der Rechtsbegriff. Die Meldung
+selbst geht über die einheitliche Meldeplattform der ENISA (Art. 16) an das CSIRT des Mitgliedstaats der
+Hauptniederlassung und die ENISA; das Tool plant, erinnert und hält die Meldezeit als Nachweis fest, es sendet
+nichts. Nicht abgebildet: Zwischenbericht auf Anfrage des CSIRT (Abs. 6), Information der Nutzer (Abs. 8), die
+Ausnahme „bereits übermittelt“ (Abs. 2 und 4: Meldungen, deren Angaben schon vorliegen, entfallen; dann als
+gemeldet markieren) und die Durchführungsrechtsakte zu Format und Verfahren (Abs. 10), solange sie fehlen. Der
+Text der Meldung wird nicht erzeugt; ein Export folgt, sobald das Format der Plattform feststeht.
 
 Vertrauensdiensteanbieter (eIDAS) setzen das Merkmal „Vertrauensdiensteanbieter“ in den
 Organisationsdaten (NIS-2-Abschnitt); die Meldung ist dann 24 h nach Kenntnis fällig. Das

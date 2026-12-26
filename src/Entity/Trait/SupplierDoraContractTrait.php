@@ -60,6 +60,29 @@ trait SupplierDoraContractTrait
         'eba_CO:x9',
     ];
 
+    /** Substitutability of the provider (B_07.01.0050). */
+    public const array DORA_SUBSTITUTABILITIES = [
+        'eba_ZZ:x959',
+        'eba_ZZ:x960',
+        'eba_ZZ:x961',
+        'eba_ZZ:x962',
+    ];
+
+    /** Reason for difficult or no substitutability (B_07.01.0060). */
+    public const array DORA_SUBSTITUTABILITY_REASONS = [
+        'eba_ZZ:x963',
+        'eba_ZZ:x964',
+        'eba_ZZ:x965',
+    ];
+
+    /** Possibility of reintegrating the service (B_07.01.0090). */
+    public const array DORA_REINTEGRATIONS = [
+        'eba_ZZ:x0',
+        'eba_ZZ:x798',
+        'eba_ZZ:x966',
+        'eba_ZZ:x967',
+    ];
+
     public const array DORA_SENSITIVITIES = ['low', 'medium', 'high'];
 
     public const array DORA_RELIANCES = ['not_significant', 'low', 'material', 'full'];
@@ -124,6 +147,27 @@ trait SupplierDoraContractTrait
     #[ORM\Column(length: 20, nullable: true)]
     #[Assert\Choice(choices: self::DORA_RELIANCES)]
     private ?string $doraReliance = null;
+
+    /** Substitutability as the register names it (B_07.01.0050); without it the supplier's own easy/medium rating is used where it maps exactly. */
+    #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Choice(choices: self::DORA_SUBSTITUTABILITIES)]
+    private ?string $doraSubstitutability = null;
+
+    #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Choice(choices: self::DORA_SUBSTITUTABILITY_REASONS)]
+    private ?string $doraSubstitutabilityReason = null;
+
+    #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Choice(choices: self::DORA_REINTEGRATIONS)]
+    private ?string $doraReintegration = null;
+
+    /** Alternative providers identified (B_07.01.0110); null = no assessment performed. */
+    #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
+    private ?bool $doraAlternativesIdentified = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
+    private ?string $doraAlternatives = null;
 
     /**
      * Functions (business processes flagged as register functions) this contract supports (B_02.02.0050).
@@ -299,6 +343,66 @@ trait SupplierDoraContractTrait
     public function setDoraReliance(?string $v): static
     {
         $this->doraReliance = $v === '' ? null : $v;
+
+        return $this;
+    }
+
+    public function getDoraSubstitutability(): ?string
+    {
+        return $this->doraSubstitutability;
+    }
+
+    public function setDoraSubstitutability(?string $v): static
+    {
+        $this->doraSubstitutability = $v === '' ? null : $v;
+
+        return $this;
+    }
+
+    public function getDoraSubstitutabilityReason(): ?string
+    {
+        return $this->doraSubstitutabilityReason;
+    }
+
+    public function setDoraSubstitutabilityReason(?string $v): static
+    {
+        $this->doraSubstitutabilityReason = $v === '' ? null : $v;
+
+        return $this;
+    }
+
+    public function getDoraReintegration(): ?string
+    {
+        return $this->doraReintegration;
+    }
+
+    public function setDoraReintegration(?string $v): static
+    {
+        $this->doraReintegration = $v === '' ? null : $v;
+
+        return $this;
+    }
+
+    public function getDoraAlternativesIdentified(): ?bool
+    {
+        return $this->doraAlternativesIdentified;
+    }
+
+    public function setDoraAlternativesIdentified(?bool $v): static
+    {
+        $this->doraAlternativesIdentified = $v;
+
+        return $this;
+    }
+
+    public function getDoraAlternatives(): ?string
+    {
+        return $this->doraAlternatives;
+    }
+
+    public function setDoraAlternatives(?string $v): static
+    {
+        $this->doraAlternatives = $v === '' ? null : $v;
 
         return $this;
     }

@@ -8,7 +8,7 @@ use App\Entity\Supplier;
 use DateTimeImmutable;
 
 /**
- * The contract rows of the register of information (B_02.01, B_02.02, B_03.01, B_03.02, B_04.01) for one provider,
+ * The contract rows of the register of information (B_02.01, B_02.02, B_03.01, B_03.02, B_04.01), the service chain (B_05.02) and the assessment (B_07.01) for one provider,
  * from the contract data on the supplier. The entity signing the contract and the entity using the service are the
  * organisation itself, so those templates need no input of their own. Codes of closed lists come from
  * {@see DoraRoiCodeLists}; where the data does not say, the cell stays empty and a gap names it.
@@ -31,7 +31,7 @@ final class DoraRoiContractTables
      */
     public function forSupplier(Supplier $supplier, string $providerCode, string $entityLei, string $currencyCode, DateTimeImmutable $today): array
     {
-        $tables = ['B_02.01' => [], 'B_02.02' => [], 'B_03.01' => [], 'B_03.02' => [], 'B_04.01' => []];
+        $tables = ['B_02.01' => [], 'B_02.02' => [], 'B_03.01' => [], 'B_03.02' => [], 'B_04.01' => [], 'B_05.02' => [], 'B_07.01' => []];
         $gaps = [];
         $subject = (string) $supplier->getName();
         $ref = 'supplier:' . $supplier->getId();
@@ -68,6 +68,27 @@ final class DoraRoiContractTables
         $service = $this->allowed('B_02.02', 'c0060', (string) $supplier->getDoraServiceType());
         if ($service === '') {
             $gap('B_02.02', 'c0060', 'missing_service_type');
+        }
+
+        $tables['B_05.02'][] = ['c0010' => $reference, 'c0020' => $service, 'c0030' => $providerCode, 'c0040' => 'eba_qCO:qx2000', 'c0050' => '1', 'c0060' => '', 'c0070' => ''];
+        foreach ($supplier->getSubcontractors() as $sub) {
+            $subCode = strtoupper(trim((string) $sub->getLeiCode()));
+            if ($subCode === '') {
+                // An identifier is the key of the chain row: without it the subcontractor cannot be written, so it is named.
+                $gaps[] = ['template' => 'B_05.02', 'column' => 'c0030', 'reason' => 'missing_subcontractor_lei', 'subject' => (string) $sub->getName(), 'ref' => $ref];
+
+                continue;
+            }
+            $parent = $sub->getParentSubcontractor();
+            $recipient = $parent === null ? $providerCode : strtoupper(trim((string) $parent->getLeiCode()));
+            if ($recipient === '') {
+                $gaps[] = ['template' => 'B_05.02', 'column' => 'c0060', 'reason' => 'missing_subcontractor_lei', 'subject' => (string) $parent?->getName(), 'ref' => $ref];
+            }
+            // The chain belongs to the contract's service, so its type is the contract's (B_05.02.0020).
+            $tables['B_05.02'][] = [
+                'c0010' => $reference, 'c0020' => $service, 'c0030' => $subCode, 'c0040' => 'eba_qCO:qx2000',
+                'c0050' => (string) $sub->getTier(), 'c0060' => $recipient, 'c0070' => $recipient === '' ? '' : 'eba_qCO:qx2000',
+            ];
         }
         $start = $supplier->getContractStartDate();
         if ($start === null) {
@@ -115,6 +136,10 @@ final class DoraRoiContractTables
             }
         }
 
+        if ($critical) {
+            $tables['B_07.01'][] = $this->assessmentRow($supplier, $reference, $providerCode, $service, array_values($functions->toArray()), $gap);
+        }
+
         foreach ($functions as $function) {
             $tables['B_02.02'][] = [
                 'c0010' => $reference, 'c0020' => $entityLei, 'c0030' => $providerCode, 'c0040' => 'eba_qCO:qx2000',
@@ -129,6 +154,67 @@ final class DoraRoiContractTables
         }
 
         return ['tables' => $tables, 'gaps' => $gaps];
+    }
+
+    /**
+     * B_07.01: only for a service that supports a critical or important function. Last audit and exit plan are the
+     * supplier's own data, the impact of discontinuing is the highest impact assessed on the supported functions.
+     *
+     * @param list<\App\Entity\BusinessProcess> $functions
+     * @return array<string, string>
+     */
+    private function assessmentRow(Supplier $supplier, string $reference, string $providerCode, string $service, array $functions, \Closure $gap): array
+    {
+        $substitutability = $this->allowed('B_07.01', 'c0050', (string) $supplier->getDoraSubstitutability());
+        if ($substitutability === '') {
+            // The supplier's earlier easy/medium rating maps exactly; "hard" does not (not substitutable or highly complex).
+            $substitutability = match ($supplier->getSubstitutability()) {
+                'easy' => $this->label('B_07.01', 'c0050', 'Easily substitutable'),
+                'medium' => $this->label('B_07.01', 'c0050', 'Medium complexity in terms of substitutability'),
+                default => '',
+            };
+        }
+        if ($substitutability === '') {
+            $gap('B_07.01', 'c0050', 'missing_substitutability');
+        }
+        $reason = $this->allowed('B_07.01', 'c0060', (string) $supplier->getDoraSubstitutabilityReason());
+        $difficult = [$this->label('B_07.01', 'c0050', 'Not substitutable'), $this->label('B_07.01', 'c0050', 'Highly complex substitutability')];
+        if ($reason === '' && $substitutability !== '' && in_array($substitutability, $difficult, true)) {
+            $gap('B_07.01', 'c0060', 'missing_substitutability_reason');
+        }
+        $audit = $supplier->getLastDoraAuditDate();
+        if ($audit === null) {
+            $gap('B_07.01', 'c0070', 'missing_last_audit');
+        }
+        $reintegration = $this->allowed('B_07.01', 'c0090', (string) $supplier->getDoraReintegration());
+        if ($reintegration === '') {
+            $gap('B_07.01', 'c0090', 'missing_reintegration');
+        }
+        $impact = '';
+        foreach (['high' => 'High', 'medium' => 'Medium', 'low' => 'Low'] as $key => $label) {
+            foreach ($functions as $function) {
+                if ($function->getDoraDiscontinuationImpact() === $key) {
+                    $impact = $this->label('B_07.01', 'c0100', $label);
+                    break 2;
+                }
+            }
+        }
+        if ($impact === '') {
+            $gap('B_07.01', 'c0100', 'missing_function_impact');
+        }
+        $alternatives = $supplier->getDoraAlternativesIdentified();
+        if ($alternatives === null) {
+            $gap('B_07.01', 'c0110', 'missing_alternatives_assessment');
+        }
+
+        return [
+            'c0010' => $reference, 'c0020' => $providerCode, 'c0030' => 'eba_qCO:qx2000', 'c0040' => $service,
+            'c0050' => $substitutability, 'c0060' => $reason, 'c0070' => $audit?->format('Y-m-d') ?? '',
+            'c0080' => $this->label('B_07.01', 'c0080', $supplier->hasExitStrategy() ? 'Yes' : 'No'),
+            'c0090' => $reintegration, 'c0100' => $impact,
+            'c0110' => $alternatives === null ? '' : $this->label('B_07.01', 'c0110', $alternatives ? 'Yes' : 'No'),
+            'c0120' => $alternatives === true ? (string) $supplier->getDoraAlternatives() : '',
+        ];
     }
 
     private function allowed(string $table, string $column, string $code): string

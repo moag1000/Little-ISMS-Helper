@@ -40,6 +40,10 @@ final readonly class SlaDeadlineFactory
         'dora_4h' => [12, 4, 2, 1],
         'dora_72h' => [48, 24, 12, 4, 1],
         'dora_1mo' => [168, 72, 24],
+        'cra_24h' => [12, 4, 1],
+        'cra_72h' => [48, 24, 12, 4, 1],
+        'cra_final_14d' => [120, 72, 24],
+        'cra_final_1mo' => [168, 72, 24],
         'iso_corrective_action_30d' => [240, 168, 72, 24],
     ];
 
