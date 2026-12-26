@@ -46,7 +46,7 @@
     {% set completenessPercentage = completeness|default(0) %}
 
     {# KPI Cards (daysSinceReview / daysUntilReview / isReviewDue from controller) #}
-    <div class="kpi-grid">
+    <div class="kpi-grid" data-tour="context">
         {{ _fa_feature_card.render({
             icon: 'status-ok',
             label: 'context.kpi.completeness'|trans({}, 'context'),

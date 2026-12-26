@@ -104,7 +104,7 @@ final class PersonaResolverTest extends TestCase
     {
         $resolver = PersonaResolverFactory::create();
 
-        self::assertSame(['isb', 'junior'], $resolver->toursFor($this->user(['ROLE_ISB'])));
+        self::assertSame(['isb', 'isb_setup', 'junior'], $resolver->toursFor($this->user(['ROLE_ISB'])));
         self::assertSame(['auditor', 'junior'], $resolver->toursFor($this->user(['ROLE_AUDITOR'])));
         self::assertSame(['board', 'junior'], $resolver->toursFor($this->user(['ROLE_TOP_MGMT'])));
         self::assertSame(['dpo', 'junior'], $resolver->toursFor($this->user(['ROLE_DPO'])));

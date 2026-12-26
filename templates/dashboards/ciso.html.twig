@@ -37,7 +37,7 @@
                      : dashboard.summary.risk_trend == 'decreasing' ? 'trend.decreasing'|trans({}, 'dashboards')
                      : 'trend.stable'|trans({}, 'dashboards') %}
 
-    <div class="row g-3 mb-4">
+    <div class="row g-3 mb-4" data-tour="kpis">
         <div class="col-md-3">{{ _fa_feature_card.render({
             label:   'ciso.kpi.overall_compliance'|trans({}, 'dashboards'),
             value:   dashboard.summary.overall_compliance,

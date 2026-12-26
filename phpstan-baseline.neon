@@ -577,12 +577,6 @@ parameters:
 			path: src/Controller/GroupReportController.php
 
 		-
-			message: '#^Offset ''icon'' on array\{id\: string, target\: string\|null, title_key\: string, body_key\: string, url\: string\|null, placement\: string\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Controller/GuidedTourController.php
-
-		-
 			message: '#^Instanceof between App\\Entity\\User and App\\Entity\\User will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1

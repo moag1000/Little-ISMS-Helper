@@ -35,8 +35,11 @@ class PageAccess
     ) {
     }
 
-    /** @param string $url path as the UrlGenerator returns it (query allowed) */
-    public function allows(string $url): bool
+    /**
+     * @param string      $url    path as the UrlGenerator returns it (query allowed)
+     * @param object|null $record the record the page shows; without it a rule about the record counts as a refusal
+     */
+    public function allows(string $url, ?object $record = null): bool
     {
         $path = (string) parse_url($url, PHP_URL_PATH);
         $baseUrl = $this->router->getContext()->getBaseUrl();
@@ -59,10 +62,10 @@ class PageAccess
 
         $controller = $match['_controller'] ?? null;
 
-        return is_string($controller) && $this->actionAllows($controller, (string) ($match['_route'] ?? ''));
+        return is_string($controller) && $this->actionAllows($controller, (string) ($match['_route'] ?? ''), $record);
     }
 
-    private function actionAllows(string $controller, string $route): bool
+    private function actionAllows(string $controller, string $route, ?object $record): bool
     {
         [$class, $method] = explode('::', $controller) + [1 => '__invoke'];
         try {
@@ -85,7 +88,9 @@ class PageAccess
                 continue;
             }
             $readable = is_string($rule->attribute) || $rule->attribute instanceof Expression;
-            if ($rule->subject !== null || !$readable || !$this->security->isGranted($rule->attribute)) {
+            // A subject names an argument of the action; on the page of a record that is the record.
+            $subject = is_string($rule->subject) ? $record : null;
+            if (!$readable || ($rule->subject !== null && $subject === null) || !$this->security->isGranted($rule->attribute, $subject)) {
                 return false;
             }
         }

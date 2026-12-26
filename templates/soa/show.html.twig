@@ -202,7 +202,7 @@
 
 {% if control.applicable %}
 {# Implementation Details #}
-<div id="implementation" class="fa-show-section">
+<div id="implementation" class="fa-show-section" data-tour="control-implementation">
 {% embed '_components/_card.html.twig' with { 'class': 'mb-4' } %}
     {% block card_body %}
         <h2>{{ 'soa.section.implementation_details'|trans({}, 'soa') }}</h2>
@@ -282,7 +282,7 @@
 {% endif %}
 
 {# Evidence Documents #}
-<div id="evidence" class="fa-show-section">
+<div id="evidence" class="fa-show-section" data-tour="control-evidence">
 {% include 'evidence/_upload_widget.html.twig' with {
     entityType: 'control',
     entityId: control.id,

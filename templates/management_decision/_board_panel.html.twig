@@ -4,7 +4,7 @@
  #}
 {% set _bd = board_decisions() %}
 {% set _canDecide = is_granted('ROLE_TOP_MGMT') %}
-<div class="row g-3 mb-4" id="decisions">
+<div class="row g-3 mb-4" id="decisions" data-tour="board-decisions">
     <div class="col-lg-7">
         {% embed '_components/_card.html.twig' with { 'class': 'h-100' } %}
             {% block card_header %}

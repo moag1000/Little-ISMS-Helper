@@ -94,7 +94,7 @@
     }) }}
 
     {% if inbox.total == 0 %}
-        <div class="my-4">
+        <div class="my-4" data-tour="my-day">
             {{ _fa_empty_state.render({
                 mood: 'happy',
                 title: 'my_day.empty.title'|trans({}, 'my_day'),
@@ -140,7 +140,7 @@
        <details> — keyboard-accessible, works without JavaScript. #}
     {% for c in activeCategories %}
         {% set hasHigh = c.items|filter(i => i.priority == 'high')|length > 0 %}
-        <details class="fa-section my-day-section mb-3" id="{{ c.anchor }}"{{ (c.tone == 'danger' or hasHigh or c.key in ['management_decisions_pending', 'workflows_pending', 'risk_acceptance_pending', 'four_eyes']) ? ' open' : '' }}>
+        <details class="fa-section my-day-section mb-3" id="{{ c.anchor }}"{% if loop.first %} data-tour="my-day"{% endif %}{{ (c.tone == 'danger' or hasHigh or c.key in ['management_decisions_pending', 'workflows_pending', 'risk_acceptance_pending', 'four_eyes']) ? ' open' : '' }}>
             <summary class="fa-section__header my-day-section__summary">
                 <span class="fa-section__title d-flex align-items-center gap-2">
                     <i class="fa-icon fa-icon--{{ c.icon }}" aria-hidden="true"></i>
