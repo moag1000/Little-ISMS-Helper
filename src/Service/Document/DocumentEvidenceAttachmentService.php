@@ -257,7 +257,7 @@ final class DocumentEvidenceAttachmentService implements DocumentEvidenceAttachm
     /**
      * Attach evidence to ComplianceRequirement rows for a given framework.
      *
-     * @param list<string>                 $refs           Requirement IDs from template field.
+     * @param array<string>                 $refs           Requirement IDs from template field.
      * @param array<int, array<string, mixed>> $auditRows  Accumulator for audit-log rows (passed by ref).
      * @return array{linked: int, skipped: int}
      */

@@ -77,7 +77,7 @@ final class EvidenceCollectionService
 
         // Compute hash
         $filePath = $uploadDir . '/' . $safeFilename;
-        $sha256 = hash_file('sha256', $filePath);
+        $sha256 = hash_file('sha256', $filePath) ?: null;
 
         // Create Document entity
         $document = new Document();

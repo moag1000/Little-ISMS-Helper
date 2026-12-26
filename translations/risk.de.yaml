@@ -254,7 +254,7 @@ risk:
     status_readonly: 'Status wird vom Risk-Lifecycle-Workflow gesteuert (identified → assessed → in_treatment → treated/accepted/closed). Direkte Bearbeitung deaktiviert; nutzen Sie die Status-Aktionen in der Show-Seite (LifecycleService::transition).'
     title: Eindeutige Bezeichnung des Risikos für interne Referenzierung
     category: Kategorisierung des Risikos (finanziell, operativ, compliance, etc.)
-    asset: Das von diesem Risiko betroffene Asset (Hardware, Software, Daten, Prozess)
+    asset: Das von diesem Risiko betroffene Asset (Hardware, Software, Daten, Prozess). Pflicht ist mindestens eines von Asset, Person, Standort oder Lieferant (ISO 27001 Cl. 6.1.2 c).
     description: Detaillierte Beschreibung des Risikoszenarios und möglicher Folgen
     threat: Die Bedrohung bzw. Gefährdung (z.B. Cyberangriff, Naturkatastrophe, menschliches
       Versagen)
@@ -286,7 +286,7 @@ risk:
     treatment: Strategie zur Risikobehandlung
     risk_owner: Person, die für die Risikoüberwachung und -behandlung verantwortlich
       ist
-    risk_owner_person: 'Person ohne System-Login als Risikoverantwortlichen wählen. Reihenfolge&#58; User &gt; Person.'
+    risk_owner_person: 'Person ohne System-Login als Risikoverantwortlichen wählen. Reihenfolge: User → Person.'
     risk_owner_deputies: Weitere Personen mit Vertretungs- oder Mitverantwortung. Mehrfachauswahl möglich.
       Behandlungsmaßnahmen
     acceptance_set_by_workflow: Wird von der Risikoakzeptanz-Freigabe gesetzt (ISO 27005), nicht von Hand.
@@ -560,7 +560,7 @@ risk:
     subject_required: 'Mindestens ein betroffenes Asset / Person / Standort / Lieferant ist erforderlich (ISO 27001 Cl. 6.1.2 c).'
     # Junior-ISB-Audit-2026-05-22 S-02: Treatment-Plan-Pflicht ab Status
     # "Assessed" (entity-level Assert\Callback validateTreatmentStrategyRequired
-    # — ISO 27001 Cl. 6.1.3 a-b). Draft / Identified-Risiken duerfen leer sein.
+    # — ISO 27001 Cl. 6.1.3 a-b). Draft / Identified-Risiken dürfen leer sein.
     treatment_strategy_required: 'Risikobehandlungsstrategie erforderlich (mitigieren / transferieren / akzeptieren / vermeiden) — bei Risiken jenseits des Identifiziert-Zustands ist die Auswahl nach ISO 27001 Cl. 6.1.3 a-b Pflicht.'
   link_incident:
     section_title: 'Verknüpfte Vorfälle'

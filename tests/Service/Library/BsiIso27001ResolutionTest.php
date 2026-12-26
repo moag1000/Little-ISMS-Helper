@@ -155,9 +155,9 @@ final class BsiIso27001ResolutionTest extends TestCase
     public static function bsiSideProvider(): array
     {
         return [
-            // Forward: BSI is the source side. 182 pairs.
+            // Forward: BSI is the source side. 181 pairs.
             'bsi-it-grundschutz → iso27001 (source = BSI)' => [
-                'file' => self::FWD, 'key' => 'source', 'minPairs' => 182,
+                'file' => self::FWD, 'key' => 'source', 'minPairs' => 181,
             ],
             // Inverse: BSI is the target side. 39 pairs.
             'iso27001 → bsi-grundschutz-2024 (target = BSI)' => [

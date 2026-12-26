@@ -6,13 +6,13 @@ baseline:
   description: |
     Baseline für Betreiber Kritischer Infrastrukturen (Energie, Wasser, Gesundheit,
     Transport, Telekom) im Geltungsbereich der BSI-KRITIS-Verordnung und NIS2.
-    Hohe Reife-Erwartung wegen staatlicher APT-Bedrohung, BSI-Meldepflicht (§8b BSIG)
+    Hohe Reife-Erwartung wegen staatlicher APT-Bedrohung, BSI-Meldepflicht (BSIG § 32)
     und 24/7-Verfügbarkeitsdruck. Fokus: Detection, Incident-Response, Lieferketten
     und OT-Integration.
   description_en: |
     Baseline for critical infrastructure operators (energy, water, health, transport,
     telecom) under BSI-KRITIS regulation and NIS2. High maturity expectations due to
-    nation-state APT threat, BSI reporting (§8b BSIG) and 24/7 availability pressure.
+    nation-state APT threat, BSI reporting (BSIG § 32) and 24/7 availability pressure.
     Focus: detection, incident response, supply chain, OT integration.
   targets:
     "Art.13":
@@ -37,36 +37,36 @@ baseline:
       reason_en: "Privacy by design in KRITIS: customisation code in HMI/SCADA must be developed in audit-proof form; NIS2-21.2.e demands it."
     "Art.28":
       maturity_target: "5"
-      reason: "Auftragsverarbeitung bei KRITIS: §8a-BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
-      reason_en: "Processor agreements in KRITIS: §8a BSIG demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
+      reason: "Auftragsverarbeitung bei KRITIS: BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
+      reason_en: "Processor agreements in KRITIS: BSIG §§ 30, 31 demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
     "Art.30":
       maturity_target: "4"
-      reason: "Verarbeitungs-Verzeichnis bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Records of processing in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Verarbeitungs-Verzeichnis bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Records of processing in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "Art.32":
       maturity_target: "4"
       reason: "TOMs / Sicherheit bei KRITIS: SCADA-Kommunikation muss IEC-62351-konform abgesichert sein, Quanten-Resistenz absehbar."
       reason_en: "Security of processing in KRITIS: SCADA communication must comply with IEC 62351; quantum resistance is on the horizon."
     "Art.33":
       maturity_target: "5"
-      reason: "Breach-Notification an Aufsicht bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Breach notification in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Breach-Notification an Aufsicht bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Breach notification in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "Art.34":
       maturity_target: "5"
-      reason: "Breach-Notification an Betroffene bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Notification to data subjects in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Breach-Notification an Betroffene bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Notification to data subjects in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "Art.35":
       maturity_target: "5"
-      reason: "DSFA / DPIA bei KRITIS: §8a-BSIG-Audit prüft Top-Level-Steuerung — formelle Verabschiedung und jährlicher Review sind Audit-Standard."
-      reason_en: "DPIA in KRITIS: §8a BSIG audits review top-level governance — formal adoption and annual review are audit standard."
+      reason: "DSFA / DPIA bei KRITIS: § 39 BSIG-Audit prüft Top-Level-Steuerung — formelle Verabschiedung und jährlicher Review sind Audit-Standard."
+      reason_en: "DPIA in KRITIS: § 39 BSIG audits review top-level governance — formal adoption and annual review are audit standard."
     "Art.37":
       maturity_target: "5"
-      reason: "DSB / DPO bei KRITIS: §8a-BSIG-Audit prüft Top-Level-Steuerung — formelle Verabschiedung und jährlicher Review sind Audit-Standard."
-      reason_en: "Data protection officer in KRITIS: §8a BSIG audits review top-level governance — formal adoption and annual review are audit standard."
+      reason: "DSB / DPO bei KRITIS: § 39 BSIG-Audit prüft Top-Level-Steuerung — formelle Verabschiedung und jährlicher Review sind Audit-Standard."
+      reason_en: "Data protection officer in KRITIS: § 39 BSIG audits review top-level governance — formal adoption and annual review are audit standard."
     "Art.44":
       maturity_target: "4"
-      reason: "Drittlandstransfers bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "International transfers in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Drittlandstransfers bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "International transfers in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "Art.5":
       maturity_target: "4"
       reason: "Verarbeitungs-Grundsätze bei KRITIS: Versorgungsdaten und Kunden-PII (Strom-/Wasser-Verbrauch) sind sensibel und DSGVO-relevant."

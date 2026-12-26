@@ -14,8 +14,8 @@ tenant:
     short_name: 'demo-industrial'
     legal_name: 'Demo Industrial Holding GmbH'
     legal_form: 'GmbH'
-    legal_address: 'Hauptstrasse 12, 80331 Muenchen, Germany'
-    registration_number: 'HRB 123456 AG Muenchen'
+    legal_address: 'Hauptstraße 12, 80331 München, Germany'
+    registration_number: 'HRB 123456 AG München'
     vat_id: 'DE123456789'
     industry_sector: 'industrial-manufacturing'
     employee_count: 280
@@ -26,7 +26,7 @@ branding:
     primary_color: '#1a4480'
     secondary_color: '#5d8aa8'
     pdf_letterhead_template: 'tenant_branding/demo-industrial.html.twig'
-    footer_legal_text: 'Demo Industrial Holding GmbH - Muenchen - HRB 123456'
+    footer_legal_text: 'Demo Industrial Holding GmbH - München - HRB 123456'
 
 assignments:
     - role: 'CISO'

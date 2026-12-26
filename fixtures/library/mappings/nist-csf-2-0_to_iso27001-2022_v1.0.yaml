@@ -35,30 +35,30 @@ library:
     description: |
       Reverse-Mapping CSF 2.0 → ISO 27001:2022 Annex A. Jede der 106 CSF-
       Subcategories aus dem NIST-Inventory wurde gegen die 93 Annex-A-
-      Controls geprueft. Anders als die ISO→CSF-Richtung (wo ein ISO-Control
+      Controls geprüft. Anders als die ISO→CSF-Richtung (wo ein ISO-Control
       mehrere CSF-Outcomes adressieren kann) bietet die CSF→ISO-Richtung
-      die "Best-Match"-Sicht aus NIST-Perspektive — nuetzlich fuer
-      Organisationen, die primaer NIST-CSF-aligned sind und ihre Kontrollen
+      die "Best-Match"-Sicht aus NIST-Perspektive — nützlich für
+      Organisationen, die primär NIST-CSF-aligned sind und ihre Kontrollen
       ISO-zertifizieren wollen.
 
-      NIST publiziert ueber OLIR (Online Informative References) eine
+      NIST publiziert über OLIR (Online Informative References) eine
       offizielle Cross-Reference CSF 2.0 ↔ NIST SP 800-53 Rev. 5, und
-      SP 800-53 ↔ ISO 27001:2022 ist ebenfalls als OLIR verfuegbar. Unser
+      SP 800-53 ↔ ISO 27001:2022 ist ebenfalls als OLIR verfügbar. Unser
       Mapping ist transitive durch unsere semantic-review.
 
       Schritte:
       1. Volltext-Lesung CSF 2.0 Subcategory-Definition aus
          csf2_subcategories.json
-      2. Suche im ISO 27002:2022-Implementation-Guidance nach naechster
+      2. Suche im ISO 27002:2022-Implementation-Guidance nach nächster
          Entsprechung
       3. Confidence-Festlegung:
          - high   = ISO-Control bildet CSF-Outcome 1:1 ab
          - medium = ISO-Control deckt nur Teilaspekt ab; weitere ISO-
-                    Controls als cross_refs noetig
+                    Controls als cross_refs nötig
          - low    = CSF-Outcome (insb. GV-Funktion: GV.OC, GV.OV) hat in
                     ISO Annex A kein klares Pendant; ISO-Clauses 4-10 oder
-                    kompensierende Massnahmen erforderlich
-      4. Gap-Warning fuer Subset-/Low-Mappings notieren
+                    kompensierende Maßnahmen erforderlich
+      4. Gap-Warning für Subset-/Low-Mappings notieren
       5. 4-Augen-Review durch zweiten Compliance-Manager
 
   lifecycle:
@@ -85,7 +85,7 @@ mappings:
       Pendant. ISO 27001 Clause 4.1 (Understanding the organization and
       its context) ist die korrekte Entsprechung; A.5.1 deckt nur die
       Policy-Formalisierung ab.
-    gap_warning: 'CSF GV.OC-01 ist primaer ISO 27001 Clause 4.1, nicht Annex A. Kontext-Analyse separat dokumentieren.'
+    gap_warning: 'CSF GV.OC-01 ist primär ISO 27001 Clause 4.1, nicht Annex A. Kontext-Analyse separat dokumentieren.'
 
   - source: 'GV.OC-02'
     target: 'A.5.1'
@@ -96,7 +96,7 @@ mappings:
       and their needs and expectations regarding cybersecurity risk
       management are understood and considered" entspricht ISO 27001
       Clause 4.2 (Interested Parties), nicht Annex A.
-    gap_warning: 'Stakeholder-/Interested-Parties-Register separat fuehren (ISO 27001 Clause 4.2).'
+    gap_warning: 'Stakeholder-/Interested-Parties-Register separat führen (ISO 27001 Clause 4.2).'
 
   - source: 'GV.OC-03'
     target: 'A.5.31'
@@ -119,7 +119,7 @@ mappings:
       external stakeholders depend on or expect from the organization"
       hat in Annex A kein direktes Pendant; verwandt mit BIA-Aspekten
       aus A.5.30 "ICT readiness for business continuity".
-    gap_warning: 'BIA / Critical-Service-Inventar als Grundlage; primaer ISO 22301 oder ISO 27001 Clause 4.1.'
+    gap_warning: 'BIA / Critical-Service-Inventar als Grundlage; primär ISO 22301 oder ISO 27001 Clause 4.1.'
 
   - source: 'GV.OC-05'
     target: 'A.5.21'
@@ -141,8 +141,8 @@ mappings:
       CSF GV.RM-01 "Risk management objectives are established and agreed
       to by organizational stakeholders" entspricht ISO 27001 Clause 6.1
       (Risk Planning) plus A.5.4 "Management responsibilities". Annex A
-      allein deckt es nicht vollstaendig ab.
-    gap_warning: 'ISO 27001 Clause 6.1.1 / 6.1.2 sind essentiell fuer Risk-Objectives.'
+      allein deckt es nicht vollständig ab.
+    gap_warning: 'ISO 27001 Clause 6.1.1 / 6.1.2 sind essentiell für Risk-Objectives.'
 
   - source: 'GV.RM-02'
     target: 'A.5.1'
@@ -150,7 +150,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       CSF GV.RM-02 "Risk appetite and risk tolerance statements are
-      established, communicated, and maintained" wird in ISO ueber
+      established, communicated, and maintained" wird in ISO über
       Top-Level-Policy (A.5.1) und ISO 27001 Clause 6.1.2 abgebildet.
     gap_warning: 'Risk-Appetite-Statement separat dokumentieren (ISO 27001 Clause 6.1.2).'
 
@@ -163,7 +163,7 @@ mappings:
       are included in enterprise risk management processes" hat kein
       direktes Pendant in Annex A; verwandt mit Management-Responsibility
       aus A.5.4.
-    gap_warning: 'ERM-Integration ist primaer ISO 31000 / Clause 6.1.'
+    gap_warning: 'ERM-Integration ist primär ISO 31000 / Clause 6.1.'
 
   - source: 'GV.RM-04'
     target: 'A.5.1'
@@ -205,7 +205,7 @@ mappings:
       CSF GV.RM-07 "Strategic opportunities (i.e., positive risks) are
       characterized and are included in organizational cybersecurity risk
       discussions" hat in Annex A kein direktes Pendant; ISO 27001
-      Clause 6.1.1 erwaehnt Risiken UND Chancen.
+      Clause 6.1.1 erwähnt Risiken UND Chancen.
     gap_warning: 'Positive Risk Management ist nicht in Annex A — Clause 6.1 nutzen.'
 
   # --- GV.RR Roles, Responsibilities, Authorities ---
@@ -248,7 +248,7 @@ mappings:
     confidence: 'high'
     rationale: |
       CSF GV.RR-04 "Cybersecurity is included in human resources
-      practices" buendelt mehrere ISO-Controls aus A.6 (People Controls).
+      practices" bündelt mehrere ISO-Controls aus A.6 (People Controls).
     cross_refs: ['A.6.2', 'A.6.3', 'A.6.4', 'A.6.5', 'A.6.6']
     audit_evidence_hint: 'Background-Checks, NDAs, Disciplinary-Process, Onboarding/Offboarding-Logs.'
 
@@ -294,7 +294,7 @@ mappings:
       reviewed and adjusted to ensure coverage of organizational
       requirements and risks" ist Teilaspekt von ISO A.5.35 "Independent
       review of information security" und Clause 9.3 (Management Review).
-    gap_warning: 'Vollstaendige Abdeckung erfordert ISO 27001 Clause 9.3.'
+    gap_warning: 'Vollständige Abdeckung erfordert ISO 27001 Clause 9.3.'
 
   - source: 'GV.OV-03'
     target: 'A.5.35'
@@ -327,7 +327,7 @@ mappings:
       CSF GV.SC-02 "Cybersecurity roles and responsibilities for
       suppliers, customers, and partners are established, communicated,
       and coordinated internally and externally" verwandt mit ISO A.5.2
-      (interne Rollen) und A.5.20 (Supplier-Vertraege).
+      (interne Rollen) und A.5.20 (Supplier-Verträge).
     cross_refs: ['A.5.20']
 
   - source: 'GV.SC-03'
@@ -360,7 +360,7 @@ mappings:
       and other types of agreements" entspricht direkt ISO A.5.20
       "Addressing information security in supplier agreements".
     cross_refs: ['A.5.23']
-    audit_evidence_hint: 'Supplier-Vertraege mit Security-Klauseln, AVV nach DSGVO Art. 28.'
+    audit_evidence_hint: 'Supplier-Verträge mit Security-Klauseln, AVV nach DSGVO Art. 28.'
 
   - source: 'GV.SC-06'
     target: 'A.5.20'
@@ -521,8 +521,8 @@ mappings:
     rationale: |
       CSF ID.RA-03 "Internal and external threats to the organization
       are identified and recorded" Teilaspekt der Threat-Analyse aus
-      A.5.7. ISO 27001 Clause 6.1.2 ergaenzt.
-    gap_warning: 'Vollstaendige Threat-Identification erfordert ISO 27005 / Clause 6.1.2.'
+      A.5.7. ISO 27001 Clause 6.1.2 ergänzt.
+    gap_warning: 'Vollständige Threat-Identification erfordert ISO 27005 / Clause 6.1.2.'
 
   - source: 'ID.RA-04'
     target: 'A.5.7'
@@ -531,7 +531,7 @@ mappings:
     rationale: |
       CSF ID.RA-04 "Potential impacts and likelihoods of threats
       exploiting vulnerabilities are identified and recorded" ist Risk-
-      Assessment-Outcome — primaer ISO 27001 Clause 6.1.2.
+      Assessment-Outcome — primär ISO 27001 Clause 6.1.2.
     gap_warning: 'Annex A deckt Risk-Methodology nicht ab — Clause 6.1.2 / ISO 27005.'
 
   - source: 'ID.RA-05'
@@ -756,7 +756,7 @@ mappings:
       data-in-use are protected" hat in Annex A kein direktes Pendant;
       verwandt mit A.8.11 (Data masking) und Confidential-Computing-
       Konzepten.
-    gap_warning: 'Data-in-Use-Schutz (z.B. Confidential Computing, TEE) nicht eigenstaendig in Annex A.'
+    gap_warning: 'Data-in-Use-Schutz (z.B. Confidential Computing, TEE) nicht eigenständig in Annex A.'
 
   - source: 'PR.DS-11'
     target: 'A.8.13'
@@ -1127,7 +1127,7 @@ mappings:
       entspricht direkt ISO A.5.30 "ICT readiness for business
       continuity".
     cross_refs: ['A.5.29']
-    audit_evidence_hint: 'IT-DR-Plaene, RTO/RPO-Definitionen, Recovery-Tests.'
+    audit_evidence_hint: 'IT-DR-Pläne, RTO/RPO-Definitionen, Recovery-Tests.'
 
   - source: 'RC.RP-02'
     target: 'A.5.30'
@@ -1144,7 +1144,7 @@ mappings:
     rationale: |
       CSF RC.RP-03 "The integrity of backups and other restoration
       assets is verified before using them for restoration" Teilaspekt
-      von ISO A.8.13 "Information backup" (Restore-Tests, Integritaets-
+      von ISO A.8.13 "Information backup" (Restore-Tests, Integritäts-
       Verifikation).
 
   - source: 'RC.RP-04'
@@ -1183,7 +1183,7 @@ mappings:
     rationale: |
       CSF RC.CO-03 "Recovery activities and progress in restoring
       operational capabilities are communicated to designated internal
-      and external stakeholders" verwandt mit ISO A.5.5 (Behoerden) und
+      and external stakeholders" verwandt mit ISO A.5.5 (Behörden) und
       A.6.8 (interne Kommunikation).
     cross_refs: ['A.6.8']
 
@@ -1195,7 +1195,7 @@ mappings:
       CSF RC.CO-04 "Public updates on incident recovery are shared using
       approved methods and messaging" hat in ISO Annex A kein direktes
       Pendant; verwandt mit externer Kommunikation aus A.5.5.
-    gap_warning: 'Oeffentliche Krisenkommunikation in ISO 22301 / Krisenkommunikations-Plan separat dokumentieren.'
+    gap_warning: 'Öffentliche Krisenkommunikation in ISO 22301 / Krisenkommunikations-Plan separat dokumentieren.'
   # ============================================================
   # === Completeness Restrunde — 137 Panel-Validated Additional Correspondences
   # === (4-expert AI judge + adversarial refutation, 2026-06-20)

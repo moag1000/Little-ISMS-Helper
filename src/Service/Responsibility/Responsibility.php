@@ -133,7 +133,7 @@ final readonly class Responsibility
         );
     }
 
-    /** @param list<string> $roles */
+    /** @param array<string> $roles */
     private static function reserves(array $roles): bool
     {
         return array_intersect($roles, self::RESERVED_ROLES) !== [];

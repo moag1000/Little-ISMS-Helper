@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Service;
 
 use App\Entity\Tenant;
+use App\Exception\Tenant\TenantNotFoundException;
 use App\Service\TenantContext;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Filter\SQLFilter;
@@ -59,6 +60,34 @@ final class TenantContextFilterSyncTest extends KernelTestCase
             self::rawParameter($em->getFilters()->getFilter('tenant_filter')),
             'no tenant means unscoped (admin), matching TenantFilterSubscriber',
         );
+    }
+
+    #[Test]
+    public function unknownTenantIdFailsInsteadOfArmingTheUnscopedFilter(): void
+    {
+        self::bootKernel();
+        $container = static::getContainer();
+
+        $em = $container->get(EntityManagerInterface::class);
+        $tenantContext = $container->get(TenantContext::class);
+
+        $tenant = new Tenant();
+        (new \ReflectionProperty(Tenant::class, 'id'))->setValue($tenant, 4242);
+        $tenantContext->setCurrentTenant($tenant);
+
+        try {
+            $tenantContext->runAs(999999999, static fn () => self::fail('the callback must not run for an unknown organisation'));
+            self::fail('an unknown organisation id must throw');
+        } catch (TenantNotFoundException) {
+            // expected
+        }
+
+        self::assertSame(
+            '4242',
+            self::rawParameter($em->getFilters()->getFilter('tenant_filter')),
+            'a refused switch leaves the previous scope in place, never the unscoped sentinel',
+        );
+        self::assertSame(4242, $tenantContext->getCurrentTenantId());
     }
 
     /**

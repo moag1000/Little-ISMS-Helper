@@ -16,7 +16,7 @@ class LicenseController extends AbstractController
     #[Route('/about/licenses', name: 'app_licenses', methods: ['GET'])]
     public function index(): Response
     {
-        $noticeFile = $this->getParameter('kernel.project_dir') . '/NOTICE.md';
+        $noticeFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/NOTICE.md';
 
         if (!file_exists($noticeFile)) {
             throw new NotFoundHttpException('NOTICE.md file not found');
@@ -25,8 +25,8 @@ class LicenseController extends AbstractController
         $noticeContent = file_get_contents($noticeFile);
 
         // Parse composer.json for project info
-        $composerFile = $this->getParameter('kernel.project_dir') . '/composer.json';
-        $composerData = json_decode(file_get_contents($composerFile), true);
+        $composerFile = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/composer.json';
+        $composerData = json_decode(\App\Util\Stream::read($composerFile), true);
 
         return $this->render('license/index.html.twig', [
             'notice_content' => $noticeContent,

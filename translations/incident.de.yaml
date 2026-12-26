@@ -59,6 +59,7 @@ incident:
     delete: Möchten Sie diesen Vorfall wirklich löschen?
   section:
     basic_info: Basisinformationen
+    more_details: 'Weitere Angaben (Analyse, Eindämmung, Klassifizierung) – können später ergänzt werden'
     severity_status: Schweregrad & Status
     detection_reporting: Erkennung & Meldung
     affected_systems: Betroffene Systeme & Assets
@@ -220,8 +221,8 @@ incident:
     all_status: Alle Status
     all_severity: Alle Schweregrade
   empty:
-    title: Noch keine Sicherheitsvorfaelle
-    description: 'Hier werden Sicherheitsvorfaelle dokumentiert und verfolgt. Bei einem Vorfall klicken Sie auf ''Vorfall melden''.'
+    title: Noch keine Sicherheitsvorfälle
+    description: 'Hier werden Sicherheitsvorfälle dokumentiert und verfolgt. Bei einem Vorfall klicken Sie auf ''Vorfall melden''.'
     action: Vorfall melden
   summary:
     critical: '%count% kritisch'
@@ -245,6 +246,7 @@ incident:
     reported_at: Gemeldet am
     reported_by: Gemeldet von
   placeholder:
+    category: '-- Art des Vorfalls wählen --'
     title: z.B. Unbefugter Zugriff auf Kundendatenbank
     description: Beschreiben Sie den Vorfall detailliert (Was ist passiert? Wann?
       Wie wurde es entdeckt?)...
@@ -303,9 +305,9 @@ incident:
     root_cause_vs_corrective: 'Root-Cause = WARUM ist es passiert (Ursachen-Analyse, technisch/organisatorisch). Corrective-Action = WAS unternehmen wir, damit es nicht wieder passiert. Beide Felder gehören zusammen, sind aber nicht austauschbar — bei externen Audits (ISO 27001 Kl. 10.2) werden beide getrennt geprüft.'
     reported_by_user: Meldende Person aus der Benutzerverwaltung. Leer lassen wenn
       extern gemeldet.
-    reported_by_person: 'Person ohne System-Login als Melder wählen. Reihenfolge&#58; User &gt; Person &gt; Legacy.'
+    reported_by_person: 'Person ohne System-Login als Melder wählen. Reihenfolge: User → Person → Legacy.'
     reported_by_deputies: Weitere Personen mit Vertretungs- oder Mitverantwortung. Mehrfachauswahl möglich.
-    responsible_person: 'Verantwortliche Person mit Governance-Sicht auf diesen Vorfall (langfristig, nicht der tägliche Bearbeiter). Unterschied: <strong>Melder</strong> = wer hat es entdeckt (Audit-Trail), <strong>Bearbeiter/Ticket-Assignee</strong> = wer arbeitet aktuell daran, <strong>Verantwortlich</strong> = wem gehört der Vorfall organisatorisch (CISO/ISB, ggf. extern, ggf. ohne System-Login).'
+    responsible_person: 'Verantwortliche Person mit Governance-Sicht auf diesen Vorfall (langfristig, nicht der tägliche Bearbeiter). Unterschied: Melder = wer hat es entdeckt (Audit-Trail), Bearbeiter/Ticket-Assignee = wer arbeitet aktuell daran, Verantwortlich = wem gehört der Vorfall organisatorisch (CISO/ISB, ggf. extern, ggf. ohne System-Login).'
     incident_classification: 'Ereignis (Event) vs. Vorfall (Incident) nach A.5.24 — steuert das Workflow-Routing.'
     containment_actions: 'Kurzfristige Sofortmaßnahmen (Eindämmung) und langfristige Abhilfemaßnahmen (Remediation) nach A.5.26.'
     evidence_preserved: 'Bestätigung, dass digitale Beweise gemäß A.5.28 gesichert und integritätsgeschützt wurden.'

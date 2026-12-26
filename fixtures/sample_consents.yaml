@@ -7,7 +7,7 @@ consents:
       - 'Produktinformationen'
     grantedAt: '2024-01-15 10:30:00'
     consentMethod: 'double_opt_in'
-    consentText: 'Ich moechte regelmaessig den Newsletter mit Produktinformationen, Fachartikeln und Einladungen zu Events erhalten. Die Einwilligung kann ich jederzeit mit Wirkung fuer die Zukunft widerrufen.'
+    consentText: 'Ich möchte regelmäßig den Newsletter mit Produktinformationen, Fachartikeln und Einladungen zu Events erhalten. Die Einwilligung kann ich jederzeit mit Wirkung für die Zukunft widerrufen.'
     consentChannel: 'website'
     proofMetadata:
       ip: '93.184.216.34'
@@ -20,7 +20,7 @@ consents:
     verifiedAt: '2024-01-16 09:00:00'
     isRevoked: false
     expiresAt: '2027-01-15 10:30:00'
-    notes: 'Standard-Newsletter-Einwilligung via Double-Opt-In ueber die Unternehmenswebsite.'
+    notes: 'Standard-Newsletter-Einwilligung via Double-Opt-In über die Unternehmenswebsite.'
 
   - dataSubjectIdentifier: 'lisa.schneider@example.de'
     identifierType: 'email'
@@ -31,7 +31,7 @@ consents:
       - 'Remarketing'
     grantedAt: '2024-03-22 14:12:00'
     consentMethod: 'checkbox'
-    consentText: 'Ich willige ein, dass auf meinem Geraet Marketing-Cookies gesetzt werden und meine Nutzungsdaten zur Anzeige personalisierter Werbung und zum Remarketing (Google Ads, Meta) verwendet werden.'
+    consentText: 'Ich willige ein, dass auf meinem Gerät Marketing-Cookies gesetzt werden und meine Nutzungsdaten zur Anzeige personalisierter Werbung und zum Remarketing (Google Ads, Meta) verwendet werden.'
     consentChannel: 'website'
     proofMetadata:
       ip: '81.169.145.12'
@@ -47,7 +47,7 @@ consents:
     verifiedAt: '2024-03-23 11:00:00'
     isRevoked: false
     expiresAt: '2025-03-22 14:12:00'
-    notes: 'Cookie-Consent ueber das CMP. Jaehrliche Erneuerung gemaess DSK-Orientierungshilfe.'
+    notes: 'Cookie-Consent über das CMP. Jährliche Erneuerung gemäß DSK-Orientierungshilfe.'
 
   - dataSubjectIdentifier: 'K-2024-00421'
     identifierType: 'customer_id'
@@ -57,7 +57,7 @@ consents:
       - 'Analyse des Nutzungsverhaltens'
     grantedAt: '2024-05-08 16:45:00'
     consentMethod: 'checkbox'
-    consentText: 'Ich bin damit einverstanden, dass mein Nutzungsverhalten innerhalb der Kundenportal-App mit Matomo Analytics zur Verbesserung der Services analysiert wird. Eine Uebertragung an Dritte findet nicht statt.'
+    consentText: 'Ich bin damit einverstanden, dass mein Nutzungsverhalten innerhalb der Kundenportal-App mit Matomo Analytics zur Verbesserung der Services analysiert wird. Eine Übertragung an Dritte findet nicht statt.'
     consentChannel: 'website'
     proofMetadata:
       app_version: '3.4.1'
@@ -70,7 +70,7 @@ consents:
     isRevoked: true
     revokedAt: '2024-09-12 19:33:00'
     revocationMethod: 'website'
-    notes: 'Kunde hat ueber das Praeferenzzentrum widerrufen. Tracking-Stopp in Matomo bestaetigt.'
+    notes: 'Kunde hat über das Präferenzzentrum widerrufen. Tracking-Stopp in Matomo bestätigt.'
 
   - dataSubjectIdentifier: 'dr.klaus.weber@example.org'
     identifierType: 'email'
@@ -80,7 +80,7 @@ consents:
       - 'Wissenschaftliche Auswertung von Befragungsdaten'
     grantedAt: '2024-04-03 11:00:00'
     consentMethod: 'written_form'
-    consentText: 'Ich willige in die Teilnahme an der Anwenderstudie "Usability im ISMS-Tool 2024" ein. Meine Antworten und Beobachtungsdaten werden pseudonymisiert ausgewertet und in aggregierter Form in einer wissenschaftlichen Publikation veroeffentlicht. Die Einwilligung kann ich bis zum Abschluss der Publikation widerrufen.'
+    consentText: 'Ich willige in die Teilnahme an der Anwenderstudie "Usability im ISMS-Tool 2024" ein. Meine Antworten und Beobachtungsdaten werden pseudonymisiert ausgewertet und in aggregierter Form in einer wissenschaftlichen Publikation veröffentlicht. Die Einwilligung kann ich bis zum Abschluss der Publikation widerrufen.'
     consentChannel: 'paper_form'
     proofMetadata:
       form_id: 'STUDY-2024-USABILITY-017'
@@ -92,17 +92,17 @@ consents:
     verifiedAt: '2024-04-05 14:00:00'
     isRevoked: false
     expiresAt: '2026-04-03 11:00:00'
-    notes: 'Forschungseinwilligung mit Ethikvotum. Papier-Formular gescannt und als Nachweisdokument verknuepft.'
+    notes: 'Forschungseinwilligung mit Ethikvotum. Papier-Formular gescannt und als Nachweisdokument verknüpft.'
 
   - dataSubjectIdentifier: 'anna.hoffmann@example.com'
     identifierType: 'email'
     processingActivity: 'ref:processing_activity:Mitarbeiter-Stammdaten und Personalakte'
     purposes:
-      - 'Veroeffentlichung von Mitarbeiterfotos auf Unternehmenswebsite'
-      - 'Nutzung von Fotos in Social-Media-Kanaelen (LinkedIn, XING)'
+      - 'Veröffentlichung von Mitarbeiterfotos auf Unternehmenswebsite'
+      - 'Nutzung von Fotos in Social-Media-Kanälen (LinkedIn, XING)'
     grantedAt: '2024-02-01 09:00:00'
     consentMethod: 'written_form'
-    consentText: 'Ich willige ein, dass waehrend des Team-Events am 25.01.2024 aufgenommene Fotos, auf denen ich zu sehen bin, auf der Unternehmenswebsite sowie den LinkedIn- und XING-Kanaelen des Unternehmens veroeffentlicht werden. Die Einwilligung erfolgt freiwillig, ein Widerruf ist jederzeit moeglich.'
+    consentText: 'Ich willige ein, dass während des Team-Events am 25.01.2024 aufgenommene Fotos, auf denen ich zu sehen bin, auf der Unternehmenswebsite sowie den LinkedIn- und XING-Kanälen des Unternehmens veröffentlicht werden. Die Einwilligung erfolgt freiwillig, ein Widerruf ist jederzeit möglich.'
     consentChannel: 'paper_form'
     proofMetadata:
       event: 'Kickoff-Event Q1-2024'
@@ -119,11 +119,11 @@ consents:
     identifierType: 'email'
     processingActivity: 'ref:processing_activity:CRM / Kunden- und Interessentenverwaltung'
     purposes:
-      - 'Weitergabe an externen Bonitaetsdienstleister (SCHUFA)'
-      - 'Bonitaetspruefung fuer Ratenkauf'
+      - 'Weitergabe an externen Bonitätsdienstleister (SCHUFA)'
+      - 'Bonitätsprüfung für Ratenkauf'
     grantedAt: '2024-07-19 17:22:00'
     consentMethod: 'checkbox'
-    consentText: 'Ich willige ein, dass zur Durchfuehrung einer Bonitaetspruefung meine Name, Anschrift, Geburtsdatum und Vertragsdaten an die SCHUFA Holding AG uebermittelt werden. Die Einwilligung ist freiwillig und kann jederzeit mit Wirkung fuer die Zukunft widerrufen werden. Die Einwilligung ist Voraussetzung fuer den Abschluss eines Ratenkaufvertrages.'
+    consentText: 'Ich willige ein, dass zur Durchführung einer Bonitätsprüfung meine Name, Anschrift, Geburtsdatum und Vertragsdaten an die SCHUFA Holding AG übermittelt werden. Die Einwilligung ist freiwillig und kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Die Einwilligung ist Voraussetzung für den Abschluss eines Ratenkaufvertrages.'
     consentChannel: 'website'
     proofMetadata:
       ip: '79.227.88.14'

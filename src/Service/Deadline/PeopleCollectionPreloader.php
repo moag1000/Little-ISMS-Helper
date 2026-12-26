@@ -19,7 +19,7 @@ final class PeopleCollectionPreloader
     }
 
     /**
-     * @param list<object> $records
+     * @param array<object> $records
      * @param list<string> $paths association names (collection-valued or to-one)
      */
     public function preload(array $records, array $paths): void

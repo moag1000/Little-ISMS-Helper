@@ -749,7 +749,7 @@ class BackupService
                 'filename'         => basename($file),
                 'path'             => $file,
                 'size'             => filesize($file),
-                'created_at'       => date('Y-m-d H:i:s', filemtime($file)),
+                'created_at'       => date('Y-m-d H:i:s', (int) filemtime($file)),
                 'tenant_scope_ids' => $tenantScopeIds,
                 'scope_type'       => $tenantScopeIds === null
                     ? 'unknown'
@@ -1425,7 +1425,7 @@ class BackupService
             return;
         }
 
-        $content = file_get_contents($filepath);
+        $content = \App\Util\Stream::read($filepath);
         $compressed = gzencode($content, 9);
 
         if ($compressed === false) {

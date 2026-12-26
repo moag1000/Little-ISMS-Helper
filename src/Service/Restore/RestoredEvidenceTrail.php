@@ -25,7 +25,7 @@ final class RestoredEvidenceTrail
     /** @var array<class-string, list<array{entity_id: int|null, fields: list<string>}>> */
     private array $rows = [];
 
-    /** @param list<array<string, mixed>> $entities rows of one entity type, as restored */
+    /** @param array<array<string, mixed>> $entities rows of one entity type, as restored */
     public function collect(string $entityClass, array $entities): void
     {
         $fields = [...EvidenceFieldFilter::evidenceFields($entityClass), ...(self::EXTRA_FIELDS[$entityClass] ?? [])];

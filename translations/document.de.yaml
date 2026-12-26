@@ -192,7 +192,7 @@ document:
             record: 'Wirksamkeit prüfen'
         modal:
             title: 'Wirksamkeit prüfen'
-            intro: 'Halten Sie Beobachtungen, Wirksamkeitsbeurteilung und ggf. abgeleitete Massnahmen fest. Der Eintrag wird im Audit-Trail dokumentiert (Audit-Event: document_effectiveness_reviewed).'
+            intro: 'Halten Sie Beobachtungen, Wirksamkeitsbeurteilung und ggf. abgeleitete Maßnahmen fest. Der Eintrag wird im Audit-Trail dokumentiert (Audit-Event: document_effectiveness_reviewed).'
             notes_label: 'Notizen / Beobachtungen'
             notes_placeholder: 'z. B. Stichprobenprüfung Q1/2026: Kontrolle umgesetzt, Wirksamkeit bestätigt durch Reviewer A. Restrisiko innerhalb Akzeptanzschwelle.'
             confirm_label: 'Ich bestätige, dass die Wirksamkeit der Richtlinie geprüft wurde.'

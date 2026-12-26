@@ -1,14 +1,14 @@
 # BSI IT-Grundschutz-Kompendium 2023 — Schicht INF (Infrastruktur)
-# Quelle: BSI Bundesamt fuer Sicherheit in der Informationstechnik
+# Quelle: BSI Bundesamt für Sicherheit in der Informationstechnik
 # https://www.bsi.bund.de/IT-Grundschutz-Kompendium
 
 layer: INF
 title: 'Infrastruktur'
-description: 'Schicht fuer infrastrukturelle Sicherheit: Gebaeude, Rechenzentrum, technische Raeume, Bueroarbeitsplaetze, Telearbeitsplaetze, Verkabelung und Gebaeudeautomation.'
+description: 'Schicht für infrastrukturelle Sicherheit: Gebäude, Rechenzentrum, technische Räume, Büroarbeitsplätze, Telearbeitsplätze, Verkabelung und Gebäudeautomation.'
 bausteine:
   - id: INF.1
     title: 'Allgemeines Gebäude'
-    description: 'Anforderungen an die infrastrukturelle Absicherung allgemeiner Gebaeude.'
+    description: 'Anforderungen an die infrastrukturelle Absicherung allgemeiner Gebäude.'
     anforderungen:
       basis:
         - id: INF.1.A1
@@ -65,7 +65,7 @@ bausteine:
           requirement_text: 'Brandschutzbegehungen SOLLTEN regelmäßig, d. h. mindestens ein- bis zweimal im Jahr, stattfinden. Bei Brandschutzbegehungen festgestellte Mängel SOLLTEN unverzüglich behoben werden.'
         - id: INF.1.A19
           title: 'Information des oder der Brandschutzbeauftragten'
-          requirement_text: 'Der oder die Brandschutzbeauftragte SOLLTE über Arbeiten an Leitungstrassen, Fluren, Flucht- und Rettungswegen informiert werden. Diese Person SOLLTE die ordnungsgemäße Ausführung von Brandschutzmaßnahmen kontrollieren.'
+          requirement_text: 'Der oder die Brandschutzbeauftragte SOLLTE über Arbeiten an Leitungstraßen, Fluren, Flucht- und Rettungswegen informiert werden. Diese Person SOLLTE die ordnungsgemäße Ausführung von Brandschutzmaßnahmen kontrollieren.'
         - id: INF.1.A20
           title: 'Alarmierungsplan und Brandschutzübungen'
           requirement_text: 'Es SOLLTE ein Alarmierungsplan für die im Brandfall zu ergreifenden Maßnahmen erstellt werden. Der Alarmierungsplan SOLLTE in regelmäßigen Abständen überprüft und aktualisiert werden. Brandschutzübungen SOLLTEN regelmäßig durchgeführt werden.'
@@ -109,7 +109,7 @@ bausteine:
 
   - id: INF.2
     title: 'Rechenzentrum sowie Serverraum'
-    description: 'Anforderungen an Planung, Aufbau und Betrieb von Rechenzentren und Serverraeumen.'
+    description: 'Anforderungen an Planung, Aufbau und Betrieb von Rechenzentren und Serverräumen.'
     anforderungen:
       basis:
         - id: INF.2.A1
@@ -198,7 +198,7 @@ bausteine:
 
   - id: INF.5
     title: 'Raum sowie Schrank für technische Infrastruktur'
-    description: 'Anforderungen an Raeume und Schraenke fuer technische Infrastruktur (z. B. Patch-Schraenke, USV-Raeume).'
+    description: 'Anforderungen an Räume und Schränke für technische Infrastruktur (z. B. Patch-Schränke, USV-Räume).'
     anforderungen:
       basis:
         - id: INF.5.A1
@@ -240,7 +240,7 @@ bausteine:
           requirement_text: 'Zuleitungen außerhalb des Raumes für technische Infrastruktur SOLLTEN gegen versehentliche Beschädigung geschützt werden.'
         - id: INF.5.A13
           title: 'Schutz vor Schädigung durch Brand und Rauchgase'
-          requirement_text: 'Unabhängig von den für den Raum geltenden baurechtlichen Brandschutzvorgaben SOLLTEN alle raumbildenden Teile sowie Türen und Fenster gleichwertig rauchdicht sein. Sie SOLLTEN Feuer und Rauch für mindestens 30 Minuten standhalten. Brandlasten im Bereich der Leitungstrassen SOLLTEN vermieden werden.'
+          requirement_text: 'Unabhängig von den für den Raum geltenden baurechtlichen Brandschutzvorgaben SOLLTEN alle raumbildenden Teile sowie Türen und Fenster gleichwertig rauchdicht sein. Sie SOLLTEN Feuer und Rauch für mindestens 30 Minuten standhalten. Brandlasten im Bereich der Leitungstraßen SOLLTEN vermieden werden.'
         - id: INF.5.A14
           title: 'Minimierung von Brandgefahren aus Nachbarbereichen'
           requirement_text: 'Der Raum SOLLTE NICHT in unmittelbarer Nähe zu anderen Räumlichkeiten mit brennbaren Materialien liegen, deren Menge über eine bürotypische Nutzung hinaus geht.'
@@ -281,7 +281,7 @@ bausteine:
 
   - id: INF.6
     title: 'Datenträgerarchiv'
-    description: 'Anforderungen an Aufbau und Betrieb eines Datentraegerarchivs.'
+    description: 'Anforderungen an Aufbau und Betrieb eines Datenträgerarchivs.'
     anforderungen:
       basis:
         - id: INF.6.A1
@@ -316,7 +316,7 @@ bausteine:
 
   - id: INF.7
     title: 'Büroarbeitsplatz'
-    description: 'Anforderungen an die infrastrukturelle Absicherung von Bueroarbeitsplaetzen.'
+    description: 'Anforderungen an die infrastrukturelle Absicherung von Büroarbeitsplätzen.'
     anforderungen:
       basis:
         - id: INF.7.A1
@@ -345,7 +345,7 @@ bausteine:
 
   - id: INF.8
     title: 'Häuslicher Arbeitsplatz'
-    description: 'Anforderungen an die infrastrukturelle Absicherung haeuslicher Arbeitsplaetze (Home Office).'
+    description: 'Anforderungen an die infrastrukturelle Absicherung häuslicher Arbeitsplätze (Home Office).'
     anforderungen:
       basis:
         - id: INF.8.A1
@@ -371,7 +371,7 @@ bausteine:
 
   - id: INF.9
     title: 'Mobiler Arbeitsplatz'
-    description: 'Anforderungen an die infrastrukturelle Absicherung mobiler Arbeitsplaetze (z. B. Reisesituationen).'
+    description: 'Anforderungen an die infrastrukturelle Absicherung mobiler Arbeitsplätze (z. B. Reisesituationen).'
     anforderungen:
       basis:
         - id: INF.9.A1
@@ -415,7 +415,7 @@ bausteine:
 
   - id: INF.10
     title: 'Besprechungs-, Veranstaltungs- und Schulungsräume'
-    description: 'Anforderungen an die infrastrukturelle Absicherung von Besprechungs-, Veranstaltungs- und Schulungsraeumen.'
+    description: 'Anforderungen an die infrastrukturelle Absicherung von Besprechungs-, Veranstaltungs- und Schulungsräumen.'
     anforderungen:
       basis:
         - id: INF.10.A1
@@ -447,7 +447,7 @@ bausteine:
 
   - id: INF.11
     title: 'Allgemeines Fahrzeug'
-    description: 'Anforderungen an die Informationssicherheit waehrend der Nutzung von Fahrzeugen fuer dienstliche Zwecke (mobile Arbeitsumgebung).'
+    description: 'Anforderungen an die Informationssicherheit während der Nutzung von Fahrzeugen für dienstliche Zwecke (mobile Arbeitsumgebung).'
     anforderungen:
       basis:
         - id: INF.11.A1
@@ -565,7 +565,7 @@ bausteine:
 
   - id: INF.13
     title: 'Technisches Gebäudemanagement'
-    description: 'Anforderungen an Sicherheit von Technischem Gebaeudemanagement (TGM) und zugehoerigen Steuerungssystemen.'
+    description: 'Anforderungen an Sicherheit von Technischem Gebäudemanagement (TGM) und zugehörigen Steuerungssystemen.'
     anforderungen:
       basis:
         - id: INF.13.A1
@@ -663,7 +663,7 @@ bausteine:
 
   - id: INF.14
     title: 'Gebäudeautomation'
-    description: 'Anforderungen an Sicherheit von Gebaeudeautomations-Systemen (BAS), die in OT-IT-Konvergenz stehen.'
+    description: 'Anforderungen an Sicherheit von Gebäudeautomations-Systemen (BAS), die in OT-IT-Konvergenz stehen.'
     anforderungen:
       basis:
         - id: INF.14.A1

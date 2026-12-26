@@ -171,6 +171,11 @@ monitoring:
     recent_entries_only: 'Recent Entries Only'
     full_log_analysis: 'Full Log Analysis'
     large_files_warning: 'Warning: Large log files may take longer to load'
+    proxy_trust:
+        label: 'Proxy trust'
+        ok: 'No forwarded headers from untrusted senders noticed'
+        private_sender: 'Forwarded headers (X-Forwarded-*) came from %peer%, which is not trusted as proxy. If that is your proxy, add its address to SYMFONY_TRUSTED_PROXIES (.env.local); otherwise login throttling and the log see the proxy address and HTTPS is not detected.'
+        public_sender: 'Forwarded headers (X-Forwarded-*) came from a public address and were ignored. That is correct if someone forges them. If a CDN or load balancer sits in front, add its networks to SYMFONY_TRUSTED_PROXIES.'
     public_address:
         label: 'Public address'
         ok: 'DEFAULT_URI and SYMFONY_TRUSTED_HOSTS set'

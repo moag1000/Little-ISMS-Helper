@@ -240,4 +240,22 @@ final class PostUpdateRunnerTest extends TestCase
 
         $this->runner(audit: $audit)->run('scheduler');
     }
+
+    #[Test]
+    public function codeIsSettlingWhileARolloutFileIsYoungAndSettledAfterwards(): void
+    {
+        $runner = $this->runner();
+        // setUp wrote the files just now: a rollout may still be going on.
+        self::assertTrue($runner->codeChangedWithin(600));
+
+        $old = time() - 3600;
+        foreach (['/composer.json', '/migrations/Version20261101000000.php', '/migrations', '/config/workflows/regulatory'] as $rel) {
+            touch($this->dir . $rel, $old);
+        }
+        self::assertFalse($runner->codeChangedWithin(600), 'ten quiet minutes: the rollout is over');
+
+        // A new migration arriving (checkout) makes it settling again.
+        file_put_contents($this->dir . '/migrations/Version20261201000000.php', '<?php');
+        self::assertTrue($runner->codeChangedWithin(600));
+    }
 }

@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Doctrine\TenantFilterState;
 use App\Entity\Tenant;
 use App\Entity\User;
+use App\Exception\Tenant\TenantNotFoundException;
 use App\Repository\TenantRepository;
 use App\Security\TenantOwnership;
 use Doctrine\ORM\EntityManagerInterface;
@@ -87,10 +88,25 @@ class TenantContext implements ResetInterface
     /**
      * Set the current tenant by id, resolving the entity. Used by background
      * jobs (e.g. scheduled reports) that only carry a tenant id, not the object.
+     *
+     * @throws TenantNotFoundException when a non-null id names no organisation
      */
     public function setCurrentTenantById(?int $id): void
     {
-        $this->currentTenant = $id !== null ? $this->tenantRepository->find($id) : null;
+        $tenant = null;
+        if ($id !== null) {
+            $tenant = $this->tenantRepository->find($id);
+            if ($tenant === null) {
+                // Fail closed: a named but missing organisation (deleted, stale
+                // queue entry, wrong id) must never fall through to the
+                // instance-wide scope that a null tenant arms.
+                throw new TenantNotFoundException($id, sprintf(
+                    'Tenant %d could not be resolved; refusing to run unscoped.',
+                    $id,
+                ));
+            }
+        }
+        $this->currentTenant = $tenant;
         $this->noOrganisation = false;
         $this->initialized = true;
         $this->syncDoctrineFilter();
@@ -438,7 +454,7 @@ class TenantContext implements ResetInterface
      *                                Unknown id throws AccessDeniedException
      *                                (treat as cross-tenant attempt).
      *
-     * @param Tenant|int|string|null $requested
+     * @param Tenant|int|string|float|bool|null $requested
      *
      * @throws AccessDeniedException on cross-tenant or unauthenticated access
      */

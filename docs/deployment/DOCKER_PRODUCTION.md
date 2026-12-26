@@ -79,7 +79,7 @@ Worker ab, den `supervisord` im Container startet (`messenger-scheduler`).
 | `DEFAULT_URI` | (leer) | Öffentliche Basis-URL (im Container `ISMS_PUBLIC_URL`, beim Start nach `var/.env.local` geschrieben), z. B. `https://isms.example.com` — alle Links in E-Mails, Lieferantenfragebögen, Trust Center und QR-Labels werden damit gebaut, nie aus dem Host-Header. Ohne Wert zeigt Überwachung > Health eine Warnung mit Knopf „Adresse übernehmen“ |
 | `SYMFONY_TRUSTED_HOSTS` | aus `DEFAULT_URI` | Erlaubte Hostnamen als verankerte Muster, z. B. `'^isms\.example\.com$,^localhost$'` (localhost für den Container-Healthcheck); jeder andere Host-Header bekommt 400 |
 | `APP_SECRET` | generiert | Wird beim ersten Start erzeugt und in `var/app_secret` gespeichert; ein gesetzter Wert hat Vorrang |
-| `SYMFONY_TRUSTED_PROXIES` | private Netze | Siehe [Vertrauenswürdige Proxys](#vertrauenswürdige-proxys-client-ip) |
+| `SYMFONY_TRUSTED_PROXIES` | nur Loopback | Siehe [Vertrauenswürdige Proxys](#vertrauenswürdige-proxys-client-ip) |
 | `EMBEDDED_DB` | `mariadb` | `none` = keine eingebettete MariaDB, externe DB über `DATABASE_URL` |
 
 ### Automatisches DB-Passwort
@@ -199,10 +199,11 @@ labels:
 ### Vertrauenswürdige Proxys (Client-IP)
 
 Die App liest `X-Forwarded-For` / `X-Forwarded-Proto` / `X-Forwarded-Host` nur von
-Proxys aus Loopback- und privaten Netzen (`127.0.0.1`, `::1`, `10.0.0.0/8`,
-`172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`). Das deckt nginx/Traefik auf dem
-gleichen Host oder im Docker-Netz und Plesk ab. Steht ein öffentlicher Proxy
-davor (CDN, Load Balancer mit öffentlicher IP), seine Netze setzen:
+Proxys auf dem eigenen Rechner (`127.0.0.1`, `::1`), etwa Plesk. Ein Proxy im
+Docker-Netz, im LAN oder mit öffentlicher IP (Traefik/nginx in einem anderen
+Container, Load Balancer, CDN) muss eingetragen werden, sonst sehen Anmelde-Drosselung
+und Protokoll seine Adresse und HTTPS wird nicht erkannt. Admin > Überwachung > Health
+zeigt in der Karte „Umgebung“, von welchem Absender Header ignoriert wurden. Beispiel:
 
 ```bash
 SYMFONY_TRUSTED_PROXIES=127.0.0.1,10.0.0.0/8,203.0.113.0/24

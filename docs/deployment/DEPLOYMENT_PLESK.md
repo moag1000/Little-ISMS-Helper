@@ -89,7 +89,8 @@ MAILER_DSN=smtp://user:pass@smtp.example.org:587
   Host-Header bekommt 400. Ohne Shell setzt Admin > Überwachung > Health („… als öffentliche Adresse
   übernehmen“, Super-Admin) beides in `.env.local`.
 - Plesks nginx läuft lokal vor Apache und gilt als vertrauenswürdiger Proxy. `SYMFONY_TRUSTED_PROXIES`
-  braucht man nur bei einem CDN oder Proxy mit öffentlicher IP.
+  braucht man nur bei einem CDN oder Proxy auf einem anderen Rechner. Ohne Eintrag vertraut die
+  Anwendung nur Loopback.
 - Ohne `APP_ENV=prod` startet Symfony im Dev-Modus und sucht die nicht installierte Dev-Abhängigkeit:
   `Class "Symfony\Bundle\DebugBundle\DebugBundle" not found`.
 - Apache-`SetEnv` in Plesk (Zusätzliche Apache-Anweisungen) erreicht nur Web-Requests, nicht den
@@ -184,6 +185,15 @@ HTTPS erzwingen: in Plesk „Permanente SEO-sichere 301-Weiterleitung von HTTP a
 5. `/quick-fix` öffnen, als Super-Admin anmelden und ausstehende Migrationen anwenden
    ([QUICK_FIX.md](../user-guide/QUICK_FIX.md)); das erledigt auch `app:update:run` von selbst (Scheduler alle 15
    Minuten, ohne Worker der erste Seitenaufruf nach dem Deploy; siehe UPGRADE.md)
+
+**Eigenes Rollout-Skript** (Worker stoppen, Checkout, Composer, Migrationen, Cache, Worker starten, ohne
+Wartungsmodus): Der Seitenaufruf startet den Update-Lauf erst, wenn sich zehn Minuten lang keine Datei des
+Rollouts (Checkout, `composer.lock`, `vendor/composer/installed.json`, `migrations/`) mehr geändert hat. Wer
+sicher gehen will, schaltet diesen Auslöser in `.env.local` ab (`POST_UPDATE_ON_REQUEST=0`) und lässt das Skript
+statt `doctrine:migrations:migrate` selbst `php bin/console app:update:run` aufrufen: derselbe Lauf mit
+Snapshot und Schema-Abgleich, und er teilt die Sperre `var/post-update.lock` mit dem Scheduler, sodass nie zwei
+Läufe gleichzeitig migrieren. Der Scheduler (alle 15 Minuten) und „Update-Schritte jetzt ausführen“ unter
+`/quick-fix` bleiben davon unberührt.
 
 ## Fehlerbehebung
 

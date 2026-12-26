@@ -61,7 +61,7 @@ class CreateBackupCommand extends Command
             if ($tenantScope === null) {
                 $message = sprintf('Tenant with code "%s" not found.', $tenantCode);
                 if ($jsonOutput) {
-                    $output->writeln(json_encode(['success' => false, 'error' => $message]));
+                    $output->writeln(json_encode(['success' => false, 'error' => $message], JSON_THROW_ON_ERROR));
                 } else {
                     $io->error($message);
                 }
@@ -100,7 +100,7 @@ class CreateBackupCommand extends Command
             $this->logger->info('CreateBackup: completed', $result);
 
             if ($jsonOutput) {
-                $output->writeln(json_encode($result, JSON_UNESCAPED_SLASHES));
+                $output->writeln(json_encode($result, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
             } else {
                 $io->success([
                     sprintf('Backup saved: %s', $filepath),
@@ -132,7 +132,7 @@ class CreateBackupCommand extends Command
             }
 
             if ($jsonOutput) {
-                $output->writeln(json_encode(['success' => false, 'error' => $e->getMessage()]));
+                $output->writeln(json_encode(['success' => false, 'error' => $e->getMessage()], JSON_THROW_ON_ERROR));
             } else {
                 $io->error($e->getMessage());
             }

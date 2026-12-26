@@ -62,8 +62,8 @@ baseline:
       reason_en: 'KEV patch latency < 7 days — TKG-2024 minimum requirement for active components.'
     MHC-10:
       target: managed
-      reason: 'CCM für TKG-Selbstauskunft + BNetzA-Audit + KRITIS-Nachweis (alle 2 Jahre).'
-      reason_en: 'CCM for TKG self-attestation + BNetzA audit + KRITIS attestation (every 2 years).'
+      reason: 'CCM für TKG-Selbstauskunft + BNetzA-Audit + KRITIS-Nachweis (alle 3 Jahre).'
+      reason_en: 'CCM for TKG self-attestation + BNetzA audit + KRITIS attestation (every 3 years).'
     MHC-11:
       target: managed
       reason: 'IR + 24/7 Pflicht. Meldepflicht TKG §168 (BNetzA + BSI), parallel NIS2 Art. 23.'

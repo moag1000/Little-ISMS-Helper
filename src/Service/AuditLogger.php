@@ -426,11 +426,11 @@ class AuditLogger
 
         // Set values as JSON
         if ($oldValues !== null) {
-            $auditLog->setOldValues(json_encode($this->sanitizeValues($oldValues, $entityType), JSON_UNESCAPED_UNICODE));
+            $auditLog->setOldValues(json_encode($this->sanitizeValues($oldValues, $entityType), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         }
 
         if ($newValues !== null) {
-            $auditLog->setNewValues(json_encode($this->sanitizeValues($newValues, $entityType), JSON_UNESCAPED_UNICODE));
+            $auditLog->setNewValues(json_encode($this->sanitizeValues($newValues, $entityType), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         }
 
         // Inside batched(): the row is complete, it is written with its siblings (S50).

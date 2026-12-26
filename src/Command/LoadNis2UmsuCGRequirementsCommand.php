@@ -25,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:load-nis2umsucg-requirements',
-    description: 'Load NIS-2-Umsetzungs- und Cybersicherheitsstaerkungsgesetz (BGBl. 2025 I Nr. 301) requirements with ISO 27001 control mappings'
+    description: 'Load NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz (BGBl. 2025 I Nr. 301) requirements with ISO 27001 control mappings'
 )]
 class LoadNis2UmsuCGRequirementsCommand extends Command
 {
@@ -66,7 +66,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
         }
         $framework->setCode('NIS2UMSUCG')
             ->setName('NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz')
-            ->setDescription('German implementation of EU NIS2 directive - Gesetz zur Umsetzung der NIS-2-Richtlinie und zur Staerkung der Cybersicherheit (BGBl. 2025 I Nr. 301)')
+            ->setDescription('German implementation of EU NIS2 directive - Gesetz zur Umsetzung der NIS-2-Richtlinie und zur Stärkung der Cybersicherheit (BGBl. 2025 I Nr. 301)')
             ->setVersion('2025')
             ->setApplicableIndustry('all')
             ->setRegulatoryBody('BSI / BMI')
@@ -145,7 +145,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-1',
                 'title' => 'BSI-Registrierungspflicht',
-                'description' => 'Registrierung bei BSI innerhalb 3 Monaten nach Inkrafttreten des Gesetzes. Besonders wichtige und wichtige Einrichtungen muessen sich beim Bundesamt fuer Sicherheit in der Informationstechnik registrieren (§29 NIS2UmsuCG).',
+                'description' => 'Registrierung bei BSI innerhalb 3 Monaten nach Inkrafttreten des Gesetzes. Besonders wichtige und wichtige Einrichtungen müssen sich beim Bundesamt für Sicherheit in der Informationstechnik registrieren (§29 NIS2UmsuCG).',
                 'category' => 'Registrierung',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -158,7 +158,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-2',
                 'title' => 'Meldepflicht Stufe 1 - Erstmeldung',
-                'description' => 'Erstmeldung eines erheblichen Sicherheitsvorfalls innerhalb von 24 Stunden an das BSI. Die Meldung muss eine erste Bewertung des Vorfalls, einschliesslich seiner Schwere und Auswirkungen, sowie gegebenenfalls die Kompromittierungsindikatoren enthalten (§32 Abs. 1 NIS2UmsuCG).',
+                'description' => 'Erstmeldung eines erheblichen Sicherheitsvorfalls innerhalb von 24 Stunden an das BSI. Die Meldung muss eine erste Bewertung des Vorfalls, einschließlich seiner Schwere und Auswirkungen, sowie gegebenenfalls die Kompromittierungsindikatoren enthalten (§32 Abs. 1 NIS2UmsuCG).',
                 'category' => 'Meldepflichten',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -171,7 +171,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-3',
                 'title' => 'Meldepflicht Stufe 2 - Aktualisierte Meldung',
-                'description' => 'Aktualisierte Meldung innerhalb von 72 Stunden nach Kenntniserlangung des erheblichen Sicherheitsvorfalls. Die Meldung aktualisiert die Erstmeldung und enthaelt eine erste Bewertung des Vorfalls, einschliesslich seiner Schwere und Auswirkungen (§32 Abs. 2 NIS2UmsuCG).',
+                'description' => 'Aktualisierte Meldung innerhalb von 72 Stunden nach Kenntniserlangung des erheblichen Sicherheitsvorfalls. Die Meldung aktualisiert die Erstmeldung und enthält eine erste Bewertung des Vorfalls, einschließlich seiner Schwere und Auswirkungen (§32 Abs. 2 NIS2UmsuCG).',
                 'category' => 'Meldepflichten',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -184,7 +184,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-4',
                 'title' => 'Meldepflicht Stufe 3 - Abschlussbericht',
-                'description' => 'Abschlussbericht innerhalb eines Monats nach der Meldung des Sicherheitsvorfalls. Der Bericht muss eine ausfuehrliche Beschreibung des Vorfalls, der Art der Bedrohung, der ergriffenen Abhilfemassnahmen sowie der grenzueberschreitenden Auswirkungen enthalten (§32 Abs. 3 NIS2UmsuCG).',
+                'description' => 'Abschlussbericht innerhalb eines Monats nach der Meldung des Sicherheitsvorfalls. Der Bericht muss eine ausführliche Beschreibung des Vorfalls, der Art der Bedrohung, der ergriffenen Abhilfemaßnahmen sowie der grenzüberschreitenden Auswirkungen enthalten (§32 Abs. 3 NIS2UmsuCG).',
                 'category' => 'Meldepflichten',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -199,7 +199,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-5',
                 'title' => 'Geschaeftsfuehrerhaftung',
-                'description' => 'Persoenliche Haftung der Geschaeftsfuehrung bei Pflichtverletzung. Geschaeftsleitungen haften fuer Schaeden, die durch Verstoesse gegen die Pflichten zur Umsetzung von Risikomanagementmassnahmen entstehen. Die Haftung kann nicht durch Vereinbarung ausgeschlossen werden (§34 NIS2UmsuCG).',
+                'description' => 'Persönliche Haftung der Geschäftsführung bei Pflichtverletzung. Geschäftsleitungen haften für Schäden, die durch Verstöße gegen die Pflichten zur Umsetzung von Risikomanagementmaßnahmen entstehen. Die Haftung kann nicht durch Vereinbarung ausgeschlossen werden (§34 NIS2UmsuCG).',
                 'category' => 'Governance',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -211,7 +211,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-6',
                 'title' => 'Risikomanagementmassnahmen',
-                'description' => 'Umsetzung technischer und organisatorischer Massnahmen nach Stand der Technik zur Sicherheit der Netz- und Informationssysteme. Die Massnahmen muessen verhaeltnismaessig sein und dem Risikoniveau angemessen (§30 NIS2UmsuCG).',
+                'description' => 'Umsetzung technischer und organisatorischer Maßnahmen nach Stand der Technik zur Sicherheit der Netz- und Informationssysteme. Die Maßnahmen müssen verhältnismäßig sein und dem Risikoniveau angemessen (§30 NIS2UmsuCG).',
                 'category' => 'Risikomanagement',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -223,7 +223,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-7',
                 'title' => 'Supply-Chain-Sicherheit',
-                'description' => 'Sicherheit der Lieferkette einschliesslich sicherheitsbezogener Aspekte der Beziehungen zwischen den einzelnen Einrichtungen und ihren unmittelbaren Anbietern oder Diensteanbietern (§30 Abs. 2 Nr. 5 NIS2UmsuCG).',
+                'description' => 'Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zwischen den einzelnen Einrichtungen und ihren unmittelbaren Anbietern oder Diensteanbietern (§30 Abs. 2 Nr. 5 NIS2UmsuCG).',
                 'category' => 'Lieferkettensicherheit',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -233,8 +233,8 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             ],
             [
                 'id' => 'NIS2UMSUCG-8',
-                'title' => 'Schulungen Geschaeftsfuehrung',
-                'description' => 'Regelmaessige Cybersicherheitsschulungen fuer die Geschaeftsfuehrung. Mitglieder der Geschaeftsleitungen muessen an Schulungen teilnehmen, um ausreichende Kenntnisse und Faehigkeiten zur Erkennung und Bewertung von Risiken zu erwerben (§34 Abs. 3 NIS2UmsuCG).',
+                'title' => 'Schulungen Geschäftsführung',
+                'description' => 'Regelmäßige Cybersicherheitsschulungen für die Geschäftsführung. Mitglieder der Geschäftsleitungen müssen an Schulungen teilnehmen, um ausreichende Kenntnisse und Fähigkeiten zur Erkennung und Bewertung von Risiken zu erwerben (§34 Abs. 3 NIS2UmsuCG).',
                 'category' => 'Schulung',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -248,7 +248,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-9',
                 'title' => 'Nachweispflicht',
-                'description' => 'Nachweis der Massnahmen gegenueber dem BSI. Besonders wichtige Einrichtungen muessen erstmalig drei Jahre nach Inkrafttreten und danach alle drei Jahre die Erfuellung der Anforderungen gegenueber dem BSI nachweisen (§35 NIS2UmsuCG).',
+                'description' => 'Nachweis der Maßnahmen gegenüber dem BSI. Besonders wichtige Einrichtungen müssen erstmalig drei Jahre nach Inkrafttreten und danach alle drei Jahre die Erfüllung der Anforderungen gegenüber dem BSI nachweisen (§35 NIS2UmsuCG).',
                 'category' => 'Nachweis',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -261,7 +261,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-10',
                 'title' => 'Sektoraufsicht',
-                'description' => 'Zusammenarbeit mit zustaendiger Sektoraufsichtsbehoerde (BaFin, BNetzA, etc.). Die Sektoraufsichtsbehoerden ueberwachen die Einhaltung der Verpflichtungen in ihrem jeweiligen Zustaendigkeitsbereich (§60-63 NIS2UmsuCG).',
+                'description' => 'Zusammenarbeit mit zuständiger Sektoraufsichtsbehörde (BaFin, BNetzA, etc.). Die Sektoraufsichtsbehörden überwachen die Einhaltung der Verpflichtungen in ihrem jeweiligen Zuständigkeitsbereich (§60-63 NIS2UmsuCG).',
                 'category' => 'Aufsicht',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -282,11 +282,11 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
                 ],
             ],
 
-            // Definitionen und technische Massnahmen
+            // Definitionen und technische Maßnahmen
             [
                 'id' => 'NIS2UMSUCG-12',
                 'title' => 'Sicherheitsvorfall-Definition',
-                'description' => 'Erweiterte Definition von Sicherheitsvorfaellen gemaess §2 Nr. 38 NIS2UmsuCG. Ein erheblicher Sicherheitsvorfall liegt vor, wenn er schwerwiegende Betriebsstoerungen oder finanzielle Verluste verursacht hat oder verursachen kann, oder wenn er andere natuerliche oder juristische Personen durch erhebliche materielle oder immaterielle Schaeden beeintraechtigt hat oder beeintraechtigen kann.',
+                'description' => 'Erweiterte Definition von Sicherheitsvorfällen gemäß §2 Nr. 38 NIS2UmsuCG. Ein erheblicher Sicherheitsvorfall liegt vor, wenn er schwerwiegende Betriebsstörungen oder finanzielle Verluste verursacht hat oder verursachen kann, oder wenn er andere natürliche oder juristische Personen durch erhebliche materielle oder immaterielle Schäden beeinträchtigt hat oder beeinträchtigen kann.',
                 'category' => 'Definitionen',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -298,7 +298,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-13',
                 'title' => 'Multi-Faktor-Authentisierung',
-                'description' => 'Verwendung von Loesungen zur Multi-Faktor-Authentifizierung oder kontinuierlichen Authentifizierung, gesicherter Sprach-, Video- und Textkommunikation sowie gegebenenfalls gesicherter Notfallkommunikationssysteme (§30 Abs. 2 Nr. 10 NIS2UmsuCG).',
+                'description' => 'Verwendung von Lösungen zur Multi-Faktor-Authentifizierung oder kontinuierlichen Authentifizierung, gesicherter Sprach-, Video- und Textkommunikation sowie gegebenenfalls gesicherter Notfallkommunikationssysteme (§30 Abs. 2 Nr. 10 NIS2UmsuCG).',
                 'category' => 'Zugriffskontrolle',
                 'priority' => 'critical',
                 'data_source_mapping' => [
@@ -310,7 +310,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-14',
                 'title' => 'Kryptografie',
-                'description' => 'Konzepte und Verfahren fuer den Einsatz von Kryptografie und gegebenenfalls Verschluesselung. Die eingesetzten kryptografischen Verfahren muessen dem Stand der Technik entsprechen (§30 Abs. 2 Nr. 8 NIS2UmsuCG).',
+                'description' => 'Konzepte und Verfahren für den Einsatz von Kryptografie und gegebenenfalls Verschlüsselung. Die eingesetzten kryptografischen Verfahren müssen dem Stand der Technik entsprechen (§30 Abs. 2 Nr. 8 NIS2UmsuCG).',
                 'category' => 'Kryptografie',
                 'priority' => 'high',
                 'data_source_mapping' => [
@@ -321,7 +321,7 @@ class LoadNis2UmsuCGRequirementsCommand extends Command
             [
                 'id' => 'NIS2UMSUCG-15',
                 'title' => 'Personalsicherheit',
-                'description' => 'Sicherheit des Personals, Konzepte fuer die Zugriffskontrolle und Management von Anlagen. Umfasst Massnahmen bei Einstellung, Beschaeftigung und nach Beendigung des Beschaeftigungsverhaeltnisses sowie Sensibilisierungsmassnahmen (§30 Abs. 2 Nr. 9 NIS2UmsuCG).',
+                'description' => 'Sicherheit des Personals, Konzepte für die Zugriffskontrolle und Management von Anlagen. Umfasst Maßnahmen bei Einstellung, Beschäftigung und nach Beendigung des Beschäftigungsverhältnisses sowie Sensibilisierungsmaßnahmen (§30 Abs. 2 Nr. 9 NIS2UmsuCG).',
                 'category' => 'Personalsicherheit',
                 'priority' => 'high',
                 'data_source_mapping' => [

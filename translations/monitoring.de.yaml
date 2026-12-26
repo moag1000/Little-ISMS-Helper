@@ -171,6 +171,11 @@ monitoring:
     recent_entries_only: 'Nur aktuelle Einträge'
     full_log_analysis: 'Vollständige Log-Analyse'
     large_files_warning: 'Warnung: Große Log-Dateien können lange Ladezeiten verursachen'
+    proxy_trust:
+        label: 'Proxy-Vertrauen'
+        ok: 'Keine weitergeleiteten Header von nicht vertrauten Absendern bemerkt'
+        private_sender: 'Weitergeleitete Header (X-Forwarded-*) kamen von %peer%, das nicht als Proxy vertraut wird. Steht dort Ihr Proxy, tragen Sie die Adresse in SYMFONY_TRUSTED_PROXIES ein (.env.local), sonst sehen Anmelde-Drosselung und Protokoll die Proxy-Adresse und HTTPS wird nicht erkannt.'
+        public_sender: 'Weitergeleitete Header (X-Forwarded-*) kamen von einer öffentlichen Adresse und wurden ignoriert. Das ist richtig, wenn jemand sie fälscht. Steht ein CDN oder Load Balancer davor, tragen Sie dessen Netze in SYMFONY_TRUSTED_PROXIES ein.'
     public_address:
         label: 'Öffentliche Adresse'
         ok: 'DEFAULT_URI und SYMFONY_TRUSTED_HOSTS gesetzt'

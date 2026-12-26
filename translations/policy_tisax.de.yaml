@@ -48,7 +48,7 @@ policy:
                     Diese Leitlinie ist für alle Beschäftigten und Beauftragten der {{ tenant.legal_name }} verbindlich. Verstöße werden gemäß der Personalrichtlinie sanktioniert und können disziplinarische, arbeits-, zivil- oder strafrechtliche Konsequenzen nach sich ziehen, insbesondere bei Verletzung von Geschäftsgeheimnissen nach GeschGehG. Auftragnehmer und Lieferanten werden vertraglich gemäß der Lieferanten-Sicherheitsrichtlinie verpflichtet.
 
                     ## 8. Verpflichtung zur kontinuierlichen Verbesserung
-                    Die Leitungsebene verpflichtet sich zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen, interne Audits, externe TISAX-Prüfungen durch akkreditierte Prüfdienstleister im Drei-Jahres-Zyklus, Managementbewertung sowie Ableitung von Korrektur- und Vorbeugungsmassnahmen.
+                    Die Leitungsebene verpflichtet sich zur kontinuierlichen Aufrechterhaltung und Verbesserung des ISMS. Hierzu zählen: regelmäßige Wirksamkeitsprüfungen, Auswertung von Sicherheitsvorfällen und Audit-Ergebnissen, interne Audits, externe TISAX-Prüfungen durch akkreditierte Prüfdienstleister im Drei-Jahres-Zyklus, Managementbewertung sowie Ableitung von Korrektur- und Vorbeugungsmaßnahmen.
 
                     ## 9. Genehmigung
                     Diese Leitlinie tritt mit Unterzeichnung durch die Leitungsebene in Kraft und ersetzt alle vorhergehenden Versionen. Sie wird mindestens alle 12 Monate sowie anlassbezogen überprüft. Genehmigungskette: {{ approval.chain }}.
@@ -138,7 +138,7 @@ policy:
                     Alle Beschäftigten durchlaufen vor Erteilung produktiver Zugriffsrechte eine Erstschulung zu Informationssicherheit, Datenschutz und – sofern einschlägig – Prototypenschutz. Wiederholungsschulungen erfolgen mindestens jährlich, anlassbezogen sowie bei Änderung wesentlicher Sicherheitsanforderungen.
 
                     ### 4.2 Disziplinarverfahren
-                    Verstöße gegen Sicherheitsanforderungen werden gemäß Disziplinarordnung sanktioniert. Die Stufung reicht von mündlicher Ermahnung über Abmahnung, Änderungskündigung bis zur ausserordentlichen Kündigung; bei Verletzung von Geschäftsgeheimnissen werden zusätzlich zivil- und strafrechtliche Schritte (UWG, GeschGehG, StGB §§ 17 alt / § 23 GeschGehG) geprüft.
+                    Verstöße gegen Sicherheitsanforderungen werden gemäß Disziplinarordnung sanktioniert. Die Stufung reicht von mündlicher Ermahnung über Abmahnung, Änderungskündigung bis zur außerordentlichen Kündigung; bei Verletzung von Geschäftsgeheimnissen werden zusätzlich zivil- und strafrechtliche Schritte (UWG, GeschGehG, StGB §§ 17 alt / § 23 GeschGehG) geprüft.
 
                     ## 5. Beendigung oder Änderung des Beschäftigungsverhältnisses
 
@@ -183,7 +183,7 @@ policy:
                     ## 4. Zutrittsschutz
 
                     ### 4.1 Perimeterschutz
-                    Standorte sind durch Zäune, Mauern, Vereinzelungsanlagen oder gleichwertige Maßnahmen gegen unbefugten Zutritt geschützt. Wege für Anlieferung und Personenverkehr sind getrennt. Aussenbereiche sind beleuchtet und – bei Schutzbedarf hoch / sehr hoch – videoüberwacht.
+                    Standorte sind durch Zäune, Mauern, Vereinzelungsanlagen oder gleichwertige Maßnahmen gegen unbefugten Zutritt geschützt. Wege für Anlieferung und Personenverkehr sind getrennt. Außenbereiche sind beleuchtet und – bei Schutzbedarf hoch / sehr hoch – videoüberwacht.
 
                     ### 4.2 Zutrittskontrolle
                     Der Zutritt zu Zonen 2 - 4 erfolgt elektronisch (Kartenleser, biometrische Verfahren) mit Protokollierung. Die Berechtigungsmatrix (Zone x Person) wird mindestens halbjährlich rezertifiziert. Verloren gemeldete Karten werden binnen 1 Stunde gesperrt.
@@ -201,7 +201,7 @@ policy:
                     Datenträger (Papier, Festplatten, SSD, Magnetbänder) werden gemäß DIN 66399 nach Schutzbedarfsstufen vernichtet. Vernichtung wird durch Zertifikat dokumentiert. Vor Aussonderung von IT-Geräten erfolgt die Datenträgerlöschung gemäß Lösch- und Vernichtungsrichtlinie.
 
                     ## 8. Mobile Geräte und Heimarbeit
-                    Mobile Geräte sind durch Festplattenverschlüsselung, Bildschirmsperre und Diebstahlschutz gesichert. Bei Heimarbeit sind ein abschliessbarer Arbeitsbereich, Sichtschutz und ein dedizierter Schredder für ausgedruckte Vertraulichkeiten Pflicht; eine Heimarbeitsgenehmigung wird einzeln erteilt.
+                    Mobile Geräte sind durch Festplattenverschlüsselung, Bildschirmsperre und Diebstahlschutz gesichert. Bei Heimarbeit sind ein abschließbarer Arbeitsbereich, Sichtschutz und ein dedizierter Schredder für ausgedruckte Vertraulichkeiten Pflicht; eine Heimarbeitsgenehmigung wird einzeln erteilt.
 
                     ## 9. Prüfnachweise
                     Folgende Nachweise werden vorgehalten: Zonen- und Berechtigungsmatrix, Zutrittsprotokolle (Aufbewahrung 90 Tage), Rezertifizierungs-Nachweise, Besucherbuch, Wartungsnachweise USV / Klima / Brandschutz, Vernichtungszertifikate.
@@ -390,7 +390,7 @@ policy:
                     Die DSGVO- und BDSG-Anforderungen werden in der Datenschutz-Richtlinie konkretisiert. Diese Compliance-Richtlinie verweist auf den DSB als zentrale Steuerungsinstanz und fordert die Einhaltung der Betroffenenrechte (Art. 15 - 22 DSGVO), die Führung des Verzeichnisses von Verarbeitungstätigkeiten (Art. 30 DSGVO), die Durchführung von DSFA bei hohem Risiko (Art. 35 DSGVO) und die Meldung von Datenschutzverletzungen binnen 72 Stunden (Art. 33 DSGVO).
 
                     ## 7. Geschäftsgeheimnisschutz (GeschGehG)
-                    Geschäftsgeheimnisse werden durch organisatorische und technische Maßnahmen geschützt: Vertraulichkeits-Klassifizierung, Geheimhaltungsverpflichtungen mit Vertragsstrafe (Beschäftigte und Drittparteien), Need-to-Know-Zugriff, Protokollierung des Zugriffs auf besonders geheim klassifizierte Inhalte. Damit wird der Tatbestand der *angemessenen Geheimhaltungsmassnahmen* nach § 2 Nr. 1 lit. b) GeschGehG erfüllt.
+                    Geschäftsgeheimnisse werden durch organisatorische und technische Maßnahmen geschützt: Vertraulichkeits-Klassifizierung, Geheimhaltungsverpflichtungen mit Vertragsstrafe (Beschäftigte und Drittparteien), Need-to-Know-Zugriff, Protokollierung des Zugriffs auf besonders geheim klassifizierte Inhalte. Damit wird der Tatbestand der *angemessenen Geheimhaltungsmaßnahmen* nach § 2 Nr. 1 lit. b) GeschGehG erfüllt.
 
                     ## 8. Unabhängige Prüfung
                     Die Wirksamkeit des ISMS wird durch unabhängige Prüfungen kontrolliert: jährliche interne Audits durch unabhängige Auditierende, externe TISAX-Prüfung durch akkreditierten Prüfdienstleister im Drei-Jahres-Zyklus, ggf. anlassbezogene Pen-Tests. Prüfungsfeststellungen werden in einem zentralen Mangel-Register verfolgt.
@@ -452,7 +452,7 @@ policy:
                     Data-Loss-Prevention erkennt unautorisierte Abflusswege (Mail, Cloud-Sharing, Web-Upload) für Prototypen-klassifizierte Inhalte und blockiert oder eskaliert.
 
                     ## 7. Erprobung außerhalb des Sicherheitsbereichs
-                    Erprobungsfahrten und externe Tests bedürfen einer schriftlichen Genehmigung und werden geplant (Strecke, Stopps, Tankvorgang, Begleitfahrzeuge). Bei Bedarf werden zwei Begleitpersonen eingesetzt; Pausen außerhalb gesicherter Bereiche werden minimiert; Foto-Verbot für Aussenstehende ist in Beschilderung am Fahrzeug ausgewiesen.
+                    Erprobungsfahrten und externe Tests bedürfen einer schriftlichen Genehmigung und werden geplant (Strecke, Stopps, Tankvorgang, Begleitfahrzeuge). Bei Bedarf werden zwei Begleitpersonen eingesetzt; Pausen außerhalb gesicherter Bereiche werden minimiert; Foto-Verbot für Außenstehende ist in Beschilderung am Fahrzeug ausgewiesen.
 
                     ## 8. Logistik
                     Prototypen-Transporte werden ausschließlich über zertifizierte Logistikdienstleister mit Sicherheitsfreigabe abgewickelt. Geschlossene Transportbehälter, Track-and-Trace und – bei Stufe sehr hoch – sicherheitsbegleitete Transporte sind Pflicht. Lade- und Entladestellen sind kameraüberwacht.

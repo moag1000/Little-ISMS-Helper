@@ -38,7 +38,7 @@
     {
       "target": "IDM-06",
       "mappingPercentage": 90,
-      "rationale": "BSI-Grundschutz ORP.4: ORP.4 (Identitaets- und Berechtigungsmanagement) is the umbrella IAM Baustein and maps to the whole C5 IDM domain. Authentication is a core ORP.4 requirement (e.g. ORP.4.A8/A9 secure authentication) and corresponds to C5 IDM-06 (Authentisierung). Currently missing; the existing SIM-01 mapping (incident response) is unrelated to IAM."
+      "rationale": "BSI-Grundschutz ORP.4: ORP.4 (Identitäts- und Berechtigungsmanagement) is the umbrella IAM Baustein and maps to the whole C5 IDM domain. Authentication is a core ORP.4 requirement (e.g. ORP.4.A8/A9 secure authentication) and corresponds to C5 IDM-06 (Authentisierung). Currently missing; the existing SIM-01 mapping (incident response) is unrelated to IAM."
     },
     {
       "target": "IDM-03",
@@ -63,7 +63,7 @@
     {
       "target": "IDM-02",
       "mappingPercentage": 92,
-      "rationale": "BSI-Grundschutz ORP.4.A8: ORP.4.A8 addresses the regulated setup and removal of user accounts and groups (Einrichtung/Loeschung von Benutzern und Benutzergruppen). C5 IDM-02 (Benutzerregistrierung) - user registration/de-registration - is the precise counterpart at the requirement level. The existing mapping to IDM-09 (Zugriffskontrolle) is broader; IDM-02 is the missing exact match."
+      "rationale": "BSI-Grundschutz ORP.4.A8: ORP.4.A8 addresses the regulated setup and removal of user accounts and groups (Einrichtung/Löschung von Benutzern und Benutzergruppen). C5 IDM-02 (Benutzerregistrierung) - user registration/de-registration - is the precise counterpart at the requirement level. The existing mapping to IDM-09 (Zugriffskontrolle) is broader; IDM-02 is the missing exact match."
     },
     {
       "target": "KOS-02",
@@ -73,12 +73,12 @@
     {
       "target": "CRY-02",
       "mappingPercentage": 85,
-      "rationale": "BSI-Grundschutz CON.1: CON.1 (Kryptokonzept) defines the organization's cryptography approach end-to-end. C5 splits this across the CRY domain. CRY-02 (Verschluesselung/encryption) is the operational application of the crypto concept and is a defensible missing mapping; CRY-01 alone covers only the policy."
+      "rationale": "BSI-Grundschutz CON.1: CON.1 (Kryptokonzept) defines the organization's cryptography approach end-to-end. C5 splits this across the CRY domain. CRY-02 (Verschlüsselung/encryption) is the operational application of the crypto concept and is a defensible missing mapping; CRY-01 alone covers only the policy."
     },
     {
       "target": "CRY-03",
       "mappingPercentage": 85,
-      "rationale": "BSI-Grundschutz CON.1: A Kryptokonzept must define key lifecycle/key management (Schluesselmanagement is an explicit part of CON.1). C5 CRY-03 (Schluesselmanagement) is the direct counterpart and is currently missing."
+      "rationale": "BSI-Grundschutz CON.1: A Kryptokonzept must define key lifecycle/key management (Schlüsselmanagement is an explicit part of CON.1). C5 CRY-03 (Schlüsselmanagement) is the direct counterpart and is currently missing."
     },
     {
       "target": "CRY-04",
@@ -93,12 +93,12 @@
     {
       "target": "BCM-03",
       "mappingPercentage": 85,
-      "rationale": "BSI-Grundschutz DER.4: DER.4 requires creation of contingency/recovery plans (Notfallplaene/Wiederanlaufplaene). C5 BCM-03 (BC-Plaene) is the direct counterpart and is missing."
+      "rationale": "BSI-Grundschutz DER.4: DER.4 requires creation of contingency/recovery plans (Notfallpläne/Wiederanlaufpläne). C5 BCM-03 (BC-Pläne) is the direct counterpart and is missing."
     },
     {
       "target": "BCM-04",
       "mappingPercentage": 75,
-      "rationale": "BSI-Grundschutz DER.4: DER.4 mandates testing and exercising of contingency measures (Notfalluebungen/Tests). C5 BCM-04 (Tests) corresponds directly and is a defensible missing mapping."
+      "rationale": "BSI-Grundschutz DER.4: DER.4 mandates testing and exercising of contingency measures (Notfallübungen/Tests). C5 BCM-04 (Tests) corresponds directly and is a defensible missing mapping."
     },
     {
       "target": "BCM-06",
@@ -113,7 +113,7 @@
     {
       "target": "DEV-04",
       "mappingPercentage": 70,
-      "rationale": "BSI-Grundschutz CON.8: CON.8 explicitly requires source-code review (e.g. CON.8.A5 Quellcode-Pruefung). This maps directly to C5 DEV-04 (Code-Review), a correspondence not covered by DEV-01."
+      "rationale": "BSI-Grundschutz CON.8: CON.8 explicitly requires source-code review (e.g. CON.8.A5 Quellcode-Prüfung). This maps directly to C5 DEV-04 (Code-Review), a correspondence not covered by DEV-01."
     },
     {
       "target": "DEV-05",
@@ -148,7 +148,7 @@
     {
       "target": "PS-01",
       "mappingPercentage": 75,
-      "rationale": "BSI-Grundschutz INF.1: INF.1 (Allgemeines Gebaeude) addresses building perimeter and physical security zoning. The corresponding C5 criterion is PS-01 (Perimeterschutz) in the Physische Sicherheit domain. The existing HR-01 (Sicherheitsueberpruefung/personnel screening) is miscategorised; the physical-security correspondence is the real one and is missing."
+      "rationale": "BSI-Grundschutz INF.1: INF.1 (Allgemeines Gebäude) addresses building perimeter and physical security zoning. The corresponding C5 criterion is PS-01 (Perimeterschutz) in the Physische Sicherheit domain. The existing HR-01 (Sicherheitsüberprüfung/personnel screening) is miscategorised; the physical-security correspondence is the real one and is missing."
     },
     {
       "target": "PS-02",

@@ -164,7 +164,7 @@ trait OwnerPickerFormTrait
                             // persisted owner during edit. A new entity is
                             // either null (no data_class binding) or has no
                             // owner-user value yet.
-                            if ($entity === null) {
+                            if (!is_object($entity)) {
                                 return;
                             }
                             if (method_exists($entity, 'getId') && $entity->getId() !== null) {

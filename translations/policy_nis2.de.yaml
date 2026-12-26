@@ -34,12 +34,12 @@ policy:
                     - **Process Owner / Risk Owner** – Verantwortung für die fachliche Risikobewertung und Maßnahmenumsetzung im jeweiligen Geschäftsprozess.
 
                     ## 5. Steuerungsorgane und Berichtswege
-                    Das Cybersecurity-Steering-Committee tagt mindestens quartalsweise unter Vorsitz des CISO und berät das Leitungsorgan zu strategischen Cybersicherheits-Themen. Vorlagepflichtig sind: signifikante Vorfälle (Art. 23 NIS2-RL), Ergebnisse der jährlichen Wirksamkeitsbewertung, Ergebnisse interner und externer Audits, wesentliche Änderungen der Bedrohungslage sowie der Status der NIS2-konformen Umsetzung der zehn Mindestmassnahmen aus Art. 21 Abs. 2 NIS2-RL.
+                    Das Cybersecurity-Steering-Committee tagt mindestens quartalsweise unter Vorsitz des CISO und berät das Leitungsorgan zu strategischen Cybersicherheits-Themen. Vorlagepflichtig sind: signifikante Vorfälle (Art. 23 NIS2-RL), Ergebnisse der jährlichen Wirksamkeitsbewertung, Ergebnisse interner und externer Audits, wesentliche Änderungen der Bedrohungslage sowie der Status der NIS2-konformen Umsetzung der zehn Mindestmaßnahmen aus Art. 21 Abs. 2 NIS2-RL.
 
                     ## 6. Politik der Cybersicherheit
-                    Die {{ tenant.legal_name }} verpflichtet sich zur Umsetzung der zehn technischen, betrieblichen und organisatorischen Mindestmassnahmen gemäß Art. 21 Abs. 2 lit. a-j NIS2-RL. Hierzu zählen insbesondere: Risikoanalyse und Informationssicherheitspolitik, Vorfallsbearbeitung, Business Continuity, Lieferkettensicherheit, Sicherheit beim Erwerb / der Entwicklung / Wartung, Wirksamkeitsbewertung, grundlegende Cyber-Hygiene und Schulung, Kryptographie und Schlüsselmanagement, Zugriffskontrolle und Asset-Management, sowie Multi-Faktor-Authentifizierung und sichere Kommunikation.
+                    Die {{ tenant.legal_name }} verpflichtet sich zur Umsetzung der zehn technischen, betrieblichen und organisatorischen Mindestmaßnahmen gemäß Art. 21 Abs. 2 lit. a-j NIS2-RL. Hierzu zählen insbesondere: Risikoanalyse und Informationssicherheitspolitik, Vorfallsbearbeitung, Business Continuity, Lieferkettensicherheit, Sicherheit beim Erwerb / der Entwicklung / Wartung, Wirksamkeitsbewertung, grundlegende Cyber-Hygiene und Schulung, Kryptographie und Schlüsselmanagement, Zugriffskontrolle und Asset-Management, sowie Multi-Faktor-Authentifizierung und sichere Kommunikation.
 
-                    Jede der zehn Mindestmassnahmen ist in einer eigenständigen Pflicht-Richtlinie konkretisiert (Cross-Ref untergeordnete NIS2-Richtlinien sowie ISO 27001 Annex A Mappings).
+                    Jede der zehn Mindestmaßnahmen ist in einer eigenständigen Pflicht-Richtlinie konkretisiert (Cross-Ref untergeordnete NIS2-Richtlinien sowie ISO 27001 Annex A Mappings).
 
                     ## 7. Risikoorientierter Ansatz
                     Die Cybersicherheits-Maßnahmen werden gemäß Art. 21 Abs. 1 Satz 1 NIS2-RL risikoorientiert dimensioniert. Grundlage ist die jährliche unternehmensweite Cybersicherheits-Risikoanalyse (siehe NIS2-Risikomanagement-Konzept). Das Risikoniveau orientiert sich am Stand der Technik, den Implementierungskosten sowie der Schwere und Wahrscheinlichkeit potenzieller Vorfälle und ihrer gesellschaftlichen und wirtschaftlichen Auswirkungen.
@@ -51,14 +51,14 @@ policy:
                     | --- | --- | --- |
                     | Frühwarnung | innerhalb 24 Stunden ab Kenntnis | Vermutung böswilliger Handlung, grenzüberschreitende Auswirkungen |
                     | Vorfallsmeldung | innerhalb 72 Stunden ab Kenntnis | Erstbewertung, Schweregrad, Indicators of Compromise |
-                    | Zwischenbericht | auf Anforderung | Lagebild und Massnahmenstatus |
+                    | Zwischenbericht | auf Anforderung | Lagebild und Maßnahmenstatus |
                     | Abschlussbericht | innerhalb 1 Monats nach Vorfallsmeldung | Ursachenanalyse, ergriffene/geplante Maßnahmen, grenzüberschreitende Auswirkungen |
 
                     ## 9. Schnittstellen zu anderen Frameworks
                     Die NIS2-Anforderungen werden über das bestehende ISMS gemäß ISO/IEC 27001:2022 umgesetzt (Data-Reuse-Prinzip): Annex-A-Controls dienen gleichzeitig als Nachweis für mehrere Frameworks (NIS2, DORA für Finanzentitäten, BSI IT-Grundschutz, BAIT/VAIT). Die Mapping-Tabelle wird im Cross-Framework-Compliance-Modul gepflegt.
 
                     ## 10. Aufsicht und Sanktionen
-                    Die zuständige Behörde {{ nis2.competent_authority }} kann gemäß Art. 32 NIS2-RL und §§ 64-65 NIS2UmsuCG Aufsichtsmassnahmen einschließlich Vor-Ort-Prüfungen, Sicherheitsaudits und Anweisungen verhängen. Für wesentliche Einrichtungen sieht Art. 34 Abs. 4 NIS2-RL Bußgelder bis zu 10 Mio. EUR oder 2 Prozent des weltweiten Jahresumsatzes vor; für wichtige Einrichtungen bis 7 Mio. EUR oder 1,4 Prozent (Art. 34 Abs. 5).
+                    Die zuständige Behörde {{ nis2.competent_authority }} kann gemäß Art. 32 NIS2-RL und §§ 64-65 NIS2UmsuCG Aufsichtsmaßnahmen einschließlich Vor-Ort-Prüfungen, Sicherheitsaudits und Anweisungen verhängen. Für wesentliche Einrichtungen sieht Art. 34 Abs. 4 NIS2-RL Bußgelder bis zu 10 Mio. EUR oder 2 Prozent des weltweiten Jahresumsatzes vor; für wichtige Einrichtungen bis 7 Mio. EUR oder 1,4 Prozent (Art. 34 Abs. 5).
 
                     ## 11. Prüfintervall und Änderungszyklus
                     Diese Leitlinie wird mindestens jährlich sowie anlassbezogen bei wesentlichen Änderungen überprüft. Wesentliche Änderungen umfassen: Änderungen des Geltungsbereichs, neue regulatorische Anforderungen (insbesondere neue Durchführungsrechtsakte zur NIS2-RL oder Änderungen des NIS2UmsuCG), wesentliche Cybersicherheits-Vorfälle, organisatorische Restrukturierungen sowie Änderungen der Bedrohungslage.
@@ -273,7 +273,7 @@ policy:
                     ## 5. Vertragliche Anforderungen
                     Verträge mit kritischen und wichtigen Lieferanten enthalten verbindlich:
 
-                    - Cybersicherheits-Anforderungen (Mindestmassnahmen analog NIS2 Art. 21 Abs. 2)
+                    - Cybersicherheits-Anforderungen (Mindestmaßnahmen analog NIS2 Art. 21 Abs. 2)
                     - Recht auf Audit (eigenes Audit oder Prüfberichts-Anforderung)
                     - Vorfalls-Meldepflichten innerhalb 24/72 Stunden gegenüber der {{ tenant.legal_name }}
                     - Subcontracting-Genehmigungspflicht
@@ -392,7 +392,7 @@ policy:
                     - **Tabletop / Simulation** – mindestens jährlich (Krisenmanagement).
                     - **Behördenprüfung** – auf Anforderung gemäß § 64 NIS2UmsuCG.
 
-                    ## 6. Befunde und Massnahmenmanagement
+                    ## 6. Befunde und Maßnahmenmanagement
                     Befunde werden nach Schwere klassifiziert (kritisch / hoch / mittel / niedrig) und mit Korrekturmaßnahmen, Verantwortlichkeiten und Fälligkeitsdaten in der Maßnahmen-Tracking-Liste hinterlegt. Kritische Befunde sind sofort zu eskalieren.
 
                     ## 7. Berichtswesen
@@ -614,7 +614,7 @@ policy:
                     Für Krisenfälle besteht ein redundantes, vom Standardbetrieb unabhängiges Notfallkommunikationssystem (z.B. Out-of-Band-Krisen-Hotline, separater Messaging-Kanal). Test der Notfallkommunikation erfolgt mindestens halbjährlich.
 
                     ## 8. Identifikation und Authentisierung externer Stellen
-                    Bei Kommunikation mit Behörden, Aufsicht oder Lieferanten werden Identifikationsmassnahmen ergriffen, um Social Engineering und Vishing zu verhindern (Rückruf über bekannte Nummer, Verifikation über zweiten Kanal).
+                    Bei Kommunikation mit Behörden, Aufsicht oder Lieferanten werden Identifikationsmaßnahmen ergriffen, um Social Engineering und Vishing zu verhindern (Rückruf über bekannte Nummer, Verifikation über zweiten Kanal).
 
                     ## 9. Audit
                     Die Einhaltung wird laufend über das Identity-Provider-Reporting und SIEM überwacht. KPI: MFA-Abdeckung priviligierter Konten = 100 Prozent.

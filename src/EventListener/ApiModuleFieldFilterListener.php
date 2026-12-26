@@ -52,7 +52,7 @@ final readonly class ApiModuleFieldFilterListener
             $used[] = $key;
         }
         $refused = array_values(array_intersect(
-            array_map(static fn (string $key): string => (string) preg_split('/[.\[_]/', $key)[0], $used),
+            array_map(static fn (string $key): string => (string) (preg_split('/[.\[_]/', $key) ?: [''])[0], $used),
             $inactive,
         ));
         if ($refused === []) {

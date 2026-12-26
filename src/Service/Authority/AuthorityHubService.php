@@ -151,7 +151,7 @@ class AuthorityHubService implements ResetInterface
             'label'           => 'eu_authorities.hub.obligation.dora_roi',
             'type'            => 'yearly',
             'status'          => $doraStatus,
-            'nextDueAt'       => $this->computeDoraNextDue(),
+            'nextDueAt'       => $this->computeDoraNextDue($doraRecord),
             'lastSubmittedAt' => $doraRecord?->getSubmittedAt(),
             'exportUrl'       => 'dora_roi_index',
             'exportUrlParams' => [],
@@ -200,38 +200,46 @@ class AuthorityHubService implements ResetInterface
 
     // ─── Private helpers ──────────────────────────────────────────────────────
 
+    /**
+     * DORA register of information: BaFin expects it once a year with the contracts as of 31 December of the previous
+     * year (BaFin FAQ "Wann muss das Informationsregister eingereicht werden?", read 2026-12-26: forwarding to the ESAs
+     * "bis zum 31. März"; for 2026 the firms were asked to submit between 9 and 30 March). The exact window is
+     * announced each year, so 31 March is the outer limit, not the day to wait for.
+     */
+    private function doraDeadline(int $year): DateTimeImmutable
+    {
+        return new DateTimeImmutable($year . '-03-31');
+    }
+
     private function computeDoraStatus(?\App\Entity\Authority\DoraRegisterOfInformation $record): string
     {
-        $currentYear = (int) (new DateTimeImmutable())->format('Y');
-        $yearDeadline = new DateTimeImmutable($currentYear . '-12-31');
-        $dueSoonThreshold = new DateTimeImmutable('+60 days');
+        $now = new DateTimeImmutable();
+        $deadline = $this->doraDeadline((int) $now->format('Y'));
 
         if ($record !== null && $record->isSubmitted()) {
             return 'current';
         }
 
-        // DORA RoI is due by year-end; "due soon" within 60 days of Dec 31
-        $now = new DateTimeImmutable();
-        if ($now > $yearDeadline) {
+        if ($now > $deadline) {
             return 'overdue';
         }
 
-        if ($dueSoonThreshold >= $yearDeadline) {
+        if ($now->modify('+60 days') >= $deadline) {
             return 'due_soon';
         }
 
         return 'available';
     }
 
-    private function computeDoraNextDue(): DateTimeImmutable
+    private function computeDoraNextDue(?\App\Entity\Authority\DoraRegisterOfInformation $record): DateTimeImmutable
     {
-        $currentYear = (int) (new DateTimeImmutable())->format('Y');
-        $deadline = new DateTimeImmutable($currentYear . '-12-31');
         $now = new DateTimeImmutable();
+        $year = (int) $now->format('Y');
+        $deadline = $this->doraDeadline($year);
 
-        if ($now > $deadline) {
-            // Past year-end — next due is end of next year
-            return new DateTimeImmutable(($currentYear + 1) . '-12-31');
+        // Submitted this year: the next one is due in March of next year. Not submitted: this year's, past if overdue.
+        if ($record !== null && $record->isSubmitted()) {
+            return $this->doraDeadline($year + 1);
         }
 
         return $deadline;

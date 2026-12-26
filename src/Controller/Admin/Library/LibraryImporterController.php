@@ -225,7 +225,7 @@ class LibraryImporterController extends AbstractController
         }
 
         $libraries = [];
-        foreach (glob($dir . '/*.yaml') as $path) {
+        foreach (glob($dir . '/*.yaml') ?: [] as $path) {
             $filename = basename($path, '.yaml');
 
             if (str_contains($filename, '2027')) {

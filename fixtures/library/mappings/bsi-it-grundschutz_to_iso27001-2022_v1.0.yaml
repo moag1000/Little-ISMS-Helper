@@ -102,18 +102,6 @@ mappings:
     cross_refs: ['A.8.16']
     audit_evidence_hint: 'Threat-Intel-Quellen-Liste (CERT-Bund, BSI-CERT), DER.1.A4 SIEM-Korrelationsregeln, Sharing-Protokolle der letzten 12 Monate.'
 
-  - source: 'OPS.2.3.A1'
-    target: 'A.5.19'
-    relationship: 'superset'
-    confidence: 'high'
-    rationale: |
-      Im Forward-Mapping war A.5.19 'subset' von OPS.2.1 (Baustein bündelt mehr).
-      Inverse Sicht: OPS.2.1 'Outsourcing für Kunden' ist 'superset' von A.5.19
-      'Information security in supplier relationships' — der Baustein adressiert
-      darüber hinaus Steuerung, Monitoring und Beendigung der Outsourcing-Beziehung.
-      (Modul OPS.2.3 → repräsentative Anforderung OPS.2.3.A1)
-    cross_refs: ['OPS.2.3', 'A.5.20', 'A.5.22']
-    audit_evidence_hint: 'Supplier-Register mit Risk-Tier, Outsourcing-Steuerungs-Konzept gem. OPS.2.1.A1, Audit-Reports der letzten 24 Monate.'
 
   - source: 'OPS.2.2.A1'
     target: 'A.5.23'

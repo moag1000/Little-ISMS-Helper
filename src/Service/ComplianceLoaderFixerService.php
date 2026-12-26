@@ -48,7 +48,7 @@ final class ComplianceLoaderFixerService
         'SOC2'            => 'SOC 2 (2017 rev. 2022)',
         'CIS-CONTROLS'    => 'CIS Controls v8.1',
         'EU-AI-ACT'       => 'EU AI Act (2024/1689)',
-        'KRITIS'          => 'KRITIS (§8a/§8b)',
+        'KRITIS'          => 'KRITIS (§§ 30, 31, 32)',
         'KRITIS-HEALTH'   => 'KRITIS Health (KHPatSiG)',
         'TKG-2024'        => 'TKG 2024',
         'DIGAV'           => 'DiGAV',

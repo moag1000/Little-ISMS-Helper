@@ -6,13 +6,13 @@ baseline:
   description: |
     Baseline für Betreiber Kritischer Infrastrukturen (Energie, Wasser, Gesundheit,
     Transport, Telekom) im Geltungsbereich der BSI-KRITIS-Verordnung und NIS2.
-    Hohe Reife-Erwartung wegen staatlicher APT-Bedrohung, BSI-Meldepflicht (§8b BSIG)
+    Hohe Reife-Erwartung wegen staatlicher APT-Bedrohung, BSI-Meldepflicht (BSIG § 32)
     und 24/7-Verfügbarkeitsdruck. Fokus: Detection, Incident-Response, Lieferketten
     und OT-Integration.
   description_en: |
     Baseline for critical infrastructure operators (energy, water, health, transport,
     telecom) under BSI-KRITIS regulation and NIS2. High maturity expectations due to
-    nation-state APT threat, BSI reporting (§8b BSIG) and 24/7 availability pressure.
+    nation-state APT threat, BSI reporting (BSIG § 32) and 24/7 availability pressure.
     Focus: detection, incident response, supply chain, OT integration.
   targets:
     "ACC-1.1":
@@ -69,32 +69,32 @@ baseline:
       reason_en: "BC-Übungen in KRITIS: supply security is the top protection objective — RTO < 4h for supply-critical services standard."
     "CMP-1.1":
       maturity_target: "4"
-      reason: "Compliance-Anforderungen bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Compliance-Anforderungen in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Compliance-Anforderungen bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Compliance-Anforderungen in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-1.2":
       maturity_target: "4"
-      reason: "Geistiges Eigentum bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Geistiges Eigentum in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Geistiges Eigentum bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Geistiges Eigentum in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-1.3":
       maturity_target: "4"
-      reason: "Datenschutz / GDPR bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Datenschutz / GDPR in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Datenschutz / GDPR bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Datenschutz / GDPR in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-1.4":
       maturity_target: "4"
-      reason: "Audit-Reviews bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Audit-Reviews in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Audit-Reviews bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Audit-Reviews in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-2.1":
       maturity_target: "4"
-      reason: "Crypto-Compliance bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Crypto-Compliance in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Crypto-Compliance bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Crypto-Compliance in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-2.2":
       maturity_target: "4"
-      reason: "Recht und Gesetz bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Recht und Gesetz in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Recht und Gesetz bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Recht und Gesetz in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "CMP-2.3":
       maturity_target: "4"
-      reason: "Audit-Logs Compliance bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Audit-Logs Compliance in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Audit-Logs Compliance bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Audit-Logs Compliance in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "COM-1.1":
       maturity_target: "5"
       reason: "Netzwerksicherheit bei KRITIS: privilegierte OT-Zugänge sind häufigster APT-Initialvektor — strikte Härtung mit MFA und PAM Pflicht."
@@ -185,28 +185,28 @@ baseline:
       reason_en: "Austritts-Prozess in KRITIS: operator training with phishing simulations is NIS2-21.2.g — KRITIS sectors are top spear-phishing targets."
     "INC-1.1":
       maturity_target: "5"
-      reason: "Incident-Management-Policy bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Incident-Management-Policy in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Incident-Management-Policy bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Incident-Management-Policy in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INC-1.2":
       maturity_target: "5"
-      reason: "Meldewege bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Meldewege in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Meldewege bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Meldewege in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INC-1.3":
       maturity_target: "5"
-      reason: "Incident-Klassifikation bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Incident-Klassifikation in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Incident-Klassifikation bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Incident-Klassifikation in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INC-1.4":
       maturity_target: "5"
-      reason: "Forensik bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Forensik in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Forensik bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Forensik in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INC-1.5":
       maturity_target: "5"
-      reason: "Lessons-Learned bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Lessons-Learned in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Lessons-Learned bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Lessons-Learned in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INC-1.6":
       maturity_target: "5"
-      reason: "Behörden-Kommunikation bei KRITIS: §8b-BSIG-Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
-      reason_en: "Behörden-Kommunikation in KRITIS: §8b BSIG mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
+      reason: "Behörden-Kommunikation bei KRITIS: BSIG § 32 Meldepflicht binnen 24h an BSI/CERT-Bund, Krisenstab muss 24/7 erreichbar sein."
+      reason_en: "Behörden-Kommunikation in KRITIS: BSIG § 32 mandates notification within 24h to BSI/CERT-Bund; crisis team must be reachable 24/7."
     "INF-1.1":
       maturity_target: "5"
       reason: "Sichere Bereiche bei KRITIS: Leitstellen und Substations sind BSI-Top-Schutzobjekt; physische Hochsicherheit ist Pflicht."
@@ -309,8 +309,8 @@ baseline:
       reason_en: "Schwachstellen-Management in KRITIS: OT CVEs (Siemens, ABB) need coordinated patch plans; BSI audit focus."
     "OPS-6.1":
       maturity_target: "4"
-      reason: "Audit-Aktivitäten bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 2 Jahre."
-      reason_en: "Audit-Aktivitäten in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 2 years."
+      reason: "Audit-Aktivitäten bei KRITIS: BSI-/NIS2-Konformitätsnachweise sind kontinuierlich zu führen, externes Audit alle 3 Jahre."
+      reason_en: "Audit-Aktivitäten in KRITIS: BSI/NIS2 conformity evidence must be maintained continuously; external audit every 3 years."
     "OPS-7.1":
       maturity_target: "5"
       reason: "Software-Installation bei KRITIS: ungesteuerte Änderungen verursachten in der Vergangenheit Black-Outs — ITIL-konformer Change-Prozess Pflicht."
@@ -397,17 +397,17 @@ baseline:
       reason_en: "Veranstaltungen / Filmen in KRITIS: control rooms and substations are top BSI protection assets; physical high security is mandatory."
     "SUP-1.1":
       maturity_target: "5"
-      reason: "Lieferanten-InfoSec bei KRITIS: §8a-BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
-      reason_en: "Lieferanten-InfoSec in KRITIS: §8a BSIG demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
+      reason: "Lieferanten-InfoSec bei KRITIS: BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
+      reason_en: "Lieferanten-InfoSec in KRITIS: BSIG §§ 30, 31 demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
     "SUP-1.2":
       maturity_target: "5"
-      reason: "Lieferanten-Reviews bei KRITIS: §8a-BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
-      reason_en: "Lieferanten-Reviews in KRITIS: §8a BSIG demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
+      reason: "Lieferanten-Reviews bei KRITIS: BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
+      reason_en: "Lieferanten-Reviews in KRITIS: BSIG §§ 30, 31 demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
     "SUP-2.1":
       maturity_target: "5"
-      reason: "Cloud-Dienstleister bei KRITIS: §8a-BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
-      reason_en: "Cloud-Dienstleister in KRITIS: §8a BSIG demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
+      reason: "Cloud-Dienstleister bei KRITIS: BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
+      reason_en: "Cloud-Dienstleister in KRITIS: BSIG §§ 30, 31 demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
     "SUP-2.2":
       maturity_target: "5"
-      reason: "Cloud-Sicherheit bei KRITIS: §8a-BSIG verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
-      reason_en: "Cloud-Sicherheit in KRITIS: §8a BSIG demands security evidence down to sub-suppliers; Solarwinds-class risks are real."
+      reason: "Cloud-Sicherheit bei KRITIS: BSIG §§ 30, 31 verlangt Sicherheitsnachweise bis zum Sub-Lieferanten, Solarwinds-Klasse-Risiken sind real."
+      reason_en: "Cloud-Sicherheit in KRITIS: BSIG §§ 30, 31 demands security evidence down to sub-suppliers; Solarwinds-class risks are real."

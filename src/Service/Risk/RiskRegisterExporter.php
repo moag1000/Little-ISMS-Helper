@@ -93,7 +93,7 @@ class RiskRegisterExporter
      * Risks in band `$level` as DQL: per organisation its own edges; risks without organisation use the defaults.
      * Only integers from the band table and tenant ids go into the string.
      *
-     * @param list<\App\Entity\Tenant> $tenants
+     * @param array<\App\Entity\Tenant> $tenants
      */
     public function bandCondition(string $alias, string $level, array $tenants): string
     {

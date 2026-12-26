@@ -80,7 +80,7 @@ final class QuickFixRepairOrphansJob implements AsyncJobInterface
                 foreach ($entities as $entity) {
                     $processed++;
 
-                    if (!method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
+                    if (!is_object($entity) || !method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
                         continue;
                     }
 

@@ -60,7 +60,7 @@ The chain is tenant-scoped: each tenant has an independent chain starting from a
 The chain key is stored in `APP_AUDIT_HMAC_KEY` environment variable (minimum 32 bytes,
 randomly generated per installation).
 
-**Verification:** `php bin/console app:audit:verify-chain [--tenant-id=X]` traverses the chain
+**Verification:** `php bin/console app:audit-log:verify` traverses the chain
 and reports any entry where the stored HMAC does not match the recomputed HMAC. This command
 is suitable for inclusion in automated nightly health checks.
 
@@ -81,7 +81,7 @@ operations: one batch-entry + N per-entity entries, all linked by `batch_id`.
 - **Cryptographic tamper evidence:** Deletion or modification of any audit entry breaks the HMAC
   chain at that point. The verification command detects it.
 - **Hosting portable:** Pure PHP + SQL — no DB vendor plugin, no file system dependency.
-- **Audit-log defensibility:** An ISO 27001 auditor can run `app:audit:verify-chain` during an
+- **Audit-log defensibility:** An ISO 27001 auditor can run `app:audit-log:verify` during an
   internal audit to produce cryptographic evidence that the audit trail has not been tampered with.
 - **Batch traceability:** `batch_id` groups bulk operations. A single bulk-delete of 50 risks
   produces 51 audit entries (1 batch + 50 entity), all traceable to the initiating user and
@@ -92,7 +92,7 @@ operations: one batch-entry + N per-entity entries, all linked by `batch_id`.
 - **Key rotation complexity:** Rotating `APP_AUDIT_HMAC_KEY` requires re-hashing the entire chain
   with the new key (a maintenance operation that has no automated tooling yet). Key rotation
   should be avoided unless the key is compromised.
-- **Performance on large chains:** `app:audit:verify-chain` reads all audit entries for a tenant
+- **Performance on large chains:** `app:audit-log:verify` reads all audit entries for a tenant
   sequentially. On installations with millions of entries, this will be slow. An index on
   `(tenant_id, id)` and a `--from-id` pagination option mitigate this.
 - **Chain breaks on legitimate bulk operations without batch logging:** Any developer who uses
@@ -121,7 +121,7 @@ at the first entry after the tampered one.
 
 - `src/Service/AuditLogger.php` — exclusive write path
 - `src/Entity/AuditLog.php` — entity definition with `hmac` field
-- `src/Command/Audit/VerifyChainCommand.php` — `app:audit:verify-chain`
+- `src/Command/AuditLogVerifyCommand.php` — `app:audit-log:verify`
 - `src/Security/AuditBypassDetector.php` (PHPStan rule) — raw query bypass detection
 - CLAUDE.md §"Security Checklist" — AuditLogger bulk requirement
 - ISO 27001:2022 Cl. 7.5.3 — documented information control

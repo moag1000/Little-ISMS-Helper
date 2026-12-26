@@ -42,7 +42,7 @@ class GuidedTourController extends AbstractController
 
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'de';
         $steps = [];
-        foreach ($this->tourService->stepsFor($role) as $step) {
+        foreach ($this->tourService->walkableStepsFor($role) as $step) {
             // P5: Tenant-Override hat Priorität über Translation-Default.
             $override = $this->tourService->resolveOverride($role, $step['id'], $locale);
             $title = $override !== null && $override['title'] !== ''

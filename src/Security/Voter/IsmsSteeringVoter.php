@@ -7,6 +7,7 @@ namespace App\Security\Voter;
 use App\Entity\ISMSObjective;
 use App\Entity\User;
 use App\Security\Persona\PersonaResolver;
+use App\Security\TenantOwnership;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
@@ -56,7 +57,7 @@ final class IsmsSteeringVoter extends Voter
             return true;
         }
         if ($attribute !== self::MEASURE || !$user instanceof User || !$subject instanceof ISMSObjective
-            || $subject->getTenant()?->getId() !== $user->getTenant()?->getId()) {
+            || !TenantOwnership::isSameTenant($subject->getTenant(), $user->getTenant())) {
             return false;
         }
 

@@ -61,12 +61,12 @@ mappings:
     relationship: 'partial_overlap'
     confidence: 'medium'
     rationale: |
-      C5:2026 OIS-01 "ISMS" verlangt vollstaendiges ISO/IEC-27001-konformes
-      ISMS. ISO 27017 verweist auf 27002:2013 5.1.1 (Policies); vollstaendige
-      ISMS-Anforderungen sind ueber ISO 27001 Klauseln 4-10 abzudecken.
+      C5:2026 OIS-01 "ISMS" verlangt vollständiges ISO/IEC-27001-konformes
+      ISMS. ISO 27017 verweist auf 27002:2013 5.1.1 (Policies); vollständige
+      ISMS-Anforderungen sind über ISO 27001 Klauseln 4-10 abzudecken.
     gap_warning: |
       ISO 27017 ist Code-of-Practice, kein Management-System-Standard.
-      Vollstaendige OIS-01-Abdeckung erfordert ISO 27001-Hauptdokument.
+      Vollständige OIS-01-Abdeckung erfordert ISO 27001-Hauptdokument.
 
   - source: 'OIS-02'
     target: '5.1.1'
@@ -100,7 +100,7 @@ mappings:
     confidence: 'high'
     rationale: |
       C5:2026 OIS-05 "Contact with Authorities" Teil von 27002:2013 6.1.3
-      bzw. OIS-Bereich. Direkter Pfad ueber 6.1.1 (Roles).
+      bzw. OIS-Bereich. Direkter Pfad über 6.1.1 (Roles).
     cross_refs: ['6.1.3']
 
   - source: 'OIS-06'
@@ -117,7 +117,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       C5:2026 OIS-07 "Resources" thematisch zu 6.1.5 (InfoSec in Project
-      Mgmt) bzw. uebergeordnet ISO 27001 Clause 7.1 (Resources).
+      Mgmt) bzw. übergeordnet ISO 27001 Clause 7.1 (Resources).
 
   - source: 'OIS-08'
     target: '6.1.4'
@@ -269,7 +269,7 @@ mappings:
     rationale: |
       C5:2026 BCM-03 "Verify, Review and Evaluate" entspricht 27002:2013
       17.1.3.
-    audit_evidence_hint: 'BC-Uebungsprotokolle, Lessons-Learned.'
+    audit_evidence_hint: 'BC-Übungsprotokolle, Lessons-Learned.'
 
   - source: 'BCM-04'
     target: '17.2.1'
@@ -698,7 +698,7 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      C5:2026 HR-08 (z.B. Mobile Device fuer CSP-Mitarbeiter) bezogen auf
+      C5:2026 HR-08 (z.B. Mobile Device für CSP-Mitarbeiter) bezogen auf
       27002:2013 6.2.1.
 
   # ===== IAM — Identity and Access Management =====
@@ -740,7 +740,7 @@ mappings:
     rationale: |
       C5:2026 IAM-05 "Regular Review of Access Rights" entspricht 27002:2013
       9.2.5.
-    audit_evidence_hint: 'Access-Review-Reports halbjaehrlich.'
+    audit_evidence_hint: 'Access-Review-Reports halbjährlich.'
 
   - source: 'IAM-06'
     target: 'CLD.12.1.5'
@@ -983,7 +983,7 @@ mappings:
     relationship: 'related'
     confidence: 'medium'
     rationale: |
-      C5:2026 OPS-23 (Remote-Access fuer Mitarbeiter) zu 27002:2013 6.2.2
+      C5:2026 OPS-23 (Remote-Access für Mitarbeiter) zu 27002:2013 6.2.2
       plus IAM-04.
 
   - source: 'OPS-24'

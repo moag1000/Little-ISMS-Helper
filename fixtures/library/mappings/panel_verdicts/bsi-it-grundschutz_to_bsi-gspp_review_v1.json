@@ -12298,7 +12298,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Kein generisches Monitoring-Konzept fuer TGM in GS++; DET.4.x betrifft Netz-Monitoring."
+    "note": "Kein generisches Monitoring-Konzept für TGM in GS++; DET.4.x betrifft Netz-Monitoring."
    },
    {
     "reviewer": "B",
@@ -12349,7 +12349,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "BIM-Absicherung ist produktspezifisch, GS++ ohne Gegenstueck."
+    "note": "BIM-Absicherung ist produktspezifisch, GS++ ohne Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12361,7 +12361,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Private-Cloud-Vorgabe fuer TGM ohne GS++-Gegenstueck."
+    "note": "Private-Cloud-Vorgabe für TGM ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12373,7 +12373,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "KI im TGM ohne GS++-Gegenstueck."
+    "note": "KI im TGM ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12397,7 +12397,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Sicherheitsplanung der Gebaeudeautomation ohne GS++-Gegenstueck."
+    "note": "Sicherheitsplanung der Gebäudeautomation ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12409,7 +12409,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Inbetriebnahme-/Schnittstellenmanagement der GA ohne GS++-Gegenstueck."
+    "note": "Inbetriebnahme-/Schnittstellenmanagement der GA ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12421,7 +12421,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Kopplungsregeln zwischen GA-Systemen ohne GS++-Gegenstueck."
+    "note": "Kopplungsregeln zwischen GA-Systemen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12433,7 +12433,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Rueckwirkungsfreie Kopplung von Gefahrenmeldeanlagen ohne GS++-Gegenstueck."
+    "note": "Rückwirkungsfreie Kopplung von Gefahrenmeldeanlagen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12448,7 +12448,7 @@
      {
       "target": "ASST.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Dokumentation der eingesetzten technischen Systeme und Komponenten, hier fuer die GA."
+      "rationale": "Beide fordern die Dokumentation der eingesetzten technischen Systeme und Komponenten, hier für die GA."
      }
     ]
    },
@@ -12472,7 +12472,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "GA-Sicherheitsrichtlinie ohne spezifisches GS++-Gegenstueck."
+    "note": "GA-Sicherheitsrichtlinie ohne spezifisches GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12484,7 +12484,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Anforderungsspezifikation fuer GA-Systeme ohne GS++-Gegenstueck."
+    "note": "Anforderungsspezifikation für GA-Systeme ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12496,7 +12496,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "GA-Konzept ohne GS++-Gegenstueck."
+    "note": "GA-Konzept ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12508,7 +12508,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Unabhaengige GA-Bereiche ohne GS++-Gegenstueck."
+    "note": "Unabhängige GA-Bereiche ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12523,7 +12523,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern gesicherte Uebertragung ueber Netze; GS++ gilt generisch fuer Anwendungen, hier fuer GA-Komponenten."
+      "rationale": "Beide fordern gesicherte Übertragung über Netze; GS++ gilt generisch für Anwendungen, hier für GA-Komponenten."
      }
     ]
    },
@@ -12557,7 +12557,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern Authentisierung/Verschluesselung der Kommunikation; GS++ generisch, hier fuer GA-Netzprotokolle wie BACnet."
+      "rationale": "Beide fordern Authentisierung/Verschlüsselung der Kommunikation; GS++ generisch, hier für GA-Netzprotokolle wie BACnet."
      }
     ]
    },
@@ -12579,7 +12579,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern Verschluesselung der Kommunikation beim Transport; hier Funktechniken in GA-Netzen."
+      "rationale": "Beide fordern Verschlüsselung der Kommunikation beim Transport; hier Funktechniken in GA-Netzen."
      }
     ]
    },
@@ -12613,7 +12613,7 @@
      {
       "target": "ARCH.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Netzbereiche abzugrenzen und zulaessige Verbindungen zwischen ihnen festzulegen."
+      "rationale": "Beide fordern, Netzbereiche abzugrenzen und zulässige Verbindungen zwischen ihnen festzulegen."
      }
     ]
    },
@@ -12632,7 +12632,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Broadcast-Minimierung ohne GS++-Gegenstueck."
+    "note": "Broadcast-Minimierung ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12644,7 +12644,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Gueltigkeitsanzeige in GA-Systemen ohne GS++-Gegenstueck."
+    "note": "Gültigkeitsanzeige in GA-Systemen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12656,7 +12656,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Autarker Betrieb der TGA ohne GS++-Gegenstueck."
+    "note": "Autarker Betrieb der TGA ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12668,7 +12668,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Robuste GA-Komponenten ohne GS++-Gegenstueck."
+    "note": "Robuste GA-Komponenten ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12680,7 +12680,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Zeitsynchronisation der GA ohne GS++-Gegenstueck (KONF.4.5 fordert nur Autorisierung der Zeitquellen)."
+    "note": "Zeitsynchronisation der GA ohne GS++-Gegenstück (KONF.4.5 fordert nur Autorisierung der Zeitquellen)."
    },
    {
     "reviewer": "B",
@@ -12722,7 +12722,7 @@
      {
       "target": "DET.3.1",
       "relationship": "subset",
-      "rationale": "Beide fordern die Protokollierung sicherheitsrelevanter Ereignisse; GS++ generisch, hier fuer GA-Komponenten und Schreibzugriffe."
+      "rationale": "Beide fordern die Protokollierung sicherheitsrelevanter Ereignisse; GS++ generisch, hier für GA-Komponenten und Schreibzugriffe."
      }
     ]
    },
@@ -12741,7 +12741,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Notfallplanungs-Analyse der GA ohne spezifisches GS++-Gegenstueck."
+    "note": "Notfallplanungs-Analyse der GA ohne spezifisches GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12756,12 +12756,12 @@
      {
       "target": "ARCH.2.1",
       "relationship": "subset",
-      "rationale": "Beide fordern Netzsegmente nach Schutzbedarf; hier TGA-Anlagen mit erhoehtem Schutzbedarf in eigenen Segmenten."
+      "rationale": "Beide fordern Netzsegmente nach Schutzbedarf; hier TGA-Anlagen mit erhöhtem Schutzbedarf in eigenen Segmenten."
      },
      {
       "target": "ARCH.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, die Kommunikation zwischen Segmenten zu kontrollieren und einzuschraenken."
+      "rationale": "Beide fordern, die Kommunikation zwischen Segmenten zu kontrollieren und einzuschränken."
      }
     ]
    },
@@ -12785,7 +12785,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Eigener GA-Zeitserver ohne GS++-Gegenstueck."
+    "note": "Eigener GA-Zeitserver ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12815,7 +12815,7 @@
      {
       "target": "GC.9.1.1.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Benennung einer Person fuer Informationssicherheit; Quelle regelt den externen ISB und dessen Vertrag."
+      "rationale": "Beide fordern die Benennung einer Person für Informationssicherheit; Quelle regelt den externen ISB und dessen Vertrag."
      }
     ]
    },
@@ -12837,7 +12837,7 @@
      {
       "target": "GC.8.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern wirtschaftliche Planung der Ressourcen fuer Informationssicherheit."
+      "rationale": "Beide fordern wirtschaftliche Planung der Ressourcen für Informationssicherheit."
      }
     ]
    },
@@ -12856,7 +12856,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Zielgruppenspezifische Richtlinien ohne eindeutiges GS++-Gegenstueck."
+    "note": "Zielgruppenspezifische Richtlinien ohne eindeutiges GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12868,7 +12868,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Versicherung von Restrisiken ohne GS++-Gegenstueck."
+    "note": "Versicherung von Restrisiken ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12883,7 +12883,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern die verschluesselte Uebertragung schuetzenswerter Informationen ueber Netze mit sicheren Protokollen."
+      "rationale": "Beide fordern die verschlüsselte Übertragung schützenswerter Informationen über Netze mit sicheren Protokollen."
      }
     ]
    },
@@ -12929,7 +12929,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Betriebsprozesse fuer das Netz ohne GS++-Gegenstueck."
+    "note": "Betriebsprozesse für das Netz ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12941,7 +12941,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Netzarchitektur in der Notfallplanung ohne spezifisches GS++-Gegenstueck."
+    "note": "Netzarchitektur in der Notfallplanung ohne spezifisches GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12953,7 +12953,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Verzicht auf VLANs bei sehr hohem Schutzbedarf ohne GS++-Gegenstueck."
+    "note": "Verzicht auf VLANs bei sehr hohem Schutzbedarf ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12965,7 +12965,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Anforderungsspezifikation Netzmanagement ohne GS++-Gegenstueck."
+    "note": "Anforderungsspezifikation Netzmanagement ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -12980,12 +12980,12 @@
      {
       "target": "NOT.4.3",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Datensicherung einer Anwendung; hier der Netzmanagement-Daten."
+      "rationale": "Beide fordern die regelmäßige Datensicherung einer Anwendung; hier der Netzmanagement-Daten."
      },
      {
       "target": "NOT.4.2",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Sicherung der Systemdaten; hier der Netzmanagement-Systeme."
+      "rationale": "Beide fordern die regelmäßige Sicherung der Systemdaten; hier der Netzmanagement-Systeme."
      }
     ]
    },
@@ -13009,7 +13009,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Zeitsynchronisation im Netzmanagement ohne GS++-Gegenstueck (KONF.4.5 nur Zeitquellen-Autorisierung)."
+    "note": "Zeitsynchronisation im Netzmanagement ohne GS++-Gegenstück (KONF.4.5 nur Zeitquellen-Autorisierung)."
    },
    {
     "reviewer": "B",
@@ -13039,12 +13039,12 @@
      {
       "target": "ARCH.2.2.7",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern ein dediziertes Management-Netz fuer Administrationsverkehr, wenn der produktive Weg nicht sicher ist."
+      "rationale": "Beide fordern ein dediziertes Management-Netz für Administrationsverkehr, wenn der produktive Weg nicht sicher ist."
      },
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern sichere Protokolle fuer die Uebertragung von Management-Kommunikation."
+      "rationale": "Beide fordern sichere Protokolle für die Übertragung von Management-Kommunikation."
      }
     ]
    },
@@ -13090,7 +13090,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Konfiguration der Netzmanagement-Loesung ohne spezifisches GS++-Gegenstueck."
+    "note": "Konfiguration der Netzmanagement-Lösung ohne spezifisches GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13102,7 +13102,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Soll-Ist-Vergleich der Netzmanagement-Loesung ohne passendes GS++-Pendant."
+    "note": "Soll-Ist-Vergleich der Netzmanagement-Lösung ohne passendes GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -13132,7 +13132,7 @@
      {
       "target": "PERS.4.2",
       "relationship": "subset",
-      "rationale": "Beide fordern rollenspezifische Schulung; hier fuer Administrierende der Netzmanagement-Loesungen."
+      "rationale": "Beide fordern rollenspezifische Schulung; hier für Administrierende der Netzmanagement-Lösungen."
      }
     ]
    },
@@ -13169,7 +13169,7 @@
      {
       "target": "KONF.10.4",
       "relationship": "subset",
-      "rationale": "Beide fordern, nicht benoetigte Funktionen zu deaktivieren; hier Management-Funktionen."
+      "rationale": "Beide fordern, nicht benötigte Funktionen zu deaktivieren; hier Management-Funktionen."
      }
     ]
    },
@@ -13188,7 +13188,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Zentrale Verteilung von Firmware/Konfiguration ohne GS++-Gegenstueck."
+    "note": "Zentrale Verteilung von Firmware/Konfiguration ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13200,7 +13200,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Netzmanagement in der Notfallplanung ohne spezifisches GS++-Gegenstueck."
+    "note": "Netzmanagement in der Notfallplanung ohne spezifisches GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13230,7 +13230,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern verschluesselte, sichere Protokolle fuer die Uebertragung; hier im Netzmanagement."
+      "rationale": "Beide fordern verschlüsselte, sichere Protokolle für die Übertragung; hier im Netzmanagement."
      }
     ]
    },
@@ -13266,7 +13266,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Standortuebergreifende Zeitsynchronisation ohne GS++-Gegenstueck."
+    "note": "Standortübergreifende Zeitsynchronisation ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13305,7 +13305,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Auswahl des WLAN-Standards (Frequenzplanung) ohne GS++-Gegenstueck."
+    "note": "Auswahl des WLAN-Standards (Frequenzplanung) ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13320,7 +13320,7 @@
      {
       "target": "ARCH.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Verbindungen zwischen Sicherheitszonen zu kontrollieren, damit WLAN keine Schutzmassnahmen umgeht."
+      "rationale": "Beide fordern, Verbindungen zwischen Sicherheitszonen zu kontrollieren, damit WLAN keine Schutzmaßnahmen umgeht."
      }
     ]
    },
@@ -13344,7 +13344,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Aufbau des Distribution Systems (physisch/VLAN) ohne GS++-Gegenstueck."
+    "note": "Aufbau des Distribution Systems (physisch/VLAN) ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13371,7 +13371,7 @@
      {
       "target": "ARCH.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Einschraenkung des Verkehrs zwischen Netzsegmenten, hier der Uebergang WLAN/LAN per Paketfilter."
+      "rationale": "Beide fordern die Einschränkung des Verkehrs zwischen Netzsegmenten, hier der Übergang WLAN/LAN per Paketfilter."
      }
     ]
    },
@@ -13390,7 +13390,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Auswahlkriterien fuer WLAN-Komponenten ohne GS++-Gegenstueck."
+    "note": "Auswahlkriterien für WLAN-Komponenten ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13402,7 +13402,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Zentrale WLAN-Management-Loesung ohne GS++-Gegenstueck."
+    "note": "Zentrale WLAN-Management-Lösung ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13417,7 +13417,7 @@
      {
       "target": "ARCH.3.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern eine zusaetzliche Verschluesselung der WLAN-Anbindung; Quelle ueber VPN, GS++ nach anerkanntem Standard."
+      "rationale": "Beide fordern eine zusätzliche Verschlüsselung der WLAN-Anbindung; Quelle über VPN, GS++ nach anerkanntem Standard."
      }
     ]
    },
@@ -13439,7 +13439,7 @@
      {
       "target": "ARCH.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Absicherung/Einschraenkung des Uebergangs zwischen WLAN und LAN."
+      "rationale": "Beide fordern die Absicherung/Einschränkung des Übergangs zwischen WLAN und LAN."
      }
     ]
    },
@@ -13461,12 +13461,12 @@
      {
       "target": "SENS.7.12",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Sensibilisierung von WLAN-Nutzenden fuer WLAN-Risiken und Schutzmassnahmen."
+      "rationale": "Beide fordern die Sensibilisierung von WLAN-Nutzenden für WLAN-Risiken und Schutzmaßnahmen."
      },
      {
       "target": "SENS.7.13",
       "relationship": "partial_overlap",
-      "rationale": "Beide sensibilisieren Nutzende fuer sicheres WLAN-Verhalten, hier auch gegenueber unverschluesselten WLANs."
+      "rationale": "Beide sensibilisieren Nutzende für sicheres WLAN-Verhalten, hier auch gegenüber unverschlüsselten WLANs."
      }
     ]
    },
@@ -13535,7 +13535,7 @@
      {
       "target": "NOT.4.2",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Datensicherung von Systemen; hier die Konfigurationsdateien von Routern und Switches."
+      "rationale": "Beide fordern die regelmäßige Datensicherung von Systemen; hier die Konfigurationsdateien von Routern und Switches."
      }
     ]
    },
@@ -13569,7 +13569,7 @@
      {
       "target": "BES.4.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Beschaffungskriterien aus den Sicherheitsvorgaben abzuleiten und zu dokumentieren; hier fuer Router und Switches."
+      "rationale": "Beide fordern, Beschaffungskriterien aus den Sicherheitsvorgaben abzuleiten und zu dokumentieren; hier für Router und Switches."
      }
     ]
    },
@@ -13596,12 +13596,12 @@
      {
       "target": "KONF.2.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration als Soll-Vorgabe; hier als Checkliste fuer Router/Switches."
+      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration als Soll-Vorgabe; hier als Checkliste für Router/Switches."
      },
      {
       "target": "KONF.2.5",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, die tatsaechliche Konfiguration gegen die Vorgabe zu pruefen."
+      "rationale": "Beide fordern, die tatsächliche Konfiguration gegen die Vorgabe zu prüfen."
      }
     ]
    },
@@ -13650,7 +13650,7 @@
      {
       "target": "NOT.3.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern vorbereitete Wiederanlauf- und Wiederherstellungsverfahren; hier fuer Router und Switches."
+      "rationale": "Beide fordern vorbereitete Wiederanlauf- und Wiederherstellungsverfahren; hier für Router und Switches."
      }
     ]
    },
@@ -13677,12 +13677,12 @@
      {
       "target": "DET.5.3",
       "relationship": "subset",
-      "rationale": "Beide fordern regelmaessige Schwachstellenpruefungen; hier fuer Router und Switches."
+      "rationale": "Beide fordern regelmäßige Schwachstellenprüfungen; hier für Router und Switches."
      },
      {
       "target": "DET.5.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern regelmaessige Penetrationstests zur Pruefung der Abwehrfaehigkeit."
+      "rationale": "Beide fordern regelmäßige Penetrationstests zur Prüfung der Abwehrfähigkeit."
      }
     ]
    },
@@ -13728,7 +13728,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Bandbreitenpriorisierung ohne GS++-Gegenstueck."
+    "note": "Bandbreitenpriorisierung ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13743,7 +13743,7 @@
      {
       "target": "BES.4.8.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide verlangen Sicherheitszertifizierung eingekaufter Produkte; hier Common Criteria EAL4 fuer Router/Switches."
+      "rationale": "Beide verlangen Sicherheitszertifizierung eingekaufter Produkte; hier Common Criteria EAL4 für Router/Switches."
      }
     ]
    },
@@ -13770,7 +13770,7 @@
      {
       "target": "KONF.2.1.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern nachvollziehbare Versionierung bzw. Dokumentation von Konfigurationsaenderungen."
+      "rationale": "Beide fordern nachvollziehbare Versionierung bzw. Dokumentation von Konfigurationsänderungen."
      }
     ]
    },
@@ -13831,7 +13831,7 @@
      {
       "target": "BES.4.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste fuer die Firewall."
+      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste für die Firewall."
      }
     ]
    },
@@ -13855,7 +13855,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "NTP-Zeitsynchronisation der Firewall ohne GS++-Gegenstueck."
+    "note": "NTP-Zeitsynchronisation der Firewall ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13897,7 +13897,7 @@
      {
       "target": "ARCH.8.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern redundante Anbindungen nach extern; Quelle zusaetzlich hochverfuegbare Paketfilter/ALG."
+      "rationale": "Beide fordern redundante Anbindungen nach extern; Quelle zusätzlich hochverfügbare Paketfilter/ALG."
      }
     ]
    },
@@ -13916,7 +13916,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Bandbreitenmanagement an Firewalls ohne GS++-Gegenstueck."
+    "note": "Bandbreitenmanagement an Firewalls ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -13931,7 +13931,7 @@
      {
       "target": "BES.4.8.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide verlangen Sicherheitszertifizierung beschaffter Produkte; hier Common Criteria EAL4 fuer Firewalls."
+      "rationale": "Beide verlangen Sicherheitszertifizierung beschaffter Produkte; hier Common Criteria EAL4 für Firewalls."
      }
     ]
    },
@@ -13953,7 +13953,7 @@
      {
       "target": "NOT.3.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern vorbereitete Verfahren fuer Wiederanlauf und Fehlerbehebung; hier Handlungsanweisungen fuer Firewall-Ausfaelle."
+      "rationale": "Beide fordern vorbereitete Verfahren für Wiederanlauf und Fehlerbehebung; hier Handlungsanweisungen für Firewall-Ausfälle."
      }
     ]
    },
@@ -13992,12 +13992,12 @@
      {
       "target": "BES.5.2",
       "relationship": "subset",
-      "rationale": "Beide fordern vereinbarte und dokumentierte Service Level beim Dienstleister; hier fuer VPN-Dienstleistende."
+      "rationale": "Beide fordern vereinbarte und dokumentierte Service Level beim Dienstleister; hier für VPN-Dienstleistende."
      },
      {
       "target": "DLS.3.1",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Kontrolle der Einhaltung vereinbarter Sicherheitsvorgaben beim Dienstleister."
+      "rationale": "Beide fordern die regelmäßige Kontrolle der Einhaltung vereinbarter Sicherheitsvorgaben beim Dienstleister."
      }
     ]
    },
@@ -14021,7 +14021,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Installation und Wartungsvertrag von VPN-Komponenten ohne GS++-Gegenstueck."
+    "note": "Installation und Wartungsvertrag von VPN-Komponenten ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14036,12 +14036,12 @@
      {
       "target": "KONF.2.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration; hier fuer VPN-Komponenten."
+      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration; hier für VPN-Komponenten."
      },
      {
       "target": "KONF.2.5",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die regelmaessige Kontrolle der Konfiguration gegen den Sollzustand."
+      "rationale": "Beide fordern die regelmäßige Kontrolle der Konfiguration gegen den Sollzustand."
      }
     ]
    },
@@ -14065,7 +14065,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "VPN-Anforderungsanalyse ohne GS++-Gegenstueck."
+    "note": "VPN-Anforderungsanalyse ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14077,7 +14077,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Technische VPN-Planung ohne GS++-Gegenstueck."
+    "note": "Technische VPN-Planung ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14101,7 +14101,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Auswahl von VPN-Produkten ohne GS++-Gegenstueck."
+    "note": "Auswahl von VPN-Produkten ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14116,7 +14116,7 @@
      {
       "target": "BER.3.1",
       "relationship": "subset",
-      "rationale": "Beide fordern zentrales Management von Zugangskonten; hier fuer Fernzugriff-VPNs."
+      "rationale": "Beide fordern zentrales Management von Zugangskonten; hier für Fernzugriff-VPNs."
      }
     ]
    },
@@ -14135,7 +14135,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Integration der VPN-Komponenten in die Firewall ohne GS++-Gegenstueck."
+    "note": "Integration der VPN-Komponenten in die Firewall ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14186,7 +14186,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Anforderungskatalog fuer NAC-Loesungen ohne GS++-Gegenstueck."
+    "note": "Anforderungskatalog für NAC-Lösungen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14225,7 +14225,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Anpassung von Endgeraeteprozessen an NAC ohne GS++-Gegenstueck."
+    "note": "Anpassung von Endgeräteprozessen an NAC ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14237,7 +14237,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Notfallprozesse fuer NAC ohne spezifisches GS++-Pendant."
+    "note": "Notfallprozesse für NAC ohne spezifisches GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -14249,7 +14249,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "RADIUS-Rollenkonzept ohne GS++-Gegenstueck."
+    "note": "RADIUS-Rollenkonzept ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14261,7 +14261,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Individuelle Identitaeten fuer NAC-Authentisierung ohne klar passendes GS++-Pendant."
+    "note": "Individuelle Identitäten für NAC-Authentisierung ohne klar passendes GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -14291,7 +14291,7 @@
      {
       "target": "KONF.2.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration; hier fuer NAC-Komponenten."
+      "rationale": "Beide fordern eine dokumentierte sichere Grundkonfiguration; hier für NAC-Komponenten."
      }
     ]
    },
@@ -14310,7 +14310,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Validierungsvorgaben fuer NAC-Konfiguration ohne GS++-Gegenstueck."
+    "note": "Validierungsvorgaben für NAC-Konfiguration ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14325,7 +14325,7 @@
      {
       "target": "ARCH.2.2.7",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Management-Komponenten in einem geschuetzten Management-Netz zu platzieren."
+      "rationale": "Beide fordern, Management-Komponenten in einem geschützten Management-Netz zu platzieren."
      }
     ]
    },
@@ -14347,7 +14347,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern Integritaets- und Vertraulichkeitsschutz der Daten beim Transport ueber Netze; hier MACsec auf Layer 2."
+      "rationale": "Beide fordern Integritäts- und Vertraulichkeitsschutz der Daten beim Transport über Netze; hier MACsec auf Layer 2."
      }
     ]
    },
@@ -14374,7 +14374,7 @@
      {
       "target": "ARCH.4.1.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide machen den Netzzugang von dynamischen Kriterien abhaengig; Quelle prueft Endgeraete auf Konformitaet."
+      "rationale": "Beide machen den Netzzugang von dynamischen Kriterien abhängig; Quelle prüft Endgeräte auf Konformität."
      }
     ]
    },
@@ -14396,12 +14396,12 @@
      {
       "target": "ARCH.2.1",
       "relationship": "subset",
-      "rationale": "Beide fordern Netzsegmente nach Schutzbedarf; hier die Zuweisung von Endgeraeten zu Segmenten per NAC."
+      "rationale": "Beide fordern Netzsegmente nach Schutzbedarf; hier die Zuweisung von Endgeräten zu Segmenten per NAC."
      },
      {
       "target": "ARCH.2.3",
       "relationship": "partial_overlap",
-      "rationale": "Beide betreffen die Einschraenkung von Verbindungen bis auf Ebene einzelner Systeme (Mikrosegmentierung)."
+      "rationale": "Beide betreffen die Einschränkung von Verbindungen bis auf Ebene einzelner Systeme (Mikrosegmentierung)."
      }
     ]
    },
@@ -14420,7 +14420,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Sicherheitsmonitoring der NAC-Loesung ohne passendes GS++-Pendant."
+    "note": "Sicherheitsmonitoring der NAC-Lösung ohne passendes GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -14454,7 +14454,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "MAC-Adress-Authentisierung nur bei Bedarf ohne GS++-Gegenstueck."
+    "note": "MAC-Adress-Authentisierung nur bei Bedarf ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14466,7 +14466,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Anforderungsanalyse fuer TK-Anlagen ohne GS++-Gegenstueck."
+    "note": "Anforderungsanalyse für TK-Anlagen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14478,7 +14478,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Auswahl von TK-Diensteanbietern ohne GS++-Gegenstueck."
+    "note": "Auswahl von TK-Diensteanbietern ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14490,7 +14490,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Sicherheitsrichtlinie fuer TK-Anlagen ohne spezifisches GS++-Pendant."
+    "note": "Sicherheitsrichtlinie für TK-Anlagen ohne spezifisches GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -14505,12 +14505,12 @@
      {
       "target": "GEB.6.2",
       "relationship": "subset",
-      "rationale": "Beide fordern die geschuetzte Aufstellung von IT-Systemen gegen unbefugten Zugriff; hier die TK-Anlage."
+      "rationale": "Beide fordern die geschützte Aufstellung von IT-Systemen gegen unbefugten Zugriff; hier die TK-Anlage."
      },
      {
       "target": "KONF.11.7",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Einschraenkung bzw. Absicherung nicht benoetigter Schnittstellen."
+      "rationale": "Beide fordern die Einschränkung bzw. Absicherung nicht benötigter Schnittstellen."
      }
     ]
    },
@@ -14532,7 +14532,7 @@
      {
       "target": "KONF.2.4",
       "relationship": "subset",
-      "rationale": "Beide fordern, nicht benoetigte Systemfunktionen zu deaktivieren; hier Leistungsmerkmale der TK-Anlage."
+      "rationale": "Beide fordern, nicht benötigte Systemfunktionen zu deaktivieren; hier Leistungsmerkmale der TK-Anlage."
      }
     ]
    },
@@ -14586,7 +14586,7 @@
      {
       "target": "KONF.2.5",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die regelmaessige Pruefung der Konfiguration."
+      "rationale": "Beide fordern die regelmäßige Prüfung der Konfiguration."
      }
     ]
    },
@@ -14613,12 +14613,12 @@
      {
       "target": "ASST.7.3",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Daten vor Aussonderung zu loeschen; Quelle bezogen auf TK-Anlagen und Endgeraete."
+      "rationale": "Beide fordern, Daten vor Aussonderung zu löschen; Quelle bezogen auf TK-Anlagen und Endgeräte."
      },
      {
       "target": "ASST.6.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern das Zuruecksetzen von Geraeten in einen definierten Ausgangszustand bei Aussonderung."
+      "rationale": "Beide fordern das Zurücksetzen von Geräten in einen definierten Ausgangszustand bei Aussonderung."
      }
     ]
    },
@@ -14650,12 +14650,12 @@
      {
       "target": "NOT.4.2",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Datensicherung von Systemdaten; hier Konfigurations- und Anwendungsdaten der TK-Anlage."
+      "rationale": "Beide fordern die regelmäßige Datensicherung von Systemdaten; hier Konfigurations- und Anwendungsdaten der TK-Anlage."
      },
      {
       "target": "NOT.4.3",
       "relationship": "subset",
-      "rationale": "Beide fordern die regelmaessige Sicherung von Anwendungsdaten."
+      "rationale": "Beide fordern die regelmäßige Sicherung von Anwendungsdaten."
      }
     ]
    },
@@ -14704,12 +14704,12 @@
      {
       "target": "NOT.3.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern einen vorbereiteten Notfall-/Wiederanlaufplan; hier fuer die TK-Anlage."
+      "rationale": "Beide fordern einen vorbereiteten Notfall-/Wiederanlaufplan; hier für die TK-Anlage."
      },
      {
       "target": "NOT.3.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern regelmaessige Uebungen bzw. Funktionstests der Notfallplaene."
+      "rationale": "Beide fordern regelmäßige Übungen bzw. Funktionstests der Notfallpläne."
      }
     ]
    },
@@ -14738,7 +14738,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Notrufmoeglichkeit bei TK-Ausfall ohne GS++-Gegenstueck."
+    "note": "Notrufmöglichkeit bei TK-Ausfall ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -14753,12 +14753,12 @@
      {
       "target": "GEB.6.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern den Schutz von IT-Systemen vor unbefugtem Zugriff; hier Endgeraete in frei zugaenglichen Raeumen."
+      "rationale": "Beide fordern den Schutz von IT-Systemen vor unbefugtem Zugriff; hier Endgeräte in frei zugänglichen Räumen."
      },
      {
       "target": "KONF.2.4",
       "relationship": "subset",
-      "rationale": "Beide fordern die Einschraenkung des Funktionsumfangs auf das Benoetigte."
+      "rationale": "Beide fordern die Einschränkung des Funktionsumfangs auf das Benötigte."
      }
     ]
    },
@@ -14790,7 +14790,7 @@
      {
       "target": "KONF.5.1",
       "relationship": "subset",
-      "rationale": "Beide fordern die Authentifizierung am System; hier Passwort/PIN-Schutz der Wartungs- und Konfigurationsgeraete der TK-Anlage."
+      "rationale": "Beide fordern die Authentifizierung am System; hier Passwort/PIN-Schutz der Wartungs- und Konfigurationsgeräte der TK-Anlage."
      }
     ]
    },
@@ -14817,12 +14817,12 @@
      {
       "target": "GEB.6.2",
       "relationship": "subset",
-      "rationale": "Beide fordern die geschuetzte Aufstellung gegen unbefugten Zugriff; hier die TK-Anlage in separatem gesichertem Raum."
+      "rationale": "Beide fordern die geschützte Aufstellung gegen unbefugten Zugriff; hier die TK-Anlage in separatem gesichertem Raum."
      },
      {
       "target": "GEB.9.6",
       "relationship": "partial_overlap",
-      "rationale": "Beide beschraenken den Zugang zu Technikraeumen auf einen definierten Personenkreis."
+      "rationale": "Beide beschränken den Zugang zu Technikräumen auf einen definierten Personenkreis."
      }
     ]
    },
@@ -14844,7 +14844,7 @@
      {
       "target": "KONF.2.4",
       "relationship": "subset",
-      "rationale": "Beide fordern, nicht benoetigte Funktionen zu deaktivieren; hier an VoIP-Endgeraeten."
+      "rationale": "Beide fordern, nicht benötigte Funktionen zu deaktivieren; hier an VoIP-Endgeräten."
      }
     ]
    },
@@ -14866,12 +14866,12 @@
      {
       "target": "KONF.10.3",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Default-Einstellungen vor Produktivbetrieb zu aendern; hier der VoIP-Middleware."
+      "rationale": "Beide fordern, Default-Einstellungen vor Produktivbetrieb zu ändern; hier der VoIP-Middleware."
      },
      {
       "target": "KONF.10.4",
       "relationship": "subset",
-      "rationale": "Beide fordern die Deaktivierung nicht benoetigter Funktionen."
+      "rationale": "Beide fordern die Deaktivierung nicht benötigter Funktionen."
      }
     ]
    },
@@ -14905,7 +14905,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern die Verschluesselung der Kommunikation beim Transport; hier Sprach- und Signalisierungsdaten bei VoIP."
+      "rationale": "Beide fordern die Verschlüsselung der Kommunikation beim Transport; hier Sprach- und Signalisierungsdaten bei VoIP."
      }
     ]
    },
@@ -14927,7 +14927,7 @@
      {
       "target": "BES.4.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste fuer VoIP-Komponenten."
+      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste für VoIP-Komponenten."
      }
     ]
    },
@@ -14954,7 +14954,7 @@
      {
       "target": "SENS.7.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern zielobjektspezifische Sensibilisierung der Nutzenden; hier zu VoIP-Gefaehrdungen."
+      "rationale": "Beide fordern zielobjektspezifische Sensibilisierung der Nutzenden; hier zu VoIP-Gefährdungen."
      }
     ]
    },
@@ -14976,12 +14976,12 @@
      {
       "target": "ASST.7.3.2",
       "relationship": "subset",
-      "rationale": "Beide fordern ein Verfahren zur endgueltigen Loeschung; hier sicherheitsrelevante Daten auf VoIP-Geraeten."
+      "rationale": "Beide fordern ein Verfahren zur endgültigen Löschung; hier sicherheitsrelevante Daten auf VoIP-Geräten."
      },
      {
       "target": "ASST.7.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, den Erfolg der Loeschung zu pruefen."
+      "rationale": "Beide fordern, den Erfolg der Löschung zu prüfen."
      }
     ]
    },
@@ -15003,7 +15003,7 @@
      {
       "target": "ARCH.2.2.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Abgrenzung des VoIP-Verkehrs von Datensystemen; Quelle per angepasster oder zusaetzlicher Firewall."
+      "rationale": "Beide fordern die Abgrenzung des VoIP-Verkehrs von Datensystemen; Quelle per angepasster oder zusätzlicher Firewall."
      }
     ]
    },
@@ -15030,7 +15030,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern kryptografisch gesicherte Uebertragung; hier Signalisierungs- und Authentisierungsdaten bei VoIP."
+      "rationale": "Beide fordern kryptografisch gesicherte Übertragung; hier Signalisierungs- und Authentisierungsdaten bei VoIP."
      }
     ]
    },
@@ -15052,7 +15052,7 @@
      {
       "target": "KONF.14.1",
       "relationship": "subset",
-      "rationale": "Beide fordern verschluesselte Uebertragung; hier Mediendaten ueber SRTP."
+      "rationale": "Beide fordern verschlüsselte Übertragung; hier Mediendaten über SRTP."
      }
     ]
    },
@@ -15074,7 +15074,7 @@
      {
       "target": "GEB.6.1",
       "relationship": "subset",
-      "rationale": "Beide fordern, den Zugang Unbefugter zu Ausgabesystemen zu verhindern; hier Aufstellung des Faxgeraets."
+      "rationale": "Beide fordern, den Zugang Unbefugter zu Ausgabesystemen zu verhindern; hier Aufstellung des Faxgeräts."
      }
     ]
    },
@@ -15111,12 +15111,12 @@
      {
       "target": "SENS.7.21",
       "relationship": "equivalent",
-      "rationale": "Beide fordern, Mitarbeitende auf die eingeschraenkte Rechtsverbindlichkeit von Faxen hinzuweisen."
+      "rationale": "Beide fordern, Mitarbeitende auf die eingeschränkte Rechtsverbindlichkeit von Faxen hinzuweisen."
      },
      {
       "target": "SENS.7.22",
       "relationship": "partial_overlap",
-      "rationale": "Beide sensibilisieren fuer die Besonderheiten und Risiken der Informationsuebermittlung per Fax."
+      "rationale": "Beide sensibilisieren für die Besonderheiten und Risiken der Informationsübermittlung per Fax."
      }
     ]
    },
@@ -15172,7 +15172,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Sicherheitsrichtlinie fuer Faxnutzung ohne spezifisches GS++-Pendant."
+    "note": "Sicherheitsrichtlinie für Faxnutzung ohne spezifisches GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -15187,7 +15187,7 @@
      {
       "target": "BES.4.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste fuer Faxgeraete und Faxserver."
+      "rationale": "Beide fordern dokumentierte Beschaffungskriterien; hier Anforderungsliste für Faxgeräte und Faxserver."
      }
     ]
    },
@@ -15211,7 +15211,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Kennzeichnung ausgehender Faxe ohne GS++-Gegenstueck."
+    "note": "Kennzeichnung ausgehender Faxe ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15226,7 +15226,7 @@
      {
       "target": "ASST.7.3.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die sichere Vernichtung von Informationstraegern; hier Fax-Verbrauchsgueter mit Restinformationen."
+      "rationale": "Beide fordern die sichere Vernichtung von Informationsträgern; hier Fax-Verbrauchsgüter mit Restinformationen."
      }
     ]
    },
@@ -15248,7 +15248,7 @@
      {
       "target": "KONF.12.13",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Protokollierung von Faxuebertragungen; Quelle auch Empfangsprotokolle."
+      "rationale": "Beide fordern die Protokollierung von Faxübertragungen; Quelle auch Empfangsprotokolle."
      }
     ]
    },
@@ -15282,7 +15282,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Pruefung programmierter Faxziele ohne GS++-Gegenstueck."
+    "note": "Prüfung programmierter Faxziele ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15294,7 +15294,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Ueberlastungsschutz des Faxgeraets ohne GS++-Gegenstueck."
+    "note": "Überlastungsschutz des Faxgeräts ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15309,7 +15309,7 @@
      {
       "target": "KONF.11.7.2.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Einschraenkung von Verbindungen mit Gegenstellen; hier Sperren/Freigeben von Faxnummern."
+      "rationale": "Beide fordern die Einschränkung von Verbindungen mit Gegenstellen; hier Sperren/Freigeben von Faxnummern."
      }
     ]
    },
@@ -15345,7 +15345,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Kopie von Thermopapier-Faxen ohne GS++-Gegenstueck."
+    "note": "Kopie von Thermopapier-Faxen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15357,7 +15357,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Ankuendigung wichtiger Faxsendungen ohne GS++-Gegenstueck."
+    "note": "Ankündigung wichtiger Faxsendungen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15372,12 +15372,12 @@
      {
       "target": "PERS.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern definierte Rollen fuer Taetigkeiten; hier Rollen fuer den IT-Betrieb."
+      "rationale": "Beide fordern definierte Rollen für Tätigkeiten; hier Rollen für den IT-Betrieb."
      },
      {
       "target": "BER.4.1.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide verlangen rollenbasierte Berechtigungen; hier fuer IT-Betrieb und Betriebsmittel."
+      "rationale": "Beide verlangen rollenbasierte Berechtigungen; hier für IT-Betrieb und Betriebsmittel."
      }
     ]
    },
@@ -15406,7 +15406,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Betriebshandbuecher ohne GS++-Gegenstueck."
+    "note": "Betriebshandbücher ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15418,7 +15418,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Personal- und Sachressourcen des IT-Betriebs ohne GS++-Gegenstueck (GC.8.1 betrifft nur das ISMS)."
+    "note": "Personal- und Sachressourcen des IT-Betriebs ohne GS++-Gegenstück (GC.8.1 betrifft nur das ISMS)."
    },
    {
     "reviewer": "B",
@@ -15433,7 +15433,7 @@
      {
       "target": "ASST.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern ein Inventar der IT-Systeme; Quelle umfasst zusaetzlich Test-Instanzen und regelmaessige Pruefung."
+      "rationale": "Beide fordern ein Inventar der IT-Systeme; Quelle umfasst zusätzlich Test-Instanzen und regelmäßige Prüfung."
      },
      {
       "target": "ASST.2.3",
@@ -15460,7 +15460,7 @@
      {
       "target": "KONF.2.5",
       "relationship": "equivalent",
-      "rationale": "Beide fordern den regelmaessigen Abgleich der tatsaechlichen Konfiguration mit dem Sollzustand."
+      "rationale": "Beide fordern den regelmäßigen Abgleich der tatsächlichen Konfiguration mit dem Sollzustand."
      },
      {
       "target": "KONF.10.5",
@@ -15489,7 +15489,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Interne SLAs im IT-Betrieb ohne GS++-Gegenstueck."
+    "note": "Interne SLAs im IT-Betrieb ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15504,7 +15504,7 @@
      {
       "target": "KONF.1.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, den Zugriff auf Betriebs- und Konfigurationsdokumentation auf Berechtigte zu beschraenken."
+      "rationale": "Beide fordern, den Zugriff auf Betriebs- und Konfigurationsdokumentation auf Berechtigte zu beschränken."
      }
     ]
    },
@@ -15553,12 +15553,12 @@
      {
       "target": "PERS.4.2.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern produktspezifische Schulung der Administrierenden; Quelle mit Schulungsplan und Vertretungsfaehigkeit."
+      "rationale": "Beide fordern produktspezifische Schulung der Administrierenden; Quelle mit Schulungsplan und Vertretungsfähigkeit."
      },
      {
       "target": "PERS.4.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, den Qualifikationsbedarf zu ermitteln und durch Massnahmen zu decken."
+      "rationale": "Beide fordern, den Qualifikationsbedarf zu ermitteln und durch Maßnahmen zu decken."
      }
     ]
    },
@@ -15638,7 +15638,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Autarkie der Betriebsmittel bei Stoerungen ohne GS++-Gegenstueck."
+    "note": "Autarkie der Betriebsmittel bei Störungen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15675,7 +15675,7 @@
      {
       "target": "GC.9.1.1.2",
       "relationship": "subset",
-      "rationale": "Beide fordern Stellvertreterregelungen fuer relevante Rollen; hier fuer Administrationsaufgaben samt Berechtigungen."
+      "rationale": "Beide fordern Stellvertreterregelungen für relevante Rollen; hier für Administrationsaufgaben samt Berechtigungen."
      }
     ]
    },
@@ -15702,7 +15702,7 @@
      {
       "target": "BER.4.8",
       "relationship": "subset",
-      "rationale": "Beide fordern den geregelten Entzug von Berechtigungen; hier der privilegierten Rechte bei Ende der Administrationstaetigkeit."
+      "rationale": "Beide fordern den geregelten Entzug von Berechtigungen; hier der privilegierten Rechte bei Ende der Administrationstätigkeit."
      }
     ]
    },
@@ -15724,7 +15724,7 @@
      {
       "target": "KONF.6.4",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, privilegierte Funktionen auf Berechtigte einzuschraenken; hier administrative Schnittstellen."
+      "rationale": "Beide fordern, privilegierte Funktionen auf Berechtigte einzuschränken; hier administrative Schnittstellen."
      },
      {
       "target": "KONF.5.1",
@@ -15758,7 +15758,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Aufgabenteilung bei Fachanwendungen ohne GS++-Gegenstueck."
+    "note": "Aufgabenteilung bei Fachanwendungen ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -15773,7 +15773,7 @@
      {
       "target": "KONF.2.8",
       "relationship": "partial_overlap",
-      "rationale": "Beide sichern die Administrierbarkeit bei Stoerung durch alternative Zugaenge bzw. redundante Werkzeuge."
+      "rationale": "Beide sichern die Administrierbarkeit bei Störung durch alternative Zugänge bzw. redundante Werkzeuge."
      }
     ]
    },
@@ -15795,7 +15795,7 @@
      {
       "target": "BER.4.1.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern rollenbasierte Berechtigungsvergabe; hier dedizierte Administrationsrollen nach tatsaechlichem Bedarf."
+      "rationale": "Beide fordern rollenbasierte Berechtigungsvergabe; hier dedizierte Administrationsrollen nach tatsächlichem Bedarf."
      }
     ]
    },
@@ -15822,7 +15822,7 @@
      {
       "target": "BER.3.6",
       "relationship": "partial_overlap",
-      "rationale": "Beide trennen administrative von uebrigen Taetigkeiten, GS++ durch separate Administrationskonten."
+      "rationale": "Beide trennen administrative von übrigen Tätigkeiten, GS++ durch separate Administrationskonten."
      }
     ]
    },
@@ -15844,7 +15844,7 @@
      {
       "target": "ASST.5.5",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern abgestimmte Wartungsfenster bei Verfuegbarkeitseinschraenkungen; hier fuer Administrationstaetigkeiten."
+      "rationale": "Beide fordern abgestimmte Wartungsfenster bei Verfügbarkeitseinschränkungen; hier für Administrationstätigkeiten."
      }
     ]
    },
@@ -15866,12 +15866,12 @@
      {
       "target": "NOT.4.2",
       "relationship": "subset",
-      "rationale": "Beide fordern regelmaessige Sicherung der Systemdaten; hier Konfigurationen auf Systemebene."
+      "rationale": "Beide fordern regelmäßige Sicherung der Systemdaten; hier Konfigurationen auf Systemebene."
      },
      {
       "target": "NOT.4.3",
       "relationship": "subset",
-      "rationale": "Beide fordern regelmaessige Sicherung von Anwendungsdaten; hier Anwendungskonfigurationen."
+      "rationale": "Beide fordern regelmäßige Sicherung von Anwendungsdaten; hier Anwendungskonfigurationen."
      }
     ]
    },
@@ -15898,7 +15898,7 @@
      {
       "target": "KONF.2.8",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern alternative Administrationszugaenge bzw. Ersatz, falls zentrale Administrationswerkzeuge ausfallen."
+      "rationale": "Beide fordern alternative Administrationszugänge bzw. Ersatz, falls zentrale Administrationswerkzeuge ausfallen."
      }
     ]
    },
@@ -15917,7 +15917,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Verfuegbarkeitsmonitoring der Administrationswerkzeuge ohne passendes GS++-Pendant."
+    "note": "Verfügbarkeitsmonitoring der Administrationswerkzeuge ohne passendes GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -15929,7 +15929,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "SIEM-Auswertung administrativer Taetigkeiten ohne passende GS++-Anforderung."
+    "note": "SIEM-Auswertung administrativer Tätigkeiten ohne passende GS++-Anforderung."
    },
    {
     "reviewer": "B",
@@ -15944,7 +15944,7 @@
      {
       "target": "TEST.1.1.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Zuweisung der Aufgaben im Aenderungsmanagement an Zustaendige; Quelle auch fuer das Patchmanagement und Abbildung im Berechtigungskonzept."
+      "rationale": "Beide fordern die Zuweisung der Aufgaben im Änderungsmanagement an Zuständige; Quelle auch für das Patchmanagement und Abbildung im Berechtigungskonzept."
      }
     ]
    },
@@ -16008,12 +16008,12 @@
      {
       "target": "TEST.4.1",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern, Aenderungen unter Einbezug der Sicherheitsanforderungen zu pruefen und zu autorisieren."
+      "rationale": "Beide fordern, Änderungen unter Einbezug der Sicherheitsanforderungen zu prüfen und zu autorisieren."
      },
      {
       "target": "TEST.2.2.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern die Dokumentation geplanter Aenderungen."
+      "rationale": "Beide fordern die Dokumentation geplanter Änderungen."
      }
     ]
    },
@@ -16035,7 +16035,7 @@
      {
       "target": "KONF.1.3",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern geregelten Umgang mit Konfigurations- bzw. Managementwerkzeugen einschliesslich Verwendungszweck und Herkunft."
+      "rationale": "Beide fordern geregelten Umgang mit Konfigurations- bzw. Managementwerkzeugen einschließlich Verwendungszweck und Herkunft."
      }
     ]
    },
@@ -16054,7 +16054,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Pruefung von Werkzeugen des Aenderungsmanagements vor Einsatz ohne eindeutiges GS++-Pendant."
+    "note": "Prüfung von Werkzeugen des Änderungsmanagements vor Einsatz ohne eindeutiges GS++-Pendant."
    },
    {
     "reviewer": "B",
@@ -16078,7 +16078,7 @@
    {
     "reviewer": "A",
     "targets": [],
-    "note": "Auswahl des Virenschutzprogramms ohne GS++-Gegenstueck."
+    "note": "Auswahl des Virenschutzprogramms ohne GS++-Gegenstück."
    },
    {
     "reviewer": "B",
@@ -16098,7 +16098,7 @@
      {
       "target": "KONF.7.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern regelmaessige Scans nach Schadcode im Rahmen der Konfiguration."
+      "rationale": "Beide fordern regelmäßige Scans nach Schadcode im Rahmen der Konfiguration."
      }
     ]
    },
@@ -16125,7 +16125,7 @@
      {
       "target": "KONF.7.6",
       "relationship": "equivalent",
-      "rationale": "Beide fordern die regelmaessige automatische Aktualisierung der Schadcode-Erkennung."
+      "rationale": "Beide fordern die regelmäßige automatische Aktualisierung der Schadcode-Erkennung."
      }
     ]
    },
@@ -16147,7 +16147,7 @@
      {
       "target": "SENS.3.1",
       "relationship": "equivalent",
-      "rationale": "Beide fordern die Sensibilisierung der Nutzenden fuer die Risiken von Schadprogrammen."
+      "rationale": "Beide fordern die Sensibilisierung der Nutzenden für die Risiken von Schadprogrammen."
      }
     ]
    },
@@ -16174,7 +16174,7 @@
      {
       "target": "DET.6.1.2",
       "relationship": "partial_overlap",
-      "rationale": "Beide fordern automatische Meldung an zentral zustaendige Stellen."
+      "rationale": "Beide fordern automatische Meldung an zentral zuständige Stellen."
      }
     ]
    },

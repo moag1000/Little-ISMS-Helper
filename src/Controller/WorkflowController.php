@@ -175,9 +175,9 @@ class WorkflowController extends AbstractController
             return $this->getSmartRedirect($request, $workflowInstance);
         }
 
-        $comments = $request->request->get('comments');
+        $comments = $request->request->getString('comments');
         try {
-            $success = $this->workflowService->approveStep($workflowInstance, $this->currentUser(), $comments);
+            $success = $this->workflowService->approveStep($workflowInstance, $this->currentUser(), $comments ?: null);
         } catch (FourEyesRequiredException $e) {
             // Four-eyes refusal of the closing approval is a domain outcome,
             // not a server error. approveStep() has already undone its
@@ -207,7 +207,7 @@ class WorkflowController extends AbstractController
             return $this->getSmartRedirect($request, $workflowInstance);
         }
 
-        $comments = $request->request->get('comments');
+        $comments = $request->request->getString('comments');
 
         if (empty($comments)) {
             $this->addFlash('error', $this->translator->trans('workflow.error.comments_required', [], 'messages'));
@@ -339,7 +339,7 @@ class WorkflowController extends AbstractController
             return $this->redirectToRoute('app_workflow_instance_show', ['id' => $workflowInstance->getId()]);
         }
 
-        $reason = $request->request->get('reason', 'Cancelled by administrator');
+        $reason = $request->request->getString('reason', 'Cancelled by administrator');
         $this->workflowService->cancelWorkflow($workflowInstance, $reason);
 
         $this->addFlash('info', $this->translator->trans('workflow.info.cancelled', [], 'messages'));

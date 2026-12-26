@@ -336,7 +336,7 @@
     "rationale": "§165 Abs.2 S.1 requires planned and systematic protective measures for network operations; ISO 22301 cl.8.1 requires the organisation to plan, implement, control, and evaluate processes needed to meet BCMS requirements — this clause provides the operational control framework implementing the TKG obligation."
   },
   {
-    "source": "TKG-§167-Kat-Ueberwachung",
+    "source": "TKG-§167-Kat-Überwachung",
     "target": "ISO22301-9.1",
     "relationship": "equivalent",
     "rationale": "The Katalog requirements for continuous monitoring of network security (monitoring and logging requirements) map equivalently to ISO 22301 cl.9.1, which requires monitoring, measurement, analysis and evaluation of BCMS performance and control effectiveness."

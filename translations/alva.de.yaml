@@ -372,7 +372,7 @@ global:
         action: 'Behörden-Hub öffnen'
     dora_roi_export_due:
         title: 'DORA RoI noch nicht eingereicht'
-        body: 'Der DORA Register of Information für %year% wurde noch nicht beim zuständigen Aufseher eingereicht (DORA Art. 28). Frist: 31.12.%year%.'
+        body: 'Das DORA-Informationsregister (Verträge mit Stand %stand%) wurde für %year% noch nicht bei der Aufsicht eingereicht (DORA Art. 28 Abs. 3). Frist: im März %year%; die BaFin nennt das Einreichungsfenster jedes Jahr, 2026 war es der 9. bis 30. März.'
         action: 'DORA RoI öffnen'
     dora_category_unset:
         title: 'DORA-Verpflichtungsstatus nicht gesetzt — Widerspruch erkannt'
@@ -431,7 +431,7 @@ inbox:
 alva_hint:
     kritis_operator_readiness:
         title: 'KRITIS-Pflicht: IT-Sicherheitsleitlinie fehlt'
-        body: '%tenant_name% ist KRITIS-Betreiber ohne genehmigte IT-Sicherheitsleitlinie. BSIG § 8a / KRITIS-Dachgesetz fordern sie als Mindestnachweis.'
+        body: '%tenant_name% ist KRITIS-Betreiber ohne genehmigte IT-Sicherheitsleitlinie. BSIG §§ 30, 31 / KRITIS-Dachgesetz fordern sie als Mindestnachweis.'
         cta_label: 'BSI-Wizard starten'
         dismiss_label: 'Nicht jetzt'
     konzern_ciso_drift_alert:

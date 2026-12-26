@@ -527,7 +527,7 @@ Ziel-Kundensegment:
 - Fallzahl-Range: typisch KRITIS ab 30.000 stationäre Fälle/Jahr pro Einrichtung (§ 6 BSI-KritisV 2021 angepasst)
 - Typische Regulatoren: BSI (NIS2 + KRITIS-DachG), Gesundheitsminister*innen der Länder, Medizinischer Dienst, Landesdatenschutzbeauftragte
 
-Warum diese Baseline: Klinik-IT ist medizingeräte-zentrisch mit Embedded-OS-Zoo (Windows 7/XP weit verbreitet auf MRT/CT-Konsolen wegen Hersteller-Zertifizierung), Patientensicherheits-Integritätsfokus, 24/7-Verfügbarkeits-Druck bei Notaufnahme + OP. KRITIS-Pflicht durch Schwellenwert der BSI-KritisV, B3S Krankenhaus (branchenspezifischer Sicherheitsstandard der DKG) als anerkannter Umsetzungsrahmen nach § 8a BSIG. KHZG-Fördertatbestand 10 (IT-Sicherheit) bindet 15 % der Fördersumme an nachweisbare Sicherheitsmaßnahmen.
+Warum diese Baseline: Klinik-IT ist medizingeräte-zentrisch mit Embedded-OS-Zoo (Windows 7/XP weit verbreitet auf MRT/CT-Konsolen wegen Hersteller-Zertifizierung), Patientensicherheits-Integritätsfokus, 24/7-Verfügbarkeits-Druck bei Notaufnahme + OP. KRITIS-Pflicht durch Schwellenwert der BSI-KritisV, B3S Krankenhaus (branchenspezifischer Sicherheitsstandard der DKG) als anerkannter Umsetzungsrahmen nach BSIG §§ 30, 31. KHZG-Fördertatbestand 10 (IT-Sicherheit) bindet 15 % der Fördersumme an nachweisbare Sicherheitsmaßnahmen.
 
 ISO 27001:2022 Control-Kern: A.5.23 (Cloud bei Telemedizin-Plattformen), A.5.33 (Protection of records — ePA/Patientenakte), A.5.34 (Privacy — besondere Kategorien nach Art. 9 DSGVO), A.6.3 (Awareness — klinisches Personal), A.7.4 (Monitoring physical access — OP/IPS), A.8.9 (Configuration Management — Medizingeräte), A.8.22 (Segregation — MDR-Netz separat). Weggelassen: nicht-einrichtungsrelevante Cloud-Entwicklungs-Controls.
 
@@ -647,14 +647,14 @@ TXT,
                 ],
                 [
                     'title' => 'NIS2/KRITIS-Meldepflicht-Bereitschaft',
-                    'description' => 'KRITIS-Meldepflichten nach BSIG § 8b + zukünftig NIS2-Pflichten (24h Early Warning, 72h Incident Notification, Final Report nach 1 Monat). Prozess muss 24/7 tragfähig sein — heute kein Bereitschafts-Plan für Nachtzeiten, keine BSI-Meldeformulare vorgefüllt.',
+                    'description' => 'KRITIS-Meldepflichten nach BSIG § 32 + zukünftig NIS2-Pflichten (24h Early Warning, 72h Incident Notification, Final Report nach 1 Monat). Prozess muss 24/7 tragfähig sein — heute kein Bereitschafts-Plan für Nachtzeiten, keine BSI-Meldeformulare vorgefüllt.',
                     'threat' => 'Meldefrist-Überschreitung, regulatorische Beanstandung',
                     'vulnerability' => 'Keine 24/7-Meldekette, keine Vorfall-Klassifizierungsmatrix',
                     'category' => 'compliance',
                     'inherent_likelihood' => 3,
                     'inherent_impact' => 4,
                     'treatment_strategy' => 'mitigate',
-                    'rationale_source' => 'BSIG § 8b, NIS2-Richtlinie (EU) 2022/2555 Art. 23',
+                    'rationale_source' => 'BSIG § 32, NIS2-Richtlinie (EU) 2022/2555 Art. 23',
                 ],
             ],
             'preset_assets' => [

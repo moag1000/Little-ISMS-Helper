@@ -415,7 +415,7 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
      * framework made a framework comparison ~150 queries on My Day, the dashboard and the reports.
      * Same counting rules (top-level requirements only, `applicable` and 100 % from the tenant's fulfilment row).
      *
-     * @param list<ComplianceFramework> $frameworks
+     * @param array<ComplianceFramework> $frameworks
      * @return array<int, array{total: int, applicable: int, fulfilled: int, critical_gaps: int}> keyed by framework id
      */
     public function getFrameworkStatisticsForTenantBulk(array $frameworks, Tenant $tenant): array

@@ -44,6 +44,9 @@ services:
       # Healthcheck). Leer = unverändert (z. B. über Überwachung > Health gesetzt).
       ISMS_PUBLIC_URL: ${DEFAULT_URI:-}
       ISMS_TRUSTED_HOSTS: ${SYMFONY_TRUSTED_HOSTS:-}
+      # Proxy in einem anderen Container oder Netz (Traefik, nginx, Load Balancer):
+      # dessen Adresse/Netz eintragen, z. B. 172.16.0.0/12. Leer = nur Loopback.
+      SYMFONY_TRUSTED_PROXIES: ${SYMFONY_TRUSTED_PROXIES:-}
       # Docker-Flag (für Setup-Wizard Detection)
       DOCKER_CONTAINER: "1"
     healthcheck:

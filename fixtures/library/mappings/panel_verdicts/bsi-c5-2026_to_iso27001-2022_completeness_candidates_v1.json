@@ -38,7 +38,7 @@
     {
       "target": "A.5.5",
       "mappingPercentage": 95,
-      "rationale": "BSI-C5-2026 OIS-05: OIS-05 is Kontakt zu Behoerden (contact with authorities). The current mapping to A.5.7 (threat intelligence) is incorrect; the directly corresponding, missing control is A.5.5 (Contact with authorities) — a near one-to-one match."
+      "rationale": "BSI-C5-2026 OIS-05: OIS-05 is Kontakt zu Behörden (contact with authorities). The current mapping to A.5.7 (threat intelligence) is incorrect; the directly corresponding, missing control is A.5.5 (Contact with authorities) — a near one-to-one match."
     },
     {
       "target": "A.5.6",
@@ -78,17 +78,17 @@
     {
       "target": "A.6.6",
       "mappingPercentage": 60,
-      "rationale": "BSI-C5-2026 HR-02: HR-02 (Arbeitsvertraege / terms and conditions of employment) requires that the employment contract embed information security obligations. In practice, and per ISO 27002 guidance, confidentiality/non-disclosure undertakings (A.6.6) are a standard component of the contractual terms an employee accepts on hiring. Where C5 HR-06 separately maps to A.6.6, the contractual-anchoring of the confidentiality duty established at contract conclusion is a defensible secondary correspondence for HR-02 (the terms themselves bind the NDA). Partial because the dedicated NDA lifecycle still belongs to HR-06/A.6.6."
+      "rationale": "BSI-C5-2026 HR-02: HR-02 (Arbeitsverträge / terms and conditions of employment) requires that the employment contract embed information security obligations. In practice, and per ISO 27002 guidance, confidentiality/non-disclosure undertakings (A.6.6) are a standard component of the contractual terms an employee accepts on hiring. Where C5 HR-06 separately maps to A.6.6, the contractual-anchoring of the confidentiality duty established at contract conclusion is a defensible secondary correspondence for HR-02 (the terms themselves bind the NDA). Partial because the dedicated NDA lifecycle still belongs to HR-06/A.6.6."
     },
     {
       "target": "A.5.11",
       "mappingPercentage": 65,
-      "rationale": "BSI-C5-2026 HR-05: HR-05 (Beendigung oder Aenderung des Beschaeftigungsverhaeltnisses) governs the offboarding/role-change process. ISO 27002 ties the termination process to A.5.11 (Return of assets), since recovery of all organisational assets is a mandatory step of any termination/change. The current mapping (A.6.5 only) covers the continuance of obligations after termination but omits the asset-return action that C5 HR-05 expects as part of the leaving process. A.5.11 is a defensible additional correspondence."
+      "rationale": "BSI-C5-2026 HR-05: HR-05 (Beendigung oder Änderung des Beschäftigungsverhältnisses) governs the offboarding/role-change process. ISO 27002 ties the termination process to A.5.11 (Return of assets), since recovery of all organisational assets is a mandatory step of any termination/change. The current mapping (A.6.5 only) covers the continuance of obligations after termination but omits the asset-return action that C5 HR-05 expects as part of the leaving process. A.5.11 is a defensible additional correspondence."
     },
     {
       "target": "A.5.18",
       "mappingPercentage": 60,
-      "rationale": "BSI-C5-2026 HR-05: HR-05 (Beendigung/Aenderung Beschaeftigung) requires that access rights be adjusted or revoked when employment ends or changes. ISO 27001 A.5.18 (Access rights) explicitly mandates removal/adjustment of access rights upon termination or change of employment. This deprovisioning step is part of the C5 HR-05 leaving/mover process but is absent from the current mapping (which only references A.6.5). A.5.18 is a genuinely defensible additional correspondence; rated partial because the access-management lifecycle is shared with IDM-domain criteria."
+      "rationale": "BSI-C5-2026 HR-05: HR-05 (Beendigung/Änderung Beschäftigung) requires that access rights be adjusted or revoked when employment ends or changes. ISO 27001 A.5.18 (Access rights) explicitly mandates removal/adjustment of access rights upon termination or change of employment. This deprovisioning step is part of the C5 HR-05 leaving/mover process but is absent from the current mapping (which only references A.6.5). A.5.18 is a genuinely defensible additional correspondence; rated partial because the access-management lifecycle is shared with IDM-domain criteria."
     },
     {
       "target": "A.8.1",
@@ -158,7 +158,7 @@
     {
       "target": "A.7.14",
       "mappingPercentage": 75,
-      "rationale": "BSI-C5-2026 AM-12: AM media handling (storage media, primary A.7.10) is inseparable from secure media disposal/re-use. A.7.14 Secure disposal or re-use of equipment covers sanitisation of media before disposal — a core part of the C5 AM media-handling lifecycle (the C5:2020 AM domain explicitly bundled Datentraeger-Handhabung with Entsorgung). Strongly defensible secondary correspondence."
+      "rationale": "BSI-C5-2026 AM-12: AM media handling (storage media, primary A.7.10) is inseparable from secure media disposal/re-use. A.7.14 Secure disposal or re-use of equipment covers sanitisation of media before disposal — a core part of the C5 AM media-handling lifecycle (the C5:2020 AM domain explicitly bundled Datenträger-Handhabung with Entsorgung). Strongly defensible secondary correspondence."
     },
     {
       "target": "A.8.10",
@@ -313,7 +313,7 @@
     {
       "target": "A.5.14",
       "mappingPercentage": 60,
-      "rationale": "BSI-C5-2026 CRY-02: CRY-02 (Verschluesselung) covers encryption of data-in-transit as well as at-rest. A.8.24 (already mapped) supplies the algorithm/key-length requirement, but encryption-in-transit is the protective measure mandated by A.5.14 (Information transfer), which requires transfer over secure/encrypted channels. Defensible additional correspondence."
+      "rationale": "BSI-C5-2026 CRY-02: CRY-02 (Verschlüsselung) covers encryption of data-in-transit as well as at-rest. A.8.24 (already mapped) supplies the algorithm/key-length requirement, but encryption-in-transit is the protective measure mandated by A.5.14 (Information transfer), which requires transfer over secure/encrypted channels. Defensible additional correspondence."
     },
     {
       "target": "A.8.21",
@@ -478,12 +478,12 @@
     {
       "target": "A.5.29 Information security during disruption",
       "mappingPercentage": 75,
-      "rationale": "BSI-C5-2026 BCM-02 (BC-Plaene / Wiederherstellung). Maintaining and recovering services through BC plans during a disruptive event is the core of A.5.29 (preserving information security during disruption). A.5.29 is a strongly defensible additional correspondence beyond the mapped A.5.30, as the plan-execution and recovery aspect aligns directly with disruption handling."
+      "rationale": "BSI-C5-2026 BCM-02 (BC-Pläne / Wiederherstellung). Maintaining and recovering services through BC plans during a disruptive event is the core of A.5.29 (preserving information security during disruption). A.5.29 is a strongly defensible additional correspondence beyond the mapped A.5.30, as the plan-execution and recovery aspect aligns directly with disruption handling."
     },
     {
       "target": "A.8.14 Redundancy of information processing facilities",
       "mappingPercentage": 60,
-      "rationale": "BSI-C5-2026 BCM-02 (BC-Plaene / Redundanz / Wiederherstellung). The redundancy aspect of BCM-02 maps to A.8.14 (geo-redundancy, failover) and the BSI-ISO mapping reference explicitly links BCM(C5) to A.8.14. Defensible secondary correspondence covering the technical resilience portion not captured by A.5.30 alone."
+      "rationale": "BSI-C5-2026 BCM-02 (BC-Pläne / Redundanz / Wiederherstellung). The redundancy aspect of BCM-02 maps to A.8.14 (geo-redundancy, failover) and the BSI-ISO mapping reference explicitly links BCM(C5) to A.8.14. Defensible secondary correspondence covering the technical resilience portion not captured by A.5.30 alone."
     },
     {
       "target": "A.8.13 Information backup",

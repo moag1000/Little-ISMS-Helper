@@ -187,7 +187,7 @@ final class PortfolioReportService
      * Compute a single matrix cell: average fulfillment for requirements of a
      * given NIST-CSF category within a framework for a tenant.
      *
-     * @param list<ComplianceRequirementFulfillment> $fulfillments of the framework and tenant
+     * @param array<ComplianceRequirementFulfillment> $fulfillments of the framework and tenant
      * @return array{pct: int, delta: int, count: int, gaps: int}
      */
     private function computeCell(array $fulfillments, string $category): array

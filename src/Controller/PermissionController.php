@@ -66,7 +66,7 @@ class PermissionController extends AbstractController
      * cross-organisation total. Users holding several of the roles are
      * counted once.
      *
-     * @param list<Role> $roles
+     * @param array<Role> $roles
      */
     private function countAffectedUsers(array $roles, UserRepository $userRepository, TenantContext $tenantContext): int
     {

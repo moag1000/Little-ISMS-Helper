@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\SoaSnapshot;
 use App\Entity\User;
 use App\Repository\SoaSnapshotRepository;
+use App\Security\TenantOwnership;
 use App\Security\Voter\AuditWorkVoter;
 use App\Service\Soa\SoaSnapshotService;
 use App\Service\TenantContext;
@@ -125,7 +126,7 @@ class SoaSnapshotController extends AbstractController
     public function show(SoaSnapshot $snapshot): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        if ($snapshot->getTenant()?->getId() !== $tenant?->getId()) {
+        if (!TenantOwnership::isSameTenant($snapshot->getTenant(), $tenant)) {
             throw $this->createAccessDeniedException('Snapshot belongs to a different tenant.');
         }
 
@@ -139,7 +140,7 @@ class SoaSnapshotController extends AbstractController
     public function exportCsv(SoaSnapshot $snapshot): Response
     {
         $tenant = $this->tenantContext->getCurrentTenant();
-        if ($snapshot->getTenant()?->getId() !== $tenant?->getId()) {
+        if (!TenantOwnership::isSameTenant($snapshot->getTenant(), $tenant)) {
             throw $this->createAccessDeniedException('Snapshot belongs to a different tenant.');
         }
 

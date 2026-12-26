@@ -132,6 +132,34 @@ final class AuthorityHubServiceTest extends TestCase
     }
 
     #[Test]
+    public function doraRegisterIsDueInMarchNotAtYearEnd(): void
+    {
+        $this->nis2Repo->method('findForTenant')->willReturn(null);
+        $this->doraRepo->method('findCurrentYearForTenant')->willReturn(null);
+        $this->paRepo->method('findByTenant')->willReturn([]);
+
+        $obligations = $this->makeService()->getReportingObligationsForTenant($this->tenant);
+        $due = $this->findObligation($obligations, 'dora_roi')['nextDueAt'];
+
+        self::assertSame((new DateTimeImmutable())->format('Y') . '-03-31', $due->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function submittedDoraRegisterIsNextDueInMarchOfNextYear(): void
+    {
+        $record = new DoraRegisterOfInformation();
+        $record->setSubmittedAt(new DateTimeImmutable());
+        $this->nis2Repo->method('findForTenant')->willReturn(null);
+        $this->doraRepo->method('findCurrentYearForTenant')->willReturn($record);
+        $this->paRepo->method('findByTenant')->willReturn([]);
+
+        $obligations = $this->makeService()->getReportingObligationsForTenant($this->tenant);
+        $due = $this->findObligation($obligations, 'dora_roi')['nextDueAt'];
+
+        self::assertSame(((int) (new DateTimeImmutable())->format('Y') + 1) . '-03-31', $due->format('Y-m-d'));
+    }
+
+    #[Test]
     public function submittedDoraRecordSetsCurrentStatus(): void
     {
         $record = new DoraRegisterOfInformation();

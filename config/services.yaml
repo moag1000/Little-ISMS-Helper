@@ -9,8 +9,9 @@ imports:
 
 parameters:
     # Reverse proxies whose X-Forwarded-* headers are trusted in prod
-    # (config/packages/prod/framework.yaml). Override with SYMFONY_TRUSTED_PROXIES.
-    default_trusted_proxies: '127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7'
+    # (config/packages/prod/framework.yaml): only the machine itself. A proxy on
+    # another machine (Docker network, LAN, CDN) goes into SYMFONY_TRUSTED_PROXIES.
+    default_trusted_proxies: '127.0.0.1,::1'
     tisax.delta.pre_fill_target: '%env(int:TISAX_PRE_FILL_TARGET)%'
     # Env-configured Azure OAuth/SAML: link an existing account by e-mail when
     # its object id is unknown (AZURE_ALLOW_EMAIL_LINKING). Off by default since
@@ -39,6 +40,11 @@ parameters:
     # Production: set APP_AUDIT_HMAC_KEY to a ≥32-byte random secret.
     # Empty value disables signing (rows persisted without hmac, verify reports disabled).
     app.audit_log_hmac_key: '%env(default::APP_AUDIT_HMAC_KEY)%'
+
+    # The first web request after a deploy may start the automatic post-update run (PostUpdateSubscriber).
+    # Hosts whose rollout script runs `php bin/console app:update:run` itself set POST_UPDATE_ON_REQUEST=0.
+    app.post_update_on_request: '%env(bool:default:default_post_update_on_request:POST_UPDATE_ON_REQUEST)%'
+    default_post_update_on_request: true
 
     # WS-1 Feature Flag: dark-launch for mapping-based inheritance suggestions.
     app.compliance.mapping_inheritance.enabled: '%env(bool:COMPLIANCE_MAPPING_INHERITANCE_ENABLED)%'

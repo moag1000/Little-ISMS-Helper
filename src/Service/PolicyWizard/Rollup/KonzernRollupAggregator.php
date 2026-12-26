@@ -156,7 +156,7 @@ final class KonzernRollupAggregator
     // -----------------------------------------------------------------
 
     /**
-     * @param list<Tenant> $tenants
+     * @param array<Tenant> $tenants
      * @return list<array<string, mixed>>
      */
     private function buildPolicyCoverageMatrix(array $tenants): array
@@ -235,7 +235,7 @@ final class KonzernRollupAggregator
     // -----------------------------------------------------------------
 
     /**
-     * @param list<Tenant> $tenants
+     * @param array<Tenant> $tenants
      * @return list<array<string, mixed>>
      */
     private function buildOutstandingActions(array $tenants): array
@@ -307,7 +307,7 @@ final class KonzernRollupAggregator
     // -----------------------------------------------------------------
 
     /**
-     * @param list<Tenant> $tenants
+     * @param array<Tenant> $tenants
      * @return list<array<string, mixed>>
      */
     private function buildComplianceScore(array $tenants): array
@@ -368,7 +368,7 @@ final class KonzernRollupAggregator
     // -----------------------------------------------------------------
 
     /**
-     * @param list<Tenant> $descendants
+     * @param array<Tenant> $descendants
      * @return list<array<string, mixed>>
      */
     private function buildSettingsDriftRows(Tenant $konzernRoot, array $descendants): array
@@ -432,7 +432,7 @@ final class KonzernRollupAggregator
     // -----------------------------------------------------------------
 
     /**
-     * @param list<Tenant> $tenants
+     * @param array<Tenant> $tenants
      * @return list<array<string, mixed>>
      */
     private function buildAcknowledgmentCoverage(array $tenants): array

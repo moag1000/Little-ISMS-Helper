@@ -195,7 +195,7 @@ class ComplianceRequirementFulfillmentRepository extends ServiceEntityRepository
      * the organisation has fulfilled to 100 %, per framework — the one
      * tenant-aware "Erfüllung" figure of framework lists and hints.
      *
-     * @param list<int> $frameworkIds
+     * @param array<int> $frameworkIds
      * @return array<int, float> framework id → percentage (one decimal)
      */
     public function fulfilledShareByFramework(Tenant $tenant, array $frameworkIds): array
@@ -443,7 +443,7 @@ class ComplianceRequirementFulfillmentRepository extends ServiceEntityRepository
     /**
      * Fulfilment percentage per requirement id for the tenant, over the requirements of all given frameworks.
      *
-     * @param list<ComplianceFramework> $frameworks
+     * @param array<ComplianceFramework> $frameworks
      * @return array<int, int|float>
      */
     public function percentagesByRequirement(array $frameworks, Tenant $tenant): array

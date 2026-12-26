@@ -33,7 +33,7 @@ final readonly class WovenPolicyText
     }
 
     /**
-     * @param list<string> $adopted the norms of the run
+     * @param array<string> $adopted the norms of the run
      * @return array{body: string, applied: list<string>} applied = the further norms woven in (tags, approval routing)
      */
     public function apply(PolicyTemplate $template, string $body, array $adopted): array

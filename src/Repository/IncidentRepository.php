@@ -385,7 +385,7 @@ class IncidentRepository extends ServiceEntityRepository
      * Loads the affected business processes of these incidents in one query, so that the NIS-2 pre-check
      * (getNis2SignificanceReasons) does not lazy-load them per incident.
      *
-     * @param list<Incident> $incidents
+     * @param array<Incident> $incidents
      */
     public function preloadAffectedProcesses(array $incidents): void
     {

@@ -71,7 +71,7 @@ final class QuickFixRepairAllJob implements AsyncJobInterface
 
                 foreach ($orphaned as $entities) {
                     foreach ($entities as $entity) {
-                        if (!method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
+                        if (!is_object($entity) || !method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
                             continue;
                         }
                         if (in_array($entity::class, $globalClasses, true)) {

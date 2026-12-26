@@ -181,7 +181,7 @@ class RestoreBackupCommand extends Command
             $output->writeln(json_encode(array_merge($result, [
                 'duration_ms' => $durationMs,
                 'filepath'    => $resolvedPath,
-            ]), JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            ]), JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
         } else {
             $this->renderHumanOutput($io, $result, $failures, $dryRun, $bestEffort, $durationMs);
         }
@@ -316,7 +316,7 @@ class RestoreBackupCommand extends Command
     private function writeError(OutputInterface $output, SymfonyStyle $io, bool $jsonOutput, string $message): void
     {
         if ($jsonOutput) {
-            $output->writeln(json_encode(['success' => false, 'error' => $message]));
+            $output->writeln(json_encode(['success' => false, 'error' => $message], JSON_THROW_ON_ERROR));
         } else {
             $io->error($message);
         }

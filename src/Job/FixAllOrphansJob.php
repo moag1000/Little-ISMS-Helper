@@ -95,7 +95,7 @@ final class FixAllOrphansJob implements AsyncJobInterface
             $processed = 0;
             foreach ($orphaned as $className => $entities) {
                 foreach ($entities as $entity) {
-                    if (!method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
+                    if (!is_object($entity) || !method_exists($entity, 'setTenant') || !method_exists($entity, 'getId')) {
                         $processed++;
                         continue;
                     }

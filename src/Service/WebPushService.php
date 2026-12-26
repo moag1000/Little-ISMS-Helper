@@ -180,12 +180,12 @@ final class WebPushService
         $payload = json_encode([
             'title' => $title,
             'body' => $body,
-            'icon' => '/icons/icon-192x192.png',
-            'badge' => '/icons/icon-72x72.png',
+            'icon' => '/app-icons/icon-192x192.png',
+            'badge' => '/app-icons/icon-72x72.png',
             'data' => array_merge($data, [
                 'timestamp' => time(),
             ]),
-        ]);
+        ], JSON_THROW_ON_ERROR);
 
         $successCount = 0;
 
@@ -291,7 +291,7 @@ final class WebPushService
         // Try to read from file
         $keyFile = $this->projectDir . '/var/vapid_keys.json';
         if (file_exists($keyFile)) {
-            $keys = json_decode(file_get_contents($keyFile), true);
+            $keys = json_decode(\App\Util\Stream::read($keyFile), true);
             if ($keys && isset($keys['publicKey'], $keys['privateKey'])) {
                 return $keys;
             }

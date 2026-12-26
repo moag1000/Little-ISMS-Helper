@@ -91,7 +91,7 @@ notification:
             subtitle: 'Konfigurieren Sie E-Mail-, Webhook- und In-App-Kanäle für ausgehende Benachrichtigungen.'
         new:
             title: 'Neuer Benachrichtigungskanal'
-            subtitle: 'Kanal einrichten und anschliessend verifizieren.'
+            subtitle: 'Kanal einrichten und anschließend verifizieren.'
         edit:
             title: 'Kanal bearbeiten: %name%'
         show:
@@ -188,9 +188,9 @@ notification:
             no_tenant: 'Kein Organisation zugeordnet – Vorlage kann nicht übernommen werden.'
         desc:
             incident_high_severity: 'Löst bei Vorfällen mit Schweregrad Hoch oder Kritisch sofort eine Benachrichtigung aus.'
-            data_breach_72h: 'Gemäss Art. 33 DSGVO innerhalb von 72 Stunden nach Entdeckung einer Datenpanne benachrichtigen.'
+            data_breach_72h: 'Gemäß Art. 33 DSGVO innerhalb von 72 Stunden nach Entdeckung einer Datenpanne benachrichtigen.'
             risk_critical: 'Benachrichtigt, sobald ein Risiko den Kritisch-Schwellwert überschreitet.'
-            control_overdue: 'Erinnert an überfällige Massnahmen-Nachweise.'
+            control_overdue: 'Erinnert an überfällige Maßnahmen-Nachweise.'
             document_approval: 'Informiert Genehmiger über ausstehende Dokument-Freigaben.'
             audit_finding: 'Meldet neue Audit-Feststellungen an Verantwortliche.'
 
@@ -243,8 +243,8 @@ notification:
         incident_severity_high: 'Vorfall: Schweregrad Hoch/Kritisch'
         risk_created: 'Risiko: erstellt'
         risk_score_critical: 'Risiko: kritischer Score'
-        control_overdue: 'Massnahme: überfällig'
-        control_evidence_expired: 'Massnahme: Nachweis abgelaufen'
+        control_overdue: 'Maßnahme: überfällig'
+        control_evidence_expired: 'Maßnahme: Nachweis abgelaufen'
         audit_finding_created: 'Audit-Feststellung: erstellt'
         document_approval_required: 'Dokument: Genehmigung erforderlich'
 

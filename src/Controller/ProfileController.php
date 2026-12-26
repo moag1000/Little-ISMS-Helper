@@ -286,7 +286,7 @@ class ProfileController extends AbstractController
             );
 
             // Move file to uploads directory
-            $uploadsPath = $this->getParameter('kernel.project_dir') . '/public/' . $this->uploadsDirectory;
+            $uploadsPath = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/public/' . $this->uploadsDirectory;
 
             // Create directory if it doesn't exist
             if (!is_dir($uploadsPath)) {
@@ -319,7 +319,7 @@ class ProfileController extends AbstractController
     {
         try {
             // S19: only a file in public/uploads/<folder>/ — the value may come from a restored backup
-            $storedFiles = new \App\Service\Upload\StoredFilePath((string) $this->getParameter('kernel.project_dir'));
+            $storedFiles = new \App\Service\Upload\StoredFilePath((string) \App\Util\Param::string($this->getParameter('kernel.project_dir')));
             if ($storedFiles->deletePublicUpload($avatarPath, \App\Service\Upload\StoredFilePath::USER_AVATARS)) {
                 $this->logger->info('Old avatar deleted', ['path' => $avatarPath]);
             }

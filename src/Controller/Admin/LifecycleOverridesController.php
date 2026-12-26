@@ -337,7 +337,7 @@ final class LifecycleOverridesController extends AbstractController
     {
         $names = [];
         $pattern = \dirname(__DIR__, 3) . '/config/workflows/*.yaml';
-        foreach (glob($pattern) as $f) {
+        foreach (glob($pattern) ?: [] as $f) {
             $base = basename($f, '.yaml');
             // Normalise: document → document_lifecycle, already _lifecycle → keep
             if (!str_ends_with($base, '_lifecycle')) {

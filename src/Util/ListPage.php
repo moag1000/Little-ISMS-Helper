@@ -72,7 +72,7 @@ final readonly class ListPage implements \IteratorAggregate, \Countable
      * loaded slice with the real total. Use {@see perPage()} / {@see pageNumber()}
      * to build the query.
      *
-     * @param list<T> $slice
+     * @param array<T> $slice
      *
      * @return self<T>
      */

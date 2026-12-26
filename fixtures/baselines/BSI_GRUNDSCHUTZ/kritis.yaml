@@ -6,36 +6,36 @@ baseline:
   description: |
     Baseline für Betreiber Kritischer Infrastrukturen (Energie, Wasser, Gesundheit,
     Transport, Telekom) nach BSI 200-2 Standard-Absicherung mit Kern-Absicherung
-    auf NET/OPS/DER-Bausteinen. Adressiert §8a BSIG-Auditpflicht, KRITIS-Verordnung
+    auf NET/OPS/DER-Bausteinen. Adressiert § 39 BSIG-Auditpflicht, KRITIS-Verordnung
     und NIS2-Anforderungen. Hohe Reifegrad-Erwartung durch staatliche APT-Bedrohung
-    und 24/7-Meldepflicht an BSI (§8b BSIG).
+    und 24/7-Meldepflicht an BSI (BSIG § 32).
   description_en: |
     Baseline for Critical Infrastructure operators (energy, water, health, transport,
     telecom) following BSI 200-2 Standard Protection with Core Protection on
-    NET/OPS/DER building blocks. Addresses §8a BSIG audit obligation, KRITIS
+    NET/OPS/DER building blocks. Addresses § 39 BSIG audit obligation, KRITIS
     regulation and NIS2 directive. High maturity expectations due to nation-state
-    APT threat and 24/7 BSI notification duty (§8b BSIG).
+    APT threat and 24/7 BSI notification duty (BSIG § 32).
   targets:
     "ISMS.1.A1":
       maturity_target: "5"
-      reason: "KRITIS-Auditpflicht §8a BSIG: Leitungsverantwortung für ISMS muss formell und nachweisbar durch Geschäftsführung übernommen sein."
-      reason_en: "KRITIS audit duty §8a BSIG: Top-management responsibility for the ISMS must be formally assumed and demonstrable."
+      reason: "KRITIS-Auditpflicht § 39 BSIG: Leitungsverantwortung für ISMS muss formell und nachweisbar durch Geschäftsführung übernommen sein."
+      reason_en: "KRITIS audit duty § 39 BSIG: Top-management responsibility for the ISMS must be formally assumed and demonstrable."
     "ISMS.1.A2":
       maturity_target: "5"
-      reason: "Sicherheitsleitlinie ist §8a-Pflichtnachweis — BSI prüft formale Verabschiedung und Aktualität alle 2 Jahre."
-      reason_en: "Security policy is a §8a mandatory artefact — BSI reviews formal adoption and currency every 2 years."
+      reason: "Sicherheitsleitlinie ist BSIG §§ 30, 31 Pflichtnachweis — BSI prüft formale Verabschiedung und Aktualität alle 3 Jahre."
+      reason_en: "Security policy is a BSIG §§ 30, 31 mandatory artefact — BSI reviews formal adoption and currency every 3 years."
     "ISMS.1.A3":
       maturity_target: "4"
       reason: "Eigene IS-Organisation mit hauptamtlichem ISB ist KRITIS-Standard, oft mit Stellvertreter wegen 24/7-Bereitschaft."
       reason_en: "Dedicated IS organisation with full-time ISO is KRITIS standard, often with deputy for 24/7 coverage."
     "ISMS.1.A4":
       maturity_target: "4"
-      reason: "Ressourcenbereitstellung dokumentiert in §8a-Nachweis — Budget-Knappheit ist Audit-Findings-Klassiker bei KRITIS."
-      reason_en: "Resource provision documented in §8a evidence — budget shortage is a classic audit finding in KRITIS."
+      reason: "Ressourcenbereitstellung dokumentiert in § 39 BSIG-Nachweis — Budget-Knappheit ist Audit-Findings-Klassiker bei KRITIS."
+      reason_en: "Resource provision documented in § 39 BSIG evidence — budget shortage is a classic audit finding in KRITIS."
     "ISMS.1.A5":
       maturity_target: "4"
-      reason: "Einbindung aller Beschäftigten in IS-Prozess ist §8a-Pflicht und Voraussetzung für KRITIS-Zertifikat."
-      reason_en: "Engagement of all staff in the IS process is mandatory under §8a and prerequisite for KRITIS certification."
+      reason: "Einbindung aller Beschäftigten in IS-Prozess ist BSIG §§ 30, 31 Pflicht und Voraussetzung für KRITIS-Zertifikat."
+      reason_en: "Engagement of all staff in the IS process is mandatory under BSIG §§ 30, 31 and prerequisite for KRITIS certification."
     "ORP.1.A1":
       maturity_target: "4"
       reason: "Aufgaben/Verantwortungen schriftlich für KRITIS-Prozesse — Stellenbeschreibungen mit IS-Anteil sind Standard."
@@ -58,8 +58,8 @@ baseline:
       reason_en: "Effectiveness measurement (phishing click rate, quiz scores) is a KRITIS audit expectation against repeated APT attempts."
     "CON.1.A1":
       maturity_target: "4"
-      reason: "Krypto-Konzept Pflicht für KRITIS — BSI TR-02102 wird im §8a-Audit als Mindeststandard geprüft."
-      reason_en: "Crypto concept mandatory for KRITIS — BSI TR-02102 is reviewed as minimum standard in the §8a audit."
+      reason: "Krypto-Konzept Pflicht für KRITIS — BSI TR-02102 wird im § 39 BSIG-Audit als Mindeststandard geprüft."
+      reason_en: "Crypto concept mandatory for KRITIS — BSI TR-02102 is reviewed as minimum standard in the § 39 BSIG audit."
     "CON.2.A1":
       maturity_target: "4"
       reason: "Datenschutz-Konzept (DSGVO) flankiert KRITIS-Schutzbedarf bei Kunden-/Mitarbeiterdaten."
@@ -70,12 +70,12 @@ baseline:
       reason_en: "Backup concept is core to KRITIS availability — BSI requires verified restore tests against ransomware APTs."
     "CON.3.A2":
       maturity_target: "5"
-      reason: "Festlegung Verfahrensweise Datensicherung — KRITIS-Betreiber brauchen offline/air-gapped Kopien und georedundante Lagerung gemäß BSIG §8a."
-      reason_en: "Backup procedure definition — KRITIS operators require offline/air-gapped copies and geo-redundant storage per BSIG §8a."
+      reason: "Festlegung Verfahrensweise Datensicherung — KRITIS-Betreiber brauchen offline/air-gapped Kopien und georedundante Lagerung gemäß BSIG §§ 30, 31."
+      reason_en: "Backup procedure definition — KRITIS operators require offline/air-gapped copies and geo-redundant storage per BSIG §§ 30, 31."
     "CON.4.A1":
       maturity_target: "4"
-      reason: "Auswahl/Beschaffung mit IS-Anforderungen ist §8a-Audit-Standard — Lieferantenrisiken (NIS2 Art. 21 (2) d)."
-      reason_en: "Procurement with IS requirements is §8a audit standard — supplier risks (NIS2 Art. 21 (2) d)."
+      reason: "Auswahl/Beschaffung mit IS-Anforderungen ist § 39 BSIG-Audit-Standard — Lieferantenrisiken (NIS2 Art. 21 (2) d)."
+      reason_en: "Procurement with IS requirements is § 39 BSIG audit standard — supplier risks (NIS2 Art. 21 (2) d)."
     "CON.4.A2":
       maturity_target: "4"
       reason: "Vertragsgestaltung mit IS-Klauseln und Audit-Recht ist NIS2-Pflicht für KRITIS-Zulieferer."
@@ -114,8 +114,8 @@ baseline:
       reason_en: "Patch management is a KRITIS audit classic — BSI requires defined SLAs (critical CVE < 72h)."
     "OPS.1.1.3.A2":
       maturity_target: "5"
-      reason: "Schwachstellen-Management mit CVE-Feeds (CERT-Bund, BSI-WID) und priorisierter Behebung — §8a-Standard."
-      reason_en: "Vulnerability management with CVE feeds (CERT-Bund, BSI WID) and prioritised remediation — §8a standard."
+      reason: "Schwachstellen-Management mit CVE-Feeds (CERT-Bund, BSI-WID) und priorisierter Behebung — BSIG §§ 30, 31 Standard."
+      reason_en: "Vulnerability management with CVE feeds (CERT-Bund, BSI WID) and prioritised remediation — BSIG §§ 30, 31 standard."
     "OPS.1.1.5.A1":
       maturity_target: "4"
       reason: "Protokollierung relevanter Ereignisse — KRITIS verlangt zentrale, manipulationssichere Logs (SIEM)."
@@ -162,16 +162,16 @@ baseline:
       reason_en: "Outsourcing risk analysis — KRITIS suppliers must meet comparable level."
     "OPS.2.3.A6":
       maturity_target: "4"
-      reason: "Vertragsgestaltung mit IS-Klauseln, Berichtspflichten und Audit-Recht — §8a-Audit-Standard."
-      reason_en: "Contract design with IS clauses, reporting duties and audit rights — §8a audit standard."
+      reason: "Vertragsgestaltung mit IS-Klauseln, Berichtspflichten und Audit-Recht — § 39 BSIG-Audit-Standard."
+      reason_en: "Contract design with IS clauses, reporting duties and audit rights — § 39 BSIG audit standard."
     "DER.1.A1":
       maturity_target: "5"
       reason: "Detektion ist KRITIS-Kern: SIEM, IDS/IPS, NDR, EDR — BSI Standard-Absicherung verlangt mehrschichtige Detektion."
       reason_en: "Detection is core to KRITIS: SIEM, IDS/IPS, NDR, EDR — BSI Standard Protection requires layered detection."
     "DER.2.1.A1":
       maturity_target: "5"
-      reason: "Behandlung von Sicherheitsvorfällen mit 24/7-Bereitschaft — §8b BSIG-Meldung an BSI binnen 24h."
-      reason_en: "Incident handling with 24/7 readiness — §8b BSIG notification to BSI within 24h."
+      reason: "Behandlung von Sicherheitsvorfällen mit 24/7-Bereitschaft — BSIG § 32 Meldung an BSI binnen 24h."
+      reason_en: "Incident handling with 24/7 readiness — BSIG § 32 notification to BSI within 24h."
     "DER.2.1.A2":
       maturity_target: "5"
       reason: "Etablierung Vorfallsbehandlung mit IRT, Playbooks, Eskalationsmatrix — KRITIS-Übungspflicht."

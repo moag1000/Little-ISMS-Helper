@@ -93,7 +93,7 @@ class RepairBackupCommand extends Command
                 $output->writeln(json_encode([
                     'success' => false,
                     'error'   => "File not found: {$filePath}",
-                ]));
+                ], JSON_THROW_ON_ERROR));
             } else {
                 $io->error("File not found: {$filePath}");
             }
@@ -115,7 +115,7 @@ class RepairBackupCommand extends Command
                 $output->writeln(json_encode([
                     'success' => false,
                     'error'   => $e->getMessage(),
-                ]));
+                ], JSON_THROW_ON_ERROR));
             } else {
                 $io->error('Repair failed: ' . $e->getMessage());
             }
@@ -127,7 +127,7 @@ class RepairBackupCommand extends Command
             $result = $report->toArray();
             $result['dry_run']     = $isDryRun;
             $result['output_path'] = $isDryRun ? null : $outputPath;
-            $output->writeln(json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            $output->writeln(json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         } else {
             $this->renderHumanOutput($io, $report, $isDryRun, $outputPath);
         }

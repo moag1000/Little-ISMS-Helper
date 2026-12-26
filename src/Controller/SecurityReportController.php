@@ -129,7 +129,7 @@ class SecurityReportController extends AbstractController
         }
 
         $stats['exists'] = true;
-        $content = file_get_contents($filePath);
+        $content = \App\Util\Stream::read($filePath);
 
         // Extract overall score
         if (preg_match('/\*\*Gesamtbewertung:\*\*\s+([\d.]+)\/10\s+\(([^)]+)\)/i', $content, $matches)) {

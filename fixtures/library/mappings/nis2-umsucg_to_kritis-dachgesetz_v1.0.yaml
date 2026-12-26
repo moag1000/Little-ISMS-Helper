@@ -38,25 +38,6 @@ library:
       - { state: 'published', date: '2025-02-01', actor: 'ciso-signoff' }
 
 mappings:
-  - source: '§30'
-    target: '§ 5'
-    relationship: 'related'
-    confidence: 'medium'
-    rationale: |
-      NIS2-UmsuCG § 30 "Risikomanagementmaßnahmen" verpflichtet wesentliche
-      und wichtige Einrichtungen zu einem cyber-spezifischen Risikomanagement
-      für Netz- und Informationssysteme. KRITIS-DachG § 5 normiert davon nur
-      einen Teil-Anteil — den All-Hazards-Resilienzrahmen mit Schwerpunkt
-      physische Sicherheit, Naturgefahren und Versorgungssicherheit. Die
-      methodische Schnittmenge liegt im Risikomanagement-Prozess; die
-      Schutzgüter unterscheiden sich grundlegend.
-    gap_warning: |
-      Eine NIS2-konforme Cyber-Risikomanagement-Implementierung deckt KRITIS
-      § 5 NICHT ab. Wer als wesentliche Einrichtung zusätzlich KRITIS-pflichtig
-      ist, benötigt ein erweitertes physisches Resilienzkonzept (Perimeter,
-      Personalsicherheit, Naturgefahrenschutz) jenseits der NIS2-Cyber-Maßnahmen.
-    cross_refs: ['§ 31', '§ 32']
-    audit_evidence_hint: 'Cyber-Risikomanagement-Doku nach NIS2 § 30, Resilienzkonzept mit All-Hazards-Risikoanalyse nach KRITIS, physische Sicherheitsmaßnahmen-Katalog, Trennung der Zuständigkeiten zwischen ISB und physischer Sicherheit.'
 
   - source: '§30'
     target: '§ 6'

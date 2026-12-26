@@ -176,6 +176,13 @@
                                 {{ form_row(form.occurredAt) }}
                             </div>
                         </div>
+                    </fieldset>
+
+                    {# A reporter needs title, kind, description, breach question and detection time; the rest is follow-up work
+                       (analysis, containment, classification) and stays folded until the form was sent once. #}
+                    <details class="fa-section mb-4"{{ form.vars.submitted ? ' open' : '' }}>
+                        <summary class="h5 mb-3">{{ 'incident.section.more_details'|trans({}, 'incident') }}</summary>
+                        <fieldset class="mb-4">
                         {{ _fa_owner_picker.render({
                             userField:     form.reportedByUser,
                             personField:   form.reportedByPerson,
@@ -187,7 +194,7 @@
                                 {{ form_row(form.responsiblePerson) }}
                             </div>
                         </div>
-                    </fieldset>
+                        </fieldset>
 
                     {# Affected Systems Section #}
                     <fieldset class="mb-4">
@@ -244,6 +251,8 @@
                             </div>
                         </div>
                     </fieldset>
+
+                    </details>
 
                     {# NIS2 Reporting Section — module-gated (T31/S2-P6) on nis2_dora.
                        Stimulus-controller still hides the fieldset until severity / affected-users

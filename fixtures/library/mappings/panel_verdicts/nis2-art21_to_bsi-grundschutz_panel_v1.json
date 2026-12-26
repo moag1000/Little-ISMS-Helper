@@ -358,7 +358,7 @@
       "mappingPercentage": 40,
       "refutationSurvived": true,
       "relation": "related",
-      "rationale": "Speicherloesungen sind das Ziel von Datensicherungen und tragen via Redundanz/Replikation/Snapshots unmittelbar zur Backup- und Wiederanlauf-Faehigkeit bei."
+      "rationale": "Speicherlösungen sind das Ziel von Datensicherungen und tragen via Redundanz/Replikation/Snapshots unmittelbar zur Backup- und Wiederanlauf-Fähigkeit bei."
     },
     {
       "nis2": "21.2.e",
@@ -367,7 +367,7 @@
       "mappingPercentage": 90,
       "refutationSurvived": true,
       "relation": "strong",
-      "rationale": "Patch- und Aenderungsmanagement is the core anchor for the 'maintenance + vulnerability handling' half of 21.2(e) (ISO A.8.8 technical vulns, A.8.9 config mgmt, A.8.32 change mgmt) and is entirely absent from the list."
+      "rationale": "Patch- und Änderungsmanagement is the core anchor for the 'maintenance + vulnerability handling' half of 21.2(e) (ISO A.8.8 technical vulns, A.8.9 config mgmt, A.8.32 change mgmt) and is entirely absent from the list."
     },
     {
       "nis2": "21.2.e",
@@ -430,7 +430,7 @@
       "mappingPercentage": 45,
       "refutationSurvived": true,
       "relation": "partial",
-      "rationale": "Removable-media (Wechseldatentraeger) encryption is an explicit encryption-at-rest case the crypto/encryption policy must mandate and key-manage."
+      "rationale": "Removable-media (Wechseldatenträger) encryption is an explicit encryption-at-rest case the crypto/encryption policy must mandate and key-manage."
     },
     {
       "nis2": "21.2.i",

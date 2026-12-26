@@ -9,11 +9,11 @@ library:
   effective_until: null
 
   provenance:
-    primary_source: 'VDA ISA v6.0 — ISO-27001-Mapping-Anhang (inverse Ableitung fuer BSI-Grundschutz)'
+    primary_source: 'VDA ISA v6.0 — ISO-27001-Mapping-Anhang (inverse Ableitung für BSI-Grundschutz)'
     primary_source_url: 'https://www.enx.com/en-us/tisax/'
     secondary_sources:
       - 'BSI IT-Grundschutz-Kompendium 2024 — Kreuzreferenztabelle'
-      - 'Transitive Ableitung via ISO 27001:2022 als Brueckenstandard'
+      - 'Transitive Ableitung via ISO 27001:2022 als Brückenstandard'
     publisher: 'Little ISMS Helper Maintainers'
 
   methodology:
@@ -21,11 +21,11 @@ library:
     description: |
       Transitive Ableitung: BSI-Baustein → ISO 27001:2022 (via bsi-grundschutz-2024_to_iso27001-2022)
       → TISAX ISA (via iso27001-2022_to_tisax). Keine direkte offizielle
-      BSI ↔ TISAX-Kreuzreferenztabelle verfuegbar. Alle Eintraege sind 'expert_derived';
-      Confidence max. 'medium' sofern kein offizielles Sekundaerdokument vorliegt.
+      BSI ↔ TISAX-Kreuzreferenztabelle verfügbar. Alle Einträge sind 'expert_derived';
+      Confidence max. 'medium' sofern kein offizielles Sekundärdokument vorliegt.
 
-      Fuer automotive-Organisationen, die sowohl BSI-Grundschutz-Basisschutz als
-      auch TISAX-Zertifizierung anstreben, ermoeglicht dieses Mapping die
+      Für automotive-Organisationen, die sowohl BSI-Grundschutz-Basisschutz als
+      auch TISAX-Zertifizierung anstreben, ermöglicht dieses Mapping die
       Gap-Analyse zwischen bereits erstellten Grundschutz-Bausteindokumentationen
       und noch offenen TISAX-ISA-Nachweisen.
 
@@ -47,8 +47,8 @@ mappings:
       ISMS.1.A3 (Basis: Leitlinie zur Informationssicherheit) und ISA 1.1.1
       (TISAX: Informationssicherheits-Leitlinie) sind direkte Entsprechungen.
       Beide fordern eine durch Top-Management verabschiedete, kommunizierte
-      und ueberprueft IS-Leitlinie. Ein ISMS.1.A3-Nachweis kann als
-      TISAX-Auditnachweis fuer ISA 1.1.1 verwendet werden.
+      und überprüft IS-Leitlinie. Ein ISMS.1.A3-Nachweis kann als
+      TISAX-Auditnachweis für ISA 1.1.1 verwendet werden.
     audit_evidence_hint: 'IS-Leitlinie mit Management-Unterschrift, Kommunikationsnachweis, Review-Protokoll.'
 
   - source: 'ISMS.1.A4'
@@ -57,8 +57,8 @@ mappings:
     confidence: 'high'
     rationale: |
       ISMS.1.A4 (Basis: Benennung eines ISB) und ISA 1.2.1 (TISAX: Rollen
-      und Verantwortlichkeiten fuer Informationssicherheit) adressieren beide
-      die formelle Benennung verantwortlicher Personen fuer Informationssicherheit.
+      und Verantwortlichkeiten für Informationssicherheit) adressieren beide
+      die formelle Benennung verantwortlicher Personen für Informationssicherheit.
     audit_evidence_hint: 'Bestellungsschreiben ISB, Organigramm mit IS-Verantwortungsstruktur.'
 
   - source: 'ISMS.1.A2'
@@ -67,8 +67,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       ISMS.1.A2 (Sicherheitsziele und -strategie) deckt den strategischen
-      Rahmen von ISA 1.3.1 (Risikomanagement) ab. BSI-Standard 200-3 ergaenzt
-      den methodischen Risikoanalyse-Aspekt, der TISAX ISA 1.3.1 vollstaendig abdeckt.
+      Rahmen von ISA 1.3.1 (Risikomanagement) ab. BSI-Standard 200-3 ergänzt
+      den methodischen Risikoanalyse-Aspekt, der TISAX ISA 1.3.1 vollständig abdeckt.
     audit_evidence_hint: 'Sicherheitsstrategie-Dokument, Risikoanalyse nach BSI 200-3, Risikoregister.'
 
   # --- ORP-Schicht → TISAX Kapitel 2 ---
@@ -78,9 +78,9 @@ mappings:
     confidence: 'high'
     rationale: |
       ORP.2.A1 (Geregelte Einarbeitung inkl. Sicherheitsanweisung) und
-      ISA 2.1.1 (Sicherheitsueberprueifung von Mitarbeitenden) adressieren
-      beide Pre-employment-Sicherheitsmassnahmen.
-    audit_evidence_hint: 'Einarbeitungsprotokoll, Fuehrungs- und Strafregister-Abfrage-Nachweis, Verpflichtungserklaerung.'
+      ISA 2.1.1 (Sicherheitsüberprueifung von Mitarbeitenden) adressieren
+      beide Pre-employment-Sicherheitsmaßnahmen.
+    audit_evidence_hint: 'Einarbeitungsprotokoll, Führungs- und Strafregister-Abfrage-Nachweis, Verpflichtungserklärung.'
 
   - source: 'ORP.3.A3'
     target: '2.1.3'
@@ -89,7 +89,7 @@ mappings:
     rationale: |
       ORP.3.A3 (Sensibilisierungs- und Schulungsprogramm) und ISA 2.1.3
       (Sensibilisierung und Schulung) sind direkte Entsprechungen. Beide
-      fordern ein systematisches, regelmaessiges Schulungsprogramm.
+      fordern ein systematisches, regelmäßiges Schulungsprogramm.
     audit_evidence_hint: 'Schulungsplan, Teilnehmerlisten, Phishing-Simulationsergebnisse.'
 
   - source: 'ORP.3.A1'
@@ -98,8 +98,8 @@ mappings:
     confidence: 'medium'
     rationale: |
       ORP.3.A1 (Sensibilisierung Leitungsebene) ist ein Teilaspekt von
-      ISA 2.1.3 (alle Mitarbeitenden). TISAX fordert Schulungen fuer alle,
-      BSI-Basis nur fuer Fuehrungskraefte.
+      ISA 2.1.3 (alle Mitarbeitenden). TISAX fordert Schulungen für alle,
+      BSI-Basis nur für Führungskräfte.
     audit_evidence_hint: 'Management-Awareness-Schulungs-Nachweis, Top-Management-Briefing-Protokolle.'
 
   # --- INF-Schicht → TISAX Kapitel 3 ---
@@ -108,20 +108,20 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      INF.1.A1 (Planung der Gebaeudesicherheit) und ISA 3.1.1 (Physischer
+      INF.1.A1 (Planung der Gebäudesicherheit) und ISA 3.1.1 (Physischer
       Zugangsschutz zu IT-Einrichtungen) adressieren beide die physische
       Perimeter-Sicherheit von IT-Bereichen.
-    audit_evidence_hint: 'Zutrittskonzept, Gebaeude-Sicherheitsplan, Zutrittslog-Auswertung.'
+    audit_evidence_hint: 'Zutrittskonzept, Gebäude-Sicherheitsplan, Zutrittslog-Auswertung.'
 
   - source: 'INF.1.A2'
     target: '3.1.1'
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      INF.1.A2 (Geeignete Aufstellung von IT-Geraeten) verstaerkt ISA 3.1.1
-      durch spezifische Aufstellungsanforderungen fuer IT-Systeme in
+      INF.1.A2 (Geeignete Aufstellung von IT-Geräten) verstärkt ISA 3.1.1
+      durch spezifische Aufstellungsanforderungen für IT-Systeme in
       Sicherheitsbereichen.
-    audit_evidence_hint: 'Raumplan mit IT-Stellplaenen, Sicherheitszonenkarte.'
+    audit_evidence_hint: 'Raumplan mit IT-Stellplänen, Sicherheitszonenkarte.'
 
   # --- OPS-Schicht → TISAX Kapitel 5 ---
   - source: 'OPS.1.1.3.A1'
@@ -140,9 +140,9 @@ mappings:
     confidence: 'medium'
     rationale: |
       CON.1.A1 (Kryptografische Verfahren) und ISA 5.1.1 (IT-Sicherheit)
-      ueberlappen sich bei der Absicherung von Systemen durch Kryptografie
+      überlappen sich bei der Absicherung von Systemen durch Kryptografie
       als Bestandteil des IT-Sicherheits-Gesamtkonzepts.
-    audit_evidence_hint: 'Kryptokonzept, Verschluesselungsrichtlinie, TLS-Konfiguration.'
+    audit_evidence_hint: 'Kryptokonzept, Verschlüsselungsrichtlinie, TLS-Konfiguration.'
 
   # --- ORP.1 → TISAX Kapitel 4 ---
   - source: 'ORP.1.A4'
@@ -161,7 +161,7 @@ mappings:
     relationship: 'equivalent'
     confidence: 'medium'
     rationale: |
-      OPS.2.2.A3 (Sorgfaeltige Auswahl eines Cloud-Diensteanbieters) und
+      OPS.2.2.A3 (Sorgfältige Auswahl eines Cloud-Diensteanbieters) und
       ISA 6.1.1 (Sicherheitsanforderungen an Lieferanten/Dienstleister)
       adressieren beide die Sicherheitsbewertung von Drittparteien.
       Cloud-Provider fallen unter TISAX-Lieferantenmanagement.
@@ -175,7 +175,7 @@ mappings:
       ORP.1.A3 (Beaufsichtigung Fremdpersonen) ist ein spezifischer
       Aspekt von ISA 6.1.1 (Lieferantenmanagement). TISAX verlangt
       umfassenderes Vertragsmanagement.
-    audit_evidence_hint: 'Besucherprotokoll, Begleitregelungen fuer externe Personen.'
+    audit_evidence_hint: 'Besucherprotokoll, Begleitregelungen für externe Personen.'
 
   # --- DER-Schicht → TISAX (allg. Detektion) ---
   - source: 'DER.2.1.A2'
@@ -184,7 +184,7 @@ mappings:
     confidence: 'medium'
     rationale: |
       DER.2.1.A2 (Ablaufplan Vorfallbehandlung) und ISA 1.3.1 (Risikomanagement)
-      ueberlappen sich im Bereich der Behandlung von Risikoereignissen (Incidents
+      überlappen sich im Bereich der Behandlung von Risikoereignissen (Incidents
       als realisierte Risiken).
     audit_evidence_hint: 'Incident-Response-Plan, Eskalationsmatrix, Vorfallregister.'
 
@@ -194,6 +194,6 @@ mappings:
     confidence: 'low'
     rationale: |
       DER.1.A3 (SIEM) und ISA 4.2.1 (Berechtigungsmanagement) haben
-      eine schwache Verbindung: SIEM-Systeme ueberwachen auch
+      eine schwache Verbindung: SIEM-Systeme überwachen auch
       Zugriffsanomalien und erkennen Berechtigungs-Missbrauch.
-    audit_evidence_hint: 'SIEM-Use-Cases fuer Zugriffsanomalien, UBA-Konfiguration.'
+    audit_evidence_hint: 'SIEM-Use-Cases für Zugriffsanomalien, UBA-Konfiguration.'

@@ -19510,7 +19510,7 @@
    "kind": "kernel",
    "title": "Person-Identität",
    "statement": "Berechtigung SOLLTE eine eindeutige Identität zu genau einer natürlichen Person oder einem IT-System zuweisen.",
-   "guidance": "Hier wird eine Identität (\"muellera\") genau einer natürlichen Person (\"Andrea Müller\") zugewiesen, oder einem IT-System (\"pc02348\" zu \"pc02348.our.domain\").",
+   "guidance": "Hier wird eine Identität (\"müllera\") genau einer natürlichen Person (\"Andrea Müller\") zugewiesen, oder einem IT-System (\"pc02348\" zu \"pc02348.our.domain\").",
    "modal_verb": "SOLLTE",
    "sec_level": "normal-SdT",
    "tier": "standard",

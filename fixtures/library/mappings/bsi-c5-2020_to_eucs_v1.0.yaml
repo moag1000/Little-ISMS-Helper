@@ -344,7 +344,7 @@ mappings:
       entspricht direkt EUCS A1 „Organization of Information Security"
       mit Sub-Kriterium OIS-01 (ISMS-Etablierung). Pflichteninhalt
       deckungsgleich: dokumentiertes ISMS mit Top-Management-Commitment
-      und definierten Rollen. EUCS-Sub-ID gegen Final-Veroeffentlichung
+      und definierten Rollen. EUCS-Sub-ID gegen Final-Veröffentlichung
       zu validieren.
     cross_refs: ['RM-01']
     audit_evidence_hint: 'ISMS-Scope-Dokument, ISMS-Handbuch, Management-Review-Protokolle, ISO-27001-Zertifikat oder gleichwertig.'
@@ -355,13 +355,13 @@ mappings:
     relationship: 'equivalent'
     confidence: 'high'
     rationale: |
-      BSI C5:2020 SIM-01 „Richtlinie fuer den Umgang mit Sicherheits-
-      vorfaellen" entspricht direkt EUCS A14 „Incident Management"
+      BSI C5:2020 SIM-01 „Richtlinie für den Umgang mit Sicherheits-
+      vorfällen" entspricht direkt EUCS A14 „Incident Management"
       mit Sub-Kriterium IM-01 (Incident-Mgmt-Policy). Beide verlangen
       eine dokumentierte IR-Policy mit Klassifikation, Rollen und
-      Eskalationswegen. WICHTIG: SIM-Bereich heisst sowohl in C5:2020
+      Eskalationswegen. WICHTIG: SIM-Bereich heißt sowohl in C5:2020
       als auch in C5:2026 „Security Incident Management" — die
-      vermeintliche Umbenennung ist ein Missverstaendnis.
+      vermeintliche Umbenennung ist ein Missverständnis.
     cross_refs: ['IM-02']
     audit_evidence_hint: 'IR-Policy mit Incident-Klassifikation, Eskalations-Matrix, externe Kommunikations-Templates.'
 

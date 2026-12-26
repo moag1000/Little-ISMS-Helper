@@ -193,4 +193,30 @@ final class MyDayControllerTest extends WebTestCase
         $this->em->flush();
         self::assertStringContainsString('due in 4 d', $this->client->request('GET', '/en/my-day')->text());
     }
+
+    /**
+     * An overdue risk review is confirmed on its entry, by the same route as on the risk page, and the owner stays in My Day.
+     */
+    #[Test]
+    public function overdueRiskReviewIsConfirmedOnTheEntry(): void
+    {
+        $this->risk->setStatus(RiskStatus::Assessed)->setRiskOwner($this->owner);
+        $this->risk->setReviewDate(new DateTimeImmutable('+4 days'));
+        $this->em->flush();
+        $this->client->loginUser($this->owner);
+        $action = sprintf('form[action$="/risk/%d/review"]', $this->risk->getId());
+
+        self::assertCount(0, $this->client->request('GET', '/en/my-day')->filter($action), 'a reminder ahead has nothing to confirm yet');
+
+        $this->risk->setReviewDate(new DateTimeImmutable('-2 days'));
+        $this->em->flush();
+        $crawler = $this->client->request('GET', '/en/my-day');
+        self::assertCount(1, $crawler->filter($action));
+
+        $this->client->submit($crawler->filter($action)->form());
+        self::assertResponseRedirects('/en/my-day');
+        $this->em->clear();
+        $confirmed = $this->em->find(Risk::class, $this->risk->getId())?->getReviewDate();
+        self::assertTrue($confirmed === null || $confirmed > new DateTimeImmutable('today'), 'the review date moved on');
+    }
 }

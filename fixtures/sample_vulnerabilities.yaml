@@ -14,7 +14,7 @@ vulnerabilities:
     remediation_deadline: '2024-04-05'
     remediated_date: '2024-04-02'
     responsible_person: 'Security-Team'
-    remediation_notes: 'XZ Utils auf 5.6.2 upgegradet, alle SSH-Server-Bestaende geprueft. Keine Spuren der Backdoor in unseren Builds gefunden.'
+    remediation_notes: 'XZ Utils auf 5.6.2 upgegradet, alle SSH-Server-Bestände geprüft. Keine Spuren der Backdoor in unseren Builds gefunden.'
     exploit_availability: 'public'
     actively_exploited: true
 
@@ -47,7 +47,7 @@ vulnerabilities:
     published_date: '2024-02-19'
     remediation_deadline: '2024-02-22'
     responsible_person: 'MSP-Coordination'
-    remediation_notes: 'ScreenConnect 23.9.8 auf allen MSP-Instanzen ausgerollt. Forensik fuer Pre-Patch-Zeitraum laeuft.'
+    remediation_notes: 'ScreenConnect 23.9.8 auf allen MSP-Instanzen ausgerollt. Forensik für Pre-Patch-Zeitraum läuft.'
     exploit_availability: 'public'
     actively_exploited: true
 
@@ -62,7 +62,7 @@ vulnerabilities:
     published_date: '2024-02-13'
     remediation_deadline: '2024-03-13'
     responsible_person: 'IT-Operations'
-    remediation_notes: 'Office-Updates pending fuer Field-Workforce; Mailgateway-Filter-Regel als Compensating Control aktiv.'
+    remediation_notes: 'Office-Updates pending für Field-Workforce; Mailgateway-Filter-Regel als Compensating Control aktiv.'
     exploit_availability: 'limited'
     actively_exploited: false
 
@@ -93,6 +93,6 @@ vulnerabilities:
     published_date: '2024-03-04'
     remediation_deadline: '2024-03-18'
     responsible_person: 'DevOps-Team'
-    remediation_notes: 'TeamCity-Upgrade auf 2024.03 in Vorbereitung; Server temporaer hinter VPN.'
+    remediation_notes: 'TeamCity-Upgrade auf 2024.03 in Vorbereitung; Server temporär hinter VPN.'
     exploit_availability: 'public'
     actively_exploited: true

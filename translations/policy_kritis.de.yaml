@@ -258,8 +258,8 @@ policy:
                     Sektorale Aufsicht stark zersplittert:
                     - **Luftverkehr:** LBA, BAF, Bundespolizei, BMV, EASA (Verordnung (EU) 2018/1139), DFS Deutsche Flugsicherung.
                     - **Schienenverkehr:** EBA (Eisenbahn-Bundesamt) gemäß AEG, ERA (European Union Agency for Railways).
-                    - **Schiffsverkehr:** BSH (Bundesamt für Seeschifffahrt und Hydrographie), WSV (Wasserstrassen- und Schifffahrtsverwaltung), IMO (International Maritime Organization, ISPS-Code).
-                    - **Strassenverkehr:** BMVI/BAG, Autobahn GmbH, Verkehrsministerien der Länder.
+                    - **Schiffsverkehr:** BSH (Bundesamt für Seeschifffahrt und Hydrographie), WSV (Wasserstraßen- und Schifffahrtsverwaltung), IMO (International Maritime Organization, ISPS-Code).
+                    - **Straßenverkehr:** BMVI/BAG, Autobahn GmbH, Verkehrsministerien der Länder.
                     - **Postdienste:** BNetzA gemäß PostG.
 
                     Cyber-Sicherheits-Aufsicht querschnittlich durch das BSI. Zusätzlich anzuwenden: EU-Resilienz-Richtlinie (CER, EU 2022/2557, mit Umsetzung im KRITIS-DachG Deutschland) sowie sektorale Cyber-Anforderungen (z.B. EASA Part-IS für Luftfahrt, TS 50701 für Eisenbahn, IMO 2021 Cyber-Risk-Management für Schiffe).
@@ -325,7 +325,7 @@ policy:
                     Lebensmittel-Produktionsanlagen sind hochgradig automatisiert und vernetzt: SCADA-Systeme, MES (Manufacturing Execution Systems), Rezeptur-Steuerungen, Anlagen zur thermischen Behandlung (Pasteurisierung, Sterilisation), Kühl- und Tiefkühl-Logistik mit laufendem Temperatur-Monitoring, Rückverfolgungs-Systeme (Track & Trace gemäß EU-Vorgaben), Etikettier-Anlagen. Anforderungen: OT-Zonen-Trennung von der Office-IT (BSI-Bausteine NET.1.1 + IND.1), redundante Stromversorgung mit USV plus Notstrom (Vermeidung Auftauen tiefgekühlter Ware), Manipulationssicherheit der Hygiene-Mess-Kette (CCP-Sensorik HACCP). Cross-Ref BSI-Baustein IND.2 (allgemeine ICS-Komponenten).
 
                     ## 5. Versorgungssicherheit und Krisenvorsorge
-                    Im Krisen- und Spannungsfall greifen ErnSiG und VersorgSiG. Verpflichtungen: Bereitstellung von Pflichtmengen gegenüber Bund und Ländern, Mitwirkungspflichten bei Versorgungsmassnahmen, Notbetriebsfähigkeit der Produktion bei IT-Vollausfall (manuelle Steuerung, Papier-basierte Chargen-Dokumentation), Bevorratung Notfall-Treibstoff für Notstrom (mind. 72 h), Notfall-Belieferungsplan für kritische Verbraucher (Krankenhäuser, Pflegeheime, Bundeswehr). Die Notbetriebsfähigkeit wird mind. alle 24 Monate überprüft. Cross-Ref Notfallmanagement-Richtlinie (DER.4) und BSI 200-4.
+                    Im Krisen- und Spannungsfall greifen ErnSiG und VersorgSiG. Verpflichtungen: Bereitstellung von Pflichtmengen gegenüber Bund und Ländern, Mitwirkungspflichten bei Versorgungsmaßnahmen, Notbetriebsfähigkeit der Produktion bei IT-Vollausfall (manuelle Steuerung, Papier-basierte Chargen-Dokumentation), Bevorratung Notfall-Treibstoff für Notstrom (mind. 72 h), Notfall-Belieferungsplan für kritische Verbraucher (Krankenhäuser, Pflegeheime, Bundeswehr). Die Notbetriebsfähigkeit wird mind. alle 24 Monate überprüft. Cross-Ref Notfallmanagement-Richtlinie (DER.4) und BSI 200-4.
 
                     ## 6. Lieferketten-Resilienz und Rückruf-Fähigkeit
                     Bei Cyber-Vorfällen mit Auswirkung auf die Lebensmittelsicherheit (z.B. Manipulation Rezepturmenge, Ausfall Kühlkette) ist eine schnelle Rückruf-Fähigkeit binnen 24 h Pflicht (RASFF-Meldung Rapid Alert System for Food and Feed, EU). Track-&-Trace-Systeme müssen auch bei Teilausfall der IT funktionsfähig bleiben (Backup-Datenbanken, Papier-Notfall-Prozesse). Lieferanten-Risiken (Rohstoffe, Verpackung, Logistik) sind in einem Lieferanten-Inventar mit Cyber-Resilience-Bewertung zu führen.

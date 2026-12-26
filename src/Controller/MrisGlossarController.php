@@ -29,7 +29,7 @@ final class MrisGlossarController extends AbstractController
     #[Route('/mris/glossar', name: 'app_mris_glossar', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        $projectDir = (string) $this->getParameter('kernel.project_dir');
+        $projectDir = (string) \App\Util\Param::string($this->getParameter('kernel.project_dir'));
         $yamlPath = $projectDir . '/fixtures/mris/help-texts.yaml';
 
         $locale = $request->getLocale();

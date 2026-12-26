@@ -601,7 +601,7 @@ class DeploymentWizardController extends AbstractController
 
         try {
             // Save file temporarily
-            $backupDir = $this->getParameter('kernel.project_dir') . '/var/backups';
+            $backupDir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/var/backups';
             if (!is_dir($backupDir)) {
                 mkdir($backupDir, 0755, true);
             }

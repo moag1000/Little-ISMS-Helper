@@ -2,8 +2,8 @@
 # Source: Richtlinie (EU) 2022/2555 (NIS2) Art. 21(2)(a)-(j)
 # https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022L2555
 #
-# Diese Datei ist die kanonische Quelle der 10 Massnahmen-Anforderungen
-# gemaess NIS2-Richtlinie Art. 21(2)(a)-(j). Sie erzeugt ComplianceRequirement-
+# Diese Datei ist die kanonische Quelle der 10 Maßnahmen-Anforderungen
+# gemäß NIS2-Richtlinie Art. 21(2)(a)-(j). Sie erzeugt ComplianceRequirement-
 # Zeilen unter dem Framework-Code 'NIS2' per app:load-nis2art21-requirements.
 
 metadata:
@@ -12,7 +12,7 @@ metadata:
   version: '1.0'
   releaseDate: '2022-12-27'
   transpositionDeadline: '2024-10-17'
-  body: 'Europaeisches Parlament und Rat der Europaeischen Union'
+  body: 'Europäisches Parlament und Rat der Europäischen Union'
   language: 'de'
   applicableTo:
     - 'Wesentliche Einrichtungen (Annex I)'
@@ -31,60 +31,60 @@ requirements:
     title: 'Risikoanalyse und Sicherheit der Informationssysteme'
     description: >
       Konzepte in Bezug auf die Risikoanalyse und Sicherheit von Informationssystemen.
-      Einrichtungen muessen angemessene technische, operative und organisatorische
-      Massnahmen ergreifen, um Risiken fuer die Sicherheit der Netz- und Informationssysteme
+      Einrichtungen müssen angemessene technische, operative und organisatorische
+      Maßnahmen ergreifen, um Risiken für die Sicherheit der Netz- und Informationssysteme
       zu managen. Dies umfasst systematische Identifizierung, Bewertung und Behandlung
       von Informationssicherheitsrisiken entsprechend dem Stand der Technik.
       (NIS2-RL Art. 21(2)(a))
     category: 'Risikomanagement'
     priority: 'critical'
     iso27001Anchors: ['A.5.1', 'A.5.9', 'Clause 6.1', 'A.5.7']
-    auditEvidenceHint: 'Dokumentiertes Risikomanagement-Rahmenwerk, Risikoregister mit Bewertungsprotokollen, Massnahmenplaene.'
+    auditEvidenceHint: 'Dokumentiertes Risikomanagement-Rahmenwerk, Risikoregister mit Bewertungsprotokollen, Maßnahmenpläne.'
 
   - controlId: 'NIS2-ART21-B'
     clauseReference: 'Art. 21(2)(b)'
-    title: 'Behandlung von Sicherheitsvorfaellen'
+    title: 'Behandlung von Sicherheitsvorfällen'
     description: >
-      Behandlung von Sicherheitsvorfaellen. Einrichtungen muessen Konzepte und
-      Verfahren fuer die Erkennung, Analyse, Eindaemmung und Reaktion auf
-      Sicherheitsvorfaelle etablieren. Erhebliche Vorfaelle sind gemaess Art. 23 an die
-      zustaendige Behoerde zu melden. (NIS2-RL Art. 21(2)(b))
+      Behandlung von Sicherheitsvorfällen. Einrichtungen müssen Konzepte und
+      Verfahren für die Erkennung, Analyse, Eindämmung und Reaktion auf
+      Sicherheitsvorfälle etablieren. Erhebliche Vorfälle sind gemäß Art. 23 an die
+      zuständige Behörde zu melden. (NIS2-RL Art. 21(2)(b))
     category: 'Incident Management'
     priority: 'critical'
     iso27001Anchors: ['A.5.24', 'A.5.25', 'A.5.26', 'A.5.27', 'A.5.28']
-    auditEvidenceHint: 'Incident-Response-Plan, Vorfallregister der letzten 12 Monate, Nachweise ueber Meldungen an BSI/CSIRT.'
+    auditEvidenceHint: 'Incident-Response-Plan, Vorfallregister der letzten 12 Monate, Nachweise über Meldungen an BSI/CSIRT.'
 
   - controlId: 'NIS2-ART21-C'
     clauseReference: 'Art. 21(2)(c)'
     title: 'Aufrechterhaltung des Betriebs (BCM, Backup, Krisenmanagement)'
     description: >
       Aufrechterhaltung des Betriebs, wie Backup-Management und Wiederherstellung
-      nach einem Notfall, und Krisenmanagement. Krisenkommunikationswege zu Behoerden
+      nach einem Notfall, und Krisenmanagement. Krisenkommunikationswege zu Behörden
       sind zu etablieren. (NIS2-RL Art. 21(2)(c))
     category: 'Business Continuity'
     priority: 'critical'
     iso27001Anchors: ['A.5.29', 'A.5.30', 'A.8.13', 'A.8.14']
-    auditEvidenceHint: 'BC-Plaene mit Krisenmgmt-Teil, Backup-Konzept mit Testprotokollen, Recovery-Test-Ergebnisse.'
+    auditEvidenceHint: 'BC-Pläne mit Krisenmgmt-Teil, Backup-Konzept mit Testprotokollen, Recovery-Test-Ergebnisse.'
 
   - controlId: 'NIS2-ART21-D'
     clauseReference: 'Art. 21(2)(d)'
     title: 'Sicherheit der Lieferkette'
     description: >
-      Sicherheit der Lieferkette einschliesslich sicherheitsbezogener Aspekte der
+      Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der
       Beziehungen zwischen den einzelnen Einrichtungen und ihren unmittelbaren
       Anbietern oder Diensteanbietern. (NIS2-RL Art. 21(2)(d))
     category: 'Lieferkettensicherheit'
     priority: 'high'
     iso27001Anchors: ['A.5.19', 'A.5.20', 'A.5.21', 'A.5.22', 'A.5.23']
-    auditEvidenceHint: 'Lieferantenregister mit Risikostufen, AVV-Vertraege, Audit-Reports der letzten 24 Monate.'
+    auditEvidenceHint: 'Lieferantenregister mit Risikostufen, AVV-Verträge, Audit-Reports der letzten 24 Monate.'
 
   - controlId: 'NIS2-ART21-E'
     clauseReference: 'Art. 21(2)(e)'
     title: 'Sicherheit in Beschaffung, Entwicklung und Wartung inkl. Schwachstellenmanagement'
     description: >
       Sicherheit in der Beschaffung, Entwicklung und Wartung von Netz- und
-      Informationssystemen, einschliesslich Management und Offenlegung von
-      Schwachstellen. Einrichtungen muessen Schwachstellen systematisch erkennen,
+      Informationssystemen, einschließlich Management und Offenlegung von
+      Schwachstellen. Einrichtungen müssen Schwachstellen systematisch erkennen,
       bewerten und zeitnah beheben sowie koordinierte Offenlegungsprozesse
       (Responsible Disclosure) etablieren. (NIS2-RL Art. 21(2)(e))
     category: 'Secure Development'
@@ -94,11 +94,11 @@ requirements:
 
   - controlId: 'NIS2-ART21-F'
     clauseReference: 'Art. 21(2)(f)'
-    title: 'Wirksamkeitsbewertung der Cybersicherheits-Massnahmen'
+    title: 'Wirksamkeitsbewertung der Cybersicherheits-Maßnahmen'
     description: >
       Konzepte und Verfahren zur Bewertung der Wirksamkeit der Risikomanagement-
-      Massnahmen im Bereich der Cybersicherheit. Einrichtungen muessen die
-      Wirksamkeit ihrer Cybersicherheitsmassnahmen regelmaessig pruefen und
+      Maßnahmen im Bereich der Cybersicherheit. Einrichtungen müssen die
+      Wirksamkeit ihrer Cybersicherheitsmaßnahmen regelmäßig prüfen und
       bewerten. Interne Audits, Penetrationstests und Reifegradmessungen sind
       geeignete Instrumente. (NIS2-RL Art. 21(2)(f))
     category: 'Wirksamkeitsbewertung'
@@ -111,10 +111,10 @@ requirements:
     title: 'Cyber-Hygiene und Cybersicherheitsschulungen'
     description: >
       Grundlegende Verfahren im Bereich der Cyber-Hygiene sowie Schulungen im
-      Bereich der Cybersicherheit. Alle Mitarbeiterinnen und Mitarbeiter muessen
-      regelmaessig in Cybersicherheit geschult werden. Grundlegende Hygiene-
+      Bereich der Cybersicherheit. Alle Mitarbeiterinnen und Mitarbeiter müssen
+      regelmäßig in Cybersicherheit geschult werden. Grundlegende Hygiene-
       Praktiken wie Patching, sichere Konfiguration, Zugriffsmanagement und
-      Awareness-Massnahmen sind zu implementieren. (NIS2-RL Art. 21(2)(g))
+      Awareness-Maßnahmen sind zu implementieren. (NIS2-RL Art. 21(2)(g))
     category: 'Training und Awareness'
     priority: 'high'
     iso27001Anchors: ['A.6.3', 'A.5.4']
@@ -122,25 +122,25 @@ requirements:
 
   - controlId: 'NIS2-ART21-H'
     clauseReference: 'Art. 21(2)(h)'
-    title: 'Kryptografie und Verschluesselung'
+    title: 'Kryptografie und Verschlüsselung'
     description: >
-      Konzepte und Verfahren fuer den Einsatz von Kryptografie und,
-      soweit angemessen, Verschluesselung. Die eingesetzten kryptografischen
-      Verfahren muessen dem Stand der Technik entsprechen. Daten in Uebertragung
-      und im Ruhezustand sind angemessen zu verschluesseln.
+      Konzepte und Verfahren für den Einsatz von Kryptografie und,
+      soweit angemessen, Verschlüsselung. Die eingesetzten kryptografischen
+      Verfahren müssen dem Stand der Technik entsprechen. Daten in Übertragung
+      und im Ruhezustand sind angemessen zu verschlüsseln.
       (NIS2-RL Art. 21(2)(h))
     category: 'Kryptografie'
     priority: 'high'
     iso27001Anchors: ['A.8.24', 'A.5.31']
-    auditEvidenceHint: 'Kryptografie-Richtlinie, Schluesselmanagement-Prozess, Inventar kryptografischer Algorithmen, Nachweis Stand-der-Technik-Konformitaet.'
+    auditEvidenceHint: 'Kryptografie-Richtlinie, Schlüsselmanagement-Prozess, Inventar kryptografischer Algorithmen, Nachweis Stand-der-Technik-Konformität.'
 
   - controlId: 'NIS2-ART21-I'
     clauseReference: 'Art. 21(2)(i)'
     title: 'Personalsicherheit, Zugriffskontrolle und Asset-Management'
     description: >
-      Sicherheit des Personals, Konzepte fuer die Zugriffskontrolle und
-      Asset-Management. Einrichtungen muessen Massnahmen zur Personalsicherheit
-      im Lebenszyklus (Einstellung, Beschaeftigung, Ausscheiden), zur
+      Sicherheit des Personals, Konzepte für die Zugriffskontrolle und
+      Asset-Management. Einrichtungen müssen Maßnahmen zur Personalsicherheit
+      im Lebenszyklus (Einstellung, Beschäftigung, Ausscheiden), zur
       rollenbasierten Zugriffskontrolle und zum Inventar und Management ihrer
       Informationsassets etablieren. (NIS2-RL Art. 21(2)(i))
     category: 'Personalsicherheit / Zugriffskontrolle'
@@ -152,11 +152,11 @@ requirements:
     clauseReference: 'Art. 21(2)(j)'
     title: 'MFA, sichere Kommunikation und Notfallkommunikation'
     description: >
-      Verwendung von Loesungen zur Multi-Faktor-Authentifizierung oder
+      Verwendung von Lösungen zur Multi-Faktor-Authentifizierung oder
       kontinuierlichen Authentifizierung, gesicherte Sprach-, Video- und
       Textkommunikation sowie gesicherte Notfallkommunikationssysteme innerhalb
       der Einrichtung, soweit angemessen. (NIS2-RL Art. 21(2)(j))
     category: 'Authentifizierung / Sichere Kommunikation'
     priority: 'critical'
     iso27001Anchors: ['A.5.17', 'A.8.5', 'A.5.14']
-    auditEvidenceHint: 'MFA-Aktivierungsnachweis fuer alle privilegierten Konten, Nachweis gesicherter Kommunikationskanaele, Notfallkommunikationskonzept.'
+    auditEvidenceHint: 'MFA-Aktivierungsnachweis für alle privilegierten Konten, Nachweis gesicherter Kommunikationskanäle, Notfallkommunikationskonzept.'
