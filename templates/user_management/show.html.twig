@@ -25,12 +25,13 @@
         ]
     }) }}
 
-    {% set _status %}{% if user.isActive %}{% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', content: 'user.status.active'|trans({}, 'user') } %}{% else %}{% include '_components/_badge.html.twig' with { variant: 'danger', icon: 'status-critical', content: 'user.status.inactive'|trans({}, 'user') } %}{% endif %}{% endset %}
+    {% set _status %}{% if user.isActive and user.hasAccessExpired %}{% include '_components/_badge.html.twig' with { variant: 'danger', icon: 'status-critical', content: 'user.status.expired'|trans({}, 'user') } %}{% elseif user.isActive %}{% include '_components/_badge.html.twig' with { variant: 'success', icon: 'status-ok', content: 'user.status.active'|trans({}, 'user') } %}{% else %}{% include '_components/_badge.html.twig' with { variant: 'danger', icon: 'status-critical', content: 'user.status.inactive'|trans({}, 'user') } %}{% endif %}{% endset %}
     {{ _fa_status_band.render({
         status: _status,
         facts: [
             { label: 'user.label.department'|trans({}, 'user'), value: user.department },
             { label: 'user.label.last_login'|trans({}, 'user'), value: user.lastLoginAt ? user.lastLoginAt|fa_datetime : null },
+            { label: 'user.label.access_expires_at'|trans({}, 'user'), value: user.accessExpiresAt ? user.accessExpiresAt|fa_datetime : null },
             { label: 'show.status.created'|trans({}, 'messages'), value: user.createdAt ? user.createdAt|fa_date : null },
         ],
         workflow: workflow_state(user),

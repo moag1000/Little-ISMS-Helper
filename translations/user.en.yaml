@@ -112,6 +112,8 @@ user:
         custom_roles: 'Custom Roles'
         is_active: Active
         active: Active
+        access_expires_at: 'Access limited until'
+        access_expires_at_help: 'After this the account can no longer sign in; open sessions and API access end at the same moment. Empty = no limit. Meant for external auditors.'
         is_verified: Verified
         email_verified: 'Email Verified'
         created_at: 'Created At'
@@ -221,6 +223,7 @@ user:
     status:
         active: 'Active'
         inactive: 'Inactive'
+        expired: 'Expired'
         not_verified: 'Not verified'
         never: 'Never'
     label:
@@ -239,6 +242,7 @@ user:
         auth_provider: 'Auth Provider:'
         azure_object_id: 'Azure Object ID:'
         created_at: 'Created At:'
+        access_expires_at: 'Limited until'
         last_login: 'Last Login:'
         permissions_count: '%count% Permissions'
     modal:
