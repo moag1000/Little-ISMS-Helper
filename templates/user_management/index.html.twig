@@ -154,12 +154,15 @@
                                        data-turbo-frame="_top" aria-label="{{ 'common.view'|trans({}, 'messages') }}">
                                         <i class="fa-icon fa-icon--ui-eye" aria-hidden="true"></i>
                                     </a>
-                                    <a href="{{ path('user_management_edit', {'id': user.id}) }}"
-                                       class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" title="{{ 'common.edit'|trans({}, 'messages') }}"
-                                       data-turbo-frame="_top" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
-                                        <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
-                                    </a>
-                                    {% if user.id != app.user.id %}
+                                    {# The same question the edit page asks (UserVoter): no button that ends in "Access denied" for super-admin rows. #}
+                                    {% if is_granted('user.edit', user) %}
+                                        <a href="{{ path('user_management_edit', {'id': user.id}) }}"
+                                           class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm" title="{{ 'common.edit'|trans({}, 'messages') }}"
+                                           data-turbo-frame="_top" aria-label="{{ 'common.edit'|trans({}, 'messages') }}">
+                                            <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
+                                        </a>
+                                    {% endif %}
+                                    {% if user.id != app.user.id and is_granted('user.delete', user) %}
                                         <button type="button" class="fa-cyber-btn fa-cyber-btn--danger fa-cyber-btn--sm"
                                                 title="{{ 'common.delete'|trans({}, 'messages') }}"
                                                 data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="deleteModal{{ user.id }}" aria-label="{{ 'common.delete'|trans({}, 'messages') }}">
