@@ -334,12 +334,12 @@ class InitialAdminServiceTest extends TestCase
         $this->userRepository->method('find')
             ->willReturn($admin);
 
-        // Should not throw exception
+        $this->expectNotToPerformAssertions();
+
+        // Other admins exist: none of these may throw
         $this->service->validateOperation($user, 'delete');
         $this->service->validateOperation($user, 'deactivate');
         $this->service->validateOperation($user, 'remove_admin_role');
-
-        $this->assertTrue(true); // If we get here, no exception was thrown
     }
 
     #[Test]

@@ -128,9 +128,10 @@ final class FieldCompletionAutoTransitionTest extends TestCase
         $lifecycleService->method('transition')->willThrowException(new \RuntimeException('State-machine error'));
 
         $listener = $this->makeListener($registry, $lifecycleService, $entity::class);
+        $this->expectNotToPerformAssertions();
+
         // Must not propagate the exception
         $listener->postUpdate($this->makeEvent($entity));
-        self::assertTrue(true); // reached without throw
     }
 
     /**

@@ -382,8 +382,6 @@ class DocumentRepositoryTest extends TestCase
             // Expected to fail due to missing EntityManager setup
             // The important part is that getAllAncestors() was called
         }
-
-        $this->assertTrue(true);
     }
 
     /**
@@ -405,8 +403,6 @@ class DocumentRepositoryTest extends TestCase
         } catch (\Throwable $e) {
             // Expected to fail due to missing EntityManager setup
         }
-
-        $this->assertTrue(true);
     }
 
     /**

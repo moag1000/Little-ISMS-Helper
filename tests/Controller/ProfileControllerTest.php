@@ -443,6 +443,7 @@ class ProfileControllerTest extends WebTestCase
             true
         );
 
+        $avatarBefore = $this->testUser->getProfilePicture();
         $crawler = $this->client->request('GET', '/en/profile/edit');
         $form = $crawler->filter('form[name="user"]')->form();
 
@@ -456,9 +457,7 @@ class ProfileControllerTest extends WebTestCase
         $updatedUser = $userRepository->find($this->testUser->getId());
         $avatarAfterUpload = $updatedUser->getProfilePicture();
 
-        // If there was an avatar before, it should remain unchanged
-        // If there wasn't, it should still be null
-        $this->assertTrue(true); // Test passes if no exception thrown
+        $this->assertSame($avatarBefore, $avatarAfterUpload, 'A rejected file must leave the avatar unchanged.');
 
         // Clean up
         if (file_exists($testFilePath)) {
