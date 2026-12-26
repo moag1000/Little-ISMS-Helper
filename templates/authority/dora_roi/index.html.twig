@@ -169,7 +169,7 @@
                         <td class="fa-table__cell">{{ record.submittedBy ? record.submittedBy.userIdentifier : '—' }}</td>
                         <td class="fa-table__cell">{{ record.confirmationNumber ?? '—' }}</td>
                         <td class="fa-table__cell fa-table__cell--actions">
-                            {% if not record.isSubmitted and is_granted('ROLE_ADMIN') %}
+                            {% if not record.isSubmitted and is_granted('mark_submitted', record) %}
                             <button type="button"
                                     class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--success"
                                     data-controller="fa-modal-dispatcher" data-action="click->fa-modal-dispatcher#open" data-fa-modal-id="modal-mark-submitted-{{ record.id }}">

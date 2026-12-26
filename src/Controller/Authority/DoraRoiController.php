@@ -40,7 +40,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  *  POST /authority/dora-roi/{id}/mark-submitted — admin records confirmation number
  *
  * Module gate: nis2_dora
- * RBAC: ROLE_MANAGER for VIEW/EXPORT; ROLE_ADMIN for MARK_SUBMITTED
+ * RBAC: ROLE_MANAGER for VIEW/EXPORT; ROLE_MANAGER for MARK_SUBMITTED too (the export-due hint reaches managers; #1598 pattern)
  */
 // @no-methods-required — class-level path prefix, methods declared per action
 #[Route('/authority/dora-roi', name: 'dora_roi_')]
@@ -176,7 +176,6 @@ class DoraRoiController extends AbstractController
     // ─── Mark Submitted ───────────────────────────────────────────────────────
 
     #[Route('/{id}/mark-submitted', name: 'mark_submitted', methods: ['POST'], requirements: ['id' => '\d+'])]
-    #[IsGranted('ROLE_ADMIN')]
     #[IsCsrfTokenValid(new Expression('"dora_roi_mark_submitted_" ~ args["id"]'))]
     public function markSubmitted(
         int $id,
