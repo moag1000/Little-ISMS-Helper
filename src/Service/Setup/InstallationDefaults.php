@@ -192,7 +192,7 @@ final class InstallationDefaults
             foreach ($columns as $column => $value) {
                 $this->connection->update(
                     $table,
-                    [$column => $this->idOf($refs[$column], $value)],
+                    [$column => $this->idOf($refs[$column] ?? throw new \App\Exception\InvalidArgument\InvalidArgumentException('Unknown reference column ' . $column, 'column'), $value)],
                     [self::TABLES[$table]['key'][0] => $key],
                 );
             }

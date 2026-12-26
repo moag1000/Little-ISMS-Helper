@@ -39,8 +39,28 @@ class PostUpdateState
             return null;
         }
         $data = json_decode((string) @file_get_contents($this->path), true);
+        if (!is_array($data) || !is_string($data['fingerprint'] ?? null) || !in_array($data['status'] ?? null, ['ok', 'failed', 'running'], true)) {
+            return null;
+        }
+        $steps = [];
+        foreach (is_array($data['steps'] ?? null) ? $data['steps'] : [] as $step) {
+            if (is_array($step) && is_string($step['name'] ?? null) && in_array($step['status'] ?? null, ['ok', 'failed', 'skipped'], true)) {
+                $steps[] = ['name' => $step['name'], 'status' => $step['status'], 'message' => (string) ($step['message'] ?? '')];
+            }
+        }
 
-        return is_array($data) && isset($data['fingerprint'], $data['status']) ? $data : null;
+        return [
+            'fingerprint' => $data['fingerprint'],
+            'stat' => (string) ($data['stat'] ?? ''),
+            'status' => $data['status'],
+            'version' => (string) ($data['version'] ?? ''),
+            'previous_version' => is_string($data['previous_version'] ?? null) ? $data['previous_version'] : null,
+            'started_at' => (string) ($data['started_at'] ?? ''),
+            'finished_at' => is_string($data['finished_at'] ?? null) ? $data['finished_at'] : null,
+            'trigger' => (string) ($data['trigger'] ?? ''),
+            'steps' => $steps,
+            'error' => is_string($data['error'] ?? null) ? $data['error'] : null,
+        ];
     }
 
     /** @param State $state */
