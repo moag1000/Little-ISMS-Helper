@@ -3,7 +3,7 @@
   die die für ihre Rolle passende Tour noch nicht abgeschlossen haben.
 
   Erwartet im Template-Kontext:
-    - suggested_tour: { id, step_count, duration_min }
+    - suggested_tour: { id, walkable_count, duration_min }
       (aus GuidedTourService::metaFor()). Wenn null, Banner nicht rendern.
 #}
 {% if suggested_tour is defined and suggested_tour %}
@@ -15,7 +15,7 @@
             </div>
             <div class="guided-tour-banner-meta">
                 {{ 'guided_tour.banner.meta'|trans({
-                    '%steps%': suggested_tour.step_count,
+                    '%steps%': suggested_tour.walkable_count,
                     '%min%': suggested_tour.duration_min
                 }, 'guided_tour') }}
             </div>

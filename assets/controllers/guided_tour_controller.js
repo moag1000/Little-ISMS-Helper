@@ -94,6 +94,15 @@ export default class extends Controller {
         this.currentIndex = Math.min(payload.index ?? 0, this.steps.length - 1);
         this.tourId = payload.tour_id ?? this.extractRoleFromUrl();
 
+        // The blob was written while opening this step's page. Ending up anywhere
+        // else means the page did not open (no access, redirect): leave that step
+        // out for good. Visiting it again would send every page back there.
+        if (this.steps[this.currentIndex]?.url && !this.isOnStepPage(this.steps[this.currentIndex].url)) {
+            this.steps.splice(this.currentIndex, 1);
+            if (this.steps.length === 0) return false;
+            this.currentIndex = Math.min(this.currentIndex, this.steps.length - 1);
+        }
+
         this.previouslyFocusedElement = document.activeElement;
         document.addEventListener('keydown', this.boundHandleKeydown);
         window.addEventListener('resize', this.boundHandleResize);

@@ -143,7 +143,7 @@ class GuidedTourServiceTest extends TestCase
         // duty calendar, suggestions, workflows, audit-log (P3: wave-1 pages).
         $this->assertCount(11, $service->stepsFor('isb'));
         $this->assertCount(3, $service->stepsFor('risk_owner'));
-        $this->assertCount(4, $service->stepsFor('auditor'));
+        $this->assertCount(3, $service->stepsFor('auditor'));
         $this->assertCount(5, $service->stepsFor('board'));
         $this->assertCount(6, $service->stepsFor('risk_manager'));
         $this->assertCount(5, $service->stepsFor('bcm'));

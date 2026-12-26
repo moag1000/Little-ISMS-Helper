@@ -60,7 +60,7 @@ final readonly class PersonaExtension
         return $user === null ? [] : $this->personaResolver->toursFor($user);
     }
 
-    /** @return array{id: string, label_key: string, description_key: string, step_count: int, duration_min: int}|null */
+    /** @return array{id: string, label_key: string, description_key: string, step_count: int, walkable_count: int, duration_min: int}|null */
     #[AsTwigFunction('suggested_tour')]
     public function suggestedTour(): ?array
     {
