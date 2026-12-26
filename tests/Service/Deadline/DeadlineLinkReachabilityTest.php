@@ -21,6 +21,7 @@ use App\Service\Privacy\DpoUnassigned;
 use App\Service\ManagementDecision\StandingApproval;
 use App\Service\ModuleConfigurationService;
 use App\Service\Register\CompetenceGap;
+use App\Service\PolicyWizard\PolicyDpoStatementRequest;
 use App\Service\Risk\RiskAcceptanceRequest;
 use App\Entity\ActionItemReference;
 use App\Entity\Incident;
@@ -35,6 +36,7 @@ use App\Service\Suggestion\SuggestionDeadlineSource;
 use App\Service\Suggestion\SuggestionQueue;
 use App\Entity\IsmsRegisterEntry;
 use App\Entity\ManagementReview;
+use App\Entity\Document;
 use App\Entity\Risk;
 use App\Enum\ManagementDecisionType;
 use App\Enum\ManagementReviewStatus;
@@ -142,6 +144,8 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
         'dpia' => 'deadline of the assessment itself, settled by finishing it; its periodic review is dpia_review',
         'document_review' => 'settled by the document lifecycle (re-approval sets the next review date); the '
             . 'effectiveness review on the page is a separate auditor step',
+        'policy_dpo_statement' => 'settled by the statement form (app_document_dpo_statement, ROLE_DPO); the review action on the '
+            . 'page is the auditor\'s effectiveness review',
         'competence_gap' => 'a gap closes with the training or qualification of the person, not with a register review',
     ];
 
@@ -466,6 +470,7 @@ final class DeadlineLinkReachabilityTest extends WebTestCase
             'nis2_management_training' => new ManagementTrainee($user, null, new \DateTimeImmutable('+3 days')),
             'board_unassigned' => new BoardUnassigned($tenant),
             'dpo_unassigned' => new DpoUnassigned($tenant),
+            'policy_dpo_statement' => new PolicyDpoStatementRequest($factory->create(Document::class, $tenant, 'dlr')),
             'standing_approval' => new StandingApproval(ManagementDecisionType::cases()[0]),
             'risk_acceptance_request' => new RiskAcceptanceRequest($this->riskForApprover($factory->create(Risk::class, $tenant, 'dlr'), $actor)),
             // Duty keys, register types, suggestion kinds and workflow steps decide who is reminded: pick the actor's.
