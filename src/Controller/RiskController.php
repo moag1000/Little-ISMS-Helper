@@ -607,6 +607,9 @@ class RiskController extends AbstractController
             'risk' => $risk,
             'auditLogs' => $recentAuditLogs,
             'totalAuditLogs' => count($auditLogs),
+            // Latest decision was a rejection: the person who asked sees it and the reason on the risk page.
+            'acceptanceRejection' => $risk->getAcceptanceJustification() === null && !$risk->isFormallyAccepted()
+                ? \App\Service\Risk\AcceptanceRejectionNotice::fromAuditLogs($auditLogs) : null,
             'isInherited' => $isInherited,
             'canEdit' => $canEdit,
             'currentTenant' => $tenant,
