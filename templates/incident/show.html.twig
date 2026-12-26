@@ -83,6 +83,7 @@
         { id: 'details', label: 'show.anchor.details'|trans({}, 'messages') },
         { id: 'nis2-reporting', label: 'incident.nis2_timeline.title'|trans({}, 'incident'), show: is_nis2_active() and incident.requiresNis2Reporting and incident.detectedAt },
         { id: 'dora-reporting', label: 'incident.reporting.dora_title'|trans({}, 'incident'), show: is_module_active('nis2_dora') and reporting_duties(incident)|filter(d => d.type.value starts with 'dora_')|length > 0 },
+        { id: 'cra-reporting', label: 'incident.reporting.cra_title'|trans({}, 'incident'), show: incident.tenant.craManufacturer and incident.detectedAt },
         { id: 'bcm-impact', label: 'incident.section.bcm_impact'|trans({}, 'incident'), show: is_module_active('bcm') },
         { id: 'incident-risk-links', label: 'incident.link.section_title'|trans({}, 'incident') },
         { id: 'history', label: 'show.anchor.history'|trans({}, 'messages'), count: totalAuditLogs|default(0) },
@@ -408,6 +409,10 @@
             {% set _doraDuties = is_module_active('nis2_dora') ? reporting_duties(incident)|filter(d => d.type.value starts with 'dora_') : [] %}
             {% if _doraDuties|length > 0 %}
                 {{ _rep.dora(incident, _doraDuties) }}
+            {% endif %}
+
+            {% if incident.tenant.craManufacturer and incident.detectedAt %}
+                {{ _rep.cra(incident, reporting_duties(incident)|filter(d => d.type.value starts with 'cra_')) }}
             {% endif %}
 
             {% if incident.description %}

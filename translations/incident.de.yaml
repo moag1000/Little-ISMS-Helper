@@ -556,6 +556,17 @@ incident:
     interim_due: Frist laut Anforderung
     interim_request: Anforderung erfassen
     dora_title: DORA-Meldungen (Art. 19)
+    cra_title: 'CRA-Meldungen (Art. 14)'
+    cra_intro: 'Hersteller melden aktiv ausgenutzte Schwachstellen und schwerwiegende Sicherheitsvorfälle ihres Produkts über die einheitliche Meldeplattform der ENISA an das zuständige CSIRT und die ENISA: Frühwarnung unverzüglich, spätestens 24 Stunden nach Kenntnis, Meldung unverzüglich, spätestens 72 Stunden nach Kenntnis. Als Kenntnis gilt der Erkennungszeitpunkt dieses Vorfalls.'
+    cra_kind: 'Einordnung'
+    cra_kind_none: 'Keine CRA-Meldung'
+    cra_kind_actively_exploited_vulnerability: 'Aktiv ausgenutzte Schwachstelle im Produkt (Art. 14 Abs. 1)'
+    cra_kind_severe_incident: 'Schwerwiegender Sicherheitsvorfall am Produkt (Art. 14 Abs. 3)'
+    cra_kind_save: 'Einordnung speichern'
+    cra_measure_at: 'Korrektur- oder Abhilfemaßnahme verfügbar seit: %at%'
+    cra_measure_missing: 'Noch keine Korrektur- oder Abhilfemaßnahme erfasst. Der Abschlussbericht ist 14 Tage danach fällig und erscheint, sobald die Maßnahme eingetragen ist.'
+    cra_measure_field: 'Maßnahme verfügbar seit'
+    cra_measure_save: 'Maßnahme eintragen'
     dora_export: 'JSON für die Meldung'
     dora_classified_at: 'Als schwerwiegend eingestuft: %at%'
     dora_classified_at_missing: 'Einstufungszeitpunkt nicht erfasst. Die Erstmeldefrist gilt bis 24 h nach Erkennung, früher, wenn die Einstufung früher lag.'
@@ -574,8 +585,16 @@ incident:
       dora_72h: Zwischenbericht (72 h nach der Erstmeldung)
       dora_1mo: 'Abschlussbericht (1 Monat nach der letzten Zwischenmeldung)'
       gdpr_72h: DSGVO-Meldung an die Aufsicht (72 h)
+      cra_24h: 'CRA-Frühwarnung (24 h nach Kenntnis)'
+      cra_72h: 'CRA-Meldung (72 h nach Kenntnis)'
+      cra_final_14d: 'CRA-Abschlussbericht Schwachstelle (14 Tage nach verfügbarer Maßnahme)'
+      cra_final_1mo: 'CRA-Abschlussbericht Sicherheitsvorfall (1 Monat nach der Meldung)'
   flash:
     assessed_reportable: Als meldepflichtig bewertet.
+    cra_kind_saved: 'CRA-Einordnung gespeichert.'
+    cra_kind_locked: 'Die Einordnung lässt sich nicht mehr ändern, sobald eine CRA-Meldung erfasst ist.'
+    cra_measure_saved: 'Maßnahme erfasst.'
+    cra_measure_invalid: 'Der Zeitpunkt darf nicht in der Zukunft, nicht vor der Erkennung und nicht nach einem bereits erfassten Zeitpunkt liegen.'
     assessed_not_reportable: Als nicht meldepflichtig bewertet.
     marked_reported: Als gemeldet markiert.
     reported_at_invalid: 'Meldezeitpunkt liegt in der Zukunft oder vor der Erkennung des Vorfalls.'
