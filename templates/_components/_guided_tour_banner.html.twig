@@ -1,6 +1,6 @@
 {#
   Guided-Tour-Banner auf dem Dashboard — einmalig sichtbar für Nutzer,
-  die die für ihre Rolle passende Tour noch nicht abgeschlossen haben.
+  die die für ihre Rolle passende Tour weder abgeschlossen noch abgelehnt haben.
 
   Erwartet im Template-Kontext:
     - suggested_tour: { id, walkable_count, duration_min }
@@ -24,14 +24,17 @@
             <button type="button"
                     class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--primary"
                     data-action="click->guided-tour#start"
+                    data-guided-tour-target="resumeButton"
+                    data-guided-tour-resume-param="true"
                     data-guided-tour-role-param="{{ suggested_tour.id }}">
                 <i class="fa-icon fa-icon--status-info" aria-hidden="true"></i>
-                {{ 'guided_tour.banner.start'|trans({}, 'guided_tour') }}
+                <span data-guided-tour-target="resumeLabel">{{ 'guided_tour.banner.start'|trans({}, 'guided_tour') }}</span>
             </button>
             <form method="post"
-                  action="{{ path('app_guided_tour_complete', {role: suggested_tour.id}) }}"
+                  action="{{ path('app_preferences_dismiss', {key: 'tour_' ~ suggested_tour.id}) }}"
                   class="d-inline">
-                <input type="hidden" name="_token" value="{{ csrf_token('guided_tour_complete') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('dismiss_tour_' ~ suggested_tour.id) }}">
+                <input type="hidden" name="permanent" value="1">
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost"
                         title="{{ 'guided_tour.banner.skip_forever_title'|trans({}, 'guided_tour') }}">
                     {{ 'guided_tour.banner.skip_forever'|trans({}, 'guided_tour') }}

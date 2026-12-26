@@ -497,7 +497,7 @@ admin:
             reset: '%count% override(s) deleted.'
     tour_completion:
         title: 'Tour completion'
-        description: 'Which users have completed the onboarding tour for their role? ISO 27001 A.6.3 awareness-training evidence. Per user, the 6 available tours (junior / cm / ciso / isb / risk_owner / auditor) are shown as completed or not.'
+        description: 'Which users have completed the onboarding tour for their role? ISO 27001 A.6.3 awareness-training evidence. A tour counts as completed only with its last step.'
         col:
             user: 'User'
             auto_role: 'Auto role'
@@ -515,7 +515,7 @@ admin:
         reset_success: 'Tours reset for %user%.'
         confirm_reset: 'Reset all tour markers for %user%? The user will see the onboarding banner again on next login.'
         empty: 'No users yet.'
-        audit_hint: 'This report is usable as <strong>audit evidence</strong> for ISO 27001 Annex A.6.3 (Information Security Awareness, Education and Training). It shows who was onboarded when — each role has its own tour with role-specific content.'
+        audit_hint: 'This report is usable as <strong>audit evidence</strong> for ISO 27001 Annex A.6.3 (Information Security Awareness, Education and Training). It shows who walked the tour of their role to the end. Up to version 5.0, cancelled and dismissed tours counted as well: reset such entries if the evidence matters.'
     mapping_quality:
         title: 'Mapping Quality'
         list: 'Mappings'

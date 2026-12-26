@@ -19,8 +19,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Guided Tour Endpoints.
  *
  *  - GET  /tour/steps/{role}    Step-Liste als JSON (mit übersetzten Title/Body)
- *  - POST /tour/complete/{id}   markiert Tour als durchlaufen
- *  - POST /tour/dismiss-banner  Banner ausblenden bis zum nächsten relevanten Update
+ *  - POST /tour/complete/{id}   markiert Tour als durchlaufen (letzter Schritt erreicht)
+ *
+ * „Nicht wieder fragen“ am Banner ist kein Abschluss: app_preferences_dismiss mit Schlüssel tour_{id}.
  */
 #[IsGranted('ROLE_USER')]
 class GuidedTourController extends AbstractController
@@ -63,9 +64,15 @@ class GuidedTourController extends AbstractController
             ];
         }
 
+        $next = $this->tourService->nextActionFor($role);
+
         return new JsonResponse([
             'tour_id' => $role,
             'steps' => $steps,
+            'next' => $next === null ? null : [
+                'label' => $this->translator->trans($next['label_key'], [], 'guided_tour'),
+                'url' => $next['url'],
+            ],
         ]);
     }
 

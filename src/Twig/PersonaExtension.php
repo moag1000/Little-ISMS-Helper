@@ -18,8 +18,8 @@ use Twig\Attribute\AsTwigFunction;
  *
  * - persona(): current Persona (preview included) or null
  * - persona_landing_route(): route the user lands on after login
- * - persona_tours(): tours for the tour menu, own persona first
- * - suggested_tour(): meta of the persona's tour while it is not completed
+ * - persona_tours(): tours for the tour menu, the suggested one first
+ * - suggested_tour(): meta of the persona's tour until it is completed or dismissed
  * - top_management_unassigned(): the organisation of an admin or manager (ISB, CISO) has nobody with the
  *   Leitung role (ROLE_TOP_MGMT) — admins no longer inherit it, so approvals
  *   reserved for top management would wait for nobody
@@ -57,7 +57,13 @@ final readonly class PersonaExtension
     {
         $user = $this->security->getUser();
 
-        return $user === null ? [] : $this->personaResolver->toursFor($user);
+        if ($user === null) {
+            return [];
+        }
+        $tours = $this->personaResolver->toursFor($user);
+
+        // Whoever owns a risk without a role of their own gets the risk owner tour offered; the menu has it too.
+        return array_values(array_unique([$this->guidedTourService->autoDetectTour($user), ...$tours]));
     }
 
     /** @return array{id: string, label_key: string, description_key: string, step_count: int, walkable_count: int, duration_min: int}|null */
@@ -70,7 +76,7 @@ final readonly class PersonaExtension
         }
         $tour = $this->guidedTourService->autoDetectTour($user);
 
-        return $user->hasCompletedTour($tour) ? null : $this->guidedTourService->metaFor($tour);
+        return $user->isTourSettled($tour) ? null : $this->guidedTourService->metaFor($tour);
     }
 
     #[AsTwigFunction('top_management_unassigned')]

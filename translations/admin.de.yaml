@@ -513,7 +513,7 @@ admin:
             reset: '%count% Override(s) gelöscht.'
     tour_completion:
         title: 'Tour-Einweisungsstand'
-        description: 'Welche Benutzer haben die Einweisungs-Tour für ihre Rolle durchlaufen? ISO-27001-A.6.3-Awareness-Training-Nachweis. Pro Benutzer sichtbar welche der 6 Touren (junior / cm / ciso / isb / risk_owner / auditor) als abgeschlossen markiert sind.'
+        description: 'Welche Benutzer haben die Einweisungs-Tour für ihre Rolle durchlaufen? ISO-27001-A.6.3-Awareness-Training-Nachweis. Abgeschlossen ist eine Tour erst mit dem letzten Schritt.'
         col:
             user: 'Benutzer'
             auto_role: 'Auto-Rolle'
@@ -531,7 +531,7 @@ admin:
         reset_success: 'Touren für %user% zurückgesetzt.'
         confirm_reset: 'Alle Tour-Markierungen für %user% wirklich zurücksetzen? Der Nutzer sieht das Einweisungs-Banner beim nächsten Login wieder.'
         empty: 'Keine Benutzer vorhanden.'
-        audit_hint: 'Dieser Report ist als <strong>Audit-Nachweis</strong> für ISO 27001 Annex A.6.3 (Information Security Awareness, Education and Training) nutzbar. Er zeigt wer wann in die Tool-Bedienung eingeführt wurde — pro Rolle eine eigene Tour mit rollen-spezifischem Content.'
+        audit_hint: 'Dieser Report ist als <strong>Audit-Nachweis</strong> für ISO 27001 Annex A.6.3 (Information Security Awareness, Education and Training) nutzbar. Er zeigt, wer die Tour seiner Rolle bis zum Ende gegangen ist. Bis Version 5.0 zählten auch abgebrochene und ausgeblendete Touren: Setzen Sie solche Einträge zurück, wenn der Nachweis zählen soll.'
     mapping_quality:
         title: 'Mapping-Qualität'
         list: 'Mappings'

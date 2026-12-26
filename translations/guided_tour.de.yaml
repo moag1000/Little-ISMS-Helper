@@ -1,5 +1,6 @@
 guided_tour:
     action:
+        resume: 'Tour fortsetzen'
         restart: 'Tour neu starten'
         choose_role: 'Tour nach Rolle wählen'
 
@@ -29,12 +30,25 @@ guided_tour:
         dpo:
             label: 'Datenschutz-Tour'
 
+    # Knopf am letzten Schritt (GuidedTourService::nextActionFor)
+    next:
+        my_day: 'Mein Tag öffnen'
+        first_asset: 'Erstes Asset anlegen'
+        review_mappings: 'Mappings prüfen'
+        board_report: 'Bericht für die Leitung öffnen'
+        audit_package: 'Audit-Paket öffnen'
+        decisions: 'Offene Entscheidungen ansehen'
+        new_risk: 'Risiko erfassen'
+        processes: 'Geschäftsprozesse öffnen'
+        records: 'Verzeichnis öffnen'
+        mris_kpis: 'MRIS-Kennzahlen öffnen'
+
     banner:
         aria_label: 'Empfohlene Einweisungs-Tour'
-        meta: '%steps% Schritte · ca. %min% Min · jederzeit überspringbar'
+        meta: '%steps% Schritte · ca. %min% Min · Unterbrechen jederzeit möglich'
         start: 'Tour starten'
         skip_forever: 'Nicht wieder fragen'
-        skip_forever_title: 'Als abgeschlossen markieren — Banner erscheint nicht wieder'
+        skip_forever_title: 'Banner ausblenden. Die Tour bleibt im Benutzermenü.'
 
     # Junior (7 Steps)
     junior:

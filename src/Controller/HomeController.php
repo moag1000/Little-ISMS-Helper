@@ -207,7 +207,7 @@ class HomeController extends AbstractController
         $suggestedMrisTour = null;
         if ($this->guidedTourService !== null && $user instanceof User
             && $this->guidedTourService->isEligibleForMrisSuggestion($user)
-            && !$user->hasCompletedTour(GuidedTourService::TOUR_MRIS)
+            && !$user->isTourSettled(GuidedTourService::TOUR_MRIS)
         ) {
             $suggestedMrisTour = $this->guidedTourService->metaFor(GuidedTourService::TOUR_MRIS);
             // Module off: no steps are left, so nothing is offered.

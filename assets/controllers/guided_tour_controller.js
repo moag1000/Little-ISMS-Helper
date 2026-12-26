@@ -23,15 +23,20 @@ import { faT } from '../js/fa-i18n.js';
  *
  * Features:
  *  - Schritt-Popover mit Backdrop, Highlight-Overlay
- *  - Keyboard: ←/→ Schritte, ESC beenden, Tab-Focus-Trap im Popover
+ *  - Keyboard: ←/→ Schritte, ESC unterbrechen, Tab-Focus-Trap im Popover
  *  - aria-live-Announce bei Step-Wechsel
  *  - prefers-reduced-motion respektieren
  *  - Fortsetzung nach Seitenwechsel (Resume-Blob, 5 Min.); ein neuer Start
  *    beginnt immer bei Schritt 1
- *  - Mobile < 768 px: Fallback-Info statt Tour
- *  - Markiert bei Ende via CSRF-POST als completed
+ *  - Mobile < 768 px: Sprechblase als Leiste am unteren Rand
+ *  - Unterbrechen (ESC, ×, „Später fortsetzen“) merkt sich den Schritt im Browser,
+ *    Knöpfe mit resume-Param setzen dort fort. Nur wer den letzten Schritt
+ *    erreicht, gilt als eingewiesen (CSRF-POST complete).
+ *  - Letzter Schritt: Knopf zur nächsten Aufgabe (`next` aus dem Steps-Endpunkt)
  */
 export default class extends Controller {
+    static targets = ['resumeButton', 'resumeLabel'];
+
     static values = {
         stepsUrl: String,
         completeUrl: String,
@@ -42,6 +47,7 @@ export default class extends Controller {
     };
 
     steps = [];
+    nextAction = null;
     currentIndex = 0;
     tourId = null;
     popoverEl = null;
@@ -51,12 +57,18 @@ export default class extends Controller {
     previouslyFocusedElement = null;
     reducedMotion = false;
     renderToken = 0;
+    pageSettled = Promise.resolve();
 
     connect() {
+        // Turbo shows a cached copy first and swaps it for the real page: resuming on
+        // the copy would use up the resume blob and end the tour with the swap.
+        if (document.documentElement.hasAttribute('data-turbo-preview')) return;
+
         this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
         this.boundHandleKeydown = this.handleKeydown.bind(this);
         this.boundHandleResize = this.handleResize.bind(this);
+        this.showPaused();
 
         // Resume-Check: wenn eine Tour vor einer Turbo-Navigation in localStorage
         // gespeichert wurde, nehmen wir sie auf dieser Seite direkt wieder auf
@@ -65,13 +77,12 @@ export default class extends Controller {
             return;
         }
 
-        if (this.autoStartValue && !this.isMobile()) {
+        if (this.autoStartValue) {
             this.start({ params: { role: this.extractRoleFromUrl() } });
         }
     }
 
     tryResumeAfterNavigation() {
-        if (this.isMobile()) return false;
         const key = this.resumeKey();
         const raw = localStorage.getItem(key);
         if (!raw) return false;
@@ -91,6 +102,7 @@ export default class extends Controller {
         localStorage.removeItem(key);
 
         this.steps = payload.steps;
+        this.nextAction = payload.next ?? null;
         this.currentIndex = Math.min(payload.index ?? 0, this.steps.length - 1);
         this.tourId = payload.tour_id ?? this.extractRoleFromUrl();
 
@@ -106,6 +118,15 @@ export default class extends Controller {
         this.previouslyFocusedElement = document.activeElement;
         document.addEventListener('keydown', this.boundHandleKeydown);
         window.addEventListener('resize', this.boundHandleResize);
+
+        // Turbo scrolls the new page to the top after connect(): scrolling to the
+        // target before that would be undone.
+        if (window.Turbo) {
+            this.pageSettled = new Promise((resolve) => {
+                document.addEventListener('turbo:load', resolve, { once: true });
+                window.setTimeout(resolve, 600);
+            });
+        }
 
         this.buildUi();
         this.renderCurrentStep();
@@ -128,17 +149,13 @@ export default class extends Controller {
     async start(event) {
         const role = event?.params?.role ?? this.extractRoleFromUrl();
 
-        if (this.isMobile()) {
-            this.showMobileHint();
-            return;
-        }
-
         try {
             const url = this.stepsUrlValue.replace(/\/[a-z_]+$/, `/${role}`);
             const response = await fetch(url, { headers: { Accept: 'application/json' } });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
             this.steps = data.steps ?? [];
+            this.nextAction = data.next ?? null;
             this.tourId = data.tour_id;
         } catch (error) {
             console.error('[guided-tour] Failed to load steps:', error);
@@ -147,9 +164,12 @@ export default class extends Controller {
 
         if (this.steps.length === 0) return;
 
-        // A fresh start always begins at step 1. Only the resume blob written
-        // before a page change (tryResumeAfterNavigation) continues mid-tour.
-        this.currentIndex = 0;
+        // A start begins at step 1, except from a "continue" button (resume param)
+        // while this tour is paused. The step is looked up by id: the list may have changed.
+        const paused = event?.params?.resume ? this.readPaused() : null;
+        this.currentIndex = paused?.tour_id === this.tourId
+            ? Math.max(0, this.steps.findIndex((step) => step.id === paused.step_id))
+            : 0;
         localStorage.removeItem(this.resumeKey());
 
         this.previouslyFocusedElement = document.activeElement;
@@ -162,6 +182,44 @@ export default class extends Controller {
 
     resumeKey() {
         return this.storagePrefixValue + 'resume';
+    }
+
+    pausedKey() {
+        return this.storagePrefixValue + 'paused';
+    }
+
+    /** @returns {{tour_id: string, step_id: string, step: number, total: number}|null} */
+    readPaused() {
+        try {
+            const paused = JSON.parse(localStorage.getItem(this.pausedKey()) ?? 'null');
+            return paused?.tour_id && paused?.step_id ? paused : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    /**
+     * Offer to continue a paused tour: a resume button without a role (user menu)
+     * is shown and gets the paused tour, one with a role (banner) gets the
+     * "continue" label when it is the paused tour.
+     */
+    showPaused() {
+        const paused = this.readPaused();
+        this.resumeButtonTargets.forEach((button) => {
+            const generic = 'guidedTourGeneric' in button.dataset;
+            const matches = paused !== null
+                && (generic || button.dataset.guidedTourRoleParam === paused.tour_id);
+            if (generic) {
+                button.hidden = !matches;
+                if (matches) button.dataset.guidedTourRoleParam = paused.tour_id;
+            }
+            const label = this.resumeLabelTargets.find((el) => button.contains(el));
+            if (!label) return;
+            label.dataset.startLabel ??= label.textContent.trim();
+            label.textContent = matches
+                ? faT('guided_tour.resume', { '%step%': paused.step, '%total%': paused.total })
+                : label.dataset.startLabel;
+        });
     }
 
     /** True when the browser already shows the step's page (path and, if the step names one, query). */
@@ -189,13 +247,15 @@ export default class extends Controller {
         }
         for (const el of candidates) {
             const rect = el.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0) return el;
+            // A closed off-canvas menu has a box, but beside the page.
+            if (rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < window.innerWidth) return el;
         }
         return null;
     }
 
     /** After a Turbo visit the target may render a moment later: wait up to 1.5 s. */
     waitForTarget(selector, token) {
+        if (!selector) return Promise.resolve(null);
         return new Promise((resolve) => {
             const started = Date.now();
             const poll = () => {
@@ -254,6 +314,7 @@ export default class extends Controller {
                 localStorage.setItem(this.resumeKey(), JSON.stringify({
                     index: this.currentIndex,
                     steps: this.steps,
+                    next: this.nextAction,
                     tour_id: this.tourId,
                     at: Date.now(),
                 }));
@@ -273,7 +334,7 @@ export default class extends Controller {
         // behavior:'smooth' we wait via scrollend (with a safety timeout fallback)
         // before positioning the overlay elements.
         const token = ++this.renderToken;
-        this.waitForTarget(step.target, token).then((targetEl) => {
+        this.pageSettled.then(() => this.waitForTarget(step.target, token)).then((targetEl) => {
             if (token !== this.renderToken || !this.popoverEl) return;
             this.scrollToTargetThenRender(targetEl, step);
         });
@@ -306,7 +367,7 @@ export default class extends Controller {
 
         if (this.reducedMotion) {
             // Instant scroll (no animation) — synchronous, safe to position right after
-            targetEl.scrollIntoView({ block: 'center' });
+            targetEl.scrollIntoView({ block: this.scrollBlock(targetEl) });
             this.renderStepContent(targetEl, step);
             return;
         }
@@ -327,25 +388,43 @@ export default class extends Controller {
             settle();
         }, { once: true });
 
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.scrollIntoView({ behavior: 'smooth', block: this.scrollBlock(targetEl) });
     }
 
-    /**
-     * Returns true when at least 50% of the element's bounding box is within
-     * the current viewport (horizontally and vertically).
-     */
+    /** Height the target has to itself: on a phone the step card covers the lower half. */
+    visibleHeight() {
+        const height = window.innerHeight || document.documentElement.clientHeight;
+        return this.isMobile() ? height / 2 : height;
+    }
+
+    isTall(el) {
+        return el.getBoundingClientRect().height > this.visibleHeight() * 0.6;
+    }
+
+    /** Phones and tall targets: beginning at the top, below the sticky header. */
+    scrollBlock(el) {
+        if (!this.isMobile() && !this.isTall(el)) return 'center';
+        el.style.scrollMarginTop = '6rem';
+        return 'start';
+    }
+
+    /** Its centre is visible; of a tall target its beginning, in the upper half. */
     isElementInViewport(el) {
         const rect = el.getBoundingClientRect();
         const vw = window.innerWidth || document.documentElement.clientWidth;
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        // Centre of element must be inside viewport
         const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        return cx >= 0 && cx <= vw && cy >= 0 && cy <= vh;
+        const tall = this.isTall(el);
+        const y = tall ? rect.top : rect.top + rect.height / 2;
+        return cx >= 0 && cx <= vw && y >= 0 && y <= this.visibleHeight() / (tall ? 2 : 1);
     }
 
     renderStepContent(targetEl, step) {
         const isLast = this.currentIndex === this.steps.length - 1;
+        const primary = !isLast
+            ? { action: 'next', label: `${this.translations('next')} →` }
+            : (this.nextAction
+                ? { action: 'finish-next', label: `${this.nextAction.label} →` }
+                : { action: 'finish', label: this.translations('finish') });
         const progress = `${this.currentIndex + 1} / ${this.steps.length}`;
 
         this.popoverEl.innerHTML = `
@@ -359,10 +438,11 @@ export default class extends Controller {
             </h3>
             <div id="guided-tour-body" class="guided-tour-body">${this.escapeHtml(step.body)}</div>
             <div class="guided-tour-footer">
+                ${isLast && !this.nextAction ? '<span></span>' : `
                 <button type="button" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
-                        data-guided-tour-action="skip">
-                    ${this.escapeHtml(this.translations('skip'))}
-                </button>
+                        data-guided-tour-action="${isLast ? 'finish' : 'pause'}">
+                    ${this.escapeHtml(this.translations(isLast ? 'finish' : 'pause'))}
+                </button>`}
                 <div class="guided-tour-nav">
                     <button type="button" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm"
                             data-guided-tour-action="prev"
@@ -370,8 +450,9 @@ export default class extends Controller {
                         ← ${this.escapeHtml(this.translations('previous'))}
                     </button>
                     <button type="button" class="fa-cyber-btn fa-cyber-btn--primary fa-cyber-btn--sm"
-                            data-guided-tour-action="${isLast ? 'finish' : 'next'}">
-                        ${isLast ? this.escapeHtml(this.translations('finish')) : this.escapeHtml(this.translations('next')) + ' →'}
+                            data-guided-tour-primary
+                            data-guided-tour-action="${primary.action}">
+                        ${this.escapeHtml(primary.label)}
                     </button>
                 </div>
             </div>
@@ -389,21 +470,23 @@ export default class extends Controller {
                     case 'next': this.next(); break;
                     case 'prev': this.previous(); break;
                     case 'finish': this.finish(); break;
-                    case 'skip': this.finish(); break;
-                    case 'close': this.finish(); break;
+                    case 'finish-next': this.finish(this.nextAction?.url); break;
+                    case 'pause':
+                    case 'close': this.leave(); break;
                 }
             });
         });
 
-        // Focus trap — first focusable in popover
-        const firstBtn = this.popoverEl.querySelector('button:not([disabled])');
-        firstBtn?.focus();
+        // Focus the way forward: with the focus on ×, Enter would leave the tour.
+        this.popoverEl.querySelector('[data-guided-tour-primary]')?.focus({ preventScroll: true });
 
         // Announce to screen readers
         this.liveRegionEl.textContent = `${progress} — ${step.title}`;
     }
 
     positionHighlight(targetEl) {
+        // The highlight dims everything around the target; the backdrop would dim the target too.
+        this.backdropEl.classList.toggle('guided-tour-backdrop--clear', Boolean(targetEl));
         if (!targetEl) {
             this.highlightEl.style.display = 'none';
             return;
@@ -420,42 +503,42 @@ export default class extends Controller {
         this.highlightEl.style.height = `${rect.height + padding * 2}px`;
     }
 
+    /**
+     * Beside the target and always inside the viewport: the wanted side first,
+     * then any side with room; a target that fills the screen leaves the lower
+     * right corner. Viewport coordinates (position: fixed), so the buttons stay
+     * reachable while the page scrolls. Phones: a sheet at the bottom (CSS).
+     */
     positionPopover(targetEl, placement = 'center') {
         const popover = this.popoverEl;
-        if (!targetEl || placement === 'center') {
-            // Center viewport
+        popover.style.top = popover.style.left = popover.style.transform = '';
+        if (this.isMobile()) return;
+
+        if (!targetEl) {
             popover.style.top = '50%';
             popover.style.left = '50%';
             popover.style.transform = 'translate(-50%, -50%)';
             return;
         }
 
-        popover.style.transform = 'none';
         const rect = targetEl.getBoundingClientRect();
         const gap = 16;
+        const margin = 8;
+        const maxTop = Math.max(margin, window.innerHeight - popover.offsetHeight - margin);
+        const maxLeft = Math.max(margin, window.innerWidth - popover.offsetWidth - margin);
+        const clamp = (value, max) => Math.min(Math.max(value, margin), max);
+        const room = (value, max) => value >= margin && value <= max;
 
-        switch (placement) {
-            case 'bottom':
-                popover.style.top = `${rect.bottom + gap + window.scrollY}px`;
-                popover.style.left = `${rect.left + window.scrollX}px`;
-                break;
-            case 'top':
-                popover.style.top = `${rect.top - gap - popover.offsetHeight + window.scrollY}px`;
-                popover.style.left = `${rect.left + window.scrollX}px`;
-                break;
-            case 'right':
-                popover.style.top = `${rect.top + window.scrollY}px`;
-                popover.style.left = `${rect.right + gap + window.scrollX}px`;
-                break;
-            case 'left':
-                popover.style.top = `${rect.top + window.scrollY}px`;
-                popover.style.left = `${rect.left - gap - popover.offsetWidth + window.scrollX}px`;
-                break;
-            default:
-                popover.style.top = '50%';
-                popover.style.left = '50%';
-                popover.style.transform = 'translate(-50%, -50%)';
-        }
+        const top = { bottom: rect.bottom + gap, top: rect.top - gap - popover.offsetHeight };
+        const left = { right: rect.right + gap, left: rect.left - gap - popover.offsetWidth };
+        const side = [placement, 'bottom', 'top', 'right', 'left']
+            .find((name) => (name in top && room(top[name], maxTop)) || (name in left && room(left[name], maxLeft)));
+
+        const spot = side === undefined
+            ? { top: maxTop, left: maxLeft }
+            : { top: top[side] ?? clamp(rect.top, maxTop), left: left[side] ?? clamp(rect.left, maxLeft) };
+        popover.style.top = `${spot.top}px`;
+        popover.style.left = `${spot.left}px`;
     }
 
     next() {
@@ -472,15 +555,44 @@ export default class extends Controller {
         }
     }
 
-    async finish() {
-        const tourId = this.tourId;
+    /** Esc, × and "continue later". On the last step everything was shown: that is the end. */
+    leave() {
+        if (this.currentIndex >= this.steps.length - 1) {
+            this.finish();
+            return;
+        }
+        this.pause();
+    }
+
+    pause() {
+        const step = this.steps[this.currentIndex];
+        try {
+            localStorage.setItem(this.pausedKey(), JSON.stringify({
+                tour_id: this.tourId,
+                step_id: step.id,
+                step: this.currentIndex + 1,
+                total: this.steps.length,
+            }));
+        } catch (e) { /* quota */ }
         this.renderToken++;
         localStorage.removeItem(this.resumeKey());
         this.cleanup();
+        this.showPaused();
+        window.faToast?.(faT('guided_tour.paused'), 'info');
+    }
+
+    /** @param {string} [continueAt] page of the next task, opened once the tour is recorded */
+    async finish(continueAt) {
+        const tourId = this.tourId;
+        this.renderToken++;
+        localStorage.removeItem(this.resumeKey());
+        if (this.readPaused()?.tour_id === tourId) localStorage.removeItem(this.pausedKey());
+        this.cleanup();
+        this.showPaused();
 
         if (!tourId) return;
 
-        // POST completion (fire-and-forget — UI already closed)
+        // UI already closed; a failed POST must not keep anybody from the next task.
         try {
             const formData = new FormData();
             formData.append('_token', this.csrfValue);
@@ -491,6 +603,14 @@ export default class extends Controller {
             });
         } catch (error) {
             console.warn('[guided-tour] Failed to mark complete:', error);
+        }
+
+        if (continueAt) {
+            if (window.Turbo && typeof window.Turbo.visit === 'function') {
+                window.Turbo.visit(continueAt);
+            } else {
+                window.location.href = continueAt;
+            }
         }
     }
 
@@ -512,7 +632,7 @@ export default class extends Controller {
         switch (event.key) {
             case 'Escape':
                 event.preventDefault();
-                this.finish();
+                this.leave();
                 break;
             case 'ArrowRight':
                 event.preventDefault();
@@ -530,11 +650,6 @@ export default class extends Controller {
 
     handleResize() {
         if (!this.popoverEl) return;
-        if (this.isMobile()) {
-            this.finish();
-            this.showMobileHint();
-            return;
-        }
         const step = this.steps[this.currentIndex];
         const targetEl = this.findTarget(step?.target);
         this.positionHighlight(targetEl);
@@ -557,35 +672,13 @@ export default class extends Controller {
         }
     }
 
-    showMobileHint() {
-        const existing = document.querySelector('.guided-tour-mobile-hint');
-        if (existing) return;
-        const hint = document.createElement('div');
-        hint.className = 'guided-tour-mobile-hint fa-alert fa-alert--info';
-        hint.setAttribute('role', 'status');
-        hint.innerHTML = `
-            <i class="fa-icon fa-icon--status-info fa-alert__icon" aria-hidden="true"></i>
-            <div class="fa-alert__body">
-                <div class="fa-alert__title">${this.escapeHtml(this.translations('mobile_title'))}</div>
-                <p class="fa-alert__message">${this.escapeHtml(this.translations('mobile_body'))}</p>
-            </div>
-            <button type="button" class="fa-alert__close" aria-label="${this.escapeHtml(faT('close'))}">
-                <i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i>
-            </button>
-        `;
-        hint.querySelector('.fa-alert__close').addEventListener('click', () => hint.remove());
-        document.body.appendChild(hint);
-    }
-
     translations(key) {
         // Labels come from translations/ui.*.yaml (ui.js.guided_tour.*).
         const fallback = {
             next: () => faT('guided_tour.next'),
             previous: () => faT('guided_tour.previous'),
             finish: () => faT('guided_tour.finish'),
-            skip: () => faT('guided_tour.skip'),
-            mobile_title: () => faT('guided_tour.mobile_title'),
-            mobile_body: () => faT('guided_tour.mobile_body'),
+            pause: () => faT('guided_tour.pause'),
         }[key];
         return fallback ? fallback() : key;
     }

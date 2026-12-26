@@ -271,11 +271,11 @@ ui:
             success_title: 'GDPR assessment complete.'
         guided_tour:
             finish: 'Done'
-            mobile_body: 'The guided tour is optimised for desktop. Please open the tool on a larger screen for the full experience.'
-            mobile_title: 'Tour on desktop'
             next: 'Next'
+            pause: 'Continue later'
+            paused: 'Tour paused. Continue from the user menu at the top right.'
             previous: 'Back'
-            skip: 'Skip'
+            resume: 'Continue tour (step %step% of %total%)'
         heat_map:
             band:
                 critical: 'Critical'
