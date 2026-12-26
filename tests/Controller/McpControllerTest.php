@@ -273,6 +273,67 @@ final class McpControllerTest extends WebTestCase
         self::assertSame('inactive', $this->freshEm()->find(Asset::class, $assetId)?->getStatus(), 'accepting runs the lifecycle transition');
     }
 
+    /** Roadmap 1: a delivered statement is only a suggestion; accepting stores evidence and changes nothing else. */
+    #[Test]
+    public function deliveredEvidenceIsASuggestionAndAcceptingOnlyStoresItAsEvidence(): void
+    {
+        $this->enable();
+        $control = (new \App\Entity\Control())
+            ->setTenant($this->tenant)
+            ->setControlId('EV-' . substr(md5(uniqid('', true)), 0, 6))
+            ->setName('Mehrfaktor-Anmeldung')
+            ->setDescription('test')
+            ->setCategory('organizational')
+            ->setApplicable(true)
+            ->setImplementationStatus('in_progress');
+        $this->em->persist($control);
+        $this->em->flush();
+        $controlId = (int) $control->getId();
+        $token = static::getContainer()->get(ApiTokenManager::class)->mint($this->user, 'Identitaetssystem', canWrite: true);
+        $call = fn (array $data): array => $this->rpc('tools/call', ['name' => 'propose_draft', 'arguments' => [
+            'kind' => 'evidence.offer', 'resource' => 'Control', 'id' => $controlId, 'data' => $data,
+        ]], $token)['result'] ?? [];
+        $statement = ['source' => 'Identity provider', 'summary' => 'MFA ist für 98 % der Konten erzwungen.', 'observed_at' => (new \DateTimeImmutable('-2 days'))->format('Y-m-d'), 'result' => 'ok'];
+
+        $options = $this->rpc('tools/call', ['name' => 'draft_options', 'arguments' => ['resource' => 'Control', 'id' => $controlId]], $token)['result'] ?? [];
+        self::assertArrayHasKey('evidence.offer', array_column($options['structuredContent']['options'] ?? [], null, 'kind'));
+
+        foreach ([
+            'no source' => ['source' => ''] + $statement,
+            'future date' => ['observed_at' => (new \DateTimeImmutable('+1 day'))->format('Y-m-d')] + $statement,
+            'stale date' => ['observed_at' => (new \DateTimeImmutable('-3 years'))->format('Y-m-d')] + $statement,
+            'unknown result' => ['result' => 'fulfilled'] + $statement,
+            'plain http link' => ['reference' => 'http://example.test/report'] + $statement,
+        ] as $why => $bad) {
+            self::assertTrue($call($bad)['isError'] ?? false, $why . ' is refused');
+        }
+
+        $proposed = $call($statement + ['reference' => 'https://example.test/report/1']);
+        self::assertFalse($proposed['isError'] ?? true, (string) ($proposed['content'][0]['text'] ?? ''));
+        $suggestionId = (int) ($proposed['structuredContent']['suggestion_id'] ?? 0);
+        self::assertGreaterThan(0, $suggestionId);
+
+        $em = $this->freshEm();
+        $before = $em->find(\App\Entity\Control::class, $controlId);
+        self::assertCount(0, $before->getEvidenceDocuments(), 'nothing is stored before a person decides');
+
+        $suggestion = $em->find(\App\Entity\Suggestion::class, $suggestionId);
+        $isb = $em->find(User::class, $this->user->getId());
+        $document = static::getContainer()->get(\App\Service\Suggestion\SuggestionQueue::class)->accept($suggestion, $isb);
+
+        self::assertInstanceOf(\App\Entity\Document::class, $document);
+        $control = $this->freshEm()->find(\App\Entity\Control::class, $controlId);
+        self::assertCount(1, $control->getEvidenceDocuments());
+        self::assertSame('in_progress', $control->getImplementationStatus(), 'evidence never sets the implementation status');
+        $stored = $document->getFilePath();
+        $file = static::getContainer()->get(\App\Service\Upload\ProtectedUploads::class)->resolve($stored);
+        self::assertNotNull($file, 'the statement lies below var/uploads');
+        self::assertSame($document->getSha256Hash(), hash_file('sha256', $file));
+        self::assertStringContainsString('"result": "ok"', (string) file_get_contents($file));
+        self::assertSame($this->tenant->getId(), $document->getTenant()?->getId());
+        @unlink($file);
+    }
+
     #[Test]
     public function aReviewerRoleStaysReadOnlyEvenWithAWritingToken(): void
     {
