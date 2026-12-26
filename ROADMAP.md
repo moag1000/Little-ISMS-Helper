@@ -31,7 +31,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 |---|---|---|
 | 5 | Betriebsweg für die Mini-GmbH (Installation, Update, Sicherung ohne Kommandozeile) | Erst prüfen, was Installer und Quick-Fix heute leisten. Hosting- oder Supportangebot: offen, bisher kein Partner (Michel, 2026-12-26). |
 | 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | **Gebaut** (Fristen, Einordnung, Meldezeit als Nachweis; [docs/NIS2.md](docs/NIS2.md) Abschnitt 10). Offen: Text der Meldung, sobald die Durchführungsrechtsakte das Format der ENISA-Plattform festlegen. |
-| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Erster Teil gebaut** (MFA-Registrierung als Nachweis, monatlich und auf Knopfdruck, nur Zahlen; [SUGGESTION_QUEUE.md](docs/features/SUGGESTION_QUEUE.md)); offen: Benutzerlisten und Rollen als weitere Nachweise, Prüfung gegen ein echtes Verzeichnis. **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
+| 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Gebaut** (MFA-Registrierung, bedingter Zugriff und Zahl der Globalen Administratoren als Nachweise, monatlich und auf Knopfdruck, nur Zahlen; [SUGGESTION_QUEUE.md](docs/features/SUGGESTION_QUEUE.md)); bewusst nicht: inaktive Konten (breites Leserecht, Lizenz) und Abgleich mit Personen. Offen: Prüfung gegen ein echtes Verzeichnis. **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
 | 8 | Externer Penetrationstest | Offen, Entscheidung Michel (Budget und Zeitpunkt). Sinnvoll erst nach 1 bis 4. |
 
 ## 3. Fachliche Lücken (kleiner, nach Bedarf einzeln)
@@ -52,7 +52,7 @@ Offene Befunde der Stichprobe und der Katalogprüfung vom 2026-12-26; jeder Fund
 
 - Lieferanten-Controller: Mandantenprüfung ohne Mandant und unbegrenztes `findAll()`.
 - Tests, die eine Lücke festschreiben: `assertTrue(true)` in rund 30 Tests und die Zählungen statt Invarianten in `NistIsoQualityTest`; ComplianceWizardControllerTest nimmt in 13 Fällen 200 oder 302 hin; Voter-Tests fehlen (Einzelfunde zuerst als Testfall).
-- Etwa 570 statische Inline-Styles in Templates (Aufwand: mehrere Tage, nur beim Berühren der Seite in Komponenten und Klassen überführen) und 195 von 1014 Pfaden in Doku-Backticks, die es nicht mehr gibt (mit einem Prüflauf listen, dann je Datei bereinigen).
+- Etwa 570 statische Inline-Styles in Templates (Aufwand: mehrere Tage, nur beim Berühren der Seite in Komponenten und Klassen überführen); tote Pfade in Doku-Backticks sind bereinigt, `DocPathsExistContractTest` hält sie sauber (Archiv, ADRs, Entscheidungen und Specs bleiben als Geschichte unberührt).
 - Hartkodierte englische Oberflächentexte (rund 100, zum Beispiel in den Seiten zu Zuordnungen, Anforderungen, Gesundheit, Datenpannen) in Übersetzungsschlüssel überführen.
 - Englische Richtlinientexte (`policy_soc2.en`): zehn Texte noch deutsch. Zuordnungen ohne `confidence` (TISAX→ISO, TISAX→NIS-2). Fachliche Prüfung NIS-2 Art. 21(2)(d),(e) → BSI am Primärtext.
 - Umschreibungen (ae/oe/ue) in Quellcode-Prosa und Beispieldaten; Wortliste des Richtlinien-Vertragstests auf alle Übersetzungen ausweiten statt neuer Prüfung.

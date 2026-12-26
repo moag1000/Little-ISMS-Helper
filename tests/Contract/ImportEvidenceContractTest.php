@@ -47,7 +47,6 @@ final class ImportEvidenceContractTest extends KernelTestCase
         'App\Service\Import\BsiKompendiumXmlImporter' => 'global-catalogue (console, operator)',
         'App\Service\Import\BsiProfileXmlImporter' => 'global-catalogue (super admin on multi-org)',
         'App\Service\Import\CrossFrameworkMappingImporter' => 'global-catalogue',
-        'App\Service\Import\DoraRegisterOfInformationImporter' => 'tenant-data (console, --tenant required)',
         'App\Service\Import\GstoolXmlImporter' => 'tenant-data (ADMIN_OWN_TENANT; availability keeps the BIA floor)',
         'App\Service\Library\BsiKompendiumImporter' => 'global-catalogue (library, super admin)',
         'App\Service\Library\VdaIsaImporter' => 'global-catalogue (library, super admin)',

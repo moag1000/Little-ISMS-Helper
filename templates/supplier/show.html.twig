@@ -559,7 +559,7 @@
                        concentration risk. Details element is keyboard accessible.
                     #}
                     <details class="mb-3" {{ isCriticalIct ? 'open' : '' }}>
-                        <summary class="h5 mb-2" style="cursor: pointer;">
+                        <summary class="h5 mb-2 cursor-pointer">
                             <i class="fa-icon fa-icon--nav-process me-1" aria-hidden="true"></i>
                             {{ 'supplier.dora.advanced.subcontractors_title'|trans({}, 'suppliers') }}
                             {% if isCriticalIct %}
@@ -605,7 +605,7 @@
                     </details>
 
                     <details class="mb-3" {{ isCriticalIct ? 'open' : '' }}>
-                        <summary class="h5 mb-2" style="cursor: pointer;">
+                        <summary class="h5 mb-2 cursor-pointer">
                             <i class="fa-icon fa-icon--ui-logout me-1" aria-hidden="true"></i>
                             {{ 'supplier.dora.advanced.exit_strategy_title'|trans({}, 'suppliers') }}
                             {% if isCriticalIct %}

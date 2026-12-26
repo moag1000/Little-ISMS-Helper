@@ -98,13 +98,23 @@ the organisation's Entra directory and hands it over like any sender — `Eviden
 `SuggestionQueue::offer()`, so the same validation, dedup, queue, acceptance and 13-month ageing apply; there is no second
 path. It is off by default and switched on per organisation under Admin > Microsoft Entra ID (`Tenant.settings['entra']`, a
 switch block that a restore never brings in; the client secret is stored AEAD-encrypted and never shown again). The app
-registration needs one read-only application permission, `AuditLog.Read.All`. `GraphClient` is the only door: token at
-`login.microsoftonline.com`, then `GET /v1.0/reports/authenticationMethods/userRegistrationDetails` (paged, `@odata.nextLink`
-only while it stays on `graph.microsoft.com`). The rows are counted and dropped: the statement carries counts of member
-accounts and administrators with a registered second factor, no names. It counts registration, not enforcement (Conditional
-Access is another report) and says so. `ok` = every member account registered, otherwise `deviation`. Runs monthly
-(`app:evidence:entra-fetch`, 05:50 on the 1st) and on "Retrieve now"; a failure is kept as `last_error` (Microsoft's error
-code only) and audit-logged; every successful run is audit-logged with the counts (`evidence.entra_fetch`).
+registration needs read-only application permissions only, one per statement. `GraphClient` is the only door: token at
+`login.microsoftonline.com`, then `GET` on one of three fixed endpoints (`GraphClient::ENDPOINTS`, paged, `@odata.nextLink`
+only while it stays on `graph.microsoft.com`). Every statement belongs to its **own control**, set on the admin page; only
+statements with a control are fetched, so an organisation grants only what it uses. One failing statement (e.g. a permission
+not granted) stops only itself. Rows are counted and dropped; every statement carries numbers, no names or ids:
+
+| Statement | Endpoint, permission | Result |
+|---|---|---|
+| MFA registration (`mfa`) | `reports/authenticationMethods/userRegistrationDetails`, `AuditLog.Read.All` | member accounts and administrators with a registered second factor, guests counted only; `ok` = every member registered, else `deviation`. Registration, not enforcement. |
+| Conditional Access (`conditional_access`) | `identity/conditionalAccess/policies`, `Policy.Read.All` | enabled policies that require MFA for all users on all applications (report-only does not count), with how many have exclusions; `ok` if one exists, else `info` (Security Defaults, authentication strengths and per-user MFA are not recognised, so never `deviation`). |
+| Privileged roles (`privileged_roles`) | `roleManagement/directory/roleAssignments` filtered to Global Administrator, `RoleManagement.Read.Directory` | number of distinct principals with an active assignment (eligible PIM assignments not included); always `info`, an input for the access review. |
+
+Left out on purpose: inactive accounts (`signInActivity` needs `User.Read.All`, a broad read of all user data, plus an Entra ID
+P1/P2 licence) and a reconciliation of directory users against the organisation's persons (personal data without a norm need).
+Runs monthly (`app:evidence:entra-fetch`, 05:50 on the 1st) and on "Retrieve now"; a failure is kept as `last_error`
+(Microsoft's error code only) and audit-logged; every successful statement is audit-logged with its numbers (`evidence.entra_fetch`).
+Each statement has its own *source* text, so two statements mapped to the same control stand side by side.
 
 ## Status changes from the assistant (`record.transition`, #1207)
 

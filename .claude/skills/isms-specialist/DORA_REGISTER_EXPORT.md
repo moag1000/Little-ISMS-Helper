@@ -44,8 +44,12 @@ der Liste, doppelte Schlüssel, ungültige LEI nach GLEIF, Geschäftsregeln `v88
 ## Listen und Fassung
 
 `config/dora_roi/columns.csv` und `allowed_values.csv` stammen aus der EBA-Taxonomie **4.4.2**, Modul **DORA 1.1.0**
-(`SOURCE.md` dort). **Offen:** welche Fassung für den Stand 31.12.2026 gilt, bestätigt die Aufsicht (in 4.4.2 liegt
-zusätzlich `fws/dora/4.2` ohne Modul). Fassung ändern an einer Stelle: `DoraRoiCodeLists::MODULE_VERSION` und
+(`SOURCE.md` dort). **Geklärt (2026-12-26, Primärquelle BaFin):** Die BaFin-Seite
+„Informationsregister und Anzeigepflichten“ sagt: Stand ist der 31.12. des Vorjahres, Frist „bis spätestens zum 31. März“, und „Für den
+Einreichungszyklus 2027 sind keine Taxonomie-Änderungen vorgesehen“; verlinkt ist das EBA Reporting Framework 4.0 (DORA-Modul dort). Die Seite trägt
+kein Datum. Das Paket mit Modul 1.1.0 bleibt damit gültig. Einen eigenen Termin für 2027 nennt die Seite nicht, die BaFin teilt zu Jahresbeginn mit, ab
+wann sie Register annimmt. **Nachsehen:** Anfang Januar 2027 und vor jeder Einreichung auf der BaFin-Seite (Satz zur Taxonomie, Fenster) und bei der EBA unter
+Reporting Frameworks (DORA-Modul, neue 4.x-Fassung); ändert sich dort etwas, die Fassung ändern. In 4.4.2 liegt zusätzlich `fws/dora/4.2` ohne Modul. Fassung ändern an einer Stelle: `DoraRoiCodeLists::MODULE_VERSION` und
 `PACKAGE_MODULE_CODE`, dazu die Listen ersetzen. Hinweis zur möglichen Ablehnung eines ITS/RTS durch die Kommission:
 nur **S**, beobachten, nicht als Tatsache nennen.
 

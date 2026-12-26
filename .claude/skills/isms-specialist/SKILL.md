@@ -168,7 +168,7 @@ Methoden immer im Code nachlesen; maßgeblich sind `CLAUDE.md` und die Entity se
 - A.8.16: Monitoring activities
 - A.8.19: Installation of software on operational systems
 - A.8.23: Web filtering
-- A.8.24: Use of cryptography (Kryptoinventar-Register im Tool; PQC-Migration und TR-02102-Fristen: `bsi-specialist/references/BSI_KRYPTO_PQC.md`, EU-Fristen 2030/2035 belegt, TR-02102-Jahreszahlen dort noch unbestätigt)
+- A.8.24: Use of cryptography (Kryptoinventar-Register im Tool; PQC-Migration und TR-02102-Fristen: `.claude/skills/bsi-specialist/references/BSI_KRYPTO_PQC.md`, EU-Fristen 2030/2035 belegt, TR-02102-Jahreszahlen dort noch unbestätigt)
 - A.8.28: Secure coding
 
 ## BaFin Requirements Knowledge
