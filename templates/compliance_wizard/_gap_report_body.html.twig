@@ -26,7 +26,7 @@
                 <div class="small fw-semibold text-muted mb-2">
                     <i class="fa-icon fa-icon--ui-hourglass me-1" aria-hidden="true"></i>{{ 'gap_report.summary.total_effort'|trans({}, 'gap_report') }}
                 </div>
-                <div class="display-6 fw-bold">{{ total_effort_days|number_format(1, '.', ',') }}</div>
+                <div class="display-6 fw-bold">{{ total_effort_days|fa_number(1) }}</div>
                 <small class="text-muted">{{ 'gap_report.unit.person_days'|trans({}, 'gap_report') }}</small>
             {% endblock %}
         {% endembed %}
@@ -146,7 +146,7 @@
                         </td>
                         <td class="fa-table__cell fa-table__cell--num fw-semibold">
                             {% if row.effective_effort_days is not null %}
-                                {{ row.remaining_effort_days|number_format(1, '.', ',') }}
+                                {{ row.remaining_effort_days|fa_number(1) }}
                             {% else %}—{% endif %}
                         </td>
                         <td class="fa-table__cell fa-table__cell--center">

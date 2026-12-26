@@ -520,7 +520,7 @@
                 <div><dt>{{ 'location.map.col.risk'|trans({}, 'locations') }}</dt><dd>{% if site.riskBand == 'none' %}–{% else %}{{ site.score }} {{ risk_level_label(site.riskBand) }}{% endif %}</dd></div>
                 <div><dt>{{ 'location.map.col.assets'|trans({}, 'locations') }}</dt><dd>{{ site.assets }}</dd></div>
                 <div><dt>{{ 'location.map.col.incidents'|trans({}, 'locations') }}</dt><dd>{{ site.openIncidents }}</dd></div>
-                {% if money %}<div><dt>{{ 'location.map.export.col.ale'|trans({}, 'locations') }}</dt><dd>{{ (site.ale ?? 0)|number_format(0, ',', '.') }} €</dd></div>{% endif %}
+                {% if money %}<div><dt>{{ 'location.map.export.col.ale'|trans({}, 'locations') }}</dt><dd>{{ (site.ale ?? 0)|fa_money(0) }}</dd></div>{% endif %}
             </dl>
 
             {% if site.topRisks|length > 0 %}

@@ -264,11 +264,11 @@
                                 </tr>
                                 <tr>
                                     <th scope="row">{{ 'business_process.field.financial_impact_per_hour'|trans({}, 'business_process') }}</th>
-                                    <td>{{ business_process.financialImpactPerHour ? (business_process.financialImpactPerHour|number_format(2, ',', '.') ~ ' €') : '—' }}</td>
+                                    <td>{{ business_process.financialImpactPerHour ? (business_process.financialImpactPerHour|fa_money(2)) : '—' }}</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">{{ 'business_process.field.financial_impact_per_day'|trans({}, 'business_process') }}</th>
-                                    <td>{{ business_process.financialImpactPerDay ? (business_process.financialImpactPerDay|number_format(2, ',', '.') ~ ' €') : '—' }}</td>
+                                    <td>{{ business_process.financialImpactPerDay ? (business_process.financialImpactPerDay|fa_money(2)) : '—' }}</td>
                                 </tr>
                             {% endblock %}
                         {% endembed %}

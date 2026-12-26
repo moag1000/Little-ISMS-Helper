@@ -387,7 +387,7 @@
                         {% if incident.estimatedFinancialImpact %}
                             <div class="impact-item">
                                 <span class="label">{{ 'incident.field.estimated_financial_impact'|trans({}, 'incident') }}:</span>
-                                <span class="value"><strong>{{ incident.estimatedFinancialImpact|number_format(2) }} EUR</strong></span>
+                                <span class="value"><strong>{{ incident.estimatedFinancialImpact|fa_money(2) }}</strong></span>
                             </div>
                         {% endif %}
                         {% if incident.nationalAuthorityNotified %}
@@ -538,7 +538,7 @@
                             {% embed '_components/_card.html.twig' with { 'class': 'bg-body-secondary' } %}
                                 {% block card_body %}
                                     <div class="text-center">
-                                        <div class="fs-5 fw-bold">€{{ incident.calculateEstimatedFinancialImpact(24)|number_format(0) }}</div>
+                                        <div class="fs-5 fw-bold">{{ incident.calculateEstimatedFinancialImpact(24)|fa_money(0) }}</div>
                                         <small class="text-muted">{{ 'incident.bcm.est_impact_24h'|trans({}, 'incident') }}</small>
                                     </div>
                                 {% endblock %}

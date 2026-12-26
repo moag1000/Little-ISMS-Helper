@@ -41,7 +41,7 @@
         <tr><td>{{ (p ~ 'downtime.detected')|trans({}, 'incident') }}</td><td>{{ a.downtime.detected_at|fa_datetime }}</td></tr>
         <tr><td>{{ (p ~ 'downtime.resolved')|trans({}, 'incident') }}</td><td>{{ a.downtime.resolved_at ? a.downtime.resolved_at|fa_datetime : (p ~ 'downtime.ongoing')|trans({}, 'incident') }}</td></tr>
         <tr><td>{{ (p ~ 'downtime.total')|trans({}, 'incident') }}</td><td>{{ (p ~ 'downtime.hours')|trans({'%count%': a.downtime.actual_hours}, 'incident') }}{% if a.downtime.is_estimated %} · {{ (p ~ 'downtime.estimated')|trans({}, 'incident') }}{% endif %}</td></tr>
-        <tr><td>{{ (p ~ 'kpi.financial_impact')|trans({}, 'incident') }}</td><td>{{ a.financial_impact.total_eur|number_format(2, ',', '.') }} € ({{ (p ~ 'kpi.per_hour')|trans({'%amount%': a.financial_impact.per_hour_eur|number_format(2, ',', '.')}, 'incident') }})</td></tr>
+        <tr><td>{{ (p ~ 'kpi.financial_impact')|trans({}, 'incident') }}</td><td>{{ a.financial_impact.total_eur|fa_money(2) }} ({{ (p ~ 'kpi.per_hour')|trans({'%amount%': a.financial_impact.per_hour_eur|number_format(2, ',', '.')}, 'incident') }})</td></tr>
     </table>
 
     <h2>{{ (p ~ 'processes.title')|trans({}, 'incident') }}</h2>
@@ -63,7 +63,7 @@
                         <td>{{ process.process_name }}<br><small>{{ (p ~ 'processes.owner')|trans({'%owner%': process.process_owner ?: '—'}, 'incident') }}</small></td>
                         <td>{{ ('business_process.criticality.' ~ (process.criticality ?: 'unknown'))|trans({}, 'business_process') }}</td>
                         <td>{{ process.bia_data.rto_hours }} h{% if process.rto_violated %}<br><span class="danger">{{ (p ~ 'processes.violated')|trans({'%hours%': process.rto_compliance.excess_hours}, 'incident') }}</span>{% endif %}</td>
-                        <td>{{ process.financial_impact|number_format(2, ',', '.') }} €</td>
+                        <td>{{ process.financial_impact|fa_money(2) }}</td>
                         <td>{{ ('incident.severity.' ~ process.impact_severity)|trans({}, 'incident') }}</td>
                         <td class="{{ process.rto_violated ? 'danger' : 'ok' }}">{{ process.rto_violated ? process.rto_compliance.compliance_percentage : 100 }} %</td>
                     </tr>
@@ -100,7 +100,7 @@
         <table class="kv">
             <tr><td>{{ (p ~ 'history.incidents')|trans({}, 'incident') }}</td><td>{{ a.historical_context.total_past_incidents }}</td></tr>
             <tr><td>{{ (p ~ 'history.downtime')|trans({}, 'incident') }}</td><td>{{ (p ~ 'downtime.hours')|trans({'%count%': a.historical_context.total_past_downtime_hours}, 'incident') }}</td></tr>
-            <tr><td>{{ (p ~ 'history.loss')|trans({}, 'incident') }}</td><td>{{ a.historical_context.total_past_financial_loss_eur|number_format(2, ',', '.') }} €</td></tr>
+            <tr><td>{{ (p ~ 'history.loss')|trans({}, 'incident') }}</td><td>{{ a.historical_context.total_past_financial_loss_eur|fa_money(2) }}</td></tr>
             <tr><td>{{ (p ~ 'history.rto_violations')|trans({}, 'incident') }}</td><td>{{ a.historical_context.processes_with_rto_violations }}</td></tr>
         </table>
     {% endif %}

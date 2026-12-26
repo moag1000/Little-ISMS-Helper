@@ -121,7 +121,7 @@
                 <div class="detail-item">
                     <strong>{{ 'risk_treatment_plan.field.budget'|trans({}, 'risk_treatment_plan') }}:</strong>
                     {% if plan.budget %}
-                        {{ plan.budget|number_format(2, '.', ',') }} €
+                        {{ plan.budget|fa_money(2) }}
                     {% else %}
                         <span class="text-muted">{{ 'common.not_set'|trans({}, 'messages') }}</span>
                     {% endif %}
