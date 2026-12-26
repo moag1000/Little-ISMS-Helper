@@ -47,6 +47,14 @@
         }
     }) %}
 {% endif %}
+{% if form.doraContractReference is defined %}
+    {% set form_sections = form_sections|merge({
+        'dora_contract': {
+            'label': 'supplier.section.dora_contract'|trans({}, 'suppliers'),
+            'fields': ['doraContractReference', 'doraArrangementType', 'doraServiceType', 'doraAnnualCost', 'doraTerminationReason', 'doraNoticeDaysEntity', 'doraNoticeDaysProvider', 'doraGoverningLawCountry', 'doraServiceCountry', 'doraDataStored', 'doraDataStorageCountry', 'doraDataManagementCountry', 'doraDataSensitivity', 'doraReliance', 'doraSupportedFunctions']
+        }
+    }) %}
+{% endif %}
 {% if is_module_active('lksg') %}
     {% set form_sections = form_sections|merge({
         'lksg': {

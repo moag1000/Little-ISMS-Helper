@@ -82,6 +82,24 @@ final class OwnerPickerAdoptionTest extends KernelTestCase
     }
 
     #[Test]
+    public function supplierFormShowsDoraContractFieldsOnlyToDoraOrganisations(): void
+    {
+        $context = static::getContainer()->get(\App\Service\TenantContext::class);
+        if (!static::getContainer()->get(\App\Service\ModuleConfigurationService::class)->isModuleActive('nis2_dora')) {
+            self::markTestSkipped('nis2_dora is not active in this setup (config/active_modules.yaml).');
+        }
+        $tenant = new \App\Entity\Tenant();
+        (new \ReflectionProperty(\App\Entity\Tenant::class, 'id'))->setValue($tenant, 999001);
+        $context->setCurrentTenant($tenant);
+        self::assertFalse($this->formFactory->create(\App\Form\SupplierType::class, new \App\Entity\Supplier(), ['csrf_protection' => false])->has('doraContractReference'));
+
+        $tenant->setDoraEntityCategory(\App\Entity\Tenant::DORA_FINANCIAL_ENTITY);
+        $form = $this->formFactory->create(\App\Form\SupplierType::class, new \App\Entity\Supplier(), ['csrf_protection' => false]);
+        self::assertTrue($form->has('doraContractReference'));
+        self::assertTrue($form->has('doraSupportedFunctions'));
+    }
+
+    #[Test]
     public function riskFormExposesRiskOwnerClusterWithoutLegacy(): void
     {
         $form = $this->formFactory->create(RiskType::class, new Risk(), [

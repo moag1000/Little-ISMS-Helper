@@ -61,8 +61,8 @@
     {% include 'location/_view_switch.html.twig' with { active: 'map' } %}
 
     <div class="location-map__kpis">
-        {% for _key in _lens_kpis[lens] %}
-            {{ _kpi_tile.render(_key, { href: _key == 'fte_saved_days' ? path('analytics_fte_index') : null }) }}
+        {% for _kpiKey in _lens_kpis[lens] %}
+            {{ _kpi_tile.render(_kpiKey, { href: _kpiKey == 'fte_saved_days' ? path('analytics_fte_index') : null }) }}
         {% endfor %}
         {% if lens == 'owner' and _sites|length > 3 %}
             {# Many own sites: one tile instead of a wall; the table lists each site. #}

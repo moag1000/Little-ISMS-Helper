@@ -142,7 +142,7 @@ quick_fix:
         confirm_destructive: 'Also allow destructive changes (DROP) — possible data loss. A snapshot is taken first.'
     settings:
         title: 'Quick Fix'
-        description: 'Controls the public fallback page shown on schema mismatch instead of a 500 error.'
+        description: 'Quick-fix is the repair page after updates: if a database step is missing after an update, it appears instead of an error page and guides you through the repair. Here you control when it can be reached and what runs automatically after an update.'
         fallback_ui_enabled:
             label: 'Fallback UI enabled'
             help: 'When disabled, schema errors return a standard 500 page. Recommended for audit-critical production.'

@@ -11,6 +11,7 @@ use App\Repository\Authority\DoraRegisterOfInformationRepository;
 use App\Repository\BusinessProcessRepository;
 use App\Repository\SupplierRepository;
 use App\Service\Authority\DoraRoiCodeLists;
+use App\Service\Authority\DoraRoiContractTables;
 use App\Service\Authority\DoraRoiCsvExporter;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -52,7 +53,7 @@ final class DoraRoiCsvExporterTest extends TestCase
 
     private function exporter(): DoraRoiCsvExporter
     {
-        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists, $this->registers, $this->processes);
+        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists, $this->registers, $this->processes, new DoraRoiContractTables($this->lists));
     }
 
     private function supplier(string $name, ?string $lei, ?string $country = 'IE'): Supplier
@@ -277,5 +278,51 @@ final class DoraRoiCsvExporterTest extends TestCase
             self::assertNotContains($reason . ':Payments', $reasons);
         }
         self::assertNotContains('template_not_filled', array_column(array_filter($build['gaps'], static fn (array $g): bool => $g['template'] === 'B_06.01'), 'reason'));
+    }
+
+    #[Test]
+    public function contractRowsComeFromTheSupplierAndGapsNameWhatIsMissing(): void
+    {
+        $function = (new BusinessProcess())->setName('Payments')->setRto(4)->setRpo(4)->setDoraFunction(true)->setDoraCriticalOrImportant(true);
+        $full = $this->supplier('Cloud Inc', '5493001KJTIIGC8Y1R12')
+            ->setDoraContractReference('C-1')->setDoraArrangementType('eba_CO:x1')->setDoraAnnualCost('12000.40')
+            ->setDoraServiceType('eba_TA:S19')->setContractStartDate(new DateTimeImmutable('2024-01-01'))
+            ->setDoraNoticeDaysEntity(90)->setDoraNoticeDaysProvider(180)->setDoraGoverningLawCountry('DE')
+            ->setDoraServiceCountry('IE')->setDoraDataStored(true)->setDoraDataStorageCountry('IE')
+            ->setDoraDataManagementCountry('IE')->setDoraDataSensitivity('high')->setDoraReliance('material')
+            ->addDoraSupportedFunction($function);
+        $bare = $this->supplier('Bare Ltd', '529900T8BM49AURSDO66');
+        $this->supplierRepo = $this->createMock(SupplierRepository::class);
+        $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([$full, $bare]);
+
+        $build = $this->exporter()->build($this->tenant);
+
+        self::assertSame('eba_CO:x1', $build['tables']['B_02.01'][0]['c0020']);
+        self::assertSame('12000', $build['tables']['B_02.01'][0]['c0050']);
+        $row = $build['tables']['B_02.02'][0];
+        self::assertSame('C-1', $row['c0010']);
+        self::assertSame('9999-12-31', $row['c0080'], 'unlimited contract');
+        self::assertSame('eba_BT:x28', $row['c0140']);
+        self::assertSame('eba_ZZ:x793', $row['c0170']);
+        self::assertSame('eba_ZZ:x796', $row['c0180']);
+        self::assertSame('eba_GA:IE', $row['c0130']);
+        self::assertSame('eba_ZZ:x839', $build['tables']['B_04.01'][0]['c0030']);
+        self::assertCount(1, $build['tables']['B_03.02']);
+        $reasons = array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $build['gaps']);
+        self::assertContains('missing_contract_reference:Bare Ltd', $reasons);
+        self::assertNotContains('missing_critical_contract_field:Cloud Inc', $reasons);
+        self::assertNotContains('missing_supported_function:Cloud Inc', $reasons);
+
+        $full->setDoraReliance(null)->setDoraDataSensitivity(null);
+        $reasons = array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $this->exporter()->build($this->tenant)['gaps']);
+        self::assertContains('missing_critical_contract_field:Cloud Inc', $reasons, 'critical function demands the reliance level');
+    }
+
+    #[Test]
+    public function supplierContractConstantsEqualTheTaxonomyLists(): void
+    {
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.01', 'c0020')), Supplier::DORA_ARRANGEMENT_TYPES);
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.02', 'c0060')), Supplier::DORA_SERVICE_TYPES);
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.02', 'c0090')), Supplier::DORA_TERMINATION_REASONS);
     }
 }

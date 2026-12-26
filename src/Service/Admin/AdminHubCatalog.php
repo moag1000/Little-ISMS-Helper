@@ -348,15 +348,6 @@ final class AdminHubCatalog
                         'route' => 'monitoring_audit_log',
                         'requiredAttribute' => 'ADMIN_OWN_TENANT',
                     ],
-                    // scope: own-tenant view of workflow YAML definitions (read-only)
-                    [
-                        'key' => 'workflow_definitions',
-                        'icon' => 'fa-icon--nav-workflow',
-                        'label' => 'admin.hub.module.workflow_definitions.label',
-                        'description' => 'admin.hub.module.workflow_definitions.desc',
-                        'route' => 'app_workflow_definitions',
-                        'requiredAttribute' => 'ADMIN_OWN_TENANT',
-                    ],
                     // scope: own-tenant workflow overlay configuration
                     [
                         'key' => 'workflow_overlay',

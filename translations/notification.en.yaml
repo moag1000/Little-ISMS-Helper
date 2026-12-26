@@ -170,7 +170,7 @@ notification:
     # Sprint 6b: Template gallery
     template:
         index:
-            title: 'Tier-1 Templates'
+            title: 'Template gallery'
             subtitle: 'Pre-configured notification rules for common compliance scenarios. Apply and customise.'
         category:
             incident: 'Incidents'
