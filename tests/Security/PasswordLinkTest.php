@@ -75,7 +75,6 @@ final class PasswordLinkTest extends WebTestCase
         $user = $this->user('local');
         $this->links->invite($user, 'admin');
         $first = $this->tokenFromMail();
-        self::getContainer()->get('mailer.message_logger_listener')->reset();
         $this->links->invite($user, 'admin');
         $second = $this->tokenFromMail();
 
@@ -178,9 +177,8 @@ final class PasswordLinkTest extends WebTestCase
     {
         $user = $this->user('local');
         $this->links->invite($user, 'admin');
-        self::getContainer()->get('mailer.message_logger_listener')->reset();
         $this->links->requestReset($user->getEmail());
-        self::assertCount(1, self::getMailerMessages());
+        self::assertCount(2, self::getMailerMessages(), 'the invitation and the reset');
     }
 
     private function tenant(): Tenant
