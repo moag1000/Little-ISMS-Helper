@@ -431,7 +431,7 @@ inbox:
 alva_hint:
     kritis_operator_readiness:
         title: 'KRITIS readiness gap: IT security policy missing'
-        body: '%tenant_name% is a KRITIS operator without an approved IT security policy. BSIG § 8a / KRITIS-Dachgesetz require it as minimum evidence.'
+        body: '%tenant_name% is a KRITIS operator without an approved IT security policy. BSIG §§ 30, 31 / KRITIS-Dachgesetz require it as minimum evidence.'
         cta_label: 'Open BSI wizard'
         dismiss_label: 'Not now'
     konzern_ciso_drift_alert:

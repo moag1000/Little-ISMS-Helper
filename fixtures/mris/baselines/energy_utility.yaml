@@ -61,12 +61,12 @@ baseline:
       reason_en: 'KEV patch latency in OT mostly constrained — compensating measures mandatory (network segmentation).'
     MHC-10:
       target: managed
-      reason: 'CCM für KRITIS-Nachweise alle 2 Jahre. BNetzA-Audit + IT-Sicherheitskatalog-Konformität.'
-      reason_en: 'CCM for KRITIS attestation every 2 years. BNetzA audit + IT security catalogue conformance.'
+      reason: 'CCM für KRITIS-Nachweise alle 3 Jahre. BNetzA-Audit + IT-Sicherheitskatalog-Konformität.'
+      reason_en: 'CCM for KRITIS attestation every 3 years. BNetzA audit + IT security catalogue conformance.'
     MHC-11:
       target: managed
-      reason: 'IR + 24/7-Bereitschaft Pflicht. Meldepflicht KRITIS § 8b BSIG + NIS2 Art. 23.'
-      reason_en: 'IR + 24/7 readiness mandatory. Reporting obligation KRITIS § 8b BSIG + NIS2 Art. 23.'
+      reason: 'IR + 24/7-Bereitschaft Pflicht. Meldepflicht KRITIS BSIG § 32 + NIS2 Art. 23.'
+      reason_en: 'IR + 24/7 readiness mandatory. Reporting obligation KRITIS BSIG § 32 + NIS2 Art. 23.'
     MHC-12:
       target: defined
       reason: 'Pen-Test KRITIS-pflichtig + OT-spezifisch (IEC 62443-Zonen-Test).'

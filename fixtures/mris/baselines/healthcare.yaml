@@ -7,14 +7,14 @@ baseline:
   description: |
     Pre-Konfiguration für Gesundheitseinrichtungen — Krankenhäuser,
     Medizinische Versorgungszentren (MVZ), Medizinische Dienstleister
-    (MDV). Anker: KHZG (KritischeKrankenhausverordnung), KRITIS § 8a
+    (MDV). Anker: KHZG (KritischeKrankenhausverordnung), KRITIS BSIG §§ 30, 31
     BSIG (ab 30.000 Behandlungsfälle/Jahr), MDR (für Medizinprodukte),
     NIS2 Annex I "Gesundheit", DSGVO Art. 9 (Gesundheitsdaten = besondere
     Kategorie). 24/7-Verfügbarkeit ist Patientensicherheit.
   description_en: |
     Pre-configuration for healthcare providers — hospitals, medical
     care centres (MVZ), medical service providers (MDV). Anchors: KHZG
-    (Hospital Future Act / Critical Hospital Regulation), KRITIS § 8a
+    (Hospital Future Act / Critical Hospital Regulation), KRITIS BSIG §§ 30, 31
     BSIG (from 30,000 treatment cases/year), MDR (for medical devices),
     NIS2 Annex I "Health", GDPR Art. 9 (health data = special category).
     24/7 availability equals patient safety.
@@ -61,8 +61,8 @@ baseline:
       reason_en: 'KEV patch latency < 7 days for medical IT — KHZG audit topic.'
     MHC-10:
       target: defined
-      reason: 'CCM für KRITIS-Nachweise (alle 2 Jahre). Policy-as-Code für Standard-Klinik-Stack.'
-      reason_en: 'CCM for KRITIS attestation (every 2 years). Policy-as-code for standard hospital stack.'
+      reason: 'CCM für KRITIS-Nachweise (alle 3 Jahre). Policy-as-Code für Standard-Klinik-Stack.'
+      reason_en: 'CCM for KRITIS attestation (every 3 years). Policy-as-code for standard hospital stack.'
     MHC-11:
       target: managed
       reason: 'IR + 24/7 Bereitschaft Pflicht. Meldepflicht NIS2 Art. 23 (24h/72h/30d).'

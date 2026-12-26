@@ -431,7 +431,7 @@ inbox:
 alva_hint:
     kritis_operator_readiness:
         title: 'KRITIS-Pflicht: IT-Sicherheitsleitlinie fehlt'
-        body: '%tenant_name% ist KRITIS-Betreiber ohne genehmigte IT-Sicherheitsleitlinie. BSIG § 8a / KRITIS-Dachgesetz fordern sie als Mindestnachweis.'
+        body: '%tenant_name% ist KRITIS-Betreiber ohne genehmigte IT-Sicherheitsleitlinie. BSIG §§ 30, 31 / KRITIS-Dachgesetz fordern sie als Mindestnachweis.'
         cta_label: 'BSI-Wizard starten'
         dismiss_label: 'Nicht jetzt'
     konzern_ciso_drift_alert:
