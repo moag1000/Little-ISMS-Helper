@@ -173,4 +173,24 @@ final class MyDayControllerTest extends WebTestCase
         $overdue = $this->client->request('GET', '/en/my-day');
         self::assertCount(1, $overdue->filter('a[href*="review_overdue=1"]'));
     }
+
+    /**
+     * Days are calendar days: due today is "due today" and not overdue, due in four days is 4 all day long
+     * (it was seconds to midnight / 86400, so 3 most of the day and "overdue" on the due day itself).
+     */
+    #[Test]
+    public function reviewDaysCountCalendarDaysAndDueTodayIsNotOverdue(): void
+    {
+        $this->risk->setStatus(RiskStatus::Assessed)->setRiskOwner($this->owner);
+        $this->risk->setReviewDate(new DateTimeImmutable('today'));
+        $this->em->flush();
+        $this->client->loginUser($this->owner);
+        $today = $this->client->request('GET', '/en/my-day')->text();
+        self::assertStringContainsString('due today', $today);
+        self::assertStringNotContainsString('overdue', str_replace('Review overdue', '', $today), 'due today is not overdue');
+
+        $this->risk->setReviewDate(new DateTimeImmutable('today +4 days'));
+        $this->em->flush();
+        self::assertStringContainsString('due in 4 d', $this->client->request('GET', '/en/my-day')->text());
+    }
 }

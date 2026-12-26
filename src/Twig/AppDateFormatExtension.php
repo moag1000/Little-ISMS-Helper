@@ -22,6 +22,7 @@ use Twig\TwigFilter;
  * Usage:
  *   {{ entity.createdAt|fa_date }}      → "31.12.2024" (default 'd.m.Y')
  *   {{ item.dueDate|fa_day }}           → day of a deadline that may be a date or a timestamp (timestamps zoned)
+ *   {{ item.dueDate|fa_days_until }}    → whole calendar days from today to that day in the organisation's zone (0 today, negative overdue)
  *   {{ entity.createdAt|fa_datetime }}  → "31.12.2024 23:59" (default 'd.m.Y H:i')
  *   {{ log.createdAt|fa_datetime(true) }} → "31.12.2024 23:59:58" (seconds, audit trails)
  *   {{ log.createdAt|fa_time }}         → "23:59" (time of a timestamp, zone applied; fa_time(true) with seconds)
@@ -60,6 +61,7 @@ final class AppDateFormatExtension extends AbstractExtension implements ResetInt
             new TwigFilter('fa_date', $this->formatDate(...)),
             new TwigFilter('fa_datetime', $this->formatDateTime(...)),
             new TwigFilter('fa_day', $this->formatDay(...)),
+            new TwigFilter('fa_days_until', $this->daysUntil(...)),
             new TwigFilter('fa_time', $this->formatTime(...)),
             new TwigFilter('fa_month', $this->formatMonth(...)),
         ];
@@ -91,6 +93,27 @@ final class AppDateFormatExtension extends AbstractExtension implements ResetInt
         }
 
         return $date->format($this->format('date_format', self::DEFAULT_DATE_FORMAT));
+    }
+
+    /**
+     * Calendar days from today to the day of a deadline (same day rules as formatDay), in the organisation's
+     * zone: 0 is today, negative is overdue. Not seconds divided by 86400: a date due tomorrow is "1 day"
+     * all day long, and a date due today is not overdue. null for an empty value.
+     */
+    public function daysUntil(mixed $value, ?\DateTimeInterface $now = null): ?int
+    {
+        $date = $this->toDate($value);
+        if ($date === null) {
+            return null;
+        }
+        if ($date->format('H:i:s') !== '00:00:00') {
+            $date = $this->zoned($date) ?? $date;
+        }
+        $today = $this->zoned($now ?? new \DateTimeImmutable('now')) ?? new \DateTimeImmutable('now');
+        $due = new \DateTimeImmutable($date->format('Y-m-d'), new \DateTimeZone('UTC'));
+        $current = new \DateTimeImmutable($today->format('Y-m-d'), new \DateTimeZone('UTC'));
+
+        return (int) $current->diff($due)->format('%r%a');
     }
 
     /** @param bool $seconds add seconds to the configured time part (audit trails, token use) */

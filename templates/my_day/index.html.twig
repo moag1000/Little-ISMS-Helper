@@ -198,11 +198,14 @@
                                             {% else %}{{ 'my_day.item.hours_left'|trans({'%hours%': hoursLeft}, 'my_day') }}{% endif %}
                                         </small>
                                     {% else %}
-                                        {% set daysAbs = (secsLeft / 86400)|abs|round(0, 'floor') %}
-                                        <small class="d-block {{ overdue ? 'text-danger fw-semibold' : 'text-muted' }}">
+                                        {# Calendar days in the organisation's zone: due today is not overdue, due tomorrow is "1 day" all day. #}
+                                        {% set daysLeft = item.due_date|fa_days_until %}
+                                        {% set dayOverdue = daysLeft < 0 %}
+                                        <small class="d-block {{ dayOverdue ? 'text-danger fw-semibold' : 'text-muted' }}">
                                             {{ item.due_date|fa_day }} —
-                                            {% if overdue %}{{ 'my_day.item.overdue_by'|trans({'%days%': daysAbs}, 'my_day') }}
-                                            {% else %}{{ 'my_day.item.due_in'|trans({'%days%': daysAbs}, 'my_day') }}{% endif %}
+                                            {% if dayOverdue %}{{ 'my_day.item.overdue_by'|trans({'%days%': -daysLeft}, 'my_day') }}
+                                            {% elseif daysLeft == 0 %}{{ 'my_day.item.due_today'|trans({}, 'my_day') }}
+                                            {% else %}{{ 'my_day.item.due_in'|trans({'%days%': daysLeft}, 'my_day') }}{% endif %}
                                         </small>
                                     {% endif %}
                                 {% endif %}

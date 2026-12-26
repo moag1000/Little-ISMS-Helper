@@ -395,7 +395,9 @@ admin:
             mfa_policy_title: 'MFA requirement'
             mfa_policy_hint: 'MFA per role: set below who has to set up a second factor (NIS2 Art. 21(2)(j)).'
             mfa_roles: 'Roles that need MFA'
-            mfa_roles_help: 'Everyone who holds one of the chosen roles (also through the role hierarchy) sets up a second factor at the next sign-in before they can go on working. Check first that you have one yourself and tell the people concerned (NIS2 Art. 21(2)(j), ISO 27001 A.8.5). Leave empty to switch the requirement off.'
+            mfa_roles_help: 'Everyone who holds one of the chosen roles (also through the role hierarchy) has to set up a second factor. The requirement applies immediately after saving, running sessions included: on the next page view, affected people without a second factor are sent to set one up and can go on working only afterwards. The numbers behind the roles show who is affected. Check first that you have one yourself and tell the people concerned (NIS2 Art. 21(2)(j), ISO 27001 A.8.5). Leave empty to switch the requirement off.'
+            mfa_role_count: '%role% (%count% active accounts without a second factor)'
+            mfa_self_missing: 'You have not set up a second factor yourself. If you choose one of your roles, you are sent to set one up immediately after saving, and this setting is reachable again only afterwards.'
             mfa_role:
                 ROLE_SUPER_ADMIN: 'Super admin'
                 ROLE_ADMIN: 'Administrator'

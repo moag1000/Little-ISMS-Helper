@@ -131,6 +131,9 @@ final class ComplianceReportPagesTest extends WebTestCase
 
     private function profiledGet(string $url): void
     {
+        // Warm up first: the navigation list of active frameworks is cached for minutes (cache.app), so a request
+        // later in a long shard run would otherwise count its refill and miss the budget by a few reads.
+        $this->client->request('GET', $url);
         $this->client->enableProfiler();
         // the debug stack outlives requests inside one test process: remember where this request starts
         $this->queriesBefore = count(static::getContainer()->get('doctrine.debug_data_holder')->getData()['default'] ?? []);
