@@ -107,11 +107,13 @@ final class AuditChainMonitorTest extends KernelTestCase
     public function aMissingKeyIsAnAlertInProductionForTheOperatorOnly(): void
     {
         $off = new AuditLogIntegrityService($this->em, '');
+        // No chain status of the shared settings table: another test of the run may have left one for id 1.
+        $noStatus = $this->createStub(SystemSettingsRepository::class);
 
-        $production = new AuditChainMonitor($off, $this->settings, 'prod');
+        $production = new AuditChainMonitor($off, $noStatus, 'prod');
         self::assertSame('key_missing', $production->alertFor(1, false, true)['reason'] ?? null);
         self::assertNull($production->alertFor(1, false, false));
-        self::assertNull((new AuditChainMonitor($off, $this->settings, 'dev'))->alertFor(1, false, true));
+        self::assertNull((new AuditChainMonitor($off, $noStatus, 'dev'))->alertFor(1, false, true));
     }
 
     private function tenant(string $suffix): Tenant
