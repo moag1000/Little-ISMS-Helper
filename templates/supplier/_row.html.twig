@@ -32,7 +32,7 @@
         {% include '_components/_badge.html.twig' with { variant: _criticality.tone, content: _criticality.label } %}
     </td>
     <td>
-        <span class="{{ badge_status(supplier.status) }}">{{ supplier.status }}</span>
+        <span class="{{ badge_status(supplier.status) }}">{{ supplier.status|status_label }}</span>
     </td>
     <td>
         {% include '_components/_badge.html.twig' with {

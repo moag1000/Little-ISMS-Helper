@@ -172,7 +172,7 @@
                                 <span class="isms-risk-score__component-label">{{ 'risk.assessment.impact'|trans({}, 'risk') }}</span>
                                 <span class="isms-risk-score__component-value">{{ risk.impact }}/5</span>
                             </div>
-                            <div class="isms-risk-score__level">{{ riskClass }}</div>
+                            <div class="isms-risk-score__level">{{ riskClass|status_label }}</div>
                         </div>
                     </div>
                 </div>
@@ -194,7 +194,7 @@
                                 <span class="isms-risk-score__component-label">{{ 'risk.assessment.impact'|trans({}, 'risk') }}</span>
                                 <span class="isms-risk-score__component-value">{{ risk.residualImpact }}/5</span>
                             </div>
-                            <div class="isms-risk-score__level">{{ residualClass }}</div>
+                            <div class="isms-risk-score__level">{{ residualClass|status_label }}</div>
                         </div>
                     </div>
                 </div>

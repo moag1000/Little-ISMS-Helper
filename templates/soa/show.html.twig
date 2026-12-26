@@ -270,7 +270,7 @@
             {% for training in control.trainings %}
                 <div class="data-reuse-item">
                     <strong>{{ training.title }}</strong>
-                    <span class="{{ badge_status(training.status) }}">{{ training.status|upper }}</span>
+                    <span class="{{ badge_status(training.status) }}">{{ training.status|status_label }}</span>
                     {% if training.completionDate %}
                         <small>Abgeschlossen: {{ training.completionDate|fa_date }}</small>
                     {% endif %}

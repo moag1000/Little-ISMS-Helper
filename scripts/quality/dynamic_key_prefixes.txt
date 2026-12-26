@@ -169,7 +169,7 @@ import_session.status	1
 incident	1
 incident.bcm_impact_page	1
 incident.bcm_impact_page.level	1
-incident.category	4
+incident.category	5
 incident.nis2_category	1
 incident.nis2_compliance	1
 incident.nis2_reason	1

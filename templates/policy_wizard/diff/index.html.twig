@@ -233,7 +233,7 @@
                                 } %}
                                 <code class="ms-2">{{ section.sectionKey }}</code>
                             </span>
-                            <small class="text-muted">{{ section.status }}</small>
+                            <small class="text-muted">{{ section.status|status_label }}</small>
                         </li>
                     {% endfor %}
                     {% for section in diff.sectionsRemoved %}
@@ -245,7 +245,7 @@
                                 } %}
                                 <code class="ms-2">{{ section.sectionKey }}</code>
                             </span>
-                            <small class="text-muted">{{ section.status }}</small>
+                            <small class="text-muted">{{ section.status|status_label }}</small>
                         </li>
                     {% endfor %}
                     {% for row in diff.sectionsModified %}

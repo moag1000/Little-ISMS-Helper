@@ -149,7 +149,7 @@
                             {% include '_components/_badge.html.twig' with { variant: variant, content: label } %}
                         </td>
                         <td class="fa-table__cell">{{ asset.effectiveOwner ?? '—' }}</td>
-                        <td class="fa-table__cell">{{ asset.status|default('Active') }}</td>
+                        <td class="fa-table__cell">{{ (asset.status|default('active'))|status_label }}</td>
                     </tr>
                     {% endfor %}
                 {% endblock %}

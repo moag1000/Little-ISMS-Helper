@@ -31,6 +31,6 @@
         {% elseif not noDot %}
             <span class="fa-status-pill__dot" aria-hidden="true"></span>
         {% endif %}
-        <span class="fa-status-pill__label">{{ label }}</span>
+        <span class="fa-status-pill__label">{{ label|status_label(true) }}</span>
     </span>
 {% endmacro %}
