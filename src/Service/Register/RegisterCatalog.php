@@ -118,7 +118,7 @@ final class RegisterCatalog
     {
         return (int) $this->entityManager->createQueryBuilder()
             ->select('COUNT(x.id)')
-            ->from($class, 'x')
+            ->from(\App\Util\Param::classString($class), 'x')
             ->where('x.tenant = :tenant')
             ->setParameter('tenant', $tenant)
             ->getQuery()

@@ -254,7 +254,7 @@ class ApiResourceGateway
      */
     private static function tenantOwned(string $class): bool
     {
-        $reflection = new \ReflectionClass($class);
+        $reflection = new \ReflectionClass(\App\Util\Param::classString($class));
 
         return $reflection->hasMethod('getTenant') && $reflection->hasMethod('setTenant');
     }

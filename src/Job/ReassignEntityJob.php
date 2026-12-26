@@ -88,7 +88,7 @@ final class ReassignEntityJob implements AsyncJobInterface
 
         try {
             $ctx->message(sprintf('Loading %s#%d…', $entityType, $entityId));
-            $entity = $this->entityManager->find($fqcn, $entityId);
+            $entity = $this->entityManager->find(\App\Util\Param::classString($fqcn), $entityId);
             if ($entity === null) {
                 // @intentional-assertion: entity missing — likely deleted between submit and dispatch
                 throw new \RuntimeException(sprintf(
@@ -196,7 +196,7 @@ final class ReassignEntityJob implements AsyncJobInterface
                         }
                         $i++;
                         $preview[] = [
-                            'id' => method_exists($entity, 'getId') ? (int) $entity->getId() : null,
+                            'id' => is_object($entity) && method_exists($entity, 'getId') ? (int) $entity->getId() : null,
                             'label' => $this->bestLabel($entity),
                         ];
                     }

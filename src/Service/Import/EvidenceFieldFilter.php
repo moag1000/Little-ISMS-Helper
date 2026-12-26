@@ -18,10 +18,10 @@ use App\Service\WriteRule\WriteRules;
  */
 final class EvidenceFieldFilter
 {
-    /** @var array<class-string, list<string>> */
+    /** @var array<string, list<string>> */
     private static array $cache = [];
 
-    /** @var array<class-string, list<string>> */
+    /** @var array<string, list<string>> */
     private static array $importableCache = [];
 
     /** @return list<string> */

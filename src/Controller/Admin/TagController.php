@@ -187,7 +187,7 @@ final class TagController extends AbstractController
             );
         }
 
-        $repository = $this->entityManager->getRepository($fqcn);
+        $repository = $this->entityManager->getRepository(\App\Util\Param::classString($fqcn));
         $entities = $repository->findBy(['id' => $entityIds]);
 
         if ($entities === []) {

@@ -87,16 +87,16 @@ class DeletionPolicy
         TrainingParticipation::class => 'completedAt',
     ];
 
-    /** @var array<class-string, list<string>> end-state places per class */
+    /** @var array<string, list<string>> end-state places per class */
     private array $endStates = [];
 
-    /** @var array<class-string, ?WorkflowInterface> */
+    /** @var array<string, ?WorkflowInterface> */
     private array $workflows = [];
 
     /** @var list<class-string>|null */
     private ?array $evidenceClasses = null;
 
-    /** @var array<class-string, list<array{class: class-string, field: string}>> */
+    /** @var array<string, list<array{class: class-string, field: string}>> */
     private array $children = [];
 
     public function __construct(
@@ -272,7 +272,7 @@ class DeletionPolicy
         }
         $query = $this->entityManager->createQueryBuilder()
             ->select('COUNT(c)')
-            ->from($childClass, 'c')
+            ->from(\App\Util\Param::classString($childClass), 'c')
             ->where(sprintf('c.%s = :record', $field))
             ->setParameter('record', $record);
         $doneField = self::EVIDENCE_ONCE_SET[$childClass] ?? null;

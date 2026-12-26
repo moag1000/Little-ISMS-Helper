@@ -360,7 +360,7 @@ final class DataImportService
             if (!is_array($yaml)) {
                 continue;
             }
-            $entity = $this->entityManager->find($t->getEntityClass(), $t->getEntityId());
+            $entity = $this->entityManager->find(\App\Util\Param::classString($t->getEntityClass()), $t->getEntityId());
             if ($entity === null) {
                 continue;
             }
@@ -576,7 +576,7 @@ final class DataImportService
                     if ($tenant && method_exists($entity, 'getTenant')) {
                         $criteria['tenant'] = $tenant;
                     }
-                    $existing = $this->entityManager->getRepository($entityClass)->findOneBy($criteria);
+                    $existing = $this->entityManager->getRepository(\App\Util\Param::classString($entityClass))->findOneBy($criteria);
                     if ($existing !== null) {
                         $this->createEntity($entityClass, $entityData, $existing);
                         $keyLabel = is_scalar($keyValue) ? (string) $keyValue : '#' . (method_exists($keyValue, 'getId') ? (string) $keyValue->getId() : '?');
@@ -718,14 +718,14 @@ final class DataImportService
             // werfen.
             $trackTenant = $ctx['tenant'] ?? null;
             if ($trackTenant !== null && $trackTenant->getId() !== null) {
-                $managedTenant = $this->entityManager->find(get_class($trackTenant), $trackTenant->getId());
+                $managedTenant = $this->entityManager->find($trackTenant::class, $trackTenant->getId());
                 if ($managedTenant !== null) {
                     $trackTenant = $managedTenant;
                 }
             }
             $trackUser = $ctx['importedBy'] ?? null;
-            if ($trackUser !== null && method_exists($trackUser, 'getId') && $trackUser->getId() !== null) {
-                $managedUser = $this->entityManager->find(get_class($trackUser), $trackUser->getId());
+            if (is_object($trackUser) && method_exists($trackUser, 'getId') && $trackUser->getId() !== null) {
+                $managedUser = $this->entityManager->find($trackUser::class, $trackUser->getId());
                 if ($managedUser !== null) {
                     $trackUser = $managedUser;
                 }
@@ -804,7 +804,7 @@ final class DataImportService
         // zurückgesetzt + Entity übersprungen, dann mit Entity#N+1 weiter.
         foreach ($trackedImports as $track) {
             try {
-                $entity = $this->entityManager->find($track->getEntityClass(), $track->getEntityId());
+                $entity = $this->entityManager->find(\App\Util\Param::classString($track->getEntityClass()), $track->getEntityId());
                 if ($entity !== null) {
                     $this->entityManager->remove($entity);
                 }
@@ -1002,7 +1002,7 @@ final class DataImportService
             return null;
         }
 
-        $entity = $this->entityManager->getRepository($entityClass)->findOneBy([$keyField => $key]);
+        $entity = $this->entityManager->getRepository(\App\Util\Param::classString($entityClass))->findOneBy([$keyField => $key]);
         if ($entity === null) {
             $this->addLog("Reference not found: {$entityClass}.{$keyField} = '{$key}' (from '{$value}')");
             $this->unresolvedRefs[] = $value;
@@ -1276,7 +1276,7 @@ final class DataImportService
                 continue;
             }
 
-            $repository = $this->entityManager->getRepository($entityClass);
+            $repository = $this->entityManager->getRepository(\App\Util\Param::classString($entityClass));
             $records = $repository->findAll();
 
             $exportData[$entity] = array_map($this->entityToArray(...), $records);

@@ -140,21 +140,21 @@ class AssetRepository extends ServiceEntityRepository
      */
     public function getAssetStatsByTenant(Tenant $tenant): array
     {
-        $total = $this->createQueryBuilder('a')
+        $total = (int) ($this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
             ->where('a.tenant = :tenant')
             ->setParameter('tenant', $tenant)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $active = $this->createQueryBuilder('a')
+        $active = (int) ($this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
             ->where('a.tenant = :tenant')
             ->andWhere('a.status = :status')
             ->setParameter('tenant', $tenant)
             ->setParameter('status', AssetStatus::Active->value)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
         return [
             'total' => (int) $total,

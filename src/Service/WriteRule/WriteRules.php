@@ -18,7 +18,7 @@ final class WriteRules
     public const string CREATE_ONLY = 'create_only';
     public const string MANAGER_OR_RESPONSIBLE = 'manager_or_responsible';
 
-    /** @var array<class-string, array<string, string>> */
+    /** @var array<string, array<string, string>> */
     private static array $cache = [];
 
     /**

@@ -145,8 +145,10 @@ final class HealthAutoFixService
             // Add POSIX info if available (not available on Windows)
             if (function_exists('posix_getpwuid') && function_exists('posix_getgrgid') && function_exists('posix_geteuid')) {
                 if (is_dir($this->cacheDir)) {
-                    $ownerInfo = @posix_getpwuid(@fileowner($this->cacheDir));
-                    $groupInfo = @posix_getgrgid(@filegroup($this->cacheDir));
+                    $ownerId = @fileowner($this->cacheDir);
+                    $groupId = @filegroup($this->cacheDir);
+                    $ownerInfo = $ownerId === false ? false : @posix_getpwuid($ownerId);
+                    $groupInfo = $groupId === false ? false : @posix_getgrgid($groupId);
                     $logContext['owner'] = $ownerInfo['name'] ?? 'unknown';
                     $logContext['group'] = $groupInfo['name'] ?? 'unknown';
                 }

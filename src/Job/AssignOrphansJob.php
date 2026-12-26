@@ -214,7 +214,7 @@ final class AssignOrphansJob implements AsyncJobInterface
                         }
                         $i++;
                         $preview[] = [
-                            'id' => method_exists($entity, 'getId') ? (int) $entity->getId() : null,
+                            'id' => is_object($entity) && method_exists($entity, 'getId') ? (int) $entity->getId() : null,
                             'label' => $this->bestLabel($entity),
                         ];
                     }

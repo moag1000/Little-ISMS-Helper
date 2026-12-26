@@ -33,7 +33,7 @@ final class SystemTemplateExtension
     #[AsTwigFunction('system_templates')]
     public function systemTemplates(string $entityClass): array
     {
-        return $this->registry->findActive($entityClass, $this->currentLanguage());
+        return $this->registry->findActive(\App\Util\Param::classString($entityClass), $this->currentLanguage());
     }
 
     #[AsTwigFunction('system_template_count')]
