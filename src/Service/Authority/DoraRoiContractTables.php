@@ -200,7 +200,7 @@ final class DoraRoiContractTables
             }
         }
         if ($impact === '') {
-            $gap('B_07.01', 'c0100', 'missing_function_impact');
+            $gap('B_07.01', 'c0100', 'missing_supported_function_impact');
         }
         $alternatives = $supplier->getDoraAlternativesIdentified();
         if ($alternatives === null) {

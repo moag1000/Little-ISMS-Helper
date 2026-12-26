@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
  *
  * Bucket-6 close — verifies the entity surface (source/target asset getters,
  * enum-backed dependency-type + criticality-impact, free-text notes,
- * created-at timestamp) so the DoraRoiXbrlExporter contract stays
+ * created-at timestamp) so the register export contract stays
  * regression-protected.
  */
 final class AssetDependencyTest extends TestCase

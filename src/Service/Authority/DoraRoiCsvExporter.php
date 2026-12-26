@@ -89,12 +89,12 @@ final class DoraRoiCsvExporter
             $code = strtoupper(trim((string) $supplier->getLeiCode()));
             if ($code === '') {
                 // A provider without an identifier would be an empty key: the ESAs reject that, so it stays out and is named.
-                $gaps[] = $this->gap('B_05.01', 'c0010', 'missing_provider_lei', (string) $supplier->getName());
+                $gaps[] = $this->gap('B_05.01', 'c0010', 'missing_provider_lei', (string) $supplier->getName(), 'supplier:' . $supplier->getId());
                 continue;
             }
             $headCountry = $this->country($supplier->getCountryOfHeadOffice());
             if ($headCountry === '') {
-                $gaps[] = $this->gap('B_05.01', 'c0080', 'missing_provider_country', (string) $supplier->getName());
+                $gaps[] = $this->gap('B_05.01', 'c0080', 'missing_provider_country', (string) $supplier->getName(), 'supplier:' . $supplier->getId());
             }
             $name = (string) $supplier->getName();
             $tables['B_05.01'][] = [

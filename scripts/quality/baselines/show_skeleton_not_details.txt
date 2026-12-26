@@ -22,3 +22,4 @@ templates/nis2_compliance/dashboard.html.twig # aggregate dashboard
 templates/processing_activity/dashboard.html.twig # aggregate dashboard over all processing activities
 templates/report_builder/preview.html.twig # preview of a report definition
 templates/setup/step11_complete.html.twig # setup wizard last step
+templates/dora_compliance/dashboard.html.twig # aggregate dashboard

@@ -32,7 +32,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *   - DORA Art. 28 — Register of Information on ICT Third-Party Providers
  *   - ESA Joint Implementing Technical Standard (ITS) on RoI — RT_03 sub-table
  *
- * @see \App\Service\Authority\DoraRoiXbrlExporter — emits RT_03 XBRL elements per flow
+ * (no longer part of the register export)
  */
 #[ORM\Entity(repositoryClass: DoraDataFlowRepository::class)]
 #[ORM\Table(name: 'dora_data_flow')]

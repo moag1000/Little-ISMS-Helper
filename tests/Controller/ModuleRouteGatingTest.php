@@ -100,7 +100,7 @@ final class ModuleRouteGatingTest extends WebTestCase
         yield 'training index' => ['/en/training', 'training'];
         yield 'training report pdf' => ['/en/reports/trainings/pdf', 'training'];
         yield 'DORA dashboard' => ['/en/dora-compliance', 'nis2_dora'];
-        yield 'DORA register export' => ['/en/dora-compliance/register-export.csv', 'nis2_dora'];
+        yield 'DORA register page' => ['/en/authority/dora-roi', 'nis2_dora'];
         yield 'ICT provider library' => ['/en/ict-provider-library', 'nis2_dora'];
         yield 'LkSG annual report' => ['/en/supplier/lksg-annual-report.csv', 'lksg'];
         yield 'BSI Grundschutz check' => ['/en/bsi-grundschutz-check', 'bsi_grundschutz'];

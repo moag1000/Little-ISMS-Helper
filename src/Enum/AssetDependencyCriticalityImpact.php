@@ -14,7 +14,7 @@ namespace App\Enum;
  * or not at all (isolated) offline.
  *
  * Used by:
- *  - `App\Service\Authority\DoraRoiXbrlExporter` — drives the per-edge
+ *  - the register of information (no longer exported; kept for the dependency graph) — drives the per-edge
  *    `roi:B_03.03.0040` cascade-classifier element.
  *  - `App\Service\AssetDependencyService` — could be consumed in the
  *    future to scope the BSI 3.6 Maximumprinzip inheritance walk

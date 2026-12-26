@@ -12,7 +12,7 @@ use Doctrine\Migrations\AbstractMigration;
  *
  * Adds the `dora_data_flow` table backing the {@see App\Entity\DoraDataFlow}
  * entity which closes the RT_03 deferred-marker in
- * {@see App\Service\Authority\DoraRoiXbrlExporter}.
+ * {@see App\Entity\DoraDataFlow} (the former XBRL exporter has been removed).
  *
  * Per ESA RT_03 spec:
  *   - id, tenant_id (FK → tenant.id, ON DELETE CASCADE)

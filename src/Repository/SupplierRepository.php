@@ -155,7 +155,7 @@ class SupplierRepository extends ServiceEntityRepository
      * DORA — RoI scope filter.
      *
      * Returns only suppliers flagged as DORA-relevant (isDoraRelevant = true)
-     * for the given tenant. Used by DoraRoiXbrlExporter::generate() to
+     * for the given tenant. Used by the DORA register export to
      * restrict the XBRL export to Art. 28 ICT third-party service providers
      * explicitly scoped by the operator.
      *
