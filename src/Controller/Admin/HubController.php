@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Service\Admin\AdminHubCatalog;
+use App\Service\Admin\AdminSetupChecklist;
 use App\Service\ModuleConfigurationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -36,6 +37,7 @@ class HubController extends AbstractController
         private readonly RouterInterface $router,
         private readonly Security $security,
         private readonly ModuleConfigurationService $moduleConfiguration,
+        private readonly AdminSetupChecklist $setupChecklist,
     ) {
     }
 
@@ -87,6 +89,7 @@ class HubController extends AbstractController
         return $this->render('admin/hub.html.twig', [
             'groups' => $groups,
             'total_modules' => $totalModules,
+            'setup_steps' => $this->setupChecklist->openSteps(),
         ]);
     }
 
