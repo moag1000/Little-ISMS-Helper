@@ -59,3 +59,9 @@ als `unconfirmed_code` und damit in der Vorab-Prüfung.
   `x551` Parent other than ultimate parent, `x56` Subsidiary, `x21` Entities other than entities of the group,
   `x210` Outsourcing). Das Beispielpaket der EBA nutzt `x21`, enthält aber Zufallsdaten und belegt die Bedeutung nicht.
   Das Glossar mit den Definitionen der Werte (DPM) liegt nicht im Paket. **Unbestätigt:** `x21` für „gehört keiner Gruppe an“.
+
+## B_06.01 Funktionen (aus dem Geschäftsprozess)
+
+Quelle ist `BusinessProcess` (Haken `doraFunction`, Felder in `BusinessProcessDoraFunctionTrait`). Name, RTO, RPO kommen vom Prozess
+(Stunden; unter 1 → „1“). „Kritisch oder wichtig“ ist dreiwertig: nicht bewertet bleibt leer und wird zur Lücke, nie „Nein“.
+Codes (Ja/Nein, Folgen) nur über die Bezeichnung der Liste (`codeByLabel`), nicht über die Stelle. Funktions-ID: „F“ + Prozess-ID.

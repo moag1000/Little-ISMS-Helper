@@ -227,9 +227,15 @@ oder Vorbereitung der Meldung.
 `DoraRoiCsvExporter` erzeugt das ZIP nach den Regeln der EBA und den Vorlagen der Durchführungsverordnung
 (EU) 2024/2956: Stand 31.12. des Vorjahres (`DoraRoiReferenceDate`), Dateiname und Wurzelordner nach ESA-Schema,
 `FilingIndicators.csv` mit `true` für jede Vorlage, Spaltenköpfe und Auswahlwerte aus `config/dora_roi/` (EBA-Taxonomie 4.4.2,
-Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02 (Art des Unternehmens, Bilanzsumme und Behörde aus den Organisationseinstellungen, Hierarchie „gehört keiner Gruppe an“), B_05.01; die übrigen
+Modul DORA 1.1.0; Fassung für den Stand 31.12.2026 bestätigt die Aufsicht). Gefüllt: B_01.01, B_01.02 (Art des Unternehmens, Bilanzsumme und Behörde aus den Organisationseinstellungen, Hierarchie „gehört keiner Gruppe an“), B_05.01, B_06.01 (Funktionen aus Geschäftsprozessen, siehe unten); die übrigen
 Vorlagen stehen leer mit ihren Spalten, bis das Datenmodell sie trägt. Lücken meldet `gaps()`. Belege und Ablehnungsklassen:
 `.claude/skills/isms-specialist/DORA_REGISTER_EXPORT.md`.
+
+**Funktionen (B_06.01):** Ein Geschäftsprozess wird zur Funktion, wenn „Funktion im DORA-Informationsregister“ gesetzt ist
+(Abschnitt „DORA-Funktion“ im Prozessformular, nur für Organisationen mit DORA-Kategorie). Name, RTO und RPO (Stunden, unter einer Stunde
+zählt als 1) kommen aus dem Prozess; neu sind nur die zugelassene Tätigkeit, kritisch/wichtig, Begründung (höchstens 300 Zeichen), Datum der
+letzten Bewertung und Folgen eines Ausfalls. Die Funktions-ID ist „F“ plus Prozessnummer. Ein nicht bewertetes Feld bleibt leer und erscheint als
+Lücke (`missing_function_*`), es wird nie als „Nein“ geschrieben.
 
 ### 9.2 XBRL (Sprint 8 + Sprint 9 — Bundesbank/BaFin-Submission)
 

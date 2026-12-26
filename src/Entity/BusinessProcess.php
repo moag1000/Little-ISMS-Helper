@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Attribute\RequiresModule;
+use App\Entity\Trait\BusinessProcessDoraFunctionTrait;
 use App\Entity\Trait\BusinessProcessOwnerTrait;
 use App\Entity\Trait\IsmsScopeTrait;
 use App\Entity\Trait\VersionedTrait;
@@ -71,6 +72,7 @@ class BusinessProcess
 
     use BusinessProcessOwnerTrait;
     use IsmsScopeTrait;
+    use BusinessProcessDoraFunctionTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

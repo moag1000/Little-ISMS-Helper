@@ -98,7 +98,12 @@
                 'label': 'form.section.resources'|trans({}, 'messages'),
                 'fields': ['supportingAssets', 'identifiedRisks']
             }
-        },
+        }|merge(form.doraFunction is defined ? {
+            'dora_function': {
+                'label': 'form.section.dora_function'|trans({}, 'messages'),
+                'fields': ['doraFunction', 'doraLicensedActivity', 'doraCriticalOrImportant', 'doraCriticalityReasons', 'doraLastAssessmentAt', 'doraDiscontinuationImpact']
+            }
+        } : {}),
         'col_widths': {
             'name': 6,
             'description': 6,

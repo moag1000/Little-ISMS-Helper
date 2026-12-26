@@ -1109,6 +1109,7 @@ form:
         owner: 'Prozessverantwortlicher'
         criticality: 'Kritikalität'
         dependencies: 'Abhängigkeiten'
+        dora_function: 'DORA-Funktion'
         recovery_targets: 'Wiederherstellungsziele'
         treatment_option: 'Behandlungsoption'
         residual_risk: 'Restrisiko'

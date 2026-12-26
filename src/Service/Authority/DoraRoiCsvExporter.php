@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service\Authority;
 
+use App\Entity\BusinessProcess;
 use App\Entity\Tenant;
 use App\Repository\Authority\DoraRegisterOfInformationRepository;
+use App\Repository\BusinessProcessRepository;
 use App\Repository\SupplierRepository;
 use App\Util\CsvSanitizer;
 use DateTimeImmutable;
@@ -27,17 +29,18 @@ final class DoraRoiCsvExporter
     private const string TAXONOMY_ENTRY_POINT = 'http://www.eba.europa.eu/eu/fr/xbrl/crr/fws/dora/4.0/mod/dora.json';
 
     /** Templates a complete register needs rows in, until the data model carries them; written empty with their columns. */
-    private const array NOT_YET_FILLED = ['B_02.01', 'B_02.02', 'B_03.02', 'B_04.01', 'B_05.02', 'B_06.01', 'B_07.01'];
+    private const array NOT_YET_FILLED = ['B_02.01', 'B_02.02', 'B_03.02', 'B_04.01', 'B_05.02', 'B_07.01'];
 
     public function __construct(
         private readonly SupplierRepository $supplierRepository,
         private readonly DoraRoiCodeLists $codeLists,
         private readonly DoraRegisterOfInformationRepository $registerRepository,
+        private readonly BusinessProcessRepository $businessProcessRepository,
     ) {
     }
 
     /**
-     * @return array{tables: array<string, list<array<string, string>>>, gaps: list<array{template: string, column: string, reason: string, subject: string}>}
+     * @return array{tables: array<string, list<array<string, string>>>, gaps: list<array{template: string, column: string, reason: string, subject: string, ref: string}>}
      */
     public function build(Tenant $tenant): array
     {
@@ -102,6 +105,14 @@ final class DoraRoiCsvExporter
             ];
         }
 
+        foreach ($this->businessProcessRepository->findDoraFunctions($tenant) as $process) {
+            $row = $this->functionRow($process, $lei, $gaps);
+            $tables['B_06.01'][] = $row;
+        }
+        if ($tables['B_06.01'] === []) {
+            $gaps[] = $this->gap('B_06.01', '', 'template_not_filled', '');
+        }
+
         foreach (self::NOT_YET_FILLED as $template) {
             $gaps[] = $this->gap($template, '', 'template_not_filled', '');
         }
@@ -109,7 +120,7 @@ final class DoraRoiCsvExporter
         return ['tables' => $tables, 'gaps' => $gaps];
     }
 
-    /** @return list<array{template: string, column: string, reason: string, subject: string}> */
+    /** @return list<array{template: string, column: string, reason: string, subject: string, ref: string}> */
     public function gaps(Tenant $tenant): array
     {
         return $this->build($tenant)['gaps'];
@@ -286,9 +297,67 @@ final class DoraRoiCsvExporter
         return $asCode ? 'eba_CU:' . $iso : $iso;
     }
 
-    /** @return array{template: string, column: string, reason: string, subject: string} */
-    private function gap(string $template, string $column, string $reason, string $subject): array
+    /**
+     * One function of B_06.01 from a business process. Recovery times are the process's own (hours; below one hour
+     * counts as 1, as the instructions prescribe); the assessment fields are the ones the process carries for DORA.
+     *
+     * @param list<array{template: string, column: string, reason: string, subject: string, ref: string}> $gaps
+     * @return array<string, string>
+     */
+    private function functionRow(BusinessProcess $process, string $lei, array &$gaps): array
     {
-        return ['template' => $template, 'column' => $column, 'reason' => $reason, 'subject' => $subject];
+        $subject = (string) $process->getName();
+        $ref = 'business_process:' . $process->getId();
+        $activity = (string) $process->getDoraLicensedActivity();
+        if ($activity === '' || !$this->codeLists->isAllowed('B_06.01', 'c0020', $activity)) {
+            $gaps[] = $this->gap('B_06.01', 'c0020', 'missing_function_activity', $subject, $ref);
+            $activity = '';
+        }
+        $critical = $process->getDoraCriticalOrImportant();
+        $criticalCode = '';
+        if ($critical === null) {
+            $gaps[] = $this->gap('B_06.01', 'c0050', 'missing_function_assessment', $subject, $ref);
+        } else {
+            $criticalCode = $this->codeByLabel('B_06.01', 'c0050', $critical ? 'Yes' : 'No');
+            if ($criticalCode === '') {
+                $gaps[] = $this->gap('B_06.01', 'c0050', 'unconfirmed_code', $subject, $ref);
+            }
+        }
+        $assessedAt = $process->getDoraLastAssessmentAt();
+        if ($assessedAt === null) {
+            $gaps[] = $this->gap('B_06.01', 'c0070', 'missing_function_assessment_date', $subject, $ref);
+        }
+        $impact = (string) $process->getDoraDiscontinuationImpact();
+        $impactCode = '';
+        if ($impact === '') {
+            $gaps[] = $this->gap('B_06.01', 'c0100', 'missing_function_impact', $subject, $ref);
+        } else {
+            $impactCode = $this->codeByLabel('B_06.01', 'c0100', ucfirst($impact));
+            if ($impactCode === '') {
+                $gaps[] = $this->gap('B_06.01', 'c0100', 'unconfirmed_code', $subject, $ref);
+            }
+        }
+
+        return [
+            'c0010' => 'F' . $process->getId(), 'c0020' => $activity, 'c0030' => $subject, 'c0040' => $lei,
+            'c0050' => $criticalCode, 'c0060' => (string) $process->getDoraCriticalityReasons(),
+            'c0070' => $assessedAt?->format('Y-m-d') ?? '',
+            'c0080' => (string) max(1, (int) $process->getRto()), 'c0090' => (string) max(1, (int) $process->getRpo()),
+            'c0100' => $impactCode,
+        ];
+    }
+
+    /** The code whose list label is exactly $label; '' when the list has no such label (never a guess by position). */
+    private function codeByLabel(string $table, string $column, string $label): string
+    {
+        $code = array_search($label, $this->codeLists->allowedValues($table, $column), true);
+
+        return $code === false ? '' : (string) $code;
+    }
+
+    /** @return array{template: string, column: string, reason: string, subject: string, ref: string} */
+    private function gap(string $template, string $column, string $reason, string $subject, string $ref = ''): array
+    {
+        return ['template' => $template, 'column' => $column, 'reason' => $reason, 'subject' => $subject, 'ref' => $ref];
     }
 }
