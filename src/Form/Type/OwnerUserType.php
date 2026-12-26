@@ -68,6 +68,8 @@ final class OwnerUserType extends AbstractType
     {
         $resolver->setDefaults([
             'class' => User::class,
+            // Every use shows people the same way; a use that forgot a label no longer breaks with "User could not be converted to string".
+            'choice_label' => static fn (User $user): string => $user->getFullName() . ' (' . $user->getEmail() . ')',
             // Pins the scope to this tenant; null = the bound record's tenant.
             'tenant' => null,
             'choice_loader' => fn (Options $options): TenantUserChoiceLoader => new TenantUserChoiceLoader(

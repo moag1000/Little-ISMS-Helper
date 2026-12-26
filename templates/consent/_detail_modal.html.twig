@@ -71,7 +71,7 @@
         {% if consent.verifiedBy %}
         <div class="fa-drawer__kv">
             <span class="label">{{ 'consent.field.verified'|trans({}, 'consent') }}</span>
-            <span>{{ consent.verifiedBy }}</span>
+            <span>{{ consent.verifiedBy.fullName }}</span>
         </div>
         {% endif %}
 
