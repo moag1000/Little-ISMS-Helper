@@ -46,6 +46,7 @@ final class VersionedEntitiesExposeVersionTest extends TestCase
         'FourEyesApprovalRequest' => 'approval request, written by the step (evidence)',
         'AuditFreeze' => 'frozen audit snapshot, never edited',
         'Workflow' => 'deprecated since Y.4, YAML is the source',
+        'SupplierDoraContract' => 'saved with its supplier in one form, the supplier carries the version',
     ];
 
     #[Test]
