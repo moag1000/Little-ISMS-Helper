@@ -351,31 +351,31 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         $this->getEntityManager();
 
-        $totalUsers = $this->createQueryBuilder('u')
+        $totalUsers = (int) ($this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $activeUsers = $this->createQueryBuilder('u')
+        $activeUsers = (int) ($this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
             ->andWhere('u.isActive = :active')
             ->setParameter('active', true)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $azureUsers = $this->createQueryBuilder('u')
+        $azureUsers = (int) ($this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
             ->andWhere('u.authProvider IN (:providers)')
             ->setParameter('providers', ['azure_oauth', 'azure_saml'])
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $localUsers = $this->createQueryBuilder('u')
+        $localUsers = (int) ($this->createQueryBuilder('u')
             ->select('COUNT(u.id)')
             ->andWhere('u.authProvider = :provider OR u.authProvider IS NULL')
             ->setParameter('provider', 'local')
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
         return [
             'total' => $totalUsers,

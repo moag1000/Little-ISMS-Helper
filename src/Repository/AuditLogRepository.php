@@ -221,10 +221,10 @@ class AuditLogRepository extends ServiceEntityRepository
      */
     public function countAll(): int
     {
-        return $this->createQueryBuilder('a')
+        return (int) ($this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
     }
 
     /**
@@ -462,12 +462,12 @@ class AuditLogRepository extends ServiceEntityRepository
      */
     public function countOldLogs(DateTimeImmutable $cutoffDate): int
     {
-        return $this->createQueryBuilder('a')
+        return (int) ($this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
             ->where('a.createdAt < :cutoffDate')
             ->setParameter('cutoffDate', $cutoffDate)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
     }
 
     /**

@@ -217,7 +217,7 @@ class DataBreachRepository extends ServiceEntityRepository
             ->where('db.tenant = :tenant')
             ->setParameter('tenant', $tenant);
 
-        $total = (clone $queryBuilder)->select('COUNT(db.id)')->getQuery()->getSingleScalarResult();
+        $total = (int) ((clone $queryBuilder)->select('COUNT(db.id)')->getQuery()->getSingleScalarResult());
 
         $byStatus = $this->createQueryBuilder('db')
             ->select('db.status, COUNT(db.id) as count')
@@ -259,48 +259,48 @@ class DataBreachRepository extends ServiceEntityRepository
             $riskCounts[$stat['riskLevel']] = (int) $stat['count'];
         }
 
-        $requiresAuthority = $this->createQueryBuilder('db')
+        $requiresAuthority = (int) ($this->createQueryBuilder('db')
             ->select('COUNT(db.id)')
             ->where('db.tenant = :tenant')
             ->andWhere('db.requiresAuthorityNotification = :required')
             ->setParameter('tenant', $tenant)
             ->setParameter('required', true)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $authorityNotified = $this->createQueryBuilder('db')
+        $authorityNotified = (int) ($this->createQueryBuilder('db')
             ->select('COUNT(db.id)')
             ->where('db.tenant = :tenant')
             ->andWhere('db.supervisoryAuthorityNotifiedAt IS NOT NULL')
             ->setParameter('tenant', $tenant)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $requiresSubjects = $this->createQueryBuilder('db')
+        $requiresSubjects = (int) ($this->createQueryBuilder('db')
             ->select('COUNT(db.id)')
             ->where('db.tenant = :tenant')
             ->andWhere('db.requiresSubjectNotification = :required')
             ->setParameter('tenant', $tenant)
             ->setParameter('required', true)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $subjectsNotified = $this->createQueryBuilder('db')
+        $subjectsNotified = (int) ($this->createQueryBuilder('db')
             ->select('COUNT(db.id)')
             ->where('db.tenant = :tenant')
             ->andWhere('db.dataSubjectsNotifiedAt IS NOT NULL')
             ->setParameter('tenant', $tenant)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
-        $specialCategories = $this->createQueryBuilder('db')
+        $specialCategories = (int) ($this->createQueryBuilder('db')
             ->select('COUNT(db.id)')
             ->where('db.tenant = :tenant')
             ->andWhere('db.specialCategoriesAffected = :affected')
             ->setParameter('tenant', $tenant)
             ->setParameter('affected', true)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
         // Calculate completeness
         $allBreaches = $this->findByTenant($tenant);

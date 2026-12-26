@@ -476,25 +476,25 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
         $topLevel = "cr.parentRequirement IS NULL AND cr.requirementType IN ('core', 'detailed')";
 
         return [
-            'total' => $queryBuilder->select('COUNT(cr.id)')
+            'total' => (int) ($queryBuilder->select('COUNT(cr.id)')
                 ->where('cr.framework = :framework')
                 ->andWhere($topLevel)
                 ->setParameter('framework', $complianceFramework)
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
             // DEPRECATED: These counts don't reflect tenant-specific applicability
             // Returning total count for all metrics as fallback
-            'applicable' => $queryBuilder->select('COUNT(cr.id)')
+            'applicable' => (int) ($queryBuilder->select('COUNT(cr.id)')
                 ->where('cr.framework = :framework')
                 ->andWhere($topLevel)
                 ->setParameter('framework', $complianceFramework)
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
             'fulfilled' => 0, // Cannot determine without tenant-specific fulfillment data
 
-            'critical_gaps' => $this->createQueryBuilder('cr')
+            'critical_gaps' => (int) ($this->createQueryBuilder('cr')
                 ->select('COUNT(cr.id)')
                 ->where('cr.framework = :framework')
                 ->andWhere($topLevel)
@@ -502,7 +502,7 @@ class ComplianceRequirementRepository extends ServiceEntityRepository
                 ->setParameter('framework', $complianceFramework)
                 ->setParameter('priority', 'critical')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
         ];
     }
 

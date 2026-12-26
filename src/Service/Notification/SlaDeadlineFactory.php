@@ -90,7 +90,7 @@ final readonly class SlaDeadlineFactory
     public function sync(object $entity, array $existing): array
     {
         $type = self::entityTypeOf($entity);
-        if ($type === null || $entity->getTenant() === null || $entity->getId() === null) {
+        if ($type === null || !($entity instanceof DataBreach || $entity instanceof Incident || $entity instanceof AuditFinding) || $entity->getTenant() === null || $entity->getId() === null) {
             return ['new' => [], 'changed' => false];
         }
 

@@ -92,23 +92,23 @@ class BusinessProcessRepository extends ServiceEntityRepository
         $queryBuilder = $this->createQueryBuilder('bp');
 
         return [
-            'total' => $queryBuilder->select('COUNT(bp.id)')
+            'total' => (int) ($queryBuilder->select('COUNT(bp.id)')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
-            'critical' => $this->createQueryBuilder('bp')
+            'critical' => (int) ($this->createQueryBuilder('bp')
                 ->select('COUNT(bp.id)')
                 ->where('bp.criticality = :criticality')
                 ->setParameter('criticality', 'critical')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
-            'high' => $this->createQueryBuilder('bp')
+            'high' => (int) ($this->createQueryBuilder('bp')
                 ->select('COUNT(bp.id)')
                 ->where('bp.criticality = :criticality')
                 ->setParameter('criticality', 'high')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
             'avg_rto' => (float) ($this->createQueryBuilder('bp')
                 ->select('AVG(bp.rto)')

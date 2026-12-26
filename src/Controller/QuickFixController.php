@@ -615,7 +615,7 @@ class QuickFixController extends AbstractController
      * submission). {@see JobDispatcher} runs the job in this PHP-FPM worker after the redirect is
      * flushed (no Messenger daemon needed), or via Messenger when `app.async_job.runner=messenger`.
      *
-     * @param class-string $jobClass    FQCN of the {@see \App\Job\AsyncJobInterface}
+     * @param class-string<\App\Job\AsyncJobInterface> $jobClass    FQCN of the {@see \App\Job\AsyncJobInterface}
      * @param string       $statusName  Internal slug stored on the status record
      * @param string       $labelKey    quick_fix.* translation key for the title
      * @param string       $subtitleKey quick_fix.* translation key for the subtitle

@@ -42,7 +42,7 @@ final readonly class WorkflowStateLookup
             return [];
         }
 
-        $type = (new \ReflectionClass($class))->getShortName();
+        $type = (new \ReflectionClass(\App\Util\Param::classString($class)))->getShortName();
         $now = new \DateTimeImmutable();
         $out = [];
         foreach ($this->workflowInstanceRepository->findActiveForEntities([$type, $class], $ids) as $instance) {

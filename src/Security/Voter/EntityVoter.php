@@ -161,7 +161,7 @@ final class EntityVoter extends Voter
 
         // Tenant-owned subjects: shared scope guard (SUPER_ADMIN everywhere,
         // ROLE_ADMIN only inside its own tenant, fail closed on NULL).
-        if (method_exists($subject, 'getTenant')) {
+        if (is_object($subject) && method_exists($subject, 'getTenant')) {
             $tenant = $subject->getTenant();
             $isRead = in_array($attribute, [self::VIEW, self::EXPORT], true);
             $scope = $this->decideTenantScope($user, $tenant instanceof Tenant ? $tenant : null, $isRead);

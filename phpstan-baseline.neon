@@ -1561,12 +1561,6 @@ parameters:
 			path: src/Service/DashboardStatisticsService.php
 
 		-
-			message: '#^Cannot call method getDetectedAt\(\) on class\-string\|object\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/Service/DashboardStatisticsService.php
-
-		-
 			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
 			identifier: greater.alwaysTrue
 			count: 1

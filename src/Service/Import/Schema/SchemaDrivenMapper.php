@@ -315,7 +315,7 @@ final class SchemaDrivenMapper extends AbstractEntityMapper
         }
 
         $value      = trim((string) $raw);
-        $repository = $this->em->getRepository($field->relationClass);
+        $repository = $this->em->getRepository(\App\Util\Param::classString($field->relationClass));
         // A global catalogue (e.g. ComplianceFramework for an audit's scope) has no
         // tenant column: look it up as is — it is only referenced, never written.
         $metadata = $this->em->getClassMetadata($field->relationClass);

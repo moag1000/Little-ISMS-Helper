@@ -22,7 +22,7 @@ final class RestoredEvidenceTrail
         \App\Entity\ComplianceRequirementFulfillment::class => ['overrideSource', 'overrideReason', 'overrideReviewDue'],
     ];
 
-    /** @var array<class-string, list<array{entity_id: int|null, fields: list<string>}>> */
+    /** @var array<string, list<array{entity_id: int|null, fields: list<string>}>> */
     private array $rows = [];
 
     /** @param array<array<string, mixed>> $entities rows of one entity type, as restored */

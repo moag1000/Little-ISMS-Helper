@@ -56,7 +56,7 @@ final class PeriodicReviewExtension
     /** The rule of {@see PeriodicReviewService::isDue()} counted in SQL (risk + document rule: `applyDue()`). */
     private function countDue(string $class, \App\Entity\Tenant $tenant): int
     {
-        $list = ListQuery::of($this->entityManager->getRepository($class)->createQueryBuilder('x'))->tenants([$tenant]);
+        $list = ListQuery::of($this->entityManager->getRepository(\App\Util\Param::classString($class))->createQueryBuilder('x'))->tenants([$tenant]);
         $today = new \DateTime('today');
         match ($class) {
             Risk::class, Document::class => $this->periodicReviewService->applyDue($list, $class, true, $today),

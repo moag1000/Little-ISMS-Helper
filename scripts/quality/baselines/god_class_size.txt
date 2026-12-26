@@ -4,7 +4,7 @@
 # Entries may only be lowered or removed; CI rejects new or raised entries
 # (--ratchet-ref) and stale ones (--strict-shrink). See scripts/README.md.
 src/Controller/DeploymentWizardController.php:LOC=1522 deps=0
-src/Service/DashboardStatisticsService.php:LOC=1510 deps=24
+src/Service/DashboardStatisticsService.php:LOC=1506 deps=24
 src/Entity/Risk.php:LOC=1468 deps=0
 src/Repository/ComplianceMappingRepository.php:LOC=1303 deps=0
 src/Service/Export/CertificationBundleExporter.php:LOC=1297 deps=18

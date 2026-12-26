@@ -20,7 +20,7 @@ final class PublicLinkToken
     /** Hex length of a stored hash. */
     public const int HASH_LENGTH = 64;
 
-    /** @param int $bytes random bytes (hex doubles the length of the token) */
+    /** @param positive-int $bytes random bytes (hex doubles the length of the token) */
     public static function issue(int $bytes = 32): string
     {
         return bin2hex(random_bytes($bytes));

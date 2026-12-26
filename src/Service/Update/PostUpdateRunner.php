@@ -44,6 +44,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * {@see \App\EventSubscriber\PostUpdateSubscriber} (after the response, for hosts without a worker).
  * This is the explicit system path beside S33 (`QuickFixGuard::mayRunPrivileged()` gates the
  * operator's buttons; nobody can trigger more than "bring the instance in line with its own code").
+ * The request trigger waits until the code has been quiet for ten minutes and can be switched off for hosts whose
+ * rollout script runs `app:update:run` itself (env `POST_UPDATE_ON_REQUEST=0`, docs/deployment/DEPLOYMENT_PLESK.md).
  * A failure is stored, audit-logged and shown on the Quick-Fix page; it is not retried by itself (same fingerprint = not due),
  * the operator fixes the cause and presses "Erneut ausführen" (or ships the next version).
  * Switch off: Admin > Quick-Fix settings, `auto_update`.
@@ -109,6 +111,30 @@ class PostUpdateRunner
         }
 
         return implode('.', $parts);
+    }
+
+    /**
+     * True while the deployed code is still being changed: a file a rollout writes (checkout, composer, migrations)
+     * is younger than $seconds. A rollout with its own script is not stopped by the web trigger, so a request in the
+     * middle of it must not start migrating with a mix of old and new code ({@see \App\EventSubscriber\PostUpdateSubscriber}).
+     */
+    public function codeChangedWithin(int $seconds): bool
+    {
+        $paths = [
+            '/composer.json', '/composer.lock', '/vendor/composer/installed.json', '/migrations', '/config/workflows/regulatory',
+        ];
+        foreach (glob($this->projectDir . '/migrations/Version*.php') ?: [] as $migration) {
+            $paths[] = '/migrations/' . basename($migration);
+        }
+        $now = time();
+        foreach ($paths as $rel) {
+            $mtime = @filemtime($this->projectDir . $rel);
+            if ($mtime !== false && $now - $mtime < $seconds) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** True when the deployed code is newer than what the last run took care of. */
