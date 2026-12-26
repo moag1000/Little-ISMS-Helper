@@ -15,6 +15,7 @@ use App\Repository\Authority\DoraRegisterOfInformationRepository;
 use App\Security\Voter\Authority\DoraRoiVoter;
 use App\Service\AuditLogger;
 use App\Service\Authority\DoraRoiCsvExporter;
+use App\Service\Authority\DoraRoiReferenceDate;
 use App\Service\Authority\DoraRoiXbrlExporter;
 use App\Service\ModuleConfigurationService;
 use App\Service\TenantContext;
@@ -90,7 +91,7 @@ class DoraRoiController extends AbstractController
         return $this->render('authority/dora_roi/index.html.twig', [
             'submissions' => $submissions,
             'currentYear' => $currentYear,
-            'reportingYear' => (int) (new DateTimeImmutable())->format('Y'),
+            'reportingYear' => (int) DoraRoiReferenceDate::forExportDay(new DateTimeImmutable())->format('Y'),
         ]);
     }
 
@@ -134,9 +135,7 @@ class DoraRoiController extends AbstractController
         if ($roiRecord === null) {
             $roiRecord = new DoraRegisterOfInformation();
             $roiRecord->setTenant($tenant);
-            $roiRecord->setReportingDate(new DateTimeImmutable(
-                $reportingDate->format('Y') . '-12-31'
-            ));
+            $roiRecord->setReportingDate(DoraRoiReferenceDate::forExportDay($reportingDate));
             $this->entityManager->persist($roiRecord);
         }
 
@@ -204,6 +203,7 @@ class DoraRoiController extends AbstractController
         $zipBytes    = $this->csvExporter->generateZip($tenant);
         $payloadHash = $this->csvExporter->computePayloadHash($tenant);
         $reportingDate = new DateTimeImmutable();
+        $stand = DoraRoiReferenceDate::forExportDay($reportingDate);
 
         // Upsert this year's record so the CSV export shares the audit-trail
         // lineage with the XML preview export.
@@ -211,7 +211,7 @@ class DoraRoiController extends AbstractController
         if ($roiRecord === null) {
             $roiRecord = new DoraRegisterOfInformation();
             $roiRecord->setTenant($tenant);
-            $roiRecord->setReportingDate(new DateTimeImmutable($reportingDate->format('Y') . '-12-31'));
+            $roiRecord->setReportingDate($stand);
             $this->entityManager->persist($roiRecord);
         }
         // A submitted record is a frozen audit artefact: re-exporting must not
@@ -233,11 +233,13 @@ class DoraRoiController extends AbstractController
             ),
         );
 
-        $filename = sprintf(
-            'DORA-RoI-%s-%s-csv.zip',
-            preg_replace('/[^a-z0-9]+/i', '-', $tenant->getName() ?? 'export'),
-            $reportingDate->format('Ymd')
-        );
+        $gaps = $this->csvExporter->gaps($tenant);
+        if ($gaps !== []) {
+            $this->addFlash('warning', $this->translator->trans('dora.roi.package_incomplete', ['%count%' => count($gaps)], 'eu_authorities'));
+        }
+
+        // The package name is the ESA scheme; the portal checks the root folder against it.
+        $filename = $this->csvExporter->packageName($tenant, $reportingDate) . '.zip';
 
         return new Response($zipBytes, Response::HTTP_OK, [
             'Content-Type'        => 'application/zip',

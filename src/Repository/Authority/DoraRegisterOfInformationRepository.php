@@ -6,6 +6,7 @@ namespace App\Repository\Authority;
 
 use App\Entity\Authority\DoraRegisterOfInformation;
 use App\Entity\Tenant;
+use App\Service\Authority\DoraRoiReferenceDate;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -37,21 +38,20 @@ class DoraRegisterOfInformationRepository extends ServiceEntityRepository
     }
 
     /**
-     * Returns the RoI record for the current calendar year for the given tenant, or null.
+     * Returns the RoI record for the stand that is due now (31 December of the previous year,
+     * see {@see DoraRoiReferenceDate}), or null. The name is kept for its many callers.
      */
     public function findCurrentYearForTenant(Tenant $tenant): ?DoraRegisterOfInformation
     {
-        $now = new DateTimeImmutable();
-        $yearStart = $now->setDate((int) $now->format('Y'), 1, 1)->setTime(0, 0, 0);
-        $yearEnd = $yearStart->modify('+1 year');
+        $stand = DoraRoiReferenceDate::forExportDay(new DateTimeImmutable());
 
         return $this->createQueryBuilder('r')
             ->where('r.tenant = :tenant')
-            ->andWhere('r.reportingDate >= :year_start')
-            ->andWhere('r.reportingDate < :year_end')
+            ->andWhere('r.reportingDate >= :stand')
+            ->andWhere('r.reportingDate < :next_day')
             ->setParameter('tenant', $tenant)
-            ->setParameter('year_start', $yearStart)
-            ->setParameter('year_end', $yearEnd)
+            ->setParameter('stand', $stand)
+            ->setParameter('next_day', $stand->modify('+1 day'))
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
