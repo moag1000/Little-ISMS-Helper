@@ -412,3 +412,5 @@ global:
 # Top-level Flash für DORA-Anwendbarkeits-Gate (genutzt von DoraComplianceController / DoraRoiController)
 dora:
     not_applicable_to_tenant: 'DORA gilt für diese Organisation nicht. Den DORA-Verpflichtungsstatus unter den Organisations-Einstellungen setzen.'
+    roi:
+        package_incomplete: 'Entwurf, nicht einreichungsreif: %count% Angaben fehlen noch (Pflichtfelder des Instituts, Dienstleister ohne LEI, Verträge und Funktionen). Die Datei enthält nur, was erfasst ist.'

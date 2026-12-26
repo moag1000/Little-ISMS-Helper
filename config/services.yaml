@@ -443,6 +443,10 @@ services:
             $mappers: !tagged_iterator app.import.mapper
             $schemaRegistry: '@App\Service\Import\Schema\ImportSchemaRegistry'
 
+    App\Service\Authority\DoraRoiCodeLists:
+        arguments:
+            $directory: '%kernel.project_dir%/config/dora_roi'
+
     # ── Bulk-Import Orchestrator ───────────────────────────────────────
     App\Service\Import\BulkImportOrchestrator:
         arguments:
