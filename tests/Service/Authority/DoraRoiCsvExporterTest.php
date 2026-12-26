@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Service\Authority;
 
 use App\Entity\BusinessProcess;
+use App\Entity\DoraSubcontractor;
 use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Repository\Authority\DoraRegisterOfInformationRepository;
@@ -324,5 +325,48 @@ final class DoraRoiCsvExporterTest extends TestCase
         self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.01', 'c0020')), Supplier::DORA_ARRANGEMENT_TYPES);
         self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.02', 'c0060')), Supplier::DORA_SERVICE_TYPES);
         self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_02.02', 'c0090')), Supplier::DORA_TERMINATION_REASONS);
+    }
+
+    #[Test]
+    public function chainAndAssessmentComeFromTheSupplierAndOnlyForCriticalFunctions(): void
+    {
+        $critical = (new BusinessProcess())->setName('Payments')->setRto(4)->setRpo(4)->setDoraFunction(true)
+            ->setDoraCriticalOrImportant(true)->setDoraDiscontinuationImpact('medium');
+        $plain = (new BusinessProcess())->setName('Canteen')->setRto(4)->setRpo(4)->setDoraFunction(true)->setDoraCriticalOrImportant(false);
+        $direct = $this->supplier('Cloud Inc', '5493001KJTIIGC8Y1R12')->setDoraContractReference('C-1')->setDoraServiceType('eba_TA:S19')
+            ->setSubstitutability('hard')->setDoraReintegration('eba_ZZ:x966')->setDoraAlternativesIdentified(false)
+            ->setLastDoraAuditDate(new DateTimeImmutable('2025-06-01'))->addDoraSupportedFunction($critical);
+        $sub = (new DoraSubcontractor())->setName('Sub Co')->setLeiCode('529900T8BM49AURSDO77')->setTier(2);
+        $sub->setParentSupplier($direct);
+        $direct->getSubcontractors()->add($sub);
+        $other = $this->supplier('Other Ltd', '529900T8BM49AURSDO88')->setDoraContractReference('C-2')->setDoraServiceType('eba_TA:S01')
+            ->addDoraSupportedFunction($plain);
+        $this->supplierRepo = $this->createMock(SupplierRepository::class);
+        $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([$direct, $other]);
+
+        $build = $this->exporter()->build($this->tenant);
+
+        $chain = array_values(array_filter($build['tables']['B_05.02'], static fn (array $r): bool => $r['c0010'] === 'C-1'));
+        self::assertSame(['1', '2'], array_column($chain, 'c0050'));
+        self::assertSame('', $chain[0]['c0060'], 'the direct provider has no recipient');
+        self::assertSame('5493001KJTIIGC8Y1R12', $chain[1]['c0060'], 'the subcontractor serves the direct provider');
+        self::assertCount(1, $build['tables']['B_07.01'], 'only the service for a critical function is assessed');
+        $row = $build['tables']['B_07.01'][0];
+        self::assertSame('C-1', $row['c0010']);
+        self::assertSame('', $row['c0050'], 'hard does not map to one list entry and is not guessed');
+        self::assertSame('eba_ZZ:x792', $row['c0100'], 'impact is the one assessed on the function');
+        self::assertSame('eba_BT:x29', $row['c0110']);
+        self::assertSame('eba_BT:x29', $row['c0080'], 'no exit plan');
+        $reasons = array_column($build['gaps'], 'reason');
+        self::assertContains('missing_substitutability', $reasons);
+        self::assertNotContains('missing_last_audit', $reasons);
+    }
+
+    #[Test]
+    public function assessmentConstantsEqualTheTaxonomyLists(): void
+    {
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_07.01', 'c0050')), Supplier::DORA_SUBSTITUTABILITIES);
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_07.01', 'c0060')), Supplier::DORA_SUBSTITUTABILITY_REASONS);
+        self::assertEqualsCanonicalizing(array_keys($this->lists->allowedValues('B_07.01', 'c0090')), Supplier::DORA_REINTEGRATIONS);
     }
 }

@@ -88,6 +88,8 @@ DATABASE_URL="mysql://user:password@127.0.0.1:3306/isms_db?serverVersion=8.0&cha
 
 ### 3. Azure AD SAML App registrieren
 
+> Statt der `SAML_*`-Variablen können Sie SAML als Super-Admin unter **Administration > Single Sign-On > SAML-Anmeldung** einrichten (Metadaten einfügen, Dienstzertifikat erzeugen, einschalten). Eine dort gespeicherte Einrichtung hat Vorrang vor den Variablen.
+
 #### In Azure Portal:
 
 1. Navigieren Sie zu **Enterprise applications** > **New application** > **Create your own application**

@@ -372,6 +372,16 @@ final class SupplierType extends AbstractType implements SectionMapInterface
             // @no-module-gate-required: see above.
             ->add('doraReliance', ChoiceType::class, ['label' => 'supplier.field.dora_reliance', 'choices' => ['supplier.dora_reliance.not_significant' => 'not_significant', 'supplier.dora_reliance.low' => 'low', 'supplier.dora_reliance.material' => 'material', 'supplier.dora_reliance.full' => 'full'], 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
             // @no-module-gate-required: see above.
+            ->add('doraSubstitutability', ChoiceType::class, ['label' => 'supplier.field.dora_substitutability', 'help' => 'supplier.help.dora_substitutability', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0050')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
+            // @no-module-gate-required: see above.
+            ->add('doraSubstitutabilityReason', ChoiceType::class, ['label' => 'supplier.field.dora_substitutability_reason', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0060')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
+            // @no-module-gate-required: see above.
+            ->add('doraReintegration', ChoiceType::class, ['label' => 'supplier.field.dora_reintegration', 'choices' => array_flip($this->doraCodeLists->allowedValues('B_07.01', 'c0090')), 'placeholder' => 'supplier.placeholder.dora_not_stated', 'required' => false])
+            // @no-module-gate-required: see above.
+            ->add('doraAlternativesIdentified', ChoiceType::class, ['label' => 'supplier.field.dora_alternatives_identified', 'choices' => ['supplier.choice.yes' => true, 'supplier.choice.no' => false], 'placeholder' => 'supplier.placeholder.dora_not_assessed', 'required' => false])
+            // @no-module-gate-required: see above.
+            ->add('doraAlternatives', TextType::class, ['label' => 'supplier.field.dora_alternatives', 'required' => false, 'attr' => ['maxlength' => 255]])
+            // @no-module-gate-required: see above.
             ->add('doraSupportedFunctions', EntityType::class, [
                 'class' => BusinessProcess::class,
                 'choice_label' => 'name',
@@ -766,6 +776,7 @@ final class SupplierType extends AbstractType implements SectionMapInterface
                 'doraContractReference', 'doraArrangementType', 'doraServiceType', 'doraAnnualCost', 'doraTerminationReason',
                 'doraNoticeDaysEntity', 'doraNoticeDaysProvider', 'doraGoverningLawCountry', 'doraServiceCountry',
                 'doraDataStored', 'doraDataStorageCountry', 'doraDataManagementCountry', 'doraDataSensitivity', 'doraReliance',
+                'doraSubstitutability', 'doraSubstitutabilityReason', 'doraReintegration', 'doraAlternativesIdentified', 'doraAlternatives',
                 'doraSupportedFunctions',
             ],
             'lksg' => [

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Exception\BusinessRule\BusinessRuleException;
+use App\Service\Sso\SamlSettingsStore;
 use OneLogin\Saml2\Auth;
 use OneLogin\Saml2\Error;
 use OneLogin\Saml2\Utils;
@@ -42,6 +43,7 @@ class SamlAuthFactory
         private readonly ?string $azureTenantId = null,
         #[Autowire('%env(default::DEFAULT_URI)%')]
         private readonly ?string $defaultUri = null,
+        private readonly ?SamlSettingsStore $store = null,
     ) {
     }
 
@@ -53,12 +55,16 @@ class SamlAuthFactory
     {
         $baseUrl = $this->baseUrl();
         $this->pinOneLoginSelfUrl($baseUrl);
+        $setup = $this->store?->load();
+        if ($setup !== null && !$this->store->isEnabled()) {
+            throw new BusinessRuleException('SAML login is switched off (Admin > SSO > SAML).', 'saml_off');
+        }
 
         return new Auth([
             'strict' => true,
             'debug' => $this->environment === 'dev',
-            'sp' => $this->getServiceProviderConfig($baseUrl),
-            'idp' => $this->getIdentityProviderConfig(),
+            'sp' => $this->getServiceProviderConfig($baseUrl, $setup),
+            'idp' => $this->getIdentityProviderConfig($setup),
             'security' => $this->getSecurityConfig(),
         ]);
     }
@@ -84,6 +90,23 @@ class SamlAuthFactory
         return $scheme . '://' . $host . $port;
     }
 
+    /**
+     * What the identity provider has to be told about this installation.
+     *
+     * @return array{entityId: string, acsUrl: string, slsUrl: string, metadataUrl: string}
+     */
+    public function serviceProviderUrls(): array
+    {
+        $baseUrl = $this->baseUrl();
+
+        return [
+            'entityId' => $baseUrl . '/saml/metadata',
+            'acsUrl' => $baseUrl . $this->urlGenerator->generate('saml_acs'),
+            'slsUrl' => $baseUrl . $this->urlGenerator->generate('saml_sls'),
+            'metadataUrl' => $baseUrl . $this->urlGenerator->generate('saml_metadata'),
+        ];
+    }
+
     private function pinOneLoginSelfUrl(string $baseUrl): void
     {
         $parts = (array) parse_url($baseUrl);
@@ -94,9 +117,10 @@ class SamlAuthFactory
     }
 
     /**
+     * @param array{entityId: string, ssoUrl: string, sloUrl: string, idpCert: string, spCert: string, spKey: string}|null $setup
      * @return array<string, mixed>
      */
-    private function getServiceProviderConfig(string $baseUrl): array
+    private function getServiceProviderConfig(string $baseUrl, ?array $setup): array
     {
         return [
             'entityId' => $baseUrl . '/saml/metadata',
@@ -109,16 +133,25 @@ class SamlAuthFactory
                 'binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
             ],
             'NameIDFormat' => 'urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress',
-            'x509cert' => $this->samlSpCert,
-            'privateKey' => $this->samlSpPrivateKey,
+            'x509cert' => $setup['spCert'] ?? $this->samlSpCert,
+            'privateKey' => $setup['spKey'] ?? $this->samlSpPrivateKey,
         ];
     }
 
     /**
+     * @param array{entityId: string, ssoUrl: string, sloUrl: string, idpCert: string, spCert: string, spKey: string}|null $setup
      * @return array<string, mixed>
      */
-    private function getIdentityProviderConfig(): array
+    private function getIdentityProviderConfig(?array $setup): array
     {
+        if ($setup !== null) {
+            return [
+                'entityId' => $setup['entityId'],
+                'singleSignOnService' => ['url' => $setup['ssoUrl'], 'binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'],
+                'singleLogoutService' => ['url' => $setup['sloUrl'] !== '' ? $setup['sloUrl'] : $setup['ssoUrl'], 'binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect'],
+                'x509cert' => $setup['idpCert'],
+            ];
+        }
         $tenantId = $this->azureTenantId ?? '';
 
         return [

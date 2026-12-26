@@ -1,11 +1,8 @@
 {% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 {% import '_components/_fa_progress.html.twig' as _fa_progress %}
 
-{% block admin_title %}{{ 'monitoring.health.title'|trans({}, 'monitoring') }}{% endblock %}
-{% block admin_subtitle %}
-    <p class="text-muted">{{ 'monitoring.subtitle'|trans({}, 'monitoring') }}</p>
-{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -22,7 +19,15 @@
     </style>
 {% endblock %}
 
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">{{ 'monitoring.health.title'|trans({}, 'monitoring') }}</li>
+{% endblock %}
+
 {% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'monitoring.health.title'|trans({}, 'monitoring'),
+        subtitle: 'monitoring.subtitle'|trans({}, 'monitoring'),
+    }) }}
     <div class="mb-3">
         <a href="{{ path('monitoring_health_json') }}" class="fa-cyber-btn fa-cyber-btn--ghost" target="_blank">
             <i class="fa-icon fa-icon--nav-tools" aria-hidden="true"></i> {{ 'monitoring.health.json_api'|trans({}, 'monitoring') }}

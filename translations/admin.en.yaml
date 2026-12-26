@@ -79,7 +79,7 @@ admin:
         home: 'Admin Dashboard'
     hub:
         title: 'Admin Panel'
-        subtitle: '%count% modules in 8 areas — filtered via search, opened as focused detail pages.'
+        subtitle: '%count% pages in 8 areas. Search for what you want to do, e.g. “users”, “backup” or “SSO”.'
         search_placeholder: 'Search modules… (e.g. tenants, audit log, SSO)'
         search_label: 'Search modules'
         no_results: 'No modules found — adjust the search term.'
@@ -87,10 +87,10 @@ admin:
         group:
             organisation: { label: 'Organisation', desc: 'Organizations, group structure, locations' }
             identity: { label: 'Access & Identity', desc: 'Users, roles, permissions, SSO, sessions, MFA' }
-            isms_data: { label: 'ISMS data', desc: 'Frameworks, mappings, industry baselines, tags' }
-            audit_compliance: { label: 'Audit & Compliance', desc: 'Audit log, retention, compliance policy, risk-approval thresholds' }
-            integrations: { label: 'Integrations', desc: 'Compliance imports, GSTool, sample data, import history' }
-            system: { label: 'System', desc: 'Health, modules, quick-fix settings, KPI thresholds, licensing' }
+            isms_data: { label: 'ISMS data', desc: 'Frameworks, mappings, industry templates, tags' }
+            audit_compliance: { label: 'Audit & Compliance', desc: 'Audit log, retention, compliance rules, risk approvals' }
+            integrations: { label: 'Integrations', desc: 'Imports, GSTool, sample data, import history' }
+            system: { label: 'System', desc: 'System health, modules, quick-fix, KPI thresholds, licensing' }
             branding_ux: { label: 'Branding & UX', desc: 'Supplier criticality, tour content, Alva-hint statistics' }
             notifications: { label: 'Notifications', desc: 'Rules, channels, templates and preferences for outgoing notifications' }
         module:
@@ -99,60 +99,59 @@ admin:
             locations: { label: 'Locations', desc: 'Physical sites for asset assignment' }
             departments: { label: 'Departments', desc: 'Organisational units as master data for processing activities and assets' }
             tenant_branding: { label: 'Organization branding', desc: 'Per-organization email senders and footer' }
-            tenant_compliance_settings: { label: 'Compliance settings', desc: 'Locale, TLP, DPO, risk methodology, escalation, JSON defaults' }
+            tenant_compliance_settings: { label: 'Compliance settings', desc: 'Language, data protection officer, risk method, escalation, defaults' }
             trust_center: { label: 'Trust Center', desc: 'Share a public compliance posture overview with external partners' }
             policy_style: { label: 'Policy appearance', desc: 'Layout, watermark and signatures for policy documents' }
             report_style: { label: 'Report look', desc: 'Watermark, sections and footer disclaimer per tenant' }
             users: { label: 'Users', desc: 'Accounts, status, lockouts' }
             roles: { label: 'Roles', desc: 'Organization roles and templates' }
-            permissions: { label: 'Permissions', desc: 'Module × role permission matrix' }
-            sso: { label: 'SSO', desc: 'OIDC providers, approvals, domain bindings' }
-            sessions: { label: 'Sessions', desc: 'Active sessions, force logout' }
-            mfa: { label: 'MFA tokens', desc: 'Manage TOTP / backup codes' }
+            permissions: { label: 'Permissions', desc: 'Who may do what: all permissions per role at a glance' }
+            sso: { label: 'SSO', desc: 'Sign-in with the company account (OIDC), approvals, domains' }
+            sessions: { label: 'Sessions', desc: 'Who is signed in right now, sign users out' }
+            mfa: { label: 'Two-factor sign-in (MFA)', desc: 'Set up second factors, manage backup codes' }
             frameworks: { label: 'Compliance frameworks', desc: 'Activate / load ISO, BSI, NIS2, DORA' }
-            mappings: { label: 'Cross-framework mappings', desc: 'Requirement links between frameworks' }
-            mapping_quality: { label: 'Mapping quality score', desc: 'Review pipeline for mapping suggestions' }
+            mappings: { label: 'Framework mappings', desc: 'Which requirement of one framework matches which of another' }
+            mapping_quality: { label: 'Mapping quality', desc: 'Review and approve suggested mappings' }
             industry_baselines: { label: 'Industry baselines', desc: 'Pre-filled risk/asset/control sets per NACE' }
             industry_preset: { label: 'Industry presets', desc: 'Create a demo tenant from an industry bundle' }
             compliance_mapping_seeds: { label: 'Mapping seeds', desc: 'Pre-filled cross-framework mapping suggestions' }
-            tags: { label: 'Tags', desc: 'Framework tags + bulk-apply actions' }
-            audit_log: { label: 'Audit log', desc: 'Tamper-evident activity trail' }
-            audit_retention: { label: 'Retention policy', desc: 'Audit-log retention windows' }
-            compliance_policy: { label: 'Compliance policy', desc: 'Inheritance rules, review obligations' }
+            tags: { label: 'Tags', desc: 'Keywords for requirements, also for many at once' }
+            audit_log: { label: 'Audit log', desc: 'Who changed what and when, tamper-evident' }
+            audit_retention: { label: 'Audit-log retention', desc: 'How long the audit log is kept' }
+            compliance_policy: { label: 'Compliance policy', desc: 'How requirements are inherited and when reviews are due' }
             risk_approval_config: { label: 'Risk criteria', desc: 'Risk scale, level meanings and approval levels for risk acceptance' }
             incident_sla: { label: 'Incident SLAs', desc: 'Response times per severity' }
-            audit_log_monitoring: { label: 'Audit-log monitoring', desc: 'Live stream + anomaly filter' }
-            workflow_definitions: { label: 'Workflow definitions', desc: 'Design and activate approval lifecycles' }
+            audit_log_monitoring: { label: 'Audit-log monitoring', desc: 'Watch current audit-log entries live, filter anything unusual' }
             scheduled_reports: { label: 'Scheduled reports', desc: 'Manage recurring report delivery' }
             compliance_import: { label: 'Compliance import', desc: 'CSV/YAML bulk import of requirements' }
             gstool_import: { label: 'GSTool import', desc: 'BSI IT-Grundschutz from GSTool export' }
-            sample_data: { label: 'Sample data', desc: 'Load / remove demo records' }
+            sample_data: { label: 'Sample data', desc: 'Load or remove sample records for trying things out' }
             import_history: { label: 'Import history', desc: 'Recent imports + rollback' }
             library_importer: { label: 'BSI / TISAX Library', desc: 'Import and export framework fixtures (BSI Kompendium 2024, TISAX ISA 6.0)' }
             system_health: { label: 'System health', desc: 'Service status, disk, cache, logs' }
             modules: { label: 'Modules', desc: 'Manage active ISMS modules' }
-            data_repair: { label: 'Data repair', desc: 'Orphans, tenant mismatches, schema reconcile' }
-            quick_fix_settings: { label: 'Quick-fix settings', desc: 'Auto-fallback UI configuration' }
+            data_repair: { label: 'Data repair', desc: 'Find and fix orphaned records and mismatched assignments' }
+            quick_fix_settings: { label: 'Quick-fix (update repair)', desc: 'Repair page after updates and its automatic steps' }
             kpi_threshold: { label: 'KPI thresholds', desc: 'Traffic-light limits for dashboard KPIs' }
             fte_tracking: { label: 'FTE Tracking', desc: 'Measure and report effort savings through automation' }
             loader_fixer: { label: 'Loader fixer', desc: 'Compliance-loader diff repair' }
             monitoring_performance: { label: 'Performance monitor', desc: 'Request times, slow query log' }
             licensing: { label: 'Licensing', desc: 'Plan, limits, license report' }
-            application_settings: { label: 'Application settings', desc: 'Application, security, features' }
+            application_settings: { label: 'System settings', desc: 'Time zone, date format, password and MFA rules' }
             data_backup: { label: 'Backup & Restore', desc: 'Create, validate, and restore data backups' }
             monitoring_errors: { label: 'Error monitoring', desc: 'Application errors, stack traces, frequencies' }
-            api_doc: { label: 'API documentation', desc: 'OpenAPI / Swagger UI for integrations' }
+            api_doc: { label: 'API documentation', desc: 'Interface description (OpenAPI) for integrations' }
             setup_wizard: { label: 'Setup wizard', desc: 'Re-run initial configuration' }
-            lifecycle_overrides: { label: 'Lifecycle Overrides', desc: 'Configure workflow transition metadata per tenant' }
+            lifecycle_overrides: { label: 'Lifecycle Overrides', desc: 'Adjust status transitions per organization' }
             workflow_overlay: { label: 'Approval chains', desc: 'View steps, roles and deadlines of the regulatory approvals' }
             supplier_criticality: { label: 'Supplier criticalities', desc: 'Custom levels for supplier classification' }
             tour_content: { label: 'Guided-tour content', desc: 'Edit step texts and order' }
-            tour_completion: { label: 'Tour completion', desc: 'Completion rates + reset tools' }
-            alva_hint_stats: { label: 'Alva-hint statistics', desc: 'Render / dismiss / dismiss rate per hint' }
+            tour_completion: { label: 'Tour completion', desc: 'Who finished the introduction tour, reset progress' }
+            alva_hint_stats: { label: 'Alva-hint statistics', desc: 'How often hints are shown and dismissed' }
             # Sprint 6b — Notifications
             notification_rules: { label: 'Notification rules', desc: 'Define event rules and assign delivery channels' }
             notification_channels: { label: 'Notification channels', desc: 'Configure email, webhook, and in-app channels' }
-            notification_templates: { label: 'Template gallery', desc: 'Apply tier-1 templates for common compliance scenarios' }
+            notification_templates: { label: 'Template gallery', desc: 'Adopt ready-made rules for common compliance cases' }
             deadline_types: { label: 'Deadline types', desc: 'Which deadlines remind whom, with lead time and norm' }
             # Sprint 8 — EU Authority reporting
             authority_hub: { label: 'EU Authority Hub', desc: 'Reporting obligations and export templates for EU supervisory authorities' }
