@@ -50,16 +50,18 @@ class BulkDeleteService
     }
 
     /**
+     * @template T of object
+     *
      * @param string                          $entityType     Short entity name for audit + error messages (e.g. "Risk").
      * @param list<int>                       $ids            Requested entity ids (already sanitised).
-     * @param callable(int): ?object          $finder         Loads one entity by id.
-     * @param (callable(object): void)|null   $deleter        Domain delete that does NOT flush (the service's
+     * @param callable(int): ?T          $finder         Loads one entity by id.
+     * @param (callable(T): void)|null   $deleter        Domain delete that does NOT flush (the service's
      *                                                        no-flush path); null → EntityManager::remove().
-     * @param (callable(object): ?string)|null $guard         Returns a rejection reason, or null when deletable.
+     * @param (callable(T): ?string)|null $guard         Returns a rejection reason, or null when deletable.
      * @param string|null                     $voterAttribute Voter attribute checked per entity (null = skip).
-     * @param (callable(object): void)|null   $afterFlush     Side effect after the commit (e.g. unlink a
+     * @param (callable(T): void)|null   $afterFlush     Side effect after the commit (e.g. unlink a
      *                                                        stored file).
-     * @param (callable(object): array<string, mixed>)|null $auditValues Domain snapshot of the entity for its
+     * @param (callable(T): array<string, mixed>)|null $auditValues Domain snapshot of the entity for its
      *                                                        per-entity audit row (e.g. reference number),
      *                                                        taken before the delete — the service's
      *                                                        deletionAuditValues().

@@ -52,7 +52,7 @@ final readonly class OrphanReassigner
         $id = $entity->getId();
         if (!$em->contains($entity)) {
             $entity = $id !== null ? $em->find($class, $id) : null;
-            if ($entity === null || !method_exists($entity, 'setTenant') || $entity->getTenant() !== null) {
+            if ($entity === null || !method_exists($entity, 'setTenant') || !method_exists($entity, 'getId') || !method_exists($entity, 'getTenant') || $entity->getTenant() !== null) {
                 return false; // gone, or no longer an orphan
             }
         }
