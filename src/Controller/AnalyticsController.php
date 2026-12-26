@@ -32,6 +32,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Util\BoundedQuery;
 use App\Util\CsvSanitizer;
+use App\Util\Stream;
 
 /**
  * Analytics Controller
@@ -505,7 +506,7 @@ class AnalyticsController extends AbstractController
 
     private function generateCSV(array $data): string
     {
-        $output = fopen('php://temp', 'r+');
+        $output = Stream::open('php://temp', 'r+');
 
         foreach ($data as $row) {
             fputcsv($output, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');

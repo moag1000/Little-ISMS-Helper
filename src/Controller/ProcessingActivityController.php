@@ -41,6 +41,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use App\Util\CsvSanitizer;
 use App\Util\ListPage;
+use App\Util\Stream;
 
 #[IsGranted('ROLE_USER')]
 #[RequiresModule('privacy')]
@@ -402,7 +403,7 @@ class ProcessingActivityController extends AbstractController
             new DateTime()->format('Y-m-d')
         ));
 
-        $output = fopen('php://temp', 'r+');
+        $output = Stream::open('php://temp', 'r+');
         foreach ($csv as $row) {
             fputcsv($output, array_map([CsvSanitizer::class, 'sanitize'], $row), escape: '\\');
         }

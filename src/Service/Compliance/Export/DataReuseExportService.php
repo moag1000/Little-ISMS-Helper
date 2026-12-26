@@ -30,6 +30,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use App\Util\Stream;
 
 /**
  * DataReuse compliance exports (CSV, Excel, PDF), moved unchanged from ComplianceExportController (the
@@ -136,7 +137,7 @@ final class DataReuseExportService
         $csvContent = "\xEF\xBB\xBF";
 
         // Create CSV content
-        $handle = fopen('php://temp', 'r+');
+        $handle = Stream::open('php://temp', 'r+');
         foreach ($csv as $row) {
             fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), ';', escape: '\\');
         }

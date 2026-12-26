@@ -234,7 +234,7 @@ class AdminBackupController extends AbstractController
         $filepath = $backupDir . '/' . $filename;
 
         $streamedResponse = new StreamedResponse(function () use ($filepath): void {
-            $outputStream = fopen('php://output', 'wb');
+            $outputStream = \App\Util\Stream::open('php://output', 'wb');
             $fileStream = fopen($filepath, 'rb');
             stream_copy_to_stream($fileStream, $outputStream);
             fclose($fileStream);
@@ -651,7 +651,7 @@ class AdminBackupController extends AbstractController
     private function createCsvExportResponse(array $data): StreamedResponse
     {
         $streamedResponse = new StreamedResponse(function () use ($data): void {
-            $handle = fopen('php://output', 'w');
+            $handle = \App\Util\Stream::open('php://output', 'w');
 
             foreach ($data as $entityName => $entities) {
                 if (empty($entities)) {
