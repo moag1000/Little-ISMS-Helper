@@ -27,7 +27,9 @@
                 <div class="coverage-matrix">
                     {% embed '_components/_table.html.twig' with {
                         'class': 'matrix-table',
-                        'noMargin': true
+                        'noMargin': true,
+                        'rowClick': false,
+                        'scrollLabel': 'compliance.cross_framework.coverage_matrix'|trans({}, 'compliance')
                     } %}
                         {% block table_head %}
                             <tr>
@@ -328,19 +330,19 @@
 }
 
 .matrix-value.self {
-    color: var(--primary);
+    color: var(--primary-strong);
 }
 
 .matrix-value.coverage-high {
-    color: var(--success);
+    color: var(--success-strong);
 }
 
 .matrix-value.coverage-medium {
-    color: var(--warning);
+    color: var(--warning-strong);
 }
 
 .matrix-value.coverage-low {
-    color: var(--danger);
+    color: var(--danger-strong);
 }
 
 .matrix-value.coverage-none {
