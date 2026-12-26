@@ -28,11 +28,8 @@ final class DoraRoiCsvExporter
 {
     private const string TAXONOMY_ENTRY_POINT = 'http://www.eba.europa.eu/eu/fr/xbrl/crr/fws/dora/4.0/mod/dora.json';
 
-    /** Templates a complete register needs rows in, until the data model carries them; written empty with their columns. */
-    private const array NOT_YET_FILLED = ['B_05.02', 'B_07.01'];
-
     /** Templates the contract data of the suppliers fills; empty means no contract is recorded at all. */
-    private const array CONTRACT_TEMPLATES = ['B_02.01', 'B_02.02', 'B_03.01', 'B_03.02', 'B_04.01'];
+    private const array CONTRACT_TEMPLATES = ['B_02.01', 'B_02.02', 'B_03.01', 'B_03.02', 'B_04.01', 'B_05.02'];
 
     public function __construct(
         private readonly SupplierRepository $supplierRepository,
@@ -132,10 +129,6 @@ final class DoraRoiCsvExporter
         }
         if ($tables['B_06.01'] === []) {
             $gaps[] = $this->gap('B_06.01', '', 'template_not_filled', '');
-        }
-
-        foreach (self::NOT_YET_FILLED as $template) {
-            $gaps[] = $this->gap($template, '', 'template_not_filled', '');
         }
 
         return ['tables' => $tables, 'gaps' => $gaps];

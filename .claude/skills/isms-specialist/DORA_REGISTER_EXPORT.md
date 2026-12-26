@@ -75,3 +75,9 @@ aller Vertragsvorlagen, ohne sie entsteht keine Zeile. B_03.01 und B_04.01 trage
 Die Auswahllisten für Art, Dienstleistung (Anhang III) und Kündigungsgrund liegen als Konstanten an der Entity; ein Test hält sie gleich der Taxonomie.
 Die Pflichtfelder „bei kritischer oder wichtiger Funktion“ (Fristen, Länder, Speicherung, Abhängigkeit) sind nur dann Lücke, wenn eine unterstützte
 Funktion als kritisch bewertet ist. Art „nachfolgend oder zugehörig“ braucht die übergeordnete Kennnummer, die nicht erfasst wird: Lücke.
+
+## B_05.02 Lieferkette und B_07.01 Bewertung
+
+B_05.02: je Vertrag eine Zeile für den direkten Dienstleister (Rang 1, kein Empfänger) und je Unterauftragnehmer (Rang = Stufe, Empfänger = Eltern;
+Art der Dienstleistung = die des Vertrags, Annahme, die der ITS-Text nicht ausschließt). B_07.01 nur bei kritischer oder wichtiger Funktion.
+Substituierbarkeit: „easy“ und „medium“ der alten Einstufung bilden sich über die Bezeichnung ab, „hard“ nicht (zwei Listenwerte) → Lücke.
