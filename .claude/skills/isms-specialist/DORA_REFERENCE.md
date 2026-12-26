@@ -229,6 +229,7 @@ Must include:
 **19 CTPPs**, list under Art. 31(9) (`docs/compliance/rechtstexte/DORA_ESAs_Liste_CTPP_2025-11-18_EN.pdf`, alphabetical, verbatim): Accenture plc, Amazon Web Services EMEA Sarl, Bloomberg L.P., Capgemini SE, Colt Technology Services, Deutsche Telekom AG, Equinix (EMEA) B.V., Fidelity National Information Services, Inc., Google Cloud EMEA Limited, International Business Machine Corporation, InterXion HeadQuarters B.V., Kyndryl Inc., LSEG Data and Risk Limited, Microsoft Ireland Operations Limited, NTT DATA Inc., Oracle Nederland B.V., Orange SA, SAP SE, Tata Consultancy Services Limited. The ESAs update the list; check the source address in the folder README for a newer version before quoting it.
 
 ### Register of Information
+- Export, Paketaufbau und Ablehnungsklassen: `DORA_REGISTER_EXPORT.md`.
 - Financial entities maintain the register of all ICT contractual arrangements (Art. 28(3)); templates in CIR 2024/2956 (`docs/compliance/rechtstexte/DORA_DVO_2024-2956_ITS_Informationsregister_DE.pdf`)
 - Competent authorities report the registers to the ESAs annually by **31 March**, reference date 31 December of the previous year; first submission 2025: by **30 April 2025**, reference date 31 March 2025 (Decision ESA 2024 22 of 8 Nov 2024, Art. 4 and 5, `docs/compliance/rechtstexte/DORA_ESAs_Beschluss_2024-22_Meldung_Informationsregister_EN.pdf`)
 

@@ -7,6 +7,7 @@ namespace App\Tests\Service;
 use App\Entity\User;
 use App\Service\GuidedTourService;
 use App\Service\ModuleConfigurationService;
+use App\Service\Tour\TourCatalogue;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use App\Tests\Stub\PersonaResolverFactory;
@@ -83,13 +84,22 @@ class GuidedTourServiceTest extends TestCase
         foreach (['de', 'en'] as $locale) {
             $messages = \Symfony\Component\Yaml\Yaml::parseFile(dirname(__DIR__, 2) . '/translations/guided_tour.' . $locale . '.yaml');
             foreach (GuidedTourService::ALL_TOURS as $tourId) {
+                self::assertIsString($messages['guided_tour']['role'][$tourId]['label'] ?? null, $tourId . ': no menu label in ' . $locale);
+                self::assertIsString($messages['guided_tour'][$tourId]['meta']['label'] ?? null, $tourId . ': no name in ' . $locale);
+                $kinds = [];
                 foreach ($service->stepsFor($tourId) as $step) {
-                    foreach (['title_key', 'body_key'] as $key) {
+                    $keys = [$step['title_key'], $step['body_key']];
+                    if ($step['record'] !== null && !in_array($step['record'], $kinds, true)) {
+                        // Only the first step about a record is shown without one.
+                        $kinds[] = $step['record'];
+                        $keys[] = $step['body_key'] . '_empty';
+                    }
+                    foreach ($keys as $key) {
                         $value = $messages;
-                        foreach (explode('.', $step[$key]) as $segment) {
+                        foreach (explode('.', $key) as $segment) {
                             $value = is_array($value) ? ($value[$segment] ?? null) : null;
                         }
-                        self::assertIsString($value, sprintf('%s missing in %s', $step[$key], $locale));
+                        self::assertIsString($value, sprintf('%s missing in %s', $key, $locale));
                     }
                 }
             }
@@ -130,26 +140,15 @@ class GuidedTourServiceTest extends TestCase
         }
     }
 
+    /** A tour is one task in at most six steps; the catalogue and the list of tours name the same tours. */
     #[Test]
-    public function testStepCountsMatchPlan(): void
+    public function everyTourIsShort(): void
     {
-        // Plan-Vertrag aus .claude/GUIDED_TOUR_PLAN.md § Tour-Matrix.
-        $service = $this->buildService();
-        // junior: 7 plan stops + "next open control" (SoA, status not started).
-        $this->assertCount(8, $service->stepsFor('junior'));
-        $this->assertCount(5, $service->stepsFor('cm'));
-        $this->assertCount(4, $service->stepsFor('ciso'));
-        // 11 ISB stops: welcome, my day, context, registers, soa, risk, incidents,
-        // duty calendar, suggestions, workflows, audit-log (P3: wave-1 pages).
-        $this->assertCount(11, $service->stepsFor('isb'));
-        $this->assertCount(3, $service->stepsFor('risk_owner'));
-        $this->assertCount(3, $service->stepsFor('auditor'));
-        $this->assertCount(5, $service->stepsFor('board'));
-        $this->assertCount(6, $service->stepsFor('risk_manager'));
-        $this->assertCount(5, $service->stepsFor('bcm'));
-        $this->assertCount(5, $service->stepsFor('dpo'));
-        // MRIS-Topic-Tour: 8 Stopps (themenbezogen, nicht rollenbezogen).
-        $this->assertCount(8, $service->stepsFor('mris'));
+        self::assertEqualsCanonicalizing(GuidedTourService::ALL_TOURS, array_keys(TourCatalogue::TOURS));
+        foreach (TourCatalogue::TOURS as $tour => $steps) {
+            self::assertGreaterThanOrEqual(3, count($steps), $tour);
+            self::assertLessThanOrEqual(6, count($steps), $tour);
+        }
     }
 
     #[Test]
@@ -176,7 +175,7 @@ class GuidedTourServiceTest extends TestCase
         $service = $this->buildService();
         $meta = $service->metaFor('junior');
         $this->assertSame('junior', $meta['id']);
-        $this->assertSame(8, $meta['step_count']);
+        $this->assertSame(count(TourCatalogue::TOURS['junior']), $meta['step_count']);
         $this->assertGreaterThan(0, $meta['duration_min']);
     }
 
@@ -195,7 +194,7 @@ class GuidedTourServiceTest extends TestCase
     #[Test]
     public function theMrisTourIsOfferedOnlyWithItsModule(): void
     {
-        foreach ([0 => 0, 1 => 8] as $active => $expected) {
+        foreach ([0 => 0, 1 => count(TourCatalogue::TOURS['mris'])] as $active => $expected) {
             $modules = $this->createStub(ModuleConfigurationService::class);
             $modules->method('isModuleActive')->willReturnCallback(static fn (string $key): bool => $key !== 'mris' || (bool) $active);
             $service = new GuidedTourService(PersonaResolverFactory::create(), $modules);

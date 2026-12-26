@@ -202,7 +202,7 @@
         <div class="header-container">
             <div class="header-logo">
                 {% if not is_setup_route %}
-                <button class="mobile-menu-btn"
+                <button class="mobile-menu-btn" data-tour="menu-button"
                         data-action="click->sidebar-toggle#toggle"
                         aria-label="{{ 'nav.toggle_menu'|trans({}, 'nav') }}"
                         aria-expanded="false"

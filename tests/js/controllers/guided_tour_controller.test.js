@@ -210,6 +210,7 @@ describe('guided-tour controller', () => {
 
     it('scrolls to the target only after Turbo has put the new page to its top', async () => {
         window.Turbo = { visit: vi.fn() };
+        const jump = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
         const step = { ...plain(1), url: '/de/document', target: '#anchor' };
         localStorage.setItem('lih.tour.resume', JSON.stringify({ index: 0, tour_id: 'auditor', at: Date.now(), steps: [step] }));
         window.history.pushState({}, '', '/de/document');
@@ -222,7 +223,19 @@ describe('guided-tour controller', () => {
         document.dispatchEvent(new Event('turbo:load'));
         await tick();
         expect(render).toHaveBeenCalledTimes(1);
+        // scroll-behavior: smooth would leave Turbo's own jump running
+        expect(jump).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
         delete window.Turbo;
+    });
+
+    it('jumps to a target far down the page instead of scrolling for seconds', async () => {
+        const { controller } = await mount('guided-tour', Controller, `${FIXTURE}<div id="far"></div>`);
+        vi.spyOn(controller, 'renderStepContent').mockImplementation(() => {});
+        const target = document.getElementById('far');
+        target.scrollIntoView = vi.fn();
+        target.getBoundingClientRect = () => ({ top: 5000, bottom: 5100, left: 0, right: 100, width: 100, height: 100 });
+        controller.scrollToTargetThenRender(target, plain(1));
+        expect(target.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'instant' }));
     });
 
     it('a closed off-canvas menu beside the page is not a target', async () => {

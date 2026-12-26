@@ -18,7 +18,7 @@
 {% macro render(props) %}
 {% import '_components/_status_pill.html.twig' as _pill %}
 {% set _wf = props.workflow|default({}) %}
-<div class="fa-status-band" data-testid="status-band">
+<div class="fa-status-band" data-tour="record-status" data-testid="status-band">
     {% if props.status|default(null) %}
         <div class="fa-status-band__status">{{ props.status }}</div>
     {% endif %}

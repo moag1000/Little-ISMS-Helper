@@ -55,7 +55,7 @@ class GuidedTourController extends AbstractController
 
             $steps[] = [
                 'id' => $step['id'],
-                'icon' => $step['icon'] ?? null,
+                'icon' => $step['icon'],
                 'target' => $step['target'],
                 'title' => $title,
                 'body' => $body,

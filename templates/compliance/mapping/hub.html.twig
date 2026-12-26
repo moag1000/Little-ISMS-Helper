@@ -62,7 +62,7 @@
     {% endfor %}
 
     {# KPI-Strip — 8H.4: migrated to _card.html.twig component #}
-    <div class="row g-2 mb-4">
+    <div class="row g-2 mb-4" data-tour="mapping-stats">
         <div class="col-6 col-md-3">
             {% embed '_components/_card.html.twig' with { class: 'shadow-sm h-100 border-primary' } %}
                 {% block card_body %}
@@ -199,8 +199,8 @@
             </a>
         </div>
 
-        <div class="col-md-6 col-lg-4" data-tour="mapping-reuse">
-            <a href="{{ path('app_data_reuse_hub') }}" class="text-decoration-none" data-tour="mapping-where-used">
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('app_data_reuse_hub') }}" class="text-decoration-none">
                 {% embed '_components/_card.html.twig' with { class: 'h-100 shadow-sm' } %}
                     {% block card_body %}
                         {% from '_components/_fa_glossary_tooltip.html.twig' import fa_glossary_tooltip %}

@@ -123,7 +123,12 @@ export default class extends Controller {
         // target before that would be undone.
         if (window.Turbo) {
             this.pageSettled = new Promise((resolve) => {
-                document.addEventListener('turbo:load', resolve, { once: true });
+                document.addEventListener('turbo:load', () => {
+                    // html has scroll-behavior: smooth, so Turbo's jump to the top is still
+                    // running; measured now, a target would look visible and then slide away.
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    resolve();
+                }, { once: true });
                 window.setTimeout(resolve, 600);
             });
         }
@@ -137,8 +142,18 @@ export default class extends Controller {
         this.cleanup();
     }
 
+    /**
+     * What the person sees. On a phone a page with one element that is too wide
+     * enlarges window.innerWidth/innerHeight, and with it the box of fixed
+     * elements; the document element keeps the size of the screen.
+     */
+    viewport() {
+        const root = document.documentElement;
+        return { width: root.clientWidth || window.innerWidth, height: root.clientHeight || window.innerHeight };
+    }
+
     isMobile() {
-        return window.innerWidth < this.mobileBreakpointValue;
+        return this.viewport().width < this.mobileBreakpointValue;
     }
 
     extractRoleFromUrl() {
@@ -239,16 +254,19 @@ export default class extends Controller {
      */
     findTarget(selector) {
         if (!selector) return null;
-        let candidates;
-        try {
-            candidates = document.querySelectorAll(selector);
-        } catch (e) {
-            return null;
-        }
-        for (const el of candidates) {
-            const rect = el.getBoundingClientRect();
-            // A closed off-canvas menu has a box, but beside the page.
-            if (rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < window.innerWidth) return el;
+        // "a, b" is an order of preference, not document order.
+        for (const candidate of selector.split(',')) {
+            let elements;
+            try {
+                elements = document.querySelectorAll(candidate);
+            } catch (e) {
+                continue;
+            }
+            for (const el of elements) {
+                const rect = el.getBoundingClientRect();
+                // A closed off-canvas menu has a box, but beside the page.
+                if (rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < this.viewport().width) return el;
+            }
         }
         return null;
     }
@@ -365,9 +383,10 @@ export default class extends Controller {
             return;
         }
 
-        if (this.reducedMotion) {
-            // Instant scroll (no animation) — synchronous, safe to position right after
-            targetEl.scrollIntoView({ block: this.scrollBlock(targetEl) });
+        const far = Math.abs(targetEl.getBoundingClientRect().top) > this.viewport().height * 1.5;
+        if (this.reducedMotion || far) {
+            // Instant: no animation wanted, or it would take seconds with the card already up.
+            targetEl.scrollIntoView({ behavior: 'instant', block: this.scrollBlock(targetEl) });
             this.renderStepContent(targetEl, step);
             return;
         }
@@ -393,7 +412,7 @@ export default class extends Controller {
 
     /** Height the target has to itself: on a phone the step card covers the lower half. */
     visibleHeight() {
-        const height = window.innerHeight || document.documentElement.clientHeight;
+        const { height } = this.viewport();
         return this.isMobile() ? height / 2 : height;
     }
 
@@ -411,7 +430,7 @@ export default class extends Controller {
     /** Its centre is visible; of a tall target its beginning, in the upper half. */
     isElementInViewport(el) {
         const rect = el.getBoundingClientRect();
-        const vw = window.innerWidth || document.documentElement.clientWidth;
+        const vw = this.viewport().width;
         const cx = rect.left + rect.width / 2;
         const tall = this.isTall(el);
         const y = tall ? rect.top : rect.top + rect.height / 2;
@@ -512,7 +531,16 @@ export default class extends Controller {
     positionPopover(targetEl, placement = 'center') {
         const popover = this.popoverEl;
         popover.style.top = popover.style.left = popover.style.transform = '';
-        if (this.isMobile()) return;
+        popover.style.right = popover.style.bottom = '';
+        const view = this.viewport();
+        if (this.isMobile()) {
+            // A page wider than the screen: keep the sheet on the screen, not at the end of the page box.
+            if (window.innerWidth > view.width + 20) {
+                popover.style.right = `${window.innerWidth - view.width}px`;
+                popover.style.bottom = `${window.innerHeight - view.height}px`;
+            }
+            return;
+        }
 
         if (!targetEl) {
             popover.style.top = '50%';
@@ -524,8 +552,8 @@ export default class extends Controller {
         const rect = targetEl.getBoundingClientRect();
         const gap = 16;
         const margin = 8;
-        const maxTop = Math.max(margin, window.innerHeight - popover.offsetHeight - margin);
-        const maxLeft = Math.max(margin, window.innerWidth - popover.offsetWidth - margin);
+        const maxTop = Math.max(margin, view.height - popover.offsetHeight - margin);
+        const maxLeft = Math.max(margin, view.width - popover.offsetWidth - margin);
         const clamp = (value, max) => Math.min(Math.max(value, margin), max);
         const room = (value, max) => value >= margin && value <= max;
 

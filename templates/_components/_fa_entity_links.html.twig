@@ -49,7 +49,7 @@
 {% set _groups = entity_links(entity) %}
 {% set _icons = { asset: 'asset', risk: 'risk', control: 'control', evidence: 'evidence', incident: 'incident', vulnerability: 'vulnerability' } %}
 {% if _groups is not empty %}
-<section id="links" class="fa-entity-links" aria-labelledby="links-title" data-testid="entity-links">
+<section id="links" class="fa-entity-links" data-tour="record-links" aria-labelledby="links-title" data-testid="entity-links">
     <h2 id="links-title" class="fa-entity-links__title">{{ 'show.links.title'|trans({}, 'messages') }}</h2>
     <div class="fa-entity-links__grid">
         {% for g in _groups %}

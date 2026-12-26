@@ -16,7 +16,7 @@ use Symfony\Component\Routing\RouterInterface;
  * templates the route's controller renders (transitively through
  * extends/include/embed/import). Tours and steps are discovered from
  * GuidedTourService itself, so a new tour or step is covered without an edit here.
- * A step without target is fine (centred popover); a target nobody renders is not.
+ * A step without target is an error: a tour shows places, it does not lecture.
  */
 final class GuidedTourAnchorsContractTest extends KernelTestCase
 {
@@ -34,7 +34,8 @@ final class GuidedTourAnchorsContractTest extends KernelTestCase
             foreach ($service->stepsFor($tour) as $step) {
                 $where = $tour . '/' . $step['id'];
                 $target = $step['target'] ?? null;
-                if ($target === null) {
+                if ($target === null || $target === '') {
+                    $problems[] = $where . ': no place to point at';
                     continue;
                 }
                 ++$checked;

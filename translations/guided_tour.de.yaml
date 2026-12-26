@@ -13,6 +13,8 @@ guided_tour:
             label: 'Compliance-Manager-Tour'
         isb:
             label: 'ISB / Manager-Tour'
+        isb_setup:
+            label: 'ISB-Tour: das Fundament'
         ciso:
             label: 'CISO / Admin-Tour'
         junior:
@@ -35,8 +37,6 @@ guided_tour:
         my_day: 'Mein Tag öffnen'
         first_asset: 'Erstes Asset anlegen'
         review_mappings: 'Mappings prüfen'
-        board_report: 'Bericht für die Leitung öffnen'
-        audit_package: 'Audit-Paket öffnen'
         decisions: 'Offene Entscheidungen ansehen'
         new_risk: 'Risiko erfassen'
         processes: 'Geschäftsprozesse öffnen'
@@ -50,160 +50,154 @@ guided_tour:
         skip_forever: 'Nicht wieder fragen'
         skip_forever_title: 'Banner ausblenden. Die Tour bleibt im Benutzermenü.'
 
-    # Junior (7 Steps)
+    # Schritte und Reihenfolge: App\Service\Tour\TourCatalogue. body_empty = es gibt noch keinen Datensatz.
     junior:
         meta:
             label: 'Einweisung für Neu-Nutzer'
-            description: 'Die wichtigsten Anlaufpunkte für Einsteiger — besonders hilfreich mit QM-Hintergrund.'
+            description: 'Zurechtfinden, dann ein Asset und das nächste offene Control ansehen.'
         step:
-            next_control:
-                title: 'Das nächste Control'
-                body: 'Die SoA gefiltert auf noch nicht begonnene Controls: Hier finden Sie Ihre nächste Aufgabe.'
-            welcome:
-                title: Willkommen im Tool
-                body: 'In 5 Minuten zeige ich Ihnen die wichtigsten Anlaufpunkte. Sie können jederzeit mit Esc abbrechen — die Tour ist im Benutzermenü oben rechts immer wieder verfügbar.'
-            mega_menu:
+            overview:
+                title: 'Hier starten Sie'
+                body: 'Das Dashboard zeigt, wie weit Ihre Organisation ist. Die Tour läuft in wenigen Minuten einmal durch die Arbeit. Mit Esc unterbrechen Sie, im Benutzermenü oben rechts geht es weiter.'
+            menu:
                 title: 'Das Menü'
-                body: 'Das Menü ist nach Themen geordnet, vom Dashboard bis zur Hilfe. Ein Klick öffnet die Unterpunkte. Sie sehen nur Bereiche, die Ihre Organisation nutzt.'
-            kpis:
-                title: 'Management-Kennzahlen'
-                body: 'Die Kennzahlen je Bereich, etwa Risiken, Assets, Vorfälle und Schulungen. Klappen Sie einen Bereich auf, um die Werte zu sehen.'
-            iso9001_bridge:
-                title: 'Für Einsteiger mit QM-Hintergrund'
-                body: 'Kennen Sie ISO 9001, kennen Sie schon vieles. „ISO 9001 → 27001 Brücke“ unter „Hilfe & Ressourcen“ übersetzt die Begriffe, etwa CAPA ↔ Risikobehandlung oder Prozesslandkarte ↔ SoA.'
-            command_palette:
-                title: 'Suchen statt klicken (⌘K / Ctrl+K)'
-                body: '⌘K, ⌘P oder „/“ öffnen ein Fenster für Datensätze, Seiten und Befehle. Mit „?“ sehen Sie alle Tastenkürzel.'
-            first_asset:
-                title: 'Ihr erstes Asset anlegen'
-                body: 'Assets (IT-Systeme, Informationen, Prozesse) sind die Grundlage — auf ihnen ruhen Risiken, Controls und Compliance. Legen Sie eines an und tragen Sie den Schutzbedarf ein (Vertraulichkeit / Integrität / Verfügbarkeit auf einer 1-5-Skala).'
-            shortcuts:
-                title: 'Hilfe und Implementierungsfortschritt'
-                body: 'Im Menü unter „Hilfe & Ressourcen“ finden Sie die ISO 9001 → 27001 Brücke, das Glossar und alle Tastenkürzel. Auf dem Dashboard zeigt der Implementierungsfortschritt in 7 Phasen, wo Sie stehen und was als Nächstes ansteht. Tipp: „?“ öffnet die Shortcut-Übersicht.'
+                body: 'Nach Themen geordnet, vom Dashboard bis zur Hilfe. Unter „Hilfe & Ressourcen“ stehen das Glossar und die „ISO 9001 → 27001 Brücke“, falls Sie aus dem Qualitätsmanagement kommen.'
+            search:
+                title: 'Suchen statt klicken'
+                body: 'Findet Datensätze, Seiten und Befehle. Schneller mit ⌘K, Strg+K oder „/“.'
+            due:
+                title: 'Mein Tag'
+                body: 'Was bei Ihnen ansteht, mit Frist. Wenn Sie nur eine Seite täglich öffnen, dann diese.'
+            asset:
+                title: 'Ein Asset von innen'
+                body: 'Assets sind die Werte, die Sie schützen: Systeme, Informationen, Prozesse. Hier stehen Eigentümer und Schutzbedarf. Darunter sehen Sie, welche Risiken und Controls daran hängen.'
+                body_empty: 'Assets sind die Werte, die Sie schützen: Systeme, Informationen, Prozesse. Risiken und Controls bauen darauf auf. Beginnen Sie mit dem System, dessen Ausfall Sie zuerst spüren.'
+            open_control:
+                title: 'Das nächste offene Control'
+                body: 'Die Anwendbarkeitserklärung (SoA), gefiltert auf Controls, mit denen noch niemand begonnen hat. Öffnen Sie eines und halten Sie fest, was es bei Ihnen schon gibt.'
 
-    # Compliance-Manager (5 Steps)
     cm:
         meta:
             label: 'Einweisung für Compliance-Manager'
-            description: 'Frameworks, Mappings und Wiederverwendung im Alltag.'
+            description: 'Lücke finden, Mapping prüfen, Nachweis doppelt nutzen.'
         step:
-            welcome:
-                title: Kurztour für Compliance-Manager
-                body: 'Frameworks, Mappings und Wiederverwendung: wo Sie den Stand sehen und wo Prüfungen auf Sie warten. ISMS-Grundlagen lasse ich aus.'
-            framework_dashboard:
-                title: 'Ihre Frameworks'
-                body: 'Je geladenem Framework: Erfüllungsgrad, erfüllte Anforderungen und Lücken. „Dashboard öffnen“ führt zu den einzelnen Anforderungen.'
-            mapping_hub:
-                title: 'Mapping-Hub'
-                body: 'Hier legen Sie Mappings an oder laden fertige Pakete. „Noch zu prüfen“ zählt, was auf eine Freigabe wartet: Ungeprüfte Mappings zählen nicht für die Erfüllung.'
-            reuse_hub:
-                title: 'Data-Reuse-Hub'
-                body: 'Eingesparte FTE-Tage durch Mappings und die Dokumente und Lieferanten, die am häufigsten als Nachweis dienen. „Trend und Portfolio-Report“ zeigt die Entwicklung für die Leitung.'
-            seed_review:
-                title: 'Maschinelle Mappings prüfen'
-                body: 'Mappings aus Paketen, Importen und Wizard warten hier auf eine Prüfung. Mit Ihrer Freigabe steht fest, wer das Mapping verantwortet.'
+            coverage:
+                title: 'Wo stehen die Frameworks?'
+                body: 'Je Framework, wie viel erfüllt ist. Das schwächste ist Ihr nächstes Thema, der Knopf in seiner Zeile zeigt die Bereiche.'
+            framework:
+                title: 'Ein Framework'
+                body: 'Hier steht der nächste sinnvolle Schritt, darunter Anforderungen und Lücken in Reitern.'
+                body_empty: 'Noch kein Framework geladen. Laden Sie zuerst ISO 27001, darauf bauen die meisten Mappings auf.'
+            mappings:
+                title: 'Mappings schließen Lücken'
+                body: 'Ein Mapping sagt: Diese Anforderung ist mit jener schon erfüllt. „Noch zu prüfen“ zählt, was bis dahin nicht mitrechnet.'
+            review:
+                title: 'Mappings prüfen'
+                body: 'Maschinell erstellte Mappings warten auf eine Freigabe. Lesen Sie Quelle und Ziel, dann freigeben oder ablehnen: Damit steht fest, wer es verantwortet.'
+            reuse:
+                title: 'Einmal belegt, mehrfach gezählt'
+                body: 'Eingesparte Tage durch Nachweise, die für mehrere Frameworks gelten. Die Zahl für Ihr nächstes Gespräch mit dem CISO.'
 
-    # CISO (4 Steps)
     ciso:
         meta:
             label: 'Einweisung für CISO'
-            description: 'Kennzahlen, Frameworks im Vergleich und der Bericht für die Leitung.'
+            description: 'Vom Risiko in Euro zum Bericht für die Leitung.'
         step:
-            welcome:
-                title: Kurztour für den CISO
-                body: 'Kennzahlen, Vergleich der Frameworks und der Bericht für die Leitung. Details zu Controls lasse ich aus.'
-            board_export:
-                title: 'Bericht für die Leitung'
-                body: 'Der Board-One-Pager fasst Health-Score, größte Risiken, Frameworks und kritische Vorfälle als PDF zusammen.'
             key_figures:
-                title: 'Ihre Kennzahlen'
-                body: 'Oben stehen Erfüllung, umgesetzte Maßnahmen, hohe Risiken und Risikotrend, darunter das Risiko in Euro und was bei Ihnen ansteht.'
-            framework_matrix:
-                title: 'Frameworks im Vergleich'
-                body: 'Erfüllte, teilweise und nicht erfüllte Anforderungen je Framework. Welche Anforderungen fehlen, zeigt das Dashboard des Frameworks unter „Compliance“.'
+                title: 'Die Lage'
+                body: 'Erfüllung, umgesetzte Controls, hohe Risiken und Trend. Die Kacheln zu Controls und Risiken öffnen die Liste dahinter.'
+            exposure:
+                title: 'Das Risiko in Euro'
+                body: 'Die fünf teuersten Risiken nach erwartetem Jahresverlust. Damit begründen Sie ein Budget besser als mit Ampeln.'
+            top_risk:
+                title: 'Das höchste Risiko'
+                body: 'Wer ist Eigentümer, wann ist die nächste Überprüfung, was kostet die Behandlung? Fehlt etwas, fragen Sie den Eigentümer.'
+                body_empty: 'Noch kein offenes Risiko im Register. Ohne Risiken gibt es keine Zahl für die Leitung: Beauftragen Sie die erste Bewertung.'
+            due:
+                title: 'Was bei Ihnen liegt'
+                body: 'Freigaben und Fristen, die auf Sie warten. Rote zuerst, sie halten andere auf.'
+            board_report:
+                title: 'Der Bericht für die Leitung'
+                body: 'Berichte nach Thema, als PDF oder Excel. Der Board-One-Pager fasst die Lage auf einer Seite zusammen.'
 
-    # ISB (5 Steps)
     isb:
         meta:
-            label: 'Einweisung für ISB'
-            description: 'Die täglichen Seiten: SoA, Risiken, Vorfälle, Mein Tag, Register, Pflichten und Vorschläge.'
+            label: 'Einweisung für ISB: der Alltag'
+            description: 'Vom Vorfall über das Risiko zum Nachweis am Control.'
         step:
-            my_day:
-                title: 'Mein Tag'
-                body: 'Alles, was bei Ihnen ansteht: Freigaben, Fristen, Überprüfungen und Meldepflichten aus allen Modulen an einer Stelle.'
+            due:
+                title: 'Der Morgen beginnt hier'
+                body: 'Freigaben, Fristen, Überprüfungen und Meldepflichten aus allen Modulen. Dringendes steht oben und ist aufgeklappt.'
+            incident:
+                title: 'Ein Vorfall'
+                body: 'Zuerst Schweregrad und Zeitpunkt der Kenntnis prüfen: Daran hängen die Meldefristen, bei NIS-2 24 und 72 Stunden. Die Meldungen erzeugen Sie direkt auf dieser Seite.'
+                body_empty: 'Kein Vorfall gemeldet. Melden Sie den nächsten hier, auch einen kleinen. Ab der Kenntnis rechnet das Tool die Meldefristen, bei NIS-2 24 und 72 Stunden.'
+            incident_links:
+                title: 'Was daran hängt'
+                body: 'Betroffene Assets, eingetretene Risiken, wirkungslose Controls. Verknüpfen Sie sie, dann fließt der Vorfall in die nächste Risikobewertung ein.'
+            top_risk:
+                title: 'Ihr höchstes Risiko'
+                body: 'Restrisiko, Eigentümer und nächste Überprüfung. Stimmt die Bewertung nach dem letzten Vorfall noch?'
+                body_empty: 'Noch kein offenes Risiko im Register (ISO 27001 6.1.2). Leiten Sie das erste aus einem Asset oder einem Vorfall ab.'
+            evidence:
+                title: 'Der Nachweis am Control'
+                body: 'Ohne Nachweis glaubt der Auditor die Umsetzung nicht. Laden Sie ihn hier hoch. Er zählt für jedes Framework, das dieses Control nutzt.'
+                body_empty: 'Noch kein Control ist als anwendbar markiert. Entscheiden Sie das in der SoA, danach sammeln Sie die Nachweise direkt am Control.'
+            duties:
+                title: 'Was jedes Jahr wiederkommt'
+                body: 'Pflichten der Norm, die an keinem Datensatz hängen, etwa die jährliche SoA-Überprüfung. Erledigt mit Nachweis, rückt der Termin weiter.'
+
+    isb_setup:
+        meta:
+            label: 'Einweisung für ISB: das Fundament'
+            description: 'Kontext, Register, SoA, Vorschläge und Freigaben: einmal einrichten, dann pflegen.'
+        step:
             context:
                 title: 'Kontext der Organisation'
-                body: 'ISO 27001 4.1–4.3: interne und externe Themen, Anwendungsbereich und Schnittstellen pflegen Sie hier.'
+                body: 'ISO 27001 4.1–4.3: interne und externe Themen, Anwendungsbereich und Schnittstellen. Der Auditor beginnt hier.'
             registers:
                 title: 'Register'
-                body: 'Rollen, Kommunikation, Rechtskataster und weitere Register nach 4.1–7.4, mit Vorschlägen aus vorhandenen Daten.'
-            duties:
-                title: 'Pflichtenkalender'
-                body: 'Wiederkehrende Normpflichten ohne Datum am Datensatz, etwa die jährliche SoA-Überprüfung.'
-            suggestions:
-                title: 'Vorschläge'
-                body: 'Was das Tool aus Ihren Daten ableitet, entscheiden Sie hier: übernehmen oder verwerfen.'
-            welcome:
-                title: Kurztour für den ISB
-                body: 'Vom SoA bis zu den Vorschlägen: die Seiten, mit denen Sie täglich arbeiten.'
+                body: 'Rollen, Kommunikation, Rechtskataster und weitere Listen, die 4.1–7.4 verlangen. Vorhandene Daten werden als Einträge vorgeschlagen.'
             soa:
                 title: 'Anwendbarkeitserklärung (SoA)'
-                body: 'Alle Annex-A-Controls mit Anwendbarkeit und Umsetzungsstand. Ausschlüsse brauchen eine Begründung (ISO 27001 6.1.3 d). Unter „Bulk-Applicability“ ändern Sie mehrere Controls auf einmal.'
-            risk:
-                title: 'Risikoregister'
-                body: 'Jedes Risiko mit Bewertung, Restrisiko und Behandlung (ISO 27001 6.1.2). Verknüpfen Sie Assets und Controls am Risiko, dann zählen sie überall mit. „Risikomatrix“ zeigt die Verteilung.'
-            incidents:
-                title: 'Vorfälle'
-                body: 'Hier melden und filtern Sie Vorfälle. Meldefristen (NIS-2, DORA, DSGVO) laufen ab Kenntnis und stehen am Vorfall und in Mein Tag.'
+                body: 'Je Annex-A-Control: anwendbar oder nicht, und warum. Auch ein Ausschluss braucht eine Begründung (6.1.3 d).'
+            suggestions:
+                title: 'Vorschläge'
+                body: 'Was das Tool aus Ihren Daten ableitet. Nichts davon gilt, bevor Sie es übernehmen.'
             workflows:
-                title: 'Workflows'
-                body: 'Laufende und überfällige Freigaben mit dem aktuellen Schritt. Was Sie selbst entscheiden, steht auch in Mein Tag.'
+                title: 'Freigaben'
+                body: 'Laufende und überfällige Freigaben. Hier sehen Sie, wo etwas hängt; Ihre eigenen stehen in Mein Tag.'
             audit_log:
                 title: 'Audit-Log'
-                body: 'Wer hat wann was geändert. „HMAC-Kette verifizieren“ prüft, ob Einträge nachträglich verändert wurden.'
+                body: 'Wer hat wann was geändert. „HMAC-Kette verifizieren“ zeigt, ob jemand Einträge nachträglich verändert hat.'
 
-    # Risk-Owner (2 Steps)
     risk_owner:
         meta:
             label: 'Einweisung für Risk-Owner'
-            description: 'Ihre Risiken, Ihre Bestätigung — das reicht für den Einstieg.'
+            description: 'Ihr Risiko lesen und bestätigen, mehr nicht.'
         step:
-            my_day:
-                title: 'Mein Tag'
-                body: 'Fällige Bewertungen und Behandlungsschritte Ihrer Risiken stehen hier, auch in der täglichen Sammelmail.'
-            welcome:
-                title: Kurztour für Risk-Owner
-                body: 'Sie sind Fachbereich, kein Security-Experte. Deshalb nur zwei Seiten: Ihre Risiken und Mein Tag.'
-            my_risks:
-                title: 'Risiken ansehen und bestätigen'
-                body: 'Öffnen Sie Ihr Risiko und lesen Sie Beschreibung und Maßnahmen. Stimmt die Bewertung noch, klicken Sie auf „Review bestätigen“. Stimmt sie nicht, schreiben Sie einen Kommentar.'
+            due:
+                title: 'Was von Ihnen gebraucht wird'
+                body: 'Fällige Überprüfungen Ihrer Risiken stehen hier und in der täglichen Sammelmail. Steht nichts da, ist nichts zu tun.'
+            list:
+                title: 'Das Risikoregister'
+                body: 'Alle Risiken der Organisation. Verantwortlich sind Sie nur für die, bei denen Sie als Eigentümer stehen.'
+            own_risk:
+                title: 'Ihr Risiko'
+                body: 'Stimmt das noch? Lesen Sie Stufe, Beschreibung und Maßnahmen aus Sicht Ihres Bereichs. Security-Wissen brauchen Sie dafür nicht.'
+                body_empty: 'Noch steht kein Risiko auf Ihren Namen. Sobald Ihnen eines zugewiesen ist, erscheint es hier und seine Überprüfung in Mein Tag.'
+            confirm:
+                title: 'Bestätigen oder widersprechen'
+                body: 'Passt alles, klicken Sie auf „Review bestätigen“. Passt etwas nicht, schreiben Sie unten einen Kommentar. Damit ist Ihr Teil erledigt.'
 
-    # Modul-bedingte Zusatz-Stopps (nur Junior + ISB, nur wenn jeweiliges Modul aktiv)
-    modules:
-        gdpr:
-            title: 'Datenschutz'
-            body: 'Unter „Datenschutz & DSGVO“: Verarbeitungstätigkeiten (Art. 30), Datenschutz-Folgenabschätzung (Art. 35) und Datenpannen (Art. 33, Meldung binnen 72 Stunden). Laufende Fristen stehen in Mein Tag.'
-        bcm:
-            title: 'Geschäftskontinuität'
-            body: 'Unter „Geschäftskontinuität“ in dieser Reihenfolge: Geschäftsprozesse erfassen, Auswirkungen bewerten (BIA), Notfallplan erstellen, Übung planen.'
-
-    # MRIS-Modul-Tour (8 Steps, themenbezogen — nicht rollenbezogen)
-    # Ziel: Junior-ISB führt durch Mythos-Resilience-Indikator-System
-    # (MRIS v1.5 nach Peddi 2026, CC BY 4.0). Kurz, aktiv, mit ISO-9001-Brücke.
     mris:
         meta:
             label: 'MRIS-Modul-Tour'
-            description: 'Acht Stopps durch das Mythos-Resilience-Indikator-System — von SoA-Spalte über MHC-Reifegrad bis Glossar. Quelle: Peddi 2026, CC BY 4.0.'
+            description: 'Das Mythos-Resilience-Indikator-System von der SoA-Spalte über die Kennzahlen bis zum Glossar. Quelle: Peddi 2026, CC BY 4.0.'
         step:
             soa_column:
                 title: 'MRIS-Spalte in der SoA'
-                body: 'Die Spalte „MRIS“ ordnet jeden Annex-A-Control nach Mythos-Resilience ein: standfest, degradiert, reine Reibung, nicht betroffen. Den Filter finden Sie unter „Erweiterte Filter“. Quelle: Peddi 2026 (CC BY 4.0).'
-            reibung_warning:
-                title: 'Klick auf einen „Reine Reibung"-Control'
-                body: 'Öffnen Sie einen Control mit MRIS-Status „reine Reibung". Die rote Warnung erklärt: dieser Control hilft nicht gegen den Mythos — Sie brauchen einen flankierenden MHC. Wie eine 9001-CAPA, die das Symptom adressiert, nicht die Ursache.'
-            mhc_maturity:
-                title: 'MHC-Detail mit Reifegrad'
-                body: 'Auf einer Mythos-Härtungs-Control-Seite (z. B. MHC-01 PQC) sehen Sie die Reifegrad-Tabelle: initial → defined → managed → measured → optimized. Sie pflegen Ist + Ziel, das Tool zeigt den Gap. Analog zu Reifegradmodellen aus 9001.'
+                body: 'Die Spalte „MRIS“ ordnet jeden Annex-A-Control nach Mythos-Resilience ein: standfest, degradiert, reine Reibung, nicht betroffen. „Reine Reibung“ hilft allein nicht und braucht ein flankierendes Mythos-Härtungs-Control (MHC). Den Filter finden Sie unter „Erweiterte Filter“. Quelle: Peddi 2026 (CC BY 4.0).'
             kpi_score:
                 title: 'MRIS-KPI-Übersicht'
                 body: 'KPIs aus den Mythos-Härtungs-Controls und der aggregierte Score. Automatische KPIs berechnet das Tool aus Ihren Daten, manuelle pflegen Sie selbst.'
@@ -220,143 +214,143 @@ guided_tour:
                 title: 'MRIS-Glossar als Nachschlagewerk'
                 body: 'Alle MRIS-Begriffe mit Definition, 9001-Brücke und Norm-Verweis. Die Tour starten Sie jederzeit unter „Hilfe & Ressourcen“ neu.'
 
-    # Auditor (3 Steps)
     auditor:
         meta:
             label: 'Einweisung für Auditoren'
-            description: 'Nur lesend: Dokumente, Nachweise und das Audit-Paket.'
+            description: 'Ein Control vom Status über den Nachweis bis zum Audit-Paket prüfen.'
         step:
-            welcome:
-                title: Kurztour für Auditoren
-                body: 'Ihr Konto ist nur lesend. Diese Seiten brauchen Sie für das Audit.'
-            documents:
-                title: 'Dokumente und Richtlinien'
-                body: 'Richtlinien, Verfahren und Nachweise mit Status und Version. Filtern Sie nach Status oder Kategorie. „Alle Richtlinien exportieren“ liefert ein ZIP.'
-            audit_package:
-                title: 'Audit-Paket selbst laden'
-                body: 'Zertifizierungspaket oder Audit-Paket je Framework als ZIP mit Prüfsumme. Der Datenbestand bleibt unverändert.'
+            key_figures:
+                title: 'Überblick'
+                body: 'Audits, offene Feststellungen und der Anteil der Controls mit Nachweis. Die Datensätze des ISMS können Sie nur lesen, also nichts versehentlich ändern.'
+            control:
+                title: 'Ein Control'
+                body: 'Was behauptet die Organisation? Umsetzungsstand und Beschreibung stehen hier, oben die Begründung der Anwendbarkeit.'
+                body_empty: 'Noch kein Control ist als anwendbar markiert. Die SoA (ISO 27001 6.1.3 d) ist damit nicht fertig: Das ist bereits eine Feststellung wert.'
+            evidence:
+                title: 'Und der Nachweis dazu'
+                body: 'Womit belegt sie es? Öffnen Sie das Dokument und achten Sie auf Version, Freigabe und Alter.'
+            policy:
+                title: 'Eine Richtlinie'
+                body: 'Status, Version und nächste Überprüfung. Freigegeben und noch gültig (ISO 27001 7.5.3)?'
+                body_empty: 'Noch kein freigegebenes Dokument. Entwürfe zählen nicht als Nachweis (ISO 27001 7.5.2).'
+            package:
+                title: 'Alles mitnehmen'
+                body: 'Framework wählen und das Paket als ZIP mit Prüfsumme laden. Der Datenbestand bleibt unverändert.'
 
-    # Leitung (4 Steps) — ISO 27001 5.1, 9.3; NIS-2 Art. 20
     board:
         meta:
             label: 'Einweisung für die Leitung'
-            description: 'Lage, Bericht, Managementbewertung, Entscheidungen und Ihre Freigaben — fünf Stopps.'
+            description: 'Entscheiden, was die Norm von Ihnen verlangt, und sehen, wo es dokumentiert ist.'
         step:
-            decisions:
-                title: 'Leitungsentscheidungen'
-                body: 'Was die Norm von Ihnen verlangt: Politik, Risikokriterien, SoA und Ziele billigen. Offene Vorlagen und ablaufende Billigungen stehen hier.'
-            welcome:
-                title: 'Die Lage auf einen Blick'
-                body: 'Das Leitungs-Dashboard zeigt die Ampeln für Sicherheit, Risiken und Compliance mit Trend. Rot heißt: hier ist eine Entscheidung von Ihnen nötig.'
-            one_pager:
-                title: 'Board-One-Pager'
-                body: 'Den One-Pager für die nächste Sitzung laden Sie hier selbst als PDF, ohne Umweg über den ISB.'
+            to_decide:
+                title: 'Was von Ihnen verlangt wird'
+                body: 'Politik, Risikokriterien, SoA und Ziele muss die Leitung billigen (ISO 27001 5.1, NIS-2 Art. 20). Offene Vorlagen entscheiden Sie direkt hier.'
+            decision:
+                title: 'Eine Entscheidung'
+                body: 'Worum es geht, wer sie vorgelegt hat, wie lange sie gilt. Ihre Entscheidung wird mit Name und Datum festgehalten.'
+                body_empty: 'Noch nichts zur Entscheidung vorgelegt. Ihr ISB legt die Vorlagen an, Sie finden sie dann hier und in Mein Tag.'
             management_review:
                 title: 'Managementbewertung'
-                body: 'ISO 27001 9.3 verlangt die Bewertung durch die Leitung. Hier sehen Sie Termine, Eingaben und Beschlüsse der Bewertungen.'
-            my_day:
-                title: 'Ihre Freigaben'
-                body: 'Was auf Ihre Entscheidung wartet, steht in Mein Tag: Freigaben, Risikoakzeptanzen und Vier-Augen-Anfragen.'
+                body: 'ISO 27001 9.3: In geplanten Abständen, üblich ist jährlich, bewerten Sie das ISMS. Hier stehen Termine, Eingaben und Beschlüsse.'
+            reports:
+                title: 'Unterlagen für die Sitzung'
+                body: 'Den One-Pager und die Trends laden Sie selbst, ohne jemanden zu fragen.'
+            due:
+                title: 'Mein Tag'
+                body: 'Alles, was auf Sie wartet, an einer Stelle. Ist die Seite leer, sind Sie fertig.'
 
-    # Mapping-Topic-Tour (10 Steps) — für Junior-ISB mit IT-/9001-Hintergrund
     risk_manager:
         meta:
             label: 'Einweisung für das Risikomanagement'
-            description: 'Kriterien, Register, Behandlung, Akzeptanz und die jährlichen Pflichten — sechs Stopps.'
+            description: 'Von den Kriterien über ein Risiko und seinen Plan zur Akzeptanz.'
         step:
-            welcome:
-                title: 'Ihr Risiko-Cockpit'
-                body: 'Das Dashboard zeigt Exposition, offene Behandlungen und Akzeptanzen, die auf eine Entscheidung warten.'
-            criteria:
-                title: 'Kriterien zuerst'
-                body: 'ISO 27001 6.1.2 a verlangt Kriterien für Bewertung und Akzeptanz. Risikoappetit und Schwellen legen Sie hier fest, die Leitung billigt sie.'
-            register:
-                title: 'Das Risikoregister'
-                body: 'Jedes Risiko mit Eigentümer, Bewertung und Behandlungsoption (6.1.2 c–e). Neue Risiken entstehen auch aus Assets, Vorfällen und Schwachstellen.'
-            treatment:
-                title: 'Behandlungspläne'
-                body: '6.1.3 und 8.3: Maßnahmen, Termine und Verantwortliche. Fällige Schritte erscheinen bei den Verantwortlichen in Mein Tag.'
-            acceptance:
-                title: 'Akzeptanz durch die Leitung'
-                body: 'Restrisiken über der Schwelle akzeptiert nur die Leitung. Die Entscheidung steht im Register der Leitungsentscheidungen.'
+            key_figures:
+                title: 'Die Risikolage'
+                body: 'Anzahl, hohe Risiken und offene Behandlungen. Von hier gehen Sie den Weg eines Risikos einmal durch.'
+            appetite:
+                title: 'Zuerst die Kriterien'
+                body: 'ISO 27001 6.1.2 a: Ab wann ist ein Risiko zu hoch? Ohne diese Schwelle ist jede Bewertung Geschmackssache.'
+            top_risk:
+                title: 'Das höchste Risiko'
+                body: 'Liegt es über der Schwelle? Prüfen Sie Eigentümer, Restrisiko und die nächste Überprüfung.'
+                body_empty: 'Noch kein offenes Risiko im Register. Leiten Sie das erste aus einem Asset ab, dann sind Schutzbedarf und Eigentümer schon bekannt.'
+            plan:
+                title: 'Sein Behandlungsplan'
+                body: '6.1.3: Maßnahme, Termin, Verantwortliche und Fortschritt. Fällige Schritte erscheinen bei den Verantwortlichen in Mein Tag.'
+                body_empty: 'Noch kein Behandlungsplan. Jedes Risiko über der Schwelle braucht einen, mit Termin und verantwortlicher Person (6.1.3).'
+            board_acceptance:
+                title: 'Was übrig bleibt, entscheidet die Leitung'
+                body: 'Ihre Risikokriterien billigt die Leitung hier. Restrisiken über der Schwelle legen Sie ihr am Risiko zur Akzeptanz vor.'
             duties:
-                title: 'Wiederkehrende Pflichten'
-                body: 'Die jährliche Überprüfung der Kriterien und des Registers steht im Pflichtenkalender, mit Nachweis beim Erledigen.'
+                title: 'Und jedes Jahr wieder'
+                body: 'Überprüfung der Kriterien und des Registers mit Termin. Der Nachweis entsteht beim Erledigen.'
 
     bcm:
         meta:
             label: 'Einweisung für BCM'
-            description: 'BIA, Pläne, Übungen und Krisenstab — fünf Stopps nach ISO 22301.'
+            description: 'Vom kritischen Prozess zum Plan, zur Übung und zum Krisenstab.'
         step:
-            welcome:
-                title: 'Ihr BCM-Cockpit'
-                body: 'BIA-Abdeckung, aktive Pläne und Übungen dieses Jahres aus denselben Kennzahlen wie überall, dazu was bei Ihnen ansteht.'
-            bia:
-                title: 'Geschäftsprozesse und BIA'
-                body: 'ISO 22301 8.2.2: Kritikalität, RTO und RPO je Prozess. Prozesse ohne BIA senken die Abdeckung.'
-            plans:
-                title: 'Notfallpläne'
-                body: '8.4: ein Plan je kritischem Prozess, mit Freigabe und Überprüfung.'
-            exercises:
-                title: 'Übungen'
-                body: '8.5: geplante und durchgeführte Übungen mit Ergebnis und Lehren.'
+            key_figures:
+                title: 'Sind Sie vorbereitet?'
+                body: 'BIA-Abdeckung, kritische Prozesse, aktive Pläne und Übungen dieses Jahres. Die niedrigste Zahl zeigt, wo Sie anfangen.'
+            process:
+                title: 'Ein Geschäftsprozess'
+                body: 'ISO 22301 8.2.2: Kritikalität und RTO sagen, wie schnell er wieder laufen muss. Darunter sehen Sie, ob die BIA zu den Risiken passt.'
+                body_empty: 'Noch kein Geschäftsprozess. Beginnen Sie mit dem, dessen Ausfall Kunden zuerst merken: Die BIA (ISO 22301 8.2.2) hängt daran.'
+            plan:
+                title: 'Sein Notfallplan'
+                body: '8.4: Ist er freigegeben, wer ist zuständig, wann wird er überprüft? Ein Entwurf hilft im Notfall niemandem.'
+                body_empty: 'Noch kein Notfallplan. Schreiben Sie den ersten für Ihren kritischsten Prozess (ISO 22301 8.4).'
+            exercise:
+                title: 'Funktioniert er?'
+                body: '8.5: Das zeigt nur eine Übung. Halten Sie Ergebnis und Lehren fest, sie verbessern den Plan.'
             crisis_team:
-                title: 'Krisenstab'
-                body: 'Mitglieder, Vertretungen und Schulungsstand des Krisenstabs.'
+                title: 'Wer übernimmt?'
+                body: 'Mitglieder und Vertretungen des Krisenstabs. Prüfen Sie, ob alle noch im Haus und erreichbar sind.'
 
     dpo:
         meta:
             label: 'Einweisung für den Datenschutz'
-            description: 'Verzeichnis, DSFA, Datenpannen und Betroffenenanfragen — fünf Stopps nach DSGVO.'
+            description: 'Von der Datenpanne über die betroffene Verarbeitung zur Folgenabschätzung.'
         step:
-            welcome:
-                title: 'Ihr Datenschutz-Cockpit'
-                body: 'Offene Anfragen, Pannen mit laufender Frist und fällige Prüfungen auf einen Blick.'
-            records:
-                title: 'Verzeichnis der Verarbeitungen'
-                body: 'Art. 30: jede Verarbeitung mit Zweck, Rechtsgrundlage, Empfängern und Löschfristen.'
+            open_breaches:
+                title: 'Zuerst die Pannen'
+                body: 'Hier läuft eine Uhr: Die Meldung an die Behörde ist binnen 72 Stunden ab Kenntnis fällig (Art. 33).'
+            breach:
+                title: 'Eine Datenpanne'
+                body: 'Kenntnis, Frist und Schweregrad. Darunter bewerten Sie das Risiko und halten fest, ob und warum gemeldet wird. Auch „nicht gemeldet“ braucht eine Begründung.'
+                body_empty: 'Keine Datenpanne erfasst. Kommt eine, legen Sie sie hier sofort an: Die 72 Stunden laufen ab Kenntnis, nicht ab Erfassung.'
+            activity:
+                title: 'Eine Verarbeitung'
+                body: 'Art. 30: Zweck, Rechtsgrundlage, Empfänger, Löschfrist. Achten Sie auf Verantwortliche und die nächste Überprüfung.'
+                body_empty: 'Das Verzeichnis nach Art. 30 ist noch leer. Beginnen Sie mit der Personalverwaltung, die hat jede Organisation.'
             dpia:
-                title: 'Datenschutz-Folgenabschätzung'
-                body: 'Art. 35: für Verarbeitungen mit hohem Risiko, mit Konsultation nach Art. 36 wenn nötig.'
-            breaches:
-                title: 'Datenpannen'
-                body: 'Art. 33/34: Vorprüfung, Bewertung und Meldung binnen 72 Stunden. Die Frist läuft ab Kenntnis.'
+                title: 'Folgenabschätzung'
+                body: 'Art. 35: nötig, wenn eine Verarbeitung ein hohes Risiko birgt. Bleibt es hoch, fragen Sie vorher die Behörde (Art. 36).'
             requests:
                 title: 'Betroffenenanfragen'
-                body: 'Art. 15–22: Auskunft, Löschung, Berichtigung binnen eines Monats, mit Erinnerung vor Fristende.'
+                body: 'Auskunft, Löschung, Berichtigung (Art. 15–22): Antwort binnen eines Monats. Prüfen Sie zuerst, ob die Person die ist, die sie vorgibt zu sein.'
+            due:
+                title: 'Ihre Fristen'
+                body: 'Pannen, Anfragen und Überprüfungen mit Termin an einer Stelle.'
 
     mapping:
         meta:
             label: 'Mapping-Tour'
-            description: 'Zehn Stopps, die das Mapping-Konzept von Grund auf erklären: Brücke zwischen Frameworks, Data-Reuse/Vererbung, Vererbungs-Queue, Coverage, Confidence vs. MQS und Lifecycle.'
+            description: 'Was ein Mapping ist, wie Sie es prüfen und was die Wiederverwendung spart.'
         step:
             what_is_mapping:
                 title: 'Was ist ein Mapping?'
-                body: 'Ein Mapping ist eine Brücke: Es verbindet eine Anforderung aus Framework A (z. B. ISO 27001) mit einer aus Framework B (z. B. NIS2). Statt jede Norm getrennt abzuarbeiten, sagt das Mapping „diese beiden meinen dasselbe". 9001-Analogie: wie ein Verweis zwischen zwei Prozessbeschreibungen, die dieselbe Maßnahme verlangen.'
-            why_reuse:
-                title: 'Warum? Data-Reuse & Vererbung'
-                body: 'Erfüllen Sie eine Anforderung in A, zählt sie über ein freigegebenes Mapping auch für B. Sie pflegen den Nachweis einmal statt mehrfach. 9001-Analogie: eine CAPA, die mehrere Prozesse abdeckt.'
-            inheritance_suggest:
-                title: 'Vererbungs-Vorschläge bestätigen'
-                body: 'Wenn Sie ein neues Framework laden, schlägt das System automatisch Erfüllungswerte aus Frameworks vor, die Sie bereits nutzen. Sie bestätigen diese Vorschläge einmal in der Vererbungs-Queue — Arbeit einmal machen, mehrfach zählen. Den Link zur Queue finden Sie im Data-Reuse-Hub.'
-            read_coverage:
-                title: 'Coverage lesen'
-                body: 'Coverage zeigt, wie viel Prozent von Framework X bereits durch Ihre erfüllten Controls abgedeckt sind — z. B. „87 %". Die fehlenden 13 % sind Ihre To-do-Liste: ungemappte oder noch nicht erfüllte Anforderungen. Das %-Bild ist also kein Selbstzweck, sondern Ihr Arbeitsvorrat. (ISO 27001 Cl. 6.1.3)'
-            quality:
-                title: 'Qualität verstehen: Confidence vs. MQS'
-                body: 'Zwei Zahlen, zwei Fragen: Confidence sagt „wie sicher passt der Inhalt der Mapping-Verbindung?". MQS (Mapping-Qualitäts-Score) sagt „wie gut ist die Verbindung belegt und gepflegt?" — also Herkunft (Provenance), Methodik und Lebenszyklus. Hohe Confidence bei niedrigem MQS heißt: inhaltlich plausibel, aber noch schlecht dokumentiert.'
-            lifecycle:
-                title: 'Lifecycle: Entwurf und Freigabe'
-                body: 'Ein Mapping im Entwurf oder in Prüfung zählt nicht für die Coverage. Erst freigegeben oder veröffentlicht wirkt es. Viele Entwürfe sind Ihr Prüfstapel. 9001-Analogie: Ein Dokument gilt erst nach Freigabe.'
+                body: 'Eine Brücke zwischen zwei Normen: „Diese Anforderung aus ISO 27001 deckt jene aus NIS-2 ab.“ Sie pflegen den Nachweis einmal, er zählt für beide.'
             seeds:
-                title: 'Seed-Review: Maschinen-Mappings prüfen'
-                body: 'Mappings aus Paketen, Importen und Wizard sind noch ungeprüft. Gehen Sie sie einmal durch: freigeben oder ablehnen. Danach können Sie im Audit zeigen, wer geprüft hat.'
+                title: 'Maschinell erstellte Mappings prüfen'
+                body: 'Mappings aus Paketen, Importen und Wizard. Erst mit Ihrer Freigabe zählen sie. Im Audit ist damit klar, wer geprüft hat.'
+            quality:
+                title: 'Wie gut sind Ihre Mappings?'
+                body: 'Confidence: Wie sicher passt der Inhalt? MQS: Wie gut ist das Mapping belegt und gepflegt? Ein Entwurf zählt noch nicht für die Erfüllung.'
             gaps:
                 title: 'Lücken schließen'
-                body: 'Lücken mit hoher Priorität und Mappings mit geringer Sicherheit, dazu der geschätzte Aufwand. Das ist Ihr Arbeitsvorrat.'
-            cross_framework:
-                title: 'Cross-Framework-Nutzung'
-                body: 'Die Cross-Framework-Ansicht zeigt, wie Ihr Mapping-Netz Frameworks verbindet — welche Anforderungen über mehrere Normen geteilt werden und wie die Transitivitätsketten aussehen. Hier sehen Sie den Wert Ihrer gesamten Mapping-Arbeit.'
-            where_used:
-                title: 'Wo nutze ich das?'
-                body: 'Drei Orte: die Coverage-/Transitiv-Matrix (das große %-Bild), die Vererbungs-Vorschläge (Data-Reuse-Hub: „dieser Nachweis passt auch hier") und das Qualitäts-Dashboard (Reviews, Confidence/MQS, Gaps). Tour fertig — Sie können sie jederzeit über „Tour starten" auf der Mapping-Seite neu starten.'
+                body: 'Was ein Mapping nicht abdeckt, nach Art und Priorität. Beginnen Sie mit hoher Priorität.'
+            inheritance:
+                title: 'Der Ertrag'
+                body: 'So viele Tage spart die Wiederverwendung. Laden Sie ein neues Framework, schlägt das Tool hier vor, welche Erfüllung Sie übernehmen können.'

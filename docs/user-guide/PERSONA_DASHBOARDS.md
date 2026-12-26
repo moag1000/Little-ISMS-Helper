@@ -17,7 +17,7 @@ im Menue "Mein Cockpit" erscheinen und welche Berichte jemand selbst laden darf.
 | Persona | Rolle (Benutzerverwaltung) | Landet auf | Tour | Berichte selbst laden |
 |---|---|---|---|---|
 | CISO | `ROLE_CISO` | CISO-Dashboard | CISO | alle |
-| ISB | `ROLE_ISB` | ISB-Dashboard | ISB | alle |
+| ISB | `ROLE_ISB` | ISB-Dashboard | ISB (Alltag), dazu im Benutzermenü „das Fundament“ | alle |
 | Risk-Manager | `ROLE_RISK_MANAGER` | Risk-Manager-Dashboard | Risikomanagement | alle |
 | Compliance-Manager | `ROLE_COMPLIANCE_MANAGER` | CM-Dashboard | CM | alle |
 | DSB | `ROLE_DPO` | DSB-Dashboard (ohne Modul Datenschutz: Standard-Dashboard) | Datenschutz | alle |
@@ -30,7 +30,12 @@ im Menue "Mein Cockpit" erscheinen und welche Berichte jemand selbst laden darf.
 | Auditor | `ROLE_AUDITOR` | My Day | Auditor | wie Konzern-Auditor |
 | Fachbereichsleitung / Risk-Owner | `ROLE_FUNCTION_OWNER` | My Day | Risk-Owner | keine |
 | Nutzer, der ein Risiko besitzt | `ROLE_USER` (Eigentümer eines Risikos, als Login oder verknüpfte Person) | My Day | Risk-Owner | keine |
-| Nutzer | `ROLE_USER` | My Day | Einstieg (mit Stopp „nächstes Control“) | keine |
+| Nutzer | `ROLE_USER` | My Day | Einstieg | keine |
+
+Eine Rollentour ist eine Aufgabe in höchstens sechs Schritten und öffnet dabei einen echten Datensatz der eigenen
+Organisation (z. B. das höchste offene Risiko). Seiten, die jemand nicht öffnen darf, fehlen in seiner Tour.
+Schritte und Reihenfolge stehen in `App\Service\Tour\TourCatalogue`, die Auswahl des Datensatzes in
+`TourRecordFinder`.
 
 Regeln:
 

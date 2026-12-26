@@ -10,7 +10,7 @@
 {% set _exposure = kpi('risk_exposure_eur') %}
 {% set _top = kpi('risk_top5_eur') %}
 {% if _exposure is not null %}
-<section class="card mb-4" aria-labelledby="risk-exposure-title">
+<section class="card mb-4" data-tour="risk-exposure" aria-labelledby="risk-exposure-title">
     <div class="card-header">
         <h2 class="h5 mb-0" id="risk-exposure-title">{{ 'dashboard.risk_exposure.title'|trans({}, 'dashboard') }}</h2>
     </div>

@@ -54,6 +54,7 @@
 {% endif %}
 
 {% if page.isEmpty %}
+    <div data-tour="list">
     {% if _filtered %}
         {{ _fa_empty_state.render({
             mood: 'curious',
@@ -64,8 +65,9 @@
     {% else %}
         {{ _fa_empty_state.render(empty|default({ mood: 'sleeping', title: 'ui.pager.no_match'|trans({}, 'ui') })) }}
     {% endif %}
+    </div>
 {% else %}
-    <section class="card fa-list-page__card"{% for _name, _value in card_attrs|default({}) %} {{ _name|e('html_attr') }}="{{ _value }}"{% endfor %}>
+    <section class="card fa-list-page__card" data-tour="list"{% for _name, _value in card_attrs|default({}) %} {{ _name|e('html_attr') }}="{{ _value }}"{% endfor %}>
         {% if list_title|default(false) %}
             <div class="card-header">
                 <h2 class="mb-0 h5">{{ list_title }} <span class="text-body-secondary fw-normal">({{ page.total }})</span></h2>

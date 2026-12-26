@@ -353,7 +353,8 @@ html { scroll-padding-top: calc(var(--fa-header-h) + 8px); }
     .fly-item:hover { transform: none; }
 }
 
-/* Reflow at 320 px (WCAG 1.4.10, W15): a button with a long label wraps instead of widening the page */
+/* Reflow at 320 px (WCAG 1.4.10, W15): a button or status pill with a long label wraps instead of widening the page */
 @media (max-width: 480px) {
     .fa-cyber-btn { max-width: 100%; white-space: normal; text-align: start; }
+    .fa-status-pill { max-width: 100%; white-space: normal; line-height: 1.3; }
 }

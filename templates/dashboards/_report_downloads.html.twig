@@ -12,7 +12,7 @@
     { attr: 'REPORT_BOARD_ONE_PAGER', key: 'board_one_pager', route: 'app_reports_board_one_pager_pdf' }
 ]|filter(r => is_granted(r.attr)) %}
 {% if _reports|length > 0 %}
-<section class="fa-section mb-4 mt-4" id="report-downloads">
+<section class="fa-section mb-4 mt-4" id="report-downloads" data-tour="reports">
     <div class="fa-section__header">
         <h2 class="fa-section__title">{{ 'dashboards.reports.title'|trans({}, 'dashboards') }}</h2>
     </div>
