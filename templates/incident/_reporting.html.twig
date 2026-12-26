@@ -3,7 +3,8 @@
    assessment() = pre-check + the organisation's decision,
    dora() = DORA report list from reporting_duties(),
    classifiedAt() = when the incident was classified as major (RTS 2025/301 Art. 5),
-   interim() = NIS-2 intermediate report on request (Art. 23 (4) (c)). #}
+   interim() = NIS-2 intermediate report on request (Art. 23 (4) (c)),
+   cra() = reports of a manufacturer to the CSIRT and ENISA (CRA Art. 14). #}
 
 {% macro mark(incident, field, label = 'incident.reporting.mark_reported') %}
     {% if is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', incident) %}
@@ -133,6 +134,69 @@
                 </div>
                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost">{{ 'incident.reporting.interim_request'|trans({}, 'incident') }}</button>
             </form>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro cra(incident, duties) %}
+    {% import _self as _rep %}
+    {% import '_components/_status_pill.html.twig' as pill %}
+    {% set _kind = incident.craKind %}
+    <div id="cra-reporting" class="detail-section fa-show-section" data-testid="cra-reporting">
+        <h3 class="h5">{{ 'incident.reporting.cra_title'|trans({}, 'incident') }}</h3>
+        <p class="text-muted">{{ 'incident.reporting.cra_intro'|trans({}, 'incident') }}</p>
+        {% if is_granted('ROLE_MANAGER') %}
+            <form method="post" action="{{ path('app_incident_reporting_cra_kind', {id: incident.id}) }}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+                <input type="hidden" name="_token" value="{{ csrf_token('incident_reporting_' ~ incident.id) }}">
+                <div>
+                    <label class="form-label mb-0" for="cra-kind-{{ incident.id }}">{{ 'incident.reporting.cra_kind'|trans({}, 'incident') }}</label>
+                    <select class="form-select form-select-sm" id="cra-kind-{{ incident.id }}" name="kind">
+                        <option value="">{{ 'incident.reporting.cra_kind_none'|trans({}, 'incident') }}</option>
+                        {% for k in ['actively_exploited_vulnerability', 'severe_incident'] %}
+                            <option value="{{ k }}"{% if _kind == k %} selected{% endif %}>{{ ('incident.reporting.cra_kind_' ~ k)|trans({}, 'incident') }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost" data-testid="cra-kind-save">{{ 'incident.reporting.cra_kind_save'|trans({}, 'incident') }}</button>
+            </form>
+        {% elseif _kind %}
+            <p class="mb-3">{{ ('incident.reporting.cra_kind_' ~ _kind)|trans({}, 'incident') }}</p>
+        {% endif %}
+        {% if _kind %}
+            <ul class="list-unstyled mb-0">
+                {% for duty in duties %}
+                    <li class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <strong>{{ ('incident.reporting.duty.' ~ duty.type.value)|trans({}, 'incident') }}</strong>
+                        <span class="text-muted">{{ 'incident.timeline.deadline'|trans({}, 'incident') }}: {{ duty.deadline|fa_datetime }}</span>
+                        {% if duty.reported %}
+                            {{ pill.render('incident.timeline.reported_at'|trans({}, 'incident') ~ ': ' ~ duty.reportedAt|fa_datetime, 'success') }}
+                        {% else %}
+                            {% if duty.overdue %}{{ pill.render('incident.timeline.overdue'|trans({}, 'incident'), 'danger') }}{% endif %}
+                            {{ _rep.mark(incident, duty.field) }}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if _kind == 'actively_exploited_vulnerability' %}
+                <p class="mt-3 mb-1" data-testid="cra-measure">
+                    {% if incident.craMeasureAvailableAt %}
+                        {{ 'incident.reporting.cra_measure_at'|trans({'%at%': incident.craMeasureAvailableAt|fa_datetime}, 'incident') }}
+                    {% else %}
+                        <span class="text-muted">{{ 'incident.reporting.cra_measure_missing'|trans({}, 'incident') }}</span>
+                    {% endif %}
+                </p>
+                {% if is_granted('ROLE_MANAGER') or is_granted('RECORD_RESPONSIBLE', incident) %}
+                    <form method="post" action="{{ path('app_incident_reporting_cra_measure', {id: incident.id}) }}" class="d-flex flex-wrap align-items-end gap-2">
+                        <input type="hidden" name="_token" value="{{ csrf_token('incident_reporting_' ~ incident.id) }}">
+                        <div>
+                            <label class="form-label mb-0" for="cra-measure-at-{{ incident.id }}">{{ 'incident.reporting.cra_measure_field'|trans({}, 'incident') }}</label>
+                            <input type="datetime-local" class="form-control form-control-sm" id="cra-measure-at-{{ incident.id }}" name="measure_at" required
+                                   max="{{ (incident.craMeasureAvailableAt ?? 'now')|date('Y-m-d\\TH:i') }}"{% if incident.detectedAt %} min="{{ incident.detectedAt|date('Y-m-d\\TH:i') }}"{% endif %}>
+                        </div>
+                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--ghost" data-testid="cra-measure-save">{{ 'incident.reporting.cra_measure_save'|trans({}, 'incident') }}</button>
+                    </form>
+                {% endif %}
+            {% endif %}
         {% endif %}
     </div>
 {% endmacro %}

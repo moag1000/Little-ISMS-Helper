@@ -18,7 +18,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\Metadata\Delete;
-use App\Entity\Trait\{IncidentDoraClassificationTrait, IncidentNis2ReportingTrait, IncidentReporterTrait, IncidentResponsiblePersonTrait, IncidentRiskLinksTrait};
+use App\Entity\Trait\{IncidentCraReportingTrait, IncidentNis2ReportingTrait, IncidentReporterTrait, IncidentResponsiblePersonTrait, IncidentRiskLinksTrait};
 use App\Enum\IncidentSeverity;
 use App\Enum\IncidentStatus;
 use App\Repository\IncidentRepository;
@@ -86,7 +86,7 @@ class Incident
 {
     use IncidentReporterTrait;
     use IncidentNis2ReportingTrait;
-    use IncidentDoraClassificationTrait;
+    use IncidentCraReportingTrait; // also brings IncidentDoraClassificationTrait: both keep Incident within its size budget
     use IncidentResponsiblePersonTrait;
     use IncidentRiskLinksTrait;
 

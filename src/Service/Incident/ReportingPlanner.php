@@ -33,6 +33,13 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
  *  - GDPR Art. 33 (data breach that needs an authority notification): 72 h
  *    after the controller became aware (detectedAt).
  *
+ *  - CRA Art. 14 (organisation is a manufacturer, incident assessed as an actively exploited vulnerability or a
+ *    severe incident having an impact on the security of the product; no module, the flag on the organisation
+ *    decides): early warning 24 h and notification 72 h after awareness (detectedAt); final report on a
+ *    vulnerability 14 days after the corrective or mitigating measure is available (only once that is recorded),
+ *    on a severe incident one month after the notification. The "without undue delay" of the Regulation stays
+ *    the legal term; the hours are its outer limit ("in any event within").
+ *
  * Each later stage is anchored on the actual earlier report, otherwise on the
  * earlier deadline. SLA monitors, My Day, reminders, dashboards and exports
  * read these duties instead of computing deadlines of their own.
@@ -70,8 +77,12 @@ final readonly class ReportingPlanner
     {
         $detectedAt = self::immutable($incident->getDetectedAt());
         $tenant = $incident->getTenant();
-        if ($detectedAt === null || $tenant === null || !($this->modules)()->isModuleActiveForTenant('nis2_dora', $tenant)) {
+        if ($detectedAt === null || $tenant === null) {
             return [];
+        }
+        $cra = self::craDuties($incident, $tenant, $detectedAt);
+        if (!($this->modules)()->isModuleActiveForTenant('nis2_dora', $tenant)) {
+            return $cra;
         }
 
         $duties = [];
@@ -117,6 +128,38 @@ final readonly class ReportingPlanner
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraIntermediate72h, $intermediateAnchor, $intermediate, $incident->getIntermediateReportSubmittedAt(), 'intermediateReportSubmittedAt');
             $duties[] = new ReportingDuty(SlaDeadlineType::DoraFinalReport1mo, $finalAnchor, LegalPeriod::addMonths($finalAnchor, 1), $incident->getDoraFinalReportSubmittedAt(), 'doraFinalReportSubmittedAt');
         }
+
+        return [...$duties, ...$cra];
+    }
+
+    /**
+     * CRA Art. 14 (2) and (4): the reports of a manufacturer to the CSIRT and ENISA.
+     *
+     * @return list<ReportingDuty>
+     */
+    private static function craDuties(Incident $incident, Tenant $tenant, DateTimeImmutable $detectedAt): array
+    {
+        $kind = $incident->getCraKind();
+        if (!$tenant->isCraManufacturer() || $kind === null) {
+            return [];
+        }
+        $early = self::after($detectedAt, SlaDeadlineType::CraEarlyWarning24h);
+        $notification = self::after($detectedAt, SlaDeadlineType::CraNotification72h);
+        $duties = [
+            new ReportingDuty(SlaDeadlineType::CraEarlyWarning24h, $detectedAt, $early, self::immutable($incident->getCraEarlyWarningReportedAt()), 'craEarlyWarningReportedAt'),
+            new ReportingDuty(SlaDeadlineType::CraNotification72h, $detectedAt, $notification, self::immutable($incident->getCraNotificationReportedAt()), 'craNotificationReportedAt'),
+        ];
+        if ($kind === Incident::CRA_ACTIVELY_EXPLOITED_VULNERABILITY) {
+            // (2) (c): no deadline before the measure exists — the duty appears when it is recorded.
+            $measure = self::immutable($incident->getCraMeasureAvailableAt());
+            if ($measure !== null) {
+                $duties[] = new ReportingDuty(SlaDeadlineType::CraFinalVulnerability14d, $measure, $measure->modify('+14 days'), self::immutable($incident->getCraFinalReportSubmittedAt()), 'craFinalReportSubmittedAt');
+            }
+
+            return $duties;
+        }
+        $anchor = self::immutable($incident->getCraNotificationReportedAt()) ?? $notification;
+        $duties[] = new ReportingDuty(SlaDeadlineType::CraFinalIncident1mo, $anchor, LegalPeriod::addMonths($anchor, 1), self::immutable($incident->getCraFinalReportSubmittedAt()), 'craFinalReportSubmittedAt');
 
         return $duties;
     }

@@ -20,7 +20,7 @@ use Doctrine\ORM\EntityManagerInterface;
 
 /**
  * Statutory reports of incidents and data breaches (NIS-2 Art. 23, DORA
- * Art. 19, GDPR Art. 33) that are not made yet — one item per report, read
+ * Art. 19, CRA Art. 14, GDPR Art. 33) that are not made yet — one item per report, read
  * from the SLA monitors the ReportingPlanner keeps. They reach whoever is
  * responsible for the incident (owner, otherwise ISB/CISO) or the breach
  * (assessor/DPO), in My Day and as an immediate mail: these deadlines are
@@ -37,6 +37,10 @@ final class ReportingDutySource extends EntityDeadlineSource
         'dora_4h' => 'DORA-Erstmeldung',
         'dora_72h' => 'DORA-Zwischenbericht (72 h)',
         'dora_1mo' => 'DORA-Abschlussbericht (1 Monat)',
+        'cra_24h' => 'CRA-Frühwarnung (24 h)',
+        'cra_72h' => 'CRA-Meldung (72 h)',
+        'cra_final_14d' => 'CRA-Abschlussbericht Schwachstelle (14 Tage nach der Maßnahme)',
+        'cra_final_1mo' => 'CRA-Abschlussbericht Sicherheitsvorfall (1 Monat)',
         'gdpr_72h' => 'DSGVO-Meldung an die Aufsicht (72 h)',
     ];
 
@@ -132,7 +136,7 @@ final class ReportingDutySource extends EntityDeadlineSource
         return new DeadlineProfile(
             bucket: 'reporting_duties',
             leadDays: null,
-            normReference: 'NIS-2 Art. 23 / DORA Art. 19 / DSGVO Art. 33',
+            normReference: 'NIS-2 Art. 23 / DORA Art. 19 / CRA Art. 14 / DSGVO Art. 33',
             urgentHours: 72,
         );
     }

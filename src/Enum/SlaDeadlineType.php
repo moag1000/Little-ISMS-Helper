@@ -20,6 +20,10 @@ namespace App\Enum;
  *  - nis2_72h:               NIS2 Art. 23 (significant incidents — incident notification)
  *  - nis2_1mo:               NIS2 Art. 23 (significant incidents — final report)
  *  - nis2_interim:           NIS2 Art. 23 (4) (c) (intermediate report, only on request)
+ *  - cra_24h / cra_72h:      CRA Art. 14 (2) (a)/(b), (4) (a)/(b) (manufacturer: early warning and notification of an actively
+ *                            exploited vulnerability or severe incident, from awareness)
+ *  - cra_final_14d:          CRA Art. 14 (2) (c) (final report on a vulnerability, 14 days after the corrective or mitigating measure)
+ *  - cra_final_1mo:          CRA Art. 14 (4) (c) (final report on a severe incident, one month after the notification)
  *  - iso_corrective_action_30d: ISO 27001 Cl. 10.1 (corrective actions)
  *  - custom:                 Tenant-defined SLA
  */
@@ -33,6 +37,10 @@ enum SlaDeadlineType: string
     case Nis2Notification72h          = 'nis2_72h';
     case Nis2FinalReport1mo           = 'nis2_1mo';
     case Nis2InterimOnRequest         = 'nis2_interim';
+    case CraEarlyWarning24h           = 'cra_24h';
+    case CraNotification72h           = 'cra_72h';
+    case CraFinalVulnerability14d     = 'cra_final_14d';
+    case CraFinalIncident1mo          = 'cra_final_1mo';
     case IsoCorrectiveAction30d       = 'iso_corrective_action_30d';
     case Custom                       = 'custom';
 
@@ -52,6 +60,10 @@ enum SlaDeadlineType: string
             self::Nis2Notification72h        => 72,
             self::Nis2FinalReport1mo         => 720,   // legal: one calendar month, Incident::getFinalReportDeadline()
             self::Nis2InterimOnRequest       => 72,    // fallback when the request names no date
+            self::CraEarlyWarning24h         => 24,
+            self::CraNotification72h         => 72,
+            self::CraFinalVulnerability14d   => 336,   // 14 days, counted from the available measure (ReportingPlanner)
+            self::CraFinalIncident1mo        => 720,   // legal: one calendar month (LegalPeriod)
             self::IsoCorrectiveAction30d     => 720,   // 30 days × 24h
             self::Custom                     => 0,     // caller must set deadlineAt explicitly
         };
@@ -68,6 +80,10 @@ enum SlaDeadlineType: string
             self::Nis2Notification72h        => 'NIS2 Art. 23 — 72h notification',
             self::Nis2FinalReport1mo         => 'NIS2 Art. 23 — 1-month final report',
             self::Nis2InterimOnRequest       => 'NIS2 Art. 23 (4) (c) — intermediate report on request',
+            self::CraEarlyWarning24h         => 'CRA Art. 14 — 24h early warning',
+            self::CraNotification72h         => 'CRA Art. 14 — 72h notification',
+            self::CraFinalVulnerability14d   => 'CRA Art. 14 (2) (c) — final report 14 days after the measure',
+            self::CraFinalIncident1mo        => 'CRA Art. 14 (4) (c) — 1-month final report',
             self::IsoCorrectiveAction30d     => 'ISO 27001 Cl. 10.1 — 30d corrective action',
             self::Custom                     => 'Custom SLA',
         };

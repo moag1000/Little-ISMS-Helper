@@ -30,7 +30,7 @@ standardmäßig aus; „Mein Tag“ ist der Einstieg, kein weiteres Dashboard.
 | # | Vorhaben | Frage |
 |---|---|---|
 | 5 | Betriebsweg für die Mini-GmbH (Installation, Update, Sicherung ohne Kommandozeile) | Erst prüfen, was Installer und Quick-Fix heute leisten. Hosting- oder Supportangebot: offen, bisher kein Partner (Michel, 2026-12-26). |
-| 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | **Beschlossen**: Hersteller gehören zur Zielgruppe. Vor dem Bau Art. 14 im Primärtext lesen, dann im vorhandenen Meldemechanismus umsetzen. |
+| 6 | CRA-Herstellermeldung als weitere Meldeart im Fristenplaner | **Gebaut** (Fristen, Einordnung, Meldezeit als Nachweis; [docs/NIS2.md](docs/NIS2.md) Abschnitt 10). Offen: Text der Meldung, sobald die Durchführungsrechtsakte das Format der ENISA-Plattform festlegen. |
 | 7 | Ein Abrufadapter als Referenzfall (Entra/M365: Nutzer, MFA, Rollen) | **Beschlossen**: Die Grenze „kein Abruf aus Fremdsystemen“ fällt für genau diesen einen Adapter und sonst nicht. Er schreibt wie Nr. 1 nur Vorschläge. Reihenfolge: erst Nr. 1, dann 7. |
 | 8 | Externer Penetrationstest | Offen, Entscheidung Michel (Budget und Zeitpunkt). Sinnvoll erst nach 1 bis 4. |
 
