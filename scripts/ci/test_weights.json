@@ -1134,8 +1134,6 @@
 "tests/Service/Export/CertificationBundleExporterPolicyWizardTest.php": 0.0,
 "tests/Service/Export/DeltaAssessmentExcelExporterTest.php": 0.1,
 "tests/Service/Export/DocxExportServiceTest.php": 0.0,
-"tests/Service/Export/DoraRegisterOfInformationExporterGoldenTest.php": 0.0,
-"tests/Service/Export/DoraRegisterOfInformationExporterTest.php": 0.0,
 "tests/Service/Export/LksgAnnualReportExporterTest.php": 0.0,
 "tests/Service/FileUploadSecurityServiceTest.php": 0.0,
 "tests/Service/FourEyesApprovalServiceTest.php": 0.0,
