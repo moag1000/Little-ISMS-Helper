@@ -89,8 +89,8 @@ final class SsoSamlControllerTest extends WebTestCase
         self::assertSame('MIIBkTCB+wIJAL==', $saved['idpCert']);
         self::assertTrue($store->isEnabled());
 
-        $rawKey = $this->em->getConnection()->fetchOne("SELECT COALESCE(value::text, '') || COALESCE(encrypted_value, '') FROM system_settings WHERE category = 'sso_saml' AND setting_key = 'sp_private_key'");
-        self::assertStringNotContainsString('PRIVATE KEY', (string) $rawKey, 'the private key is stored encrypted');
+        $rawKey = $this->em->getConnection()->fetchAssociative("SELECT value, encrypted_value FROM system_settings WHERE category = 'sso_saml' AND setting_key = 'sp_private_key'");
+        self::assertStringNotContainsString('PRIVATE KEY', implode('', array_map('strval', (array) $rawKey)), 'the private key is stored encrypted');
     }
 
     #[Test]
