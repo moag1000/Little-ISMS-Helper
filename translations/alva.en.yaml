@@ -372,7 +372,7 @@ global:
         action: 'Open Authority Hub'
     dora_roi_export_due:
         title: 'DORA RoI Not Yet Submitted'
-        body: 'The DORA Register of Information for %year% has not yet been submitted to the supervisory authority (DORA Art. 28). Deadline: 31 Dec %year%.'
+        body: 'The DORA register of information (contracts as of %stand%) has not yet been submitted to the supervisory authority for %year% (DORA Art. 28(3)). Deadline: March %year%; BaFin announces the submission window each year, in 2026 it was 9 to 30 March.'
         action: 'Open DORA RoI'
     dora_category_unset:
         title: 'DORA Obligation Status Not Set — Contradiction Detected'

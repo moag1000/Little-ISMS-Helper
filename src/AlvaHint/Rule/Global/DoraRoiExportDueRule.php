@@ -20,8 +20,9 @@ use DateTimeImmutable;
  *    OR the existing record has not been marked as submitted
  *
  * This is a tier-2 (dismissible) hint — it warns about a regulatory obligation
- * under DORA Art. 28 but is less urgent than the OverdueAuthorityReportRule
- * since the DORA RoI has a year-end deadline rather than a fixed-day deadline.
+ * under DORA Art. 28 (3) but is less urgent than the OverdueAuthorityReportRule
+ * since the register is due in March with the contracts as of 31 December of the previous year (BaFin names the
+ * submission window each year: 9 to 30 March in 2026), not on a fixed day.
  *
  * Trigger  : dashboard_ciso / dashboard_compliance_manager / inbox
  * Module   : nis2_dora
@@ -80,7 +81,7 @@ final class DoraRoiExportDueRule extends AbstractGlobalAlvaHintRule
             key: $this->key(),
             titleTranslationKey: 'global.dora_roi_export_due.title',
             bodyTranslationKey: 'global.dora_roi_export_due.body',
-            bodyTranslationParams: ['%year%' => (string) $year],
+            bodyTranslationParams: ['%year%' => (string) $year, '%stand%' => '31.12.' . ($year - 1)],
             translationDomain: 'alva',
             variant: 'warning',
             priorityTier: 2,
