@@ -53,7 +53,7 @@ class AssetNormalizer implements NormalizerInterface, NormalizerAwareInterface
         $data = $this->normalizer->normalize($object, $format, $context);
 
         // Add computed properties only for 'asset:read' group
-        if ($this->shouldAddComputedProperties($context)) {
+        if (is_array($data) && $this->shouldAddComputedProperties($context)) {
             /** @var Asset $object */
             $data['riskScore'] = $this->assetRiskCalculator->calculateRiskScore($object);
             $data['isHighRisk'] = $this->assetRiskCalculator->isHighRisk($object);

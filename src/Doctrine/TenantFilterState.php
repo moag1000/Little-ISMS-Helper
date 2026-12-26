@@ -43,9 +43,9 @@ final class TenantFilterState
         }
 
         // ORM 3 stores Query\Filter\Parameter objects; ORM 2 stored arrays.
-        return ['state' => $state, 'parameter' => is_object($stored)
-            ? ['value' => $stored->value, 'type' => $stored->type]
-            : ['value' => $stored['value'] ?? null, 'type' => $stored['type'] ?? null]];
+        $parameter = (array) $stored;
+
+        return ['state' => $state, 'parameter' => ['value' => $parameter['value'] ?? null, 'type' => $parameter['type'] ?? null]];
     }
 
     /**

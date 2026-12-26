@@ -55,7 +55,7 @@ final readonly class PersonalDataVisibility
     public function readableItems(array $items, string $idKey, callable $records, callable $idOf): array
     {
         if ($this->authorization->isGranted('ROLE_MANAGER')) {
-            return $items;
+            return array_values($items);
         }
         $ids = array_map($idOf, $this->readable($records()));
 

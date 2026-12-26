@@ -133,7 +133,7 @@ class EntityLinks
                 'derive' => match (true) {
                     $derive === null => null,
                     $derive[1] === null => ['route' => null, 'params' => [], 'anchor' => $derive[0]],
-                    default => ['route' => $derive[0], 'params' => [$derive[1] => (int) $entity->getId()], 'anchor' => null],
+                    default => ['route' => $derive[0], 'params' => [$derive[1] => (int) \App\Util\EntityId::of($entity)], 'anchor' => null],
                 },
             ];
         }
@@ -390,7 +390,7 @@ class EntityLinks
         };
 
         return [
-            'id' => (int) $record->getId(),
+            'id' => (int) \App\Util\EntityId::of($record),
             'label' => $label,
             'code' => $code,
             'tone' => $tone,

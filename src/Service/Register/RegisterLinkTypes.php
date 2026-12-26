@@ -127,7 +127,7 @@ final class RegisterLinkTypes
                 'field' => $field,
                 'route' => $this->routeOf($field),
                 'items' => array_map(
-                    static fn (object $r): array => ['id' => (int) $r->getId(), 'label' => self::labelOf($r)],
+                    static fn (object $r): array => ['id' => (int) \App\Util\EntityId::of($r), 'label' => self::labelOf($r)],
                     $records,
                 ),
             ];
