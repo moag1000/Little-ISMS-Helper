@@ -226,6 +226,15 @@
                                     <span class="my-day-item__actions">{% include 'four_eyes/_decision_buttons.html.twig' with { requestId: item.four_eyes_id } only %}</span>
                                 {% elseif item.management_decision_id ?? false %}
                                     <span class="my-day-item__actions">{% include 'management_decision/_decide_buttons.html.twig' with { decision: { id: item.management_decision_id } } only %}</span>
+                                {% elseif item.review_risk_id ?? false %}
+                                    <form method="post" class="my-day-item__actions" action="{{ path('app_risk_review_confirm', { id: item.review_risk_id }) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('review_confirm_' ~ item.review_risk_id) }}">
+                                        <input type="hidden" name="return" value="my_day">
+                                        <button type="submit" class="fa-cyber-btn fa-cyber-btn--sm fa-cyber-btn--success">
+                                            <i class="fa-icon fa-icon--ui-check" aria-hidden="true"></i>
+                                            {{ 'my_day.action.review_confirm'|trans({}, 'my_day') }}
+                                        </button>
+                                    </form>
                                 {% elseif item.acceptance_risk_id ?? false %}
                                     {# Same two buttons and dialogs as a workflow approval #}
                                     <span class="my-day-item__actions">

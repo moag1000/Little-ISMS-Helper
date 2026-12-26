@@ -130,7 +130,7 @@ bc_plans:
       gemäß ISO 22301)
     review_notes: Notizen aus der letzten Planüberprüfung (Änderungsbedarf, Verbesserungen)
     plan_owner_user: Verantwortliche Person aus der Benutzerverwaltung.
-    plan_owner_person: 'Person ohne System-Login als Planverantwortliche wählen. Reihenfolge&#58; User &gt; Person &gt; Legacy.'
+    plan_owner_person: 'Person ohne System-Login als Planverantwortliche wählen. Reihenfolge: User → Person → Legacy.'
     plan_owner_deputies: Weitere Personen mit Vertretungs- oder Mitverantwortung. Mehrfachauswahl möglich.
     response_team_members_json: 'JSON-Array mit Reaktionsteam-Rollen gemäß ISO 22301 §8.5.3. Rollen: incident_commander, comms_lead, recovery_lead, technical_lead.'
     required_resources_json: 'JSON-Objekt mit Ressourcenbedarf: {"personnel": [], "equipment": [], "supplies": []}. ISO 22301 §8.1.'

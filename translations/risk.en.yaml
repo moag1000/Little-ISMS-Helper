@@ -252,7 +252,7 @@ risk:
     status_readonly: 'Status is driven by the Risk lifecycle workflow (identified → assessed → in_treatment → treated/accepted/closed). Direct edit disabled; use the status actions on the show page (LifecycleService::transition).'
     title: Unique designation of the risk for internal reference
     category: Categorization of the risk (financial, operational, compliance, etc.)
-    asset: The asset affected by this risk (hardware, software, data, process)
+    asset: The asset affected by this risk (hardware, software, data, process). At least one of asset, person, location or supplier is required (ISO 27001 Cl. 6.1.2 c).
     description: Detailed description of the risk scenario and possible consequences
     threat: The threat or hazard (e.g., cyberattack, natural disaster, human error)
     threat_intelligence: Link to a structured Threat Intelligence entry (optional,
@@ -281,7 +281,7 @@ risk:
     treatment_strategy: Risk treatment strategy (Avoid, Mitigate, Transfer, Accept)
     treatment: Risk treatment strategy
     risk_owner: Person responsible for risk monitoring and treatment
-    risk_owner_person: 'Select a person without a system login as risk owner. Priority&#58; User &gt; Person.'
+    risk_owner_person: 'Select a person without a system login as risk owner. Priority: User → Person.'
     risk_owner_deputies: Additional persons sharing risk ownership or deputising. Multiple selection possible.
       measures
     acceptance_set_by_workflow: Set by the risk acceptance approval (ISO 27005), not by hand.

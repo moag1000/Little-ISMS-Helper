@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Entity\Document;
 use App\Entity\FourEyesApprovalRequest;
 use App\Entity\ManagementDecision;
+use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Entity\User;
 use App\Entity\WizardSession;
@@ -164,6 +165,8 @@ final class MyDayAggregator
             $record instanceof ManagementDecision => ['management_decision_id' => $record->getId()],
             // requested risk acceptance: approve/reject dialog (MyDayInboxEnricher keeps it for approvers only)
             $record instanceof RiskAcceptanceRequest => ['acceptance_risk_id' => $record->risk->getId(), 'priority' => 'high'],
+            // overdue periodic risk review: confirmed on the entry (same single-record route as on the risk page)
+            $record instanceof Risk && $obligation->source->slug() === 'risk_review' && $obligation->overdue => ['review_risk_id' => $record->getId()],
             default => [],
         };
     }
