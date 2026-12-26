@@ -13,7 +13,7 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
 /**
  * Authorization for inheritance workflow. Matrix defined in
- * docs/DATA_REUSE_IMPROVEMENT_PLAN.md Anhang A.
+ * docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md Anhang A.
  * @extends Voter<string, mixed>
  */
 final class ComplianceInheritanceVoter extends Voter

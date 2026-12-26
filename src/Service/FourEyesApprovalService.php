@@ -17,7 +17,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 
 /**
  * Generic four-eyes approval workflow for inheritance-implement, mapping-override,
- * bulk-tag-removal and import-large-commit. See DATA_REUSE_IMPROVEMENT_PLAN.md Anhang A.
+ * bulk-tag-removal and import-large-commit. See docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md Anhang A.
  */
 class FourEyesApprovalService
 {
