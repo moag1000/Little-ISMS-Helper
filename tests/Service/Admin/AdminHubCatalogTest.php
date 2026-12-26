@@ -71,6 +71,19 @@ class AdminHubCatalogTest extends TestCase
     }
 
     #[Test]
+    public function noTwoCardsOpenTheSamePage(): void
+    {
+        $seen = [];
+        foreach ($this->catalog->getGroups() as $group) {
+            foreach ($group['modules'] as $module) {
+                $target = $module['route'] . json_encode($module['routeParams'] ?? []);
+                $this->assertArrayNotHasKey($target, $seen, sprintf('Cards %s and %s open the same page', $seen[$target] ?? '', $module['key']));
+                $seen[$target] = $module['key'];
+            }
+        }
+    }
+
+    #[Test]
     public function totalsAroundDocumentedSize(): void
     {
         $count = 0;

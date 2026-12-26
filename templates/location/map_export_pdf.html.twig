@@ -28,10 +28,10 @@
 
     <table class="kpis">
         <tr>
-            {% for _key in ['location_checks_rate', 'location_open_gaps', 'location_critical_sites', 'risk_exposure_eur'] %}
-                {% set _k = kpi(_key) %}
+            {% for _kpiKey in ['location_checks_rate', 'location_open_gaps', 'location_critical_sites', 'risk_exposure_eur'] %}
+                {% set _k = kpi(_kpiKey) %}
                 {% if _k is not null %}
-                    <td><div class="muted">{{ ('dashboard.kpi.' ~ _key)|trans({}, 'dashboard') }}</div><div class="value">{{ _k|kpi_value }}</div></td>
+                    <td><div class="muted">{{ ('dashboard.kpi.' ~ _kpiKey)|trans({}, 'dashboard') }}</div><div class="value">{{ _k|kpi_value }}</div></td>
                 {% endif %}
             {% endfor %}
         </tr>

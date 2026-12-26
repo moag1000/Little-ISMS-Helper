@@ -105,24 +105,19 @@
 {% endblock %}
 
 {% block body %}
-    {# Breadcrumb Navigation #}
+    {# Breadcrumb Navigation: only when the page names its own crumbs. Pages that render the Aurora page header
+       bring the breadcrumb with it; a second one above it is the same path twice. #}
     {% block breadcrumb %}
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb admin-breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ path('admin_hub_index') }}">{{ 'admin.breadcrumb.home'|trans({}, 'admin') }}</a></li>
-                        {% block breadcrumb_items %}{% endblock %}
-                    </ol>
-                </nav>
-            {% endblock %}
-
-
-            {# Page Header — children must render via _fa_page_header.render()
-               in admin_content. Legacy admin_title/admin_subtitle blocks
-               kept empty here for backward-compat; the duplicate H1 used
-               to collide with the Aurora page-header. #}
-            {% block admin_header %}{% endblock %}
-            {% block admin_title %}{% endblock %}
-            {% block admin_subtitle %}{% endblock %}
+        {% if block('breadcrumb_items')|trim is not empty %}
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb admin-breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('admin_hub_index') }}">{{ 'admin.breadcrumb.home'|trans({}, 'admin') }}</a></li>
+                    {% block breadcrumb_items %}{% endblock %}
+                </ol>
+            </nav>
+        {% endif %}
+    {% endblock %}
+    {# The page title comes from _fa_page_header.render() in admin_content, never from a block here. #}
 
     {# Main Content #}
     {% block admin_content %}

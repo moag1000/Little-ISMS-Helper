@@ -125,5 +125,5 @@
     {% endembed %}
 
     {% from '_components/_fa_alert.html.twig' import render as fa_alert %}
-    {{ fa_alert({ variant: 'info', body: 'sso.admin.help'|trans({}, 'sso')|raw, class: 'mt-4 small' }) }}
+    {{ fa_alert({ variant: 'info', body: 'sso.admin.help'|trans({}, 'sso')|fa_html, class: 'mt-4 small' }) }}
 {% endblock %}

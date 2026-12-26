@@ -1,12 +1,17 @@
 {% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 
-{% block admin_title %}{{ 'audit_log.page.statistics_title'|trans({}, 'audit_log') }}{% endblock %}
-{% block admin_subtitle %}
-    <p class="text-muted">{{ 'audit_log.page.statistics_subtitle'|trans({}, 'audit_log') }}</p>
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">{{ 'audit_log.page.statistics_title'|trans({}, 'audit_log') }}</li>
 {% endblock %}
 
 {% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'audit_log.page.statistics_title'|trans({}, 'audit_log'),
+        subtitle: 'audit_log.page.statistics_subtitle'|trans({}, 'audit_log'),
+    }) }}
 <p>
     <a href="{{ path('app_audit_log_index') }}" class="fa-cyber-btn fa-cyber-btn--ghost">
         <i class="fa-icon fa-icon--util-arrow-left" aria-hidden="true"></i> {{ 'common.back_to_overview'|trans({}, 'messages') }}

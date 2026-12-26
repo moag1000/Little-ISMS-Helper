@@ -170,7 +170,7 @@ notification:
     # Sprint 6b: Template gallery
     template:
         index:
-            title: 'Tier-1 Vorlagen'
+            title: 'Vorlagen-Galerie'
             subtitle: Vorkonfigurierte Benachrichtigungsregeln für häufige Compliance-Szenarien. Anwenden und anpassen.
         category:
             incident: 'Vorfälle'

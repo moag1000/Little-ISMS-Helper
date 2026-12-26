@@ -109,8 +109,13 @@
                             </td>
                             <td>{{ user.email }}</td>
                             <td>
+                                {# Everyone holds ROLE_USER; it only says something when it is the only role. Codes become names. #}
                                 {% for role in user.roles %}
-                                    {% include '_components/_badge.html.twig' with { variant: 'secondary', content: role } %}
+                                    {% if role != 'ROLE_USER' or user.roles|length == 1 %}
+                                        {% set _roleKey = 'user.role.' ~ (role|slice(5)|lower) %}
+                                        {% set _roleName = _roleKey|trans({}, 'user') %}
+                                        {% include '_components/_badge.html.twig' with { variant: 'secondary', content: _roleName != _roleKey ? _roleName : role } %}
+                                    {% endif %}
                                 {% endfor %}
                                 {% for customRole in user.customRoles %}
                                     {% include '_components/_badge.html.twig' with { variant: 'info', content: customRole.name } %}
