@@ -21,7 +21,7 @@ final class PersonalDataPolicy
     /** The role that may hand personal data to the assistant. */
     public const string ROLE = 'ROLE_DPO';
 
-    /** @var array<class-string, PersonalDataResource|null> */
+    /** @var array<string, PersonalDataResource|null> */
     private array $markers = [];
 
     /** @var array<string, PersonalDataResource>|null */

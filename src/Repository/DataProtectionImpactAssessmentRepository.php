@@ -247,9 +247,9 @@ class DataProtectionImpactAssessmentRepository extends ServiceEntityRepository
             ->where('dpia.tenant = :tenant')
             ->setParameter('tenant', $tenant);
 
-        $total = (clone $queryBuilder)->select('COUNT(dpia.id)')->getQuery()->getSingleScalarResult();
+        $total = (int) ((clone $queryBuilder)->select('COUNT(dpia.id)')->getQuery()->getSingleScalarResult());
 
-        $approved = (clone $queryBuilder)
+        $approved = (int) (clone $queryBuilder)
             ->andWhere('dpia.status = :status')
             ->setParameter('status', DpiaStatus::Approved->value)
             ->select('COUNT(dpia.id)')

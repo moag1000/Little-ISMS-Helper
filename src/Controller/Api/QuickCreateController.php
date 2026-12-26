@@ -155,7 +155,7 @@ final class QuickCreateController extends AbstractController
         /** @var callable $factory */
         $factory = $entry['factory'];
         $entity  = $factory($name, $payload);
-        if (method_exists($entity, 'setTenant')) {
+        if (is_object($entity) && method_exists($entity, 'setTenant')) {
             $entity->setTenant($tenant);
         }
 

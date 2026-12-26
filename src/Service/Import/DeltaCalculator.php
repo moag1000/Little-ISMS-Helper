@@ -152,7 +152,7 @@ final class DeltaCalculator
 
         if ($config->includeDeletes) {
             $fqcn       = 'App\\Entity\\' . $config->entityType;
-            $repository = $this->em->getRepository($fqcn);
+            $repository = $this->em->getRepository(\App\Util\Param::classString($fqcn));
             $allEntities = $repository->findBy(['tenant' => $config->tenant]);
 
             foreach ($allEntities as $entity) {

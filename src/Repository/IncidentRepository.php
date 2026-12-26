@@ -49,7 +49,7 @@ class IncidentRepository extends ServiceEntityRepository
 
         if ($result) {
             // Extract number part and increment
-            $lastNumber = (int) substr($result, -4);
+            $lastNumber = (int) substr((string) $result, -4);
             $nextNumber = $lastNumber + 1;
         } else {
             $nextNumber = 1;

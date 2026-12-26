@@ -164,7 +164,7 @@ final class SampleDataPurgeCommand
         $allTracks = $this->entityManager->getRepository(\App\Entity\SampleDataImport::class)
             ->findBy(['tenant' => $tenant]);
         foreach ($allTracks as $t) {
-            if ($this->entityManager->find($t->getEntityClass(), $t->getEntityId()) === null) {
+            if ($this->entityManager->find(\App\Util\Param::classString($t->getEntityClass()), $t->getEntityId()) === null) {
                 $this->entityManager->remove($t);
                 $orphanRows++;
             }
@@ -207,7 +207,7 @@ final class SampleDataPurgeCommand
     private function tryRemoveWithCascade(string $entityClass, int $entityId, SymfonyStyle $io): bool
     {
         try {
-            $entity = $this->entityManager->find($entityClass, $entityId);
+            $entity = $this->entityManager->find(\App\Util\Param::classString($entityClass), $entityId);
             if ($entity === null) {
                 return true;
             }

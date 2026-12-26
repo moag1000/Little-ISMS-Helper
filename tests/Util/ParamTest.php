@@ -19,4 +19,15 @@ final class ParamTest extends TestCase
         $this->expectException(\LogicException::class);
         Param::string(['/var/www']);
     }
+
+    public function testAKnownClassNamePassesThrough(): void
+    {
+        self::assertSame(\stdClass::class, Param::classString(\stdClass::class));
+    }
+
+    public function testAnUnknownClassNameFailsLoudlyInsteadOfReachingDoctrine(): void
+    {
+        $this->expectException(\App\Exception\InvalidArgument\InvalidArgumentException::class);
+        Param::classString('App\\Entity\\DoesNotExist');
+    }
 }

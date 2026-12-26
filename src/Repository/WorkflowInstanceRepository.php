@@ -162,12 +162,12 @@ class WorkflowInstanceRepository extends ServiceEntityRepository
         $queryBuilder = $this->createQueryBuilder('wi');
 
         return [
-            'total' => $queryBuilder->select('COUNT(wi.id)')->getQuery()->getSingleScalarResult(),
-            'pending' => (clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Pending->value)->getQuery()->getSingleScalarResult(),
-            'in_progress' => (clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::InProgress->value)->getQuery()->getSingleScalarResult(),
-            'approved' => (clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Approved->value)->getQuery()->getSingleScalarResult(),
-            'rejected' => (clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Rejected->value)->getQuery()->getSingleScalarResult(),
-            'cancelled' => (clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Cancelled->value)->getQuery()->getSingleScalarResult(),
+            'total' => (int) ($queryBuilder->select('COUNT(wi.id)')->getQuery()->getSingleScalarResult()),
+            'pending' => (int) ((clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Pending->value)->getQuery()->getSingleScalarResult()),
+            'in_progress' => (int) ((clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::InProgress->value)->getQuery()->getSingleScalarResult()),
+            'approved' => (int) ((clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Approved->value)->getQuery()->getSingleScalarResult()),
+            'rejected' => (int) ((clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Rejected->value)->getQuery()->getSingleScalarResult()),
+            'cancelled' => (int) ((clone $queryBuilder)->select('COUNT(wi.id)')->where('wi.status = :status')->setParameter('status', WorkflowInstanceStatus::Cancelled->value)->getQuery()->getSingleScalarResult()),
         ];
     }
 

@@ -534,7 +534,7 @@ class BackupService
      */
     private function fetchEntities(string $entityClass, array $scopeIds): array
     {
-        $repository = $this->entityManager->getRepository($entityClass);
+        $repository = $this->entityManager->getRepository(\App\Util\Param::classString($entityClass));
         if ($scopeIds === [] || !$this->entityHasTenantField($entityClass)) {
             // Some repositories block findAll() against tenant leaks and offer
             // findAllGlobal() for operator tasks (ComplianceMappingRepository).

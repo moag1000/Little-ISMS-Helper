@@ -249,7 +249,7 @@ class RestoreEntityWriter
         $connection  = $this->entityManager->getConnection();
 
         $classMetadata    = $this->entityManager->getClassMetadata($entityClass);
-        $entityRepository = $this->entityManager->getRepository($entityClass);
+        $entityRepository = $this->entityManager->getRepository(\App\Util\Param::classString($entityClass));
         $propertyAccessor = PropertyAccess::createPropertyAccessor();
 
         // Swap ID generator to ASSIGNED so backup IDs are preserved on full-clear restores

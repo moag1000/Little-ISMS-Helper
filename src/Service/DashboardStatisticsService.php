@@ -51,6 +51,12 @@ use Symfony\Contracts\Cache\ItemInterface;
  * - Cleaner controller code
  * - Single source of truth for metrics
  * - Module-aware: KPIs only shown when modules are active
+ *
+ * @phpstan-type DashboardStats array{
+ *     assetCount: int, riskCount: int, openIncidentCount: int, compliancePercentage: int,
+ *     assets_total: int, assets_critical: int, risks_total: int, risks_high: int,
+ *     controls_total: int, controls_implemented: int, incidents_open: int
+ * }
  */
 class DashboardStatisticsService
 {
@@ -213,19 +219,7 @@ class DashboardStatisticsService
     /**
      * Get all dashboard statistics
      *
-     * @return array{
-     *     assetCount: int,
-     *     riskCount: int,
-     *     openIncidentCount: int,
-     *     compliancePercentage: int,
-     *     assets_total: int,
-     *     assets_critical: int,
-     *     risks_total: int,
-     *     risks_high: int,
-     *     controls_total: int,
-     *     controls_implemented: int,
-     *     incidents_open: int
-     * }
+     * @return DashboardStats
      */
     public function getDashboardStatistics(): array
     {
@@ -245,6 +239,8 @@ class DashboardStatisticsService
 
     /**
      * Compute dashboard statistics (extracted for caching).
+     *
+     * @return DashboardStats
      */
     private function computeDashboardStatistics(?Tenant $tenant): array
     {
@@ -312,7 +308,7 @@ class DashboardStatisticsService
      * Get all accessible assets for a tenant (own + inherited + subsidiaries)
      *
      * @param Tenant $tenant The tenant
-     * @return array All accessible assets
+     * @return array<\App\Entity\Asset> All accessible assets
      */
     private function getAllAccessibleAssets(Tenant $tenant): array
     {
@@ -378,7 +374,7 @@ class DashboardStatisticsService
      * Get all accessible incidents for a tenant (own + inherited + subsidiaries)
      *
      * @param Tenant $tenant The tenant
-     * @return array All accessible incidents
+     * @return array<\App\Entity\Incident> All accessible incidents
      */
     private function getAllAccessibleIncidents(Tenant $tenant): array
     {
@@ -1234,7 +1230,7 @@ class DashboardStatisticsService
                     $totalHours += $hours;
                     $validCount++;
                     $sev = $incident->getSeverity()?->value;
-                    if ($sev !== null && isset($mttrBySeverity[$sev])) {
+                    if ($sev !== null) {
                         $mttrBySeverity[$sev][] = $hours;
                     }
                 }
@@ -1607,7 +1603,7 @@ class DashboardStatisticsService
         // Major ICT incidents (high severity)
         $majorIncidents = array_filter(
             $allIncidents,
-            fn ($i): bool => method_exists($i, 'getSeverity') && in_array($i->getSeverity(), [IncidentSeverity::Critical, IncidentSeverity::High], true)
+            fn ($i): bool => in_array($i->getSeverity(), [IncidentSeverity::Critical, IncidentSeverity::High], true)
         );
 
         // Check for 4h initial reporting compliance

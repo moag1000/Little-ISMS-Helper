@@ -46,7 +46,7 @@ final class LicenseReportService
                 'exists' => file_exists($reportPath),
                 'path' => $reportPath,
                 'size' => file_exists($reportPath) ? filesize($reportPath) : 0,
-                'updated_at' => file_exists($reportPath) ? date('Y-m-d H:i:s', filemtime($reportPath)) : null,
+                'updated_at' => file_exists($reportPath) ? date('Y-m-d H:i:s', (int) filemtime($reportPath)) : null,
             ],
         ];
     }
@@ -60,7 +60,7 @@ final class LicenseReportService
 
         return [
             'exists' => file_exists($reportPath),
-            'updated_at' => file_exists($reportPath) ? date('Y-m-d H:i:s', filemtime($reportPath)) : null,
+            'updated_at' => file_exists($reportPath) ? date('Y-m-d H:i:s', (int) filemtime($reportPath)) : null,
         ];
     }
 }
