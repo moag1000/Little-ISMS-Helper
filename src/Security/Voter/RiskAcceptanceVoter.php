@@ -7,6 +7,7 @@ namespace App\Security\Voter;
 use App\Entity\Risk;
 use App\Entity\Tenant;
 use App\Entity\User;
+use App\Security\TenantOwnership;
 use App\Service\RiskApprovalConfigResolver;
 use App\Service\RiskApprovalConfigView;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -49,7 +50,7 @@ final class RiskAcceptanceVoter extends Voter
         /** @var Risk $risk */
         $risk = $subject;
         $tenant = $risk->getTenant();
-        if ($tenant instanceof Tenant && $user->getTenant()?->getId() !== $tenant->getId()
+        if (!TenantOwnership::isSameTenant($user->getTenant(), $tenant)
             && !$this->hasRole($user, 'ROLE_SUPER_ADMIN')) {
             return false;
         }

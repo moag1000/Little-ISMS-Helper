@@ -413,12 +413,11 @@ class LifecycleController extends AbstractController
      */
     private function isApproverOutsideRecordTenant(User $approver, object $entity): bool
     {
-        $recordTenant = method_exists($entity, 'getTenant') ? $entity->getTenant() : null;
-        if (!$recordTenant instanceof Tenant) {
+        if (!method_exists($entity, 'getTenant')) {
             return false;
         }
 
-        return $approver->getTenant()?->getId() !== $recordTenant->getId();
+        return !TenantOwnership::isSameTenant($approver->getTenant(), $entity->getTenant());
     }
 
     /**
