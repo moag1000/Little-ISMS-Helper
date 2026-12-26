@@ -209,7 +209,7 @@ Platform, PHPUnit.
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, Commits, Pull Requests, Release-Rhythmus |
 | [CLAUDE.md](CLAUDE.md) | verbindliche Regeln im Code, für Menschen und KI-Assistenten |
 | [Test-Runbook](docs/onboarding/05-test-runbook.md) | Testumgebung einrichten und Tests starten |
-| [Roadmap](ROADMAP.md) | erledigte und geplante Phasen |
+| [Roadmap](ROADMAP.md) | die eine Roadmap: was als Nächstes kommt, was bewusst nicht |
 
 ---
 

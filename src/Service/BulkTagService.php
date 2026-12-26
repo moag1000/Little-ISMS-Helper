@@ -16,7 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Proxy;
 
 /**
- * Bulk tagging service (WS-5, DATA_REUSE_IMPROVEMENT_PLAN.md v1.1).
+ * Bulk tagging service (WS-5, docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md v1.1).
  *
  * Polymorphic contract per Anhang C ENT-1:
  *  - `applyTags`: add one or more tags to many entities at once (idempotent).

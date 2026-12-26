@@ -36,7 +36,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Renders a NIST-CSF x Framework matrix to give CISO / Head of GRC a one-page
  * portfolio view of compliance coverage across all activated frameworks.
  *
- * @see docs/DATA_REUSE_IMPROVEMENT_PLAN.md WS-4
+ * @see docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md WS-4
  */
 // @no-methods-required — class-level path prefix, methods declared per action
 #[Route('/reports/management/portfolio')]

@@ -12,7 +12,7 @@ use App\Repository\ComplianceRequirementFulfillmentRepository;
 use App\Repository\ComplianceRequirementRepository;
 
 /**
- * WS-6 (DATA_REUSE_IMPROVEMENT_PLAN.md v1.1) — Gap-Report Effort Calculator.
+ * WS-6 (docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md v1.1) — Gap-Report Effort Calculator.
  *
  * Computes the remaining person-day effort per requirement of a framework
  * using:

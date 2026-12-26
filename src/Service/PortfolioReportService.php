@@ -22,7 +22,7 @@ use App\Repository\PortfolioSnapshotRepository;
  * Pragmatic category mapping via keyword matching on ComplianceRequirement.category.
  * Default category: "Identify" (NIST CSF convention for unknown scope).
  *
- * @see docs/DATA_REUSE_IMPROVEMENT_PLAN.md WS-4
+ * @see docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md WS-4
  */
 final class PortfolioReportService
 {
