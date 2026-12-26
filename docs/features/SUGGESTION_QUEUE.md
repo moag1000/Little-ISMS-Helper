@@ -60,6 +60,24 @@ proposals is a three-line subclass (`register.<type>`, decided by the register's
 maintaining persona). The register page and the queue write through the same
 `RegisterProposalAdopter` and deduplicate by `origin`.
 
+## Evidence delivery (`evidence.offer`, roadmap 1)
+
+`Kind\EvidenceOfferKind` is the inbox for evidence that a system or script of the organisation delivers over the MCP
+connection (`propose_draft`, kind `evidence.offer`, subject: a control). Like `record.transition` it is an
+`AssistantOnlyKind`: no button, no nightly run, and the tool never fetches from foreign systems — the sender delivers.
+`data` carries `source`, `summary`, `observed_at` (YYYY-MM-DD, not in the future, at most 13 months old), `result`
+(`ok`/`deviation`/`info`) and optionally an `https` `reference`; anything else makes the draft incomplete. The
+instructions tell the sender to send counts, no personal data. Who may deliver: the same people who may decide (ISB,
+CISO, the control's responsible person) with the right of the evidence upload (`EvidenceController::upload`).
+
+Accepting (`ISB`/`CISO` or the control's responsible person) writes the statement as a small JSON file below
+`var/uploads/documents` (`ProtectedUploads`, with its SHA-256) and an evidence `Document` linked to the control, uploaded
+by the accepting person — the same result as the upload on the control, so the audit package, the coverage report and
+`RequirementEvidence` read it without a second path. It never changes status, implementation or effectiveness of the
+control and fulfils no requirement: fulfilment stays derived (`FulfillmentDerivationService`), overrides and approvals
+stay with the people responsible. Dedup key: control, source, date and statement, so a repeated delivery is one entry
+and a rejection holds (and `propose_draft` stops after three rejections in 30 days).
+
 ## Status changes from the assistant (`record.transition`, #1207)
 
 `Kind\RecordTransitionKind` is the one generic proposal "set this record to another status" for every
