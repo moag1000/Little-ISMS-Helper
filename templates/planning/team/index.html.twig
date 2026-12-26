@@ -80,7 +80,7 @@
                                aria-label="{{ 'planning.common.edit'|trans({}, 'planning') }} {{ team.name }}">
                                 <i class="fa-icon fa-icon--ui-edit" aria-hidden="true"></i>
                             </a>
-                            <form method="post" action="{{ path('app_planning_team_delete', {id: team.id}) }}" style="display:inline">
+                            <form class="d-inline" method="post" action="{{ path('app_planning_team_delete', {id: team.id}) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete'~team.id) }}">
                                 <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--danger"
                                         aria-label="{{ 'planning.common.delete'|trans({}, 'planning') }} {{ team.name }}"

@@ -360,7 +360,7 @@
                         <i class="fa-icon fa-icon--ui-search" aria-hidden="true"></i> {{ 'compliance.framework.action.gap_analysis'|trans({}, 'compliance') }}
                     </a>
                     {% if is_granted('ROLE_MANAGER') %}
-                    <form method="post" action="{{ path('app_compliance_assess', {id: framework.id}) }}" style="display: inline;">
+                    <form class="d-inline" method="post" action="{{ path('app_compliance_assess', {id: framework.id}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('assess_framework') }}">
                         <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost">
                             <i class="fa-icon fa-icon--sop" aria-hidden="true"></i> {{ 'compliance.framework.action.assess'|trans({}, 'compliance') }}

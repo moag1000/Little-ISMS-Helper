@@ -6485,3 +6485,19 @@ html[data-bs-theme="dark"] .alert h6 {
         filter: none !important;
     }
 }
+
+/* Utilities that replace repeated inline styles (tokens only, light and dark follow the tokens). */
+.text-fg { color: var(--fg); }
+.text-fg-3 { color: var(--fg-3); }
+.text-fg-3-italic { color: var(--fg-3); font-style: italic; }
+.fs-75em { font-size: .75em; }
+.fs-75rem { font-size: .75rem; }
+.fs-75em-fg-3 { font-size: .75em; color: var(--fg-3); }
+.stat-tone-primary { color: var(--primary-strong, var(--primary)); font-weight: 700; }
+.stat-tone-success { color: var(--success-strong, var(--success)); font-weight: 700; }
+.stat-tone-warning { color: var(--warning-strong, var(--warning)); font-weight: 700; }
+.stat-tone-danger { color: var(--danger-strong, var(--danger)); font-weight: 700; }
+.stat-tone-info { color: var(--info-strong, var(--info)); font-weight: 700; }
+.scroll-y-300 { max-height: 300px; overflow-y: auto; }
+.chart-box-300 { height: 300px; position: relative; }
+.chart-box-250 { height: 250px; position: relative; }
