@@ -11,6 +11,7 @@ use App\Entity\BusinessProcess;
 use App\Entity\Risk;
 use App\Form\Trait\OwnerPickerFormTrait;
 use App\Repository\BusinessProcessRepository;
+use App\Service\Authority\DoraRoiCodeLists;
 use App\Service\TenantContext;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -18,6 +19,7 @@ use App\Form\SectionMapInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -46,6 +48,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
     public function __construct(
         private readonly Security $security,
         private readonly TenantContext $tenantContext,
+        private readonly DoraRoiCodeLists $doraCodeLists,
     ) {
     }
 
@@ -64,6 +67,7 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
             'recovery_targets' => ['rto', 'rpo', 'mtpd'],
             'dependencies'    => ['upstreamProcesses', 'dependenciesUpstream', 'dependenciesDownstream', 'recoveryStrategy'],
             'resources'       => ['supportingAssets', 'identifiedRisks'],
+            'dora_function'   => ['doraFunction', 'doraLicensedActivity', 'doraCriticalOrImportant', 'doraCriticalityReasons', 'doraLastAssessmentAt', 'doraDiscontinuationImpact'],
         ];
     }
 
@@ -279,6 +283,63 @@ final class BusinessProcessType extends AbstractType implements SectionMapInterf
                 'attr' => ['size' => 5,
                     'data-controller' => 'tom-select',
                 ],
+            ])
+        ;
+
+        // DORA register B_06.01: only a financial entity under DORA sees (and maintains) these fields.
+        if ($this->tenantContext->getCurrentTenant()?->isDoraObligated() === true) {
+            $this->addDoraFunctionFields($builder);
+        }
+    }
+
+    private function addDoraFunctionFields(FormBuilderInterface $builder): void
+    {
+        $builder
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraFunction', CheckboxType::class, [
+                'label' => 'business_process.field.dora_function',
+                'help' => 'business_process.help.dora_function',
+                'required' => false,
+            ])
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraLicensedActivity', ChoiceType::class, [
+                'label' => 'business_process.field.dora_licensed_activity',
+                // The list of the EBA taxonomy (English labels); the code is what the register needs.
+                'choices' => array_flip($this->doraCodeLists->allowedValues('B_06.01', 'c0020')),
+                'placeholder' => 'business_process.placeholder.dora_not_assessed',
+                'required' => false,
+                'attr' => ['data-controller' => 'tom-select'],
+            ])
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraCriticalOrImportant', ChoiceType::class, [
+                'label' => 'business_process.field.dora_critical_or_important',
+                'choices' => ['business_process.choice.yes' => true, 'business_process.choice.no' => false],
+                'placeholder' => 'business_process.placeholder.dora_not_assessed',
+                'required' => false,
+            ])
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraCriticalityReasons', TextareaType::class, [
+                'label' => 'business_process.field.dora_criticality_reasons',
+                'attr' => ['rows' => 3, 'maxlength' => 300],
+                'required' => false,
+            ])
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraLastAssessmentAt', DateType::class, [
+                'label' => 'business_process.field.dora_last_assessment_at',
+                'widget' => 'single_text',
+                'input' => 'datetime_immutable',
+                'required' => false,
+            ])
+            // @no-module-gate-required: built only for organisations with a DORA category (isDoraObligated), which is what activates nis2_dora.
+            ->add('doraDiscontinuationImpact', ChoiceType::class, [
+                'label' => 'business_process.field.dora_discontinuation_impact',
+                'choices' => [
+                    'business_process.impact.low' => 'low',
+                    'business_process.impact.medium' => 'medium',
+                    'business_process.impact.high' => 'high',
+                ],
+                'placeholder' => 'business_process.placeholder.dora_not_assessed',
+                'required' => false,
             ])
         ;
     }

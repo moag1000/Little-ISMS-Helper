@@ -57,5 +57,13 @@ als `unconfirmed_code` und damit in der Vorab-Prüfung.
 
 - B_01.02.0050 Hierarchie: Anleitung (P, Anhang I, Option 1 bis 5) gegen Bezeichnungen der Liste (`x53` Ultimate parent,
   `x551` Parent other than ultimate parent, `x56` Subsidiary, `x21` Entities other than entities of the group,
-  `x210` Outsourcing). Das Beispielpaket der EBA nutzt `x21`, enthält aber Zufallsdaten und belegt die Bedeutung nicht.
-  Das Glossar mit den Definitionen der Werte (DPM) liegt nicht im Paket. **Unbestätigt:** `x21` für „gehört keiner Gruppe an“.
+  `x210` Outsourcing). Das DPM-Glossar 2.4.0 der EBA
+  (Blatt Item, Liste RP, Stand 29.01.2025) führt `x21` genau mit der Bezeichnung „Entities other than entities of the group“; damit ist `x21` für
+  „gehört keiner Gruppe an“ (Option 4) belegt. Das Glossar gibt Code und Bezeichnung her, nicht die Auslegung der Anleitung: die Zuordnung
+  Option ↔ Bezeichnung bleibt Sache des Lesers.
+
+## B_06.01 Funktionen (aus dem Geschäftsprozess)
+
+Quelle ist `BusinessProcess` (Haken `doraFunction`, Felder in `BusinessProcessDoraFunctionTrait`). Name, RTO, RPO kommen vom Prozess
+(Stunden; unter 1 → „1“). „Kritisch oder wichtig“ ist dreiwertig: nicht bewertet bleibt leer und wird zur Lücke, nie „Nein“.
+Codes (Ja/Nein, Folgen) nur über die Bezeichnung der Liste (`codeByLabel`), nicht über die Stelle. Funktions-ID: „F“ + Prozess-ID.
