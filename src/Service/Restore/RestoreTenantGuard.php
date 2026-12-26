@@ -59,7 +59,7 @@ final class RestoreTenantGuard
      * instance operator sets.
      */
     private const array PROTECTED_FIELDS = [
-        'User' => ['password', 'authProvider', 'azureObjectId', 'azureTenantId', 'azureMetadata', 'ssoExternalId'],
+        'User' => ['password', 'passwordLinkHash', 'passwordLinkExpiresAt', 'authProvider', 'azureObjectId', 'azureTenantId', 'azureMetadata', 'ssoExternalId'],
         'Tenant' => [
             'isActive', 'status', 'isCorporateParent', 'azureTenantId', 'apiRateLimitPerMinute', 'ssoEnforced',
         ],
