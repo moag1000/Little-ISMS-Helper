@@ -139,7 +139,7 @@
      role="dialog" aria-modal="true" aria-labelledby="setParentModalLabel" aria-hidden="true">
     <div class="fa-modal__backdrop" data-fa-modal-target="backdrop" data-action="click->fa-modal#backdropClick" aria-hidden="true"></div>
     <div class="fa-modal__container" data-fa-modal-target="dialog"><header class="fa-modal__header"><span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--nav-building"></i></span><div class="fa-modal__heading"><h3  id="setParentModalLabel" class="fa-modal__title">{{ 'corporate.modal.set_parent.title'|trans({}, 'tenant') }}</h3></div><button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="Close"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button></header>
-                <form method="post" id="setParentForm" data-fa-modal-target="form">
+                <form method="post" id="setParentForm" data-fa-modal-target="form" data-action-template="{{ path('tenant_management_set_parent', {id: '__ID__'}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('set_parent') }}">
                     <div class="fa-modal__body">
                         <div class="mb-3">
@@ -190,7 +190,7 @@
      role="dialog" aria-modal="true" aria-labelledby="updateGovernanceModalLabel" aria-hidden="true">
     <div class="fa-modal__backdrop" data-fa-modal-target="backdrop" data-action="click->fa-modal#backdropClick" aria-hidden="true"></div>
     <div class="fa-modal__container" data-fa-modal-target="dialog"><header class="fa-modal__header"><span class="fa-modal__icon" aria-hidden="true"><i class="fa-icon fa-icon--compliance-shield"></i></span><div class="fa-modal__heading"><h4  id="updateGovernanceModalLabel" class="fa-modal__title">{{ 'corporate.modal.update_governance.title'|trans({}, 'tenant') }}</h4></div><button type="button" class="fa-modal__close" data-action="fa-modal#cancel" aria-label="Close"><i class="fa-icon fa-icon--ui-close" aria-hidden="true"></i></button></header>
-                <form method="post" id="updateGovernanceForm" data-fa-modal-target="form">
+                <form method="post" id="updateGovernanceForm" data-fa-modal-target="form" data-action-template="{{ path('tenant_management_update_governance', {id: '__ID__'}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('update_governance') }}">
                     <div class="fa-modal__body">
                         <div class="mb-3">

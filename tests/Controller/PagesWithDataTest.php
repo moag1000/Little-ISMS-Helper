@@ -129,4 +129,26 @@ final class PagesWithDataTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('Pia Daten', $page->html());
     }
+
+    #[Test]
+    public function theCorporateStructurePagesGiveTheScriptsAddressesWithTheLanguage(): void
+    {
+        $parent = (new Tenant())->setName('Mutter ' . $this->uid)->setCode('pm_' . $this->uid);
+        $this->em->persist($parent);
+        $this->tenant->setParent($parent);
+        $this->em->flush();
+
+        $structure = $this->client->request('GET', '/de/admin/tenants/corporate-structure');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('/de/admin/tenants/__ID__/set-parent', $structure->html());
+
+        $show = $this->client->request('GET', '/de/admin/tenants/' . $this->tenant->getId());
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('/de/api/corporate-structure/' . $this->tenant->getId() . '/governance', $show->html());
+        self::assertStringContainsString('Ebene 1', $show->text());
+        self::assertStringNotContainsString('Add Rule', $show->html());
+
+        $this->em->getConnection()->executeStatement('UPDATE tenant SET parent_id = NULL WHERE id = ?', [$this->tenant->getId()]);
+        $this->em->getConnection()->delete('tenant', ['id' => $parent->getId()]);
+    }
 }

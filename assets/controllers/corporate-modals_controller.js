@@ -22,7 +22,8 @@ export default class extends Controller {
 
         document.getElementById('subsidiaryId').value = tenantId;
         document.getElementById('subsidiaryName').value = tenantName;
-        document.getElementById('setParentForm').action = `/admin/tenants/${tenantId}/set-parent`;
+        const setParentForm = document.getElementById('setParentForm');
+        setParentForm.action = setParentForm.dataset.actionTemplate.replace('__ID__', tenantId);
 
         // Remove the subsidiary from parent options
         const parentSelect = document.getElementById('parentId');
@@ -48,7 +49,8 @@ export default class extends Controller {
 
         document.getElementById('governanceTenantId').value = tenantId;
         document.getElementById('governanceTenantName').value = tenantName;
-        document.getElementById('updateGovernanceForm').action = `/admin/tenants/${tenantId}/update-governance`;
+        const governanceForm = document.getElementById('updateGovernanceForm');
+        governanceForm.action = governanceForm.dataset.actionTemplate.replace('__ID__', tenantId);
 
         // Set current governance as selected
         const select = document.getElementById('updateGovernanceModel');

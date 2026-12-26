@@ -290,7 +290,7 @@ corporate:
     action:
         set_parent: 'Set Parent'
         update_governance: 'Update Governance'
-        remove_parent: 'Remove Parent'
+        remove_parent: 'Remove parent organisation?'
         view_structure: 'View Structure'
     title: 'Group Structure'
     subtitle: Subtitle
@@ -318,29 +318,29 @@ corporate:
         parent: Parent
         governance: Governance
     confirm:
-        remove_parent: 'Remove Parent'
-    level: Level
+        remove_parent: 'Remove parent organisation?'
+    level: 'Level %level%'
     granular:
-        title: Title
-        add_rule: 'Add Rule'
+        title: 'Rules for single areas'
+        add_rule: 'Add rule'
         modal:
-            title: Title
+            title: 'Rule for an area'
         field:
             scope: Scope
             scope_id: 'Scope Id'
         scope:
             control: Control
-            isms_context: 'Isms Context'
+            isms_context: 'ISMS context'
             risk: Risk
             asset: Asset
             process: Process
         help:
             scope_id: 'Scope Id'
-        no_rules: 'No Rules'
+        no_rules: 'No rules for single areas'
         flash:
-            error: Error
+            error: 'The rule could not be saved'
         confirm:
-            delete: Delete
+            delete: 'Delete this rule?'
     email:
         title: 'Email Branding'
         subtitle: 'Sender, footer and support address for emails per organization. Empty fields inherit from the holding parent, then SystemSettings, then default.'
