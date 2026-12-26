@@ -91,7 +91,7 @@ business_process:
       site, manual processes, alternative suppliers)
     supporting_assets: Which IT assets support this process?
     process_owner_user: Process owner from user management.
-    process_owner_person: 'Pick a Person without system login as process owner. List display order&#58; User &gt; Person &gt; legacy free-text.'
+    process_owner_person: 'Pick a Person without system login as process owner. List display order: User → Person → legacy free-text.'
     process_owner_deputies: 'Additional Persons with deputy or shared responsibility. Multi-select.'
     empty_link: /en/help/glossary#glossary-bia
     a5_30_ict: 'ISO 27001 A.5.30 — ICT Readiness for Business Continuity. Bridge to BC planning (ISO 22301): ICT services must be able to technically meet the RTO/RPO targets defined in the BIA.'
