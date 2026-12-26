@@ -157,6 +157,10 @@ classification lives on the organisation only (`Tenant.nis2Classification`); the
 registration profile reads and writes it, and `FrameworkApplicabilityService::nis2Category()`
 suggests it from sector, staff and turnover (P7).
 
+**DORA register of information** (`DoraRoiExportDueRule`): the hint reaches managers, and "Als eingereicht
+markieren" (`DoraRoiVoter::MARK_SUBMITTED`) is a manager act too, as with the NIS-2 registration;
+`DoraRoiVoterTest` ties both to the same role.
+
 **NIS-2 management training** (`ManagementTrainingSource`, Art. 20 (2)): every
 holder of ROLE_TOP_MGMT in an NIS-2 regulated organisation is due twelve months
 after their last completed training (at once if never trained), the ISB/CISO
