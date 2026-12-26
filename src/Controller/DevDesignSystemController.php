@@ -36,7 +36,7 @@ final class DevDesignSystemController extends AbstractController
      */
     private function loadSpecSections(): array
     {
-        $dir = $this->getParameter('kernel.project_dir') . '/docs/design_system/sections';
+        $dir = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/docs/design_system/sections';
         if (!is_dir($dir)) {
             return [];
         }

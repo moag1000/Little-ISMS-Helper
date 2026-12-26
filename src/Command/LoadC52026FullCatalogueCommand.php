@@ -68,7 +68,7 @@ final class LoadC52026FullCatalogueCommand extends Command implements FrameworkL
 
         foreach (glob($catDir . '/*.yml') ?: [] as $f) {
             $area = basename($f, '.yml');
-            $content = file_get_contents($f);
+            $content = \App\Util\Stream::read($f);
             // The BSI YAML uses anchors with duplicate names which breaks Symfony YAML.
             // Parse with regex instead, since structure is regular. Two schemas
             // appear in the C5:2026 catalogue:

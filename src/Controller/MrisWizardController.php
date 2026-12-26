@@ -63,7 +63,7 @@ final class MrisWizardController extends AbstractController
      */
     private function loadBlockerSolutions(): array
     {
-        $projectDir = (string) $this->getParameter('kernel.project_dir');
+        $projectDir = (string) \App\Util\Param::string($this->getParameter('kernel.project_dir'));
         $yamlPath = $projectDir . '/fixtures/mris/help-texts.yaml';
 
         if (!is_file($yamlPath) || !is_readable($yamlPath)) {

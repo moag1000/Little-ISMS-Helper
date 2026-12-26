@@ -112,7 +112,7 @@ class ExcelExportService
         ob_start();
         $xlsx->save('php://output');
 
-        return ob_get_clean();
+        return (string) ob_get_clean();
     }
 
     public function downloadExcel(Spreadsheet $spreadsheet, string $filename): void

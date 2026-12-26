@@ -19,4 +19,15 @@ final class Stream
 
         return $handle;
     }
+
+    /** Reads a whole file or fails loudly (instead of handing `false` to preg_match(), json_decode() and friends). */
+    public static function read(string $path): string
+    {
+        $content = @file_get_contents($path);
+        if ($content === false) {
+            throw new IoException(sprintf('Cannot read "%s"', $path), $path);
+        }
+
+        return $content;
+    }
 }

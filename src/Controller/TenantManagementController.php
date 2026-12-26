@@ -506,7 +506,7 @@ class TenantManagementController extends AbstractController
             );
 
             // Move file to uploads directory
-            $uploadsPath = $this->getParameter('kernel.project_dir') . '/public/' . $this->uploadsDirectory;
+            $uploadsPath = \App\Util\Param::string($this->getParameter('kernel.project_dir')) . '/public/' . $this->uploadsDirectory;
             $uploadedFile->move($uploadsPath, $newFilename);
 
             $this->logger->info('Logo uploaded successfully', [
@@ -532,7 +532,7 @@ class TenantManagementController extends AbstractController
     {
         try {
             // S19: only a file in public/uploads/<folder>/ — the value may come from a restored backup
-            $storedFiles = new \App\Service\Upload\StoredFilePath((string) $this->getParameter('kernel.project_dir'));
+            $storedFiles = new \App\Service\Upload\StoredFilePath((string) \App\Util\Param::string($this->getParameter('kernel.project_dir')));
             if ($storedFiles->deletePublicUpload($logoPath, \App\Service\Upload\StoredFilePath::TENANT_LOGOS)) {
                 $this->logger->info('Old logo deleted', ['path' => $logoPath]);
             }

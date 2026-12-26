@@ -276,7 +276,7 @@ final class HealthAutoFixService
             $sizeBefore = $this->getDirectorySize($this->cacheDir);
 
             // Remove cache files (but keep the directory structure)
-            $cacheFiles = glob($this->cacheDir . '/*');
+            $cacheFiles = glob($this->cacheDir . '/*') ?: [];
             foreach ($cacheFiles as $cacheFile) {
                 if (is_file($cacheFile)) {
                     @unlink($cacheFile);
@@ -531,7 +531,7 @@ final class HealthAutoFixService
             }
 
             while (!feof($sourceHandle)) {
-                gzwrite($destHandle, fread($sourceHandle, 8192));
+                gzwrite($destHandle, (string) fread($sourceHandle, 8192));
             }
 
             fclose($sourceHandle);

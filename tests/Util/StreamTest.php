@@ -24,4 +24,15 @@ final class StreamTest extends TestCase
         $this->expectException(IoException::class);
         Stream::open('/nonexistent-dir-for-test/file', 'r');
     }
+
+    public function testReadReturnsTheContentAndFailsLoudlyWhenMissing(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'stream_read_');
+        file_put_contents($path, 'abc');
+        self::assertSame('abc', Stream::read($path));
+        unlink($path);
+
+        $this->expectException(IoException::class);
+        Stream::read($path);
+    }
 }

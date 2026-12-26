@@ -52,9 +52,9 @@ class MonitoringController extends AbstractController
         }
 
         // 2. Disk Space Check
-        $projectDir = $this->getParameter('kernel.project_dir');
-        $diskFree = disk_free_space($projectDir);
-        $diskTotal = disk_total_space($projectDir);
+        $projectDir = \App\Util\Param::string($this->getParameter('kernel.project_dir'));
+        $diskFree = (float) disk_free_space($projectDir);
+        $diskTotal = (float) disk_total_space($projectDir);
         $diskUsed = $diskTotal - $diskFree;
         $diskPercentage = round(($diskUsed / $diskTotal) * 100, 2);
 
@@ -228,7 +228,7 @@ class MonitoringController extends AbstractController
 
         // 12. Uploads Directory Check
         if (is_dir($uploadsDir)) {
-            $uploadsFree = disk_free_space($uploadsDir);
+            $uploadsFree = (float) disk_free_space($uploadsDir);
             $uploadsSize = $this->getDirectorySize($uploadsDir);
 
             $healthChecks['uploads'] = [
@@ -385,8 +385,8 @@ class MonitoringController extends AbstractController
             $errorStats = [
                 'total' => count($errors),
                 'by_level' => $errorLevels,
-                'file_size' => $this->formatBytes(filesize($logFile)),
-                'last_modified' => date('Y-m-d H:i:s', filemtime($logFile)),
+                'file_size' => $this->formatBytes((int) filesize($logFile)),
+                'last_modified' => date('Y-m-d H:i:s', (int) filemtime($logFile)),
             ];
         }
 

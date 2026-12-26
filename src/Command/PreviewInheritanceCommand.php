@@ -104,7 +104,7 @@ final class PreviewInheritanceCommand extends Command
                     ],
                     $rows,
                 ),
-            ], JSON_PRETTY_PRINT));
+            ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
         } else {
             $io->table(
                 ['Target', 'Source', 'Src Framework', 'Mapping %', 'Confidence', 'Suggested %'],
