@@ -27,7 +27,7 @@ readonly class OrganisationComparisonExporter
     ) {
     }
 
-    /** @param list<Tenant> $tenants */
+    /** @param array<Tenant> $tenants */
     public function excel(Tenant $root, array $tenants): Response
     {
         $data = $this->comparison->build($tenants);
@@ -70,7 +70,7 @@ readonly class OrganisationComparisonExporter
         ]);
     }
 
-    /** @param list<Tenant> $tenants */
+    /** @param array<Tenant> $tenants */
     public function pdf(Tenant $root, array $tenants): Response
     {
         $content = $this->pdf->generatePdf('group_report/comparison_pdf.html.twig', [

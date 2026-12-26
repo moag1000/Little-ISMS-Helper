@@ -30,7 +30,7 @@ final class GsppReuseMap
      * ISO Annex A control IDs (Control::controlId format, e.g. `5.15`) the BSI maps to
      * any of the given GS++ practices.
      *
-     * @param list<string> $practices
+     * @param array<string> $practices
      *
      * @return list<string>
      */

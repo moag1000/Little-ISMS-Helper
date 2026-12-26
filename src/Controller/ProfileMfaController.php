@@ -130,7 +130,7 @@ class ProfileMfaController extends AbstractController
             ], Response::HTTP_FORBIDDEN);
         }
 
-        $code = $request->request->get('code');
+        $code = $request->request->getString('code');
 
         if (!$code) {
             return new JsonResponse([

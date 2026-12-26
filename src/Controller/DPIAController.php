@@ -294,10 +294,10 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $comments = $request->request->get('approval_comments');
+        $comments = $request->request->getString('approval_comments');
 
         try {
-            $this->dataProtectionImpactAssessmentService->approve($dataProtectionImpactAssessment, $this->currentUser(), $comments);
+            $this->dataProtectionImpactAssessmentService->approve($dataProtectionImpactAssessment, $this->currentUser(), $comments ?: null);
             $this->addFlash('success', $this->translator->trans('dpia.approved', [], 'privacy'));
         } catch (RuntimeException $e) {
             $this->addFlash('danger', $e->getMessage());
@@ -315,7 +315,7 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $reason = $request->request->get('rejection_reason');
+        $reason = $request->request->getString('rejection_reason');
 
         if (empty($reason)) {
             $this->flashError('dpia.error.rejection_reason_required');
@@ -344,7 +344,7 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $reason = $request->request->get('revision_reason');
+        $reason = $request->request->getString('revision_reason');
 
         if (empty($reason)) {
             $this->flashError('dpia.error.revision_reason_required');
@@ -396,7 +396,7 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $advice = $request->request->get('dpo_advice');
+        $advice = $request->request->getString('dpo_advice');
 
         if (empty($advice)) {
             $this->flashError('dpia.error.dpo_advice_required');
@@ -421,7 +421,7 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $feedback = $request->request->get('supervisory_feedback');
+        $feedback = $request->request->getString('supervisory_feedback');
 
         if (empty($feedback)) {
             $this->flashError('dpia.error.authority_feedback_required');
@@ -447,8 +447,7 @@ class DPIAController extends AbstractController
             return $this->redirectToRoute('app_dpia_show', ['id' => $dataProtectionImpactAssessment->getId()]);
         }
 
-        $reason = $request->request->get('review_reason');
-        $reason = is_string($reason) ? $reason : '';
+        $reason = $request->request->getString('review_reason');
         $dueDateStr = $request->request->get('review_due_date');
 
         if (empty($reason)) {

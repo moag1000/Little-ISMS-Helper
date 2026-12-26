@@ -273,7 +273,7 @@ class DataSubjectRequestController extends AbstractController
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
         }
 
-        $responseDescription = $request->request->get('response_description', '');
+        $responseDescription = $request->request->getString('response_description');
         if ($responseDescription === '') {
             $this->flashError('dsr.flash.response_required');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -384,7 +384,7 @@ class DataSubjectRequestController extends AbstractController
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
         }
 
-        $rejectionReason = $request->request->get('rejection_reason', '');
+        $rejectionReason = $request->request->getString('rejection_reason');
         if ($rejectionReason === '') {
             $this->flashError('dsr.flash.rejection_reason_required');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
@@ -417,7 +417,7 @@ class DataSubjectRequestController extends AbstractController
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);
         }
 
-        $extensionReason = $request->request->get('extension_reason', '');
+        $extensionReason = $request->request->getString('extension_reason');
         if ($extensionReason === '') {
             $this->flashError('dsr.flash.extension_reason_required');
             return $this->redirectToRoute('app_data_subject_request_show', ['id' => $dsr->getId()]);

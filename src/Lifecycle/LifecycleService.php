@@ -101,7 +101,7 @@ final class LifecycleService implements LifecycleTransitionInterface
                 entityClass: $entity::class,
                 fromStatus: $current,
                 toStatus: '<unknown>',
-                allowedTransitions: $allowed,
+                allowedTransitions: array_values($allowed),
                 previous: $e,
             );
         } catch (TransitionException $e) {

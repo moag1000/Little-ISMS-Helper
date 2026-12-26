@@ -289,7 +289,7 @@ final class DeltaCalculator
      *
      * @param array<string, mixed> $old
      * @param array<string, mixed> $new
-     * @param list<string>         $ignored
+     * @param array<string>         $ignored
      * @return array<string, array{old: mixed, new: mixed}>
      */
     private function computeDiff(array $old, array $new, array $ignored): array

@@ -32,7 +32,7 @@ final class PolicyNormMap
     /**
      * The rows of the adopted norms, in the order of the file (ISO first).
      *
-     * @param list<string> $adopted
+     * @param array<string> $adopted
      * @return array<string, array<string, list<int>>> norm => reference => sections
      */
     public function rowsFor(string $topic, array $adopted): array

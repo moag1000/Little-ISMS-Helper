@@ -105,7 +105,7 @@ final class KonzernTrendCalculator
      * Expected annual loss (€) over the open risks of every group company
      * with module `risk_quant`; null when no risk carries SLE and ARO.
      *
-     * @param list<Tenant> $tenants
+     * @param array<Tenant> $tenants
      */
     private function groupAle(array $tenants): ?float
     {
@@ -292,7 +292,7 @@ final class KonzernTrendCalculator
     }
 
     /**
-     * @param list<PolicyAcknowledgement> $acks
+     * @param array<PolicyAcknowledgement> $acks
      */
     private function countUniqueAcks(array $acks): int
     {

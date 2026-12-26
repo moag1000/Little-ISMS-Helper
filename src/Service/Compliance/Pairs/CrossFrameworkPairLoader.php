@@ -24,7 +24,7 @@ final readonly class CrossFrameworkPairLoader
     ) {
     }
 
-    /** @param list<ComplianceFramework> $frameworks */
+    /** @param array<ComplianceFramework> $frameworks */
     public function load(array $frameworks, ?Tenant $tenant): CrossFrameworkPairSet
     {
         $bulk = $this->mappings->findAllCrossFrameworkMappingsBulk($frameworks);

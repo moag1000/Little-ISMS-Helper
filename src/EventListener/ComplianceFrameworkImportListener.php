@@ -116,7 +116,7 @@ final class ComplianceFrameworkImportListener
      * Walk every control once, collect the set of requirement-ids that
      * the AutoMapper suggests above the threshold.
      *
-     * @param list<\App\Entity\Control> $controls
+     * @param array<\App\Entity\Control> $controls
      * @return list<int>
      */
     private function collectSuggestedRequirementIds(array $controls): array

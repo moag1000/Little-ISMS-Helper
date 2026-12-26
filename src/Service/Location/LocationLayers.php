@@ -252,7 +252,7 @@ class LocationLayers
      * Best plan per process: active before under review before draft, then the
      * most recent test. Archived plans do not count.
      *
-     * @param list<int> $processIds
+     * @param array<int> $processIds
      * @return array<int, array{id: int, name: string, status: string, tested: ?DateTimeImmutable, alt: ?string}>
      */
     private function plans(Tenant $tenant, array $processIds): array

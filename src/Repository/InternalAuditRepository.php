@@ -114,7 +114,7 @@ class InternalAuditRepository extends ServiceEntityRepository
      * Loads the structured findings of these audits in one query, so that counting them
      * (AuditFindingBacklog, audit KPIs) does not lazy-load a collection per audit.
      *
-     * @param list<\App\Entity\InternalAudit> $audits
+     * @param array<\App\Entity\InternalAudit> $audits
      */
     public function preloadFindings(array $audits): void
     {

@@ -335,10 +335,10 @@ class DataBreachController extends AbstractController
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
         }
 
-        $authorityName = $request->request->get('authority_name');
-        $notificationMethod = $request->request->get('notification_method');
-        $authorityReference = $request->request->get('authority_reference');
-        $delayReason = $request->request->get('delay_reason');
+        $authorityName = $request->request->getString('authority_name');
+        $notificationMethod = $request->request->getString('notification_method');
+        $authorityReference = $request->request->getString('authority_reference');
+        $delayReason = $request->request->getString('delay_reason');
 
         if (!$authorityName || !$notificationMethod) {
             $this->flashError('data_breach.error.authority_notification_fields_required');
@@ -354,7 +354,7 @@ class DataBreachController extends AbstractController
                 $dataBreach,
                 $authorityName,
                 $notificationMethod,
-                $authorityReference,
+                $authorityReference ?: null,
                 []
             );
 
@@ -384,7 +384,7 @@ class DataBreachController extends AbstractController
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
         }
 
-        $notificationMethod = $request->request->get('notification_method');
+        $notificationMethod = $request->request->getString('notification_method');
         $subjectsNotified = (int) $request->request->get('subjects_notified');
 
         if (!$notificationMethod || $subjectsNotified <= 0) {
@@ -415,7 +415,7 @@ class DataBreachController extends AbstractController
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
         }
 
-        $exemptionReason = $request->request->get('exemption_reason');
+        $exemptionReason = $request->request->getString('exemption_reason');
 
         if (!$exemptionReason) {
             $this->flashError('data_breach.error.exemption_reason_required');
@@ -466,7 +466,7 @@ class DataBreachController extends AbstractController
             return $this->redirectToRoute('app_data_breach_show', ['id' => $dataBreach->getId()]);
         }
 
-        $reopenReason = $request->request->get('reopen_reason');
+        $reopenReason = $request->request->getString('reopen_reason');
 
         if (!$reopenReason) {
             $this->flashError('data_breach.error.reopen_reason_required');

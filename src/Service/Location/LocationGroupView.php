@@ -33,7 +33,7 @@ class LocationGroupView
     }
 
     /**
-     * @param list<Tenant> $tenants the current organisation first, then its subsidiaries
+     * @param array<Tenant> $tenants the current organisation first, then its subsidiaries
      * @return array{sites: list<array<string, mixed>>, companies: list<array<string, mixed>>}
      */
     public function build(array $tenants): array
