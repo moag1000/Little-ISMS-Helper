@@ -87,7 +87,9 @@ class SupplierController extends AbstractController
             $inheritanceInfo['hasSubsidiaries'] = $tenant->getSubsidiaries()->count() > 0;
             $inheritanceInfo['currentView'] = $view;
         } else {
-            $suppliers = $this->supplierRepository->findAll();
+            // No tenant = no scope: only the instance operator sees all rows,
+            // everybody else gets an empty list instead of other organisations' suppliers.
+            $suppliers = $this->isGranted('ROLE_SUPER_ADMIN') ? $this->supplierRepository->findAll() : [];
             $nonCompliant = [];
             $inheritanceInfo = [
                 'hasParent' => false,
