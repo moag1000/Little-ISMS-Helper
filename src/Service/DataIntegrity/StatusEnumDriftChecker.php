@@ -64,7 +64,7 @@ final class StatusEnumDriftChecker
      * @return list<array{
      *     entity: string,
      *     enum: string,
-     *     unknown_values: array<string, int>,
+     *     unknown_values: array<int|string, int>,
      * }>
      */
     public function findDriftIssues(): array

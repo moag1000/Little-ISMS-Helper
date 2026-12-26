@@ -73,7 +73,7 @@ class DeadlineProbe
 
     /**
      * @param list<mixed> $params
-     * @param list<ParameterType|string|int> $types
+     * @param list<ParameterType|string> $types
      */
     private function branch(string $slug, ExistenceProbe $probe, ?DateTimeImmutable $horizon, AbstractPlatform $platform, int $tenantId, array &$params, array &$types): ?string
     {
@@ -97,7 +97,7 @@ class DeadlineProbe
             $type = $metadata->getTypeOfField($probe->dueField);
             $sql .= sprintf(' AND %1$s IS NOT NULL AND %1$s <= ?', $column);
             $branchParams[] = HorizonValue::forColumn($horizon, $type);
-            $branchTypes[] = $type ?? 'datetime';
+            $branchTypes[] = (string) ($type ?? 'datetime');
         }
         array_push($params, ...$branchParams);
         array_push($types, ...$branchTypes);
