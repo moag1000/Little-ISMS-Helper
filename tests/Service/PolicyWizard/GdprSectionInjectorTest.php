@@ -71,7 +71,7 @@ final class GdprSectionInjectorTest extends TestCase
     }
 
     #[Test]
-    public function injectsDraftSectionWithCatalogueRoleAndAppliedTag(): void
+    public function injectsSectionWithAppliedTag(): void
     {
         $injector = $this->injector();
         $injector->inject($this->document('iso27001', 'incident_management'), $this->wizardRun(['iso27001', 'gdpr']));
@@ -79,8 +79,6 @@ final class GdprSectionInjectorTest extends TestCase
         $sections = array_values(array_filter($this->persisted, static fn (object $o): bool => $o instanceof DocumentSection));
         self::assertCount(1, $sections);
         self::assertSame('gdpr_breach_72h', $sections[0]->getSectionKey());
-        self::assertSame(DocumentSection::STATUS_DRAFT, $sections[0]->getStatus());
-        self::assertNotNull($sections[0]->getApprovalRole());
 
         $tags = array_values(array_filter($this->persisted, static fn (object $o): bool => $o instanceof Tag));
         self::assertSame(['gdpr-section:gdpr_breach_72h:applied'], array_map(static fn (Tag $t): string => (string) $t->getName(), $tags));

@@ -32,10 +32,7 @@ use Throwable;
  * Verifies that the generator:
  *  1. honors the explicit `dpoGatedSectionKeys` list when set (creates
  *     N rows instead of the default single `privacy_addendum`);
- *  2. respects per-key `approvalRole` overrides (joint role round-trips
- *     onto the persisted DocumentSection);
- *  3. defaults the role to `dpo` when no override is authored;
- *  4. falls back to the legacy single-key behaviour when
+ *  2. falls back to the legacy single-key behaviour when
  *     `dpoGatedSectionKeys` is null/empty (W3-I backward-compat).
  */
 #[AllowMockObjectsWithoutExpectations]
@@ -71,7 +68,6 @@ final class DocumentGeneratorDpoSectionGateTest extends TestCase
         string $topic,
         bool $dpoRequired,
         ?array $gatedKeys = null,
-        ?array $roleOverrides = null,
     ): PolicyTemplate {
         $template = new PolicyTemplate();
         $template->setKey($standard . '.' . $topic);
@@ -83,16 +79,6 @@ final class DocumentGeneratorDpoSectionGateTest extends TestCase
         $template->setDpoSectionRequired($dpoRequired);
         $template->setDpoGatedSectionKeys($gatedKeys);
         $template->setVersion(1);
-
-        if ($roleOverrides !== null) {
-            $template->setRequiredVariables([
-                [
-                    'key' => 'dpo_section_role_overrides',
-                    'type' => 'map',
-                    'value' => $roleOverrides,
-                ],
-            ]);
-        }
 
         $reflection = new \ReflectionProperty(PolicyTemplate::class, 'id');
         $reflection->setValue($template, $id);
@@ -220,52 +206,6 @@ final class DocumentGeneratorDpoSectionGateTest extends TestCase
             ['privacy_addendum', 'privacy_addendum_breach', 'privacy_addendum_int_transfers'],
             $keys,
         );
-        foreach ($sections as $section) {
-            self::assertSame(
-                DocumentSection::APPROVAL_ROLE_DPO,
-                $section->getApprovalRole(),
-                'default role for gated sections is `dpo`',
-            );
-            self::assertSame(DocumentSection::STATUS_DRAFT, $section->getStatus());
-        }
-    }
-
-    #[Test]
-    public function jointRoleOverrideRoundTripsOntoPersistedSection(): void
-    {
-        $tenant = $this->makeTenant();
-        $template = $this->makeTemplate(
-            id: 2,
-            standard: 'iso27001',
-            topic: 'privacy',
-            dpoRequired: true,
-            gatedKeys: ['privacy_addendum', 'privacy_addendum_special_categories'],
-            roleOverrides: [
-                'privacy_addendum_special_categories' => DocumentSection::APPROVAL_ROLE_JOINT,
-            ],
-        );
-        $generator = $this->makeGenerator([$template]);
-
-        $generator->generate($this->makeRun($tenant));
-
-        $sections = $this->persistedSections();
-        self::assertCount(2, $sections);
-
-        $byKey = [];
-        foreach ($sections as $section) {
-            $byKey[(string) $section->getSectionKey()] = $section;
-        }
-
-        self::assertSame(
-            DocumentSection::APPROVAL_ROLE_DPO,
-            $byKey['privacy_addendum']->getApprovalRole(),
-            'unmapped key keeps default `dpo` role',
-        );
-        self::assertSame(
-            DocumentSection::APPROVAL_ROLE_JOINT,
-            $byKey['privacy_addendum_special_categories']->getApprovalRole(),
-            'override map controls per-key role',
-        );
     }
 
     #[Test]
@@ -289,7 +229,6 @@ final class DocumentGeneratorDpoSectionGateTest extends TestCase
         $sections = $this->persistedSections();
         self::assertCount(1, $sections);
         self::assertSame('privacy_addendum', $sections[0]->getSectionKey());
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $sections[0]->getApprovalRole());
     }
 
     #[Test]

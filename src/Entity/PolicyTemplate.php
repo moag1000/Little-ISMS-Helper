@@ -208,14 +208,10 @@ class PolicyTemplate
     private bool $dpoSectionRequired = false;
 
     /**
-     * explicit list of section keys that need DPO sign-off
-     * for this host template. Each key matches the `sectionKey` of a
-     * {@see DocumentSection} created at generation time. Null = use the
-     * default `privacy_addendum` single-key behaviour when
-     * {@see $dpoSectionRequired} is true. When non-empty, every entry
-     * creates a `DocumentSection` row at generation time and the host
-     * workflow blocks at `privacy_section_gate` until ALL listed sections
-     * reach `approved`.
+     * explicit list of data-protection section keys of this host template. Each key matches the `sectionKey` of a
+     * {@see DocumentSection} created at generation time. Null = use the default `privacy_addendum` single-key
+     * behaviour when {@see $dpoSectionRequired} is true. A policy that carries such sections gets the data
+     * protection officer's statement before its approval.
      *
      * Example: `['privacy_addendum', 'privacy_addendum_breach',
      * 'privacy_addendum_int_transfers']`.

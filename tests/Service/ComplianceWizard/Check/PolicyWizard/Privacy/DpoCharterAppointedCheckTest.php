@@ -23,6 +23,9 @@ final class DpoCharterAppointedCheckTest extends TestCase
     private UserRepository&MockObject $userRepository;
     private DpoCharterAppointedCheck $check;
 
+    /** @var list<array<string, mixed>> bound parameters per created query builder, in creation order */
+    private array $queryParameters = [];
+
     protected function setUp(): void
     {
         $this->documentRepository = $this->createMock(DocumentRepository::class);
@@ -59,6 +62,10 @@ final class DpoCharterAppointedCheckTest extends TestCase
         self::assertSame(1, $result->details['charter_documents']);
         self::assertNull($result->gap);
         self::assertSame('gdpr', $this->check->getStandard());
+
+        // Charter document query binds 'dpo_charter'; the section query looks on the staff policy host.
+        self::assertSame('dpo_charter', $this->queryParameters[0]['topic']);
+        self::assertSame('acceptable_use', $this->queryParameters[1]['topic']);
     }
 
     #[Test]
@@ -132,6 +139,7 @@ final class DpoCharterAppointedCheckTest extends TestCase
 
     private function stubScalarQueryBuilder(int $count): QueryBuilder&MockObject
     {
+        $params = [];
         $query = $this->getMockBuilder(Query::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getSingleScalarResult'])
@@ -139,9 +147,16 @@ final class DpoCharterAppointedCheckTest extends TestCase
         $query->method('getSingleScalarResult')->willReturn($count);
 
         $qb = $this->createMock(QueryBuilder::class);
-        foreach (['select', 'innerJoin', 'where', 'andWhere', 'setParameter'] as $method) {
+        foreach (['select', 'innerJoin', 'where', 'andWhere'] as $method) {
             $qb->method($method)->willReturnSelf();
         }
+        $qb->method('setParameter')->willReturnCallback(
+            function (string $name, mixed $value) use ($qb, &$params): QueryBuilder {
+                $params[$name] = $value;
+                return $qb;
+            },
+        );
+        $this->queryParameters[] = &$params;
         $qb->method('getQuery')->willReturn($query);
         return $qb;
     }

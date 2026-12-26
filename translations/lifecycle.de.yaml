@@ -44,7 +44,6 @@ lifecycle:
         risk_lifecycle: 'Risiko nach ISO 27005 (identified → assessed → treated → accepted → reviewed → closed).'
         vulnerability_lifecycle: 'Schwachstellen (discovered → triaged → in_remediation → resolved → verified).'
         workflow_instance_lifecycle: 'Workflow-Instanz-Approval-Chain (pending → in_progress → approved/rejected/cancelled).'
-        document_section_lifecycle: 'Freigabe von Richtlinien-Abschnitten nach DSGVO Art. 38 Abs. 3 (draft/dpo_sign_off → approved oder rejected → Überarbeitung).'
         transfer_impact_assessment_lifecycle: 'Transfer Impact Assessment nach DSGVO Art. 46 (draft → assessed). Benötigt das Datenschutz-Modul.'
         threat_led_penetration_test_lifecycle: 'TLPT nach DORA Art. 26 (planned → scoping → red_team → reporting → closed).'
         supplier_questionnaire_lifecycle: 'Lieferanten-Fragebogen (draft → sent → completed → reviewed).'

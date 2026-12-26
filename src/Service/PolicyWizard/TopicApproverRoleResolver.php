@@ -13,8 +13,6 @@ use App\Entity\User;
  * topic key, and validates whether a concrete {@see User} actually
  * carries one of those roles. Used by:
  *
- *  - {@see PolicySectionApprovalService::assertApproverRoleMatch()} to
- *    write the role-match audit-event when a section is approved.
  *  - {@see \App\Service\PolicyWizard\Step\RolesStep} (UI display only —
  *    surfaces a "Recommended role" tooltip per topic-row).
  *  - {@see \App\Service\PolicyWizard\Step\LifecycleStep} (UI display

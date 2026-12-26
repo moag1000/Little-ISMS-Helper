@@ -47,12 +47,6 @@ class GdprSectionInjector
      * walk the {@see GdprSectionCatalogue} and emit one DocumentSection
      * row per matching ISO topic.
      *
-     * Each row carries the catalogue's `approval_role` so the
-     * split-state approval gate fires correctly:
-     *  - `dpo`   → DPO-only sign-off (CISO locked out at edit time)
-     *  - `joint` → both DPO + CISO must approve
-     *  - `ciso`  → CISO-only (no DPO involvement, e.g. premises security)
-     *
      * Idempotent on re-generation: if a section with the same key
      * already exists for the Document we skip. Superseding Documents
      * get fresh sections; the old ones stay bound to the old Document
@@ -110,8 +104,7 @@ class GdprSectionInjector
      *   iso_topic: string,
      *   section_key: string,
      *   gdpr_articles: list<string>,
-     *   approval_role: string,
-     * } $row
+       * } $row
      */
     private function ensureGdprSection(
         Document $document,
@@ -128,9 +121,7 @@ class GdprSectionInjector
             );
             if ($existing instanceof DocumentSection) {
                 // Idempotent: re-runs on the same Document do not
-                // duplicate the section. The existing approval_role
-                // stays untouched so a DPO sign-off in flight is not
-                // accidentally reset.
+                // duplicate the section.
                 return;
             }
         }
@@ -139,7 +130,6 @@ class GdprSectionInjector
         $section->setDocument($document);
         $section->setSectionKey($sectionKey);
         $section->setTenant($tenant);
-        $section->setApprovalRole($row['approval_role']);
 
         $section->setContentSnapshot($this->sectionText($row, $run));
 
@@ -155,9 +145,9 @@ class GdprSectionInjector
     /**
      * The authored prose of the section (policy_privacy_sections), with the run's
      * variables substituted. Without a translator, or while a section has no text,
-     * a labelled stub keeps the section locatable for the DPO.
+     * a labelled stub keeps the section locatable.
      *
-     * @param array{iso_topic: string, section_key: string, gdpr_articles: list<string>, approval_role: string} $row
+     * @param array{iso_topic: string, section_key: string, gdpr_articles: list<string>} $row
      */
     private function sectionText(array $row, WizardRun $run): string
     {

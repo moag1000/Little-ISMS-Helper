@@ -284,7 +284,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
     /**
      * When GDPR is in standardsAdopted and the template is iso27001/incident_management,
-     * one DocumentSection with key 'gdpr_breach_72h' and approval_role='dpo'
+     * one DocumentSection with key 'gdpr_breach_72h'
      * MUST be created.
      *
      * This pins the current GdprSectionInjector::inject path (called by DocumentGenerator).
@@ -307,8 +307,6 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
         self::assertCount(1, $gdprSections, 'Exactly one GDPR section for incident_management topic');
         self::assertSame('gdpr_breach_72h', $gdprSections[0]->getSectionKey());
-        self::assertSame(DocumentSection::STATUS_DRAFT, $gdprSections[0]->getStatus());
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $gdprSections[0]->getApprovalRole());
         self::assertSame($tenant, $gdprSections[0]->getTenant());
 
         // Audit tag must be emitted on the host Document.
@@ -337,7 +335,7 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
     /**
      * Topics with multiple GDPR mappings (e.g. 'secure_development' → PbD + AI)
-     * must produce BOTH sections with correct approval roles.
+     * must produce BOTH sections.
      */
     #[Test]
     public function multipleGdprSectionsCreatedForTopicWithSeveralMappings(): void
@@ -358,8 +356,6 @@ final class DocumentGeneratorSectionCharacterizationTest extends TestCase
 
         self::assertArrayHasKey('gdpr_privacy_by_design', $byKey);
         self::assertArrayHasKey('gdpr_ai_systems', $byKey);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_JOINT, $byKey['gdpr_privacy_by_design']->getApprovalRole());
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $byKey['gdpr_ai_systems']->getApprovalRole());
 
         // Both audit tags emitted.
         $names = $this->tagNames();

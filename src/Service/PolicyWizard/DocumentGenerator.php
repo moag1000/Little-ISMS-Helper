@@ -264,9 +264,7 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             // GDPR section injector. After DORA extension append
             // (body-level) we run the GDPR catalogue (section-level) so
             // ISO host policies grow per-§0-v2 privacy sections when the
-            // tenant adopted GDPR scope. Each section carries an
-            // `approval_role` so the DPO can sign off / reject
-            // independently of the host CISO content.
+            // tenant adopted GDPR scope.
             // Registry-driven generic dispatch (when registry wired) or
             // legacy hard-coded call (when not wired).
             $this->dispatchDocumentSectionExtensions($document, $run);
@@ -1188,14 +1186,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
      * Idempotent on re-runs against the same Document. A NEW Document
      * version (supersedes path) gets its own fresh section; the old
      * section stays bound to the old Document.
-     *
-     * every gated section is created with `approvalRole`
-     * pre-set (default `dpo`). The role MAY be overridden per-key via
-     * the template's `requiredVariables` block under the
-     * `dpo_section_role_overrides` namespace; the resolver in
-     * {@see PolicySectionApprovalService::resolveApprovalRole} can
-     * additionally degrade `dpo` → `ciso` for BSI-pure tenants at
-     * approval time.
      */
     private function ensurePrivacyAddendumSection(Document $document, PolicyTemplate $template): void
     {
@@ -1215,79 +1205,20 @@ final class DocumentGenerator implements DocumentGeneratorInterface
             $gatedKeys = ['privacy_addendum'];
         }
 
-        // per-key approval-role override map authored on
-        // the template. Default per spec is `dpo` so the
-        // privacy_section_gate fires; tests/seeds may set role=`joint`
-        // or `ciso` per section.
-        $roleOverrides = $this->resolveSectionRoleOverrides($template);
-
         foreach ($gatedKeys as $sectionKey) {
             if (!is_string($sectionKey) || $sectionKey === '') {
                 continue;
             }
-            $this->ensureGatedSection(
-                $document,
-                $tenant,
-                $sectionKey,
-                $roleOverrides[$sectionKey] ?? DocumentSection::APPROVAL_ROLE_DPO,
-            );
+            $this->ensureGatedSection($document, $tenant, $sectionKey);
         }
     }
 
     /**
-     * pull per-key approvalRole overrides out of the
-     * template's `requiredVariables` block (when authored). Authors can
-     * declare e.g.
-     *   {"key": "dpo_section_role_overrides",
-     *    "type": "map",
-     *    "value": {"privacy_addendum": "joint"}}
-     * to mark a single host section as a joint CISO+DPO sign-off
-     * without changing the global default.
-     *
-     * @return array<string, string>
+     * Create one section row for the host Document. Idempotent: when a row
+     * with the same (document, key) already exists we skip.
      */
-    private function resolveSectionRoleOverrides(PolicyTemplate $template): array
+    private function ensureGatedSection(Document $document, Tenant $tenant, string $sectionKey): void
     {
-        $required = $template->getRequiredVariables() ?? [];
-        foreach ($required as $entry) {
-            if (!is_array($entry)) {
-                continue;
-            }
-            if (($entry['key'] ?? null) !== 'dpo_section_role_overrides') {
-                continue;
-            }
-            $value = $entry['value'] ?? null;
-            if (!is_array($value)) {
-                continue;
-            }
-            $clean = [];
-            foreach ($value as $sectionKey => $role) {
-                if (!is_string($sectionKey) || !is_string($role)) {
-                    continue;
-                }
-                if (!in_array($role, DocumentSection::ALLOWED_APPROVAL_ROLES, true)) {
-                    continue;
-                }
-                $clean[$sectionKey] = $role;
-            }
-            return $clean;
-        }
-        return [];
-    }
-
-    /**
-     * Create one gated section row for the host
-     * Document. Idempotent: when a row with the same (document, key)
-     * already exists we skip and leave the existing approval state as
-     * is. Defaults to `approval_role=dpo` so the privacy_section_gate
-     * fires; legacy ROLE_CISO sections may set role=`ciso` explicitly.
-     */
-    private function ensureGatedSection(
-        Document $document,
-        Tenant $tenant,
-        string $sectionKey,
-        string $approvalRole,
-    ): void {
         if ($this->documentSectionRepository !== null) {
             $existing = $this->documentSectionRepository->findOneByDocumentAndKey(
                 $document,
@@ -1302,7 +1233,6 @@ final class DocumentGenerator implements DocumentGeneratorInterface
         $section->setDocument($document);
         $section->setSectionKey($sectionKey);
         $section->setTenant($tenant);
-        $section->setApprovalRole($approvalRole);
         $this->entityManager->persist($section);
     }
 }

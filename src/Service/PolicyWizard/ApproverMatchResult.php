@@ -54,9 +54,8 @@ final readonly class ApproverMatchResult
     }
 
     /**
-     * Audit-event payload (associative, JSON-serialisable). Used by
-     * {@see PolicySectionApprovalService::assertApproverRoleMatch()}
-     * when emitting `policy_wizard.approver_role_match` /
+     * Audit-event payload (associative, JSON-serialisable) for
+     * emitting `policy_wizard.approver_role_match` /
      * `policy_wizard.approver_role_mismatch_warning` entries.
      *
      * @return array<string, mixed>

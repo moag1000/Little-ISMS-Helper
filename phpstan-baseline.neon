@@ -2095,32 +2095,8 @@ parameters:
 			path: src/Service/PolicyWizard/AuditorScoreCalculator.php
 
 		-
-			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Service/PolicyWizard/CrossCoverageCalculator.php
-
-		-
 			message: '#^Offset ''label'' on array\{label\: ''BSI IT\-Grundschutz'', total\: 100\}\|array\{label\: ''EU\-DORA'', total\: 45\}\|array\{label\: ''ISO/IEC 27001\:2022 …'', total\: 93\}\|array\{label\: ''ISO/IEC 27701 \(PIMS\)'', total\: 49\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/PolicyWizard/CrossCoverageCalculator.php
-
-		-
-			message: '#^Offset ''section_key'' on array\{iso_topic\: string, section_key\: string, gdpr_articles\: list\<string\>, approval_role\: string\} in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
-			count: 1
-			path: src/Service/PolicyWizard/CrossCoverageCalculator.php
-
-		-
-			message: '#^Offset ''section_key'' on array\{iso_topic\: string, section_key\: string, gdpr_articles\: list\<string\>, approval_role\: string\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/Service/PolicyWizard/CrossCoverageCalculator.php
-
-		-
-			message: '#^Right side of && is always true\.$#'
-			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
 			path: src/Service/PolicyWizard/CrossCoverageCalculator.php
 
@@ -2129,12 +2105,6 @@ parameters:
 			identifier: nullCoalesce.offset
 			count: 1
 			path: src/Service/PolicyWizard/CrossCoverageReport.php
-
-		-
-			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Service/PolicyWizard/DocumentGenerator.php
 
 		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
@@ -2207,12 +2177,6 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/Service/PolicyWizard/PolicyAudienceResolver.php
-
-		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 2
-			path: src/Service/PolicyWizard/PolicySectionApprovalService.php
 
 		-
 			message: '#^Parameter \#1 \$array \(list\<float\>\) of array_values is already a list, call has no effect\.$#'
