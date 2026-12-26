@@ -1067,7 +1067,6 @@ class Supplier
         return $this;
     }
 
-
     public function getProcessingLocations(): ?array
     {
         return $this->processingLocations;

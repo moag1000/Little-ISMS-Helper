@@ -16,6 +16,9 @@ use Doctrine\ORM\Mapping as ORM;
  */
 trait SupplierSubcontractorsTrait
 {
+    // The provider's contract data for the register of information sits with the provider's own parts (Gate 25 keeps Supplier.php from growing).
+    use SupplierDoraContractTrait;
+
     /**
      * @var Collection<int, DoraSubcontractor>
      */

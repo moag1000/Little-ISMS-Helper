@@ -1,0 +1,153 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Service\Authority;
+
+use App\Entity\Supplier;
+use DateTimeImmutable;
+
+/**
+ * The contract rows of the register of information (B_02.01, B_02.02, B_03.01, B_03.02, B_04.01) for one provider,
+ * from the contract data on the supplier. The entity signing the contract and the entity using the service are the
+ * organisation itself, so those templates need no input of their own. Codes of closed lists come from
+ * {@see DoraRoiCodeLists}; where the data does not say, the cell stays empty and a gap names it.
+ */
+final class DoraRoiContractTables
+{
+    private const array RELIANCE_LABELS = [
+        'not_significant' => 'Not significant',
+        'low' => 'Low reliance',
+        'material' => 'Material reliance',
+        'full' => 'Full reliance',
+    ];
+
+    public function __construct(private readonly DoraRoiCodeLists $codeLists)
+    {
+    }
+
+    /**
+     * @return array{tables: array<string, list<array<string, string>>>, gaps: list<array{template: string, column: string, reason: string, subject: string, ref: string}>}
+     */
+    public function forSupplier(Supplier $supplier, string $providerCode, string $entityLei, string $currencyCode, DateTimeImmutable $today): array
+    {
+        $tables = ['B_02.01' => [], 'B_02.02' => [], 'B_03.01' => [], 'B_03.02' => [], 'B_04.01' => []];
+        $gaps = [];
+        $subject = (string) $supplier->getName();
+        $ref = 'supplier:' . $supplier->getId();
+        $gap = static function (string $template, string $column, string $reason) use (&$gaps, $subject, $ref): void {
+            $gaps[] = ['template' => $template, 'column' => $column, 'reason' => $reason, 'subject' => $subject, 'ref' => $ref];
+        };
+
+        $reference = trim((string) $supplier->getDoraContractReference());
+        if ($reference === '') {
+            // The reference is the key of every contract template: without it no row can be written.
+            $gap('B_02.01', 'c0010', 'missing_contract_reference');
+
+            return ['tables' => $tables, 'gaps' => $gaps];
+        }
+
+        $type = $this->allowed('B_02.01', 'c0020', (string) $supplier->getDoraArrangementType());
+        if ($type === '') {
+            $gap('B_02.01', 'c0020', 'missing_arrangement_type');
+        } elseif ($type === 'eba_CO:x3') {
+            $gap('B_02.01', 'c0030', 'overarching_reference_not_captured');
+        }
+        $cost = (string) $supplier->getDoraAnnualCost();
+        if ($cost === '') {
+            $gap('B_02.01', 'c0050', 'missing_annual_cost');
+        }
+        $tables['B_02.01'][] = [
+            'c0010' => $reference, 'c0020' => $type, 'c0030' => '', 'c0040' => $currencyCode,
+            'c0050' => $cost === '' ? '' : (string) (int) round((float) $cost),
+        ];
+        $tables['B_03.01'][] = ['c0010' => $reference, 'c0020' => $entityLei];
+        $tables['B_03.02'][] = ['c0010' => $reference, 'c0020' => $providerCode, 'c0030' => 'eba_qCO:qx2000'];
+        $tables['B_04.01'][] = ['c0010' => $reference, 'c0020' => $entityLei, 'c0030' => $this->label('B_04.01', 'c0030', 'not a branch')];
+
+        $service = $this->allowed('B_02.02', 'c0060', (string) $supplier->getDoraServiceType());
+        if ($service === '') {
+            $gap('B_02.02', 'c0060', 'missing_service_type');
+        }
+        $start = $supplier->getContractStartDate();
+        if ($start === null) {
+            $gap('B_02.02', 'c0070', 'missing_contract_start');
+        }
+        $end = $supplier->getContractEndDate();
+        $reason = $this->allowed('B_02.02', 'c0090', (string) $supplier->getDoraTerminationReason());
+        if ($end !== null && $end < $today && $reason === '') {
+            $gap('B_02.02', 'c0090', 'missing_termination_reason');
+        }
+
+        $functions = $supplier->getDoraSupportedFunctions();
+        if ($functions->isEmpty()) {
+            $gap('B_02.02', 'c0050', 'missing_supported_function');
+        }
+        $critical = false;
+        foreach ($functions as $function) {
+            $critical = $critical || $function->getDoraCriticalOrImportant() === true;
+        }
+
+        // Obligations that apply when the service supports a critical or important function (instructions B_02.02).
+        $stored = $supplier->getDoraDataStored();
+        $storageCountry = $this->country($supplier->getDoraDataStorageCountry());
+        $sensitivity = $this->label('B_02.02', 'c0170', ucfirst((string) $supplier->getDoraDataSensitivity()));
+        $reliance = $this->label('B_02.02', 'c0180', self::RELIANCE_LABELS[(string) $supplier->getDoraReliance()] ?? '');
+        $law = $this->country($supplier->getDoraGoverningLawCountry());
+        $serviceCountry = $this->country($supplier->getDoraServiceCountry());
+        $management = $this->country($supplier->getDoraDataManagementCountry());
+        if ($critical) {
+            foreach ([
+                'c0100' => $supplier->getDoraNoticeDaysEntity() !== null, 'c0110' => $supplier->getDoraNoticeDaysProvider() !== null,
+                'c0120' => $law !== '', 'c0130' => $serviceCountry !== '', 'c0140' => $stored !== null,
+                'c0160' => $management !== '', 'c0180' => $reliance !== '',
+            ] as $column => $present) {
+                if (!$present) {
+                    $gap('B_02.02', $column, 'missing_critical_contract_field');
+                }
+            }
+            if ($stored === true) {
+                foreach (['c0150' => $storageCountry !== '', 'c0170' => $sensitivity !== ''] as $column => $present) {
+                    if (!$present) {
+                        $gap('B_02.02', $column, 'missing_critical_contract_field');
+                    }
+                }
+            }
+        }
+
+        foreach ($functions as $function) {
+            $tables['B_02.02'][] = [
+                'c0010' => $reference, 'c0020' => $entityLei, 'c0030' => $providerCode, 'c0040' => 'eba_qCO:qx2000',
+                'c0050' => 'F' . $function->getId(), 'c0060' => $service,
+                'c0070' => $start?->format('Y-m-d') ?? '', 'c0080' => $end?->format('Y-m-d') ?? '9999-12-31', 'c0090' => $reason,
+                'c0100' => (string) $supplier->getDoraNoticeDaysEntity(), 'c0110' => (string) $supplier->getDoraNoticeDaysProvider(),
+                'c0120' => $law, 'c0130' => $serviceCountry,
+                'c0140' => $stored === null ? '' : $this->label('B_02.02', 'c0140', $stored ? 'Yes' : 'No'),
+                'c0150' => $stored === true ? $storageCountry : '', 'c0160' => $management,
+                'c0170' => $stored === true ? $sensitivity : '', 'c0180' => $reliance,
+            ];
+        }
+
+        return ['tables' => $tables, 'gaps' => $gaps];
+    }
+
+    private function allowed(string $table, string $column, string $code): string
+    {
+        return $code !== '' && $this->codeLists->isAllowed($table, $column, $code) ? $code : '';
+    }
+
+    /** The code whose list label is exactly $label; '' when there is none (never a guess by position). */
+    private function label(string $table, string $column, string $label): string
+    {
+        $code = array_search($label, $this->codeLists->allowedValues($table, $column), true);
+
+        return $code === false ? '' : (string) $code;
+    }
+
+    private function country(?string $iso): string
+    {
+        $code = 'eba_GA:' . strtoupper(trim((string) $iso));
+
+        return $this->codeLists->isAllowed('B_02.02', 'c0120', $code) ? $code : '';
+    }
+}
