@@ -75,6 +75,7 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
 
 ### Geändertes Verhalten (5.x)
 
+- **Kennzahl „Phishing-resistente MFA“ zeigt keinen Wert mehr.** Es gibt keinen Anmeldeweg für Sicherheitsschlüssel (WebAuthn); die Kennzahl stand deshalb immer auf 0 %. Jetzt erscheint sie als „nicht messbar“. Das ungenutzte Formular für Sicherheitsschlüssel und der WebAuthn-Zähler in der MFA-Übersicht entfallen. Keine Migration, vorhandene Datensätze bleiben.
 - **SAML-Anmeldung in der Oberfläche einrichten (neu).** Unter Administration > Single Sign-On > „SAML-Anmeldung“ (nur Super-Admin) tragen Sie den Identity Provider ein (Metadaten einfügen oder die Felder ausfüllen), erzeugen das Dienstzertifikat und schalten die Anmeldung ein; der Privatschlüssel liegt verschlüsselt in der Datenbank. **Bestehende Installationen ändern sich nicht:** solange dort nichts gespeichert ist, gelten die `SAML_*`-Umgebungsvariablen weiter. Wer einmal speichert, wechselt zur Einrichtung der Seite; „aus“ sperrt dann die SAML-Anmeldung auch bei gesetzten Variablen. Nach dem Wechsel Entity-ID und Zertifikat beim Identity Provider neu laden (Metadaten-Adresse steht auf der Seite). Keine Migration. OIDC war schon in der Oberfläche einrichtbar.
 - **Konten können befristet werden (für externe Auditoren).** In der Benutzerbearbeitung gibt es „Zugang befristet bis“. Ab diesem
   Zeitpunkt kann sich das Konto nicht mehr anmelden; eine offene Sitzung und der API-/MCP-Zugang enden im selben Augenblick,

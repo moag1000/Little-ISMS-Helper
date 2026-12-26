@@ -100,28 +100,20 @@ final class MrisKpiService
     }
 
     /**
-     * Phishing-resistente MFA-Quote = aktive WebAuthn-/FIDO2-Tokens
-     * geteilt durch alle aktiven User mit MFA. Einheit: %.
+     * Phishing-resistente MFA-Quote. Diese Installation hat keinen Anmeldeweg für
+     * Sicherheitsschlüssel (WebAuthn/FIDO2): es gibt nichts zu zählen. Kein Wert
+     * statt 0 %, damit die Lücke als Lücke erscheint (bei Bedarf siehe ROADMAP.md).
      *
      * @return KpiRow
      */
     private function phishingResistantMfaShare(Tenant $tenant): array
     {
-        $totalSql = 'SELECT COUNT(DISTINCT mt.user_id) FROM mfa_tokens mt JOIN users u ON u.id = mt.user_id WHERE u.tenant_id = :tenant AND mt.is_active = 1';
-        $resistantSql = 'SELECT COUNT(DISTINCT mt.user_id) FROM mfa_tokens mt JOIN users u ON u.id = mt.user_id WHERE u.tenant_id = :tenant AND mt.is_active = 1 AND mt.token_type = :type';
-
-        $conn = $this->entityManager->getConnection();
-        $total = (int) $conn->executeQuery($totalSql, ['tenant' => $tenant->getId()])->fetchOne();
-        $resistant = (int) $conn->executeQuery($resistantSql, ['tenant' => $tenant->getId(), 'type' => 'webauthn'])->fetchOne();
-
-        $share = $total > 0 ? round(($resistant / $total) * 100, 1) : null;
-
         return [
             'id' => 'phishing_resistant_mfa_share',
             'name' => 'Phishing-resistente MFA',
-            'value' => $share,
+            'value' => null,
             'unit' => '%',
-            'source' => sprintf('MfaToken (webauthn/FIDO2: %d/%d)', $resistant, $total),
+            'source' => 'nicht messbar (kein Anmeldeweg für Sicherheitsschlüssel)',
             'computable' => true,
             'mhc' => 'MHC-03',
         ];

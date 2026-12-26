@@ -62,6 +62,19 @@ final class MrisKpiServiceTest extends TestCase
     }
 
     #[Test]
+    public function phishingResistantMfaHasNoValueBecauseNoSecurityKeyLoginExists(): void
+    {
+        $conn = $this->createStub(Connection::class);
+        $kpi = array_values(array_filter(
+            $this->makeService($conn)->computeAll($this->makeTenant()),
+            static fn (array $k): bool => $k['id'] === 'phishing_resistant_mfa_share',
+        ))[0];
+
+        self::assertNull($kpi['value'], 'no data, not 0 %');
+        self::assertTrue($kpi['computable'], 'stays a computed KPI, not a manual input');
+    }
+
+    #[Test]
     public function testEachKpiHasMandatoryFields(): void
     {
         $conn = $this->createStub(Connection::class);
