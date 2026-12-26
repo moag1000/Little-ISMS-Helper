@@ -94,7 +94,7 @@ class EvidenceCascadeInvalidationService
         }
 
         // --- Invalidate linked ComplianceRequirementFulfillments ---
-        $fulfillments = $this->findFulfillmentsLinkedToDocument();
+        $fulfillments = $this->findFulfillmentsLinkedToDocument($document, $tenant);
         foreach ($fulfillments as $fulfillment) {
             $fulfillment->setEvidenceOutdated(true);
 
@@ -276,20 +276,26 @@ class EvidenceCascadeInvalidationService
     }
 
     /**
-     * Find all ComplianceRequirementFulfillments for the tenant that reference
-     * the document in their evidenceDescription or have a direct document link.
-     *
-     * Currently, CRF does not have a direct Document FK — we fall through to an
-     * empty array. Once CRF gets direct evidence links, this query
-     * should be extended.
+     * Find all ComplianceRequirementFulfillments of the tenant that carry the
+     * document as direct evidence (compliance_fulfillment_evidence_documents),
+     * whatever framework they belong to. Rows whose value is computed from
+     * controls are included: the flag and the task only ask for a re-check,
+     * the value itself stays with FulfillmentDerivationService.
      *
      * @return ComplianceRequirementFulfillment[]
      */
-    private function findFulfillmentsLinkedToDocument(): array
-    {
-        // CRF does not yet have a direct document FK.
-        // Return empty; the structure is in place for future extension.
-        return [];
+    private function findFulfillmentsLinkedToDocument(
+        \App\Entity\Document $document,
+        Tenant $tenant,
+    ): array {
+        return $this->complianceRequirementFulfillmentRepository->createQueryBuilder('f')
+            ->join('f.evidenceDocuments', 'd')
+            ->where('f.tenant = :tenant')
+            ->andWhere('d.id = :docId')
+            ->setParameter('tenant', $tenant)
+            ->setParameter('docId', $document->getId())
+            ->getQuery()
+            ->getResult();
     }
 
     private function createTask(
