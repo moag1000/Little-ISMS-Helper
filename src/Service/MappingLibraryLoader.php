@@ -324,6 +324,10 @@ final class MappingLibraryLoader
     /**
      * @param list<string> $errors
      */
+    /**
+     * @param list<string> $errors
+     * @return array{success: bool, errors: list<string>, warnings: list<string>, imported: int, updated: int, skipped: int}
+     */
     private function result(bool $success, array $errors): array
     {
         return ['success' => $success, 'errors' => $errors, 'warnings' => [], 'imported' => 0, 'updated' => 0, 'skipped' => 0];

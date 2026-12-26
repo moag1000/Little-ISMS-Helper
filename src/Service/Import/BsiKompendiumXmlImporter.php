@@ -133,6 +133,9 @@ final class BsiKompendiumXmlImporter
         $seenBausteine = [];
 
         foreach ($titles as $titleNode) {
+            if (!$titleNode instanceof \DOMElement) {
+                continue;
+            }
             $rawTitle = $this->normaliseWhitespace($titleNode->textContent);
             if ($rawTitle === '') {
                 continue;
@@ -265,6 +268,9 @@ final class BsiKompendiumXmlImporter
             return '';
         }
         foreach ($nodes as $node) {
+            if (!$node instanceof \DOMElement) {
+                continue;
+            }
             $text = $this->normaliseWhitespace($node->textContent);
             if (strpos($text, $bausteinId . '.A') === 0) {
                 // Das ist eine Anforderung, nicht der Baustein selbst.

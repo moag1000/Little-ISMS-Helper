@@ -275,6 +275,7 @@ final class CrossFrameworkMappingImporter
         return in_array($norm, ['true', '1', 'yes', 'y'], true);
     }
 
+    /** @return array{processed: int, created: int, skipped_existing: int, skipped_missing: int, errors: list<array{row: int, message: string}>, warnings: list<array{row: int, source: string, target: string, reason: string}>} */
     private function emptyResult(): array
     {
         return [

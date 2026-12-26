@@ -293,6 +293,7 @@ final class DoraRegisterOfInformationImporter
         }
     }
 
+    /** @return array{processed: int, created: int, updated: int, skipped: int, errors: list<array{row: int, lei: string|null, message: string}>, suppliers: list<\App\Entity\Supplier>} */
     private function emptyResult(): array
     {
         return [
