@@ -16,4 +16,18 @@ final class Param
 
         return $value;
     }
+
+    /**
+     * Narrows a class name that arrives as a string (backup file, import row, tracking table) to a class-string.
+     *
+     * @return class-string
+     */
+    public static function classString(string $value): string
+    {
+        if (!class_exists($value)) {
+            throw new \App\Exception\InvalidArgument\InvalidArgumentException(sprintf('Unknown class "%s".', $value), 'class');
+        }
+
+        return $value;
+    }
 }

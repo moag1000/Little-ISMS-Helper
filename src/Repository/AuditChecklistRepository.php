@@ -86,50 +86,50 @@ class AuditChecklistRepository extends ServiceEntityRepository
     {
         $queryBuilder = $this->createQueryBuilder('ac');
 
-        $total = $queryBuilder->select('COUNT(ac.id)')
+        $total = (int) ($queryBuilder->select('COUNT(ac.id)')
             ->where('ac.audit = :audit')
             ->setParameter('audit', $internalAudit)
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getSingleScalarResult());
 
         return [
             'total' => $total,
 
-            'compliant' => $this->createQueryBuilder('ac')
+            'compliant' => (int) ($this->createQueryBuilder('ac')
                 ->select('COUNT(ac.id)')
                 ->where('ac.audit = :audit')
                 ->andWhere('ac.verificationStatus = :status')
                 ->setParameter('audit', $internalAudit)
                 ->setParameter('status', 'compliant')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
-            'partial' => $this->createQueryBuilder('ac')
+            'partial' => (int) ($this->createQueryBuilder('ac')
                 ->select('COUNT(ac.id)')
                 ->where('ac.audit = :audit')
                 ->andWhere('ac.verificationStatus = :status')
                 ->setParameter('audit', $internalAudit)
                 ->setParameter('status', 'partial')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
-            'non_compliant' => $this->createQueryBuilder('ac')
+            'non_compliant' => (int) ($this->createQueryBuilder('ac')
                 ->select('COUNT(ac.id)')
                 ->where('ac.audit = :audit')
                 ->andWhere('ac.verificationStatus = :status')
                 ->setParameter('audit', $internalAudit)
                 ->setParameter('status', 'non_compliant')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
-            'not_checked' => $this->createQueryBuilder('ac')
+            'not_checked' => (int) ($this->createQueryBuilder('ac')
                 ->select('COUNT(ac.id)')
                 ->where('ac.audit = :audit')
                 ->andWhere('ac.verificationStatus = :status')
                 ->setParameter('audit', $internalAudit)
                 ->setParameter('status', 'not_checked')
                 ->getQuery()
-                ->getSingleScalarResult(),
+                ->getSingleScalarResult()),
 
             'verified' => (int) $this->createQueryBuilder('ac')
                 ->select('COUNT(ac.id)')

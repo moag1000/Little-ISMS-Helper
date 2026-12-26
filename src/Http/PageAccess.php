@@ -69,7 +69,7 @@ class PageAccess
             return false;
         }
 
-        foreach ([...(new \ReflectionClass($class))->getAttributes(IsGranted::class), ...$action->getAttributes(IsGranted::class)] as $attribute) {
+        foreach ([...(new \ReflectionClass(\App\Util\Param::classString($class)))->getAttributes(IsGranted::class), ...$action->getAttributes(IsGranted::class)] as $attribute) {
             $rule = $attribute->newInstance();
             if ($rule->methods !== [] && !in_array('GET', array_map(strtoupper(...), (array) $rule->methods), true)) {
                 continue;

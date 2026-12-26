@@ -45,6 +45,7 @@ trait ModuleAwareFormTrait
      * Use for per-field gating (T31 / S2-P6). For multi-field sections prefer
      * an explicit if-block + private addXxxFields() helper for readability.
      *
+     * @param class-string<\Symfony\Component\Form\FormTypeInterface>|null $type
      * @param array<string, mixed> $options
      */
     protected function addModuleGatedField(
