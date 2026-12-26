@@ -6,9 +6,7 @@ message: >-
 type: software
 authors:
   - alias: moag1000
-    name-particle: moag1000 (Michael Banda)
     website: https://github.com/moag1000
-    email: moag2000s@gmail.com
 repository-code: https://github.com/moag1000/Little-ISMS-Helper
 url: https://github.com/moag1000/Little-ISMS-Helper
 license: AGPL-3.0-only
@@ -45,4 +43,3 @@ keywords:
 contact:
   - name: moag1000
     website: https://github.com/moag1000
-    email: moag2000s@gmail.com
