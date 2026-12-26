@@ -10,6 +10,10 @@
      Parameter:
        actions (Array aus 'delete', 'export', 'tag', 'assign', 'review', 'approve', 'reject', 'status_change')
        labels   optional { approve: '…', reject: '…' } — eigene Beschriftung (z. B. „Übernehmen“)
+       endpoint optional, the list's endpoint (e.g. '/de/risk'); default: the path of the page. The bar shows
+                'delete', 'status_change', 'approve', 'reject', 'export', 'tag', 'assign' only when the POST to
+                {endpoint}/bulk-… would not be refused by role (bulk_action_allowed(), BulkActionAccess reads the
+                route's #[IsGranted]); pass it where the endpoint differs from the page's path (#1597).
        variant  'neutral' | 'brand'   default 'neutral' (DS canonical)
                 'brand'   → .fa-bulk-bar--brand  (gradient; for hero lists: risks, docs)
                 'neutral' → .fa-bulk-bar surface default
@@ -203,6 +207,7 @@
     {# BEM class set: .fa-bulk-bar (neutral) / .fa-bulk-bar.fa-bulk-bar--brand (gradient) #}
     {% set actions = actions|default(['delete', 'export']) %}
     {% set labels = labels|default({}) %}
+    {% set bulk_endpoint = endpoint|default(null) %}
     {% set barClass = variant == 'brand' ? 'fa-bulk-bar fa-bulk-bar--brand' : 'fa-bulk-bar' %}
 
     <div class="{{ barClass }}"
@@ -223,7 +228,7 @@
         <div class="fa-bulk-bar__divider" aria-hidden="true"></div>
 
         <div class="fa-bulk-bar__actions">
-            {% if 'export' in actions %}
+            {% if 'export' in actions and bulk_action_allowed('export', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn"
                         data-action="click->bulk-actions#bulkExport"
@@ -233,7 +238,7 @@
                 </button>
             {% endif %}
 
-            {% if 'tag' in actions %}
+            {% if 'tag' in actions and bulk_action_allowed('tag', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn"
                         data-action="click->bulk-actions#bulkTag"
@@ -243,7 +248,7 @@
                 </button>
             {% endif %}
 
-            {% if 'assign' in actions %}
+            {% if 'assign' in actions and bulk_action_allowed('assign', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn"
                         data-action="click->bulk-actions#bulkAssign"
@@ -268,7 +273,7 @@
                 </button>
             {% endif %}
 
-            {% if 'status_change' in actions %}
+            {% if 'status_change' in actions and bulk_action_allowed('status_change', bulk_endpoint) %}
                 <div class="dropdown">
                     <button type="button"
                             class="fa-bulk-btn dropdown-toggle"
@@ -328,7 +333,7 @@
                 </div>
             {% endif %}
 
-            {% if 'approve' in actions %}
+            {% if 'approve' in actions and bulk_action_allowed('approve', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn fa-bulk-btn--success"
                         data-action="click->bulk-actions#bulkStatusChange"
@@ -340,7 +345,7 @@
             {% endif %}
 
             {# 'reject' — counterpart of 'approve' (bulkStatusChange with "rejected"), e.g. the suggestion queue #}
-            {% if 'reject' in actions %}
+            {% if 'reject' in actions and bulk_action_allowed('reject', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn fa-bulk-btn--danger"
                         data-action="click->bulk-actions#bulkStatusChange"
@@ -386,7 +391,7 @@
                 </div>
             {% endif %}
 
-            {% if 'delete' in actions %}
+            {% if 'delete' in actions and bulk_action_allowed('delete', bulk_endpoint) %}
                 <button type="button"
                         class="fa-bulk-btn fa-bulk-btn--danger"
                         data-action="click->bulk-actions#bulkDelete"

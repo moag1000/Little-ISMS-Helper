@@ -96,6 +96,7 @@ export default class extends Controller {
         // Reset state
         this.hideError();
         this.hideDependencies();
+        this.confirmButtonTarget.disabled = false;
 
         // Open fa-modal shell via dispatch
         document.dispatchEvent(new CustomEvent('fa-modal:request-open', {
@@ -123,6 +124,9 @@ export default class extends Controller {
                 // surface only real server errors (5xx, parse errors etc).
                 if (!String(error.message).startsWith('HTTP 404')) {
                     this.showError(`${this.dependencyErrorTextValue || faT('bulk_delete.dependency_error')}: ${error.message}`);
+                    // #1597: without the dependency check nobody confirms a delete — a refused check (403) means
+                    // the person may not delete at all; any other failure leaves the impact unknown.
+                    this.confirmButtonTarget.disabled = true;
                 }
             }
         }
