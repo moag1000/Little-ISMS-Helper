@@ -51,7 +51,9 @@ describe('bulk-actions row selection', () => {
             <table><tbody><tr><td>
               <input type="checkbox" value="1" data-bulk-actions-target="item" data-action="bulk-actions#selectItem">
             </td></tr></tbody></table>
-            <div data-bulk-actions-target="actionBar" hidden></div>
+            <div data-bulk-actions-target="actionBar" hidden>
+              <button type="button" data-action="click->bulk-actions#bulkExport">e</button>
+            </div>
           </div>`);
         const box = element.querySelector('input');
         box.click(); // checks the box and fires input/change → bulk-actions#selectItem

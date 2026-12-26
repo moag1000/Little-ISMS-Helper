@@ -95,7 +95,7 @@
                                     <td class="fa-table__cell"><a href="{{ path('app_audit_show', {_locale: app.request.locale, id: audit.id}) }}">{{ audit.auditNumber }}</a></td>
                                     <td class="fa-table__cell">{{ audit.title }}</td>
                                     <td class="fa-table__cell">{{ audit.plannedDate|fa_date }}</td>
-                                    <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--neutral">{{ audit.status }}</span></td>
+                                    <td class="fa-table__cell"><span class="fa-status-pill fa-status-pill--neutral">{{ audit.status|status_label }}</span></td>
                                 </tr>
                                 {% endfor %}
                             </tbody>

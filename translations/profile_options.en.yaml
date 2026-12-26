@@ -1,0 +1,12 @@
+profile_option:
+    option:
+        '3tier': 'Three tiers'
+        '4tier': 'Four tiers'
+        'tisax_4tier': 'Four tiers (TISAX)'
+        'all': 'All accounts'
+        'none': 'None'
+        'privileged_only': 'Privileged accounts only'
+        'privileged_external': 'Privileged accounts and remote access'
+        'single_ciso': 'Approval by the CISO alone'
+        'dual': 'Approval by two people'
+        'dual_signoff': 'Approval by two people with separate sign-off'

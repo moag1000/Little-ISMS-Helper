@@ -18,6 +18,11 @@ use Symfony\Component\Validator\Constraints\Url;
  */
 final class SamlSettingsType extends AbstractType
 {
+    public function configureOptions(\Symfony\Component\OptionsResolver\OptionsResolver $resolver): void
+    {
+        $resolver->setDefault('translation_domain', 'sso');
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder

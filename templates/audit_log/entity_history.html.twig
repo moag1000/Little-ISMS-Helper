@@ -49,7 +49,7 @@
             <div class="small ps-1 pb-1 d-flex gap-3">
                 <a href="{{ path('app_audit_log_user', {userName: log.userName}) }}" class="link-primary">
                     <i class="fa-icon fa-icon--nav-users" aria-hidden="true"></i>
-                    {{ log.userName }}
+                    {{ log.userName|status_label(true) }}
                 </a>
                 <a href="{{ path('app_audit_log_detail', {id: log.id}) }}" class="link-primary">
                     {{ 'entity_history.show_details'|trans({}, 'messages') }}

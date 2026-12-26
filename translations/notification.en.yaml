@@ -186,7 +186,29 @@ notification:
         flash:
             applied: 'Template "%template%" has been applied as a new rule. Please review and enable it.'
             no_tenant: 'No organization assigned — template cannot be applied.'
+        name:
+            tier1:
+                databreach_high_to_ciso_webhook: 'CISO by webhook on a high data breach'
+                incident_high_to_security_email: 'Security team by email on a high incident'
+                databreach_24h_unsolved_to_dpo_email: 'Data protection officer by email on a data breach over 24 hours'
+                risk_exceeds_appetite_to_owner_email: 'Risk owner by email when risk appetite is exceeded'
+                workflow_step_completed_to_auditor_webhook: 'Auditor by webhook on a completed approval step'
+                control_overdue_to_ciso_inapp: 'CISO in the app on overdue control evidence'
+        event:
+            'data_breach.created': 'Data breach created'
+            'incident.created': 'Incident created'
+            'data_breach.sla.approaching': 'Data breach deadline approaching'
+            'risk.exceeds_appetite': 'Risk exceeds appetite'
+            'workflow.step.completed': 'Approval step completed'
+            'control.verification.overdue': 'Control evidence overdue'
         desc:
+            tier1:
+                databreach_high_to_ciso_webhook: 'Reports data breaches of high severity to the CISO by webhook.'
+                incident_high_to_security_email: 'Emails the security team as soon as an incident is high or critical.'
+                databreach_24h_unsolved_to_dpo_email: 'Reminds the data protection officer by email when a data breach is still open after 24 hours.'
+                risk_exceeds_appetite_to_owner_email: 'Emails the risk owner when their risk exceeds the risk appetite.'
+                workflow_step_completed_to_auditor_webhook: 'Reports completed approval steps to the auditor by webhook.'
+                control_overdue_to_ciso_inapp: 'Shows the CISO in the app when the effectiveness evidence of a control is overdue.'
             incident_high_severity: 'Fires immediately for incidents with High or Critical severity.'
             data_breach_72h: 'Notifies within 72 hours of a data breach discovery per GDPR Art. 33.'
             risk_critical: 'Alerts when a risk crosses the critical score threshold.'

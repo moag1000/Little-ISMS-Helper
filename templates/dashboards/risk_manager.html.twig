@@ -132,7 +132,7 @@
                     <div class="row text-center">
                         {% for level, data in dashboard.risk_appetite.actual %}
                         <div class="col-3">
-                            <small class="d-block text-muted text-capitalize">{{ level }}</small>
+                            <small class="d-block text-muted text-capitalize">{{ level|status_label }}</small>
                             <span class="fw-bold {% if data > (dashboard.risk_appetite.appetite[level ~ '_max'] ?? 999) %}text-danger{% endif %}">
                                 {{ data }}/{{ dashboard.risk_appetite.appetite[level ~ '_max'] ?? '—' }}
                             </span>

@@ -24,6 +24,5 @@ bulk_delete:
     selected_items: 'Selected Items'
     understand: 'I understand the consequences'
     confirm_help: 'Type "DELETE" to confirm deletion'
-    confirm_count: '%count% items will be permanently deleted'
     success: '%count% items deleted'
     error: 'Error deleting items'

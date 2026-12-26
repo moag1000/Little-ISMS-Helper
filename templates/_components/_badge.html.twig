@@ -69,7 +69,7 @@
         <i class="fa-icon fa-icon--{{ _iconName }}" aria-hidden="true"></i>
     {%- endif -%}
     {%- if content is defined -%}
-        {{- content -}}
+        {{- content|status_label(true) -}}
     {%- else -%}
         {%- block badge_content %}{% endblock -%}
     {%- endif -%}

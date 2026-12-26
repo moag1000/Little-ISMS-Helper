@@ -234,7 +234,7 @@
                                     {% for dpia in linkedDpias %}
                                         <tr class="fa-table__row">
                                             <td class="fa-table__cell">{{ dpia.referenceNumber }} — {{ dpia.title }}</td>
-                                            <td class="fa-table__cell"><code>{{ dpia.status }}</code></td>
+                                            <td class="fa-table__cell">{{ dpia.status|status_label }}</td>
                                             <td class="fa-table__cell fa-table__cell--actions">
                                                 <a href="{{ path('app_dpia_show', {id: dpia.id}) }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">
                                                     {{ 'mris.ai_agent.dpia.open'|trans({}, 'mris') }}
