@@ -124,10 +124,29 @@ class RiskAcceptanceWorkflowService
     public function requestReevaluation(Risk $risk, User $user, string $justification, ?\DateTimeInterface $expiry = null): array
     {
         if ($risk->isFormallyAccepted()) {
+            // The standing acceptance ends only when the new request can really be made: a request the rules refuse
+            // (no approved appetite, residual above appetite, nobody to approve) must not leave the risk without any acceptance.
+            $this->assertRequestPossible($risk);
             $this->endAcceptance($risk, $user, 'Re-evaluation requested: ' . $justification);
         }
 
         return $this->requestAcceptance($risk, $user, $justification, $expiry);
+    }
+
+    /** The rules requestAcceptance() applies, checked without touching the risk. */
+    private function assertRequestPossible(Risk $risk): void
+    {
+        $this->validateRiskForAcceptance($risk, standingAcceptanceAllowed: true);
+
+        $appetite = $this->validateRiskAppetite($risk);
+        if (!$appetite['acceptable']) {
+            throw new \App\Exception\BusinessRule\BusinessRuleException($appetite['reason'], $appetite['code'] ?? 'risk_appetite_exceeded', null, $appetite['params'] ?? []);
+        }
+
+        $level = $this->determineApprovalLevel($risk);
+        if ($level !== 'automatic' && !$this->getRequiredApprover($risk->getTenant(), $level) instanceof User) {
+            throw new \App\Exception\BusinessRule\BusinessRuleException(sprintf('No %s approver configured for tenant', $level), 'no_approver_configured');
+        }
     }
 
     /** Ends a granted acceptance; who accepted when stays in the audit log and lifecycle history. */
@@ -189,7 +208,7 @@ class RiskAcceptanceWorkflowService
      *
      * @throws BusinessRuleException If risk doesn't qualify
      */
-    private function validateRiskForAcceptance(Risk $risk): void
+    private function validateRiskForAcceptance(Risk $risk, bool $standingAcceptanceAllowed = false): void
     {
         // Check if risk has "accept" treatment strategy
         if ($risk->getTreatmentStrategy() !== TreatmentStrategy::Accept) {
@@ -210,7 +229,7 @@ class RiskAcceptanceWorkflowService
         }
 
         // Check if already formally accepted
-        if ($risk->isFormallyAccepted()) {
+        if (!$standingAcceptanceAllowed && $risk->isFormallyAccepted()) {
             throw new \App\Exception\BusinessRule\BusinessRuleException('Risk is already formally accepted', 'already_accepted');
         }
     }
