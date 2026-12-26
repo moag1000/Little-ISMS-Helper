@@ -94,12 +94,12 @@ final class LimitedViewFiguresTest extends WebTestCase
         $this->client->loginUser($manager);
         $this->client->request('GET', '/de/workflow');
         self::assertSame(200, $this->client->getResponse()->getStatusCode());
-        self::assertStringContainsString('data-tour="workflows"', (string) $this->client->getResponse()->getContent(), 'the manager sees the totals (the test would be hollow otherwise)');
+        self::assertStringContainsString('class="kpi-grid"', (string) $this->client->getResponse()->getContent(), 'the manager sees the totals (the test would be hollow otherwise)');
 
         $this->client->loginUser($plain);
         $this->client->request('GET', '/de/workflow');
         self::assertSame(200, $this->client->getResponse()->getStatusCode());
-        self::assertStringNotContainsString('data-tour="workflows"', (string) $this->client->getResponse()->getContent(), 'totals over every chain of the organisation');
+        self::assertStringNotContainsString('class="kpi-grid"', (string) $this->client->getResponse()->getContent(), 'totals over every chain of the organisation');
     }
 
     private function overdueTitleText(): string
