@@ -47,7 +47,7 @@ The detach helper is shared with the setup-wizard via
 
 ### Adding a new async admin job
 
-1. Create `src/Job/MyJob.php` implementing `App\Job\AsyncJobInterface`
+1. Create `src/Job/<Name>Job.php` implementing `App\Job\AsyncJobInterface`
 2. Inject services via constructor (autowired automatically)
 3. Implement `run(JobContext $ctx)` — call `$ctx->progress()` and `$ctx->message()`
 4. In the controller — use the **`AsyncJobDispatcher` facade** (P-16, since
@@ -162,7 +162,7 @@ systemctl enable isms-worker && systemctl start isms-worker
 - `src/Job/AsyncJobInterface.php` + `JobContext.php` — contract + context
 - `src/Message/Job/ExecuteJobMessage.php` — Messenger envelope (opt-in path)
 - `src/MessageHandler/Job/ExecuteJobHandler.php` — worker handler
-- `src/Controller/Admin/JobStatusController.php` — polling endpoint
+- `src/Controller/JobStatusController.php` — polling endpoint
 - `src/Controller/Trait/DetachableResponseTrait.php` — buffer-drain + FCGI helper
 - `templates/_components/_async_job_progress.html.twig` — progress partial
 - `assets/controllers/async_job_controller.js` — Stimulus polling controller

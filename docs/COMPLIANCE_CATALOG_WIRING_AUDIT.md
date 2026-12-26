@@ -5,7 +5,7 @@ wird, welche Loader tot/orphan sind, und wo Code-Kollisionen + Coverage-Lücken
 liegen. Erstellt nach Audit aller ~90 Katalog-Commands.
 
 > **Status:** Bestandsaufnahme vom 2026-06-13 (historisch). Fixes siehe §7 und
-> `docs/superpowers/plans/2026-06-13-compliance-catalog-remediation.md`; die Verdrahtung prüft seither
+> der Sanierungsplan vom 2026-06-13 (nicht mehr im Repository); die Verdrahtung prüft seither
 > CI-Gate 58 (`scripts/quality/check_compliance_catalog.py`).
 
 ---

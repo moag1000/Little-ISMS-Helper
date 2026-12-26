@@ -22,9 +22,8 @@ Use this for production, staging and whenever you need the full migration histor
 
 ## Development (reset, faster)
 
-`./setup_dev_db.sh` drops the database, creates the schema from the entities and marks all migrations
-as executed. `./setup_fresh_db.sh` does the same with the migrations instead. Both ask for Enter
-before they delete anything. By hand:
+The development reset (`doctrine:schema:drop`, then `doctrine:schema:create`, then `doctrine:migrations:version --add --all`) drops the database, creates the schema from the entities and marks all migrations
+as executed. Using `doctrine:migrations:migrate` instead of the schema step runs the real migrations. By hand:
 
 ```bash
 php bin/console doctrine:database:drop --force --if-exists   # deletes all data
