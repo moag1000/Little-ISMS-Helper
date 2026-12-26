@@ -47,7 +47,7 @@
         <p><strong>{{ 'audit_log.stats.actions'|trans({}, 'audit_log') }}:</strong></p>
         <ul>
             {% for stat in actionStats %}
-            <li>{{ stat.action|capitalize }}: {{ stat.count }}</li>
+            <li>{{ audit_action_label(stat.action) }}: {{ stat.count }}</li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -87,7 +87,7 @@
             <select name="action" id="action" class="form-select fa-cyber-input__field">
                 <option value="">{{ 'common.all'|trans({}, 'messages') }}</option>
                 {% for action in actions %}
-                <option value="{{ action }}" {% if filters.action|default('') == action %}selected{% endif %}>{{ action|capitalize }}</option>
+                <option value="{{ action }}" {% if filters.action|default('') == action %}selected{% endif %}>{{ audit_action_label(action) }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -146,7 +146,7 @@
                                 ts:     log.createdAt|fa_datetime(true),
                                 sev:    sev,
                                 actor:  log.userName|default('system'),
-                                action: log.action,
+                                action: audit_action_label(log.action),
                                 target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
                                 pill:   log.description|default('')|slice(0, 60),
                                 hash:   log.id|default('')|slice(0, 12)
@@ -185,7 +185,7 @@
                             ts: log.createdAt|fa_time(true),
                             sev: sev,
                             actor: log.userName|default('system'),
-                            action: log.action,
+                            action: audit_action_label(log.action),
                             target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
                             hash: log.id|default('')
                         }) }}

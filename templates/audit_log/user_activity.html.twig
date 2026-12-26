@@ -40,7 +40,7 @@
                 ts:     log.createdAt|fa_datetime(true),
                 sev:    sev,
                 actor:  log.userName|default('system'),
-                action: log.action,
+                action: audit_action_label(log.action),
                 target: log.entityType ~ (log.entityId ? '#' ~ log.entityId : ''),
                 pill:   log.description|default('')|slice(0, 60),
                 hash:   log.id|default('')|slice(0, 12)
