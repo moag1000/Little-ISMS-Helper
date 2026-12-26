@@ -5,7 +5,7 @@ Usage:
   python3 scripts/quality/audit_eu_mappings.py \
       --mappings-dir fixtures/mappings/public \
       --manifest fixtures/audit/eu_catalog_manifest.yaml \
-      --workbook /Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx \
+      --workbook /path/to/ISA6_DE_6.0.2.xlsx \
       --out var/audit
 Outputs per pair: var/audit/<framework>_dossier.json
 Plus (LOCAL audit artifacts, var/ is gitignored): var/audit/tisax_catalog.json,

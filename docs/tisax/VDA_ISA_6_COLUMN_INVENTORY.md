@@ -90,10 +90,10 @@ BSI-Standard 200-2:
   3.2, 3.4          <-- section references, NOT extracted (ambiguous format)
 
 BSI IT-Grundschutz-Compendium:
-  ISMS.1, ORP.1     <-- ANCHOR IDs extracted -> tisax-vda-isa-6_to_bsi-grundschutz_v1.0.yaml
+  ISMS.1, ORP.1     <-- ANCHOR IDs extracted -> tisax_to_bsi-grundschutz_v1.0.yaml
 
 NIST SP800-53r5:
-  PT-1, AC-1, AT-1  <-- ANCHOR IDs extracted -> tisax-vda-isa-6_to_nist-sp800-53r5_v1.0.yaml
+  PT-1, AC-1, AT-1  <-- ANCHOR IDs extracted -> tisax_to_nist-sp800-53r5_v1.0.yaml
 ```
 
 The BSI-Standard 200-2 numeric section refs (`3.2`, `4.1.6`, `10.1.4`) match
@@ -109,4 +109,4 @@ These are ENX-licensed content and are NOT extracted.
 
 If GDPR <-> VDA-ISA mapping is needed, derive it transitively via
 ISO 27701 (privacy extension to ISO 27001) using the existing
-`tisax-vda-isa-6_to_iso27001-2022_v1.0.yaml` bridge.
+`tisax_to_iso27001-2022_v1.0.yaml` bridge.

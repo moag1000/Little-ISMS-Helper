@@ -10,7 +10,7 @@
  */
 declare(strict_types=1);
 
-require_once '/Users/michaelbanda/Nextcloud/www/Little-ISMS-Helper/vendor/autoload.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
 if ($argc < 3) { fwrite(STDERR, "Usage: php $argv[0] <xlsx> <output-dir>\n"); exit(1); }

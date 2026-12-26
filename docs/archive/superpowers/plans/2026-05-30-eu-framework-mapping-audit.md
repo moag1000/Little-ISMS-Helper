@@ -712,7 +712,7 @@ Run:
 ```bash
 python3 -c "
 from scripts.quality.mapping_audit import tisax_extract as tx
-recs = tx.extract_workbook('/Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx')
+recs = tx.extract_workbook('/path/to/ISA6_DE_6.0.2.xlsx')
 print('records:', len(recs))
 iso = [r for r in recs if any(s=='ISO27001' for s,_ in r['references'])]
 print('with ISO27001 ref:', len(iso))
@@ -747,7 +747,7 @@ Usage:
   python3 scripts/quality/audit_eu_mappings.py \
       --mappings-dir fixtures/mappings/public \
       --manifest fixtures/audit/eu_catalog_manifest.yaml \
-      --workbook /Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx \
+      --workbook /path/to/ISA6_DE_6.0.2.xlsx \
       --out var/audit
 Outputs per pair: var/audit/<pair>_dossier.json
 Plus: var/audit/tisax_workbook_mappings_candidate.csv
@@ -863,7 +863,7 @@ if __name__ == "__main__":
 
 Run:
 ```bash
-python3 scripts/quality/audit_eu_mappings.py --workbook /Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx
+python3 scripts/quality/audit_eu_mappings.py --workbook /path/to/ISA6_DE_6.0.2.xlsx
 ```
 Expected: printed coverage/suspect/provenance lines for NIS2, DORA, GDPR + a TISAX criteria count and candidate-CSV path. `var/audit/*.json` written.
 
@@ -1216,7 +1216,7 @@ git commit -m "feat(audit): synthesis — backlog CSV + finding-table markdown"
 
 Run:
 ```bash
-python3 scripts/quality/audit_eu_mappings.py --workbook /Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx
+python3 scripts/quality/audit_eu_mappings.py --workbook /path/to/ISA6_DE_6.0.2.xlsx
 ```
 Expected: dossiers for NIS2/DORA/GDPR + TISAX catalog + candidate CSV in `var/audit/`.
 
