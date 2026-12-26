@@ -42,7 +42,7 @@ final class TrainingMaterialController extends AbstractController
     {
         $entry = null;
         foreach ($training->getMaterialFiles() as $file) {
-            if ($file['filename'] === $filename) {
+            if (($file['filename'] ?? null) === $filename) {
                 $entry = $file;
                 break;
             }
@@ -56,7 +56,7 @@ final class TrainingMaterialController extends AbstractController
         $response = new BinaryFileResponse($path);
         $response->setContentDisposition(
             ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-            (string) preg_replace('/[^\w\s.\-]/', '', $entry['originalName']) ?: $filename,
+            (string) preg_replace('/[^\w\s.\-]/', '', $entry['originalName'] ?? '') ?: $filename,
         );
 
         return $response;

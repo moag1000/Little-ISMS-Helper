@@ -201,7 +201,7 @@ class Training
      *
      * Persisted JSON: legacy rows may lack keys, hence the optional shape keys.
      *
-     * @var array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>|null
+     * @var array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>|null
      */
     #[ORM\Column(name: 'material_files', type: Types::JSON, nullable: true)]
     #[Groups(['training:read'])]
@@ -543,7 +543,7 @@ class Training
     /**
      * File-Upload statt Freitext-Pfade.
      *
-     * @return array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>
+     * @return array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>
      */
     public function getMaterialFiles(): array
     {
@@ -551,7 +551,7 @@ class Training
     }
 
     /**
-     * @param array<int, array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}>|null $materialFiles
+     * @param array<int, array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}>|null $materialFiles
      */
     public function setMaterialFiles(?array $materialFiles): static
     {
@@ -564,7 +564,7 @@ class Training
      * for moving the physical file to `var/uploads/training-materials/` (ProtectedUploads)
      * and producing the metadata array.
      *
-     * @param array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string} $entry
+     * @param array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string} $entry
      */
     public function addMaterialFile(array $entry): static
     {
@@ -579,7 +579,7 @@ class Training
      * the removed entry or null when no match. Caller is responsible for
      * unlinking the physical file.
      *
-     * @return array{filename: string, originalName: string, mimeType: string, size: int, uploadedAt: string}|null
+     * @return array{filename?: string, originalName?: string, mimeType?: string, size?: int, uploadedAt?: string}|null
      */
     public function removeMaterialFileByFilename(string $filename): ?array
     {
@@ -587,7 +587,7 @@ class Training
             return null;
         }
         foreach ($this->materialFiles as $idx => $entry) {
-            if ($entry['filename'] === $filename) {
+            if (($entry['filename'] ?? null) === $filename) {
                 $removed = $entry;
                 unset($this->materialFiles[$idx]);
                 $this->materialFiles = $this->materialFiles === [] ? null : array_values($this->materialFiles);
