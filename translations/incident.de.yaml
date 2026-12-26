@@ -199,6 +199,7 @@ incident:
     medium: Mittel
     high: Hoch
     critical: Kritisch
+    not_set: Ohne Schweregrad
   severity_choice:
     aria_label: 'Schweregrad-Auswahl'
     legend_title: 'Schweregrad-Definitionen (ISO 27001 A.5.24)'

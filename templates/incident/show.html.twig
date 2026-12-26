@@ -193,7 +193,8 @@
             <div class="card-header">
                 <h2 class="h5">Incident #{{ incident.incidentNumber }}</h2>
                 <div class="badges">
-                    {{ pill.render(('incident.severity.' ~ incident.severity.value)|trans({}, 'incident'), pill_tone_severity(incident.severity)) }}
+                    {# severity is nullable in the database (old rows, rows that bypassed validation): the page must still open #}
+                    {{ pill.render(('incident.severity.' ~ (incident.severity ? incident.severity.value : 'not_set'))|trans({}, 'incident'), pill_tone_severity(incident.severity)) }}
                     {{ pill.render(('incident.status.' ~ incident.status.value)|trans({}, 'incident'), pill_tone_status(incident.status)) }}
                     {% if is_nis2_active() and incident.requiresNis2Reporting %}
                         {% set nis2Status = incident.nis2ComplianceStatus %}

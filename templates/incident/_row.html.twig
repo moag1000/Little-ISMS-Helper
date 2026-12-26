@@ -45,7 +45,7 @@
     <td class="text-center">
         {% include '_components/_badge.html.twig' with {
             variant: pill_tone_severity(incident.severity ? incident.severity.value : ''),
-            content: ('incident.severity.' ~ (incident.severity ? incident.severity.value : ''))|trans({}, 'incident')
+            content: ('incident.severity.' ~ (incident.severity ? incident.severity.value : 'not_set'))|trans({}, 'incident')
         } %}
     </td>
     <td>
