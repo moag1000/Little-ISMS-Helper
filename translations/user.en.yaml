@@ -261,6 +261,10 @@ user:
         isb: 'Information Security Officer (ISO)'
         bcm_officer: 'BCM Officer'
         top_mgmt: 'Top management'
+        group_ciso: 'Group CISO'
+        konzern_auditor: 'Group auditor'
+        group_bcm_officer: 'Group BCM officer'
+        function_owner: 'Function owner'
     role_description:
         user: 'Basic access to ISMS modules. Can view data and edit own tasks.'
         auditor: 'Extended read permissions for audits and reviews. Can document audit findings and verify compliance.'

@@ -17,7 +17,7 @@
 
     {% if scope_tenant %}
         {% set _scopeBody %}
-            {{ 'admin.tour_content.scope_tenant_hint'|trans({'%tenant%': scope_tenant.name}, 'admin') }}
+            {{ 'admin.tour_content.scope_tenant_hint'|trans({'%tenant%': scope_tenant.name|e}, 'admin')|fa_html }}
             {% if can_set_global %}
                 <br>
                 <span class="small">{{ 'admin.tour_content.global_hint'|trans({}, 'admin') }}</span>

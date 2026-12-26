@@ -1,14 +1,19 @@
 {% extends 'admin/layout.html.twig' %}
+{% import '_components/_fa_page_header.html.twig' as _fa_page_header %}
 {% import '_components/_fa_alert.html.twig' as _fa_alert %}
 {% import '_components/_fa_cyber_field.html.twig' as _fa_cyber %}
 {% import '_components/_fa_table.html.twig' as _fa_table %}
 
-{% block admin_title %}{{ 'data_management.backup.title'|trans({}, 'admin') }}{% endblock %}
-{% block admin_subtitle %}
-    <p class="text-muted">{{ 'data_management.backup.subtitle'|trans({}, 'admin') }}</p>
+
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active">{{ 'data_management.backup.title'|trans({}, 'admin') }}</li>
 {% endblock %}
 
 {% block admin_content %}
+    {{ _fa_page_header.render({
+        title: 'data_management.backup.title'|trans({}, 'admin'),
+        subtitle: 'data_management.backup.subtitle'|trans({}, 'admin'),
+    }) }}
     {# Create Backup Section #}
     <div class="row mb-4">
         <div class="col-12">
