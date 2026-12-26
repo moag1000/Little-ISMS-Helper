@@ -15,6 +15,7 @@ use App\Twig\AppDateFormatExtension;
 use App\Util\CsvSanitizer;
 use DateTime;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use App\Util\Stream;
 
 /**
  * Builds the risk-register exports (CSV, Excel, PDF) behind the
@@ -164,7 +165,7 @@ class RiskRegisterExporter
             ];
         }
 
-        $handle = fopen('php://temp', 'r+');
+        $handle = Stream::open('php://temp', 'r+');
         foreach ($rows as $row) {
             // Semicolon delimiter for Excel compatibility.
             fputcsv($handle, array_map([CsvSanitizer::class, 'sanitize'], $row), ';', escape: '\\');

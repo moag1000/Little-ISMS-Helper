@@ -244,7 +244,7 @@ class UserManagementController extends AbstractController
         [$users] = $userListScope->exportScopeForCurrentUser();
 
         $streamedResponse = new StreamedResponse(function () use ($users): void {
-            $handle = fopen('php://output', 'w');
+            $handle = \App\Util\Stream::open('php://output', 'w');
 
             // CSV Header
             fputcsv(
