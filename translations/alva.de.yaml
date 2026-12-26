@@ -368,7 +368,8 @@ global:
         action: 'Kanal anlegen'
     overdue_authority_report:
         title: 'EU-Behörden-Meldung überfällig'
-        body: '%count% EU-Behörden-Meldepflicht(en) überfällig (DSGVO Art. 33 / NIS-2 BSIG § 33 / DORA Art. 28). Sofort melden.'
+        body: '%count% Meldepflicht(en) gegenüber Behörden überfällig: %obligations%. Bitte im Behörden-Hub erledigen.'
+        due: fällig
         action: 'Behörden-Hub öffnen'
     dora_roi_export_due:
         title: 'DORA RoI noch nicht eingereicht'

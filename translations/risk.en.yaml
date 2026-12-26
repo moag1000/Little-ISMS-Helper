@@ -427,7 +427,21 @@ risk:
     justification_help: 'Explain why the residual risk should be accepted (e.g. cost-benefit ratio, technical feasibility)'
     submit_request: Submit Request
     required_approval_level: Required Approval Level
-    approval_threshold_info: 'Risks with a score of %threshold% or higher require management approval'
+    approval_threshold_info: 'Risks with a residual score of %threshold% or higher require management approval'
+    iso_note: 'ISO 27005:2022 clause 8.4.4 requires formal approval for risk acceptance, depending on the residual risk.'
+    threshold:
+      automatic:
+        label: Automatic acceptance
+        description: 'Low risks (score up to %max%) are accepted automatically'
+      manager:
+        label: Approval by management
+        description: 'Medium risks (score %min%–%max%) need management approval'
+      executive:
+        label: Approval by top management
+        description: 'High and critical risks (score %min%–%max%) need approval by top management'
+    rejected:
+      title: The acceptance request was rejected
+      body: '%by% rejected the request on %date%. Reason: %reason%'
     approval_levels:
       automatic: Automatic Approval
       manager: Manager Approval Required
@@ -438,9 +452,15 @@ risk:
       already_accepted: 'This risk has already been formally accepted.'
       justification_required: 'Justification is required (ISO 27005:2022 Cl. 8.4.4).'
       reason_required: 'A rejection reason is required.'
+      risk_appetite_missing: 'No risk appetite is defined yet. Define it and have it approved first, then request the acceptance again.'
+      risk_appetite_not_approved: 'The risk appetite is not approved yet. Top management or the CISO has to release it first.'
+      risk_appetite_exceeded: 'The residual risk (level %level%) is above the organisation risk appetite (at most %max%). More treatment is needed first.'
+      assessment_incomplete: 'The risk assessment is not finished yet.'
+      residual_incomplete: 'The residual risk is not assessed yet.'
+      no_approver_configured: 'Nobody is set as approver for this level. Assign the matching role.'
     success:
       auto_accepted: 'Risk has been auto-accepted (below the approval threshold).'
-      approval_requested: 'Acceptance request submitted. Approval required from %approver% (level: %level%).'
+      approval_requested: 'Acceptance request submitted. It waits for approval: %level%.'
       approved: 'Risk acceptance has been approved.'
       rejected: 'Risk acceptance has been rejected.'
     pending:

@@ -72,7 +72,10 @@ final class RiskAcceptanceRequestController extends AbstractController
         }
         $reevaluation = $risk->isFormallyAccepted();
 
+        $status = Response::HTTP_OK;
         if ($request->isMethod('POST')) {
+            // Anything below that does not end in the redirect is a refused request: 422, so Turbo shows the page with the message.
+            $status = Response::HTTP_UNPROCESSABLE_ENTITY;
             if (!$this->isCsrfTokenValid('request-acceptance' . $risk->getId(), (string) $request->request->get('_token'))) {
                 $this->addFlash('error', $this->translator->trans('security.csrf_token_invalid', [], 'messages'));
 
@@ -96,12 +99,14 @@ final class RiskAcceptanceRequestController extends AbstractController
                     } else {
                         $this->flashSuccess(
                             'risk.acceptance.success.approval_requested',
-                            ['%approver%' => $result['approver'], '%level%' => $result['approval_level']]
+                            ['%level%' => $this->translator->trans('risk.acceptance.approval_levels.' . $result['approval_level'], [], 'risk')]
                         );
                     }
 
                     return $this->redirectToRoute('app_risk_show', ['id' => $risk->getId()]);
-                } catch (DomainException | BusinessRuleException $e) {
+                } catch (BusinessRuleException $e) {
+                    $this->addFlash('error', $this->ruleMessage($e));
+                } catch (DomainException $e) {
                     $this->addFlash('error', $e->getMessage());
                 }
             }
@@ -114,8 +119,21 @@ final class RiskAcceptanceRequestController extends AbstractController
             'reevaluation' => $reevaluation,
             'default_expiry' => (new DateTimeImmutable('today'))->modify('+12 months'),
             'max_months' => RiskAcceptanceWorkflowService::MAX_ACCEPTANCE_MONTHS,
+            'approval_threshold' => $this->riskAcceptanceWorkflowService->getApprovalThresholds($risk)['manager']['min_score'] ?? null,
             'max_expiry' => (new DateTimeImmutable('today'))->modify(sprintf('+%d months', RiskAcceptanceWorkflowService::MAX_ACCEPTANCE_MONTHS)),
-        ]);
+        ], new Response(status: $status));
+    }
+
+    /** The rule's text in the user's language; a rule code without a translation falls back to the exception text. */
+    private function ruleMessage(BusinessRuleException $e): string
+    {
+        if ($e->getRuleCode() === null) {
+            return $e->getMessage();
+        }
+        $key = 'risk.acceptance.error.' . $e->getRuleCode();
+        $text = $this->translator->trans($key, $e->getMessageParams(), 'risk');
+
+        return $text !== $key ? $text : $e->getMessage();
     }
 
     /**

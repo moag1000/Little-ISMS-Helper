@@ -94,7 +94,7 @@ class RiskAcceptanceWorkflowService
         $appetiteCheck = $this->validateRiskAppetite($risk);
 
         if (!$appetiteCheck['acceptable']) {
-            throw new \App\Exception\BusinessRule\BusinessRuleException($appetiteCheck['reason'], $appetiteCheck['code'] ?? 'risk_appetite_exceeded');
+            throw new \App\Exception\BusinessRule\BusinessRuleException($appetiteCheck['reason'], $appetiteCheck['code'] ?? 'risk_appetite_exceeded', null, $appetiteCheck['params'] ?? []);
         }
 
         // 3. Determine required approval level
@@ -194,7 +194,8 @@ class RiskAcceptanceWorkflowService
         // Check if risk has "accept" treatment strategy
         if ($risk->getTreatmentStrategy() !== TreatmentStrategy::Accept) {
             throw new \App\Exception\BusinessRule\BusinessRuleException(
-                'Risk must have "accept" treatment strategy. Current strategy: ' . $risk->getTreatmentStrategy()?->value
+                'Risk must have "accept" treatment strategy. Current strategy: ' . $risk->getTreatmentStrategy()?->value,
+                'wrong_strategy',
             );
         }
 
@@ -253,7 +254,8 @@ class RiskAcceptanceWorkflowService
             return [
                 'acceptable' => false,
                 'reason' => 'Risk appetite must be approved before use. Please request appetite approval first.',
-                'appetite' => $appetite
+                'appetite' => $appetite,
+                'code' => 'risk_appetite_not_approved',
             ];
         }
 
@@ -268,7 +270,9 @@ class RiskAcceptanceWorkflowService
                     $risk->getResidualRiskLevel(),
                     $appetite->getMaxAcceptableRisk()
                 ),
-                'appetite' => $appetite
+                'appetite' => $appetite,
+                'code' => 'risk_appetite_exceeded',
+                'params' => ['%level%' => $risk->getResidualRiskLevel(), '%max%' => $appetite->getMaxAcceptableRisk()],
             ];
         }
 
@@ -679,20 +683,23 @@ class RiskAcceptanceWorkflowService
         return [
             'automatic' => [
                 'max_score' => $config->thresholdAutomatic,
-                'label' => 'Automatic Acceptance',
-                'description' => sprintf('Low risks (score ≤ %d) are automatically accepted', $config->thresholdAutomatic),
+                'label' => 'risk.acceptance.threshold.automatic.label',
+                'description' => 'risk.acceptance.threshold.automatic.description',
+                'params' => ['%max%' => $config->thresholdAutomatic],
             ],
             'manager' => [
                 'min_score' => $config->thresholdAutomatic + 1,
                 'max_score' => $config->thresholdManager,
-                'label' => 'Manager Approval Required',
-                'description' => sprintf('Medium risks (score %d-%d) require manager approval', $config->thresholdAutomatic + 1, $config->thresholdManager),
+                'label' => 'risk.acceptance.threshold.manager.label',
+                'description' => 'risk.acceptance.threshold.manager.description',
+                'params' => ['%min%' => $config->thresholdAutomatic + 1, '%max%' => $config->thresholdManager],
             ],
             'executive' => [
                 'min_score' => $config->thresholdManager + 1,
                 'max_score' => $config->thresholdExecutive,
-                'label' => 'Executive Approval Required',
-                'description' => sprintf('High/Critical risks (score %d-%d) require executive approval', $config->thresholdManager + 1, $config->thresholdExecutive),
+                'label' => 'risk.acceptance.threshold.executive.label',
+                'description' => 'risk.acceptance.threshold.executive.description',
+                'params' => ['%min%' => $config->thresholdManager + 1, '%max%' => $config->thresholdExecutive],
             ],
         ];
     }

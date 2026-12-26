@@ -32,7 +32,7 @@ final class AuthorityHubServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tenant  = new Tenant();
+        $this->tenant  = (new Tenant())->setDoraEntityCategory(Tenant::DORA_FINANCIAL_ENTITY);
         $this->nis2Repo  = $this->createMock(Nis2RegistrationProfileRepository::class);
         $this->doraRepo  = $this->createMock(DoraRegisterOfInformationRepository::class);
         $this->paRepo    = $this->createMock(ProcessingActivityRepository::class);
@@ -266,5 +266,20 @@ final class AuthorityHubServiceTest extends TestCase
             }
         }
         return null;
+    }
+
+    #[Test]
+    public function aOrganisationWithoutDoraHasNoDoraRegisterObligation(): void
+    {
+        $this->nis2Repo->method('findForTenant')->willReturn(null);
+        $this->doraRepo->method('findCurrentYearForTenant')->willReturn(null);
+        $this->paRepo->method('findByTenant')->willReturn([]);
+
+        $tenant = (new Tenant())->setDoraEntityCategory(Tenant::DORA_NONE);
+        $obligations = $this->makeService()->getReportingObligationsForTenant($tenant);
+
+        self::assertCount(3, $obligations);
+        self::assertNotContains('dora_roi', array_column($obligations, 'authority'));
+        self::assertSame([], $this->makeService()->getOverdueObligations($tenant));
     }
 }
