@@ -33,6 +33,8 @@ final class PublicRoutesInventoryTest extends WebTestCase
         'app_home' => 'redirects to login, dashboard or welcome; renders nothing',
         'app_login' => 'login form; firewall login_throttling',
         'app_logout' => 'logout; CSRF token (S9)',
+        'app_password_forgot' => 'forgot password; same answer for every address, per address+IP limiter, CSRF',
+        'app_password_set' => 'sets a password; single-use 192-bit link (hash lookup, expiry), CSRF',
         'oauth_azure_connect' => 'starts Azure OAuth; state in session',
         'oauth_azure_check' => 'Azure OAuth callback; AzureOAuthAuthenticator, SsoClaimPolicy',
         'saml_login' => 'starts SAML; own request id (SamlMessageGuard)',

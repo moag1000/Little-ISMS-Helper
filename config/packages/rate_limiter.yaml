@@ -71,6 +71,12 @@ framework:
             limit: 20
             interval: '1 hour'
 
+        # Forgot password: per address and client, so nobody can fill a mailbox.
+        password_reset:
+            policy: 'sliding_window'
+            limit: 3
+            interval: '15 minutes'
+
         # Security: MFA verification rate limiting — throttle brute-forcing of
         # TOTP / backup codes (replaces a naive 2-second per-token guard).
         mfa_verify:

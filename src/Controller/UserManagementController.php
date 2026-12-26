@@ -85,7 +85,7 @@ class UserManagementController extends AbstractController
     public function new(
         Request $request,
         EntityManagerInterface $entityManager,
-        UserPasswordHasherInterface $userPasswordHasher,
+        \App\Service\User\PasswordLinkService $passwordLinks,
         TranslatorInterface $translator
     ): Response {
 
@@ -108,13 +108,6 @@ class UserManagementController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Hash password if provided (and not empty)
-            $plainPassword = $form->get('plainPassword')->getData();
-            if (!empty($plainPassword) && trim((string) $plainPassword) !== '') {
-                $hashedPassword = $userPasswordHasher->hashPassword($user, $plainPassword);
-                $user->setPassword($hashedPassword);
-            }
-
             // Handle avatar upload
             /** @var UploadedFile|null $avatarFile */
             $avatarFile = $form->get('avatarFile')->getData();
@@ -128,6 +121,11 @@ class UserManagementController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
             $this->userAdministrationGuard->auditSensitiveRoleChanges($user, null);
+            // A typed password is set; without one the person is invited by e-mail.
+            $access = $passwordLinks->provisionAccess($user, $form->get('plainPassword')->getData(), $this->getUser()?->getUserIdentifier() ?? 'admin');
+            if ($access !== 'password' && $access !== 'none') {
+                $this->addFlash($access === 'invited' ? 'success' : 'warning', $translator->trans($access === 'invited' ? 'user.password_link.invite.sent' : 'user.password_link.invite.failed', ['%email%' => $user->getEmail()], 'user'));
+            }
 
             // Audit log
             $this->auditLogger->logCustom(

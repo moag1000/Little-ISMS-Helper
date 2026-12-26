@@ -392,6 +392,14 @@
                             </button>
                         </form>
                     {% endif %}
+                    {% if user.isActive and not user.isAzureUser and user.ssoProvider is null and is_granted('user.edit', user) %}
+                        <form method="post" action="{{ path('user_management_invite', {'id': user.id}) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('invite' ~ user.id) }}">
+                            <button type="submit" class="fa-cyber-btn fa-cyber-btn--ghost" title="{{ 'user.password_link.invite.hint'|trans({}, 'user') }}">
+                                <i class="fa-icon fa-icon--ui-send" aria-hidden="true"></i> {{ 'user.password_link.invite.action'|trans({}, 'user') }}
+                            </button>
+                        </form>
+                    {% endif %}
                     {% if user.isActive %}
                         <form method="post" action="{{ path('user_management_toggle_active', {'id': user.id}) }}" class="d-inline">
                             <input type="hidden" name="_token" value="{{ csrf_token('toggle-active' ~ user.id) }}">

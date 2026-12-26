@@ -272,6 +272,14 @@ und stehen mit Administrator und Person im Audit-Log (`mfa_token_deleted`); den 
     und Ablauf sowie Fragebogen-Token bleiben live; ein von der Wiederherstellung neu angelegter Fragebogen hat einen toten
     Link („Link ersetzen“) und ein neu angelegtes Trust Center ist aus. Nach einer Komplettwiederherstellung auf leere
     Datenbank Links neu ausgeben.
+- **Einladung und „Passwort vergessen“ (Migration `users.password_link_hash`/`password_link_expires_at`, nichts zu tun):**
+  Ein neues Konto ohne eingetipptes Passwort bekommt per E-Mail einen Link zum Festlegen (7 Tage, einmal benutzbar); auf der
+  Benutzerseite gibt es „Einladung senden“ (ersetzt den alten Link). Die Anmeldeseite hat „Passwort vergessen?“ (Link 2 Stunden,
+  höchstens ein Link je 5 Minuten, drei Anfragen je 15 Minuten; die Antwort verrät nie, ob die Adresse ein Konto hat). Konten mit
+  externer Anmeldung (Azure, OIDC, SAML) bekommen nie einen Link. Voraussetzung ist ein funktionierender Mail-Versand
+  (`MAILER_DSN`); ohne ihn zeigt die Benutzerverwaltung „Einladung konnte nicht gesendet werden“. Jeder Link und jede Benutzung steht im
+  Audit-Log (`user.password_link_issued`, `user.password_link_used`), nie der Link selbst. CSV-Import mit leerer Passwortspalte legt
+  weiter ein unbekanntes Zufallspasswort an; die Person nutzt „Passwort vergessen?“.
 
 ## Upgrade auf 4.x (von 3.16.1)
 

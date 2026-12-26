@@ -93,6 +93,8 @@
             </div>
         {% endif %}
 
+        <p class="fa-auth-form__help"><a href="{{ path('app_password_forgot') }}">{{ 'user.password_link.login_link'|trans({}, 'user') }}</a></p>
+
         <p class="fa-auth-form__help">
             {{ 'login.no_account_message'|trans({}, 'messages') }}
         </p>
