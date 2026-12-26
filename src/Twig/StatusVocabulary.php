@@ -160,7 +160,7 @@ final class StatusVocabulary
         'bsi_tier' => ['basis' => 'primary', 'standard' => 'primary', 'kern' => 'danger'],
         'bsi_gap_state' => ['gedeckt' => 'success', 'partiell' => 'warning', 'iso_offen' => 'primary', 'ungemappt_unbewertet' => 'neutral', 'ungemappt_eigenstaendig' => 'neutral'],
         'bsi_trust' => ['amtlich' => 'success', 'amtlich_gestuetzt' => 'success', 'ki_validiert' => 'primary', 'bestaetigt' => 'primary', 'heuristisch' => 'warning'],
-        'suggestion_origin' => ['rule' => 'primary', 'inheritance' => 'primary', 'import' => 'neutral', 'ai' => 'accent'],
+        'suggestion_origin' => ['rule' => 'primary', 'inheritance' => 'primary', 'import' => 'neutral', 'delivery' => 'neutral', 'ai' => 'accent'],
         // where a catalogue row comes from: shipped with the tool vs. made by the organisation
         'origin' => ['config' => 'primary', 'builtin' => 'primary', 'system' => 'primary', 'catalog' => 'primary', 'preset' => 'primary', 'custom' => 'neutral', 'tenant' => 'neutral', 'code' => 'neutral'],
         'override_source' => ['legacy' => 'warning', 'manual' => 'neutral', 'certificate' => 'neutral', 'inheritance' => 'neutral'],

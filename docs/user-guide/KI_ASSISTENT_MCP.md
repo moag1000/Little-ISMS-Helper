@@ -166,7 +166,7 @@ ist höchstens 13 Monate alt; `reference` ist optional und beginnt mit `https://
 Quoten. Die Antwort nennt die Vorschlags-Nummer. Wer die Maßnahme verantwortet oder ISB/CISO ist, sieht den Vorschlag unter
 „Vorschläge“ und in „Mein Tag“ und nimmt ihn an (einzeln oder mehrere zugleich) oder lehnt ihn ab; erst die Annahme legt die Aussage
 als Nachweis an der Maßnahme ab. Umsetzungsstand, Wirksamkeit und Erfüllung ändern sich dadurch nie. Dieselbe Aussage zweimal
-senden ist unschädlich; eine neuere Aussage derselben Quelle ersetzt deren noch offenen Vorschlag, Aussagen anderer Quellen bleiben.
+senden ist unschädlich; eine neuere Aussage derselben Quelle ersetzt deren noch offenen Vorschlag, Aussagen anderer Quellen bleiben. Eine angenommene Aussage gilt 13 Monate: danach erscheint sie in „Mein Tag“ bei den Verantwortlichen (30 Tage vorher), bis eine neuere Aussage derselben Quelle angenommen ist oder der Nachweis archiviert wird (System außer Betrieb). Bleibt die monatliche Lieferung aus, fällt das so auf.
 
 ## Betreiber-Hinweis
 

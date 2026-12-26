@@ -82,9 +82,14 @@ control stand side by side (`queuesBesidePending()` / `replacesPending()` of the
 history, one document per accepted delivery, so the trend stays visible; they can be accepted in bulk from the list (the
 title names source, date and result). Nothing is accepted without a person.
 
-Not covered on purpose: the cascade of re-verification tasks (`EvidenceCascadeInvalidationService`) runs when a new
-*version* of a linked document is published; a delivered statement is a new document, not a new version, so a delivery
-neither outdates older evidence nor does it age by itself, and a missing delivery raises no reminder.
+Ageing: `Evidence\DeliveredEvidenceSource` (deadline source `delivered_evidence`, My Day group *Evidence re-verification*,
+30 days lead) lists the latest accepted delivery of each source per control; it is due `observed_at + 13 months`
+(`EvidenceOfferKind::VALIDITY_MONTHS`, the same value that refuses too old statements at delivery), for the control's
+responsible person, else ISB/CISO. A newer accepted delivery of the same source replaces the item; archiving the evidence
+document closes it (a retired system). A delivery that stays away therefore reminds without a reminder of its own. The
+control's status and the derived fulfilment are not touched. The cascade of re-verification tasks
+(`EvidenceCascadeInvalidationService`) is a different trigger (new *version* of a linked document) and stays as it is.
+Origin of the suggestion: `delivery` (chip "Lieferung"); the control's responsible person decides it, like any record.
 
 
 ## Status changes from the assistant (`record.transition`, #1207)
