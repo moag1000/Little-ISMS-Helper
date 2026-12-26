@@ -61,7 +61,7 @@ own tenant. The parsed data never leaves that tenant's DB scope. No VDA-ISA cont
 the repository. This is the safest conceivable use pattern — the member is exercising their own
 licence for their own purposes with their own data.
 
-Implementation reference: `src/Controller/Compliance/TisaxImportController.php`,
+Implementation reference: `src/Controller/Tisax/TisaxImportWizardController.php`,
 `src/Form/Tisax/TisaxLegalConfirmationType.php`, `src/Entity/TisaxLicenseConfirmation.php`.
 
 Risk mitigation already in place:
@@ -205,7 +205,7 @@ workbook content. These do not intersect.
 
 **Classification: ALLOWED (with caveats on text content)**
 
-Files such as `fixtures/library/mappings/tisax-vda-isa-6_to_iso27001-2022_v1.0.yaml` and
+Files such as `fixtures/library/mappings/iso27001-2022_to_tisax_v1.0.yaml` and
 `fixtures/mappings/public/tisax_iso27001_v1.csv` reference VDA-ISA control identifiers
 (`ISA 1.1.1`, `INF-1.1`, etc.) alongside ISO 27001 control IDs.
 

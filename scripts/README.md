@@ -390,7 +390,7 @@ Musterregeln jede Schreibweise einzeln einholen, prüfen CSRF, Modul-Gate und Jo
 | B41 | Gate 85 (seit G1a `#[OnlyCalledFrom]` + `OnlyCalledFromRule`) | `$row->setStatus('compliant')`, `->{'setStatus'}()`, `[$row, 'setFulfillmentPercentage']` auf einer `ComplianceRequirementFulfillment` | Empfänger nur über den Variablennamen erkannt |
 | F1, K1–K3 | Gates 91, 92 (PHP) | `'_security' . '_main'`, `sprintf('%s_%s', '_security', 'main')`; `setSafeClasses()`/`addSafeClass()`; `'Twig\\Markup'` als String; zweites `new Markup` unter einem markierten | Konstante Teile wurden nicht gefaltet, Marker galt drei Zeilen weit |
 | B4–B6 | Gate 90 + `ModuleAndJobRouteSweepTest` | Job-Id aus `$_GET`; `->$f($id)`; `(new JobStatusService())->read($id)`. Sweep: `#[IsGranted(AsyncJobVoter::ACCESS)]` am Status-Endpunkt entfernt → andere Organisation liest den Job → rot | Wrapper-Dienst ohne „Job“ im Namen blieb unsichtbar |
-| B7–B10 | Gate 82 | Workflow in `config/packages/zz.yaml` mit `ROLE_USER`; `setApproverRole('ROLE_USER')` in `src/Service/`; über Klassenkonstante; nicht auflösbare Rolle in `findByRoleInTenant($r)` / `findUsersByRoles` | Nur `config/workflows/**` und `src/Command/` gelesen |
+| B7–B10 | Gate 82 | Workflow in `config/packages/<name>.yaml` mit `ROLE_USER`; `setApproverRole('ROLE_USER')` in `src/Service/`; über Klassenkonstante; nicht auflösbare Rolle in `findByRoleInTenant($r)` / `findUsersByRoles` | Nur `config/workflows/**` und `src/Command/` gelesen |
 | B1, B21–B23 | Gates 92 (Twig), 84 | `\|merge({...})` in `trans`-Parametern; `fputcsv(...)` als Callable, `'fputcsv'` als Variable; `@csv-sanitize-exempt:` ohne Grund; `$cell->setValue($s->getName())` | Nur die erste Map; nur direkte Aufrufe |
 | B27–B40 | Gates 62, 71, 73–75, 78–81, 87 | siehe `test_t4_quality_gate_mutations.py` (Risikowert über Variable/`in_array`/Konstante/Cast/Twig-Bereich; Copy in Template-Text und JS; `btn btn-` im `set`; Listen-/Detailseite unter anderem Namen; Zeilenumbruch vor `getManagementKPIs`; Ton über `matches`/if-Kette/anderen Alias; dynamischer Stimulus-Controller; EU-Liste geteilt/als Ländernamen; Sortierrichtung in Variable/String/benanntem Argument) | Dateinamen- und Zeilenmuster |
 | T6 | `TenantlessInsertGuard` | Zeile ohne Organisation außerhalb der Tests → `outsideTheTestEnvironmentTheRowIsRepairedNotJustLogged` | Nur Warnung, Zeile blieb für die eigene Organisation unsichtbar; jetzt repariert (neue Zeile bekommt die Organisation der Anfrage, bestehende behält ihre) und protokolliert |
@@ -946,7 +946,7 @@ aus: die `entities`-Listen in `config/modules.yaml` nennen den Besitzer einer Da
 optionales Modul nennt; `persons`/`locations` als Stammdaten ausgenommen). Jede Route-Action, die so eine Klasse erwähnt
 (selbst oder über einen privaten Helfer), braucht `#[RequiresModule('<modul>')]` an Action oder Klasse, ein entscheidendes
 `checkModuleActive()` oder `// @no-module-gate-required: <Grund>` (generische Endpunkte, die das Modul je Ziel prüfen).
-Fixture `Fixtures/src/Controller/GateFixture/EntityUseController.php` (`// expect:`), Test `ModuleEntityUseRuleTest`.
+Fixture `tests/PHPStan/Rule/Gate/Fixtures/src/Controller/GateFixture/EntityUseController.php` (`// expect:`), Test `ModuleEntityUseRuleTest`.
 Ein neues optionales Modul trägt seine Entities in `modules.yaml` ein — mehr braucht das Gate nicht.
 
 ---

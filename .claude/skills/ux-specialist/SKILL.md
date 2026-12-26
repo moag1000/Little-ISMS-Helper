@@ -235,7 +235,7 @@ font-family: var(--font-mono);  /* JetBrains Mono for codes, IDs, metrics, secti
 - Form labels properly associated
 - Focus styles defined
 
-**Areas for Improvement** (historisch, vor Gate 103; `docs/ARIA_ANALYSIS.md` existiert nicht mehr):
+**Areas for Improvement** (historisch, vor Gate 103; die frühere ARIA-Analyse ist entfallen):
 - Inconsistent ARIA labels across tables
 - Missing `aria-live` regions for dynamic updates
 - Some modals lack proper focus trapping
@@ -1402,8 +1402,8 @@ Quellen: De-Slop-Runde (`ux-review/*.csv`, Plan Welle 13 § 4), Gate-Liste in `C
 - Has configurable options/variants
 
 **Process**:
-1. Create `templates/_components/_component_name.html.twig`
-2. Document in `templates/_components/_COMPONENT_NAME_GUIDE.md`
+1. Create `templates/_components/_<name>.html.twig`
+2. Document in `templates/_components/_<NAME>_GUIDE.md`
 3. Add to component library showcase (if exists)
 4. Update `docs/STYLE_GUIDE.md` with usage examples
 

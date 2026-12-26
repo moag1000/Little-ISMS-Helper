@@ -23,7 +23,7 @@ Component guides next to the templates (not copied here):
 [`_table_accessibility_guide.md`](../../templates/_components/_table_accessibility_guide.md).
 
 Design source and tokens: [`../design_system/DESIGN_SYSTEM.md`](../design_system/DESIGN_SYSTEM.md),
-migration mapping: [`../design_system/AURORA_v4_FULL_MIGRATION_PLAN.md`](../design_system/AURORA_v4_FULL_MIGRATION_PLAN.md),
+migration mapping: [`../archive/AURORA_v4_FULL_MIGRATION_PLAN.md`](../archive/AURORA_v4_FULL_MIGRATION_PLAN.md),
 older overview: [`../STYLE_GUIDE.md`](../STYLE_GUIDE.md).
 
 ## Before you write markup

@@ -3,7 +3,7 @@
 > **Lizenz:** CC-BY 4.0 — frei nutzbar, Namensnennung bei Weitergabe.
 > **Quelle:** kuratiert aus öffentlichen Referenzkatalogen (siehe pro Datei).
 > **Pflege:** Compliance-Manager intern (Initial-Kuration durch Senior-GRC-Consultant).
-> **Beschluss-Grundlage:** `docs/DATA_REUSE_IMPROVEMENT_PLAN.md` Anhang C, Entscheidung ENT-3 (Hybrid-Modell).
+> **Beschluss-Grundlage:** `docs/archive/DATA_REUSE_IMPROVEMENT_PLAN.md` Anhang C, Entscheidung ENT-3 (Hybrid-Modell).
 
 ## Zweck
 Seed-Daten für `ComplianceMapping`. Werden vom Deployment-Wizard beim Tenant-Setup angeboten und über `DataImportService` importiert. Tenant-spezifische oder Branchen-Kuratierungen gehören **nicht** hierher — die importiert der Tenant selbst (siehe `_templates/`).
