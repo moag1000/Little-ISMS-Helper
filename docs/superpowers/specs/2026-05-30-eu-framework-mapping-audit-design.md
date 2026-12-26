@@ -81,8 +81,8 @@ Every (2a)/(2b) finding passes the §3 spine: ground-truth cite → adversarial 
 ## 5. TISAX Ground-Truth — VDA-ISA Workbook
 
 Real VDA-ISA 6.0.2 workbook on disk:
-- **Primary (pre-filled):** `/Users/michaelbanda/ISA6_DE_6.0.2_CANCOM_27052026_Vorbefüllt_aktualisierte_Dokumente.xlsx`
-- **Cross-check (blank, pure VDA reference, no customer data):** `/Users/michaelbanda/Downloads/ISA6_DE_6.0.2.xlsx`
+- **Primary (pre-filled):** `/path/to/ISA6_DE_6.0.2_prefilled.xlsx`
+- **Cross-check (blank, pure VDA reference, no customer data):** `/path/to/ISA6_DE_6.0.2.xlsx`
 
 Sheets carry the three TISAX tiers: **Informationssicherheit, Prototypenschutz, Datenschutz** — exact VDA-ISA 6 structure. Two columns make this gold-grade ground-truth:
 

@@ -858,7 +858,7 @@ admin:
             scan_health_subtitle: 'Führt im Hintergrund die vier Health-Checks (Risk / Compliance / Operational / Data-Quality) aus…'
             assign_orphans_label: 'Verwaiste Entities zuweisen → %tenant%'
             assign_orphans_subtitle: 'Weist verwaiste Entities (tenant_id IS NULL) im Hintergrund dem Ziel-Organisation zu. Audit-Log wird je Entity geschrieben, Flushes laufen in Batches.'
-            reassign_entity_label: 'Reassign %type%#%id%'
+            reassign_entity_label: '%type%#%id% neu zuordnen'
             reassign_entity_subtitle: 'Weist die Entity im Hintergrund der Organisation "%tenant%" zu und aktualisiert anschließend den Orphan-Cache.'
         # Inventur-Vorschau auf der Übersichtsseite (Cache-getrieben, kein DB-Roundtrip)
         inventory:
