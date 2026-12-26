@@ -245,6 +245,7 @@ asset:
     owner_person: -- Person aus Stammdaten --
     tisax_information_classification: '-- Klassifizierung wählen --'
   type:
+    application: Anwendung
     information: 'Information'
     software: 'Software (Anwendung, Bibliothek, OS)'
     hardware: 'Hardware (Server, Workstation, Netzwerk)'

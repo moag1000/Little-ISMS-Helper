@@ -524,6 +524,10 @@ management_reports:
 
 # Top-level cert_readiness keys (used by templates without management_reports. prefix)
 cert_readiness:
+    recommendation:
+        ready: BEREIT
+        conditional: BEDINGT
+        not_ready: 'NICHT BEREIT'
     title: 'Zertifizierungs-Readiness'
     view_assessment: 'Assessment anzeigen'
     download_pdf: 'PDF herunterladen'

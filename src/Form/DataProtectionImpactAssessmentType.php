@@ -444,7 +444,9 @@ final class DataProtectionImpactAssessmentType extends AbstractType implements S
             $current = is_array($existing[$goal] ?? null) ? ($existing[$goal]['risk_level'] ?? null) : null;
             $builder->add('sdm_' . $goal, ChoiceType::class, [
                 'label' => 'privacy.sdm.goal.' . $goal,
+                'label_translation_domain' => 'privacy',
                 'help' => 'privacy.sdm.goal_help.' . $goal,
+                'help_translation_domain' => 'privacy',
                 'choices' => $sdmRiskChoices,
                 'required' => false,
                 'placeholder' => '—',

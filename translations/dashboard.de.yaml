@@ -188,6 +188,7 @@ dashboard:
     critical_suppliers: Kritische Lieferanten
     supplier_assessment_rate: Bewertungsrate
     overdue_supplier_assessments: Überfällige Bewertungen
+    overdue_assessments: Überfällige Bewertungen
     total_documents: Dokumente gesamt
     documents_needing_review: Prüfung erforderlich
     documents_without_owner: Ohne Eigentümer

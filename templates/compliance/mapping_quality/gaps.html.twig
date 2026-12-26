@@ -34,7 +34,7 @@
                 {% for priority in remediation_effort.by_priority %}
                     <div>
                         <span class="{{ badge_priority(priority.priority) }}">
-                            {{ priority.priority|upper }}
+                            {{ ('compliance.priority.' ~ priority.priority|lower)|trans({}, 'compliance') }}
                         </span>
                         {{ priority.count }} ({{ priority.effort }}h)
                     </div>
@@ -112,7 +112,7 @@
                                     {% elseif stat.priority == 'medium' %}🟡
                                     {% else %}⚪
                                     {% endif %}
-                                    {{ stat.priority|upper }}
+                                    {{ ('compliance.priority.' ~ stat.priority|lower)|trans({}, 'compliance') }}
                                 </span>
                                 <strong>{{ stat.count }}</strong>
                             </div>

@@ -1127,7 +1127,7 @@ data_breach:
     help:
         detected_at: 'Wann wurde die Datenschutzverletzung entdeckt? Die 72-Stunden-Frist beginnt ab diesem Zeitpunkt.'
         incident: 'Optional: Falls die Verletzung durch einen Sicherheitsvorfall verursacht wurde, können Sie diesen hier verknüpfen.'
-        severity: 'Schweregrad der Verletzung (betrifft die Dringlichkeit der internen Behandlung). Nicht zu verwechseln mit risk_level (= Risiko für Betroffene nach Art. 33/34 DSGVO).'
+        severity: 'Schweregrad der Verletzung (betrifft die Dringlichkeit der internen Behandlung). Nicht zu verwechseln mit dem Risiko für die Betroffenen nach Art. 33/34 DSGVO.'
         processing_activity: 'Verknüpfung zum VVT (Art. 30 DSGVO)'
         affected_data_subjects: 'Art. 33(3)(a) DSGVO'
         data_categories: 'Art. 33(3)(a) DSGVO - Alle zutreffenden Kategorien auswählen'

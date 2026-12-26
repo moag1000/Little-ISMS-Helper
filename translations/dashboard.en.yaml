@@ -186,6 +186,7 @@ dashboard:
     critical_suppliers: Critical Suppliers
     supplier_assessment_rate: Assessment Rate
     overdue_supplier_assessments: Overdue Assessments
+    overdue_assessments: Overdue assessments
     total_documents: Total Documents
     documents_needing_review: Needing Review
     documents_without_owner: Without Owner

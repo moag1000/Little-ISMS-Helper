@@ -14,6 +14,7 @@ use App\Service\Deadline\RecordLink;
 use App\Service\Responsibility\Responsibility;
 use App\Service\Planning\Source\SourceAdapter;
 use DateTimeInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * SourceAdapter for GDPR Data Subject Requests (Art. 12–22 GDPR).
@@ -27,6 +28,7 @@ final class DataSubjectRequestAdapter implements SourceAdapter, ProbesExistence
 {
     public function __construct(
         private readonly DataSubjectRequestRepository $repository,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -61,7 +63,11 @@ final class DataSubjectRequestAdapter implements SourceAdapter, ProbesExistence
     public function titleOf(object $item): string
     {
         assert($item instanceof DataSubjectRequest);
-        return sprintf('DSR #%d — %s', (int) $item->getId(), (string) $item->getRequestType());
+        $type = (string) $item->getRequestType();
+        $key = 'dsr.type.' . $type;
+        $label = $this->translator->trans($key, [], 'data_subject_request');
+
+        return sprintf('%s #%d', $label === '' || $label === $key ? $type : $label, (int) $item->getId());
     }
 
     public function isCompleted(object $item): bool
