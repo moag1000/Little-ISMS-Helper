@@ -296,6 +296,23 @@
     flex-shrink: 0;
 }
 
+/* Schmale Bildschirme: Aktionen unter den Text, sonst ist „Nicht wieder fragen“ abgeschnitten und unerreichbar. */
+@media (max-width: 575.98px) {
+    .guided-tour-banner {
+        flex-wrap: wrap;
+    }
+
+    .guided-tour-banner-content {
+        flex-basis: calc(100% - 3rem);
+    }
+
+    .guided-tour-banner-actions {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        flex-shrink: 1;
+    }
+}
+
 /* ============================================
    Help / Tour-Handout (statisches Druckbild)
    ============================================ */

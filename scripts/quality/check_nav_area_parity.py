@@ -38,6 +38,8 @@ SHORTCUTS = {
     "app_risk_new": "assets-risk",
     "app_data_breach_new": "privacy",
     "app_audit_new": "compliance",
+    # "Mein Tag öffnen" sits in the help panel, but Mein Tag has its own hero card: no category may look active.
+    "app_my_day": "my-day",
 }
 
 

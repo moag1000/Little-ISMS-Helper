@@ -21,7 +21,7 @@
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ path('app_compliance_index') }}">Compliance</a></li>
             <li class="breadcrumb-item"><a href="{{ path('app_compliance_framework', {id: requirement.framework.id}) }}">{{ requirement.framework.code }}</a></li>
-            <li class="breadcrumb-item"><a href="{{ path('app_compliance_requirement_index') }}?framework={{ requirement.framework.id }}">Requirements</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_compliance_requirement_index') }}?framework={{ requirement.framework.id }}">{{ 'compliance.requirement.list_heading'|trans({}, 'compliance') }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{ requirement.requirementId }}</li>
         </ol>
     </nav>
@@ -76,26 +76,26 @@
 
                     <div class="row mt-3">
                         <div class="col-md-6">
-                            <p><strong>Framework:</strong>
+                            <p><strong>{{ 'compliance_requirement.field.framework'|trans({}, 'compliance') }}:</strong>
                                 <a href="{{ path('app_compliance_framework', {id: requirement.framework.id}) }}">
                                     {{ requirement.framework.name }}
                                 </a>
                             </p>
-                            <p><strong>Requirement ID:</strong> <code>{{ requirement.requirementId }}</code></p>
-                            <p><strong>Category:</strong> {{ requirement.category|default('—') }}</p>
+                            <p><strong>{{ 'compliance_requirement.field.requirement_id'|trans({}, 'compliance') }}:</strong> <code>{{ requirement.requirementId }}</code></p>
+                            <p><strong>{{ 'compliance_requirement.field.category'|trans({}, 'compliance') }}:</strong> {{ requirement.category|default('—') }}</p>
                         </div>
                         <div class="col-md-6">
-                            <p><strong>Priority:</strong>
+                            <p><strong>{{ 'compliance_requirement.field.priority'|trans({}, 'compliance') }}:</strong>
                                 <span class="{{ badge_priority(requirement.priority) }}">{{ requirement.priority }}</span>
                             </p>
-                            <p><strong>Type:</strong> {% include '_components/_badge.html.twig' with { variant: 'info', content: requirement.requirementType } %}</p>
-                            <p><strong>Applicable:</strong>
+                            <p><strong>{{ 'compliance_requirement.field.requirement_type'|trans({}, 'compliance') }}:</strong> {% include '_components/_badge.html.twig' with { variant: 'info', content: requirement.requirementType } %}</p>
+                            <p><strong>{{ 'compliance.requirement.applicable'|trans({}, 'compliance') }}:</strong>
                                 {% if fulfillment.applicable %}
                                     {% include '_components/_badge.html.twig' with { variant: 'success', content: 'common.yes'|trans({}, 'messages') } %}
-                                    {% if is_inherited %}<small class="text-muted">(inherited)</small>{% endif %}
+                                    {% if is_inherited %}<small class="text-muted">{{ 'compliance.requirement.show.inherited'|trans({}, 'compliance') }}</small>{% endif %}
                                 {% else %}
                                     {% include '_components/_badge.html.twig' with { variant: 'secondary', content: 'common.no'|trans({}, 'messages') } %}
-                                    {% if is_inherited %}<small class="text-muted">(inherited)</small>{% endif %}
+                                    {% if is_inherited %}<small class="text-muted">{{ 'compliance.requirement.show.inherited'|trans({}, 'compliance') }}</small>{% endif %}
                                 {% endif %}
                             </p>
                         </div>
@@ -103,16 +103,16 @@
 
                     <hr>
 
-                    <p class="fw-bold">Description</p>
+                    <p class="fw-bold">{{ 'compliance.requirement.show.description'|trans({}, 'compliance') }}</p>
                     <p class="text-muted">{{ requirement.description }}</p>
 
                     {% if fulfillment.applicabilityJustification %}
-                        <p class="fw-bold mt-3">Applicability Justification {% if is_inherited %}<small class="text-muted">(from parent tenant)</small>{% endif %}</p>
+                        <p class="fw-bold mt-3">{{ 'compliance.requirement.show.applicability_justification'|trans({}, 'compliance') }} {% if is_inherited %}<small class="text-muted">{{ 'compliance.requirement.show.from_parent'|trans({}, 'compliance') }}</small>{% endif %}</p>
                         <p class="text-muted">{{ fulfillment.applicabilityJustification }}</p>
                     {% endif %}
 
                     {% if fulfillment.evidenceDescription %}
-                        <p class="fw-bold mt-3">Evidence Description {% if is_inherited %}<small class="text-muted">(from parent tenant)</small>{% endif %}</p>
+                        <p class="fw-bold mt-3">{{ 'compliance.requirement.show.evidence_description'|trans({}, 'compliance') }} {% if is_inherited %}<small class="text-muted">{{ 'compliance.requirement.show.from_parent'|trans({}, 'compliance') }}</small>{% endif %}</p>
                         <p class="text-muted">{{ fulfillment.evidenceDescription }}</p>
                     {% endif %}
                 {% endblock %}
