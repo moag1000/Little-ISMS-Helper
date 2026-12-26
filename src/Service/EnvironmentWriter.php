@@ -250,7 +250,7 @@ final class EnvironmentWriter
         $databaseUrl = preg_replace_callback('/\$\{([A-Z_]+)\}/', fn ($matches) => $envVars[$matches[1]] ?? $matches[0], (string) $databaseUrl);
 
         // Parse DATABASE_URL: mysql://user:pass@host:port/dbname?serverVersion=X&charset=Y
-        // Example: mysql://banda:MeinSicheresPw987%21@127.0.0.1:3306/LittleHelper?serverVersion=11.4.1-MariaDB
+        // Example: mysql://dbuser:MeinSicheresPw987%21@127.0.0.1:3306/LittleHelper?serverVersion=11.4.1-MariaDB
         if (preg_match('#^([^:]+)://([^:]+):([^@]+)@([^:/]+)(?::(\d+))?/([^?]+)(?:\?(.+))?$#', (string) $databaseUrl, $matches)) {
             $scheme = $matches[1];  // mysql, postgresql, etc.
             $user = urldecode($matches[2]);

@@ -31,11 +31,11 @@ final class TisaxImportSupportServiceTest extends KernelTestCase
     /** @return iterable<string, array{string, string, bool}> */
     public static function orgNameProvider(): iterable
     {
-        yield 'identical'                 => ['CANCOM GmbH', 'CANCOM GmbH', false];
-        yield 'legal-form stripped'       => ['CANCOM GmbH', 'Cancom', false];
-        yield 'case + suffix insensitive' => ['cancom ag', 'CANCOM', false];
+        yield 'identical'                 => ['Acme GmbH', 'Acme GmbH', false];
+        yield 'legal-form stripped'       => ['Acme GmbH', 'Acme', false];
+        yield 'case + suffix insensitive' => ['acme ag', 'Acme', false];
         yield 'substring match'           => ['Muster Software GmbH', 'Muster Software', false];
-        yield 'clearly different'         => ['CANCOM GmbH', 'Völlig Andere AG', true];
+        yield 'clearly different'         => ['Acme GmbH', 'Völlig Andere AG', true];
     }
 
     #[Test]
@@ -50,7 +50,7 @@ final class TisaxImportSupportServiceTest extends KernelTestCase
     #[Test]
     public function organisation_mismatch_is_false_when_no_workbook_company(): void
     {
-        $tenant = (new Tenant())->setName('CANCOM');
+        $tenant = (new Tenant())->setName('Acme');
 
         self::assertFalse($this->service->isOrganisationMismatch(null, $tenant));
         self::assertFalse($this->service->isOrganisationMismatch('   ', $tenant));
@@ -59,7 +59,7 @@ final class TisaxImportSupportServiceTest extends KernelTestCase
     #[Test]
     public function organisation_mismatch_is_false_when_tenant_null(): void
     {
-        self::assertFalse($this->service->isOrganisationMismatch('CANCOM GmbH', null));
+        self::assertFalse($this->service->isOrganisationMismatch('Acme GmbH', null));
     }
 
     #[Test]

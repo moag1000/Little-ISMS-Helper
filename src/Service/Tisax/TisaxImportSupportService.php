@@ -167,7 +167,7 @@ final class TisaxImportSupportService
 
     /**
      * Lowercase, strip common legal-form suffixes and non-alphanumerics so that
-     * "CANCOM GmbH" and "Cancom" compare equal.
+     * "Acme GmbH" and "Acme" compare equal.
      */
     private function normaliseOrgName(string $name): string
     {

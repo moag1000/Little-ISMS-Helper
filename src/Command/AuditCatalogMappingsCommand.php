@@ -35,7 +35,7 @@ use Symfony\Component\Yaml\Yaml;
  *
  * RUN AGAINST A SCRATCH DB ONLY — this command loads catalog data (mutates).
  * Example (local):
- *   DATABASE_URL="mysql://banda:***@127.0.0.1:3306/little_isms_catalog_audit?serverVersion=8.0&charset=utf8mb4" \
+ *   DATABASE_URL="mysql://dbuser:***@127.0.0.1:3306/little_isms_catalog_audit?serverVersion=8.0&charset=utf8mb4" \
  *     php bin/console doctrine:schema:create
  *   DATABASE_URL="...little_isms_catalog_audit..." php bin/console app:audit-catalog-mappings
  *
