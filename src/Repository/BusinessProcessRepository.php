@@ -156,6 +156,22 @@ class BusinessProcessRepository extends ServiceEntityRepository
     }
 
     /**
+     * Processes the organisation reports as functions in the DORA register (template B_06.01).
+     *
+     * @return BusinessProcess[]
+     */
+    public function findDoraFunctions(Tenant $tenant): array
+    {
+        return $this->createQueryBuilder('bp')
+            ->where('bp.tenant = :tenant')
+            ->andWhere('bp.doraFunction = true')
+            ->setParameter('tenant', $tenant)
+            ->orderBy('bp.id', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Find business processes by tenant including all ancestors (for hierarchical governance)
      * This allows viewing inherited processes from parent companies, grandparents, etc.
      *

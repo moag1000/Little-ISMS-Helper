@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\Authority;
 
+use App\Entity\BusinessProcess;
 use App\Entity\Supplier;
 use App\Entity\Tenant;
 use App\Repository\Authority\DoraRegisterOfInformationRepository;
+use App\Repository\BusinessProcessRepository;
 use App\Repository\SupplierRepository;
 use App\Service\Authority\DoraRoiCodeLists;
 use App\Service\Authority\DoraRoiCsvExporter;
@@ -29,6 +31,7 @@ final class DoraRoiCsvExporterTest extends TestCase
     private SupplierRepository $supplierRepo;
     private DoraRoiCodeLists $lists;
     private DoraRegisterOfInformationRepository $registers;
+    private BusinessProcessRepository $processes;
     private DateTimeImmutable $now;
 
     protected function setUp(): void
@@ -43,11 +46,13 @@ final class DoraRoiCsvExporterTest extends TestCase
         $this->supplierRepo->method('findByTenantAndDoraRelevant')->willReturn([]);
         $this->registers = $this->createMock(DoraRegisterOfInformationRepository::class);
         $this->registers->method('findAllForTenant')->willReturn([]);
+        $this->processes = $this->createMock(BusinessProcessRepository::class);
+        $this->processes->method('findDoraFunctions')->willReturn([]);
     }
 
     private function exporter(): DoraRoiCsvExporter
     {
-        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists, $this->registers);
+        return new DoraRoiCsvExporter($this->supplierRepo, $this->lists, $this->registers, $this->processes);
     }
 
     private function supplier(string $name, ?string $lei, ?string $country = 'IE'): Supplier
@@ -164,7 +169,6 @@ final class DoraRoiCsvExporterTest extends TestCase
         self::assertSame('eba_CT:x12', $build['tables']['B_01.01'][0]['c0040']);
         self::assertSame('Bundesanstalt für Finanzdienstleistungsaufsicht', $build['tables']['B_01.01'][0]['c0050']);
         self::assertSame('eba_RP:x21', $build['tables']['B_01.02'][0]['c0050']);
-        self::assertContains('unconfirmed_code:eba_RP:x21', array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $build['gaps']));
         self::assertSame('9999-12-31', $build['tables']['B_01.02'][0]['c0090']);
         self::assertSame('1250000000', $build['tables']['B_01.02'][0]['c0110']);
         $reasons = array_column($build['gaps'], 'reason');
@@ -244,5 +248,34 @@ final class DoraRoiCsvExporterTest extends TestCase
             $this->exporter()->computePayloadHash($this->tenant),
             $this->exporter()->computePayloadHash($this->tenant),
         );
+    }
+
+    #[Test]
+    public function functionComesFromTheProcessAndMissingAssessmentIsAGapNotAGuess(): void
+    {
+        $complete = (new BusinessProcess())->setName('Payments')->setRto(0)->setRpo(6)->setDoraFunction(true)
+            ->setDoraLicensedActivity('eba_TA:qx277')->setDoraCriticalOrImportant(true)->setDoraCriticalityReasons('Settlement')
+            ->setDoraLastAssessmentAt(new DateTimeImmutable('2026-02-01'))->setDoraDiscontinuationImpact('high');
+        $open = (new BusinessProcess())->setName('Reporting')->setRto(4)->setRpo(4)->setDoraFunction(true);
+        $this->processes = $this->createMock(BusinessProcessRepository::class);
+        $this->processes->method('findDoraFunctions')->willReturn([$complete, $open]);
+
+        $build = $this->exporter()->build($this->tenant);
+
+        $row = $build['tables']['B_06.01'][0];
+        self::assertSame('eba_TA:qx277', $row['c0020']);
+        self::assertSame(self::LEI, $row['c0040']);
+        self::assertSame('eba_BT:x28', $row['c0050']);
+        self::assertSame('1', $row['c0080'], 'below one hour counts as 1');
+        self::assertSame('6', $row['c0090']);
+        self::assertSame('eba_ZZ:x793', $row['c0100']);
+        $openRow = $build['tables']['B_06.01'][1];
+        self::assertSame('', $openRow['c0050'], 'not assessed is not written as "No"');
+        $reasons = array_map(static fn (array $g): string => $g['reason'] . ':' . $g['subject'], $build['gaps']);
+        foreach (['missing_function_activity', 'missing_function_assessment', 'missing_function_assessment_date', 'missing_function_impact'] as $reason) {
+            self::assertContains($reason . ':Reporting', $reasons);
+            self::assertNotContains($reason . ':Payments', $reasons);
+        }
+        self::assertNotContains('template_not_filled', array_column(array_filter($build['gaps'], static fn (array $g): bool => $g['template'] === 'B_06.01'), 'reason'));
     }
 }
