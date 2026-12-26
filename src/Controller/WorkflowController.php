@@ -94,7 +94,9 @@ class WorkflowController extends AbstractController
     public function index(): Response
     {
         $workflows = $this->workflowRepository->findAllActive();
-        $statistics = $this->workflowInstanceRepository->getStatistics();
+        // #1599: counts over every chain of the organisation only for who sees every chain (managers); a plain
+        // account sees its own chains below and no totals.
+        $statistics = $this->isGranted('ROLE_MANAGER') ? $this->workflowInstanceRepository->getStatistics() : null;
         // S33: only the chains the person may open; managers keep the newest ten of the organisation.
         $instances = $this->visible($this->workflowInstanceRepository->findBy([], ['startedAt' => 'DESC'], $this->isGranted('ROLE_MANAGER') ? 10 : 50));
         $instances = array_slice($instances, 0, 10);

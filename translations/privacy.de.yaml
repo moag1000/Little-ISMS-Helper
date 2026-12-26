@@ -928,6 +928,7 @@ data_breach:
     index:
         view_all_breaches: 'Alle Datenschutzverletzungen anzeigen'
         no_breaches_found: 'Keine Datenschutzverletzungen vorhanden.'
+        no_breaches_assigned: 'Keine dir zugewiesenen Datenschutzverletzungen.'
         kpi_affected_subjects: 'Betroffene Personen'
         kpi_total_count: 'Gesamtanzahl'
         filter_title: 'Datenschutzverletzungen filtern'

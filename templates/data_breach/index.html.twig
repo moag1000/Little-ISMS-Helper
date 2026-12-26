@@ -30,6 +30,7 @@
     {% endfor %}
 {% endif %}
 
+    {% if org_figures %}
     {# CRITICAL: Overdue Notifications Alert #}
     {% if compliance_score.overdue_notifications > 0 %}
         {% embed '_components/_fa_alert.html.twig' with { props: { variant: 'danger', dismissible: true } } %}
@@ -78,6 +79,7 @@
             </p>
         {% endblock %}
     {% endembed %}
+    {% endif %}
 
     {% embed '_components/_fa_list_page.html.twig' with {
         page: page,
@@ -86,7 +88,7 @@
         list_title: 'data_breach.index.table_title'|trans({}, 'messages'),
         empty: {
             mood: current_filter != 'all' ? 'curious' : 'celebrating',
-            title: 'data_breach.index.no_breaches_found'|trans({}, 'privacy'),
+            title: (org_figures ? 'data_breach.index.no_breaches_found' : 'data_breach.index.no_breaches_assigned')|trans({}, 'privacy'),
             actions: current_filter != 'all' ? [
                 { label: 'data_breach.index.view_all_breaches'|trans({}, 'privacy'), variant: 'ghost', icon: 'ui-list', href: path('app_data_breach_index') }
             ] : [],
@@ -97,14 +99,14 @@
             <div class="col-md-4">
                 <label for="filter-status" class="form-label">{{ 'data_breach.index.filter_title'|trans({}, 'messages') }}</label>
                 <select class="form-select fa-cyber-input__field" id="filter-status" name="filter">
-                    <option value="">{{ 'data_breach.index.filter_all'|trans({}, 'messages') }} ({{ statistics.total }})</option>
-                    <option value="overdue" {{ current_filter == 'overdue' ? 'selected' : '' }}>{{ 'data_breach.index.filter_overdue'|trans({}, 'messages') }} ({{ compliance_score.overdue_notifications }})</option>
+                    <option value="">{{ 'data_breach.index.filter_all'|trans({}, 'messages') }} {% if org_figures %}({{ statistics.total }}){% endif %}</option>
+                    <option value="overdue" {{ current_filter == 'overdue' ? 'selected' : '' }}>{{ 'data_breach.index.filter_overdue'|trans({}, 'messages') }} {% if org_figures %}({{ compliance_score.overdue_notifications }}){% endif %}</option>
                     <option value="pending_authority" {{ current_filter == 'pending_authority' ? 'selected' : '' }}>{{ 'data_breach.index.filter_pending_authority'|trans({}, 'messages') }}</option>
                     <option value="pending_subjects" {{ current_filter == 'pending_subjects' ? 'selected' : '' }}>{{ 'data_breach.index.filter_pending_subjects'|trans({}, 'messages') }}</option>
-                    <option value="draft" {{ current_filter == 'draft' ? 'selected' : '' }}>{{ 'data_breach.index.filter_draft'|trans({}, 'messages') }} ({{ statistics.draft }})</option>
-                    <option value="under_assessment" {{ current_filter == 'under_assessment' ? 'selected' : '' }}>{{ 'data_breach.index.filter_under_assessment'|trans({}, 'messages') }} ({{ statistics.under_assessment }})</option>
-                    <option value="authority_notified" {{ current_filter == 'authority_notified' ? 'selected' : '' }}>{{ 'data_breach.index.filter_authority_notified'|trans({}, 'messages') }} ({{ statistics.authority_notified }})</option>
-                    <option value="closed" {{ current_filter == 'closed' ? 'selected' : '' }}>{{ 'data_breach.index.filter_closed'|trans({}, 'messages') }} ({{ statistics.closed }})</option>
+                    <option value="draft" {{ current_filter == 'draft' ? 'selected' : '' }}>{{ 'data_breach.index.filter_draft'|trans({}, 'messages') }} {% if org_figures %}({{ statistics.draft }}){% endif %}</option>
+                    <option value="under_assessment" {{ current_filter == 'under_assessment' ? 'selected' : '' }}>{{ 'data_breach.index.filter_under_assessment'|trans({}, 'messages') }} {% if org_figures %}({{ statistics.under_assessment }}){% endif %}</option>
+                    <option value="authority_notified" {{ current_filter == 'authority_notified' ? 'selected' : '' }}>{{ 'data_breach.index.filter_authority_notified'|trans({}, 'messages') }} {% if org_figures %}({{ statistics.authority_notified }}){% endif %}</option>
+                    <option value="closed" {{ current_filter == 'closed' ? 'selected' : '' }}>{{ 'data_breach.index.filter_closed'|trans({}, 'messages') }} {% if org_figures %}({{ statistics.closed }}){% endif %}</option>
                 </select>
             </div>
         {% endblock %}

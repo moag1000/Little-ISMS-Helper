@@ -27,7 +27,8 @@
 
 <div>
 
-{# Statistics Cards #}
+{# Statistics Cards — totals of the organisation: managers only (#1599) #}
+{% if statistics is not null %}
 <div class="kpi-grid" data-tour="workflows">
     <div class="col-auto">
         {{ _fa_feature_card.render({ label: 'workflow.stats.total'|trans({}, 'workflows'), value: statistics.total, variant: 'primary' }) }}
@@ -42,6 +43,7 @@
         {{ _fa_feature_card.render({ label: 'workflow.stats.approved'|trans({}, 'workflows'), value: statistics.approved, variant: 'success' }) }}
     </div>
 </div>
+{% endif %}
 
 {# Quick Links #}
 <div class="module-grid mb-4">
@@ -52,9 +54,11 @@
             <p class="text-muted-mt-xs">
                 {{ 'workflow.description.pending'|trans({}, 'workflows') }}
             </p>
+            {% if statistics is not null %}
             <div class="mt-2">
                 <strong class="fs-4">{{ statistics.pending }}</strong>
             </div>
+            {% endif %}
             <div class="mt-2">
                 <a href="{{ path('app_my_day') ~ '#workflows-pending' }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'common.view'|trans({}, 'messages') }}</a>
             </div>
@@ -68,9 +72,11 @@
             <p class="text-muted-mt-xs">
                 {{ 'workflow.description.in_progress'|trans({}, 'workflows') }}
             </p>
+            {% if statistics is not null %}
             <div class="mt-2">
                 <strong class="fs-4">{{ statistics.in_progress }}</strong>
             </div>
+            {% endif %}
             <div class="mt-2">
                 <a href="{{ path('app_workflow_active') }}" class="fa-cyber-btn fa-cyber-btn--ghost fa-cyber-btn--sm">{{ 'common.view'|trans({}, 'messages') }}</a>
             </div>
