@@ -16,7 +16,7 @@ trait ComplianceMappingBulkReads
      * two requirements of the same framework counts twice, as the per-framework count always did):
      * framework id => number.
      *
-     * @param list<\App\Entity\ComplianceFramework> $frameworks
+     * @param array<\App\Entity\ComplianceFramework> $frameworks
      * @return array<int, int>
      */
     public function countTouchingTopLevel(array $frameworks): array
@@ -50,7 +50,7 @@ trait ComplianceMappingBulkReads
      * the best percentage per target requirement for the coverage numbers, and full records only for the few
      * mappings it lists. Strongest first.
      *
-     * @param list<\App\Entity\ComplianceFramework> $frameworks
+     * @param array<\App\Entity\ComplianceFramework> $frameworks
      * @return array<int, array<int, list<array{id: int, target: int, pct: int}>>> source framework id => target framework id => rows
      */
     public function findCrossFrameworkPairRows(array $frameworks): array

@@ -41,7 +41,7 @@ class IncidentBCMImpactService
     /** @return list<string> */
     private function actions(string ...$keys): array
     {
-        return array_map(fn (string $k): string => $this->t('action.' . $k), $keys);
+        return array_values(array_map(fn (string $k): string => $this->t('action.' . $k), $keys));
     }
 
     /**

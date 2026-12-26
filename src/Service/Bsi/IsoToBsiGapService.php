@@ -251,6 +251,7 @@ class IsoToBsiGapService
      * (including `amtlich_gestuetzt`) are considered trusted and follow the
      * state-based routing in the match expression below.
      */
+    /** @return 'erledigt'|'quick_win'|'bsi_arbeit'|'pruefen' */
     private function bucket(string $state, string $trust): string
     {
         // Only heuristic trust on any positively-classified state → human review required.
@@ -279,7 +280,7 @@ class IsoToBsiGapService
         $index = [];
         foreach ($maps as $m) {
             $targetId = $m->getTargetRequirement()->getId();
-            $index[$targetId][] = $m;
+            $index[(int) $targetId][] = $m;
         }
         return $index;
     }

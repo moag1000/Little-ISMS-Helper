@@ -373,7 +373,9 @@ final class PolicyWizardVoter extends Voter
     private function extractAffectedFunctions(Document|PolicyTemplate $subject): ?array
     {
         if ($subject instanceof PolicyTemplate) {
-            return $subject->getAffectedFunctions();
+            $functions = $subject->getAffectedFunctions();
+
+            return $functions === null ? null : array_values($functions);
         }
 
         // Document: keine direkte affectedFunctions-Spalte. Wir greifen

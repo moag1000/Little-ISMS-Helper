@@ -400,7 +400,7 @@ class ComplianceMappingAdminController extends AbstractController
             $mappingsCreated = 0;
             $mappingsSkipped = 0;
             $createdPairs = []; // Track created mapping pairs to avoid duplicates
-            $potentialMappings = []; // Collect all potential mappings first
+            /** @var list<array<string, mixed>> $potentialMappings */ $potentialMappings = [];
 
             // 1. Collect potential mappings FROM other frameworks TO ISO 27001
             foreach ($frameworks as $framework) {

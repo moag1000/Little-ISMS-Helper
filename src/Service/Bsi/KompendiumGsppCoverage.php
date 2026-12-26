@@ -35,7 +35,7 @@ class KompendiumGsppCoverage
     public const string SUPPLEMENT_FIXTURE = 'fixtures/library/mappings/bsi-it-grundschutz_to_bsi-gspp_derived_v1.yaml';
     public const string SUPPLEMENT_ID = 'bsi-it-grundschutz_to_bsi-gspp_derived_v1';
 
-    /** @var array<string, mixed>|false|null memo for the request (false = not loaded) */
+    /** @var array{total: int, official: int, derived: int, no_counterpart: int, open: int, with_target: int, percent: int, reviewed_percent: int}|false|null memo for the request (false = not loaded) */
     private array|false|null $summary = null;
 
     /** @var array<int, bool>|null */

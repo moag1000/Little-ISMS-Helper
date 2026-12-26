@@ -979,10 +979,11 @@ class RestoreEntityWriter
      * Returns [$existingEntity, $foundById, $conflictingEntity].
      * $conflictingEntity is non-null when a unique-field conflict was detected.
      *
+     * @param \Doctrine\Persistence\ObjectRepository<object> $entityRepository
      * @return array{0: object|null, 1: bool, 2: object|null}
      */
     private function resolveExistingEntity(
-        object $entityRepository,
+        \Doctrine\Persistence\ObjectRepository $entityRepository,
         string $entityName,
         array $uniqueFields,
         array $data,
@@ -1024,13 +1025,13 @@ class RestoreEntityWriter
             }
             if ($criteria !== []) {
                 $potentialConflict = $entityRepository->findOneBy($criteria);
-                if ($potentialConflict !== null && $potentialConflict->getId() !== $existingEntity->getId()) {
+                if ($potentialConflict !== null && \App\Util\EntityId::of($potentialConflict) !== \App\Util\EntityId::of($existingEntity)) {
                     $conflictingEntity = $potentialConflict;
                     $this->logger->warning('Unique field conflict detected', [
                         'entity' => $entityName,
                         'backup_id' => $data['id'],
-                        'target_id' => $existingEntity->getId(),
-                        'conflicting_id' => $conflictingEntity->getId(),
+                        'target_id' => \App\Util\EntityId::of($existingEntity),
+                        'conflicting_id' => \App\Util\EntityId::of($conflictingEntity),
                         'criteria' => $criteria,
                     ]);
                 }

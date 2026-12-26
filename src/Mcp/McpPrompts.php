@@ -54,6 +54,7 @@ class McpPrompts
         if (!array_key_exists($name, self::PROMPTS)) {
             throw new McpProtocolException('Unknown prompt: ' . $name, -32602);
         }
+        /** @var array<string, string> $params */
         $params = [];
         foreach (self::PROMPTS[$name] as $arg) {
             $value = $arguments[$arg] ?? null;
