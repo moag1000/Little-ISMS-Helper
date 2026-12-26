@@ -228,6 +228,8 @@ security:
 
         # Login and logout (locale-prefixed, SecurityController).
         - { path: '^/(de|en)/(login|logout)$', roles: PUBLIC_ACCESS }
+        # Forgot password, and first password by invitation: the one-time link is the proof (PasswordLinkService).
+        - { path: '^/(de|en)/password/', roles: PUBLIC_ACCESS }
 
         # Async-job status polling + shared progress page are also used by
         # non-admin dispatchers (risk / processing-activity / analytics exports).

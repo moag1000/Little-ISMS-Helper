@@ -35,6 +35,7 @@ final class PublicPathRateLimitSubscriber
     public const array PATTERNS = [
         '#^/trust/#' => self::TOKEN,
         '#^/supplier-questionnaire/#' => self::TOKEN,
+        '#^/(de|en)/password/#' => self::TOKEN,
         '#^/(health|readyz|metrics)$#' => self::PROBE,
         '#^/oauth/register$#' => self::OAUTH_REGISTER,
         '#^/\.well-known/#' => self::PROBE,

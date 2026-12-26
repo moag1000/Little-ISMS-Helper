@@ -21,7 +21,7 @@ src/Command/GenerateIsoProceduresCommand.php:LOC=812 deps=0
 src/Controller/ManagementReportController.php:LOC=789 deps=0
 src/Service/Search/SearchService.php:LOC=782 deps=31
 src/Controller/IncidentController.php:LOC=781 deps=0
-src/Controller/UserManagementController.php:LOC=770 deps=0
+src/Controller/UserManagementController.php:LOC=768 deps=0
 src/Controller/ComplianceWizardController.php:LOC=693 deps=0
 src/Controller/AssetController.php:LOC=629 deps=0
 src/Controller/AdminBackupController.php:LOC=620 deps=0
