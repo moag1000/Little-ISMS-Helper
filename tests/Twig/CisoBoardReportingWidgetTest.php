@@ -241,7 +241,7 @@ final class CisoBoardReportingWidgetTest extends WebTestCase
         );
         // The KPI feature-cards must each emit one fa-feature-card root.
         $featureCardCount = substr_count($rendered, 'fa-feature-card fa-feature-card--');
-        self::assertGreaterThanOrEqual(5, $featureCardCount, 'Five KPI tiles must be rendered.');
+        self::assertSame(4, $featureCardCount, 'Four KPI tiles must be rendered.');
     }
 
     #[Test]
@@ -291,7 +291,6 @@ final class CisoBoardReportingWidgetTest extends WebTestCase
         self::assertSame(3, $kpis['total_policies']);
         self::assertSame(1, $kpis['pending_approvals']);
         self::assertSame(0, $kpis['open_findings']);
-        self::assertGreaterThanOrEqual(0, $kpis['dpo_veto_count']);
         self::assertIsFloat($kpis['ack_coverage_percent']);
     }
 }

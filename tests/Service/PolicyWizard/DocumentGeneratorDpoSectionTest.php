@@ -211,7 +211,6 @@ final class DocumentGeneratorDpoSectionTest extends TestCase
         $sections = $this->persistedSections();
         self::assertCount(1, $sections, 'exactly one DocumentSection per dpoSectionRequired template');
         self::assertSame('privacy_addendum', $sections[0]->getSectionKey());
-        self::assertSame(DocumentSection::STATUS_DRAFT, $sections[0]->getStatus());
         self::assertSame($tenant, $sections[0]->getTenant(), 'tenant_id propagated for multi-tenant scoping');
         self::assertNotNull($sections[0]->getDocument());
     }
@@ -257,7 +256,6 @@ final class DocumentGeneratorDpoSectionTest extends TestCase
         $existingSection = new DocumentSection();
         $existingSection->setDocument($existingDoc);
         $existingSection->setSectionKey('privacy_addendum');
-        $existingSection->setStatus(DocumentSection::STATUS_DRAFT);
         $existingSection->setTenant($tenant);
 
         $generator = $this->makeGenerator([$template], [

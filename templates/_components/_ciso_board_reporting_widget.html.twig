@@ -6,7 +6,7 @@
  #
  # Required variable:
  #   kpis — { total_policies, pending_approvals, open_findings,
- #            ack_coverage_percent, dpo_veto_count }
+ #            ack_coverage_percent }
  #
  # Five Aurora KPI feature-cards in a kpi-grid. Pending-approval tile
  # shows a small SLA-overdue chip when count > 0 (CISO can drill down
@@ -21,7 +21,6 @@
     pending_approvals: 0,
     open_findings: 0,
     ack_coverage_percent: 0.0,
-    dpo_veto_count: 0,
 }) %}
 
 {% set tiles %}
@@ -57,14 +56,6 @@
             unit: '%',
             variant: kpis.ack_coverage_percent >= 90.0 ? 'success'
                   : (kpis.ack_coverage_percent >= 70.0 ? 'warning' : 'danger')
-        }) }}
-
-        {{ _fa_feature_card.render({
-            icon: 'nav-shield-lock',
-            label: 'policy_wizard.widget.board_reporting.kpi_dpo_veto_count'|trans,
-            value: kpis.dpo_veto_count,
-            variant: kpis.dpo_veto_count > 0 ? 'warning' : 'primary',
-            hint: 'policy_wizard.widget.board_reporting.period_label'|trans
         }) }}
     </div>
 {% endset %}

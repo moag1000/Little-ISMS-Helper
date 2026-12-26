@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\ComplianceWizard\CategoryProvider;
 
-use App\Service\PolicyWizard\PolicySectionApprovalService;
 use App\Entity\BusinessContinuityPlan;
 use App\Entity\ComplianceFramework;
 use App\Entity\Incident;
@@ -47,6 +46,9 @@ use App\Service\TenantContext;
  */
 final class EuRegulatoryFrameworkCategoryProvider
 {
+    /** Tenant policy setting: the organisation is subject to the GDPR. */
+    private const string SETTING_GDPR_SUBJECT = 'org.is_gdpr_subject';
+
     public function __construct(
         private readonly TenantContext $tenantContext,
         private readonly ComplianceFrameworkRepository $frameworkRepository,
@@ -1227,7 +1229,7 @@ final class EuRegulatoryFrameworkCategoryProvider
         if ($tenant === null || $this->tenantPolicySettingRepository === null) {
             return false;
         }
-        return $this->tenantPolicySettingRepository->isFlagSet($tenant, PolicySectionApprovalService::SETTING_GDPR_SUBJECT);
+        return $this->tenantPolicySettingRepository->isFlagSet($tenant, self::SETTING_GDPR_SUBJECT);
     }
 
     /**

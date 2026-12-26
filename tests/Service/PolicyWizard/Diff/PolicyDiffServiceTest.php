@@ -74,7 +74,6 @@ final class PolicyDiffServiceTest extends TestCase
         $section = new DocumentSection();
         $section->setSectionKey($key);
         $section->setContentSnapshot($content);
-        $section->setStatus(DocumentSection::STATUS_DRAFT);
         return $section;
     }
 

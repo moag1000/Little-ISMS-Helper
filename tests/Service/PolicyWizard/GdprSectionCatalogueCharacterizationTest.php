@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\PolicyWizard;
 
-use App\Entity\DocumentSection;
 use App\Service\PolicyWizard\GdprSectionCatalogue;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -59,7 +58,7 @@ final class GdprSectionCatalogueCharacterizationTest extends TestCase
         self::assertSame('acceptable_use', $rows[0]['iso_topic']);
         self::assertSame('gdpr_lawful_basis_workplace', $rows[0]['section_key']);
         self::assertSame(['Art. 6', 'Art. 9'], $rows[0]['gdpr_articles']);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $rows[0]['approval_role']);
+        self::assertArrayNotHasKey('approval_role', $rows[0]);
     }
 
     #[Test]
@@ -71,7 +70,7 @@ final class GdprSectionCatalogueCharacterizationTest extends TestCase
         self::assertSame('incident_management', $rows[0]['iso_topic']);
         self::assertSame('gdpr_breach_72h', $rows[0]['section_key']);
         self::assertSame(['Art. 33'], $rows[0]['gdpr_articles']);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $rows[0]['approval_role']);
+        self::assertArrayNotHasKey('approval_role', $rows[0]);
     }
 
     #[Test]
@@ -84,11 +83,11 @@ final class GdprSectionCatalogueCharacterizationTest extends TestCase
         // Order is defined by the SECTIONS constant — privacy_by_design first, ai_systems second.
         self::assertSame('gdpr_privacy_by_design', $rows[0]['section_key']);
         self::assertSame(['Art. 25'], $rows[0]['gdpr_articles']);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_JOINT, $rows[0]['approval_role']);
+        self::assertArrayNotHasKey('approval_role', $rows[0]);
 
         self::assertSame('gdpr_ai_systems', $rows[1]['section_key']);
         self::assertSame(['Art. 22', 'EU AI Act'], $rows[1]['gdpr_articles']);
-        self::assertSame(DocumentSection::APPROVAL_ROLE_DPO, $rows[1]['approval_role']);
+        self::assertArrayNotHasKey('approval_role', $rows[1]);
     }
 
     #[Test]

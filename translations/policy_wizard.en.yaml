@@ -1486,7 +1486,7 @@ policy_wizard:
     # W7-E — Dashboard widgets, drift badge on Document index, mobile
     # bulk acknowledgement inbox. CISO board-reporting consolidates KPIs
     # from the wizard (policies generated, pending approvals, finding
-    # cross-refs, acknowledgement coverage, DPO veto count).
+    # cross-refs, acknowledgement coverage).
     # ────────────────────────────────────────────────────────────────────
     widget:
         policies_you_own:
@@ -1499,7 +1499,6 @@ policy_wizard:
             kpi_pending_approvals: 'Open approvals'
             kpi_open_findings: 'Open audit findings'
             kpi_ack_coverage: 'Acknowledgement coverage'
-            kpi_dpo_veto_count: 'DPO vetoes (quarter)'
             period_label: 'Current quarter'
 
     bulk_inbox_mobile:

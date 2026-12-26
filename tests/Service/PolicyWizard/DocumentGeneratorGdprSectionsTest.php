@@ -200,7 +200,7 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
     public function testGdprSectionsInjectedWhenScopeActive(): void
     {
         $tenant = $this->makeTenant();
-        // incident_management → exactly 1 GDPR section (gdpr_breach_72h, dpo).
+        // incident_management → exactly 1 GDPR section (gdpr_breach_72h).
         $template = $this->makeTemplate('iso27001', 'incident_management');
         $generator = $this->makeGenerator([$template]);
 
@@ -212,7 +212,6 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
         ));
         self::assertCount(1, $gdprSections);
         self::assertSame('gdpr_breach_72h', $gdprSections[0]->getSectionKey());
-        self::assertSame(DocumentSection::STATUS_DRAFT, $gdprSections[0]->getStatus());
         self::assertSame($tenant, $gdprSections[0]->getTenant(), 'tenant_id propagated for multi-tenant scoping');
 
         // Audit-tag emitted on the host Document.
@@ -241,11 +240,10 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
     }
 
     #[Test]
-    public function testApprovalRoleMatchesCatalogue(): void
+    public function testEveryCatalogueSectionOfTopicIsCreated(): void
     {
         $tenant = $this->makeTenant();
-        // secure_development carries TWO sections with DIFFERENT roles
-        // (PbD=joint, AI=dpo) — the most stringent contract test.
+        // secure_development carries TWO catalogue sections (PbD + AI).
         $template = $this->makeTemplate('iso27001', 'secure_development');
         $generator = $this->makeGenerator([$template]);
 
@@ -260,16 +258,6 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
         }
         self::assertArrayHasKey('gdpr_privacy_by_design', $byKey);
         self::assertArrayHasKey('gdpr_ai_systems', $byKey);
-        self::assertSame(
-            DocumentSection::APPROVAL_ROLE_JOINT,
-            $byKey['gdpr_privacy_by_design']->getApprovalRole(),
-            'PbD section must carry approval_role=joint per §0 Decision Matrix v2',
-        );
-        self::assertSame(
-            DocumentSection::APPROVAL_ROLE_DPO,
-            $byKey['gdpr_ai_systems']->getApprovalRole(),
-            'AI section must carry approval_role=dpo per §0 Decision Matrix v2',
-        );
 
         // Both audit-trail tags emitted.
         $names = $this->tagNames();
@@ -288,9 +276,7 @@ final class DocumentGeneratorGdprSectionsTest extends TestCase
         // the (document_id, section_key) constraint).
         $existingSection = new DocumentSection();
         $existingSection->setSectionKey('gdpr_breach_72h');
-        $existingSection->setStatus(DocumentSection::STATUS_DPO_SIGN_OFF);
         $existingSection->setTenant($tenant);
-        $existingSection->setApprovalRole(DocumentSection::APPROVAL_ROLE_DPO);
 
         $generator = $this->makeGenerator([$template], [
             'existing_sections' => [
