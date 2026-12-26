@@ -21,6 +21,7 @@ use App\Form\Util\DerivedField;
 use App\Form\Util\LegacyFreeTextField;
 use App\Risk\RiskMatrixThresholds;
 use App\Risk\RiskScaleProvider;
+use App\Security\FieldVisibilityResolver;
 use App\Service\ModuleConfigurationService;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -34,6 +35,8 @@ use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -47,6 +50,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
         private readonly Security $security,
         private readonly RiskScaleProvider $riskScale,
         private readonly TranslatorInterface $translator,
+        private readonly FieldVisibilityResolver $fieldVisibility,
     ) {
     }
 
@@ -77,6 +81,12 @@ final class RiskType extends AbstractType implements SectionMapInterface
             'placeholder' => $required ? 'risk.placeholder.level' : 'risk.placeholder.level_optional',
             'help' => $help,
         ];
+    }
+
+    /** One rule for form, detail page and API: {@see FieldVisibilityResolver}. */
+    private function mayView(string $fieldKey): bool
+    {
+        return $this->fieldVisibility->mayView('Risk', $fieldKey, $this->security->getUser());
     }
 
     // Owner pre-fill — UX-Polish
@@ -199,22 +209,28 @@ final class RiskType extends AbstractType implements SectionMapInterface
         // ── Risk Owner cluster ───────────────────────────────
         // Replaces 3 hand-rolled add() calls (riskOwner / riskOwnerPerson /
         // riskOwnerDeputyPersons). Risk has no legacy free-text field.
-        $this->addOwnerPicker($builder, [
-            'user_field'         => 'riskOwner',
-            'person_field'       => 'riskOwnerPerson',
-            'deputies_field'     => 'riskOwnerDeputyPersons',
-            'translation_prefix' => 'risk',
-            'user_label'         => 'risk.field.risk_owner',
-            'user_placeholder'   => 'risk.placeholder.risk_owner',
-            'user_help'          => 'risk.help.risk_owner',
-            'person_label'       => 'risk.field.risk_owner_person',
-            'person_placeholder' => 'risk.placeholder.risk_owner_person',
-            'person_help'        => 'risk.help.risk_owner_person',
-            'deputies_label'     => 'risk.field.risk_owner_deputies',
-            'deputies_help'      => 'risk.help.risk_owner_deputies',
-            // Owner pre-fill — UX-Polish
-            'default_to_current_user' => true,
-        ]);
+        // #1600: owner and deputies identify persons (FIELD_ROLE_MAP, ROLE_MANAGER); an edit form that shows them
+        // to somebody the detail page and the REST API withhold them from would read what is closed. A NEW risk
+        // has nothing to read, and a plain user must name its owner (S28: not themselves), so creation keeps them.
+        $isNew = !($options['data'] ?? null) instanceof Risk || $options['data']->getId() === null;
+        if ($isNew || ($this->mayView('owner') && $this->mayView('ownerPerson') && $this->mayView('ownerDeputies'))) {
+            $this->addOwnerPicker($builder, [
+                'user_field'         => 'riskOwner',
+                'person_field'       => 'riskOwnerPerson',
+                'deputies_field'     => 'riskOwnerDeputyPersons',
+                'translation_prefix' => 'risk',
+                'user_label'         => 'risk.field.risk_owner',
+                'user_placeholder'   => 'risk.placeholder.risk_owner',
+                'user_help'          => 'risk.help.risk_owner',
+                'person_label'       => 'risk.field.risk_owner_person',
+                'person_placeholder' => 'risk.placeholder.risk_owner_person',
+                'person_help'        => 'risk.help.risk_owner_person',
+                'deputies_label'     => 'risk.field.risk_owner_deputies',
+                'deputies_help'      => 'risk.help.risk_owner_deputies',
+                // Owner pre-fill — UX-Polish
+                'default_to_current_user' => true,
+            ]);
+        }
 
         $builder
             ->add('treatmentStrategy', EnumType::class, [
@@ -377,7 +393,7 @@ final class RiskType extends AbstractType implements SectionMapInterface
         // ── Quantitative Risk (SLE/ARO/ALE) — only when 'risk_quant' module active.
         // NIST SP 800-30 / ISO 27005 monetary quantification. Supplementary only —
         // qualitative probability×impact stays the default primary scoring.
-        if ($this->isModuleActive('risk_quant')) {
+        if ($this->isModuleActive('risk_quant') && $this->mayView('sle') && $this->mayView('aro')) {
             $this->addQuantitativeFields($builder);
         }
     }

@@ -102,7 +102,15 @@ final class OwnerPickerAdoptionTest extends KernelTestCase
     #[Test]
     public function riskFormExposesRiskOwnerClusterWithoutLegacy(): void
     {
-        $form = $this->formFactory->create(RiskType::class, new Risk(), [
+        // #1600: the owner cluster is shown to who may see the owner (manager scope).
+        $manager = (new \App\Entity\User())->setRoles(['ROLE_MANAGER']);
+        static::getContainer()->get('security.token_storage')->setToken(
+            new \Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken($manager, 'main', $manager->getRoles()),
+        );
+        // An existing record: the owner is not prefilled with the (unsaved) test user.
+        $risk = new Risk();
+        (new \ReflectionProperty(Risk::class, 'id'))->setValue($risk, 1);
+        $form = $this->formFactory->create(RiskType::class, $risk, [
             'csrf_protection' => false,
         ]);
 
