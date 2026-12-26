@@ -203,7 +203,7 @@ final class Version20260630100000_policy_wizard_sector_preset_bundles extends Ab
                 'annex_a_applicability_overrides' => [],
                 'topic_audience_overrides' => [],
                 'dpo_sections_auto_enabled' => false,
-                'regulatory_references' => ['BSIG § 8a', 'BSI 200-1/2/3', 'OZG'],
+                'regulatory_references' => ['BSIG §§ 30, 31', 'BSI 200-1/2/3', 'OZG'],
                 'version' => 1,
             ],
             [
@@ -346,7 +346,7 @@ final class Version20260630100000_policy_wizard_sector_preset_bundles extends Ab
                 'dpo_sections_auto_enabled' => false,
                 'regulatory_references' => [
                     'BSI-KritisV',
-                    'BSIG § 8a / § 8b',
+                    'BSIG §§ 30, 31, 32',
                     'EnWG § 11 Abs. 1b',
                     'IT-Sicherheitskatalog Strom/Gas',
                     'EU 2022/2555 (NIS-2)',

@@ -168,7 +168,7 @@ final class SeedIndustryPresetBundlesCommand
                 'topic_audience_overrides' => [],
                 'dpo_sections_auto_enabled' => false,
                 'regulatory_references' => [
-                    'BSIG § 8a',
+                    'BSIG §§ 30, 31',
                     'BSI 200-1/2/3',
                     'OZG',
                 ],
@@ -347,7 +347,7 @@ final class SeedIndustryPresetBundlesCommand
                 'dpo_sections_auto_enabled' => false,
                 'regulatory_references' => [
                     'BSI-KritisV',
-                    'BSIG § 8a / § 8b',
+                    'BSIG §§ 30, 31, 32',
                     'EnWG § 11 Abs. 1b',
                     'IT-Sicherheitskatalog Strom/Gas',
                     'EU 2022/2555 (NIS-2)',
